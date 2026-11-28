@@ -1,6 +1,6 @@
 # Il gioco, in una pagina
 
-**Scritto il 6 novembre 2026. Se un altro documento dice una cosa diversa, vale questo** (è il passo 7 di `PROPOSTA-RIORGANIZZAZIONE.md`). Il dettaglio delle decisioni sta in `DECISIONI.md`, lo stato delle versioni in `CHANGELOG.md`.
+**Scritto il 6 novembre 2026. Se un altro documento dice una cosa diversa, vale questo** (è il passo 7 di `PROPOSTA-RIORGANIZZAZIONE.md`). **Sulla carriera (stagioni, sponsor, trofei, curriculum, rivali) vale `CARRIERA.md` (28 nov 2026), anche dove questa pagina dice altro.** Il dettaglio delle decisioni sta in `DECISIONI.md`, lo stato delle versioni in `CHANGELOG.md`.
 
 Accanto a ogni cosa: **[fatto]** è nel gioco; **[deciso]** l'ha deciso Ale, ma non è ancora nel gioco; **[proposta]** aspetta il via; **[da misurare]** è un'ipotesi nostra.
 
