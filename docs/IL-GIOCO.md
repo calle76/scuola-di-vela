@@ -25,12 +25,12 @@ Ogni livello ha una sola novità grande.
 
 | | La scuola | Da Deriva in poi |
 | --- | --- | --- |
-| **Cosa serve** | punti (totale e minimo in ogni area), poi l'esame | **due strade**, vedi sotto |
+| **Cosa serve** | punti (totale e minimo in ogni area), poi l'esame | **lo sponsor del livello dopo** (`CARRIERA.md`); fino al codice nuovo, nel gioco valgono le due strade sotto |
 | **Esame** | sì | no |
 | **Riconoscimento** | l'attestato, uno solo | nessuno: il gioco lo dice e si apre il livello dopo |
 | **Punti** | restano nella Scuola | ogni livello ha i suoi, non si portano dietro |
 
-**Le due strade (Ale, 6 novembre 2026) [deciso]:**
+**Le due strade (Ale, 6 novembre 2026)** — **Superato dal 28 nov 2026 sera: vale `CARRIERA.md`** (niente strada del merito; curriculum a quattro valori; si sale con lo sponsor). Restano nel gioco finché non c'è il codice nuovo:
 
 - **Del piazzamento:** arrivare fra i primi tre nel torneo. **[da misurare]**
 - **Del merito:** finire il torneo senza ritirarsi **e** avere quasi tutti i punti del livello. **[da misurare]**
@@ -56,7 +56,7 @@ Senza finire il torneo non si passa mai. Ripetere una cosa senza migliorare non 
 
 **La stagione del circuito zonale (1.2.36) [deciso]:** 4 tappe; ogni tappa è un torneo contro i 3 rivali della tua batteria. Le altre due batterie corrono a numeri, con un ordine estratto dalle doti dei rivali. Classifica del circuito di 11, punti uguali al posto; al massimo 3 frasi su fatti contati; i primi 3 hanno diritto al nazionale, che non c'è ancora. Cambiano solo classifica e racconto, non la guida (`PROPOSTA-STAGIONE-ZONALE.md`). Dalla 1.2.37 si gioca anche con un amico: un codice comune dà la stessa stagione a tutti e due; ognuno corre nella sua batteria e dopo ogni tappa ci si scambia un file. Dalla 1.3.16 i file valgono anche fra versioni diverse del gioco (finché non cambia la «forma della stagione») e chi perde i dati del browser riprende la stagione dal proprio file. Dalla 1.2.38 il torneo del gioco libero si può correre anche a 6 barche, di prova: è il primo passo del circuito nazionale.
 
-**Il coach (Ale, 6 novembre 2026) [deciso]:** in Deriva registratore, moviola e momento clou da rivedere, mai obbligatorio; dalla 1.2.22, fuori dalla Scuola, la **rotta ottimale** a regata finita con le layline e «dove hai perso» (`PROPOSTA-ROTTA-OTTIMALE.md`). Dal Fiocco domande e manovre da rifare, con un tetto di punti: nascono dagli errori, quindi non possono essere obbligatorie, e nel torneo una penalità deve costare più di quanto si recupera col coach.
+**Il coach (Ale, 6 novembre 2026) [deciso]** (domanda e manovra a fine regata anticipate a Deriva e senza tetto di punti: `CARRIERA.md` §5): in Deriva registratore, moviola e momento clou da rivedere, mai obbligatorio; dalla 1.2.22, fuori dalla Scuola, la **rotta ottimale** a regata finita con le layline e «dove hai perso» (`PROPOSTA-ROTTA-OTTIMALE.md`). Dal Fiocco domande e manovre da rifare, con un tetto di punti: nascono dagli errori, quindi non possono essere obbligatorie, e nel torneo una penalità deve costare più di quanto si recupera col coach.
 
 ## 4. Deriva non è un doppione della Scuola (Ale, 6 novembre 2026) [deciso]
 

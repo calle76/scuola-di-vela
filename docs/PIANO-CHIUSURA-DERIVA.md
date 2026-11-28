@@ -1,5 +1,7 @@
 # Piano di chiusura di Deriva (fermata 1)
 
+> **Superato dal 28 nov 2026 sera: vale `CARRIERA.md`** per come si supera Deriva, sponsor, finale e circuiti (decisioni 2-5 sotto). Il resto del piano è storia.
+
 14 novembre 2026, notte. Ale, la sera stessa: «dopo i nazionali il gioco è quasi completo, mancano tanti punti però da mettere a posto» (`DECISIONI.md`). Questo piano mette in ordine l'elenco proposto in chat (`STATO.md`) e dice cosa vuol dire «Deriva chiusa». **È solo un piano:** ogni tappa ha la sua proposta con le due fermate, e in `js/` non si scrive niente finché non c'è il via.
 
 ## Cosa c'è già (1.2.39)

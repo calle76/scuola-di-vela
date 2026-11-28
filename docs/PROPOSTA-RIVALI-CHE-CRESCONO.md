@@ -1,5 +1,7 @@
 # Proposta: rivali che crescono, circuiti che si rifanno ogni anno (voce 82)
 
+> **Superato dal 28 nov 2026 sera: vale `CARRIERA.md`** per circuiti, sponsor e rivali: ricambio dei rivali e nomi da due liste decisi; il «dodicesimo» e i 3 nomi nuovi superati dal generatore; il posto riservato col contratto (scelta A) è da ridecidere (`CARRIERA.md` §10). Questa proposta va riscritta sulla pagina nuova; le misure restano valide.
+
 *Seconda stesura, notte del 24 novembre 2026, dopo le domande di Ale («vorrei che fosse una dinamica chiara, che valesse ora per tutti i livelli»; «ma come sono le regole nella realtà?»; «vai, A»). La prima (bravura in Deriva e scambi fra circuiti) è superata da questa. **Fermata 1: nessun codice nel gioco finché Ale non dà il via alle tappe.** Già fatta: la tappa 2 della prima stesura (albo d'oro, 1.3.54; esito in fondo).*
 
 ## Com'è oggi (letto nel codice il 24 nov)

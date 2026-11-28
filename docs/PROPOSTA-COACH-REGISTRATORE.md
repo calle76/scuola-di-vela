@@ -6,6 +6,8 @@ Nessun codice. Riunisce e sostituisce `PROPOSTA-MOVIOLA.md` (ritirata come propo
 >
 > **Cambiamenti rispetto a questa proposta (idee di Ale del 29 ottobre):** si registra anche prima del via (da −180 s); il file è a pezzi, il primo fino a 120 s di regata e poi 300 s, ciascuno con intestazione e un fotogramma in comune; il criterio 4 diventa «sotto 2 MB **per pezzo**» (misurato: massimo 0,56 MB); nessun seme nell'intestazione, perché il gioco non ne ha.
 
+> **28 nov 2026 sera (Ale):** fasi 3 e 4 riprese in Deriva come parte della Preparazione del curriculum: al massimo una domanda e una manovra facoltative a fine regata, conta la quota di riuscita, prima la domanda (dopo il banco delle precedenze). `CARRIERA.md` §5.
+
 ## A cosa serve (parole di Ale, 29 ottobre 2026)
 1. **Il momento clou** della regata: una scena carina da rivedere a fine regata (sorpasso, contatto, giro di boa).
 2. **Nei livelli con meno lezioni**, il coach vale come lezione e pratica:

@@ -1,5 +1,7 @@
 # Rivali, sponsor e carriera: idee da discutere
 
+> **Superato dal 28 nov 2026 sera per la parte su sponsor e carriera: vale `CARRIERA.md`.** Restano utili le idee sui rivali e la storia dei nomi.
+
 Proposta del 12 novembre 2026, nata in chat da domande di Ale. **Nessun codice toccato. Nessuna decisione presa.**
 
 Stati usati come negli altri documenti, ma senza **[deciso]**: **[proposta]** (idea di Claude da accettare, cambiare o scartare), **[aperto]** (domanda per Ale), **[da verificare]** (da controllare nel codice o giocando prima di fidarsi).

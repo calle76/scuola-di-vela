@@ -37,8 +37,8 @@
 
 | # | Cosa | Dove |
 | --- | --- | --- |
-| 56 | **Curva dei progressi.** «Rifai questo tratto»: nel Coach dopo Deriva | `DECISIONI.md` |
-| 59 | **Coach: domande sulle penalità e situazioni da ripetere** | `PROPOSTA-COACH-REGISTRATORE.md` fasi 3-4 |
+| 56 | **Curva dei progressi:** ora è il contatore del curriculum (voce 103); «rifai questo tratto» è la manovra da riprovare | `CARRIERA.md` §5 |
+| 59 | **Coach: domanda e manovra a fine regata:** in Deriva, dentro la voce 103 (dopo il banco) | `CARRIERA.md` §5, `PROPOSTA-COACH-REGISTRATORE.md` fasi 3-4 |
 | 58 | **Un volto per tutti i partecipanti** (immagini di Ale) | `PROPOSTA-SCHEDA-RIVALI.md` |
 | 35b | **Storia e conseguenze fra rivali** | `PROPOSTA-RIVALI-E-SPONSOR.md` |
 | 39 | **Chiusura di Deriva:** tappe 1-4 fatte; mancano rivali migliori, punti da sistemare, uscita | `PIANO-CHIUSURA-DERIVA.md` |
