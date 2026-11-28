@@ -19,7 +19,7 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 102 | **Banco delle precedenze** (idea di Ale, 28 nov): migliaia di scene piccole, pagelle di comportamento e giuria, file come le regate; da discutere nel brainstorming, poi sessione nuova | `PROPOSTA-BANCO-PRECEDENZE.md` | Opus |
+| 102 | **Banco delle precedenze** (idea di Ale, 28 nov): migliaia di scene piccole, pagelle di comportamento e giuria, file come le regate; deve ritrovare i casi noti (voci 92, 99 b, 49 B, 100, zig-zag); da discutere nel brainstorming, poi sessione nuova | `PROPOSTA-BANCO-PRECEDENZE.md` | Opus |
 | 2 | **Avversari:** bolina, vento sporco e caso 81 chiusi; oss. 147 e 150 lasciate così. Si riapre se nelle regate di Ale e Lucio gli esperti sono troppo facili | `PROPOSTA-AVVERSARI-BOLINA.md` §17-18, `-DERIVA.md` §13 | Opus |
 | 74 | **Storico dei rivali:** fatti passo 1, frase del Coach, marcatura; resta (consigliata) la riga a fine torneo | `PROPOSTA-STORICO-RIVALI.md`, `PROPOSTA-MARCATURA.md` | Opus |
 | 82 | **Rivali che crescono:** misurata, alcune soglie non passano; aspetta scala, ricambio, nomi e via | `PROPOSTA-RIVALI-CHE-CRESCONO.md` | Opus |

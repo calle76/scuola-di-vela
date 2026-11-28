@@ -22,6 +22,19 @@ Oggi un difetto delle precedenze si trova solo quando capita ad Ale o a Lucio (o
 5. **Lettore** (`tests/banco_leggi.py`): statistiche per famiglia (contatti ogni 100 scene, colpe per regola, controlli falliti, manovre strane) e l'elenco dei casi peggiori con il loro file. Claude guarda a mano i peggiori e porta ad Ale solo i problemi veri.
 6. **Dove gira:** migliaia di scene sul giro «Misura» di GitHub (accetta già `--semi`); sul PC solo poche scene per provare lo strumento, col freno.
 
+## Casi noti che il banco deve ritrovare (prova dello strumento)
+
+Ale (28 nov): «lo si può inserire con altri problemi per fare tutto un calderone?». Sì per la ricerca (uno strumento solo), no per le correzioni: ognuna resta una voce a sé, misurata da sola sulle stesse scene, per sapere quale cambia cosa. I problemi già noti servono a provare lo strumento: **se il banco non li ritrova, non guarda bene** (criterio scritto ora: almeno 4 dei 6 ritrovati nella tappa in cui c'è la loro famiglia).
+
+| Caso noto | Famiglia | Dove è descritto |
+| --- | --- | --- |
+| rivale che passa sopra la boa nel verso sbagliato dopo il punto 2 e perde il giro | F5 | voce 92, `PROPOSTA-VOCE-92-BOA.md` |
+| rivale che dopo aver ceduto alla boa scende 14 m sotto (punto 2), giro 25 s dopo | F5 | voce 99 (b), `PROPOSTA-VOCE-99.md` |
+| rivale che per scendere al punto 2 va di lasco fino a 40 m di lato | F5 | `PROPOSTA-VOCE-92-BOA.md`, esito C1 |
+| rivale con diritto allo spazio (regola 18) che cede lo stesso | F5 | voce 49 B, oss. 155 |
+| zig-zag di chi «ci ripensa» | F2, F3 | sezione sotto, oss. 155 |
+| sorpasso da sottovento (regola 17) | F3s | sezione sotto, voce 100 |
+
 ## Manovra strana da contare: lo zig-zag di chi «ci ripensa»
 
 Domanda di Ale (28 nov): un rivale dietro o a fianco va a zig-zag strettissimo. Causa letta nel codice e vista nel file 28/11 14:34: a ogni istante la guida (`cedeAvv1b`) rifà la previsione a velocità costante; appena scostata, la previsione dice «passi» e torna verso la rotta voluta, poi di nuovo «non passi». Fra 385 e 392 s la Blu passa da «cede a Tu» a «non cede» 5 volte in 7 s, la prua segue (119° → 139° → 110° → 135° → 76°) e la velocità scende da 5,6 a 4,3 nodi. Freni già presenti: chi cede continua finché non ci si allontana; la 16 accesa resta almeno `T16_TENUTA` (1 s).
