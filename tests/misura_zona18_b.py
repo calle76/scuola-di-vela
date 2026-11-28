@@ -7,7 +7,7 @@ import asyncio, collections, os, pathlib, sys
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LUNGO = "--lungo" in sys.argv; num = [int(a) for a in sys.argv[1:] if a.isdigit()]
-NREG = num[0] if num else (30 if LUNGO else 60); DA = num[1] if len(num) > 1 else (3701 if LUNGO else 3601); NT = 3 if LUNGO else 4
+NREG = num[0] if num else (30 if LUNGO else 60); DA = num[1] if len(num) > 1 else (3701 if LUNGO else 3601); NT = 4  # 1.3.83
 src = (ROOT / "tests" / "collaudo_rotta_assoluta.py").read_text().split("async def main")[0]
 A_ = {"__file__": str(ROOT / "tests" / "collaudo_rotta_assoluta.py")}; exec(src, A_)
 MIS = """const VICINE = 15, D = {}; let tic = 0; const misura = () => { if (tic++ % 15 || !R.zona) return;

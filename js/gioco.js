@@ -13,7 +13,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.3.82"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.3.83"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -265,7 +265,7 @@
     progress.dvBenvenuto = oggi(); saveProgress();
     $("dvBody").innerHTML = `<div class="qz-top"><h2 id="dvTitle">Benvenuto in Deriva</h2></div>
       <div class="dv-coach"><img src="img/coach-serio.jpg" alt="Il Coach" width="64" height="64"><p>Sono il Coach: ti seguo in questo livello. Si gareggia con la stessa barca della Scuola.</p></div>
-      <ul><li>Cinque lezioni nuove (21-25): regole in regata, partenza, layline.</li><li>Regate contro il computer e il torneo di tre regate, lunghe circa dieci minuti.</li>
+      <ul><li>Cinque lezioni nuove (21-25): regole in regata, partenza, layline.</li><li>Regate contro il computer e il torneo di quattro regate, lunghe circa dieci minuti.</li>
         <li>La stagione del circuito: quattro tappe, zonale e poi nazionale.</li><li>Dopo ogni regata la moviola: la rotta ottimale e i miei commenti.</li>
         <li>Deriva si supera fra i primi 3 di una stagione zonale, oppure con una stagione senza ritiri e abbastanza punti.</li></ul>
       ${offri ? `<p><b>Due sponsor</b> ti fanno un'offerta: la trovi in «Lo sponsor», dal riquadro del torneo. Scegline una prima di iniziare la stagione.</p>` : ""}
@@ -362,7 +362,7 @@
       return `<button class="item wide" data-r="${i}"><span class="num">⚑</span><span class="title">${rc.title}</span><span class="state ${b ? "ok" : "todo"}">${b ? "Record: " + fmtTime(b) : "Da fare"}${progress.clean[recK("r" + i)] ? STAR : ""}</span><span class="desc">${rc.desc}</span></button>`; }).join("");
     const torBtn = (() => { const chiuso = modo === "carriera" && !progress.brevetto, T = progress.torneo, F = progress.torneoFatto; // torneo dell'1b (1.0.34): in carriera dopo il brevetto
         const S = progress.stagione, sTp = S && !S.fine ? S.tappe.filter(t => t.ord || t.mio).length + 1 : 0; // 1.2.36: la stagione in corso
-        const st = chiuso ? "dopo l'attestato" : sTp ? "tappa " + sTp + " di " + ST_N + (T ? " · regata " + (T.ris.length + 1) : "") : T ? "in corso: regata " + (T.ris.length + 1) + " di " + (T.n || TOR_N) : F ? "migliore: " + F.pos + "°" + (modo === "carriera" ? " · meriti " + F.mer : "") : "Da fare";
+        const st = chiuso ? "dopo l'attestato" : !T && modo === "carriera" && progress.finaleSp ? "la finale ti aspetta" : sTp ? "tappa " + sTp + " di " + ST_N + (T ? " · regata " + (T.ris.length + 1) : "") : T ? "in corso: regata " + (T.ris.length + 1) + " di " + (T.n || TOR_N) : F ? "migliore: " + F.pos + "°" + (modo === "carriera" ? " · meriti " + F.mer : "") : "Da fare";
         return `<button class="item wide" id="goTor"${chiuso ? " disabled" : ""}><span class="num">⚑</span><span class="title">Torneo</span><span class="state ${F ? "ok" : "todo"}">${st}</span></button>`; })(); // senza descrizione (la dà il riquadro che si apre); nel gioco libero sta nel terzo riquadro: in «Regate» il menu non stava in 1360x650
     // 1.2.4: i ripassi della scheda aperta, su due colonne; ✓ = migliore almeno l'80%, il punteggio si legge passando sopra
     const quiz = `<div class="rip2">` + GRUPPI[menuGr][1].filter(([t, i]) => t === "l" && !LESSONS[i].nascosta).map(([, i]) => { const L = LESSONS[i], best = progress.quiz?.["q" + i], n = quizDi(i).length;
@@ -375,8 +375,8 @@
         <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
           <div><div class="part-head"><h2>Ripassi</h2></div><div class="review"><div class="rip2">${ORD_D.map(ripBtn).join("")}</div></div></div></section>
         <section class="tile"><div><div class="part-head"><h2>Allenamento</h2><span>una regata singola</span></div><div class="items"><button class="item wide" id="goAll"><span class="num">⚑</span><span class="title">Allenamento</span><span class="state ${progress.done.ra ? "ok" : "todo"}">${allRecord() ? "Record: " + allRecord() + " su 4" : progress.done.ra ? "Fatta" : "Da fare"}</span><span class="desc">Una regata come quelle del torneo: scegli percorso, penalità, barche e rivali.</span></button></div></div>
-          ${modo === "carriera" ? `<div><div class="part-head"><h2>Torneo</h2><span>tre regate</span></div><div class="items">${torBtn}</div><p class="liv-nota">Dal riquadro del torneo anche la stagione del circuito.</p></div>` : ""}</section>
-        <section class="tile">${modo === "carriera" ? librettoDHtml() : `<div><div class="part-head"><h2>Torneo</h2><span>tre regate</span></div><div class="items">${torBtn}</div>
+          ${modo === "carriera" ? `<div><div class="part-head"><h2>Torneo</h2><span>quattro regate</span></div><div class="items">${torBtn}</div><p class="liv-nota">Dal riquadro del torneo anche la stagione del circuito.</p></div>` : ""}</section>
+        <section class="tile">${modo === "carriera" ? librettoDHtml() : `<div><div class="part-head"><h2>Torneo</h2><span>quattro regate</span></div><div class="items">${torBtn}</div>
           <p class="liv-nota">Dal riquadro del torneo anche la stagione del circuito, zonale o nazionale.</p></div>`}</section>
       </div>` : `<div class="tiles">
         <section class="tile"><div><div class="part-head"><h2>Scuola</h2><span>${doneCount} di ${VSEQ.length} completate</span></div><div class="seg schede" id="schede">${schede}</div><div class="items">${rows}</div></div></section>

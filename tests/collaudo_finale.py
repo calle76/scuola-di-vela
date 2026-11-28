@@ -13,8 +13,8 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = (ROOT / "index.html").as_uri()
 BR = os.environ.get("BROWSER", "chromium")
-LUNGO = "--lungo" in sys.argv   # 21 nov 2026 (voce 66c): finale e tornei della stagione a 3 regate lunghe (__sv.lungo = true; con #collaudo restano corte). Uso: collaudo_finale.py [--lungo]
-N = 3 if LUNGO else 4
+LUNGO = "--lungo" in sys.argv   # 21 nov 2026 (voce 66c): finale e tornei della stagione a regate lunghe (4 dalla 1.3.83, prima 3) (__sv.lungo = true; con #collaudo restano corte). Uso: collaudo_finale.py [--lungo]
+N = 4   # 1.3.83 (voce 103, tappa a): anche le finali lunghe hanno 4 regate (prima 3)
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
 fail, casi = [], {}
@@ -27,7 +27,7 @@ F1 = """([n, NR]) => { const sv = __sv, out = []; sv.lungo = NR === 3; for (let 
     const S = sv.progress.stagione = sv.st.nuova(null, "naz");
     for (let k = 0; k < 4; k++){ const T = torNuovo(S, 5), mio = 1 + Math.floor(Math.random() * 6); T.ris = Array.from({ length: NR }, (_, j) => j).map(() => [0, 1, 2, 3, 4, 5].map(i => ({ fin: i === 0 ? mio : (i < mio ? i : i + 1), pp: 0 }))); sv.st.chiudi(T); }
     const cl = sv.st.classifica(S).filter(x => x.id !== "*").slice(0, 5).map(x => x.id), pos = S.fine ? S.fine.pos : null;
-    out.push([JSON.stringify(cl) === JSON.stringify(sv.progress.finaleRivali), JSON.stringify(torNuovoFinale().av.map(a => a.nome)) === JSON.stringify(cl), pos, !!sv.progress.finale === (pos <= 3)]); }
+    out.push([JSON.stringify(cl) === JSON.stringify(sv.progress.finaleRivali), JSON.stringify(torNuovoFinale().av.map(a => a.nome)) === JSON.stringify(cl), pos, !!sv.progress.finale === (pos <= 6)]); }
   return out; }"""
 CORRI = """async () => { const sv = __sv, dt = 1 / 60; document.getElementById("torGo").click();
   const R = sv.R, me = R.boats[0], n = R.boats.length;
@@ -49,7 +49,7 @@ async def main():
         ctx, q = await pagina()
         r = await q.evaluate(F1, [200, N])
         chk("F1", len(r) == 200 and all(x[0] and x[1] and x[3] for x in r), f"F1 rivali della finale = primi 5 del nazionale, e diritto ai primi 3: {sum(x[0] and x[1] and x[3] for x in r)} su {len(r)}")
-        print(f"F1: {sum(x[0] and x[1] for x in r)} su {len(r)} finali coi primi 5; posti del giocatore nel nazionale {sorted({x[2] for x in r})}; col diritto {sum(x[2] <= 3 for x in r)}", flush=True)
+        print(f"F1: {sum(x[0] and x[1] for x in r)} su {len(r)} finali coi primi 5; posti del giocatore nel nazionale {sorted({x[2] for x in r})}; col diritto (primi 6 dalla 1.3.83) {sum(x[2] <= 6 for x in r)}", flush=True)
         chk("F1", len({x[2] for x in r}) >= 5, "F1 il metro: posti del giocatore abbastanza diversi")
         await ctx.close()
         BREV = {"done": {}, "best": {}, "clean": {}, "exam": {"superato": True, "voto": 30, "n": 34, "ripasso": []}, "brevetto": {"data": "2026-11-15"}, "dvBenvenuto": "2026-11-15"}   # 1.3.23: il benvenuto in Deriva già visto (lo controlla collaudo_carriera_file)

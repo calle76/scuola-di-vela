@@ -20,8 +20,8 @@ PIL = int(sys.argv[sys.argv.index("--pilota") + 1]) if "--pilota" in sys.argv el
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   window.__seed = v => { s = v; }; })();"""
-LUNGO = "--lungo" in sys.argv   # 1.3.32 (voce 66c): tappe come le gioca Ale, tornei lunghi (__sv.lungo = true): 3 regate da circa 10 minuti per tappa
-N = 3 if LUNGO else 4          # regate di una tappa
+LUNGO = "--lungo" in sys.argv   # 1.3.32 (voce 66c): tappe come le gioca Ale, tornei lunghi (__sv.lungo = true): 4 regate da circa 10 minuti per tappa (dalla 1.3.83; prima 3)
+N = 4   # regate di una tappa (dalla 1.3.83 anche lunghe: 4 con lo scarto; prima 3)
 errori = []
 def no(m): errori.append(m); print("  NO  " + m, flush=True)
 

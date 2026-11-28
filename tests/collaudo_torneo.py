@@ -23,7 +23,7 @@
 #
 # Uso: python collaudo_torneo.py                # C1, C2, C3, C4, C6, C10 (circa 15 minuti)
 #      python collaudo_torneo.py --veloce       # C1, C6, C3 e C4 su 2 tornei, C2 su 2 semi: soglie dei conteggi non valutate
-#      python collaudo_torneo.py --lungo        # come sopra ma coi tornei lunghi (3 regate da circa 10 minuti, niente scarto): voce 66c, 1.3.32
+#      python collaudo_torneo.py --lungo        # come sopra ma coi tornei lunghi (4 regate da circa 10 minuti con lo scarto dalla 1.3.83; prima 3 senza scarto): voce 66c, 1.3.32
 #      python collaudo_torneo.py --giocatore    # C7: pagina senza #collaudo, torneo intero dal menu con una chiusura in mezzo
 import asyncio, json, pathlib, sys
 import metro   # controlli che cadono anche a zero casi (docs/PROPOSTA-TEST-DEI-TEST.md)
@@ -34,8 +34,8 @@ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let 
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   window.__seed = v => { s = v; }; })();"""
 VELOCE = "--veloce" in sys.argv
-LUNGO = "--lungo" in sys.argv   # 1.3.32 (voce 66c): tornei lunghi come li gioca Ale (__sv.lungo = true): 3 regate da circa 10 minuti, niente scarto. Senza il flag restano le 4 regate corte di #collaudo
-N = 3 if LUNGO else 4          # regate di un torneo
+LUNGO = "--lungo" in sys.argv   # 1.3.32 (voce 66c): tornei lunghi come li gioca Ale (__sv.lungo = true): 4 regate da circa 10 minuti con lo scarto (dalla 1.3.83; prima 3, niente scarto). Senza il flag restano le 4 regate corte di #collaudo
+N = 4   # regate di un torneo (dalla 1.3.83 anche lunghe: 4 con lo scarto; prima 3)
 errori = []
 def no(msg): errori.append(msg); print("  NO  " + msg, flush=True)
 

@@ -153,7 +153,7 @@ async def main():
             if r["male"]: no(f"Z12n: {r['male'][:5]}")
             if r["visti"] < 10: no(f"Z13n: {r['visti']} < 10")
             # Z3n, Z4n, Z14n
-            con_frase, tipi, nfrasi, peggio, peggio4, fin_ok = 0, 0, 0, None, None, 0
+            con_frase, tipi, nfrasi, peggio, peggio4, fin_ok, fasce = 0, 0, 0, None, None, 0, set()
             for k in range(20):
                 r = await pg.evaluate(STAGIONE_FINTA, 9000 + k); S = r["S"]
                 for j, t in enumerate(S["tappe"]):
@@ -170,11 +170,14 @@ async def main():
                     if "arancione" in r["viste"][j]: no(f"Z14n stagione {k} tappa {j}: una terza batteria nel racconto")
                 pos = [x["id"] for x in cl].index("*") + 1
                 if S.get("fine", {}).get("pos") != pos: no(f"Z3n stagione {k}: posto finale diverso dal ricalcolo")
-                if r["finale"] != (pos <= 3): no(f"Z3n stagione {k}: {pos}° e diritto alla finale {r['finale']}")
+                if r["finale"] != (pos <= 6): no(f"Z3n stagione {k}: {pos}° e diritto alla finale {r['finale']}")
                 else: fin_ok += 1
+                fasce.add("1-3" if pos <= 3 else "4-6" if pos <= 6 else "7-12")   # 1.3.83 (B1): il controllo deve vedere tutte e tre le fasce
                 if r["frasi"][3]: con_frase += 1
                 if len(r["frasi"][1]) == 3 and peggio is None: peggio = 9000 + k
                 if len(r["frasi"][3]) == 3 and peggio4 is None: peggio4 = 9000 + k
+            print(f"Z3n (1.3.83: diritto ai primi 6): fasce di posto viste {sorted(fasce)}", flush=True)
+            if not {"4-6", "7-12"} <= fasce: no(f"Z3n: fasce viste {sorted(fasce)}: senza 4-6 e 7-12 il diritto ai primi 6 non è misurato")
             print(f"Z3n: 80 tappe ricontrollate, diritto alla finale giusto in {fin_ok} su 20. Z4n: {nfrasi} frasi controllate (tipi visti: {bin(tipi)}), stagioni con almeno una frase a fine stagione: {con_frase} su 20")
             if con_frase < 18: no(f"Z4n: frasi in {con_frase} stagioni su 20 (< 18)")
             if nfrasi == 0: no("Z4n: nessuna frase: il metro non misura")

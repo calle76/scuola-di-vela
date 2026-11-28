@@ -78,8 +78,8 @@ Nel gioco finito: carriera, e per ogni livello aperto l'**Allenamento** (regata 
 | --- | --- |
 | «Deriva superata» con la strada del piazzamento o del merito (25 su 27) | nessuna: si sale con lo sponsor del livello dopo |
 | torneo singolo in carriera con meriti di Competizione | trofei |
-| tappe, torneo e finale di 3 regate senza scarto | 4 regate con lo scarto |
-| finale col podio del nazionale, 5 rivali, quando vuoi | primi 6, subito a fine stagione, conta per gli sponsor |
+| tappe, torneo e finale di 3 regate senza scarto | 4 regate con lo scarto **[fatto, 1.3.83]** |
+| finale col podio del nazionale, 5 rivali, quando vuoi | primi 6, subito a fine stagione, prima delle offerte **[fatto, 1.3.83]**; conta per gli sponsor (tappa b) |
 | sponsor che decide il circuito, obiettivi per zonale o nazionale | la classifica decide il circuito; sponsor del livello con la scala a 4 gradini |
 | zonale da 11, «dodicesimo» al nazionale | zonale da 12 |
 | meriti di Deriva | curriculum a quattro valori |
@@ -93,7 +93,7 @@ Nel gioco finito: carriera, e per ogni livello aperto l'**Allenamento** (regata 
 
 ## 11. Ordine dei lavori [deciso, 28 nov sera, con la variante]
 
-0. **Prima di tutto, variante di Ale:** carriera tappa (a), 4 regate con lo scarto e finale nuova (primi 6, subito a fine stagione, prima degli sponsor): poco lavoro, non dipende dai rivali.
+0. **[fatto, 1.3.83]** **Prima di tutto, variante di Ale:** carriera tappa (a), 4 regate con lo scarto e finale nuova (primi 6, subito a fine stagione, prima degli sponsor): poco lavoro, non dipende dai rivali.
 1. **Banco delle precedenze** (voce 102): i rivali e la giuria sono ciò su cui si tara tutto il resto; poi le voci 92 e 100.
 2. **Regola 18 data dai rivali** (voce 49 B), cercata e misurata col banco.
 3. **Carriera** in tappe: (a) già fatta al punto 0; (b) circuiti da 12, classifica che decide il circuito, sponsor a scala; (c) trofei; (d) curriculum; (e) rivali che crescono, ricambio e nomi (voce 82).

@@ -32,6 +32,7 @@ STAG = """([circ, lascia]) => { const S = progress.stagione = stNuova(null, circ
     if (Math.random() < lascia){ stChiudiTappa(null); continue; }
     const T = torNuovo(S, tp.bat[0].length - 1), o = stEstrai(tp.bat[0]), nomi = ["*", ...T.av.map(a => a.nome)];
     T.ris = [0, 1, 2, 3].map(() => nomi.map(id => ({ fin: o.indexOf(id) + 1, pp: 0 }))); stChiudiTappa(T); }
+  const fin = !!progress.finaleSp; if (fin){ finNumeri(progress.finaleRivali, 6); finChiudiSp(); delete progress.finale; } /* 1.3.83: fra i primi 6 del nazionale le offerte arrivano dopo la finale (qui lasciata) */
   const cl = stClassifica(S);
   return { circ, cl: cl.map(x => [x.id, x.tot]), ordini: S.tappe.map(t => stOrdine(S, t)), rit: S.tappe.map(t => !!t.rit), pos: S.fine.pos }; }"""
 
@@ -111,6 +112,7 @@ async def main():
               const S = progress.stagione = stNuova(null, "naz");
               for (let k = 0; k < 4; k++){ const tp = stTappa(S), T = torNuovo(S, tp.bat[0].length - 1), nomi = ["*", ...T.av.map(a => a.nome)];
                 T.ris = [0, 1, 2, 3].map(() => nomi.map((id, i) => ({ fin: vinci ? i + 1 : (i === 0 ? 99 : i), pp: 0 }))); stChiudiTappa(T); }
+              if (progress.finaleSp){ finChiudiSp(); delete progress.finale; } /* 1.3.83 */
               if (!!progress.sponsor.fiocco === (S.fine.pos <= 3)) r[vinci ? "si" : "no"]++; }
             return r; }""")
         chk("S4", f4["si"] == 30 and f4["no"] == 30, f"S4 Fiocco costruito: giusto in {f4['si']} nazionali vinti su 30 e {f4['no']} persi su 30")
@@ -153,9 +155,9 @@ async def main():
             ctx, q = await pagina(v139)
             await q.evaluate("c => { progress.stagione = stNuova(null, c); }", circ); await q.evaluate(TAPPA1)
             await q.evaluate("() => { delete progress.sponsor; saveProgress(); }"); await q.reload(); await q.wait_for_timeout(300)
-            if circ == "naz":   # il nazionale in corso si finisce, poi si torna a «Stagione»
+            if circ == "naz":   # il nazionale in corso si finisce, poi si torna a «Stagione»; 1.3.83: fra i primi 6 prima la finale (qui lasciata)
                 while not await q.evaluate(TAPPA1): pass
-                await q.evaluate("() => saveProgress()"); await q.click("#goTor"); await q.click("#stCirc"); await q.wait_for_timeout(100)
+                await q.evaluate("() => { if (progress.finaleSp){ finNumeri(progress.finaleRivali, 6); finChiudiSp(); delete progress.finale; } saveProgress(); }"); await q.click("#goTor"); await q.click("#stCirc"); await q.wait_for_timeout(100)
             else:               # lo zonale in corso: si guarda «Lo sponsor», poi si lascia la stagione
                 await q.click("#goTor"); await q.click("#stCirc"); await q.click("#stSponsor"); await q.click("#spIndietro"); await q.click("#stLascia"); await q.wait_for_timeout(100)
                 await q.click("#stCirc"); await q.wait_for_timeout(100)

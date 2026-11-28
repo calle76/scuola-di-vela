@@ -625,19 +625,19 @@
   const LAY_ES_M = 80;
   const LE1 = [
     { title: "Una serie di regate", ...PAUSE, zoom: 2,
-      text: ["Il torneo è una serie di tre regate contro gli stessi rivali (dalle regate lunghe di Deriva; prima erano quattro). Ogni regata dà dei punti, e alla fine si sommano.",
+      text: ["Il torneo è una serie di quattro regate contro gli stessi rivali, ognuna lunga circa dieci minuti. Ogni regata dà dei punti, e alla fine si sommano.",
              "Si usano i <em>punti bassi</em>: vince chi ha meno punti. I punti crescono dal primo all'ultimo: 1 al primo, 2 al secondo, e così via. Chi non arriva o si ritira prende i punti del numero delle barche più uno: con quattro barche, 5 (regolamento, appendice A)."] },
     { title: "Lo scarto", ...PAUSE, zoom: 2,
       text: ["Nelle serie più lunghe, finite le regate, a ognuno si toglie il punteggio peggiore: è lo <em>scarto</em> (appendice A). Una regata andata male si può recuperare; due no.",
-             "In questo gioco lo scarto c'è dalla quarta regata: il torneo di tre regate non ne ha, e conta tutto. Quando c'è, nella classifica si vede fra parentesi."] },
+             "In questo gioco lo scarto c'è dalla quarta regata: nel torneo, finita l'ultima, ognuno scarta la sua peggiore. Nella classifica si vede fra parentesi."] },
     { title: "Penalità sul punteggio e giri", ...PAUSE, zoom: 2,
       text: ["Nelle regate 1 e 2 del torneo un contatto con colpa non costa tempo: costa punti in più in quella regata. È la <em>penalità sul punteggio</em> (regola 44.3): una parte dei punti di chi non arriva, con quattro barche 1 punto. Nella classifica la segna un asterisco.",
-             "Nella regata 3 si fanno invece i giri di penalità, come nella lezione 20. Chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva."] },
+             "Nelle regate 3 e 4 si fanno invece i giri di penalità, come nella lezione 20. Chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva."] },
     { title: "La finestra d'arrivo", ...PAUSE, zoom: 2,
       text: ["Le istruzioni di una regata dicono anche entro quanto tempo bisogna arrivare dopo la prima barca: è la <em>finestra d'arrivo</em>. Chi arriva dopo non si classifica, e prende i punti di chi non arriva.",
              "Nel gioco la finestra è metà del tempo della prima, contata dal suo arrivo: se la prima arriva in 10 minuti, hai 5 minuti in più. È una scelta del gioco: in una regata vera il numero lo scrivono le istruzioni."] },
     { title: "Riepilogo", ...PAUSE, zoom: 2, final: true,
-      text: ["Punti bassi: vince chi ne ha di meno. Con tre regate niente scarto (dalla quarta si scarta la peggiore). Contatto con colpa: un punto in più nelle regate 1 e 2, due giri nella 3. Fuori dalla finestra d'arrivo non ti classifichi."] }
+      text: ["Punti bassi: vince chi ne ha di meno. Dopo la quarta regata si scarta la peggiore. Contatto con colpa: un punto in più nelle regate 1 e 2, due giri nelle 3 e 4. Fuori dalla finestra d'arrivo non ti classifichi."] }
   ];
   const LE2 = [
     { title: "Segnare un momento", ...PAUSE, zoom: 2,
@@ -1065,7 +1065,7 @@
     ["Sbandamento", "L'inclinazione laterale della barca spinta dal vento.", "Lezione 8"],
     ["Scarroccio", "Lo scivolamento laterale della barca spinta dal vento, che la deriva riduce ma non annulla.", "Lezione 1"],
     ["Scarso", "Di bolina, il vento è scarso quando gira verso la prua: per restare di bolina devi poggiare. Con il vento che oscilla, di bolina si vira sugli scarsi.", "Lezione 11"],
-    ["Scarto", "In una serie di regate, il punteggio peggiore di ognuno che non si conta (regolamento, appendice A). Nel gioco si toglie dalla quarta regata: il torneo di tre regate non ce l'ha.", "Lezione 21"],
+    ["Scarto", "In una serie di regate, il punteggio peggiore di ognuno che non si conta (regolamento, appendice A). Nel gioco si toglie dalla quarta regata: nel torneo, alla fine, ognuno scarta la sua peggiore.", "Lezione 21"],
     ["Scotta", "La cima con cui si regola la vela.", "Lezione 1"],
     ["Scuffiare", "Rovesciarsi: succede alle derive quando lo sbandamento diventa eccessivo.", "Lezione 8"],
     ["Segnavento", "La piccola freccia gialla in cima all'albero: la punta indica da dove arriva il vento apparente (per questo sembra opposta alla freccia gialla grande «apparente», che arriva dal mare e punta verso la barca).", "Lezione 4"],

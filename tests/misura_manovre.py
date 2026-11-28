@@ -16,7 +16,7 @@ arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 a, b_ = arg("--semi", "2201-2230").split("-"); SEMI = range(int(a), int(b_) + 1)
 CONF = arg("--conf", "off,4,8,12").split(",")
 LUNGO = "--lungo" in sys.argv  # 23 nov: regate lunghe come nel torneo vero (__sv.lungo, 3 regate da circa 10 minuti invece di 4 corte)
-NK = 3 if LUNGO else 4
+NK = 4  # 1.3.83
 src = (ROOT / "tests" / "collaudo_rotta_assoluta.py").read_text().split("async def main")[0]
 A = {"__file__": str(ROOT / "tests" / "collaudo_rotta_assoluta.py")}; exec(src, A)
 # la corsa di collaudo_rotta_assoluta.py, con in più il conto dei piantati (campione ogni secondo)

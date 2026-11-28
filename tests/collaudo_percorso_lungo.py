@@ -1,11 +1,12 @@
 # Regate lunghe di Deriva (1.3.26, voce 63, docs/PROPOSTA-PERCORSO-LUNGO.md; criteri L1-L3 scritti prima, soglie della proposta con la durata di Ale: 9-11 minuti).
-#   P1 per chi gioca (pagina senza #collaudo) un torneo nuovo è lungo: 3 regate, bolina 620 m, triangolo 470 m (dalla 1.3.66; prima 560 e 440); con #collaudo resta corto finché non lo si accende
-#   P2 un torneo lungo intero, col pilota sul giocatore: finisce dopo 3 regate, nessuno scarto in classifica, testo «con tre regate niente scarto»
+#   P1 per chi gioca (pagina senza #collaudo) un torneo nuovo è lungo: 4 regate (dalla 1.3.83; prima 3), bolina 620 m, triangolo 470 m (dalla 1.3.66; prima 560 e 440); con #collaudo resta corto finché non lo si accende
+#   P2 un torneo lungo intero, col pilota sul giocatore: dalla 1.3.83 (voce 103, tappa a, PROPOSTA-CARRIERA-TAPPA-A.md A2 e A4) 3 tornei a semi fissi: finiscono dopo 4 regate,
+#      ogni barca ha uno scarto e il totale è la somma meno la peggiore; la marcatura (R.marca) mai nelle regate 1-3. Prima: 3 regate senza scarto
 #   P3 un torneo corto già cominciato (salvato senza n né lungo) resta di 4 regate corte, con lo scarto
 #   P4 (L1-L3) 5 semi × bastone e triangolo: durata mediana fra 9 e 11 minuti; virate dopo il via mediana almeno 4; bolina in raffica fra 20% e 40%.
 #      Durata di una raffica sulla barca (soglia della proposta 20 s: 17-26 s secondo i semi) e velocità di bolina dentro meno fuori (soglia +0,6: +0,2/+0,6) si riportano
 #      e basta: soglie della proposta non raggiunte sempre, detto nel CHANGELOG 1.3.26 (20 nov). Non sono diventate soglie più basse
-#   P5 testi: lezione 21 e menu dicono tre regate
+#   P5 testi: lezione 21 dice quattro regate, lezione e menu non dicono più tre regate (1.3.83)
 # Uso: python tests/collaudo_percorso_lungo.py   (BROWSER=firefox per Firefox)
 import asyncio, os, pathlib, statistics as st, sys
 from playwright.async_api import async_playwright
@@ -22,12 +23,12 @@ TORNEO = """async seme => {
   (s => { Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })(seme);
   sv.fast(0); sel('aiLevel', 'medio'); sel('cdSel', '60'); window.confirm = () => true; sv.lungo = true; sv.rot.spento = true;
   if (sv.tor){ sv.torApri(); const r = document.getElementById('torRit'); if (r) r.click(); }
-  sv.torApri(); document.getElementById('torGo').click(); const T = sv.tor, ups = [];
+  sv.torApri(); document.getElementById('torGo').click(); const T = sv.tor, ups = [], marche = [];
   for (let k = 0; k < 4 && !T.fine; k++){ sv.simTime = 0; sv.openItem(["r", "t"]); const R = sv.R; ups.push([R.up, !!R.tri]);
     while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf) && !(R.boats[0].fin !== null && R.t > R.boats[0].fin + 400)){ sv.pilota(dt); sv.run(dt, 1); }
-    sv.torEsci(); if (!T.fine){ sv.torApri(); const go = document.getElementById('torGo'); if (go) go.click(); } }
+    marche.push(R.marca || 0); sv.torEsci(); if (!T.fine){ sv.torApri(); const go = document.getElementById('torGo'); if (go) go.click(); } }
   const cl = sv.torSerie(T.ris), leg = torTabella(T, ['Tu'].concat(T.av.map(a => a.nome)));
-  return { n: T.n, regate: T.ris.length, fine: !!T.fine, ups, scarti: cl.map(x => x.sc), leg };
+  return { n: T.n, regate: T.ris.length, fine: !!T.fine, ups, scarti: cl.map(x => x.sc), cl: cl.map(x => ({ p: x.p, sc: x.sc, tot: x.tot })), marche, leg };
 }"""
 async def main():
     async with async_playwright() as p:
@@ -36,9 +37,9 @@ async def main():
         ctx = await b.new_context(viewport={"width": 1360, "height": 650}); q = await ctx.new_page(); q.on("pageerror", lambda e: errs.append(str(e) + " @ " + str(getattr(e, "stack", ""))[:300]))
         await q.goto((ROOT / "index.html").as_uri()); await q.wait_for_timeout(400)
         r = await q.evaluate("() => { const T = torNuovo(); return { n: T.n, lungo: T.lungo, reg: T.regate.length, sv: typeof window.__sv, lati: [LATO_BAS, LATO_TRI] }; }")
-        chk("P1", r == {"n": 3, "lungo": True, "reg": 3, "sv": "undefined", "lati": [620, 470]}, f"P1 senza #collaudo: torneo nuovo {r}")
+        chk("P1", r == {"n": 4, "lungo": True, "reg": 4, "sv": "undefined", "lati": [620, 470]}, f"P1 senza #collaudo: torneo nuovo {r}")
         t = await q.evaluate("() => [LESSONS.find(L => L.steps && L.steps[0] && L.steps[0].title === 'Una serie di regate').steps[0].text[0], document.getElementById('menu').textContent]")
-        chk("P5", "tre regate" in t[0] and "quattro regate" not in t[1], f"P5 lezione 21: {t[0][:70]!r}; menu senza «quattro regate» {'quattro regate' not in t[1]}")
+        chk("P5", "quattro regate" in t[0] and "tre regate" not in t[0] + t[1], f"P5 lezione 21: {t[0][:70]!r}; «tre regate» nel menu: {'tre regate' in t[1]}")
         await ctx.close()
         ctx = await b.new_context(viewport={"width": 1360, "height": 650}); q = await ctx.new_page(); q.on("pageerror", lambda e: errs.append(str(e) + " @ " + str(getattr(e, "stack", ""))[:300]))
         await q.goto((ROOT / "index.html").as_uri() + "#collaudo"); await q.wait_for_timeout(400)
@@ -50,10 +51,18 @@ async def main():
         # P2: torneo lungo intero (21 nov 2026: in una pagina nuova; dopo il torNuovo non seminato di P1/P3 il risultato cambiava a ogni lancio, anche sul PC)
         ctx2 = await b.new_context(viewport={"width": 1360, "height": 650}); q2 = await ctx2.new_page(); q2.on("pageerror", lambda e: errs.append(str(e)))
         await q2.goto((ROOT / "index.html").as_uri() + "#collaudo"); await q2.wait_for_timeout(400)
-        r = await q2.evaluate(TORNEO, 4242); await ctx2.close()
-        print("P2:", r, flush=True)
-        chk("P2", r["n"] == 3 and r["regate"] == 3 and r["fine"] and all(x == -1 for x in r["scarti"]) and "niente scarto" in r["leg"] and [u for u, _ in r["ups"]] == [620, 470, 620],
-            f"P2 torneo lungo: {r['regate']} regate, finito {r['fine']}, scarti {r['scarti']}, lati {r['ups']}")
+        await ctx2.close(); marca4 = 0
+        for seme in (4242, 4243, 4244):   # 1.3.83: tre tornei, ognuno in una pagina nuova
+            ctx2 = await b.new_context(viewport={"width": 1360, "height": 650}); q2 = await ctx2.new_page(); q2.on("pageerror", lambda e: errs.append(str(e)))
+            await q2.goto((ROOT / "index.html").as_uri() + "#collaudo"); await q2.wait_for_timeout(400)
+            r = await q2.evaluate(TORNEO, seme); await ctx2.close()
+            print("P2:", {k: v for k, v in r.items() if k != "leg"}, flush=True)
+            somme = all(abs(x["tot"] - (sum(x["p"]) - x["p"][x["sc"]])) < 1e-9 for x in r["cl"] if x["sc"] >= 0)
+            marca4 += r["marche"][3] > 0 if len(r["marche"]) == 4 else 0
+            chk("P2", r["n"] == 4 and r["regate"] == 4 and r["fine"] and all(x >= 0 for x in r["scarti"]) and somme and "fra parentesi lo scarto" in r["leg"]
+                and [u for u, _ in r["ups"]] == [620, 470, 620, 470] and not any(r["marche"][:3]),
+                f"P2 torneo lungo seme {seme}: {r['regate']} regate, finito {r['fine']}, scarti {r['scarti']}, totali giusti {somme}, marcatura per regata {r['marche']}, lati {r['ups']}")
+        print(f"P2: marcatura nella 4ª regata in {marca4} tornei su 3 (si riporta; il caso costruito è in collaudo_finale_subito)", flush=True)
         # P4: L1-L3
         R = []; await q.evaluate("() => { tor = null; delete progress.torneo; }")   # dopo P2: il torneo finito non deve restare in mezzo
         # 21 nov 2026 (indagine GitHub contro PC): una pagina NUOVA per ogni regata. Nella stessa pagina la regata dipendeva da quelle fatte prima (stato che resta fra una regata

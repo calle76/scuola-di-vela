@@ -1511,9 +1511,9 @@
   // e salti insieme (forza sorteggiata fra 10 e 12 nodi, salto oscillante o persistente come in startRace); le regate si distinguono per il formato:
   // 1 e 2 con la penalità sul punteggio (R.punti), 3 e 4 con i giri di penalità (R.giri, come la regata dei giri); squalifica per giri non fatti = punti di chi non arriva.
   const TOR_N = 4, TOR_FIN = 0.5; // TOR_FIN: ipotesi nostra, la finestra la scrivono le istruzioni di regata. TOR_N: regate dei tornei corti, e da quante regate c'è lo scarto
-  // 1.3.26 (voce 63, Ale 20 nov: «tre regate per tappa o per torneo»): un torneo lungo (T.lungo) ha TOR_N_LUNGO regate e niente scarto (con 3 regate non si scarta).
-  // Ogni torneo si ricorda come è nato: uno cominciato prima (4 regate corte) finisce così
-  const TOR_N_LUNGO = 3, torN = T => (T && T.n) || TOR_N;
+  // 1.3.26 (voce 63, Ale 20 nov: «tre regate per tappa o per torneo»): un torneo lungo (T.lungo) ha TOR_N_LUNGO regate. 1.3.83 (voce 103, tappa a, docs/PROPOSTA-CARRIERA-TAPPA-A.md;
+  // CARRIERA.md §2, Ale 28 nov): 4 regate con lo scarto anche nei tornei lunghi (prima 3, senza scarto). Ogni torneo si ricorda come è nato: uno cominciato prima finisce con le sue regate
+  const TOR_N_LUNGO = 4, torN = T => (T && T.n) || TOR_N;
   const TOR_GIRI = k => k >= 2; // regate coi giri di penalità: la 3 e la 4
   let tor = null; // il torneo in corso: lo stesso oggetto di progress.torneo
   const torTri = (k, T) => T && T.regate[k] && T.regate[k].tri !== undefined ? T.regate[k].tri : k % 2 === 1; /* .tri solo nell'allenamento (1.3.51) */ // percorsi misti (1.0.55, DECISIONI 27 ottobre 2026): dipende solo dal numero della regata, nessun numero a caso in più
@@ -1536,19 +1536,32 @@
   // ---- la finale (1.3.7, tappa 3, docs/PROPOSTA-FINALE.md; via di Ale del 15 novembre 2026) ----
   // Un solo torneo di 4 regate a 6 barche (quello della 1.2.38), tutti in acqua: tu e i 5 rivali meglio piazzati del nazionale finito (progress.finaleRivali,
   // scritto alla fine del nazionale); nel gioco libero, senza un nazionale finito, i 5 nazionali con più doti. In carriera serve il diritto (progress.finale:
-  // primi 3 del nazionale), che si consuma correndola, ritirandosi o cominciando un'altra stagione. Resta il miglior posto (progress.finaleFatta). Posto inventato.
-  const FIN_POSTO = "Baia delle Sette Vele";
+  // primi FIN_POSTI del nazionale), che si consuma correndola, ritirandosi o cominciando un'altra stagione. Resta il miglior posto (progress.finaleFatta). Posto inventato.
+  // 1.3.83 (voce 103, tappa a, docs/PROPOSTA-CARRIERA-TAPPA-A.md; CARRIERA.md §2): in carriera la finale è dei primi 6 (prima 3) e si corre subito: progress.finaleSp = le offerte
+  // degli sponsor aspettano la finale (spFineStagione dopo torFine o il ritiro, che vale 6°); la stagione dopo non parte prima. Fuori dai primi 6 la finale la corrono i rivali
+  // «a numeri»: un'estrazione sola come le batterie che non corri (stEstrai, ST_B), semplificazione dichiarata. I salvataggi col diritto di prima non hanno finaleSp: restano come erano
+  const FIN_POSTO = "Baia delle Sette Vele", FIN_POSTI = 6;
   const finAperta = () => modo !== "carriera" || !!progress.finale;
+  const finAttesa = () => modo === "carriera" && !!progress.finaleSp; /* 1.3.83: la finale da correre prima delle offerte */
+  function finChiudiSp(){ /* 1.3.83: finale finita o lasciata: arrivano le offerte della stagione finita */
+    if (!progress.finaleSp) return;
+    delete progress.finaleSp; const S = progress.stagione;
+    if (S && S.fine) spFineStagione(S, false);
+  }
   function finRivali(){
     const salvati = progress.finaleRivali;
     if (salvati && salvati.length === 5) return salvati.slice();
     return RIVALI_NAZIONALE.map(r => r[0]).map((id, k) => ({ id, f: stForza(id), k })).sort((a, b) => b.f - a.f || a.k - b.k).slice(0, 5).map(x => x.id);
   }
   /* 1.3.54 (voce 82, tappa 2, docs/PROPOSTA-RIVALI-CHE-CRESCONO.md; via di Ale del 24 novembre 2026): l'albo d'oro. progress.albo: una riga per finale corsa fino in fondo, { v, pos }:
-     v = chi ha vinto ("*" sei tu), pos = il tuo posto. Le finali non corse o lasciate non ci sono (semplificazione). Solo testo: la guida non cambia */
+     v = chi ha vinto ("*" sei tu), pos = il tuo posto. Solo testo: la guida non cambia. 1.3.83: in carriera entrano anche la finale lasciata (pos 6, vincitore a numeri fra gli altri 5)
+     e quella senza di te (pos null, a numeri) */
   const ALB_N = 5; /* quante finali si leggono nel riquadro */
   const alb = () => Array.isArray(progress.albo) ? progress.albo : [];
   function albAgg(T, pos){ const i = torSerie(T.ris)[0].i; progress.albo = [...alb(), { v: i ? T.av[i - 1].nome : "*", pos }]; }
+  function finNumeri(ids, pos){ /* 1.3.83: la finale corsa «a numeri» fra ids; torna il vincitore e lo mette nell'albo */
+    const v = stEstrai(ids, progress.stagione)[0]; progress.albo = [...alb(), { v, pos }]; return v;
+  }
   const albCampione = () => alb().length ? alb()[alb().length - 1].v : null;
   function albTesto(){ /* "" se non hai mai finito una finale */
     const a = alb(), f = progress.finaleFatta, chi = v => v === "*" ? "tu" : escH(v), c = albCampione();
@@ -1657,7 +1670,7 @@
     progress.torneoFatto = { pos: Math.min(pos, old.pos), mer: Math.max(mer, old.mer) }; // il migliore di sempre, piazzamento e meriti
     tor.fine = { pos, mer }; delete progress.torneo;
     if (tor.finale) albAgg(tor, pos);
-    if (tor.finale){ const f = progress.finaleFatta; progress.finaleFatta = { pos: f ? Math.min(f.pos, pos) : pos }; if (modo === "carriera") delete progress.finale; } // 1.3.7: la finale
+    if (tor.finale){ const f = progress.finaleFatta; progress.finaleFatta = { pos: f ? Math.min(f.pos, pos) : pos }; if (modo === "carriera"){ delete progress.finale; finChiudiSp(); } } // 1.3.7: la finale; 1.3.83: poi gli sponsor
     if (tor.st !== undefined && progress.stagione && !progress.stagione.fine) stChiudiTappa(tor);
   }
   function torApri(){ // dal menu
@@ -1669,6 +1682,7 @@
     if (torRecupera()) nota = "La regata " + tor.ris.length + " è stata chiusa di colpo: " + (tor.ris[tor.ris.length - 1][0].fin === null ? "conta come ritiro." : "vale il tuo arrivo.");
     const S = progress.stagione;
     if (!tor && S && !S.fine) torBozza = torNuovo(S); // 1.2.36: la prossima tappa della stagione
+    else if (!tor && finAttesa()) torBozza = torNuovoFinale(); /* 1.3.83: finita la stagione nazionale fra i primi 6, si apre la finale */
     torMostra(nota);
   }
   function torTabella(T, nomi){ // la classifica della serie finora, come tabella
@@ -1818,30 +1832,33 @@
     const nomi = [escH(mioNome()), ...T.av.map((l, i) => avNome(T, i))], car = T.av.map((a, i) => avNomeBarca(T, i)).join(", ");
     const tab = k ? torTabella(T, nomi) : "";
     const S = progress.stagione, inSt = T.st !== undefined && S, tp = inSt ? S.tappe[T.st] : null; // 1.2.36: il torneo è una tappa della stagione
-    const fine = T.fine ? `<p class="score">${T.fine.pos}° su ${nomi.length}</p>${T.finale ? `<p><b>${T.fine.pos === 1 ? "Hai vinto la finale del circuito." : "Finale del circuito: " + T.fine.pos + "° posto."}</b></p><p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}<p>${modo === "carriera" ? "Meriti di Competizione del torneo: " + T.fine.mer + "." : "Nel gioco libero il torneo non dà meriti."}${tp && stFatta(tp) ? ` Nella tappa sei ${stOrdine(S, tp).indexOf("*") + 1}° su ${stOrdine(S, tp).length} della flotta del circuito: la classifica è in «Il circuito».` : ""}</p>` : "";
+    const fine = T.fine ? `<p class="score">${T.fine.pos}° su ${nomi.length}</p>${T.finale ? `<p><b>${T.fine.pos === 1 ? "Hai vinto la finale del circuito." : "Finale del circuito: " + T.fine.pos + "° posto."}</b>${modo === "carriera" && progress.sponsor && progress.sponsor.offerte.length ? " Le offerte degli sponsor sono arrivate: «Lo sponsor»." : ""}</p><p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}<p>${modo === "carriera" ? "Meriti di Competizione del torneo: " + T.fine.mer + "." : "Nel gioco libero il torneo non dà meriti."}${tp && stFatta(tp) ? ` Nella tappa sei ${stOrdine(S, tp).indexOf("*") + 1}° su ${stOrdine(S, tp).length} della flotta del circuito: la classifica è in «Il circuito».` : ""}</p>` : "";
     const testaSt = inSt && !k ? `<p><b>Stagione, tappa ${T.st + 1} di ${ST_N}: ${tp.posto}.</b> Corri nella batteria ${ST_BAT[(tp.col || [0])[0]]}; ${stNaz(S) ? "l'altra corre" : "le altre " + (S.codice ? "sono quella dell'amico e una" : "due") + " corrono"} lo stesso giorno e conta${stNaz(S) ? "" : "no"} per la classifica del circuito ${stCircNome(S)}.</p>` : "";
-    const testaFin = T.finale && !k ? `<p><b>La finale del circuito, ${FIN_POSTO}.</b> ${progress.finaleRivali && progress.finaleRivali.length === 5 ? "I primi sei del nazionale, tu compreso" : "Tu e i cinque rivali nazionali con più doti"}: un solo torneo, tutti in acqua.${modo === "carriera" ? " Il diritto vale una volta: ritirarsi la chiude." : ""}</p>${albTesto() ? `<p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}` : ""; // 1.3.7; 1.3.54: l'albo
+    const testaFin = T.finale && !k ? `<p><b>La finale del circuito, ${FIN_POSTO}.</b> ${progress.finaleRivali && progress.finaleRivali.length === 5 ? "I primi sei del nazionale, tu compreso" : "Tu e i cinque rivali nazionali con più doti"}: un solo torneo, tutti in acqua.${finAttesa() ? " Le offerte degli sponsor arrivano dopo la finale; ritirarsi vale il 6° posto." : modo === "carriera" ? " Il diritto vale una volta: ritirarsi la chiude." : ""}</p>${albTesto() ? `<p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}` : ""; // 1.3.7; 1.3.54: l'albo
     const testa = !k ? testaSt + testaFin + `<p>${torN(T) === 3 ? "Tre" : "Quattro"} regate contro gli stessi ${T.av.length === 5 ? "cinque" : "tre"} avversari (${T.liv}): ${car}. Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. ${T.regate.map((g, j) => (j + 1) + ") " + torFormato(T, j)).join("; ")}.</p>
       <p>Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, ${nomi.length + 1} a chi non arriva o si ritira; ${torN(T) >= TOR_N ? "dopo la quarta regata la peggiore si scarta" : "con tre regate niente scarto"}. Vince chi ha meno punti. Nelle regate 1 e 2 un contatto con colpa vale 1 punto in più; ${torN(T) >= TOR_N ? "nelle 3 e 4" : "nella 3"} costa due giri, e chi arriva senza averli fatti è squalificato. Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.</p>`
       : T.fine ? "" : `<p>Prossima: ${torNome(k)}.</p>`;
     const sei = !tor && !inSt && !T.finale && modo === "libero" ? ` <span class="tor-sei">Barche in acqua: <button id="torN4" class="btn${T.av.length === AV_N ? " primary" : ""}">4</button> <button id="torN6" class="btn${T.av.length > AV_N ? " primary" : ""}">6, di prova</button></span>` : ""; // 1.2.38 (PROPOSTA-NAZIONALE, passo 1)
     const nomeIn = !k && !T.fine ? `<p class="tor-nome"><label for="torNomeIn">Il tuo nome in classifica (facoltativo):</label> <input id="torNomeIn" type="text" maxlength="20" autocomplete="off" placeholder="Tu" value="${escH(nomeGet())}">${sei}</p>` : ""; // 1.2.33 (§13-14)
-    const stBtn = (inSt ? `<button id="stCirc">Il circuito</button>` : !tor && !(S && !S.fine) && !T.finale ? `<button id="stCirc">Stagione (${ST_N} tappe)</button>` : "")
-      + (!tor && !inSt && !T.finale && !T.fine && finAperta() ? `<button id="finApri">La finale</button>` : ""); // 1.3.7
+    const stBtn = (inSt || T.finale && finAttesa() ? `<button id="stCirc">Il circuito</button>` : !tor && !(S && !S.fine) && !T.finale ? `<button id="stCirc">Stagione (${ST_N} tappe)</button>` : "")
+      + (!tor && !inSt && !T.finale && !T.fine && finAperta() || T.fine && inSt && finAttesa() ? `<button id="finApri">${finAttesa() ? "Corri la finale" : "La finale"}</button>` : "") // 1.3.7; 1.3.83: subito dopo l'ultima tappa
+      + (T.finale && T.fine && spAttivo() ? `<button id="finSp">Lo sponsor</button>` : ""); /* 1.3.83: le offerte arrivate dopo la finale */
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">${inSt ? "Tappa " + (T.st + 1) + " di " + ST_N : T.finale ? "La finale" : "Torneo"}</h2><span>${T.fine ? "finito" : k ? "dopo la regata " + k + " di " + torN(T) : ""}</span></div>
       ${nota ? `<p class="manca">${nota}</p>` : ""}${fine}${testa}${nomeIn}${tab}
       <div class="row">${T.fine ? `<button class="primary" id="torMenu">Torna al menu</button><button id="torRivali">I rivali</button>${stBtn}`
-        : `<button class="primary" id="torGo">${k ? "Corri la regata " + (k + 1) : inSt ? "Inizia la tappa" : "Inizia il torneo"}</button>${tor ? `<button id="torRit">Ritirati dal${inSt ? "la tappa" : " torneo"}</button>` : ""}<button id="torRivali">I rivali</button>${stBtn}<button id="torMenu">${inGioco ? "Menu" : "Chiudi"}</button>`}</div>`;
+        : `<button class="primary" id="torGo">${k ? "Corri la regata " + (k + 1) : inSt ? "Inizia la tappa" : "Inizia il torneo"}</button>${tor || T.finale && finAttesa() ? `<button id="torRit">Ritirati dal${inSt ? "la tappa" : " torneo"}</button>` : ""}<button id="torRivali">I rivali</button>${stBtn}<button id="torMenu">${inGioco ? "Menu" : "Chiudi"}</button>`}</div>`;
     const chiudi = () => $("torDlg").close();
     $("torMenu").onclick = () => { if (inGioco && !torEsciOk()) return; chiudi(); if (T.fine) tor = null; if (inGioco || T.fine) showMenu(); };
     if ($("torRivali")) $("torRivali").onclick = () => torSchedeMostra(T, nota);
-    if ($("stCirc")) $("stCirc").onclick = () => stMostra(nota, !inSt);
-    if ($("finApri")) $("finApri").onclick = () => { torBozza = torNuovoFinale(); torMostra(nota); }; // 1.3.7
+    if ($("stCirc")) $("stCirc").onclick = () => stMostra(nota, !inSt && !(T.finale && finAttesa())); /* 1.3.83: dalla finale, la stagione appena finita */
+    if ($("finApri")) $("finApri").onclick = () => { if (T.fine) tor = null; torBozza = torNuovoFinale(); torMostra(nota); }; // 1.3.7
+    if ($("finSp")) $("finSp").onclick = () => spMostra(() => torMostra(nota)); /* 1.3.83 */
     if ($("torNomeIn")) $("torNomeIn").oninput = e => nomeSet(e.target.value);
     if ($("torN4")) $("torN4").onclick = () => { if (T.av.length !== AV_N){ torBozza = torNuovo(null, AV_N); torMostra(nota); } };
     if ($("torN6")) $("torN6").onclick = () => { if (T.av.length !== 5){ torBozza = torNuovo(null, 5); torMostra(nota); } };
     if ($("torGo")) $("torGo").onclick = () => { if (!tor){ tor = progress.torneo = T; saveProgress(); } torBozza = null; chiudi(); openItem(["r", "t"]); };
-    if ($("torRit")) $("torRit").onclick = () => { if (!confirm(inSt ? "Ritirarti dalla tappa? Nel circuito sei ultimo di questa tappa." : T.finale && modo === "carriera" ? "Ritirarti dalla finale? Il diritto si chiude." : "Ritirarti dal torneo? Il torneo non conta: niente punti e niente piazzamento.")) return;
+    if ($("torRit")) $("torRit").onclick = () => { if (!confirm(inSt ? "Ritirarti dalla tappa? Nel circuito sei ultimo di questa tappa." : T.finale && finAttesa() ? "Ritirarti dalla finale? Sei 6° e la finale la vince uno degli altri cinque; poi arrivano le offerte degli sponsor." : T.finale && modo === "carriera" ? "Ritirarti dalla finale? Il diritto si chiude." : "Ritirarti dal torneo? Il torneo non conta: niente punti e niente piazzamento.")) return;
+      if (T.finale && finAttesa()){ finNumeri(T.av.map(a => a.nome), FIN_POSTI); finChiudiSp(); } /* 1.3.83: lasciata vale 6° */
       if (T.finale && modo === "carriera") delete progress.finale; // 1.3.7
       delete progress.torneo; tor = null; if (inSt) stChiudiTappa(null); saveProgress(); chiudi(); showMenu(); };
     releaseKeys(); $("torDlg").showModal();
@@ -1961,11 +1978,12 @@
       const cl = stClassifica(S), pos = cl.findIndex(x => x.id === "*") + 1, naz = stNaz(S), chiave = naz ? "nazionaleFatto" : "stagioneFatta", old = progress[chiave];
       S.fine = { pos };
       progress[chiave] = { pos: old ? Math.min(old.pos, pos) : pos };
-      if (naz){ if (pos <= 3) progress.finale = true; progress.finaleRivali = cl.filter(x => x.id !== "*").slice(0, 5).map(x => x.id); } // diritto alla finale (dalla 1.3.7 si corre) e i 5 rivali meglio piazzati
+      if (naz){ if (pos <= FIN_POSTI) progress.finale = true; progress.finaleRivali = cl.filter(x => x.id !== "*").slice(0, 5).map(x => x.id); // diritto alla finale (dalla 1.3.7 si corre) e i 5 rivali meglio piazzati
+        if (spAttivo()){ if (pos <= FIN_POSTI) progress.finaleSp = true; else S.fine.finV = finNumeri(cl.slice(0, FIN_POSTI).map(x => x.id), null); } } /* 1.3.83: in carriera la finale subito, o a numeri senza di te */
       else { if (pos <= 3) progress.nazionale = true; // diritto al nazionale (1.2.39: in carriera lo apre)
         if (S.ritiri && S.tappe.every(t => !t.rit)) progress.zonalePulita = true; // 1.3.5: stagione zonale senza ritiri (solo quelle cominciate dalla 1.3.5, che segnano le tappe lasciate)
         const x = cl.find(x => x.id !== "*" && x.id !== "@"); if (x) progress.zonalePrimo = x.id; } // il dodicesimo del nazionale
-      spFineStagione(S, false); // 1.3.9: lo sponsor
+      if (!(naz && progress.finaleSp)) spFineStagione(S, false); // 1.3.9: lo sponsor; 1.3.83: dopo la finale (finChiudiSp)
     }
     saveProgress();
   }
@@ -2052,22 +2070,24 @@
     const cl = k ? stClassifica(S) : [], pos = cl.findIndex(x => x.id === "*") + 1;
     const elenco = `<p>${S.tappe.map((t, j) => `${j + 1}) ${t.posto}, ${t.tws} nodi: ${stFatta(t) ? `${stOrdine(S, t).indexOf("*") + 1}°` : "con " + t.bat[0].slice(1).join(", ")}`).join("<br>")}</p>`;
     const spiega = !nuova || k ? "" : am ? /* k con nuova: stagione ripresa dal file (1.3.16), la spiegazione non sta nei 650 px */ `<p>Stagione con un amico, livello ${S.liv}. ${S.io === "A" ? "Manda all'amico il codice <b>" + S.codice + "</b>: scrivendolo in «Ho un codice» avrà le stesse tappe, gli stessi venti e gli stessi rivali." : "Codice " + S.codice + "."} Siete in 12: tu e l'amico correte ognuno nella sua batteria, quando volete; dopo ogni tappa vi mandate il file del risultato e la classifica del circuito vi mette insieme. Punti: 1 al primo, 12 all'ultimo.</p>`
-      : naz ? `<p>Quattro tappe, in 12: tu, dieci rivali nazionali, più forti di quelli dello zonale, e ${stNome(S.tappe[0].bat.flat().find(id => !RIVALI_NAZIONALE.some(r => r[0] === id) && id !== "*"), S)}, che viene dal tuo zonale. A ogni tappa due batterie da 6: tu corri nella tua un torneo di 4 regate contro 5 rivali; l'altra corre lo stesso giorno, ma il suo arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 5 rivali. Punti: 1 al primo, 12 all'ultimo. I primi 3 hanno diritto alla finale.</p>`
-      : `<p>Quattro tappe. A ogni tappa la flotta del circuito, tu e 10 rivali, si divide in tre batterie: tu corri nella tua un torneo di 3 regate contro 3 rivali; le altre due corrono lo stesso giorno, ma il loro arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 3 rivali. Il posto nella tappa vale i punti: 1 al primo, 11 all'ultimo. Dopo 4 tappe vince chi ne ha meno; i primi 3 hanno diritto al nazionale.</p>`;
+      : naz ? `<p>Quattro tappe, in 12: tu, dieci rivali nazionali, più forti di quelli dello zonale, e ${stNome(S.tappe[0].bat.flat().find(id => !RIVALI_NAZIONALE.some(r => r[0] === id) && id !== "*"), S)}, che viene dal tuo zonale. A ogni tappa due batterie da 6: tu corri nella tua un torneo di 4 regate contro 5 rivali; l'altra corre lo stesso giorno, ma il suo arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 5 rivali. Punti: 1 al primo, 12 all'ultimo. I primi 6 corrono la finale${modo === "carriera" ? ", subito dopo l'ultima tappa" : ""}.</p>`
+      : `<p>Quattro tappe. A ogni tappa la flotta del circuito, tu e 10 rivali, si divide in tre batterie: tu corri nella tua un torneo di 4 regate contro 3 rivali; le altre due corrono lo stesso giorno, ma il loro arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 3 rivali. Il posto nella tappa vale i punti: 1 al primo, 11 all'ultimo. Dopo 4 tappe vince chi ne ha meno; i primi 3 hanno diritto al nazionale.</p>`;
     const tab = k ? `<table class="tor st"><thead><tr><th></th><th>Regatante</th>${fatte.map((t, j) => `<th>T${j + 1}</th>`).join("")}<th>Totale</th></tr></thead><tbody>${cl.map((x, i) =>
       `<tr class="${x.id === "*" ? "me" : ""}"><td>${x.manca ? "" : i + 1 + "°"}</td><td>${stNome(x.id, S)}</td>${x.p.map(v => `<td>${v === null ? "–" : v}</td>`).join("")}<td><b>${x.tot}</b></td></tr>`).join("")}</tbody></table>
       ${msg ? `<p class="manca st-p">${msg}</p>` : `<p class="tor-leg">Tappa ${k}, ${stVincitori(S, fatte[k - 1])}${cl.some(x => x.manca) ? " · – in attesa del file dell'amico" : ""}</p>`}` : ""; // il messaggio del file al posto dei vincitori: le 12 righe stanno nei 650 px
     const frasi = k && !nuova ? stFrasi(S) : [];
-    const fine = S.fine ? `<p class="st-p"><b>Stagione finita: ${pos}° su ${n}.</b> ${naz ? (pos <= 3 ? "Fra i primi 3: diritto alla finale. Si corre dal riquadro del torneo, «La finale»." : "Per il diritto alla finale bisogna finire fra i primi 3.")
+    const fine = S.fine ? `<p class="st-p"><b>Stagione finita: ${pos}° su ${n}.</b> ${naz ? (pos <= FIN_POSTI ? (finAttesa() ? "Fra i primi 6: ora la finale, «Corri la finale»; le offerte degli sponsor arrivano dopo." : "Fra i primi 6: diritto alla finale. Si corre dal riquadro del torneo, «La finale».")
+        : (S.fine.finV ? "La finale l'hanno corsa i primi 6: ha vinto " + stNome(S.fine.finV, S) + ". " : "") + "Per la finale bisogna finire fra i primi 6.")
       : pos <= 3 ? "Fra i primi 3: diritto al nazionale." + (modo === "carriera" ? " In carriera il nazionale si corre con uno sponsor nazionale: «Lo sponsor»." : "") : "Per il diritto al nazionale bisogna finire fra i primi 3."}</p>` : "";
-    const spOff = spAttivo() && progress.sponsor && progress.sponsor.offerte.length > 0; // 1.3.9: con offerte da scegliere la stagione non parte
-    const scelta = nuova && !am ? `<div class="row st-circ"><span>Circuito:</span><button id="stZon"${naz ? "" : ' class="primary"'}${stZonAperto() ? "" : " disabled"}>Zonale</button><button id="stNaz"${naz ? ' class="primary"' : ""}${stNazAperto() ? "" : " disabled"}>Nazionale</button>${spOff ? "<span>prima scegli lo sponsor</span>" : stNazAperto() ? (stZonAperto() ? "" : "<span>il tuo sponsor è nazionale</span>") : modo === "carriera" ? "<span>si apre con uno sponsor nazionale</span>" : "<span>si apre finendo fra i primi 3 di uno zonale</span>"}</div>` : ""; // 1.2.39
+    const spOff = spAttivo() && (finAttesa() || progress.sponsor && progress.sponsor.offerte.length > 0); // 1.3.9: con offerte da scegliere la stagione non parte; 1.3.83: neanche prima della finale
+    const scelta = nuova && !am ? `<div class="row st-circ"><span>Circuito:</span><button id="stZon"${naz ? "" : ' class="primary"'}${stZonAperto() ? "" : " disabled"}>Zonale</button><button id="stNaz"${naz ? ' class="primary"' : ""}${stNazAperto() ? "" : " disabled"}>Nazionale</button>${spOff ? (finAttesa() ? "<span>prima la finale</span>" : "<span>prima scegli lo sponsor</span>") : stNazAperto() ? (stZonAperto() ? "" : "<span>il tuo sponsor è nazionale</span>") : modo === "carriera" ? "<span>si apre con uno sponsor nazionale</span>" : "<span>si apre finendo fra i primi 3 di uno zonale</span>"}</div>` : ""; // 1.2.39
     const btnAm = am && !nuova ? `<button id="stSalva">Salva il mio risultato</button><button id="stCarica">Carica quello dell'amico</button><input type="file" id="stFileIn" accept=".json,application/json" hidden>` : "";
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Il circuito ${stCircNome(S)}</h2><span>${am && !nuova ? "codice " + S.codice + " · " : ""}${S.fine ? "stagione finita" : k ? "dopo la tappa " + k + " di " + ST_N : "stagione da cominciare"}</span></div>
       ${msg && !k ? `<p class="manca">${msg}</p>` : ""}${fine}${scelta}${spiega}${k ? tab : elenco}${frasi.length ? `<ul class="st-frasi">${frasi.map(f => `<li>${f}</li>`).join("")}</ul>` : ""}${k && !S.fine ? `<p class="tor-leg">Prossima: ${elenco.replace(/<\/?p>/g, "").split("<br>")[k]}</p>` : ""}
-      <div class="row">${nuova ? `<button class="primary" id="stInizia"${spOff ? " disabled" : ""}>Inizia la stagione</button>${am || naz || spOff || !stZonAperto() ? "" : `<button id="stAmico">Con un amico</button>`}` : ""}<button${nuova ? "" : ` class="primary"`} id="stIndietro">Indietro</button>${spAttivo() && !am ? `<button id="stSponsor">Lo sponsor</button>` : ""}${btnAm}${!nuova && !S.fine ? `<button id="stLascia">Lascia la stagione</button>` : ""}</div>`;
+      <div class="row">${nuova ? `<button class="primary" id="stInizia"${spOff ? " disabled" : ""}>Inizia la stagione</button>${am || naz || spOff || !stZonAperto() ? "" : `<button id="stAmico">Con un amico</button>`}` : ""}<button${nuova ? "" : ` class="primary"`} id="stIndietro">Indietro</button>${S.fine && naz && finAttesa() ? `<button id="stFinale">Corri la finale</button>` : ""}${spAttivo() && !am ? `<button id="stSponsor">Lo sponsor</button>` : ""}${btnAm}${!nuova && !S.fine ? `<button id="stLascia">Lascia la stagione</button>` : ""}</div>`;
     $("stIndietro").onclick = () => { if (nuova && am) stBozza = null; torMostra(nota); };
     if ($("stSponsor")) $("stSponsor").onclick = () => spMostra(() => stMostra(nota, nuova, msg)); // 1.3.9
+    if ($("stFinale")) $("stFinale").onclick = () => { if (tor && tor.fine) tor = null; if (!tor) torBozza = torNuovoFinale(); torMostra(nota); }; /* 1.3.83 */
     if ($("stInizia")) $("stInizia").onclick = () => { if ((naz && !stNazAperto()) || (!naz && !stZonAperto()) || spOff) return; if (modo === "carriera") delete progress.finale; /* 1.3.7: il diritto vale per la finale subito dopo quel nazionale */ progress.stagione = S; stBozza = null; delete progress.torneo; tor = null; saveProgress(); torBozza = torNuovo(S); torMostra(nota); };
     if ($("stAmico")) $("stAmico").onclick = () => stAmicoMostra(nota);
     if ($("stZon")) $("stZon").onclick = () => { if (naz && stZonAperto()){ stCircScelto = "zon"; stBozza = null; stMostra(nota, true); } };
@@ -2162,7 +2182,7 @@
     const off = D.offerte.length ? `<p><b>Offerte</b> (ne scegli una; il circuito della stagione dopo lo decide lo sponsor):</p>` + D.offerte.map((o, i) =>
       `<p class="sp-off">${o.nome}${o.rinnovo ? " (rinnovo)" : ""} · ${o.circ === "naz" ? "nazionale" : "zonale"} · ${o.durata === 1 ? "1 stagione" : "2 stagioni"} · ${o.ob.map(x => spTesto(x, true)).join("; ")} <button id="spOk${i}">Accetta</button></p>`).join("") : "";
     const fiocco = D.fiocco ? `<p>Il ${SP_NOMI[4][0]} ti offre la barca col fiocco: il livello del Fiocco non c'è ancora.</p>` : "";
-    const vuoto = !c && !D.offerte.length ? `<p>Nessuno sponsor ancora: le prime offerte arrivano alla fine della prima stagione zonale.</p>` : "";
+    const vuoto = finAttesa() && !D.offerte.length ? `<p>Le offerte arrivano dopo la finale.</p>` : !c && !D.offerte.length ? `<p>Nessuno sponsor ancora: le prime offerte arrivano alla fine della prima stagione zonale.</p>` : ""; /* 1.3.83 */
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Lo sponsor</h2><span>${c ? "contratto in corso" : D.offerte.length ? "offerte da scegliere" : ""}</span></div>
       ${contratto}${prima}${off}${fiocco}${vuoto}<p class="tor-leg">Sponsor e contratti sono un'invenzione del gioco: nomi inventati, nessun marchio vero.</p>
       <div class="row"><button class="primary" id="spIndietro">Indietro</button></div>`;
