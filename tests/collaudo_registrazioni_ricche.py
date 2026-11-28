@@ -62,9 +62,9 @@ async def main():
         chk(ok4 == n4, f"G4 dopo l'arrivo: giusto in {ok4} regate su {n4}")
         chk(mx <= 1024 * 1024 and mxi <= 2.5 * 1024 * 1024, f"G5 peso: pezzo più grande {mx / 1024:.0f} KB (al più 1024), file intero più grande {mxi / 1024:.0f} KB (al più 2560)")
         # H2-H3 (1.3.57, seconda aggiunta della proposta): rinvii della 4B e vento dei rivali
-        okD = nV = nP = 0; sbV = tv = 0; gap = 0.0
+        okD = nV = nP = nZ = 0; sbV = tv = 0; gap = 0.0
         for seme, r in out.items():
-            vis = [x for t, x in r["rin"] if t <= r["ultimaT"] + 0.1]; okD += sorted(vis) == sorted(r["righeD"]) and len(vis) > 0
+            vis = [x for t, x in r["rin"] if t <= r["ultimaT"] + 0.1]; okD += sorted(vis) == sorted(r["righeD"]); nZ += not vis   # 1.3.83: una regata senza rinvii (seme 4 in Firefox, 0 visti e 0 nel file) non è un errore; che si misuri lo garantiscono i totali (almeno 10 e 10)
             if sorted(vis) != sorted(r["righeD"]): print(f"  seme {seme}: rinvii visti {len(vis)}, nel file {len(r['righeD'])}", flush=True)
             nV += sum(" virata " in x for x in vis); nP += sum(" partenza " in x for x in vis)
             ult = {}
@@ -72,7 +72,7 @@ async def main():
                 tv += 1; sbV += w is None or abs(f - w) > 0.0501
                 if n in ult: gap = max(gap, t - ult[n])
                 ult[n] = t
-        chk(okD == len(out) and nV >= 10 and nP >= 10, f"H2 rinvii: file uguale al visto in {okD} regate su {len(out)}; virate {nV}, partenze {nP} (almeno 10 e 10)")
+        chk(okD == len(out) and nV >= 10 and nP >= 10, f"H2 rinvii: file uguale al visto in {okD} regate su {len(out)}; virate {nV}, partenze {nP} (almeno 10 e 10); regate senza rinvii {nZ}")
         chk(tv >= 1000 and sbV == 0 and gap <= 1.5, f"H3 vento dei rivali: {tv} righe V (almeno 1000), diverse dal ricalcolo {sbV}, distanza massima {gap:.2f} s (al più 1,5)")
         # H5: i lettori vecchi danno la stessa uscita su un file con e senza le righe nuove
         if os.environ.get("H5_CARTELLA"):

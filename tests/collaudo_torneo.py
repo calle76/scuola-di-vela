@@ -393,9 +393,9 @@ async def c10(b, semi):
     if n < len(semi) or tu == 0 or av < 0.5 * tu: no(f"C10 fuori soglia: avversari {av:.1%} contro giocatore {tu:.1%}")
     return out
 
-NG = 3   # regate del torneo giocato come lo gioca Ale (senza #collaudo): dalla 1.3.26 sono 3
+NG = 4   # regate del torneo giocato come lo gioca Ale (senza #collaudo): dalla 1.3.83 sono 4 con lo scarto (1.3.26-1.3.82: 3)
 async def giocatore(b):
-    # C7 (dal 1.3.32 voce 66c: da pagina senza #collaudo il torneo è lungo, 3 regate: NG; prima 4 e il collaudo cadeva sul timeout di «#torBody .score»): pagina senza #collaudo, come la carica un giocatore: dal menu, riquadro delle istruzioni con «Parti», ritiro dalla regata
+    # C7 (dal 1.3.32 voce 66c: da pagina senza #collaudo il torneo è lungo, 3 regate fino alla 1.3.82 e 4 dalla 1.3.83: NG; prima 4 e il collaudo cadeva sul timeout di «#torBody .score»): pagina senza #collaudo, come la carica un giocatore: dal menu, riquadro delle istruzioni con «Parti», ritiro dalla regata
     # col pulsante (gli avversari la finiscono), classifica, chiusura della pagina dopo la regata 2, ripresa dal menu, fino alla fine.
     print("\n== C7: torneo da giocatore, pagina senza #collaudo", flush=True)
     ctx = await b.new_context(viewport={"width": 1360, "height": 650})
