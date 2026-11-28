@@ -91,11 +91,12 @@ Nel gioco finito: carriera, e per ogni livello aperto l'**Allenamento** (regata 
 3. Le due liste dei nomi; i volti.
 4. La lezione 21 e i testi della finestra del torneo da rifare per le 4 regate con lo scarto.
 
-## 11. Ordine dei lavori [proposta, da confermare con Ale]
+## 11. Ordine dei lavori [deciso, 28 nov sera, con la variante]
 
+0. **Prima di tutto, variante di Ale:** carriera tappa (a), 4 regate con lo scarto e finale nuova (primi 6, subito a fine stagione, prima degli sponsor): poco lavoro, non dipende dai rivali.
 1. **Banco delle precedenze** (voce 102): i rivali e la giuria sono ciò su cui si tara tutto il resto; poi le voci 92 e 100.
 2. **Regola 18 data dai rivali** (voce 49 B), cercata e misurata col banco.
-3. **Carriera** in tappe: (a) 4 regate con lo scarto e finale nuova; (b) circuiti da 12, classifica che decide il circuito, sponsor a scala; (c) trofei; (d) curriculum; (e) rivali che crescono, ricambio e nomi (voce 82).
+3. **Carriera** in tappe: (a) già fatta al punto 0; (b) circuiti da 12, classifica che decide il circuito, sponsor a scala; (c) trofei; (d) curriculum; (e) rivali che crescono, ricambio e nomi (voce 82).
 4. **Domanda del Coach** a fine regata (dopo il banco).
 5. **Storia e rivalità** (voci 74, 35b, 101).
 6. **Manovra da riprovare.**

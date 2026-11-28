@@ -20,7 +20,7 @@
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 102 | **Banco delle precedenze** (idea di Ale, 28 nov): migliaia di scene piccole, pagelle di comportamento e giuria, file come le regate; deve ritrovare i casi noti (voci 92, 99 b, 49 B, 100, zig-zag); da discutere nel brainstorming, poi sessione nuova | `PROPOSTA-BANCO-PRECEDENZE.md` | Opus |
-| 103 | **Carriera per tutti i livelli** (brainstorming del 28 nov): forma decisa; tappe a-e e ordine dei lavori (banco prima) da confermare con Ale; poi proposte con le due fermate | `CARRIERA.md` §10-11 | Opus |
+| 103 | **Carriera per tutti i livelli** (forma e ordine decisi il 28 nov): **prima la tappa (a), 4 regate con lo scarto e finale nuova**, poi banco (102) e il resto nell'ordine di `CARRIERA.md` §11; ogni tappa con le due fermate | `CARRIERA.md` §10-11 | Opus |
 | 2 | **Avversari:** bolina, vento sporco e caso 81 chiusi; oss. 147 e 150 lasciate così. Si riapre se nelle regate di Ale e Lucio gli esperti sono troppo facili | `PROPOSTA-AVVERSARI-BOLINA.md` §17-18, `-DERIVA.md` §13 | Opus |
 | 74 | **Storico dei rivali:** fatti passo 1, frase del Coach, marcatura; resta (consigliata) la riga a fine torneo | `PROPOSTA-STORICO-RIVALI.md`, `PROPOSTA-MARCATURA.md` | Opus |
 | 82 | **Rivali che crescono:** ricambio e nomi da due liste decisi (28 nov); la proposta va riscritta su `CARRIERA.md`; restano la scala sopra 50 e le liste dei nomi | `PROPOSTA-RIVALI-CHE-CRESCONO.md`, `CARRIERA.md` §6 | Opus |
