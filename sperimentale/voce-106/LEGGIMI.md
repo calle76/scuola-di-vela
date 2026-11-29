@@ -41,3 +41,9 @@ Letture: `python3 -I tests/banco_leggi106.py --banco SPENTA/patch.txt ACCESA/pat
 - 1 m: banco 46259641275 (1-600) e 46259646426 (601-1200, conferma); regate conferma 46259651790 (5151-5300, `v106-d1.patch`); N6 tappa 1 46259657329 (2001-3000), tappa 2 46259662593 (12401-13600).
 - 2 m: banco 46259667782 (1-600) e 46259673279 (601-1200); regate conferma 46259678370; N6 tappa 1 46259683674, tappa 2 46259688907.
 - Spenta per N3 (struscio): si riusano 46254788096 (1-600) e 46254790632 (601-1200).
+
+### Collaudi dei contatti sul PC con 0,5 m (`js/` = `v106-d.patch`, col freno, uscite in `/tmp/claude-1000/c106_*.txt`)
+
+- OK: `contatto_vero`, `semaforo`, `regola21`, `registratore_barche`. `giri` K1 4 su 30 (difetto noto accettato nella 1.3.84, tutti giri veri).
+- Rossi dei confronti al bit (il conteggio dei contatti cambia, quindi cambiano le regate): `regole_15_16` R3 e `regola18` Z1 «regate della Scuola: 9 su 12 identiche a v1.3.82» (con la sola 105 erano verdi: li cambia la 106); `coach` K1 regata 2604-3 (arrivi diversi dal riferimento v1.3.84).
+- Valgono per 0,5 m, che non passa: **da rifare col margine scelto (1 o 2 m)**, e se la 106 entra i riferimenti al bit passano alla 1.3.85, controllando prima che la Scuola non peggiori (le 3 regate della Scuola diverse vanno guardate una per una).
