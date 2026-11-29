@@ -13,7 +13,7 @@
 #   Scene pulite (esito scritto ora dalle regole 10 e 11, F15 parafrasata): F1 con dA >= 10, |s| <= 3, velocità 80-110%: cede B (mure a sinistra, regola 10);
 #      F2 con g 6-12, |a| <= 2, c <= 5, velocità 90-110% e differenza <= 10 punti: sta lontana A (sopravento, regola 11). Nessun contatto; se c'è, colpa a quella.
 # Costanti nostre (ipotesi): DUR 25 s; U0 2,3 m/s (bolina, come collaudo_avversari1b); registrazione 10 al secondo.
-# Uso: python tests/banco_precedenze.py --semi 1-20 [--file cartella]   (BROWSER=firefox; RADICE=copia del gioco)
+# Uso: python tests/banco_precedenze.py --semi 1-20 [--file cartella] [--tappa 2]   (tappa 2: tests/banco_tappa2.py)   (BROWSER=firefox; RADICE=copia del gioco)
 #      --file: scrive un file per scena (righe B ed E, come le registrazioni ma più semplici) per guardare a mano i casi peggiori.
 import asyncio, json, os, pathlib, random, sys
 from playwright.async_api import async_playwright
@@ -141,16 +141,33 @@ def file_scena(cart, P, ins):
     (p / f"scena-{P['seme']:05d}.txt").write_text("\n".join(righe) + "\n")
 
 async def main():
-    a, z = (int(x) for x in arg("--semi", "1-10").split("-")); cart = arg("--file")
+    a, z = (int(x) for x in arg("--semi", "1-10").split("-")); cart = arg("--file"); tappa = int(arg("--tappa", "1"))
+    if tappa == 2:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import banco_tappa2 as T2
     async with async_playwright() as pw:
         b = await getattr(pw, os.environ.get("BROWSER", "chromium")).launch(); errs = []
-        async def corri(P, solo):
+        async def corri(P, solo, scena=SCENA):
             pg = await b.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
-            await pg.goto(URL); await pg.wait_for_timeout(150); r = await pg.evaluate(SCENA, [P, solo]); await pg.close(); return r
+            await pg.goto(URL); await pg.wait_for_timeout(150); r = await pg.evaluate(scena, [P, solo]); await pg.close(); return r
         for s in range(a, z + 1):
-            P = parametri(s); ins = await corri(P, None); soli = {"A": await corri(P, "A"), "B": await corri(P, "B")}
-            if cart: file_scena(cart, P, ins)
-            print("SCENA " + json.dumps(misure(P, ins, soli), ensure_ascii=False, separators=(",", ":")), flush=True)
+            if tappa == 1:
+                P = parametri(s); ins = await corri(P, None); soli = {"A": await corri(P, "A"), "B": await corri(P, "B")}
+                if cart: file_scena(cart, P, ins)
+                print("SCENA " + json.dumps(misure(P, ins, soli), ensure_ascii=False, separators=(",", ":")), flush=True); continue
+            P = T2.parametri2(s); ins = await corri(P, None, T2.SCENA2); riv = [q["k"] for q in P["barche"] if q["k"] != "G"]
+            soli = {k: await corri(P, [k], T2.SCENA2) for k in riv}
+            out = T2.misure2(P, ins, soli)
+            if cart: T2.file_scena2(cart, P, ins)
+            if ins["cont"]:  # c4 e c5: la stessa scena un passo avanti e, per F3, specchiata; si confronta il primo contatto della stessa coppia
+                c0 = ins["cont"][0]
+                prove = [("c4", T2.passo(P))] + ([("c5", T2.specchio(P))] if P["fam"] == "F3" else [])
+                for nome, Q in prove:
+                    alt = await corri(Q, None, T2.SCENA2)
+                    if cart: T2.file_scena2(cart, Q, alt)
+                    c1 = next((c for c in alt["cont"] if {c["i"], c["j"]} == {c0["i"], c0["j"]} and abs(c["t"] - c0["t"]) <= 1), None)
+                    if c1: out["ctl"].append({"c": nome, "ok": c1["g"] == c0["g"] and c1["r"] == c0["r"], "t": c0["t"], "altro": [P["barche"][c1["g"]]["k"], c1["r"]]})
+                    else: out["ctl"].append({"c": nome, "caso": False, "t": c0["t"]})
+            print("SCENA " + json.dumps(out, ensure_ascii=False, separators=(",", ":")), flush=True)
         await b.close()
     print("errori pagina:", errs[:3]); sys.exit(1 if errs else 0)
 asyncio.run(main())

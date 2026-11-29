@@ -15,6 +15,8 @@ for f in files:
         k = r.find("SCENA {")
         if k >= 0: S.append(json.loads(r[k + 6:]))
 vis = set(); S = [s for s in S if not (s["seme"] in vis or vis.add(s["seme"]))]  # un seme letto due volte conta una volta
+if S and S[0].get("tappa") == 2:
+    import runpy, pathlib; runpy.run_path(str(pathlib.Path(__file__).resolve().parent / "banco_leggi2.py"), init_globals={"S": S, "NP": NP}); sys.exit(0)
 print(f"scene lette: {len(S)} (semi {min(s['seme'] for s in S)}-{max(s['seme'] for s in S)})" if S else "nessuna scena");
 if not S: sys.exit(1)
 med = lambda v: round(statistics.median(v), 1) if v else None
