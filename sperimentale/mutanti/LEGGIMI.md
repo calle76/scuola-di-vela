@@ -9,3 +9,20 @@ Ogni patch qui rompe il gioco apposta con un errore piccolo; il controllo indica
 | `k3c-versione.patch` | `VERSIONE` 1.3.86 senza voce nel `CHANGELOG.md` (`js/gioco.js`) | `collaudo_versione` (K3c) |
 | `i1.patch` | scafi non più spinti fuori nei contatti (`js/regate.js`) | `collaudo_invarianti` I1 (voce 116, V3); si prova con una copia del gioco: `RADICE=copia` |
 | `i4.patch` | dopo una boa il lato sale di 2 (`js/regate.js`) | `collaudo_invarianti` I4 (V3) |
+
+**Voce 115 (29 nov sera):** dodici mutanti della giuria, dei contatti e dei rivali, tutti in `js/regate.js`, da lanciare col giro dei collaudi (voce 110): `gh workflow run collaudi.yml -f patch=sperimentale/mutanti/NOME.patch -f veloce=true`. Esito e tabella di chi li vede in `docs/PROPOSTA-VOCE-115.md` «Esito».
+
+| Patch | Errore finto |
+| --- | --- |
+| `m01-colpa-regola-10.patch` | regola 10 rovesciata: cede chi è mure a dritta (giuria, semaforo e rivali) |
+| `m02-regola-16-spenta.patch` | regola 16 mai applicata |
+| `m03-431a-spenta.patch` | 43.1(a) spenta (`V105B` false) |
+| `m04-contatto-senza-fine.patch` | un contatto non finisce mai (né a 8 m né con la separazione della 106) |
+| `m05-stacco-10cm.patch` | `D_STACCO` 0,1 m: un contatto nuovo a ogni spinta |
+| `m06-rivali-non-cedono.patch` | i rivali credono sempre di avere la precedenza |
+| `m07-poggia-dal-lato-sbagliato.patch` | chi cede scansa dalla parte sbagliata |
+| `m08-zona-2-lunghezze.patch` | zona della boa di 2 lunghezze invece di 3 |
+| `m09-giro-a-180.patch` | il giro di penalità del giocatore vale a 180° |
+| `m10-anticipo-non-visto.patch` | allo sparo nessuno risulta oltre la linea |
+| `m11-penalita-5-s.patch` | penalità di 5 s invece di 15 (Scuola) |
+| `m12-semaforo-verde.patch` | semaforo verde a chi deve cedere |

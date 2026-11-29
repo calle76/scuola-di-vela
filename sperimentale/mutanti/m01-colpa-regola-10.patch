@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -834,7 +834,7 @@
+     }
+     if (A.virando !== B.virando) return { cede: A.virando ? A : B, regola: 13 };                 // 13: chi vira cede a chi non vira
+     if (A.virando) return { cede: latDi(A, B) < 0 ? B : A, regola: 13 };                           // entrambe in virata: cede quella a sinistra dell'altra, o quella dietro
+-    if (tA !== tB) return { cede: tA < 0 ? A : B, regola: 10 };
++    if (tA !== tB) return { cede: tA < 0 ? B : A, regola: 10 };
+     if (dietroA(A.S, B.S)) return { cede: A, regola: 12 };                                       // 12: stesse mure, non affiancate, cede quella dietro
+     if (dietroA(B.S, A.S)) return { cede: B, regola: 12 };
+     const lat = latDi(A, B);                                                                         // 11: affiancate, cede la sopravento

@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1195,7 +1195,7 @@
+   /* 1.3.85 (voce 106, docs/PROPOSTA-VOCE-106.md): un contatto finisce anche quando gli scafi si separano di D_STACCO m (prima solo con i centri oltre 8 m): un tocco
+      dopo e' un contatto nuovo. 2 m: provati 0,5, 1 e 2 m, scelto il piu' grande che passa (ipotesi nostra, sperimentale/voce-106/LEGGIMI.md); con un tempo
+      (T_NUOVO, provato) contavano due volte le barche rimaste incollate prima del via. V106 false = come fino alla 1.3.84 */
+-  let V106 = true, D_STACCO = 2;
++  let V106 = true, D_STACCO = 0.1;
+   function contacts(){
+     const bs = R.boats;
+     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++){

@@ -1,0 +1,17 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1203,12 +1203,12 @@
+       if (A.fin !== null || B.fin !== null || A.dnf || B.dnf || A.S.capsized || B.S.capsized) continue;
+       const d = Math.hypot(A.S.x - B.S.x, A.S.y - B.S.y);
+       if (R.contacts[key]){
+-        if (d > 8) delete R.contacts[key];
++        if (d > 1e9) delete R.contacts[key];
+         else {
+           if (d <= 4.4){ // 1.0.41: gli scafi non si compenetrano; finché si toccano si spingono fuori ad ogni passo (la penalità resta una sola)
+             const m = hullOverlap(A.S, B.S); if (m){ const p = m.pen / 2 + 0.02; A.S.x += m.nx * p; A.S.y += m.ny * p; B.S.x -= m.nx * p; B.S.y -= m.ny * p; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); } }
+           /* 1.3.85 (voce 106): scafi separati di D_STACCO m: il contatto e' finito, il tocco dopo e' un contatto nuovo anche se le barche sono rimaste vicine */
+-          if (V106 && d <= 8 && -polySep(hullWorld(A.S), hullWorld(B.S), A.S.x, A.S.y, B.S.x, B.S.y).pen >= D_STACCO) delete R.contacts[key];
++          if (false && V106 && d <= 8 && -polySep(hullWorld(A.S), hullWorld(B.S), A.S.x, A.S.y, B.S.x, B.S.y).pen >= D_STACCO) delete R.contacts[key];
+         }
+         continue; } // stesso contatto finché non si separano
+       if (d > 4.4) continue; const mtv = hullOverlap(A.S, B.S); if (!mtv) continue; // scafo contro scafo (1.0.39); 4,4 m = due mezze lunghezze, oltre non si toccano

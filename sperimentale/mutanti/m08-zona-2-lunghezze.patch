@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -926,7 +926,7 @@
+   // le regole 10-16 doveva cedere l'altra (navigare «nello spazio» non si giudica: basta il debito aperto). Le regole 21.1 e 21.2 restano sopra la 18.
+   // Non fatte: 18.1(a)(2), 18.2(d), 18.2(e), 18.4, la regola 19, le boe della partenza e dell'arrivo. ZONA18_ESCE e BOL_MAX: ipotesi nostre.
+   let R18 = true; /* false: com'era nella 1.3.48, solo per le misure (__sv.r18) */
+-  const ZONA18 = 3 * BOAT.length, ZONA18_ESCE = 1, BOL_MAX = 75;
++  const ZONA18 = 2 * BOAT.length, ZONA18_ESCE = 1, BOL_MAX = 75;
+   const diBolina = b => Math.abs(norm180(windOf(b) - b.S.h)) <= BOL_MAX;
+   const mureOpposteBolina = (A, B) => tackOf(A) !== tackOf(B) && diBolina(A) && diBolina(B);
+   const boaDi = b => b.fin === null && !b.dnf && b.leg >= 1 && b.leg <= R.marks.length ? R.marks[b.leg - 1] : null;

@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1177,7 +1177,7 @@
+   }
+   // 1.3.10: il colore segue chi prenderebbe la penalità (chiCede1516): rosso = tua e la precedenza è dell'altra; giallo = tua anche se la precedenza è tua
+   // (regole 15 e 16); verde = dell'altra (anche quando le 10-13 ti farebbero cedere, ma l'altra ha appena preso la precedenza con una sua manovra: regola 15)
+-  function semColore(me, o){ const c = chiCede1516(me, o); return c.cede !== me ? "verde" : (c.base || c).cede === me ? "rosso" : "giallo"; }
++  function semColore(me, o){ const c = chiCede1516(me, o); return c.cede !== me ? "verde" : (c.base || c).cede === me ? "verde" : "giallo"; }
+   // il motivo della penalità: «tu eri… dovevi» al giocatore (0.21.2), terza persona per l'avversario; nell'1b con il numero della regola
+   function motivoContatto(cc, guilty){
+     const v = (tu, lui) => guilty.me ? tu : lui;

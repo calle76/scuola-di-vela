@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -971,7 +971,7 @@
+   // il giro doveva stare in 20 s e un giro lento non contava).
+   // Un giro nel verso opposto al precedente fa ricominciare il conto della penalità in corso (R.done = R.base + 1: dalla 1.0.74 i giri delle penalità già scontate
+   // restano, R.base; prima tornava a 1 e il debito risaliva, osservazione 72). Scontata la penalità il verso è di nuovo libero (44.2: lo stesso verso vale per ogni penalità). All'arrivo con giri mancanti il giocatore è squalificato (1.2.16, decisione di Ale dell'8 novembre; 60.5); dalla 1.2.18 anche gli avversari (giriMancantiAI).
+-  const GIRO_GRADI = 360, GIRO_VERSO = 20, GIRO_SOSTA = 8, GIRO_AVANZA = 20, GIRO_INIZIO = 120; // ipotesi nostre: isteresi del verso (disturbo delle onde), secondi senza girare dopo i quali il giro
++  const GIRO_GRADI = 180, GIRO_VERSO = 20, GIRO_SOSTA = 8, GIRO_AVANZA = 20, GIRO_INIZIO = 120; // ipotesi nostre: isteresi del verso (disturbo delle onde), secondi senza girare dopo i quali il giro
+     // riparte (1.2.16, sopra la sosta di 6-7 s del giro piantato di Ale), gradi da girare in GIRO_SOSTA s perché la prua «avanzi» (20: con 5 la barca a barra al centro, che scivola di 0,5-2°/s, sembrava girare; cambiato dopo la prima misura, Ale 8 nov), ripiego per giro non fatto degli avversari, gradi da cui si sta scontando (regola 21.2, 1.0.66)
+   function giroVia(G = R){ const S = G.boats[0].S; G.giro = { h: S.h, v: 0, cum: 0, pk: 0, anc: 0, tA: G.t, tk: S.tacks, gy: S.gybesC + S.gybesV }; }
+   function giriMsg(G = R){ const m = G.need - G.done; G.lastRule = m <= 0 ? "Penalità scontata: i giri sono fatti." : "Penalità: " + (m === 1 ? "ti manca un giro" : "devi fare " + m + " giri") + ", nello stesso verso, ciascuno con una virata e una strambata, senza fermarti."; }
