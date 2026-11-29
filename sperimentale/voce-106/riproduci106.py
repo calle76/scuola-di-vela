@@ -27,7 +27,7 @@ async def main():
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(300)
         print("istanti nel file:", len(snap))
-        for conf in ([0, 0.5], [1, 0.5], [1, 1.0]):
+        for conf in ([0, 0.5], [1, 0.5], [1, 1.0], [1, 2.0], [1, 3.0]):
             print("voce 106", "accesa, D_STACCO %s m" % conf[1] if conf[0] else "spenta", "-> contatti Tu-Rossa a", await pg.evaluate(JS, [snap, conf]))
         print("errori pagina", errs); await br.close()
 asyncio.run(main())
