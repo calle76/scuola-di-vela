@@ -4,3 +4,9 @@
 
 - N1 (`riproduci106.py`, scena di Ale del 29/11 09:30 ripassata in `contacts()`): spenta un contatto (-150,45); accesa con 2, 3 e 5 s due (-150,45 e -137,97): **sì**.
 - Banco F7 (`tests/banco_tocchi.py`, lettore `tests/banco_leggi106.py`): tutte e due le barche con prua e velocità fisse (con il rivale guidato i ritocchi erano rari), il giocatore sempre sottovento (sopravento lo scarroccio lo portava via), episodi = tocchi a meno di 1 s l'uno dall'altro: scelte dello strumento fatte su 12 semi di prova, prima delle misure.
+
+## Prima guardia (29 nov; banco semi 1-600: 46244366597 spenta, 46244368815 T 2, 46244371371 T 3, 46244373824 T 5; regate 5001-5150: 46244376324 T 2, 46244379092 T 3, 46244382563 T 5)
+
+- Banco: N2 e N3 sì con tutti e tre (T 3: 770 episodi lontani su 770 contati; struscio 150 scene, 0 contatti in più; 587 episodi a meno di 3 s, 0 contati).
+- Regate intere (450): contatti 503 -> 625, 585, 555 (+24%, +16%, +10,3%); colpa del pilota 129 -> 176, 159, 150; coppie con due contatti a meno di 10 s 2 -> 88, 52, 14 (soglia 4). **N4 e N5 non passano con nessuno dei tre.** I secondi contatti nuovi arrivano soprattutto dopo 10-25 s (come il caso di Ale, 14 s): il gioco di prima ne perdeva molti.
+- **Cambio dichiarato dopo aver visto la guardia (Ale, «ok procedi»):** si provano 8 e 10 s (`v106-t8.patch`, `v106-t10.patch`) sugli stessi semi di guardia, poi la conferma su semi mai visti (banco 601-1200, regate 5151-5300). Con T 10 la N5 (due contatti a meno di 10 s) è quasi vera per costruzione: conta soprattutto la N4.
