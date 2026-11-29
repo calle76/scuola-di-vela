@@ -66,3 +66,7 @@ Ogni livello ha tre traguardi, decisi **prima** di cominciare la produzione:
 ## 7. Revisioni fatte
 
 (vuoto: la prima si fa alla fine della produzione dell'1b, oppure subito sul congelamento del 23 ottobre)
+
+## Tempo massimo per voce (Ale, 29 novembre 2026)
+
+A inizio voce si scrive quanto tempo merita (per esempio «mezza giornata»). Se lo supera, ci si ferma e si decide con Ale se continuare, ridurre o lasciare. Le varianti di una voce si provano tutte nello stesso giro, e il banco delle precedenze è lo strumento principale (voce 102, «banco completo»).
