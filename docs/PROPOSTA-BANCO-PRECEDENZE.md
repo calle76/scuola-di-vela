@@ -123,3 +123,21 @@ Strumento: `tests/banco_precedenze.py` (generatore, 3 corse per scena: insieme, 
 **Da non leggere come problemi:** «chi doveva cedere non ha ceduto pur passando a meno di 6,3 m» in F2 (61 e 52 scene, nessun contatto): la sopravento a 6 m sta già lontana, la misura è troppo larga (si stringe nella tappa 2). Tempo perso da chi cede nell'incrocio, mediana 5,5-5,6 s su 25 s (poggiata di 45-60°): sembra tanto, ma non ho una fonte per dirlo; da cercare nelle fonti prima di farne una voce.
 
 **Tipi di contatto verificati per il Coach (CARRIERA.md §5):** solo **F1, regola 10** (27 contatti nei due gruppi, controlli senza errori, nessuna scena pulita con colpa sbagliata). F1 regola 16 è coerente ma nasce dal difetto 2; F2 regola 11 ha il caso 1250.
+
+## Tappa 2: criteri scritti prima di misurare (29 novembre 2026, via di Ale)
+
+Stesso generatore (`--tappa 2`), stessa regata nei salti, stessa registrazione. Semi nuovi: **10001-11200 per guardare, 11201-12400 per la conferma** (mai guardati prima). Sei famiglie, una per resto del seme diviso 6, 200 scene ciascuna per gruppo.
+
+- **F3 sorpasso da dietro, stesse mure a dritta**: bolina, lasco (rotta a 106° dal vento verso l'arrivo, come `collaudo_regola17`) o poppa (170°); B dietro di 6-20 m, di lato da 8 m sottovento a 8 m sopravento, A al 50-90% di U0, B al 90-110%. **F3s** = B sottovento entro 2 lunghezze (0-8,4 m). Pulita: B dietro di 10-20 m, di lato al massimo 1 m, A al 50-70%: deve stare lontana B (regola 12).
+- **F4 virata davanti**: A mure a sinistra a cui la guida chiede di virare, B mure a dritta a 2-30 m (come lo scenario 4 di `avversari1b`, con più distanze e angoli). Pulita: B dietro sulla stessa linea a 3-10 m: se c'è contatto, colpa ad A (regola 13 o 15).
+- **F5 boa**: 2 o 3 barche a 15-50 m sotto la boa, mure a dritta, a 4-10 m l'una dall'altra, sovrapposte o no; scena di 70 s. Si misura: girata entro 60 s; discesa sotto la boa dopo aver ceduto (oltre 10 m); scostamento di lato dalla boa (oltre 40 m); chi ha diritto allo spazio (`R.zona`) e cede lo stesso per almeno 1 s all'altra.
+- **G1, G2, G3 col giocatore** (barca 0 con prua e scotta fisse e velocità legata a quella del rivale, come `collaudo_regola17`; semaforo acceso, `R.semUntil`, come lo vede chi lo tiene acceso nel gioco, dichiarato): **G1** incrocio, il giocatore mure a dritta tiene la rotta; **G2** incrocio, il giocatore mure a sinistra non cede (colpa attesa al giocatore, 10); **G3** il rivale supera il giocatore da sottovento (F3s col giocatore sopravento). Qui c2 si fa col semaforo vero: nei 2 s prima del contatto rosso = colpa al giocatore, verde = colpa al rivale.
+- **c4**: per ogni scena con contatto, la stessa scena con B avanti di un passo (1/60 s di strada lungo la sua prua); se in tutte e due c'è un contatto entro 1 s, la colpa deve andare alla stessa barca per la stessa regola. **c5**: per ogni scena F2/F3 con contatto, la scena specchiata sulle mure a sinistra; se c'è contatto, colpa alla stessa barca.
+- **F6 partenza**: passa alla tappa 3 (dichiarato ora: la fase prima del via ha regole e guida sue, nessuno dei casi noti è lì).
+
+**Criteri della tappa 2 (soglie nostre, fisse da ora):**
+- *T1:* almeno 10 contatti in F3 e in F4 per gruppo; in F5 almeno 300 barche che arrivano alla boa; c4 e c5 almeno 20 casi ciascuno sui due gruppi insieme, altrimenti si dice «misurato poco».
+- *T4 casi noti:* almeno **4 dei 6** ritrovati almeno una volta nel gruppo di guardia e di nuovo nella conferma: (1) barca che non gira entro 60 s dopo aver ceduto alla boa (voce 92); (2) discesa oltre 10 m sotto la boa dopo aver ceduto (99 b); (3) scostamento di lato oltre 40 m andando alla boa; (4) diritto allo spazio e cede lo stesso (49 B); (5) zig-zag in F3 o F5; (6) in F3s o G3 un contatto la cui colpa cambierebbe con la 17 (la sottovento sopra la sua rotta da sola di più di 5°, `G17`).
+- *Regola 17* (voce 100): come scritto sopra, «si sente mancare» con almeno 1 contatto su 10 in F3s che cambierebbe colpa, o in G3 almeno 1 colpa al giocatore su 20 scene che la 17 toglierebbe.
+- *T2* 50 scene rifatte uguali al byte; *T5* gioco invariato.
+- Misura della tappa 1 da stringere (dichiarato): «chi doveva cedere non ha ceduto» conta solo se le due barche passano a meno di una lunghezza (4,2 m), non più 6,3.
