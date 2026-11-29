@@ -108,3 +108,5 @@ Il gioco sta diventando una carriera contro rivali che si conoscono. Il mio cons
 **Chiusa il 29 novembre:** 100 (regola 17): ok di Ale secondo il criterio scritto prima; banco delle precedenze, tappa 2: 31 contatti col giocatore superato da sottovento, nessuna colpa a lui; fra rivali nessun contatto vero, non misurata. `sperimentale/voce-100/LEGGIMI.md`, `PROPOSTA-BANCO-PRECEDENZE.md`.
 
 **Chiusa il 29 novembre:** 117: controlli veloci a ogni push (`.github/workflows/controlli.yml`); K1-K5 passati, tre mutanti rossi nel controllo giusto. `PROPOSTA-VOCE-117.md` «Esito».
+
+**Chiusa il 29 novembre (sera):** 111: lettore automatico delle regate (`tests/leggi_regate.py`): 84 regate in 36 s; zig-zag 432, incollate 12, tocchi senza contatto 38 (9 staccati oltre 2 m). L4 passato solo col conto T aggiunto dopo aver visto, dichiarato. `PROPOSTA-VOCE-111.md` «Esito».
