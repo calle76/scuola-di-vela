@@ -9,7 +9,7 @@ import json, math, random
 U = {"bolina": 2.3, "lasco": 3.1, "poppa": 2.3}; HREL = {"bolina": -50, "lasco": -106, "poppa": -170}
 L, ZONA, G17 = 4.2, 12.6, 5
 FAM = ["F3", "F4", "F5", "G1", "G2", "G3"]
-SCENA2 = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.openItem(["r", 2]); __seed(P.seme); sv.setShifts(null); sv.simTime = 0;
+SCENA2 = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.openItem(["r", 2]); __seed(P.seme); sv.setShifts(null); if (P.v105 && sv.v105) sv.v105(...P.v105); sv.simTime = 0;
   const R = sv.R, D = Math.PI / 180, me = R.boats[0], av = R.boats.filter(b => !b.me), twd = sv.windAt(0, 0).twd, dt = 1 / 60;
   R.t = 120; R.phase = "race";
   const up = [Math.sin(twd * D), -Math.cos(twd * D)], lat = [Math.cos(twd * D), Math.sin(twd * D)], n1 = a => ((a % 360) + 540) % 360 - 180;

@@ -13,17 +13,18 @@
 #   Scene pulite (esito scritto ora dalle regole 10 e 11, F15 parafrasata): F1 con dA >= 10, |s| <= 3, velocità 80-110%: cede B (mure a sinistra, regola 10);
 #      F2 con g 6-12, |a| <= 2, c <= 5, velocità 90-110% e differenza <= 10 punti: sta lontana A (sopravento, regola 11). Nessun contatto; se c'è, colpa a quella.
 # Costanti nostre (ipotesi): DUR 25 s; U0 2,3 m/s (bolina, come collaudo_avversari1b); registrazione 10 al secondo.
-# Uso: python tests/banco_precedenze.py --semi 1-20 [--file cartella] [--tappa 2]   (tappa 2: tests/banco_tappa2.py)   (BROWSER=firefox; RADICE=copia del gioco)
+# Uso: python tests/banco_precedenze.py --semi 1-20 [--file cartella] [--tappa 2] [--v105 1,1,0.5]   (tappa 2: tests/banco_tappa2.py)   (BROWSER=firefox; RADICE=copia del gioco)
 #      --file: scrive un file per scena (righe B ed E, come le registrazioni ma più semplici) per guardare a mano i casi peggiori.
 import asyncio, json, os, pathlib, random, sys
 from playwright.async_api import async_playwright
 RADICE = pathlib.Path(os.environ.get("RADICE") or pathlib.Path(__file__).resolve().parent.parent)
 URL = (RADICE / "index.html").as_uri() + "#collaudo"
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+V105 = [float(x) for x in arg("--v105").split(",")] if arg("--v105") else None  # --v105 A,B[,margine]: 0/1 la guida e la giuria della voce 105 (1.3.84), margine in metri
 DUR, U0, HZ = 25, 2.3, 10
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
-SCENA = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.openItem(["r", 2]); __seed(P.seme); sv.setShifts(null); sv.simTime = 0;
+SCENA = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.openItem(["r", 2]); __seed(P.seme); sv.setShifts(null); if (P.v105 && sv.v105) sv.v105(...P.v105); sv.simTime = 0;
   const R = sv.R, D = Math.PI / 180, me = R.boats[0], av = R.boats.filter(b => !b.me), twd = sv.windAt(0, 0).twd, dt = 1 / 60;
   R.t = 120; R.phase = "race"; me.S.x += 5000; me.S.y += 5000;
   const up = [Math.sin(twd * D), -Math.cos(twd * D)], lat = [Math.cos(twd * D), Math.sin(twd * D)];
@@ -147,6 +148,7 @@ async def main():
     async with async_playwright() as pw:
         b = await getattr(pw, os.environ.get("BROWSER", "chromium")).launch(); errs = []
         async def corri(P, solo, scena=SCENA):
+            if V105: P = dict(P, v105=V105)  # voce 105: interruttori della guida e della giuria (e margine), uguali in tutte le corse della scena
             pg = await b.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
             await pg.goto(URL); await pg.wait_for_timeout(150); r = await pg.evaluate(scena, [P, solo]); await pg.close(); return r
         for s in range(a, z + 1):
