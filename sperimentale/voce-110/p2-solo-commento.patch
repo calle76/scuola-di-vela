@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1157,7 +1157,7 @@
+     }
+   }
+ 
+-  // ---- semaforo e contatti ----
++  // ---- semaforo e contatti (voce 110, P2: patch che cambia solo un commento) ----
+   // semaforo di precedenza sullo scafo del giocatore (facoltativo, solo 1b): R.sem = "rosso" (devi lasciare strada), "verde" (hai la precedenza) o null.
+   // Compare con un'altra barca (non finita né scuffiata) entro SEM_ON m che si avvicina; resta SEM_TENUTA s dopo l'ultimo avvicinamento, fino a SEM_OFF m.
+   const SEM_ON = 8, SEM_OFF = 10, SEM_TENUTA = 2; // ipotesi nostre

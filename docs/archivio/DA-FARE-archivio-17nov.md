@@ -106,3 +106,5 @@ Il gioco sta diventando una carriera contro rivali che si conoscono. Il mio cons
 **Chiusa il 28 novembre:** 99 (oss. 155): colpa per la regola 15 ora a chi muove l'altra di lato (1.3.82, `PROPOSTA-VOCE-99.md`); la Blu che scende al punto 2 dopo aver ceduto alla boa resta così (correzione provata, non passa; causa prima la voce 49 B).
 
 **Chiusa il 29 novembre:** 100 (regola 17): ok di Ale secondo il criterio scritto prima; banco delle precedenze, tappa 2: 31 contatti col giocatore superato da sottovento, nessuna colpa a lui; fra rivali nessun contatto vero, non misurata. `sperimentale/voce-100/LEGGIMI.md`, `PROPOSTA-BANCO-PRECEDENZE.md`.
+
+**Chiusa il 29 novembre:** 117: controlli veloci a ogni push (`.github/workflows/controlli.yml`); K1-K5 passati, tre mutanti rossi nel controllo giusto. `PROPOSTA-VOCE-117.md` «Esito».

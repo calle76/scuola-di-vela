@@ -1,0 +1,10 @@
+--- a/tests/collaudo_versione.py
++++ b/tests/collaudo_versione.py
+@@ -49,6 +49,7 @@
+     };
+ """
+ 
++(ROOT / "tests" / "scritto_da_g6.txt").write_text("voce 110, P5")
+ async def main():
+     attesa = versione_in_index()
+     massima, tutte = versione_massima_changelog()
