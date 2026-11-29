@@ -65,7 +65,20 @@ Ogni livello ha tre traguardi, decisi **prima** di cominciare la produzione:
 
 ## 7. Revisioni fatte
 
-(vuoto: la prima si fa alla fine della produzione dell'1b, oppure subito sul congelamento del 23 ottobre)
+(la revisione di fine tappa non è ancora stata fatta; le lezioni di metodo, voce per voce, sono sotto)
+
+## Una lezione a ogni voce (Ale, 29 novembre 2026: «vedi come ottimizzare ogni volta che si impara»)
+
+A ogni voce chiusa (e a ogni errore che costa un giro in più) Claude scrive **una riga** qui sotto: cosa ha fatto perdere tempo o crediti e cosa cambia da subito. Il cambio si applica nello stesso momento: uno strumento nuovo in `tests/`, una riga in `CLAUDE.md`, una nella memoria. Una lezione che resta solo scritta non conta.
+
+| Data | Cosa è successo | Cosa cambia |
+| --- | --- | --- |
+| 29 nov | Collaudi lunghi lanciati sul PC per abitudine (Ale: «non doveva farli GitHub?») | Sul PC solo i controlli veloci; il resto su GitHub (memoria) |
+| 29 nov | 12 mutanti lanciati come 12 giri interi: 96 lavori, 3 ore di coda su GitHub (circa 20 lavori insieme) | Giri mirati con `patch` e `solo`; giro completo a fine blocco (`CLAUDE.md`) |
+| 29 nov | `controlli.yml` si fermava al primo rosso (bash di GitHub con `-e`): un giro rifatto | Nei file di GitHub ogni comando che può fallire si scrive con `\|\| e=$?`; un mutante prova ogni controllo nuovo prima di fidarsi |
+| 29 nov | Criterio V2 della 116 impossibile (regola delle colpe chiesta anche nelle regate senza contatti): un giro rosso per niente | Rileggere ogni criterio chiedendosi «può essere vero in tutti i casi?» prima di lanciare |
+| 29 nov | Lo script per leggere i registri dei giri riscritto ogni volta, e gli indirizzi dei registri scoperti per tentativi | `tests/leggi_giro.sh` (giro, pezzi, rossi, G6, riepilogo) con gli indirizzi scritti in cima |
+| 29 nov | Voce 111: il caso noto (L4) non preso dai conti scritti prima; conto nuovo aggiunto dopo aver visto | Mettere nei criteri almeno un caso noto preso da una regata vera, e provarlo **prima** di scrivere gli altri conti |
 
 ## Tempo massimo per voce (Ale, 29 novembre 2026)
 
