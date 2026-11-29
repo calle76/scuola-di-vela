@@ -47,3 +47,17 @@ Letture: `python3 -I tests/banco_leggi106.py --banco SPENTA/patch.txt ACCESA/pat
 - OK: `contatto_vero`, `semaforo`, `regola21`, `registratore_barche`. `giri` K1 4 su 30 (difetto noto accettato nella 1.3.84, tutti giri veri).
 - Rossi dei confronti al bit (il conteggio dei contatti cambia, quindi cambiano le regate): `regole_15_16` R3 e `regola18` Z1 «regate della Scuola: 9 su 12 identiche a v1.3.82» (con la sola 105 erano verdi: li cambia la 106); `coach` K1 regata 2604-3 (arrivi diversi dal riferimento v1.3.84).
 - Valgono per 0,5 m, che non passa: **da rifare col margine scelto (1 o 2 m)**, e se la 106 entra i riferimenti al bit passano alla 1.3.85, controllando prima che la Scuola non peggiori (le 3 regate della Scuola diverse vanno guardate una per una).
+
+### Esito per 1 e 2 m (letti il 29 nov pomeriggio; spenta del banco: 46254788096 e 46254790632)
+
+| | 1 m | 2 m |
+| --- | --- | --- |
+| N2 banco (ritocchi dopo uno stacco vero, contati) | 116 su 116, 119 su 119 | 2 su 2, 4 su 4 (**pochi casi**: nel banco gli scafi arrivano di rado a 2 m) |
+| N3 banco (senza stacco: contatti in più; struscio) | 0 su 1067 e 1099; 0 | 0 su 1181 e 1215; 0 |
+| N4 regate, contatti (guardia, conferma) | +4,8%, +6,1% | +3,6%, +3,4% |
+| N4 regate, colpa del pilota | +7,8% (129 -> 139), +1,9% (162 -> 165) | +6,2% (129 -> 137), +3,7% (162 -> 168) |
+| N5 coppie a meno di 10 s (soglia 4) | 11, 13: NO | 8, 7: NO |
+| N5 riletta (stessa regola e stessa barca in colpa; proposta, NON approvata da Ale) | 3, 2 | 0, 0 |
+| N6 banco precedenze, F5 alla boa (soglia +10%) | 58 -> 66 (+14%): NO | 58 -> 64 (+10,3%): NO di poco |
+
+Le altre famiglie del banco delle precedenze sono uguali (F1-F4, G1-G3); 5 e 4 scene diverse su 2200. Le righe K1-K7 di `banco_voce105.py` sono i criteri della 105, qui non contano.
