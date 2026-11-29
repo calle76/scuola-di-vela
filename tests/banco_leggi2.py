@@ -2,10 +2,14 @@
 # docs/PROPOSTA-BANCO-PRECEDENZE.md, «Tappa 2»: T1 (contatti F3 e F4 >= 10, F5 >= 300 barche alla boa, c4 e c5 >= 20 casi), T4 (4 casi noti su 6), regola 17.
 import statistics
 S = globals()["S"]; NP = globals()["NP"]
+# contatti nel primo secondo: barche messe in acqua già sovrapposte (F3 con 3 m dietro, meno di una lunghezza); si contano a parte e non entrano
+# in statistiche né controlli (dichiarato dopo aver visto i due gruppi: erano tutti i contatti di F3 nella guardia, 14 su 18 nella conferma)
+SOVR = sum(1 for s in S for c in s["cont"] if c["t"] < 1)
+for s in S: s["cont"] = [c for c in s["cont"] if c["t"] >= 1]; s["ctl"] = [x for x in s["ctl"] if x.get("t", 9) >= 1]
 med = lambda v: round(statistics.median(v), 1) if v else None
 peggio = []
 def grave(s, p, testo): peggio.append((p, s["seme"], s["fam"], testo))
-print(f"scene lette: {len(S)} (semi {min(s['seme'] for s in S)}-{max(s['seme'] for s in S)}), tappa 2")
+print(f"scene lette: {len(S)} (semi {min(s['seme'] for s in S)}-{max(s['seme'] for s in S)}), tappa 2; contatti nel primo secondo (barche messe sovrapposte, esclusi): {SOVR}")
 NOMI = {"F3": "sorpasso da dietro, stesse mure", "F4": "virata davanti", "F5": "boa", "G1": "incrocio, giocatore mure a dritta che tiene la rotta",
         "G2": "incrocio, giocatore mure a sinistra che non cede", "G3": "il rivale supera il giocatore da sottovento"}
 noti = {k: 0 for k in range(1, 7)}; tot = {}

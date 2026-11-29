@@ -10,18 +10,18 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 92 | **Collaudi rossi rimasti:** `avversari1b` scenario 5 in Firefox (7 su 10): causa trovata e correzione provata (9 su 10) ma rivali non arrivati +7 e +4 su 900 regate: **ferma fino al banco** (Ale, 28 nov; voce 102); `suoni_si_sentono` H5 a volte, `regola21` K3 (Firefox, a volte) | `PROPOSTA-VOCE-92-BOA.md` | Opus |
-| 100 | **Regola 17: misurata, non conviene** (1 contatto su 900 regate cambierebbe colpa, mai del giocatore). Si riguarda col banco (voce 102, famiglia F3s) prima di chiuderla | `sperimentale/voce-100/LEGGIMI.md`, `PROPOSTA-BANCO-PRECEDENZE.md` | — |
+| 92 | **Collaudi rossi rimasti:** `avversari1b` scenario 5 in Firefox (7 su 10): causa trovata e correzione provata (9 su 10) ma rivali non arrivati +7 e +4 su 900 regate: **ferma fino al banco** (Ale, 28 nov); il banco (tappa 2) la ritrova: circa 1 barca su 6 che cede alla boa non gira entro 60 s; `suoni_si_sentono` H5 a volte, `regola21` K3 (Firefox, a volte) | `PROPOSTA-VOCE-92-BOA.md` | Opus |
+| 100 | **Regola 17: secondo il criterio scritto si chiude** (banco, tappa 2: 31 contatti col giocatore superato da sottovento, nessuna colpa a lui; fra rivali nessun contatto vero, non misurata): **aspetta l'ok di Ale per toglierla** | `sperimentale/voce-100/LEGGIMI.md`, `PROPOSTA-BANCO-PRECEDENZE.md` | — |
 | 101 | **Oss. 156, marcatura:** decisa nel brainstorming (28 nov): marcano i 2-3 rivali veri della storia e il Coach lo dice quando comincia; si fa con la storia (voce 103, tappa 5) | `CARRIERA.md` §7, `PROPOSTA-MARCATURA.md` | Opus |
-| 49 | **Regola 18:** versione A fatta (1.3.49); la B (rivali che danno spazio) «non ora», si decide con Z7 sulle regate di Ale e Lucio | `PROPOSTA-REGOLA-18.md`, `-18-B.md` | Opus |
+| 49 | **Regola 18:** versione A fatta (1.3.49); la B (rivali che danno spazio) «non ora»; il banco (tappa 2): più di 1 barca su 4 con diritto allo spazio cede lo stesso, si decide con Z7 sulle regate di Ale e Lucio | `PROPOSTA-REGOLA-18.md`, `-18-B.md` | Opus |
 
 ## 2. Proposte scritte: aspettano il via o una decisione
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 102 | **Banco delle precedenze:** **tappa 1 fatta** (29 nov, F1 e F2, `tests/banco_precedenze.py`, `banco_leggi.py`); prossima la tappa 2 (F3-F6, F3s, col giocatore, c4-c5), poi le voci 92 e 100 | `PROPOSTA-BANCO-PRECEDENZE.md` «Esito della tappa 1» | Opus |
+| 102 | **Banco delle precedenze:** tappe 1 e 2 fatte (29 nov; 4400 scene); resta la tappa 3 (partenza, F3 e F4 con contatti veri, c5) | `PROPOSTA-BANCO-PRECEDENZE.md` «Esito della tappa 1» e «della tappa 2» | Opus |
 | 104 | **Zig-zag di chi «ci ripensa»** (banco, tappa 1): circa 1 scena su 5 delle stesse mure affiancate, fino a 50 cambi di idea in 25 s, 5,7 s persi; proposta da scrivere (memoria della decisione) | `PROPOSTA-BANCO-PRECEDENZE.md` «Esito», problema 1 | Opus |
-| 105 | **Nell'incrocio chi ha la precedenza scansa all'ultimo verso chi gli sta già passando dietro** (banco): metà dei contatti dell'incrocio, colpa a lui per la 16; proposta da scrivere | `PROPOSTA-BANCO-PRECEDENZE.md` «Esito», problema 2 | Opus |
+| 105 | **Chi ha la precedenza scansa all'ultimo e prende la 16** (banco): metà dei contatti dell'incrocio fra rivali e, **col giocatore che non cede, 9 contatti su 10 con la colpa al rivale** (il semaforo dava rosso): chi non rispetta la precedenza ci guadagna. Proposta da scrivere, **la più urgente** | `PROPOSTA-BANCO-PRECEDENZE.md` «Esito» delle tappe 1 e 2 | Opus |
 | 103 | **Carriera per tutti i livelli** (forma e ordine decisi il 28 nov): **tappa (a) fatta (1.3.83)**; prossimo il banco (102) e il resto nell'ordine di `CARRIERA.md` §11; ogni tappa con le due fermate | `PROPOSTA-CARRIERA-TAPPA-A.md`, `CARRIERA.md` §10-11 | Opus |
 | 2 | **Avversari:** bolina, vento sporco e caso 81 chiusi; oss. 147 e 150 lasciate così. Si riapre se nelle regate di Ale e Lucio gli esperti sono troppo facili | `PROPOSTA-AVVERSARI-BOLINA.md` §17-18, `-DERIVA.md` §13 | Opus |
 | 74 | **Storico dei rivali:** fatti passo 1, frase del Coach, marcatura; resta (consigliata) la riga a fine torneo | `PROPOSTA-STORICO-RIVALI.md`, `PROPOSTA-MARCATURA.md` | Opus |

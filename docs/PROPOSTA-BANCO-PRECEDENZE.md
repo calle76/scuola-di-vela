@@ -148,3 +148,35 @@ Stesso generatore (`--tappa 2`), stessa regata nei salti, stessa registrazione. 
 - c3: la registrazione è a 10 al secondo; nei 9 «falliti» (tutti G3) la precedenza cambiava nello stesso passo del contatto. Ora si guarda anche la riga subito dopo, e i casi «cambio nell'istante del contatto» si contano a parte.
 - c5 anche in G3 (stesse mure, col giocatore): in F3 non c'erano contatti, quindi 0 casi.
 - F5: tempo perso tolto (dopo il giro la misura verso la boa non vale) e zig-zag alla boa non contato fra i casi noti (si confonde con le virate del giro).
+
+## Esito della tappa 2 (29 novembre 2026, Opus)
+
+Giri «Misura» (Chromium, strumento corretto): 46210386522 guardia 10001-11200, 46210394023 conferma 11201-12400, 46210401138 ripetizione 10001-10050 (**50 su 50 uguali al byte**). 1200 scene per gruppo, nessun errore di pagina. Dichiarato dopo aver visto i due gruppi: i contatti del primo secondo (18 e 16, quasi tutti F3 messe a 3 m, meno di una lunghezza) sono barche messe in acqua sovrapposte e il lettore li toglie da statistiche e controlli; da lì venivano anche i 7 c1 falliti e i 2 casi «regola 17».
+
+| | guardia | conferma |
+| --- | --- | --- |
+| G2: tu mure a sinistra non cedi; contatti, colpa al rivale (16) | 124, **113** | 140, **123** |
+| G1: tu mure a dritta tieni la rotta; contatti | 0 | 0 |
+| G3: il rivale ti supera da sottovento; contatti, colpe a te | 14, 0 | 17, 0 |
+| F3 sorpasso fra rivali; contatti veri | 0 | 4 (regola 11) |
+| F4 virata davanti; contatti veri | 3 (tutti 16 alla mure a dritta) | 0 |
+| F5 barche alla boa; girate entro 60 s | 497; 411 | 495; 411 |
+| (1) ha ceduto alla boa e non gira entro 60 s | 86 | 84 |
+| (2) ha ceduto e scende oltre 10 m sotto la boa | 129 | 115 |
+| (3) oltre 40 m di lato andando alla boa | 27 | 24 |
+| (4) ha diritto allo spazio e cede lo stesso (≥ 1 s) | 140 | 136 |
+| (5) zig-zag in F3 / G3 | 88 / 77 barche | 97 / 98 barche |
+| c2 / c2s semaforo / c3 / c4 / c5 (casi, falliti) | 43/0, 9/2, 29/0, 166/1, 2/2 | 47/0, 15/2, 25/0, 187/1, 5/0 |
+
+**Criteri.** T1 **non passa** per F3 (0 e 4 contatti veri) e F4 (3 e 0): i rivali che sorpassano o virano davanti quasi non si toccano, quindi lì la giuria è misurata poco; F5 sì (497 e 495 barche); c4 sì (353 casi); **c5 misurato poco** (7 casi). T4: **5 casi noti su 6** ritrovati in tutti e due i gruppi (1, 2, 3, 4 alla boa; 5 lo zig-zag); il 6 (regola 17) no: nessun contatto vero in F3s. T2 sì, T5 sì (gioco non toccato).
+
+**Problemi trovati (veri):**
+1. **Chi non cede viene premiato (G2, voce 105 dal lato del giocatore):** tu mure a sinistra vai dritto, il rivale mure a dritta scansa all'ultimo verso di te e la giuria dà a lui la 16 in circa 9 contatti su 10 (113 su 124, 123 su 140); a te la 10 solo 11 e 17 volte. Il semaforo ti dava rosso: in 4 dei 24 casi in cui il semaforo è rimasto fisso nei 2 s prima, diceva rosso e la colpa è andata al rivale. Stesso meccanismo dell'incrocio fra rivali della tappa 1 e dei 3 contatti veri di F4.
+2. **Alla boa i casi noti sono frequenti:** circa 1 barca su 6 che ha ceduto non gira entro 60 s (voce 92), 1 su 4 scende oltre 10 m sotto la boa (99 b), 1 su 20 va oltre 40 m di lato, e **più di 1 su 4 ha diritto allo spazio e cede lo stesso** (49 B). Tempo mediano del giro 36 s.
+3. **Zig-zag anche nei sorpassi:** circa 1 barca su 5 in F3 e G3.
+
+**Giuria:** coerente dove si è potuto guardare (c2 90 casi senza errori, c3 54 senza errori, di cui 25 con il cambio di precedenza nello stesso istante del contatto, c4 2 su 353). **Regola 17 (voce 100):** col giocatore superato da sottovento 31 contatti, nessuna colpa a te: sotto la soglia scritta, quindi secondo il criterio la voce 100 si chiude; fra rivali (F3s) non c'è stato nessun contatto vero, cioè non misurata.
+
+**Tipi di contatto verificati per il Coach:** resta solo l'incrocio con la regola 10 (tappa 1). I contatti di G3 (regola 15 al rivale che supera da sottovento e tocca) sono coerenti ma non guardati a mano uno per uno.
+
+**Resta per la tappa 3:** F6 partenza; F3 e F4 con contatti veri (barche messe da una lunghezza in su ma più convergenti); c5 con più casi.
