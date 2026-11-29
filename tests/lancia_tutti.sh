@@ -248,13 +248,14 @@ nota() {
 # Un nome di file sicuro per l'uscita salvata di un collaudo.
 safe_name() { echo "$1" | sed -E 's/[^A-Za-z0-9_.-]+/_/g'; }
 
-# Filtra con --solo (sottostringa nel nome).
+# Filtra con --solo (sottostringa nel nome; dal 29 nov 2026 anche piu' testi separati da «,», per esempio --solo regole_15_16,regola18).
 FILTERED=()
+IFS=',' read -r -a PEZZI_SOLO <<< "$SOLO"
 for t in "${TESTS[@]}"; do
-    name="${t%%|*}"
-    if [ -z "$SOLO" ] || [[ "$name" == *"$SOLO"* ]]; then
-        FILTERED+=("$t")
-    fi
+    name="${t%%|*}"; tieni=0
+    [ -z "$SOLO" ] && tieni=1
+    for x in "${PEZZI_SOLO[@]}"; do [[ -n "$x" && "$name" == *"$x"* ]] && tieni=1; done
+    [ "$tieni" = 1 ] && FILTERED+=("$t")
 done
 if [ "${#FILTERED[@]}" = 0 ]; then
     echo "nessun collaudo corrisponde a --solo $SOLO" >&2
