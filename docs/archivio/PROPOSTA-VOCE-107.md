@@ -1,5 +1,7 @@
 # Voce 107: Allenamento corto, con più giri
 
+**Scartata da Ale (29 nov 2026): «scartiamo l'idea, mi sembra già che complichi le cose».** Era nata come modo leggero per registrare più giri di boa; anche la versione ridotta (solo percorso corto) non è stata voluta.
+
 *Proposta, fermata 1 (29 novembre 2026). Nessuna riga di codice nel gioco finché Ale non dà il via.*
 
 ## Perché
