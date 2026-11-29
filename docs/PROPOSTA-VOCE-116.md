@@ -59,3 +59,18 @@ Se una regola si rompe, aggiunge una riga a `R.inv` (`{ t, regola, barca, valore
 ## Lavoro
 
 Mezza giornata: la funzione (circa 40 righe), l'aggancio `__sv` per il mutante, il collaudo, una colonna nel banco, un giro GitHub per V4 e V5. Opus.
+
+## Esito (29 novembre 2026 sera, fermata 2)
+
+Fatta nella **1.3.86** (`js/regate.js`, sezione «invarianti»; `tests/collaudo_invarianti.py` in `lancia_tutti.sh`). **Cambio dichiarato:** i mutanti di V3 sono patch (`sperimentale/mutanti/i1.patch`, `i4.patch`) invece di un aggancio `__sv`: il gioco non ha codice in più per romperlo apposta.
+
+| # | Risultato |
+| --- | --- |
+| V1 | Giro completo 46285105199: confronti al bit (`regole_15_16`, `regola18`, `coach`, `storico_rivali` alla v1.3.85), `polare`, `raffiche`, `impronta1b` tutti verdi: il gioco non cambia |
+| V2 | **Criterio sbagliato, corretto dopo il giro e dichiarato** (commit c06197c): chiedeva I2 in ogni regata, ma una regata senza contatti non ha niente da controllare (7 regate su 80). Ora I2 conta solo in tutto (almeno 20): 152 contatti in 80 regate; I1v 178 217 coppie vicine. Rilanciato da solo (46294250324): verde |
+| V3 | i1 (spinta tolta): I1 in 4 regate su 4 sul PC e in tutti e due i browser su GitHub (P3 della voce 110); i4 (lato +2): I4. **2 su 2** |
+| V4 | Semi 1-20: **0 righe** in Chromium e Firefox. **Misura in più** (giro «Misura» 46294387211 e 46294390382, semi 21-420 Chromium e 21-220 Firefox, 1200 regate, 2052 contatti, nessun errore della pagina): **I1 rotta in 22 regate** (16 in Chromium, 6 in Firefox), sempre per un solo passo, scafi dentro di 5,5-14,1 cm dopo la spinta di `contacts`; 18 su 22 col giocatore (il pilota). Le altre cinque regole mai. **Difetto vero, piccolo (1/60 s, non si vede): voce 123.** La soglia di 5 cm non si cambia |
+| V5 | 167-178 s per 80 regate su GitHub: sotto i 15 minuti |
+| V6 | ogni riga dice regola, istante, barca e valore (per esempio «I1 a 2.783 s, Tu: dentro Rossa di 0.124 m») |
+
+Nei mutanti della voce 115 le invarianti vedono m11 (penalità di 5 s: I2, 80 righe) e fanno comparire I1 con m01, m02 e m05.

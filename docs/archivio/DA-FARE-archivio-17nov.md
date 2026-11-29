@@ -110,3 +110,6 @@ Il gioco sta diventando una carriera contro rivali che si conoscono. Il mio cons
 **Chiusa il 29 novembre:** 117: controlli veloci a ogni push (`.github/workflows/controlli.yml`); K1-K5 passati, tre mutanti rossi nel controllo giusto. `PROPOSTA-VOCE-117.md` «Esito».
 
 **Chiusa il 29 novembre (sera):** 111: lettore automatico delle regate (`tests/leggi_regate.py`): 84 regate in 36 s; zig-zag 432, incollate 12, tocchi senza contatto 38 (9 staccati oltre 2 m). L4 passato solo col conto T aggiunto dopo aver visto, dichiarato. `PROPOSTA-VOCE-111.md` «Esito».
+
+**Chiuse il 29 novembre (sera):** 116 (1.3.86, invarianti; V2 corretto dopo il giro e dichiarato; I1 rotta in 22 regate su 1200 → voce 123), 110 (collaudi su GitHub con patch: P2, P3, P5 sì; P1 sul giro di stanotte). `PROPOSTA-VOCE-116.md`, `PROPOSTA-VOCE-110.md` «Esito».
+**Chiusa il 29 novembre (sera):** 115 (mutanti): 12 su 12 visti; m03 solo dai confronti al bit (voce 124), m08 solo da `collaudo_regola18` (lungo). `PROPOSTA-VOCE-115.md` «Esito».

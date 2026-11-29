@@ -51,3 +51,26 @@ L'elenco dei mutanti diventa parte del **banco completo** (voce 102): a ogni ver
 ## Cosa serve da Ale
 
 Il via; se vuole, mutanti da aggiungere fra i difetti visti giocando.
+
+## Esito (29 novembre 2026 sera)
+
+Dodici mutanti in `sperimentale/mutanti/m01-m12` (una o due righe di `js/regate.js` ciascuno), lanciati col giro dei collaudi con la patch (voce 110), **veloce**, Chromium e Firefox (giri 46285466525-46285501457). **Cambio dichiarato:** banco e regate del giro «Misura» non sono stati lanciati; solo i collaudi. Il rumore da togliere: `collaudo_invarianti` era rosso anche sul gioco com'è per il criterio V2 sbagliato (corretto dopo), e i collaudi dei suoni cadono a volte da soli. Qui sotto, per ogni mutante, i collaudi che lo vedono **per quello che controllano** e, a parte, i soli confronti al bit (`coach`, `storico_rivali`: vedono qualunque cambio delle regate, non dicono cosa è rotto).
+
+| Mutante | Lo vedono | Solo confronti al bit? |
+| --- | --- | --- |
+| m01 regola 10 rovesciata | `regole`, `regole_15_16`, `contatto_senza_colpa`, `avversari_deriva`, `freccia`, `partenze`, `giri_avversari`, `storico_frase`, invarianti I1 | no |
+| m02 regola 16 spenta | `regole_15_16`, `avversari_deriva`, `giri_avversari` (Chromium), invarianti I1 (1 riga) | no |
+| m03 43.1(a) spenta | **solo `coach` e `storico_rivali`** (più `timone2` in Firefox, che non c'entra) | **sì: cieco** ai controlli della regola |
+| m04 contatto senza fine | `regola21`, `regole_15_16`, `freccia`, `giri`, `deriva_superata` (Firefox) | no |
+| m05 stacco 10 cm | `contatto_vero` (Firefox), `contatto_senza_colpa`, `giri`, `giri_avversari`, `regole_15_16`, `freccia`, `moviola`, `partenze`, `storico_frase`, invarianti I1 | no |
+| m06 i rivali non cedono | `avversari_deriva`, `regole_15_16`, `freccia`, `giri_avversari`, `storico_frase` | no |
+| m07 scansa dalla parte sbagliata | `regole_15_16`, `freccia`, `partenze` e `giri_avversari` (Firefox) | no |
+| m08 zona di 2 lunghezze | **nessuno nel giro veloce**; giro mirato `solo=regola18` con la patch (46300719192): `collaudo_regola18` rosso, casi C9, C12, C13 (chi deve lo spazio alla boa) | no, ma solo da un collaudo lungo, fuori dal giro veloce |
+| m09 giro di penalità a 180° | `giri`, `storico_frase` | no |
+| m10 anticipo non visto | `segnali`, `segnali_deriva`, `riquadro_bandiere`, `suoni`, `freccia`, `storico_frase` | no |
+| m11 penalità di 5 s | `regole_15_16`, `freccia`, invarianti I2 (80 righe) | no |
+| m12 semaforo verde a chi cede | `semaforo`, `regole_15_16` | no |
+
+**U1:** 12 su 12 visti da almeno un collaudo (m08 solo da un collaudo lungo). **U2:** tabella qui sopra. **U3:** m03 (43.1(a)) è visto solo dai confronti al bit: serve un controllo che guardi la regola (il banco G2, criterio K1 della voce 105, non è nel giro dei collaudi): **voce 124**. **U4:** il gioco senza mutanti, nello stesso giro, ha solo i rossi noti (giro della 1.3.86).
+
+**Lezione di metodo:** 12 giri interi in parallelo sono 96 lavori e tre ore di coda; d'ora in poi un mutante si prova sui collaudi che lo riguardano più un confronto al bit (`CLAUDE.md`, `METODO.md`).

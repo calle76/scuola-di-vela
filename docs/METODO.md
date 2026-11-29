@@ -78,6 +78,8 @@ A ogni voce chiusa (e a ogni errore che costa un giro in più) Claude scrive **u
 | 29 nov | `controlli.yml` si fermava al primo rosso (bash di GitHub con `-e`): un giro rifatto | Nei file di GitHub ogni comando che può fallire si scrive con `\|\| e=$?`; un mutante prova ogni controllo nuovo prima di fidarsi |
 | 29 nov | Criterio V2 della 116 impossibile (regola delle colpe chiesta anche nelle regate senza contatti): un giro rosso per niente | Rileggere ogni criterio chiedendosi «può essere vero in tutti i casi?» prima di lanciare |
 | 29 nov | Lo script per leggere i registri dei giri riscritto ogni volta, e gli indirizzi dei registri scoperti per tentativi | `tests/leggi_giro.sh` (giro, pezzi, rossi, G6, riepilogo) con gli indirizzi scritti in cima |
+| 29 nov | Un segnaposto («RISULTATI_DA_SCRIVERE») è entrato nel `CHANGELOG.md` della 1.3.86 col commit, e un'intestazione di `STATO.md` rovinata da una sostituzione automatica | Segnaposti sempre in MAIUSCOLO_CON_TRATTINI; prima di ogni commit `git diff --cached \| grep -E '[A-Z]{3,}_[A-Z_]{3,}'`, e le righe cambiate da uno script si rileggono |
+| 29 nov | I registri di GitHub stavano anche su indirizzi `productionresultssa31-32`, fuori dall'elenco: due giri letti a metà | `leggi_giro.sh` dice di dichiarare da 0 a 39 |
 | 29 nov | Voce 111: il caso noto (L4) non preso dai conti scritti prima; conto nuovo aggiunto dopo aver visto | Mettere nei criteri almeno un caso noto preso da una regata vera, e provarlo **prima** di scrivere gli altri conti |
 
 ## Tempo massimo per voce (Ale, 29 novembre 2026)

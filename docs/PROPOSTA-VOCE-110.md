@@ -36,3 +36,15 @@ La regola è «si committa solo a collaudi verdi», ma il giro completo su GitHu
 ## Lavoro
 
 Un'ora: dieci righe nel file, un giro senza patch (P1, si può usare il giro notturno), due giri corti con `solo` (P2, P3), la controprova di G6. Sonnet basta.
+
+## Esito (29 novembre 2026 sera)
+
+`collaudi.yml` accetta `-f patch=…` (con `solo` e `veloce`), il riepilogo nomina la patch in cima, G6 confronta lo stato prima e dopo i collaudi, e giri con patch diverse non si fermano a vicenda.
+
+| # | Risultato |
+| --- | --- |
+| P1 | Da vedere sul primo giro notturno senza patch col file nuovo (il giro della 1.3.86, 46285105199, era ancora col file vecchio). Il giro mirato 46294250324 (senza patch, `solo=invarianti`) col file nuovo: verde |
+| P2 | Patch che cambia solo un commento (46285317132): stessi rossi del giro senza patch (`avversari1b`, `registrazioni_ricche`, `triangolo` in Firefox, `coach_regata` in Chromium, `invarianti` per il criterio V2), più `suoni_si_sentono` che a volte cade da solo (nel giro senza patch era caduto `suoni_zoom`): **sì** |
+| P3 | `i1.patch` con `solo=invarianti` (46285320888): rosso in Chromium e Firefox, con righe I1 (V4): **2 su 2** |
+| P4 | nel registro di ogni pezzo c'è il `git diff --stat` della patch (letto): sì; la riga «Con la patch …» del riepilogo della pagina non l'ho letta (il riepilogo non si scarica coi registri): **in parte** |
+| P5 | patch che fa scrivere un file a `collaudo_versione` (46285324131): G6 rosso nel pezzo 1 di tutti e due i browser, «?? tests/scritto_da_g6.txt»: **sì** |

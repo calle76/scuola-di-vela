@@ -2,7 +2,7 @@
 # Legge per intero un giro di collaudi.yml su GitHub (29 novembre 2026, «ottimizzare ogni volta che si impara»): scarica il registro di ogni
 # pezzo in tests/output/giri/NOME/ (fuori da git) e stampa, pezzo per pezzo, browser, parte, i collaudi FALLITI, il controllo G6 e il riepilogo.
 # Uso: bash tests/leggi_giro.sh ID_DEL_GIRO NOME [--dettaglio]   (--dettaglio: anche il testo dei falliti, dei «da controllare» e dei noti)
-# Da Claude Code serve uscire dalla sandbox verso github.com, api.github.com e productionresultssa0..19.blob.core.windows.net (dove GitHub tiene i registri).
+# Da Claude Code serve uscire dalla sandbox verso github.com, api.github.com e productionresultssaN.blob.core.windows.net (dove GitHub tiene i registri; N visti da 0 a 32: dichiararli tutti, da 0 a 39).
 r=$1; n=$2; D="$(dirname "$0")/output/giri/$n"; mkdir -p "$D"
 echo "=== $n (giro $r): $(gh run view "$r" --json conclusion --jq .conclusion)"
 gh api "repos/calle76/scuola-di-vela/actions/runs/$r/jobs" --paginate --jq '.jobs[] | "\(.id)\t\(.name)\t\(.conclusion)"' | while IFS=$'\t' read -r id nome concl; do
