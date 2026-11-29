@@ -13,7 +13,7 @@
 #   Scene pulite (esito scritto ora dalle regole 10 e 11, F15 parafrasata): F1 con dA >= 10, |s| <= 3, velocità 80-110%: cede B (mure a sinistra, regola 10);
 #      F2 con g 6-12, |a| <= 2, c <= 5, velocità 90-110% e differenza <= 10 punti: sta lontana A (sopravento, regola 11). Nessun contatto; se c'è, colpa a quella.
 # Costanti nostre (ipotesi): DUR 25 s; U0 2,3 m/s (bolina, come collaudo_avversari1b); registrazione 10 al secondo.
-# Uso: python tests/banco_precedenze.py --semi 1-20 [--file cartella] [--tappa 2] [--v105 1,1,0.5] [--v104 1,2]   (tappa 2: tests/banco_tappa2.py)   (BROWSER=firefox; RADICE=copia del gioco)
+# Uso: python tests/banco_precedenze.py --semi 1-20 [--file cartella] [--tappa 2] [--fam G2] [--v105 1,1,0.5] [--v104 1,2]   (tappa 2: tests/banco_tappa2.py)   (BROWSER=firefox; RADICE=copia del gioco)
 #      --file: scrive un file per scena (righe B ed E, come le registrazioni ma più semplici) per guardare a mano i casi peggiori.
 import asyncio, json, os, pathlib, random, sys
 from playwright.async_api import async_playwright
@@ -23,6 +23,7 @@ arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 V105 = [float(x) for x in arg("--v105").split(",")] if arg("--v105") else None
 V104 = [float(x) for x in arg("--v104").split(",")] if arg("--v104") else None  # --v104 M,T: voce 104 (PROPOSTA-VOCE-104.md), M 0 spenta, 1 A, 2 B, 3 A+B; T = T_MEM in s. Le scene escono con «mot»: i motivi dei cambi di idea  # --v105 A,B[,margine]: 0/1 la guida e la giuria della voce 105 (1.3.84), margine in metri
 DUR, U0, HZ = 25, 2.3, 10
+FAMIGLIA = arg("--fam")  # voce 124: per esempio --fam G2 (tappa 2) per lanciare solo quei semi
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
 SCENA = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.openItem(["r", 2]); __seed(P.seme); sv.setShifts(null); if (P.v105 && sv.v105) sv.v105(...P.v105); if (P.v104 && sv.v104) sv.v104(...P.v104); sv.simTime = 0;
@@ -155,6 +156,7 @@ async def main():
             pg = await b.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
             await pg.goto(URL); await pg.wait_for_timeout(150); r = await pg.evaluate(scena, [P, solo]); await pg.close(); return r
         for s in range(a, z + 1):
+            if FAMIGLIA and FAMIGLIA != (("F2" if s % 2 == 0 else "F1") if tappa == 1 else T2.FAM[s % 6]): continue  # --fam: solo i semi di una famiglia (voce 124)
             if tappa == 1:
                 P = parametri(s); ins = await corri(P, None); soli = {"A": await corri(P, "A"), "B": await corri(P, "B")}
                 if cart: file_scena(cart, P, ins)
