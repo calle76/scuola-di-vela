@@ -19,7 +19,7 @@ FINE = """
   const dt = 1 / 60; let n = 0;
   while (R.t < LIM && R.phase !== 'done' && n < LIM * 60 + 7200){ if (R.boats[0].fin === null) sv.pilota(dt); sv.run(dt, 1); n++; }
   for (let j = 0; j < 30; j++) sv.run(dt, 1);
-  return { inv: R.inv || [], conti: R.invConti || null, contatti: R.invConti ? R.invConti.I2 : 0, t: Math.round(R.t) };
+  return { inv: R.inv || [], conti: R.invConti || null, contatti: R.invConti ? R.invConti.I2 : 0, t: Math.round(R.t), giri: R.giriSpinta || 0 };
 }"""
 SCUOLA = """([seme, LIM]) => {
   const sv = __sv, cd = document.getElementById('cdSel'); sv.fast(0);
@@ -40,7 +40,7 @@ REGOLE = ["I1", "I2", "I3", "I4", "I5", "I6"]
 
 async def main():
     tipi = [t for t in ("scuola", "torneo") if not SOLO or SOLO == t]
-    falli, righe, tot = [], [], {r: 0 for r in REGOLE + ["I1v"]}; regate = contatti = 0
+    falli, righe, tot = [], [], {r: 0 for r in REGOLE + ["I1v"]}; regate = contatti = giri = mucchi = 0
     print(f"invarianti: semi {SEMI[0]}-{SEMI[-1]}, {', '.join(tipi)}, browser {os.environ.get('BROWSER', 'chromium')}, gioco {GIOCO}", flush=True)
     async with async_playwright() as p:
         br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
@@ -59,11 +59,13 @@ async def main():
                 c = r["conti"] or {}
                 for k in tot: tot[k] += c.get(k, 0)
                 manca = [k for k in REGOLE if k != "I2" and not c.get(k)]  # I2 si controlla solo dove ci sono contatti: in tutto almeno 20 (V2), non in ogni regata (corretto dopo il giro della 1.3.86, dichiarato)
-                print(f"  {nome}: t {r['t']} s, contatti {r['contatti']}, controlli {json.dumps(c)}, righe {len(r['inv'])}" + (f", errori {errs[:1]}" if errs else ""), flush=True)
+                giri = max(giri, r.get("giri", 0)); mucchi += r.get("giri", 0) > 1
+                print(f"  {nome}: t {r['t']} s, contatti {r['contatti']}, giri di spinta {r.get('giri', 0)}, controlli {json.dumps(c)}, righe {len(r['inv'])}" + (f", errori {errs[:1]}" if errs else ""), flush=True)
                 if manca: falli.append(f"V2 {nome}: regole mai controllate {manca}")
                 if errs: falli.append(f"{nome}: errore della pagina {errs[0]}")
                 for e in r["inv"]: righe.append(f"{nome}: {e['regola']} a {e['t']} s, {e['barca']}: {e['valore']}")
         await br.close()
+    print(f"giri di spinta (voce 123): al massimo {giri} in un passo, regate con piu' di un giro {mucchi}")
     print(f"regate {regate}, contatti {contatti}, controlli in tutto {json.dumps(tot)}")
     if tot["I1v"] < 1: falli.append("V2: nessuna coppia a meno di 4,4 m (I1 non ha guardato niente)")
     if contatti < 20: falli.append(f"V2: contatti {contatti} su almeno 20 (I2 ha guardato poco)")
