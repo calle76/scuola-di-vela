@@ -59,7 +59,7 @@ jobs:
           prova(){ # prova NOME COMANDO...: lancia, tiene l'uscita, scrive l'esito nel riepilogo
             nome="$1"; shift
             echo "::group::$nome"
-            "$@" > "$RUNNER_TEMP/$nome.txt" 2>&1; e=$?
+            e=0; "$@" > "$RUNNER_TEMP/$nome.txt" 2>&1 || e=$? # con «|| e=$?» un rosso non ferma i controlli dopo (GitHub lancia bash con -e)
             cat "$RUNNER_TEMP/$nome.txt"
             echo "::endgroup::"
             if [ $e -eq 0 ]; then echo "VERDE $nome"; echo "| $nome | verde |" >> "$GITHUB_STEP_SUMMARY"
