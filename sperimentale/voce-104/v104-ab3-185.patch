@@ -1,0 +1,64 @@
+diff -ru a/js/avvio.js b/js/avvio.js
+--- a/js/avvio.js	2026-11-29 15:05:20.000000000 +0100
++++ b/js/avvio.js	2026-11-29 15:05:41.609854675 +0100
+@@ -39,7 +39,7 @@
+     suoni: { reg: suoniReg, val: suoniVal, agg: suoniAgg, imposta: suoniImposta, get liv(){ return suoniLiv; }, vol: z => zoomVol(z), get mondo(){ return sMondo ? sMondo.gain.value : null; }, get attivi(){ return suoniAttivi(); }, get fonte(){ return suoniFonte; }, get decodificaMs(){ return sReg ? sReg.ms : null; }, get ambFonte(){ return sAmbFonte; }, get ambMs(){ return sAmbMs; }, muta: suoniMuta, suona, gabbiano: () => sGabbiano(), scricchiolio: h => sScricchiolio(h), reset: seme => { sGabb = sScr = null; if (seme !== undefined) sSeme = seme; }, get master(){ return sMaster; }, get actx(){ return actx; } }, // 1.2.5; fonte e decodifica 1.2.7
+     openItem, chiCede, hullWorld, hullOverlap, estraiEsame, meriti, torPunti, torSerie, torChiudi, torEsci, torApri, get tor(){ return tor; }, startSpots, st: { nuova: stNuova, chiudi: stChiudiTappa, classifica: stClassifica, frasi: stFrasi, estrai: stEstrai, forza: stForza, mostra: stMostra, B: ST_B, ordine: stOrdine, codice: stCodice, leggi: stLeggiCodice, file: stFile, carica: stCarica, riprendi: stRiprendi, amico: stAmicoMostra, torNuovo: S => torNuovo(S), dodicesimo: stDodicesimo, nazAperto: stNazAperto, showMenu }, /* 1.2.36, collaudo_stagione */ set triL(v){ TRI_L = v; }, lay: m => { LAY_MARG = m; }, ombra: v => { OMBRA = !!v; }, ombraDi, ombraDir, down: e => { DOWN_E = e; }, vmgPoppa, layDir, layVisibile, apriEsercizio, get LESSONS(){ return LESSONS; }, rotLay, rotRiga, get progress(){ return progress; }, nomeSet, nomeGet, rot, rotFili, rotLargo, get riv(){ return riv; }, rotCalcola, rotAssoluta, rotBoa1Da, envTwd: () => env.twd, fromWF, envTwdAdd: d => { env.twd = norm360(env.twd + d); }, setGusts, rotLatiBarca, rotSpiega, rotTesto, rotRaffiche, ventoDa, norm180, ripos: (x, t) => { X_RIPOS = x; if (t !== undefined) T_RIPOS = t; }, gustLevel: () => gustLevel, salti: () => !!shiftSt, boa: (p, q, m, r) => { PASSO_M = p ?? 3; SOPRA_M = q ?? 2; M_DIR = m == null ? 3 : (m < 0 ? null : m); R_DIR = r ?? 15; }, windAt, envTws: () => env.tws, showStep, setShifts, // setShifts(null): i collaudi del timone e del boma misurano senza salti di vento (1.0.28)
+     completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
+-    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
++    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v104: (m, t) => { V104 = m; if (t !== undefined) T_MEM = t; }, /* voce 104, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
+     run: (dt, n) => { for (let k = 0; k < n; k++){ simulate(dt, curStep()); simTime += dt; sesTick(dt, true); } }, ses,
+     frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
+     briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
+diff -ru a/js/regate.js b/js/regate.js
+--- a/js/regate.js	2026-11-29 15:05:20.000000000 +0100
++++ b/js/regate.js	2026-11-29 15:05:41.581854079 +0100
+@@ -528,6 +528,7 @@
+   function cedeAvv1b(b, desired, twd, side, ai){
+     const s = b.S, L = BOAT.length, vx = Math.sin(s.h * D2R) * s.u, vy = -Math.cos(s.h * D2R) * s.u;
+     if (b.virando) return desired; // a virata in corso la si finisce
++    const prevA = b.cedeA; /* voce 104: a chi cedeva al passo prima */
+     let best = null, bt = 1e9;
+     const mk98 = b.leg >= 1 && b.leg <= R.marks.length ? R.marks[b.leg - 1] : null, lontano98 = b.leg >= 1 && (!mk98 || Math.hypot(mk98.x - s.x, mk98.y - s.y) >= 40) && Math.abs(toWF(s.x, s.y)[1]) >= 40; /* 1.3.79: la regola della voce 98 vale lasciata la linea e lontano dalla boa da girare (40 m, la distanza di «vicino alla boa» qui sotto): alla boa tre rivali insieme non giravano piu' entro 60 s (collaudo_avversari1b, scenario 5). 1.3.80: e a 40 m o piu' dalla linea di partenza e arrivo (subito dopo il via cambiava la storia delle regate costruite dai collaudi: collaudo_regola21 K4, seme 405) */
+     for (const o of R.boats){ // la barca col contatto più vicino nel tempo: chi passa a meno di due lunghezze entro T_CEDE s
+@@ -539,11 +540,17 @@
+       /* voce 98 (docs/PROPOSTA-REGOLA-17.md, oss. 154; F15 regola 14): nelle regate di Deriva, dopo lo sparo, lasciata la linea e lontano dalla boa (1.3.79: in partenza la Blu del seme 11 dei salti finiva in poppa e non partiva), con le stesse mure (1.3.80: fra mure diverse chi ha la precedenza tiene la rotta, regola 16; scostandosi faceva nascere contatti, collaudo_giri D2 in Firefox), che non stia scontando o tornando dietro la linea (regola 21: tocca a lei stare lontano; i rivali urtavano il giocatore che girava, collaudo_regola21 K4), una barca a meno di ULTIMO lunghezze che si avvicina conta subito per chi ha la precedenza,
+          anche se il momento dei centri piu' vicini e' oltre T_CEDE: due barche quasi parallele si toccano con i centri ancora a 3 m, 15-35 s prima di quel momento */
+       const vic = V98 && guarda() && R.t >= 0 && lontano98 && tackOf(b) === tackOf(o) && !(R.giri && subordinata(o)) && d < ULTIMO * L && rx * wx + ry * wy < 0 && chiCede(b, o).cede !== b, tt = vic ? 0 : t; /* solo chi ha la precedenza di base (10-13): chiCede non scrive niente, chiCede1516 si' (R.r16) */
+-      if (tt >= bt || (!vic && (t > T_CEDE || (Math.hypot(rx + wx * t, ry + wy * t) > 2 * L && !(o === b.cedeA && t > 0))))) continue; // chi sta già cedendo continua finché non si allontanano: altrimenti appena poggiato la previsione dice «passi», 
++      /* voce 104 (docs/PROPOSTA-VOCE-104.md), modello A: chi sta cedendo smette solo se la rotta voluta passa libera; prima la previsione usava la prua gia' scostata */
++      const tieni = (V104 & 1) && guarda() && R.t >= 0 && o === prevA && passaVerso(b, o, desired) < 2 * L;
++      if (tt >= bt || (!vic && !tieni && (t > T_CEDE || (Math.hypot(rx + wx * t, ry + wy * t) > 2 * L && !(o === b.cedeA && t > 0))))) continue; // chi sta già cedendo continua finché non si allontanano: altrimenti appena poggiato la previsione dice «passi», 
+       bt = tt; best = { o, d, vic };
+     }
+-    if (!best){ b.cedeA = null; b.rottaU = null; b.cedeDa = null; return desired; }
+-    const o = best.o, devo = (guarda() && R.t >= 0 ? chiCede1516(b, o, true) : chiCede(b, o)).cede === b; b.cedeA = devo ? o : null; // 1.3.11: in Deriva anche le regole 15 e 16; 1.3.56: solo dopo lo sparo
++    /* voce 104, modello B: chi ha cominciato a cedere continua almeno T_MEM s verso la stessa barca */
++    const forzaB = (V104 & 2) && guarda() && R.t >= 0 && prevA && R.t - (b.cedeT0 ?? -1e9) < T_MEM && prevA.fin === null && !prevA.dnf && !prevA.S.capsized && Math.hypot(prevA.S.x - s.x, prevA.S.y - s.y) <= D_CEDE;
++    if (forzaB && (!best || best.o !== prevA)) best = { o: prevA, d: Math.hypot(prevA.S.x - s.x, prevA.S.y - s.y), vic: false };
++    if (!best){ b.cedeA = null; b.rottaU = null; b.cedeDa = null; log104(b, prevA, null, false); return desired; }
++    const o = best.o; let devo = (guarda() && R.t >= 0 ? chiCede1516(b, o, true) : chiCede(b, o)).cede === b; if (forzaB && o === prevA) devo = true; b.cedeA = devo ? o : null;
++    if (b.cedeA && b.cedeA !== prevA) b.cedeT0 = R.t; log104(b, prevA, o, devo); // 1.3.11: in Deriva anche le regole 15 e 16; 1.3.56: solo dopo lo sparo
+     // ha la precedenza: tiene la rotta (regole 14 e 16) fino a ULTIMO lunghezze
+     if (!devo && best.d > ULTIMO * L){ b.rottaU = null; return desired; }
+     /* 1.3.84 (voce 105, regola 14): anche all'ultimo si tiene la rotta se l'altra si tiene lontana (per esempio sta gia' passando di poppa); uno scarto cominciato si finisce.
+@@ -577,6 +584,19 @@
+     return scelta === null ? desired : scelta;
+   }
+   const GYBE_MIN = 10, SCARTO_MAX = 25; // secondi, ipotesi nostre
++  /* voce 104 (docs/PROPOSTA-VOCE-104.md): V104 0 come fino alla 1.3.84, 1 modello A, 2 modello B, 3 tutti e due; T_MEM s, ipotesi nostra (2, 3 o 5 nelle misure) */
++  let V104 = 3, T_MEM = 3;
++  function passaVerso(b, o, nd){ /* distanza dei centri piu' vicini da o tenendo la prua nd, entro T_CEDE s, a velocita' costante (come passaggio, una barca sola) */
++    const s = b.S, u = Math.max(s.u, 1), vx = Math.sin(nd * D2R) * u, vy = -Math.cos(nd * D2R) * u, rx = o.S.x - s.x, ry = o.S.y - s.y;
++    const wx = Math.sin(o.S.h * D2R) * o.S.u - vx, wy = -Math.cos(o.S.h * D2R) * o.S.u - vy, w2 = wx * wx + wy * wy, t = w2 > 1e-6 ? clamp(-(rx * wx + ry * wy) / w2, 0, T_CEDE) : 0;
++    return Math.hypot(rx + wx * t, ry + wy * t);
++  }
++  function log104(b, prevA, bo, devo){ /* voce 104, solo #collaudo: perche' cambia l'idea di cedere (R.cambi104, per il banco) */
++    if (TOAST_LOG && R.cambi104){ const ora = b.cedeA || null, i = R.boats.indexOf(b);
++      if (prevA && ora !== prevA) R.cambi104.push([R.t, i, !bo ? "passa" : bo !== prevA ? "altra" : "regola"]);
++      if (ora && ora !== prevA) R.cambi104.push([R.t, i, b.ult104 === ora ? "accende-regola" : "accende"]); }
++    b.ult104 = bo && !devo ? bo : null;
++  }
+   const FUORI_T = 15; // Deriva, fetta 4: secondi prima del via in cui si guarda dove si taglierà la linea; ipotesi nostra
+   // 1.2.19 (docs/PROPOSTA-PARTENZA-ESTREMITA.md, parte A): chi in attesa taglierebbe la linea più a sinistra di X_RIPOS (metri dal centro) con più di T_RIPOS s
+   // al via torna al punto di ritrovo e rifà l'avvicinamento: prima scivolava oltre lo spillo (14% delle partenze del torneo, ora 2%). Ipotesi nostre, scelte sui

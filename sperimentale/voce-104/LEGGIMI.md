@@ -15,3 +15,5 @@ Banco (patch `v104-a.patch`, `--v104 M,T`), tappa 1 semi 2001-3000 e tappa 2 sem
 
 Regate intere (m4, lungo, semi 5001-5150): A 46267861857, B2 46267868255, B3 46267875210, B5 46267881505, A+B 46267887701.
 - Aggiunte subito dopo (Ale: «più varianti»): A+B 3 s banco 46268585137 (t1), 46268591144 (t2), regate 46268596817 (`v104-ab3.patch`); A+B 5 s banco 46268602513, 46268607824, regate 46268613673 (`v104-ab5.patch`).
+
+**Base della conferma:** la guardia gira sulla 1.3.84 (i giri usano il commit del lancio). Dopo l'uscita della 1.3.85 (voce 106) le patch sono rifatte sopra di essa: `v104-*-185.patch` (stesse 7 varianti); la conferma si lancia con queste, e i confronti si fanno sulla 1.3.85.
