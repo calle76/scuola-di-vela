@@ -69,10 +69,10 @@ print(f"  T1 lo strumento vede: {tot_cont} contatti (>= 30), per famiglia {per_f
 nz = sum(1 for s in S for x in "AB" if s[x]["zigzag"])
 print(f"  T4 zig-zag ritrovato: {nz} barche (>= 1): {'SÌ' if nz else 'NO'}")
 print("  T2 (ripetibile) e T5 (gioco invariato) si misurano a parte.")
-print("\n== tipi di contatto verificati (famiglia, regola: contatti; nessun controllo fallito e nessuna scena pulita con colpa sbagliata)")
+print("\n== tipi di contatto coerenti coi controlli (famiglia, regola: contatti; nessun controllo fallito e nessuna scena pulita con colpa sbagliata).\n   Coerente non vuol dire giusto: un tipo diventa «verificato» per il Coach (CARRIERA.md §5) solo dopo che Claude ne ha guardati a mano i casi e lo ha scritto in PROPOSTA-BANCO-PRECEDENZE.md")
 for (fam, r), n in sorted(regole_tot.items()):
     male = any(p == 0 or (p == 1 and f"regola {r}" in t) for p, sm, fm, t in peggio if fm == fam)
-    print(f"  {fam}, regola {r}: {n} contatti — {'verificato' if n >= 5 and not male else 'non ancora (meno di 5 contatti o un problema)'}")
+    print(f"  {fam}, regola {r}: {n} contatti — {'coerente' if n >= 5 and not male else 'non ancora (meno di 5 contatti o un problema)'}")
 print(f"\n== casi peggiori (0 controllo fallito, 1 colpa diversa dall'attesa, 2 zig-zag o piantata, 3 lontano o contatto atteso, 4 rotta non tenuta, 5 virate in più): primi {NP}")
 for p, sm, fm, t in sorted(peggio)[:NP]:
     print(f"  [{p}] seme {sm} {fm}: {t}   → python tests/banco_precedenze.py --semi {sm}-{sm} --file cartella")

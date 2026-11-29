@@ -19,7 +19,9 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 102 | **Banco delle precedenze** (idea di Ale, 28 nov): migliaia di scene piccole, pagelle di comportamento e giuria, file come le regate; deve ritrovare i casi noti (voci 92, 99 b, 49 B, 100, zig-zag); **tappa 1 (F1, F2) pronta, aspetta il via** (29 nov) | `PROPOSTA-BANCO-PRECEDENZE.md` | Opus |
+| 102 | **Banco delle precedenze:** **tappa 1 fatta** (29 nov, F1 e F2, `tests/banco_precedenze.py`, `banco_leggi.py`); prossima la tappa 2 (F3-F6, F3s, col giocatore, c4-c5), poi le voci 92 e 100 | `PROPOSTA-BANCO-PRECEDENZE.md` «Esito della tappa 1» | Opus |
+| 104 | **Zig-zag di chi «ci ripensa»** (banco, tappa 1): circa 1 scena su 5 delle stesse mure affiancate, fino a 50 cambi di idea in 25 s, 5,7 s persi; proposta da scrivere (memoria della decisione) | `PROPOSTA-BANCO-PRECEDENZE.md` «Esito», problema 1 | Opus |
+| 105 | **Nell'incrocio chi ha la precedenza scansa all'ultimo verso chi gli sta già passando dietro** (banco): metà dei contatti dell'incrocio, colpa a lui per la 16; proposta da scrivere | `PROPOSTA-BANCO-PRECEDENZE.md` «Esito», problema 2 | Opus |
 | 103 | **Carriera per tutti i livelli** (forma e ordine decisi il 28 nov): **tappa (a) fatta (1.3.83)**; prossimo il banco (102) e il resto nell'ordine di `CARRIERA.md` §11; ogni tappa con le due fermate | `PROPOSTA-CARRIERA-TAPPA-A.md`, `CARRIERA.md` §10-11 | Opus |
 | 2 | **Avversari:** bolina, vento sporco e caso 81 chiusi; oss. 147 e 150 lasciate così. Si riapre se nelle regate di Ale e Lucio gli esperti sono troppo facili | `PROPOSTA-AVVERSARI-BOLINA.md` §17-18, `-DERIVA.md` §13 | Opus |
 | 74 | **Storico dei rivali:** fatti passo 1, frase del Coach, marcatura; resta (consigliata) la riga a fine torneo | `PROPOSTA-STORICO-RIVALI.md`, `PROPOSTA-MARCATURA.md` | Opus |

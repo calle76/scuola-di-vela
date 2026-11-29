@@ -99,3 +99,27 @@ Rilettura dopo `CARRIERA.md` (§5 e §11): il banco viene prima di tutto il rest
 - *T5 il gioco non cambia:* `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` come prima; `index.html` e `js/` non toccati.
 
 Il banco non promuove e non boccia il gioco: riporta i numeri per famiglia, i casi peggiori col loro file e i problemi che sembrano veri, ognuno da far diventare una voce. **Costo:** un pomeriggio di Opus per la tappa 1, più un giro «Misura» su GitHub. **Rischio principale:** la regata dei giri ha i suoi rivali sorteggiati dal seme (bravura diversa): si fissa il seme anche prima di aprire la regata, come in `collaudo_regola17`, e la bravura di ogni barca si scrive nel riassunto della scena.
+
+## Esito della tappa 1 (29 novembre 2026, Opus)
+
+Strumento: `tests/banco_precedenze.py` (generatore, 3 corse per scena: insieme, A da sola, B da sola) e `tests/banco_leggi.py` (lettore). Gioco invariato (`polare.js`, `raffiche_e_virate.js`, `impronta1b.js` verdi; `index.html` e `js/` non toccati). Prima della misura, dopo 20 scene di prova dello strumento, una correzione dichiarata del **sorteggio** (non delle soglie): 1 seme su 5 dentro le fasce delle scene pulite, che altrimenti in F2 erano 2 su 500. Il traverso di F2 passa alla tappa 2 (dichiarato nel generatore prima di misurare). Giri «Misura» su GitHub: 46207610913 (Chromium 1-1000), 46207617618 (Firefox 1-1000), 46207624547 (Chromium 1-50 rifatti), 46208823761 (Chromium 1001-2000, conferma).
+
+| | semi 1-1000 | conferma 1001-2000 |
+| --- | --- | --- |
+| T1 contatti (≥ 30; ≥ 10 per famiglia) | 39 (F1 24, F2 15): sì | 48 (F1 37, F2 11): sì |
+| scene pulite (≥ 20 per famiglia) | F1 130, F2 104; contatti 1 (seme 729) | F1 138, F2 94; contatti 0 |
+| controlli c1 / c2 / c3 (casi, falliti) | 2/0, 19/0, 3/0 | 2/0, 21/1 (seme 1250), **0 casi** (non conta) |
+| T4 zig-zag | 125 barche in 99 scene F2 su 500 | 130 barche in 106 scene F2 su 500 |
+| chi doveva cedere ha ceduto | F1 477/500, F2 272/500 | F1 472/500, F2 270/500 |
+
+- **T2 ripetibile:** 50 scene rifatte in Chromium uguali al byte (50 su 50). Chromium contro Firefox: nessuna riga identica (i numeri differiscono nei decimali), stessi contatti in 974 scene su 1000, contatti in tutto 39 e 39, zig-zag 131 e 129.
+- **T3:** c3 guardato in 3 casi nel primo gruppo, in nessuno nella conferma: misurato poco, va ripreso nella tappa 2 (F4, virata davanti).
+
+**Problemi trovati (veri, guardati a mano):**
+1. **Zig-zag di chi «ci ripensa» (F2), frequente:** in circa 1 scena su 5 delle stesse mure affiancate; nell'80% dei casi è la barca che deve cedere; fino a 50 cambi di idea in 25 s (seme 56: la Rossa sopravento accende e spegne «cedo» ogni 0,6 s per 15 s); tempo perso mediano di chi lo fa 5,7 s. Compare anche in 8 scene pulite su 104. Diventa la voce 104.
+2. **Nell'incrocio, chi ha la precedenza scansa all'ultimo nella stessa direzione di chi sta già passando dietro (F1):** metà dei contatti dell'incrocio (12 su 24, poi 22 su 37) sono con colpa alla mure a dritta per la regola 16; in tutti la mure a sinistra stava già cedendo, e in quasi tutti (11 e 21) la mure a dritta è passata a «cedo» negli ultimi 2 s (seme 729, scena pulita: la Rossa poggia di 21° in 1,3 s verso la Verde che poggiava per passarle dietro). La giuria è coerente con la 16 (ha cambiato rotta verso l'altra); il difetto è della guida, che scansa senza guardare che l'altra sta già cedendo. Diventa la voce 105.
+3. **Giuria che dipende dall'istante (seme 1250, 1 contatto su 21):** la Verde, sottovento e con la precedenza, orza di 16° verso la Rossa; nell'istante del contatto risulta sopravento e prende la colpa per la 11, invece che per la 16. È il controllo c4 della tappa 2.
+
+**Da non leggere come problemi:** «chi doveva cedere non ha ceduto pur passando a meno di 6,3 m» in F2 (61 e 52 scene, nessun contatto): la sopravento a 6 m sta già lontana, la misura è troppo larga (si stringe nella tappa 2). Tempo perso da chi cede nell'incrocio, mediana 5,5-5,6 s su 25 s (poggiata di 45-60°): sembra tanto, ma non ho una fonte per dirlo; da cercare nelle fonti prima di farne una voce.
+
+**Tipi di contatto verificati per il Coach (CARRIERA.md §5):** solo **F1, regola 10** (27 contatti nei due gruppi, controlli senza errori, nessuna scena pulita con colpa sbagliata). F1 regola 16 è coerente ma nasce dal difetto 2; F2 regola 11 ha il caso 1250.
