@@ -138,3 +138,4 @@ Proposte di voci chiuse, superate o lasciate ferme senza una voce in `../DA-FARE
 | [`PROPOSTA-PERCORSO-LUNGO.md`](PROPOSTA-PERCORSO-LUNGO.md) | regate più lunghe e raffiche che si sentono | Esito (20 novembre 2026, notte; versione 1.3.26) | 1.3.26 |
 | [`PROPOSTA-VOCE-107.md`](PROPOSTA-VOCE-107.md) | Allenamento corto con più giri (boa di poppa, Appendice S) | — | scartata (29 nov 2026) |
 | [`PROPOSTA-VOCE-106.md`](PROPOSTA-VOCE-106.md) | secondo contatto fra le stesse due barche | `sperimentale/voce-106/LEGGIMI.md` | 1.3.85 |
+| [`PROPOSTA-VOCE-104.md`](PROPOSTA-VOCE-104.md) | zig-zag di chi «ci ripensa» | `sperimentale/voce-104/LEGGIMI.md` | non entrata, unita alla voce 114 |

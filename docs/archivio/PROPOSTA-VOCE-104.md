@@ -1,5 +1,7 @@
 # Voce 104: lo zig-zag di chi «ci ripensa»
 
+**Esito (29 nov 2026 sera): nessuna delle 7 varianti passa (lo zig-zag con le stesse mure cresce: 125 → 135-260), tabella in `sperimentale/voce-104/LEGGIMI.md`. Ale («ok 1»): la voce si ferma e si unisce alla 114 (guida dei rivali a stati), con questi numeri come base.**
+
 *Proposta, fermata 1 (29 novembre 2026). Nessuna riga di codice nel gioco finché Ale non dà il via.*
 
 ## Cosa succede
