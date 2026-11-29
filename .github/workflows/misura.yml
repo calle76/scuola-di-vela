@@ -28,6 +28,9 @@ on:
       semi_per_pezzo:
         description: "Semi per ogni pezzo"
         default: "10"
+      riferimento:
+        description: "Gioco com'è già misurato (voce 109): file in tests/riferimenti/vX.Y.Z/ (.txt.gz) della stessa versione; se indicato, il gioco non si rimisura"
+        default: ""
       browser:
         description: "Browser"
         type: choice
@@ -44,17 +47,28 @@ jobs:
     outputs:
       pezzi: ${{ steps.p.outputs.pezzi }}
     steps:
+      - uses: actions/checkout@v4
+        if: inputs.riferimento != ''
+      - name: Riferimento della stessa versione (voce 109)
+        if: inputs.riferimento != ''
+        env:
+          RIF: ${{ inputs.riferimento }}
+        run: |
+          test -f "$RIF" || { echo "riferimento non trovato: $RIF"; exit 1; }
+          v=$(grep -oE 'VERSIONE = "[0-9.]+"' js/gioco.js | grep -oE '[0-9.]+'); echo "gioco $v, riferimento $RIF"
+          case "$RIF" in tests/riferimenti/v$v/*) ;; *) echo "il riferimento non è della versione $v del gioco"; exit 1;; esac
       - id: p
         env:
           A: ${{ inputs.primo }}
           Z: ${{ inputs.ultimo }}
           K: ${{ inputs.semi_per_pezzo }}
           PATCH: ${{ inputs.patch }}
+          RIF: ${{ inputs.riferimento }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           a, z, k = int(os.environ["A"]), int(os.environ["Z"]), max(1, int(os.environ["K"]))
-          ver = ["gioco"] + (["patch"] if os.environ.get("PATCH") else [])
+          ver = ([] if os.environ.get("RIF") else ["gioco"]) + (["patch"] if os.environ.get("PATCH") else [])  # voce 109: col riferimento il gioco com'è non si rimisura
           print("pezzi=" + json.dumps([{"versione": v, "primo": i, "ultimo": min(i + k - 1, z)} for v in ver for i in range(a, z + 1, k)]))
           PY
           cat "$GITHUB_OUTPUT"
@@ -105,14 +119,19 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
+        if: inputs.riferimento != ''
       - uses: actions/download-artifact@v4
         with:
           pattern: misura-*
           path: pezzi
           merge-multiple: true
       - name: Un file per versione, nell'ordine dei semi
+        env:
+          RIF: ${{ inputs.riferimento }}
         run: |
           mkdir -p tutto
+          if [ -n "$RIF" ]; then { echo "## riferimento $RIF"; zcat "$RIF"; } > tutto/gioco.txt; echo "gioco: dal riferimento $RIF" | tee -a "$GITHUB_STEP_SUMMARY"; fi
           for v in gioco patch; do
             ls pezzi/$v-*.txt >/dev/null 2>&1 || continue
             for f in $(ls pezzi/$v-*.txt | sort); do echo "## pezzo $(basename "$f" .txt)"; cat "$f"; done > "tutto/$v.txt"
