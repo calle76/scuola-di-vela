@@ -29,3 +29,9 @@ Letture: `python3 -I tests/banco_leggi106.py --banco SPENTA/patch.txt ACCESA/pat
 - Regate: contatti 503 -> 541 (+7,6%) e 473 -> 512 (+8,2%); colpa del pilota 129 -> 144 (**+11,6%: NO**) e 162 -> 171 (+5,6%); coppie con due contatti a meno di 10 s 2 -> 13 e 2 -> 14 (**N5 NO**, soglia 4); arrivo mediano -0,3 s.
 - N6 (banco delle precedenze, semi della voce 105): contatti per famiglia uguali tranne **F5 alla boa 58 -> 66 (+14%: NO**, soglia 10%); 5 scene diverse.
 - Con 0,5 m non passa. Restano da leggere 1 e 2 m.
+
+### Esito con 1 e 2 m (guardia: banco 1-600, regate 5001-5150)
+
+- Regate: 1 m contatti 503 -> 527 (+4,8%), colpa del pilota 129 -> 139 (+7,8%), coppie a meno di 10 s 11; 2 m 503 -> 521 (+3,6%), 129 -> 137 (+6,2%), coppie 8. **N4 sì per tutti e due, N5 no (soglia 4).** Con la separazione di 1-2 m richiesta, due contatti a meno di 10 s sono due urti veri: la N5 era pensata per il modello a tempo (da dire ad Ale, non cambiata).
+- Banco: **N2 non valida per 1 e 2 m**: `banco_tocchi.py` segna lo «stacco» solo a 0,5 m (116 e 2 contati su 445 «stacchi» da 0,5 m: giusto, la regola chiede di più). Da rifare con lo stacco alla stessa distanza della regola (opzione da aggiungere al banco).
+- N6 e Scuola per 1 e 2 m: da misurare.
