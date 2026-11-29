@@ -22,3 +22,10 @@
 
 Con `v106-d.patch` (0,5 m): banco F7 spenta 46254788096 (1-600) e 46254790632 (601-1200); accesa 46254793505 (1-600) e 46254796369 (601-1200); regate 46254799213 (5001-5150) e 46254802057 (5151-5300); N6 banco tappa 1 46254804528 (2001-3000) e tappa 2 46254807035 (12401-13600), gioco contro patch con `tests/banco_voce105.py` (contatti per famiglia). Con 1 m: banco 46254953036 (1-600, `--v106 1,1`), regate 46254956114 (5001-5150, `v106-d1.patch`); con 2 m: banco 46254958640, regate 46254961415 (`v106-d2.patch`).
 Letture: `python3 -I tests/banco_leggi106.py --banco SPENTA/patch.txt ACCESA/patch.txt` (nel banco si usa solo `patch.txt`: il gioco di `main` non ha `R.tocchi`); `sperimentale/regola-17/leggi.py gioco.txt patch.txt` (N4: contatti e colpa del pilota al massimo +10%); `tests/banco_leggi106.py --regate gioco.txt patch.txt` (N5: al massimo 4 coppie su 450 regate). Poi: il più grande che passa, conferma sui semi 601-1200 e 5151-5300 (per 1 e 2 m da lanciare), Scuola, collaudi dei contatti (sul PC, uscite in `$TMPDIR/c106_*.txt`, da riportare qui), versione 1.3.85.
+
+### Esito con 0,5 m (letti il 29 nov)
+
+- Banco: N2 446 su 446 (guardia) e 423 su 423 (conferma); N3 0 contati su 737 e 797 episodi senza stacco, struscio 0 in più su 150 e 150: **sì**. Contatti in tutto 600 -> 1046 e 600 -> 1023.
+- Regate: contatti 503 -> 541 (+7,6%) e 473 -> 512 (+8,2%); colpa del pilota 129 -> 144 (**+11,6%: NO**) e 162 -> 171 (+5,6%); coppie con due contatti a meno di 10 s 2 -> 13 e 2 -> 14 (**N5 NO**, soglia 4); arrivo mediano -0,3 s.
+- N6 (banco delle precedenze, semi della voce 105): contatti per famiglia uguali tranne **F5 alla boa 58 -> 66 (+14%: NO**, soglia 10%); 5 scene diverse.
+- Con 0,5 m non passa. Restano da leggere 1 e 2 m.
