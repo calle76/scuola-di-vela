@@ -1,6 +1,6 @@
 #!/bin/bash
-# Voce 109: salva il «gioco com'è» di un giro «Misura» già fatto come riferimento della sua versione, in tests/riferimenti/vX.Y.Z/NOME.txt.gz.
-# Poi i giri «Misura» della stessa versione si lanciano con -f riferimento=tests/riferimenti/vX.Y.Z/NOME.txt.gz e non rimisurano il gioco.
+# Voce 109: salva il «gioco com'è» di un giro «Misura» già fatto come riferimento della sua versione, in tests/misure-salvate/vX.Y.Z/NOME.txt.gz.
+# Poi i giri «Misura» della stessa versione si lanciano con -f riferimento=tests/misure-salvate/vX.Y.Z/NOME.txt.gz e non rimisurano il gioco.
 # NOME dice script, semi e argomenti, per esempio banco-t1-2001-3000 o regate-m4-lungo-5001-5150.
 # Uso: bash tests/salva_riferimento.sh ID_DEL_GIRO NOME   (esce dalla sandbox: github.com, api.github.com e il deposito degli artefatti)
 set -euo pipefail
@@ -13,6 +13,6 @@ ORA=$(grep -oE 'VERSIONE = "[0-9.]+"' js/gioco.js | grep -oE '[0-9.]+')
 T=$(mktemp -d)
 gh run download "$ID" -n misura-tutto -D "$T"
 [ -s "$T/gioco.txt" ] || { echo "il giro $ID non ha il gioco com'è"; exit 1; }
-mkdir -p "tests/riferimenti/v$VER"
-gzip -9 -c "$T/gioco.txt" > "tests/riferimenti/v$VER/$NOME.txt.gz"
-echo "salvato tests/riferimenti/v$VER/$NOME.txt.gz (giro $ID, commit ${SHA:0:7}, $(grep -c '' "$T/gioco.txt") righe)"
+mkdir -p "tests/misure-salvate/v$VER"
+gzip -9 -c "$T/gioco.txt" > "tests/misure-salvate/v$VER/$NOME.txt.gz"
+echo "salvato tests/misure-salvate/v$VER/$NOME.txt.gz (giro $ID, commit ${SHA:0:7}, $(grep -c '' "$T/gioco.txt") righe)"

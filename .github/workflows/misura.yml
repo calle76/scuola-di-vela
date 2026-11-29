@@ -29,7 +29,7 @@ on:
         description: "Semi per ogni pezzo"
         default: "10"
       riferimento:
-        description: "Gioco com'è già misurato (voce 109): file in tests/riferimenti/vX.Y.Z/ (.txt.gz) della stessa versione; se indicato, il gioco non si rimisura"
+        description: "Gioco com'è già misurato (voce 109): file in tests/misure-salvate/vX.Y.Z/ (.txt.gz) della stessa versione; se indicato, il gioco non si rimisura"
         default: ""
       browser:
         description: "Browser"
@@ -56,7 +56,7 @@ jobs:
         run: |
           test -f "$RIF" || { echo "riferimento non trovato: $RIF"; exit 1; }
           v=$(grep -oE 'VERSIONE = "[0-9.]+"' js/gioco.js | grep -oE '[0-9.]+'); echo "gioco $v, riferimento $RIF"
-          case "$RIF" in tests/riferimenti/v$v/*) ;; *) echo "il riferimento non è della versione $v del gioco"; exit 1;; esac
+          case "$RIF" in tests/misure-salvate/v$v/*) ;; *) echo "il riferimento non è della versione $v del gioco"; exit 1;; esac
       - id: p
         env:
           A: ${{ inputs.primo }}
