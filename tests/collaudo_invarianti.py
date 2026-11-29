@@ -2,7 +2,7 @@
 # (I1 scafi non compenetrati, I2 una colpa per contatto, I3 numeri finiti e possibili, I4 boe in ordine, I5 tempo in avanti, I6 penalità non negative)
 # e scrive in R.inv quelle rotte. Qui si leggono R.inv e R.invConti (quante volte ha controllato ogni regola).
 #   Scuola: seme s, regata s % 4 (bastone, raffiche, salti di vento, giri di penalità); torneo di Deriva: regata s % 4, principianti i semi dispari, esperti i pari.
-#   V2: in ogni regata ogni regola controllata almeno una volta (I1 conta le coppie in gara); in tutto almeno 1 coppia a meno di 4,4 m (I1v) e 20 contatti (I2).
+#   V2: in ogni regata ogni regola controllata almeno una volta (I1 conta le coppie in gara), tranne I2 che c'è solo dove ci sono contatti; in tutto almeno 1 coppia a meno di 4,4 m (I1v) e 20 contatti (I2).
 #   V4: nessuna riga in R.inv (se ce ne sono si stampano tutte: un difetto trovato, non si allarga la soglia).
 # Uso: python collaudo_invarianti.py [--semi 1-20] [--solo scuola|torneo]   (BROWSER=firefox; RADICE=cartella per una copia del gioco, per i mutanti)
 import asyncio, json, os, pathlib, sys
@@ -58,7 +58,7 @@ async def main():
                 nome = f"{tipo} seme {s} regata {s % 4 + 1}"
                 c = r["conti"] or {}
                 for k in tot: tot[k] += c.get(k, 0)
-                manca = [k for k in REGOLE if not c.get(k)]
+                manca = [k for k in REGOLE if k != "I2" and not c.get(k)]  # I2 si controlla solo dove ci sono contatti: in tutto almeno 20 (V2), non in ogni regata (corretto dopo il giro della 1.3.86, dichiarato)
                 print(f"  {nome}: t {r['t']} s, contatti {r['contatti']}, controlli {json.dumps(c)}, righe {len(r['inv'])}" + (f", errori {errs[:1]}" if errs else ""), flush=True)
                 if manca: falli.append(f"V2 {nome}: regole mai controllate {manca}")
                 if errs: falli.append(f"{nome}: errore della pagina {errs[0]}")
