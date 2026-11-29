@@ -1,0 +1,85 @@
+# Controlli veloci a ogni push su main (voce 117, docs/PROPOSTA-VOCE-117.md, 29 novembre 2026).
+# Cinque controlli: collaudo_versione.py, controllo_commenti.py, polare.js e raffiche_e_virate.js (carattere per carattere col
+# riferimento), impronta1b.js (al bit). Durano un paio di minuti; il giro lungo (collaudi.yml) resta di notte o a mano.
+# A mano: gh workflow run controlli.yml [-f patch=sperimentale/mutanti/...] (la patch serve per i mutanti: un errore finto
+# che deve far diventare rosso il suo controllo). Non scrive niente nel repository e non usa chiavi né password.
+name: Controlli
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      patch:
+        description: "Patch da applicare prima dei controlli (percorso nel repository; vuoto = il gioco com'è)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  controlli:
+    name: Cinque controlli veloci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node come sul PC (v20.19.2)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20.19.2"
+
+      - name: Python come sul PC (3.13)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Patch (solo se indicata, per i mutanti)
+        if: inputs.patch != ''
+        env:
+          PATCH: ${{ inputs.patch }}
+        run: git apply "$PATCH" && git diff --stat
+
+      - name: Stato del repository prima dei controlli (per il criterio G6)
+        run: git status --porcelain --untracked-files=all > "$RUNNER_TEMP/prima.txt"
+
+      - name: Playwright 1.60.0 e Chromium (per collaudo_versione.py)
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet "playwright==1.60.0"
+          "$RUNNER_TEMP/venv/bin/playwright" install --with-deps chromium
+
+      - name: Controlli
+        run: |
+          PY="$RUNNER_TEMP/venv/bin/python"
+          rossi=0
+          echo "| Controllo | Esito |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+          prova(){ # prova NOME COMANDO...: lancia, tiene l'uscita, scrive l'esito nel riepilogo
+            nome="$1"; shift
+            echo "::group::$nome"
+            "$@" > "$RUNNER_TEMP/$nome.txt" 2>&1; e=$?
+            cat "$RUNNER_TEMP/$nome.txt"
+            echo "::endgroup::"
+            if [ $e -eq 0 ]; then echo "VERDE $nome"; echo "| $nome | verde |" >> "$GITHUB_STEP_SUMMARY"
+            else echo "ROSSO $nome (uscita $e)"; echo "| $nome | **rosso** (uscita $e) |" >> "$GITHUB_STEP_SUMMARY"; rossi=$((rossi + 1)); fi
+          }
+          prova polare node tests/fisica/confronta.js polare.js
+          prova raffiche_e_virate node tests/fisica/confronta.js raffiche_e_virate.js
+          prova impronta1b node tests/fisica/impronta1b.js
+          prova controllo_commenti python3 tests/controllo_commenti.py
+          prova collaudo_versione "$PY" tests/collaudo_versione.py
+          # criterio K4: cosa ha confrontato ogni controllo (le ultime righe della sua uscita)
+          for n in polare raffiche_e_virate impronta1b controllo_commenti collaudo_versione; do
+            { echo ""; echo "**$n**, ultime righe:"; echo '```'; tail -n 4 "$RUNNER_TEMP/$n.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "rossi: $rossi su 5"
+          [ $rossi -eq 0 ]
+
+      - name: Niente scritto nel repository (criterio G6)
+        if: always()
+        run: |
+          git status --porcelain --untracked-files=all > "$RUNNER_TEMP/dopo.txt"
+          if ! diff "$RUNNER_TEMP/prima.txt" "$RUNNER_TEMP/dopo.txt"; then echo "file cambiati o nuovi durante i controlli"; exit 1; fi
+          echo "nessun file cambiato"

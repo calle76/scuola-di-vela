@@ -1,0 +1,13 @@
+diff --git a/js/regate.js b/js/regate.js
+index 470158d..12eb3e4 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -726,7 +726,7 @@
+       else if (k < 0 && b.me) roundToast(-1);
+       else if (k > 0 && b.me) toast("Hai rimediato: ora girala lasciandola a sinistra");
+     } else if (b.leg === R.marks.length + 1){
+-      if (prev < 0 && wy >= 0 && onLine){ if (R.giri){ if (b.me) giriMancanti(b); else giriMancantiAI(b); } b.fin = R.t + b.pen; if (b.me) toast("Arrivato!"); }
++      if (prev < 0 && wy >= 0 && onLine){ if (R.giri){ if (b.me) giriMancanti(b); else giriMancantiAI(b); } b.fin = R.t + b.pen; // if (b.me) toast("Arrivato!"); }
+     }
+   }
+ 
