@@ -6,6 +6,14 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.3.86 — Il gioco controlla da solo sei regole a ogni passo (voce 116); controlli veloci a ogni push (voce 117)
+
+- **Perché (metodo dei professionisti, Ale 29 nov):** i collaudi guardano i risultati; una cosa impossibile a metà regata (scafi uno dentro l'altro, una boa saltata, un numero non finito) si vedeva solo se cambiava il risultato guardato. Proposte: `docs/PROPOSTA-VOCE-116.md`, `docs/PROPOSTA-VOCE-117.md`.
+- **Cosa cambia (solo con `#collaudo`, `js/regate.js`, sezione «invarianti»):** a ogni passo di `updateRace` il gioco controlla I1 scafi non compenetrati oltre `INV_PEN` = 5 cm dopo la spinta di `contacts`, I2 ogni contatto nuovo con un solo colpevole della coppia, una regola dell'elenco e la penalità cresciuta di uno, I3 posizione, prua, velocità e sbandamento finiti e velocità sotto `INV_VMAX` = 8 m/s, I4 lato che non scende né salta e arrivo che non cambia, I5 tempo in avanti, I6 penalità non negative (costanti: ipotesi nostre). Le regole rotte vanno in `R.inv` (al massimo 50 per regata), i conteggi in `R.invConti`. Legge e basta: niente cambia nello stato e niente numeri a caso. Nella pagina del giocatore non c'è.
+- **Collaudo nuovo:** `tests/collaudo_invarianti.py` (20 regate della Scuola e 20 del torneo, Chromium e Firefox), in `lancia_tutti.sh`. Controprova coi mutanti `sperimentale/mutanti/i1.patch` (spinta tolta: I1 rotta, 200 righe su 4 regate) e `i4.patch` (lato +2: I4 rotta): 2 su 2.
+- **Voce 117 (non tocca il gioco):** `.github/workflows/controlli.yml` lancia a ogni push su `main` `collaudo_versione`, `controllo_commenti`, `polare`, `raffiche_e_virate` e `impronta1b` (circa un minuto); tre mutanti (`sperimentale/mutanti/k3*.patch`) diventano rossi nel controllo giusto. Esito in `PROPOSTA-VOCE-117.md`.
+- **Misure:** RISULTATI_DA_SCRIVERE
+
 ## 1.3.85 — Un secondo urto fra le stesse due barche si conta (voce 106)
 
 - **Perché (Ale, regata del 29/11 alle 9:30, M5 a -2:10):** dopo un contatto, un tocco nuovo fra le stesse due barche contava solo se i centri si erano allontanati oltre 8 m (dalla 1.0.41). Ale e la Rossa erano rimasti entro 4,4 m per 14 s e il secondo tocco non aveva dato né suono né penalità. Proposta: `docs/archivio/PROPOSTA-VOCE-106.md`.

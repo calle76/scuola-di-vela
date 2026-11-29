@@ -1240,6 +1240,52 @@
     }
   }
 
+  // ---- invarianti (1.3.86, voce 116, docs/PROPOSTA-VOCE-116.md): regole che valgono sempre, controllate a ogni passo, solo con #collaudo ----
+  /* Leggono e basta: non cambiano lo stato e non pescano numeri a caso, quindi le regate col seme restano identiche. R.inv: le regole rotte
+     { t, regola, barca, valore }, al massimo INV_MAX righe per regata; R.invConti: quante volte e' stata controllata ogni regola (I1v: le coppie
+     a meno di 4,4 m, le sole in cui gli scafi possono toccarsi). I2 legge le tre penalita' di contacts() (punti, giri, secondi): se la giuria
+     ne aggiunge una, va aggiornata qui. Si guardano solo le barche in gara (non arrivate, non ritirate, non scuffiate), come in contacts(). */
+  const INV_PEN = 0.05, INV_VMAX = 8, INV_MAX = 50, INV_REGOLE = [10, 11, 12, 13, 15, 16, 18, 21.1, 21.2]; /* ipotesi nostre: 5 cm, 8 m/s (circa 15,5 nodi) */
+  const invInGara = b => b.fin === null && !b.dnf && !b.S.capsized;
+  function invRotta(regola, b, valore){ const L = R.inv || (R.inv = []); if (L.length < INV_MAX) L.push({ t: +R.t.toFixed(3), regola, barca: b ? b.name : null, valore }); }
+  function invConta(regola){ const c = R.invConti || (R.invConti = { I1: 0, I1v: 0, I2: 0, I3: 0, I4: 0, I5: 0, I6: 0 }); c[regola]++; }
+  function invPenalita(b){ return (b.pp || 0) + (b.gDebt || 0) / 2 + (b.pen || 0) / 15 + (b.me && R.giri ? (R.need || 0) / 2 : 0); } /* in «contatti»: 1 punto, 2 giri o 15 s */
+  function invPrima(){ return { k: new Set(Object.keys(R.contacts || {})), p: R.boats.map(invPenalita) }; }
+  function invContatti(pr){ /* I2: dopo contacts(), ogni contatto nuovo ha un solo colpevole, della coppia, con una regola dell'elenco, e la sua penalita' cresce di uno */
+    const atteso = R.boats.map(() => 0);
+    for (const key of Object.keys(R.contacts || {})){
+      if (pr.k.has(key)) continue;
+      invConta("I2"); const [i, j] = key.split("-").map(Number), c = R.contColpa && R.contColpa[key];
+      if (!c || (c.g !== R.boats[i] && c.g !== R.boats[j])){ invRotta("I2", R.boats[i], "colpevole fuori dalla coppia " + key); continue; }
+      if (!INV_REGOLE.includes(c.r)) invRotta("I2", c.g, "regola " + c.r);
+      atteso[R.boats.indexOf(c.g)]++;
+    }
+    R.boats.forEach((b, i) => { const d = invPenalita(b) - pr.p[i]; if (Math.abs(d - atteso[i]) > 1e-9) invRotta("I2", b, "penalita' +" + d + ", attesa +" + atteso[i]); });
+  }
+  function invarianti(prevT){
+    invConta("I5"); if (!(R.t > prevT)) invRotta("I5", null, prevT + " -> " + R.t);
+    const bs = R.boats, nm = R.marks.length, prec = R.invPrec || (R.invPrec = bs.map(b => ({ leg: b.leg, fin: b.fin })));
+    bs.forEach((b, i) => {
+      const S = b.S, p = prec[i];
+      invConta("I4"); /* I4 anche per chi e' arrivato: lato e arrivo non devono cambiare piu' */
+      if (b.leg < p.leg || b.leg > p.leg + 1 || b.leg > nm + 1) invRotta("I4", b, "lato " + p.leg + " -> " + b.leg + " (boe " + nm + ")");
+      if (p.fin !== null && b.fin !== p.fin) invRotta("I4", b, "arrivo " + p.fin + " -> " + b.fin);
+      p.leg = b.leg; p.fin = b.fin;
+      invConta("I6"); for (const k of ["pen", "pp", "gDebt"]) if ((b[k] || 0) < 0) invRotta("I6", b, k + " = " + b[k]);
+      if (!invInGara(b)) return;
+      invConta("I3");
+      for (const k of ["x", "y", "h", "u"]) if (!Number.isFinite(S[k])) invRotta("I3", b, k + " = " + S[k]);
+      for (const k of ["vl", "heel"]) if (S[k] !== undefined && !Number.isFinite(S[k])) invRotta("I3", b, k + " = " + S[k]);
+      const v = Math.hypot(S.u, S.vl || 0); if (v > INV_VMAX) invRotta("I3", b, "velocita' " + v.toFixed(2) + " m/s");
+    });
+    if ((R.need || 0) < 0 || (R.done || 0) < 0) invRotta("I6", bs[0], "giri dovuti " + R.need + ", fatti " + R.done);
+    for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++){ /* I1: dopo la spinta di contacts() gli scafi non restano uno dentro l'altro */
+      const A = bs[i], B = bs[j]; if (!invInGara(A) || !invInGara(B)) continue;
+      invConta("I1"); if (Math.hypot(A.S.x - B.S.x, A.S.y - B.S.y) > 4.4) continue;
+      invConta("I1v"); const m = hullOverlap(A.S, B.S); if (m && m.pen > INV_PEN) invRotta("I1", A, "dentro " + B.name + " di " + m.pen.toFixed(3) + " m");
+    }
+  }
+
   // ---- bandiere della partenza (livello 2a, 1.0.65, docs/PROPOSTA-SEGNALI-PARTENZA.md, fetta 3; F15 26 e 29.1) ----
   // Solo nelle regate con R.segnali. Sequenza del regolamento con 5 minuti (classe a -300, P a -240, P giù a -60, classe giù al via); con 3 minuti la sequenza breve
   // (classe a -180, P a -120); con 1 minuto solo la classe (ipotesi nostre per 3 e 1). Dopo il via la linea è d'arrivo (blu). La X (richiamo individuale) sale allo sparo se una barca
@@ -1391,7 +1437,9 @@
     for (const b of R.boats){ if (!b.me) stepAI(b, dt); raceLegs(b); }
     rotCapture(dt);
     aggiornaVirate(); aggiornaPrecedenze(); aggiornaZona18(); /* 1.3.10; 1.3.49 la regola 18 */
+    const invP = TOAST_LOG ? invPrima() : null; /* 1.3.86 (voce 116): invarianti, solo con #collaudo */
     contacts();
+    if (invP) invContatti(invP);
     giuriaOstacolo(); /* 1.3.76 */
     if (R.giri){ boeToccate(); giriPenalita(); }
     semaforo();
@@ -1404,6 +1452,7 @@
     if (me.fin !== null && R.phase !== "done") salvaArrivo(me);
     if (R.es) esControlla(me);
     if (R.pend && (R.boats.every(b => b.fin !== null) || R.t >= me.fin)) salvaPiazzamento(me);
+    if (TOAST_LOG) invarianti(prevT); /* 1.3.86 (voce 116) */
   }
   function salvaArrivo(me){ // il giocatore ha tagliato l'arrivo: record, regata fatta, risultato a schermo
     R.phase = "done"; R.doneAt = R.t;

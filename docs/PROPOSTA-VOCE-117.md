@@ -44,3 +44,17 @@ Nessuna nel gioco. Le versioni di Node, Python e Playwright sono quelle di `coll
 ## Lavoro
 
 Un'ora o meno: il file, la riga in `CLAUDE.md`, il push, il giro verde e i tre mutanti a mano. Sonnet basta.
+
+## Esito (29 novembre 2026, fermata 2)
+
+Fatta: `.github/workflows/controlli.yml`, mutanti in `sperimentale/mutanti/` (`k3a`, `k3b`, `k3c`), riga in `CLAUDE.md` (sezione Git).
+
+| # | Risultato |
+| --- | --- |
+| K1 | partito da solo al push del commit 74723bc (giro 46283113829): **5 su 5 verdi** |
+| K2 | da 53 s a 1 min 34 s per giro (sei giri): **sotto i 5 minuti** |
+| K3 | **3 su 3 rossi dove dovevano**. Il primo lancio (46283127672-34863) si fermava al primo rosso (GitHub lancia bash con `-e`): corretto (un rosso ora non ferma i controlli dopo), rilanciati (46283369340, 72156, 75011). (a) massa 170 kg: rossi `polare`, `raffiche_e_virate` e `impronta1b` (atteso: `polare` o `impronta1b`; anche `raffiche` vede la barca, giusto così), verdi gli altri due. (b) `//` a metà riga: rosso `controllo_commenti` e **anche `collaudo_versione`**, perché il commento si mangiava una `}` e la pagina non partiva (menu assente): «solo quello» non è vero alla lettera, ma il secondo rosso è un difetto vero del mutante, non un falso allarme. (c) `VERSIONE` 1.3.86: rosso solo `collaudo_versione` |
+| K4 | il riepilogo di ogni giro ha la tabella degli esiti e le ultime 4 righe di ogni controllo (per esempio «ESITO: OK, identico al riferimento (3 righe)») |
+| K5 | «nessun file cambiato» in tutti e sei i giri |
+
+Nota per leggere i registri: oltre a github.com e api.github.com servono gli indirizzi `productionresultssaN.blob.core.windows.net` (N cambia), da dichiarare in `allowed_domains`.
