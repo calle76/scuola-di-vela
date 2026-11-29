@@ -76,3 +76,26 @@ Durata della scena 20-30 s; «lontano» 40 m (la stessa distanza di «vicino all
 ## Fonti
 
 F15 (World Sailing, RRS 2025-2028), regole 10-18, già usate dal gioco; nessun testo copiato.
+
+## Tappa 1 pronta per il via (29 novembre 2026, Opus)
+
+Rilettura dopo `CARRIERA.md` (§5 e §11): il banco viene prima di tutto il resto, e la domanda del Coach userà **solo i tipi di contatto che il banco ha verificato**. Quindi il lettore scrive anche l'elenco «tipi verificati» (famiglia, regola, esito) che la voce 59 potrà usare. Le soglie «da confermare» qui sopra le fisso ora io (scelte tecniche, `DECISIONI.md`); non cambiano dopo aver visto i numeri.
+
+**Cosa entra nella tappa 1:** famiglie F1 (incrocio con mure diverse) e F2 (stesse mure affiancate, compresa la convergenza lenta che fa nascere lo zig-zag); generatore, file per scena, lettore, controlli c1-c3, cambi di idea e zig-zag. F3-F6, F3s, variante col giocatore, c4-c5 nella tappa 2.
+
+**Agganci che ci sono già (nessun cambio a `index.html` né a `js/`):** le scene si costruiscono come in `collaudo_avversari1b` (rivali messi a mano a regata in corso, giocatore a 5 km), però nella regata dei giri di Deriva (`openItem(["r", 3]`, regole 15, 16 e 18 accese, come `collaudo_regole_15_16`), con i salti di vento spenti; a ogni passo si legge `b.cedeA` (a chi sta cedendo la guida), `R.prec` (chi ha la precedenza e da quando), e a ogni contatto `R.contLog` (istante, colpa, regola, distanza dalla boa). Il semaforo esiste solo per il giocatore: **c2 nella tappa 1 diventa «la precedenza in `R.prec` nei 2 s prima del contatto dà torto alla stessa barca della colpa»**; il semaforo vero va nella tappa 2 con la variante col giocatore.
+
+**Scena:** 25 s a passo 1/60 s, vento costante da 8, 12 o 16 nodi se la regata lo permette (altrimenti quello della regata, dichiarato come in `collaudo_regola17`), andatura bolina per F1 e bolina o traverso per F2; parametri sorteggiati dal seme (distanza al punto d'incontro 2-30 m, angolo di convergenza 0-20° in F2, velocità 50-110% della polare). Apertura e corsa in un solo `evaluate`, pagina nuova per scena (`collaudi-stato-della-pagina`). La stessa scena si corre anche con ciascuna barca **da sola** (le altre a 5 km) per il tempo perso.
+
+**Semi:** 1-1000 per guardare e tarare il lettore; 1001-2000 per la conferma, mai guardati prima (`regola-dei-semi`). Sul PC solo 20 scene col freno per provare lo strumento; le 2000 sul giro «Misura» di GitHub, in Chromium e Firefox.
+
+**Scene pulite, scritte prima della prima misura** (20 per famiglia, esito dalle regole 10-13, 15, 16 parafrasate da F15): F1 con incontro a 10-30 m, prue a 90° circa, nessuna manovra recente: chi è mure a sinistra cede (regola 10), nessun contatto; F2 con 6-12 m di lato, stesse mure, nessuna manovra recente: la sopravento sta lontana (11). Se c'è un contatto, la colpa attesa è quella; se l'esito non è quello, è un problema vero.
+
+**Criteri della tappa 1 (soglie nostre, fisse da ora):**
+- *T1 lo strumento vede:* sulle 1000 scene di guardia almeno 30 contatti in tutto e almeno 10 per famiglia; altrimenti la famiglia si stringe (distanze più corte), lo dico e rimisuro tutto.
+- *T2 ripetibile:* 50 scene rifatte due volte in Chromium uguali al byte; Chromium contro Firefox: differenze contate, non soglia.
+- *T3 controlli che misurano davvero:* ogni controllo c1-c3 riporta quanti casi ha guardato, e un controllo con 0 casi non conta come passato.
+- *T4 casi noti:* dei 6 casi noti, nella tappa 1 si può ritrovare solo lo zig-zag (F2): deve comparire almeno una volta nelle 1000 scene; se no, il conteggio dello zig-zag non guarda bene. Gli altri 5 (F3s, F5) aspettano la tappa 2, dove vale il «4 su 6».
+- *T5 il gioco non cambia:* `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` come prima; `index.html` e `js/` non toccati.
+
+Il banco non promuove e non boccia il gioco: riporta i numeri per famiglia, i casi peggiori col loro file e i problemi che sembrano veri, ognuno da far diventare una voce. **Costo:** un pomeriggio di Opus per la tappa 1, più un giro «Misura» su GitHub. **Rischio principale:** la regata dei giri ha i suoi rivali sorteggiati dal seme (bravura diversa): si fissa il seme anche prima di aprire la regata, come in `collaudo_regola17`, e la bravura di ogni barca si scrive nel riassunto della scena.
