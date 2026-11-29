@@ -61,3 +61,8 @@ Letture: `python3 -I tests/banco_leggi106.py --banco SPENTA/patch.txt ACCESA/pat
 | N6 banco precedenze, F5 alla boa (soglia +10%) | 58 -> 66 (+14%): NO | 58 -> 64 (+10,3%): NO di poco |
 
 Le altre famiglie del banco delle precedenze sono uguali (F1-F4, G1-G3); 5 e 4 scene diverse su 2200. Le righe K1-K7 di `banco_voce105.py` sono i criteri della 105, qui non contano.
+
+## Chiusura: 1.3.85 con 2 m (Ale, «ok», 29 nov pomeriggio)
+
+- Collaudi sul PC con 2 m (uscite in `/tmp/claude-1000/c106b_*.txt`): `contatto_vero`, `semaforo`, `regola21`, `registratore_barche` OK; `giri` K1 4 su 30 (noto); `regole_15_16` R3 e `regola18` Z1 10 regate della Scuola su 12 identiche; `coach` K1 regata 2604-3 (pilota 199,47 -> 199,85 s).
+- Le 2 regate della Scuola diverse (semi 302 e 305, confronto 106 accesa e spenta sullo stesso codice): un secondo contatto vero fra il pilota e la Rossa 35 e 50 s dopo il primo (prima del via il primo, dopo il via il secondo), prima non contato. Riferimenti al bit portati alla v1.3.85.

@@ -1192,6 +1192,10 @@
               21.1: v("stavi", "stava") + " tornando dietro la linea dopo una partenza anticipata e " + v("dovevi", "doveva") + " lasciare strada a chi non lo faceva",
               21.2: v("stavi", "stava") + " scontando una penalità e " + v("dovevi", "doveva") + " lasciare strada a chi non la scontava" })[cc.regola] + " (regola " + cc.regola + ")";
   }
+  /* 1.3.85 (voce 106, docs/PROPOSTA-VOCE-106.md): un contatto finisce anche quando gli scafi si separano di D_STACCO m (prima solo con i centri oltre 8 m): un tocco
+     dopo e' un contatto nuovo. 2 m: provati 0,5, 1 e 2 m, scelto il piu' grande che passa (ipotesi nostra, sperimentale/voce-106/LEGGIMI.md); con un tempo
+     (T_NUOVO, provato) contavano due volte le barche rimaste incollate prima del via. V106 false = come fino alla 1.3.84 */
+  let V106 = true, D_STACCO = 2;
   function contacts(){
     const bs = R.boats;
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++){
@@ -1200,11 +1204,15 @@
       const d = Math.hypot(A.S.x - B.S.x, A.S.y - B.S.y);
       if (R.contacts[key]){
         if (d > 8) delete R.contacts[key];
-        else if (d <= 4.4){ // 1.0.41: gli scafi non si compenetrano; finché si toccano si spingono fuori ad ogni passo (la penalità resta una sola)
-          const m = hullOverlap(A.S, B.S); if (m){ const p = m.pen / 2 + 0.02; A.S.x += m.nx * p; A.S.y += m.ny * p; B.S.x -= m.nx * p; B.S.y -= m.ny * p; } }
+        else {
+          if (d <= 4.4){ // 1.0.41: gli scafi non si compenetrano; finché si toccano si spingono fuori ad ogni passo (la penalità resta una sola)
+            const m = hullOverlap(A.S, B.S); if (m){ const p = m.pen / 2 + 0.02; A.S.x += m.nx * p; A.S.y += m.ny * p; B.S.x -= m.nx * p; B.S.y -= m.ny * p; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); } }
+          /* 1.3.85 (voce 106): scafi separati di D_STACCO m: il contatto e' finito, il tocco dopo e' un contatto nuovo anche se le barche sono rimaste vicine */
+          if (V106 && d <= 8 && -polySep(hullWorld(A.S), hullWorld(B.S), A.S.x, A.S.y, B.S.x, B.S.y).pen >= D_STACCO) delete R.contacts[key];
+        }
         continue; } // stesso contatto finché non si separano
       if (d > 4.4) continue; const mtv = hullOverlap(A.S, B.S); if (!mtv) continue; // scafo contro scafo (1.0.39); 4,4 m = due mezze lunghezze, oltre non si toccano
-      R.contacts[key] = simTime;
+      R.contacts[key] = simTime; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); /* R.tocchi: per il banco (voce 106, solo #collaudo) */
       if (TOAST_LOG) (R.contLog = R.contLog || []).push({ t: R.t, i, j, vir: [A, B].map(x => x.virT === undefined ? 1e9 : R.t - x.virT), go: [A, B].map(x => x.tGo === undefined ? 1e9 : R.t - x.tGo) }); // 1.3.11: per le misure (solo #collaudo)
       // mure di ciascuna col vento nel suo punto
       const cc = chiCede1516(A, B), guilty = cc.cede; // 1.3.10: con le regole 15 e 16 nelle regate di Deriva
