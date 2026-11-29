@@ -17,3 +17,9 @@ Regate intere (m4, lungo, semi 5001-5150): A 46267861857, B2 46267868255, B3 462
 - Aggiunte subito dopo (Ale: «più varianti»): A+B 3 s banco 46268585137 (t1), 46268591144 (t2), regate 46268596817 (`v104-ab3.patch`); A+B 5 s banco 46268602513, 46268607824, regate 46268613673 (`v104-ab5.patch`).
 
 **Base della conferma:** la guardia gira sulla 1.3.84 (i giri usano il commit del lancio). Dopo l'uscita della 1.3.85 (voce 106) le patch sono rifatte sopra di essa: `v104-*-185.patch` (stesse 7 varianti); la conferma si lancia con queste, e i confronti si fanno sulla 1.3.85.
+
+### Gioco com'è (giri 46267778211 e 46267785744, letti il 29 nov)
+
+- Z0: 125 barche a zig-zag in F2 (soglia almeno 100): la misura vale. Spenta = gioco com'è (stessi zig-zag nei due file): il registro dei motivi non cambia il gioco.
+- Passo 0, motivi dei cambi di idea delle barche a zig-zag. Tappa 1: si spegne per «passa» 408 (61%) e per «regola» 262 (39%); si accende per pericolo 464 (67%) e per cambio di regola 232 (33%). Tappa 2 (F3, G3): passa 729, regola 427, accende 879, accende-regola 296. La causa letta nel codice è la principale, ma circa 4 cambi su 10 vengono dal cambio di chi deve cedere (sopravento e sottovento che si scambiano): il modello A ne colpisce solo una parte, le varianti B anche l'altra.
+- Gli altri 21 giri erano ancora in coda dopo un'ora (circa 90 pezzi per giro del banco, metà per il gioco com'è): voce 109.
