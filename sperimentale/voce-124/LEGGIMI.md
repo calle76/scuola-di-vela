@@ -17,4 +17,13 @@ filtro `--fam` nuovo): tu mure a sinistra non cedi, il rivale mure a dritta scan
 
 ## Esito
 
-ESITO_DA_SCRIVERE
+29 nov sera. Giri mirati `collaudi.yml -f veloce=true -f solo=431a`: 46303060523 (gioco com'è) e 46303057404 (con m03).
+
+| # | Risultato |
+| --- | --- |
+| Q1 | 22 contatti in 30 scene (Chromium sul PC); gioco com'è su GitHub verde in tutti e due i browser: **sì** |
+| Q2 | 22 su 22 con la colpa a te per la 10 (PC, Chromium): **sì** |
+| Q3 | Con m03: 2 su 22 (Chromium) e 1 su 23 (Firefox), collaudo rosso in tutti e due: **sì**. m03 ora è visto da un controllo che guarda la regola |
+| Q4 | 32 s Chromium, 50 s Firefox su GitHub (53 s sul PC): **sì** |
+
+Strumenti nuovi: `banco_precedenze.py --fam`, `lancia_tutti.sh --solo a,b,c` (più collaudi in un giro mirato solo).

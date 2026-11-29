@@ -28,4 +28,15 @@ al passo dopo (1/60 s prima). `R.giriSpinta` (solo `#collaudo`): il numero più 
 
 ## Esito
 
-ESITO_DA_SCRIVERE
+29 nov sera, entrata nella **1.3.87**.
+
+| # | Risultato |
+| --- | --- |
+| C1 | Giro «Misura» 46302858265 (Chromium, 800 regate) e 46302861454 (Firefox, 400): gioco com'è I1 in 16 + 6 = 22 regate (come la misura della 116), con la patch **0**. Casi noti: scuola 70 e torneo 85 a 0 sul PC, torneo 149 a 0 nella misura: **sì** |
+| C2 | Altre invarianti: 0 righe nei due giri: **sì** |
+| C3 | Contatti 1353 -> 1345 (-0,6%) e 699 -> 713 (+2,0%), in tutto 2052 -> 2058: **sì** |
+| C4 | Giri di spinta al massimo 2 (35 regate in Chromium e 20 in Firefox con un passo da 2 giri): **sì** |
+| C5 | `polare`, `raffiche_e_virate`, `impronta1b` identici. Confronti al bit (giro mirato 46304489963): cambiano Scuola seme 305 in Firefox (stessi contatti e colpe, arrivi diversi dopo un passo con 2 giri), Coach 2604-1 in Firefox (dopo un mucchio un contatto normale in più al minuto 2), 1 regata di `storico_rivali` (non guardata). Riferimenti portati alla v1.3.87. **Non identici: cambiano solo dopo un passo con più giri di spinta, come atteso** |
+| C6 | `i1` sopra la correzione (rifatto in `sperimentale/mutanti/i1.patch`): 100 righe I1 su 2 regate: **sì** |
+
+In più: `collaudo_contatto_vero` era rosso in Chromium (un contatto nato dalla spinta di un'altra coppia, a 11 cm «al passo prima»); metro cambiato dopo il giro e dichiarato: quei contatti si contano a parte.

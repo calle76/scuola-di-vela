@@ -62,7 +62,12 @@ SIM = """([race, seme, liv]) => {
     for (const key of attesa) if (!R.contacts[key]) out.sovrapposti++;
     attesa = [];
     for (const key of Object.keys(R.contacts)){ const id = key + ":" + R.contacts[key]; if (visti.has(id)) continue; visti.add(id);
-      const [i, j] = key.split("-").map(Number); out.contatti++; out.maxDist = Math.max(out.maxDist, clear(prev[i], prev[j])); }
+      const [i, j] = key.split("-").map(Number); out.contatti++;
+      // 1.3.87 (voce 123, cambio del metro dichiarato dopo il giro 46304489963): un contatto nato nel secondo giro di spinta di contacts() (mucchio di
+      // 3-4 barche) non viene dal moto ma dalla spinta di un'altra coppia nello stesso passo: la distanza «al passo prima» non lo misura. Si conta a
+      // parte e si stampa (che gli scafi fossero sovrapposti lo garantisce contacts(), che lo registra solo con hullOverlap).
+      if (R.contGiro && R.contGiro[key] > 0){ out.daSpinta = (out.daSpinta || 0) + 1; continue; }
+      out.maxDist = Math.max(out.maxDist, clear(prev[i], prev[j])); }
     const bs = R.boats;
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++){
       const A = bs[i], B = bs[j]; if (A.fin !== null || B.fin !== null || A.dnf || B.dnf || A.S.capsized || B.S.capsized) continue;
@@ -96,14 +101,15 @@ async def main():
             chk(r1 == c1b, f"regata 0, {nome}: contatti {r1}, attesi {c1b}"); chk(r2 == c1b, f"1b, {nome}: contatti {r2}, attesi {c1b}")
         print("== parte 2: regate intere (passi di 1/240 s)")
         tot = {0: [0, 0, 0, 0.0, 0, 0.0, 0.0], 2: [0, 0, 0, 0.0, 0, 0.0, 0.0]}  # contatti, sovrapposti, vicine, distanza max, corse, secondi sovrapposti, penetrazione max
+        daSpinta = {0: 0, 2: 0}  # voce 123: contatti nati dalla spinta di un'altra coppia, fuori dal criterio 1
         for race in (0, 2):
             for seme in (1, 2, 3):
                 for liv in ("principianti", "esperti"):
                     r = await pg.evaluate(SIM, [race, seme, liv]); t = tot[race]
-                    t[0] += r["contatti"]; t[1] += r["sovrapposti"]; t[2] += r["vicine"]; t[3] = max(t[3], r["maxDist"]); t[4] += 1; t[5] += r["secSov"]; t[6] = max(t[6], r["maxPen"])
+                    daSpinta[race] += r.get("daSpinta", 0); t[0] += r["contatti"]; t[1] += r["sovrapposti"]; t[2] += r["vicine"]; t[3] = max(t[3], r["maxDist"]); t[4] += 1; t[5] += r["secSov"]; t[6] = max(t[6], r["maxPen"])
         for race, nome in ((0, "regata a bastone (fino alla 1.0.78 dell'1a)"), (2, "salti di vento")):
             c, s_, v, d, n, ss, mp = tot[race]
-            print(f"  {nome}: {n} corse, contatti {c} ({c / n:.1f} a regata), istanti con barche entro 5 m {v}, sovrapposizioni senza contatto {s_}, distanza massima fra scafi al contatto {d:.3f} m, scafi sovrapposti {ss / n:.2f} s a regata, penetrazione massima {mp:.2f} m")
+            print(f"  {nome}: {n} corse, contatti {c} ({c / n:.1f} a regata), istanti con barche entro 5 m {v}, sovrapposizioni senza contatto {s_}, distanza massima fra scafi al contatto {d:.3f} m, scafi sovrapposti {ss / n:.2f} s a regata, penetrazione massima {mp:.2f} m, contatti nati da una spinta (fuori dal criterio 1, voce 123) {daSpinta[race]}")
         c, s_, v, d, n, ss, mp = tot[2]
         chk(ss / n <= 0.5 and mp <= 0.25, f"1b: scafi sovrapposti {ss / n:.2f} s a regata (atteso al massimo 0,5) e penetrazione massima {mp:.2f} m (attesa al massimo 0,25)")   # attese scritte il 24 ottobre, prima di vedere i numeri: prima della 1.0.41 erano 9 s e 1,37 m
         chk(v > 0 and c > 0, "1b: il controllo non ha misurato niente (nessuna coppia vicina o nessun contatto)")

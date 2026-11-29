@@ -81,6 +81,8 @@ A ogni voce chiusa (e a ogni errore che costa un giro in più) Claude scrive **u
 | 29 nov | Un segnaposto («RISULTATI_DA_SCRIVERE») è entrato nel `CHANGELOG.md` della 1.3.86 col commit, e un'intestazione di `STATO.md` rovinata da una sostituzione automatica | Segnaposti sempre in MAIUSCOLO_CON_TRATTINI; prima di ogni commit `git diff --cached \| grep -E '[A-Z]{3,}_[A-Z_]{3,}'`, e le righe cambiate da uno script si rileggono |
 | 29 nov | I registri di GitHub stavano anche su indirizzi `productionresultssa31-32`, fuori dall'elenco: due giri letti a metà | `leggi_giro.sh` dice di dichiarare da 0 a 39 |
 | 29 nov | Voce 111: il caso noto (L4) non preso dai conti scritti prima; conto nuovo aggiunto dopo aver visto | Mettere nei criteri almeno un caso noto preso da una regata vera, e provarlo **prima** di scrivere gli altri conti |
+| 29 nov | Voce 123: il criterio C5 diceva «confronti al bit identici», ma la correzione cambia apposta le regate con un mucchio: tre rossi da spiegare dopo, e quattro giri mirati separati per lanciare i collaudi legati | Nei criteri si scrive prima quali confronti possono cambiare e come si spiega ogni regata diversa (contatti e `R.giriSpinta` prima e dopo); `lancia_tutti.sh --solo a,b,c` mette tutti i collaudi legati in un giro solo |
+| 29 nov | Voce 124: controllo nuovo e controprova del suo mutante lanciati insieme, verdetto in un'ora | Ogni controllo nuovo nasce con il giro del suo mutante nello stesso momento |
 
 ## Tempo massimo per voce (Ale, 29 novembre 2026)
 
