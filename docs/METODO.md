@@ -70,3 +70,7 @@ Ogni livello ha tre traguardi, decisi **prima** di cominciare la produzione:
 ## Tempo massimo per voce (Ale, 29 novembre 2026)
 
 A inizio voce si scrive quanto tempo merita (per esempio «mezza giornata»). Se lo supera, ci si ferma e si decide con Ale se continuare, ridurre o lasciare. Le varianti di una voce si provano tutte nello stesso giro, e il banco delle precedenze è lo strumento principale (voce 102, «banco completo»).
+
+## Revisione del metodo a fine blocco (Ale, 29 novembre 2026)
+
+A ogni fine blocco di lavoro Claude risponde per iscritto, **senza aspettare che Ale lo chieda**, a una domanda fissa: «cosa farebbe qui un professionista che non stiamo facendo?». Le risposte utili diventano voci di `DA-FARE.md`. Nasce dal 29 novembre: banco completo, mutanti, misure salvate e pezzi grandi sono arrivati solo quando Ale ha chiesto.
