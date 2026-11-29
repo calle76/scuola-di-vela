@@ -7,7 +7,8 @@
 # Un episodio di tocco = istanti di tocco a meno di 1 s l'uno dall'altro; per ogni episodio dopo il primo: secondi senza toccarsi dal precedente e se il
 # gioco ha contato un contatto nuovo (entro 0,1 s dall'inizio dell'episodio).
 # 29 nov: «stacco» = fra un episodio e il successivo gli scafi sono arrivati ad almeno 0,5 m (la regola di D_STACCO, misurata qui col contorno degli scafi, polySep).
-# Uso: python tests/banco_tocchi.py --semi 1-200 [--v106 1,0.5]   (BROWSER=firefox; RADICE=copia del gioco). Lettore: tests/banco_leggi106.py
+# 29 nov: --stacco D (default 0,5) misura lo «stacco» a D m, per provare la regola con D_STACCO 1 e 2 m (con 0,5 lo stacco era più piccolo di quello che la regola chiede).
+# Uso: python tests/banco_tocchi.py --semi 1-200 [--v106 1,0.5] [--stacco 0.5]   (BROWSER=firefox; RADICE=copia del gioco). Lettore: tests/banco_leggi106.py
 import asyncio, json, math, os, pathlib, random, re, sys
 from playwright.async_api import async_playwright
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import banco_tappa2 as T2
@@ -16,9 +17,10 @@ RADICE = pathlib.Path(os.environ.get("RADICE") or pathlib.Path(__file__).resolve
 URL = (RADICE / "index.html").as_uri() + "#collaudo"
 SEME = re.search(r'SEME = """(.*?)"""', (pathlib.Path(__file__).resolve().parent / "banco_precedenze.py").read_text(encoding="utf-8"), re.S).group(1)
 V106 = [float(x) for x in arg("--v106").split(",")] if arg("--v106") else None
+STACCO = float(arg("--stacco", "0.5"))
 SCENA7 = (T2.SCENA2
     .replace("me.S.h = (twd + gq.h + 360) % 360;", "me.S.h = (twd + gq.h + (gq.osc ? gq.osc[0] * Math.sin(2 * Math.PI * n * dt / gq.osc[1]) : 0) + 360) % 360;")
-    .replace("sv.run(dt, 1);\n  }", "for (const q of P.barche) if (q.fisso){ const o = slot[q.k]; o.S.h = (twd + q.h + 360) % 360; o.S.r = 0; o.S.u = q.u; }\n    sv.run(dt, 1); { const A = slot.G, B = slot.B, g = -polySep(hullWorld(A.S), hullWorld(B.S), A.S.x, A.S.y, B.S.x, B.S.y).pen; if (g >= 0.5 && !window.__st){ window.__st = 1; (window.__stacchi = window.__stacchi || []).push(+(R.t - 120).toFixed(3)); } else if (g < 0.5) window.__st = 0; }\n  }")
+    .replace("sv.run(dt, 1);\n  }", "for (const q of P.barche) if (q.fisso){ const o = slot[q.k]; o.S.h = (twd + q.h + 360) % 360; o.S.r = 0; o.S.u = q.u; }\n    sv.run(dt, 1); { const A = slot.G, B = slot.B, g = -polySep(hullWorld(A.S), hullWorld(B.S), A.S.x, A.S.y, B.S.x, B.S.y).pen; if (g >= " + str(STACCO) + " && !window.__st){ window.__st = 1; (window.__stacchi = window.__stacchi || []).push(+(R.t - 120).toFixed(3)); } else if (g < " + str(STACCO) + ") window.__st = 0; }\n  }")
     .replace("if (P.v105 && sv.v105) sv.v105(...P.v105);", "if (P.v106 && sv.v106) sv.v106(...P.v106);")
     .replace("R.contacts = {}; R.contLog = [];", "R.contacts = {}; R.contactsU = {}; R.tocchi = []; R.contLog = [];")
     .replace("return { rec, cont,", "return { stacchi: window.__stacchi || [], tocchi: (R.tocchi || []).filter(c => lab(c[1]) >= 0 && lab(c[2]) >= 0).map(c => +(c[0] - 120).toFixed(3)), rec, cont,"))
