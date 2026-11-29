@@ -1,5 +1,5 @@
 # Voce 106, criterio N1 (docs/PROPOSTA-VOCE-106.md): ripassa Tu e la Rossa del file 29/11 09:30 (da -152 a -128 s) dentro contacts(), istante per
-# istante con le posizioni e le prue del file, e conta i contatti nuovi (R.contLog) con la voce 106 spenta e accesa (T_NUOVO 2, 3, 5 s).
+# istante con le posizioni e le prue del file, e conta i contatti nuovi (R.contLog) con la voce 106 spenta e accesa (T_NUOVO 2, 3, 5, 8, 10 s).
 # Atteso con la 106 accesa: il contatto di -150,75 (M4) e il tocco di circa -136,6 (M5) contati tutti e due. Il file sta fuori da git.
 # Uso: python sperimentale/voce-106/riproduci106.py   (BROWSER=firefox; RADICE=copia del gioco)
 import asyncio, os, pathlib
@@ -27,7 +27,7 @@ async def main():
         errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(300)
         print("istanti nel file:", len(snap))
-        for conf in ([0, 3], [1, 2], [1, 3], [1, 5]):
+        for conf in ([0, 3], [1, 2], [1, 3], [1, 5], [1, 8], [1, 10]):
             print("voce 106", "accesa, T_NUOVO %s s" % conf[1] if conf[0] else "spenta", "-> contatti Tu-Rossa a", await pg.evaluate(JS, [snap, conf]))
         print("errori pagina", errs); await br.close()
 asyncio.run(main())

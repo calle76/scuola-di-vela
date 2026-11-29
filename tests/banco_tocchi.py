@@ -23,12 +23,13 @@ SCENA7 = (T2.SCENA2
     .replace("return { rec, cont,", "return { tocchi: (R.tocchi || []).filter(c => lab(c[1]) >= 0 && lab(c[2]) >= 0).map(c => +(c[0] - 120).toFixed(3)), rec, cont,"))
 assert SCENA7.count("gq.osc") == 3 and "q.fisso" in SCENA7 and "R.tocchi = []" in SCENA7 and "tocchi:" in SCENA7 and "sv.v106" in SCENA7
 
+# 29 nov (voce 106, dopo la prima guardia, dichiarato): periodo dell'ondeggiamento da 3-12 a 3-25 s: con T_NUOVO 10 la guardia non aveva episodi oltre 11 s (N2 con 0 casi)
 def parametri7(seme):
     r = random.Random(seme); fam = "F7s" if seme % 4 == 0 else "F7"; h = -45.0; u = T2.U["bolina"]
     # sempre sottovento di B: sopravento lo scarroccio diverso delle due barche la portava via (da 2,1 a 4,5 m in 30 s, seme 1)
     lat = r.uniform(1.5, 2.3); back = r.uniform(-2, 2); lato = -1; r.random(); f = T2.fwd(h); dx = (math.cos(math.radians(h)), -math.sin(math.radians(h)))  # destra della prua
     bx, by = r.uniform(-10, 10), -150.0; gx, gy = bx + lato * lat * dx[0] - back * f[0], by + lato * lat * dx[1] - back * f[1]
-    if fam == "F7": conv, osc, k = r.uniform(0, 1.5), [round(r.uniform(6, 12), 1), round(r.uniform(3, 12), 1)], 1.0
+    if fam == "F7": conv, osc, k = r.uniform(0, 1.5), [round(r.uniform(6, 12), 1), round(r.uniform(3, 25), 1)], 1.0
     else: conv, osc, k = r.uniform(1, 3), None, 1.0
     g = {"k": "G", "x": gx, "y": gy, "h": h - lato * conv, "u": u * k, "leg": "boa"}
     if osc: g["osc"] = osc
