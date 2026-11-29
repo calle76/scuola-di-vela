@@ -35,3 +35,9 @@ Letture: `python3 -I tests/banco_leggi106.py --banco SPENTA/patch.txt ACCESA/pat
 - Regate: 1 m contatti 503 -> 527 (+4,8%), colpa del pilota 129 -> 139 (+7,8%), coppie a meno di 10 s 11; 2 m 503 -> 521 (+3,6%), 129 -> 137 (+6,2%), coppie 8. **N4 sì per tutti e due, N5 no (soglia 4).** Con la separazione di 1-2 m richiesta, due contatti a meno di 10 s sono due urti veri: la N5 era pensata per il modello a tempo (da dire ad Ale, non cambiata).
 - Banco: **N2 non valida per 1 e 2 m**: `banco_tocchi.py` segna lo «stacco» solo a 0,5 m (116 e 2 contati su 445 «stacchi» da 0,5 m: giusto, la regola chiede di più). Da rifare con lo stacco alla stessa distanza della regola (opzione da aggiungere al banco).
 - N6 e Scuola per 1 e 2 m: da misurare.
+
+### Giri per 1 e 2 m lanciati il 29 nov (banco con `--stacco` uguale a `D_STACCO`, commit 5795dc7)
+
+- 1 m: banco 46259641275 (1-600) e 46259646426 (601-1200, conferma); regate conferma 46259651790 (5151-5300, `v106-d1.patch`); N6 tappa 1 46259657329 (2001-3000), tappa 2 46259662593 (12401-13600).
+- 2 m: banco 46259667782 (1-600) e 46259673279 (601-1200); regate conferma 46259678370; N6 tappa 1 46259683674, tappa 2 46259688907.
+- Spenta per N3 (struscio): si riusano 46254788096 (1-600) e 46254790632 (601-1200).
