@@ -51,21 +51,23 @@ def parametri2(seme):
     r = random.Random(seme); fam = FAM[seme % 6]; q = r.random() < 0.2; P = {"seme": seme, "fam": fam, "tappa": 2, "pulita": False, "atteso": None}
     if fam == "F3":
         an = r.choice(["bolina", "lasco", "poppa"]); h = HREL[an]; u0 = U[an]
-        gap = r.uniform(10, 20) if q else r.uniform(6, 20); lt = r.uniform(-1, 1) if q else r.uniform(-8, 8); fA = r.uniform(0.5, 0.7) if q else r.uniform(0.5, 0.9); fB = r.uniform(0.9, 1.1)
+        # stretta dopo il gruppo di guardia (0 contatti su 200 con dietro 6-20 m, di lato ±8 m, A 50-90%, B 90-110%), dichiarato prima di rimisurare
+        gap = r.uniform(6, 10) if q else r.uniform(3, 10); lt = r.uniform(-1, 1) if q else r.uniform(-5, 5); fA = r.uniform(0.5, 0.7) if q else r.uniform(0.5, 0.8); fB = r.uniform(0.95, 1.1)
         if an == "bolina": ax, ay, rif = r.uniform(-10, 10), -150.0, "boa"
         else: f = fwd(h); ax, ay, rif = -f[0] * 400, -f[1] * 400, "arrivo"
         f, s = fwd(h), sinistra(h)  # mure a dritta: il vento viene da destra, sottovento è a sinistra della prua
         bx, by = ax - f[0] * gap + s[0] * lt, ay - f[1] * gap + s[1] * lt; leg = "boa" if rif == "boa" else "arrivo"
         P.update(an=an, gap=round(gap, 2), lat=round(lt, 2), fA=round(fA, 3), fB=round(fB, 3), rif=rif, dur=40, f3s=0 <= lt <= 2 * L,
                  barche=[{"k": "A", "x": ax, "y": ay, "h": h, "u": fA * u0, "leg": leg}, {"k": "B", "x": bx, "y": by, "h": h, "u": fB * u0, "leg": leg}])
-        P["pulita"] = 10 <= gap and abs(lt) <= 1 and fA <= 0.7; P["atteso"] = {"cede": "B", "r": [12]}
+        P["pulita"] = 6 <= gap and abs(lt) <= 1 and fA <= 0.7; P["atteso"] = {"cede": "B", "r": [12]}
     elif fam == "F4":
-        g_ = r.uniform(3, 10) if q else r.uniform(2, 30); lt = r.uniform(-1, 1) if q else r.uniform(-5, 5); dh = 0 if q else r.uniform(-10, 10)
+        # minimo da 2-3 m a 4,5 m dopo il gruppo di guardia: sotto una lunghezza le barche si toccavano già messe in acqua (dichiarato)
+        g_ = r.uniform(4.5, 10) if q else r.uniform(4.5, 30); lt = r.uniform(-1, 1) if q else r.uniform(-5, 5); dh = 0 if q else r.uniform(-10, 10)
         fA, fB = r.uniform(0.8, 1.1), r.uniform(0.8, 1.1); Qx = r.uniform(-10, 10); f, s = fwd(-50 + dh), sinistra(-50 + dh)
         P.update(g=round(g_, 2), lat=round(lt, 2), dh=round(dh, 1), fA=round(fA, 3), fB=round(fB, 3), rif="boa", dur=25,
                  barche=[{"k": "A", "x": Qx, "y": -150.0, "h": 50, "u": fA * U["bolina"], "leg": "boa", "vira": True},
                          {"k": "B", "x": Qx - f[0] * g_ + s[0] * lt, "y": -150.0 - f[1] * g_ + s[1] * lt, "h": -50 + dh, "u": fB * U["bolina"], "leg": "boa"}])
-        P["pulita"] = 3 <= g_ <= 10 and abs(lt) <= 1 and dh == 0; P["atteso"] = {"cede": "A", "r": [13, 15]}
+        P["pulita"] = 4.5 <= g_ <= 10 and abs(lt) <= 1 and dh == 0; P["atteso"] = {"cede": "A", "r": [13, 15]}
     elif fam == "F5":
         n = r.choice([2, 3]); a1 = r.uniform(15, 50); da = r.uniform(-4, 6); dl = r.uniform(4, 10); k1 = r.uniform(0.6, 1.2); bs = []
         for k, kk in enumerate("ABC"[:n]):
@@ -160,9 +162,10 @@ def misure2(P, ins, soli):
         if "G" in K and K.index("G") in (ct["i"], ct["j"]):  # c2 col semaforo vero
             sm = {q_[-1] for q_ in rec if ct["t"] - 2 <= q_[0] <= ct["t"]}
             if sm in ({1}, {2}): ctl.append({"c": "c2s", "ok": (K[g] == "G") == (sm == {2}), "t": ct["t"], "sem": "rosso" if sm == {2} else "verde"})
-        if ct["r"] == 15:
-            ult = [q_[pr + 1] for q_ in rec if q_[0] <= ct["t"] and q_[pr + 1] is not None]
-            ctl.append({"c": "c3", "ok": bool(ult) and ct["t"] - ult[-1] < 5.3, "t": ct["t"]})
+        if ct["r"] == 15:  # la registrazione è a 10 al secondo: un cambio nello stesso passo del contatto non si vede; si guarda la prima riga dopo il contatto
+            ult = [q_[pr + 1] for q_ in rec if q_[0] <= ct["t"] + 0.1 and q_[pr + 1] is not None]
+            ist = bool(ult) and ult[-1] > ct["t"] - 0.1
+            ctl.append({"c": "c3", "ok": bool(ult) and ct["t"] - ult[-1] < 5.3, "t": ct["t"], "istante": ist})
         if P.get("f3s") and ct["r"] not in (18,):  # regola 17: la sottovento sopra la sua rotta da sola di più di G17 nei 3 s prima
             sv_ = "B"; kb = K.index(sv_); cb = col(nb, kb); hs = B.get(sv_, {}).get("_hsola")
             if hs:

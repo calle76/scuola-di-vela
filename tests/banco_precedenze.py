@@ -160,7 +160,7 @@ async def main():
             if cart: T2.file_scena2(cart, P, ins)
             if ins["cont"]:  # c4 e c5: la stessa scena un passo avanti e, per F3, specchiata; si confronta il primo contatto della stessa coppia
                 c0 = ins["cont"][0]
-                prove = [("c4", T2.passo(P))] + ([("c5", T2.specchio(P))] if P["fam"] == "F3" else [])
+                prove = [("c4", T2.passo(P))] + ([("c5", T2.specchio(P))] if P["fam"] in ("F3", "G3") else [])
                 for nome, Q in prove:
                     alt = await corri(Q, None, T2.SCENA2)
                     if cart: T2.file_scena2(cart, Q, alt)

@@ -141,3 +141,10 @@ Stesso generatore (`--tappa 2`), stessa regata nei salti, stessa registrazione. 
 - *Regola 17* (voce 100): come scritto sopra, «si sente mancare» con almeno 1 contatto su 10 in F3s che cambierebbe colpa, o in G3 almeno 1 colpa al giocatore su 20 scene che la 17 toglierebbe.
 - *T2* 50 scene rifatte uguali al byte; *T5* gioco invariato.
 - Misura della tappa 1 da stringere (dichiarato): «chi doveva cedere non ha ceduto» conta solo se le due barche passano a meno di una lunghezza (4,2 m), non più 6,3.
+
+**Correzioni dello strumento dopo il primo gruppo di guardia (10001-11200, giro 46209751465), dichiarate prima di rimisurare; le soglie non cambiano.** Si rifanno guardia e conferma con lo strumento corretto.
+- F3: 0 contatti su 200 (T1 non passa): stretta a dietro 3-10 m, di lato ±5 m, A al 50-80%, B al 95-110% (pulita: dietro 6-10 m).
+- F4: i 16 contatti erano tutti nel primo 0,6 s, con le barche messe a 2-4 m (meno di una lunghezza): si toccavano già messe in acqua. Distanza minima 4,5 m.
+- c3: la registrazione è a 10 al secondo; nei 9 «falliti» (tutti G3) la precedenza cambiava nello stesso passo del contatto. Ora si guarda anche la riga subito dopo, e i casi «cambio nell'istante del contatto» si contano a parte.
+- c5 anche in G3 (stesse mure, col giocatore): in F3 non c'erano contatti, quindi 0 casi.
+- F5: tempo perso tolto (dopo il giro la misura verso la boa non vale) e zig-zag alla boa non contato fra i casi noti (si confonde con le virate del giro).

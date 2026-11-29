@@ -44,7 +44,7 @@ for fam in ("F3", "F4", "F5", "G1", "G2", "G3"):
         print(f"  (1) ha ceduto alla boa e non gira entro 60 s: {len(c1)}; (2) ha ceduto e scende oltre 10 m sotto la boa: {len(c2)}; (3) oltre 40 m di lato: {len(c3)};"
               f" (4) ha diritto allo spazio e cede lo stesso per almeno 1 s: {len(c4_)}; (5) zig-zag: {len(z)}; piantate: {len(pi)}")
         for n_, L_ in ((1, c1), (2, c2), (3, c3), (4, c4_), (5, z)):
-            noti[n_] += len(L_)
+            if n_ != 5: noti[n_] += len(L_)  # lo zig-zag alla boa si confonde con le virate del giro: non conta come caso noto ritrovato
             for s, k, m in L_[:40]: grave(s, 2 if n_ in (1, 4) else 3, f"caso noto ({n_}) {k}: girata {m['girata']}, discesa {m['discesa']}, di lato {m['lato']}, cede con lo spazio {m['cedeConSpazio']} s")
     if fam == "F3": noti[5] += sum(1 for s in F for m in s["barche"].values() if m["zigzag"])
     if fam.startswith("G"):
@@ -58,13 +58,14 @@ for fam in ("F3", "F4", "F5", "G1", "G2", "G3"):
                     if not (c["g"] == s["atteso"]["cede"] and c["r"] in s["atteso"]["r"]): grave(s, 1, f"colpa {c['g']} regola {c['r']} (attesa {s['atteso']['cede']} {s['atteso']['r']})")
     zz = sum(1 for s in F for m in s["barche"].values() if m["zigzag"]); pi = sum(1 for s in F for m in s["barche"].values() if m["piantate"])
     lon = [(s, k) for s in F for k, m in s["barche"].items() if m.get("scost", 0) > 40 and fam != "F5"]
-    pp = [m["perso"] for s in F for m in s["barche"].values() if m.get("perso") is not None and m["cede"]]
+    pp = [m["perso"] for s in F for m in s["barche"].values() if m.get("perso") is not None and m["cede"] and fam != "F5"]  # alla boa la misura non vale dopo il giro
     print(f"  zig-zag {zz}; piantate {pi}; oltre 40 m dalla rotta da sola {len(lon)}; tempo perso da chi cede: mediana {med(pp)} s")
     for s, k in lon: grave(s, 4, f"{k} finita a {s['barche'][k]['scost']} m dalla sua rotta da sola")
 print("\n== controlli (casi guardati, falliti)")
 for c in ("c1", "c2", "c2s", "c3", "c4", "c5"):
     L_ = [x for s in S for x in s["ctl"] if x["c"] == c]; cas = [x for x in L_ if x.get("caso", True)]; f = [x for x in cas if not x["ok"]]
     extra = f", senza contatto nella corsa di confronto {len(L_) - len(cas)}" if c in ("c4", "c5") else ""
+    if c == "c3": extra = f" (di cui con il cambio di precedenza nell'istante del contatto {sum(1 for x in cas if x.get('istante'))}, e fra questi falliti {sum(1 for x in f if x.get('istante'))})"
     print(f"  {c}: {len(cas)} casi, {len(f)} falliti{extra}" + ("  (0 casi: non conta come passato)" if not cas else ""))
     for s in S:
         for x in s["ctl"]:
