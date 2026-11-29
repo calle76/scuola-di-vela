@@ -9,7 +9,7 @@ import json, math, random
 U = {"bolina": 2.3, "lasco": 3.1, "poppa": 2.3}; HREL = {"bolina": -50, "lasco": -106, "poppa": -170}
 L, ZONA, G17 = 4.2, 12.6, 5
 FAM = ["F3", "F4", "F5", "G1", "G2", "G3"]
-SCENA2 = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.openItem(["r", 2]); __seed(P.seme); sv.setShifts(null); if (P.v105 && sv.v105) sv.v105(...P.v105); sv.simTime = 0;
+SCENA2 = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.openItem(["r", 2]); __seed(P.seme); sv.setShifts(null); if (P.v105 && sv.v105) sv.v105(...P.v105); if (P.v104 && sv.v104) sv.v104(...P.v104); sv.simTime = 0;
   const R = sv.R, D = Math.PI / 180, me = R.boats[0], av = R.boats.filter(b => !b.me), twd = sv.windAt(0, 0).twd, dt = 1 / 60;
   R.t = 120; R.phase = "race";
   const up = [Math.sin(twd * D), -Math.cos(twd * D)], lat = [Math.cos(twd * D), Math.sin(twd * D)], n1 = a => ((a % 360) + 540) % 360 - 180;
@@ -23,7 +23,7 @@ SCENA2 = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.ope
   P.barche.forEach((q, k) => { const b = slot[q.k], leg = q.leg === "arrivo" ? R.marks.length + 1 : 1;
     if (solo && !solo.includes(q.k)){ put(b, { x: ref.x + 5000 + 300 * far++, y: ref.y + 5000 }, twd - 50, 0, 1); return; }
     put(b, W(q.x, q.y), twd + q.h, q.u, leg); if (q.vira) b.side = -b.side; });
-  R.prec = {}; R.r16 = {}; R.contacts = {}; R.contLog = []; R.contColpa = {}; R.zona = {}; R.zonaFatta = {}; R.semUntil = 1e9; sv.ctl.tiller = 0; sv.ctl.sheet = 0.6;
+  R.prec = {}; R.r16 = {}; R.contacts = {}; R.contLog = []; R.contColpa = {}; R.cambi104 = []; R.zona = {}; R.zonaFatta = {}; R.semUntil = 1e9; sv.ctl.tiller = 0; sv.ctl.sheet = 0.6;
   for (const b of R.boats){ for (const k of ["storiaH", "tkP", "virP", "sgV", "cedeA", "rottaU", "cedeDa", "tk18", "v183", "p2", "virT"]) delete b[k]; }
   const iG = P.barche.map(q => R.boats.indexOf(slot[q.k])), lab = i => iG.indexOf(i), coppie = [];
   for (let a = 0; a < usati.length; a++) for (let c = a + 1; c < usati.length; c++) coppie.push([a, c]);
@@ -42,7 +42,8 @@ SCENA2 = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.ope
     sv.run(dt, 1);
   }
   const cont = R.contLog.filter(c => lab(c.i) >= 0 && lab(c.j) >= 0).map(c => ({ t: +(c.t - 120).toFixed(2), i: lab(c.i), j: lab(c.j), g: lab(c.g), r: c.r }));
-  return { rec, cont, pen: R.penList.slice(pen0), car: usati.map(b => b.me ? "giocatore" : (b.char || "") + " " + Math.round((b.ai && b.ai.up) || 0)), nomi: usati.map(b => b.name) }; }"""
+  const mot = (R.cambi104 || []).filter(c => lab(c[1]) >= 0).map(c => [+(c[0] - 120).toFixed(2), P.barche[lab(c[1])].k, c[2]]); /* voce 104 */
+  return { mot, rec, cont, pen: R.penList.slice(pen0), car: usati.map(b => b.me ? "giocatore" : (b.char || "") + " " + Math.round((b.ai && b.ai.up) || 0)), nomi: usati.map(b => b.name) }; }"""
 
 def fwd(h): return (math.sin(math.radians(h)), math.cos(math.radians(h)))
 def sinistra(h): return (-math.cos(math.radians(h)), math.sin(math.radians(h)))  # lato sinistro della prua, nel sistema del vento
