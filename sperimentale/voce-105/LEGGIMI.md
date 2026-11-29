@@ -10,3 +10,11 @@ Margine 1 m: K1 130 su 130, K2 12 -> 0, K3 27 -> 27, K4 1, K6 0 su 55; **K5 F5 a
 **Cambio dichiarato dopo aver visto la guardia:** `v105-b.patch`, la (A) solo lontano da boa e linea (`lontano98`, 40 m, come la voce 98). Si rifà la guardia con la (A)+(B) e con la sola (B), poi la conferma su semi mai visti.
 
 **Secondo cambio dichiarato (29 nov, da `collaudo_regole_15_16`, caso 16b, non dal banco):** con l'ultimo campione entro G16/2 da h0 si prendeva un istante già dentro l'orzata (la sottovento che orza di 30° verso la sopravento affiancata veniva esonerata). `v105-c.patch`: conta il primo campione della finestra di T15 s, quello della prua h0 con cui si giudica la 16. I giri della guardia con `v105-b.patch` (46225329953, 46225332516, 46225334734) servono solo per la (A) vicino alla boa; la guardia si rifà con `v105-c.patch`.
+
+## Guardia e conferma con `v105-c.patch` (29 nov)
+
+Guardia (46225602641 tappa 1 2001-3000, 46225605155 tappa 2 12401-13600; sola (B): 46225607378): K1 130 su 130, K2 12 -> 3, K3 27 -> 26, K4 1 -> 1, K5 sì (F5 53 -> 57; boa (1) 99 -> 104, (2) 141 -> 132, (3) 24 -> 26, (4) 138 -> 134, girate 395 -> 390), K6 0 su 55, K7 c2 0 su 205, c4 1 su 195: **tutti sì**.
+Conferma (46228062219 tappa 1 3001-4000, 46228064684 tappa 2 13601-14800): K1 124 su 124, **K2 15 -> 9: NO**, **K3 37 -> 38: NO**, K4 0, K5 sì (F5 57 -> 58), K6 0 su 55, K7 c2 0 su 203, **c4 2 su 185 (1,1%): NO** (nel gioco com'è 1 su 183).
+Regate intere K8 (`misura_r17.py --conf m4 --lungo`, 46228067078 semi 5001-5150, 46228069467 semi 5151-5300; 450 regate ciascuno): contatti +2,0% e +4,8%, colpa del pilota 131 -> 129 e 169 -> 168, coppie dopo il via 34 -> 31 e 28 -> 25, non arrivati 513 -> 511 e 458 -> 474, arrivo mediano +1,0 e -3,0 s: sì.
+I 9 contatti con la 16 rimasti nella conferma sono tutti nei primi 3,4 s di scene che partono a 6-15 m (8 c'erano già nel gioco): seme 3271, la Verde cede ma tardi, la Rossa scansa (la (A) glielo lascia fare: la previsione dice che l'altra non passa) e poggia verso di lei; la 16 è giusta. Il difetto è la direzione dello scarto all'ultimo, non la giuria.
+**Come scritto nella proposta («se K1 passa e K2 no, (B) da sola e (A) torna in proposta»):** `v105-d.patch`, V105A spenta. Si misura la sola (B) su tappa 1 guardia e conferma, tappa 2 conferma (la guardia è 46225607378) e regate intere.
