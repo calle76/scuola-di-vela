@@ -23,3 +23,7 @@ Regate intere (m4, lungo, semi 5001-5150): A 46267861857, B2 46267868255, B3 462
 - Z0: 125 barche a zig-zag in F2 (soglia almeno 100): la misura vale. Spenta = gioco com'è (stessi zig-zag nei due file): il registro dei motivi non cambia il gioco.
 - Passo 0, motivi dei cambi di idea delle barche a zig-zag. Tappa 1: si spegne per «passa» 408 (61%) e per «regola» 262 (39%); si accende per pericolo 464 (67%) e per cambio di regola 232 (33%). Tappa 2 (F3, G3): passa 729, regola 427, accende 879, accende-regola 296. La causa letta nel codice è la principale, ma circa 4 cambi su 10 vengono dal cambio di chi deve cedere (sopravento e sottovento che si scambiano): il modello A ne colpisce solo una parte, le varianti B anche l'altra.
 - Gli altri 21 giri erano ancora in coda dopo un'ora (circa 90 pezzi per giro del banco, metà per il gioco com'è): voce 109.
+
+### Rilancio sulla 1.3.85 col riferimento (voce 109, 29 nov sera)
+
+I 21 giri delle varianti in coda sulla 1.3.84 sono stati annullati (ognuno rimisurava il gioco com'è; la 1.3.84 è superata dalla 1.3.85). Gioco com'è sulla 1.3.85, una volta sola, da salvare con `tests/salva_riferimento.sh`: banco t1 2001-3000 46273512169, t2 12401-13600 46273517681, regate 5001-5150 46273523682; conferma t1 4001-5000 46273530103, t2 14801-16000 46273536517, regate 5601-5750 46273542476. Poi le 7 varianti (`v104-*-185.patch`, banco con `-185` di A e `--v104 M,T`) con `-f riferimento=...`.
