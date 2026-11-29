@@ -92,3 +92,20 @@ Un controllo con 0 casi non conta come passato. Se K1 passa e K2 no, (B) si può
 ## Cosa serve da Ale
 
 Il via, oppure il no. Non c'è niente di gusto da scegliere. L'unica cosa nuova per il gioco è che **la giuria applica la 43.1(a)**: chi scansa perché tu non cedi non prende più la colpa. È il regolamento, ma cambia un esito che oggi i giocatori vedono.
+
+## Esito (29 novembre 2026, Opus): la (B) entra nella 1.3.84, la (A) no
+
+Misure e giri in `sperimentale/voce-105/LEGGIMI.md`. Margine scelto sulla guardia: 1 m (con 0,5 m più contatti). Due cambi dichiarati prima delle misure buone: la (A) solo lontano da boa e linea (alla boa i contatti salivano da 53 a 75); la 43.1(a) giudicata sul primo campione della finestra (con l'ultimo entro G16/2 si prendeva un istante già dentro l'orzata, `collaudo_regole_15_16` 16b).
+
+| | guardia (A)+(B) | conferma (A)+(B) | conferma sola (B) |
+| --- | --- | --- | --- |
+| K1 tu non cedi: colpa a te per la 10 | 130 su 130 | 124 su 124 | 124 su 124 |
+| K2 F1, 16 fra rivali | 12 → 3 | **15 → 9** | (15 → 9) |
+| K3 F1 contatti | 27 → 26 | **37 → 38** | **37 → 38** |
+| K4 G1 contatti | 1 | 0 | 0 |
+| K5 F5 alla boa | 53 → 57 | 57 → 58 | 57 → 60 |
+| K6 rosso con colpa al rivale | 0 su 55 | 0 su 55 | 0 su 55 |
+| K7 c2 / c4 falliti | 0 / 1 su 195 | 0 / **2 su 185** | 0 / **2 su 184** |
+| K8 regate intere: contatti | +2,0% | +4,8% | +3,1% e −2,1% |
+
+K2 non passa nella conferma: come scritto qui sopra, (B) da sola e (A) torna in proposta. Con la sola (B) restano fuori K3 di un contatto, c4 (2 su 184 contro 1 su 183 del gioco di prima) e `collaudo_giri` K1 (4 su 30, soglia 3, tutti giri veri): Ale li ha accettati («si», 29 nov). Gli altri collaudi legati: verdi.

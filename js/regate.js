@@ -506,6 +506,9 @@
   // rotta e scarta solo all'ultimo; mai dentro l'angolo morto. Prima ogni avversario scartava qualsiasi barca davanti entro 14-22 m, anche
   // avendo la precedenza, orzando fin dentro l'angolo morto: 72 piantate su 124 avendo la precedenza (tests/misura_avversari.py, semi 1-20).
   let V98 = true; /* voce 98: false = come fino alla 1.3.77 */
+  /* 1.3.84 (voce 105, docs/PROPOSTA-VOCE-105.md): V105A la guida (chi ha la precedenza scansa all'ultimo solo se l'altra non si tiene lontana, regola 14),
+     V105B la giuria (regola 43.1(a) sulla 16). false = come fino alla 1.3.83. MARGINE_14: metri fra gli scafi, ipotesi nostra scelta sui semi di guardia */
+  let V105A = false, V105B = true, MARGINE_14 = 1; /* V105A spenta: criterio K2 non passato nella conferma (banco, semi 3001-4000: 15 -> 9 contatti con la 16 fra rivali), torna in proposta */
   const D_CEDE = 30, T_CEDE = 15, ULTIMO = 1.5; // ipotesi nostre: 30 m come la regola 10 degli avversari dell'1a; 15 s di preavviso
   const PASSO_A = 56; // Deriva, §11: gradi dal vento per arrivare senza virare; ipotesi nostra
   // PASSO_M: metri sopra la boa della rotta «sul bordo» (Deriva, §11); SOPRA_M: metri sopra la boa per contare «sopra» (docs/PROPOSTA-BOA-PIANTATA.md); ipotesi nostre
@@ -543,6 +546,9 @@
     const o = best.o, devo = (guarda() && R.t >= 0 ? chiCede1516(b, o, true) : chiCede(b, o)).cede === b; b.cedeA = devo ? o : null; // 1.3.11: in Deriva anche le regole 15 e 16; 1.3.56: solo dopo lo sparo
     // ha la precedenza: tiene la rotta (regole 14 e 16) fino a ULTIMO lunghezze
     if (!devo && best.d > ULTIMO * L){ b.rottaU = null; return desired; }
+    /* 1.3.84 (voce 105, regola 14): anche all'ultimo si tiene la rotta se l'altra si tiene lontana (per esempio sta gia' passando di poppa); uno scarto cominciato si finisce.
+       Solo lontano da boa e linea (lontano98, 40 m): vicino alla boa i contatti crescevano (banco F5, semi 12401-13600: 53 -> 75) */
+    if (!devo && V105A && guarda() && R.t >= 0 && !best.vic && lontano98 && (b.rottaU === null || b.rottaU === undefined) && distScafi(b, o) >= MARGINE_14) return desired;
     if (b.cedeDa === null || b.cedeDa === undefined){ b.cedeDa = R.t; b.cedeH = s.h; } /* cedeH: la prua di quando è cominciato lo scarto, base fissa degli scarti di chi cede */
     if (R.t - b.cedeDa > SCARTO_MAX){ b.rottaU = null; return desired; } // nessuno scarto dura per sempre: due barche parallele e vicine si tenevano a vicenda su una rotta (misurato: 2 barche mai arrivate)
     if (devo) b.rottaU = null; else if (b.rottaU === null || b.rottaU === undefined) b.rottaU = best.vic ? desired : s.h; /* 1.3.79: con la regola della voce 98 si parte dalla rotta voluta; dalla prua di adesso, gia' poggiata, gli scarti si sommavano (non_partite salti, seme 11: la Blu in poppa piena lontano dalla linea) */ // la rotta di quando è cominciato lo scarto: rifatto da quella di adesso, a ogni istante si sommerebbe
@@ -613,6 +619,21 @@
         min = Math.min(min, distSeg(px - fx * h2, py - fy * h2, px + fx * h2, py + fy * h2, qx - gx * h2, qy - gy * h2, qx + gx * h2, qy + gy * h2));
         px += fx * u * PASSO_ACC; py += fy * u * PASSO_ACC; qx += gx * uo * PASSO_ACC; qy += gy * uo * PASSO_ACC;
       }
+    }
+    return min;
+  }
+
+  /* 1.3.84 (voce 105, docs/PROPOSTA-VOCE-105.md): la distanza minima fra gli SCAFI di b e o entro T_CEDE s, tutte e due dritte con la prua di adesso;
+     chi sta cedendo (ndCede) si prevede mentre gira verso la sua rotta, come in passaggioScafi. Sotto MARGINE_14: «l'altra non si tiene lontana» */
+  function distScafi(b, o){
+    const h2 = BOAT.length / 2, pr = q => { const h = q.ndCede != null ? q.ndCede : q.S.h, dh = norm180(h - q.S.h); return { x: q.S.x, y: q.S.y, h0: q.S.h, h, gv: sgn(dh), tg: Math.abs(dh) / ACCOSTA, u: q.S.u }; };
+    const P = pr(b), Q = pr(o); let min = 1e9;
+    for (let t = 0; t <= T_CEDE; t += PASSO_ACC){
+      const hp = t < P.tg ? P.h0 + P.gv * ACCOSTA * t : P.h, hq = t < Q.tg ? Q.h0 + Q.gv * ACCOSTA * t : Q.h;
+      const fx = Math.sin(hp * D2R), fy = -Math.cos(hp * D2R), gx = Math.sin(hq * D2R), gy = -Math.cos(hq * D2R);
+      min = Math.min(min, distSeg(P.x - fx * h2, P.y - fy * h2, P.x + fx * h2, P.y + fy * h2, Q.x - gx * h2, Q.y - gy * h2, Q.x + gx * h2, Q.y + gy * h2));
+      if (min < MARGINE_14) return min;
+      P.x += fx * P.u * PASSO_ACC; P.y += fy * P.u * PASSO_ACC; Q.x += gx * Q.u * PASSO_ACC; Q.y += gy * Q.u * PASSO_ACC;
     }
     return min;
   }
@@ -848,7 +869,18 @@
       if (p.ha !== ha){ const autore = A.manovra !== B.manovra ? (A.manovra ? A : B) : A.manovra ? null : V99 && p.reg === 11 && base.regola === 11 ? autoreLato(A, B) : (A.S.u >= B.S.u ? A : B);
         R.prec[key] = { ha, t: R.t, autore, reg: base.regola }; }
       else p.reg = base.regola;
+      /* 1.3.84 (voce 105, 43.1(a)): ogni PREC_PASSO s, per gli ultimi T15 + 1 s, la prua di chi ha la precedenza e se l'altra si teneva lontana da lei */
+      const q = R.prec[key];
+      if (V105B && q && q.ha === ha && R.t - (q.m14t ?? -1e9) >= PREC_PASSO){ q.m14t = R.t; (q.m14 = q.m14 || []).push([R.t, ha.S.h, distScafi(ha, base.cede) >= MARGINE_14]); while (R.t - q.m14[0][0] > T15 + 1) q.m14.shift(); }
     }
+  }
+  /* 1.3.84 (voce 105, F15 43.1(a)): la 16 non vale se, nel primo campione degli ultimi T15 s (quando chi ha la precedenza aveva la prua h0 con cui si giudica
+     la 16), l'altra non si teneva lontana: ha cambiato rotta perche' l'altra non cedeva (regola 14) e la colpa resta a chi doveva cedere. Con l'ultimo campione
+     entro G16/2 da h0 si prendeva un istante gia' dentro l'orzata (collaudo_regole_15_16, 16b) */
+  function esonero431a(p){
+    if (!V105B || !p || !p.m14) return false;
+    for (const [t, h, lon] of p.m14) if (R.t - t <= T15 + 1e-9) return !lon;
+    return false;
   }
   /* 1.3.82 (voce 99, oss. 155, docs/PROPOSTA-VOCE-99.md): affiancate con le stesse mure, la sopravento diventa l'altra senza manovre: l'autore e' chi ha portato B
      dall'altro lato della prua di A (la prua con cui chiCede guarda i lati). Moto di lato di B: velocita' per il seno della differenza delle prue; rotazione di A: velocita'
@@ -870,6 +902,7 @@
     const ha = base.cede === A ? B : A, altra = base.cede, i = R.boats.indexOf(A), j = R.boats.indexOf(B), p = R.prec[Math.min(i, j) + "-" + Math.max(i, j)];
     if (p && p.ha === ha && R.t - p.t < T15){ return p.autore === ha ? { cede: ha, regola: 15, base } : base; }
     const h0 = prua16(ha), k16 = Math.min(i, j) + "-" + Math.max(i, j) + ":" + R.boats.indexOf(ha); R.r16 = R.r16 || {}; /* una memoria per ciascuna delle due barche: i rivali la chiedono dal loro punto di vista */
+    if (h0 !== null && esonero431a(p)) return base; /* 1.3.84 (voce 105) */
     if (h0 !== null && Math.abs(norm180(ha.S.h - h0)) >= G16){
       const brg = bearingTo(ha.S, altra.S);
       if (Math.abs(norm180(brg - ha.S.h)) < Math.abs(norm180(brg - h0))){ R.r16[k16] = R.t; return { cede: ha, regola: 16, base }; }
