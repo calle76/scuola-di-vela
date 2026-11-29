@@ -15,7 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import scene_strane as SS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ZZ_T, ZZ_G, INC_D, INC_T, C2_T, CENTRI, M_VICINO = 10.0, 10.0, 0.5, 10.0, 10.0, 4.8, 20.0
-T_D, T_BUCO, T_EV = 0.1, 1.0, 2.0  # T (aggiunto dopo aver visto L4, dichiarato in PROPOSTA-VOCE-111.md): contorni entro 0,1 m (le posizioni del file sono arrotondate a 0,1 m), tocco finito dopo 1 s senza, contatto del file entro 2 s  # soglie del banco e della voce 106; CENTRI: con i centri oltre 4,8 m i contorni (2,1 m dal centro al massimo) distano più di 0,5 m
+T_D, T_BUCO, T_EV = 0.1, 1.0, 2.0  # attenzione: nel file un contatto vero può cadere con i contorni a 0,3 m (29/11 17:49, -105,35 s): T sotto 0,3 m non distingue un tocco da uno sfioramento; T (aggiunto dopo aver visto L4, dichiarato in PROPOSTA-VOCE-111.md): contorni entro 0,1 m (le posizioni del file sono arrotondate a 0,1 m), tocco finito dopo 1 s senza, contatto del file entro 2 s  # soglie del banco e della voce 106; CENTRI: con i centri oltre 4,8 m i contorni (2,1 m dal centro al massimo) distano più di 0,5 m
 
 # ---- sagoma degli scafi: gli stessi 24 punti di HULL_PTS e la stessa separazione polySep di js/regate.js ----
 def _bez(p0, p1, p2, p3):
@@ -87,10 +87,10 @@ def nuove(righe):
     for tc, a, b in cont: ev[tuple(sorted((a, b)))].append(tc)
     tocco, staccate, fineT = {}, {}, {}  # T: inizio e ultimo istante del tocco in corso; massimo distacco dei contorni dalla fine del tocco prima
     def chiudiT(k):
-        t0, t1 = tocco.pop(k)
+        t0, t1, dm = tocco.pop(k)
         if not any(t0 - T_EV <= tc <= t1 + T_EV for tc in ev[k]):
             st = staccate.get(k)
-            out.append(dict(s="T", t=t0, chi=k, testo=f"{k[0]} e {k[1]} si toccano per {t1 - t0:.1f} s senza contatto nel file" + (f", {t0 - fineT[k]:.1f} s dopo il tocco prima e staccate al massimo di {st:.1f} m" if k in fineT else ", primo tocco della coppia")))
+            out.append(dict(s="T", t=t0, chi=k, testo=f"{k[0]} e {k[1]} si toccano per {t1 - t0:.1f} s senza contatto nel file (contorni al minimo {dm:+.2f} m: " + ("sovrapposti" if dm < 0 else "non sovrapposti, forse solo sfiorati") + ")" + (f", {t0 - fineT[k]:.1f} s dopo il tocco prima e staccate al massimo di {st:.1f} m" if k in fineT else ", primo tocco della coppia")))
         fineT[k] = t1; staccate[k] = 0.0
     def chiudi(k):
         if k in inizio and ultimo[k] - inizio[k] > INC_T:
@@ -107,8 +107,8 @@ def nuove(righe):
                 guardato["coppie_vicine"] += 1
                 d = -sep(scafo(A["x"], A["y"], A["h"]), scafo(B["x"], B["y"], B["h"]))
                 if d <= T_D:
-                    if k in tocco: tocco[k][1] = t
-                    else: tocco[k] = [t, t]
+                    if k in tocco: tocco[k][1] = t; tocco[k][2] = min(tocco[k][2], d)
+                    else: tocco[k] = [t, t, d]
                 if d < INC_D:
                     k = (a, c); vicini.add(k)
                     if k not in inizio: inizio[k] = t; minimo[k] = d
