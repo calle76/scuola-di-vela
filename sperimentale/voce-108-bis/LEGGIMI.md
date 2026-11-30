@@ -40,3 +40,16 @@ Rallentare prima del via non stacca le barche incollate: sono già lente o ferme
 **«ritrovo»** (giro 46372094977): S2r 109, S3 13,2 s, S10 41, fuori linea 410, contatti 1078, colpa del pilota 327, non arrivati 1039: **NO**. Le 107 coppie incollate del gioco nascono tutte fra -40 e -10 s (mediana -21 s; 94 con le stesse mure; regole 11 e 15): sono le barche in attesa vicino alla linea, e lì il ritorno al ritrovo non scatta mai.
 
 **Quarta e quinta variante, `margine1.patch` e `margine2.patch`** (stessi criteri, scritte prima): come «linea», ma prima del via il rivale gira verso la linea purché sia ad almeno `M_LINEA` lunghezze (1 o 2) dalla linea; più vicino rallenta. La terza barca come in «linea».
+
+**«margine 1» e «margine 2»** (giri 46373520033 e 46373535175; gioco 1.3.88 come sopra: S2r 107, S3 16,8 s, S10 43, fuori 433, contatti 1058, colpa del pilota 313):
+
+| | margine 1 | margine 2 | soglia |
+| --- | --- | --- | --- |
+| S2r | **13** | 41 | al massimo 15 |
+| S3 | **6,7 s** | 8,7 s | al massimo 8 s |
+| S10 | **37** | 42 | non più di 43 |
+| F fuori linea | 488 (**+12,7%**) | 467 (+7,9%) | al massimo +5% |
+| S4 contatti / colpa del pilota | 1043 / 327 (+4,5%) | 1051 / 328 | +10% |
+| non arrivati, S5 | 982, 6 | 1004, 9 | si riportano |
+
+«Margine 1» passa tutto tranne le partenze fuori linea (+12,7% contro +5%); «margine 2» non stacca abbastanza. La soglia non si cambia da soli: si chiede ad Ale se 55 partenze fuori linea in più su 900 regate (i rivali poi tornano indietro) valgono le coppie staccate.
