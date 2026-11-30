@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.3.93 — «Con un amico» anche dalla finale del gioco libero
+
+- **Perché (Ale, 30 nov):** «apro gioco libero, entro in finale ma non c'è il modo per provare la finale con amico». Il «Codice per la finale» (1.3.90) stava solo in «Stagione» → «Con un amico», e quel pulsante spariva col Nazionale scelto.
+- **Cosa cambia (`torMostra`, `stAmicoMostra`, `stMostra`, `js/regate.js`):** nella finestra della finale del gioco libero, non ancora cominciata, il pulsante «Con un amico» apre la finestra dei codici (crea il codice della finale o entra con quello dell'amico); «Indietro» torna alla finale. In «Stagione» il pulsante «Con un amico» resta anche col Nazionale scelto (solo nel gioco libero). In carriera niente cambia.
+- **Difetto della 1.3.92 corretto:** nella finale con l'amico finita il pulsante «Bacheca» mandava a capo la riga dei pulsanti (pannello 27 px oltre i 650, `collaudo_finale_amico` K7 rosso anche nel giro completo della 1.3.92, non segnato fra i rossi noti). Lì «Bacheca» non c'è più, come già prima della fine; si apre dalla finestra del torneo. Con «Nuovo in bacheca» sforava ancora di 13 px (seme 2): nella finale con l'amico, che è sempre gioco libero, non c'è più la frase «Nel gioco libero il torneo non dà meriti».
+- **Misure (`tests/collaudo_finale_amico.py`, K11 nuovo):** dalla finale del gioco libero il pulsante c'è, apre «Codice per la finale», «Indietro» torna alla finale, pannello dentro i 1360x650; nella stagione «Con un amico» c'è anche col Nazionale scelto. K10 (finale dal codice, ora creato dalla strada nuova) OK.
+
 ## 1.3.92 — La bacheca e il momento decisivo nella moviola (voce 128, pezzi 1 e 2)
 
 - **Perché (Ale, 30 nov):** «inserire momenti per i trofei, non solo una classifica»; il momento decisivo «se è un tasto sulla moviola ok, si può vedere o no».

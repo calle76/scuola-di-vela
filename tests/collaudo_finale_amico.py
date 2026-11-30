@@ -9,6 +9,7 @@
 #       file chi aspetta non la chiude.
 #   K9  regate in ordine: chi è secondo non può correre prima del file (niente «Corri la regata»); file sbagliati (altro codice, proprio ruolo, rovinato) rifiutati.
 #   K7  pannello a 1360x650: la finale con l'amico all'inizio, in attesa del file e finita.
+#   K11 (1.3.93) «Con un amico» dalla finestra della finale del gioco libero (e «Indietro» che ci torna); nella stagione anche col Nazionale scelto.
 #   K10 «Codice per la finale» (gioco libero, senza nazionale): A crea il codice dal pulsante, B lo scrive; stessa finale nelle due pagine, rivali = i 4 nazionali con più
 #       doti nel codice; B non corre prima del file di A, dopo il file sì; A corre la regata 1 e il file porta il nome di A a B.
 #   Semi: --semi a,b (default 1,2): una finale intera per seme.
@@ -147,11 +148,22 @@ async def main():
             nf = await pa.evaluate("() => (document.querySelector('#torBody .manca') || {}).textContent || ''")
             if "Ora manda il file" not in nf: no(f"K8 seme {semeF}: ad A finita la finale manca l'invito a mandare il file: «{nf}»")
             pannello(await pa.evaluate(PANNELLO), f"seme {semeF} finale finita (A)")
-            if semeF == SEMI[0]: await pa.screenshot(path=str(QUI / "output" / "finale_amico_fine.png"))
+            if semeF == SEMI[0] or errori and errori[-1].startswith("K7"): await pa.screenshot(path=str(QUI / "output" / f"finale_amico_fine_{semeF}.png"))
             await pa.context.close(); await pb.context.close()
         # K10: la finale dal suo codice
         pa = await pagina(ch, "A"); pb = await pagina(ff, "B")
-        for pg in (pa, pb): await pg.evaluate("() => { delete __sv.progress.stagione; delete __sv.progress.torneo; __sv.torApri(); document.getElementById('stCirc').click(); document.getElementById('stAmico').click(); }")
+        # K11 (1.3.93): A ci arriva dalla finestra della finale del gioco libero (pulsante «Con un amico», «Indietro» torna alla finale); B dalla stagione col Nazionale scelto
+        await pb.evaluate("() => { delete __sv.progress.stagione; delete __sv.progress.torneo; __sv.torApri(); document.getElementById('stCirc').click(); const n = document.getElementById('stNaz'); if (n && !n.disabled) n.click(); }")
+        k11b = await pb.evaluate("() => !!document.getElementById('stAmico')")
+        await pb.evaluate("() => document.getElementById('stAmico').click()")
+        k11 = await pa.evaluate("""() => { delete __sv.progress.stagione; delete __sv.progress.torneo; __sv.torApri(); const f = document.getElementById('finApri'); if (!f) return { fin: false }; f.click();
+          const tit = () => document.getElementById('torTitle').textContent, o = { fin: tit() === 'La finale', btn: !!document.getElementById('finAmico') }; if (!o.btn) return o;
+          document.getElementById('finAmico').click(); o.codici = !!document.getElementById('stCreaF'); document.getElementById('stIndietro').click(); o.torna = tit() === 'La finale' && !!document.getElementById('finAmico');
+          return o; }""")
+        pannello(await pa.evaluate(PANNELLO), "K11 finale libera con «Con un amico» (A)")
+        await pa.evaluate("() => document.getElementById('finAmico').click()")
+        print(f"  K11 dalla finale: {k11}; «Con un amico» col Nazionale scelto: {k11b}")
+        if not (k11.get("fin") and k11.get("btn") and k11.get("codici") and k11.get("torna")) or not k11b: no(f"K11: {k11}, stagione col Nazionale {k11b}")
         await pa.evaluate("() => document.getElementById('stCreaF').click()")
         cod = await pa.evaluate("() => document.querySelector('#torBody .qz-top span').textContent.replace('codice ', '').split(' ')[0]")
         await pb.fill("#stCodIn", cod); await pb.evaluate("() => document.getElementById('stEntra').click()")

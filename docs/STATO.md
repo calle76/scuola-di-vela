@@ -2,11 +2,12 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 30 novembre 2026 mattina (gioco alla **1.3.92**, tag `v1.3.92`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 30 novembre 2026 (gioco alla **1.3.93**, tag `v1.3.93`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **30 nov (Opus):** **1.3.89** nazionale con un amico; **1.3.90** finale con l'amico come fantasma, anche dal «Codice per la finale» (voce 126); **1.3.91** il rivale in colpa si stacca dopo un contatto (voce 108, «margine 1»: coppie incollate da circa 100 a 13, partenze fuori linea dei rivali da 16 a 18 su 100, accettate da Ale; due fallimenti noti nuovi); **1.3.92** bacheca dei trofei e momento decisivo come segno sulla moviola (voce 128, pezzi 1 e 2). Voce 127 chiusa (collaudo dei suoni sulla mediana). **Banco delle precedenze, tappa 3** fatta: partenza misurata, voce 134 nuova. Voci 129-133 dalla rilettura dei documenti (Gennaker e Tattica, manuale, testi delle 4 regate, idea dell'ingaggio, ordine).
+- **30 nov, dopo la chiusura:** **1.3.93** (Ale non trovava la finale con l'amico): pulsante «Con un amico» nella finestra della finale del gioco libero, e nella stagione anche col Nazionale scelto; corretto lo sforamento del pannello a finale con l'amico finita (rosso `finale_amico` K7 dalla 1.3.92, non segnato fra i noti). `collaudo_finale_amico` OK sui 3 semi con il nuovo K11.
 - **Mappa del gioco** aggiornata al 30 nov (link sotto).
 - **Giro completo della 1.3.92** (46403170863, letto per intero): rossi noti (scenario 5 in Firefox, triangolo T2b in Firefox, Coach P2, tempi C11 e Q7) più `allenamento` A7 S4 in Firefox, causato dalla 108 (pilota fuori dalla finestra d'arrivo dopo due contatti, seme 8501): corretto il controllo, che ora accetta la regata chiusa dalla finestra (dichiarato in `COLLAUDI.md`).
 - **Prossimo (sessione chiusa il 30 nov su richiesta di Ale, crediti settimanali all'80%: tenerli per lavori pensati apposta):** decide Ale fra la proclamazione (128, pezzo 3), la voce 134 (virate addosso prima del via, trovata dal banco) e il resto della lista. Aperti per il banco: sorpassi e virate fra rivali poco misurati (servono alla domanda del Coach, voce 59).
