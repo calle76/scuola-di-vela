@@ -89,8 +89,11 @@ def nuove(righe):
     def chiudiT(k):
         t0, t1, dm = tocco.pop(k)
         if not any(t0 - T_EV <= tc <= t1 + T_EV for tc in ev[k]):
-            st = staccate.get(k)
-            out.append(dict(s="T", t=t0, chi=k, testo=f"{k[0]} e {k[1]} si toccano per {t1 - t0:.1f} s senza contatto nel file (contorni al minimo {dm:+.2f} m: " + ("sovrapposti" if dm < 0 else "non sovrapposti, forse solo sfiorati") + ")" + (f", {t0 - fineT[k]:.1f} s dopo il tocco prima e staccate al massimo di {st:.1f} m" if k in fineT else ", primo tocco della coppia")))
+            st = staccate.get(k); uc = max((tc for tc in ev[k] if tc <= t0), default=None)
+            # voce 122 (S11, PROPOSTA-VOCE-122-108.md): con la regola nuova sarebbe un contatto nuovo? Almeno 4 s dal contatto della coppia e scafi staccati di almeno
+            # 0,5 m dal tocco prima (per difetto: il distacco dal contatto puo' essere stato piu' grande in un intervallo fra due tocchi precedenti)
+            v122 = uc is not None and t0 - uc >= 4 and k in fineT and (st or 0) >= 0.5
+            out.append(dict(s="T", t=t0, chi=k, v122=v122, testo=("[voce 122: contatto nuovo] " if v122 else "") + f"{k[0]} e {k[1]} si toccano per {t1 - t0:.1f} s senza contatto nel file (contorni al minimo {dm:+.2f} m: " + ("sovrapposti" if dm < 0 else "non sovrapposti, forse solo sfiorati") + ")" + (f", {t0 - fineT[k]:.1f} s dopo il tocco prima e staccate al massimo di {st:.1f} m" if k in fineT else ", primo tocco della coppia")))
         fineT[k] = t1; staccate[k] = 0.0
     def chiudi(k):
         if k in inizio and ultimo[k] - inizio[k] > INC_T:
