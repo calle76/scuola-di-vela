@@ -107,6 +107,7 @@ TESTS=(
     "collaudo_etichette.py|py|chiaro|1||collaudo_etichette.py"
     "collaudo_stagione.py|py|chiaro|1||collaudo_stagione.py"
     "collaudo_stagione_amico.py|py|chiaro|1||collaudo_stagione_amico.py"
+    "collaudo_nazionale_amico.py|py|chiaro|1||collaudo_nazionale_amico.py --vera"
     "collaudo_sei_barche.py --veloce|py|chiaro|1||collaudo_sei_barche.py"
     "collaudo_nazionale.py|py|chiaro|1||collaudo_nazionale.py"
     "collaudo_triangolo.py|py|chiaro|1||collaudo_triangolo.py"

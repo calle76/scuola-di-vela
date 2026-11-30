@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.3.89 — Il nazionale con un amico (voce 126, parte 1)
+
+- **Perché (Ale, 30 nov):** con un amico c'era solo lo zonale; nazionale e finale ognuno da solo.
+- **Cosa cambia (`stNuovaNazAmico`, `stCodice`, `stLeggiCodice`, finestra «Con un amico», `js/regate.js`):** nel gioco libero «Codice per il nazionale» crea un codice con la N in fondo (`7K2M9Q-EN`). Come nello zonale: stesse tappe, venti, rivali e doti dal codice (doti col dosaggio del nazionale); in 12, voi due e i 10 nazionali; due batterie da 6, tu con 5 nazionali e l'amico con gli altri 5, nuove a ogni tappa; file scambiati e classifica unica. I rivali della finale non sono mai l'amico. In carriera il codice del nazionale è rifiutato con un messaggio (il nazionale lì lo apre lo sponsor). I codici e i file dello zonale restano identici (`ST_FORMA` invariata).
+- **Misure (`tests/collaudo_nazionale_amico.py`, nuovo):** K2a 20 codici su 20 con la stessa stagione in Chromium e Firefox, per chi crea e chi entra; K2b 20 stagioni su 20 con la stessa classifica nelle due pagine dopo ogni tappa (80 tappe, somma 78, batterie nell'ordine dei file); K2c finale con 5 nazionali, codice dello zonale riletto come prima, rifiuto in carriera; K7 pannello 1360x650; pagina vera senza `#collaudo` in Chromium e Firefox, 0 errori. `collaudo_stagione_amico`, `collaudo_nazionale`, `collaudo_stagione` OK.
+- **Resta (parte 2):** la finale insieme, con l'amico come fantasma (`docs/PROPOSTA-VOCE-126.md`).
+
 ## 1.3.88 — Un ritocco che si poteva evitare è un contatto nuovo (voce 122)
 
 - **Perché (oss. 157, regata di Ale del 29/11 alle 18:12):** quattro ritocchi dopo un distacco di 0,6-1,3 m non davano né suono né penalità, perché sotto i 2 m di `D_STACCO` (1.3.85) il gioco li considerava lo stesso contatto. Ale: «puntavo l'avversario e gli stavo addosso». Fonti (F148 Appeal 65 di US Sailing, F149): il secondo tocco è un incidente nuovo se non era la conseguenza inevitabile del primo.

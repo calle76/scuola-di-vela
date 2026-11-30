@@ -1956,7 +1956,7 @@
     const tab = k ? torTabella(T, nomi) : "";
     const S = progress.stagione, inSt = T.st !== undefined && S, tp = inSt ? S.tappe[T.st] : null; // 1.2.36: il torneo è una tappa della stagione
     const fine = T.fine ? `<p class="score">${T.fine.pos}° su ${nomi.length}</p>${T.finale ? `<p><b>${T.fine.pos === 1 ? "Hai vinto la finale del circuito." : "Finale del circuito: " + T.fine.pos + "° posto."}</b>${modo === "carriera" && progress.sponsor && progress.sponsor.offerte.length ? " Le offerte degli sponsor sono arrivate: «Lo sponsor»." : ""}</p><p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}<p>${modo === "carriera" ? "Meriti di Competizione del torneo: " + T.fine.mer + "." : "Nel gioco libero il torneo non dà meriti."}${tp && stFatta(tp) ? ` Nella tappa sei ${stOrdine(S, tp).indexOf("*") + 1}° su ${stOrdine(S, tp).length} della flotta del circuito: la classifica è in «Il circuito».` : ""}</p>` : "";
-    const testaSt = inSt && !k ? `<p><b>Stagione, tappa ${T.st + 1} di ${ST_N}: ${tp.posto}.</b> Corri nella batteria ${ST_BAT[(tp.col || [0])[0]]}; ${stNaz(S) ? "l'altra corre" : "le altre " + (S.codice ? "sono quella dell'amico e una" : "due") + " corrono"} lo stesso giorno e conta${stNaz(S) ? "" : "no"} per la classifica del circuito ${stCircNome(S)}.</p>` : "";
+    const testaSt = inSt && !k ? `<p><b>Stagione, tappa ${T.st + 1} di ${ST_N}: ${tp.posto}.</b> Corri nella batteria ${ST_BAT[(tp.col || [0])[0]]}; ${stNaz(S) ? (S.codice ? "l'altra è quella dell'amico e corre" : "l'altra corre") : "le altre " + (S.codice ? "sono quella dell'amico e una" : "due") + " corrono"} lo stesso giorno e conta${stNaz(S) ? "" : "no"} per la classifica del circuito ${stCircNome(S)}.</p>` : "";
     const testaFin = T.finale && !k ? `<p><b>La finale del circuito, ${FIN_POSTO}.</b> ${progress.finaleRivali && progress.finaleRivali.length === 5 ? "I primi sei del nazionale, tu compreso" : "Tu e i cinque rivali nazionali con più doti"}: un solo torneo, tutti in acqua.${finAttesa() ? " Le offerte degli sponsor arrivano dopo la finale; ritirarsi vale il 6° posto." : modo === "carriera" ? " Il diritto vale una volta: ritirarsi la chiude." : ""}</p>${albTesto() ? `<p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}` : ""; // 1.3.7; 1.3.54: l'albo
     const testa = !k ? testaSt + testaFin + `<p>${torN(T) === 3 ? "Tre" : "Quattro"} regate contro gli stessi ${T.av.length === 5 ? "cinque" : "tre"} avversari (${T.liv}): ${car}. Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. ${T.regate.map((g, j) => (j + 1) + ") " + torFormato(T, j)).join("; ")}.</p>
       <p>Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, ${nomi.length + 1} a chi non arriva o si ritira; ${torN(T) >= TOR_N ? "dopo la quarta regata la peggiore si scarta" : "con tre regate niente scarto"}. Vince chi ha meno punti. Nelle regate 1 e 2 un contatto con colpa vale 1 punto in più; ${torN(T) >= TOR_N ? "nelle 3 e 4" : "nella 3"} costa due giri, e chi arriva senza averli fatti è squalificato. Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.</p>`
@@ -2032,11 +2032,11 @@
     return o;
   }
   const stRiempi = (o, bat, vero) => o.map((id, p) => bat.includes(id) ? p : -1).filter(p => p >= 0).forEach((p, j) => { o[p] = vero[j]; });
-  const stCodice = (seme, liv) => Array.from({ length: 6 }, (_, i) => ST_ALFA[(seme >>> (25 - 5 * i)) & 31]).join("") + "-" + (liv === "esperti" ? "E" : "P");
-  function stLeggiCodice(txt){ // { seme, liv } oppure null
-    const m = String(txt || "").toUpperCase().replace(/[\s_]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1").match(/^([0-9A-Z]{6})-?([EP])$/);
+  const stCodice = (seme, liv, circ) => Array.from({ length: 6 }, (_, i) => ST_ALFA[(seme >>> (25 - 5 * i)) & 31]).join("") + "-" + (liv === "esperti" ? "E" : "P") + (circ === "naz" ? "N" : ""); /* voce 126: N = nazionale con un amico */
+  function stLeggiCodice(txt){ // { seme, liv } oppure null; voce 126: col nazionale anche circ: "naz"
+    const m = String(txt || "").toUpperCase().replace(/[\s_]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1").match(/^([0-9A-Z]{6})-?([EP])(N?)$/);
     if (!m || [...m[1]].some(c => !ST_ALFA.includes(c))) return null;
-    return { seme: [...m[1]].reduce((a, c) => a * 32 + ST_ALFA.indexOf(c), 0), liv: m[2] === "E" ? "esperti" : "principianti" };
+    return Object.assign({ seme: [...m[1]].reduce((a, c) => a * 32 + ST_ALFA.indexOf(c), 0), liv: m[2] === "E" ? "esperti" : "principianti" }, m[3] ? { circ: "naz" } : {});
   }
   function stNuova(cod, circ){ // cod: { seme, liv, io: "A" | "B" } per la stagione con un amico (1.2.37); circ: "naz" per il nazionale (1.2.39, solo senza cod)
     if (!cod && circ === "naz"){
@@ -2062,6 +2062,7 @@
       });
       return { ver: VERSIONE, liv, tappe, ritiri: true }; // ritiri: dalla 1.3.5 le tappe lasciate sono segnate (t.rit)
     }
+    if (cod.circ === "naz") return stNuovaNazAmico(cod);
     const rnd = stRnd(cod.seme, 1), nomi = RIVALI_ZONALE.map(r => r[0]), vA = {}, vB = {};
     const mescola = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const col = TRATTI.map(() => mescola([0, 0, 0, 1, 1, 1, 1, 2, 2, 2])), gruppo = {};
@@ -2074,6 +2075,22 @@
       return { posto, tws: rnd() < 0.5 ? 10 : 12, bat: [can[mio], can[1 - mio], can[2]].map(x => x.map(loc)), col: mio ? [1, 0, 2] : [0, 1, 2] };
     });
     return { ver: VERSIONE, ritiri: true, liv: cod.liv, codice: stCodice(cod.seme, cod.liv), seme: cod.seme, io: cod.io, gruppo, canon: ["A", "B", ...nomi].map(loc), tappe };
+  }
+  /* voce 126 (docs/PROPOSTA-VOCE-126.md, parte 1): il nazionale con un amico, come lo zonale col codice (stesso generatore, stesse doti dal codice): 12 regatanti,
+     tu, l'amico e i 10 nazionali, due batterie da 6 (tu con 5, l'amico con gli altri 5), batterie nuove a ogni tappa. Solo nel gioco libero */
+  function stNuovaNazAmico(cod){
+    const rnd = stRnd(cod.seme, 1), nomi = RIVALI_NAZIONALE.map(r => r[0]), vA = {};
+    const mescola = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const col = TRATTI.map(() => mescola(MIX_NAZIONALE.slice())), gruppo = {};
+    nomi.forEach((n, i) => { gruppo[n] = col.map(c => c[i]); });
+    const altro = cod.io === "A" ? "B" : "A", loc = id => id === cod.io ? "*" : id === altro ? "@" : id;
+    const tappe = ST_POSTI_NAZ.map(posto => {
+      const m = mescola(nomi.slice()).sort((a, b) => (vA[a] || 0) - (vA[b] || 0)), a = m.slice(0, 5), b = m.slice(5);
+      a.forEach(n => { vA[n] = (vA[n] || 0) + 1; });
+      const can = [["A", ...a], ["B", ...b]], mio = cod.io === "A" ? 0 : 1;
+      return { posto, tws: rnd() < 0.5 ? 10 : 12, bat: [can[mio], can[1 - mio]].map(x => x.map(loc)), col: mio ? [1, 0] : [0, 1] };
+    });
+    return { ver: VERSIONE, circ: "naz", ritiri: true, liv: cod.liv, codice: stCodice(cod.seme, cod.liv, "naz"), seme: cod.seme, io: cod.io, gruppo, canon: ["A", "B", ...nomi].map(loc), tappe };
   }
   function stOrdine(S, t){ // l'ordine di arrivo della tappa (null se non l'hai ancora corsa); con l'amico senza file: lui «in attesa», fuori dall'ordine
     if (t.ord || !t.mio) return t.ord || null;
@@ -2101,7 +2118,7 @@
       const cl = stClassifica(S), pos = cl.findIndex(x => x.id === "*") + 1, naz = stNaz(S), chiave = naz ? "nazionaleFatto" : "stagioneFatta", old = progress[chiave];
       S.fine = { pos };
       progress[chiave] = { pos: old ? Math.min(old.pos, pos) : pos };
-      if (naz){ if (pos <= FIN_POSTI) progress.finale = true; progress.finaleRivali = cl.filter(x => x.id !== "*").slice(0, 5).map(x => x.id); // diritto alla finale (dalla 1.3.7 si corre) e i 5 rivali meglio piazzati
+      if (naz){ if (pos <= FIN_POSTI) progress.finale = true; progress.finaleRivali = cl.filter(x => x.id !== "*" && x.id !== "@").slice(0, 5).map(x => x.id); /* voce 126: l'amico non e' un rivale */ // diritto alla finale (dalla 1.3.7 si corre) e i 5 rivali meglio piazzati
         if (spAttivo()){ if (pos <= FIN_POSTI) progress.finaleSp = true; else S.fine.finV = finNumeri(cl.slice(0, FIN_POSTI).map(x => x.id), null); } } /* 1.3.83: in carriera la finale subito, o a numeri senza di te */
       else { if (pos <= 3) progress.nazionale = true; // diritto al nazionale (1.2.39: in carriera lo apre)
         if (S.ritiri && S.tappe.every(t => !t.rit)) progress.zonalePulita = true; // 1.3.5: stagione zonale senza ritiri (solo quelle cominciate dalla 1.3.5, che segnano le tappe lasciate)
@@ -2169,11 +2186,12 @@
     if (!f || f.tipo !== ST_TIPO) return "Il file non è un risultato della stagione.";
     if ((f.forma ?? 1) !== ST_FORMA) return stFormaMsg(f);
     const c = stLeggiCodice(f.codice);
-    if (!c || stCodice(c.seme, c.liv) !== f.codice || (f.ruolo !== "A" && f.ruolo !== "B") || !Array.isArray(f.tappe) || f.tappe.length !== ST_N) return "Il file è rovinato.";
+    if (!c || stCodice(c.seme, c.liv, c.circ) !== f.codice || (f.ruolo !== "A" && f.ruolo !== "B") || !Array.isArray(f.tappe) || f.tappe.length !== ST_N) return "Il file è rovinato.";
     const n = f.tappe.findIndex(o => o === null), k = n < 0 ? ST_N : n;
     if (f.tappe.slice(k).some(o => o !== null)) return "Il file è rovinato.";
     if (!k) return "Nel file non c'è ancora nessuna tappa corsa: per ricominciare basta il codice " + escH(f.codice) + ".";
     if (k === ST_N) return "Nel file la stagione è finita: non c'è niente da riprendere.";
+    if (c.circ === "naz" && modo === "carriera") return "È un file del nazionale: il nazionale con un amico si corre nel gioco libero.";
     const S = stNuova(Object.assign(c, { io: f.ruolo })), altro = f.ruolo === "A" ? "B" : "A";
     for (let j = 0; j < k; j++){ const o = f.tappe[j], bat = S.tappe[j].bat[0].map(id => id === "*" ? f.ruolo : id);
       if (!Array.isArray(o) || o.length !== bat.length || !bat.every(id => o.includes(id))) return "File rovinato: un arrivo non torna con la tua batteria.";
@@ -2192,7 +2210,7 @@
     const fatte = S.tappe.filter(stFatta), k = fatte.length, n = S.tappe[0].bat.flat().length;
     const cl = k ? stClassifica(S) : [], pos = cl.findIndex(x => x.id === "*") + 1;
     const elenco = `<p>${S.tappe.map((t, j) => `${j + 1}) ${t.posto}, ${t.tws} nodi: ${stFatta(t) ? `${stOrdine(S, t).indexOf("*") + 1}°` : "con " + t.bat[0].slice(1).join(", ")}`).join("<br>")}</p>`;
-    const spiega = !nuova || k ? "" : am ? /* k con nuova: stagione ripresa dal file (1.3.16), la spiegazione non sta nei 650 px */ `<p>Stagione con un amico, livello ${S.liv}. ${S.io === "A" ? "Manda all'amico il codice <b>" + S.codice + "</b>: scrivendolo in «Ho un codice» avrà le stesse tappe, gli stessi venti e gli stessi rivali." : "Codice " + S.codice + "."} Siete in 12: tu e l'amico correte ognuno nella sua batteria, quando volete; dopo ogni tappa vi mandate il file del risultato e la classifica del circuito vi mette insieme. Punti: 1 al primo, 12 all'ultimo.</p>`
+    const spiega = !nuova || k ? "" : am ? /* k con nuova: stagione ripresa dal file (1.3.16), la spiegazione non sta nei 650 px */ `<p>${naz ? "Nazionale" : "Stagione"} con un amico, livello ${S.liv}. ${S.io === "A" ? "Manda all'amico il codice <b>" + S.codice + "</b>: scrivendolo in «Ho un codice» avrà le stesse tappe, gli stessi venti e gli stessi rivali." : "Codice " + S.codice + "."} Siete in 12${naz ? " (voi due e i dieci nazionali)" : ""}: tu e l'amico correte ognuno nella sua batteria, quando volete; dopo ogni tappa vi mandate il file del risultato e la classifica del circuito vi mette insieme. Punti: 1 al primo, 12 all'ultimo.${naz ? " I primi 6 corrono la finale; se ci siete tutti e due, la correte insieme." : ""}</p>`
       : naz ? `<p>Quattro tappe, in 12: tu, dieci rivali nazionali, più forti di quelli dello zonale, e ${stNome(S.tappe[0].bat.flat().find(id => !RIVALI_NAZIONALE.some(r => r[0] === id) && id !== "*"), S)}, che viene dal tuo zonale. A ogni tappa due batterie da 6: tu corri nella tua un torneo di 4 regate contro 5 rivali; l'altra corre lo stesso giorno, ma il suo arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 5 rivali. Punti: 1 al primo, 12 all'ultimo. I primi 6 corrono la finale${modo === "carriera" ? ", subito dopo l'ultima tappa" : ""}.</p>`
       : `<p>Quattro tappe. A ogni tappa la flotta del circuito, tu e 10 rivali, si divide in tre batterie: tu corri nella tua un torneo di 4 regate contro 3 rivali; le altre due corrono lo stesso giorno, ma il loro arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 3 rivali. Il posto nella tappa vale i punti: 1 al primo, 11 all'ultimo. Dopo 4 tappe vince chi ne ha meno; i primi 3 hanno diritto al nazionale.</p>`;
     const tab = k ? `<table class="tor st"><thead><tr><th></th><th>Regatante</th>${fatte.map((t, j) => `<th>T${j + 1}</th>`).join("")}<th>Totale</th></tr></thead><tbody>${cl.map((x, i) =>
@@ -2315,13 +2333,15 @@
   }
   function stAmicoMostra(nota, msg){ // 1.2.37: creare una stagione con un codice, o entrare in quella di un amico
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Stagione con un amico</h2><span></span></div>${msg ? `<p class="manca">${msg}</p>` : ""}
-      <p>La stessa stagione per due: stesse tappe, stessi venti, stessi rivali. Ognuno corre nella sua batteria quando vuole; dopo ogni tappa vi scambiate un file piccolo (messaggio o posta) e la classifica del circuito vi mette insieme. In acqua non vi incontrate.</p>
-      <div class="row"><button class="primary" id="stCrea">Crea un codice da mandare</button><button id="stRiprendi">Riprendi dal mio file</button><input type="file" id="stRipIn" accept=".json,application/json" hidden></div>
+      <p>La stessa stagione per due: stesse tappe, stessi venti, stessi rivali. Ognuno corre nella sua batteria quando vuole; dopo ogni tappa vi scambiate un file piccolo (messaggio o posta) e la classifica del circuito vi mette insieme. In acqua non vi incontrate${modo === "carriera" ? "" : "; nel nazionale, se arrivate tutti e due fra i primi 6, la finale la correte insieme"}.</p>
+      <div class="row"><button class="primary" id="stCrea">Crea un codice da mandare</button>${modo === "carriera" ? "" : `<button id="stCreaN">Codice per il nazionale</button>`}<button id="stRiprendi">Riprendi dal mio file</button><input type="file" id="stRipIn" accept=".json,application/json" hidden></div>
       <p class="tor-nome"><label for="stCodIn">Ho un codice:</label> <input id="stCodIn" type="text" maxlength="10" autocomplete="off" placeholder="7K2M9Q-E"> <button id="stEntra">Entra</button></p>
       <div class="row"><button id="stIndietro">Indietro</button></div>`;
-    $("stCrea").onclick = () => { stBozzaModo = modo; stBozza = stNuova({ seme: Math.floor(Math.random() * 1073741824), liv: opt.aiLevel === "esperti" ? "esperti" : "principianti", io: "A" }); stMostra(nota, true); };
+    const crea = circ => () => { stBozzaModo = modo; stBozza = stNuova(Object.assign({ seme: Math.floor(Math.random() * 1073741824), liv: opt.aiLevel === "esperti" ? "esperti" : "principianti", io: "A" }, circ ? { circ } : {})); stMostra(nota, true); };
+    $("stCrea").onclick = crea(null); if ($("stCreaN")) $("stCreaN").onclick = crea("naz"); /* voce 126: il nazionale con un amico, solo nel gioco libero */
     $("stEntra").onclick = () => { const c = stLeggiCodice($("stCodIn").value);
-      if (!c) return stAmicoMostra(nota, "Il codice non si legge: sono 6 lettere o cifre, un trattino e una E o una P (per esempio 7K2M9Q-E).");
+      if (!c) return stAmicoMostra(nota, "Il codice non si legge: sono 6 lettere o cifre, un trattino e una E o una P, più una N per il nazionale (per esempio 7K2M9Q-E).");
+      if (c.circ === "naz" && modo === "carriera") return stAmicoMostra(nota, "È un codice del nazionale: il nazionale con un amico si corre nel gioco libero.");
       stBozzaModo = modo; stBozza = stNuova(Object.assign(c, { io: "B" })); stMostra(nota, true); };
     $("stIndietro").onclick = () => { stBozza = null; stMostra(nota, true); };
     $("stRiprendi").onclick = () => $("stRipIn").click(); /* 1.3.16: dopo aver perso i dati del browser */
