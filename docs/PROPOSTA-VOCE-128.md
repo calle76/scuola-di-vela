@@ -1,6 +1,6 @@
 # Proposta: voce 128, trofei e proclamazione
 
-**Fermata 1** (30 novembre 2026, Opus): solo proposta, niente codice nel gioco. Idea di Ale (30 nov): «inserire momenti per i trofei, non solo una classifica», con una scena per il campione. **Tempo che merita:** due o tre giornate, in tre pezzi che si possono fare uno alla volta.
+**Pezzi 1 e 2 fatti nella 1.3.92 (30 nov); pezzo 3 (proclamazione) da fare** (Ale: «la proclamazione piace»). Il pezzo 2 è diventato un segno sulla moviola, non una moviola che parte da sola (Ale: «si può vedere o no»). Fermata 1 del 30 novembre 2026 (Opus): Idea di Ale (30 nov): «inserire momenti per i trofei, non solo una classifica», con una scena per il campione. **Tempo che merita:** due o tre giornate, in tre pezzi che si possono fare uno alla volta.
 
 ## Com'è oggi
 

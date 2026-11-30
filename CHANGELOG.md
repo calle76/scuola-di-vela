@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.3.92 — La bacheca e il momento decisivo nella moviola (voce 128, pezzi 1 e 2)
+
+- **Perché (Ale, 30 nov):** «inserire momenti per i trofei, non solo una classifica»; il momento decisivo «se è un tasto sulla moviola ok, si può vedere o no».
+- **Bacheca (`bacMostra`, `bacTorneo`, `bacStagione`, `bacPremi`, `js/regate.js`; pulsante «Bacheca» nella finestra del torneo):** coppe d'oro, d'argento e di bronzo per tornei, tappe (stagioni da soli), circuiti zonale e nazionale e finale; la coppa challenge della finale costruita dall'albo d'oro (chi la tiene, chi te l'ha tolta, le ultime 10 incisioni); la coppa degli amici per nome (sfide di circuito e di finale con l'amico, quando la classifica non aspetta file); quattro premi dai fatti dei tornei: partenza perfetta (sulla linea entro 1 s dal via, non fuori), fair play (nessun contatto per colpa tua), rimonta (ultimo alla prima boa, poi sul podio), senza penalità. A torneo chiuso la finestra dice «Nuovo in bacheca: …». Nomi inventati, nessun titolo vero (principio 5). L'allenamento non conta.
+- **Momento decisivo (`rivDeciso`, `js/moviola.js`):** durante la regata il tuo posto ogni secondo; all'arrivo il tratto di 25 s in cui hai guadagnato più posti diventa un segno in più della moviola («Il momento decisivo: 2 posti guadagnati in 20 s»), raggiunto con «segno dopo». «Rivedi» parte come prima. Niente segno se non hai mai guadagnato posti o sei da solo in acqua.
+- **Misure (`tests/collaudo_bacheca.py`, nuovo, Chromium e Firefox):** T1 premi giusti in 48 tornei costruiti su 48; T2 coppa challenge giusta in 30 sequenze su 30; T3 momento decisivo nel tratto ricalcolato dal collaudo e «Rivedi» dal solito punto in 8 regate col pilota su 8 (in una nessun guadagno, nessun segno); T4 salvataggio senza bacheca; T6 pannello 1360x650 con la bacheca piena; T8 torneo vero con «Nuovo in bacheca».
+
 ## 1.3.91 — Il rivale in colpa si stacca dopo un contatto (voce 108)
 
 - **Perché (misura della voce 106, 900 regate):** prima del via le coppie di rivali che si toccavano restavano incollate, scafi a meno di 0,5 m anche per 10-44 s: chi aveva la colpa, lento o fermo, non si allontanava (regola 14: evitare il contatto; 44.2: chi fa la penalità si allontana).

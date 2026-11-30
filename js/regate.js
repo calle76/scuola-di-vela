@@ -1702,7 +1702,55 @@
     const a = alb(), f = progress.finaleFatta, chi = v => v === "*" ? "tu" : escH(v), c = albCampione();
     return (f ? "Il tuo miglior posto: " + f.pos + "°. " : "") + (c ? "Campione in carica: " + (c === "*" ? "sei tu" : escH(c)) + ". Albo d'oro" + (a.length > ALB_N ? " (ultime " + ALB_N + " finali)" : "") + ": " +
       a.map((x, k) => (k + 1) + "ª " + chi(x.v)).slice(-ALB_N).join(", ") + "." : "");
+  }  // ---- bacheca (voce 128, docs/PROPOSTA-VOCE-128.md, pezzo 1; via di Ale del 30 novembre 2026): coppe, coppa challenge, coppa degli amici, premi dai fatti ----
+  /* progress.bacheca = { coppe: { tipo: [ori, argenti, bronzi] }, premi: { id: n }, amici: { codice: { nome, tu, lui } }, ultima: data }. La coppa challenge della finale sono
+     le finali dell'albo d'oro (progress.albo), tutte. Nomi inventati (principio 5), si cambiano qui. Premi solo dai tornei (le righe del torneo hanno linea, boa, contatti, penalita') */
+  const BAC_COPPE = { torneo: "Trofeo del circolo", tappa: "Coppa di tappa", zon: "Coppa del circuito zonale", naz: "Coppa del circuito nazionale", fin: "Coppa della " + FIN_POSTO };
+  const BAC_PREMI = { partenza: ["Partenza perfetta", "sulla linea entro 1 s dal via"], fair: ["Fair play", "un torneo senza contatti per colpa tua"], rimonta: ["Rimonta", "ultimo alla prima boa, poi sul podio"], pulito: ["Senza penalità", "un torneo senza punti di penalità né giri"] };
+  const BAC_LINEA = 1; /* secondi dal via per la partenza perfetta: ipotesi nostra */
+  const bac = () => progress.bacheca || (progress.bacheca = { coppe: {}, premi: {}, amici: {} });
+  function bacPremi(T, ris = T.ris){ /* gli id dei premi vinti in questo torneo, dai fatti delle righe (ris: le righe che valgono) */
+    const io = ris.map(r => r[0]), out = [];
+    if (io.some(o => o.l !== undefined && o.l <= BAC_LINEA && !o.x)) out.push("partenza");
+    if (!ris.some(r => r.slice(1).some(o => (o.c || "").includes("t")))) out.push("fair");
+    if (ris.some(r => { const b = r.filter(o => o.b !== undefined); if (r[0].b === undefined || b.length < r.length || r[0].fin === null || r[0].dsq) return false;
+      const ultimo = b.every(o => o === r[0] || o.b < r[0].b), p = torPunti(r)[0]; return ultimo && p <= 3; })) out.push("rimonta");
+    if (io.every(o => !o.pp && !o.g && !o.dsq)) out.push("pulito");
+    return out;
   }
+  function bacCoppa(tipo, pos){ if (pos < 1 || pos > 3) return null; const c = bac().coppe[tipo] || (bac().coppe[tipo] = [0, 0, 0]); c[pos - 1]++; return ["oro", "argento", "bronzo"][pos - 1] + ": " + BAC_COPPE[tipo]; }
+  function bacTorneo(T, pos){ /* a torneo chiuso: coppa (torneo libero o finale) e premi; torna le righe «nuovo in bacheca» */
+    const nuovi = [], B = bac();
+    const c = T.finale ? bacCoppa("fin", pos) : T.st === undefined ? bacCoppa("torneo", pos) : null; if (c) nuovi.push(c);
+    bacPremi(T, torRisV(T)).forEach(id => { B.premi[id] = (B.premi[id] || 0) + 1; nuovi.push("premio " + BAC_PREMI[id][0]); });
+    if (T.amico){ const s = torSerie(torRisV(T)), tu = s.findIndex(x => x.i === 0) + 1, lui = s.findIndex(x => x.i === T.av.length + 1) + 1; B.amici[T.amico.codice] = { nome: T.amico.nome, tu, lui }; }
+    if (nuovi.length) B.ultima = oggi();
+    return nuovi;
+  }
+  function bacStagione(S){ /* tappa appena chiusa e circuito finito, una volta sola ciascuno; con l'amico solo quando la classifica non aspetta file */
+    const B = bac(), cl = stClassifica(S), naz = stNaz(S);
+    if (!S.codice) S.tappe.forEach(t => { if (stFatta(t) && !t.bac && !t.rit){ t.bac = true; bacCoppa("tappa", stOrdine(S, t).indexOf("*") + 1); } });
+    if (S.fine && !S.fine.bac && !cl.some(x => x.manca)){ S.fine.bac = true; bacCoppa(naz ? "naz" : "zon", cl.findIndex(x => x.id === "*") + 1);
+      if (S.codice) B.amici[S.codice] = { nome: (S.amico && S.amico.nome) || "Il tuo amico", tu: cl.findIndex(x => x.id === "*") + 1, lui: cl.findIndex(x => x.id === "@") + 1 }; }
+  }
+  function bacMostra(indietro){
+    const B = bac(), med = c => c ? ["oro", "argento", "bronzo"].map((m, i) => c[i] ? c[i] + " " + m : "").filter(x => x).join(", ") : "";
+    const coppe = Object.keys(BAC_COPPE).filter(k => k !== "fin" && B.coppe[k]).map(k => `<li><b>${BAC_COPPE[k]}</b>: ${med(B.coppe[k])}</li>`).join("");
+    const a = alb(), det = a.length ? a[a.length - 1].v : null, nome = v => v === "*" ? "tu" : escH(v);
+    let tolta = ""; for (let i = a.length - 1; i > 0; i--) if (a[i - 1].v === "*" && a[i].v !== "*"){ tolta = ` Te l'ha tolta ${escH(a[i].v)}.`; break; }
+    const fin = a.length ? `<li><b>${BAC_COPPE.fin}</b>, coppa challenge${B.coppe.fin ? " (" + med(B.coppe.fin) + ")" : ""}: la tiene ${det === "*" ? "<b>tu</b>" : nome(det)}.${det === "*" ? "" : tolta} Incisi${a.length > 10 ? " (le ultime 10 di " + a.length + ")" : ""}: ${a.map((x, k) => (k + 1) + "ª " + nome(x.v)).slice(-10).join(", ")}.</li>` : "";
+    const am = {}; Object.values(B.amici || {}).forEach(x => { const q = am[x.nome] || (am[x.nome] = [0, 0]); if (x.tu < x.lui) q[0]++; else q[1]++; });
+    const amici = Object.entries(am).sort((x, y) => (y[1][0] + y[1][1]) - (x[1][0] + x[1][1])).slice(0, 3).map(([n, q]) => `<li><b>Coppa degli amici</b> con ${escH(n)}: ${q[0]} a te, ${q[1]} a ${escH(n)}.</li>`).join("");
+    const premi = Object.keys(BAC_PREMI).map(id => `<li><b>${BAC_PREMI[id][0]}</b> (${BAC_PREMI[id][1]}): ${B.premi[id] ? B.premi[id] + (B.premi[id] > 1 ? " volte" : " volta") : "non ancora"}</li>`).join("");
+    const vuota = !coppe && !fin && !amici;
+    $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">La bacheca</h2><span>${B.ultima ? "ultima novità: " + B.ultima : ""}</span></div>
+      <p class="st-p"><b>Coppe</b> (oro, argento e bronzo dei tornei, delle tappe, dei circuiti e della finale)</p><ul class="st-frasi">${vuota ? "<li>Ancora nessuna: si vincono finendo sul podio di un torneo, di una tappa, di un circuito o della finale.</li>" : coppe + fin + amici}</ul>
+      <p class="st-p"><b>Premi</b> (si vincono anche senza arrivare primi)</p><ul class="st-frasi">${premi}</ul>
+      <p class="tor-leg">Coppe e premi sono un'invenzione del gioco: nomi inventati, nessun titolo vero.</p>
+      <div class="row"><button class="primary" id="bacIndietro">Indietro</button></div>`;
+    $("bacIndietro").onclick = indietro;
+  }
+
   function torNuovoFinale(){
     { const Sa = finAmicoS(); if (Sa) return torNuovoFinaleAmico(Sa); } /* voce 126: tutti e due fra i primi 6 del nazionale con un amico */
     const T = torNuovo(null, 5), liv = (progress.stagione && stNaz(progress.stagione) && progress.stagione.liv) || T.liv, aggro = sorteggiaAggressiva(liv, 5);
@@ -1872,7 +1920,7 @@
     const pos = torSerie(torRisV(tor)).findIndex(x => x.i === 0) + 1, mer = modo === "carriera" ? ([6, 4, 3, 2][pos - 1] || 0) + (tor.ris.every(r => !r[0].pp && !r[0].g && !r[0].dsq) ? 1 : 0) : 0;
     const old = progress.torneoFatto || { pos: 9, mer: 0 };
     progress.torneoFatto = { pos: Math.min(pos, old.pos), mer: Math.max(mer, old.mer) }; // il migliore di sempre, piazzamento e meriti
-    tor.fine = { pos, mer }; delete progress.torneo;
+    tor.fine = { pos, mer, nuovi: tor.all ? [] : bacTorneo(tor, pos) }; delete progress.torneo; /* voce 128: la bacheca */
     if (tor.finale) albAgg(tor, pos);
     if (tor.finale){ const f = progress.finaleFatta; progress.finaleFatta = { pos: f ? Math.min(f.pos, pos) : pos }; if (modo === "carriera"){ delete progress.finale; finChiudiSp(); } } // 1.3.7: la finale; 1.3.83: poi gli sponsor
     if (tor.st !== undefined && progress.stagione && !progress.stagione.fine) stChiudiTappa(tor);
@@ -2053,12 +2101,13 @@
       + (!tor && !inSt && !T.finale && !T.fine && finAperta() || T.fine && inSt && finAttesa() ? `<button id="finApri">${finAttesa() ? "Corri la finale" : "La finale"}</button>` : "") // 1.3.7; 1.3.83: subito dopo l'ultima tappa
       + (T.finale && T.fine && spAttivo() ? `<button id="finSp">Lo sponsor</button>` : ""); /* 1.3.83: le offerte arrivate dopo la finale */
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">${inSt ? "Tappa " + (T.st + 1) + " di " + ST_N : T.finale ? "La finale" : "Torneo"}</h2><span>${fa ? "codice " + escH(fa.codice) + (T.fine || k ? " · " : "") : ""}${T.fine ? "finito" : k ? "dopo la regata " + k + " di " + torN(T) : ""}</span></div>
-      ${nota ? `<p class="manca">${nota}</p>` : ""}${fine}${notaFin}${notaAm}${testa}${nomeIn}${tab}
-      <div class="row">${T.fine ? `<button class="primary" id="torMenu">Torna al menu</button><button id="torRivali">I rivali</button>${stBtn}${btnAm}`
-        : `${aspetta ? btnAm : `<button class="primary" id="torGo">${k ? "Corri la regata " + (k + 1) : inSt ? "Inizia la tappa" : "Inizia il torneo"}</button>${btnAm}`}${tor || T.finale && finAttesa() ? `<button id="torRit">Ritirati dal${inSt ? "la tappa" : " torneo"}</button>` : ""}<button id="torRivali">I rivali</button>${stBtn}<button id="torMenu">${inGioco ? "Menu" : "Chiudi"}</button>`}</div>`;
+      ${nota ? `<p class="manca">${nota}</p>` : ""}${fine}${T.fine && T.fine.nuovi && T.fine.nuovi.length ? `<p class="st-p" id="bacNuovi"><b>Nuovo in bacheca:</b> ${T.fine.nuovi.join("; ")}.</p>` : ""}${notaFin}${notaAm}${testa}${nomeIn}${tab}
+      <div class="row">${T.fine ? `<button class="primary" id="torMenu">Torna al menu</button><button id="torRivali">I rivali</button>${stBtn}${btnAm}<button id="torBac">Bacheca</button>`
+        : `${aspetta ? btnAm : `<button class="primary" id="torGo">${k ? "Corri la regata " + (k + 1) : inSt ? "Inizia la tappa" : "Inizia il torneo"}</button>${btnAm}`}${tor || T.finale && finAttesa() ? `<button id="torRit">Ritirati dal${inSt ? "la tappa" : " torneo"}</button>` : ""}<button id="torRivali">I rivali</button>${stBtn}${!tor && !fa ? `<button id="torBac">Bacheca</button>` : ""}<button id="torMenu">${inGioco ? "Menu" : "Chiudi"}</button>`}</div>`;
     const chiudi = () => $("torDlg").close();
     $("torMenu").onclick = () => { if (inGioco && !torEsciOk()) return; chiudi(); if (T.fine) tor = null; if (inGioco || T.fine) showMenu(); };
     if ($("torRivali")) $("torRivali").onclick = () => torSchedeMostra(T, nota);
+    if ($("torBac")) $("torBac").onclick = () => bacMostra(() => torMostra(nota)); /* voce 128 */
     if ($("finSalva")) $("finSalva").onclick = () => finSalva(finFile(T), fa); /* voce 126 */
     if ($("finCarica")){ const inp = $("finFileIn"); $("finCarica").onclick = () => inp.click();
       inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader();
@@ -2215,6 +2264,7 @@
         const x = cl.find(x => x.id !== "*" && x.id !== "@"); if (x) progress.zonalePrimo = x.id; } // il dodicesimo del nazionale
       if (!(naz && progress.finaleSp)) spFineStagione(S, false); // 1.3.9: lo sponsor; 1.3.83: dopo la finale (finChiudiSp)
     }
+    bacStagione(S); /* voce 128 */
     saveProgress();
   }
   // [{ id, p, tot, manca }] dal primo; p: posto per tappa (null = in attesa). Prima chi ha tutte le tappe; parità: più piazzamenti migliori, poi l'ultima tappa (A8 di F15)
@@ -2268,6 +2318,7 @@
       return Array.isArray(o) && o.length === bat.length && bat.every(id => o.includes(id)) ? o.map(id => id === altro ? "@" : id) : undefined; });
     if (tappe.includes(undefined)) return "File rovinato: un arrivo non torna con la batteria dell'amico.";
     S.amico = { nome: String(f.nome || "").slice(0, 20) || "Il tuo amico", tappe };
+    bacStagione(S); /* voce 128: il circuito con l'amico entra in bacheca quando la classifica e' completa */
     saveProgress(); return "";
   }
   const stFormaMsg = f => "Il file è della versione " + escH(f.ver || "?") + ": da allora la stagione con un amico è cambiata e il file non vale più. Ricominciate con un codice nuovo.";

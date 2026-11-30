@@ -16,11 +16,23 @@
   const rivCount = () => riv.all.length > 1 ? 1 : 0;   // per il pulsante Rivedi: c'è qualcosa da rivedere
 
   // ---- registrazione ----
-  function rivReset(){ riv.all = []; riv.segni = []; riv.acc = 0; riv.nMan = 0; riv.tagliata = false; riv.fine = null; }
+  function rivReset(){ riv.all = []; riv.segni = []; riv.acc = 0; riv.nMan = 0; riv.tagliata = false; riv.fine = null; riv.pos1 = []; riv.pAcc = 1; }
+  /* voce 128 (docs/PROPOSTA-VOCE-128.md, pezzo 2; Ale 30 nov: «se è un tasto sulla moviola ok, si può vedere o no»): il momento decisivo è un segno in più, raggiunto con
+     «segno dopo»; «Rivedi» parte come prima. Dal via il posto del giocatore ogni secondo (riv.pos1, classifica di ranking()); all'arrivo il tratto di RIV_DEC s in cui ha
+     guadagnato più posti diventa un segno. RIV_DEC: ipotesi nostra. Solo con altre barche in acqua; niente segno se non ha mai guadagnato posti */
+  const RIV_DEC = 25;
+  function rivDeciso(){
+    const L = riv.pos1; let best = null;
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length && L[j][0] - L[i][0] <= RIV_DEC; j++){ const g = L[i][1] - L[j][1]; if (g > 0 && (!best || g > best.g)) best = { g, t0: L[i][0], t1: L[j][0] }; }
+    if (!best) return;
+    riv.segni.push({ label: "Il momento decisivo: " + best.g + (best.g > 1 ? " posti guadagnati" : " posto guadagnato") + " in " + Math.max(1, Math.round(best.t1 - best.t0)) + " s", auto: true, dec: true, t: best.t0 + RIV_PRIMA });
+    riv.segni.sort((a, b) => a.t - b.t);
+  }
   function rivCapture(t, dt){ // a ogni passo della regata, dal conto alla rovescia finché il giocatore non ha finito (o si è ritirato)
     if (!R || (R.phase !== "pre" && R.phase !== "race")) return;
     if (riv.fine === R) return;   // dopo l'arrivo del giocatore non si copia più
     const me = R.boats[0], ultimo = me.fin !== null || me.dnf;
+    if (R.t >= 0 && R.boats.length > 1 && !R.es){ riv.pAcc += dt; if (riv.pAcc >= 1 || ultimo){ riv.pAcc = 0; riv.pos1.push([t, ranking().indexOf(me) + 1]); } if (ultimo) rivDeciso(); } /* voce 128 */
     riv.acc += dt; if (riv.acc < RIV_DT && !ultimo && riv.all.length) return; riv.acc = 0;
     const fr = { t, b: R.boats.map(b => { const s = b.S; return [s.x, s.y, s.h, s.heel, s.u, s.dispBoom, s.boom, s.boomSide, s.capsized ? 1 : 0, s.hike || 0]; }) };
     if (R.ombra) fr.c = [me.cop || 0, me.copDa ? R.boats.indexOf(me.copDa) : -1]; // 1.3.3 (docs/PROPOSTA-COACH.md): quanto vento toglie il cono al giocatore, e chi; solo lettura
@@ -47,7 +59,7 @@
     const arrs = new Set(R.boats.map(b => b.wake).concat([wake]));
     riv.bk = { S: R.boats.map(b => Object.assign({}, b.S)), wake: new Map([...arrs].map(a => [a, a.splice(0)])) }; // scie nascoste: non coincidono con le posizioni registrate
     releaseKeys(); riv.on = true; riv.playing = true; riv.speed = 1;
-    const primo = riv.segni.find(g => g.t >= rivT0());
+    const primo = riv.segni.find(g => g.t >= rivT0() && !g.dec); /* voce 128: il momento decisivo non sposta l'inizio */
     riv.pos = rivPosDi((primo ? primo.t : 0) - RIV_PRIMA);   // si parte 10 s prima del primo segno, o 10 s prima dello sparo
     $("finOv").hidden = true; $("movBar").hidden = false; document.querySelector(".panel").classList.remove("fin"); stringi($("standings")); /* 1.2.41: la classifica torna visibile, le righe lunghe si rimisurano */
     rivTacche(); rivMostra(); $("movPlay").focus();   // 1.0.76: il fuoco su Pausa, così lo spazio mette in pausa (su «Chiudi» chiudeva)

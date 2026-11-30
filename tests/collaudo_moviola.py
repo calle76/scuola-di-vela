@@ -29,7 +29,7 @@ RUN = """async ([seme, conMov]) => {
   out.f0 = riv.all[0].t; out.f1 = riv.all[riv.all.length - 1].t; out.copie = riv.all.length;
   // V4: i segni attesi sono le O premute e ogni contatto o boa toccata dell'elenco delle penalità (anche prima del via, anche fra avversari)
   const attesiAuto = R.penList.filter(x => / contatto con | hai toccato /.test(x)).length;
-  out.segni = riv.segni.length; out.segniAuto = riv.segni.filter(g => g.auto).length; out.segniMan = riv.segni.filter(g => !g.auto).length; out.attesiAuto = attesiAuto;
+  out.segni = riv.segni.length; out.segniAuto = riv.segni.filter(g => g.auto && !g.dec).length; out.segniDec = riv.segni.filter(g => g.dec).length; /* 1.3.92 (voce 128): il momento decisivo, al massimo uno, si conta a parte */ out.segniMan = riv.segni.filter(g => !g.auto).length; out.attesiAuto = attesiAuto;
   out.segniPrimaDelVia = riv.segni.filter(g => g.t < 0).length;
   out.orariO = riv.segni.filter(g => !g.auto).map(g => g.t);
   const prima = JSON.stringify(R.boats.map(b => b.S)), wprima = R.boats.map(b => b.wake.length).join();
@@ -122,7 +122,7 @@ async def main():
         "scarti massimi: inizio %.2f s, fine %.2f s; copie per regata %d-%d" % (max(abs(r["f0"] - r["tPrimo"]) for r in nuovo), max(abs(r["f1"] - fineDi(r)) for r in nuovo), min(r["copie"] for r in nuovo), max(r["copie"] for r in nuovo)))
     tot = sum(r["segni"] for r in nuovo)
     chk("V4 segni: le 2 O di ogni regata a 40 e 90 s (entro 0,2 s) e un segno per ogni contatto o boa toccata dell'elenco, con le tacche sul cursore; almeno 20 segni (segni %d, automatici %d, prima del via %d)" % (tot, sum(r["segniAuto"] for r in nuovo), sum(r["segniPrimaDelVia"] for r in nuovo)),
-        tot >= 20 and metro.tutti((r["segniMan"] == 2 and all(abs(a - b) <= 0.2 for a, b in zip(r["orariO"], [40, 90])) and r["segniAuto"] == r["attesiAuto"] and r["tacche"] == r["segni"] for r in nuovo), minimo=n))
+        tot >= 20 and metro.tutti((r["segniMan"] == 2 and all(abs(a - b) <= 0.2 for a, b in zip(r["orariO"], [40, 90])) and r["segniAuto"] == r["attesiAuto"] and r.get("segniDec", 0) <= 1 and r["tacche"] == r["segni"] for r in nuovo), minimo=n))
     def tasti_ok(r):
         s, T = r["s0"], dict()
         seq = r["tasti"]; p = [x[1] for x in seq]; e = []
