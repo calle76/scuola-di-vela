@@ -44,6 +44,7 @@
 
 | # | Cosa | Dove |
 | --- | --- | --- |
+| 135 | **«meriti N» sul pulsante del Torneo:** solo mostrato, non conta per niente; si toglie con la carriera nuova (Ale, 30 nov: «non fare nulla» ora) | `CARRIERA.md` §5 | Sonnet |
 | 56 | **Curva dei progressi:** ora è il contatore del curriculum (voce 103); «rifai questo tratto» è la manovra da riprovare | `CARRIERA.md` §5 |
 | 59 | **Coach: domanda e manovra a fine regata:** in Deriva, dentro la voce 103 (dopo il banco) | `CARRIERA.md` §5, `PROPOSTA-COACH-REGISTRATORE.md` fasi 3-4 |
 | 58 | **Un volto per tutti i partecipanti** (immagini di Ale) | `PROPOSTA-SCHEDA-RIVALI.md` |

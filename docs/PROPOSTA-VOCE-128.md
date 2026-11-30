@@ -54,3 +54,33 @@ Per bacheca, premi e coppe non servono fonti: sono invenzioni del gioco, con nom
 ## Cosa serve da Ale
 
 Il via, pezzo per pezzo o tutto insieme. E una scelta di gusto: i nomi delle coppe, inventati da me o da lui.
+
+## Pezzo 3, la festa: proposta di dettaglio (Fermata 1, 30 novembre 2026, Sonnet)
+
+Sostituisce il «pezzo 3» qui sopra dove dice cose diverse (il pezzo 2 non parte più da solo, quindi la festa non può venire «dopo la moviola»).
+
+**Quando.** Solo a finale chiusa in cui hai corso, da solo o con l'amico. Parte una volta, sopra la finestra dei risultati; si salta con Esc, Invio o spazio; nella finestra della finale resta il pulsante «Rivedi la festa». La finale corsa «a numeri» senza di te non ha festa. In carriera le offerte degli sponsor restano dove sono, dopo.
+
+**Cosa si vede.** Dall'alto: il vincitore al centro fa un giro lento, le altre 5 barche in cerchio con la prua verso il centro, la barca giuria con le bandiere, suono di tromba, una riga di testo («La Coppa della ... va a ...»). Vince chi ha vinto: tu, un rivale o l'amico.
+
+**Modello più semplice.** Un'animazione a copione in un riquadro suo: posizioni calcolate dal tempo, niente motore, vento, contatti o numeri a caso. Per le barche si riusa il disegno di oggi; se legge lo stato della regata in corso (da controllare in Fermata 2), si disegnano sagome semplici. Non si salva niente di nuovo: vincitore e barche si leggono dal torneo chiuso, quindi «Rivedi la festa» vale finché quella finestra si può riaprire.
+
+**Costanti nuove, tutte ipotesi nostre:** durata 12 s; un giro del vincitore in 10 s; cerchio di raggio 4 lunghezze.
+
+**Fonti.** Nessuna: è un'invenzione del gioco, si chiama «festa» e non «tradizione» (principio 4).
+
+**Criteri (attese nostre, scritte prima):**
+
+| # | Criterio | Soglia |
+| --- | --- | --- |
+| F1 | Al centro c'è il primo della classifica (tu, rivale, amico) | 30 finali costruite su 30 |
+| F2 | Si salta con ognuno dei tre tasti, all'inizio, a metà e alla fine | 9 casi su 9; il tasto non preme anche un pulsante sotto |
+| F3 | Compare solo a finale chiusa: non in torneo, tappa, finale a numeri | 0 comparse sbagliate, e almeno 5 comparse giuste |
+| F4 | Pannello 1360x650 con nomi di 20 caratteri | 0 px di eccesso |
+| F5 | Finale vera col pilota, pagina caricata senza `#collaudo`, Chromium e Firefox | 0 errori della pagina |
+| F6 | Tempo di disegno sul PC di Ale | mediana sotto 8 ms a fotogramma |
+| F7 | Gioco in acqua invariato | `impronta1b.js` identico, `collaudo_finale_amico` e `collaudo_bacheca` verdi |
+
+**Rischi.** I collaudi che chiudono una finale potrebbero trovarsi la festa davanti ai pulsanti. Con le barche viste dall'alto la scena può risultare povera: la si giudica guardandola, prima di chiudere la versione.
+
+**Cosa serve da Ale:** il via; solo la finale (consigliato) o anche il circuito nazionale; partenza da sola la prima volta (consigliato) o solo col pulsante. **Costo:** mezza o una giornata, va bene Sonnet.

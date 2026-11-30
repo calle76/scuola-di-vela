@@ -97,3 +97,7 @@ A inizio voce si scrive quanto tempo merita (per esempio «mezza giornata»). Se
 ## Revisione del metodo a fine blocco (Ale, 29 novembre 2026)
 
 A ogni fine blocco di lavoro Claude risponde per iscritto, **senza aspettare che Ale lo chieda**, a una domanda fissa: «cosa farebbe qui un professionista che non stiamo facendo?». Le risposte utili diventano voci di `DA-FARE.md`. Nasce dal 29 novembre: banco completo, mutanti, misure salvate e pezzi grandi sono arrivati solo quando Ale ha chiesto.
+
+## Le date si controllano, non si ricopiano (30 novembre 2026)
+
+Ho ricordato ad Ale il disco esterno con la data scritta in `STATO.md` (25 nov), ma la copia era del 29. Prima di ricordare la copia si guarda l'ultima cartella sul disco, se è collegato; se non lo è, si chiede.
