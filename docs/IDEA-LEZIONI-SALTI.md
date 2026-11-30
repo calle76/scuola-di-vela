@@ -1,6 +1,6 @@
 # Idea: più lezioni sui salti di vento (voce 136)
 
-*Idea di Ale, 30 novembre 2026. Non è ancora una proposta (Fermata 1 da scrivere). Si fa come **fork**: una sessione che parte da questa conversazione e da questo foglio.*
+*Idea di Ale, 30 novembre 2026. **Resta un'idea**, non è una proposta. Se partisse sarebbe un **fork** (Ale): una cosa a parte, staccata dal gioco, che dal gioco prende solo quello che serve (motore, vento, pannello).*
 
 ## La domanda di Ale
 
