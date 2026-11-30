@@ -36,3 +36,7 @@ Si sceglie la variante che passa tutti i criteri; se nessuna, si riporta e la A 
 Rallentare prima del via non stacca le barche incollate: sono già lente o ferme tutte e due. E nella variante «linea» la prua lontana dall'altra barca, prima del via, porta quasi sempre verso la linea, quindi rallenta quasi sempre. Nessuna delle due passa.
 
 **Terza variante, `ritrovo.patch`** (stessi criteri, scritta prima di misurarla): prima del via, se la prua lontana porta verso la linea e mancano più di `T_RIPOS` = 40 s (costante che c'è già), il rivale in colpa **torna al punto di ritrovo** e rifà l'avvicinamento, cioè il riposizionamento che il gioco ha già. Se manca meno tempo, o se ha già cominciato la partenza, rallenta. Dopo il via, e per la terza barca, fa come «linea».
+
+**«ritrovo»** (giro 46372094977): S2r 109, S3 13,2 s, S10 41, fuori linea 410, contatti 1078, colpa del pilota 327, non arrivati 1039: **NO**. Le 107 coppie incollate del gioco nascono tutte fra -40 e -10 s (mediana -21 s; 94 con le stesse mure; regole 11 e 15): sono le barche in attesa vicino alla linea, e lì il ritorno al ritrovo non scatta mai.
+
+**Quarta e quinta variante, `margine1.patch` e `margine2.patch`** (stessi criteri, scritte prima): come «linea», ma prima del via il rivale gira verso la linea purché sia ad almeno `M_LINEA` lunghezze (1 o 2) dalla linea; più vicino rallenta. La terza barca come in «linea».
