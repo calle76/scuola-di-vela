@@ -196,3 +196,27 @@ Gioco della 1.3.91 (voce 108: il rivale in colpa si stacca). Stesso comando (`--
 - *Partenza (F6, nuova):* coppie incollate con un rivale in colpa al massimo il 10% dei contatti prima del via (la 1.3.91 sulle regate intere: 13 su 621); le altre misure di F6 si riportano.
 - *T2* 50 scene rifatte uguali al byte; *T5* gioco invariato.
 - Ogni problema trovato diventa una voce della lista, non si corregge qui.
+
+## Esito della tappa 3 (30 novembre 2026, Opus)
+
+Giri «Misura» sulla 1.3.91 (Chromium): 46395740708 guardia 20001-21200, 46395755758 conferma 21201-22400, 46395798421 ripetizione 20001-20050 (**50 su 50 uguali al byte**). Nessun errore di pagina. Correzione del lettore dichiarata dopo aver visto la guardia: **c5 vale solo con le stesse mure**; con la regola 10 lo specchio scambia le mure e quindi chi deve cedere, e la colpa che passa all'altra barca è giusta (6 e 9 casi, contati a parte).
+
+| | guardia | conferma |
+| --- | --- | --- |
+| F6: contatti prima del via / dopo il via | 137 / 124 | 125 / 143 |
+| F6: regole prima del via (10, 11, 13, 15, 16) | 13, 28, 37, 54, 5 | 16, 31, 30, 44, 4 |
+| F6: coppie incollate (rivale in colpa) | **8** (5,8%) | **9** (7,2%) |
+| F6: staccate a 0,5 m, mediana / 90% | 4,2 / 7,4 s | 4,2 / 8,6 s |
+| F6: fuori linea / partite entro 15 s, su 1200 barche | 144 / 1038 | 170 / 1018 |
+| F3c / F4c contatti veri | 8 / 7 | 6 / 9 |
+| c4 / c5 (stesse mure) / c2 / c1 (casi, falliti) | 15/0, 5/0, 9/0, 0 | 14/0, 3/0, 10/0, 1/0 |
+| zig-zag in F3c (barche su 800) | 187 | 149 |
+
+**Criteri.** T1 sì per F6; **non passa per F3c e F4c** (6-9 contatti veri contro 10): anche puntate una verso l'altra, le barche guidate dai rivali quasi non si toccano. Buon segno per la guida, ma la giuria nei sorpassi e nelle virate resta misurata poco. Giuria: c4 0 falliti su 29, c5 0 su 8 (sotto i 20 casi: **misurato poco**), c1 1 caso; nelle scene pulite nessun contatto, quindi non misurate. **Partenza: sì** (coppie incollate 5,8% e 7,2%, soglia 10%). T2 sì, T5 sì.
+
+**Problemi trovati (veri, da guardare):**
+1. **Prima del via la regola più usata è la 15, poi la 13** (91 e 67 contatti su 262): barche che cambiano mure o virano nella zona d'attesa addosso a un'altra. La 13 (chi vira tiene lontano) dice che i rivali virano troppo vicino agli altri mentre aspettano.
+2. **Circa 1 barca su 7 non è partita entro 15 s dal via** (162 e 182 su 1200), compresa quella che torna indietro dopo una partenza anticipata.
+3. **Zig-zag frequente nei sorpassi convergenti** (circa 1 barca su 5): lo stesso difetto della voce 104, già unito alla 114.
+
+**Tipi di contatto verificati per la domanda del Coach:** incrocio con la regola 10 (tappa 1); coerenza al passo (c4) su tutte le famiglie. Restano poco misurati sorpasso (12) e virata (13) fra rivali.

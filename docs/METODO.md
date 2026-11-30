@@ -87,6 +87,7 @@ A ogni voce chiusa (e a ogni errore che costa un giro in più) Claude scrive **u
 | 30 nov | Voce 122: il primo criterio sul caso di Ale si basava sul file ripassato in `contacts()`, che sotto 0,3 m non è affidabile (M1 e M2 non si rifacevano) | Per i casi presi dalle regate vere si usa prima `tests/leggi_regate.py` (legge il file com'è) e il ripasso solo per la colpa |
 | 30 nov | Voce 127: un collaudo che misura suoni veri in tempo reale chiedeva tutte e 3 le misure sopra la soglia; una al limite faceva rosso a caso | Nei collaudi con misure rumorose il criterio è sulla mediana, con un minimo per ogni misura, e nasce con la controprova di un mutante |
 | 30 nov | Voce 126: il collaudo della finale con l'amico, corso davvero in due browser a turno, ha trovato in una prova un errore (finestra a regate finite e file mancante) e due sforamenti del pannello che a leggere il codice non si vedevano | Le funzioni a più giocatori si collaudano facendo il giro intero dello scambio dei file, non solo il primo passo |
+| 30 nov | Banco tappa 3: il controllo c5 (scena specchiata, stessa colpa) dava «falliti» che erano la giuria giusta: con mure diverse lo specchio scambia chi deve cedere | Ogni controllo di coerenza nasce col suo dominio scritto (quando vale e quando no), e si guarda a mano il primo fallito prima di contarlo |
 
 ## Tempo massimo per voce (Ale, 29 novembre 2026)
 

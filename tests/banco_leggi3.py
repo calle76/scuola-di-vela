@@ -28,6 +28,15 @@ for fam, nome in (("F3c", "sorpasso convergente"), ("F4c", "virata davanti conve
         for c in s["cont"]:
             if not (c["g"] == s["atteso"]["cede"] and c["r"] in s["atteso"]["r"]): print(f"    pulita {s['seme']}: colpa {c['g']} regola {c['r']} (attesa {s['atteso']['cede']} {s['atteso']['r']}) a {c['t']} s")
     zz = sum(1 for s in F for m in s["barche"].values() if m.get("zigzag")); print(f"  zig-zag {zz} barche; piantate {sum(m.get('piantate', 0) for s in F for m in s['barche'].values())}")
+# c5 vale solo con le stesse mure: con la regola 10 (mure diverse) lo specchio scambia le mure e quindi chi deve cedere (dichiarato dopo aver visto
+# i casi della guardia del 30 nov: 5 «falliti», tutti regola 10, colpa passata all'altra barca come vuole la regola). Si contano a parte.
+fuoriDom = 0
+for s in S:
+    for x in s["ctl"]:
+        if x["c"] == "c5":
+            c0 = next((c for c in s["cont"] if abs(c["t"] - x["t"]) < 1e-6), None)
+            if c0 and c0["r"] == 10: x["c"] = "c5-mure-diverse"; fuoriDom += 1
+print(f"\nc5 con mure diverse (regola 10), fuori dal dominio del controllo: {fuoriDom}")
 ctl = {}
 for s in S:
     for x in s["ctl"]:

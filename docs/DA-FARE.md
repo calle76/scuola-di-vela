@@ -18,7 +18,7 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 102 | **Banco delle precedenze:** tappe 1 e 2 fatte (29 nov; 4400 scene); resta la tappa 3 (partenza, F3 e F4 con contatti veri, c5). **Obiettivo (Ale, 29 nov): banco completo per i livelli dopo**: un comando per tutte le famiglie e le regate intere con più varianti insieme, un lettore unico, scene in lunghezze di barca, riferimenti salvati per versione; si costruisce dentro le voci (104, 108, tappa 3) | `PROPOSTA-BANCO-PRECEDENZE.md` «Esito della tappa 1» e «della tappa 2» | Opus |
+| 102 | **Banco delle precedenze:** tappe 1, 2 e 3 fatte (29-30 nov; 6800 scene). Tappa 3: partenza misurata (coppie incollate 6-7%, regole 15 e 13 le più usate prima del via, 1 barca su 7 non partita entro 15 s); sorpassi e virate convergenti con pochi contatti veri (giuria misurata poco). **Obiettivo (Ale, 29 nov): banco completo per i livelli dopo** | `PROPOSTA-BANCO-PRECEDENZE.md` (esiti) | Opus |
 | 105 | **Chi ha la precedenza scansa all'ultimo:** la giuria è fatta (1.3.84, 43.1(a): chi non cede prende la colpa, 254 su 254). Resta la **guida** (A): chi ha la precedenza scansa anche quando l'altra sta già cedendo e, nelle scene strette, dalla parte sbagliata (conferma 15 → 9, soglia non passata); da riproporre. Difetti noti accettati: K3 37 → 38, c4 2 su 184, `collaudo_giri` K1 4 su 30; nel giro della 1.3.84 da guardare `coach_regata` P2 (1 commento su 64 col posto sbagliato) e `triangolo` T2b in Firefox (15 su 17) | `PROPOSTA-VOCE-105.md`, `sperimentale/voce-105/LEGGIMI.md` | Opus |
 | 109 | **Misure del gioco com'è salvate per versione** (metodo dei professionisti, 29 nov): il giro «Misura» oggi rimisura ogni volta il gioco accanto alla patch; si misura una volta per versione e si confronta solo la variante. Costo basso. **Fatta in parte (29 nov):** riferimento nel giro «Misura» e `tests/salva_riferimento.sh`, misure della 1.3.85 in `tests/misure-salvate/`; manca il controllo (dalla risposta di Project Origin) che il gioco com'è rimisurato su un'altra macchina di GitHub dia gli stessi numeri del file salvato | — | Sonnet |
 | 112 | **Pulizia degli interruttori delle misure** (V104, V105A/B, V106, R18…): via quelli con la decisione presa; mezza giornata ogni tanto | — | Sonnet |
@@ -65,6 +65,7 @@
 | 131 | **Testi da rifare per le 4 regate con lo scarto:** lezione 21 e finestra del torneo parlano ancora di 3 regate | `CARRIERA.md` §10 punto 4 |
 | 132 | **I rivali guardano l'ingaggio, non solo la distanza, prima di virare** (idea di Ale del 25 nov, prima solo in `STATO.md`) | `STATO.md` |
 | 133 | **Ordine nei documenti:** proposte di voci chiuse ancora in `docs/` (110, 111, 115, 116, 117, 99, 92-BOA, 122-108) da portare in `archivio/`; `PIANO-CHIUSURA-DERIVA.md` superato | `archivio/INDICE-PROPOSTE.md` |
+| 134 | **Rivali che virano o cambiano mure addosso a un altro nella zona d'attesa prima del via** (banco, tappa 3): 67 contatti per la 13 e 91 per la 15 su 262 prima del via in 800 scene; e 1 barca su 7 non partita entro 15 s. Da guardare sui file delle scene | `PROPOSTA-BANCO-PRECEDENZE.md`, tappa 3 |
 
 ## 5. Le fai tu, Ale
 
