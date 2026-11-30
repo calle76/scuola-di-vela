@@ -180,3 +180,19 @@ Giri «Misura» (Chromium, strumento corretto): 46210386522 guardia 10001-11200,
 **Tipi di contatto verificati per il Coach:** resta solo l'incrocio con la regola 10 (tappa 1). I contatti di G3 (regola 15 al rivale che supera da sottovento e tocca) sono coerenti ma non guardati a mano uno per uno.
 
 **Resta per la tappa 3:** F6 partenza; F3 e F4 con contatti veri (barche messe da una lunghezza in su ma più convergenti); c5 con più casi.
+
+## Tappa 3: criteri scritti prima di misurare (30 novembre 2026, via di Ale)
+
+Gioco della 1.3.91 (voce 108: il rivale in colpa si stacca). Stesso comando (`--tappa 3`), modulo nuovo `tests/banco_tappa3.py`. Semi nuovi: **20001-21200 per guardare, 21201-22400 per la conferma**. Tre famiglie, una per resto del seme diviso 3, 400 scene ciascuna per gruppo.
+
+- **F6 partenza** (nuova): 3 rivali nella fase prima del via, a −45…−20 s, messi 8-40 m sotto la linea con posti di partenza (`startX`) vicini fra loro (scarto 0-8 m: vanno ad aspettare nello stesso punto), mure e prue sorteggiate, guida dei rivali vera (avvicinamento, attesa, partenza); la scena dura fino a 15 s dopo il via. Si misura: contatti prima e dopo il via, colpa e regola, **coppie incollate** (scafi sotto 0,5 m per più di 10 s dopo un contatto, come la voce 108), fuori linea, barche partite entro 15 s.
+- **F3c sorpasso convergente**: come F3 della tappa 2 ma la barca dietro punta 5-20° verso quella davanti (sopravento o sottovento), così i contatti ci sono; pulita: B dietro 6-10 m sulla stessa linea e A al 50-70%, colpa attesa a B (regola 12).
+- **F4c virata davanti convergente**: come F4 ma B a 4,5-12 m e con la prua 10-25° verso il punto in cui A finirà la virata; pulita: B dietro sulla stessa linea a 4,5-10 m, colpa attesa ad A (13 o 15).
+- **c5** anche per F4c (specchio sulle mure a sinistra), oltre che per F3c; c4 per tutte.
+
+**Criteri della tappa 3 (soglie nostre, fisse da ora):**
+- *T1 lo strumento vede:* in ogni gruppo almeno 20 contatti prima del via in F6 e almeno 10 contatti veri (dopo il primo secondo) in F3c e in F4c; c5 almeno 20 casi sui due gruppi insieme, altrimenti «misurato poco».
+- *Giuria:* c1 0 falliti; c4 e c5 al massimo 5% falliti; nelle scene pulite di F3c e F4c colpa e regola attese in almeno 9 contatti su 10.
+- *Partenza (F6, nuova):* coppie incollate con un rivale in colpa al massimo il 10% dei contatti prima del via (la 1.3.91 sulle regate intere: 13 su 621); le altre misure di F6 si riportano.
+- *T2* 50 scene rifatte uguali al byte; *T5* gioco invariato.
+- Ogni problema trovato diventa una voce della lista, non si corregge qui.

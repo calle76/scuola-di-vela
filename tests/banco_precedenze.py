@@ -146,8 +146,9 @@ def file_scena(cart, P, ins):
 
 async def main():
     a, z = (int(x) for x in arg("--semi", "1-10").split("-")); cart = arg("--file"); tappa = int(arg("--tappa", "1"))
-    if tappa == 2:
+    if tappa >= 2:
         sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import banco_tappa2 as T2
+    if tappa == 3: import banco_tappa3 as T3  # 30 nov (voce 102, tappa 3): F6 partenza, F3c e F4c convergenti
     async with async_playwright() as pw:
         b = await getattr(pw, os.environ.get("BROWSER", "chromium")).launch(); errs = []
         async def corri(P, solo, scena=SCENA):
@@ -156,19 +157,23 @@ async def main():
             pg = await b.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
             await pg.goto(URL); await pg.wait_for_timeout(150); r = await pg.evaluate(scena, [P, solo]); await pg.close(); return r
         for s in range(a, z + 1):
-            if FAMIGLIA and FAMIGLIA != (("F2" if s % 2 == 0 else "F1") if tappa == 1 else T2.FAM[s % 6]): continue  # --fam: solo i semi di una famiglia (voce 124)
+            if FAMIGLIA and FAMIGLIA != (("F2" if s % 2 == 0 else "F1") if tappa == 1 else T2.FAM[s % 6] if tappa == 2 else T3.FAM[s % 3]): continue  # --fam: solo i semi di una famiglia (voce 124)
             if tappa == 1:
                 P = parametri(s); ins = await corri(P, None); soli = {"A": await corri(P, "A"), "B": await corri(P, "B")}
                 if cart: file_scena(cart, P, ins)
                 m = misure(P, ins, soli); m["mot"] = ins.get("mot", [])
                 print("SCENA " + json.dumps(m, ensure_ascii=False, separators=(",", ":")), flush=True); continue
-            P = T2.parametri2(s); ins = await corri(P, None, T2.SCENA2); riv = [q["k"] for q in P["barche"] if q["k"] != "G"]
+            if tappa == 3 and T3.FAM[s % 3] == "F6":
+                P = T3.parametri6(s); ins = await corri(P, None, T3.SCENA6); out = T3.misure6(P, ins); out["mot"] = []
+                if cart: T3.file_scena6(cart, P, ins)
+                print("SCENA " + json.dumps(out, ensure_ascii=False, separators=(",", ":")), flush=True); continue
+            P = T3.parametri3(s) if tappa == 3 else T2.parametri2(s); ins = await corri(P, None, T2.SCENA2); riv = [q["k"] for q in P["barche"] if q["k"] != "G"]
             soli = {k: await corri(P, [k], T2.SCENA2) for k in riv}
             out = T2.misure2(P, ins, soli); out["mot"] = ins.get("mot", [])
             if cart: T2.file_scena2(cart, P, ins)
             if ins["cont"]:  # c4 e c5: la stessa scena un passo avanti e, per F3, specchiata; si confronta il primo contatto della stessa coppia
                 c0 = ins["cont"][0]
-                prove = [("c4", T2.passo(P))] + ([("c5", T2.specchio(P))] if P["fam"] in ("F3", "G3") else [])
+                prove = [("c4", T2.passo(P))] + ([("c5", T2.specchio(P))] if P["fam"] in ("F3", "G3") or tappa == 3 else [])
                 for nome, Q in prove:
                     alt = await corri(Q, None, T2.SCENA2)
                     if cart: T2.file_scena2(cart, Q, alt)
