@@ -51,9 +51,17 @@ Misure sul giro «Misura» di GitHub, semi di guardia 7001-7300 per scegliere, c
 
 Per C5 e C6 serve un pilota nuovo che sappia virare sui salti (oggi il pilota dei collaudi non li guarda). È una parte del lavoro, ed è anche lo strumento della misura proposta nell'idea 136.
 
+## 3 bis. I rivali vedono quello che vedresti tu (Ale, 30 nov: «gli avversari sarebbero svantaggiati, come si risolve?»)
+
+- **Regola:** ogni tappa entra nel torneo **solo insieme alla parte dei rivali**; prima si prova nell'allenamento, dove C8 misura quanto perdono i rivali che non vedono.
+- **Senza barare:** il rivale legge il vento solo dove lo vedrebbe un velista (l'acqua davanti e sopravento entro `VISTA` m, le barche davanti), mai il vento di tutto il campo.
+- **Regole semplici:** devia attorno a un calo se costa poca strada; vira sullo scarso visto, con l'isteresi che c'è già (`boardT`); prima del via sceglie il lato dove conta più raffiche.
+- **Doti:** gli esperti guardano più lontano e reagiscono prima (`VISTA` e `react` più grandi), i principianti vedono meno e sbagliano di più. **Ipotesi nostre**, da tarare sul banco.
+- **Criterio in più (R1):** con la parte dei rivali accesa, fra il pilota che legge il vento e i rivali esperti il distacco medio torna entro ±10% di quello di oggi.
+
 ## 4. Rischi
 
-- **Rivali ciechi:** non vedono cali, salti né lato forte. Tu guadagni su di loro, e gli esperti diventano più facili (voce 2). La guida dei rivali sul vento sarebbe una voce a parte, dopo, insieme alla 114 (macchina a stati). Fino ad allora C8 controlla che non perdano a caso più di oggi.
+- **Rivali ciechi:** senza la loro parte (§3 bis) non vedono cali, salti né lato forte; tu guadagneresti su di loro e gli esperti diventerebbero più facili (voce 2). Per questo nel torneo si accende solo con la loro parte; il lavoro si lega alla 114 (macchina a stati).
 - **Più fortuna:** cali e lati possono decidere una regata. C8 è la guardia; se non passa, le costanti si abbassano e lo si dice.
 - **Tutti i confronti al bit delle regate cambiano** quando l'interruttore si accende: riferimenti nuovi per i collaudi delle regate (`regole_15_16`, `regola18`, `coach`, `storico_rivali`, `freccia`…), e misure di riferimento rifatte (voce 109).
 - **Coach, aiuto «scarso/buono» e layline:** oggi conoscono il vento medio uguale ovunque. Con la tappa 2 devono usare il vento nel punto della barca (l'aiuto) o dirlo (il Coach). Da controllare uno per uno.
@@ -63,7 +71,8 @@ Per C5 e C6 serve un pilota nuovo che sappia virare sui salti (oggi il pilota de
 ## 5. Fonti
 
 - **Già in elenco:** F31 e F32 (la raffica scurisce l'acqua), F68 (un cambio di pressione porta un'altra direzione), F81 (raffiche e cali, deriva singola), F102 (lato secondo la pressione e salti, Chieffi; numeri da ricontrollare sul video), F41, F113 e F114 (regole dei salti), F105 (dati NOAA delle raffiche).
-- **Da cercare prima del via** (WebSearch, pochi crediti): come si riconosce un calo sull'acqua (più chiaro e liscio?); se i salti arrivano dall'alto del campo e si leggono dalle barche davanti; quanto scende il vento in un calo. Se non si trova niente, le costanti restano ipotesi nostre dichiarate.
+- **Cercate il 30 novembre (solo risultati di ricerca, pagine da leggere prima di usarle in un testo):** F150 (US Sailing: il calo è acqua più chiara e più liscia), F151 (Bethwaite tramite Sailzing: l'acqua è circa metà raffica e metà calo), F152 (Bureau of Meteorology: raffiche fino al 40% sopra il medio in 10 minuti), F153 (le barche sopravento annunciano i salti, senza dire quanto prima).
+- **Cosa cambia nella proposta:** il disegno del calo (più chiaro e liscio) ha ora una fonte; `CALI_FRAZ` si sceglie in modo che raffiche più cali coprano circa metà del campo (F151; oggi le raffiche coprono il 35-42% della bolina, voce 63), resta comunque un'ipotesi nostra. **Non trovati:** di quanto scende il vento in un calo (`CALI_K` resta ipotesi nostra; si può stimare dai dati NOAA F105) e quanti secondi prima le barche davanti mostrano il salto (`c` resta ipotesi nostra).
 
 ## 6. Costo e ordine
 
