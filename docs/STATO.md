@@ -2,11 +2,13 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 30 novembre 2026 mattina (gioco alla **1.3.88**, tag `v1.3.88`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 30 novembre 2026 mattina (gioco alla **1.3.90**, tag `v1.3.90`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **30 nov (Opus):** **1.3.88, voce 122**: un ritocco dopo un distacco di 0,5 m e 4 s dal contatto è un contatto nuovo (F148, F149; 4 s dai tempi del gioco); contatti +5%, i quattro M di Ale dell'oss. 157 diventano contatti. **Voce 108 (parte A, il rivale in colpa si allontana): nel codice ma spenta**, perché porta tocchi con una terza barca e partenze fuori linea in più: da rifare. Riferimenti al bit ora `v1.3.88`. **Ale: la Scuola passa in secondo piano** (si riporta, non ferma).
+- **30 nov (Opus), mattina:** **1.3.89** nazionale con un amico, col codice come lo zonale; **1.3.90** finale con l'amico come fantasma (a turno uno corre primo, l'altro col fantasma trasparente, vale la regata del secondo, vento di ognuno), anche dal «Codice per la finale» nel gioco libero (voce 126 chiusa). Voce 127 chiusa (collaudo dei suoni sulla mediana). Voce 128 in lista (trofei e proclamazione, da proporre a fine lavori). Giro completo 1.3.88 letto: solo rossi noti.
+- **Voce 108, parte A rifatta:** 5 varianti misurate (`sperimentale/voce-108-bis/LEGGIMI.md`); «margine 1» passa tutto tranne le partenze fuori linea (+12,7% contro +5%): **decide Ale** se vale. Nel gioco la A resta spenta.
+- **Prossimo:** risposta di Ale sulla 108; giro completo della 1.3.90 (lanciato a fine blocco); poi il giro della lista.
 - **29 nov notte:** 1.3.87 (voce 123, spinte ripetute nei mucchi; I1 da 22 regate su 1200 a 0), voce 124 (`collaudo_431a.py`), strumenti `lancia_tutti.sh --solo a,b,c` e `banco_precedenze.py --fam`. Giro completo della 1.3.87 letto: solo rossi noti più `freccia` F5 (riferimento corretto).
 - **Prossimo:** rifare la parte A della 108 (prima del via non allontanarsi verso la linea né verso una terza barca), poi il giro della lista. Giro completo della 1.3.88 lanciato a fine blocco: da leggere per intero se non è già nel rapporto.
 - **29 nov sera (Opus):** chiuse 117, 116 (1.3.86, invarianti), 110 (giri con patch), 111 (lettore delle regate), 115 (mutanti); dettagli in `CHANGELOG.md` e `archivio/DA-FARE-archivio-17nov.md`.

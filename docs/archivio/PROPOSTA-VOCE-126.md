@@ -1,6 +1,6 @@
 # Proposta: voce 126, nazionale con un amico e l'amico in acqua come fantasma
 
-**Fermata 1** (30 novembre 2026, Opus): solo proposta, niente codice nel gioco. Idea di Ale (30 nov). **Tempo che merita:** parte 1 una giornata; parte 2 circa una giornata (il vento non si tocca).
+**Fatta (30 novembre 2026, Opus): parte 1 nella 1.3.89, parte 2 nella 1.3.90** (misure in `CHANGELOG.md`). Fermata 1 scritta lo stesso giorno: Idea di Ale (30 nov). **Tempo che merita:** parte 1 una giornata; parte 2 circa una giornata (il vento non si tocca).
 
 ## Com'è oggi (letto nel codice, `js/regate.js`, sezione «stagione»)
 
@@ -61,3 +61,8 @@ Un controllo con 0 casi non conta come passato.
 
 Il via, alla parte 1 sola o a tutte e due. Le scelte sono fatte (Ale, 30 nov): fantasma solo in finale, trasparente; chi corre primo lo dice il gioco, a turno; vento di ognuno, raffiche accese.
 
+## Fermata 2 (30 nov): cosa è entrato e cosa no
+
+- **Parte 1 (1.3.89):** come scritta. `tests/collaudo_nazionale_amico.py`: K2 (20 codici e 20 stagioni), K7, pagina vera.
+- **Parte 2 (1.3.90):** come scritta, con le scelte di Ale (fantasma solo in finale, trasparente, turni dal codice, vento di ognuno). K3 (vento uguale) non serve più: il vento non si tocca. K5: `impronta1b.js` identico e confronti al bit nel giro mirato. `tests/collaudo_finale_amico.py`: K2, K4, K6, K7, K8, K9 su 3 semi.
+- **Limiti dichiarati:** la rotta registrata si ferma a 20 minuti (come il fantasma dei record), quindi in una regata più lunga il fantasma sparisce prima dell'arrivo, ma il suo tempo vale lo stesso. Chi corre per primo vede all'arrivo il posto fra le 5 barche in acqua; quello che vale arriva col file dell'amico. Ritirarsi dalla finale la chiude solo per chi si ritira.

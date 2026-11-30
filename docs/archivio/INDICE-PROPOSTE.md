@@ -139,3 +139,4 @@ Proposte di voci chiuse, superate o lasciate ferme senza una voce in `../DA-FARE
 | [`PROPOSTA-VOCE-107.md`](PROPOSTA-VOCE-107.md) | Allenamento corto con più giri (boa di poppa, Appendice S) | — | scartata (29 nov 2026) |
 | [`PROPOSTA-VOCE-106.md`](PROPOSTA-VOCE-106.md) | secondo contatto fra le stesse due barche | `sperimentale/voce-106/LEGGIMI.md` | 1.3.85 |
 | [`PROPOSTA-VOCE-104.md`](PROPOSTA-VOCE-104.md) | zig-zag di chi «ci ripensa» | `sperimentale/voce-104/LEGGIMI.md` | non entrata, unita alla voce 114 |
+| [`PROPOSTA-VOCE-126.md`](PROPOSTA-VOCE-126.md) | nazionale con un amico e finale con l'amico come fantasma | `sperimentale/voce-126/` | 1.3.89 e 1.3.90 |
