@@ -1,6 +1,6 @@
 # Proposta: voce 126, nazionale con un amico e l'amico in acqua come fantasma
 
-**Fermata 1** (30 novembre 2026, Opus): solo proposta, niente codice nel gioco. Idea di Ale (30 nov). **Tempo che merita:** parte 1 una giornata; parte 2 due o tre giornate (il vento uguale per tutti e due è la parte grossa).
+**Fermata 1** (30 novembre 2026, Opus): solo proposta, niente codice nel gioco. Idea di Ale (30 nov). **Tempo che merita:** parte 1 una giornata; parte 2 una o due giornate (con le raffiche spente in finale).
 
 ## Com'è oggi (letto nel codice, `js/regate.js`, sezione «stagione»)
 
@@ -25,15 +25,15 @@ Correzione alla riga 126 di `DA-FARE.md`: oggi nello zonale **non** si corre la 
 
 **Come si corre una regata:**
 1. In finale, se tutti e due siete fra i primi 6 del nazionale: tu, l'amico e i 4 rivali meglio piazzati.
-2. **A turno uno corre per primo**: A le regate 1 e 3 della finale, B la 2 e la 4. Chi è primo corre con i 4 rivali, e il gioco registra la sua rotta come il fantasma dei record. Il file della regata la contiene: circa 3.000 punti in 10 minuti, meno di 100 KB.
+2. **A turno uno corre per primo**, e lo dice il gioco (lo decide il codice, uguale nelle due pagine): A le regate 1 e 3 della finale, B la 2 e la 4; prima di ogni regata il gioco scrive chi corre per primo. Chi è primo corre con i 4 rivali, e il gioco registra la sua rotta come il fantasma dei record. Il file della regata la contiene: circa 3.000 punti in 10 minuti, meno di 100 KB.
 3. **Chi è secondo** carica il file e corre con i 4 rivali più il fantasma dell'amico, che rifà la sua rotta istante per istante.
 4. **Vale la regata del secondo:** l'ordine d'arrivo è il suo; il fantasma arriva quando era arrivato l'amico (stesso tempo dal via, con le sue penalità già dentro). Chi ha corso per primo vede la sua posizione quando carica il file di ritorno.
 
 **Il fantasma è trasparente** (scelta tecnica, la più semplice onesta): niente contatti, niente regole di precedenza, niente vento sporco, e i rivali non lo vedono. Una barca che non può reagire non può né cedere né avere la precedenza, quindi qualsiasi regola fra voi due sarebbe ingiusta per uno dei due. Semplificazione dichiarata (principio 4): non si può marcare l'amico né prendergli il vento, solo vederlo e batterlo sul tempo.
 
 **Il vento deve essere lo stesso per tutti e due.** Oggi non lo è: raffiche e salti del vento usano lo stesso generatore di numeri a caso dei rivali e nascono attorno alla barca del giocatore (`spawnGust` in `js/gioco.js`). Con due giocatori diversi, il vento si separa dopo pochi secondi. Serve:
-- un generatore suo per il vento, che esce dal codice e dal numero della regata, senza dipendere da cosa fanno le barche;
-- raffiche che nascono sul campo di regata, non attorno alla barca del giocatore.
+- **i salti del vento** da un generatore loro, che esce dal codice e dal numero della regata: i salti non dipendono da dove sono le barche, quindi sono uguali per tutti e due;
+- **raffiche spente nella finale con l'amico** (Ale, 30 nov: «non complicare il gioco»). È una semplificazione dichiarata: farle nascere sul campo di regata, invece che attorno alla barca del giocatore, costerebbe due giorni in più, e si può aggiungere dopo.
 
 Vale solo nelle regate con l'amico. Le altre restano identiche al bit, collaudi compresi.
 
@@ -45,7 +45,7 @@ Vale solo nelle regate con l'amico. Le altre restano identiche al bit, collaudi 
 | --- | --- | --- |
 | K1 | Zonale con un amico invariato | `collaudo_stagione_amico` OK, codici e classifiche identici |
 | K2 | Nazionale col codice: due pagine con lo stesso codice (A e B) | stesse tappe, batterie, rivali e doti; stessa classifica dopo lo scambio dei file, su 20 codici |
-| K3 | Vento uguale: stessa regata dello stesso codice corsa da due piloti diversi | raffiche e salti identici al bit per tutta la regata, su 20 regate |
+| K3 | Vento uguale: stessa regata dello stesso codice corsa da due piloti diversi | salti identici al bit per tutta la regata, nessuna raffica, su 20 regate |
 | K4 | Il fantasma rifà la rotta | entro 0,5 m e 2° dalla rotta registrata, in ogni istante, su 20 regate |
 | K5 | Il gioco senza amico non cambia | `impronta1b.js`, `polare.js`, `raffiche_e_virate.js` e i confronti al bit dei collaudi identici |
 | K6 | Ordine d'arrivo col fantasma | uguale, in 20 regate, all'ordine ricostruito a mano dai tempi dal via |
@@ -55,15 +55,12 @@ Un controllo con 0 casi non conta come passato.
 
 ## Rischi
 
-- **Vento:** è la parte grossa. Se il vento delle regate con l'amico viene diverso da quello solito (raffiche sul campo e non attorno alla barca), quelle regate si giocano un po' diversamente dalle altre. Si misura (K3) e si dichiara.
+- **Vento:** la finale con l'amico non ha raffiche: si gioca un po' diversamente dalle altre regate. Si dichiara nel testo della finale.
 - **Vantaggio di chi è secondo:** vede il fantasma e sa quanto deve fare. L'alternanza lo divide a metà, ma non lo toglie.
 - **Versioni:** tutti e due devono avere la stessa versione del gioco; con versioni diverse il file viene rifiutato, come succede già oggi per la forma della stagione.
 - **Attesa:** chi è secondo aspetta il file dell'amico prima di correre, e chi è primo aspetta il file di ritorno per sapere il risultato.
 
 ## Cosa serve da Ale
 
-Il via, alla parte 1 sola o a tutte e due. E due scelte di gusto (la prima è già decisa):
+Il via, alla parte 1 sola o a tutte e due. Le scelte sono fatte (Ale, 30 nov): fantasma solo in finale, trasparente; chi corre primo lo dice il gioco, a turno; raffiche spente nella finale con l'amico.
 
-1. Fantasma solo nella finale: deciso (Ale, 30 nov).
-2. Chi corre primo si alterna a ogni regata della finale: va bene?
-3. Fantasma trasparente, solo da vedere: va bene?

@@ -60,7 +60,7 @@
 | 95 | **Rivali e strapoggio:** prima misurare se conviene | `PROPOSTA-STRAPOGGIO-86.md` |
 | 1b | **Avversari: virate in più vicino alla boa** (circa 1,7 per passaggio) | `PROPOSTA-LAYLINE.md` §5 |
 | 125 | **Danni negli urti** (idea di Ale, 29 nov sera): oggi un urto non fa danni e gli scafi vengono solo spostati. Un danno andrebbe misurato sulla velocità con cui le barche si avvicinano al momento del tocco (e sulle masse), non sulla sovrapposizione, che è un effetto di calcolo (voce 123). Aggancio nelle regole: 44.1(b), con danno serio la penalità è il ritiro (F15; «serio» interpretato da un caso di World Sailing, da leggere). Prima: misurare le velocità d'urto nel banco e nelle regate; servono fonti sui danni delle derive | F15 44.1(b), voce 123 |
-| 126 | **Nazionale condiviso con un amico, e l'amico in acqua come fantasma** (Ale, 30 nov): **proposta scritta (30 nov), aspetta il via e due scelte di gusto.** Parte 1: nazionale col codice come lo zonale (ognuno la sua batteria). Parte 2, solo in finale (Ale): a turno uno corre primo e l'altro col suo fantasma trasparente; serve il vento uguale per tutti e due (raffiche da un generatore loro) | `PROPOSTA-VOCE-126.md` |
+| 126 | **Nazionale condiviso con un amico, e l'amico in acqua come fantasma** (Ale, 30 nov): **proposta scritta (30 nov), scelte fatte, aspetta il via.** Parte 1: nazionale col codice come lo zonale (ognuno la sua batteria). Parte 2, solo in finale (Ale): a turno uno corre primo e l'altro col suo fantasma trasparente; serve il vento uguale per tutti e due (raffiche da un generatore loro) | `PROPOSTA-VOCE-126.md` |
 
 ## 5. Le fai tu, Ale
 
