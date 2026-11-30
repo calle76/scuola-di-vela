@@ -1,0 +1,72 @@
+# Proposta: il vento diverso da un punto all'altro del campo (voce 137)
+
+*Fermata 1, 30 novembre 2026 (Opus). Domanda di Ale: «i venti e le raffiche si possono migliorare?». Nessun codice nel gioco finché non c'è il via. Legata all'idea 136 (lezioni sui salti, `IDEA-LEZIONI-SALTI.md`).*
+
+## 1. Com'è oggi (letto nel codice, 1.3.93)
+
+- **Salti** (`SALTI2`, `newShift`, `stepShift`, `js/motore.js`): un solo numero di gradi per tutto il campo (`shiftDeg`). Quando il vento gira, gira **nello stesso istante per tutte le barche**. Oscillante 2 regate su 3 (±12-15°, mezza oscillazione 60-75 s), persistente 1 su 3.
+- **Raffiche** (`spawnGust`, `ventoDa`, `js/gioco.js`): zone che vanno sottovento a 0,8 volte la velocità del vento; nelle regate lunghe 80-160 m di raggio, 2-4 minuti di vita. Danno **solo vento in più** (`k` sempre positivo), ognuna con un suo piccolo salto (`sh`). Nascono sopravento a una barca a caso, a destra e a sinistra con la stessa probabilità.
+- **Rivali** (`js/regate.js`, bolina): virano a tempo (`boardMax`) o per la marcatura, non guardano né salti né raffiche.
+- Semplificazioni già dichiarate (`archivio/PROPOSTA-SALTI-VENTO.md` §8): vento oscillante uguale ovunque; periodi accorciati.
+
+**Cosa manca per imparare la tattica:** il salto non si vede arrivare (tutti lo prendono insieme), non ci sono buchi di vento da evitare, e nessun lato del campo ha più pressione dell'altro (F102: il lato si sceglie anche per la pressione).
+
+## 2. Il modello più semplice plausibile, in tre tappe
+
+Ogni tappa ha il suo interruttore, spento di partenza: a interruttore spento il gioco resta **identico al bit**. **Solo nelle regate lunghe del torneo e dell'allenamento** (dove già ci sono le raffiche come zone, `gustZona`); la Scuola non cambia.
+
+### Tappa 1: i cali (buchi di vento)
+Una parte delle zone di raffica diventa un **calo**: stesso disegno sull'acqua ma più chiaro, `k` negativo. Nessuna fisica nuova: è la stessa zona con il segno cambiato.
+- `CALI_FRAZ` = 0,35: frazione delle zone che sono cali. **Ipotesi nostra.**
+- `CALI_K` = da −0,15 a −0,30: il vento nel calo è dal 70 all'85% del medio. **Ipotesi nostra**, da confrontare coi dati NOAA (F105, vento medio di 2 minuti contro quello di 10: quanto scende sotto la media).
+- Il calo porta anche un piccolo salto, come la raffica (F68: un cambio di pressione porta di solito un'altra direzione).
+
+### Tappa 2: il salto che arriva
+L'oscillazione (e la rotazione persistente) **viaggia sottovento** alla stessa velocità delle raffiche: in un punto più a valle arriva dopo. Il salto in un punto è `S(t − d/c)`, con `d` la distanza lungo il vento da un riferimento sopravento al campo e `c` = 0,8 × vento (la stessa velocità delle zone di oggi, per coerenza; **ipotesi nostra**).
+- Con 10 nodi, `c` è circa 4 m/s: sulla bolina lunga (620 m) il salto ci mette circa 2 minuti e mezzo a scendere dalla boa alla linea. Chi è più sopravento lo prende prima, e chi è dietro lo **vede arrivare** guardando la prua delle barche davanti. È quello che si fa in mare; la fonte va cercata (§5).
+- **Come si vede sull'acqua:** brevi segni dell'increspatura orientati col vento del posto, radi, solo dove il salto è più grande di 5°. La visibilità la giudicano Ale e Lucio su immagini (non si misura a numeri).
+
+### Tappa 3: il lato con più pressione
+In ogni regata un lato del campo (sinistra o destra, estratto dal seme) ha **più zone di raffica e meno cali**. Lo si vede prima del via guardando l'acqua (F102, Chieffi: scegliere il lato secondo la pressione).
+- `PRESS_LATO` = 0,65: probabilità che una zona di raffica nasca dal lato forte (oggi 0,5). **Ipotesi nostra.**
+
+## 3. Criteri (soglie scritte ora, attese nostre)
+
+Misure sul giro «Misura» di GitHub, semi di guardia 7001-7300 per scegliere, conferma su 7301-7600 mai guardati (regola dei semi). Prima si misura il gioco com'è sugli stessi semi.
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| N0 | Interruttori spenti: `impronta1b.js`, `polare.js`, `raffiche_e_virate.js` e i confronti al bit dei collaudi identici | identici |
+| C1 | (tappa 1) Tempo di bolina passato in un calo (vento sotto il 90% del medio), pilota | dal 10 al 30% |
+| C2 | (tappa 1) Fattore di raffica della voce 78 (`misura_raffiche_vere`) | mediana fra 1,08 e 1,16 (oggi 1,12), 99° percentile ≤ 1,30 |
+| C3 | (tappa 1) Vento medio sentito dalle barche in bolina rispetto a oggi | entro ±5% |
+| C4 | (tappa 2) Ritardo misurato del salto fra due punti a 100 m lungo il vento | 100/c entro ±10% |
+| C5 | (tappa 2) La regola della lezione 11 resta vera: in vento oscillante il pilota che vira sugli scarsi batte quello che vira a tempo | in almeno 60 coppie su 100 |
+| C6 | (tappa 2) Il pilota che vira quando vede scarsa la barca davanti batte quello che vira quando è scarso lui | in almeno 55 coppie su 100 (se no: il salto che arriva non serve a niente in gioco) |
+| C7 | (tappa 3) Il pilota che va verso il lato forte batte quello che va dall'altra parte | in almeno 60 coppie su 100, guadagno mediano fra il 2 e l'8% del tempo di bolina |
+| C8 | (tutte) Il caso non deve decidere tutto: fra rivali con le stesse doti, regate vinte dal più forte del gruppo | non più di 10 punti sotto il valore di oggi |
+| C9 | (tutte) Tempo di calcolo per passo | non più del 10% in più |
+| K7 | Pannello a 1360x650 | come sempre, zero pixel in più |
+| V | (tappe 1-2) Cali e segni del salto si distinguono sull'acqua | Ale e Lucio su immagini in Chrome e Firefox |
+
+Per C5 e C6 serve un pilota nuovo che sappia virare sui salti (oggi il pilota dei collaudi non li guarda). È una parte del lavoro, ed è anche lo strumento della misura proposta nell'idea 136.
+
+## 4. Rischi
+
+- **Rivali ciechi:** non vedono cali, salti né lato forte. Tu guadagni su di loro, e gli esperti diventano più facili (voce 2). La guida dei rivali sul vento sarebbe una voce a parte, dopo, insieme alla 114 (macchina a stati). Fino ad allora C8 controlla che non perdano a caso più di oggi.
+- **Più fortuna:** cali e lati possono decidere una regata. C8 è la guardia; se non passa, le costanti si abbassano e lo si dice.
+- **Tutti i confronti al bit delle regate cambiano** quando l'interruttore si accende: riferimenti nuovi per i collaudi delle regate (`regole_15_16`, `regola18`, `coach`, `storico_rivali`, `freccia`…), e misure di riferimento rifatte (voce 109).
+- **Coach, aiuto «scarso/buono» e layline:** oggi conoscono il vento medio uguale ovunque. Con la tappa 2 devono usare il vento nel punto della barca (l'aiuto) o dirlo (il Coach). Da controllare uno per uno.
+- **Testi:** la lezione 11 e la finestra del torneo («il vento è quello di un campo di regata vero») vanno riletti.
+- **Periodo accorciato più propagazione:** la lunghezza dell'onda del salto (circa 600 m con 10 nodi) è simile alla bolina, come in mare con periodi veri e boline vere; è un'ipotesi da tenere d'occhio, non una misura.
+
+## 5. Fonti
+
+- **Già in elenco:** F31 e F32 (la raffica scurisce l'acqua), F68 (un cambio di pressione porta un'altra direzione), F81 (raffiche e cali, deriva singola), F102 (lato secondo la pressione e salti, Chieffi; numeri da ricontrollare sul video), F41, F113 e F114 (regole dei salti), F105 (dati NOAA delle raffiche).
+- **Da cercare prima del via** (WebSearch, pochi crediti): come si riconosce un calo sull'acqua (più chiaro e liscio?); se i salti arrivano dall'alto del campo e si leggono dalle barche davanti; quanto scende il vento in un calo. Se non si trova niente, le costanti restano ipotesi nostre dichiarate.
+
+## 6. Costo e ordine
+
+Opus. Tappa 1 media (riusa le zone di oggi), tappa 2 grossa (vento in ogni punto, pilota nuovo, disegno), tappa 3 media. Ogni tappa ha la sua Fermata 2 e il suo giro mirato su GitHub; il giro completo a fine tappa. Consiglio: **prima la tappa 1**, che costa meno e da sola già insegna qualcosa (evitare i buchi), poi la 2, che è quella che serve alle lezioni sui salti (136).
+
+**Da Ale serve:** il via (anche solo alla tappa 1) e, a lavoro fatto, la prova a occhio su immagini (criterio V).

@@ -33,6 +33,7 @@
 | 82 | **Rivali che crescono:** ricambio e nomi da due liste decisi (28 nov); la proposta va riscritta su `CARRIERA.md`; restano la scala sopra 50 e le liste dei nomi | `PROPOSTA-RIVALI-CHE-CRESCONO.md`, `CARRIERA.md` §6 | Opus |
 | 69 | **Più espressioni del Coach:** quali e quando si decide con Ale, le immagini le fa Ale | `PROPOSTA-COACH-ESPRESSIONI.md` | Sonnet |
 | 88 | **Onde nel motore: ferma** (il banco non passa); serve una misura vera di una deriva in onda | `PROPOSTA-ONDE.md`, `sperimentale/onde-88/BANCO-ONDE.md` | Opus |
+| 137 | **Vento diverso sul campo** (Ale, 30 nov: «venti e raffiche si possono migliorare?»): tappa 1 cali (buchi di vento), tappa 2 salto che arriva da sopravento e si vede, tappa 3 lato con più pressione; solo regate lunghe, interruttori spenti = gioco identico. Aspetta il via (consiglio: prima la tappa 1) | `PROPOSTA-VENTO-SUL-CAMPO.md` | Opus |
 
 ## 3. Da guardare
 
