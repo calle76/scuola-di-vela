@@ -20,3 +20,8 @@ Ale sente l'«effetto orziera», Lucio sente lo scarso. Il vento cambia sempre i
 
 1. **Misura prima** (giro «Misura» su GitHub): il pilota corre centinaia di boline del torneo in tre modi (vira sugli scarsi; non vira prima della layline; vira a caso) nei due tipi di vento; quanti secondi vale ogni modo. Risponde con i numeri a «serve davvero virare?».
 2. **Lezioni e scenari brevi:** «che vento è?» (2 minuti di Prua, scegli oscillante o persistente); vira sullo scarso col punteggio dei secondi guadagnati; stesso vento corso due volte, virando e no, col fantasma della prima prova; il persistente che sembra un'oscillazione lunga; l'ultimo salto vicino alla boa; lo scarso dentro una raffica. Ognuna con spiegazione e fonte.
+
+## Fonti lette (30 novembre)
+
+Cornice per le lezioni: i tre tipi di lato di S. H. Walker riportati dalla dispensa Snipe (F161): oscillante, un lato chiaramente favorito, nessuno dei due. Dellenbaugh (F160): annotare la prua minima e massima su ogni mura, guardare gli angoli delle barche più avanti, l'acqua scura per la pressione; rischio e guadagno (tante mosse sicure invece di una scommessa sugli angoli).
+

@@ -24,7 +24,7 @@ Una parte delle zone di raffica diventa un **calo**: stesso disegno sull'acqua m
 ### Tappa 2: il salto che arriva
 L'oscillazione (e la rotazione persistente) **viaggia sottovento** alla stessa velocità delle raffiche: in un punto più a valle arriva dopo. Il salto in un punto è `S(t − d/c)`, con `d` la distanza lungo il vento da un riferimento sopravento al campo e `c` = 0,8 × vento (la stessa velocità delle zone di oggi, per coerenza; **ipotesi nostra**).
 - Con 10 nodi, `c` è circa 4 m/s: sulla bolina lunga (620 m) il salto ci mette circa 2 minuti e mezzo a scendere dalla boa alla linea. Chi è più sopravento lo prende prima, e chi è dietro lo **vede arrivare** guardando la prua delle barche davanti. È quello che si fa in mare; la fonte va cercata (§5).
-- **Come si vede sull'acqua:** brevi segni dell'increspatura orientati col vento del posto, radi, solo dove il salto è più grande di 5°. La visibilità la giudicano Ale e Lucio su immagini (non si misura a numeri).
+- **Come si vede (cambiato dopo aver letto F160 per intero):** i salti di direzione **non si leggono sulle increspature**, si vedono dagli angoli delle barche più avanti. Quindi niente segni nuovi sull'acqua: bastano le barche (rivali e fantasmi) che il gioco disegna già, più le zone di pressione, che portano un loro salto (F68). Meno lavoro di prima. Ale e Lucio giudicano su immagini se si capisce.
 
 ### Tappa 3: il lato con più pressione
 In ogni regata un lato del campo (sinistra o destra, estratto dal seme) ha **più zone di raffica e meno cali**. Lo si vede prima del via guardando l'acqua (F102, Chieffi: scegliere il lato secondo la pressione).
@@ -87,4 +87,8 @@ Opus. Tappa 1 media (riusa le zone di oggi), tappa 2 grossa (vento in ogni punto
 ## 7. Da leggere interi (copie in `fonti-pdf/vento-137/`, fuori da git)
 
 `TNO-IMW-1991-327.pdf` (F157, letto il passaggio dell'8-10%), `Larsen-WES-2026.pdf` (F157), `Taylor-clearcut-arxiv-2025.pdf` (F158, a che velocità viaggiano le strutture del vento), `SpeedSmarts-SE-001.pdf` e `SpeedSmarts-SE-002.pdf` (F160), `Snipe-ritmo-armonia-melodia.pdf` (F161). `WS-RM-Policies-Fleet-2024.pdf` (F162, letti i passaggi sui salti) e `WS-RM-Manual-2019.pdf` (F163): gli originali di World Sailing; i documenti Federvela dei vecchi indirizzi danno 404 (sito rifatto nel 2026). Speed & Smarts n. 122 e 129 (hyse.org, irraggiungibile il 30 novembre); gli articoli di Cheng 2017 e Hilland-Christen 2024 (F158) non erano scaricabili come PDF.
+
+## 8. Letti interi il 30 novembre (lavoro leggero)
+
+SE-001 e SE-002 (F160), dispensa Snipe (F161), parti sul vento delle regole World Sailing (F162). Cosa cambia: la tappa 2 non disegna segni nuovi sull'acqua (§2, tappa 2); per le lezioni dell'idea 136 c'è una cornice pronta, i tre tipi di lato di Walker (oscillante, un lato favorito, nessuno dei due) e la regola del rischio (SE-002: meglio tante mosse sicure, come virare sullo scarso, che una scommessa sugli angoli del campo). Restano da leggere a capitoli: TNO, Larsén 2026, manuale World Sailing.
 
