@@ -20,6 +20,10 @@ for f in fs:
     incoll = [c for c in pre if c["sep"] is None or c["sep"] > 10]
     sepv = [c["sep"] for c in C if c["sep"] is not None]
     s5 = s10 = 0
+    fuori = non_arr = 0
+    for r in open(f, encoding="utf-8"):
+        if r.startswith("{") and '"fuori"' in r:
+            j = json.loads(r); fuori += j["fuori"]; non_arr += j["non_arrivati"]
     for v in R.values():
         v = sorted(v, key=lambda c: c["t"])
         for a in range(len(v)):
@@ -29,7 +33,8 @@ for f in fs:
                 if {x["gn"], x["on"]} == {y["gn"], y["on"]} and x["r"] == y["r"] and x["gn"] == y["gn"]: s5 += 1
                 if x["gn"] != "Tu" and x["gn"] in (y["gn"], y["on"]) and x["on"] not in (y["gn"], y["on"]): s10 += 1
     print(f"{f}: regate con contatti {len(R)}, contatti {len(C)} (prima del via {len(pre)}, dopo {len(dopo)}), colpa al pilota {sum(c['gn'] == 'Tu' for c in C)}")
-    print(f"  S2 prima del via, scafi sotto 0,5 m per piu' di 10 s: {len(incoll)} su {len(pre)}")
+    print(f"  S2 prima del via, scafi sotto 0,5 m per piu' di 10 s: {len(incoll)} su {len(pre)} (con un rivale in colpa, S2r: {sum(c['gn'] != 'Tu' for c in incoll)})")
     print(f"  S3 distacco di 0,5 m: mediana {q(sepv, .5)} s, 90% {q(sepv, .9)} s (prima del via 90% {q([c['sep'] for c in pre if c['sep'] is not None], .9)}, dopo {q([c['sep'] for c in dopo if c['sep'] is not None], .9)}), mai {sum(c['sep'] is None for c in C)}")
     print(f"  S5 coppie con due contatti a meno di 10 s, stessa regola e stessa colpa: {s5}")
     print(f"  S10 rivale in colpa che tocca una terza barca entro 10 s: {s10}")
+    print(f"  fuori linea {fuori}, non arrivati {non_arr} (tutti i semi del file)")
