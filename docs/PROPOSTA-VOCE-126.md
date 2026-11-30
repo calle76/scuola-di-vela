@@ -24,7 +24,7 @@ Correzione alla riga 126 di `DA-FARE.md`: oggi nello zonale **non** si corre la 
 **Dove:** solo nella finale (Ale, 30 nov). Zonale e nazionale restano a batterie separate: ognuno corre la sua e i risultati si sommano nella classifica col file.
 
 **Come si corre una regata:**
-1. In finale, se tutti e due siete fra i primi 6 del nazionale: tu, l'amico e i 4 rivali meglio piazzati.
+1. In finale, se tutti e due siete fra i primi 6 del nazionale: tu, l'amico e i 4 rivali meglio piazzati. Se ci arriva uno solo, la corre da solo come oggi (5 rivali, raffiche accese): fantasma e raffiche spente valgono solo con tutti e due in finale.
 2. **A turno uno corre per primo**, e lo dice il gioco (lo decide il codice, uguale nelle due pagine): A le regate 1 e 3 della finale, B la 2 e la 4; prima di ogni regata il gioco scrive chi corre per primo. Chi è primo corre con i 4 rivali, e il gioco registra la sua rotta come il fantasma dei record. Il file della regata la contiene: circa 3.000 punti in 10 minuti, meno di 100 KB.
 3. **Chi è secondo** carica il file e corre con i 4 rivali più il fantasma dell'amico, che rifà la sua rotta istante per istante.
 4. **Vale la regata del secondo:** l'ordine d'arrivo è il suo; il fantasma arriva quando era arrivato l'amico (stesso tempo dal via, con le sue penalità già dentro). Chi ha corso per primo vede la sua posizione quando carica il file di ritorno.
