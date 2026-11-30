@@ -67,6 +67,7 @@
 | 132 | **I rivali guardano l'ingaggio, non solo la distanza, prima di virare** (idea di Ale del 25 nov, prima solo in `STATO.md`) | `STATO.md` |
 | 133 | **Ordine nei documenti:** proposte di voci chiuse ancora in `docs/` (110, 111, 115, 116, 117, 99, 92-BOA, 122-108) da portare in `archivio/`; `PIANO-CHIUSURA-DERIVA.md` superato | `archivio/INDICE-PROPOSTE.md` |
 | 134 | **Rivali che virano o cambiano mure addosso a un altro nella zona d'attesa prima del via** (banco, tappa 3): 67 contatti per la 13 e 91 per la 15 su 262 prima del via in 800 scene; e 1 barca su 7 non partita entro 15 s. Da guardare sui file delle scene | `PROPOSTA-BANCO-PRECEDENZE.md`, tappa 3 |
+| 136 | **Più lezioni sui salti di vento** (Ale, 30 nov: «si sente il bisogno di cambiare mure? come valuto?»): prima una misura col pilota (virare sugli scarsi conviene? quanto?), poi scenari brevi con spiegazioni. **Si fa come fork** | `IDEA-LEZIONI-SALTI.md` | fork |
 
 ## 5. Le fai tu, Ale
 
