@@ -465,6 +465,7 @@
     // chi deve cedere si scosta (cedeAvv1b, qui sotto). Fino alla 1.0.78 la barca dell'1a aveva qui una regola 10 sua e uno scarto da qualsiasi barca davanti
     if (R.giri && hold && b.gDebt > 0 && !b.ocs) hold = false; // 1.2.18 (docs/PROPOSTA-GIRI-AVVERSARI-GRUPPO.md §12, Ale): con un debito di giri non si aspetta fermi, anche a costo di rovinare la partenza
     if (!hold) desired = cedeAvv1b(b, desired, twd, side, ai);
+    { const st = staccaAvv(b); if (st !== null){ desired = st; hold = false; } } /* 1.3.88 (voce 108): dopo un contatto in colpa, prima ci si allontana */
     b.ndCede = !hold && b.cedeA && R.t >= 0 ? desired : null; /* la rotta su cui sta cedendo: passaggioScafi la usa per prevedere questa barca */
     if (R.giri && !hold){ const sp = giroSpazioAI(b, desired, twd, ai); if (sp !== null) desired = sp; } // 1.2.18: con un debito e il gruppo vicino, si scosta il minimo che basta per avere spazio
     // 1.0.67 (docs/PROPOSTA-GIRI-AVVERSARI.md): chi ha un debito di giri e la via libera segue la sequenza dei giri al posto della rotta; le tre regole qui sotto (angolo morto, abbrivio, piantata) non valgono
@@ -502,6 +503,15 @@
     b.ctl.sheet += (sheet - b.ctl.sheet) * Math.min(1, dt * 3);
   }
 
+  /* 1.3.88 (voce 108, docs/PROPOSTA-VOCE-122-108.md; F15 regole 14 e 44.2, F74): dopo un contatto in cui ha la colpa il rivale gira la prua di ANG_STACCO gradi
+     dalla parte opposta all'altra barca (prua fissata al primo passo, cosi' non continua a girare) e va, finche' gli scafi non sono a D_STACCO m o per T_STACCO s.
+     Angolo morto, strambate e giri di penalita' restano alle regole di sempre, che vengono dopo. null = niente da fare */
+  function staccaAvv(b){
+    const st = b.stacca; if (!st) return null; const o = st.o, s = b.S;
+    if (R.t > st.fino || o.fin !== null || o.dnf || b.fin !== null || -polySep(hullWorld(s), hullWorld(o.S), s.x, s.y, o.S.x, o.S.y).pen >= D_STACCO){ b.stacca = null; return null; }
+    if (st.h === null) st.h = norm360(s.h + (norm180(bearingTo(s, o.S) - s.h) >= 0 ? -ANG_STACCO : ANG_STACCO));
+    return st.h;
+  }
   // 1.0.49 (docs/PROPOSTA-AVVERSARI-1B.md, punto A), solo 1b: chi deve cedere secondo chiCede si scosta, chi ha la precedenza tiene la
   // rotta e scarta solo all'ultimo; mai dentro l'angolo morto. Prima ogni avversario scartava qualsiasi barca davanti entro 14-22 m, anche
   // avendo la precedenza, orzando fin dentro l'angolo morto: 72 piantate su 124 avendo la precedenza (tests/misura_avversari.py, semi 1-20).
@@ -1196,6 +1206,11 @@
      dopo e' un contatto nuovo. 2 m: provati 0,5, 1 e 2 m, scelto il piu' grande che passa (ipotesi nostra, sperimentale/voce-106/LEGGIMI.md); con un tempo
      (T_NUOVO, provato) contavano due volte le barche rimaste incollate prima del via. V106 false = come fino alla 1.3.84 */
   let V106 = true, D_STACCO = 2;
+  /* 1.3.88 (voci 122 e 108, docs/PROPOSTA-VOCE-122-108.md; F148 Appeal 65, F149). B (V122): dopo un contatto, un tocco fra le stesse barche e' un contatto nuovo
+     anche senza i 2 m di D_STACCO se gli scafi si erano staccati di almeno D_MIN m e dal contatto sono passati T_ALLONTANA s: chi era in colpa poteva
+     allontanarsi, il tocco si poteva evitare. 4 s: 9 contatti su 10 dopo il via si staccano entro 3,5 s (archivio della voce 106). A (V108): il rivale in
+     colpa si stacca (staccaAvv). Ipotesi nostre, tutte. false = come fino alla 1.3.87 */
+  let V122 = true, V108 = false, D_MIN = 0.5, T_ALLONTANA = 4, T_STACCO = 10, ANG_STACCO = 30;
   /* 1.3.87 (voce 123, sperimentale/voce-123/LEGGIMI.md): nei mucchi di 3-4 barche la spinta che separa una coppia puo' spingerne un'altra dentro
      la terza. Il giro sulle coppie si ripete finche' non spinge piu' nessuno, al massimo GIRI_SPINTA volte (ipotesi nostra); un tocco
      trovato nel giro dopo e' un contatto nuovo come lo sarebbe stato al passo dopo. Con un solo contatto il secondo giro non sposta niente. */
@@ -1203,23 +1218,32 @@
   function contacts(){
     for (let g = 0; g < GIRI_SPINTA; g++){ if (!contattiGiro(g)) break; if (TOAST_LOG) R.giriSpinta = Math.max(R.giriSpinta || 0, g + 1); } /* R.giriSpinta: per le misure, solo #collaudo */
   }
+  function contInfo(key){ const I = R.contInfo || (R.contInfo = {}); return I[key] || (I[key] = { t: R.t, sep: 0 }); } /* voce 122: quando e' nato il contatto e quanto si sono staccati */
+  function nuovoIncidente(key, A, B, d){ /* voce 122: il tocco di adesso e' un incidente nuovo? Allora il contatto vecchio si chiude e il giro lo conta come nuovo */
+    if (!V122 || !R.contacts[key] || d > 4.4) return false; const ci = contInfo(key);
+    if (ci.sep < D_MIN || R.t - ci.t < T_ALLONTANA || !hullOverlap(A.S, B.S)) return false;
+    delete R.contacts[key]; return true;
+  }
   function contattiGiro(g){
     const bs = R.boats; let spinte = 0;
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++){
       const A = bs[i], B = bs[j], key = i + "-" + j;
       if (A.fin !== null || B.fin !== null || A.dnf || B.dnf || A.S.capsized || B.S.capsized) continue;
       const d = Math.hypot(A.S.x - B.S.x, A.S.y - B.S.y);
+      nuovoIncidente(key, A, B, d); /* 1.3.88 (voce 122): un tocco evitabile chiude il contatto vecchio e qui sotto ne nasce uno nuovo */
       if (R.contacts[key]){
         if (d > 8) delete R.contacts[key];
         else {
           if (d <= 4.4){ // 1.0.41: gli scafi non si compenetrano; finché si toccano si spingono fuori ad ogni passo (la penalità resta una sola)
             const m = hullOverlap(A.S, B.S); if (m){ spinte++; const p = m.pen / 2 + 0.02; A.S.x += m.nx * p; A.S.y += m.ny * p; B.S.x -= m.nx * p; B.S.y -= m.ny * p; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); } }
           /* 1.3.85 (voce 106): scafi separati di D_STACCO m: il contatto e' finito, il tocco dopo e' un contatto nuovo anche se le barche sono rimaste vicine */
-          if (V106 && d <= 8 && -polySep(hullWorld(A.S), hullWorld(B.S), A.S.x, A.S.y, B.S.x, B.S.y).pen >= D_STACCO) delete R.contacts[key];
+          if (V106 && d <= 8){ const gap = -polySep(hullWorld(A.S), hullWorld(B.S), A.S.x, A.S.y, B.S.x, B.S.y).pen;
+            if (gap >= D_STACCO) delete R.contacts[key];
+            else if (V122){ const ci = contInfo(key); if (gap > ci.sep) ci.sep = gap; } } /* 1.3.88 (voce 122): il distacco piu' grande dal contatto */
         }
         continue; } // stesso contatto finché non si separano
       if (d > 4.4) continue; const mtv = hullOverlap(A.S, B.S); if (!mtv) continue; // scafo contro scafo (1.0.39); 4,4 m = due mezze lunghezze, oltre non si toccano
-      R.contacts[key] = simTime; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); if (TOAST_LOG) (R.contGiro = R.contGiro || {})[key] = g; /* voce 123: in quale giro di spinta e' nato (0 = dal moto, piu' di 0 = dalla spinta di un'altra coppia), solo #collaudo */ /* R.tocchi: per il banco (voce 106, solo #collaudo) */
+      R.contacts[key] = simTime; (R.contInfo || (R.contInfo = {}))[key] = { t: R.t, sep: 0 }; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); if (TOAST_LOG) (R.contGiro = R.contGiro || {})[key] = g; /* voce 123: in quale giro di spinta e' nato (0 = dal moto, piu' di 0 = dalla spinta di un'altra coppia), solo #collaudo */ /* R.tocchi: per il banco (voce 106, solo #collaudo) */
       if (TOAST_LOG) (R.contLog = R.contLog || []).push({ t: R.t, i, j, vir: [A, B].map(x => x.virT === undefined ? 1e9 : R.t - x.virT), go: [A, B].map(x => x.tGo === undefined ? 1e9 : R.t - x.tGo) }); // 1.3.11: per le misure (solo #collaudo)
       // mure di ciascuna col vento nel suo punto
       const cc = chiCede1516(A, B), guilty = cc.cede; // 1.3.10: con le regole 15 e 16 nelle regate di Deriva
@@ -1233,6 +1257,7 @@
       A.S.x += dx * push; A.S.y += dy * push; B.S.x -= dx * push; B.S.y -= dy * push; spinte++;
       // 1.0.49 (docs/PROPOSTA-AVVERSARI-1B.md, punto C): ogni penalità col motivo, per l'elenco a fine regata, e un messaggio quando si toccano due avversari
       const altra = guilty === A ? B : A;
+      if (V108 && !guilty.me) guilty.stacca = { o: altra, fino: R.t + T_STACCO, h: null }; /* 1.3.88 (voce 108): il rivale in colpa si allontana (staccaAvv) */
       R.penList.push((guilty.me ? "Tu" : laN(guilty, true)) + ", contatto con " + (altra.me ? "te" : laN(altra)) + ": " + why + ".");
       rivMark("Contatto a " + rivTempo(R.t) + ". " + R.penList[R.penList.length - 1], true);
       if (!A.me && !B.me) toast("Contatto fra " + A.name + " e " + B.name + ": penalità " + (FLEET_LOOK.some(l => l.name === guilty.name) ? "alla " : "a ") + guilty.name); // 1.2.38: «alla Pietro Gallo» dalla 1.2.33
@@ -1258,11 +1283,11 @@
   function invRotta(regola, b, valore){ const L = R.inv || (R.inv = []); if (L.length < INV_MAX) L.push({ t: +R.t.toFixed(3), regola, barca: b ? b.name : null, valore }); }
   function invConta(regola){ const c = R.invConti || (R.invConti = { I1: 0, I1v: 0, I2: 0, I3: 0, I4: 0, I5: 0, I6: 0 }); c[regola]++; }
   function invPenalita(b){ return (b.pp || 0) + (b.gDebt || 0) / 2 + (b.pen || 0) / 15 + (b.me && R.giri ? (R.need || 0) / 2 : 0); } /* in «contatti»: 1 punto, 2 giri o 15 s */
-  function invPrima(){ return { k: new Set(Object.keys(R.contacts || {})), p: R.boats.map(invPenalita) }; }
+  function invPrima(){ return { k: Object.assign({}, R.contacts || {}), p: R.boats.map(invPenalita) }; } /* 1.3.88: anche il valore, un contatto puo' rinascere sulla stessa coppia (voce 122) */
   function invContatti(pr){ /* I2: dopo contacts(), ogni contatto nuovo ha un solo colpevole, della coppia, con una regola dell'elenco, e la sua penalita' cresce di uno */
     const atteso = R.boats.map(() => 0);
     for (const key of Object.keys(R.contacts || {})){
-      if (pr.k.has(key)) continue;
+      if (key in pr.k && pr.k[key] === R.contacts[key]) continue;
       invConta("I2"); const [i, j] = key.split("-").map(Number), c = R.contColpa && R.contColpa[key];
       if (!c || (c.g !== R.boats[i] && c.g !== R.boats[j])){ invRotta("I2", R.boats[i], "colpevole fuori dalla coppia " + key); continue; }
       if (!INV_REGOLE.includes(c.r)) invRotta("I2", c.g, "regola " + c.r);

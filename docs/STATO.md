@@ -2,12 +2,13 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 29 novembre 2026 notte (gioco alla **1.3.87**, tag `v1.3.87`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 30 novembre 2026 mattina (gioco alla **1.3.88**, tag `v1.3.88`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **29 nov notte (Opus):** **1.3.87, voce 123**: nei mucchi di 3-4 barche il giro delle spinte di `contacts` si ripete finché nessuno si sovrappone (al massimo 6 giri); I1 da 22 regate su 1200 a 0, contatti +0,3%, al massimo 2 giri in un passo; confronti al bit cambiati in 3 regate, guardate (riferimenti ora `v1.3.87`); `contatto_vero` col metro corretto e dichiarato. **Voce 124**: `tests/collaudo_431a.py` nel giro veloce, il mutante m03 ora è visto. **Proposta 122+108 scritta (fermata 1)**: `PROPOSTA-VOCE-122-108.md`, aspetta il via. Strumenti: `lancia_tutti.sh --solo a,b,c`, `banco_precedenze.py --fam`.
-- **Prossimo:** il via (o no) di Ale alla proposta 122+108 (parti A e B, o solo B); poi il giro della lista. Giro completo della 1.3.87 lanciato a fine blocco: da leggere per intero se non è già nel rapporto.
+- **30 nov (Opus):** **1.3.88, voce 122**: un ritocco dopo un distacco di 0,5 m e 4 s dal contatto è un contatto nuovo (F148, F149; 4 s dai tempi del gioco); contatti +5%, i quattro M di Ale dell'oss. 157 diventano contatti. **Voce 108 (parte A, il rivale in colpa si allontana): nel codice ma spenta**, perché porta tocchi con una terza barca e partenze fuori linea in più: da rifare. Riferimenti al bit ora `v1.3.88`. **Ale: la Scuola passa in secondo piano** (si riporta, non ferma).
+- **29 nov notte:** 1.3.87 (voce 123, spinte ripetute nei mucchi; I1 da 22 regate su 1200 a 0), voce 124 (`collaudo_431a.py`), strumenti `lancia_tutti.sh --solo a,b,c` e `banco_precedenze.py --fam`. Giro completo della 1.3.87 letto: solo rossi noti più `freccia` F5 (riferimento corretto).
+- **Prossimo:** rifare la parte A della 108 (prima del via non allontanarsi verso la linea né verso una terza barca), poi il giro della lista. Giro completo della 1.3.88 lanciato a fine blocco: da leggere per intero se non è già nel rapporto.
 - **29 nov sera (Opus):** chiuse 117, 116 (1.3.86, invarianti), 110 (giri con patch), 111 (lettore delle regate), 115 (mutanti); dettagli in `CHANGELOG.md` e `archivio/DA-FARE-archivio-17nov.md`.
 - **29 nov pomeriggio (Opus):** 1.3.85 (voce 106, contatto finito a 2 m di distacco); voce 107 scartata; voce 104 unita alla 114; misure salvate per versione (voce 109).
 - **Notte del 29:** banco delle precedenze tappe 1 e 2 (voce 102) e 1.3.84 (voce 105, la giuria applica la 43.1(a)); dettagli in `CHANGELOG.md` e `PROPOSTA-BANCO-PRECEDENZE.md`.
@@ -40,7 +41,7 @@
 - Due fermate per ogni compito (`METODO.md`, `CLAUDE.md`), soglie scritte prima. Commit e push li faccio io (file uno per uno, mai `git add -A` né `--force`). Le scelte tecniche le fa Claude e le dichiara. **Si fa il giro di tutta `DA-FARE.md`, poi si guarda cosa resta.**
 - **Collaudo:** `.venv-collaudi/bin/python tests/freno.py 64 55 .venv-collaudi/bin/python tests/collaudo_nome.py` (Firefox: `BROWSER=firefox` davanti). Veloci: `node tests/fisica/polare.js`, `raffiche_e_virate.js`, `impronta1b.js`, `tests/collaudo_versione.py`, `tests/controllo_commenti.py`. In background con `run_in_background`, un comando per volta.
 - Con `#collaudo` le regate restano corte (serve `--lungo`); apertura e corsa in un solo `evaluate`, pagina nuova per regata. Solo alcuni script accettano `RADICE=cartella` (copia del gioco); gli altri leggono `index.html` del repo.
-- A ogni cambio della guida dei rivali i confronti al bit dei collaudi passano alla versione nuova (ora `v1.3.87` per regole_15_16, regola18, coach, storico_rivali).
+- A ogni cambio della guida dei rivali i confronti al bit dei collaudi passano alla versione nuova (ora `v1.3.88` per regole_15_16, regola18, coach, storico_rivali, freccia).
 - **GitHub:** lettura di un giro intero: `bash tests/leggi_giro.sh ID NOME [--dettaglio]`; `gh workflow run collaudi.yml` (`allowed_domains` github.com e api.github.com); registri di un pezzo: `gh api --allow-escape-sequences repos/calle76/scuola-di-vela/actions/jobs/ID/logs`. Online: https://calle76.github.io/scuola-di-vela/
 - Scrivere fuori dal repo solo con percorsi esatti e l'ok di Ale. Mai `//` a metà riga in `js/`.
 

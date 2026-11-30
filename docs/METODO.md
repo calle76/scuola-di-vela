@@ -83,6 +83,8 @@ A ogni voce chiusa (e a ogni errore che costa un giro in più) Claude scrive **u
 | 29 nov | Voce 111: il caso noto (L4) non preso dai conti scritti prima; conto nuovo aggiunto dopo aver visto | Mettere nei criteri almeno un caso noto preso da una regata vera, e provarlo **prima** di scrivere gli altri conti |
 | 29 nov | Voce 123: il criterio C5 diceva «confronti al bit identici», ma la correzione cambia apposta le regate con un mucchio: tre rossi da spiegare dopo, e quattro giri mirati separati per lanciare i collaudi legati | Nei criteri si scrive prima quali confronti possono cambiare e come si spiega ogni regata diversa (contatti e `R.giriSpinta` prima e dopo); `lancia_tutti.sh --solo a,b,c` mette tutti i collaudi legati in un giro solo |
 | 29 nov | Voce 124: controllo nuovo e controprova del suo mutante lanciati insieme, verdetto in un'ora | Ogni controllo nuovo nasce con il giro del suo mutante nello stesso momento |
+| 30 nov | Voci 122+108: misurate A+B insieme, poi solo A e solo B in un secondo giro: due ore in più per sapere quale parte causava cosa | Le varianti di una proposta in più parti si lanciano tutte nello stesso giro fin dall'inizio (insieme e ciascuna da sola) |
+| 30 nov | Voce 122: il primo criterio sul caso di Ale si basava sul file ripassato in `contacts()`, che sotto 0,3 m non è affidabile (M1 e M2 non si rifacevano) | Per i casi presi dalle regate vere si usa prima `tests/leggi_regate.py` (legge il file com'è) e il ripasso solo per la colpa |
 
 ## Tempo massimo per voce (Ale, 29 novembre 2026)
 

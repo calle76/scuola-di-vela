@@ -27,3 +27,8 @@ Giri 46310931810 (A+B), 46317303616 (solo A), 46317306927 (solo B).
 - S1 caso di Ale (oss. 157): ripassando il file in `contacts()` M3 e M4 diventano contatti nuovi; M1 e M2 non si rifanno (nel file il ritocco di M1 non ha scafi sovrapposti, il contatto di M2 a -2:26 non compare). Con il lettore delle regate (S11) tutti e quattro i M risultano contatti nuovi (M1 «forse solo sfiorato», a 5 cm).
 - S11 regate vere (`tests/leggi_regate.py --dettaglio`, 86 regate): 20 tocchi senza contatto diventerebbero contatti nuovi (11 col giocatore, 9 fra rivali); circa metà hanno distacchi oltre 2 m (regate di prima della 1.3.85).
 - S6 (banco F7) e S7 (banco delle precedenze): non lanciati.
+
+## Decisione e chiusura (30 nov)
+
+Ale: «metti B nel gioco». **1.3.88 con la sola B** (`V122 = true`, `V108 = false`). Giro mirato 46352056527 (Chromium e Firefox): verdi tutti i collaudi dei contatti; rossi solo i confronti al bit, che cambiano apposta (Coach 2604-0 e 2604-1: una penalità in più per un contatto nuovo); riferimenti portati alla v1.3.88. Ale: la Scuola passa in secondo piano, S8 non ferma più. La parte A resta da rifare (voce 108).
+

@@ -12,7 +12,7 @@ import asyncio, json, math, os, pathlib, subprocess, sys, tempfile
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
-NREG = int(arg("--regate", "200")); RIF = arg("--rif", "v1.3.87") # 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): la 1.3.85 conta i secondi contatti, 2 regate della Scuola su 12 cambiano apposta. 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
+NREG = int(arg("--regate", "200")); RIF = arg("--rif", "v1.3.88") # 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): la 1.3.85 conta i secondi contatti, 2 regate della Scuola su 12 cambiano apposta. 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
 LUNGO = "--lungo" in sys.argv; NT = 4  # dalla 1.3.83 anche lunghe (prima 3)   # regate di un torneo
 fail, casi = [], {}
 def chk(parte, ok, testo):
