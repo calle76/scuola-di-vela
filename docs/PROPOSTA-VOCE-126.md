@@ -19,13 +19,13 @@ Correzione alla riga 126 di `DA-FARE.md`: oggi nello zonale **non** si corre la 
 - **Solo nel gioco libero** (principio 2). In carriera il nazionale lo apre lo sponsor, e una stagione col codice non può controllare la carriera dell'amico: si guarda dopo, se serve.
 - **Finale:** con la sola parte 1 ognuno corre la sua finale da solo, come oggi; la finale insieme arriva con la parte 2. Una finale insieme senza fantasma sarebbe solo un'estrazione a numeri, non una regata.
 
-## Parte 2: l'amico in acqua come fantasma (nazionale e finale)
+## Parte 2: l'amico in acqua come fantasma (solo nella finale)
 
-**Dove:** solo dove le regate sono già a 6 barche, cioè nel nazionale con un amico e nella finale. Lo zonale con le sue tre batterie da 4 resta com'è, perché per mettervi insieme in acqua bisognerebbe rifare le batterie.
+**Dove:** solo nella finale (Ale, 30 nov). Zonale e nazionale restano a batterie separate: ognuno corre la sua e i risultati si sommano nella classifica col file.
 
 **Come si corre una regata:**
-1. Nel nazionale tu e l'amico siete nella **stessa batteria**: tu, l'amico e 4 nazionali; l'altra batteria corre a numeri. In finale: tu, l'amico e i 4 rivali meglio piazzati.
-2. **A turno uno corre per primo**: A le regate 1 e 3 di ogni tappa, B la 2 e la 4. Chi è primo corre con i 4 rivali, e il gioco registra la sua rotta come il fantasma dei record. Il file della regata la contiene: circa 3.000 punti in 10 minuti, meno di 100 KB.
+1. In finale, se tutti e due siete fra i primi 6 del nazionale: tu, l'amico e i 4 rivali meglio piazzati.
+2. **A turno uno corre per primo**: A le regate 1 e 3 della finale, B la 2 e la 4. Chi è primo corre con i 4 rivali, e il gioco registra la sua rotta come il fantasma dei record. Il file della regata la contiene: circa 3.000 punti in 10 minuti, meno di 100 KB.
 3. **Chi è secondo** carica il file e corre con i 4 rivali più il fantasma dell'amico, che rifà la sua rotta istante per istante.
 4. **Vale la regata del secondo:** l'ordine d'arrivo è il suo; il fantasma arriva quando era arrivato l'amico (stesso tempo dal via, con le sue penalità già dentro). Chi ha corso per primo vede la sua posizione quando carica il file di ritorno.
 
@@ -62,8 +62,8 @@ Un controllo con 0 casi non conta come passato.
 
 ## Cosa serve da Ale
 
-Il via, alla parte 1 sola o a tutte e due. E tre scelte di gusto:
+Il via, alla parte 1 sola o a tutte e due. E due scelte di gusto (la prima è già decisa):
 
-1. Fantasma solo nel nazionale e nella finale, con lo zonale che resta a batterie separate: va bene?
-2. Alternare chi corre primo a ogni regata o a ogni tappa?
+1. Fantasma solo nella finale: deciso (Ale, 30 nov).
+2. Chi corre primo si alterna a ogni regata della finale: va bene?
 3. Fantasma trasparente, solo da vedere: va bene?
