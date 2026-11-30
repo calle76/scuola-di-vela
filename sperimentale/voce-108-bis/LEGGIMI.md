@@ -21,3 +21,18 @@ Costanti nuove, ipotesi nostre: `R_TERZA` 10 m, settore 45°.
 | — | Non arrivati, S5 | si riportano |
 
 Si sceglie la variante che passa tutti i criteri; se nessuna, si riporta e la A resta spenta. Conferma sui semi 5601-5900 (mai guardati) per la variante scelta.
+
+## Risultati (giri 46369254956 «linea» e 46369268258 «rallenta»; gioco 1.3.88 nello stesso giro, nessun errore)
+
+| | gioco 1.3.88 | linea | rallenta | soglia |
+| --- | --- | --- | --- | --- |
+| S2r incollate, rivale in colpa | 107 | 108 | 113 | al massimo 15: **NO** |
+| S3 90% staccate | 16,8 s | 13,1 s | 13,2 s | 8 s: **NO** |
+| S10 terza barca | 43 | 39 | 42 | non di più: sì |
+| F fuori linea | 433 | 412 | 408 | +5%: sì |
+| S4 contatti / colpa del pilota | 1058 / 313 | 1064 / 329 (+5%) | 1079 / 329 | +10%: sì |
+| non arrivati, S5 | 1005, 7 | 1035, 9 | 1019, 8 | si riportano |
+
+Rallentare prima del via non stacca le barche incollate: sono già lente o ferme tutte e due. E nella variante «linea» la prua lontana dall'altra barca, prima del via, porta quasi sempre verso la linea, quindi rallenta quasi sempre. Nessuna delle due passa.
+
+**Terza variante, `ritrovo.patch`** (stessi criteri, scritta prima di misurarla): prima del via, se la prua lontana porta verso la linea e mancano più di `T_RIPOS` = 40 s (costante che c'è già), il rivale in colpa **torna al punto di ritrovo** e rifà l'avvicinamento, cioè il riposizionamento che il gioco ha già. Se manca meno tempo, o se ha già cominciato la partenza, rallenta. Dopo il via, e per la terza barca, fa come «linea».
