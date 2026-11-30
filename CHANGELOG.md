@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.3.91 — Il rivale in colpa si stacca dopo un contatto (voce 108)
+
+- **Perché (misura della voce 106, 900 regate):** prima del via le coppie di rivali che si toccavano restavano incollate, scafi a meno di 0,5 m anche per 10-44 s: chi aveva la colpa, lento o fermo, non si allontanava (regola 14: evitare il contatto; 44.2: chi fa la penalità si allontana).
+- **Cosa cambia (`staccaAvv`, `js/regate.js`; la parte A della 1.3.88 accesa, variante «margine 1» di `sperimentale/voce-108-bis/LEGGIMI.md`):** dopo un contatto il rivale in colpa gira di 30° dalla parte opposta all'altra barca per al massimo 10 s, finché gli scafi sono a 2 m. Prima del via non gira verso la linea se è a meno di una lunghezza; mai verso una terza barca a meno di 10 m entro 45° dalla prua nuova: lì rallenta con la vela lasca. Costanti ipotesi nostre (`R_TERZA` 10 m, `M_LINEA` 1 lunghezza).
+- **Misure (giro «Misura», `misura_separazione.py --conf m4 --lungo`, gioco 1.3.88 accanto):** semi di guardia 5301-5600 e conferma 5601-5900 (900 regate ciascuno): coppie incollate con un rivale in colpa 107 → 13 e 87 → 13 (soglia 15); 90% staccate in 16,8 → 6,7 s e 13,0 → 6,4 s (soglia 8); contatti 1058 → 1043 e 1125 → 1117; colpa al pilota 313 → 327 e 333 → 317; tocchi con una terza barca 43 → 37 e 41 → **50** (soglia «non di più» non passata sulla conferma, insieme 84 → 87); partenze dei rivali fuori linea 433 → **488** e 443 → **476** (circa 16 → 18 su 100; soglia +5% non passata). **Ale (30 nov) accetta**: «uscire verso la linea è sempre meglio che scontrarsi». Quattro varianti scartate prima (linea, rallenta, ritrovo, margine 2), numeri nel LEGGIMI.
+- **Collaudi (giro mirato 46387767316):** verdi quelli dei contatti, dell'invariante e della 431a; due rossi nuovi messi fra i fallimenti noti col motivo: `avversari_deriva` caso 83 in Chromium (5 su 10: una storia sola vista dieci volte, cambiata da uno stacco a −110 s) e `partenze` criterio (1) in Firefox (esperti 15,0% di richiami contro principianti 13,3%, una partenza su 60). Confronti al bit portati alla v1.3.91 (`regole_15_16`, `regola18`, `coach`, `storico_rivali`, `freccia`): cambiano apposta. La Scuola cambia (2-4 regate su 12 identiche): si riporta, non ferma (Ale, 30 nov).
+
 ## 1.3.90 — La finale con l'amico come fantasma (voce 126, parte 2)
 
 - **Perché (Ale, 30 nov):** nel nazionale con un amico, se arrivate tutti e due fra i primi 6, la finale si corre insieme.

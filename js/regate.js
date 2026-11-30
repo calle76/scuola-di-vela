@@ -498,19 +498,27 @@
     let sheet = sheetFor(b.info, ai);
     if ((hold && !abbrivio) || irons) sheet = 1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): per prendere abbrivio la vela si regola; con la vela che sbatte la barca dell'1b
                                                   // non supera 2 nodi (sotto 1,1 m/s), non vira mai e scivolava al traverso per minuti, lontano dalla linea
+    if (b.stacca && b.stacca.piano) sheet = 1; /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
     if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata
     if (s.heel > 22) sheet = Math.min(1, sheet + 0.2);
     b.ctl.sheet += (sheet - b.ctl.sheet) * Math.min(1, dt * 3);
   }
 
-  /* 1.3.88 (voce 108, docs/PROPOSTA-VOCE-122-108.md; F15 regole 14 e 44.2, F74): dopo un contatto in cui ha la colpa il rivale gira la prua di ANG_STACCO gradi
+  /* 1.3.88 (voce 108, docs/archivio/PROPOSTA-VOCE-122-108.md; F15 regole 14 e 44.2, F74): dopo un contatto in cui ha la colpa il rivale gira la prua di ANG_STACCO gradi
      dalla parte opposta all'altra barca (prua fissata al primo passo, cosi' non continua a girare) e va, finche' gli scafi non sono a D_STACCO m o per T_STACCO s.
      Angolo morto, strambate e giri di penalita' restano alle regole di sempre, che vengono dopo. null = niente da fare */
   function staccaAvv(b){
     const st = b.stacca; if (!st) return null; const o = st.o, s = b.S;
     if (R.t > st.fino || o.fin !== null || o.dnf || b.fin !== null || -polySep(hullWorld(s), hullWorld(o.S), s.x, s.y, o.S.x, o.S.y).pen >= D_STACCO){ b.stacca = null; return null; }
-    if (st.h === null) st.h = norm360(s.h + (norm180(bearingTo(s, o.S) - s.h) >= 0 ? -ANG_STACCO : ANG_STACCO));
-    return st.h;
+    if (st.h === null){
+      const h = norm360(s.h + (norm180(bearingTo(s, o.S) - s.h) >= 0 ? -ANG_STACCO : ANG_STACCO));
+      st.piano = false;
+      if (R.t < 0 && b.leg === 0 && toWF(s.x + 10 * Math.sin(h * D2R), s.y - 10 * Math.cos(h * D2R))[1] < toWF(s.x, s.y)[1] && toWF(s.x, s.y)[1] < M_LINEA * BOAT.length) st.piano = true; /* verso la linea solo se e' lontana almeno M_LINEA lunghezze */
+      if (!st.piano) for (const t of R.boats){
+        if (t === b || t === o || t.fin !== null || t.dnf || t.S.capsized) continue;
+        if (Math.hypot(t.S.x - s.x, t.S.y - s.y) < R_TERZA && Math.abs(norm180(bearingTo(s, t.S) - h)) < 45){ st.piano = true; break; } }
+      st.h = h; }
+    return st.piano ? null : st.h;
   }
   // 1.0.49 (docs/PROPOSTA-AVVERSARI-1B.md, punto A), solo 1b: chi deve cedere secondo chiCede si scosta, chi ha la precedenza tiene la
   // rotta e scarta solo all'ultimo; mai dentro l'angolo morto. Prima ogni avversario scartava qualsiasi barca davanti entro 14-22 m, anche
@@ -1206,11 +1214,15 @@
      dopo e' un contatto nuovo. 2 m: provati 0,5, 1 e 2 m, scelto il piu' grande che passa (ipotesi nostra, sperimentale/voce-106/LEGGIMI.md); con un tempo
      (T_NUOVO, provato) contavano due volte le barche rimaste incollate prima del via. V106 false = come fino alla 1.3.84 */
   let V106 = true, D_STACCO = 2;
-  /* 1.3.88 (voci 122 e 108, docs/PROPOSTA-VOCE-122-108.md; F148 Appeal 65, F149). B (V122): dopo un contatto, un tocco fra le stesse barche e' un contatto nuovo
+  /* 1.3.88 (voci 122 e 108, docs/archivio/PROPOSTA-VOCE-122-108.md; F148 Appeal 65, F149). B (V122): dopo un contatto, un tocco fra le stesse barche e' un contatto nuovo
      anche senza i 2 m di D_STACCO se gli scafi si erano staccati di almeno D_MIN m e dal contatto sono passati T_ALLONTANA s: chi era in colpa poteva
      allontanarsi, il tocco si poteva evitare. 4 s: 9 contatti su 10 dopo il via si staccano entro 3,5 s (archivio della voce 106). A (V108): il rivale in
      colpa si stacca (staccaAvv). Ipotesi nostre, tutte. false = come fino alla 1.3.87 */
-  let V122 = true, V108 = false, D_MIN = 0.5, T_ALLONTANA = 4, T_STACCO = 10, ANG_STACCO = 30;
+  /* 1.3.91 (voce 108, sperimentale/voce-108-bis/LEGGIMI.md, variante «margine 1»; via di Ale del 30 nov): la A si accende. Prima del via il rivale in colpa non gira verso la linea
+     se e' a meno di M_LINEA lunghezze, e mai (prima o dopo il via) verso una terza barca a meno di R_TERZA m entro 45 gradi dalla prua nuova: li' rallenta. Ipotesi nostre;
+     prezzo misurato: partenze fuori linea +12,7% (Ale: meglio uscire verso la linea che scontrarsi) */
+  let R_TERZA = 10, M_LINEA = 1;
+  let V122 = true, V108 = true, D_MIN = 0.5, T_ALLONTANA = 4, T_STACCO = 10, ANG_STACCO = 30;
   /* 1.3.87 (voce 123, sperimentale/voce-123/LEGGIMI.md): nei mucchi di 3-4 barche la spinta che separa una coppia puo' spingerne un'altra dentro
      la terza. Il giro sulle coppie si ripete finche' non spinge piu' nessuno, al massimo GIRI_SPINTA volte (ipotesi nostra); un tocco
      trovato nel giro dopo e' un contatto nuovo come lo sarebbe stato al passo dopo. Con un solo contatto il secondo giro non sposta niente. */

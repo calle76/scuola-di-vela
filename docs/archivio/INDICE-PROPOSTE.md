@@ -140,3 +140,4 @@ Proposte di voci chiuse, superate o lasciate ferme senza una voce in `../DA-FARE
 | [`PROPOSTA-VOCE-106.md`](PROPOSTA-VOCE-106.md) | secondo contatto fra le stesse due barche | `sperimentale/voce-106/LEGGIMI.md` | 1.3.85 |
 | [`PROPOSTA-VOCE-104.md`](PROPOSTA-VOCE-104.md) | zig-zag di chi «ci ripensa» | `sperimentale/voce-104/LEGGIMI.md` | non entrata, unita alla voce 114 |
 | [`PROPOSTA-VOCE-126.md`](PROPOSTA-VOCE-126.md) | nazionale con un amico e finale con l'amico come fantasma | `sperimentale/voce-126/` | 1.3.89 e 1.3.90 |
+| [`PROPOSTA-VOCE-122-108.md`](PROPOSTA-VOCE-122-108.md) | tocco nuovo dopo un contatto (122) e il rivale in colpa che si stacca (108) | `sperimentale/voce-122-108/`, `sperimentale/voce-108-bis/` | 1.3.88 (122) e 1.3.91 (108) |

@@ -53,3 +53,7 @@ Rallentare prima del via non stacca le barche incollate: sono già lente o ferme
 | non arrivati, S5 | 982, 6 | 1004, 9 | si riportano |
 
 «Margine 1» passa tutto tranne le partenze fuori linea (+12,7% contro +5%); «margine 2» non stacca abbastanza. La soglia non si cambia da soli: si chiede ad Ale se 55 partenze fuori linea in più su 900 regate (i rivali poi tornano indietro) valgono le coppie staccate.
+
+## Conferma e chiusura (30 nov)
+
+Conferma di «margine 1» sui semi mai guardati 5601-5900 (giro 46384665591): S2r 87 → 13, S3 13,0 → 6,4 s, S10 41 → **50** (non passa), fuori linea 443 → 476 (+7,4%), contatti 1125 → 1117, colpa del pilota 333 → 317. Ale accetta «margine 1» così. Nel gioco come 1.3.91 (`gioco-1.3.91.patch`). Prova scartata dopo il giro mirato: non girare verso la linea se la si toccherebbe prima dello sparo; il caso 83 non cambiava (5 su 10), perché lì la causa è uno stacco 110 s prima del via, non la virata verso la linea.
