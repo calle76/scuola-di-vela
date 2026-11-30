@@ -83,3 +83,8 @@ Per C5 e C6 serve un pilota nuovo che sappia virare sui salti (oggi il pilota de
 Opus. Tappa 1 media (riusa le zone di oggi), tappa 2 grossa (vento in ogni punto, pilota nuovo, disegno), tappa 3 media. Ogni tappa ha la sua Fermata 2 e il suo giro mirato su GitHub; il giro completo a fine tappa. Consiglio: **prima la tappa 1**, che costa meno e da sola già insegna qualcosa (evitare i buchi), poi la 2, che è quella che serve alle lezioni sui salti (136).
 
 **Da Ale serve:** il via (anche solo alla tappa 1) e, a lavoro fatto, la prova a occhio su immagini (criterio V).
+
+## 7. Da leggere interi (copie in `fonti-pdf/vento-137/`, fuori da git)
+
+`TNO-IMW-1991-327.pdf` (F157, letto il passaggio dell'8-10%), `Larsen-WES-2026.pdf` (F157), `Taylor-clearcut-arxiv-2025.pdf` (F158, a che velocità viaggiano le strutture del vento), `SpeedSmarts-SE-001.pdf` e `SpeedSmarts-SE-002.pdf` (F160), `Snipe-ritmo-armonia-melodia.pdf` (F161). **Da scaricare a mano (il sito blocca lo scaricamento automatico):** Federvela «Gestione delle regate, parte 3» e «Corso zonali 3 di 3» (https://www.federvela.it/images/Gestione_delle_regate_Parte_3.pdf, https://www.federvela.it/images/CORSO_ZONALI_3di3.pdf: salti di vento e area utile del campo, dal Comitato di regata); Speed & Smarts n. 122 e 129 (hyse.org, irraggiungibile il 30 novembre); gli articoli di Cheng 2017 e Hilland-Christen 2024 (F158) non erano scaricabili come PDF.
+
