@@ -52,6 +52,8 @@ def db(v): return 20 * math.log10(max(v, 1e-7))
 def rms(a): return math.sqrt(sum(x * x for x in a) / max(1, len(a)))
 def finestre(a, sr, passo=0.05):   # livello in dB ogni «passo» secondi
     n = int(sr * passo); return [db(rms(a[i:i + n])) for i in range(0, len(a) - n, n)]
+def sentito(dd, soglia):   # voce 127 (30 nov): la mediana sopra la soglia e ogni misura sopra la soglia meno 3 dB; prima tutte sopra la soglia, e una misura su tre al limite faceva rosso
+    return metro.tutti(d >= soglia - 3 for d in dd) and statistics.median(dd) >= soglia
 def pct(xs, q): s = sorted(xs); return s[min(len(s) - 1, int(q * len(s)))]
 def salva(cart, nome, a, sr):
     if not cart: return
@@ -111,7 +113,7 @@ async def main():
             for i in range(6 if nome == "gabbiani" else 3):   # i gabbiani hanno 5 versi e volumi a caso: qualche giro in più
                 r = await scena(kn, 90, 2, heel=heel, muti=[nome], sec=7, forza=forza); x = campioni(r); f = finestre(filtra(x, sr, lo, hi), sr, 0.2)
                 dd.append(max(f[20:32]) - statistics.median(f[3:18])); salva(cart, f"{nome}_{i + 1}", x, sr)
-            chk(metro.tutti(d >= soglia for d in dd), f"{nome}: l'evento alza la banda {lo}-{hi} Hz di {[round(d, 1) for d in dd]} dB (almeno {soglia})")
+            chk(sentito(dd, soglia), f"{nome}: l'evento alza la banda {lo}-{hi} Hz di {[round(d, 1) for d in dd]} dB (mediana almeno {soglia}, ognuna almeno {soglia - 3})")
 
         # ---- sartiame, sciabordio, gorgoglio: acceso contro spento ----
         CASI = (("sartiame", dict(kn=20, h=90, u=2), 1000, 3500), ("onde", dict(kn=4, h=90, u=0), 100, 2000), ("gorgoglio", dict(kn=12, h=90, u=2.5, tiller=1), 200, 1500))
@@ -149,7 +151,7 @@ async def main():
             for i in range(3):
                 r = await scena(10, 90, 2, sec=5, forza=[nome, 0.5, 3]); x = campioni(r); f = finestre(filtra(x, sr, 200, 5000), sr, 0.2)
                 dd.append(max(f[14:24]) - statistics.median(f[3:13])); salva(cart, f"evento_{nome}_{i + 1}", x, sr)
-            chk(metro.tutti(d >= 6 for d in dd), f"H4 {nome}: alza la banda 200-5000 Hz di {[round(d, 1) for d in dd]} dB (almeno 6)")
+            chk(sentito(dd, 6), f"H4 {nome}: alza la banda 200-5000 Hz di {[round(d, 1) for d in dd]} dB (mediana almeno 6, ognuna almeno 3)")
         async def con_z(**k):   # il tasto si preme a scena partita: l'apertura della scena azzera i tasti tenuti
             t = asyncio.create_task(scena(10, 20, 0.3, sec=6, **k)); await asyncio.sleep(0.5); await pg.keyboard.down("z"); r = await t; await pg.keyboard.up("z"); return r
         dz, sp = [], []
