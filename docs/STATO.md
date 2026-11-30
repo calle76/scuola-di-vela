@@ -8,7 +8,7 @@
 
 - **30 nov (Opus), mattina:** **1.3.89** nazionale con un amico, col codice come lo zonale; **1.3.90** finale con l'amico come fantasma (a turno uno corre primo, l'altro col fantasma trasparente, vale la regata del secondo, vento di ognuno), anche dal «Codice per la finale» nel gioco libero (voce 126 chiusa). Voce 127 chiusa (collaudo dei suoni sulla mediana). Voce 128 in lista (trofei e proclamazione, da proporre a fine lavori). Giro completo 1.3.88 letto: solo rossi noti.
 - **Voce 108, parte A rifatta:** 5 varianti misurate (`sperimentale/voce-108-bis/LEGGIMI.md`); «margine 1» passa tutto tranne le partenze fuori linea (+12,7% contro +5%): **decide Ale** se vale. Nel gioco la A resta spenta.
-- **Prossimo:** risposta di Ale sulla 108; giro completo della 1.3.90 (lanciato a fine blocco); poi il giro della lista.
+- **Prossimo:** chiudere la 1.3.91 (108, «margine 1» accettato da Ale), poi la bacheca (1.3.92, patch in `sperimentale/voce-128/`), poi il **banco delle precedenze, tappa 3** (voce 102, via di Ale del 30 nov).
 - **29 nov notte:** 1.3.87 (voce 123, spinte ripetute nei mucchi; I1 da 22 regate su 1200 a 0), voce 124 (`collaudo_431a.py`), strumenti `lancia_tutti.sh --solo a,b,c` e `banco_precedenze.py --fam`. Giro completo della 1.3.87 letto: solo rossi noti più `freccia` F5 (riferimento corretto).
 - **Prossimo:** rifare la parte A della 108 (prima del via non allontanarsi verso la linea né verso una terza barca), poi il giro della lista. Giro completo della 1.3.88 lanciato a fine blocco: da leggere per intero se non è già nel rapporto.
 - **29 nov sera (Opus):** chiuse 117, 116 (1.3.86, invarianti), 110 (giri con patch), 111 (lettore delle regate), 115 (mutanti); dettagli in `CHANGELOG.md` e `archivio/DA-FARE-archivio-17nov.md`.
@@ -30,6 +30,8 @@
 - **Fonti:** le pagine utili di https://www.racingrulesofsailing.org/ (regole 11, 15, 16, 18) in `fonti-pdf/`.
 - **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 25 nov).
 - **Idea di Ale non in lista (25 nov):** i rivali guardano l'ingaggio, non solo la distanza, prima di virare.
+
+**Mappa del gioco** (pagina per Ale, stesso link, si aggiorna a ogni fine blocco insieme a questa pagina): https://claude.ai/artifact/FUqqri6oT1ZyJmGSst3HS4
 
 ## A inizio sessione
 
