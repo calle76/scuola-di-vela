@@ -10,6 +10,7 @@
 - **14:** chi ha la precedenza non deve fare niente finché non è chiaro che l'altra non si tiene lontana; poi deve evitare il contatto se ragionevolmente possibile.
 - **43.1(a):** quando una barca, infrangendo una regola, **costringe** un'altra a infrangerne una, l'altra è esonerata.
 - **F177, Caso 30 del Case Book (interpretazione ufficiale, il più vicino al caso di Ale):** una barca che non si teneva lontana (12) fa cambiare mure all'altra, che poi la urta: chi ha cambiato mure è **esonerata per la 43.1(a)** e la colpa resta a chi non si teneva lontana; l'infrazione comincia nel momento in cui l'altra ha bisogno per la prima volta di manovrare. È la versione A qui sotto.
+- **F177, Caso 50:** in un incrocio a mure diverse mure a dritta non deve tenere la rotta fino all'urto per dimostrare che l'urto ci sarebbe stato; basta che, cambiando rotta, avesse un **timore ragionevole** che l'altra non passasse. È proprio il caso di Ale (scafi previsti a 0,3-0,4 m). **Caso 27** (il contrario): chi vira davanti a un'altra che si teneva lontana resta in colpa; la proposta lo rispetta perché l'esonero richiede che l'altra **non** si tenesse lontana prima della virata.
 - **F167 (commento di Perry):** l'esonero vale solo se c'è costrizione; essere nel giusto non basta (esempio: chi viene spinto oltre la linea da una barca in torto deve tornare indietro lo stesso).
 
 **Cosa fa il gioco oggi:** la 43.1(a) c'è dalla 1.3.84 (voce 105), ma **solo per la 16**: se chi ha la precedenza cambia rotta perché l'altra non si teneva lontana (scafi sotto `MARGINE_14` = 1 m, ipotesi nostra), la colpa resta a chi doveva cedere. Per la 13 niente: chi vira prende la colpa, sempre.
@@ -55,6 +56,7 @@ Una variante della famiglia F1 del banco (incrocio con mure diverse), **F1v**: l
 | G4 | Il caso di Ale ricostruito | colpa alla Rossa |
 | G5 | Coerenza della giuria del banco (c1, c4, c5) e collaudi delle regole (`regole_15_16`, `regola21`, `coach_regata`) | nessun peggioramento; i confronti al bit cambiano solo nelle regate con un contatto con la 13 |
 | G6 | Contatti con la 13 esonerati nelle regate intere del giro «Misura» | solo riportato (quanto spesso succede davvero) |
+| G7 | **Casi ufficiali ricostruiti come scene (F177, voce 139):** Caso 50 (mure a dritta manovra perché non è ragionevolmente sicura che l'altra passi: colpa a mure a sinistra), Caso 30 (chi cambia mure costretto è esonerata), Caso 6 (mure a sinistra aveva già poggiato per passare dietro, poi mure a dritta vira: nessuna esenzione da dare, e senza contatto nessuno è in colpa), Caso 27 (chi vira davanti a un'altra che si teneva lontana resta in colpa per la 13 e la 15) | la giuria decide come il caso in tutti e quattro |
 
 ## 5. Rischi
 
