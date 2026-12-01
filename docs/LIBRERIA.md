@@ -1,0 +1,34 @@
+# Libreria: libri e articoli che non abbiamo
+
+*Nata il 1° dicembre 2026 (Ale: «tienili come libreria, almeno le ricerche creano un archivio»). Qui va ogni testo **citato dalle nostre fonti o trovato nelle ricerche che non siamo riusciti a leggere**: libri a pagamento, siti che non rispondono, articoli dietro accesso. Le fonti lette stanno in `FONTI-PUBBLICHE.md` (F1…); quando un testo di qui viene letto, prende un numero F e la riga si sposta di là.*
+
+**Come si usa:** a ogni tornata di ricerca si aggiungono i titoli nuovi (una riga ciascuno) e si aggiorna «cosa ci risponderebbe». Prima di dire «non c'è una fonte» si guarda anche qui. Stato: **libro** (da comprare o prestito), **rete** (esiste in rete ma non si apre da qui: Ale può provare), **non trovato** (solo citato).
+
+## Vento: raffiche, cali, salti (voce 137)
+
+| Testo | Stato | Cosa ci risponderebbe | Chi lo cita |
+| --- | --- | --- | --- |
+| F. Bethwaite, *Higher Performance Sailing* (Adlard Coles), cap. 4 «The Spectrum of the Wind» | libro | Misure con anemometri sensibili di raffiche e cali: **quanto cala il vento in un calo**, picchi ±7% ogni 6-12 s, ciclo di 60 s, zone grandi a un quarto della velocità del vento. Ne abbiamo solo un riassunto (F151) | F151, F161 |
+| F. Bethwaite, *High Performance Sailing* (1993, il libro precedente) | libro | Stesso tema, prima edizione delle misure | F173 (bibliografia) |
+| S. H. Walker, *The Sailor's Wind* (1998) | libro | Oscillazioni («rolls»): periodo 3-10 minuti, salto 5-40°; vento vicino alla costa | F151, F170 |
+| S. H. Walker, *Positioning* (1991) | libro | I tre tipi di lato (oscillante, un lato favorito, nessuno) | F161 |
+| D. Houghton, F. Campbell, *Wind Strategy* (Fernhurst Books, 1992; terza edizione) | libro | Brezze e «quadranti» del vento di gradiente; strategia sul vento | F170, F173 |
+| A. Watts, *Wind and Sailing Boats* (1967) | libro | Brezze sui campi di regata d'estate | F176 (bibliografia) |
+| C. Tibbs, *RYA Weather Handbook* | libro | Vento da terra che rinforza e gira (regola contestata in F170) | F170 |
+| D. Dellenbaugh, *Speed & Smarts* n. 122 (cali) e n. 129 | rete: hyse.org non risponde (30 nov e 1° dic), non si apre nemmeno ad Ale | Come si naviga nei cali; forse numeri | ricerche del 30 nov e 1° dic |
+| Cheng e altri, *Geophysical Research Letters* 2017 (ipotesi di Taylor vicino al suolo) | rete (pagina dell'editore) | A che velocità viaggiano le strutture del vento, misure in campo | F158, F164 |
+| Hilland, Christen, *Boundary-Layer Meteorology* 2024 | rete (Springer) | Idem, in superficie idealizzata | F158, F164 |
+| Everard e altri, *Geophysical Research Letters* 2021 (vigneto) | rete | Strutture a 0,67-0,8 volte il vento | F164 |
+| Staff WSFO Los Angeles, *Background climatological, meteorological and oceanographic information for the 1984 Olympic Games sailing events* (NOAA, 1983) | non trovato | Clima del vento di un campo olimpico, forse ora per ora | F176 |
+| Rinard e Powell, *A climate summary of … Wassaw Sound* (NWS, 1995-1996) | non trovato | Idem per Atlanta 1996 | F174 |
+| Powell, *Wind forecasting … 1991 Pan American Games*: letto (F176) | — | — | — |
+
+## Partenze e guida dei rivali (voce 114 A)
+
+| Testo | Stato | Cosa ci risponderebbe | Chi lo cita |
+| --- | --- | --- | --- |
+| D. Dellenbaugh, *Speed & Smarts* n. 094 (manovre a bassa velocità: tenere la barca ferma, girare senza avanzare, ripartire da fermi) | rete: hyse.org non risponde | Come si sta prima del via con una deriva | ricerca del 1° dic |
+| D. Perry, *Understanding the Racing Rules of Sailing* (libro intero, US Sailing) | libro | Commento a tutte le regole, utile anche per la voce 138 (43.1(a)) | F167 (ne abbiamo due schede) |
+| Diporto Nautico Sistiana, sezione «bruciare il tempo» citata nella dispensa | non trovato (la dispensa la promette nella newsletter) | Modi di consumare il tempo prima del via | F169 |
+| A. Alberti, *Tattica e strategia di regata*, seconda parte («Tattica») | non trovato (annunciata) | Tattica in flotta | F168 |
+| Chun e altri 2002 e 2022 (partenze nel windsurf, GPS) | rete | Distanza dalla linea e velocità 5 s prima del via per livello | F171 |
