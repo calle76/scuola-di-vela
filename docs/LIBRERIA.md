@@ -9,7 +9,7 @@
 | Testo | Stato | Cosa ci risponderebbe | Chi lo cita |
 | --- | --- | --- | --- |
 | F. Bethwaite, *Higher Performance Sailing* (Adlard Coles), cap. 4 «The Spectrum of the Wind» | libro | Misure con anemometri sensibili di raffiche e cali: **quanto cala il vento in un calo**, picchi ±7% ogni 6-12 s, ciclo di 60 s, zone grandi a un quarto della velocità del vento. Ne abbiamo solo un riassunto (F151) | F151, F161 |
-| F. Bethwaite, *High Performance Sailing* (1993, il libro precedente) | libro: **Ale lo compra (1° dic, usato, £7,80)**; da leggere sulle foto delle pagine sul vento in `fonti-pdf/bethwaite/` | Stesso tema, prima edizione delle misure | F173 (bibliografia) |
+| F. Bethwaite, *High Performance Sailing* (1993, il libro precedente) | libro (si trova usato a circa £8; Ale, 1° dic: non si compra, fotografarlo sarebbe un lavoro grosso) | Stesso tema, prima edizione delle misure | F173 (bibliografia) |
 | S. H. Walker, *The Sailor's Wind* (1998) | libro | Oscillazioni («rolls»): periodo 3-10 minuti, salto 5-40°; vento vicino alla costa | F151, F170 |
 | S. H. Walker, *Positioning* (1991) | libro | I tre tipi di lato (oscillante, un lato favorito, nessuno) | F161 |
 | D. Houghton, F. Campbell, *Wind Strategy* (Fernhurst Books, 1992; terza edizione) | libro | Brezze e «quadranti» del vento di gradiente; strategia sul vento | F170, F173 |
