@@ -103,3 +103,7 @@ A ogni fine blocco di lavoro Claude risponde per iscritto, **senza aspettare che
 ## Le date si controllano, non si ricopiano (30 novembre 2026)
 
 Ho ricordato ad Ale il disco esterno con la data scritta in `STATO.md` (25 nov), ma la copia era del 29. Prima di ricordare la copia si guarda l'ultima cartella sul disco, se è collegato; se non lo è, si chiede.
+
+## Un caso di contatto si misura con la sagoma degli scafi (1° dicembre 2026)
+
+Per l'oss. 158 il primo conto (distanza fra i centri, 2,8 m) diceva «sarebbero passati vicini ma liberi»; con la sagoma degli scafi del gioco (`HULL_PTS`) e le barche che si incrociano a 125° gli scafi passavano a 0,3-0,4 m, cioè sotto il margine della giuria. Quando una domanda è «si sarebbero toccati?», il conto si fa subito con la sagoma, non con i centri.
