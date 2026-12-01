@@ -2,10 +2,11 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 1° dicembre 2026 (gioco alla **1.3.93**, tag `v1.3.93`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 1° dicembre 2026 (gioco alla **1.3.94**, tag `v1.3.94`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
+- **1.3.94 (1° dic, via di Ale «mettilo ora se costa poco»):** a fine regata la riga «Il momento decisivo: … posti guadagnati in … s» col pulsante «Guardalo» che apre la moviola lì (voce 128, pezzo 4); `collaudo_bacheca` T3b nuovo, OK in Chromium e Firefox.
 - **Gioco alla 1.3.93** (30 nov sera: «Con un amico» anche nella finale; dettagli e versioni prima in `CHANGELOG.md`). **Giro completo della 1.3.93** (46520977957, letto intero il 1° dic): 3 rossi, tutti già in lista: `avversari1b` scenario 5 in Firefox 8 su 10 (voce 92), `coach_regata` P2 1 commento su 61 col posto sbagliato e `triangolo` T2b in Firefox 13 su 17 (voce 105; prima 15 su 17). Nessun rosso nuovo.
 - **1° dic (Opus, lavoro leggero, niente codice nel gioco):**
   - **Fonti sul vento, quattro tornate** (F164-F176 nuove; lette intere TNO, Larsén, Chowdhuri, manuale WS, Alberti, Sydney 2000, Atlanta 1996, Panamericani 1991; tre PDF scaricati da Ale). Proposta 137 §9-12: C11 diviso per vento, C13 e C14 nuovi solo riportati, `c` in tre varianti, `CALI_K` da −0,10 a −0,20 (stima nostra da F151). **Non trovati in nessuna rivista:** profondità del calo e anticipo del salto (le squadre di Coppa America li misurano ma non pubblicano, F176). **Nuovo `LIBRERIA.md`**: libri e articoli citati che non abbiamo (Bethwaite si trova a £8, Ale non lo compra).

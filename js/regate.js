@@ -1623,13 +1623,15 @@
   // ---- schermata finale (1.0.36, docs/archivio/PROPOSTA-SCHERMATA-FINALE.md) ----
   // A regata finita il riepilogo e la classifica passano dal pannello a un riquadro sopra il mare: il pannello non sfora più.
   // I riquadri #rDone e #standings restano compilati (i collaudi li leggono), solo nascosti dalla classe .fin.
+  /* 1.3.94 (voce 128, pezzo 4): la riga del momento decisivo; la chiamano finShow e rivDeciso (js/moviola.js), che calcola il segno dopo l'arrivo del giocatore */
+  function finDecAggiorna(){ const dg = rivCount() ? rivDecSegno() : null; $("finDecRow").hidden = !dg; $("finDecTxt").textContent = dg ? dg.label + "." : ""; }
   function finShow(){
     const on = R.phase === "done" && !$("rDone").hidden;
     document.querySelector(".panel").classList.toggle("fin", on);
     if (!on) return void ($("finOv").hidden = true);
     $("finText").textContent = $("rDoneText").textContent; $("finList").innerHTML = $("standings").innerHTML;
     $("finPen").hidden = !R.penList.length; $("finPen").innerHTML = R.penList.length ? "<b>Penalità</b><br>" + R.penList.join("<br>") : ""; // 1.0.49: tutte le penalità col motivo (richiesta di Ale)
-    $("finTor").hidden = $("rTor").hidden; $("finRev").hidden = !rivCount(); $("finRot").hidden = !rivCount() || !R.rotta || !rot.barche[0] || !rot.barche[0].taglio || R.boats[0].fin === null; $("finRestart").hidden = $("finWind").hidden = $("rRestart").hidden;
+    $("finTor").hidden = $("rTor").hidden; $("finRev").hidden = !rivCount(); finDecAggiorna(); /* 1.3.94 (voce 128, pezzo 4) */ $("finRot").hidden = !rivCount() || !R.rotta || !rot.barche[0] || !rot.barche[0].taglio || R.boats[0].fin === null; $("finRestart").hidden = $("finWind").hidden = $("rRestart").hidden;
     if ($("finOv").hidden){ $("finOv").hidden = false; releaseKeys(); setTimeout(() => (!$("finRestart").hidden ? $("finRestart") : $("finTor")).focus(), 0); }
     stringi($("finList")); // 1.2.41: anche la classifica della schermata finale
   }

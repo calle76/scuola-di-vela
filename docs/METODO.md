@@ -107,3 +107,7 @@ Ho ricordato ad Ale il disco esterno con la data scritta in `STATO.md` (25 nov),
 ## Un caso di contatto si misura con la sagoma degli scafi (1° dicembre 2026)
 
 Per l'oss. 158 il primo conto (distanza fra i centri, 2,8 m) diceva «sarebbero passati vicini ma liberi»; con la sagoma degli scafi del gioco (`HULL_PTS`) e le barche che si incrociano a 125° gli scafi passavano a 0,3-0,4 m, cioè sotto il margine della giuria. Quando una domanda è «si sarebbero toccati?», il conto si fa subito con la sagoma, non con i centri.
+
+## Una scritta che dipende da un dato calcolato dopo si aggiorna quando il dato nasce (1° dicembre 2026)
+
+Nella 1.3.94 la riga del momento decisivo veniva compilata con la schermata finale, ma il segno nasce dopo (all'arrivo del giocatore) e a inizio regata nessuno la nascondeva: mostrava la regata prima in 7 regate su 8. L'ha trovato il collaudo scritto insieme al codice, non io leggendo. Regola: ogni scritta che legge un dato prodotto altrove si aggiorna nel punto in cui il dato nasce e si azzera dove si azzera il dato; il collaudo controlla sempre più regate di fila, non una sola.

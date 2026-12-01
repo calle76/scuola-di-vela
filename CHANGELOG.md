@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.3.94 — Il momento decisivo annunciato a fine regata (voce 128, pezzo 4)
+
+- **Perché (Ale, 1° dic):** «il momento decisivo della moviola l'avevi già inserito? Non mi pare di averlo visto a fine regata». C'era dalla 1.3.92, ma solo come segno nella moviola, raggiunto con «segno dopo»: nella schermata finale niente lo annunciava. Ale: «mettilo ora se costa poco».
+- **Cosa cambia (`finShow`, `js/regate.js`; `rivDecSegno`, `rivApriDec`, `js/moviola.js`; `#finDecRow`, `index.html`):** nella schermata di fine regata, sotto le penalità, la riga «Il momento decisivo: 2 posti guadagnati in 20 s.» col pulsante «Guardalo», che apre la moviola 10 s prima del segno (all'inizio del tratto). Se nella regata non hai guadagnato posti (o eri da solo), la riga non c'è. «Rivedi» parte dal solito punto.
+- **Difetto trovato dal collaudo prima del rilascio:** alla prima prova la riga mostrava il momento decisivo **della regata prima** (o niente) in 7 regate su 8: veniva compilata con la schermata finale, ma il segno nasce dopo, all'arrivo del giocatore, e all'inizio di una regata nuova nessuno la nascondeva. Ora si nasconde quando la moviola si azzera (`rivReset`) e si aggiorna appena il segno è calcolato (`finDecAggiorna`, chiamata da `rivDeciso` e da `finShow`).
+- **Misure (`tests/collaudo_bacheca.py`, T3b nuovo):** nelle 4 regate col pilota, Chromium e Firefox: la riga c'è se e solo se c'è il segno, con la stessa scritta; «Guardalo» apre la moviola nel punto atteso; il riquadro di fine regata sta dentro la finestra 1360x650. Non-regressione: `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` invariati, `controllo_commenti.py` OK.
+
 ## 1.3.93 — «Con un amico» anche dalla finale del gioco libero
 
 - **Perché (Ale, 30 nov):** «apro gioco libero, entro in finale ma non c'è il modo per provare la finale con amico». Il «Codice per la finale» (1.3.90) stava solo in «Stagione» → «Con un amico», e quel pulsante spariva col Nazionale scelto.

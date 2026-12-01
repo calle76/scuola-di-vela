@@ -16,7 +16,7 @@
   const rivCount = () => riv.all.length > 1 ? 1 : 0;   // per il pulsante Rivedi: c'è qualcosa da rivedere
 
   // ---- registrazione ----
-  function rivReset(){ riv.all = []; riv.segni = []; riv.acc = 0; riv.nMan = 0; riv.tagliata = false; riv.fine = null; riv.pos1 = []; riv.pAcc = 1; }
+  function rivReset(){ riv.all = []; riv.segni = []; riv.acc = 0; riv.nMan = 0; riv.tagliata = false; riv.fine = null; riv.pos1 = []; riv.pAcc = 1; $("finDecRow").hidden = true; } /* 1.3.94: la riga del momento decisivo della regata prima non resta */
   /* voce 128 (docs/PROPOSTA-VOCE-128.md, pezzo 2; Ale 30 nov: «se è un tasto sulla moviola ok, si può vedere o no»): il momento decisivo è un segno in più, raggiunto con
      «segno dopo»; «Rivedi» parte come prima. Dal via il posto del giocatore ogni secondo (riv.pos1, classifica di ranking()); all'arrivo il tratto di RIV_DEC s in cui ha
      guadagnato più posti diventa un segno. RIV_DEC: ipotesi nostra. Solo con altre barche in acqua; niente segno se non ha mai guadagnato posti */
@@ -24,9 +24,10 @@
   function rivDeciso(){
     const L = riv.pos1; let best = null;
     for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length && L[j][0] - L[i][0] <= RIV_DEC; j++){ const g = L[i][1] - L[j][1]; if (g > 0 && (!best || g > best.g)) best = { g, t0: L[i][0], t1: L[j][0] }; }
-    if (!best) return;
-    riv.segni.push({ label: "Il momento decisivo: " + best.g + (best.g > 1 ? " posti guadagnati" : " posto guadagnato") + " in " + Math.max(1, Math.round(best.t1 - best.t0)) + " s", auto: true, dec: true, t: best.t0 + RIV_PRIMA });
-    riv.segni.sort((a, b) => a.t - b.t);
+    if (best){
+      riv.segni.push({ label: "Il momento decisivo: " + best.g + (best.g > 1 ? " posti guadagnati" : " posto guadagnato") + " in " + Math.max(1, Math.round(best.t1 - best.t0)) + " s", auto: true, dec: true, t: best.t0 + RIV_PRIMA });
+      riv.segni.sort((a, b) => a.t - b.t); }
+    finDecAggiorna(); /* 1.3.94: la riga a fine regata, subito */
   }
   function rivCapture(t, dt){ // a ogni passo della regata, dal conto alla rovescia finché il giocatore non ha finito (o si è ritirato)
     if (!R || (R.phase !== "pre" && R.phase !== "race")) return;
@@ -63,6 +64,14 @@
     riv.pos = rivPosDi((primo ? primo.t : 0) - RIV_PRIMA);   // si parte 10 s prima del primo segno, o 10 s prima dello sparo
     $("finOv").hidden = true; $("movBar").hidden = false; document.querySelector(".panel").classList.remove("fin"); stringi($("standings")); /* 1.2.41: la classifica torna visibile, le righe lunghe si rimisurano */
     rivTacche(); rivMostra(); $("movPlay").focus();   // 1.0.76: il fuoco su Pausa, così lo spazio mette in pausa (su «Chiudi» chiudeva)
+  }
+  /* 1.3.94 (voce 128, pezzo 4; Ale 1 dic: «il momento decisivo non l'ho visto a fine regata»): la schermata finale lo annuncia e «Guardalo» apre la moviola
+     10 s prima del segno, cioe' all'inizio del tratto in cui hai guadagnato posti. «Rivedi» resta com'era */
+  const rivDecSegno = () => riv.segni.find(g => g.dec) || null;
+  function rivApriDec(){
+    const g = rivDecSegno(); if (!g) return;
+    rivApri(); if (!riv.on) return;
+    riv.pos = rivPosDi(g.t - RIV_PRIMA); rivMostra();
   }
   function rivChiudi(){
     if (!riv.on) return;
@@ -109,7 +118,7 @@
     if (!ok.length) return; const g = d > 0 ? ok[0] : ok[ok.length - 1]; riv.pos = rivPosDi(g.t - RIV_PRIMA); riv.playing = true; rivMostra(); };
   const rivPausa = () => { if (!riv.playing && riv.pos >= rivDur()) riv.pos = 0; riv.playing = !riv.playing; rivMostra(); };
   const rivVel = v => { riv.speed = v; rivMostra(); };
-  $("finRev").onclick = rivApri; $("movLargo").onclick = () => rotLargo(!rot.largo); $("movAss").onclick = () => rotAssChiedi(); /* rotta.js si carica dopo */ $("movEsc").onclick = rivChiudi; $("movPrev").onclick = () => rivSegno(-1); $("movNext").onclick = () => rivSegno(1);
+  $("finRev").onclick = rivApri; $("finDec").onclick = rivApriDec; $("movLargo").onclick = () => rotLargo(!rot.largo); $("movAss").onclick = () => rotAssChiedi(); /* rotta.js si carica dopo */ $("movEsc").onclick = rivChiudi; $("movPrev").onclick = () => rivSegno(-1); $("movNext").onclick = () => rivSegno(1);
   $("movPlay").onclick = rivPausa; $("movSpd").onclick = () => rivVel(RIV_VEL[(RIV_VEL.indexOf(riv.speed) + 1) % RIV_VEL.length]);
   $("movPos").oninput = e => { if (!riv.on) return; /* 1.0.60: a moviola chiusa il cursore non fa niente (collaudo_ricarica lo sposta lo stesso) */ riv.playing = false; riv.pos = e.target.value / 1000 * rivDur(); rivMostra(); };
   addEventListener("keydown", e => { // durante la moviola i tasti sono solo suoi: la barca non si guida

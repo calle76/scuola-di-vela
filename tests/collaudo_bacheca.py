@@ -6,6 +6,8 @@
 #   T6 pannello a 1360x650 col caso peggiore (tutte le coppe, 30 finali, tanti amici), Chromium e Firefox.
 #   T3 momento decisivo (pezzo 2, segno sulla moviola): nelle 4 regate di T8, per browser, il segno c'è se e solo se il giocatore ha guadagnato posti in 25 s, ed è nel tratto
 #      col guadagno più grande (ricalcolato qui dai posti registrati); «Rivedi» parte dal primo segno che non è il momento decisivo (o dal via), come prima.
+#   T3b (1.3.94, voce 128 pezzo 4, Ale 1 dic): nelle stesse regate la riga «Il momento decisivo…» a fine regata c'è se e solo se c'è il segno, con la stessa scritta,
+#      «Guardalo» apre la moviola 10 s prima del segno (inizio del tratto), il riquadro di fine regata sta dentro la finestra 1360x650.
 #   T8 un torneo vero col pilota (4 regate): a torneo chiuso «Nuovo in bacheca» elenca la coppa (se sul podio) e i premi di bacPremi, e la bacheca li conta.
 import asyncio, itertools, pathlib, random, sys
 from playwright.async_api import async_playwright
@@ -53,8 +55,11 @@ CORRI = """async () => { const sv = __sv, dt = 1 / 60;
   if (me.fin === null && !me.dnf) return { fallita: "pilota non arrivato" };
   const rv = sv.riv, dec = rv.segni.filter(g => g.dec).map(g => ({ t: g.t, label: g.label })), pos1 = rv.pos1.slice(), t0 = rv.all[0].t;
   const primo = rv.segni.find(g => g.t >= t0 && !g.dec), atteso = Math.min(Math.max((primo ? primo.t : 0) - 10 - t0, 0), rv.all[rv.all.length - 1].t - t0);
+  const riga = document.getElementById("finDecRow"), fo = document.getElementById("finOv").getBoundingClientRect();
+  const dRiga = { vista: !riga.hidden, testo: document.getElementById("finDecTxt").textContent, finDentro: fo.top >= 0 && fo.bottom <= innerHeight && fo.left >= 0 && fo.right <= innerWidth };
+  if (!riga.hidden){ document.getElementById("finDec").click(); dRiga.pos = rv.pos; dRiga.atteso = dec.length ? Math.min(Math.max(dec[0].t - 10 - t0, 0), rv.all[rv.all.length - 1].t - t0) : null; dRiga.aperta = rv.on; document.getElementById("movEsc").click(); }
   document.getElementById("finRev").click(); const inizio = rv.pos; document.getElementById("movEsc").click();
-  document.getElementById("rTor").click(); return { ok: true, dec, pos1, inizio, atteso }; }"""
+  document.getElementById("rTor").click(); return { ok: true, dec, pos1, inizio, atteso, dRiga }; }"""
 def deciso(pos1):
     best = None
     for i in range(len(pos1)):
@@ -113,6 +118,10 @@ async def main():
                 ok3 = ok3 and abs(x["inizio"] - x["atteso"]) < 1e-6 and len(x["pos1"]) > 30
                 print(f"  T3 {nomeB} regata {r + 1}: {len(x['pos1'])} posti registrati, guadagno massimo {b and b[0]}, segno {d and d[0]['label']}, Rivedi da {x['inizio']:.1f} s (atteso {x['atteso']:.1f})")
                 if not ok3: no(f"T3 {nomeB} regata {r + 1}: {b} / {d} / {x['inizio']} {x['atteso']}")
+                q = x["dRiga"]   # T3b (1.3.94, voce 128 pezzo 4): la riga a fine regata se e solo se c'è il segno, stessa scritta, «Guardalo» apre la moviola all'inizio del tratto
+                ok3b = q["vista"] == bool(d) and q["finDentro"] and (not d or (q["testo"] == d[0]["label"] + "." and q["aperta"] and abs(q["pos"] - q["atteso"]) < 1e-6))
+                print(f"  T3b {nomeB} regata {r + 1}: riga {'vista' if q['vista'] else 'nascosta'} «{q['testo']}», Guardalo da {q.get('pos')} (atteso {q.get('atteso')}), riquadro dentro la finestra {q['finDentro']}")
+                if not ok3b: no(f"T3b {nomeB} regata {r + 1}: {q} / {d}")
             v = await pg.evaluate("""() => { const T = __sv.tor, att = __sv.st.bac.premi(T), B = __sv.progress.bacheca, el = document.getElementById('bacNuovi');
               return { pos: T.fine && T.fine.pos, nuovi: T.fine && T.fine.nuovi, att, premi: B.premi, coppe: B.coppe, scritto: el ? el.textContent : null }; }""")
             print(f"T8 {nomeB}: posto {v['pos']}, nuovo in bacheca {v['nuovi']}, premi attesi {v['att']}, bacheca {v['premi']} {v['coppe']}")
