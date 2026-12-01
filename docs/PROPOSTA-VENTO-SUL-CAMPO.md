@@ -121,3 +121,9 @@ SE-001 e SE-002 (F160), dispensa Snipe (F161), parti sul vento delle regole Worl
 - **Si vira quando il vento passa la media, non al primo scarso (F168).** Il pilota di C5 e i rivali della §3 bis devono virare così; oggi la regola del pilota va controllata su questo punto prima della misura.
 - **Cinque tipi di vento (F168):** progressivo, stabile, instabile, pulsante, oscillante. Il gioco ha oscillante e persistente (cioè progressivo); con le tappe 1 e 3 arriva qualcosa di simile al pulsante (zone di pressione). «Instabile» (forza e direzione che cambiano molto, vento leggero) resta fuori: lo si dichiara.
 - **Costa (F170):** le regole fisse («vicino a terra il vento gira a destra») non reggono; il gioco non ha coste, quindi niente da fare. Lo si scrive solo perché non entri in un testo.
+
+## 12. Due articoli scaricati da Ale (1° dicembre, F172 e F173)
+
+- **Sydney 2000 (F173):** con la terra intorno il vento cambia molto in poche centinaia di metri (circa 5 nodi fra due punti della stessa baia). È un appoggio per la tappa 3 (un lato del campo con più vento) e dice che i nostri numeri di mare aperto (F157) sono il caso tranquillo. L'arrivo della brezza (fino a un'ora di vento confuso, partenze rinviate) è un'idea per un giorno speciale, non per questa voce.
+- **Nacra 17 (F172):** il vento misurato a qualche centinaio di metri dalle barche basta già a sbagliare la velocità prevista: un'altra conferma che il vento non è uguale su tutto il campo. Nessun numero su cali o salti.
+- **Restano senza fonte** la profondità del calo (stima nostra 83-95%, §10) e l'anticipo con cui si vede arrivare un salto.
