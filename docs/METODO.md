@@ -111,3 +111,7 @@ Per l'oss. 158 il primo conto (distanza fra i centri, 2,8 m) diceva «sarebbero 
 ## Una scritta che dipende da un dato calcolato dopo si aggiorna quando il dato nasce (1° dicembre 2026)
 
 Nella 1.3.94 la riga del momento decisivo veniva compilata con la schermata finale, ma il segno nasce dopo (all'arrivo del giocatore) e a inizio regata nessuno la nascondeva: mostrava la regata prima in 7 regate su 8. L'ha trovato il collaudo scritto insieme al codice, non io leggendo. Regola: ogni scritta che legge un dato prodotto altrove si aggiorna nel punto in cui il dato nasce e si azzera dove si azzera il dato; il collaudo controlla sempre più regate di fila, non una sola.
+
+## Un numero che viene da un calcolo non si scrive a mano nei testi (1° dicembre 2026)
+
+Nella 1.3.95 i testi dicevano sempre «1 punto» di penalità: vero col torneo a quattro barche, falso dalle regate a sei (1,4), e Ale l'ha visto in classifica. Regola: un valore che il gioco calcola (penalità, punti di chi non arriva, soglie) nei testi si scrive chiamando la stessa funzione del calcolo; nelle lezioni e nel glossario, che sono fissi, si scrivono tutti i casi che il gioco ha.

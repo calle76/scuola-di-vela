@@ -342,7 +342,7 @@
     // penalità: il primo contatto con colpa tua e la prima boa toccata
     const ct = riv.segni.find(g => g.auto && g.label.includes(". Tu, contatto con "));
     if (ct){ const altra = ct.label.split(". Tu, contatto con ")[1].split(":")[0];
-      F.push({ tipo: "penalita", t: ct.t, peso: R.punti ? 20 : R.giri ? 20 : 15, txt: `A ${T(ct.t)} contatto con ${altra}, colpa tua: ${R.punti ? "un punto in più" : R.giri ? "due giri" : "15 s"} (lezioni 12-15).` }); }
+      F.push({ tipo: "penalita", t: ct.t, peso: R.punti ? 20 : R.giri ? 20 : 15, txt: `A ${T(ct.t)} contatto con ${altra}, colpa tua: ${R.punti ? "penalità sul punteggio" : R.giri ? "due giri" : "15 s"} (lezioni 12-15).` }); }
     const bt = riv.segni.find(g => g.auto && g.label.startsWith("Boa toccata"));
     if (bt) F.push({ tipo: "penalita", t: bt.t, peso: 10, txt: `A ${T(bt.t)} hai toccato la boa: ${R.giri ? "un giro" : "una penalità"} (lezione 20).` });
     // bene
@@ -404,7 +404,7 @@
     // penalità: sempre (forza), anche prima del via
     if ((R.need || 0) > c.need){ crDi("arrabbiato", "Penalità: fai i giri subito, lontano dalle altre barche, ognuno con una virata e una strambata (lezione 20).", true); }
     if ((R.done || 0) > c.done && (R.done || 0) >= (R.need || 0) && (R.need || 0) > 0){ crDi("contento", "Giri fatti: ora riparti e riprendi velocità.", true); }
-    if ((me.pp || 0) > c.pp) crDi("arrabbiato", "Contatto con colpa: un punto in più. Ripassa chi ha la precedenza (lezioni 12-15).", true);
+    if ((me.pp || 0) > c.pp) crDi("arrabbiato", "Contatto con colpa: " + penPt() + " in più. Ripassa chi ha la precedenza (lezioni 12-15).", true);
     if ((me.pen || 0) > c.pen) crDi("arrabbiato", "Contatto con colpa: " + Math.round(me.pen - c.pen) + " s di penalità. Ripassa chi ha la precedenza (lezioni 12-15).", true);
     c.need = R.need || 0; c.done = R.done || 0; c.pp = me.pp || 0; c.pen = me.pen || 0;
     if (!c.part && R.t >= 0){

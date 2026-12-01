@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.3.95 — La penalità sul punteggio dice quanto vale davvero
+
+- **Perché (Ale, 1° dic, finale con un amico):** «se la penalità di uno scontro è 1 punto come posso averne 1,4?». Il calcolo era giusto: regola 44.3(c) (F15, testo 2025-2028 riletto): se il bando non dice altro, 20% dei punti di chi non arriva, al decimo; con sei barche chi non arriva prende 7 punti e la penalità vale 1,4. Sbagliati i testi, scritti col torneo a quattro barche (5 punti, penalità 1) e mai aggiornati per le regate a sei.
+- **Cosa cambia (solo testi; calcolo e classifiche identici):** `torDnf` e `penPt` nuove (`js/regate.js`, accanto a `torPunti`); il messaggio al contatto, la riga della regola, la spiegazione prima della regata, la finestra del torneo e la frase del Coach in regata dicono il valore vero («+1,4 punti» con sei barche, «+1 punto» con quattro); nella moviola il Coach dice «penalità sul punteggio». Lezione 21, quiz e glossario: «con quattro barche 1 punto, con sei 1,4».
+- **Difetto trovato nel farlo:** nella finale con l'amico la spiegazione prima della regata contava i punti di chi non arriva senza l'amico (6 invece di 7); ora `torDnf` lo conta, come la classifica.
+- **Causa:** il valore della penalità scritto come numero nei testi invece di essere calcolato come nel punteggio.
+
 ## 1.3.94 — Il momento decisivo annunciato a fine regata (voce 128, pezzo 4)
 
 - **Perché (Ale, 1° dic):** «il momento decisivo della moviola l'avevi già inserito? Non mi pare di averlo visto a fine regata». C'era dalla 1.3.92, ma solo come segno nella moviola, raggiunto con «segno dopo»: nella schermata finale niente lo annunciava. Ale: «mettilo ora se costa poco».
