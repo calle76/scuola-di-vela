@@ -34,6 +34,7 @@
 | 69 | **Più espressioni del Coach:** quali e quando si decide con Ale, le immagini le fa Ale | `PROPOSTA-COACH-ESPRESSIONI.md` | Sonnet |
 | 88 | **Onde nel motore: ferma** (il banco non passa); serve una misura vera di una deriva in onda | `PROPOSTA-ONDE.md`, `sperimentale/onde-88/BANCO-ONDE.md` | Opus |
 | 137 | **Vento diverso sul campo** (Ale, 30 nov: «venti e raffiche si possono migliorare?»): tappa 1 cali (buchi di vento), tappa 2 salto che arriva da sopravento e si vede, tappa 3 lato con più pressione; solo regate lunghe, interruttori spenti = gioco identico. Fonti tutte lette (1° dic, §9). Aspetta il via (consiglio: prima la tappa 1) | `PROPOSTA-VENTO-SUL-CAMPO.md` | Opus |
+| 138 | **La 43.1(a) anche per la regola 13** (oss. 158, Ale 1° dic: «metti in lista»): chi vira perché l'altra, in torto per la 10 o la 11, gli veniva addosso oggi prende la colpa per la 13; nel gioco la 43.1(a) vale solo sulla 16 (1.3.84). **Proposta da scrivere** (Fermata 1), col testo della 43.1(a) da F15 come fonte e il banco delle precedenze come misura | oss. 158, `PROPOSTA-VOCE-105.md` | Opus |
 
 ## 3. Da guardare
 
