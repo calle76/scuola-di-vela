@@ -9,6 +9,7 @@
 - **Tenersi lontano** (definizione): chi ha la precedenza deve poter tenere la sua rotta **senza bisogno di manovrare per evitare l'altra**.
 - **14:** chi ha la precedenza non deve fare niente finché non è chiaro che l'altra non si tiene lontana; poi deve evitare il contatto se ragionevolmente possibile.
 - **43.1(a):** quando una barca, infrangendo una regola, **costringe** un'altra a infrangerne una, l'altra è esonerata.
+- **F177, Caso 30 del Case Book (interpretazione ufficiale, il più vicino al caso di Ale):** una barca che non si teneva lontana (12) fa cambiare mure all'altra, che poi la urta: chi ha cambiato mure è **esonerata per la 43.1(a)** e la colpa resta a chi non si teneva lontana; l'infrazione comincia nel momento in cui l'altra ha bisogno per la prima volta di manovrare. È la versione A qui sotto.
 - **F167 (commento di Perry):** l'esonero vale solo se c'è costrizione; essere nel giusto non basta (esempio: chi viene spinto oltre la linea da una barca in torto deve tornare indietro lo stesso).
 
 **Cosa fa il gioco oggi:** la 43.1(a) c'è dalla 1.3.84 (voce 105), ma **solo per la 16**: se chi ha la precedenza cambia rotta perché l'altra non si teneva lontana (scafi sotto `MARGINE_14` = 1 m, ipotesi nostra), la colpa resta a chi doveva cedere. Per la 13 niente: chi vira prende la colpa, sempre.

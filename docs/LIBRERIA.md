@@ -28,6 +28,7 @@
 | Testo | Stato | Cosa ci risponderebbe | Chi lo cita |
 | --- | --- | --- | --- |
 | D. Dellenbaugh, *Speed & Smarts* n. 094 (manovre a bassa velocità: tenere la barca ferma, girare senza avanzare, ripartire da fermi) | rete: hyse.org non risponde | Come si sta prima del via con una deriva | ricerca del 1° dic |
+| (Il *Case Book* di World Sailing è gratuito: scaricato il 1° dic, F177.) | — | — | — |
 | D. Perry, *Understanding the Racing Rules of Sailing* (libro intero, US Sailing) | libro | Commento a tutte le regole, utile anche per la voce 138 (43.1(a)) | F167 (ne abbiamo due schede) |
 | Diporto Nautico Sistiana, sezione «bruciare il tempo» citata nella dispensa | non trovato (la dispensa la promette nella newsletter) | Modi di consumare il tempo prima del via | F169 |
 | A. Alberti, *Tattica e strategia di regata*, seconda parte («Tattica») | non trovato (annunciata) | Tattica in flotta | F168 |
