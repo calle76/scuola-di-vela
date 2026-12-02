@@ -62,7 +62,7 @@ I nomi dei parametri si fissano nella 114 A e nella 114: **ogni costante nuova n
 
 ## 7. Aperto
 
-- **Partenze anticipate dentro la 114 A?** La proposta 114 A le lascia «invariate» e in `STATO.md` erano fra le cose lasciate così; ma nelle due regate del torneo di Lucio del 1° dic sono 5 partenze dei rivali su 8 (tre a 0,01 s dallo sparo; limite di `collaudo_partenze` per i principianti 30%; F147 1-3% nelle classifiche vere, che contano solo chi non è tornato). Due regate sono poche: si rimisura col banco F6L prima di decidere.
+- **Partenze anticipate dentro la 114 A?** La proposta 114 A le lascia «invariate» e in `STATO.md` erano fra le cose lasciate così; ma nelle tre regate del torneo del 1° e 2 dic (due di Lucio, una di Ale) sono 7 partenze dei rivali su 12 (tutte a 0,01-0,02 s dallo sparo; limite di `collaudo_partenze` per i principianti 30%; F147 1-3% nelle classifiche vere, che contano solo chi non è tornato). Tre regate sono poche: si rimisura col banco F6L prima di decidere.
 - Cosa vede chi gioca: una riga nella scheda («ha imparato a non partire presto») e una frase del Coach a fine stagione (voce 141).
 - Livelli: Deriva per ora, la stessa struttura si riusa per Fiocco e oltre.
 

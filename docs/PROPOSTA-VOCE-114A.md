@@ -31,7 +31,7 @@ Prima dello sparo il rivale ha **tre stati**, con cambi solo per eventi precisi 
 
 **Cosa resta com'è:** il carattere aggressivo (punta chi è mure a sinistra) vale solo nell'avvicinamento; partenze anticipate, rientro e regola 21 invariati; dopo lo sparo la guida di oggi.
 
-**Aggiunta del 2 dicembre (via di Ale ai rivali che imparano, `PROPOSTA-RIVALI-CHE-IMPARANO.md`):** ogni costante qui sotto va riscritta con due estremi, principiante ed esperto, perché la bravura di partenza della voce 82 sposterà il rivale fra i due; e da questa voce si registrano i contatori degli errori di partenza (contatti con colpa, partenze anticipate), senza effetto in acqua. **Aperto:** se le partenze anticipate entrano qui (5 partenze dei rivali su 8 nelle due regate del torneo di Lucio del 1° dic, limite del collaudo per i principianti 30%; due regate sono poche, si rimisura con la F6L).
+**Aggiunta del 2 dicembre (via di Ale ai rivali che imparano, `PROPOSTA-RIVALI-CHE-IMPARANO.md`):** ogni costante qui sotto va riscritta con due estremi, principiante ed esperto, perché la bravura di partenza della voce 82 sposterà il rivale fra i due; e da questa voce si registrano i contatori degli errori di partenza (contatti con colpa, partenze anticipate), senza effetto in acqua. **Aperto:** se le partenze anticipate entrano qui (7 partenze dei rivali su 12 nelle tre regate del torneo del 1° e 2 dic, di Lucio e di Ale; limite del collaudo per i principianti 30%; due regate sono poche, si rimisura con la F6L).
 
 **Interruttore `V114A`, spento di partenza:** a interruttore spento il gioco resta identico al bit.
 
