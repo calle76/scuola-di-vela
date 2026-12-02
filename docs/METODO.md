@@ -115,3 +115,7 @@ Nella 1.3.94 la riga del momento decisivo veniva compilata con la schermata fina
 ## Un numero che viene da un calcolo non si scrive a mano nei testi (1° dicembre 2026)
 
 Nella 1.3.95 i testi dicevano sempre «1 punto» di penalità: vero col torneo a quattro barche, falso dalle regate a sei (1,4), e Ale l'ha visto in classifica. Regola: un valore che il gioco calcola (penalità, punti di chi non arriva, soglie) nei testi si scrive chiamando la stessa funzione del calcolo; nelle lezioni e nel glossario, che sono fissi, si scrivono tutti i casi che il gioco ha.
+
+## Un'idea nuova si innesta su ciò che è già deciso (2 dicembre 2026)
+
+La prima stesura dei «rivali che imparano» (Claude Chat) aggiungeva tre strati nuovi accanto alla bravura della voce 82, già decisa con tetto, crescita e circuiti. Riletta `CARRIERA.md`, bastava dividere la bravura in tre per fase e decidere dove va la stessa crescita: nessuna simulazione da rifare. Regola: prima di proporre un meccanismo nuovo si cerca in `CARRIERA.md`, `DECISIONI.md` e nelle proposte vive quello che già fa metà del lavoro, e ci si innesta.

@@ -60,6 +60,7 @@ Ogni sponsor ha un profilo (chi cerca il risultato, chi la correttezza, chi l'af
 ## 6. I rivali **[deciso, numeri da misurare]**
 
 - Bravura 0-100 per ogni barca, crescita a fine stagione, stesse regole di circuito per tutti: la voce 82 (`PROPOSTA-RIVALI-CHE-CRESCONO.md`), da riscrivere su questa pagina.
+- **Imparano dai propri errori** (Ale, 2 dic): la bravura è divisa in tre, una per fase (partenza, boe, navigazione); la crescita di fine stagione va soprattutto alla fase in cui il rivale ha sbagliato di più (contatti con colpa sua, partenze anticipate, giri alla boa), con la stessa crescita totale e lo stesso tetto. Solo chi corre in acqua con te; gli altri crescono uguali su tutte le fasi. La logica della guida si corregge nel codice, i margini si imparano (`PROPOSTA-RIVALI-CHE-IMPARANO.md`).
 - **Ricambio:** dopo alcune stagioni un rivale smette e arriva un nome nuovo, con poca bravura. Quante stagioni lo sceglie Claude con la simulazione. Chi smette **lo annuncia il Coach** e resta nell'albo e nella storia.
 - **Nomi da due liste**, circa 40 nomi e 40 cognomi senza persone famose, approvate da Ale una volta; i nomi troppo lunghi si accorciano (niente lavoro sui pixel).
 - **[proposta]** Volti: una ventina di «personaggi» col volto fatto da Ale, gli altri con una figura generica; chi diventa un tuo rivale vero può prendere un volto libero.

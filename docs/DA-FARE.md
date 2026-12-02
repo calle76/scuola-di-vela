@@ -31,7 +31,7 @@ La confusione prima del via si vede a ogni regata; i cali di vento non la toccan
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 114 A | **I rivali prima del via, guida a parte** (Ale, 1° dic: «due momenti staccati: partenza e regata»; oss. 158): prima dello sparo il rivale aspetta in una zona, va piano, tiene la posizione, sceglie il punto della linea e accelera negli ultimi secondi; dopo lo sparo la guida di oggi. Primo pezzo della 114, il più visibile (5 contatti e 10 zig-zag in 3 minuti nella regata di Ale). Fonti trovate: F165 (partenza di flotta su derive), F169 (dispensa italiana: settori della linea, arco più indietro al centro, avvicinamenti, buco sottovento doppio), F168, F166, F167; F171 senza numeri utili. **Proposta scritta** (1° dic): tre stati prima del via (attesa in una corsia, avvicinamento, partenza di oggi), chi deve cedere rallenta invece di girare; famiglia nuova F6L del banco (da −150 s). Aspetta il via | `PROPOSTA-VOCE-114A.md` | Opus |
+| 114 A | **I rivali prima del via, guida a parte** (Ale, 1° dic: «due momenti staccati: partenza e regata»; oss. 158): prima dello sparo il rivale aspetta in una zona, va piano, tiene la posizione, sceglie il punto della linea e accelera negli ultimi secondi; dopo lo sparo la guida di oggi. Primo pezzo della 114, il più visibile (5 contatti e 10 zig-zag in 3 minuti nella regata di Ale). Fonti trovate: F165 (partenza di flotta su derive), F169 (dispensa italiana: settori della linea, arco più indietro al centro, avvicinamenti, buco sottovento doppio), F168, F166, F167; F171 senza numeri utili. **Proposta scritta** (1° dic): tre stati prima del via (attesa in una corsia, avvicinamento, partenza di oggi), chi deve cedere rallenta invece di girare; famiglia nuova F6L del banco (da −150 s). **Da aggiungere (2 dic, rivali che imparano):** ogni costante nuova con due estremi, principiante ed esperto; da qui si registrano i contatori degli errori, senza effetto in acqua; aperto se includere le partenze anticipate (5 su 8 nelle due regate di Lucio del 1° dic). Aspetta il via | `PROPOSTA-VOCE-114A.md`, `PROPOSTA-RIVALI-CHE-IMPARANO.md` | Opus |
 
 ## Fase 3 — Vento sul campo
 
@@ -83,7 +83,7 @@ Circuiti, sponsor, curriculum, rivali che crescono, Coach con carattere.
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 103 | **Carriera per tutti i livelli** (forma e ordine decisi il 28 nov): **tappa (a) fatta (1.3.83)**; prossimo il banco (102) e il resto nell'ordine di `CARRIERA.md` §11; ogni tappa con le due fermate | `PROPOSTA-CARRIERA-TAPPA-A.md`, `CARRIERA.md` §10-11 | Opus |
-| 82 | **Rivali che crescono:** ricambio e nomi da due liste decisi (28 nov); la proposta va riscritta su `CARRIERA.md`; restano la scala sopra 50 e le liste dei nomi | `PROPOSTA-RIVALI-CHE-CRESCONO.md`, `CARRIERA.md` §6 | Opus |
+| 82 | **Rivali che crescono e imparano dai propri errori:** ricambio e nomi da due liste decisi (28 nov); **via di Ale (2 dic): tre bravure per fase (partenza, boe, navigazione), la crescita della stagione va soprattutto dove il rivale ha sbagliato** (stessa crescita totale, stesso tetto); dopo la giuria e la 114 A. La proposta va riscritta su `CARRIERA.md`; restano la scala sopra 50 e le liste dei nomi | `PROPOSTA-RIVALI-CHE-CRESCONO.md`, `PROPOSTA-RIVALI-CHE-IMPARANO.md`, `CARRIERA.md` §6 | Opus |
 | 74 | **Storico dei rivali:** fatti passo 1, frase del Coach, marcatura; resta (consigliata) la riga a fine torneo | `PROPOSTA-STORICO-RIVALI.md`, `PROPOSTA-MARCATURA.md` | Opus |
 | 101 | **Oss. 156, marcatura:** decisa nel brainstorming (28 nov): marcano i 2-3 rivali veri della storia e il Coach lo dice quando comincia; si fa con la storia (voce 103, tappa 5) | `CARRIERA.md` §7, `PROPOSTA-MARCATURA.md` | Opus |
 | 59 | **Coach: domanda e manovra a fine regata:** in Deriva, dentro la voce 103 (dopo il banco) | `CARRIERA.md` §5, `PROPOSTA-COACH-REGISTRATORE.md` fasi 3-4 | — |
@@ -119,6 +119,12 @@ Deriva finita, manuale, uscita verso il Fiocco.
 | 31 | **Fonti F86-F102:** cono d'ombra in poppa forse troppo lungo; idee per bolina, lezioni, circuiti | `FONTI-PUBBLICHE.md` | — |
 | 136 | **Più lezioni sui salti di vento** (Ale, 30 nov: «si sente il bisogno di cambiare mure? come valuto?»): prima una misura col pilota (virare sugli scarsi conviene? quanto?), poi scenari brevi con spiegazioni. **Resta un'idea.** Se partisse, sarebbe un **fork**: una cosa a parte, staccata dal gioco, che dal gioco prende solo quello che serve | `IDEA-LEZIONI-SALTI.md` | — |
 | 129 | **Livelli dopo il Fiocco: Gennaker e Tattica** (Ale, 30 nov): stessa struttura di Deriva (circuiti, sponsor, finale, Coach) più lezioni mirate per imparare a portare quella barca. Il Gennaker vuole prima un prototipo della fisica, come il Fiocco; per Tattica (equipaggio da tre) la barca è da scegliere | `DECISIONI.md` (9 e 30 nov), `DUBBI-E-RICERCHE.md` §6 | — |
+
+## Idee per dopo (fuori dal piano)
+
+| # | Cosa | Dove | Mod. |
+| --- | --- | --- | --- |
+| 143 | **Edizione 3D** (Ale, 1° dic): seconda visuale nello stesso gioco, la vista dall'alto resta; prima un prototipo piccolo in `sperimentale/` (fluidità sui PC di Ale e Lucio), poi si decide; alla fine, versione da regalo con CD, libretto, custodia e copertina | — | Opus |
 
 ## Le fai tu, Ale
 
