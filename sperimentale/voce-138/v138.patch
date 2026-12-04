@@ -12,7 +12,7 @@ index 64b736f..0caf404 100644
      frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
      briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
 diff --git a/js/regate.js b/js/regate.js
-index bfe8de9..41da1d3 100644
+index bfe8de9..cb6ab22 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -877,6 +877,8 @@
@@ -28,7 +28,7 @@ index bfe8de9..41da1d3 100644
    }
    function prua16(b){ const s = b.storiaH; if (!s || !s.length) return null; for (const [t, h] of s) if (R.t - t <= T15 + 1e-9) return h; return s[s.length - 1][1]; }
    // come chiCede, più le regole 15 e 16 nelle regate di Deriva; .base è la precedenza di base (10-13). guida (1.3.56): le decisioni dei rivali, senza la regola 18 (versione B della voce 49, a parte)
-+  /* 1.3.96 (voce 138, docs/PROPOSTA-VOCE-138.md §2 e §7; F15 43.1(a), F177 casi 30 e 50): chi prende la colpa (per la 13, la 10, la 11, la 12 o la 16) ed era
++  /* 1.3.96 (voce 138, docs/PROPOSTA-VOCE-138.md §2 e §7; F15 43.1(a), F177 casi 30 e 50): chi prende la colpa (per la 13, la 10, la 11, la 12, la 15 o la 16) ed era
 +     in manovra negli ultimi T15 s e' esonerata se, nell'istante in cui ha cominciato a girare, aveva la precedenza sull'altra (10, 11 o 12) e l'altra non si
 +     teneva lontana: con tutte e due dritte, prua e velocita' di allora, gli scafi sarebbero passati entro T15 s a meno di MARGINE_14 m (la misura di distScafi).
 +     La colpa va all'altra con la regola di allora. Inizio della manovra: andando indietro nella storia, il primo campione da cui la prua gira di almeno
@@ -62,7 +62,7 @@ index bfe8de9..41da1d3 100644
 +  }
    function chiCede1516(A, B, guida){
 +    const c = chiCede1516v(A, B, guida);
-+    if (!V138 || guida || !R.r1516 || !(c.regola >= 10 && c.regola <= 16) || c.regola === 14 || c.regola === 15) return c;
++    if (!V138 || guida || !R.r1516 || !(c.regola >= 10 && c.regola <= 16) || c.regola === 14) return c;
 +    const K = c.cede, O = K === A ? B : A, e = esonero138(K, O);
 +    return e ? { cede: O, regola: e.regola, base: c.base || c, e138: e } : c;
 +  }

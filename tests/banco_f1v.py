@@ -5,7 +5,8 @@
 # d: distanza fra le linee di chiglia (la misura di distScafi e di MARGINE_14) prevista a rotta e velocità costanti per T15 s dall'istante della manovra,
 #    calcolata QUI in Python, non dal gioco (il metro non dipende da ciò che si misura).
 # Parametri (ipotesi nostre): velocità 2,3 m/s ±10%; incrocio a dA = 8-20 m da A; B sfasata di s = -14..14 m (prima prova su 20 semi con -7..7: quasi tutte d = 0, allargata prima di misurare) lungo la sua rotta (s > 0: passerebbe davanti);
-#    manovra fra 0,5 e 4,5 s prima dell'incrocio; virata a 20°/s fino a 45° sulle mure nuove con velocità all'80%; poggiata di 35° a 10°/s.
+#    manovra fra 4,5 s prima e 1,5 s dopo l'incrocio (primo giro sui semi di guardia con 0,5-4,5 s prima: nessun contatto dopo la virata con d > 2 m, T1 non
+#    passava; allargata e dichiarata); virata a 20°/s fino a 45° sulle mure nuove con velocità all'80%; poggiata di 35° a 10°/s.
 # Semi: 25501-26300 per guardare, 26301-27100 per la conferma (scritti nella proposta). Uso: python tests/banco_f1v.py --semi 25501-25600  (BROWSER=firefox)
 import asyncio, json, math, os, pathlib, random, sys
 QUI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(QUI))
@@ -29,7 +30,7 @@ def previsione(pa, ha, ua, pb, hb, ub):
 def scena(seme):
     r = random.Random(seme)
     uA, uB, dA, s = 2.3 * r.uniform(0.9, 1.1), 2.3 * r.uniform(0.9, 1.1), r.uniform(8, 20), r.uniform(-14, 14)
-    tipo = "poggia" if r.random() < 0.25 else "vira"; T = dA / uA; tm = max(0.3, T - r.uniform(0.5, 4.5))
+    tipo = "poggia" if r.random() < 0.25 else "vira"; T = dA / uA; tm = max(0.3, T - r.uniform(-1.5, 4.5))
     fa, fb = fwd(-45), fwd(45); X = (fa[0] * dA, fa[1] * dA); lb = uB * T - s
     pa, pb = (0.0, 0.0), (X[0] - fb[0] * lb, X[1] - fb[1] * lb)
     d = previsione((pa[0] + fa[0] * uA * tm, pa[1] + fa[1] * uA * tm), -45, uA, (pb[0] + fb[0] * uB * tm, pb[1] + fb[1] * uB * tm), 45, uB)
