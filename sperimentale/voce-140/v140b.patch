@@ -1,0 +1,58 @@
+diff --git a/js/avvio.js b/js/avvio.js
+index a1696e7..f75dd6e 100644
+--- a/js/avvio.js
++++ b/js/avvio.js
+@@ -39,7 +39,7 @@
+     suoni: { reg: suoniReg, val: suoniVal, agg: suoniAgg, imposta: suoniImposta, get liv(){ return suoniLiv; }, vol: z => zoomVol(z), get mondo(){ return sMondo ? sMondo.gain.value : null; }, get attivi(){ return suoniAttivi(); }, get fonte(){ return suoniFonte; }, get decodificaMs(){ return sReg ? sReg.ms : null; }, get ambFonte(){ return sAmbFonte; }, get ambMs(){ return sAmbMs; }, muta: suoniMuta, suona, gabbiano: () => sGabbiano(), scricchiolio: h => sScricchiolio(h), reset: seme => { sGabb = sScr = null; if (seme !== undefined) sSeme = seme; }, get master(){ return sMaster; }, get actx(){ return actx; } }, // 1.2.5; fonte e decodifica 1.2.7
+     openItem, chiCede, hullWorld, hullOverlap, estraiEsame, meriti, torPunti, torSerie, torChiudi, torEsci, torApri, get tor(){ return tor; }, startSpots, st: { nuova: stNuova, chiudi: stChiudiTappa, classifica: stClassifica, frasi: stFrasi, estrai: stEstrai, forza: stForza, mostra: stMostra, B: ST_B, ordine: stOrdine, codice: stCodice, leggi: stLeggiCodice, file: stFile, carica: stCarica, riprendi: stRiprendi, amico: stAmicoMostra, torNuovo: S => torNuovo(S), dodicesimo: stDodicesimo, nazAperto: stNazAperto, showMenu, fin: { nuova: () => torNuovoFinale(), carica: finCarica, file: finFile, risV: torRisV, ghost: () => finAmicoGhost(), primo: finPrimo, attende: finAttende }, bac: { premi: bacPremi, torneo: bacTorneo, stagione: bacStagione, mostra: bacMostra, coppa: bacCoppa } }, /* 1.2.36, collaudo_stagione */ set triL(v){ TRI_L = v; }, lay: m => { LAY_MARG = m; }, ombra: v => { OMBRA = !!v; }, ombraDi, ombraDir, down: e => { DOWN_E = e; }, vmgPoppa, layDir, layVisibile, apriEsercizio, get LESSONS(){ return LESSONS; }, rotLay, rotRiga, get progress(){ return progress; }, nomeSet, nomeGet, rot, rotFili, rotLargo, get riv(){ return riv; }, rotCalcola, rotAssoluta, rotBoa1Da, envTwd: () => env.twd, fromWF, envTwdAdd: d => { env.twd = norm360(env.twd + d); }, setGusts, rotLatiBarca, rotSpiega, rotTesto, rotRaffiche, ventoDa, norm180, ripos: (x, t) => { X_RIPOS = x; if (t !== undefined) T_RIPOS = t; }, gustLevel: () => gustLevel, salti: () => !!shiftSt, boa: (p, q, m, r) => { PASSO_M = p ?? 3; SOPRA_M = q ?? 2; M_DIR = m == null ? 3 : (m < 0 ? null : m); R_DIR = r ?? 15; }, windAt, envTws: () => env.tws, showStep, setShifts, // setShifts(null): i collaudi del timone e del boma misurano senza salti di vento (1.0.28)
+     completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
+-    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
++    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
+     run: (dt, n) => { for (let k = 0; k < n; k++){ simulate(dt, curStep()); simTime += dt; sesTick(dt, true); } }, ses,
+     frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
+     briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
+diff --git a/js/regate.js b/js/regate.js
+index 7e2c58e..4693f7a 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -968,6 +968,7 @@
+      gradi/s fino a G_MAX gradi, alla sua velocita'; H fa quello che ha fatto (storiaS) e poi dritta per T_DOPO s. Se gli scafi restano a MARGINE_14 m o piu'
+      (la misura di distScafi), K aveva spazio per tenersi lontana: la colpa e' sua, con la regola di base. Ipotesi nostre: T_REAZ, W_MAN, G_MAX, DH140, T_DOPO.
+      V140 false: come fino alla 1.3.96 */
++  let V140B = true;
+   let V140 = true, T_REAZ = 1.5, W_MAN = 15, G_MAX = 40; /* 1.3.98: T_REAZ da 1 a 1,5 s (Ale: «un secondo mi sembra poco per un essere umano»; F178, reazione a una sorpresa circa 1,5 s) */ const DH140 = 2, T_DOPO = 1;
+   function statoA(s, t){ /* stato di una storia al tempo t, interpolato fra i campioni (dritto oltre l'ultimo) */
+     let k = 0; while (k < s.length - 1 && s[k + 1][0] <= t) k++;
+@@ -995,6 +996,24 @@
+   function chiCede1516(A, B, guida){
+     let c = chiCede1516v(A, B, guida);
+     if (guida || !R.r1516) return c;
++    /* 1.3.99 (voce 140 B, docs/PROPOSTA-VOCE-140.md; F15 43.1(b), F177 caso 93): col debito della 18 aperto, chi ha diritto allo spazio e' esonerata solo
++       se naviga dentro lo spazio che le serve per girare la boa. Se negli ultimi T15 s ha girato la prua di almeno G16 verso l'altra e lontano dalla boa,
++       e senza la 18 la colpa sarebbe sua per la 15 o la 16 (per la 16: e l'altra non aveva spazio per scansarsi, la prova della parte A), la colpa e' sua.
++       Solo giuria e semaforo. V140B false: come nella 1.3.98 */
++    if (V140B && c.regola === 18){
++      const Dv = c.cede, D = Dv === A ? B : A, mk = boaDi(D), h0 = prua16(D);
++      if (mk && h0 !== null && Math.abs(norm180(D.S.h - h0)) >= G16){
++        const bO = bearingTo(D.S, Dv.S), bM = bearingTo(D.S, mk);
++        const versoAltra = Math.abs(norm180(bO - D.S.h)) < Math.abs(norm180(bO - h0)), viaDallaBoa = Math.abs(norm180(bM - D.S.h)) > Math.abs(norm180(bM - h0));
++        if (versoAltra && viaDallaBoa){
++          const z = R18, m16 = R.r16 ? Object.assign({}, R.r16) : null; R18 = false; const c2 = chiCede1516v(A, B); R18 = z; if (m16) R.r16 = m16; /* senza la 18, senza toccare la memoria della 16 */
++          if (c2.cede === D && (c2.regola === 15 || c2.regola === 16)){
++            const e = c2.regola === 16 ? provaSpazio(D, Dv) : null;
++            if (!e || !e.spazio) return { cede: D, regola: c2.regola, base: c.base, e140b: true };
++          }
++        }
++      }
++    }
+     if (V140 && c.regola === 16){ const H = c.cede, K = H === A ? B : A;
+       /* 16.2 (F15): l'altra, a mure diverse, sta passando a poppa di H (rotte che si incrociano, K dietro il traverso di H): H non deve cambiare rotta se cosi'
+          l'altra dovrebbe subito cambiare la sua, anche se potrebbe farlo; la prova dello spazio non vale (collaudo_regole_15_16, 16a e S2; caso 92) */
+@@ -1302,6 +1321,7 @@
+               21.2: v("stavi", "stava") + " scontando una penalità e " + v("dovevi", "doveva") + " lasciare strada a chi non la scontava" })[cc.regola] + " (regola " + cc.regola + ")" +
+       /* 1.3.97 (voci 138 e 140 A): il perche' del verdetto quando la giuria ha guardato gli ultimi secondi (F15 16.1 e 43.1(a), parafrasate) */
+       (cc.e140 ? ": l'altra barca ha cambiato rotta, ma " + v("ti", "le") + " lasciava lo spazio per scansar" + v("ti", "si") + " reagendo subito (regola 16.1)" : "") +
++      (cc.e140b ? ": " + v("avevi", "aveva") + " diritto allo spazio alla boa, ma " + v("hai", "ha") + " girato verso l'altra barca e lontano dalla boa, fuori da quello spazio (regola 43.1(b))" : "") +
+       (cc.e138 ? ": l'altra barca ha manovrato perché " + v("non ti tenevi", "non si teneva") + " lontan" + v("o", "a") + ", ed è esonerata (regola 43.1(a))" : "");
+   }
+   /* 1.3.85 (voce 106, docs/PROPOSTA-VOCE-106.md): un contatto finisce anche quando gli scafi si separano di D_STACCO m (prima solo con i centri oltre 8 m): un tocco
