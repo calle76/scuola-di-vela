@@ -1,5 +1,5 @@
 diff --git a/js/regate.js b/js/regate.js
-index e17d964..45c5374 100644
+index e17d964..5333bc3 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -1311,6 +1311,33 @@
@@ -21,7 +21,7 @@ index e17d964..45c5374 100644
 +  }
 +  function errZigzag(){
 +    for (const b of R.boats){
-+      if (b.me || Math.round((R.t + R.cd) * 60) % 6 !== 2) continue; /* gli istanti delle righe del registratore: ogni 6 passi, sfasati di 2 (t = …,03 nei file) */ const H = b.zzH || (b.zzH = []); H.push([R.t, b.S.h]); while (R.t - H[0][0] > ZZ_T + 0.5) H.shift();
++      if (b.me || Math.round((R.t + R.cd) * 60) % 6 !== 2) continue; /* gli istanti delle righe del registratore: ogni 6 passi, sfasati di 2 (t = …,03 nei file) */ const H = b.zzH || (b.zzH = []); H.push([R.t, Math.round(b.S.h)]); /* la prua al grado, come nel file */ while (R.t - H[0][0] > ZZ_T + 0.5) H.shift();
 +      const c = b.cedeA ? R.boats.indexOf(b.cedeA) : -1, p = b.zzC === undefined ? -1 : b.zzC; b.zzC = c;
 +      if (c === p) continue;
 +      for (const x of [p, c]){
