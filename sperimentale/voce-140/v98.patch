@@ -92,7 +92,7 @@ index 4806482..7e2c58e 100644
        if (TOAST_LOG) (R.contLog = R.contLog || []).push({ t: R.t, i, j, vir: [A, B].map(x => x.virT === undefined ? 1e9 : R.t - x.virT), go: [A, B].map(x => x.tGo === undefined ? 1e9 : R.t - x.tGo) }); // 1.3.11: per le misure (solo #collaudo)
        // mure di ciascuna col vento nel suo punto
 diff --git a/js/suoni.js b/js/suoni.js
-index caee4cb..a7decbc 100644
+index caee4cb..355245a 100644
 --- a/js/suoni.js
 +++ b/js/suoni.js
 @@ -170,7 +170,7 @@
@@ -109,7 +109,7 @@ index caee4cb..a7decbc 100644
      if (n.es === "ok" && p.es !== "ok") suona("passo");
      if (!n.R) return;
 -    for (const k in n.contatti) if (n.contatti[k] !== p.contatti[k]) suona("contatto");
-+    if (n.nTocchi > p.nTocchi) suona("contatto"); /* 1.3.98: a ogni tocco fra due scafi (R.nTocchi, regate.js), non solo ai contatti con la penalita' */
++    for (let k = p.nTocchi; k < n.nTocchi; k++) suona("contatto"); /* 1.3.98: a ogni tocco fra due scafi (R.nTocchi, regate.js), non solo ai contatti con la penalita' */
      if (n.nBoa > p.nBoa) suona("boa");
      n.fin.forEach((f, i) => { if (f && !p.fin[i]) suona("arrivo"); });
      if (n.flag && p.flag) suoniBandiere(p.flag, n.flag);
