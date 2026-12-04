@@ -5,9 +5,10 @@
 #   cPre      «contatto_barche … colpa X» prima dello sparo;            cDopo + cBoa  gli stessi dopo lo sparo (il file non ha la distanza dalla boa: la
 #   ocs       «avv_ocs X» entro 0,2 s dallo sparo;                                    divisione fra boa e lontano non si controlla, semplificazione dichiarata)
 #   zzPre, zz gli episodi Z di tests/leggi_regate.py (prima e dopo lo sparo)
+# Nel file le barche si chiamano col colore: si traducono con l'intestazione «# barche:» (corretto dopo il primo giro su GitHub, che dal file contava zero per tutti).
 # C1: tutti i contatori uguali e almeno 20 errori in tutto (se no il controllo non ha misurato niente).
 # Uso: python tests/collaudo_contatori.py --semi 1-13 [--lungo]      (BROWSER=firefox; RADICE=copia del gioco)
-import asyncio, collections, json, os, pathlib, sys
+import asyncio, collections, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import leggi_regate as LR
 ROOT = pathlib.Path(os.environ.get("RADICE") or pathlib.Path(__file__).resolve().parent.parent)
@@ -29,8 +30,12 @@ CORSA = """([k, seme, lungo]) => {
   for (let j = 0; j < 30; j++){ sv.run(dt, 1); raccogli(); }
   return { righe, err: Object.fromEntries(R.boats.filter(b => !b.me).map(b => [b.name, b.err || null])), ver: !!sv.R.boats.some(b => b.err !== undefined) || R.t > 0 }; }"""
 
+def colori(righe):  # nel file le barche hanno il colore («Rossa = Luca Ravasi (normale)» nell'intestazione), nel gioco il nome del rivale
+    h = next((r for r in righe if r.startswith("# barche:")), "")
+    return {nome.strip(): col for col, nome in re.findall(r"(\w+) = ([^,(]+?) \(", h)}
+
 def dal_file(righe, nomi):
-    c = {x: dict(cPre=0, dopo=0, ocs=0, zzPre=0, zz=0) for x in nomi}
+    col = colori(righe); c = {col.get(x, x): dict(cPre=0, dopo=0, ocs=0, zzPre=0, zz=0) for x in nomi}
     for r in righe:
         p = r.split()
         if len(p) < 3 or p[0] != "E": continue
@@ -43,7 +48,7 @@ def dal_file(righe, nomi):
     ep, _ = LR.nuove(righe)
     for e in ep:
         if e["s"] == "Z" and e["chi"][0] in c: c[e["chi"][0]]["zzPre" if e["t"] < 0 else "zz"] += 1
-    return c
+    return {x: c[col.get(x, x)] for x in nomi}
 
 async def main():
     from playwright.async_api import async_playwright
