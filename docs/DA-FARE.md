@@ -14,13 +14,13 @@ Lista e documenti in ordine prima di cominciare.
 
 ## Fase 1 — Giuria giusta
 
-È il metro con cui si misura tutto il resto: prima il banco coi casi ufficiali, poi le correzioni.
+È il metro con cui si misura tutto il resto: prima il banco coi casi ufficiali, poi le correzioni. **139 fatta il 4 dic** (`PROPOSTA-VOCE-139.md` «Esito»; `tests/collaudo_casi.py`): 31 scene da 24 casi, 21 concordano, 5 no, 3 no perché il gioco giudica solo i contatti, 2 instabili.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 139 | **Banco di prova della giuria coi casi ufficiali** (Ale, 1° dic: «sfruttarlo il più possibile»): circa 40 casi del Case Book di World Sailing (F177) diventano scene; la giuria del gioco deve dare la colpa come la decisione ufficiale. Prima i casi su 10-16 e 43 (una ventina), poi la 18. Trovate già tre lacune (casi 30-51, 88, 123) | `CASE-BOOK-MAPPA.md` | Opus |
-| 138 | **La 43.1(a) anche per la regola 13** (oss. 158, Ale 1° dic: «metti in lista»): chi vira perché l'altra, in torto per la 10 o la 11, gli veniva addosso oggi prende la colpa per la 13; nel gioco la 43.1(a) vale solo sulla 16 (1.3.84). **Proposta scritta** (1° dic): esonero se, quando chi vira comincia a girare, l'altra non si teneva lontana (scafi previsti sotto 1 m, nessuna costante nuova); nel caso di Ale gli scafi sarebbero passati a 0,3-0,4 m. Aspetta il via | `PROPOSTA-VOCE-138.md` | Opus |
-| 140 | **Giuria che riesamina** (domanda di Ale, 1° dic: «una giuria più intelligente, che verifichi con più calma prendendo dalla registrazione»): al contatto un giudizio provvisorio, poi la giuria rilegge gli ultimi secondi e decide con le regole complete (chi doveva tenersi lontano e da quando, chi ha cambiato rotta, chi era costretto). Da progettare insieme al 139, che le fa da prova | — | Opus |
+| 138 | **La 43.1(a) anche per la regola 13** (oss. 158, Ale 1° dic: «metti in lista»): chi vira perché l'altra, in torto per la 10 o la 11, gli veniva addosso oggi prende la colpa per la 13; nel gioco la 43.1(a) vale solo sulla 16 (1.3.84). **Proposta scritta** (1° dic): esonero se, quando chi vira comincia a girare, l'altra non si teneva lontana (scafi previsti sotto 1 m, nessuna costante nuova); nel caso di Ale gli scafi sarebbero passati a 0,3-0,4 m. Aspetta il via **Banco 139 (4 dic):** la 43.1(a) manca anche per la 10 e la 11 (casi 30 e 51: chi è costretta da un'altra prende la colpa); da allargare qui | `PROPOSTA-VOCE-138.md` | Opus |
+| 140 | **Giuria che riesamina** (domanda di Ale, 1° dic: «una giuria più intelligente, che verifichi con più calma prendendo dalla registrazione»): al contatto un giudizio provvisorio, poi la giuria rilegge gli ultimi secondi e decide con le regole complete (chi doveva tenersi lontano e da quando, chi ha cambiato rotta, chi era costretto). Da progettare insieme al 139, che le fa da prova **Banco 139 (4 dic):** la 16 del gioco è più severa del regolamento (casi 13, 46, 105: orzate che per il caso lasciano spazio, per il gioco no; numeri nei casi 25 e 75: 30° in due lunghezze e 45° in tre lasciano spazio); la 18 col debito aperto non guarda se l'altra naviga dentro lo spazio (caso 93). `collaudo_casi` misura ogni proposta | `PROPOSTA-VOCE-139.md` | Opus |
+| 139b | **Banco dei casi, boa di poppa:** casi 2, 12, 25, 59, 63, 75 (regola 18 alla boa di poppa) come scene sul triangolo, che ha la seconda boa; poi 95, 114, 118, 146, 147, 149. Il bastone ha solo la boa di bolina | `CASE-BOOK-MAPPA.md` | Opus |
 
 ## Fase 2 — Partenza ordinata
 

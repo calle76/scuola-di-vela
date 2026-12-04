@@ -57,6 +57,10 @@ Legenda della colonna «nel gioco»: **sì** la giuria del gioco lo fa già; **n
 
 **Esclusi dalla tabella perché il gioco non ha quella situazione:** ostacoli e spazio per virare a un ostacolo (casi 11, 41, 43, 49, 117: regole 19 e 20), attrezzatura fuori posizione (77, 91), contatti voluti e regola 2 (73, 74), bandiera nera (65, 96, 111), danni e proteste (19, 107, 128). In tutto sono 15.
 
+## Il banco (voce 139, 4 dicembre 2026)
+
+24 di questi casi sono diventati 31 scene di `tests/banco_casi.py`: **21 concordano** con la decisione ufficiale, **5 no** (13, 30, 51, 23 al giardinetto rovescio, 93 alla boa), **3 no perché il gioco giudica solo i contatti** (50, 88, 46), **2 instabili** (46 col contatto, 105). Dettagli e cause: `PROPOSTA-VOCE-139.md` «Esito». Restano da fare le scene della boa di poppa (2, 12, 25, 59, 63, 75: servono sul triangolo) e 95, 114, 118, 140, 146, 147, 149.
+
 ## Cosa ne viene per il gioco
 
 1. **Un banco di prova della giuria (voce nuova 139):** i circa 40 casi con «S» diventano scene del banco (posizioni, rotte e velocità prese dai disegni dei casi, misurate a occhio e dichiarate); la giuria del gioco deve dare la colpa come la decisione ufficiale. Si comincia dai casi sulle regole 10-16 e 43 (una ventina), poi la 18.

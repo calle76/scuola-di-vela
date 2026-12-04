@@ -1,0 +1,255 @@
+{
+ "c87": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "P 10": 16
+  }
+ },
+ "c123": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "P 10": 16
+  }
+ },
+ "c26": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "P 10": 16
+  }
+ },
+ "c99": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "P 10": 16
+  }
+ },
+ "c50": {
+  "esito": "NON concorda (solo contatti)",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "-": 16
+  }
+ },
+ "c50c": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "P 10": 16
+  }
+ },
+ "c88": {
+  "esito": "NON concorda (solo contatti)",
+  "ok": 15,
+  "val": 15,
+  "colpe": {
+   "-": 15
+  }
+ },
+ "c88c": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "P 10": 16
+  }
+ },
+ "c7": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "W 11": 16
+  }
+ },
+ "c14": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "W 11": 16
+  }
+ },
+ "c13": {
+  "esito": "NON concorda",
+  "ok": 0,
+  "val": 16,
+  "colpe": {
+   "A 15": 2,
+   "A 16": 14
+  }
+ },
+ "c46": {
+  "esito": "NON concorda (solo contatti)",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "-": 16
+  }
+ },
+ "c46c": {
+  "esito": "instabile",
+  "ok": 4,
+  "val": 16,
+  "colpe": {
+   "L 16": 12,
+   "W 11": 4
+  }
+ },
+ "c24a": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "B 15": 16
+  }
+ },
+ "c24b": {
+  "esito": "concorda",
+  "ok": 14,
+  "val": 14,
+  "colpe": {
+   "A 11": 14
+  }
+ },
+ "c53": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "-": 16
+  }
+ },
+ "c53c": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "L 11": 4,
+   "L 15": 12
+  }
+ },
+ "c93": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "L 15": 16
+  }
+ },
+ "c30": {
+  "esito": "NON concorda",
+  "ok": 0,
+  "val": 16,
+  "colpe": {
+   "A 10": 16
+  }
+ },
+ "c51c": {
+  "esito": "NON concorda",
+  "ok": 0,
+  "val": 16,
+  "colpe": {
+   "MW 11": 16
+  }
+ },
+ "c27": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "AS 13": 16
+  }
+ },
+ "c6": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "-": 16
+  }
+ },
+ "c17": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "-": 16
+  }
+ },
+ "c92": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "S 16": 16
+  }
+ },
+ "c105": {
+  "esito": "instabile",
+  "ok": 11,
+  "val": 16,
+  "colpe": {
+   "P 10": 11,
+   "S 16": 5
+  }
+ },
+ "c23": {
+  "esito": "concorda",
+  "ok": 14,
+  "val": 14,
+  "colpe": {
+   "PW 10": 14
+  }
+ },
+ "c23b": {
+  "esito": "NON concorda",
+  "ok": 0,
+  "val": 15,
+  "colpe": {
+   "S 11": 15
+  }
+ },
+ "c9": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "P 10": 16
+  }
+ },
+ "c81": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "A 13": 16
+  }
+ },
+ "c15": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "A 13": 16
+  }
+ },
+ "c93b": {
+  "esito": "NON concorda",
+  "ok": 1,
+  "val": 16,
+  "colpe": {
+   "L 15": 1,
+   "W 18": 15
+  }
+ }
+}
