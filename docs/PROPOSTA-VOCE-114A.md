@@ -1,13 +1,15 @@
 # Proposta: i rivali prima del via, guida a parte (voce 114 A)
 
-*Fermata 1, 1° dicembre 2026 (Opus, in autonomia mentre Ale è assente). Idea di Ale (1° dic): «due momenti staccati: partenza e regata, in cui i rivali sanno di dover aspettare e prepararsi per il via, cosa molto diversa dal cercare di arrivare alla boa il più velocemente possibile». Nata dall'oss. 158. Nessun codice nel gioco finché non c'è il via.*
+*Fermata 1, 1° dicembre 2026 (Opus, in autonomia mentre Ale è assente); **riscritta il 4 dicembre** (Opus, gioco alla 1.4.0): costanti a due estremi, contatori degli errori, partenze anticipate, giuria nuova. Idea di Ale (1° dic): «due momenti staccati: partenza e regata, in cui i rivali sanno di dover aspettare e prepararsi per il via, cosa molto diversa dal cercare di arrivare alla boa il più velocemente possibile». Nata dall'oss. 158. Nessun codice nel gioco finché non c'è il via.*
 
-## 1. Com'è oggi (letto in `js/regate.js`, `aiControl`, 1.3.93)
+## 1. Com'è oggi (letto in `js/regate.js`, `aiControl`; riletto il 4 dic sulla 1.4.0: il blocco della partenza non è cambiato)
 
 - **La fase prima del via ha già un pezzo suo**, ma solo negli ultimi 45 s: punto d'attesa 1,5 lunghezze dietro la linea, frenata con la vela che sbatte (`hold`), simulazione della propria partenza quattro volte al secondo e partenza per essere sulla linea allo zero (1.0.16, `PROPOSTA-PARTENZE.md`).
 - **Prima di −45 s** il rivale va verso un punto d'attesa 6 lunghezze dietro la linea **con la guida generale**, quella fatta per andare alla boa: bordi, poppa a piena velocità, virate e strambate quando servono. Nella regata di Ale (oss. 158) a −1:55 la Rossa scendeva in poppa a 6 nodi in mezzo alle altre.
 - **Chi cede a chi** è la stessa logica della regata (`cedeAvv1b`): previsione a velocità costante rifatta a ogni passo, scostamento di rotta. Prima del via le barche sono lente, vicine e girano in tutte le direzioni: la previsione cambia di continuo e nasce lo zig-zag (10 nella regata di Ale in 3 minuti; voci 104 e 114).
 - Le regole 15 e 16 nella guida dei rivali valgono solo dopo lo sparo (1.3.56); la giuria le applica sempre.
+- **La giuria è cambiata dopo la prima stesura** (1.3.96-1.4.0): 43.1(a) per chi vira o cambia rotta costretta, «prova dello spazio» per la 16, 43.1(b) alla boa, esonero di chi è spinta da una terza. Vale anche prima del via, quindi i contatti di oggi si misurano di nuovo sulla 1.4.0 (le misure del banco qui sotto sono del 30 nov, sulla giuria vecchia).
+- **Principianti ed esperti oggi** differiscono, nella partenza, solo nel margine sul via (`startM`: 1,5 ± 1,5 s contro 0,5 ± 0,5 s; nel torneo spostato dal tratto «partenza» del rivale, `aiTratti`). Tutto il resto del blocco è uguale per tutti.
 
 **Cosa dice il banco (tappa 3, 30 nov, famiglia F6, 3 rivali da −45 s):** prima del via le regole più usate nei contatti sono la **15 (91) e la 13 (67) su 262**: barche che cambiano mure o virano nella zona d'attesa addosso a un'altra; circa **1 barca su 7 non parte entro 15 s** dal via; coppie incollate 5,8-7,2%. **La fase da −3 minuti a −45 s non è misurata da nessuno strumento** (F6 comincia a −45 s): è proprio quella dell'oss. 158.
 
@@ -23,32 +25,55 @@
 
 Prima dello sparo il rivale ha **tre stati**, con cambi solo per eventi precisi (è il primo pezzo della macchina a stati della 114):
 
-1. **Attesa nel proprio settore** (dall'inizio a −T_AVV): la barca sta in una **corsia** sua, una striscia larga CORSIA m davanti al proprio posto di partenza (`startX`, già distribuiti lungo la linea), fra 3 e 8 lunghezze dietro la linea (F165: entro circa 30 s). Dentro la corsia **va piano**: bolina larga o traverso con la vela lascata, velocità massima V_ATT; arrivata a un bordo della corsia orza fino a fermarsi e riparte sulle altre mure (F169: consumare tempo orzando), **mai in poppa** dentro la zona d'attesa. Se è fuori dalla corsia ci torna con la guida di oggi ma con la vela regolata per V_ATT.
+1. **Attesa nel proprio settore** (dall'inizio a −T_AVV): la barca sta in una **corsia** sua, una striscia larga CORSIA m davanti al proprio posto di partenza (`startX`, già distribuiti lungo la linea), fra PROF_MIN e PROF_MAX lunghezze dietro la linea (F165: entro circa 30 s). Dentro la corsia **va piano**: bolina larga o traverso con la vela lascata, velocità massima V_ATT; arrivata a un bordo della corsia orza fino a fermarsi e riparte sulle altre mure (F169: consumare tempo orzando), **mai in poppa** dentro la zona d'attesa. Se è fuori dalla corsia ci torna con la guida di oggi ma con la vela regolata per V_ATT.
 2. **Avvicinamento** (da −T_AVV a quando la simulazione dice di partire): come oggi verso il punto 1,5 lunghezze dietro la linea, mure a dritta (F165).
 3. **Partenza**: come oggi (simulazione della partenza, accelerazione negli ultimi secondi). **Non si cambia**: è la parte che funziona e che i collaudi delle partenze misurano.
 
-**Precedenze prima del via, un cambio solo:** quando prima dello sparo un rivale deve cedere, **non cambia rotta: rallenta** (lasca e orza verso il vento, come la frenata `hold` che esiste già) e lo tiene per almeno T_ISTERESI s e finché la distanza dall'altra non cresce. Cambiare rotta resta solo quando rallentare non basta (l'altra gli sta già addosso, sotto UNA lunghezza, o lui è sottovento e l'altra arriva da dietro). È quello che dicono F166 (fermarsi) e F169 (frenare e tenere la posizione), ed è ciò che toglie la causa dello zig-zag (rifare la previsione e girare di nuovo a ogni passo). In più, **niente virate né strambate volute** (cambi di bordo della corsia) se una barca è entro R_MAN m nella direzione in cui si gira: è la causa dei contatti con la 13 e la 15 trovati dal banco.
+**Precedenze prima del via, un cambio solo:** quando prima dello sparo un rivale deve cedere, **non cambia rotta: rallenta** (lasca e orza verso il vento, come la frenata `hold` che esiste già) e lo tiene per almeno T_ISTERESI s e finché la distanza dall'altra non cresce. Cambiare rotta resta solo quando rallentare non basta (l'altra gli sta già addosso, sotto D_GIRA, o lui è sottovento e l'altra arriva da dietro). È quello che dicono F166 (fermarsi) e F169 (frenare e tenere la posizione), ed è ciò che toglie la causa dello zig-zag (rifare la previsione e girare di nuovo a ogni passo). In più, **niente virate né strambate volute** (cambi di bordo della corsia) se una barca è entro R_MAN nella direzione in cui si gira: è la causa dei contatti con la 13 e la 15 trovati dal banco.
 
-**Cosa resta com'è:** il carattere aggressivo (punta chi è mure a sinistra) vale solo nell'avvicinamento; partenze anticipate, rientro e regola 21 invariati; dopo lo sparo la guida di oggi.
+**Con la giuria nuova:** rallentare invece di girare va d'accordo con la «prova dello spazio» (la giuria guarda se l'altra poteva tenersi lontana) e con la 43.1(a): chi ha la precedenza e la tiene senza cambiare rotta non prende colpe nuove. Il rischio è l'opposto: una barca che frena davanti a un'altra che la segue (regola 12, chi è dietro cede): la frenata si fa solo se nessuna barca è entro R_MAN a poppavia sulla stessa rotta, se no si gira come oggi.
 
-**Aggiunta del 2 dicembre (via di Ale ai rivali che imparano, `PROPOSTA-RIVALI-CHE-IMPARANO.md`):** ogni costante qui sotto va riscritta con due estremi, principiante ed esperto, perché la bravura di partenza della voce 82 sposterà il rivale fra i due; e da questa voce si registrano i contatori degli errori di partenza (contatti con colpa, partenze anticipate), senza effetto in acqua. **Aperto:** se le partenze anticipate entrano qui (7 partenze dei rivali su 12 nelle tre regate del torneo del 1° e 2 dic, di Lucio e di Ale; limite del collaudo per i principianti 30%; due regate sono poche, si rimisura con la F6L).
+**Cosa resta com'è:** il carattere aggressivo (punta chi è mure a sinistra) vale solo nell'avvicinamento; rientro dopo l'anticipo e regola 21 invariati; dopo lo sparo la guida di oggi.
 
-**Interruttore `V114A`, spento di partenza:** a interruttore spento il gioco resta identico al bit.
+### 3.1 Due estremi per ogni costante (via di Ale del 2 dic)
 
-### Costanti (tutte ipotesi nostre salvo dove detto)
+Ogni costante nuova ha due valori: **principiante (bravura 0)** ed **esperto (bravura 100)**; il valore usato è la media pesata con la bravura di partenza del rivale, `cP` da 0 a 100. **Finché la voce 82 non c'è**, `cP` viene dal livello di oggi: 0 per i principianti, 100 per gli esperti; il tratto «partenza» del torneo continua a spostare solo `startM`, come oggi (scelta di Claude: un solo numero cambia per volta, così le misure restano leggibili). La 82 metterà al posto di quello 0/100 la bravura vera.
 
-| Costante | Valore | Da dove |
+| Costante | Principiante (0) | Esperto (100) | Da dove |
+| --- | --- | --- | --- |
+| T_AVV (inizio dell'avvicinamento) | 45 s | 45 s | il valore di oggi (1.0.16), uguale per tutti perché è la parte che funziona; F165 dice 30-60 s |
+| PROF_MIN-PROF_MAX (zona d'attesa) | 4-9 lunghezze | 3-6 lunghezze | F165: entro circa 30 s di navigazione; il principiante sta più indietro e più largo (ipotesi nostra) |
+| CORSIA | 2 volte lo spazio fra due posti vicini, al massimo 4 lunghezze | 1,6 volte, al massimo 3 lunghezze | ipotesi nostra: per l'esperto corsie che si sfiorano appena, per il principiante che si accavallano |
+| V_ATT | 3,5 nodi | 2,5 nodi | ipotesi nostra («non serve correre in giro», F165); da provare per l'esperto 2 e 3 |
+| T_ISTERESI | 1,5 s | 3 s | ipotesi nostra, come le prove della 104 («cedere qualche secondo in più dimezza i contatti alla boa») |
+| R_MAN | 1,5 lunghezze | 3 lunghezze | ipotesi nostra: il principiante guarda meno intorno prima di virare |
+| D_GIRA | 1 lunghezza | 1 lunghezza | ipotesi nostra: sotto, rallentare non basta per nessuno |
+
+Il principiante resta **plausibile** (più veloce, più disordinato, guarda meno), non sbagliato per costruzione: gli errori di struttura (zig-zag, cedere per 90 s) si tolgono a tutti e due.
+
+### 3.2 I contatori degli errori (senza effetto in acqua)
+
+Da questa voce ogni rivale conta, regata per regata, i propri errori, e a fine regata si sommano nello storico (`stoAgg`, oggi conta solo i contatti totali). Campi nuovi, tutti a 0 nei salvataggi vecchi:
+
+| Campo | Cosa conta | Fase (voce 82) |
 | --- | --- | --- |
-| T_AVV | 45 s | il valore di oggi (1.0.16); F165 dice 30-60 s |
-| profondità della zona d'attesa | 3-8 lunghezze dietro la linea | F165: entro circa 30 s di navigazione; a V_ATT circa 40 m |
-| CORSIA | 1,6 volte lo spazio fra due posti di partenza vicini, al massimo 3 lunghezze | ipotesi nostra: corsie che si sfiorano appena |
-| V_ATT | 2,5 nodi | ipotesi nostra («non serve correre in giro», F165); da provare 2 e 3 |
-| T_ISTERESI | 3 s | ipotesi nostra, come le prove della 104 («cedere qualche secondo in più dimezza i contatti alla boa») |
-| R_MAN | 3 lunghezze | ipotesi nostra |
+| `cPre` | contatti con colpa sua prima dello sparo | partenza |
+| `ocs` | partenze anticipate (richiamo individuale) | partenza |
+| `cDopo` | contatti con colpa sua dopo lo sparo, lontano dalle boe | navigazione |
+| `cBoa` | contatti con colpa sua entro la zona della boa, e boe toccate | boe |
+| `zz` | zig-zag: «ci ripensa» 3 volte in 10 s (stessa definizione del lettore del banco, tappa 1) | navigazione |
+
+Solo colpe sue, non i contatti subiti. Si contano anche con l'interruttore spento: non toccano niente in acqua (criterio N0b). Nessuno li vede nel gioco finché non arriva la 82.
+
+### 3.3 Partenze anticipate: dentro o fuori? (punto aperto del 2 dic)
+
+**Consiglio di Claude: in questa voce si contano e si misurano, ma la guida non cambia.** Motivi: (1) sono «lasciate così» da Ale con la F147; (2) il dato che le fa sembrare troppe sono 7 partenze su 12 in tre regate, pochissime, e tutte a 0,01-0,02 s dallo sparo (cioè il margine `startM`, non un difetto della guida); (3) la 82 le userà come errore da cui imparare, e un principiante che parte presto è plausibile. **Se** la F6L e le regate intere danno i principianti sopra il 30% (il limite di `collaudo_partenze.py`) anche con la 114 A, si apre una voce piccola a parte (margine minimo sullo sparo), con le sue due fermate. Decide Ale.
+
+**Interruttore `V114A`, spento di partenza:** a interruttore spento il gioco resta identico al bit (i contatori ci sono lo stesso, ma non cambiano niente).
 
 ## 4. Lo strumento: una famiglia nuova nel banco (F6L)
 
-La F6 di oggi comincia a −45 s. Serve **F6L, l'attesa lunga**: da 4 a 6 rivali messi come all'inizio di una regata vera (gli stessi posti di partenza del gioco), da −150 s a 15 s dopo il via, guida vera; si contano contatti prima del via (colpa e regola), zig-zag (lettore della tappa 1), coppie incollate, barche in poppa sopra 4 nodi nella zona d'attesa, partenze anticipate, barche partite entro 15 s, distanza dalla linea e velocità allo sparo. Semi nuovi: **23001-24200 per guardare, 24201-25400 per la conferma** (regola dei semi). Prima si misura il gioco di oggi sugli stessi semi; il gioco di oggi è salvato per versione (voce 109).
+La F6 di oggi comincia a −45 s. Serve **F6L, l'attesa lunga**: da 4 a 6 rivali messi come all'inizio di una regata vera (gli stessi posti di partenza del gioco), da −150 s a 15 s dopo il via, guida vera; si contano contatti prima del via (colpa e regola), zig-zag (lettore della tappa 1), coppie incollate, barche in poppa sopra 4 nodi nella zona d'attesa, partenze anticipate, barche partite entro 15 s, distanza dalla linea e velocità allo sparo. Metà delle scene con rivali principianti, metà esperti, riportate separate. Semi nuovi: **23001-24200 per guardare, 24201-25400 per la conferma** (regola dei semi). **Primo passo, prima di ogni codice nel gioco: misurare il gioco di oggi (1.4.0) sugli stessi semi** (criterio T1); il gioco di oggi è salvato per versione (voce 109).
 
 In più, sulle regate intere del giro «Misura» (torneo, 4 e 6 barche), il lettore delle regate (`tests/leggi_regate.py`) conta contatti e zig-zag prima del via.
 
@@ -57,8 +82,11 @@ In più, sulle regate intere del giro «Misura» (torneo, 4 e 6 barche), il lett
 | # | Cosa | Soglia |
 | --- | --- | --- |
 | N0 | Interruttore spento: `impronta1b.js`, `polare.js`, `raffiche_e_virate.js` e confronti al bit dei collaudi | identici |
+| N0b | Contatori accesi, interruttore spento: le regate intere del giro «Misura» (450, semi della voce 109) | identiche al bit alla 1.4.0 |
+| C1 | I contatori contano davvero: su 50 regate intere registrate, `cPre`, `ocs`, `cDopo`, `cBoa`, `zz` uguali a quelli contati dal file della regata (contatti col colpevole e richiami sono già nel file; a `leggi_regate.py` si aggiunge il conteggio per barca e per fase, lo zig-zag c'è già); e almeno 20 errori in tutto (se no il controllo non ha misurato niente) | uguali, ≥ 20 |
 | T1 | Lo strumento vede: nel gioco di oggi, F6L ha almeno 50 contatti prima del via e almeno 50 zig-zag per gruppo | se no, F6L va rifatta prima di misurare |
-| P1 | Contatti prima del via in F6L (rivali fra loro) | almeno −40% rispetto a oggi, in guardia e in conferma |
+| P1 | Contatti prima del via in F6L (rivali fra loro) | almeno −40% rispetto a oggi, in guardia e in conferma, sia principianti sia esperti |
+| P1b | Contatti prima del via: esperti meno dei principianti | sì, in tutti e due i gruppi di semi (altrimenti i due estremi non servono) |
 | P2 | Zig-zag prima del via in F6L | almeno −60% |
 | P3 | Contatti con la 13 e la 15 prima del via in F6 (la famiglia di oggi) | almeno −30%, e i contatti di F6 in tutto non aumentano |
 | P4 | Barche partite entro 15 s (F6 e F6L) | non meno di oggi meno 2 punti (oggi 85-86% in F6) |
@@ -77,10 +105,12 @@ Le soglie non si cambiano dopo aver visto i numeri senza dirlo; un numero fuori 
 - **Rivali troppo passivi:** se rallentano sempre, il giocatore li supera prima del via con facilità; R1 e P8 lo guardano.
 - **Tutti i confronti al bit delle regate cambiano** quando l'interruttore si accende: riferimenti nuovi per i collaudi delle regate (`regole_15_16`, `regola18`, `coach`, `storico_rivali`, `freccia`…) e misure di riferimento rifatte (voce 109).
 - **Il giocatore resta libero di fare confusione:** la proposta cambia solo i rivali; i contatti fra il giocatore e un rivale calano solo se il rivale lo evita meglio.
-- **Lega con la 138:** se la 43.1(a) passa anche per la 13, una barca costretta a virare da un rivale in torto non prende più la colpa. Le due voci si misurano separate.
+- **Giuria cambiata dopo il 30 nov:** le misure di oggi del banco F6 sono sulla giuria vecchia; i confronti si fanno solo sulla 1.4.0 rimisurata.
+- **Regola 12 nelle frenate:** chi frena con una barca dietro potrebbe far prendere colpe a quella (vedi §3); P1 e i verdetti per regola lo guardano.
+- **Il salvataggio cambia** (campi nuovi nello storico): i salvataggi vecchi devono aprirsi con i contatori a 0; si prova con un salvataggio della 1.4.0.
 
 ## 7. Costo e ordine
 
-Opus. Una sessione per il codice e la famiglia F6L, un giro «Misura» con le varianti di V_ATT (2, 2,5 e 3 nodi) tutte insieme, il giro completo a fine lavoro. Consiglio: prima di accenderla nel torneo, accenderla nell'allenamento e far giocare Ale e Lucio (criterio V).
+Opus. Tre passi: (1) F6L e misura del gioco di oggi (non toccano il gioco); (2) contatori (versione nuova, gioco identico in acqua); (3) la guida nuova sotto `V114A`, un giro «Misura» con le varianti di V_ATT dell'esperto (2, 2,5 e 3 nodi) tutte insieme, il giro completo a fine lavoro. La pulizia degli interruttori (112) resta con la 114, non con questa. Consiglio: prima di accenderla nel torneo, accenderla nell'allenamento e far giocare Ale e Lucio (criterio V).
 
-**Da Ale serve:** il via (anche solo per F6L e la misura del gioco di oggi, che non toccano il gioco).
+**Da Ale serve:** il via (anche solo al passo 1, che non tocca il gioco) e la scelta sulle partenze anticipate (§3.3: consiglio «contarle, non cambiarle»).

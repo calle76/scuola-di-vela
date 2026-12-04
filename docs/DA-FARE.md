@@ -12,13 +12,9 @@ Lista e documenti in ordine prima di cominciare.
 | --- | --- | --- | --- |
 | 112 | **Pulizia degli interruttori delle misure:** fatta la scelta del 4 dic: V106, V122, V108 (decisi, accesi) restano perché servono al banco (`banco_tocchi.py --v106`) e a quattro mutanti (i1, m04, m05, m03); V105A/B servono alla 105 aperta. Si toglie insieme alla 114, quando quelle righe si riscrivono comunque | — | Sonnet |
 
-## Fase 1 — Giuria giusta
+## Fase 1 — Giuria giusta (chiusa il 4 dic: 139, 138, 140 fatte; 144 lasciata così da Ale, sotto «Idee per dopo»)
 
 È il metro con cui si misura tutto il resto: prima il banco coi casi ufficiali, poi le correzioni. **139 fatta il 4 dic; 138 fatta il 4 dic (1.3.96: 43.1(a) per chi vira o cambia rotta costretta; il caso di Ale resta sul margine)** (`PROPOSTA-VOCE-139.md` «Esito»; `tests/collaudo_casi.py`): 31 scene da 24 casi, 21 concordano, 5 no, 3 no perché il gioco giudica solo i contatti, 2 instabili.
-
-| # | Cosa | Dove | Mod. |
-| --- | --- | --- | --- |
-| 144 | **Lacune della giuria trovate dal banco (139c):** provata il 4 dic e **non entrata** (147 da 0 a 9 su 16, ma regola 16 da 21 a 40 nelle regate intere; 146 non misurabile: scena sbagliata). Idea per riprovare nell'esito. **Ale: tenerla aperta o passare alla 114 A?** | `PROPOSTA-VOCE-144.md` «Esito» | Opus |
 
 ## Fase 2 — Partenza ordinata
 
@@ -26,7 +22,7 @@ La confusione prima del via si vede a ogni regata; i cali di vento non la toccan
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 114 A | **I rivali prima del via, guida a parte** (Ale, 1° dic: «due momenti staccati: partenza e regata»; oss. 158): prima dello sparo il rivale aspetta in una zona, va piano, tiene la posizione, sceglie il punto della linea e accelera negli ultimi secondi; dopo lo sparo la guida di oggi. Primo pezzo della 114, il più visibile (5 contatti e 10 zig-zag in 3 minuti nella regata di Ale). Fonti trovate: F165 (partenza di flotta su derive), F169 (dispensa italiana: settori della linea, arco più indietro al centro, avvicinamenti, buco sottovento doppio), F168, F166, F167; F171 senza numeri utili. **Proposta scritta** (1° dic): tre stati prima del via (attesa in una corsia, avvicinamento, partenza di oggi), chi deve cedere rallenta invece di girare; famiglia nuova F6L del banco (da −150 s). **Da aggiungere (2 dic, rivali che imparano):** ogni costante nuova con due estremi, principiante ed esperto; da qui si registrano i contatori degli errori, senza effetto in acqua; aperto se includere le partenze anticipate (7 su 12 nelle regate del torneo del 1° e 2 dic; nella regata di Ale del 2 dic anche 9 contatti fra le barche prima del via e Blu che cede per 102 s su 180). Aspetta il via | `PROPOSTA-VOCE-114A.md`, `PROPOSTA-RIVALI-CHE-IMPARANO.md` | Opus |
+| 114 A | **I rivali prima del via, guida a parte** (Ale, 1° dic: «due momenti staccati: partenza e regata»; oss. 158): prima dello sparo il rivale aspetta in una zona, va piano, tiene la posizione, sceglie il punto della linea e accelera negli ultimi secondi; dopo lo sparo la guida di oggi. Primo pezzo della 114, il più visibile (5 contatti e 10 zig-zag in 3 minuti nella regata di Ale). Fonti trovate: F165 (partenza di flotta su derive), F169 (dispensa italiana: settori della linea, arco più indietro al centro, avvicinamenti, buco sottovento doppio), F168, F166, F167; F171 senza numeri utili. **Proposta scritta** (1° dic, **riscritta il 4 dic**: costanti a due estremi, contatori degli errori, partenze anticipate «contate, non cambiate» come consiglio, giuria nuova): tre stati prima del via (attesa in una corsia, avvicinamento, partenza di oggi), chi deve cedere rallenta invece di girare; famiglia nuova F6L del banco (da −150 s). **Da aggiungere (2 dic, rivali che imparano):** ogni costante nuova con due estremi, principiante ed esperto; da qui si registrano i contatori degli errori, senza effetto in acqua; aperto se includere le partenze anticipate (7 su 12 nelle regate del torneo del 1° e 2 dic; nella regata di Ale del 2 dic anche 9 contatti fra le barche prima del via e Blu che cede per 102 s su 180). Aspetta il via (anche solo al passo 1, F6L e misura di oggi) e la scelta sulle partenze anticipate | `PROPOSTA-VOCE-114A.md`, `PROPOSTA-RIVALI-CHE-IMPARANO.md` | Opus |
 
 ## Fase 3 — Vento sul campo
 
@@ -119,6 +115,7 @@ Deriva finita, manuale, uscita verso il Fiocco.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
+| 144 | **Lacune della giuria trovate dal banco (139c)** (casi 146 e 147): provata il 4 dic e non entrata; **Ale (4 dic): la lascia così**, resta l'idea per riprovare (la manovra dopo la quale le rotte vanno a collisione; scena del 146 da rifare) | `PROPOSTA-VOCE-144.md` «Esito» | Opus |
 | 143 | **Edizione 3D** (Ale, 1° dic): seconda visuale nello stesso gioco, la vista dall'alto resta; prima un prototipo piccolo in `sperimentale/` (fluidità sui PC di Ale e Lucio), poi si decide; alla fine, versione da regalo con CD, libretto, custodia e copertina | — | Opus |
 
 ## Le fai tu, Ale
