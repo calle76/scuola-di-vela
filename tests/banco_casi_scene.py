@@ -237,13 +237,20 @@ scena(id="c93b", specchio=False, rif="boa", caso=93, regole="11, 15, 16, 18.3, 4
       lacuna="nel gioco, col debito della 18 aperto la colpa è sempre di chi deve lo spazio: non si giudica se l'altra naviga dentro lo spazio (commento della regola 18 in js/regate.js)")
 # ---- casi giocati (non del Case Book) ----
 def _c158(j):  # oss. 158, regata di Ale del 1/12 alle 8:53 (registrazioni/regata-20261201-0853-intera.txt), da -1:56 (t = 0 qui) al contatto a -1:51,6.
-    # Vento da 46°; posizioni del file portate nel sistema del vento con Ale nell'origine. Ale (A): prua 339° = -67 dal vento, 7,5 nodi; orza a -1:54,35,
-    # passa la prua al vento a -1:52,8 (circa 45°/s, letto dal file) e continua sulle mure a sinistra (20°/s, nostro). Rossa (R): prua 213-217° = +167..+171,
-    # 5,8-6,1 nodi, mure a sinistra in poppa; da -1:53,1 poggia fino a 197° (+151). Il contatto vero fu di striscio: con le varianti 10 prove su 16 non si toccavano,
-    # così la Rossa parte 1 m più verso Ale (dichiarato, 4 dic; con 0,6 m ancora 3 su 16).
-    A = B("A", (0.0, 0.0), -67, 3.86, [(1.65, -6, 45, 2.4), (3.2, 45, 20, 1.5)])
-    R_ = B("R", (-13.35 + 1.0, 19.29), 167, 3.05, [(0.0, 171, 2, 2.95), (2.9, 151, 25, 2.9)])
+    # Vento da 46°. Prue e velocità lette dal file ogni 0,25 s circa (le righe S e B), posizioni del primo istante portate nel sistema del vento con Ale
+    # nell'origine; poi le barche seguono quelle prue e velocità (rifatto il 4 dic per la 138: la prima versione faceva virare Ale a 45°/s a velocità piena
+    # e spostava la Rossa di 1 m, e la previsione sugli scafi all'inizio dell'orzata non era più quella del file).
+    SA = [(0.32, -66, 3.86), (0.85, -66, 3.81), (1.33, -65, 3.81), (1.82, -63, 3.7), (2.03, -55, 3.5), (2.32, -40, 3.14), (2.52, -30, 2.88), (2.83, -14, 2.52),
+          (3.02, -6, 2.37), (3.25, 4, 2.11), (3.53, 8, 1.85), (3.82, 9, 1.7), (4.32, 8, 1.44), (4.52, 8, 0.77)]
+    SR = [(0.32, 168, 3.03), (0.85, 170, 2.98), (1.33, 171, 2.98), (2.52, 172, 2.88), (2.83, 171, 2.88), (3.02, 167, 2.83), (3.25, 159, 2.88), (3.53, 153, 2.93),
+          (3.82, 151, 2.98), (4.02, 150, 2.98), (4.52, 149, 1.9)]
+    def prog(h0, tab):
+        out, tp, hp = [], 0.0, h0
+        for t, h, u in tab: out.append((tp, h, max(abs(h - hp) / max(t - tp, 0.1), 1.0), u)); tp, hp = t, h
+        return out
+    A = B("A", (0.0, 0.0), -67, 3.86, prog(-67, SA))
+    R_ = B("R", (-13.34 + 0.3, 19.28), 167, 3.09, prog(167, SR))
     return [A, R_]
-scena(id="c158", specchio=False, caso=158, regole="13, 10, 43.1(a)", dur=8, barche=_c158, atteso={"contatto": ["A", "R"], "colpa": "R", "r": [10]},
+scena(id="c158", specchio=False, caso=158, regole="13, 10, 43.1(a)", dur=6, barche=_c158, atteso={"contatto": ["A", "R"], "colpa": "R", "r": [10]},
       breve="Oss. 158 (regata di Ale, 1/12 8:53): Ale mure a dritta orza e vira perché la Rossa, mure a sinistra in poppa, non si teneva lontana (tenendo la rotta gli scafi passavano a 0,3-0,4 m); contatto con Ale prua al vento. Lettura nostra coi casi 30 e 50: colpa alla Rossa (10).",
       lacuna="43.1(a) solo sulla 16 nel gioco: oggi colpa ad Ale per la 13 (è la voce 138)")
