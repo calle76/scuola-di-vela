@@ -3,7 +3,7 @@
 # (la guida dei rivali e la fisica non decidono niente: ogni passo la barca è rimessa dove la scena la vuole). Si misura solo la giuria: a ogni contatto
 # chi prende la colpa e con che regola, e ogni 0,1 s chi deve cedere (chiCede1516, la funzione del semaforo). Le scene sono in tests/banco_casi_scene.py.
 # Ogni scena: 8 varianti (la 0 senza scostamenti) e ognuna anche specchiata = 16 prove. Criteri e soglie nella proposta, scritti prima di misurare.
-# Uso: python tests/banco_casi.py [--scene c7,c30] [--varianti 8] [--senza-specchio] [--dettaglio] [--v138 0]   (BROWSER=firefox; RADICE=copia del gioco)
+# Uso: python tests/banco_casi.py [--scene c7,c30] [--varianti 8] [--senza-specchio] [--dettaglio] [--v138 0] [--v140 1,1,15,40]   (BROWSER=firefox; RADICE=copia del gioco)
 #      --righe: stampa anche le righe registrate ogni 0,5 s. --dettaglio: per ogni prova la riga con contatti, distanza minima fra gli scafi e fasi (serve a costruire le scene).
 import asyncio, json, math, os, pathlib, re, sys
 from playwright.async_api import async_playwright
@@ -16,7 +16,7 @@ SEME = re.search(r'SEME = """(.*?)"""', (QUI / "banco_precedenze.py").read_text(
 HZ = 10
 # La scena nel gioco. P.barche: { k (slot A B C G), x, y (m, sistema del vento: x a destra guardando il vento, y verso il vento), h (gradi dal vento,
 # negativi = mure a dritta), u (m/s), prog: [[t, h, w, u], ...] (da t: prua verso h a w gradi/s, velocità verso u a ACC m/s²; null = invariato) }
-SCENA = """([P]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.openItem(["r", 2]); __seed(P.seme); sv.setShifts(null); sv.simTime = 0; if (P.v138 !== undefined && sv.v138) sv.v138(P.v138); /* voce 138: --v138 0 spegne l'esonero nuovo */
+SCENA = """([P]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.openItem(["r", 2]); __seed(P.seme); sv.setShifts(null); sv.simTime = 0; if (P.v138 !== undefined && sv.v138) sv.v138(P.v138); if (P.v140 && sv.v140) sv.v140(...P.v140); /* voce 140: --v140 acceso,T_REAZ,W_MAN,G_MAX */ /* voce 138: --v138 0 spegne l'esonero nuovo */
   const R = sv.R, D = Math.PI / 180, me = R.boats[0], av = R.boats.filter(b => !b.me), twd = sv.windAt(0, 0).twd, dt = 1 / 60;
   R.t = 120; R.phase = "race";
   const up = [Math.sin(twd * D), -Math.cos(twd * D)], lat = [Math.cos(twd * D), Math.sin(twd * D)], n1 = a => ((a % 360) + 540) % 360 - 180;
@@ -91,7 +91,7 @@ async def main():
             prove = []
             for sp in specchi if S.get("specchio", True) else [False]:
                 for v in range(nvar if S.get("specchio", True) and len(specchi) == 2 else len(specchi) * nvar):
-                    P = SC.costruisci(S, v, sp); P.update({"v138": int(arg("--v138"))} if arg("--v138") else {}); pg = await b.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
+                    P = SC.costruisci(S, v, sp); P.update({"v138": int(arg("--v138"))} if arg("--v138") else {}); P.update({"v140": [float(x) for x in arg("--v140").split(",")]} if arg("--v140") else {}); pg = await b.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
                     await pg.goto(URL); await pg.wait_for_timeout(150); ins = await pg.evaluate(SCENA, [P]); await pg.close()
                     g = giudica(S, P, ins); g.update(v=v, sp=sp); prove.append(g)
                     if "--righe" in sys.argv:  # le righe registrate ogni 0,5 s: t, per barca x y prua virata, per coppia chi cede e regola, lati, debiti della 18
