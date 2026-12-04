@@ -6,6 +6,7 @@
 
 ## Dove siamo
 
+- **4 dic (Opus, voce 144, il gioco non cambia):** provata e non entrata: il caso 147 sale da 0 a 9 su 16 (soglia 14), ma la regola 16 raddoppia nelle regate intere (21 → 40) e la colpa del pilota sale (182 → 185). La scena del 146 è sbagliata (W troppo vicina), la parte B non si è potuta misurare.
 - **4 dic (Opus, 139c, il gioco non cambia):** banco con la barca giuria: caso 146 instabile (la prova dello spazio non vede la barca giuria), 147 non concorda (da capire). Lacune nella nuova voce **144**. Banco: 38 scene, 30 concordano.
 - **4 dic (Opus, 1.4.0, voce 140 C):** chi tocca un'altra barca perché costretta da una terza è esonerata e la penalità va alla terza (43.1(a), caso 51: da 0 a 14 su 16). Nelle 450 regate cambia 1 contatto su 501. **Voce 140 chiusa.**
 - **4 dic (Opus, 139b, il gioco non cambia):** boa di poppa nel banco dei casi: scene 75, 2 e 59 **concordano** tutte; 25 (tocca il boma), 12 (serve il disegno) e 63 (nessun contatto) non entrate. Banco: 35 scene, 28 concordano. Giro completo della 1.3.99 letto: solo rossi già noti e due confronti al bit portati alla 1.3.99.
@@ -19,7 +20,7 @@
 
 
 - **Piano in fasi (Ale, 1° dic sera):** `DA-FARE.md` riscritta in ordine: 0 pulizia → 1 giuria (139, 138, 140) → 2 partenza (114 A) → 3 vento (137) → 4 onde (88, prima la ricerca di una misura) → 5 rivali (114…) → 6 strumenti in parallelo → 7 carriera e storia (103, 141…) → 8 abbellimenti (alla fine, se non sconvolgono il codice) → 9 chiusura di Deriva. Si lavora dalla prima riga della prima fase aperta, fino in fondo. Tolte 9 voci già assorbite in altre.
-- **Prossimo:** **144** (le due lacune della 139c): prima la proposta; poi fase 2, partenza (114 A). Idee non in lista: moviola che dice dove eri scarso o in un calo; collaudo che ogni funzione sia raggiungibile da una finestra.
+- **Prossimo:** decisione di Ale sulla **144** (riprovare con l'idea dell'esito, o lasciarla) e poi fase 2, partenza (**114 A**). Idee non in lista: moviola che dice dove eri scarso o in un calo; collaudo che ogni funzione sia raggiungibile da una finestra.
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, bacheca dei trofei, con un amico zonale, nazionale e finale col fantasma, stagione, finale, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
 - **Fermi o lasciati così (Ale):** oss. 147; oss. 150 (rara); voce 87 con la 88 (onde); partenze anticipate (fonte F147).
 - **GitHub (risposte date il 30 nov):** progetto pubblico, si può copiare ma non modificare; nessuna notifica per fork o copie.

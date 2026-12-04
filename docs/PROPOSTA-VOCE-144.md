@@ -39,3 +39,17 @@ Regola dei semi: P4 su due gruppi di semi, uno mai guardato prima.
 ## Fonti
 
 F177 casi 146, 147, 114 (letti per intero il 4 dic); F15 16.1, 31, 43.1(b) e definizione di «spazio». Nessuna fonte nuova.
+
+## Esito (4 dicembre 2026, Opus): non entra nel gioco
+
+Patch in `sperimentale/voce-144/v144.patch`; il gioco resta alla 1.4.0. **Due cambi dichiarati dopo la prima misura:** A come scritta («l'ultimo tratto in cui H gira verso K») nel 147 non cambiava niente (1/16): l'orzata di S, misurata sulla posizione di PB in quel momento, la allontana da PB, e la poggiata di prima risultava invece «verso PB». Diventata «l'ultima manovra»: l'ultimo tratto in cui la prua gira sempre nello stesso verso per almeno G16 (10°).
+
+| # | Soglia | Misurato |
+| --- | --- | --- |
+| P1 | c147c a S ≥ 14/16 | **9/16** (prima 0/16) — non raggiunto |
+| P2 | c146c a L ≥ 14/16 | **3/16**, uguale a prima — non raggiunto, e B **non misurata**: la scena è sbagliata. W parte troppo vicina a L e per il gioco non si tiene lontana già prima dell'orzata (esonero della voce 105), contro i fatti del caso. Con W a 0,9 lunghezze invece di 0,7 è ancora così; non allargata oltre (sarebbe una quarta stesura a verdetti visti) |
+| P3 | altre 36 scene identiche | sì |
+| P5 | 450 regate (giro 47395676136): contatti ±2%, colpa del pilota non in aumento | contatti 501 → 500; **colpa del pilota 182 → 185 (in aumento)**; regola 16 da 21 a **40**; 25 verdetti cambiati in 21 regate, quasi tutti da 10-11 a 16 contro chi aveva la precedenza (7 col giocatore) |
+| P4, P6, P7 | — | non lanciati: con P1, P2 e P5 già fuori non servono per decidere |
+
+**Perché non va:** «l'ultima manovra» prende anche le correzioni di timone di 10° e più che i rivali e il giocatore fanno di continuo; così il tempo di reazione dell'altra parte più tardi e la 16 scatta molto più spesso (il rischio scritto nella proposta). Il caso 147 avrebbe bisogno di riconoscere quale cambio di rotta ha creato la collisione, non l'ultimo. **Come si potrebbe riprovare (non fatto):** fra le manovre degli ultimi 5,2 s, quella dopo la quale le rotte vanno a collisione (a rotte costanti la distanza minima scende sotto MARGINE_14), e per B una scena del 146 riscritta da capo con W a distanza da «tenersi lontana» secondo il gioco. Decide Ale se tenerla aperta.

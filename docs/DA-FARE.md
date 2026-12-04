@@ -18,7 +18,7 @@ Lista e documenti in ordine prima di cominciare.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 144 | **Lacune della giuria trovate dal banco (139c):** 146, la prova dello spazio (140 A) non vede la barca giuria e gli ostacoli (colpa a W 13 su 16); 147, PB in colpa 16 su 16 anche se S ha orzato 1,6 s prima del contatto (prima capire se è la scena). Prima la proposta | `PROPOSTA-VOCE-144.md` (proposta scritta il 4 dic, aspetta il via) | Opus |
+| 144 | **Lacune della giuria trovate dal banco (139c):** provata il 4 dic e **non entrata** (147 da 0 a 9 su 16, ma regola 16 da 21 a 40 nelle regate intere; 146 non misurabile: scena sbagliata). Idea per riprovare nell'esito. **Ale: tenerla aperta o passare alla 114 A?** | `PROPOSTA-VOCE-144.md` «Esito» | Opus |
 
 ## Fase 2 — Partenza ordinata
 
