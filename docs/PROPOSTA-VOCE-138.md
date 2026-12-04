@@ -69,3 +69,15 @@ Una variante della famiglia F1 del banco (incrocio con mure diverse), **F1v**: l
 Opus, costo basso-medio: la giuria ha già i pezzi (finestra T15, previsione sugli scafi, margine). Una sessione per codice e F1v, un giro «Misura» mirato, i collaudi delle regole. Si può fare prima o dopo la 114 A: sono indipendenti.
 
 **Da Ale serve:** il via.
+
+## 7. Dopo il banco dei casi ufficiali (4 dicembre 2026, voce 139)
+
+Il banco (`tests/banco_casi.py`, esito in `PROPOSTA-VOCE-139.md`) misura già G7 per tre dei quattro casi: **6 e 27 concordano oggi** (16 prove su 16), **30 no** (colpa ad A per la 10 in 16 su 16; il caso la dà a B per la 12). Il caso 50 col contatto concorda (colpa a mure a sinistra); senza contatto il gioco non penalizza nessuno, e la 138 non lo cambia.
+
+**Il caso 30 non lo copre la versione A com'è scritta:** A cambia mure **strambando** (in poppa, coperta dal vento di B), quindi al contatto la colpa di base è della **10**, non della 13. Proposta di allargamento (stessa costante, stessa finestra): il controllo si fa quando la colpa di base nasce da un **cambio di mure di chi la prende** negli ultimi T15 s (virata: 13 e poi 10; strambata: 10), guardando l'istante in cui ha cominciato a girare; se allora l'altra non si teneva lontana (scafi previsti sotto `MARGINE_14`), la colpa va all'altra con la regola di prima (nel caso 30: B, 12). Così il criterio G7 diventa misurabile tutto sul banco: **c30 deve passare a «concorda», c6, c27, c50c restare «concorda»**, e nessun'altra delle 31 scene deve cambiare (`tests/collaudo_casi.py`, K2: le scene cambiate devono essere solo quelle attese).
+
+**Il caso 51 resta fuori:** lì la barca costretta (MW) non cambia mure, poggia perché una terza (W) le viene addosso, e tocca ML. Serve sapere chi ha spinto chi fra tre barche: è lavoro della 140.
+
+**Il caso di Ale è nel banco** (scena `c158`, dal file `regata-20261201-0853` a −1:56; la Rossa avvicinata di 1 m perché il contatto, che fu di striscio, ci sia in tutte le varianti): oggi colpa ad Ale in 15 prove su 15 valide, **per la 13 in 11 e per la 16 in 4** (quando il contatto arriva prima della prua al vento, l'orzata di Ale verso la Rossa conta come 16; l'esonero della 1.3.84 non scatta perché guarda il primo istante della finestra di 5,2 s, quando la Rossa, tenendo la rotta, passava ancora oltre 1 m). G4 si misura qui: con la 138 deve uscire «colpa alla Rossa» anche nelle 4 prove della 16, cioè la 138 deve guardare l'istante in cui Ale **comincia** a manovrare, sia per la 13 sia per la 16.
+
+**Da Ale serve:** il via alla 138 allargata (virate e strambate), oppure solo alla versione per la 13.

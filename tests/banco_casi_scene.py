@@ -235,3 +235,15 @@ def _c93b(j):  # come c93 ma alla boa: W vira da mure a sinistra a mure a dritta
 scena(id="c93b", specchio=False, rif="boa", caso=93, regole="11, 15, 16, 18.3, 43.1(b)", dur=12, barche=_c93b, atteso={"contatto": ["W", "L"], "colpa": "L", "r": [15, 16]},
       breve="W vira nella zona sulle mure a dritta lasciando spazio fra sé e la boa; L da dietro ci passa, si sovrappone sottovento e orza subito colpendo W. Ufficiale: colpa a L (15 e 16): W le dava lo spazio della 18.3 e L non navigava dentro quello spazio.",
       lacuna="nel gioco, col debito della 18 aperto la colpa è sempre di chi deve lo spazio: non si giudica se l'altra naviga dentro lo spazio (commento della regola 18 in js/regate.js)")
+# ---- casi giocati (non del Case Book) ----
+def _c158(j):  # oss. 158, regata di Ale del 1/12 alle 8:53 (registrazioni/regata-20261201-0853-intera.txt), da -1:56 (t = 0 qui) al contatto a -1:51,6.
+    # Vento da 46°; posizioni del file portate nel sistema del vento con Ale nell'origine. Ale (A): prua 339° = -67 dal vento, 7,5 nodi; orza a -1:54,35,
+    # passa la prua al vento a -1:52,8 (circa 45°/s, letto dal file) e continua sulle mure a sinistra (20°/s, nostro). Rossa (R): prua 213-217° = +167..+171,
+    # 5,8-6,1 nodi, mure a sinistra in poppa; da -1:53,1 poggia fino a 197° (+151). Il contatto vero fu di striscio: con le varianti 10 prove su 16 non si toccavano,
+    # così la Rossa parte 1 m più verso Ale (dichiarato, 4 dic; con 0,6 m ancora 3 su 16).
+    A = B("A", (0.0, 0.0), -67, 3.86, [(1.65, -6, 45, 2.4), (3.2, 45, 20, 1.5)])
+    R_ = B("R", (-13.35 + 1.0, 19.29), 167, 3.05, [(0.0, 171, 2, 2.95), (2.9, 151, 25, 2.9)])
+    return [A, R_]
+scena(id="c158", specchio=False, caso=158, regole="13, 10, 43.1(a)", dur=8, barche=_c158, atteso={"contatto": ["A", "R"], "colpa": "R", "r": [10]},
+      breve="Oss. 158 (regata di Ale, 1/12 8:53): Ale mure a dritta orza e vira perché la Rossa, mure a sinistra in poppa, non si teneva lontana (tenendo la rotta gli scafi passavano a 0,3-0,4 m); contatto con Ale prua al vento. Lettura nostra coi casi 30 e 50: colpa alla Rossa (10).",
+      lacuna="43.1(a) solo sulla 16 nel gioco: oggi colpa ad Ale per la 13 (è la voce 138)")
