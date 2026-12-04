@@ -16,13 +16,14 @@
 - **1.3.94** (1° dic): «Il momento decisivo» a fine regata col pulsante «Guardalo». Giro completo della 1.3.93 (46520977957): 3 rossi, tutti già in lista (voci 92 e 105).
 - **1° dic (Opus, senza codice):** fonti sul vento F164-F176 (proposta 137 §9-12; nuovo `LIBRERIA.md`); regata di Ale delle 8:53 (oss. 158, penalità per la 13); proposte scritte della **114 A** (rivali prima del via, `PROPOSTA-VOCE-114A.md`) e della **138** (`PROPOSTA-VOCE-138.md`).
 - **Piano in fasi (Ale, 1° dic sera):** `DA-FARE.md` riscritta in ordine: 0 pulizia → 1 giuria (139, 138, 140) → 2 partenza (114 A) → 3 vento (137) → 4 onde (88, prima la ricerca di una misura) → 5 rivali (114…) → 6 strumenti in parallelo → 7 carriera e storia (103, 141…) → 8 abbellimenti (alla fine, se non sconvolgono il codice) → 9 chiusura di Deriva. Si lavora dalla prima riga della prima fase aperta, fino in fondo. Tolte 9 voci già assorbite in altre.
-- **Prossimo:** fase 1: **138** (la proposta va allargata a 10 e 11 coi casi 30 e 51, poi il via) e **140** (giuria che riesamina: la proposta parte dai risultati del banco), poi 139b. Idee non in lista: moviola che dice dove eri scarso o in un calo; collaudo che ogni funzione sia raggiungibile da una finestra.
+- **Prossimo:** fase 1: **138** (proposta aggiornata col banco, §7: allargarla alle strambate per il caso 30; aspetta il via) e **140** (proposta scritta il 4 dic, `PROPOSTA-VOCE-140.md`: «prova dello spazio» per la 16; aspetta il via), poi 139b. Idee non in lista: moviola che dice dove eri scarso o in un calo; collaudo che ogni funzione sia raggiungibile da una finestra.
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, bacheca dei trofei, con un amico zonale, nazionale e finale col fantasma, stagione, finale, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
 - **Fermi o lasciati così (Ale):** oss. 147; oss. 150 (rara); voce 87 con la 88 (onde); partenze anticipate (fonte F147).
 - **GitHub (risposte date il 30 nov):** progetto pubblico, si può copiare ma non modificare; nessuna notifica per fork o copie.
 
 ## Cosa aspetta Ale
 
+- **Fase 1 (4 dic):** il via alla **138** (solo virate, o anche strambate come nel caso 30) e alla **140** parte A; per la 140 due scelte di gusto: verdetto subito o «la giuria esamina…» per 2 s; un contatto può finire senza penalità per nessuno (parte C)?
 - **Voce 82:** ordine e scala, ricambio dei rivali sì o no, 3 nomi, poi il via.
 - **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti): tipo A bastone, sul punteggio, 4 barche, 2 a testa (voce 2); tipo B triangolo, giri, 6 barche, 3 a testa (regola 18, Z7). Tasto M sui momenti alla boa, scaricare dopo ogni regata (restano le ultime 5), a mano una riga per ogni M e chi ha giocato.
 - **Lucio:** il finale dell'oss. 135 e rileggere la lezione 11 (testo del messaggio dato ad Ale il 28 nov).
