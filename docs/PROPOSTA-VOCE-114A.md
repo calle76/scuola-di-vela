@@ -169,3 +169,36 @@ Patch `sperimentale/voce-114a/v114a.patch` (corsia d'attesa, frenata di chi cede
 | partenze anticipate | 13,0% | 11,9% | |
 
 **Causa probabile (da verificare):** nella corsia tutti vanno al traverso alternando le mure nella stessa fascia di profondità, quindi si incrociano a mure opposte (regola 10 quasi quadruplicata). I principianti, con la corsia più larga e profonda, ci entrano poco e restano come prima. Gli zig-zag non calano perché la frenata vale solo per chi cede e i cambi di «cede a» restano.
+
+
+## Passo 3: seconda versione, attesa su una mura sola (5 dicembre 2026, Opus, in autonomia; non entrata)
+
+**Fonti, prima di scrivere (via di Ale: «cerca come si aspetta davvero»).** Riletta F165 (MIT) nel testo: il primo dei tre modi è «di bolina lenta, orzando, **mure a dritta**», da una zona entro 30 s di navigazione dalla linea, «non serve correre in giro», restare nella zona orzando piano. F169: arrivare presto e far sbattere le vele senza mai fermarsi del tutto. Le pagine di allenatori trovate in rete (Wind Check, Sailjuice, manuale OK) non si aprono (403 o 404); una sola letta (dispensa FFV in inglese), senza niente sull'attesa. Nessuna fonte dice che chi aspetta alterni le mure: la prima versione lo faceva, ed era la causa dei contatti a mure opposte.
+
+**Il modello (patch `sperimentale/voce-114a/v114b.patch`, la prima resta in `v114a.patch`).** Stesse costanti del §3.1, stessa frenata di chi cede. Cambia la zona: un rettangolo davanti al proprio posto, spostato di lato come il punto d'attesa di oggi; ci si entra dall'angolo dietro a destra (guardando il vento) e da lì si risale piano mure a dritta; nella metà sinistra o vicino al bordo verso la linea si orza fino a fermarsi (vela lasca). Niente virate né strambate dentro la zona; uscendo di poco si resta a dritta, si rifà l'entrata solo se spinti a più di 4 lunghezze. A −45 s si va dalla zona al punto d'attesa vicino alla linea sempre a dritta. **Due ritocchi fatti dopo una sonda su 16 semi di guardia (23001-23016) e prima del giro, dichiarati:** prima c'era un giro di rientro a ogni uscita dalla zona e a −45 s si tornava al punto lontano di oggi (6 lunghezze); tutte e due facevano incrociare a mure opposte.
+
+**Misura: banco F6L, semi di guardia 23001-24200, giro 47433509336 (1.4.1 dal riferimento salvato `tests/misure-salvate/v1.4.1/`).** Semi di conferma non toccati: si misurano solo se la guardia passa.
+
+| | 1.4.1 | v2 (una mura) | criterio | esito |
+|---|---|---|---|---|
+| contatti prima del via, principianti | 893 | 478 (−46%) | P1: −40% | sì |
+| contatti prima del via, esperti | 647 | 551 (−15%) | P1: −40% | **no** |
+| esperti meno dei principianti | sì (647 < 893) | no (551 > 478) | P1b | **no** |
+| zig-zag prima del via | 5134 | 1523 (−70%) | P2: −60% | sì |
+| poppa sopra 4 nodi prima di −45 s | 42674 s-barca | 3320 (−92%; principianti −97%, esperti −87%) | P7: −80% | sì |
+| partite entro 15 s | 81,2% | 76,4% (−4,8 punti) | P4: non oltre −2 punti | **no** |
+| contatti con la regola 10 | 258 | 408 | — | peggio |
+| oltre la linea allo sparo | 6,5% / 5,8% (princ./esp.) | 6,7% / 5,4% | — | uguale |
+| «ocs» del banco (anche chi passa fuori dalla linea dopo lo sparo, §passo 1) | 13,0% | 26,7% | — | raddoppiato, causa non cercata |
+| allo sparo, esperti con 5 rivali: distanza e nodi (mediane) | 6,8 m, 0,8 | 4,4 m, 2,9 | P8, riportato | — |
+
+**Seconda versione non passata (P1 esperti, P1b, P4).** Come chiesto da Ale, dopo due versioni mi fermo.
+
+**Cosa ho capito.**
+1. **Aspettare su una mura sola fa quello che le fonti promettono per la confusione «di movimento»:** zig-zag −70%, poppa veloce quasi sparita, contatti dei principianti −46%. È la parte giusta e conviene tenerla.
+2. **I contatti che restano nascono soprattutto prima di −45 s e mentre le barche raggiungono la zona** (sonda sui 16 semi: in 8 contatti su 11 una delle due stava ancora entrando nella zona, in 5 di questi mure a sinistra, e in 7 l'altra era ferma nella sua); per gli esperti i contatti prima di −45 s restano quasi gli stessi (402 → 385). Una barca ferma che deve cedere (regola 11 o 15) non riesce a scansarsi.
+3. **La causa di fondo non è nella guida dell'attesa ma nell'inizio della preparazione:** a −180 s le barche nascono in punti a caso 38-80 m dietro la linea (`startSpots`), mentre il loro posto sulla linea (`slots`, in `js/regate.js`) è **sorteggiato a parte**, senza guardare dove nascono. Quindi mezza flotta attraversa il campo per raggiungere il proprio posto, e lo fa con la guida generale. Vale anche nella 1.4.1, e spiega perché lì il 91% degli zig-zag cade prima di −45 s.
+4. **Gli esperti stanno peggio perché la loro zona è più stretta e più vicina alla linea** (3-6 lunghezze, corsia di 12,6 m con posti a 14 m): con 5 rivali le zone si toccano e chi entra passa in quella del vicino.
+5. **Meno partite entro 15 s:** con la v2 le barche arrivano dalla zona alla linea più presto e aspettano ferme più a lungo; allo sparo sono più vicine e più veloci (esperti con 5 rivali: 4,4 m e 2,9 nodi contro 6,8 m e 0,8), ma più barche non tagliano entro 15 s e il conteggio «ocs» del banco raddoppia: probabilmente barche che finiscono fuori dagli estremi. Ipotesi, non verificata.
+
+**Cosa proporrei per una terza versione (decide Ale; nessun codice finché non c'è il via):** (a) **assegnare il posto sulla linea in base a dove la barca nasce** (ordinati da sinistra a destra), così nessuno attraversa il campo: è un cambio piccolo, fuori dalla guida, e da misurare prima da solo sulla 1.4.1 (forse toglie già buona parte dei contatti prima di −45 s); (b) poi la v2 sopra, con la zona degli esperti non più stretta di quella dei principianti (la differenza fra i due resta nella velocità e nella frenata); (c) per P4, guardare dove finiscono le barche che non partono entro 15 s prima di cambiare l'avvicinamento.

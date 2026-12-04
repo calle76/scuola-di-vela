@@ -144,3 +144,7 @@ Il collaudo dei contatori (C1, voce 114 A) è andato su GitHub due volte contand
 ## Prima di dire «regola sbagliata nel testo», cercare il caso ufficiale (4 dicembre 2026)
 
 Nella 100 passo A avevo scritto che il terzo contatto dell'oss. 159 andava citato con la 12, senza fonte. Il banco dei casi l'ha smentito: il caso 53 (scena `c53c`) dice 15 per lo stesso schema. **Applicato da ora:** una proposta che cambia la regola citata o la colpa si confronta prima con `docs/CASE-BOOK-MAPPA.md` e con le scene del banco. Il banco intero con e senza la modifica (un giro Misura, pochi minuti) si lancia **prima** di scrivere documenti e versioni.
+
+## Prima di cambiare come una barca aspetta, guardare da dove parte (5 dicembre 2026)
+
+Nella 114 A ho provato due guide nuove dell'attesa prima del via, tutte e due sopra la stessa ipotesi: che i contatti nascessero da come la barca si muove nella sua zona. La sonda (stato delle due barche a ogni contatto) ha mostrato invece che molti nascono **mentre le barche raggiungono la zona**, e solo dopo, leggendo `startSpots`, ho visto perché: il posto sulla linea è sorteggiato senza guardare dove la barca nasce, quindi a −180 s mezza flotta attraversa il campo. **Applicato da ora:** prima di scrivere una guida nuova per una fase, una sonda su pochi semi che dica in che stato erano le barche nei contatti, e la lettura del codice che le mette dove sono all'inizio della fase.

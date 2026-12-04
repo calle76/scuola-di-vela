@@ -128,3 +128,46 @@ SE-001 e SE-002 (F160), dispensa Snipe (F161), parti sul vento delle regole Worl
 - **Nacra 17 (F172):** il vento misurato a qualche centinaio di metri dalle barche basta già a sbagliare la velocità prevista: un'altra conferma che il vento non è uguale su tutto il campo. Nessun numero su cali o salti.
 - **Restano senza fonte** la profondità del calo (stima nostra 83-95%, §10) e l'anticipo con cui si vede arrivare un salto.
 - **Atlanta 1996 (F174, F175):** stessa lezione di Sydney a scala di ore: il calo prima della brezza (un'ora a circa 6 nodi) e la brezza che arriva prima al largo e poi sotto costa. Sulla scala di una bolina niente numeri nemmeno qui. **Le riviste di meteorologia misurano il vento per prevederlo nelle ore, non per la tattica dei minuti:** su cali e anticipo del salto la fonte, se esiste, è nei libri di vela (Bethwaite, Walker, Houghton), che non abbiamo. F176 (Powell 1993) lo dice in chiaro: le squadre di Coppa America misuravano il vento sul campo anche con elicotteri, ma non pubblicano. Dallo stesso articolo, solo indicativo: raffica media circa 1,4 volte il vento medio con la brezza dell'Avana.
+
+## 13. Tappa 1 pronta per il via (5 dicembre 2026, Opus, in autonomia; solo proposta, il codice non cambia)
+
+Riassume in un posto solo quello che vale per la **tappa 1 (i cali)**, dopo le letture dei §8-12 e una rilettura del codice della 1.4.1 (`js/gioco.js`: `spawnGust`, `ventoDa`, `updateGusts`, `gustGeom`). Le tappe 2 e 3 restano come scritte sopra.
+
+**Cosa si è visto rileggendo il codice (cambia il modo di farla, non l'idea):**
+- **Un calo «convertito» da una raffica non basta.** Se il 35% delle zone diventasse calo, le raffiche scenderebbero dal 35-42% della bolina a circa il 25%, il vento medio sentito calerebbe di 4-6% e il fattore di raffica (C2) cambierebbe. **Scelta di Claude:** i cali sono **zone in più**, con un loro orologio (`CALI_INT`), non raffiche col segno cambiato. Le raffiche di oggi restano identiche, estrazione per estrazione.
+- **`ventoDa` va toccata in un punto:** oggi con le zone sovrapposte conta tutta solo la raffica più forte (`kMax`, voce 78), le altre per il 30%. Un calo (k negativo) non sarebbe mai «il più forte» e conterebbe per il 30%. Si tiene a parte il calo più profondo (`kMin`), che conta tutto anche lui: `k = kMax + kMin + RAFF_SOMMA × (resto)`.
+- **Il disegno** (`js/disegno.js`, scurimento dell'acqua con `gustAt`) oggi conosce solo zone più scure: il calo va disegnato a parte, acqua più chiara e più liscia (F150, F151). È la parte con più rischio di pixel (K7) e di gusto (V).
+- **Estrazioni a caso:** l'orologio dei cali usa estrazioni proprie solo a interruttore acceso, quindi con `CALI` spento il gioco è identico al bit (N0).
+
+**Costanti (tutte ipotesi nostre, con l'appoggio scritto):**
+
+| Costante | Valore | Appoggio |
+| --- | --- | --- |
+| `CALI_K` | da −0,10 a −0,20 (al centro il vento è dall'80 al 90% del medio) | stima del §10 da F151 (83-95%) e F157 |
+| Raggio e vita | come le raffiche delle regate lunghe (80-160 m, 120-240 s) | stessa zona, nessuna fisica nuova |
+| `CALI_INT` | scelto perché i cali coprano circa il 10-15% della bolina, così raffiche più cali ≈ metà del campo | F151 (metà raffica, metà calo); oggi le raffiche coprono il 35-42% |
+| Salto del calo | come la raffica (`sh`, ±6° al livello del torneo) | F68 |
+| Forma | la stessa della raffica, `(1 − d²)²` | nessuna fisica nuova |
+
+**Criteri della tappa 1 (soglie scritte ora; si misura prima il gioco com'è sugli stessi semi, guardia 7001-7300, conferma 7301-7600):**
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| N0 | `CALI` spento: `impronta1b.js`, `polare.js`, `raffiche_e_virate.js`, confronti al bit dei collaudi | identici |
+| C1 | Tempo di bolina del pilota **dentro una zona di calo** (qualunque profondità) | dal 10 al 20% (**cambiato prima di misurare, e lo dico:** la stesura del 30 nov diceva «vento sotto il 90% del medio, dal 10 al 30%»; con la forma `(1 − d²)²` solo il cuore di un calo scende sotto il 90%, e la soglia di prima avrebbe chiesto cali su mezzo campo. Il tempo sotto il 90% si riporta) |
+| C2 | Fattore di raffica (`misura_raffiche_vere`) | mediana fra 1,08 e 1,16, 99° percentile ≤ 1,30 |
+| C3 | Vento medio sentito in bolina rispetto a oggi | entro ±5% (conto atteso: circa −2%) |
+| C10 | Fra l'entrata in una raffica e quella in un calo, in bolina | media fra 30 e 120 s (F151: circa 60) |
+| C11 | Scarto tipo del vento sentito in bolina su 10 minuti | fra l'8 e il 15%; col vento del torneo sotto 8 nodi almeno il 10% (F157) |
+| C13 | Parte lenta della variazione (10 minuti contro finestre di 1 minuto) | solo riportata |
+| C14 | Virate del pilota «sugli scarsi» causate da un calo | solo riportata (serve il pilota della tappa 2: se non c'è ancora, si salta e lo si dice) |
+| C8 | Regate vinte dal più forte fra rivali con le stesse doti | non più di 10 punti sotto oggi |
+| C9 | Tempo di calcolo per passo | non più del 10% in più |
+| K7 | Pannello a 1360x650 | zero pixel in più |
+| V | Il calo si distingue dalla raffica e dall'acqua normale | Ale e Lucio, immagini in Chrome e Firefox |
+
+**I rivali (§3 bis) nella tappa 1, la regola più semplice:** in bolina, se un calo è sulla propria rotta entro `VISTA` metri e sull'altra mura no, il rivale vira prima del tempo (con l'isteresi di oggi, `boardT` > 8 s, e la stessa prova di rotta libera di `cambiaBordoGuarda`). `VISTA`: principiante 60 m, esperto 150 m (**ipotesi nostre**, due estremi come chiede la voce 82). Il rivale guarda solo le zone che il giocatore vede disegnate, mai il vento in un punto. Criterio **R1**: fra il pilota e i rivali esperti il distacco medio resta entro ±10% di oggi. **Ordine:** prima la tappa 1 nell'allenamento senza la parte dei rivali (si misura quanto perdono, C8), poi la parte dei rivali, e solo allora il torneo.
+
+**Rischi in più rispetto al §4:** le registrazioni e la moviola devono ridisegnare i cali (controllare `js/registratore.js` e `js/moviola.js` prima di scrivere codice); la rotta ottimale (`js/rotta.js`) usa `ventoDa` e quindi li vedrà da sola, ma i suoi collaudi cambiano; la regola «la bolina dura circa N minuti» delle lezioni e del Coach va ricontrollata col vento medio un po' più basso.
+
+**Costo:** medio. Un interruttore in `js/gioco.js`, poche righe in `ventoDa` e `updateGusts`, il disegno, la regola dei rivali in `js/regate.js`; un giro «Misura» con 2-3 valori di `CALI_INT` insieme (scelta sui semi di guardia, conferma sugli altri), poi il giro completo. **Serve da Ale:** il via alla tappa 1 (consiglio di Claude: sì, dopo la 114 A) e, a lavoro fatto, il giudizio sulle immagini (V).
