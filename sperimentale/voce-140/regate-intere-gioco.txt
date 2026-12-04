@@ -1,0 +1,993 @@
+## pezzo gioco-005451
+CONT 5451 0 {"t": 5.049999999997861, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -97, "otwa": 19, "gir": 149, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Lucia Pavan", "st": false, "sott": "Lucia Pavan", "dietro": true}
+BOL 5451 0 [346.25000000001165, 364.56666666666166, 338.8166666666851] [[14.2, 7], [11.7, 8], [13.5, 5]]
+CONT 5451 1 {"t": -40.900000000001086, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -76, "otwa": 59, "gir": -30, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Pietro Gallo", "st": false, "sott": "Pietro Gallo", "dietro": true}
+CONT 5451 1 {"t": -23.28333333333542, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": 1, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Pietro Gallo", "st": true, "sott": "Pietro Gallo", "dietro": true}
+BOL 5451 1 [316.6333333333719, 269.9333333334144, 324.9833333333643] [[11.5, 9], [0.7, 6], [2.3, 9]]
+CONT 5451 2 {"t": -51.05000000000051, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": -110, "otwa": -48, "gir": 104, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Nicola Serafini", "dietro": true}
+CONT 5451 2 {"t": -28.100000000001813, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 56, "otwa": 56, "gir": 18, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Pietro Gallo", "st": true, "sott": "Lucia Pavan", "dietro": true}
+BOL 5451 2 [402.09999999996086, 389.6166666666389, 347.83333333334355] [[10.8, 8], [17.6, 10], [0, 9]]
+BOL 5452 0 [397.18333333329866, 360.96666666666493, 366.7166666666597] [[7.2, 6], [13.2, 6], [8.8, 6]]
+CONT 5452 1 {"t": -23.883333333335386, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 56, "otwa": 57, "gir": 8, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Tu", "dietro": true}
+BOL 5452 1 [286.883333333399, 246.45000000008613, 270.36666666674734] [[0, 6], [0, 4], [0, 7]]
+CONT 5452 2 {"t": -41.98333333333436, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 49, "otwa": -62, "gir": -117, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tu", "st": false, "sott": "Davide Lunardi", "dietro": false}
+CONT 5452 2 {"t": 592.7499999997875, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 2, "twa": 153, "otwa": -166, "gir": 39, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Davide Lunardi", "st": false, "sott": "Davide Lunardi", "dietro": true}
+BOL 5452 2 [356.0000000000028, 358.5333333333338, 321.9666666667004] [[0, 5], [5.4, 6], [0, 4]]
+EP 5452 2 {"t": 551, "b": "Pietro Gallo", "o": "Davide Lunardi", "leg": 2, "oleg": 2, "d": 8, "twa": -152, "otwa": -155, "u": 2.6, "ou": 2.5}
+CONT 5453 0 {"t": 28.899999999997515, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 1, "twa": 107, "otwa": 39, "gir": -65, "dm": 587.3999402594159, "gn": "Sara Fontana", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+BOL 5453 0 [386.549999999975, 390.6333333333046, 348.9833333333425] [[35.8, 10], [9.6, 10], [5.8, 8]]
+CONT 5453 1 {"t": -20.1333333333356, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -85, "otwa": 53, "gir": 140, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": false, "sott": "Tu", "dietro": true}
+CONT 5453 1 {"t": -11.266666666668932, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -42, "otwa": 52, "gir": -30, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": false, "sott": "Davide Lunardi", "dietro": false}
+BOL 5453 1 [340.1833333333505, 270.21666666674747, 291.30000000006163] [[0, 7], [11.2, 8], [0, 8]]
+CONT 5453 2 {"t": -33.150000000001526, "r": 16, "r0": 16, "riv": false, "ced": false, "leg": 0, "twa": -42, "otwa": 51, "gir": 27, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Tu", "dietro": true}
+BOL 5453 2 [369.0833333333242, 404.13333333329234, 413.81666666661687] [[0, 10], [15.3, 12], [9.9, 10]]
+BOL 5454 0 [338.4333333333521, 327.55000000002866, 357.5833333333347] [[6.6, 7], [0, 8], [3.4, 6]]
+CONT 5454 1 {"t": -36.21666666666802, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 91, "otwa": 49, "gir": 175, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": true, "sott": "Tu", "dietro": true}
+BOL 5454 1 [305.5666666667153, 328.71666666669427, 269.78333333341453] [[11.4, 8], [3.1, 7], [8.8, 6]]
+CONT 5454 2 {"t": 512.6166666665271, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 2, "twa": 151, "otwa": -129, "gir": 36, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Marta Ferraresi", "st": false, "sott": "Pietro Gallo", "dietro": false}
+BOL 5454 2 [385.3833333333094, 343.36666666668094, 345.11666666667935] [[6.3, 8], [17.6, 6], [10.1, 8]]
+CONT 5455 0 {"t": -51.533333333333815, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -73, "otwa": 68, "gir": 13, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Irene Moretto", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5455 0 {"t": -28.03333333333515, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 58, "otwa": 61, "gir": -9, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5455 0 [434.44999999993144, 384.26666666664374, 460.76666666657417] [[1.4, 11], [4.9, 8], [10.6, 11]]
+CONT 5455 1 {"t": -38.98333333333453, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 56, "otwa": -65, "gir": -124, "dm": 1000000000, "gn": "Tu", "on": "Tommaso Brunelli", "st": false, "sott": "Tu", "dietro": true}
+CONT 5455 1 {"t": -24.45000000000202, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 61, "otwa": 54, "gir": -142, "dm": 1000000000, "gn": "Irene Moretto", "on": "Elena Zanin", "st": true, "sott": "Irene Moretto", "dietro": true}
+BOL 5455 1 [311.78333333337633, 277.61666666674074, 305.80000000004844] [[18.9, 8], [21.9, 8], [12.8, 8]]
+CONT 5455 2 {"t": -30.48333333333501, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 54, "otwa": 54, "gir": -1, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tommaso Brunelli", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5455 2 {"t": -17.733333333335736, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 50, "otwa": 53, "gir": -156, "dm": 1000000000, "gn": "Elena Zanin", "on": "Tu", "st": true, "sott": "Elena Zanin", "dietro": true}
+BOL 5455 2 [396.14999999996627, 357.8500000000011, 365.5833333333274] [[12.3, 12], [25.1, 10], [3.5, 10]]
+BOL 5456 0 [354.8166666666705, 370.5333333333229, 377.31666666665006] [[0, 9], [12.9, 7], [5.2, 9]]
+CONT 5456 1 {"t": -35.86666666666804, "r": 16, "r0": 16, "riv": false, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": -13, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": true, "sott": "Tu", "dietro": true}
+CONT 5456 1 {"t": 72.89999999999502, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 1, "twa": -105, "otwa": -7, "gir": 56, "dm": 427.820917930509, "gn": "Tu", "on": "Matteo Bortolin", "st": true, "sott": "Tu", "dietro": true}
+BOL 5456 1 [253.06666666675807, 297.06666666672305, 264.03333333341976] [[9.9, 6], [0.9, 7], [3, 6]]
+CONT 5456 2 {"t": 376.0666666666512, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 1, "twa": -98, "otwa": -166, "gir": 25, "dm": 43.262477450847136, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Tu", "dietro": true}
+BOL 5456 2 [380.7833333333136, 346.18333333334505, 355.25000000000347] [[5.4, 7], [0, 7], [9.1, 7]]
+CONT 5457 0 {"t": -15.883333333335829, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -74, "otwa": 60, "gir": 166, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": false, "sott": "Sara Fontana", "dietro": true}
+CONT 5457 0 {"t": 5.433333333331193, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 0, "twa": 91, "otwa": 42, "gir": -35, "dm": 620.6493482819186, "gn": "Tu", "on": "Marta Ferraresi", "st": true, "sott": "Tu", "dietro": true}
+BOL 5457 0 [364.9999999999946, 355.76666666666966, 367.7833333333254] [[18.2, 8], [11.3, 8], [8.4, 9]]
+CONT 5457 1 {"t": -43.866666666667584, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 65, "otwa": -30, "gir": -137, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+CONT 5457 1 {"t": 0.7166666666645406, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 56, "otwa": 35, "gir": -0.0, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Lucia Pavan", "dietro": false}
+CONT 5457 1 {"t": 16.833333333331534, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 1, "twa": -46, "otwa": -101, "gir": 144, "dm": 467.058624419959, "gn": "Marta Ferraresi", "on": "Davide Lunardi", "st": true, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5457 1 [352.75000000000574, 328.8000000000275, 362.39999999999696] [[0, 10], [28.2, 8], [25.7, 10]]
+CONT 5457 2 {"t": -23.01666666666877, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 56, "otwa": 56, "gir": 0, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Matteo Bortolin", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5457 2 [409.5833333332874, 359.4999999999996, 421.5999999999431] [[6.3, 9], [7.8, 10], [3.3, 9]]
+CONT 5458 0 {"t": -13.650000000002384, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 57, "otwa": 56, "gir": 3, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+CONT 5458 0 {"t": 355.05000000000365, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 1, "twa": -112, "otwa": 146, "gir": 38, "dm": 28.55358792521807, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Tu", "dietro": true}
+BOL 5458 0 [341.9666666666822, 316.18333333337233, 359.4999999999996] [[0, 8], [0, 6], [0, 6]]
+CONT 5458 1 {"t": -40.633333333334434, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 58, "otwa": 76, "gir": -83, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+BOL 5458 1 [281.63333333340375, 289.5500000000632, 290.50000000006236] [[15.7, 4], [15, 6], [17.9, 4]]
+CONT 5458 2 {"t": -15.100000000002456, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 53, "otwa": 54, "gir": -2, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+BOL 5458 2 [391.74999999997027, 396.0999999999663, 403.1499999999599] [[20.5, 8], [1.6, 6], [14, 10]]
+CONT 5459 0 {"t": 4.699999999997862, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 1, "twa": 30, "otwa": 85, "gir": 46, "dm": 620.15609797396, "gn": "Tu", "on": "Elena Zanin", "st": true, "sott": "Elena Zanin", "dietro": true}
+BOL 5459 0 [329.3833333333603, 391.58333333330376, 342.26666666668194] [[0.6, 8], [0, 9], [0, 8]]
+BOL 5459 1 [272.41666666674547, 345.73333333334546, 298.5333333333884] [[5.4, 6], [21, 11], [6.1, 6]]
+CONT 5459 2 {"t": -31.61666666666828, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -93, "otwa": 30, "gir": 148, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Tu", "dietro": true}
+BOL 5459 2 [345.18333333334596, 351.3833333333403, 381.5999999999795] [[4.4, 8], [5.2, 8], [8.1, 10]]
+CONT 5460 0 {"t": -45.616666666667484, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 18, "otwa": -121, "gir": -83, "dm": 1000000000, "gn": "Irene Moretto", "on": "Davide Lunardi", "st": false, "sott": "Irene Moretto", "dietro": true}
+CONT 5460 0 {"t": -40.400000000001114, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 41, "otwa": -63, "gir": -75, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": false, "sott": "Irene Moretto", "dietro": false}
+BOL 5460 0 [433.3999999999324, 325.4666666666972, 330.98333333335887] [[0, 8], [0, 6], [6.1, 6]]
+BOL 5460 1 [279.16666666673933, 293.90000000005926, 296.28333333339043] [[6, 7], [9.9, 8], [12.4, 6]]
+BOL 5460 2 [345.7500000000121, 353.6833333333382, 356.38333333333577] [[5.3, 6], [9.7, 8], [4.6, 6]]
+BOL 5461 0 [332.6833333333573, 381.93333333331253, 347.9500000000101] [[8, 8], [25.6, 10], [0, 8]]
+BOL 5461 1 [342.0000000000155, 256.61666666675984, 259.26666666675743] [[5.9, 11], [9.1, 6], [8, 6]]
+BOL 5461 2 [370.9499999999892, 411.21666666661923, 339.7000000000176] [[9.8, 8], [15.2, 10], [0.1, 10]]
+BOL 5462 0 [316.0166666667058, 333.05000000002366, 359.61666666666616] [[0, 6], [0, 8], [8, 10]]
+CONT 5462 1 {"t": 3.2333333333312004, "r": 16, "r0": 16, "riv": false, "ced": false, "leg": 0, "twa": 25, "otwa": 75, "gir": 23, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": true, "sott": "Tu", "dietro": true}
+BOL 5462 1 [319.48333333336933, 256.083333333427, 260.76666666675607] [[7.6, 6], [8, 6], [11.8, 6]]
+CONT 5462 2 {"t": -25.61666666666862, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 54, "gir": -116, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Davide Lunardi", "st": true, "sott": "Nicola Serafini", "dietro": true}
+BOL 5462 2 [371.78333333332176, 365.8166666666605, 378.18333333331594] [[32.9, 6], [6.5, 9], [17.1, 6]]
+BOL 5463 0 [363.29999999999615, 389.24999999997254, 381.93333333331253] [[6.5, 8], [20.9, 10], [17.4, 9]]
+BOL 5463 1 [300.01666666672037, 301.60000000005226, 284.7500000000676] [[24.5, 6], [13, 6], [8.8, 6]]
+CONT 5463 2 {"t": 23.133333333331176, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 1, "twa": -26, "otwa": -104, "gir": 54, "dm": 607.2578727511772, "gn": "Tommaso Brunelli", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+CONT 5463 2 {"t": 371.9833333333216, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 1, "twa": -110, "otwa": 145, "gir": 73, "dm": 34.55471188947633, "gn": "Tu", "on": "Pietro Gallo", "st": false, "sott": "Tu", "dietro": true}
+FERMO 5463 2 {"t": 20, "dur": 5.1, "b": "Tommaso Brunelli", "o": "Sara Fontana", "mureDiverse": false, "twa": -1, "leg": 1}
+BOL 5463 2 [451.53333333324923, 379.99999999998096, 360.41666666666544] [[14.4, 15], [14.9, 12], [6.9, 10]]
+CONT 5464 0 {"t": -17.583333333335744, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 56, "otwa": 56, "gir": 0, "dm": 1000000000, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tu", "dietro": true}
+BOL 5464 0 [310.2166666667111, 334.15000000002266, 367.79999999999205] [[0, 6], [0.9, 6], [0.2, 6]]
+CONT 5464 1 {"t": -20.233333333335594, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": 35, "otwa": 57, "gir": -98, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": true, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5464 1 [295.9833333333907, 291.01666666672855, 261.200000000089] [[4.5, 5], [8.5, 4], [8.4, 6]]
+CONT 5464 2 {"t": -10.733333333335572, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 56, "otwa": 55, "gir": -2, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Sara Fontana", "dietro": false}
+CONT 5464 2 {"t": 588.5833333331246, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 2, "twa": 129, "otwa": -137, "gir": 23, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": false, "sott": "Tu", "dietro": true}
+BOL 5464 2 [359.9833333333325, 334.2333333333559, 330.10000000002634] [[4.5, 9], [4, 6], [2.9, 5]]
+EP 5464 2 {"t": 524, "b": "Matteo Bortolin", "o": "Tu", "leg": 2, "oleg": 2, "d": 8.2, "twa": 146, "otwa": 149, "u": 3, "ou": 3}
+BOL 5465 0 [422.93333333327524, 443.2666666665901, 392.5999999999695] [[4.4, 8], [7.9, 10], [0, 9]]
+CONT 5465 1 {"t": 7.399999999997853, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 129, "otwa": 153, "gir": -74, "dm": 1000000000, "gn": "Irene Moretto", "on": "Matteo Bortolin", "st": true, "sott": "Matteo Bortolin", "dietro": false}
+CONT 5465 1 {"t": 20.16666666666468, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 125, "otwa": -144, "gir": 77, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Irene Moretto", "st": false, "sott": "Matteo Bortolin", "dietro": false}
+BOL 5465 1 [339.7666666666842, 345.850000000012, 288.10000000006454] [[2.3, 7], [0, 6], [4.9, 6]]
+CONT 5465 2 {"t": -37.400000000001285, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 69, "otwa": -37, "gir": -97, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tommaso Brunelli", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5465 2 [386.14999999997536, 377.63333333331644, 410.28333333328675] [[2.1, 12], [3.5, 10], [9.1, 11]]
+{"conf": "m4", "semi": "5451-5465", "regate": 45, "lungo": true, "M1": 3, "M2": 0, "M3": 48, "M4": 587.3, "piantati": 0, "coppie": 23, "coppie_dopo_via": 2, "fuori": 30, "non_arrivati": 52, "liberate": 0, "insegue": 0, "errori": 0}
+## pezzo gioco-005466
+CONT 5466 0 {"t": -36.78333333333465, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 83, "otwa": -27, "gir": 179, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+CONT 5466 0 {"t": 3.0666666666645344, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 0, "twa": 36, "otwa": 78, "gir": 24, "dm": 1000000000, "gn": "Sara Fontana", "on": "Marta Ferraresi", "st": true, "sott": "Sara Fontana", "dietro": true}
+BOL 5466 0 [347.6500000000104, 384.01666666664397, 342.4500000000151] [[1.1, 6], [10.7, 8], [1.9, 4]]
+CONT 5466 1 {"t": -33.783333333334824, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -47, "otwa": 56, "gir": 96, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Tu", "dietro": true}
+BOL 5466 1 [288.13333333339784, 257.36666666675916, 264.116666666753] [[18.8, 4], [0, 4], [8.9, 5]]
+BOL 5466 2 [337.6333333333528, 347.48333333334386, 329.2833333333604] [[7.1, 8], [9.8, 7], [1.2, 6]]
+CONT 5467 0 {"t": -39.5333333333345, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 78, "otwa": 113, "gir": -143, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Tu", "dietro": true}
+CONT 5467 0 {"t": 21.666666666664593, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": -70, "otwa": -82, "gir": 41, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": true, "sott": "Nicola Serafini", "dietro": false}
+BOL 5467 0 [440.04999999992634, 381.61666666664615, 418.5833333332792] [[0.2, 9], [0, 8], [1.5, 12]]
+EP 5467 0 {"t": 404, "b": "Marta Ferraresi", "o": "Tu", "leg": 2, "oleg": 1, "d": 6.1, "twa": 105, "otwa": 90, "u": 3.7, "ou": 3.6}
+CONT 5467 1 {"t": -20.75000000000223, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 55, "otwa": 56, "gir": 2, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": true, "sott": "Tu", "dietro": true}
+BOL 5467 1 [330.75000000002575, 291.40000000006154, 316.6500000000386] [[10.9, 8], [12.9, 8], [4.6, 8]]
+CONT 5467 2 {"t": 23.283333333331168, "r": 21.1, "r0": 21.1, "riv": true, "ced": true, "leg": 0, "twa": -111, "otwa": -115, "gir": 11, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+BOL 5467 2 [423.3666666666082, 410.4999999999532, 369.7833333333236] [[4.7, 10], [3.4, 13], [0, 8]]
+BOL 5468 0 [436.61666666659613, 414.74999999994935, 377.4333333333166] [[5.2, 8], [3.9, 8], [7.4, 10]]
+CONT 5468 1 {"t": -25.016666666668655, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -42, "otwa": 55, "gir": 143, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Tu", "dietro": true}
+BOL 5468 1 [243.1666666667502, 237.00000000007861, 268.95000000008196] [[4.8, 4], [0.6, 4], [18, 5]]
+BOL 5468 2 [425.7999999999393, 362.16666666666384, 326.05000000003] [[7, 8], [7.9, 8], [6.9, 5]]
+CONT 5469 0 {"t": -24.56666666666868, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 64, "otwa": 48, "gir": -146, "dm": 1000000000, "gn": "Sara Fontana", "on": "Pietro Gallo", "st": true, "sott": "Sara Fontana", "dietro": true}
+BOL 5469 0 [344.8500000000129, 398.14999999996445, 383.23333333331135] [[0, 8], [10.8, 12], [13.4, 10]]
+CONT 5469 1 {"t": -25.050000000001987, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -33, "otwa": 66, "gir": 1, "dm": 1000000000, "gn": "Irene Moretto", "on": "Davide Lunardi", "st": false, "sott": "Davide Lunardi", "dietro": true}
+CONT 5469 1 {"t": 11.26666666666468, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 53, "otwa": 78, "gir": 55, "dm": 471.97874501494664, "gn": "Davide Lunardi", "on": "Matteo Bortolin", "st": true, "sott": "Matteo Bortolin", "dietro": false}
+BOL 5469 1 [345.7500000000121, 361.26666666666466, 295.1166666667248] [[0, 9], [10.2, 12], [4.8, 8]]
+CONT 5469 2 {"t": -11.033333333335587, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 56, "otwa": 56, "gir": 1, "dm": 1000000000, "gn": "Sara Fontana", "on": "Matteo Bortolin", "st": true, "sott": "Matteo Bortolin", "dietro": false}
+BOL 5469 2 [420.21666666661105, 363.6166666666625, 370.7999999999893] [[0, 13], [0, 10], [1.8, 8]]
+CONT 5470 0 {"t": -18.85000000000234, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 56, "gir": -114, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Irene Moretto", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5470 0 [368.38333333332486, 340.71666666668335, 407.2333333332895] [[0.7, 8], [0, 6], [13.2, 10]]
+CONT 5470 1 {"t": -38.15000000000124, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -16, "otwa": 75, "gir": 70, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+BOL 5470 1 [282.4000000000697, 272.53333333341203, 265.983333333418] [[18.6, 4], [10.8, 6], [4.9, 4]]
+CONT 5470 2 {"t": -34.06666666666814, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": -30, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": true, "sott": "Tu", "dietro": true}
+CONT 5470 2 {"t": -18.61666666666902, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 54, "gir": 15, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Nicola Serafini", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5470 2 {"t": 6.566666666664522, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -41, "otwa": 52, "gir": 89, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+CONT 5470 2 {"t": 7.683333333331185, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 75, "gir": -8, "dm": 1000000000, "gn": "Elena Zanin", "on": "Tu", "st": true, "sott": "Elena Zanin", "dietro": true}
+CONT 5470 2 {"t": 15.699999999998234, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 1, "twa": -26, "otwa": 32, "gir": 88, "dm": 616.7401897132711, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Elena Zanin", "dietro": true}
+CONT 5470 2 {"t": 66.66666666666204, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 1, "twa": -73, "otwa": 100, "gir": 30, "dm": 572.1065668480222, "gn": "Elena Zanin", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+BOL 5470 2 [449.4833333332511, 390.2999999999716, 373.19999999998714] [[28.3, 14], [7.3, 14], [32.1, 12]]
+BOL 5471 0 [343.4166666666809, 381.23333333331317, 394.29999999996795] [[2.9, 5], [26.7, 10], [14.2, 10]]
+BOL 5471 1 [282.70000000006945, 323.3500000000325, 277.5666666667408] [[4.6, 8], [0.3, 8], [6.7, 8]]
+CONT 5471 2 {"t": 4.033333333331198, "r": 21.1, "r0": 21.1, "riv": true, "ced": true, "leg": 0, "twa": -99, "otwa": 57, "gir": 170, "dm": 619.6995692239927, "gn": "Elena Zanin", "on": "Pietro Gallo", "st": false, "sott": "Elena Zanin", "dietro": true}
+BOL 5471 2 [386.4833333333084, 420.7833333332772, 368.44999999999146] [[20.8, 10], [0, 12], [2.2, 10]]
+BOL 5472 0 [364.49999999999505, 335.2000000000217, 357.15000000000174] [[12.1, 8], [1.7, 7], [9.3, 8]]
+BOL 5472 1 [277.95000000007377, 314.31666666670736, 318.45000000003694] [[0, 6], [9.4, 6], [18, 6]]
+CONT 5472 2 {"t": -2.9000000000021213, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 56, "otwa": 55, "gir": -1, "dm": 1000000000, "gn": "Irene Moretto", "on": "Davide Lunardi", "st": true, "sott": "Davide Lunardi", "dietro": false}
+BOL 5472 2 [360.7333333333318, 341.1500000000163, 347.6833333333437] [[0, 9], [0, 6], [0.4, 6]]
+CONT 5473 0 {"t": -29.266666666668414, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": -16, "dm": 1000000000, "gn": "Elena Zanin", "on": "Tommaso Brunelli", "st": true, "sott": "Elena Zanin", "dietro": true}
+BOL 5473 0 [322.56666666669986, 352.61666666667253, 355.750000000003] [[1.6, 8], [13.9, 7], [3.6, 7]]
+BOL 5473 1 [289.6166666667298, 265.2833333334186, 269.0333333334152] [[0, 7], [11.8, 6], [10.7, 6]]
+BOL 5473 2 [348.38333333334305, 364.66666666666157, 394.4833333333011] [[1.8, 8], [10.8, 8], [14.2, 10]]
+CONT 5474 0 {"t": -47.53333333333404, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 0, "twa": -89, "otwa": 58, "gir": 25, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Tu", "dietro": true}
+CONT 5474 0 {"t": 424.9833333332734, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 2, "twa": 114, "otwa": -168, "gir": 62, "dm": 1000000000, "gn": "Elena Zanin", "on": "Irene Moretto", "st": false, "sott": "Irene Moretto", "dietro": false}
+BOL 5474 0 [335.90000000002107, 400.89999999996195, 332.30000000002434] [[2.9, 6], [14.4, 6], [0, 4]]
+BOL 5474 1 [294.70000000005854, 249.65000000008868, 251.48333333342347] [[3.8, 7], [6.3, 4], [3.3, 4]]
+CONT 5474 2 {"t": -19.216666666668985, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 46, "otwa": 55, "gir": -97, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": true, "sott": "Tu", "dietro": true}
+CONT 5474 2 {"t": -17.816666666669065, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": -147, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Sara Fontana", "st": true, "sott": "Marta Ferraresi", "dietro": true}
+CONT 5474 2 {"t": 2.0833333333312045, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 71, "otwa": 55, "gir": -13, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+CONT 5474 2 {"t": 10.299999999997965, "r": 13, "r0": 13, "riv": false, "ced": true, "leg": 1, "twa": -23, "otwa": 73, "gir": 78, "dm": 616.8994663388376, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Tu", "dietro": false}
+BOL 5474 2 [379.3333333333149, 330.2166666666929, 433.9833333332652] [[5, 8], [4.6, 6], [16.9, 10]]
+BOL 5475 0 [344.3166666666801, 384.68333333331003, 394.0333333333015] [[1.8, 8], [8.9, 10], [17.8, 8]]
+CONT 5475 1 {"t": 2.616666666664536, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 0, "twa": -42, "otwa": 68, "gir": 106, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": false, "sott": "Irene Moretto", "dietro": true}
+BOL 5475 1 [295.28333333339134, 312.8333333333754, 308.2500000000462] [[4.5, 8], [3.9, 8], [6.2, 10]]
+CONT 5475 2 {"t": 535.7333333331727, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 2, "twa": -142, "otwa": -111, "gir": -16, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Lucia Pavan", "st": true, "sott": "Lucia Pavan", "dietro": false}
+BOL 5475 2 [342.23333333334864, 338.6333333333519, 361.54999999999774] [[7, 6], [7.8, 9], [15.3, 8]]
+BOL 5476 0 [415.2499999999489, 341.6333333333492, 356.7833333333354] [[19.6, 8], [0, 4], [5.7, 6]]
+BOL 5476 1 [295.2000000000581, 267.9666666667495, 247.3833333334202] [[9.2, 8], [5.6, 4], [0, 4]]
+EP 5476 1 {"t": 2, "b": "Pietro Gallo", "o": "Tu", "leg": 0, "oleg": 0, "d": 2.1, "twa": 53, "otwa": 50, "u": 1.4, "ou": 0.3}
+CONT 5476 2 {"t": -42.51666666666766, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 91, "otwa": -65, "gir": -99, "dm": 1000000000, "gn": "Elena Zanin", "on": "Tu", "st": false, "sott": "Elena Zanin", "dietro": false}
+BOL 5476 2 [334.3500000000225, 318.9500000000365, 324.4166666666982] [[9.9, 6], [9.7, 6], [15.7, 6]]
+CONT 5477 0 {"t": -16.066666666669164, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 0, "twa": -59, "otwa": 48, "gir": 2, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": false, "sott": "Davide Lunardi", "dietro": true}
+CONT 5477 0 {"t": -0.5000000000021265, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -17, "otwa": 59, "gir": -45, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Tu", "dietro": true}
+BOL 5477 0 [346.0000000000119, 326.3666666666964, 397.9666666666313] [[0, 7], [0, 8], [1.2, 10]]
+BOL 5477 1 [300.1833333333869, 292.56666666672714, 277.3500000000743] [[8.1, 8], [10.1, 8], [32.6, 6]]
+CONT 5477 2 {"t": 3.9499999999978646, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 105, "otwa": 46, "gir": -55, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": true, "sott": "Irene Moretto", "dietro": false}
+BOL 5477 2 [394.68333333330094, 362.73333333333, 389.4333333333057] [[29.7, 10], [13.7, 10], [45.5, 11]]
+BOL 5478 0 [457.2499999999107, 410.9499999999528, 336.66666666668704] [[8, 11], [50.7, 11], [0, 6]]
+CONT 5478 1 {"t": -16.483333333335807, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 56, "otwa": 57, "gir": -58, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Elena Zanin", "st": true, "sott": "Nicola Serafini", "dietro": true}
+CONT 5478 1 {"t": 10.449999999997972, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 1, "twa": 85, "otwa": 116, "gir": 8, "dm": 469.13391130587974, "gn": "Elena Zanin", "on": "Nicola Serafini", "st": true, "sott": "Elena Zanin", "dietro": true}
+BOL 5478 1 [259.6833333334237, 285.7333333334, 249.56666666675528] [[0, 6], [8.2, 8], [3.4, 6]]
+CONT 5478 2 {"t": -35.533333333334724, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -4, "otwa": 134, "gir": 115, "dm": 1000000000, "gn": "Irene Moretto", "on": "Matteo Bortolin", "st": false, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5478 2 {"t": -17.36666666666909, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -58, "otwa": 56, "gir": 98, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": false, "sott": "Irene Moretto", "dietro": true}
+BOL 5478 2 [352.88333333333895, 376.73333333331726, 369.89999999999014] [[7.1, 6], [5.6, 10], [18.7, 8]]
+EP 5478 2 {"t": 24, "b": "Matteo Bortolin", "o": "Irene Moretto", "leg": 1, "oleg": 1, "d": 7.6, "twa": 63, "otwa": 64, "u": 3, "ou": 3.5}
+CONT 5479 0 {"t": -10.766666666668907, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -58, "otwa": 57, "gir": 143, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Irene Moretto", "st": false, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5479 0 {"t": 1.1333333333312077, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -56, "otwa": 79, "gir": 113, "dm": 1000000000, "gn": "Irene Moretto", "on": "Matteo Bortolin", "st": false, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5479 0 [380.1499999999808, 367.3999999999924, 386.98333333330794] [[12.7, 11], [7.9, 9], [8.2, 10]]
+CONT 5479 1 {"t": 17.86666666666481, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 0, "twa": 55, "otwa": -50, "gir": -33, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Tu", "dietro": true}
+BOL 5479 1 [264.9166666667523, 288.5333333333975, 299.1833333333878] [[1.1, 6], [3.5, 8], [1.9, 8]]
+BOL 5479 2 [375.7499999999848, 387.2333333333077, 362.2833333333304] [[6.6, 11], [9.4, 10], [2.6, 10]]
+BOL 5480 0 [312.11666666670936, 391.4666666666372, 335.9166666666877] [[0.3, 4], [21.2, 8], [10.6, 6]]
+CONT 5480 1 {"t": 125.69999999999202, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 1, "twa": 88, "otwa": 45, "gir": -39, "dm": 298.09025949359153, "gn": "Tommaso Brunelli", "on": "Elena Zanin", "st": true, "sott": "Elena Zanin", "dietro": false}
+BOL 5480 1 [284.5666666667344, 261.0666666667558, 267.30000000008346] [[17.9, 6], [0, 6], [15.7, 6]]
+CONT 5480 2 {"t": -18.083333333335716, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 53, "otwa": 55, "gir": -146, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Tu", "dietro": true}
+CONT 5480 2 {"t": 3.633333333331199, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 0, "twa": 11, "otwa": 72, "gir": 50, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+BOL 5480 2 [426.53333333327197, 389.08333333330603, 349.2500000000089] [[2.4, 8], [3.2, 11], [0, 8]]
+{"conf": "m4", "semi": "5466-5480", "regate": 45, "lungo": true, "M1": 5, "M2": 0, "M3": 45, "M4": 589.6, "piantati": 0, "coppie": 23, "coppie_dopo_via": 3, "fuori": 17, "non_arrivati": 52, "liberate": 0, "insegue": 0, "errori": 0}
+## pezzo gioco-005481
+CONT 5481 0 {"t": -19.866666666668948, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": 1, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Matteo Bortolin", "st": true, "sott": "Pietro Gallo", "dietro": true}
+BOL 5481 0 [359.00000000000006, 347.1000000000109, 343.23333333334773] [[3, 5], [1.5, 10], [15.1, 8]]
+CONT 5481 1 {"t": 15.633333333331564, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 1, "twa": -53, "otwa": 66, "gir": -10, "dm": 465.9409462219131, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Tu", "dietro": false}
+BOL 5481 1 [341.6000000000159, 268.0000000000828, 302.8833333333844] [[2.7, 10], [4.2, 8], [13.5, 8]]
+BOL 5481 2 [359.9166666666659, 347.11666666667753, 386.21666666664197] [[11.1, 8], [7.7, 10], [10, 10]]
+CONT 5482 0 {"t": -26.000000000001933, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": 0, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Davide Lunardi", "st": true, "sott": "Pietro Gallo", "dietro": true}
+BOL 5482 0 [398.4833333332975, 324.7500000000312, 354.0666666666712] [[3.1, 9], [7.2, 6], [10.3, 10]]
+BOL 5482 1 [330.6333333333592, 264.6333333334192, 313.233333333375] [[34.4, 6], [20.8, 6], [26.6, 7]]
+CONT 5482 2 {"t": -14.616666666669099, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 53, "otwa": 55, "gir": -1, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Marta Ferraresi", "st": true, "sott": "Matteo Bortolin", "dietro": false}
+BOL 5482 2 [388.9166666666395, 432.6833333332664, 379.4333333333148] [[14, 6], [14.6, 11], [24.1, 6]]
+EP 5482 2 {"t": 40, "b": "Marta Ferraresi", "o": "Irene Moretto", "leg": 1, "oleg": 1, "d": 5.3, "twa": 63, "otwa": 64, "u": 3.2, "ou": 3.3}
+CONT 5483 0 {"t": -49.33333333333394, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 56, "otwa": -57, "gir": 3, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Nicola Serafini", "st": false, "sott": "Lucia Pavan", "dietro": true}
+CONT 5483 0 {"t": -37.13333333333463, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 57, "otwa": 56, "gir": -40, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Tu", "dietro": true}
+CONT 5483 0 {"t": 0.4499999999978733, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 54, "otwa": 49, "gir": -8, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Tu", "st": true, "sott": "Lucia Pavan", "dietro": true}
+BOL 5483 0 [394.6666666666343, 374.5833333333192, 345.6500000000122] [[22.5, 10], [11.1, 10], [2.9, 8]]
+BOL 5483 1 [334.3666666666891, 270.5833333334138, 283.90000000006836] [[18.7, 9], [0.1, 8], [13.2, 8]]
+BOL 5483 2 [342.85000000001475, 345.73333333334546, 382.19999999997896] [[6.1, 10], [5.6, 8], [4, 11]]
+CONT 5484 0 {"t": -50.88333333333385, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": -60, "gir": -46, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": false, "sott": "Irene Moretto", "dietro": false}
+BOL 5484 0 [345.21666666667926, 355.750000000003, 348.9833333333425] [[11.8, 8], [8, 8], [16.8, 7]]
+CONT 5484 1 {"t": -48.733333333333974, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -73, "otwa": 53, "gir": 1, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Elena Zanin", "dietro": false}
+CONT 5484 1 {"t": 1.5333333333312062, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 64, "otwa": 64, "gir": -6, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Pietro Gallo", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5484 1 {"t": 6.0499999999978575, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 85, "otwa": 48, "gir": -27, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Pietro Gallo", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5484 1 [277.1166666667412, 269.5166666667481, 259.1833333334242] [[11.1, 6], [7.7, 6], [0, 5]]
+CONT 5484 2 {"t": 2.1333333333312043, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -18, "otwa": 80, "gir": 80, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+BOL 5484 2 [350.1166666666748, 407.39999999995604, 377.6166666666498] [[0, 8], [10, 8], [10.5, 11]]
+CONT 5485 0 {"t": 360.3333333333322, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 1, "twa": -95, "otwa": 151, "gir": 148, "dm": 25.354739714802196, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": false}
+FERMO 5485 0 {"t": 12, "dur": 5, "b": "Sara Fontana", "o": "Irene Moretto", "mureDiverse": false, "twa": -0.0, "leg": 1}
+BOL 5485 0 [388.5166666666399, 409.31666666662096, 351.88333333333986] [[6.3, 10], [0, 10], [0, 10]]
+CONT 5485 1 {"t": -33.933333333334815, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 44, "otwa": 33, "gir": -65, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Davide Lunardi", "st": true, "sott": "Davide Lunardi", "dietro": true}
+CONT 5485 1 {"t": -27.53333333333518, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 41, "otwa": 39, "gir": -3, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Marta Ferraresi", "st": true, "sott": "Davide Lunardi", "dietro": true}
+CONT 5485 1 {"t": -7.116666666668773, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 58, "otwa": 58, "gir": 1, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+BOL 5485 1 [258.3500000000916, 291.11666666672846, 328.1166666666948] [[5.1, 8], [4.5, 7], [8, 10]]
+BOL 5485 2 [398.08333333329784, 406.36666666662364, 373.5999999999868] [[4.5, 10], [7.2, 10], [0.3, 8]]
+CONT 5486 0 {"t": 11.816666666664707, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 1, "twa": -15, "otwa": 57, "gir": 53, "dm": 608.233828148711, "gn": "Matteo Bortolin", "on": "Sara Fontana", "st": false, "sott": "Matteo Bortolin", "dietro": false}
+CONT 5486 0 {"t": 355.11666666667026, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 2, "twa": 54, "otwa": 138, "gir": -4, "dm": 1000000000, "gn": "Sara Fontana", "on": "Pietro Gallo", "st": true, "sott": "Pietro Gallo", "dietro": false}
+BOL 5486 0 [349.0166666666758, 351.1166666666739, 340.26666666668376] [[18.8, 7], [6.5, 4], [18.3, 6]]
+CONT 5486 1 {"t": -41.96666666666769, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": -86, "otwa": -17, "gir": 22, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Nicola Serafini", "st": true, "sott": "Pietro Gallo", "dietro": true}
+CONT 5486 1 {"t": -34.65000000000144, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 47, "otwa": -53, "gir": -153, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+BOL 5486 1 [272.5000000000787, 317.7333333333709, 256.2166666667602] [[0, 6], [6.9, 7], [0, 4]]
+BOL 5486 2 [392.84999999996927, 423.68333333327456, 413.7999999999502] [[8.2, 6], [9.7, 6], [0.8, 6]]
+BOL 5487 0 [414.2499999999498, 367.466666666659, 352.8000000000057] [[5.3, 12], [3.2, 10], [0, 10]]
+CONT 5487 1 {"t": -41.566666666667714, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 40, "otwa": -71, "gir": -125, "dm": 1000000000, "gn": "Irene Moretto", "on": "Davide Lunardi", "st": false, "sott": "Irene Moretto", "dietro": true}
+BOL 5487 1 [293.83333333339266, 303.8166666667169, 266.45000000008423] [[6.4, 8], [24.8, 8], [0, 8]]
+CONT 5487 2 {"t": 2.316666666664537, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 0, "twa": 16, "otwa": 83, "gir": 72, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": true, "sott": "Elena Zanin", "dietro": true}
+BOL 5487 2 [389.41666666663906, 340.30000000001706, 385.1499999999763] [[15.1, 9], [0, 8], [12.2, 9]]
+CONT 5488 0 {"t": -36.266666666668016, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -27, "otwa": 93, "gir": 94, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+CONT 5488 0 {"t": 5.4999999999978595, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 1, "twa": 71, "otwa": 83, "gir": -17, "dm": 620.0049028321928, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Tu", "dietro": false}
+BOL 5488 0 [355.08333333333695, 307.8833333333799, 363.4833333333293] [[13.4, 8], [0, 6], [12.4, 7]]
+BOL 5488 1 [277.4000000000743, 265.9500000000847, 276.51666666674174] [[15.3, 5], [5.6, 6], [6, 4]]
+CONT 5488 2 {"t": 13.899999999998144, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 1, "twa": 47, "otwa": 107, "gir": 3, "dm": 597.5903013824462, "gn": "Tu", "on": "Elena Zanin", "st": true, "sott": "Elena Zanin", "dietro": true}
+CONT 5488 2 {"t": 393.94999999996827, "r": 21.2, "r0": 21.2, "riv": false, "ced": true, "leg": 1, "twa": -113, "otwa": -73, "gir": 59, "dm": 30.70072051194898, "gn": "Tu", "on": "Elena Zanin", "st": true, "sott": "Elena Zanin", "dietro": true}
+BOL 5488 2 [390.4666666666381, 430.34999999993516, 423.3999999999415] [[5.5, 8], [3.5, 9], [24.7, 8]]
+CONT 5489 0 {"t": 1.883333333331205, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -58, "otwa": 80, "gir": 116, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Irene Moretto", "st": false, "sott": "Irene Moretto", "dietro": true}
+BOL 5489 0 [416.633333333281, 338.150000000019, 363.0833333333297] [[15.7, 10], [5.3, 9], [5.2, 9]]
+CONT 5489 1 {"t": 17.16666666666485, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 1, "twa": -41, "otwa": -110, "gir": 89, "dm": 469.27693607767975, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5489 1 {"t": 450.1333333332505, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 3, "twa": 143, "otwa": -106, "gir": 4, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Pietro Gallo", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5489 1 [281.63333333340375, 341.40000000001606, 306.45000000004785] [[0, 5], [4.6, 6], [0, 8]]
+EP 5489 1 {"t": 360, "b": "Pietro Gallo", "o": "Tu", "leg": 2, "oleg": 2, "d": 8.6, "twa": 129, "otwa": 128, "u": 3.8, "ou": 3.6}
+CONT 5489 2 {"t": 7.149999999997854, "r": 13, "r0": 13, "riv": false, "ced": true, "leg": 0, "twa": -25, "otwa": 67, "gir": 70, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Tu", "dietro": false}
+BOL 5489 2 [354.36666666667094, 451.0999999999163, 359.48333333333295] [[15.3, 7], [7.9, 12], [5.2, 12]]
+CONT 5490 0 {"t": -18.450000000002362, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 54, "otwa": 55, "gir": -1, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Marta Ferraresi", "st": true, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5490 0 [343.9666666666804, 367.6833333333255, 373.36666666665366] [[10.7, 8], [7.3, 7], [7.4, 8]]
+EP 5490 0 {"t": 2, "b": "Nicola Serafini", "o": "Tu", "leg": 0, "oleg": 0, "d": 2.8, "twa": 59, "otwa": 55, "u": 1.4, "ou": 0.4}
+CONT 5490 1 {"t": -31.11666666666831, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 57, "otwa": 95, "gir": -11, "dm": 1000000000, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tu", "dietro": true}
+CONT 5490 1 {"t": -14.316666666669084, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -40, "otwa": 55, "gir": 113, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": false, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5490 1 {"t": -0.8166666666687942, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 64, "otwa": 56, "gir": -18, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5490 1 {"t": 2.0499999999978713, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 87, "otwa": 89, "gir": -31, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Matteo Bortolin", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5490 1 {"t": 19.116666666664738, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": -99, "otwa": -97, "gir": 62, "dm": 470.858766856818, "gn": "Matteo Bortolin", "on": "Tommaso Brunelli", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5490 1 [297.6333333333892, 311.4833333333766, 303.383333333384] [[5.8, 5], [22.6, 8], [5.6, 4]]
+CONT 5490 2 {"t": -5.233333333335446, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 56, "otwa": 52, "gir": -8, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Tommaso Brunelli", "st": true, "sott": "Lucia Pavan", "dietro": true}
+BOL 5490 2 [380.0166666666476, 360.3333333333322, 362.5166666666635] [[3.1, 9], [9.1, 8], [0, 8]]
+CONT 5491 0 {"t": 143.2666666666707, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 1, "twa": 73, "otwa": 50, "gir": -15, "dm": 405.09017035188197, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Nicola Serafini", "dietro": false}
+BOL 5491 0 [413.2166666666174, 423.7333333332745, 391.86666666663683] [[17.7, 10], [32, 11], [24.2, 10]]
+CONT 5491 1 {"t": -53.78333333333369, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 79, "otwa": -99, "gir": -173, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Nicola Serafini", "st": false, "sott": "Marta Ferraresi", "dietro": false}
+BOL 5491 1 [267.03333333341703, 324.50000000003143, 289.083333333397] [[0.1, 6], [12.6, 8], [1, 8]]
+CONT 5491 2 {"t": -9.500000000002178, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 78, "otwa": 55, "gir": -59, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": true, "sott": "Nicola Serafini", "dietro": true}
+CONT 5491 2 {"t": 8.19999999999786, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 1, "twa": 113, "otwa": 31, "gir": -58, "dm": 621.7155071891874, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Nicola Serafini", "dietro": true}
+BOL 5491 2 [371.54999999998864, 322.2500000000335, 432.8499999999329] [[3.6, 8], [0.9, 9], [0, 11]]
+BOL 5492 0 [383.7999999999775, 378.48333333331567, 368.566666666658] [[6.3, 8], [5.8, 6], [6.4, 10]]
+CONT 5492 1 {"t": -23.566666666668738, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -38, "otwa": 54, "gir": 125, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tu", "st": false, "sott": "Davide Lunardi", "dietro": true}
+BOL 5492 1 [283.93333333340166, 295.683333333391, 251.4666666667568] [[9.2, 8], [4.9, 9], [0, 4]]
+CONT 5492 2 {"t": 3.5333333333311994, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 105, "otwa": 53, "gir": -55, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+BOL 5492 2 [389.63333333330553, 338.96666666668494, 398.7499999999639] [[1.5, 8], [0.1, 6], [9.7, 11]]
+BOL 5493 0 [372.84999999998746, 314.5166666667072, 333.800000000023] [[6.1, 10], [0, 8], [0.6, 8]]
+CONT 5493 1 {"t": -25.400000000001967, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 56, "otwa": 57, "gir": 12, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5493 1 [327.5000000000287, 269.0000000000819, 328.3666666666946] [[19.3, 11], [0, 8], [9.6, 7]]
+CONT 5493 2 {"t": 3.3833333333312, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 80, "otwa": 71, "gir": -24, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Sara Fontana", "st": true, "sott": "Sara Fontana", "dietro": false}
+BOL 5493 2 [407.43333333328934, 393.78333333330175, 371.6666666666552] [[12.2, 14], [8.5, 10], [0, 9]]
+BOL 5494 0 [362.4999999999969, 342.5833333333483, 322.800000000033] [[5.5, 6], [9.2, 8], [0, 6]]
+CONT 5494 1 {"t": -47.45000000000071, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 0, "twa": -63, "otwa": 79, "gir": 10, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Tu", "dietro": true}
+BOL 5494 1 [255.05000000009298, 291.5166666667281, 320.68333333336824] [[0, 5], [7.4, 6], [1.6, 6]]
+CONT 5494 2 {"t": -49.116666666667285, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 42, "otwa": -56, "gir": 16, "dm": 1000000000, "gn": "Sara Fontana", "on": "Davide Lunardi", "st": false, "sott": "Sara Fontana", "dietro": true}
+CONT 5494 2 {"t": -23.183333333335426, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -59, "otwa": 54, "gir": 111, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Tu", "dietro": true}
+CONT 5494 2 {"t": 9.349999999997918, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 88, "otwa": 62, "gir": -32, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": true, "sott": "Sara Fontana", "dietro": true}
+BOL 5494 2 [367.9499999999919, 372.19999999998805, 390.03333333330517] [[7.8, 7], [8.9, 10], [5.7, 11]]
+EP 5494 2 {"t": 7, "b": "Sara Fontana", "o": "Marta Ferraresi", "leg": 0, "oleg": 0, "d": 5.6, "twa": 70, "otwa": 68, "u": 3.7, "ou": 3.1}
+CONT 5495 0 {"t": -33.68333333333483, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 75, "otwa": -46, "gir": -96, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5495 0 [451.5166666665826, 361.48333333333113, 364.91666666666134] [[4.7, 10], [0.3, 8], [1.9, 10]]
+CONT 5495 1 {"t": -21.083333333335545, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 54, "otwa": 56, "gir": -138, "dm": 1000000000, "gn": "Elena Zanin", "on": "Pietro Gallo", "st": true, "sott": "Elena Zanin", "dietro": true}
+CONT 5495 1 {"t": 438.7999999999275, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 2, "twa": 114, "otwa": 81, "gir": -11, "dm": 26.79023057204638, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tu", "dietro": false}
+BOL 5495 1 [268.65000000008223, 328.45000000002784, 277.700000000074] [[0, 6], [14.5, 10], [3, 6]]
+BOL 5495 2 [439.299999999927, 434.44999999993144, 446.74999999992025] [[54.9, 10], [4.8, 11], [26.7, 10]]
+{"conf": "m4", "semi": "5481-5495", "regate": 45, "lungo": true, "M1": 3, "M2": 0, "M3": 52, "M4": 590.2, "piantati": 0, "coppie": 27, "coppie_dopo_via": 4, "fuori": 23, "non_arrivati": 55, "liberate": 0, "insegue": 0, "errori": 0}
+## pezzo gioco-005496
+CONT 5496 0 {"t": -45.066666666667516, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 48, "otwa": -102, "gir": -16, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Elena Zanin", "st": false, "sott": "Pietro Gallo", "dietro": true}
+BOL 5496 0 [339.250000000018, 335.05000000002184, 401.96666666662765] [[21.4, 8], [6.5, 6], [9.1, 8]]
+CONT 5496 1 {"t": -23.066666666668766, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -64, "otwa": 57, "gir": 111, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": false, "sott": "Tu", "dietro": true}
+BOL 5496 1 [268.68333333341553, 302.8333333333845, 287.85000000006477] [[4.7, 4], [19.1, 7], [20.9, 4]]
+BOL 5496 2 [343.63333333334737, 330.30000000002616, 320.26666666670195] [[2.7, 6], [5.2, 10], [0, 6]]
+CONT 5497 0 {"t": -31.76666666666827, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 55, "otwa": 56, "gir": 39, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": true, "sott": "Tu", "dietro": true}
+CONT 5497 0 {"t": 25.49999999999771, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 1, "twa": 5, "otwa": 111, "gir": 16, "dm": 596.4724037523993, "gn": "Tu", "on": "Davide Lunardi", "st": true, "sott": "Davide Lunardi", "dietro": true}
+FERMO 5497 0 {"t": 17, "dur": 5.2, "b": "Pietro Gallo", "o": "Davide Lunardi", "mureDiverse": true, "twa": -15, "leg": 1}
+BOL 5497 0 [332.4500000000242, 380.716666666647, 339.8500000000175] [[1.1, 5], [16.1, 8], [10.3, 6]]
+CONT 5497 1 {"t": -40.35000000000112, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": -22, "otwa": 31, "gir": -17, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Elena Zanin", "dietro": false}
+CONT 5497 1 {"t": -22.533333333335463, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 50, "otwa": 39, "gir": -105, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+CONT 5497 1 {"t": 12.883333333331427, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 0, "twa": 53, "otwa": 72, "gir": 34, "dm": 1000000000, "gn": "Elena Zanin", "on": "Davide Lunardi", "st": true, "sott": "Davide Lunardi", "dietro": false}
+CONT 5497 1 {"t": 21.549999999997933, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -119, "otwa": 161, "gir": -156, "dm": 1000000000, "gn": "Elena Zanin", "on": "Davide Lunardi", "st": false, "sott": "Davide Lunardi", "dietro": true}
+BOL 5497 1 [304.816666666716, 356.8166666666687, 261.25000000008896] [[0.4, 7], [18.5, 10], [4, 8]]
+CONT 5497 2 {"t": -43.41666666666761, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": 3, "otwa": 64, "gir": -87, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": true, "sott": "Tu", "dietro": true}
+BOL 5497 2 [411.38333333328575, 347.18333333334414, 383.68333333331094] [[9.7, 10], [4.2, 8], [0, 10]]
+CONT 5498 0 {"t": -20.183333333335597, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": -121, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": true, "sott": "Tu", "dietro": true}
+BOL 5498 0 [356.6500000000022, 370.8499999999893, 336.716666666687] [[0, 8], [10.3, 8], [0, 6]]
+CONT 5498 1 {"t": 1.5999999999978727, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -43, "otwa": 78, "gir": 100, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tommaso Brunelli", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5498 1 [348.5666666666762, 331.53333333335837, 282.11666666673665] [[28.3, 6], [38.2, 11], [6.2, 8]]
+EP 5498 1 {"t": 306, "b": "Sara Fontana", "o": "Marta Ferraresi", "leg": 1, "oleg": 2, "d": 6.1, "twa": 70, "otwa": 83, "u": 3.2, "ou": 3}
+BOL 5498 2 [317.68333333337097, 366.46666666665993, 381.74999999997937] [[0, 6], [6.5, 6], [0, 8]]
+EP 5498 2 {"t": 20, "b": "Pietro Gallo", "o": "Tu", "leg": 0, "oleg": 1, "d": 7, "twa": 38, "otwa": 51, "u": 2.3, "ou": 2.9}
+CONT 5499 0 {"t": -36.18333333333469, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": -44, "otwa": 38, "gir": 31, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5499 0 [416.7333333332809, 373.5499999999868, 381.74999999997937] [[19.7, 14], [8.3, 9], [6.5, 10]]
+CONT 5499 1 {"t": 281.383333333404, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 1, "twa": 41, "otwa": -83, "gir": -97, "dm": 20.014242235580888, "gn": "Matteo Bortolin", "on": "Tu", "st": false, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5499 1 {"t": 306.4666666667145, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 2, "twa": 127, "otwa": 76, "gir": -70, "dm": 17.651139300027182, "gn": "Nicola Serafini", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+BOL 5499 1 [308.3166666667128, 285.5666666667335, 305.11666666671573] [[43.7, 12], [0, 7], [6.3, 6]]
+BOL 5499 2 [389.0999999999727, 367.9833333333252, 398.649999999964] [[13, 12], [18.8, 10], [11.9, 9]]
+CONT 5500 0 {"t": -42.183333333334346, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": -58, "otwa": 76, "gir": -26, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Tu", "dietro": true}
+CONT 5500 0 {"t": 3.5166666666645328, "r": 13, "r0": 13, "riv": false, "ced": true, "leg": 0, "twa": -40, "otwa": 62, "gir": 111, "dm": 620.6384355543315, "gn": "Tu", "on": "Irene Moretto", "st": false, "sott": "Tu", "dietro": true}
+BOL 5500 0 [353.01666666667217, 347.2333333333441, 363.36666666666275] [[2.7, 6], [0, 6], [0, 8]]
+BOL 5500 1 [316.58333333337197, 254.0333333334255, 303.5833333333838] [[11, 9], [0, 4], [2.4, 6]]
+BOL 5500 2 [347.5833333333438, 409.4333333332875, 402.9166666666268] [[7.6, 6], [36.8, 10], [21.7, 10]]
+CONT 5501 0 {"t": 8.183333333331193, "r": 16, "r0": 16, "riv": true, "ced": false, "leg": 0, "twa": 71, "otwa": 105, "gir": 11, "dm": 1000000000, "gn": "Sara Fontana", "on": "Pietro Gallo", "st": true, "sott": "Sara Fontana", "dietro": false}
+CONT 5501 0 {"t": 553.699999999823, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 2, "twa": 95, "otwa": -130, "gir": 76, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Tu", "dietro": false}
+BOL 5501 0 [426.7333333332718, 375.39999999998514, 367.3999999999924] [[10.2, 13], [16.8, 10], [0, 11]]
+CONT 5501 1 {"t": -16.266666666669153, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -64, "otwa": 53, "gir": 150, "dm": 1000000000, "gn": "Elena Zanin", "on": "Tu", "st": false, "sott": "Elena Zanin", "dietro": true}
+BOL 5501 1 [334.9333333333553, 303.01666666671764, 348.6833333333428] [[4.3, 9], [1.6, 8], [0, 10]]
+BOL 5501 2 [438.29999999992793, 377.59999999998314, 391.8499999999702] [[0, 11], [0, 9], [0, 10]]
+CONT 5502 0 {"t": -34.15000000000147, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": -41, "otwa": 87, "gir": 89, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": false, "sott": "Tu", "dietro": true}
+BOL 5502 0 [428.39999999993694, 411.4333333332857, 383.23333333331135] [[0.6, 10], [3, 7], [0, 8]]
+CONT 5502 1 {"t": -51.31666666666716, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -55, "otwa": 83, "gir": -25, "dm": 1000000000, "gn": "Irene Moretto", "on": "Marta Ferraresi", "st": false, "sott": "Marta Ferraresi", "dietro": false}
+BOL 5502 1 [281.43333333340394, 308.6000000000459, 303.5500000000505] [[5.6, 6], [6.9, 5], [23.5, 5]]
+EP 5502 1 {"t": 468, "b": "Marta Ferraresi", "o": "Lucia Pavan", "leg": 2, "oleg": 2, "d": 8.2, "twa": 127, "otwa": 126, "u": 3.1, "ou": 2.9}
+CONT 5502 2 {"t": 371.26666666665557, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 1, "twa": -46, "otwa": 170, "gir": 3, "dm": 28.214440242979858, "gn": "Matteo Bortolin", "on": "Nicola Serafini", "st": false, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5502 2 [315.7166666667061, 357.0000000000019, 393.4666666666354] [[17, 4], [16.2, 8], [2.7, 6]]
+CONT 5503 0 {"t": -19.950000000002277, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 57, "otwa": 54, "gir": 13, "dm": 1000000000, "gn": "Elena Zanin", "on": "Tu", "st": true, "sott": "Elena Zanin", "dietro": true}
+BOL 5503 0 [395.0833333333006, 378.3666666666491, 393.0833333333024] [[36.7, 12], [7.2, 10], [31.6, 12]]
+CONT 5503 1 {"t": 145.51666666667248, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 1, "twa": 64, "otwa": 55, "gir": -13, "dm": 296.86468305988984, "gn": "Sara Fontana", "on": "Davide Lunardi", "st": true, "sott": "Sara Fontana", "dietro": true}
+BOL 5503 1 [303.9166666667168, 345.6500000000122, 356.86666666666866] [[15.8, 8], [14.7, 8], [4.7, 8]]
+BOL 5503 2 [339.3333333333513, 346.2666666666783, 388.38333333330667] [[0.8, 8], [9.6, 8], [15.4, 11]]
+CONT 5504 0 {"t": -9.783333333335525, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -33, "otwa": 56, "gir": 112, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": false, "sott": "Tu", "dietro": true}
+BOL 5504 0 [340.7666666666833, 367.7499999999921, 314.93333333337347] [[4.5, 7], [6.2, 8], [0, 6]]
+BOL 5504 1 [290.4166666667291, 301.8666666667187, 257.516666666759] [[11.6, 6], [17.4, 6], [4.8, 5]]
+BOL 5504 2 [348.00000000001006, 418.8833333332789, 352.3833333333394] [[10.3, 6], [14.4, 8], [14.6, 6]]
+CONT 5505 0 {"t": -31.76666666666827, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 39, "otwa": 71, "gir": -89, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Tommaso Brunelli", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5505 0 {"t": -20.416666666668917, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -29, "otwa": 54, "gir": 100, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5505 0 {"t": -18.233333333335707, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -26, "otwa": 65, "gir": 99, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Marta Ferraresi", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+CONT 5505 0 {"t": -1.6666666666687924, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -73, "otwa": 51, "gir": 147, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Elena Zanin", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5505 0 [359.5999999999995, 393.36666666663547, 402.4666666666272] [[7, 10], [31.2, 11], [25.7, 11]]
+CONT 5505 1 {"t": 24.549999999997763, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 93, "otwa": 159, "gir": -16, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Sara Fontana", "st": true, "sott": "Lucia Pavan", "dietro": true}
+CONT 5505 1 {"t": 51.08333333332959, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": -112, "otwa": -71, "gir": 51, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+CONT 5505 1 {"t": 56.96666666666259, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": -126, "otwa": -118, "gir": 51, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Lucia Pavan", "dietro": true}
+BOL 5505 1 [318.16666666670386, 357.5166666666681, 336.25000000002075] [[0.2, 8], [9.4, 7], [0, 9]]
+CONT 5505 2 {"t": -15.900000000002496, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 0, "twa": 19, "otwa": 31, "gir": -4, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+CONT 5505 2 {"t": 2.649999999997869, "r": 21.1, "r0": 21.1, "riv": true, "ced": true, "leg": 0, "twa": -121, "otwa": -50, "gir": 178, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+CONT 5505 2 {"t": 4.116666666664531, "r": 21.1, "r0": 21.1, "riv": true, "ced": true, "leg": 0, "twa": -99, "otwa": 63, "gir": 91, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Elena Zanin", "st": false, "sott": "Elena Zanin", "dietro": true}
+CONT 5505 2 {"t": 5.433333333331193, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -84, "otwa": 89, "gir": 142, "dm": 619.7612232823426, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Tu", "dietro": false}
+BOL 5505 2 [376.18333333331776, 447.46666666658626, 396.46666666663265] [[1.9, 8], [0, 7], [0.4, 13]]
+BOL 5506 0 [383.43333333331117, 391.71666666663697, 320.8333333333681] [[0, 5], [5.2, 6], [0, 6]]
+BOL 5506 1 [315.5333333333729, 268.8333333334154, 301.43333333338575] [[10.8, 6], [0, 5], [0, 5]]
+CONT 5506 2 {"t": -42.36666666666767, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 18, "otwa": -10, "gir": -82, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Tu", "dietro": true}
+CONT 5506 2 {"t": 7.816666666664518, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 0, "twa": -2, "otwa": 48, "gir": 52, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": false, "sott": "Irene Moretto", "dietro": false}
+BOL 5506 2 [362.6333333333301, 364.6499999999949, 459.2166666665756] [[7.2, 8], [21.9, 6], [0, 11]]
+CONT 5507 0 {"t": 3.133333333331201, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 83, "otwa": 45, "gir": -27, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Matteo Bortolin", "st": true, "sott": "Davide Lunardi", "dietro": true}
+CONT 5507 0 {"t": 361.58333333333104, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 1, "twa": -94, "otwa": 146, "gir": 39, "dm": 33.3231252279751, "gn": "Matteo Bortolin", "on": "Tu", "st": false, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5507 0 [411.9833333332852, 407.9999999999555, 358.15000000000083] [[41.8, 12], [33.7, 12], [4.7, 9]]
+BOL 5507 1 [297.5333333333893, 263.00000000008737, 332.4166666666909] [[2.9, 8], [0, 8], [2.7, 7]]
+BOL 5507 2 [350.5666666666744, 332.30000000002434, 368.08333333332513] [[15, 10], [3.1, 12], [13.4, 8]]
+BOL 5508 0 [335.76666666668785, 329.2500000000271, 358.35000000000065] [[8.3, 6], [1.1, 6], [13.3, 8]]
+CONT 5508 1 {"t": -14.566666666669096, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -67, "otwa": 56, "gir": 122, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": false, "sott": "Sara Fontana", "dietro": true}
+BOL 5508 1 [329.9500000000265, 285.38333333340034, 321.30000000003434] [[14.1, 7], [5.6, 6], [1.2, 6]]
+EP 5508 1 {"t": 445, "b": "Marta Ferraresi", "o": "Tu", "leg": 2, "oleg": 2, "d": 6.5, "twa": 135, "otwa": 152, "u": 2.4, "ou": 2.6}
+CONT 5508 2 {"t": 5.949999999997858, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 79, "otwa": 61, "gir": -26, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Tu", "dietro": true}
+BOL 5508 2 [396.36666666663274, 392.06666666663665, 349.6000000000086] [[7.4, 8], [2, 8], [0, 7]]
+BOL 5509 0 [380.58333333331376, 435.6999999999303, 348.93333333334255] [[19.3, 10], [18.1, 11], [0, 10]]
+CONT 5509 1 {"t": -0.35000000000212655, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -50, "otwa": 76, "gir": 108, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": false, "sott": "Nicola Serafini", "dietro": true}
+BOL 5509 1 [304.25000000004985, 264.10000000008637, 285.80000000006663] [[3.3, 7], [0, 6], [19.1, 8]]
+CONT 5509 2 {"t": 405.3833333332912, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 2, "twa": 142, "otwa": -140, "gir": 17, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Pietro Gallo", "st": false, "sott": "Davide Lunardi", "dietro": true}
+BOL 5509 2 [387.73333333330726, 363.5999999999959, 384.9999999999764] [[18, 10], [1.1, 10], [14.5, 10]]
+BOL 5510 0 [331.8333333333581, 359.48333333333295, 346.56666666667803] [[6.4, 6], [21.6, 6], [1.2, 5]]
+CONT 5510 1 {"t": 275.38333333340944, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 1, "twa": 81, "otwa": 39, "gir": -111, "dm": 10.595504621060263, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Lucia Pavan", "dietro": true}
+CONT 5510 1 {"t": 280.616666666738, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 1, "twa": 70, "otwa": 81, "gir": -9, "dm": 4.016222243601679, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Lucia Pavan", "dietro": true}
+BOL 5510 1 [280.0333333334052, 306.1500000000481, 260.0666666667567] [[4.4, 5], [17.5, 7], [2.9, 5]]
+BOL 5510 2 [437.099999999929, 341.833333333349, 303.4000000000506] [[7.6, 9], [0, 7], [0.3, 6]]
+{"conf": "m4", "semi": "5496-5510", "regate": 45, "lungo": true, "M1": 5, "M2": 2, "M3": 46, "M4": 594.2, "piantati": 0, "coppie": 18, "coppie_dopo_via": 4, "fuori": 24, "non_arrivati": 59, "liberate": 0, "insegue": 0, "errori": 0}
+## pezzo gioco-005511
+CONT 5511 0 {"t": 571.6333333331401, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 2, "twa": 103, "otwa": -154, "gir": 52, "dm": 1000000000, "gn": "Irene Moretto", "on": "Davide Lunardi", "st": false, "sott": "Davide Lunardi", "dietro": true}
+BOL 5511 0 [367.1999999999926, 372.6666666666543, 358.2000000000008] [[5.3, 10], [1, 10], [0, 10]]
+CONT 5511 1 {"t": 21.94999999999791, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 1, "twa": 74, "otwa": 57, "gir": -22, "dm": 443.1122112855941, "gn": "Pietro Gallo", "on": "Tu", "st": true, "sott": "Pietro Gallo", "dietro": false}
+BOL 5511 1 [268.78333333341544, 283.7500000000685, 307.75000000004667] [[31, 6], [1, 6], [0, 10]]
+CONT 5511 2 {"t": 478.183333333225, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 2, "twa": 146, "otwa": -123, "gir": 56, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Tu", "dietro": false}
+BOL 5511 2 [345.21666666667926, 362.73333333333, 327.86666666669504] [[0, 8], [2.4, 8], [0, 6]]
+CONT 5512 0 {"t": -41.51666666666772, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 52, "otwa": -57, "gir": -106, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Tu", "dietro": true}
+BOL 5512 0 [366.7833333333263, 331.0833333333588, 336.5000000000205] [[9.6, 10], [5.5, 6], [9.5, 6]]
+CONT 5512 1 {"t": -46.61666666666743, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": 7, "otwa": 121, "gir": -90, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": true, "sott": "Tu", "dietro": true}
+CONT 5512 1 {"t": -21.483333333335523, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -50, "otwa": 56, "gir": 44, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tu", "st": false, "sott": "Davide Lunardi", "dietro": true}
+BOL 5512 1 [293.1333333333933, 272.28333333341226, 253.58333333342514] [[13.4, 7], [10.4, 5], [7.2, 6]]
+CONT 5512 2 {"t": -45.966666666667464, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 46, "otwa": -144, "gir": -104, "dm": 1000000000, "gn": "Irene Moretto", "on": "Matteo Bortolin", "st": false, "sott": "Matteo Bortolin", "dietro": false}
+CONT 5512 2 {"t": -20.91666666666889, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 0, "twa": 6, "otwa": 55, "gir": 72, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5512 2 [377.76666666664966, 390.2666666666383, 403.5333333332929] [[0, 6], [1.7, 7], [1.8, 8]]
+CONT 5513 0 {"t": -28.783333333335108, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -48, "otwa": 42, "gir": 33, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+BOL 5513 0 [397.933333333298, 418.4166666666127, 348.05000000001] [[6.4, 10], [0, 8], [6.8, 8]]
+BOL 5513 1 [253.38333333342499, 337.45000000001966, 325.96666666669677] [[3.2, 6], [25.3, 10], [23.3, 10]]
+CONT 5513 2 {"t": -23.40000000000208, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -35, "otwa": 44, "gir": 102, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Tommaso Brunelli", "st": false, "sott": "Tommaso Brunelli", "dietro": false}
+BOL 5513 2 [395.98333333329975, 347.7500000000103, 378.48333333331567] [[11.3, 12], [0, 8], [9.1, 9]]
+CONT 5514 0 {"t": -34.26666666666813, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -43, "otwa": 54, "gir": 87, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Sara Fontana", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5514 0 [379.6833333333146, 370.38333333332304, 327.0500000000291] [[10, 8], [10.1, 7], [0, 6]]
+CONT 5514 1 {"t": 476.51666666655984, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 3, "twa": -113, "otwa": 163, "gir": -179, "dm": 8.27482611123363, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Elena Zanin", "dietro": true}
+BOL 5514 1 [274.6500000000768, 287.7333333333982, 297.13333333338966] [[0, 6], [26.4, 6], [18.2, 8]]
+CONT 5514 2 {"t": -33.45000000000151, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 110, "otwa": 73, "gir": -99, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": true, "sott": "Marta Ferraresi", "dietro": true}
+CONT 5514 2 {"t": -23.100000000002098, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": 22, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Tu", "dietro": true}
+CONT 5514 2 {"t": -1.3666666666687934, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 63, "otwa": 55, "gir": -9, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": true, "sott": "Sara Fontana", "dietro": true}
+CONT 5514 2 {"t": 11.26666666666468, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": -149, "otwa": -96, "gir": 173, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Sara Fontana", "st": true, "sott": "Sara Fontana", "dietro": true}
+BOL 5514 2 [389.76666666663874, 369.6999999999903, 311.8666666667096] [[3.4, 9], [1.9, 7], [0, 4]]
+CONT 5515 0 {"t": -19.5500000000023, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": 1, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5515 0 {"t": 17.599999999998158, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 1, "twa": 24, "otwa": 51, "gir": 6, "dm": 608.075646146073, "gn": "Tu", "on": "Matteo Bortolin", "st": true, "sott": "Tu", "dietro": true}
+BOL 5515 0 [357.1666666666684, 346.05000000001183, 424.8666666666068] [[10, 9], [0.1, 10], [0, 9]]
+BOL 5515 1 [286.65000000006586, 293.9500000000592, 272.15000000007905] [[0, 7], [21.5, 5], [1.1, 7]]
+CONT 5515 2 {"t": 1.2833333333312071, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 71, "otwa": 52, "gir": -16, "dm": 1000000000, "gn": "Elena Zanin", "on": "Nicola Serafini", "st": true, "sott": "Elena Zanin", "dietro": true}
+BOL 5515 2 [336.2666666666874, 363.3166666666628, 380.86666666664684] [[0.1, 8], [13.8, 8], [13.8, 11]]
+BOL 5516 0 [385.3833333333094, 344.88333333334623, 378.2666666666492] [[27.9, 10], [0, 6], [4.9, 8]]
+BOL 5516 1 [291.63333333339466, 315.8500000000393, 243.0666666667501] [[8.9, 6], [0, 4], [0, 4]]
+BOL 5516 2 [337.2333333333532, 364.91666666666134, 379.1333333333151] [[23.4, 5], [11.1, 6], [13.9, 8]]
+CONT 5517 0 {"t": 447.2166666665865, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 2, "twa": -74, "otwa": -157, "gir": -34, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Irene Moretto", "st": true, "sott": "Davide Lunardi", "dietro": true}
+BOL 5517 0 [386.04999999997546, 353.8333333333381, 357.38333333333486] [[6.1, 13], [5.8, 10], [0.8, 10]]
+BOL 5517 1 [274.0833333334106, 314.90000000004017, 281.11666666673756] [[6.6, 6], [9.5, 8], [5.1, 6]]
+BOL 5517 2 [363.5166666666626, 414.04999999995, 360.89999999999833] [[10.9, 8], [8.6, 13], [16.4, 8]]
+BOL 5518 0 [366.73333333332636, 350.20000000000806, 333.2166666666902] [[6.8, 7], [9.5, 5], [0, 8]]
+CONT 5518 1 {"t": -47.85000000000069, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 0, "twa": -62, "otwa": 67, "gir": 8, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Elena Zanin", "dietro": false}
+CONT 5518 1 {"t": -37.96666666666792, "r": 16, "r0": 16, "riv": true, "ced": false, "leg": 0, "twa": 57, "otwa": 40, "gir": -111, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Sara Fontana", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5518 1 [272.21666666674565, 247.50000000008697, 258.71666666675793] [[0.2, 6], [0, 4], [0, 6]]
+BOL 5518 2 [350.3833333333412, 361.2833333333313, 366.3333333333267] [[2, 6], [12.2, 6], [9.7, 6]]
+CONT 5519 0 {"t": -43.10000000000096, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 49, "otwa": -70, "gir": -129, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Lucia Pavan", "dietro": true}
+CONT 5519 0 {"t": -27.700000000001836, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": 41, "otwa": 54, "gir": -89, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Sara Fontana", "dietro": true}
+CONT 5519 0 {"t": 3.9499999999978646, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 88, "otwa": 73, "gir": -28, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Sara Fontana", "dietro": false}
+BOL 5519 0 [390.8166666666378, 383.71666666664424, 479.3166666665573] [[15.1, 12], [1.2, 8], [4.9, 12]]
+CONT 5519 1 {"t": -19.250000000002316, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -35, "otwa": 49, "gir": 12, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Tu", "dietro": true}
+BOL 5519 1 [289.13333333339693, 316.61666666670527, 271.43333333341303] [[4.3, 7], [5.9, 7], [0, 8]]
+BOL 5519 2 [382.2499999999789, 342.1833333333487, 374.0333333333197] [[6.6, 10], [32.6, 8], [3.4, 10]]
+CONT 5520 0 {"t": -16.183333333335824, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 54, "otwa": 54, "gir": -78, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": true, "sott": "Tu", "dietro": true}
+BOL 5520 0 [480.1833333332232, 393.51666666663533, 320.216666666702] [[6.7, 10], [11.1, 9], [0.4, 6]]
+BOL 5520 1 [272.5000000000787, 312.8333333333754, 253.73333333342526] [[11.6, 6], [11.7, 8], [1.7, 6]]
+BOL 5520 2 [408.5166666666217, 395.39999999996695, 389.6499999999722] [[49.4, 9], [9.1, 8], [23.8, 10]]
+EP 5520 2 {"t": 332, "b": "Nicola Serafini", "o": "Davide Lunardi", "leg": 1, "oleg": 1, "d": 6.4, "twa": -62, "otwa": -50, "u": 3.3, "ou": 2.7}
+CONT 5521 0 {"t": -27.7666666666685, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 55, "otwa": 56, "gir": -4, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": true, "sott": "Tu", "dietro": true}
+CONT 5521 0 {"t": -20.91666666666889, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": -107, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Matteo Bortolin", "st": true, "sott": "Pietro Gallo", "dietro": true}
+CONT 5521 0 {"t": -18.816666666669008, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 69, "otwa": 55, "gir": -24, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Tu", "st": true, "sott": "Pietro Gallo", "dietro": true}
+CONT 5521 0 {"t": 4.766666666664529, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 110, "otwa": 60, "gir": -58, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Matteo Bortolin", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5521 0 [338.35000000001884, 398.11666666663115, 383.1833333333114] [[0, 8], [9.2, 10], [1.3, 8]]
+CONT 5521 1 {"t": 274.45000000007695, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 1, "twa": -113, "otwa": -42, "gir": 52, "dm": 48.15210834264859, "gn": "Elena Zanin", "on": "Tommaso Brunelli", "st": true, "sott": "Tommaso Brunelli", "dietro": false}
+BOL 5521 1 [309.7000000000449, 319.13333333336965, 313.3000000000416] [[10.1, 8], [31.4, 8], [28.9, 8]]
+CONT 5521 2 {"t": -23.766666666668726, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": -53, "dm": 1000000000, "gn": "Elena Zanin", "on": "Matteo Bortolin", "st": true, "sott": "Elena Zanin", "dietro": true}
+BOL 5521 2 [368.11666666665843, 361.0833333333315, 371.4666666666554] [[2.5, 7], [5, 8], [15.6, 9]]
+CONT 5522 0 {"t": -46.88333333333408, "r": 16, "r0": 16, "riv": false, "ced": false, "leg": 0, "twa": -110, "otwa": 55, "gir": 31, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Tu", "dietro": false}
+CONT 5522 0 {"t": 19.7666666666647, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": -40, "otwa": 60, "gir": 44, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Marta Ferraresi", "dietro": false}
+BOL 5522 0 [339.58333333335105, 385.6499999999758, 344.60000000001315] [[10.1, 6], [11.4, 7], [18.9, 6]]
+BOL 5522 1 [246.66666666675297, 273.28333333341135, 263.6333333334201] [[2, 6], [11.3, 8], [3.2, 6]]
+CONT 5522 2 {"t": -51.43333333333382, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": -128, "otwa": 55, "gir": 156, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Tu", "dietro": false}
+CONT 5522 2 {"t": 70.36666666666183, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 1, "twa": 72, "otwa": 106, "gir": -26, "dm": 540.902563662524, "gn": "Tommaso Brunelli", "on": "Tu", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5522 2 [392.03333333330335, 323.3000000000325, 344.3166666666801] [[22.6, 10], [0, 6], [6.9, 6]]
+CONT 5523 0 {"t": 7.949999999997851, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 90, "otwa": 98, "gir": -41, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+BOL 5523 0 [382.3166666666455, 415.5499999999486, 358.83333333333354] [[7.2, 9], [11.4, 11], [0, 10]]
+CONT 5523 1 {"t": -24.900000000001995, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 56, "gir": 3, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Tu", "st": true, "sott": "Pietro Gallo", "dietro": true}
+CONT 5523 1 {"t": 2.5999999999978693, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 68, "otwa": 61, "gir": -13, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Sara Fontana", "st": true, "sott": "Lucia Pavan", "dietro": true}
+BOL 5523 1 [272.86666666674506, 297.116666666723, 319.03333333336974] [[4.7, 6], [7.8, 10], [16.2, 8]]
+BOL 5523 2 [403.68333333329275, 385.91666666664224, 375.26666666665193] [[4.9, 12], [5.1, 10], [3.8, 8]]
+BOL 5524 0 [316.03333333337247, 377.9999999999828, 383.3166666666446] [[2.9, 4], [5.9, 8], [13.8, 8]]
+BOL 5524 1 [294.41666666672546, 268.40000000008246, 287.1166666667321] [[4.9, 4], [0, 5], [5.8, 6]]
+CONT 5524 2 {"t": 6.199999999997857, "r": 13, "r0": 13, "riv": false, "ced": true, "leg": 0, "twa": -39, "otwa": 50, "gir": 95, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+CONT 5524 2 {"t": 9.216666666664578, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 1, "twa": -69, "otwa": 90, "gir": 133, "dm": 618.7610152484446, "gn": "Tu", "on": "Davide Lunardi", "st": false, "sott": "Davide Lunardi", "dietro": true}
+CONT 5524 2 {"t": 9.916666666664613, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 86, "otwa": 56, "gir": -41, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Nicola Serafini", "st": true, "sott": "Nicola Serafini", "dietro": false}
+BOL 5524 2 [387.5833333333074, 359.28333333333313, 337.0833333333533] [[24.9, 10], [18.9, 6], [6, 8]]
+BOL 5525 0 [357.2666666666683, 338.8500000000184, 386.4499999999751] [[3.2, 8], [0, 8], [11.1, 8]]
+CONT 5525 1 {"t": 47.483333333329796, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 1, "twa": -95, "otwa": -44, "gir": 46, "dm": 429.3902465695398, "gn": "Tu", "on": "Marta Ferraresi", "st": true, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5525 1 [336.35000000002066, 302.6500000000513, 292.4500000000606] [[7.6, 9], [5.2, 9], [20.2, 6]]
+CONT 5525 2 {"t": -30.583333333335005, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": -41, "otwa": 63, "gir": 85, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Tu", "dietro": true}
+CONT 5525 2 {"t": -15.416666666669139, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -29, "otwa": 58, "gir": 14, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": false, "sott": "Tu", "dietro": false}
+CONT 5525 2 {"t": 7.8333333333311845, "r": 21.2, "r0": 21.2, "riv": false, "ced": true, "leg": 0, "twa": -94, "otwa": 48, "gir": 160, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Sara Fontana", "dietro": true}
+CONT 5525 2 {"t": 162.38333333335257, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 1, "twa": 41, "otwa": -81, "gir": -67, "dm": 383.00413212812094, "gn": "Marta Ferraresi", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+BOL 5525 2 [389.44999999997236, 374.3166666666528, 412.99999999995094] [[19.1, 10], [0, 10], [10.2, 11]]
+{"conf": "m4", "semi": "5511-5525", "regate": 45, "lungo": true, "M1": 2, "M2": 0, "M3": 48, "M4": 583.6, "piantati": 0, "coppie": 18, "coppie_dopo_via": 1, "fuori": 28, "non_arrivati": 46, "liberate": 0, "insegue": 0, "errori": 0}
+## pezzo gioco-005526
+BOL 5526 0 [343.5833333333474, 399.8499999999629, 351.0833333333406] [[5, 7], [23.4, 10], [0, 8]]
+CONT 5526 1 {"t": -51.00000000000051, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": -96, "gir": -58, "dm": 1000000000, "gn": "Elena Zanin", "on": "Irene Moretto", "st": false, "sott": "Irene Moretto", "dietro": true}
+CONT 5526 1 {"t": 3.549999999997866, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": -105, "otwa": 3, "gir": -180, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Tu", "dietro": true}
+BOL 5526 1 [256.65000000009314, 280.15000000007177, 246.13333333341922] [[3.3, 5], [10.5, 8], [0, 4]]
+CONT 5526 2 {"t": -46.41666666666744, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 0, "twa": -96, "otwa": 78, "gir": 4, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Sara Fontana", "dietro": false}
+BOL 5526 2 [310.16666666671114, 421.6166666666098, 326.0333333333634] [[0, 6], [12.5, 10], [3, 6]]
+CONT 5527 0 {"t": -33.21666666666819, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": 19, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": true, "sott": "Irene Moretto", "dietro": true}
+BOL 5527 0 [396.5499999999659, 353.4500000000051, 406.8999999999565] [[6.8, 13], [0, 10], [13.9, 10]]
+CONT 5527 1 {"t": -44.800000000000864, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": 34, "otwa": 154, "gir": -97, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Tu", "dietro": true}
+CONT 5527 1 {"t": 4.41666666666453, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -59, "otwa": 74, "gir": 136, "dm": 1000000000, "gn": "Sara Fontana", "on": "Irene Moretto", "st": false, "sott": "Irene Moretto", "dietro": true}
+BOL 5527 1 [287.4000000000652, 274.80000000007664, 301.8000000000521] [[6, 7], [2, 5], [18.9, 8]]
+BOL 5527 2 [340.9000000000165, 405.8666666666241, 392.16666666663656] [[0.1, 6], [7.9, 12], [10.3, 10]]
+CONT 5528 0 {"t": -25.633333333335287, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 56, "otwa": 56, "gir": -114, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": true, "sott": "Tu", "dietro": true}
+BOL 5528 0 [381.9833333333125, 311.7666666667097, 351.8666666666732] [[9.2, 8], [10.8, 4], [2.4, 6]]
+CONT 5528 1 {"t": 15.116666666664871, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 1, "twa": -45, "otwa": -74, "gir": 95, "dm": 466.7336772222301, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Nicola Serafini", "dietro": true}
+BOL 5528 1 [238.21666666674625, 262.21666666675475, 247.11666666675333] [[0, 5], [0, 5], [0, 6]]
+CONT 5528 2 {"t": -18.85000000000234, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -62, "otwa": 53, "gir": 157, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": false, "sott": "Nicola Serafini", "dietro": true}
+BOL 5528 2 [330.88333333335896, 342.1166666666821, 359.6666666666661] [[0, 4], [0.2, 6], [0, 6]]
+CONT 5529 0 {"t": -36.66666666666799, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": -28, "otwa": 28, "gir": 12, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Tu", "dietro": true}
+BOL 5529 0 [362.1833333333305, 344.1000000000136, 393.26666666663556] [[19.1, 10], [6.1, 10], [43, 10]]
+BOL 5529 1 [242.91666666675, 253.5333333334251, 264.7500000000858] [[0.2, 6], [0, 6], [5.7, 6]]
+CONT 5529 2 {"t": -51.40000000000049, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 56, "otwa": -95, "gir": -60, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Davide Lunardi", "st": false, "sott": "Davide Lunardi", "dietro": true}
+BOL 5529 2 [347.6166666666771, 327.3333333333622, 411.2999999999525] [[10.3, 6], [2.8, 6], [0, 8]]
+BOL 5530 0 [362.58333333333013, 340.30000000001706, 345.25000000001256] [[0, 8], [7.6, 6], [11.4, 6]]
+BOL 5530 1 [260.4166666667564, 265.5333333334184, 259.6833333334237] [[11.1, 4], [14.6, 6], [19.3, 6]]
+EP 5530 1 {"t": 232, "b": "Nicola Serafini", "o": "Lucia Pavan", "leg": 1, "oleg": 1, "d": 5.9, "twa": -74, "otwa": -75, "u": 3.1, "ou": 3.2}
+CONT 5530 2 {"t": -8.233333333335448, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 54, "otwa": 58, "gir": -13, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Nicola Serafini", "st": true, "sott": "Davide Lunardi", "dietro": true}
+CONT 5530 2 {"t": -0.30000000000212657, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": 13, "dm": 1000000000, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tu", "dietro": true}
+CONT 5530 2 {"t": 374.9666666666522, "r": 21.2, "r0": 21.2, "riv": false, "ced": true, "leg": 1, "twa": -128, "otwa": 138, "gir": -176, "dm": 21.13949999570574, "gn": "Tu", "on": "Davide Lunardi", "st": false, "sott": "Tu", "dietro": true}
+BOL 5530 2 [344.88333333334623, 332.7166666666906, 364.49999999999505] [[3.2, 7], [0, 6], [7.5, 9]]
+BOL 5531 0 [412.3333333332849, 366.59999999999314, 358.00000000000097] [[18.5, 11], [8.3, 8], [0.6, 10]]
+CONT 5531 1 {"t": -1.4833333333354597, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -78, "otwa": 67, "gir": 132, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Tu", "st": false, "sott": "Pietro Gallo", "dietro": false}
+BOL 5531 1 [278.23333333340685, 270.08333333341426, 294.93333333339166] [[8.3, 8], [24.9, 7], [16.9, 10]]
+BOL 5531 2 [367.6499999999922, 360.6999999999985, 345.9666666666786] [[8.8, 10], [4.3, 9], [10.8, 9]]
+BOL 5532 0 [331.50000000002507, 330.00000000002643, 352.0333333333397] [[0, 6], [9.6, 5], [8.5, 4]]
+CONT 5532 1 {"t": -20.816666666668894, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 63, "otwa": 54, "gir": -10, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": true, "sott": "Tu", "dietro": true}
+BOL 5532 1 [254.68333333342602, 301.50000000005235, 262.60000000008773] [[3.5, 3], [0, 6], [5.2, 5]]
+CONT 5532 2 {"t": -18.483333333335693, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 54, "otwa": 55, "gir": -155, "dm": 1000000000, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tu", "dietro": true}
+CONT 5532 2 {"t": -0.7166666666687939, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 51, "otwa": 56, "gir": 7, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5532 2 [438.0666666665948, 334.15000000002266, 360.41666666666544] [[2.3, 12], [0, 8], [3.8, 7]]
+CONT 5533 0 {"t": -11.300000000002267, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -60, "otwa": 56, "gir": 145, "dm": 1000000000, "gn": "Sara Fontana", "on": "Nicola Serafini", "st": false, "sott": "Sara Fontana", "dietro": true}
+CONT 5533 0 {"t": -5.916666666668777, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -47, "otwa": 56, "gir": -22, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": false, "sott": "Sara Fontana", "dietro": true}
+BOL 5533 0 [370.1833333333232, 355.3166666666701, 375.9999999999846] [[22, 10], [0, 9], [5.9, 8]]
+CONT 5533 1 {"t": -43.36666666666761, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": -74, "otwa": 14, "gir": -16, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+CONT 5533 1 {"t": 1.4499999999978732, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 64, "otwa": 63, "gir": -4, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Marta Ferraresi", "st": true, "sott": "Marta Ferraresi", "dietro": true}
+CONT 5533 1 {"t": 5.466666666664526, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 1, "twa": -26, "otwa": 47, "gir": 83, "dm": 469.9588105541617, "gn": "Marta Ferraresi", "on": "Pietro Gallo", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5533 1 [292.95000000006013, 267.3500000000834, 259.40000000009064] [[21.6, 6], [3.1, 6], [7.5, 6]]
+BOL 5533 2 [424.68333333327365, 419.2666666666119, 382.2499999999789] [[37.9, 14], [29, 11], [6.7, 10]]
+CONT 5534 0 {"t": 1.3666666666645402, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 63, "otwa": -30, "gir": -3, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+CONT 5534 0 {"t": 96.81666666666032, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 1, "twa": -53, "otwa": 78, "gir": 100, "dm": 469.72569655446824, "gn": "Tu", "on": "Irene Moretto", "st": false, "sott": "Irene Moretto", "dietro": true}
+BOL 5534 0 [360.7333333333318, 379.566666666648, 354.98333333333704] [[3.4, 10], [11.7, 8], [13.7, 8]]
+BOL 5534 1 [254.96666666675958, 287.55000000006504, 261.18333333342235] [[0, 4], [8.8, 8], [4.9, 4]]
+BOL 5534 2 [339.8333333333508, 371.3166666666555, 402.8333333332935] [[4.3, 6], [39.6, 7], [24, 9]]
+CONT 5535 0 {"t": -11.533333333335612, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 58, "otwa": 57, "gir": 4, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Lucia Pavan", "dietro": true}
+CONT 5535 0 {"t": 340.55000000001684, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 2, "twa": 152, "otwa": -87, "gir": 12, "dm": 33.3629961795591, "gn": "Tu", "on": "Tommaso Brunelli", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5535 0 {"t": 364.0999999999954, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 1, "twa": -103, "otwa": 66, "gir": 167, "dm": 7.865493328899006, "gn": "Tommaso Brunelli", "on": "Sara Fontana", "st": false, "sott": "Tommaso Brunelli", "dietro": false}
+BOL 5535 0 [379.6333333333146, 402.16666666662746, 338.41666666668544] [[9.1, 10], [28, 11], [22.6, 8]]
+CONT 5535 1 {"t": -38.16666666666791, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 40, "otwa": -81, "gir": -20, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+CONT 5535 1 {"t": 10.566666666664645, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 119, "otwa": 73, "gir": -23, "dm": 477.1609784292887, "gn": "Elena Zanin", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+BOL 5535 1 [274.016666666744, 282.28333333340316, 302.7166666667179] [[0, 8], [0.5, 8], [0.9, 9]]
+BOL 5535 2 [372.7333333333209, 380.4666666666472, 335.4500000000215] [[20.1, 10], [17.8, 10], [0, 6]]
+BOL 5536 0 [353.50000000000506, 339.2833333333513, 348.3000000000098] [[3.9, 8], [0, 6], [3.8, 8]]
+BOL 5536 1 [273.18333333341144, 291.5500000000614, 280.0333333334052] [[16.4, 4], [29.7, 4], [31.6, 4]]
+CONT 5536 2 {"t": -31.916666666668263, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 56, "gir": -6, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5536 2 [394.4833333333011, 307.73333333338, 316.916666666705] [[7.7, 9], [0.8, 6], [1.7, 8]]
+BOL 5537 0 [393.5666666666353, 417.7666666666133, 387.2333333333077] [[8.1, 9], [6.3, 10], [5.9, 11]]
+CONT 5537 1 {"t": 8.26666666666453, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 93, "otwa": 69, "gir": -54, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5537 1 [321.8000000000339, 281.7500000000703, 316.70000000003853] [[9.7, 7], [4.5, 7], [0, 6]]
+CONT 5537 2 {"t": -31.633333333334946, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -61, "otwa": 55, "gir": 105, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5537 2 {"t": 38.16666666666366, "r": 21.1, "r0": 21.1, "riv": true, "ced": true, "leg": 0, "twa": 25, "otwa": -90, "gir": 29, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": false, "sott": "Tu", "dietro": false}
+BOL 5537 2 [402.8499999999602, 443.83333333325623, 369.86666666665684] [[11.7, 10], [0, 9], [0, 8]]
+CONT 5538 0 {"t": -44.833333333334195, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 56, "otwa": -25, "gir": -96, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+CONT 5538 0 {"t": 8.516666666664543, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 92, "otwa": 75, "gir": -49, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Sara Fontana", "dietro": false}
+BOL 5538 0 [352.06666666667303, 339.0166666666849, 423.96666666660764] [[3.8, 6], [13.7, 6], [17.4, 9]]
+BOL 5538 1 [244.9833333334183, 311.9333333333762, 255.35000000009322] [[8.7, 4], [5.9, 7], [8.2, 4]]
+CONT 5538 2 {"t": -23.966666666668715, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -49, "otwa": 55, "gir": 127, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Tu", "dietro": true}
+BOL 5538 2 [390.34999999997154, 365.7833333333272, 354.650000000004] [[19, 4], [7.2, 6], [1.8, 6]]
+CONT 5539 0 {"t": -46.03333333333413, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": 26, "otwa": 42, "gir": -119, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": true, "sott": "Matteo Bortolin", "dietro": false}
+CONT 5539 0 {"t": -15.216666666669129, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -45, "otwa": 56, "gir": 3, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": false, "sott": "Tu", "dietro": true}
+BOL 5539 0 [367.516666666659, 389.3666666666391, 356.05000000000274] [[6.6, 10], [7.6, 12], [0.1, 8]]
+CONT 5539 1 {"t": -36.966666666667976, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 59, "otwa": -83, "gir": -166, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Sara Fontana", "dietro": true}
+CONT 5539 1 {"t": -26.850000000001884, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 0, "twa": -11, "otwa": 55, "gir": 88, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Tu", "dietro": true}
+CONT 5539 1 {"t": -22.15000000000215, "r": 16, "r0": 16, "riv": true, "ced": false, "leg": 0, "twa": 63, "otwa": 42, "gir": 30, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": true, "sott": "Sara Fontana", "dietro": true}
+BOL 5539 1 [312.30000000004253, 250.61666666675612, 303.63333333338375] [[5.2, 8], [2, 6], [0, 6]]
+CONT 5539 2 {"t": 382.2499999999789, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 1, "twa": -92, "otwa": 152, "gir": 141, "dm": 30.93210931778029, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Tu", "dietro": true}
+CONT 5539 2 {"t": 560.5999999998168, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 2, "twa": 104, "otwa": -153, "gir": 60, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+BOL 5539 2 [412.86666666661773, 376.04999999998455, 368.0666666666585] [[3.8, 9], [2.5, 10], [0, 11]]
+CONT 5540 0 {"t": -17.766666666669067, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -42, "otwa": 56, "gir": 20, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Tu", "dietro": true}
+BOL 5540 0 [358.0500000000009, 344.033333333347, 321.5500000000341] [[4.6, 8], [0, 8], [0, 4]]
+CONT 5540 1 {"t": -9.366666666668838, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -90, "otwa": 54, "gir": 169, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Tu", "dietro": true}
+BOL 5540 1 [295.45000000005786, 246.66666666675297, 261.6166666667553] [[0, 5], [0, 6], [0.3, 6]]
+BOL 5540 2 [397.49999999996504, 349.93333333334164, 339.3333333333513] [[27.8, 8], [0, 7], [2.8, 8]]
+{"conf": "m4", "semi": "5526-5540", "regate": 45, "lungo": true, "M1": 6, "M2": 0, "M3": 46, "M4": 586.7, "piantati": 0, "coppie": 13, "coppie_dopo_via": 1, "fuori": 25, "non_arrivati": 51, "liberate": 0, "insegue": 0, "errori": 0}
+## pezzo gioco-005541
+BOL 5541 0 [327.06666666669577, 364.7999999999948, 406.49999999995686] [[0, 8], [1.2, 8], [6, 10]]
+BOL 5541 1 [316.6833333333719, 292.21666666672746, 348.7000000000094] [[14.6, 8], [7.9, 6], [16.2, 11]]
+CONT 5541 2 {"t": 14.799999999998189, "r": 21.1, "r0": 21.1, "riv": true, "ced": true, "leg": 0, "twa": -163, "otwa": -68, "gir": 126, "dm": 612.8962923179166, "gn": "Tommaso Brunelli", "on": "Matteo Bortolin", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5541 2 [421.749999999943, 380.716666666647, 407.43333333328934] [[4.6, 12], [0, 10], [0, 11]]
+CONT 5542 0 {"t": -10.316666666668885, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": 0, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5542 0 {"t": 4.766666666664529, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 101, "otwa": 50, "gir": -48, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": true, "sott": "Tu", "dietro": true}
+BOL 5542 0 [409.0666666666212, 355.98333333333613, 370.99999999998914] [[9.6, 9], [8.6, 8], [5, 6]]
+BOL 5542 1 [256.800000000093, 310.26666666671105, 249.51666666675524] [[5.4, 6], [14.6, 6], [1.8, 3]]
+CONT 5542 2 {"t": 1.6833333333312057, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -93, "otwa": 67, "gir": 128, "dm": 620.2192912262065, "gn": "Pietro Gallo", "on": "Tu", "st": false, "sott": "Pietro Gallo", "dietro": false}
+BOL 5542 2 [411.58333333328557, 327.7833333333618, 435.7333333332636] [[18, 9], [0, 6], [11, 12]]
+CONT 5543 0 {"t": -44.51666666666755, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 44, "otwa": 136, "gir": -103, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Tu", "dietro": true}
+BOL 5543 0 [431.5833333332674, 384.09999999997723, 369.41666666665725] [[0, 7], [14.8, 11], [0, 10]]
+CONT 5543 1 {"t": 15.233333333331544, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -129, "otwa": 45, "gir": -178, "dm": 468.91288635535386, "gn": "Sara Fontana", "on": "Tu", "st": false, "sott": "Tu", "dietro": false}
+BOL 5543 1 [298.23333333338866, 270.9333333334135, 313.25000000004167] [[6.7, 7], [0.6, 6], [0, 6]]
+CONT 5543 2 {"t": -28.483333333335125, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -42, "otwa": 56, "gir": 117, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": false, "sott": "Tu", "dietro": true}
+BOL 5543 2 [370.04999999999, 362.016666666664, 389.5833333333056] [[3.3, 10], [1.9, 10], [10.8, 12]]
+BOL 5544 0 [391.2666666666374, 347.0666666666776, 388.69999999997304] [[10.3, 7], [3, 6], [15.3, 7]]
+CONT 5544 1 {"t": -15.233333333335796, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 54, "gir": -44, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Sara Fontana", "st": true, "sott": "Lucia Pavan", "dietro": true}
+CONT 5544 1 {"t": -1.6333333333354592, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 52, "gir": 39, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Davide Lunardi", "st": true, "sott": "Lucia Pavan", "dietro": true}
+BOL 5544 1 [340.1166666666839, 264.21666666675293, 279.13333333340603] [[21.5, 10], [17.1, 6], [5.7, 4]]
+CONT 5544 2 {"t": -42.95000000000097, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 52, "otwa": -77, "gir": -104, "dm": 1000000000, "gn": "Tu", "on": "Tommaso Brunelli", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5544 2 {"t": -10.28333333333555, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": -5, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": true, "sott": "Matteo Bortolin", "dietro": false}
+BOL 5544 2 [381.5999999999795, 428.33333333327033, 321.85000000003384] [[5.4, 10], [9, 11], [0, 6]]
+CONT 5545 0 {"t": 11.249999999998012, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 1, "twa": 41, "otwa": -82, "gir": -3, "dm": 615.3820397493282, "gn": "Nicola Serafini", "on": "Irene Moretto", "st": false, "sott": "Irene Moretto", "dietro": true}
+BOL 5545 0 [401.96666666662765, 451.4666666665826, 413.81666666661687] [[27.4, 10], [36.9, 13], [23.1, 12]]
+CONT 5545 1 {"t": -28.800000000001774, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": -127, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Lucia Pavan", "st": true, "sott": "Pietro Gallo", "dietro": true}
+CONT 5545 1 {"t": 2.4333333333312033, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 84, "otwa": 67, "gir": -28, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Lucia Pavan", "st": true, "sott": "Lucia Pavan", "dietro": false}
+CONT 5545 1 {"t": 410.99999999995276, "r": 18, "r0": 16, "riv": true, "ced": true, "leg": 2, "twa": 146, "otwa": 73, "gir": -46, "dm": 11.26858853148799, "gn": "Nicola Serafini", "on": "Pietro Gallo", "st": true, "sott": "Pietro Gallo", "dietro": false}
+BOL 5545 1 [265.78333333341817, 270.4833333334139, 280.26666666673833] [[26.2, 6], [8.7, 6], [6, 6]]
+CONT 5545 2 {"t": -29.583333333335062, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -49, "otwa": 86, "gir": 159, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tommaso Brunelli", "st": false, "sott": "Sara Fontana", "dietro": true}
+BOL 5545 2 [377.0999999999836, 383.71666666664424, 359.13333333333327] [[0.9, 8], [0, 10], [6.7, 10]]
+CONT 5546 0 {"t": -8.633333333335468, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -94, "otwa": 53, "gir": 167, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": false, "sott": "Tu", "dietro": true}
+CONT 5546 0 {"t": 19.14999999999807, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 1, "twa": -35, "otwa": -157, "gir": 95, "dm": 620.2940299640023, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tu", "dietro": true}
+BOL 5546 0 [369.1999999999908, 371.916666666655, 327.21666666669563] [[5.7, 8], [0, 9], [0, 8]]
+CONT 5546 1 {"t": -47.18333333333406, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 57, "otwa": -40, "gir": -103, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+BOL 5546 1 [257.50000000009237, 269.63333333341467, 241.43333333341548] [[0, 7], [0, 8], [0, 4]]
+CONT 5546 2 {"t": -1.4000000000021267, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 54, "otwa": 52, "gir": -3, "dm": 1000000000, "gn": "Elena Zanin", "on": "Irene Moretto", "st": true, "sott": "Irene Moretto", "dietro": false}
+BOL 5546 2 [412.86666666661773, 330.06666666669304, 364.0666666666621] [[0, 8], [0.3, 6], [9.7, 13]]
+CONT 5547 0 {"t": 287.9166666667314, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 1, "twa": 110, "otwa": -59, "gir": -119, "dm": 131.46842878751, "gn": "Tu", "on": "Irene Moretto", "st": false, "sott": "Tu", "dietro": false}
+BOL 5547 0 [367.1666666666593, 361.91666666666407, 334.133333333356] [[20.8, 9], [20, 9], [1.1, 10]]
+CONT 5547 1 {"t": -27.500000000001847, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 57, "otwa": 54, "gir": 17, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Elena Zanin", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5547 1 {"t": 1.8166666666645386, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 94, "otwa": 68, "gir": -12, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": true, "sott": "Elena Zanin", "dietro": false}
+BOL 5547 1 [284.9500000000674, 253.56666666675846, 291.01666666672855] [[25.5, 7], [5.6, 6], [5.5, 7]]
+CONT 5547 2 {"t": -44.03333333333424, "r": 12, "r0": 12, "riv": false, "ced": false, "leg": 0, "twa": -60, "otwa": 6, "gir": -13, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+CONT 5547 2 {"t": -39.83333333333448, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 59, "otwa": -110, "gir": -124, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+BOL 5547 2 [422.6999999999421, 389.63333333330553, 368.86666666665775] [[5.3, 11], [20.8, 8], [0.9, 7]]
+CONT 5548 0 {"t": 116.44999999999254, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 1, "twa": -92, "otwa": -67, "gir": 48, "dm": 405.5637720583416, "gn": "Sara Fontana", "on": "Marta Ferraresi", "st": true, "sott": "Sara Fontana", "dietro": true}
+BOL 5548 0 [329.9166666666932, 336.0333333333543, 319.3500000000361] [[12.9, 6], [20.2, 6], [19.1, 4]]
+CONT 5548 1 {"t": 12.033333333331385, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 88, "otwa": 69, "gir": -37, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Elena Zanin", "st": true, "sott": "Elena Zanin", "dietro": true}
+CONT 5548 1 {"t": 289.083333333397, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 1, "twa": 122, "otwa": 63, "gir": -167, "dm": 22.745715309669183, "gn": "Tu", "on": "Davide Lunardi", "st": true, "sott": "Davide Lunardi", "dietro": true}
+BOL 5548 1 [353.81666666667144, 347.18333333334414, 355.5833333333365] [[21.6, 9], [18.7, 8], [18.5, 7]]
+CONT 5548 2 {"t": 3.0499999999978678, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 0, "twa": 74, "otwa": 32, "gir": -25, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": true, "sott": "Tu", "dietro": true}
+BOL 5548 2 [384.9333333333098, 390.0833333333051, 368.0333333333252] [[2.6, 5], [21.3, 7], [4, 7]]
+CONT 5549 0 {"t": -43.200000000000955, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -92, "otwa": 62, "gir": 10, "dm": 1000000000, "gn": "Elena Zanin", "on": "Nicola Serafini", "st": false, "sott": "Elena Zanin", "dietro": false}
+BOL 5549 0 [355.15000000000356, 357.566666666668, 378.2999999999825] [[4.5, 10], [2.2, 8], [3.5, 8]]
+CONT 5549 1 {"t": 2.7999999999978686, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -65, "otwa": 51, "gir": 126, "dm": 469.63718255283635, "gn": "Lucia Pavan", "on": "Davide Lunardi", "st": false, "sott": "Lucia Pavan", "dietro": true}
+CONT 5549 1 {"t": 7.716666666664518, "r": 16, "r0": 16, "riv": true, "ced": false, "leg": 0, "twa": 87, "otwa": -70, "gir": -8, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Tu", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5549 1 [284.6166666667344, 261.31666666675557, 273.45000000007786] [[9.9, 7], [0, 6], [6.4, 7]]
+CONT 5549 2 {"t": -44.05000000000091, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": 33, "otwa": 72, "gir": -101, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Tu", "dietro": true}
+CONT 5549 2 {"t": 442.14999999992443, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 2, "twa": -146, "otwa": 134, "gir": -46, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tu", "st": false, "sott": "Davide Lunardi", "dietro": true}
+BOL 5549 2 [337.9500000000192, 367.86666666665866, 400.79999999996204] [[0, 7], [0, 9], [13.1, 10]]
+BOL 5550 0 [365.8166666666605, 329.00000000002734, 343.7666666666806] [[13, 5], [0, 6], [20, 5]]
+CONT 5550 1 {"t": -14.500000000002427, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 12, "otwa": -41, "gir": 68, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Nicola Serafini", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5550 1 {"t": 3.883333333331198, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -68, "otwa": 90, "gir": 129, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+CONT 5550 1 {"t": 11.116666666664672, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -132, "otwa": 20, "gir": -154, "dm": 470.67329755712154, "gn": "Nicola Serafini", "on": "Lucia Pavan", "st": false, "sott": "Lucia Pavan", "dietro": true}
+BOL 5550 1 [285.68333333340007, 257.16666666675934, 266.2833333334177] [[2.5, 6], [0, 6], [6.7, 5]]
+BOL 5550 2 [350.9333333333407, 345.8833333333453, 334.2000000000226] [[19.5, 6], [0.9, 6], [0, 6]]
+BOL 5551 0 [364.6833333333282, 340.2833333333504, 359.1999999999999] [[2.4, 7], [0, 8], [10.2, 10]]
+BOL 5551 1 [266.51666666675084, 270.4500000000806, 317.1500000000381] [[12.5, 6], [0.5, 6], [7, 8]]
+CONT 5551 2 {"t": 406.74999999995663, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 2, "twa": 101, "otwa": -153, "gir": -20, "dm": 16.045838627123842, "gn": "Marta Ferraresi", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+CONT 5551 2 {"t": 444.61666666658886, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 2, "twa": 106, "otwa": -166, "gir": 46, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5551 2 [379.54999999998137, 344.9333333333462, 401.1499999999617] [[10.6, 10], [1.2, 8], [5.7, 10]]
+CONT 5552 0 {"t": -27.36666666666852, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -68, "otwa": 56, "gir": 110, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Tu", "st": false, "sott": "Lucia Pavan", "dietro": true}
+BOL 5552 0 [323.6500000000322, 328.58333333336105, 409.01666666662123] [[1.2, 6], [5, 5], [0, 6]]
+BOL 5552 1 [245.5666666667521, 248.26666666675425, 328.0833333333615] [[3, 4], [3.6, 4], [6.7, 8]]
+BOL 5552 2 [385.5499999999759, 343.6833333333473, 365.8999999999938] [[7.6, 9], [0, 6], [5.6, 9]]
+CONT 5553 0 {"t": -48.71666666666731, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 49, "otwa": -68, "gir": -37, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": false, "sott": "Nicola Serafini", "dietro": false}
+CONT 5553 0 {"t": 12.966666666664764, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": -101, "otwa": -40, "gir": 159, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Nicola Serafini", "st": true, "sott": "Nicola Serafini", "dietro": false}
+CONT 5553 0 {"t": 390.73333333330453, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 1, "twa": 94, "otwa": 103, "gir": 32, "dm": 42.91060711663812, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Tu", "dietro": true}
+BOL 5553 0 [386.7833333333081, 406.94999999995645, 374.5833333333192] [[7.2, 9], [15.5, 11], [6.1, 10]]
+CONT 5553 1 {"t": -45.56666666666749, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -67, "otwa": 54, "gir": -35, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+CONT 5553 1 {"t": 5.716666666664525, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 0, "twa": -11, "otwa": 73, "gir": 70, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Tu", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5553 1 [318.3000000000371, 278.13333333340694, 303.9833333333834] [[20.1, 9], [6.5, 8], [0, 8]]
+EP 5553 1 {"t": 422, "b": "Marta Ferraresi", "o": "Tu", "leg": 2, "oleg": 2, "d": 8.3, "twa": 114, "otwa": 103, "u": 2.9, "ou": 2.6}
+BOL 5553 2 [329.4333333333603, 342.9666666666813, 367.14999999999264] [[0, 6], [0, 7], [7.2, 10]]
+BOL 5554 0 [313.70000000004126, 388.53333333330653, 429.9166666666022] [[0, 4], [6.2, 7], [13.5, 11]]
+BOL 5554 1 [263.25000000008714, 274.9166666667432, 246.3166666667527] [[0, 6], [9, 8], [5.5, 6]]
+CONT 5554 2 {"t": -24.716666666668672, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 60, "otwa": 57, "gir": -8, "dm": 1000000000, "gn": "Irene Moretto", "on": "Sara Fontana", "st": true, "sott": "Irene Moretto", "dietro": true}
+BOL 5554 2 [347.4666666666772, 365.2333333333277, 368.7166666666579] [[12.3, 6], [11.3, 8], [9.6, 8]]
+BOL 5555 0 [400.1666666666293, 412.5999999999513, 395.0666666666339] [[11.3, 10], [30.4, 9], [19, 10]]
+CONT 5555 1 {"t": -1.0833333333354611, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 49, "otwa": 54, "gir": 5, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Irene Moretto", "st": true, "sott": "Irene Moretto", "dietro": false}
+BOL 5555 1 [267.1833333334169, 304.7166666667161, 324.5500000000314] [[2.7, 6], [5.9, 11], [5.2, 8]]
+CONT 5555 2 {"t": -28.70000000000178, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 129, "otwa": -69, "gir": -163, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": false, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5555 2 {"t": -28.166666666668476, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 58, "otwa": -81, "gir": -134, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": false, "sott": "Nicola Serafini", "dietro": true}
+BOL 5555 2 [408.4833333332884, 347.38333333334396, 342.1833333333487] [[0, 8], [1.3, 10], [8, 10]]
+{"conf": "m4", "semi": "5541-5555", "regate": 45, "lungo": true, "M1": 10, "M2": 0, "M3": 49, "M4": 585.5, "piantati": 0, "coppie": 20, "coppie_dopo_via": 1, "fuori": 27, "non_arrivati": 43, "liberate": 0, "insegue": 0, "errori": 0}
+## pezzo gioco-005556
+CONT 5556 0 {"t": -29.716666666668388, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -81, "otwa": 59, "gir": 131, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Tu", "st": false, "sott": "Lucia Pavan", "dietro": true}
+BOL 5556 0 [398.5833333332974, 437.16666666659563, 416.88333333328075] [[23.7, 9], [5.7, 8], [7.6, 8]]
+CONT 5556 1 {"t": 473.34999999989606, "r": 18, "r0": 15, "riv": true, "ced": false, "leg": 2, "twa": -142, "otwa": 76, "gir": -44, "dm": 10.931015282232481, "gn": "Davide Lunardi", "on": "Lucia Pavan", "st": false, "sott": "Lucia Pavan", "dietro": true}
+BOL 5556 1 [293.53333333339293, 285.80000000006663, 282.433333333403] [[5.8, 4], [8.1, 4], [5.8, 5]]
+BOL 5556 2 [348.06666666667667, 355.01666666667035, 342.81666666668144] [[22, 7], [9.3, 8], [0, 6]]
+BOL 5557 0 [387.8499999999738, 397.53333333329834, 364.7999999999948] [[5.7, 10], [11.8, 11], [0, 10]]
+CONT 5557 1 {"t": -50.983333333333846, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": -69, "otwa": 80, "gir": 104, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+CONT 5557 1 {"t": -32.46666666666823, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 58, "otwa": 59, "gir": 19, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Irene Moretto", "st": true, "sott": "Pietro Gallo", "dietro": true}
+BOL 5557 1 [289.78333333339634, 270.6500000000804, 276.7333333334082] [[2.3, 8], [0, 8], [19.1, 6]]
+BOL 5557 2 [424.6333333332737, 401.1999999999617, 353.88333333333804] [[14.3, 12], [7.2, 10], [0, 8]]
+BOL 5558 0 [357.9166666666677, 366.79999999999296, 336.3000000000207] [[5.4, 6], [22.3, 6], [0, 6]]
+BOL 5558 1 [243.9000000000841, 251.6166666667569, 263.90000000008655] [[0, 6], [0, 6], [2.9, 6]]
+BOL 5558 2 [383.26666666664465, 397.4833333332984, 401.93333333329434] [[19.2, 8], [10.3, 7], [9.8, 6]]
+BOL 5559 0 [344.800000000013, 368.41666666665816, 365.6833333333273] [[0.2, 8], [8.7, 11], [0, 8]]
+BOL 5559 1 [283.4666666667354, 285.7000000000667, 315.9833333333725] [[17.1, 6], [11.3, 8], [18.9, 8]]
+EP 5559 1 {"t": 48, "b": "Marta Ferraresi", "o": "Sara Fontana", "leg": 1, "oleg": 1, "d": 7, "twa": 69, "otwa": 50, "u": 3.8, "ou": 3.1}
+CONT 5559 2 {"t": -44.16666666666757, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 126, "otwa": 16, "gir": -179, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": true, "sott": "Irene Moretto", "dietro": true}
+CONT 5559 2 {"t": -26.43333333333524, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 59, "otwa": 28, "gir": -27, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Irene Moretto", "st": true, "sott": "Irene Moretto", "dietro": false}
+CONT 5559 2 {"t": -14.433333333335757, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -104, "otwa": 23, "gir": 167, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tu", "st": false, "sott": "Davide Lunardi", "dietro": true}
+BOL 5559 2 [404.23333333329225, 385.2499999999762, 364.2499999999953] [[17.5, 12], [0, 8], [0, 8]]
+CONT 5560 0 {"t": -28.3500000000018, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 46, "otwa": 55, "gir": 7, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Elena Zanin", "st": true, "sott": "Lucia Pavan", "dietro": true}
+CONT 5560 0 {"t": -22.81666666666878, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 55, "otwa": 56, "gir": 1, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": true, "sott": "Tu", "dietro": true}
+BOL 5560 0 [345.31666666667917, 362.81666666666325, 375.6499999999849] [[5.1, 5], [9.7, 6], [14, 8]]
+CONT 5560 1 {"t": -44.61666666666754, "r": 16, "r0": 16, "riv": true, "ced": false, "leg": 0, "twa": -148, "otwa": -92, "gir": -164, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Irene Moretto", "st": true, "sott": "Irene Moretto", "dietro": true}
+CONT 5560 1 {"t": 19.083333333331407, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 1, "twa": -51, "otwa": 68, "gir": 62, "dm": 470.11957415619185, "gn": "Nicola Serafini", "on": "Tu", "st": false, "sott": "Tu", "dietro": false}
+BOL 5560 1 [256.95000000009287, 248.75000000008797, 276.0166666667422] [[2.9, 5], [0, 7], [5.4, 6]]
+CONT 5560 2 {"t": -24.116666666668706, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 56, "otwa": 56, "gir": -110, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": true, "sott": "Tu", "dietro": true}
+BOL 5560 2 [340.68333333335005, 396.1833333332996, 352.26666666667285] [[0.1, 8], [14.1, 10], [5.1, 8]]
+CONT 5561 0 {"t": -27.41666666666852, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 55, "gir": 28, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": true, "sott": "Irene Moretto", "dietro": true}
+BOL 5561 0 [397.83333333329807, 421.1333333332769, 375.94999999998464] [[23.2, 12], [9.4, 10], [3.4, 10]]
+CONT 5561 1 {"t": 11.216666666664677, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 1, "twa": 92, "otwa": -58, "gir": -39, "dm": 457.05362123412823, "gn": "Tu", "on": "Tommaso Brunelli", "st": false, "sott": "Tommaso Brunelli", "dietro": false}
+CONT 5561 1 {"t": 437.04999999992907, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 3, "twa": -90, "otwa": -131, "gir": -61, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": true, "sott": "Tu", "dietro": false}
+BOL 5561 1 [292.3666666667273, 274.6333333334101, 252.8666666667579] [[2.5, 6], [8.1, 10], [3.5, 6]]
+BOL 5561 2 [362.36666666666366, 403.13333333329325, 423.5999999999413] [[0, 10], [7.3, 10], [12.6, 12]]
+CONT 5562 0 {"t": -18.76666666666901, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 56, "otwa": 56, "gir": -31, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": true, "sott": "Tu", "dietro": true}
+CONT 5562 0 {"t": 22.233333333331228, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 1, "twa": 68, "otwa": 56, "gir": -23, "dm": 586.0545040450858, "gn": "Davide Lunardi", "on": "Tommaso Brunelli", "st": true, "sott": "Davide Lunardi", "dietro": false}
+BOL 5562 0 [336.11666666668754, 346.28333333334496, 305.6000000000486] [[12.5, 6], [14.8, 6], [0, 4]]
+CONT 5562 1 {"t": -34.03333333333481, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -46, "otwa": 55, "gir": 95, "dm": 1000000000, "gn": "Sara Fontana", "on": "Matteo Bortolin", "st": false, "sott": "Sara Fontana", "dietro": true}
+BOL 5562 1 [257.40000000009246, 279.88333333340535, 264.68333333341917] [[1.3, 4], [0, 6], [10.8, 6]]
+CONT 5562 2 {"t": -21.8833333333355, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 56, "otwa": 56, "gir": 5, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Sara Fontana", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5562 2 [328.300000000028, 315.86666666670595, 339.3166666666846] [[0, 6], [0, 6], [0, 8]]
+CONT 5563 0 {"t": 280.1000000000718, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 1, "twa": -113, "otwa": 61, "gir": 170, "dm": 200.54706829994024, "gn": "Pietro Gallo", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+BOL 5563 0 [416.39999999994785, 400.2999999999625, 347.4333333333439] [[11.3, 14], [12.4, 10], [0, 8]]
+BOL 5563 1 [284.83333333340084, 298.16666666672205, 272.66666666674524] [[5.6, 6], [2.2, 8], [16.1, 8]]
+CONT 5563 2 {"t": -46.316666666667444, "r": 16, "r0": 16, "riv": false, "ced": false, "leg": 0, "twa": -3, "otwa": 123, "gir": -68, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Tu", "dietro": true}
+CONT 5563 2 {"t": 5.799999999997858, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 90, "otwa": 84, "gir": -35, "dm": 1000000000, "gn": "Elena Zanin", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+BOL 5563 2 [394.6999999999676, 412.6999999999512, 351.81666666667326] [[0, 10], [10.4, 14], [8.3, 10]]
+CONT 5564 0 {"t": -38.05000000000125, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 51, "otwa": 56, "gir": -102, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+BOL 5564 0 [376.83333333331717, 336.11666666668754, 352.81666666667235] [[20.7, 8], [3.5, 6], [14, 5]]
+CONT 5564 1 {"t": -28.38333333333513, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 0, "twa": -1, "otwa": 55, "gir": 87, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Tu", "dietro": true}
+CONT 5564 1 {"t": 6.533333333331189, "r": 13, "r0": 13, "riv": false, "ced": true, "leg": 0, "twa": -35, "otwa": 46, "gir": 94, "dm": 470.2823740096835, "gn": "Tu", "on": "Matteo Bortolin", "st": false, "sott": "Tu", "dietro": false}
+BOL 5564 1 [305.6333333333819, 263.78333333342, 295.61666666672437] [[17.3, 5], [0, 6], [16.7, 3]]
+BOL 5564 2 [412.9833333332843, 403.33333333329307, 395.23333333330044] [[14, 8], [5.4, 8], [12.4, 8]]
+CONT 5565 0 {"t": -41.7666666666677, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 50, "otwa": -57, "gir": -110, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Lucia Pavan", "dietro": true}
+BOL 5565 0 [363.1499999999963, 378.48333333331567, 374.26666666665284] [[0, 9], [13.2, 12], [12.3, 9]]
+CONT 5565 1 {"t": -29.766666666668385, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 42, "otwa": 80, "gir": -77, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Irene Moretto", "st": true, "sott": "Irene Moretto", "dietro": true}
+BOL 5565 1 [264.6000000000859, 276.55000000007504, 344.3833333333467] [[9.5, 6], [15.1, 8], [9.4, 9]]
+EP 5565 1 {"t": 15, "b": "Marta Ferraresi", "o": "Irene Moretto", "leg": 1, "oleg": 1, "d": 7.3, "twa": 64, "otwa": 51, "u": 3.9, "ou": 3.1}
+CONT 5565 2 {"t": -33.350000000001515, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": -41, "otwa": 27, "gir": 148, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Tu", "dietro": true}
+BOL 5565 2 [356.850000000002, 385.1499999999763, 339.7000000000176] [[12.5, 8], [5.3, 10], [0, 8]]
+CONT 5566 0 {"t": 1.199999999997874, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -31, "otwa": 61, "gir": 19, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Elena Zanin", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5566 0 [367.4499999999924, 424.6999999999403, 321.95000000003375] [[13.2, 8], [5.2, 8], [0, 4]]
+CONT 5566 1 {"t": -5.26666666666878, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 56, "otwa": 55, "gir": -3, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Marta Ferraresi", "st": true, "sott": "Matteo Bortolin", "dietro": false}
+BOL 5566 1 [259.7833333334236, 278.16666666674024, 285.2333333334005] [[0, 6], [8.3, 8], [18.3, 6]]
+CONT 5566 2 {"t": 35.19999999999716, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": -99, "otwa": -118, "gir": -21, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": true, "sott": "Tu", "dietro": true}
+BOL 5566 2 [417.1333333332805, 314.11666666670754, 357.48333333333477] [[7.4, 9], [0.3, 6], [0, 8]]
+BOL 5567 0 [358.7500000000003, 348.9500000000092, 395.46666666663356] [[0.2, 8], [6.8, 7], [11.2, 9]]
+BOL 5567 1 [278.2166666667402, 269.8000000000812, 286.0166666667331] [[14.3, 7], [1.6, 6], [15.7, 6]]
+CONT 5567 2 {"t": 1.5166666666645396, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 1, "twa": -48, "otwa": 77, "gir": 110, "dm": 620.466820349597, "gn": "Tommaso Brunelli", "on": "Sara Fontana", "st": false, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5567 2 [385.7333333333091, 404.4166666666254, 377.18333333331685] [[8.8, 10], [4.7, 13], [0, 8]]
+CONT 5568 0 {"t": -26.850000000001884, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 42, "otwa": -30, "gir": -59, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Sara Fontana", "st": false, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5568 0 [421.66666666660973, 332.4833333333575, 321.0833333333679] [[0, 8], [0, 6], [0, 6]]
+CONT 5568 1 {"t": -27.383333333335187, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": -111, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Sara Fontana", "st": true, "sott": "Nicola Serafini", "dietro": true}
+CONT 5568 1 {"t": -0.03333333333545996, "r": 16, "r0": 16, "riv": false, "ced": false, "leg": 0, "twa": 65, "otwa": -92, "gir": -12, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": false, "sott": "Tu", "dietro": true}
+BOL 5568 1 [300.5500000000532, 355.3000000000034, 289.0166666667304] [[28.6, 8], [30.8, 8], [22.7, 8]]
+CONT 5568 2 {"t": -23.233333333335423, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 56, "gir": -124, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Elena Zanin", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5568 2 {"t": -21.166666666668874, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": -6, "otwa": 56, "gir": 69, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": false, "sott": "Tu", "dietro": true}
+BOL 5568 2 [404.2499999999589, 383.29999999997796, 437.866666666595] [[26.8, 9], [1.1, 8], [25, 14]]
+CONT 5569 0 {"t": 5.316666666664527, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 0, "twa": -12, "otwa": 55, "gir": 60, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Pietro Gallo", "st": false, "sott": "Pietro Gallo", "dietro": true}
+FERMO 5569 0 {"t": 4, "dur": 6, "b": "Lucia Pavan", "o": "Pietro Gallo", "mureDiverse": true, "twa": -0.0, "leg": 0}
+BOL 5569 0 [372.4833333333211, 390.1666666666384, 417.9666666666131] [[4.6, 8], [4.5, 8], [12.3, 13]]
+CONT 5569 1 {"t": -48.08333333333401, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 54, "otwa": -81, "gir": -6, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+CONT 5569 1 {"t": 9.633333333331265, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 0, "twa": -35, "otwa": 66, "gir": 89, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Elena Zanin", "st": false, "sott": "Elena Zanin", "dietro": false}
+CONT 5569 1 {"t": 464.6333333332373, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 3, "twa": -90, "otwa": -142, "gir": -59, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": true, "sott": "Tu", "dietro": false}
+BOL 5569 1 [334.63333333335555, 277.36666666674097, 341.75000000001575] [[7.2, 7], [0, 7], [7.5, 7]]
+BOL 5569 2 [377.7833333333163, 339.55000000001775, 351.3166666666737] [[17.7, 9], [0.3, 6], [9.5, 8]]
+EP 5569 2 {"t": 372, "b": "Pietro Gallo", "o": "Tu", "leg": 1, "oleg": 1, "d": 6.5, "twa": 68, "otwa": 66, "u": 3.5, "ou": 2.7}
+CONT 5570 0 {"t": -14.383333333335754, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -57, "otwa": 54, "gir": 127, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Tu", "dietro": true}
+CONT 5570 0 {"t": 373.49999999998687, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 2, "twa": -156, "otwa": -85, "gir": -114, "dm": 6.276784054757985, "gn": "Lucia Pavan", "on": "Sara Fontana", "st": true, "sott": "Sara Fontana", "dietro": true}
+BOL 5570 0 [366.0999999999936, 385.59999999997586, 359.44999999999965] [[8.4, 8], [13.8, 6], [19.1, 5]]
+CONT 5570 1 {"t": -41.65000000000104, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 50, "otwa": -84, "gir": -114, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": false, "sott": "Irene Moretto", "dietro": true}
+CONT 5570 1 {"t": -10.08333333333554, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": -39, "otwa": 54, "gir": 135, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": false, "sott": "Tu", "dietro": true}
+CONT 5570 1 {"t": -4.733333333335448, "r": 16, "r0": 16, "riv": true, "ced": false, "leg": 0, "twa": 66, "otwa": -40, "gir": -16, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+CONT 5570 1 {"t": -4.466666666668782, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 65, "otwa": 54, "gir": -14, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Irene Moretto", "st": true, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5570 1 [242.60000000008307, 261.2333333334223, 281.63333333340375] [[0, 6], [9.2, 5], [5.4, 6]]
+CONT 5570 2 {"t": 367.89999999999196, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 2, "twa": 155, "otwa": -82, "gir": 14, "dm": 23.14819965911623, "gn": "Lucia Pavan", "on": "Matteo Bortolin", "st": false, "sott": "Matteo Bortolin", "dietro": false}
+BOL 5570 2 [368.8833333333244, 358.90000000000015, 385.08333333330967] [[3.1, 8], [5.4, 6], [18.8, 10]]
+{"conf": "m4", "semi": "5556-5570", "regate": 45, "lungo": true, "M1": 4, "M2": 0, "M3": 48, "M4": 586.9, "piantati": 0, "coppie": 24, "coppie_dopo_via": 3, "fuori": 18, "non_arrivati": 44, "liberate": 0, "insegue": 0, "errori": 0}
+## pezzo gioco-005571
+CONT 5571 0 {"t": -44.683333333334204, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 51, "otwa": 95, "gir": -124, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": true, "sott": "Tu", "dietro": true}
+BOL 5571 0 [354.7833333333372, 416.9999999999473, 404.26666666662555] [[20.7, 9], [7.9, 10], [8.9, 11]]
+CONT 5571 1 {"t": 13.299999999998114, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 1, "twa": -58, "otwa": 32, "gir": 103, "dm": 464.3053451719438, "gn": "Tommaso Brunelli", "on": "Davide Lunardi", "st": false, "sott": "Davide Lunardi", "dietro": true}
+CONT 5571 1 {"t": 15.666666666664899, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 1, "twa": 86, "otwa": -47, "gir": -63, "dm": 460.464967118766, "gn": "Tu", "on": "Tommaso Brunelli", "st": false, "sott": "Tu", "dietro": true}
+BOL 5571 1 [269.7166666667479, 274.96666666674315, 301.0000000000528] [[11.5, 8], [2.6, 8], [5.8, 8]]
+BOL 5571 2 [370.1499999999899, 392.81666666663597, 358.41666666666725] [[5, 10], [25.2, 9], [2.8, 10]]
+BOL 5572 0 [334.25000000002257, 367.2333333333259, 344.41666666668] [[7.3, 6], [9.9, 8], [14.3, 7]]
+CONT 5572 1 {"t": -38.28333333333457, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 13, "otwa": 65, "gir": 39, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+BOL 5572 1 [254.23333333342566, 246.70000000008633, 257.9666666667586] [[23, 4], [0, 4], [29.9, 4]]
+CONT 5572 2 {"t": 0.6166666666645403, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 64, "otwa": 58, "gir": -9, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Tu", "dietro": true}
+BOL 5572 2 [359.24999999999983, 366.6499999999931, 334.8166666666887] [[9.3, 9], [2.9, 8], [0.3, 5]]
+CONT 5573 0 {"t": 1.633333333331206, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -117, "otwa": 75, "gir": 50, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Sara Fontana", "dietro": true}
+BOL 5573 0 [356.5500000000023, 385.8666666666423, 381.04999999998] [[14, 10], [11.3, 12], [26.4, 9]]
+CONT 5573 1 {"t": -11.41666666666894, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -61, "otwa": 40, "gir": 135, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Pietro Gallo", "st": false, "sott": "Pietro Gallo", "dietro": true}
+CONT 5573 1 {"t": 3.083333333331201, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 95, "otwa": 31, "gir": -37, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Tu", "dietro": true}
+CONT 5573 1 {"t": 5.149999999997861, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 1, "twa": 51, "otwa": 40, "gir": -83, "dm": 468.9325433857131, "gn": "Pietro Gallo", "on": "Lucia Pavan", "st": true, "sott": "Pietro Gallo", "dietro": true}
+BOL 5573 1 [326.05000000003, 264.28333333341953, 313.3666666667082] [[24.4, 9], [16, 8], [0, 8]]
+BOL 5573 2 [358.28333333333404, 345.86666666667867, 417.49999999994685] [[28.4, 10], [0, 8], [17.3, 12]]
+BOL 5574 0 [330.33333333335946, 355.750000000003, 338.38333333335214] [[0.1, 6], [5.8, 7], [0, 6]]
+BOL 5574 1 [253.80000000009198, 239.43333333341388, 271.50000000007964] [[0, 6], [2.4, 4], [18.1, 5]]
+CONT 5574 2 {"t": 6.149999999997857, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 91, "otwa": 75, "gir": -32, "dm": 620.0779520826306, "gn": "Davide Lunardi", "on": "Irene Moretto", "st": true, "sott": "Irene Moretto", "dietro": false}
+CONT 5574 2 {"t": 11.516666666664692, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 1, "twa": 93, "otwa": 56, "gir": -37, "dm": 614.6338585557369, "gn": "Davide Lunardi", "on": "Irene Moretto", "st": true, "sott": "Irene Moretto", "dietro": false}
+BOL 5574 2 [350.9500000000074, 440.08333333325965, 431.3999999999342] [[15.9, 8], [25, 15], [8.4, 8]]
+CONT 5575 0 {"t": -32.83333333333488, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -6, "otwa": -8, "gir": 52, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+CONT 5575 0 {"t": -6.583333333335442, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 60, "otwa": 126, "gir": 3, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": true, "sott": "Davide Lunardi", "dietro": true}
+BOL 5575 0 [410.31666666662005, 357.8166666666678, 417.04999999994726] [[15.2, 10], [0, 10], [6.3, 10]]
+CONT 5575 1 {"t": -20.51666666666891, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 57, "gir": 2, "dm": 1000000000, "gn": "Sara Fontana", "on": "Matteo Bortolin", "st": true, "sott": "Sara Fontana", "dietro": true}
+CONT 5575 1 {"t": -19.366666666668976, "r": 16, "r0": 16, "riv": true, "ced": false, "leg": 0, "twa": 62, "otwa": 59, "gir": -1, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+CONT 5575 1 {"t": -14.533333333335761, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 56, "otwa": 57, "gir": 8, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": true, "sott": "Tu", "dietro": true}
+CONT 5575 1 {"t": 4.483333333331196, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 52, "otwa": 32, "gir": -1, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+CONT 5575 1 {"t": 227.16666666673746, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 1, "twa": -115, "otwa": -75, "gir": 62, "dm": 117.56436154574206, "gn": "Matteo Bortolin", "on": "Sara Fontana", "st": true, "sott": "Sara Fontana", "dietro": true}
+BOL 5575 1 [311.75000000004303, 258.1333333334251, 319.6000000000359] [[22.6, 10], [0, 8], [23.8, 10]]
+BOL 5575 2 [333.3833333333567, 389.0333333333061, 355.4833333333366] [[7.6, 9], [19, 12], [2.6, 8]]
+CONT 5576 0 {"t": -14.183333333335744, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -40, "otwa": 63, "gir": 93, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": false, "sott": "Irene Moretto", "dietro": true}
+CONT 5576 0 {"t": 8.649999999997883, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -64, "otwa": 61, "gir": 124, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Nicola Serafini", "st": false, "sott": "Matteo Bortolin", "dietro": false}
+CONT 5576 0 {"t": 10.93333333333133, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -50, "otwa": 87, "gir": 52, "dm": 1000000000, "gn": "Irene Moretto", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+FERMO 5576 0 {"t": 6, "dur": 6, "b": "Irene Moretto", "o": "Nicola Serafini", "mureDiverse": true, "twa": -5, "leg": 0}
+BOL 5576 0 [343.78333333334723, 335.4333333333548, 357.3666666666682] [[19.2, 7], [2.8, 6], [6.6, 7]]
+BOL 5576 1 [299.3500000000543, 263.3000000000871, 297.6666666667225] [[13.5, 9], [0, 5], [13.1, 6]]
+CONT 5576 2 {"t": -23.550000000002072, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -7, "otwa": 56, "gir": 72, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": false, "sott": "Nicola Serafini", "dietro": true}
+BOL 5576 2 [349.150000000009, 355.1333333333369, 329.78333333335996] [[1.8, 6], [15.6, 7], [0, 6]]
+CONT 5577 0 {"t": -20.05000000000227, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -46, "otwa": 55, "gir": 30, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": false, "sott": "Irene Moretto", "dietro": true}
+CONT 5577 0 {"t": -15.033333333335786, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": 0, "dm": 1000000000, "gn": "Elena Zanin", "on": "Tu", "st": true, "sott": "Elena Zanin", "dietro": true}
+CONT 5577 0 {"t": -14.08333333333574, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -47, "otwa": 55, "gir": 3, "dm": 1000000000, "gn": "Irene Moretto", "on": "Elena Zanin", "st": false, "sott": "Irene Moretto", "dietro": true}
+BOL 5577 0 [361.3999999999979, 369.5999999999904, 423.9833333332743] [[13.2, 9], [15.6, 8], [11.4, 11]]
+CONT 5577 1 {"t": -35.683333333334716, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 48, "otwa": -84, "gir": -100, "dm": 1000000000, "gn": "Tu", "on": "Tommaso Brunelli", "st": false, "sott": "Tu", "dietro": true}
+BOL 5577 1 [259.1666666667575, 263.400000000087, 296.96666666672314] [[7.5, 6], [9.7, 6], [0, 5]]
+CONT 5577 2 {"t": -30.383333333335017, "r": 13, "r0": 13, "riv": false, "ced": false, "leg": 0, "twa": 32, "otwa": 42, "gir": -97, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": true, "sott": "Irene Moretto", "dietro": true}
+CONT 5577 2 {"t": -22.23333333333548, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 45, "gir": 7, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+CONT 5577 2 {"t": 366.01666666666034, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 1, "twa": -68, "otwa": 153, "gir": 18, "dm": 55.10376447459909, "gn": "Pietro Gallo", "on": "Tu", "st": false, "sott": "Pietro Gallo", "dietro": true}
+BOL 5577 2 [377.1999999999835, 354.56666666667076, 425.68333333327274] [[10.2, 12], [2.2, 10], [16.2, 14]]
+CONT 5578 0 {"t": 368.0999999999918, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 2, "twa": 153, "otwa": -120, "gir": 18, "dm": 1000000000, "gn": "Elena Zanin", "on": "Pietro Gallo", "st": false, "sott": "Elena Zanin", "dietro": false}
+BOL 5578 0 [336.0166666666876, 408.8166666666214, 337.816666666686] [[9.5, 6], [0, 9], [21.6, 6]]
+CONT 5578 1 {"t": -50.750000000000526, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -122, "otwa": 55, "gir": 121, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Pietro Gallo", "st": false, "sott": "Nicola Serafini", "dietro": false}
+CONT 5578 1 {"t": 8.616666666664548, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 1, "twa": 56, "otwa": 66, "gir": -13, "dm": 467.13795977338106, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tu", "dietro": false}
+BOL 5578 1 [257.7333333334255, 314.66666666670704, 269.7666666667479] [[9.7, 7], [16.3, 6], [4, 6]]
+CONT 5578 2 {"t": -52.66666666666708, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -105, "otwa": 59, "gir": 24, "dm": 1000000000, "gn": "Irene Moretto", "on": "Pietro Gallo", "st": false, "sott": "Irene Moretto", "dietro": true}
+CONT 5578 2 {"t": 349.90000000000833, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 2, "twa": 156, "otwa": -77, "gir": 15, "dm": 33.42662393820082, "gn": "Pietro Gallo", "on": "Irene Moretto", "st": false, "sott": "Irene Moretto", "dietro": true}
+BOL 5578 2 [320.5333333333684, 334.25000000002257, 420.1666666666111] [[0, 6], [0, 6], [28.1, 11]]
+CONT 5579 0 {"t": -31.833333333334934, "r": 16, "r0": 16, "riv": false, "ced": false, "leg": 0, "twa": 55, "otwa": -29, "gir": 6, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": false, "sott": "Tu", "dietro": true}
+CONT 5579 0 {"t": -29.883333333335045, "r": 16, "r0": 16, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": -41, "gir": -21, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Irene Moretto", "st": false, "sott": "Irene Moretto", "dietro": true}
+BOL 5579 0 [335.8833333333544, 317.31666666670463, 341.8000000000157] [[6.5, 8], [0, 6], [4, 10]]
+CONT 5579 1 {"t": -42.650000000000986, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 66, "otwa": 64, "gir": -116, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": true, "sott": "Davide Lunardi", "dietro": false}
+BOL 5579 1 [298.0500000000555, 276.8833333334081, 286.6333333333992] [[0, 8], [6.9, 8], [9.7, 6]]
+CONT 5579 2 {"t": -21.816666666668837, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -70, "otwa": 54, "gir": 126, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Irene Moretto", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5579 2 [380.0833333333142, 359.96666666666584, 360.03333333333245] [[4.9, 8], [17.8, 8], [0.1, 7]]
+CONT 5580 0 {"t": 6.8166666666645215, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 91, "otwa": 71, "gir": -28, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": true, "sott": "Tu", "dietro": true}
+BOL 5580 0 [356.01666666666944, 392.06666666663665, 333.033333333357] [[3.8, 7], [9.5, 10], [11.6, 8]]
+CONT 5580 1 {"t": 2.5166666666645363, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 0, "twa": 41, "otwa": 90, "gir": 12, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Nicola Serafini", "st": true, "sott": "Pietro Gallo", "dietro": true}
+CONT 5580 1 {"t": 9.899999999997945, "r": 16, "r0": 16, "riv": false, "ced": false, "leg": 0, "twa": 57, "otwa": 89, "gir": -11, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Nicola Serafini", "dietro": true}
+CONT 5580 1 {"t": 11.616666666664697, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 72, "otwa": 70, "gir": -23, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Pietro Gallo", "st": true, "sott": "Pietro Gallo", "dietro": false}
+BOL 5580 1 [302.7166666667179, 291.66666666672796, 284.48333333340116] [[26.4, 6], [25.3, 6], [11.9, 4]]
+CONT 5580 2 {"t": 3.549999999997866, "r": 21.1, "r0": 21.1, "riv": true, "ced": true, "leg": 0, "twa": 105, "otwa": -41, "gir": -58, "dm": 1000000000, "gn": "Irene Moretto", "on": "Elena Zanin", "st": false, "sott": "Elena Zanin", "dietro": true}
+BOL 5580 2 [370.99999999998914, 388.86666666663956, 352.5833333333392] [[5.9, 8], [6.9, 9], [5.9, 7]]
+BOL 5581 0 [374.2833333333195, 353.3500000000052, 400.96666666662856] [[6.8, 9], [10.4, 10], [5.2, 10]]
+CONT 5581 1 {"t": -51.86666666666713, "r": 10, "r0": 10, "riv": false, "ced": false, "leg": 0, "twa": -63, "otwa": 72, "gir": 8, "dm": 1000000000, "gn": "Tu", "on": "Matteo Bortolin", "st": false, "sott": "Matteo Bortolin", "dietro": false}
+CONT 5581 1 {"t": -19.23333333333565, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 56, "otwa": 55, "gir": 1, "dm": 1000000000, "gn": "Elena Zanin", "on": "Tu", "st": true, "sott": "Tu", "dietro": true}
+CONT 5581 1 {"t": 47.833333333329776, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 1, "twa": -107, "otwa": -39, "gir": 56, "dm": 410.29887442818824, "gn": "Pietro Gallo", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+BOL 5581 1 [348.1833333333432, 317.51666666670445, 289.4500000000633] [[4.3, 7], [9.8, 9], [15.9, 8]]
+CONT 5581 2 {"t": 4.549999999997863, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 0, "twa": 73, "otwa": 89, "gir": -11, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": true, "sott": "Nicola Serafini", "dietro": false}
+BOL 5581 2 [424.58333333327374, 378.31666666664916, 413.71666666661696] [[5, 12], [9, 10], [17.4, 14]]
+CONT 5582 0 {"t": -23.86666666666872, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 27, "otwa": 54, "gir": 50, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Tu", "st": true, "sott": "Pietro Gallo", "dietro": true}
+BOL 5582 0 [359.99999999999915, 406.46666666662355, 349.45000000000874] [[1, 9], [26.9, 8], [0, 8]]
+BOL 5582 1 [260.6833333334228, 308.65000000004585, 264.68333333341917] [[10.6, 5], [0, 6], [7.5, 6]]
+BOL 5582 2 [340.4333333333503, 405.8999999999574, 351.8666666666732] [[5.4, 8], [10.1, 11], [0, 8]]
+CONT 5583 0 {"t": 3.583333333331199, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -57, "otwa": 75, "gir": 123, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": false, "sott": "Pietro Gallo", "dietro": true}
+BOL 5583 0 [358.38333333333395, 369.0166666666576, 354.11666666667116] [[13.6, 8], [1, 9], [7.3, 8]]
+BOL 5583 1 [291.8166666667278, 265.8000000000848, 310.1500000000445] [[7.8, 10], [4.7, 8], [8.8, 9]]
+CONT 5583 2 {"t": -36.60000000000133, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 48, "otwa": -34, "gir": -140, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Elena Zanin", "st": false, "sott": "Pietro Gallo", "dietro": true}
+CONT 5583 2 {"t": 2.866666666664535, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 47, "otwa": 68, "gir": 14, "dm": 1000000000, "gn": "Elena Zanin", "on": "Sara Fontana", "st": true, "sott": "Sara Fontana", "dietro": false}
+BOL 5583 2 [365.2833333333277, 394.06666666663483, 358.2333333333341] [[7.1, 12], [15.3, 14], [5.2, 9]]
+CONT 5584 0 {"t": -41.950000000001026, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 43, "otwa": -73, "gir": -98, "dm": 1000000000, "gn": "Tu", "on": "Marta Ferraresi", "st": false, "sott": "Marta Ferraresi", "dietro": true}
+CONT 5584 0 {"t": -15.316666666669134, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 52, "otwa": 54, "gir": -1, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Marta Ferraresi", "st": true, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5584 0 [346.5166666666781, 384.4833333333102, 353.26666666667194] [[5.6, 8], [1.9, 6], [12.5, 9]]
+CONT 5584 1 {"t": -17.13333333333577, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": 0, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Davide Lunardi", "st": true, "sott": "Davide Lunardi", "dietro": true}
+BOL 5584 1 [267.083333333417, 310.40000000004426, 258.75000000009123] [[1.7, 4], [0, 6], [0, 6]]
+BOL 5584 2 [367.56666666665893, 362.4499999999969, 322.800000000033] [[21.3, 8], [15.8, 7], [0, 6]]
+CONT 5585 0 {"t": 1.6833333333312057, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 51, "otwa": 56, "gir": 1, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+BOL 5585 0 [349.4333333333421, 379.949999999981, 424.6999999999403] [[12, 8], [4.6, 10], [12.9, 10]]
+CONT 5585 1 {"t": -44.7833333333342, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 48, "otwa": -41, "gir": -131, "dm": 1000000000, "gn": "Tu", "on": "Irene Moretto", "st": false, "sott": "Tu", "dietro": true}
+BOL 5585 1 [285.13333333340057, 309.81666666671146, 267.71666666674975] [[8.2, 6], [0, 10], [10.2, 8]]
+CONT 5585 2 {"t": -12.600000000002332, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 59, "otwa": 55, "gir": -4, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Nicola Serafini", "st": true, "sott": "Nicola Serafini", "dietro": true}
+BOL 5585 2 [443.34999999992334, 373.43333333332026, 409.1333333332878] [[0, 12], [3.5, 9], [22.1, 14]]
+{"conf": "m4", "semi": "5571-5585", "regate": 45, "lungo": true, "M1": 3, "M2": 0, "M3": 57, "M4": 581.5, "piantati": 0, "coppie": 20, "coppie_dopo_via": 0, "fuori": 25, "non_arrivati": 43, "liberate": 0, "insegue": 0, "errori": 0}
+## pezzo gioco-005586
+CONT 5586 0 {"t": -21.85000000000217, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 53, "gir": 10, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Tommaso Brunelli", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5586 0 {"t": 473.38333333322936, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 2, "twa": 79, "otwa": -161, "gir": 89, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Irene Moretto", "st": false, "sott": "Tommaso Brunelli", "dietro": false}
+BOL 5586 0 [322.40000000003334, 403.84999999995927, 401.233333333295] [[4.2, 6], [0, 6], [15.6, 8]]
+CONT 5586 1 {"t": -41.483333333334386, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 63, "otwa": -77, "gir": -110, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Tu", "st": false, "sott": "Pietro Gallo", "dietro": true}
+BOL 5586 1 [303.31666666671737, 284.8500000000675, 331.7333333333582] [[4.6, 6], [12.1, 7], [5.6, 6]]
+CONT 5586 2 {"t": -48.66666666666731, "r": 12, "r0": 12, "riv": true, "ced": false, "leg": 0, "twa": -74, "otwa": -106, "gir": 8, "dm": 1000000000, "gn": "Marta Ferraresi", "on": "Tommaso Brunelli", "st": true, "sott": "Marta Ferraresi", "dietro": true}
+BOL 5586 2 [347.5000000000105, 364.53333333332836, 320.1166666667021] [[2.6, 6], [5.2, 8], [0, 6]]
+BOL 5587 0 [333.6833333333564, 357.5333333333347, 372.33333333332126] [[4.8, 8], [3, 8], [6.3, 10]]
+CONT 5587 1 {"t": -28.26666666666847, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -31, "otwa": 55, "gir": 117, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Tu", "dietro": true}
+BOL 5587 1 [262.35000000008796, 289.2833333333968, 277.4166666667409] [[2.7, 6], [0, 6], [16.1, 8]]
+CONT 5587 2 {"t": 4.899999999997862, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 80, "otwa": 54, "gir": -30, "dm": 1000000000, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tu", "dietro": false}
+BOL 5587 2 [369.76666666665693, 375.0666666666521, 361.5999999999977] [[19, 8], [12.9, 9], [25.3, 10]]
+CONT 5588 0 {"t": -16.35000000000248, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -26, "otwa": 54, "gir": 99, "dm": 1000000000, "gn": "Sara Fontana", "on": "Elena Zanin", "st": false, "sott": "Sara Fontana", "dietro": true}
+CONT 5588 0 {"t": -15.716666666669154, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -9, "otwa": 51, "gir": 80, "dm": 1000000000, "gn": "Sara Fontana", "on": "Pietro Gallo", "st": false, "sott": "Pietro Gallo", "dietro": true}
+BOL 5588 0 [311.05000000004367, 320.7000000000349, 345.7500000000121] [[0, 5], [0.1, 6], [0.7, 7]]
+BOL 5588 1 [283.7833333334018, 297.9833333333889, 319.2833333333695] [[0, 6], [3.1, 6], [7, 7]]
+CONT 5588 2 {"t": -47.866666666667356, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -53, "otwa": 54, "gir": -21, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Elena Zanin", "st": false, "sott": "Elena Zanin", "dietro": false}
+CONT 5588 2 {"t": 2.866666666664535, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 81, "otwa": 58, "gir": -26, "dm": 1000000000, "gn": "Elena Zanin", "on": "Davide Lunardi", "st": true, "sott": "Davide Lunardi", "dietro": true}
+CONT 5588 2 {"t": 14.099999999998154, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": -45, "otwa": -68, "gir": 77, "dm": 1000000000, "gn": "Elena Zanin", "on": "Davide Lunardi", "st": true, "sott": "Davide Lunardi", "dietro": false}
+CONT 5588 2 {"t": 19.84999999999803, "r": 21.1, "r0": 21.1, "riv": true, "ced": true, "leg": 0, "twa": -74, "otwa": 57, "gir": 31, "dm": 620.0946093087333, "gn": "Elena Zanin", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+BOL 5588 2 [432.1166666666002, 352.6333333333392, 372.71666666665425] [[5.3, 10], [3.1, 6], [11.1, 5]]
+CONT 5589 0 {"t": -26.48333333333524, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -43, "otwa": 54, "gir": 95, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": false, "sott": "Tu", "dietro": true}
+BOL 5589 0 [439.76666666659327, 406.5166666666235, 340.26666666668376] [[7.3, 10], [3.3, 12], [4.8, 11]]
+CONT 5589 1 {"t": -23.666666666668732, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 0, "twa": -24, "otwa": 55, "gir": -31, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Tu", "dietro": true}
+CONT 5589 1 {"t": -9.55000000000218, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 0, "twa": 26, "otwa": 52, "gir": -125, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Lucia Pavan", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5589 1 {"t": 3.716666666664532, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": -23, "otwa": 92, "gir": 100, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Davide Lunardi", "st": false, "sott": "Davide Lunardi", "dietro": true}
+CONT 5589 1 {"t": 8.033333333331186, "r": 16, "r0": 16, "riv": false, "ced": true, "leg": 0, "twa": 63, "otwa": 82, "gir": -0.0, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Lucia Pavan", "dietro": false}
+CONT 5589 1 {"t": 13.33333333333145, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 1, "twa": 93, "otwa": 59, "gir": -40, "dm": 469.481036235149, "gn": "Lucia Pavan", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+CONT 5589 1 {"t": 16.216666666664903, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 1, "twa": 84, "otwa": 123, "gir": -25, "dm": 472.4986499884549, "gn": "Davide Lunardi", "on": "Lucia Pavan", "st": true, "sott": "Davide Lunardi", "dietro": true}
+BOL 5589 1 [322.8333333333663, 329.3333333333604, 278.1500000000736] [[15.3, 10], [17.2, 11], [0, 9]]
+CONT 5589 2 {"t": -23.416666666668746, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -55, "otwa": 53, "gir": 141, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Matteo Bortolin", "st": false, "sott": "Pietro Gallo", "dietro": true}
+CONT 5589 2 {"t": 386.8666666666414, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 2, "twa": -143, "otwa": -96, "gir": -22, "dm": 68.06020385968432, "gn": "Pietro Gallo", "on": "Tu", "st": true, "sott": "Tu", "dietro": false}
+BOL 5589 2 [397.24999999996527, 346.56666666667803, 353.01666666667217] [[0, 9], [3.5, 10], [0.1, 9]]
+BOL 5590 0 [343.43333333334755, 335.3333333333549, 361.0166666666649] [[5.3, 9], [5.2, 6], [4, 7]]
+BOL 5590 1 [272.0666666667458, 327.00000000002916, 332.3500000000243] [[0, 8], [9.1, 8], [3, 7]]
+BOL 5590 2 [318.2166666667038, 384.88333333330985, 343.53333333334746] [[0, 6], [3.6, 10], [4.6, 6]]
+CONT 5591 0 {"t": 27.933333333330904, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 1, "twa": 106, "otwa": 48, "gir": -54, "dm": 601.7376192536088, "gn": "Matteo Bortolin", "on": "Tommaso Brunelli", "st": true, "sott": "Tommaso Brunelli", "dietro": false}
+BOL 5591 0 [394.81666666663415, 350.3666666666746, 403.9666666666258] [[35.5, 11], [21.5, 10], [27.9, 10]]
+CONT 5591 1 {"t": -31.216666666668303, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 55, "otwa": 55, "gir": -26, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": true, "sott": "Tu", "dietro": true}
+BOL 5591 1 [283.3333333334022, 288.5000000000642, 324.08333333336515] [[15, 7], [9.3, 8], [0, 7]]
+BOL 5591 2 [337.48333333335296, 354.05000000000456, 369.9833333333234] [[0.6, 8], [23, 10], [0, 10]]
+CONT 5592 0 {"t": 1.4499999999978732, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 51, "otwa": 54, "gir": -1, "dm": 1000000000, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tommaso Brunelli", "dietro": false}
+BOL 5592 0 [375.8333333333181, 353.05000000000547, 341.3833333333494] [[9.9, 6], [6.3, 10], [7.7, 7]]
+CONT 5592 1 {"t": -34.06666666666814, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 62, "otwa": -71, "gir": -106, "dm": 1000000000, "gn": "Tu", "on": "Sara Fontana", "st": false, "sott": "Tu", "dietro": true}
+CONT 5592 1 {"t": 1.4333333333312066, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 53, "otwa": 53, "gir": -1, "dm": 1000000000, "gn": "Sara Fontana", "on": "Lucia Pavan", "st": true, "sott": "Lucia Pavan", "dietro": false}
+BOL 5592 1 [300.98333333338616, 254.13333333342558, 259.6833333334237] [[30.8, 7], [6.4, 4], [38.5, 4]]
+CONT 5592 2 {"t": -43.81666666666759, "r": 16, "r0": 16, "riv": false, "ced": false, "leg": 0, "twa": -26, "otwa": -132, "gir": -40, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Tu", "dietro": true}
+CONT 5592 2 {"t": -21.61666666666885, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 40, "otwa": 106, "gir": 50, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": true, "sott": "Nicola Serafini", "dietro": true}
+BOL 5592 2 [324.4000000000315, 366.8999999999929, 380.8833333333135] [[0, 6], [0, 6], [5.3, 9]]
+CONT 5593 0 {"t": 3.416666666664533, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 76, "otwa": 52, "gir": -24, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": true, "sott": "Nicola Serafini", "dietro": false}
+BOL 5593 0 [382.0499999999791, 354.2000000000044, 397.79999999996477] [[8.6, 10], [0, 8], [9.2, 9]]
+CONT 5593 1 {"t": 433.64999999993216, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 3, "twa": -90, "otwa": -138, "gir": -64, "dm": 1000000000, "gn": "Tu", "on": "Elena Zanin", "st": true, "sott": "Tu", "dietro": false}
+BOL 5593 1 [270.76666666674697, 283.1666666667357, 277.1500000000745] [[18, 6], [11.6, 8], [2.9, 8]]
+CONT 5593 2 {"t": 319.00000000003644, "r": 10, "r0": 10, "riv": false, "ced": true, "leg": 1, "twa": -104, "otwa": 57, "gir": 156, "dm": 96.4449226792442, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+BOL 5593 2 [371.71666666665516, 466.48333333323563, 377.1666666666502] [[3.9, 10], [0, 10], [16.9, 11]]
+BOL 5594 0 [416.6499999999476, 408.56666666662164, 424.2499999999407] [[8.1, 9], [1.3, 8], [5.7, 8]]
+CONT 5594 1 {"t": -49.10000000000062, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": -53, "gir": -8, "dm": 1000000000, "gn": "Lucia Pavan", "on": "Tu", "st": false, "sott": "Lucia Pavan", "dietro": false}
+CONT 5594 1 {"t": -42.350000000001, "r": 11, "r0": 11, "riv": false, "ced": true, "leg": 0, "twa": 69, "otwa": 44, "gir": -101, "dm": 1000000000, "gn": "Tu", "on": "Lucia Pavan", "st": true, "sott": "Lucia Pavan", "dietro": false}
+BOL 5594 1 [293.5166666667263, 280.6833333334046, 270.2666666667474] [[0, 7], [4, 4], [1.9, 5]]
+CONT 5594 2 {"t": -49.583333333333925, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 55, "otwa": -64, "gir": -1, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": false, "sott": "Tu", "dietro": false}
+CONT 5594 2 {"t": -21.56666666666885, "r": 13, "r0": 13, "riv": true, "ced": false, "leg": 0, "twa": 36, "otwa": 63, "gir": -78, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Matteo Bortolin", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5594 2 {"t": -6.366666666668776, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -62, "otwa": 59, "gir": 104, "dm": 1000000000, "gn": "Irene Moretto", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+BOL 5594 2 [445.4333333332548, 442.21666666659104, 321.81666666670054] [[7.1, 11], [14.5, 9], [0, 6]]
+CONT 5595 0 {"t": -28.250000000001805, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 0, "twa": 54, "otwa": 54, "gir": 16, "dm": 1000000000, "gn": "Tommaso Brunelli", "on": "Nicola Serafini", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+BOL 5595 0 [368.7499999999912, 408.4833333332884, 387.0333333333079] [[8.3, 10], [0, 10], [12.6, 10]]
+CONT 5595 1 {"t": -53.38333333333371, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": -74, "otwa": 70, "gir": 168, "dm": 1000000000, "gn": "Elena Zanin", "on": "Nicola Serafini", "st": false, "sott": "Nicola Serafini", "dietro": true}
+CONT 5595 1 {"t": -20.666666666668903, "r": 11, "r0": 11, "riv": false, "ced": false, "leg": 0, "twa": 54, "otwa": 54, "gir": -0.0, "dm": 1000000000, "gn": "Tu", "on": "Tommaso Brunelli", "st": true, "sott": "Tommaso Brunelli", "dietro": true}
+CONT 5595 1 {"t": 432.9833333332661, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 3, "twa": 90, "otwa": -154, "gir": 60, "dm": 18.234920848840957, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Tu", "dietro": true}
+CONT 5595 1 {"t": 437.16666666659563, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 3, "twa": -121, "otwa": 132, "gir": -113, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Elena Zanin", "st": false, "sott": "Nicola Serafini", "dietro": false}
+BOL 5595 1 [279.7666666667388, 271.9333333334126, 295.35000000005795] [[16.1, 6], [6.5, 8], [3.9, 6]]
+BOL 5595 2 [372.23333333332135, 414.91666666661587, 410.18333333328684] [[0, 10], [6.4, 9], [2.9, 11]]
+CONT 5596 0 {"t": -0.766666666668794, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 55, "otwa": 51, "gir": -6, "dm": 1000000000, "gn": "Matteo Bortolin", "on": "Davide Lunardi", "st": true, "sott": "Matteo Bortolin", "dietro": true}
+CONT 5596 0 {"t": 5.616666666664526, "r": 13, "r0": 13, "riv": true, "ced": true, "leg": 0, "twa": -5, "otwa": 73, "gir": 51, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Matteo Bortolin", "st": false, "sott": "Davide Lunardi", "dietro": false}
+BOL 5596 0 [360.34999999999883, 413.4666666666172, 397.63333333329825] [[9.4, 8], [4.7, 7], [17.6, 9]]
+CONT 5596 1 {"t": 9.766666666664605, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 1, "twa": 108, "otwa": 44, "gir": -65, "dm": 468.01067678789985, "gn": "Marta Ferraresi", "on": "Sara Fontana", "st": true, "sott": "Sara Fontana", "dietro": false}
+BOL 5596 1 [280.7666666667379, 259.6833333334237, 265.20000000008537] [[13.7, 6], [2.2, 4], [5.2, 4]]
+BOL 5596 2 [405.26666666662464, 409.983333333287, 359.2166666666665] [[26.4, 8], [16.8, 8], [0, 8]]
+BOL 5597 0 [341.7666666666824, 363.9333333333289, 371.9499999999883] [[0, 10], [2.1, 10], [10.8, 11]]
+CONT 5597 1 {"t": -36.150000000001356, "r": 10, "r0": 10, "riv": true, "ced": true, "leg": 0, "twa": -29, "otwa": 55, "gir": 37, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Tu", "st": false, "sott": "Tu", "dietro": true}
+CONT 5597 1 {"t": -27.36666666666852, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -35, "otwa": 55, "gir": -6, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Matteo Bortolin", "st": false, "sott": "Matteo Bortolin", "dietro": true}
+BOL 5597 1 [292.6166666667271, 257.36666666675916, 294.15000000005904] [[13.1, 8], [0, 6], [22.3, 6]]
+CONT 5597 2 {"t": -50.250000000000554, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": -50, "otwa": 51, "gir": -41, "dm": 1000000000, "gn": "Tu", "on": "Nicola Serafini", "st": false, "sott": "Tu", "dietro": true}
+CONT 5597 2 {"t": -25.61666666666862, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 38, "otwa": 16, "gir": -38, "dm": 1000000000, "gn": "Nicola Serafini", "on": "Tu", "st": true, "sott": "Nicola Serafini", "dietro": false}
+CONT 5597 2 {"t": 3.7833333333311985, "r": 16, "r0": 16, "riv": true, "ced": true, "leg": 0, "twa": 4, "otwa": 54, "gir": 60, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Lucia Pavan", "st": true, "sott": "Davide Lunardi", "dietro": false}
+BOL 5597 2 [356.6500000000022, 414.81666666661596, 405.7666666666242] [[0.9, 8], [13.8, 13], [11.5, 10]]
+CONT 5598 0 {"t": -20.616666666668905, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 0, "twa": 54, "otwa": 54, "gir": 3, "dm": 1000000000, "gn": "Tu", "on": "Pietro Gallo", "st": true, "sott": "Tu", "dietro": true}
+CONT 5598 0 {"t": 361.84999999999746, "r": 15, "r0": 15, "riv": false, "ced": true, "leg": 1, "twa": 109, "otwa": -59, "gir": 140, "dm": 13.524048471648891, "gn": "Tu", "on": "Lucia Pavan", "st": false, "sott": "Lucia Pavan", "dietro": true}
+BOL 5598 0 [315.9833333333725, 373.0333333333206, 362.29999999999706] [[0, 6], [5.6, 6], [0, 6]]
+BOL 5598 1 [283.3000000000689, 254.98333333342626, 345.2333333333459] [[10.4, 6], [0, 6], [18.7, 8]]
+CONT 5598 2 {"t": -23.75000000000206, "r": 15, "r0": 15, "riv": false, "ced": false, "leg": 0, "twa": 54, "otwa": 51, "gir": -2, "dm": 1000000000, "gn": "Tu", "on": "Davide Lunardi", "st": true, "sott": "Tu", "dietro": true}
+CONT 5598 2 {"t": -10.033333333335538, "r": 11, "r0": 11, "riv": true, "ced": false, "leg": 0, "twa": 53, "otwa": 50, "gir": -3, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tu", "st": true, "sott": "Davide Lunardi", "dietro": true}
+BOL 5598 2 [311.1000000000436, 469.2166666665665, 405.74999999995754] [[1, 7], [0, 8], [9.4, 10]]
+CONT 5599 0 {"t": -22.533333333335463, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 56, "otwa": 56, "gir": 9, "dm": 1000000000, "gn": "Pietro Gallo", "on": "Nicola Serafini", "st": true, "sott": "Pietro Gallo", "dietro": true}
+BOL 5599 0 [362.1833333333305, 429.63333333326915, 364.01666666666216] [[4.1, 9], [25.5, 12], [9.7, 9]]
+CONT 5599 1 {"t": -36.116666666668024, "r": 15, "r0": 15, "riv": true, "ced": false, "leg": 0, "twa": 49, "otwa": -108, "gir": -99, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Irene Moretto", "st": false, "sott": "Irene Moretto", "dietro": true}
+CONT 5599 1 {"t": -24.983333333335324, "r": 10, "r0": 10, "riv": true, "ced": false, "leg": 0, "twa": -42, "otwa": 34, "gir": 114, "dm": 1000000000, "gn": "Davide Lunardi", "on": "Tu", "st": false, "sott": "Tu", "dietro": false}
+BOL 5599 1 [306.9166666667141, 276.600000000075, 313.01666666670855] [[8.3, 6], [0, 6], [9.9, 9]]
+CONT 5599 2 {"t": -17.01666666666911, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 58, "otwa": 54, "gir": -6, "dm": 1000000000, "gn": "Irene Moretto", "on": "Sara Fontana", "st": true, "sott": "Irene Moretto", "dietro": true}
+CONT 5599 2 {"t": 369.44999999999055, "r": 15, "r0": 15, "riv": true, "ced": true, "leg": 1, "twa": 64, "otwa": 156, "gir": -111, "dm": 73.10523493582248, "gn": "Sara Fontana", "on": "Nicola Serafini", "st": true, "sott": "Sara Fontana", "dietro": false}
+BOL 5599 2 [343.85000000001384, 381.7999999999793, 435.0833333332642] [[4.2, 10], [12.2, 12], [10.3, 12]]
+BOL 5600 0 [364.2499999999953, 353.1500000000054, 419.14999999994535] [[0.2, 8], [0, 7], [5.6, 8]]
+CONT 5600 1 {"t": -22.85000000000211, "r": 11, "r0": 11, "riv": true, "ced": true, "leg": 0, "twa": 56, "otwa": 56, "gir": 5, "dm": 1000000000, "gn": "Irene Moretto", "on": "Sara Fontana", "st": true, "sott": "Irene Moretto", "dietro": true}
+BOL 5600 1 [253.41666666675835, 303.2666666667174, 283.21666666673565] [[0, 4], [0, 7], [5.7, 6]]
+CONT 5600 2 {"t": -50.400000000000546, "r": 16, "r0": 16, "riv": true, "ced": false, "leg": 0, "twa": 58, "otwa": -112, "gir": -52, "dm": 1000000000, "gn": "Sara Fontana", "on": "Tu", "st": false, "sott": "Sara Fontana", "dietro": true}
+BOL 5600 2 [359.9833333333325, 346.96666666667767, 398.86666666663046] [[20.4, 8], [5, 8], [9.4, 7]]
+{"conf": "m4", "semi": "5586-5600", "regate": 45, "lungo": true, "M1": 3, "M2": 0, "M3": 60, "M4": 593.5, "piantati": 0, "coppie": 17, "coppie_dopo_via": 0, "fuori": 21, "non_arrivati": 38, "liberate": 0, "insegue": 0, "errori": 0}
