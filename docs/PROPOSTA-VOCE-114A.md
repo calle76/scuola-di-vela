@@ -114,3 +114,36 @@ Le soglie non si cambiano dopo aver visto i numeri senza dirlo; un numero fuori 
 Opus. Tre passi: (1) F6L e misura del gioco di oggi (non toccano il gioco); (2) contatori (versione nuova, gioco identico in acqua); (3) la guida nuova sotto `V114A`, un giro «Misura» con le varianti di V_ATT dell'esperto (2, 2,5 e 3 nodi) tutte insieme, il giro completo a fine lavoro. La pulizia degli interruttori (112) resta con la 114, non con questa. Consiglio: prima di accenderla nel torneo, accenderla nell'allenamento e far giocare Ale e Lucio (criterio V).
 
 **Da Ale serve:** il via (anche solo al passo 1, che non tocca il gioco) e la scelta sulle partenze anticipate (§3.3: consiglio «contarle, non cambiarle»).
+
+## Esito del passo 1 (4 dicembre 2026, Opus; il gioco non cambia)
+
+Strumento: `tests/banco_f6l.py`. Per ogni seme una regata del torneo con preparazione di 3 minuti; i rivali corrono da −180 s a +15 s e la barca del giocatore è portata 5 km lontano. Il seme sceglie (scelte fatte prima di misurare, dichiarate nell'intestazione dello script):
+- livello: principianti o esperti;
+- 3 o 5 rivali (i due in più sono copie dei tratti dei primi due);
+- bastone o triangolo;
+- vento: 8 direzioni, 10 o 12 nodi.
+
+**Si parte da −180 s, non da −150 s come diceva il §4:** è l'inizio vero della preparazione.
+
+**Misura della 1.4.0, semi 23001-24200 (gruppo di guardia), giro 47412731970, 1200 regate, nessun errore della pagina:**
+
+| Gruppo | Contatti prima del via (a regata) | Zig-zag prima del via (a regata; quanti prima di −45 s) | Oltre la linea allo sparo | Partite entro 15 s | Poppa sopra 4 nodi prima di −45 s (s a barca) | Allo sparo: distanza dalla linea, nodi (mediane) |
+| --- | --- | --- | --- | --- | --- | --- |
+| principianti, 3 rivali | 158 (0,53) | 560 (1,87; 497) | 6,7% | 88,2% | 10,4 | 3,8 m, 4,7 |
+| principianti, 5 rivali | 735 (2,45) | 2266 (7,55; 2054) | 6,3% | 72,4% | 8,2 | 6,9 m, 1,2 |
+| esperti, 3 rivali | 101 (0,34) | 494 (1,65; 451) | 5,4% | 92,6% | 10,4 | 3,1 m, 4,4 |
+| esperti, 5 rivali | 546 (1,82) | 1814 (6,05; 1652) | 6,0% | 79,1% | 7,8 | 6,8 m, 0,8 |
+| tutti | 1540 (1,28) | 5134 (4,28; 4654) | — | 81,2% | 8,9 | 5,9 m, 2,1 |
+
+- **T1 (lo strumento vede):** 1540 contatti e 5134 zig-zag, soglia 50 per gruppo: **passato** (anche ognuno dei quattro gruppi supera 50).
+- **Per regola, i contatti prima del via:** 15 (606), 11 (492), 10 (258), 13 (160), 16 (23), 12 (1). Il banco del 30 nov (F6, da −45 s, giuria vecchia) aveva 15 e 13 in testa.
+- **Il 91% degli zig-zag prima del via cade prima di −45 s**, nella fase che oggi usa la guida generale: è proprio la parte che la 114 A cambia.
+- **Partenze anticipate:** oltre la linea allo sparo il 5-7% (la colonna «ocs» dello strumento contava anche chi passa fuori dalla linea dopo lo sparo: 13,0%, non è la definizione giusta; da qui si usa il contatore del gioco, passo 2). Nei limiti di `collaudo_partenze.py`.
+- **Con 5 rivali la partenza è cattiva anche per gli esperti:** allo sparo, a metà della flotta mancano 7 m alla linea e la velocità è sotto 1 nodo; dopo 15 s, il 21-28% non ha ancora tagliato la linea. Il criterio P4 lo guarda.
+
+## Passo 2: i contatori (1.4.1, in corso)
+
+Codice in `js/regate.js` (sottosezione «contatori degli errori dei rivali»), patch anche in `sperimentale/voce-114a/contatori.patch` per il giro delle regate intere. Prima prova, 8 semi F6L (23001-23008) in Chromium:
+- **1.4.0 e 1.4.1 danno regate identiche** (tutte le misure del banco uguali);
+- **contatori e banco danno gli stessi numeri** sui contatti prima del via (21 su 21) e sugli zig-zag prima del via (30 su 30). Il banco li conta per un'altra strada, in Python, sulle traiettorie;
+- **N0b** (450 regate intere identiche) e **C1** (contatori uguali ai conteggi dai file delle regate) restano da misurare. Il C1 si farà sui file delle regate: oggi il confronto è col banco, solo prima del via.

@@ -36,7 +36,7 @@ CORSA = """([seme, liv, n5, k]) => {
       rec[i].push([+R.t.toFixed(2), +wx.toFixed(2), +wy.toFixed(2), +b.S.h.toFixed(1), +n1(b.S.h - w.twd).toFixed(1), +(b.S.u * 1.944).toFixed(2), b.cedeA ? R.boats.indexOf(b.cedeA) : -1, b.leg]); });
   }
   const cont = (R.contLog || []).map(c => ({ t: +c.t.toFixed(2), i: c.i, j: c.j, g: c.g, r: c.r }));
-  return { t0, cd, rec, cont, ocs: [...ocs], leg: av.map(b => b.leg), idx: av.map(b => R.boats.indexOf(b)), car: av.map(b => b.char || ''), up: av.map(b => +((b.ai && b.ai.up) || 0).toFixed(1)), tri: !!R.tri, liv: R.liv }; }"""
+  return { t0, cd, rec, cont, ocs: [...ocs], leg: av.map(b => b.leg), idx: av.map(b => R.boats.indexOf(b)), car: av.map(b => b.char || ''), up: av.map(b => +((b.ai && b.ai.up) || 0).toFixed(1)), tri: !!R.tri, liv: R.liv, err: av.map(b => b.err || null) }; }"""
 
 def giro(storia, p, q):  # come tests/leggi_regate.py: quanto la prua si è allontanata, fra p e q, da quella di p
     hs = [h for t, h in storia if p <= t <= q]
@@ -66,7 +66,7 @@ def misure(seme, liv, n5, k, r):
     out["poppa"] = round(sum(0.1 for rb in rec for q in rb if q[0] < T_ATT and q[2] > 0 and abs(q[4]) > POPPA_A and q[5] > POPPA_KN), 1)
     sparo = [min(rb, key=lambda q: abs(q[0])) for rb in rec]
     out["ySparo"] = [q[2] for q in sparo]; out["knSparo"] = [q[5] for q in sparo]; out["xSparo"] = [q[1] for q in sparo]
-    out["car"] = r["car"]; out["up"] = r["up"]
+    out["car"] = r["car"]; out["up"] = r["up"]; out["err"] = r.get("err")  # 1.4.1: i contatori del gioco (null prima della 1.4.1)
     return out
 
 async def corri(a, z, cart):
