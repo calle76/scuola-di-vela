@@ -242,12 +242,13 @@
   }
  },
  "c93b": {
-  "esito": "NON concorda",
-  "ok": 1,
+  "esito": "instabile",
+  "ok": 11,
   "val": 16,
   "colpe": {
-   "L 15": 1,
-   "W 18": 15
+   "L 15": 10,
+   "L 16": 1,
+   "W 18": 5
   }
  },
  "c158": {

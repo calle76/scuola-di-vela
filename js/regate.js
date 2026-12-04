@@ -968,6 +968,7 @@
      gradi/s fino a G_MAX gradi, alla sua velocita'; H fa quello che ha fatto (storiaS) e poi dritta per T_DOPO s. Se gli scafi restano a MARGINE_14 m o piu'
      (la misura di distScafi), K aveva spazio per tenersi lontana: la colpa e' sua, con la regola di base. Ipotesi nostre: T_REAZ, W_MAN, G_MAX, DH140, T_DOPO.
      V140 false: come fino alla 1.3.96 */
+  let V140B = true;
   let V140 = true, T_REAZ = 1.5, W_MAN = 15, G_MAX = 40; /* 1.3.98: T_REAZ da 1 a 1,5 s (Ale: «un secondo mi sembra poco per un essere umano»; F178, reazione a una sorpresa circa 1,5 s) */ const DH140 = 2, T_DOPO = 1;
   function statoA(s, t){ /* stato di una storia al tempo t, interpolato fra i campioni (dritto oltre l'ultimo) */
     let k = 0; while (k < s.length - 1 && s[k + 1][0] <= t) k++;
@@ -995,6 +996,24 @@
   function chiCede1516(A, B, guida){
     let c = chiCede1516v(A, B, guida);
     if (guida || !R.r1516) return c;
+    /* 1.3.99 (voce 140 B, docs/PROPOSTA-VOCE-140.md; F15 43.1(b), F177 caso 93): col debito della 18 aperto, chi ha diritto allo spazio e' esonerata solo
+       se naviga dentro lo spazio che le serve per girare la boa. Se negli ultimi T15 s ha girato la prua di almeno G16 verso l'altra e lontano dalla boa,
+       e senza la 18 la colpa sarebbe sua per la 15 o la 16 (per la 16: e l'altra non aveva spazio per scansarsi, la prova della parte A), la colpa e' sua.
+       Solo giuria e semaforo. V140B false: come nella 1.3.98 */
+    if (V140B && c.regola === 18){
+      const Dv = c.cede, D = Dv === A ? B : A, mk = boaDi(D), h0 = prua16(D);
+      if (mk && h0 !== null && Math.abs(norm180(D.S.h - h0)) >= G16){
+        const bO = bearingTo(D.S, Dv.S), bM = bearingTo(D.S, mk);
+        const versoAltra = Math.abs(norm180(bO - D.S.h)) < Math.abs(norm180(bO - h0)), viaDallaBoa = Math.abs(norm180(bM - D.S.h)) > Math.abs(norm180(bM - h0));
+        if (versoAltra && viaDallaBoa){
+          const z = R18, m16 = R.r16 ? Object.assign({}, R.r16) : null; R18 = false; const c2 = chiCede1516v(A, B); R18 = z; if (m16) R.r16 = m16; /* senza la 18, senza toccare la memoria della 16 */
+          if (c2.cede === D && (c2.regola === 15 || c2.regola === 16)){
+            const e = c2.regola === 16 ? provaSpazio(D, Dv) : null;
+            if (!e || !e.spazio) return { cede: D, regola: c2.regola, base: c.base, e140b: true };
+          }
+        }
+      }
+    }
     if (V140 && c.regola === 16){ const H = c.cede, K = H === A ? B : A;
       /* 16.2 (F15): l'altra, a mure diverse, sta passando a poppa di H (rotte che si incrociano, K dietro il traverso di H): H non deve cambiare rotta se cosi'
          l'altra dovrebbe subito cambiare la sua, anche se potrebbe farlo; la prova dello spazio non vale (collaudo_regole_15_16, 16a e S2; caso 92) */
@@ -1302,6 +1321,7 @@
               21.2: v("stavi", "stava") + " scontando una penalità e " + v("dovevi", "doveva") + " lasciare strada a chi non la scontava" })[cc.regola] + " (regola " + cc.regola + ")" +
       /* 1.3.97 (voci 138 e 140 A): il perche' del verdetto quando la giuria ha guardato gli ultimi secondi (F15 16.1 e 43.1(a), parafrasate) */
       (cc.e140 ? ": l'altra barca ha cambiato rotta, ma " + v("ti", "le") + " lasciava lo spazio per scansar" + v("ti", "si") + " reagendo subito (regola 16.1)" : "") +
+      (cc.e140b ? ": " + v("avevi", "aveva") + " diritto allo spazio alla boa, ma " + v("hai", "ha") + " girato verso l'altra barca e lontano dalla boa, fuori da quello spazio (regola 43.1(b))" : "") +
       (cc.e138 ? ": l'altra barca ha manovrato perché " + v("non ti tenevi", "non si teneva") + " lontan" + v("o", "a") + ", ed è esonerata (regola 43.1(a))" : "");
   }
   /* 1.3.85 (voce 106, docs/PROPOSTA-VOCE-106.md): un contatto finisce anche quando gli scafi si separano di D_STACCO m (prima solo con i centri oltre 8 m): un tocco
