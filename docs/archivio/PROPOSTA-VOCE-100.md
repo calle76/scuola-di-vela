@@ -96,3 +96,5 @@ Letto il file della regata (`registrazioni/regata-20261204-1950-intera.txt`, rig
 - **B e C non hanno più un caso vero.** La 17 col giocatore resta a zero casi su tutte le misure (900 regate, banco F3s, e ora l'oss. 159 riletta). Consiglio: **richiudere la 100 senza la B e la C**, come il 28 novembre, e riaprirla solo con un caso vero riletto sul file.
 - **D (testo della 12):** consiglio di farla. È una correzione piccola, il colpevole non cambia; collaudo con la scena `c159b` nel banco.
 - **Il difetto della guida (punto 2)** va nella 114 (fase 5), come esempio da rifare nel banco: «chi cede non gira verso l'altra».
+
+**Decisione di Ale (4 dic): voce 100 richiusa** senza B e C; la D (testo della 12) resta come voce piccola in `DA-FARE.md` («Idee per dopo»); il difetto della guida va nella 114.

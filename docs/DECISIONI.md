@@ -282,3 +282,4 @@ Da prendere **prima** di cominciare il livello a cui servono.
 - **4 dic 2026 (Ale), voce 144:** «Continua se hai cominciato»: via alla 144 (prova dello spazio: ultimo cambio di rotta verso l'altra, ostacoli), proposta in `PROPOSTA-VOCE-144.md`.
 - **4 dic 2026 (Ale), voce 144:** «la lascio così»: non entra, resta l'idea per riprovare (`PROPOSTA-VOCE-144.md` «Esito»); la fase 1 del piano è chiusa, si passa alla 114 A (prima la proposta).
 - **4 dic 2026 (Ale), voce 100:** la regola 17 (riaperta dall'oss. 159) si fa **prima della 114 A**: è della giuria, il metro su cui si tarano i rivali.
+- **4 dic 2026 (Ale), voci 100 e 114 A:** «Ok richiudi, vai con 114 A»: la 100 è richiusa senza B e C (la 17 non cambiava il verdetto dell'oss. 159); via alla 114 A. Sulle partenze anticipate Ale non ha scelto: si applica il consiglio di Claude (contarle, non cambiarle), da confermare.
