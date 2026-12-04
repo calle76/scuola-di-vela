@@ -86,7 +86,9 @@ async def main():
         await caso("16e cambio più vecchio di T (fatto 7 s prima)", scena(60, lambda t: (0, 0, gira(315, 280, 6, 8)(t)), Bp), "B", 10)
         # 16b: stesse mure, A sottovento (prua 300°) affiancata a B sopravento (a 3 m in direzione 30°): A orza verso B
         Bs = lambda t: (3 * math.sin(math.radians(30)), -3 * math.cos(math.radians(30)), 300)
-        await caso("16b orzata verso la sopravento affiancata", scena(40, lambda t: (0, 0, gira(300, 330, 7, 9)(t)), Bs), "A", 16)
+        # 1.3.97 (voce 140 A, prova dello spazio; F177 caso 25): con 3 m fra i centri e un'orzata di 30° in 2 s la sopravento, reagendo dopo 1 s, ha spazio per
+        # tenersi lontana: la colpa passa a B (11). Fino alla 1.3.96 l'atteso era A per la 16 (modello del 23 ottobre: dentro la finestra sempre chi ha la precedenza)
+        await caso("16b orzata verso la sopravento affiancata", scena(40, lambda t: (0, 0, gira(300, 330, 7, 9)(t)), Bs), "B", 11)
         # 16f: B vira e dà la precedenza ad A (meno di T fa), A poggia di 25° verso B: niente 16 (la precedenza deve essere sua da almeno T)
         hB2 = gira(315, 45, 5, 7)
         await caso("16f precedenza appena ricevuta, poi cambio verso l'altra", scena(36, lambda t: (0, 0, gira(315, 290, 7.5, 8.5)(t)), lambda t: (-8, -3, hB2(t))), "B", 10)   # B davanti e a sinistra della prua di A: prima del suo cambio di mure cede A (12)

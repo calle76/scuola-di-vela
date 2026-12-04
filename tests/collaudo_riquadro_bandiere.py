@@ -52,7 +52,9 @@ CONTATTO = """async ([lato, seme]) => {
   const R = sv.R, me = R.boats[0], o = R.boats[1]; while (R.t < 30){ sv.pilota(dt); sv.run(dt, 1); }
   const need0 = R.need, deb0 = R.need - R.done; o.S.h = me.S.h; o.S.u = me.S.u; o.S.x = me.S.x + lato; o.S.y = me.S.y;
   for (let k = 0; k < 3; k++){ sv.pilota(dt); sv.run(dt, 1); }
-  const d = sv.riquadro; return { inc: R.need - need0, deb0, righe: d ? d.righe.map(r => r[0]) : null };
+  const d0 = sv.riquadro, inc = R.need - need0, righe0 = d0 ? d0.righe.map(r => r[0]) : null; /* 1.3.97 (voce 140 A): prima del verdetto il riquadro dice che la giuria esamina */
+  for (let k = 0; k < 160; k++){ sv.pilota(dt); sv.run(dt, 1); } /* 2,67 s: il verdetto arriva dopo 2,5 s */
+  const d = sv.riquadro; return { inc, deb0, righe0, righe: d ? d.righe.map(r => r[0]) : null };
 }"""
 ALTRE = """async ([n, seme0]) => {
   const sv = __sv, dt = 1 / 60, out = [];
@@ -177,6 +179,7 @@ async def main():
                 r = await pg.evaluate(CONTATTO, [lato, seme]); mot.append(r)
         conc = [r for r in mot if r["inc"] >= 1]
         chk("Q4d contatto con colpa del giocatore (debito di due giri): il riquadro dice il motivo «Per: contatto con la …» (%d casi con colpa su %d)" % (len(conc), len(mot)), len(conc) >= 2 and metro.tutti(r["righe"] and any(x.startswith("Per: contatto con la ") for x in r["righe"]) for r in conc), str(mot[:2]))
+        chk("Q4f prima del verdetto (2,5 s) il riquadro dice «La giuria esamina il contatto…» (%d casi con colpa)" % len(conc), len(conc) >= 2 and metro.tutti(r["righe0"] and any(x.startswith("La giuria esamina") for x in r["righe0"]) for r in conc), [r["righe0"] for r in conc][:2])
         senza = [r for r in mot if r["inc"] == 0 and r["deb0"] == 0]
         chk("Q4e quando la colpa non è del giocatore e non c'è debito, il riquadro non parla di penalità (%d casi su %d; ne servono almeno 2, se no il metro non ha misurato)" % (len(senza), len(mot)), len(senza) >= 2 and metro.tutti(not r["righe"] or not any(x.startswith("Penalità") for x in r["righe"]) for r in senza))
         # ---- Q5 ----
