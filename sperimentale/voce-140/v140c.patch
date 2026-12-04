@@ -1,0 +1,134 @@
+diff --git a/js/avvio.js b/js/avvio.js
+index f75dd6e..15d267a 100644
+--- a/js/avvio.js
++++ b/js/avvio.js
+@@ -39,7 +39,7 @@
+     suoni: { reg: suoniReg, val: suoniVal, agg: suoniAgg, imposta: suoniImposta, get liv(){ return suoniLiv; }, vol: z => zoomVol(z), get mondo(){ return sMondo ? sMondo.gain.value : null; }, get attivi(){ return suoniAttivi(); }, get fonte(){ return suoniFonte; }, get decodificaMs(){ return sReg ? sReg.ms : null; }, get ambFonte(){ return sAmbFonte; }, get ambMs(){ return sAmbMs; }, muta: suoniMuta, suona, gabbiano: () => sGabbiano(), scricchiolio: h => sScricchiolio(h), reset: seme => { sGabb = sScr = null; if (seme !== undefined) sSeme = seme; }, get master(){ return sMaster; }, get actx(){ return actx; } }, // 1.2.5; fonte e decodifica 1.2.7
+     openItem, chiCede, hullWorld, hullOverlap, estraiEsame, meriti, torPunti, torSerie, torChiudi, torEsci, torApri, get tor(){ return tor; }, startSpots, st: { nuova: stNuova, chiudi: stChiudiTappa, classifica: stClassifica, frasi: stFrasi, estrai: stEstrai, forza: stForza, mostra: stMostra, B: ST_B, ordine: stOrdine, codice: stCodice, leggi: stLeggiCodice, file: stFile, carica: stCarica, riprendi: stRiprendi, amico: stAmicoMostra, torNuovo: S => torNuovo(S), dodicesimo: stDodicesimo, nazAperto: stNazAperto, showMenu, fin: { nuova: () => torNuovoFinale(), carica: finCarica, file: finFile, risV: torRisV, ghost: () => finAmicoGhost(), primo: finPrimo, attende: finAttende }, bac: { premi: bacPremi, torneo: bacTorneo, stagione: bacStagione, mostra: bacMostra, coppa: bacCoppa } }, /* 1.2.36, collaudo_stagione */ set triL(v){ TRI_L = v; }, lay: m => { LAY_MARG = m; }, ombra: v => { OMBRA = !!v; }, ombraDi, ombraDir, down: e => { DOWN_E = e; }, vmgPoppa, layDir, layVisibile, apriEsercizio, get LESSONS(){ return LESSONS; }, rotLay, rotRiga, get progress(){ return progress; }, nomeSet, nomeGet, rot, rotFili, rotLargo, get riv(){ return riv; }, rotCalcola, rotAssoluta, rotBoa1Da, envTwd: () => env.twd, fromWF, envTwdAdd: d => { env.twd = norm360(env.twd + d); }, setGusts, rotLatiBarca, rotSpiega, rotTesto, rotRaffiche, ventoDa, norm180, ripos: (x, t) => { X_RIPOS = x; if (t !== undefined) T_RIPOS = t; }, gustLevel: () => gustLevel, salti: () => !!shiftSt, boa: (p, q, m, r) => { PASSO_M = p ?? 3; SOPRA_M = q ?? 2; M_DIR = m == null ? 3 : (m < 0 ? null : m); R_DIR = r ?? 15; }, windAt, envTws: () => env.tws, showStep, setShifts, // setShifts(null): i collaudi del timone e del boma misurano senza salti di vento (1.0.28)
+     completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
+-    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
++    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
+     run: (dt, n) => { for (let k = 0; k < n; k++){ simulate(dt, curStep()); simTime += dt; sesTick(dt, true); } }, ses,
+     frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
+     briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
+diff --git a/js/regate.js b/js/regate.js
+index 4693f7a..e17d964 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -938,10 +938,12 @@
+     }
+     return giro ? k : -1;
+   }
+-  function esonero138(K, O){
++  function esonero138(K, O, verso){ /* verso (1.4.0, 140 C): se l'altra sta girando VERSO K non si scarta (e' l'infrazione stessa, caso 51) */
+     const k = inizioManovra(K); if (k < 0) return null;
+-    const sk = K.storiaS[k], SO = O.storiaS || [], m = SO.findIndex(q => Math.abs(q[0] - sk[0]) < 1e-6), so = SO[m]; if (!so) return null;
+-    for (let i = Math.max(1, m - 1); i <= m; i++) if (Math.abs(norm180(SO[i][3] - SO[i - 1][3])) / Math.max(SO[i][0] - SO[i - 1][0], 1e-6) >= W138) return null; /* l'altra stava gia' girando (per passare dietro, casi 6 e 92): la previsione dritta non vale, nessun esonero */
++    const sk = K.storiaS[k], SO = O.storiaS || [], m = SO.findIndex(q => Math.abs(q[0] - sk[0]) < 1e-6), so = SO[m]; if (!so) return null; let wO = 0; /* 140 C: ritmo di virata di O verso K */
++    for (let i = Math.max(1, m - 1); i <= m; i++) if (Math.abs(norm180(SO[i][3] - SO[i - 1][3])) / Math.max(SO[i][0] - SO[i - 1][0], 1e-6) >= W138){
++      if (verso){ const brg = norm360(Math.atan2(sk[1] - SO[i][1], -(sk[2] - SO[i][2])) / D2R); if (Math.abs(norm180(brg - SO[i][3])) < Math.abs(norm180(brg - SO[i - 1][3]))){ wO = norm180(SO[i][3] - SO[i - 1][3]) / Math.max(SO[i][0] - SO[i - 1][0], 1e-6); continue; } }
++      return null; } /* l'altra stava gia' girando (per passare dietro, casi 6 e 92): la previsione dritta non vale, nessun esonero */
+     const fK = { S: { x: sk[1], y: sk[2], h: sk[3], u: sk[4] }, virando: !!sk[5], sconta: K.sconta, ocs: K.ocs, fin: K.fin, dnf: K.dnf };
+     const fO = { S: { x: so[1], y: so[2], h: so[3], u: so[4] }, virando: !!so[5], sconta: O.sconta, ocs: O.ocs, fin: O.fin, dnf: O.dnf };
+     const allora = chiCede(fK, fO); if (allora.cede !== fO || !(allora.regola >= 10 && allora.regola <= 12)) return null;
+@@ -956,9 +958,12 @@
+     }
+     const h2 = BOAT.length / 2, a = fK.S, b = fO.S; let min = 1e9;
+     const fa = [Math.sin(a.h * D2R), -Math.cos(a.h * D2R)], fb = [Math.sin(b.h * D2R), -Math.cos(b.h * D2R)];
++    let bx = b.x, by = b.y, bh = b.h, giro = 0; /* 1.4.0 (140 C): se O girava verso K, O continua a girare col suo ritmo fino a G_MAX gradi in tutto (ipotesi nostra); senza, dritta come prima */
+     for (let t = 0; t <= T15 + 1e-9; t += PASSO_ACC){
+-      const ax = a.x + fa[0] * a.u * t, ay = a.y + fa[1] * a.u * t, bx = b.x + fb[0] * b.u * t, by = b.y + fb[1] * b.u * t;
+-      min = Math.min(min, distSeg(ax - fa[0] * h2, ay - fa[1] * h2, ax + fa[0] * h2, ay + fa[1] * h2, bx - fb[0] * h2, by - fb[1] * h2, bx + fb[0] * h2, by + fb[1] * h2));
++      const ax = a.x + fa[0] * a.u * t, ay = a.y + fa[1] * a.u * t, fo = [Math.sin(bh * D2R), -Math.cos(bh * D2R)];
++      min = Math.min(min, distSeg(ax - fa[0] * h2, ay - fa[1] * h2, ax + fa[0] * h2, ay + fa[1] * h2, bx - fo[0] * h2, by - fo[1] * h2, bx + fo[0] * h2, by + fo[1] * h2));
++      bx += fo[0] * b.u * PASSO_ACC; by += fo[1] * b.u * PASSO_ACC;
++      if (wO){ const dg = Math.min(Math.abs(wO) * PASSO_ACC, G_MAX - giro); if (dg > 0){ bh += Math.sign(wO) * dg; giro += dg; } }
+     }
+     return min < MARGINE_14 ? { regola: allora.regola, t0: sk[0], min } : null;
+   }
+@@ -993,6 +998,27 @@
+     }
+     return { spazio: min >= MARGINE_14, min, t0: c0[0] };
+   }
++  /* 1.4.0 (voce 140 C, docs/PROPOSTA-VOCE-140.md parte C; F177 caso 51, F15 43.1(a)): al contatto fra K (in colpa) e Y, se K ha manovrato perche' una terza
++     barca Z non si teneva lontana da lei (lo stesso controllo della 138: esonero138(K, Z)) e K ha girato via da Z, K e' esonerata, Y non ha colpa e la
++     penalita' e' di Z, con la regola che Z infrangeva verso K. Fra piu' terze barche possibili la piu' vicina a K. Solo la giuria al contatto.
++     Diverso dalla 138 (dichiarato dopo i primi due giri sul caso 51): se Z sta gia' girando verso K all'inizio della manovra di K, non si scarta,
++     e nella previsione Z continua a girare col suo ritmo fino a G_MAX gradi (dritta, dava 1,32 m nel caso 51: sopra il margine).
++     V140C false: come nella 1.3.99 */
++  let V140C = true;
++  function esonero140c(A, B, cc){
++    if (!V140C || !V138 || !R.r1516 || !(cc.regola >= 10 && cc.regola <= 16)) return null;
++    const K = cc.cede; let best = null;
++    for (const Z of R.boats){
++      if (Z === A || Z === B || Z.fin !== null || Z.dnf || Z.S.capsized) continue;
++      const d = Math.hypot(Z.S.x - K.S.x, Z.S.y - K.S.y); if (d > PREC_VICINE || (best && d >= best.d)) continue;
++      const e = esonero138(K, Z, true); if (!e) continue;
++      const k = inizioManovra(K), h0 = K.storiaS[k][3], bz = bearingTo(K.S, Z.S);
++      if (!(Math.abs(norm180(bz - K.S.h)) > Math.abs(norm180(bz - h0)))) continue; /* K ha girato via da Z */
++      best = { Z, d, e };
++    }
++    if (best) R.n140c = (R.n140c || 0) + 1; /* per il banco (C6) */
++    return best ? { cede: best.Z, regola: best.e.regola, base: cc, e140c: { k: K, z: best.Z } } : null;
++  }
+   function chiCede1516(A, B, guida){
+     let c = chiCede1516v(A, B, guida);
+     if (guida || !R.r1516) return c;
+@@ -1321,6 +1347,7 @@
+               21.2: v("stavi", "stava") + " scontando una penalità e " + v("dovevi", "doveva") + " lasciare strada a chi non la scontava" })[cc.regola] + " (regola " + cc.regola + ")" +
+       /* 1.3.97 (voci 138 e 140 A): il perche' del verdetto quando la giuria ha guardato gli ultimi secondi (F15 16.1 e 43.1(a), parafrasate) */
+       (cc.e140 ? ": l'altra barca ha cambiato rotta, ma " + v("ti", "le") + " lasciava lo spazio per scansar" + v("ti", "si") + " reagendo subito (regola 16.1)" : "") +
++      (cc.e140c ? ": " + (cc.e140c.k.me ? "ti ha costretto a manovrare e a toccare l'altra barca: tu sei esonerato" : v("hai", "ha") + " costretto " + laN(cc.e140c.k) + " a manovrare e a toccare l'altra barca, che quindi è esonerata") + " (regola 43.1(a))" : "") +
+       (cc.e140b ? ": " + v("avevi", "aveva") + " diritto allo spazio alla boa, ma " + v("hai", "ha") + " girato verso l'altra barca e lontano dalla boa, fuori da quello spazio (regola 43.1(b))" : "") +
+       (cc.e138 ? ": l'altra barca ha manovrato perché " + v("non ti tenevi", "non si teneva") + " lontan" + v("o", "a") + ", ed è esonerata (regola 43.1(a))" : "");
+   }
+@@ -1383,10 +1410,10 @@
+       R.contacts[key] = simTime; (R.contInfo || (R.contInfo = {}))[key] = { t: R.t, sep: 0 }; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); if (TOAST_LOG) (R.contGiro = R.contGiro || {})[key] = g; /* voce 123: in quale giro di spinta e' nato (0 = dal moto, piu' di 0 = dalla spinta di un'altra coppia), solo #collaudo */ /* R.tocchi: per il banco (voce 106, solo #collaudo) */
+       if (TOAST_LOG) (R.contLog = R.contLog || []).push({ t: R.t, i, j, vir: [A, B].map(x => x.virT === undefined ? 1e9 : R.t - x.virT), go: [A, B].map(x => x.tGo === undefined ? 1e9 : R.t - x.tGo) }); // 1.3.11: per le misure (solo #collaudo)
+       // mure di ciascuna col vento nel suo punto
+-      const cc = chiCede1516(A, B), guilty = cc.cede; // 1.3.10: con le regole 15 e 16 nelle regate di Deriva
+-      (R.contColpa = R.contColpa || {})[key] = { g: guilty, r: cc.regola }; /* 1.3.46 (voce 55): chi ha la colpa del contatto, per il registratore */
++      let cc = chiCede1516(A, B); { const c3 = esonero140c(A, B, cc); if (c3) cc = c3; } const guilty = cc.cede; // 1.3.10: con le regole 15 e 16 nelle regate di Deriva; 1.4.0: o la terza barca che ha costretto (140 C)
++      (R.contColpa = R.contColpa || {})[key] = { g: guilty, r: cc.regola, e140c: !!cc.e140c }; /* 1.3.46 (voce 55): chi ha la colpa del contatto, per il registratore */
+       if (R.contLog){ const z = R18; R18 = false; const c0 = chiCede1516(A, B); R18 = z; /* 1.3.49: per collaudo_regola18 (solo #collaudo): colpa con e senza la regola 18, distanza dalla boa */
+-        Object.assign(R.contLog[R.contLog.length - 1], { g: guilty === A ? i : j, r: cc.regola, g0: c0.cede === A ? i : j, r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }
++        Object.assign(R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty), r: cc.regola, g0: c0.cede === A ? i : j, r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }
+       const why = motivoContatto(cc, guilty);
+       if (R.punti) guilty.pp = (guilty.pp || 0) + 1; else if (R.giri){ if (guilty.me) giriDebito(); else guilty.gDebt = (guilty.gDebt || 0) + 2; } else guilty.pen += 15; // torneo: penalità sul punteggio (F15 44.3), non sul tempo; regata dei giri (1.0.61): il giocatore deve due giri
+       const esame = V140E && (A.me || B.me); /* 1.3.97 (voce 140 A): col giocatore il verdetto si mostra dopo T_GIURIA s; la penalita' conta subito */
+@@ -1394,11 +1421,14 @@
+       const dx = mtv.nx, dy = mtv.ny, push = mtv.pen / 2 + 0.15; // si separano di 0,3 m fra gli scafi
+       A.S.x += dx * push; A.S.y += dy * push; B.S.x -= dx * push; B.S.y -= dy * push; spinte++;
+       // 1.0.49 (docs/PROPOSTA-AVVERSARI-1B.md, punto C): ogni penalità col motivo, per l'elenco a fine regata, e un messaggio quando si toccano due avversari
+-      const altra = guilty === A ? B : A;
++      const altra = cc.e140c ? cc.e140c.k : guilty === A ? B : A; /* 140 C: la terza barca si stacca da quella che ha costretto */
+       if (V108 && !guilty.me) guilty.stacca = { o: altra, fino: R.t + T_STACCO, h: null }; /* 1.3.88 (voce 108): il rivale in colpa si allontana (staccaAvv) */
+-      R.penList.push((guilty.me ? "Tu" : laN(guilty, true)) + ", contatto con " + (altra.me ? "te" : laN(altra)) + ": " + why + ".");
++      R.penList.push((guilty.me ? "Tu" : laN(guilty, true)) + (cc.e140c ? ", contatto fra " + (A.me ? "te" : laN(A)) + " e " + (B.me ? "te" : laN(B)) : ", contatto con " + (altra.me ? "te" : laN(altra))) + ": " + why + ".");
+       rivMark("Contatto a " + rivTempo(R.t) + ". " + R.penList[R.penList.length - 1], true);
+-      if (!A.me && !B.me) toast("Contatto fra " + A.name + " e " + B.name + ": penalità " + (FLEET_LOOK.some(l => l.name === guilty.name) ? "alla " : "a ") + guilty.name); // 1.2.38: «alla Pietro Gallo» dalla 1.2.33
++      if (!A.me && !B.me && !guilty.me) toast("Contatto fra " + A.name + " e " + B.name + ": penalità " + (FLEET_LOOK.some(l => l.name === guilty.name) ? "alla " : "a ") + guilty.name); // 1.2.38: «alla Pietro Gallo» dalla 1.2.33
++      if (!A.me && !B.me && guilty.me){ regAdd("contactsPen"); R.rqMotivo = "contatto fra " + laN(A) + " e " + laN(B); /* 140 C: il giocatore e' la terza barca che ha costretto */
++        const pz = R.punti ? "+" + penPt() : R.giri ? "due giri" : "+15 s"; toast("Contatto fra " + A.name + " e " + B.name + ": penalità a te, " + pz);
++        R.lastRule = "Contatto fra " + A.name + " e " + B.name + ": tu " + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri ? ". Penalità: due giri nello stesso verso." : ". Penalità di 15 secondi."); }
+       if (A.me || B.me){
+         regAdd("contacts"); if (guilty.me) regAdd("contactsPen");
+         const other = A.me ? B : A;
+@@ -1406,7 +1436,7 @@
+         const verdetto = () => {
+           if (guilty.me) R.rqMotivo = "contatto con " + laN(other); // 1.2.35: con i nomi diceva «con la Lucia Pavan»
+           const pz = R.punti ? "+" + penPt() : R.giri ? "due giri" : "+15 s";
+-          toast(esame ? "Verdetto: " + (guilty.me ? "penalità a te, " + pz : "penalità a " + other.name) : guilty.me ? "Contatto! Penalità " + pz : "Contatto: penalità a " + other.name);
++          toast(esame ? "Verdetto: " + (guilty.me ? "penalità a te, " + pz : "penalità a " + guilty.name) : guilty.me ? "Contatto! Penalità " + pz : "Contatto: penalità a " + guilty.name); /* 1.4.0: other.name era il colpevole solo con due barche */
+           R.lastRule = (guilty.me ? "Contatto con " + other.name + ": tu " : "Contatto: " + guilty.name + " ") + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri && guilty.me ? ". Penalità: due giri nello stesso verso, ciascuno con una virata e una strambata." : R.giri ? ". Penalità alla " + guilty.name + ": due giri." : ". Penalità di 15 secondi."); };
+         if (esame){ toast("Contatto con " + other.name + ": la giuria esamina…"); R.lastRule = "Contatto con " + other.name + ": la giuria rivede gli ultimi secondi."; R.esameFino = R.t + T_GIURIA; (R.esami = R.esami || []).push({ t: R.t + T_GIURIA, f: verdetto }); }
+         else verdetto();
+@@ -1431,7 +1461,7 @@
+     for (const key of Object.keys(R.contacts || {})){
+       if (key in pr.k && pr.k[key] === R.contacts[key]) continue;
+       invConta("I2"); const [i, j] = key.split("-").map(Number), c = R.contColpa && R.contColpa[key];
+-      if (!c || (c.g !== R.boats[i] && c.g !== R.boats[j])){ invRotta("I2", R.boats[i], "colpevole fuori dalla coppia " + key); continue; }
++      if (!c || (c.g !== R.boats[i] && c.g !== R.boats[j] && !c.e140c)){ invRotta("I2", R.boats[i], "colpevole fuori dalla coppia " + key); continue; } /* 1.4.0 (voce 140 C): fuori dalla coppia solo la terza barca che ha costretto */
+       if (!INV_REGOLE.includes(c.r)) invRotta("I2", c.g, "regola " + c.r);
+       atteso[R.boats.indexOf(c.g)]++;
+     }

@@ -157,9 +157,16 @@ def _c51(j):  # prima del via, tre barche affiancate (il caso ne ha quattro): W 
     h = -70; ML = B("ML", (0, 0), h, 2.0); MW = B("MW", punto(0, 0, h, sottov=-1.05 * L), h, 2.0, [(2.2 + j.u(-0.3, 0.3), h - 18, 10, None)])
     W = B("W", punto(0, 0, h, sottov=-2.1 * L), h, 2.0, [(1.0, h - 20, 10, None)])
     return [W, MW, ML]
-scena(id="c51c", caso=51, regole="11, 43.1(a)", dur=12, barche=_c51, atteso={"contatto": ["MW", "ML"], "colpa": None, "r": []},
+# 4 dic (voce 140 C, scritto prima di misurare): atteso cambiato da «nessuna colpa» a «W» (11): il caso squalifica W, che ha costretto MW; MW e ML esonerate
+scena(id="c51c", caso=51, regole="11, 43.1(a)", dur=12, barche=_c51, atteso={"contatto": ["MW", "ML"], "colpa": "W", "r": [11]},
       breve="W non si tiene lontana e fa poggiare MW, che finisce su ML. Ufficiale: in colpa solo W (11); MW infrange la 11 ma è esonerata (43.1(a)), ML ha la precedenza. Nel caso vero nessun contatto: qui MW tocca ML.",
       lacuna="43.1(a) solo sulla 16 nel gioco: per il contatto MW-ML il gioco dà sempre la colpa a qualcuno (attesa: nessuna delle due)")
+def _c51v(j):  # controllo della 140 C: come c51c, ma W resta lontana e tiene la rotta; MW poggia da sola su ML
+    h = -70; ML = B("ML", (0, 0), h, 2.0); MW = B("MW", punto(0, 0, h, sottov=-1.05 * L), h, 2.0, [(2.2 + j.u(-0.3, 0.3), h - 18, 10, None)])
+    W = B("W", punto(0, 0, h, sottov=-3.5 * L), h, 2.0)
+    return [W, MW, ML]
+scena(id="c51v", caso=51, regole="11", dur=12, barche=_c51v, atteso={"contatto": ["MW", "ML"], "colpa": "MW", "r": [11]},
+      breve="Controllo (non è un caso ufficiale): W è lontana e tiene la rotta; MW poggia da sola e tocca ML. Colpa a MW (11): nessuno la costringeva.")
 # ---- regole 13 e 15 ----
 def _c27(j):  # di bolina mure a sinistra: AS una lunghezza avanti e una sottovento a BP, vira; BP molto più veloce la urta subito dopo
     h = 45; BP = B("BP", (0, 0), h, 3.0); AS = B("AS", punto(0, 0, h, avanti=j.u(1.3, 1.7) * L, sottov=1.0 * L), h, 2.3, [(0.5, -45, 20, 1.0)])

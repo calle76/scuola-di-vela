@@ -88,3 +88,22 @@ Ale ha chiesto se la giuria nuova era stata provata sui contatti veri delle sue 
 ## Esito della parte B (1.3.99, 4 dicembre 2026)
 
 Modello come nel §2, con «lontano dalla boa» = la prua si è allontanata dalla direzione della boa rispetto all'inizio della finestra. **B1 non raggiunto:** c93b da 1 a 11 prove su 16 alla barca giusta (instabile, non «concorda»); nelle 5 che restano alla 18 il contatto arriva mentre L orza ancora verso la boa (boa a circa 23° dalla prua di partenza): per il modello è dentro lo spazio. Non cambiato dopo aver visto. 81, 15, 9 e le altre scene identiche. Collaudi verdi (giro 47336407081). Contatti con la 18 nelle regate intere: 2 su 501. Possibile seguito, da decidere: definire «lo spazio che le serve» con la rotta per girare la boa invece della direzione della boa.
+
+## Parte C: chi è spinta da una terza barca (scritta il 4 dicembre 2026, prima del codice)
+
+**Il caso 51 (F177), letto per intero:** W non si tiene lontana da MW, MW poggia e costringe ML a poggiare. MW e ML infrangono la 11 ma sono **esonerate** (43.1(a)), perché costrette dall'infrazione di W; **W è squalificata**. Ale (4 dic): «se il regolamento lo prevede può finire anche senza penalità». Qui il regolamento non lascia il contatto senza colpevole: **la penalità va a W**, anche se W non ha toccato nessuno. Senza una terza barca da incolpare resta com'è oggi.
+
+**Modello.** Al contatto fra K e Y, se la giuria di adesso dà la colpa a K, si cerca una terza barca Z (entro 40 m, `PREC_VICINE`) per cui vale lo stesso controllo della 138 (`esonero138(K, Z)`): all'inizio della manovra di K, Z doveva tenersi lontana da K (10-12 sulle istantanee, precedenza di K non appena presa), Z non stava già girando, e a rotte costanti Z sarebbe passata a meno di 1 m da K. In più **K ha girato via da Z** (la prua si è allontanata dalla direzione di Z). Allora K è esonerata, Y non ha colpa, **la penalità è di Z** con la regola che Z infrangeva verso K. Il perché: «X è stata costretta a poggiare dalla Y, che non si teneva lontana (regola 43.1(a))». Se le terze barche possibili sono più d'una, la più vicina a K. Solo giuria al contatto; il semaforo e la guida dei rivali no (il semaforo guarda solo due barche).
+
+**Cosa va toccato fuori dalla giuria:** la penalità a una barca che non è nella coppia (punti, giri, secondi: stesso codice), l'elenco delle penalità e i messaggi (anche «penalità a te» se Z è il giocatore), il registro (`contColpa`), l'invariante I2 (oggi vuole il colpevole nella coppia: va allargata solo per questo caso, segnato `e140c`), il rivale in colpa che si stacca (voce 108: Z si stacca da K).
+
+**Criteri (soglie nostre, scritte ora):**
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| C1 | Banco dei casi, c51c: atteso cambiato **prima** di misurare (colpa a W per la 11, non più «nessuna»: il caso squalifica W) | concorda (almeno 14 prove su 16) |
+| C2 | Scena di controllo nuova c51v: come c51c ma W tiene la rotta lontana e MW poggia da sola su ML | colpa a MW (11) in almeno 14 su 16: niente esoneri regalati |
+| C3 | Le altre 35 scene del banco | identiche |
+| C4 | Regate intere (450, semi 5451-5600): contatti con la colpa a una terza barca | solo riportati; contatti totali e arrivo mediano entro ±2% |
+| C5 | Collaudi: `invarianti`, `contatto_vero`, `giri`, `regole_15_16`, `431a`, `riquadro_bandiere`, `coach_regata`, `registratore_barche` | verdi, o cambiati solo dove C4 dice perché |
+| C6 | Lo strumento vede: in c51c la terza barca è stata trovata (contatore) | in ogni prova con contatto MW-ML |
