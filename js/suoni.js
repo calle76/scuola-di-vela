@@ -170,7 +170,7 @@
     const r = mode === "race" && R ? R : null, b = r ? bandiereR() : null;
     return { S, R: r, mode, chiave: mode + ":" + (mode === "lesson" ? lessonIdx + "/" + stepIdx : mode === "mission" ? missionIdx : ""),
       virate: S.tacks, strambate: (S.gybesV || 0) + (S.gybesC || 0), scuf: !!S.capsized, fatto: mode === "lesson" && !!stepDone, finita: mode === "mission" && !!S.finished,
-      es: r && r.es ? r.es.esito : null, contatti: r ? Object.assign({}, r.contacts) : {}, nBoa: r ? r.nBoa || 0 : 0,
+      es: r && r.es ? r.es.esito : null, nTocchi: r ? r.nTocchi || 0 : 0, nBoa: r ? r.nBoa || 0 : 0,
       fin: r ? r.boats.map(o => o.fin !== null) : [], flag: b ? { classe: b.classe, P: b.P, X: b.X } : null };
   }
   function suoniAgg(dt, fermo, muto){
@@ -242,7 +242,7 @@
     if (n.finita && !p.finita) suona("prova");
     if (n.es === "ok" && p.es !== "ok") suona("passo");
     if (!n.R) return;
-    for (const k in n.contatti) if (n.contatti[k] !== p.contatti[k]) suona("contatto");
+    for (let k = p.nTocchi; k < n.nTocchi; k++) suona("contatto"); /* 1.3.98: a ogni tocco fra due scafi (R.nTocchi, regate.js), non solo ai contatti con la penalita' */
     if (n.nBoa > p.nBoa) suona("boa");
     n.fin.forEach((f, i) => { if (f && !p.fin[i]) suona("arrivo"); });
     if (n.flag && p.flag) suoniBandiere(p.flag, n.flag);

@@ -878,7 +878,7 @@
       b.storiaH = b.storiaH || [];
       if (!b.storiaH.length || R.t - b.storiaH[b.storiaH.length - 1][0] >= PREC_PASSO){ b.storiaH.push([R.t, b.S.h]); while (b.storiaH.length && R.t - b.storiaH[0][0] > T15 + 1) b.storiaH.shift(); }
       if ((V138 || V140) && (!b.storiaS || !b.storiaS.length || R.t - b.storiaS[b.storiaS.length - 1][0] >= PREC_PASSO)){ /* 1.3.96 (voce 138): anche posizione, velocita' e virata, per l'esonero della 43.1(a) */
-        (b.storiaS = b.storiaS || []).push([R.t, b.S.x, b.S.y, b.S.h, b.S.u, vir]); while (R.t - b.storiaS[0][0] > T15 + 1) b.storiaS.shift(); }
+        (b.storiaS = b.storiaS || []).push([R.t, b.S.x, b.S.y, b.S.h, b.S.u, vir]); while (R.t - b.storiaS[0][0] > 2 * T15 + 1) b.storiaS.shift(); } /* 1.3.98: due finestre, per la precedenza prima della manovra */
     }
     const bs = R.boats;
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++){
@@ -923,6 +923,12 @@
      (W138 nell'ultimo mezzo secondo) non si esonera: la previsione dritta non dice se si teneva lontana (casi 6 e 92). Solo giuria e semaforo, non la guida dei rivali.
      V138 false: come fino alla 1.3.95 */
   let V138 = true, W138 = 4;
+  /* 1.3.98 (voce 138, controllo sulle registrazioni di Ale, tests/rigiudica_registrazioni.py): niente esonero se chi manovra aveva preso la precedenza
+     da meno di T15 s quando ha cominciato a manovrare (per esempio ha appena virato a pochi metri dall'altra): l'altra era ancora protetta dalla 15
+     e non stava violando niente (43.1(a) esonera chi e' costretto dall'infrazione dell'altra). Si guardano i campioni della storia nei T15 s prima
+     dell'inizio della manovra (quelli che ci sono): in tutti l'altra doveva cedere a chi manovra (10-12 sulle istantanee).
+     V138F false: come nella 1.3.96-1.3.97 */
+  let V138F = true;
   function inizioManovra(K){
     const s = K.storiaS; if (!s || s.length < 2) return -1;
     let k = s.length - 1, giro = false;
@@ -939,6 +945,15 @@
     const fK = { S: { x: sk[1], y: sk[2], h: sk[3], u: sk[4] }, virando: !!sk[5], sconta: K.sconta, ocs: K.ocs, fin: K.fin, dnf: K.dnf };
     const fO = { S: { x: so[1], y: so[2], h: so[3], u: so[4] }, virando: !!so[5], sconta: O.sconta, ocs: O.ocs, fin: O.fin, dnf: O.dnf };
     const allora = chiCede(fK, fO); if (allora.cede !== fO || !(allora.regola >= 10 && allora.regola <= 12)) return null;
+    if (V138F){
+      const SK = K.storiaS; /* si guardano i campioni che ci sono (all'inizio della regata, o nelle scene corte del banco, meno di T15 s) */
+      for (let i = k - 1; i >= 0 && SK[i][0] >= sk[0] - T15 - 1e-9; i--){
+        const q = SK[i], o = SO.find(z => Math.abs(z[0] - q[0]) < 1e-6); if (!o) return null;
+        const gK = { S: { x: q[1], y: q[2], h: q[3], u: q[4] }, virando: !!q[5], sconta: K.sconta, ocs: K.ocs, fin: K.fin, dnf: K.dnf };
+        const gO = { S: { x: o[1], y: o[2], h: o[3], u: o[4] }, virando: !!o[5], sconta: O.sconta, ocs: O.ocs, fin: O.fin, dnf: O.dnf };
+        if (chiCede(gK, gO).cede !== gO) return null; /* in quell'istante la precedenza non era di chi manovra: l'aveva presa da meno di T15 s */
+      }
+    }
     const h2 = BOAT.length / 2, a = fK.S, b = fO.S; let min = 1e9;
     const fa = [Math.sin(a.h * D2R), -Math.cos(a.h * D2R)], fb = [Math.sin(b.h * D2R), -Math.cos(b.h * D2R)];
     for (let t = 0; t <= T15 + 1e-9; t += PASSO_ACC){
@@ -953,7 +968,7 @@
      gradi/s fino a G_MAX gradi, alla sua velocita'; H fa quello che ha fatto (storiaS) e poi dritta per T_DOPO s. Se gli scafi restano a MARGINE_14 m o piu'
      (la misura di distScafi), K aveva spazio per tenersi lontana: la colpa e' sua, con la regola di base. Ipotesi nostre: T_REAZ, W_MAN, G_MAX, DH140, T_DOPO.
      V140 false: come fino alla 1.3.96 */
-  let V140 = true, T_REAZ = 1, W_MAN = 15, G_MAX = 40; const DH140 = 2, T_DOPO = 1;
+  let V140 = true, T_REAZ = 1.5, W_MAN = 15, G_MAX = 40; /* 1.3.98: T_REAZ da 1 a 1,5 s (Ale: «un secondo mi sembra poco per un essere umano»; F178, reazione a una sorpresa circa 1,5 s) */ const DH140 = 2, T_DOPO = 1;
   function statoA(s, t){ /* stato di una storia al tempo t, interpolato fra i campioni (dritto oltre l'ultimo) */
     let k = 0; while (k < s.length - 1 && s[k + 1][0] <= t) k++;
     const a = s[k], b = s[k + 1];
@@ -1315,6 +1330,11 @@
     esamiOra(false);
     for (let g = 0; g < GIRI_SPINTA; g++){ if (!contattiGiro(g)) break; if (TOAST_LOG) R.giriSpinta = Math.max(R.giriSpinta || 0, g + 1); } /* R.giriSpinta: per le misure, solo #collaudo */
   }
+  /* 1.3.98 (Ale, 4 dic: «rimetterei i suoni a tutti gli scontri», ora che il verdetto arriva dopo): un suono a ogni tocco fra due scafi, anche dentro
+     lo stesso contatto. Tocco nuovo = scafi che si toccano dopo almeno T_SEP_SUONO s senza toccarsi (ipotesi nostra: sotto, lo strisciare di due scafi
+     spinti fuori a ogni passo farebbe un suono a ogni fotogramma). Solo un contatore (R.nTocchi) che legge suoni.js: la simulazione non cambia */
+  const T_SEP_SUONO = 0.5;
+  function toccoSuono(key){ const T = R.toccoT || (R.toccoT = {}); if (!(R.t - (T[key] ?? -1e9) <= T_SEP_SUONO)) R.nTocchi = (R.nTocchi || 0) + 1; T[key] = R.t; }
   function contInfo(key){ const I = R.contInfo || (R.contInfo = {}); return I[key] || (I[key] = { t: R.t, sep: 0 }); } /* voce 122: quando e' nato il contatto e quanto si sono staccati */
   function nuovoIncidente(key, A, B, d){ /* voce 122: il tocco di adesso e' un incidente nuovo? Allora il contatto vecchio si chiude e il giro lo conta come nuovo */
     if (!V122 || !R.contacts[key] || d > 4.4) return false; const ci = contInfo(key);
@@ -1332,14 +1352,14 @@
         if (d > 8) delete R.contacts[key];
         else {
           if (d <= 4.4){ // 1.0.41: gli scafi non si compenetrano; finché si toccano si spingono fuori ad ogni passo (la penalità resta una sola)
-            const m = hullOverlap(A.S, B.S); if (m){ spinte++; const p = m.pen / 2 + 0.02; A.S.x += m.nx * p; A.S.y += m.ny * p; B.S.x -= m.nx * p; B.S.y -= m.ny * p; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); } }
+            const m = hullOverlap(A.S, B.S); if (m){ spinte++; toccoSuono(key); const p = m.pen / 2 + 0.02; A.S.x += m.nx * p; A.S.y += m.ny * p; B.S.x -= m.nx * p; B.S.y -= m.ny * p; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); } }
           /* 1.3.85 (voce 106): scafi separati di D_STACCO m: il contatto e' finito, il tocco dopo e' un contatto nuovo anche se le barche sono rimaste vicine */
           if (V106 && d <= 8){ const gap = -polySep(hullWorld(A.S), hullWorld(B.S), A.S.x, A.S.y, B.S.x, B.S.y).pen;
             if (gap >= D_STACCO) delete R.contacts[key];
             else if (V122){ const ci = contInfo(key); if (gap > ci.sep) ci.sep = gap; } } /* 1.3.88 (voce 122): il distacco piu' grande dal contatto */
         }
         continue; } // stesso contatto finché non si separano
-      if (d > 4.4) continue; const mtv = hullOverlap(A.S, B.S); if (!mtv) continue; // scafo contro scafo (1.0.39); 4,4 m = due mezze lunghezze, oltre non si toccano
+      if (d > 4.4) continue; const mtv = hullOverlap(A.S, B.S); if (!mtv) continue; toccoSuono(key); // scafo contro scafo (1.0.39); 4,4 m = due mezze lunghezze, oltre non si toccano
       R.contacts[key] = simTime; (R.contInfo || (R.contInfo = {}))[key] = { t: R.t, sep: 0 }; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); if (TOAST_LOG) (R.contGiro = R.contGiro || {})[key] = g; /* voce 123: in quale giro di spinta e' nato (0 = dal moto, piu' di 0 = dalla spinta di un'altra coppia), solo #collaudo */ /* R.tocchi: per il banco (voce 106, solo #collaudo) */
       if (TOAST_LOG) (R.contLog = R.contLog || []).push({ t: R.t, i, j, vir: [A, B].map(x => x.virT === undefined ? 1e9 : R.t - x.virT), go: [A, B].map(x => x.tGo === undefined ? 1e9 : R.t - x.tGo) }); // 1.3.11: per le misure (solo #collaudo)
       // mure di ciascuna col vento nel suo punto

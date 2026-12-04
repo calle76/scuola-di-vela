@@ -3,7 +3,7 @@
 # chiamando __sv.suoni.agg a ogni passo come fa il ciclo del gioco a ogni fotogramma.
 #   S1: la simulazione non cambia: la stessa regata a seme fisso con e senza la lettura dei suoni dà gli stessi arrivi e la stessa barca, al bit.
 #       (Il confronto con la 1.2.4 lo fa arrivi_regate.py, lanciato a parte.)
-#   S2: un suono per ogni evento, entro 0,1 s: virate, strambate, contatti, boe toccate, arrivi visti dal collaudo stesso a ogni passo; segnali di partenza
+#   S2: un suono per ogni evento, entro 0,1 s: virate, strambate, tocchi fra scafi (dalla 1.3.98 ogni tocco dopo 0,5 s staccati, non solo i contatti con la penalità), boe toccate, arrivi visti dal collaudo stesso a ogni passo; segnali di partenza
 #       agli istanti della regola 26 (5, 3 e 1 minuto); la X con un suono solo se qualcuno è in anticipo; scuffia, raddrizzata, passo, prova; controprova a barca ferma.
 #   S3: i volumi seguono i numeri: vento col vento apparente, acqua con la velocità, vela solo quando sbatte.
 #   S4: costo per fotogramma (con l'audio acceso, dove il browser lo accende) al più +10%.
@@ -32,7 +32,7 @@ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let 
 # una regata guidata dal pilota fino all'arrivo di tutti; il collaudo annota da sé gli eventi a ogni passo (oss) e legge il registro dei suoni
 REGATA = """([race, seme, cd, liv, suoni, anticipo]) => {
   const sv = __sv, dt = 1 / 60; sv.fast(0); sv.opt.countdown = cd; sv.opt.aiLevel = liv; __seed(seme); sv.simTime = 0; sv.openItem(["r", race]);
-  const R = sv.R, me = R.boats[0], oss = [], reg0 = sv.suoni.reg.length;
+  const R = sv.R, me = R.boats[0], oss = [], reg0 = sv.suoni.reg.length; R.tocchi = [];   /* 1.3.98: il gioco annota ogni scafo contro scafo (solo #collaudo), il collaudo ne ricava i tocchi */
   let p = null, xVisto = false;
   const leggi = () => ({ v: sv.S.tacks, g: (sv.S.gybesV || 0) + (sv.S.gybesC || 0), c: Object.assign({}, R.contacts), b: R.nBoa || 0, f: R.boats.map(o => o.fin !== null) });
   if (suoni) sv.suoni.agg(dt, false);
@@ -42,10 +42,14 @@ REGATA = """([race, seme, cd, liv, suoni, anticipo]) => {
     sv.run(dt, 1); if (suoni) sv.suoni.agg(dt, false);
     if (R.segnali && bandiereR().X) xVisto = true;
     const n = leggi(), t = +R.t.toFixed(3);
-    if (p){ if (n.v > p.v) oss.push([t, "virata"]); if (n.g > p.g) oss.push([t, "strambata"]); for (const key in n.c) if (n.c[key] !== p.c[key]) oss.push([t, "contatto"]);
+    if (p){ if (n.v > p.v) oss.push([t, "virata"]); if (n.g > p.g) oss.push([t, "strambata"]);
       if (n.b > p.b) oss.push([t, "boa"]); n.f.forEach((f, i) => { if (f && !p.f[i]) oss.push([t, "arrivo"]); }); }
     p = n;
   }
+  /* 1.3.98 (Ale, 4 dic): un suono a ogni tocco. Tocco = una coppia di scafi che si tocca dopo piu' di 0,5 s senza toccarsi (regola scritta qui,
+     dalle compenetrazioni grezze di R.tocchi, non dal contatore del gioco); prima della 1.3.98 il suono era solo per i contatti nuovi di R.contacts */
+  const ult = {}; for (const [tt, i, j] of R.tocchi){ const k = i + "-" + j; if (!(tt - (ult[k] ?? -1e9) <= 0.5)) oss.push([+tt.toFixed(3), "contatto"]); ult[k] = tt; }
+  oss.sort((a, b) => a[0] - b[0]);
   const S = sv.S;
   return { oss, reg: sv.suoni.reg.slice(reg0).map(r => [r[2], r[1]]), fin: R.boats.map(o => o.fin), stato: [S.x, S.y, S.h, S.u, S.heel], ocs0: xVisto };   // la X vista salire durante la regata (alla fine la lista è già vuota)
 }"""

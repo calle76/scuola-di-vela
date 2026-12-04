@@ -33,3 +33,5 @@
 | Diporto Nautico Sistiana, sezione «bruciare il tempo» citata nella dispensa | non trovato (la dispensa la promette nella newsletter) | Modi di consumare il tempo prima del via | F169 |
 | A. Alberti, *Tattica e strategia di regata*, seconda parte («Tattica») | non trovato (annunciata) | Tattica in flotta | F168 |
 | Chun e altri 2002 e 2022 (partenze nel windsurf, GPS) | rete | Distanza dalla linea e velocità 5 s prima del via per livello | F171 |
+
+| M. Green, «How Long Does It Take to Stop?», *Transportation Human Factors* 2(3), 2000 | articolo (a pagamento) | Tempi di reazione umani (F178): letto solo un riassunto; servirebbe per confermare 1,25 e 1,5 s. Aggiunto il 4 dic 2026 |
