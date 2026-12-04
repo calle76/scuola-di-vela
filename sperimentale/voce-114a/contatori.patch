@@ -1,8 +1,8 @@
 diff --git a/js/regate.js b/js/regate.js
-index e17d964..f30e9e4 100644
+index e17d964..45c5374 100644
 --- a/js/regate.js
 +++ b/js/regate.js
-@@ -1311,6 +1311,34 @@
+@@ -1311,6 +1311,33 @@
      }
    }
  
@@ -10,9 +10,9 @@ index e17d964..f30e9e4 100644
 +  /* Ogni rivale conta i propri errori, senza effetto in acqua (non usano numeri casuali e non cambiano la guida): contatti con colpa sua prima dello sparo
 +     (cPre), dopo lo sparo entro la zona della boa che sta girando (cBoa) o lontano (cDopo), partenze anticipate allo sparo (ocs), zig-zag prima e dopo lo
 +     sparo (zzPre, zz). Zig-zag come tests/leggi_regate.py: tre cambi di «cede a X» (si accende o si spegne) in ZZ_T s, con la prua girata di almeno ZZ_G gradi
-+     fra un cambio e il successivo; la prua e il «cede» si guardano ogni ZZ_PASSO s, come le righe del file. Nel torneo entrano nel risultato (torRiga, e) e
++     fra un cambio e il successivo; la prua e il «cede» si guardano negli istanti delle righe del file (ogni 0,1 s). Nel torneo entrano nel risultato (torRiga, e) e
 +     nello storico (stoAgg); serviranno alla voce 82 */
-+  const ZZ_T = 10, ZZ_G = 10, ZZ_PASSO = 0.1;
++  const ZZ_T = 10, ZZ_G = 10;
 +  const errDi = b => b.err || (b.err = { cPre: 0, cDopo: 0, cBoa: 0, ocs: 0, zzPre: 0, zz: 0 });
 +  function errContatto(g){
 +    if (!g || g.me) return;
@@ -21,15 +21,14 @@ index e17d964..f30e9e4 100644
 +  }
 +  function errZigzag(){
 +    for (const b of R.boats){
-+      if (b.me || (b.zzS !== undefined && R.t - b.zzS < ZZ_PASSO - 1e-9)) continue;
-+      b.zzS = R.t; const H = b.zzH || (b.zzH = []); H.push([R.t, b.S.h]); while (R.t - H[0][0] > ZZ_T + 0.5) H.shift();
++      if (b.me || Math.round((R.t + R.cd) * 60) % 6 !== 2) continue; /* gli istanti delle righe del registratore: ogni 6 passi, sfasati di 2 (t = …,03 nei file) */ const H = b.zzH || (b.zzH = []); H.push([R.t, b.S.h]); while (R.t - H[0][0] > ZZ_T + 0.5) H.shift();
 +      const c = b.cedeA ? R.boats.indexOf(b.cedeA) : -1, p = b.zzC === undefined ? -1 : b.zzC; b.zzC = c;
 +      if (c === p) continue;
 +      for (const x of [p, c]){
 +        if (x < 0) continue;
 +        const L = (b.zzL || (b.zzL = {}))[x] || (b.zzL[x] = []); L.push(R.t); if (L.length < 3) continue;
 +        const [t1, t2, t3] = L.slice(-3), giro = (a, z) => { const hs = H.filter(q => q[0] >= a - 1e-9 && q[0] <= z + 1e-9); return hs.length ? Math.max(...hs.map(q => Math.abs(norm180(q[1] - hs[0][1])))) : 0; };
-+        if (t3 - t1 <= ZZ_T && giro(t1, t2) >= ZZ_G && giro(t2, t3) >= ZZ_G){ errDi(b)[R.t < 0 ? "zzPre" : "zz"]++; L.length = 0; }
++        if (t3 - t1 <= ZZ_T && giro(t1, t2) >= ZZ_G && giro(t2, t3) >= ZZ_G){ errDi(b)[t1 < 0 ? "zzPre" : "zz"]++; /* prima o dopo lo sparo secondo il primo cambio, come il lettore */ L.length = 0; }
 +        else L.splice(0, L.length - 2);
 +      }
 +    }
@@ -37,7 +36,7 @@ index e17d964..f30e9e4 100644
    // ---- semaforo e contatti ----
    // semaforo di precedenza sullo scafo del giocatore (facoltativo, solo 1b): R.sem = "rosso" (devi lasciare strada), "verde" (hai la precedenza) o null.
    // Compare con un'altra barca (non finita né scuffiata) entro SEM_ON m che si avvicina; resta SEM_TENUTA s dopo l'ultimo avvicinamento, fino a SEM_OFF m.
-@@ -1410,7 +1438,7 @@
+@@ -1410,7 +1437,7 @@
        R.contacts[key] = simTime; (R.contInfo || (R.contInfo = {}))[key] = { t: R.t, sep: 0 }; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); if (TOAST_LOG) (R.contGiro = R.contGiro || {})[key] = g; /* voce 123: in quale giro di spinta e' nato (0 = dal moto, piu' di 0 = dalla spinta di un'altra coppia), solo #collaudo */ /* R.tocchi: per il banco (voce 106, solo #collaudo) */
        if (TOAST_LOG) (R.contLog = R.contLog || []).push({ t: R.t, i, j, vir: [A, B].map(x => x.virT === undefined ? 1e9 : R.t - x.virT), go: [A, B].map(x => x.tGo === undefined ? 1e9 : R.t - x.tGo) }); // 1.3.11: per le misure (solo #collaudo)
        // mure di ciascuna col vento nel suo punto
@@ -46,7 +45,7 @@ index e17d964..f30e9e4 100644
        (R.contColpa = R.contColpa || {})[key] = { g: guilty, r: cc.regola, e140c: !!cc.e140c }; /* 1.3.46 (voce 55): chi ha la colpa del contatto, per il registratore */
        if (R.contLog){ const z = R18; R18 = false; const c0 = chiCede1516(A, B); R18 = z; /* 1.3.49: per collaudo_regola18 (solo #collaudo): colpa con e senza la regola 18, distanza dalla boa */
          Object.assign(R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty), r: cc.regola, g0: c0.cede === A ? i : j, r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }
-@@ -1631,7 +1659,7 @@
+@@ -1631,7 +1658,7 @@
      sig(-10, "10 secondi");
      if (prevT < 0 && R.t >= 0){
        R.phase = "race";
@@ -55,7 +54,7 @@ index e17d964..f30e9e4 100644
        if (R.boats[0].ocs) regAdd("ocs");
        if (R.segnali) R.xSet = R.boats.filter(b => b.ocs); // richiamo individuale: la X sale per queste barche
        // 0.21.5: richiamo individuale anche per gli avversari (regola 29.1 del regolamento di regata: chi è oltre la linea allo sparo
-@@ -1642,7 +1670,7 @@
+@@ -1642,7 +1669,7 @@
      }
      for (const b of R.boats){ if (!b.me) stepAI(b, dt); raceLegs(b); }
      rotCapture(dt);
@@ -64,7 +63,7 @@ index e17d964..f30e9e4 100644
      const invP = TOAST_LOG ? invPrima() : null; /* 1.3.86 (voce 116): invarianti, solo con #collaudo */
      contacts();
      if (invP) invContatti(invP);
-@@ -2047,7 +2075,7 @@
+@@ -2047,7 +2074,7 @@
    const torRiga = (b, fin = b.fin !== null && !b.dsq && b.fin <= R.torLim ? Math.round(b.fin * 10) / 10 : null) => Object.assign({ fin, pp: b.pp || 0 },
        b.dsq ? { dsq: true } : {}, b.me && R.need ? { g: R.need } : {},
        b.tLinea !== undefined ? { l: Math.round(b.tLinea * 100) / 100 } : {}, b.tBoa1 !== undefined ? { b: Math.round(b.tBoa1 * 100) / 100 } : {},
@@ -73,7 +72,7 @@ index e17d964..f30e9e4 100644
    function torRegistra(r){ /* il risultato entra nel torneo, una volta per regata */
      tor.ris.push(r);
      stoAgg(tor, tor.ris.length - 1); /* 1.3.37: lo storico dei rivali */
-@@ -2186,7 +2214,7 @@
+@@ -2186,7 +2213,7 @@
    const torRegate = n => n === 1 ? "1 regata" : n + " regate";
    /* 1.3.37 (voce 74, passo 1, docs/PROPOSTA-STORICO-RIVALI.md): lo storico dei rivali con nome, dentro progress.rivali[nome].st, solo mostrato. Si aggiorna una volta per regata
       (torChiudi, protetto da R.torOk); legge il risultato appena entrato in tor.ris, non usa numeri casuali e non cambia la guida: la regata è identica */
@@ -82,7 +81,7 @@ index e17d964..f30e9e4 100644
    function stoAgg(T, k){
      const r = T.ris[k]; if (!r) return;
      T.av.forEach((a, n) => { if (!a.nome || !r[n + 1]) return;
-@@ -2195,7 +2223,8 @@
+@@ -2195,7 +2222,8 @@
        st.n++;
        if (rp && (!mp || rp < mp)) st.dav++; else if (mp && (!rp || rp > mp)) st.die++;
        if (x.x) st.fuori++; else { const d = torDavanti(x.l, r[0].l); if (d === true) st.pDav++; else if (d === false) st.pDie++; }
