@@ -29,7 +29,7 @@ CORSA = """async ([k, seme, acceso]) => {
   sv.rot.spento = true; semina(); sv.simTime = 0; sv.openItem(["r", "t"]);
   const R = sv.R, me = R.boats[0], dt = 1 / 60, snap = [], toasts = []; R.tor = false; let n = 0, durate = [], curPrima = null, prevNeed = R.need || 0, prevPp = 0, prevPen = 0, prevLeg = 0, t0 = performance.now();
   while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf)){
-    const pn = R.need || 0, ppp = me.pp || 0, ppe = me.pen || 0, pl = me.leg;
+    const pn = R.need || 0, ppp = me.pp || 0, ppe = me.pen || 0, pl = me.leg, posPrima = sv.posizione(); /* 1.3.96: posizione anche prima del passo (il Coach la calcola dentro il passo) */
     sv.pilota(dt); sv.run(dt, 1);
     const tt = sv.toast; if (tt && (!toasts.length || toasts[toasts.length - 1][1] !== tt)) toasts.push([R.t, tt]);
     if (R.cr && R.cr.cur && R.cr.cur !== curPrima){ curPrima = R.cr.cur; durate.push([curPrima.testo, curPrima.dur, R.t - curPrima.t0]); }
@@ -38,7 +38,7 @@ CORSA = """async ([k, seme, acceso]) => {
       const dav = R.boats.filter(b => !b.me && b.fin === null).map(b => [b.etich || b.name, sv.distacco ? sv.distacco(b) : null]);
       snap.push({ ...c, ocs: me.ocs, tLinea: me.tLinea ?? null, cop: me.cop || 0, copDa: me.copDa ? (me.copDa.etich || me.copDa.name) : null, sc: -Math.sign(a) * sv.norm180(w.twd - sv.envTwd()), twa: Math.abs(a),
         leg: me.leg, legPrima: pl, need: R.need || 0, needPrima: pn, done: R.done || 0, pp: me.pp || 0, ppPrima: ppp, pen: me.pen || 0, penPrima: ppe,
-        posVero: sv.posizione(), dav, nMarks: R.marks.length }); }
+        posVero: sv.posizione(), posPrima, dav, nMarks: R.marks.length }); }
   }
   const ms = performance.now() - t0;
   return { fin: R.boats.map(b => b.fin), durate, camp: sv.suoni.reg.filter(e => e[1] === 'campanello').length, snap, toasts, ms, rect: R.crRect || null, n: R.cr ? R.cr.log.length : 0 };
@@ -80,7 +80,7 @@ async def main():
                 t = c["testo"]; ok = None; tipo = None
                 if "cono d'ombra" in t: tipo = "cono"; ok = c["cop"] > 0.10 and c["copDa"] is not None and c["copDa"] in t
                 elif "scarso di" in t: tipo = "scarso"; n = int(re.search(r"scarso di (\d+)°", t).group(1)); ok = c["sc"] >= 7 and abs(n - round(c["sc"])) <= 0 and 30 <= c["twa"] <= 75
-                elif t.startswith("Boa girata") or t.startswith("Alla boa"): tipo = "boa"; ok = f"sei {c['posVero']}°" in t
+                elif t.startswith("Boa girata") or t.startswith("Alla boa"): tipo = "boa"; ok = f"sei {c['posVero']}°" in t or f"sei {c['posPrima']}°" in t  # 1.3.96: vale anche la posizione prima del passo (seme 501, regata 2: due barche alla boa a pari distanza, il sorpasso a 1 cm cade nello stesso passo)
                 elif "partito prima" in t: tipo = "ocs"; ok = bool(c["ocs"])
                 elif t.startswith("Bella partenza"): tipo = "partenza"; ok = c["tLinea"] is not None and c["tLinea"] <= 3
                 elif t.startswith("Partenza in ritardo"): tipo = "ritardo"; ok = c["tLinea"] is not None and c["tLinea"] >= 10

@@ -81,3 +81,23 @@ Il banco (`tests/banco_casi.py`, esito in `PROPOSTA-VOCE-139.md`) misura già G7
 **Il caso di Ale è nel banco** (scena `c158`, dal file `regata-20261201-0853` a −1:56; la Rossa avvicinata di 1 m perché il contatto, che fu di striscio, ci sia in tutte le varianti): oggi colpa ad Ale in 15 prove su 15 valide, **per la 13 in 11 e per la 16 in 4** (quando il contatto arriva prima della prua al vento, l'orzata di Ale verso la Rossa conta come 16; l'esonero della 1.3.84 non scatta perché guarda il primo istante della finestra di 5,2 s, quando la Rossa, tenendo la rotta, passava ancora oltre 1 m). G4 si misura qui: con la 138 deve uscire «colpa alla Rossa» anche nelle 4 prove della 16, cioè la 138 deve guardare l'istante in cui Ale **comincia** a manovrare, sia per la 13 sia per la 16.
 
 **Da Ale serve:** il via alla 138 allargata (virate e strambate), oppure solo alla versione per la 13.
+
+## Esito (4 dicembre 2026, Opus; via di Ale: 138 allargata a virate e strambate)
+
+**Il codice** (`js/regate.js`, «regole 15 e 16»; patch `sperimentale/voce-138/v138.patch`, interruttore `V138`, `__sv.v138`): al contatto, se chi prende la colpa (13, 10, 11, 12, 15 o 16) ha **cominciato a girare** negli ultimi T15 s (prua che gira di almeno `W138` = 4°/s, ipotesi nostra) e in quell'istante aveva la precedenza (10, 11 o 12) e l'altra non si teneva lontana (linee di chiglia previste a meno di `MARGINE_14` = 1 m in T15 s, dritte), la colpa va all'altra con la regola di allora. Una storia degli stati ogni 0,25 s per barca (`storiaS`). Vale per giuria e semaforo, non per la guida dei rivali.
+
+**Due correzioni del modello dopo aver visto, dichiarate:** (1) se in quell'istante l'altra **stava già girando** (casi 6 e 92: poggiava per passare dietro) non si esonera: la previsione dritta non dice se si teneva lontana; senza questa il caso 92 passava a «non concorda» e il 6 perdeva la fase della 13. (2) anche la **15** (chi vira costretta e si ritrova davanti con la precedenza appena presa): sui semi di guardia 5 contatti su 38 di G1 restavano a chi virava per la 15.
+
+**Lo strumento F1v** (`tests/banco_f1v.py`, lettore `banco_f1v_leggi.py`): rifatto due volte sui semi di guardia prima di passare la soglia T1, dichiarato: con B di bolina chi vira se ne allontana e non c'erano contatti con l'altra che si teneva lontana; aggiunte B in poppa e B che passa sulla dritta di chi vira. La distanza prevista `d` è calcolata in Python, non dal gioco.
+
+| Criterio | Guardia (25501-26300) | Conferma (26301-27100, mai guardati) |
+| --- | --- | --- |
+| T1 lo strumento vede | 158 contatti con colpa a chi vira, 36 con d < 0,5, 39 con d > 2: sì | 168, 35, 40: sì |
+| **G1** l'altra non si teneva lontana → colpa all'altra (≥ 9 su 10) | 36/36 | **35/35** |
+| **G2** l'altra si teneva lontana → colpa a chi vira (≥ 19 su 20) | 39/39 | **40/40** |
+| G3 fra 0,5 e 2 m (riportato) | colpa all'altra 33 su 83 | 33 su 93 |
+| Gioco senza patch: colpe diverse fra spenta e accesa | 0 | 0 |
+
+**Casi ufficiali (G7, `collaudo_casi`):** **30 passa a «concorda»** (colpa a B, 12, in 16 su 16); 6, 27 e 50 col contatto restano «concorda»; **tutte le altre scene identiche**. **G4, il caso di Ale (`c158`), non passa: «instabile», colpa alla Rossa in 9 prove su 14** (prima 1 su 14). La scena è stata rifatta con prue e velocità del file ogni 0,25 s (la prima faceva virare Ale a velocità piena e la previsione non era quella del file): nel file, all'inizio dell'orzata di Ale (−1:54,35), le linee di chiglia previste passano a **0,96 m**, proprio sul margine di 1 m. Il caso di Ale è al confine: con le piccole varianti del banco la giuria cade da una parte o dall'altra. Non cambio il margine per farlo passare (è quello della voce 105, scelto sui semi).
+
+**Regate intere (G6, giro 47289794926, `misura_r17.py --conf m4 --lungo`, semi 5301-5450, 450 regate):** contatti 542 → 541, colpa del pilota 146 → 145, arrivo mediano −0,2 s, coppie dopo il via 28 → 28, fuori linea 250 → 248, non arrivati 493 → 498. Regole dei contatti: 13 da 63 a 56, 15 da 175 a 170, 16 da 54 a 51; 10 da 114 a 123, 11 da 124 a 128, 12 da 0 a 1: circa 15 contatti su 540 cambiano colpevole.

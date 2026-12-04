@@ -877,6 +877,8 @@
       b.manovra = b.tkP !== undefined && (tk !== b.tkP || vir !== b.virP); b.tkP = tk; b.virP = vir;
       b.storiaH = b.storiaH || [];
       if (!b.storiaH.length || R.t - b.storiaH[b.storiaH.length - 1][0] >= PREC_PASSO){ b.storiaH.push([R.t, b.S.h]); while (b.storiaH.length && R.t - b.storiaH[0][0] > T15 + 1) b.storiaH.shift(); }
+      if (V138 && (!b.storiaS || !b.storiaS.length || R.t - b.storiaS[b.storiaS.length - 1][0] >= PREC_PASSO)){ /* 1.3.96 (voce 138): anche posizione, velocita' e virata, per l'esonero della 43.1(a) */
+        (b.storiaS = b.storiaS || []).push([R.t, b.S.x, b.S.y, b.S.h, b.S.u, vir]); while (R.t - b.storiaS[0][0] > T15 + 1) b.storiaS.shift(); }
     }
     const bs = R.boats;
     for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++){
@@ -913,7 +915,45 @@
   }
   function prua16(b){ const s = b.storiaH; if (!s || !s.length) return null; for (const [t, h] of s) if (R.t - t <= T15 + 1e-9) return h; return s[s.length - 1][1]; }
   // come chiCede, più le regole 15 e 16 nelle regate di Deriva; .base è la precedenza di base (10-13). guida (1.3.56): le decisioni dei rivali, senza la regola 18 (versione B della voce 49, a parte)
+  /* 1.3.96 (voce 138, docs/PROPOSTA-VOCE-138.md §2 e §7; F15 43.1(a), F177 casi 30 e 50): chi prende la colpa (per la 13, la 10, la 11, la 12, la 15 o la 16) ed era
+     in manovra negli ultimi T15 s e' esonerata se, nell'istante in cui ha cominciato a girare, aveva la precedenza sull'altra (10, 11 o 12) e l'altra non si
+     teneva lontana: con tutte e due dritte, prua e velocita' di allora, gli scafi sarebbero passati entro T15 s a meno di MARGINE_14 m (la misura di distScafi).
+     La colpa va all'altra con la regola di allora. Inizio della manovra: andando indietro nella storia, il primo campione da cui la prua gira di almeno
+     W138 gradi al secondo (ipotesi nostra, sopra le correzioni di rotta: 10 gradi in 5,2 s sono 2 gradi/s). Se in quell'istante l'altra stava gia' girando
+     (W138 nell'ultimo mezzo secondo) non si esonera: la previsione dritta non dice se si teneva lontana (casi 6 e 92). Solo giuria e semaforo, non la guida dei rivali.
+     V138 false: come fino alla 1.3.95 */
+  let V138 = true, W138 = 4;
+  function inizioManovra(K){
+    const s = K.storiaS; if (!s || s.length < 2) return -1;
+    let k = s.length - 1, giro = false;
+    for (; k > 0 && R.t - s[k - 1][0] <= T15 + 1e-9; k--){
+      const w = Math.abs(norm180(s[k][3] - s[k - 1][3])) / Math.max(s[k][0] - s[k - 1][0], 1e-6);
+      if (w >= W138) giro = true; else if (giro) return k;
+    }
+    return giro ? k : -1;
+  }
+  function esonero138(K, O){
+    const k = inizioManovra(K); if (k < 0) return null;
+    const sk = K.storiaS[k], SO = O.storiaS || [], m = SO.findIndex(q => Math.abs(q[0] - sk[0]) < 1e-6), so = SO[m]; if (!so) return null;
+    for (let i = Math.max(1, m - 1); i <= m; i++) if (Math.abs(norm180(SO[i][3] - SO[i - 1][3])) / Math.max(SO[i][0] - SO[i - 1][0], 1e-6) >= W138) return null; /* l'altra stava gia' girando (per passare dietro, casi 6 e 92): la previsione dritta non vale, nessun esonero */
+    const fK = { S: { x: sk[1], y: sk[2], h: sk[3], u: sk[4] }, virando: !!sk[5], sconta: K.sconta, ocs: K.ocs, fin: K.fin, dnf: K.dnf };
+    const fO = { S: { x: so[1], y: so[2], h: so[3], u: so[4] }, virando: !!so[5], sconta: O.sconta, ocs: O.ocs, fin: O.fin, dnf: O.dnf };
+    const allora = chiCede(fK, fO); if (allora.cede !== fO || !(allora.regola >= 10 && allora.regola <= 12)) return null;
+    const h2 = BOAT.length / 2, a = fK.S, b = fO.S; let min = 1e9;
+    const fa = [Math.sin(a.h * D2R), -Math.cos(a.h * D2R)], fb = [Math.sin(b.h * D2R), -Math.cos(b.h * D2R)];
+    for (let t = 0; t <= T15 + 1e-9; t += PASSO_ACC){
+      const ax = a.x + fa[0] * a.u * t, ay = a.y + fa[1] * a.u * t, bx = b.x + fb[0] * b.u * t, by = b.y + fb[1] * b.u * t;
+      min = Math.min(min, distSeg(ax - fa[0] * h2, ay - fa[1] * h2, ax + fa[0] * h2, ay + fa[1] * h2, bx - fb[0] * h2, by - fb[1] * h2, bx + fb[0] * h2, by + fb[1] * h2));
+    }
+    return min < MARGINE_14 ? { regola: allora.regola, t0: sk[0], min } : null;
+  }
   function chiCede1516(A, B, guida){
+    const c = chiCede1516v(A, B, guida);
+    if (!V138 || guida || !R.r1516 || !(c.regola >= 10 && c.regola <= 16) || c.regola === 14) return c;
+    const K = c.cede, O = K === A ? B : A, e = esonero138(K, O);
+    return e ? { cede: O, regola: e.regola, base: c.base || c, e138: e } : c;
+  }
+  function chiCede1516v(A, B, guida){
     const base = chiCede(A, B);
     if (!R.r1516 || !(base.regola >= 10 && base.regola <= 13)) return base;
     const z = guida ? null : debito18(A, B); if (z) return { cede: z.deve, regola: 18, base, r183: z.r183 }; /* 1.3.49: regola 18 e 43.1(b), sopra le 10-16 */

@@ -4,7 +4,8 @@
 #   K1: nessuna scena «da rifare» (ogni scena ha almeno 14 prove valide su 16: la scena è successa come scritta; è geometria, non giuria).
 #   K2: ogni scena ha lo stesso esito e le stesse colpe del riferimento. Se cambia, la giuria è cambiata: va bene solo se la modifica lo voleva, e
 #       allora si rifà il riferimento (--salva) dicendolo nel CHANGELOG.
-#   K3: le lacune note (c30, c51c) restano «NON concorda» finché la giuria non le corregge apposta (proposta 138, voce 140).
+#   K3: le lacune note restano «NON concorda» finché la giuria non le corregge apposta: c51c (voce 140). c30 tolta con la 1.3.96 (voce 138: la 43.1(a)
+#       per chi cambia mure costretta la corregge, ora deve concordare).
 # Uso: python tests/collaudo_casi.py [--salva] [--da USCITA_DI_BANCO_CASI]   (BROWSER=firefox; RADICE=copia del gioco). Circa 10 minuti sul PC.
 import collections, json, os, pathlib, subprocess, sys
 QUI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(QUI))
@@ -31,8 +32,9 @@ mancano = [k for k in rif if k not in oggi]
 for k in diverse: print(f"  CAMBIATA {k}: prima {rif[k]['esito']} {rif[k]['colpe']}, ora {oggi[k]['esito']} {oggi[k]['colpe']}")
 if diverse or mancano: falli.append(f"K2: {len(diverse)} scene diverse dal riferimento {diverse}" + (f", mancano {mancano}" if mancano else ""))
 if len(oggi) < len(rif) or not oggi: falli.append(f"K2: misurate {len(oggi)} scene su {len(rif)} (la misura non vale)")
-k3 = {k: oggi.get(k, {}).get("esito") for k in ("c30", "c51c")}
+k3 = {k: oggi.get(k, {}).get("esito") for k in ("c51c",)}
 if any(v != "NON concorda" for v in k3.values()): falli.append(f"K3: lacune note {k3}")
+if oggi.get("c30", {}).get("esito") != "concorda": falli.append(f"K3: c30 {oggi.get('c30', {}).get('esito')} (dalla 1.3.96 deve concordare)")
 tot = collections.Counter(v["esito"] for v in oggi.values())
 print("ESITO:", f"OK ({len(oggi)} scene uguali al riferimento: {dict(tot)})" if not falli else "FALLITO, " + "; ".join(falli))
 sys.exit(1 if falli else 0)
