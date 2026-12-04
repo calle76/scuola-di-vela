@@ -121,3 +121,4 @@ Il gioco sta diventando una carriera contro rivali che si conoscono. Il mio cons
 - **Voce 139 (chiusa il 4 dic):** banco della giuria coi casi ufficiali di World Sailing (`tests/banco_casi.py`, `collaudo_casi.py`), 32 scene. `PROPOSTA-VOCE-139.md` «Esito».
 - **Voce 138 (chiusa il 4 dic):** 43.1(a) per chi vira, stramba o cambia rotta costretta, nella 1.3.96. Conferma F1v 35/35 e 40/40; caso 30 concorda; il caso di Ale resta incerto (0,96 m sul margine di 1 m). `PROPOSTA-VOCE-138.md` «Esito».
 - **Voce 139b (chiusa il 4 dic):** boa di poppa nel banco dei casi, scene 75, 2, 59 (concordano); 25, 12, 63 non entrate. Resto (95, 114, 118, 146, 147, 149) nella 139c.
+- **Voce 140 (chiusa il 4 dic):** giuria che riesamina: A nella 1.3.97-1.3.98 (spazio per reagire, giuria che esamina 2,5 s, correzione della 138), B nella 1.3.99 (43.1(b) alla boa, caso 93 da 1 a 11 su 16), C nella 1.4.0 (terza barca che costringe, caso 51 14/16). `PROPOSTA-VOCE-140.md`.

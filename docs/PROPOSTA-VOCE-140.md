@@ -107,3 +107,7 @@ Modello come nel §2, con «lontano dalla boa» = la prua si è allontanata dall
 | C4 | Regate intere (450, semi 5451-5600): contatti con la colpa a una terza barca | solo riportati; contatti totali e arrivo mediano entro ±2% |
 | C5 | Collaudi: `invarianti`, `contatto_vero`, `giri`, `regole_15_16`, `431a`, `riquadro_bandiere`, `coach_regata`, `registratore_barche` | verdi, o cambiati solo dove C4 dice perché |
 | C6 | Lo strumento vede: in c51c la terza barca è stata trovata (contatore) | in ogni prova con contatto MW-ML |
+
+### Esito della parte C (4 dicembre 2026, Opus, 1.4.0)
+
+C1 c51c concorda 14/16 (prima 0/16); C2 c51v 16/16 a MW; C3 identiche; C4 1 contatto cambiato su 501, totali uguali; C5 verdi nei due browser. Tutti i criteri raggiunti. **Cambio dichiarato dopo i primi giri:** il controllo della 138, preso com'era, scartava W perché stava già girando (e dritta passava a 1,32 m): per la terza barca la virata verso K non scarta e la previsione la fa continuare a girare (fino a G_MAX). Con questo la voce 140 è chiusa (A, B, C).
