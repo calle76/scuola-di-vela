@@ -12,13 +12,13 @@ Lista e documenti in ordine prima di cominciare.
 | --- | --- | --- | --- |
 | 112 | **Pulizia degli interruttori delle misure:** fatta la scelta del 4 dic: V106, V122, V108 (decisi, accesi) restano perché servono al banco (`banco_tocchi.py --v106`) e a quattro mutanti (i1, m04, m05, m03); V105A/B servono alla 105 aperta. Si toglie insieme alla 114, quando quelle righe si riscrivono comunque | — | Sonnet |
 
-## Fase 1 — Giuria giusta (chiusa il 4 dic: 139, 138, 140 fatte; 144 lasciata così da Ale, sotto «Idee per dopo»)
+## Fase 1 — Giuria giusta (139, 138, 140 fatte il 4 dic; 144 lasciata così da Ale, sotto «Idee per dopo»; resta la 100, prima della 114 A per scelta di Ale)
 
 È il metro con cui si misura tutto il resto: prima il banco coi casi ufficiali, poi le correzioni. **139 fatta il 4 dic; 138 fatta il 4 dic (1.3.96: 43.1(a) per chi vira o cambia rotta costretta; il caso di Ale resta sul margine)** (`PROPOSTA-VOCE-139.md` «Esito»; `tests/collaudo_casi.py`): 31 scene da 24 casi, 21 concordano, 5 no, 3 no perché il gioco giudica solo i contatti, 2 instabili.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 100 | **Regola 17 riaperta** (oss. 159, 4 dic): la Verde si affianca da dietro sottovento ad Ale dopo la boa, orza di 49° verso di lui e la colpa va ad Ale per la 11; con la 17 sarebbe della Verde. Il 28 nov era chiusa perché nelle regate simulate cambiava 1 colpa su 900, mai del pilota (che non si fa superare così). Insieme: la guida che «cedendo» orza verso l'altra, e la regola 12 citata come 15 (terzo contatto dell'oss. 159). Prima la proposta | `archivio/PROPOSTA-REGOLA-17.md`, `PROPOSTA-BANCO-PRECEDENZE.md` | Opus |
+| 100 | **Regola 17 riaperta** (oss. 159, 4 dic): la Verde si affianca da dietro sottovento ad Ale dopo la boa, orza di 49° verso di lui e la colpa va ad Ale per la 11; con la 17 sarebbe della Verde. Il 28 nov era chiusa perché nelle regate simulate cambiava 1 colpa su 900, mai del pilota (che non si fa superare così). Insieme: la guida che «cedendo» orza verso l'altra, e la regola 12 citata come 15 (terzo contatto dell'oss. 159). **Proposta scritta (4 dic):** A cause nel banco (scene `c159`, `c159b`), B giuria con rotta propria stimata uguale per tutti e margine G17 10°, C guida dei rivali, D testo della 12; aspetta il via | `PROPOSTA-VOCE-100.md`, `archivio/PROPOSTA-REGOLA-17.md`, `PROPOSTA-BANCO-PRECEDENZE.md` | Opus |
 
 ## Fase 2 — Partenza ordinata
 

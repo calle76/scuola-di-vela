@@ -281,3 +281,4 @@ Da prendere **prima** di cominciare il livello a cui servono.
 - **4 dic 2026 (Ale), voce 125 (danni):** se il danno negli urti entra in Deriva, deve restare anche nei livelli dopo, con la soglia trovata per ogni barca; non si chiede un numero unico per tutte le barche (corregge come era scritta la voce 125 il 1° dic).
 - **4 dic 2026 (Ale), voce 144:** «Continua se hai cominciato»: via alla 144 (prova dello spazio: ultimo cambio di rotta verso l'altra, ostacoli), proposta in `PROPOSTA-VOCE-144.md`.
 - **4 dic 2026 (Ale), voce 144:** «la lascio così»: non entra, resta l'idea per riprovare (`PROPOSTA-VOCE-144.md` «Esito»); la fase 1 del piano è chiusa, si passa alla 114 A (prima la proposta).
+- **4 dic 2026 (Ale), voce 100:** la regola 17 (riaperta dall'oss. 159) si fa **prima della 114 A**: è della giuria, il metro su cui si tarano i rivali.
