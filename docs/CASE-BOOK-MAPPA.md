@@ -69,3 +69,5 @@ Legenda della colonna «nel gioco»: **sì** la giuria del gioco lo fa già; **n
    - **Caso 88:** «tenersi lontano» non vuol dire solo «non toccarsi». Il gioco oggi giudica solo i contatti: passare a pochi centimetri senza toccarsi non costa niente. È una scelta di semplicità che va dichiarata nelle lezioni (oggi le lezioni parlano di «evitare il contatto»).
    - **Caso 123 e 26:** chi ha la precedenza e poteva evitare l'urto infrange la 14; nel regolamento è esonerata solo se non ci sono danni (43.1(c)), e nel gioco i danni non esistono (voce 125, idea dei danni negli urti).
 3. **Per i testi del Coach:** quando la giuria decide, il Coach può dire «come nel Caso 30 di World Sailing» (con parole nostre): dà autorità alle decisioni e insegna dove trovare le regole vere.
+
+**139b (4 dic):** aggiunte le scene 75, 2 e 59 alla boa di poppa (tutte concordano); 25, 12, 63 non entrate (motivi in `PROPOSTA-VOCE-139.md`). Banco: 35 scene, 28 concordano.

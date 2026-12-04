@@ -120,3 +120,4 @@ Il gioco sta diventando una carriera contro rivali che si conoscono. Il mio cons
 - **Voce 108 (chiusa il 30 nov):** il rivale in colpa si stacca dopo un contatto, variante «margine 1», nella 1.3.91; partenze fuori linea in più accettate da Ale. `sperimentale/voce-108-bis/LEGGIMI.md`.
 - **Voce 139 (chiusa il 4 dic):** banco della giuria coi casi ufficiali di World Sailing (`tests/banco_casi.py`, `collaudo_casi.py`), 32 scene. `PROPOSTA-VOCE-139.md` «Esito».
 - **Voce 138 (chiusa il 4 dic):** 43.1(a) per chi vira, stramba o cambia rotta costretta, nella 1.3.96. Conferma F1v 35/35 e 40/40; caso 30 concorda; il caso di Ale resta incerto (0,96 m sul margine di 1 m). `PROPOSTA-VOCE-138.md` «Esito».
+- **Voce 139b (chiusa il 4 dic):** boa di poppa nel banco dei casi, scene 75, 2, 59 (concordano); 25, 12, 63 non entrate. Resto (95, 114, 118, 146, 147, 149) nella 139c.

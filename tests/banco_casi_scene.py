@@ -235,6 +235,31 @@ def _c93b(j):  # come c93 ma alla boa: W vira da mure a sinistra a mure a dritta
 scena(id="c93b", specchio=False, rif="boa", caso=93, regole="11, 15, 16, 18.3, 43.1(b)", dur=12, barche=_c93b, atteso={"contatto": ["W", "L"], "colpa": "L", "r": [15, 16]},
       breve="W vira nella zona sulle mure a dritta lasciando spazio fra sé e la boa; L da dietro ci passa, si sovrappone sottovento e orza subito colpendo W. Ufficiale: colpa a L (15 e 16): W le dava lo spazio della 18.3 e L non navigava dentro quello spazio.",
       lacuna="nel gioco, col debito della 18 aperto la colpa è sempre di chi deve lo spazio: non si giudica se l'altra naviga dentro lo spazio (commento della regola 18 in js/regate.js)")
+# ---- 139b: boa di poppa (rif «boa2»: origine nella boa sottovento, da lasciare a sinistra; le barche arrivano dall'alto, y > 0) ----
+# Senza i disegni del Case Book (non letti): posizioni e prue ricostruite dal testo dei fatti. Ritocchi della geometria solo per far nascere il contatto
+# fra le barche e nella fase che il caso descrive, MAI guardando la colpa (dichiarati nella scena).
+# Caso 25 (boa di poppa, IW resta bassa dopo la boa e OL orza di 30°): non entra. Tre stesure provate il 4 dic: o nessun contatto (scafi a 0,2-1,6 m) o contatto
+# mentre girano ancora la boa, mai nella fase del caso (dopo l'orzata di OL). Nel caso tocca il boma di IW, che nel gioco non c'è: scena non riproducibile con
+# i soli scafi. Nella terza stesura avevo già visto i verdetti della seconda (OL 16 in 6 prove su 8, IW 11 in 2): per questo non si ritocca oltre.
+def _c75(j):  # S (mure a dritta, interna, poco avanti) e P (mure a sinistra, esterna) in poppa verso la boa di poppa; S entrando nella zona orza di 45° in tre lunghezze, P non fa niente
+    S = B("S", (-2.5, 16.0), -175, 2.3, [(1.5 + j.u(-0.3, 0.3), -130, 8, None)])
+    P = B("P", (-5.5, 15.5), 175, 2.3)
+    return [S, P]
+scena(id="c75b", specchio=False, rif="boa2", caso=75, regole="10, 16.1, 18.2(a)(1), 18.4", dur=12, barche=_c75, atteso={"contatto": ["S", "P"], "colpa": "P", "r": [10, 18]},
+      breve="Boa di poppa da lasciare a sinistra: S mure a dritta interna, P mure a sinistra esterna; S entrando nella zona orza gradualmente di circa 45° in tre lunghezze, P non reagisce e c'è contatto. Ufficiale: colpa a P (10); S non infrange la 16.1 (P aveva spazio) né la 18.4.")
+def _c2(j):  # A e B al lasco mure a sinistra verso una boa da lasciare a sinistra (nel caso a dritta: specchiato); B libera dietro entra per prima nella zona, A libera davanti ma più lontana
+    # dalla boa (più sopravento); A poggia verso la boa, finisce dietro-fuori, è più veloce e urta la poppa di B. Le strambate del caso non ci sono (semplificazione dichiarata)
+    Bb = B("B", (-9.5, 9.5), 135, 2.6)
+    A = B("A", (-9.5 + 0.71 * 1.0 + 0.71 * 11.0, 9.5 - 0.71 * 1.0 + 0.71 * 11.0), 135, 3.1, [(0.5, 200 + j.u(-5, 5), 15, 3.2)])
+    return [A, Bb]
+scena(id="c2b", specchio=False, rif="boa2", caso=2, regole="12, 14, 15, 18.2(a)(2), 43.1(c)", dur=14, barche=_c2, atteso={"contatto": ["A", "B"], "colpa": "A", "r": [12, 18]},
+      breve="Verso la boa B, libera dietro, entra per prima nella zona; A, libera davanti ma più lontana dalla boa, le deve lo spazio. A va verso la boa, finisce dietro, è più veloce e urta la poppa di B. Ufficiale: colpa ad A (12 e 18.2(a)(2)).")
+def _c59(j):  # boa di poppa: D in poppa fuori dalla zona, al traverso della boa, gira per girarla; E dietro di lei ma già nella zona resta interna; D la urta (nel caso non c'è contatto: aggiunto)
+    D = B("D", (-14.0, 0.0), 180, 2.3, [(0.4 + j.u(-0.2, 0.2), 70, 20, 2.6)])
+    E = B("E", (-11.0, 5.7), 180, 2.3, [(2.4, 70, 20, 2.6)])
+    return [D, E]
+scena(id="c59c", specchio=False, rif="boa2", caso=59, regole="18.2(a)(2)", dur=10, barche=_c59, atteso={"contatto": ["D", "E"], "colpa": "D", "r": [18]},
+      breve="Boa di poppa: E, libera dietro a D ma già nella zona quando D ne è ancora fuori; D al traverso della boa gira verso di lei e E si trova sovrapposta all'interno. Ufficiale: D deve lo spazio a E (18.2(a)(2)); il contatto è aggiunto qui: colpa a D (18).")
 # ---- casi giocati (non del Case Book) ----
 def _c158(j):  # oss. 158, regata di Ale del 1/12 alle 8:53 (registrazioni/regata-20261201-0853-intera.txt), da -1:56 (t = 0 qui) al contatto a -1:51,6.
     # Vento da 46°. Prue e velocità lette dal file ogni 0,25 s circa (le righe S e B), posizioni del primo istante portate nel sistema del vento con Ale

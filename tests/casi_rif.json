@@ -251,6 +251,30 @@
    "W 18": 5
   }
  },
+ "c75b": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "P 18": 16
+  }
+ },
+ "c2b": {
+  "esito": "concorda",
+  "ok": 16,
+  "val": 16,
+  "colpe": {
+   "A 18": 16
+  }
+ },
+ "c59c": {
+  "esito": "concorda",
+  "ok": 15,
+  "val": 15,
+  "colpe": {
+   "D 18": 15
+  }
+ },
  "c158": {
   "esito": "instabile",
   "ok": 11,

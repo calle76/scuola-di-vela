@@ -20,11 +20,11 @@ SCENA = """([P]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.openItem([
   const R = sv.R, D = Math.PI / 180, me = R.boats[0], av = R.boats.filter(b => !b.me), twd = sv.windAt(0, 0).twd, dt = 1 / 60;
   R.t = 120; R.phase = "race";
   const up = [Math.sin(twd * D), -Math.cos(twd * D)], lat = [Math.cos(twd * D), Math.sin(twd * D)], n1 = a => ((a % 360) + 540) % 360 - 180;
-  const ref = P.rif === "boa" ? { x: R.mark.x, y: R.mark.y } : { x: R.mark.x - up[0] * 400, y: R.mark.y - up[1] * 400 }; /* rif «boa»: scene della regola 18, origine nella boa di bolina (da lasciare a sinistra) */
+  const ref = P.rif === "boa" ? { x: R.mark.x, y: R.mark.y } : P.rif === "boa2" ? (() => { const m2 = { x: R.mark.x - up[0] * 300, y: R.mark.y - up[1] * 300, out: (twd + 180) % 360, round: true }; R.marks = [R.mark, m2]; return { x: m2.x, y: m2.y }; })() : { x: R.mark.x - up[0] * 400, y: R.mark.y - up[1] * 400 }; /* 139b: rif «boa2», una boa di poppa 300 m sotto quella di bolina, da lasciare a sinistra (come la seconda del triangolo); le barche sono sul lato 2 */ /* rif «boa»: scene della regola 18, origine nella boa di bolina (da lasciare a sinistra) */
   const W = (x, y) => ({ x: ref.x + lat[0] * x + up[0] * y, y: ref.y + lat[1] * x + up[1] * y });
   const slot = { A: av[0], B: av[1], C: av[2], G: me }, usati = P.barche.map(q => slot[q.k]);
   const put = (b, p, h, u) => { Object.assign(b.S, { x: p.x, y: p.y, h: (h + 360) % 360, u, r: 0, heel: 0, capsized: false });
-    Object.assign(b, { leg: 1, ocs: false, goStart: true, fin: null, dnf: false, rnd: 0, side: Math.sign(n1(twd - h)), boardT: 0, boardMax: 999, virando: false });
+    Object.assign(b, { leg: P.rif === "boa2" ? 2 : 1, ocs: false, goStart: true, fin: null, dnf: false, rnd: 0, side: Math.sign(n1(twd - h)), boardT: 0, boardMax: 999, virando: false });
     if (b.ctl){ b.ctl.sheet = 0.15; b.ctl.tiller = 0; } };
   let far = 1; for (const b of R.boats) if (!usati.includes(b)) put(b, { x: ref.x + 5000 + 300 * far++, y: ref.y + 5000 }, twd - 50, 0);
   const st = P.barche.map(q => ({ x: q.x, y: q.y, h: q.h, u: q.u, ht: q.h, w: 0, ut: q.u, k: 0 }));
