@@ -13,8 +13,8 @@ for f in sys.argv[1:]:
 semi = sorted({r["seme"] for r in R}); print(f"scene: {len(R)} (semi {semi[0]}-{semi[-1]})" if R else "nessuna scena")
 def primo(c): return c["cont"][0] if c["cont"] else None
 def fascia(d): return "G1 d<0,5" if d < 0.5 else "G2 d>2" if d > 2 else "G3 0,5-2"
-for tipo in ("vira", "poggia"):
-    T = [r for r in R if r["tipo"] == tipo]; print(f"\n== {tipo}: {len(T)} scene, con contatto (gioco com'è) {sum(1 for r in T if primo(r['senza']))}")
+for tipo, andB in (("vira", "bolina"), ("vira", "poppa"), ("vira", "passa"), ("poggia", "bolina"), ("poggia", "poppa"), ("poggia", "passa")):
+    T = [r for r in R if r["tipo"] == tipo and r.get("andB", "bolina") == andB]; tipo = tipo + ", B di " + andB; print(f"\n== {tipo}: {len(T)} scene, con contatto (gioco com'è) {sum(1 for r in T if primo(r['senza']))}")
     tab = collections.defaultdict(collections.Counter)
     for r in T:
         s, c = primo(r["senza"]), primo(r["con"])
