@@ -1,0 +1,37 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -887,7 +887,7 @@
+       const base = chiCede(A, B), ha = base.cede === A ? B : A, p = R.prec[key];
+       if (!p){ R.prec[key] = { ha, t: -1e9, autore: null, reg: base.regola }; continue; }
+       if (p.ha !== ha){ const autore = A.manovra !== B.manovra ? (A.manovra ? A : B) : A.manovra ? null : V99 && p.reg === 11 && base.regola === 11 ? autoreLato(A, B) : (A.S.u >= B.S.u ? A : B);
+-        R.prec[key] = { ha, t: R.t, autore, reg: base.regola }; }
++        R.prec[key] = { ha, t: R.t, autore, reg: base.regola, regPrima: p.reg }; } /* 1.4.2 (voce 100 D): la regola di prima, per il testo del verdetto */
+       else p.reg = base.regola;
+       /* 1.3.84 (voce 105, 43.1(a)): ogni PREC_PASSO s, per gli ultimi T15 + 1 s, la prua di chi ha la precedenza e se l'altra si teneva lontana da lei */
+       const q = R.prec[key];
+@@ -1019,6 +1019,16 @@
+     if (best) R.n140c = (R.n140c || 0) + 1; /* per il banco (C6) */
+     return best ? { cede: best.Z, regola: best.e.regola, base: cc, e140c: { k: K, z: best.Z } } : null;
+   }
++  /* 1.4.2 (voce 100 D, docs/archivio/PROPOSTA-VOCE-100.md, oss. 159): chi arriva da dietro, staccata, e tocca l'altra proprio mentre la sua prua passa la poppa
++     dell'altra, diventa «affiancata» nell'istante dell'urto; la memoria delle precedenze le da' la precedenza (autore lei, la piu' veloce) e la giuria la
++     condannava citando la 15. Se l'affiancamento e' nato da meno di T12_URTO s e prima valeva la 12, il verdetto cita la 12. Solo il testo: la colpa non cambia,
++     e la guida dei rivali e il semaforo non lo usano. T12_URTO = 0,5 s, ipotesi nostra (a 0,6 m/s di differenza, 0,3 m di prua oltre la poppa). */
++  const T12_URTO = 0.5;
++  function testo12(A, B, c){
++    if (!c || c.regola !== 15 || !R.prec) return c;
++    const i = R.boats.indexOf(A), j = R.boats.indexOf(B), p = R.prec[Math.min(i, j) + "-" + Math.max(i, j)];
++    return p && p.regPrima === 12 && p.autore === c.cede && p.ha === c.cede && R.t - p.t < T12_URTO ? Object.assign({}, c, { regola: 12, d100: true }) : c;
++  }
+   function chiCede1516(A, B, guida){
+     let c = chiCede1516v(A, B, guida);
+     if (guida || !R.r1516) return c;
+@@ -1410,7 +1420,7 @@
+       R.contacts[key] = simTime; (R.contInfo || (R.contInfo = {}))[key] = { t: R.t, sep: 0 }; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); if (TOAST_LOG) (R.contGiro = R.contGiro || {})[key] = g; /* voce 123: in quale giro di spinta e' nato (0 = dal moto, piu' di 0 = dalla spinta di un'altra coppia), solo #collaudo */ /* R.tocchi: per il banco (voce 106, solo #collaudo) */
+       if (TOAST_LOG) (R.contLog = R.contLog || []).push({ t: R.t, i, j, vir: [A, B].map(x => x.virT === undefined ? 1e9 : R.t - x.virT), go: [A, B].map(x => x.tGo === undefined ? 1e9 : R.t - x.tGo) }); // 1.3.11: per le misure (solo #collaudo)
+       // mure di ciascuna col vento nel suo punto
+-      let cc = chiCede1516(A, B); { const c3 = esonero140c(A, B, cc); if (c3) cc = c3; } const guilty = cc.cede; // 1.3.10: con le regole 15 e 16 nelle regate di Deriva; 1.4.0: o la terza barca che ha costretto (140 C)
++      let cc = chiCede1516(A, B); { const c3 = esonero140c(A, B, cc); if (c3) cc = c3; } cc = testo12(A, B, cc); const guilty = cc.cede; // 1.3.10: con le regole 15 e 16 nelle regate di Deriva; 1.4.0: o la terza barca che ha costretto (140 C)
+       (R.contColpa = R.contColpa || {})[key] = { g: guilty, r: cc.regola, e140c: !!cc.e140c }; /* 1.3.46 (voce 55): chi ha la colpa del contatto, per il registratore */
+       if (R.contLog){ const z = R18; R18 = false; const c0 = chiCede1516(A, B); R18 = z; /* 1.3.49: per collaudo_regola18 (solo #collaudo): colpa con e senza la regola 18, distanza dalla boa */
+         Object.assign(R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty), r: cc.regola, g0: c0.cede === A ? i : j, r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }

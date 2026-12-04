@@ -304,3 +304,11 @@ def _c158(j):  # oss. 158, regata di Ale del 1/12 alle 8:53 (registrazioni/regat
 scena(id="c158", specchio=False, caso=158, regole="13, 10, 43.1(a)", dur=6, barche=_c158, atteso={"contatto": ["A", "R"], "colpa": "R", "r": [10]},
       breve="Oss. 158 (regata di Ale, 1/12 8:53): Ale mure a dritta orza e vira perché la Rossa, mure a sinistra in poppa, non si teneva lontana (tenendo la rotta gli scafi passavano a 0,3-0,4 m); contatto con Ale prua al vento. Lettura nostra coi casi 30 e 50: colpa alla Rossa (10).",
       lacuna="43.1(a) solo sulla 16 nel gioco: oggi colpa ad Ale per la 13 (è la voce 138)")
+
+def _c159b(j):  # oss. 159, terzo contatto (voce 100 D): la Viola di bolina mure a dritta, lenta (1,1 nodi); la Rossa dietro con le stesse mure, più veloce
+    # (2,3 nodi), quasi nella sua scia: 0,4 m sottovento (dubbio: 0,2-0,6 m), la prua parte 2,5 m dietro la poppa della Viola (dubbio 2-3 m). Numeri dal file della regata.
+    V = B("V", (0, 0), -45, 0.57); R_ = B("R", punto(0, 0, -45, avanti=-(4.2 + j.u(2.0, 3.0)), sottov=j.u(0.2, 0.6)), -45, 1.18)
+    return [V, R_]
+scena(id="c159b", specchio=False, caso=None, regole="12, 15", dur=12, barche=_c159b, atteso={"contatto": ["R", "V"], "colpa": "R", "r": [12]},
+      breve="Oss. 159, terzo contatto (regata di Ale, 4/12 19:50): la Rossa, staccata dietro la Viola e più veloce, la tocca da dietro quasi nella scia. Colpa alla Rossa; la regola è la 12 (l'affiancamento nasce nell'urto).",
+      lacuna="voce 100 D: oggi citata la 15 (l'affiancamento di un istante cambia la precedenza, autore la più veloce)")
