@@ -1,0 +1,21 @@
+diff --git a/js/regate.js b/js/regate.js
+index 5333bc3..5862a45 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -95,6 +95,7 @@
+   const START_GAP = 20, START_CPA = 14;
+   const AGGRO_OFF = 15; // metri: sotto questa distanza l'aggressiva smette di stringere (spirito della regola 16)
+   const HOLD_S = -1; // in partenza si aspetta e si parte mure a dritta (precedenza): virare da fermi al via non riesce, e puntando un punto dritto controvento la barca zigzagava
++  let V114P = true; /* 114 A terza strada, docs/PROPOSTA-VOCE-114A.md: posti sulla linea secondo dove si nasce; spento finche' non e' misurato */
+   function startSpots(n, cd = opt.countdown){
+     // in coordinate del vento una barca mure a sinistra (s = 1) avanza verso +x, una mure a dritta verso -x
+     const ok = (a, c) => {
+@@ -219,6 +220,8 @@
+     R.boats.push(me);
+     if (es && es.def.boa){ R.phase = "race"; me.leg = 1; }
+     const slots = (nAv > 3 ? [-28, -14, 0, 14, 28].slice(0, nAv) : [-24, 2, 24]).sort(() => Math.random() - 0.5);
++    if (V114P && liv !== "nessuno"){ /* 1.4.2 (voce 114 A, terza strada): il posto sulla linea va a chi nasce da quella parte (da sinistra a destra in coordinate del vento), cosi' a -180 s nessuno attraversa il campo; il sorteggio resta per non cambiare le estrazioni dopo */
++      const ord = flotta.map((_, k) => k).sort((a, c) => spots[a + 1].x - spots[c + 1].x), su = [...slots].sort((a, c) => a - c); ord.forEach((k, i) => { slots[k] = su[i]; }); }
+     const aggro = sorteggiaAggressiva(liv, nAv);
+     (liv === "nessuno" ? [] : flotta).forEach((look, k) => {
+       const spot = spots[k + 1];
