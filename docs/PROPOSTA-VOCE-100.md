@@ -80,3 +80,19 @@ Opus. Passo A (solo banco, il gioco non cambia), poi B con le sue misure (un gir
 ## Fonti
 
 F15 (World Sailing, RRS 2025-2028): regola 17, definizioni di rotta propria e di zona, 43.1(a), lette nella copia locale il 4 dicembre 2026. F177 (Case Book 2025-2028): casi 7, 13, 14, 46, 134, letti nella copia locale lo stesso giorno.
+
+## Esito del passo A (4 dicembre 2026, Opus; via di Ale «Via 100 A»; il gioco non cambia)
+
+Letto il file della regata (`registrazioni/regata-20261204-1950-intera.txt`, righe S e B a 10 al secondo) e il codice (`js/regate.js`, 1.4.0). Le scene `c159` e `c159b` nel banco **non le ho fatte**: le cause sono venute fuori dal file e dal codice, e la `c159b` serve solo come collaudo della parte D, se partirà.
+
+**1. Il contatto di Ale (M2): la regola 17 non cambierebbe il verdetto.** L'oss. 159 partiva da un dato sbagliato: la Verde **non aveva girato la boa**. Il file la dà sul lato 1 (bolina) fino a 399,3 s, 34 s dopo Ale (365,4 s). Al contatto (371,9 s) la Verde è a circa 19 m dalla boa, a est e sottovento: per arrivarci deve orzare e virare. La sua rotta propria quindi è **più all'orza** della rotta che teneva. L'orzata da 129° a 81° dal vento (369-371 s) andava verso la rotta propria, non oltre: con la 17 la colpa resterebbe ad Ale. Il verdetto di oggi (11, con la 16.1 «spazio lasciato») resta.
+- Da correggere anche un numero dell'oss. 159: Ale poggia di **28°** (da 122° a 150° dal vento) fra 368,6 e 370,3 s, verso la Verde, e comincia a orzare (barra −78) a 370,4 s. L'osservazione diceva 20° fra 369,0 e 369,5 s.
+
+**2. Perché la Verde «cedendo» orza verso Ale (dal codice, confermato dai numeri del file).** In `cedeAvv1b` chi deve cedere prova gli scarti (15, 28, 45, 60°) **partendo dalla rotta che vuole**, che per la Verde era la bolina mure a dritta, perché la boa è sopravento. Gli scarti possibili vanno quindi da circa 64° a 114° dal vento (bolina dei principianti 49-54° più lo scarto). La Verde però era più poggiata, a 122-141°, dopo aver lasciato spazio ad Ale alla boa. Qualunque scarto scelga è un'orzata, cioè un giro verso Ale. I numeri del file tornano: 109° a 370,0 s (bolina + 60) e 81° a 371,0 s (bolina + 28). Non ho capito, invece, perché la Verde fosse scesa a 129° proprio fra 368 e 369 s: probabilmente un altro pezzo della guida (lo spazio alla boa, regola 18), che dal file non si vede. **È un difetto della guida dei rivali, non della giuria**: va con la 105 o con la 114 (macchina a stati: «cedo a X» non deve mai girare verso X).
+
+**3. Il terzo contatto (Rossa-Viola, −29,4 s): causa trovata.** La Rossa **vira** (non stramba) da mure a sinistra a mure a dritta fra −36 e −34 s e finisce dietro la Viola, più veloce (2,3 contro 1,1 nodi), quasi nella sua scia (0,4 m di lato). Al contatto la prua della Rossa ha appena passato la linea della poppa della Viola: per un istante sono «affiancate». La memoria delle precedenze (`aggiornaPrecedenze`) segna allora un cambio di precedenza per la regola 11, con autore la barca più veloce, cioè la Rossa, e la 15 dà la colpa a lei. **Colpevole giusto, regola sbagliata nel testo:** chi tocca da dietro perché è più veloce dovrebbe essere citata con la 12. La correzione D (solo testo) resta piccola.
+
+**Cosa ne segue per la voce 100 (consiglio di Claude, decide Ale):**
+- **B e C non hanno più un caso vero.** La 17 col giocatore resta a zero casi su tutte le misure (900 regate, banco F3s, e ora l'oss. 159 riletta). Consiglio: **richiudere la 100 senza la B e la C**, come il 28 novembre, e riaprirla solo con un caso vero riletto sul file.
+- **D (testo della 12):** consiglio di farla. È una correzione piccola, il colpevole non cambia; collaudo con la scena `c159b` nel banco.
+- **Il difetto della guida (punto 2)** va nella 114 (fase 5), come esempio da rifare nel banco: «chi cede non gira verso l'altra».

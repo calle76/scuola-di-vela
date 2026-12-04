@@ -18,7 +18,7 @@ Lista e documenti in ordine prima di cominciare.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 100 | **Regola 17 riaperta** (oss. 159, 4 dic): la Verde si affianca da dietro sottovento ad Ale dopo la boa, orza di 49° verso di lui e la colpa va ad Ale per la 11; con la 17 sarebbe della Verde. Il 28 nov era chiusa perché nelle regate simulate cambiava 1 colpa su 900, mai del pilota (che non si fa superare così). Insieme: la guida che «cedendo» orza verso l'altra, e la regola 12 citata come 15 (terzo contatto dell'oss. 159). **Proposta scritta (4 dic):** A cause nel banco (scene `c159`, `c159b`), B giuria con rotta propria stimata uguale per tutti e margine G17 10°, C guida dei rivali, D testo della 12; aspetta il via | `PROPOSTA-VOCE-100.md`, `archivio/PROPOSTA-REGOLA-17.md`, `PROPOSTA-BANCO-PRECEDENZE.md` | Opus |
+| 100 | **Regola 17 riaperta** (oss. 159, 4 dic): la Verde si affianca da dietro sottovento ad Ale dopo la boa, orza di 49° verso di lui e la colpa va ad Ale per la 11; con la 17 sarebbe della Verde. Il 28 nov era chiusa perché nelle regate simulate cambiava 1 colpa su 900, mai del pilota (che non si fa superare così). Insieme: la guida che «cedendo» orza verso l'altra, e la regola 12 citata come 15 (terzo contatto dell'oss. 159). **Passo A fatto (4 dic):** la Verde non aveva girato la boa: la 17 non cambierebbe il verdetto (oss. 159 corretta); il terzo contatto è citato con la 15 per l'affiancamento nell'istante dell'urto. **Ale: richiudere la 100 senza B e C, fare la D (testo della 12)?** Il difetto della guida («cedendo» orza verso l'altra perché gli scarti partono dalla bolina) va nella 114 | `PROPOSTA-VOCE-100.md`, `archivio/PROPOSTA-REGOLA-17.md`, `PROPOSTA-BANCO-PRECEDENZE.md` | Opus |
 
 ## Fase 2 — Partenza ordinata
 

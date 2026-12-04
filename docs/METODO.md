@@ -130,3 +130,8 @@ Nella 1.3.95 i testi dicevano sempre «1 punto» di penalità: vero col torneo a
 ## Un'idea nuova si innesta su ciò che è già deciso (2 dicembre 2026)
 
 La prima stesura dei «rivali che imparano» (Claude Chat) aggiungeva tre strati nuovi accanto alla bravura della voce 82, già decisa con tetto, crescita e circuiti. Riletta `CARRIERA.md`, bastava dividere la bravura in tre per fase e decidere dove va la stessa crescita: nessuna simulazione da rifare. Regola: prima di proporre un meccanismo nuovo si cerca in `CARRIERA.md`, `DECISIONI.md` e nelle proposte vive quello che già fa metà del lavoro, e ci si innesta.
+
+## Prima di riaprire una voce per un caso giocato, rileggere il file (4 dicembre 2026)
+
+La voce 100 è stata riaperta dall'oss. 159 con «la Verde dopo la boa supera Ale da sottovento»; il passo A, rileggendo il file, ha trovato la Verde ancora sul lato di bolina (colonna «lato» delle righe B): la regola 17 non c'entrava. **Applicato da ora:** quando un caso giocato fa riaprire una voce, prima di scrivere la proposta si controllano nel file lato, mure e boa di ciascuna barca. E sul PC di Ale `awk` legge i decimali con la virgola (lingua italiana): si lancia con `LC_ALL=C`, se no 363.5 diventa 363.
+
