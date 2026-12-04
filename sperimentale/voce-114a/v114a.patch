@@ -1,0 +1,91 @@
+diff --git a/js/avvio.js b/js/avvio.js
+index 15d267a..6f122dc 100644
+--- a/js/avvio.js
++++ b/js/avvio.js
+@@ -39,7 +39,7 @@
+     suoni: { reg: suoniReg, val: suoniVal, agg: suoniAgg, imposta: suoniImposta, get liv(){ return suoniLiv; }, vol: z => zoomVol(z), get mondo(){ return sMondo ? sMondo.gain.value : null; }, get attivi(){ return suoniAttivi(); }, get fonte(){ return suoniFonte; }, get decodificaMs(){ return sReg ? sReg.ms : null; }, get ambFonte(){ return sAmbFonte; }, get ambMs(){ return sAmbMs; }, muta: suoniMuta, suona, gabbiano: () => sGabbiano(), scricchiolio: h => sScricchiolio(h), reset: seme => { sGabb = sScr = null; if (seme !== undefined) sSeme = seme; }, get master(){ return sMaster; }, get actx(){ return actx; } }, // 1.2.5; fonte e decodifica 1.2.7
+     openItem, chiCede, hullWorld, hullOverlap, estraiEsame, meriti, torPunti, torSerie, torChiudi, torEsci, torApri, get tor(){ return tor; }, startSpots, st: { nuova: stNuova, chiudi: stChiudiTappa, classifica: stClassifica, frasi: stFrasi, estrai: stEstrai, forza: stForza, mostra: stMostra, B: ST_B, ordine: stOrdine, codice: stCodice, leggi: stLeggiCodice, file: stFile, carica: stCarica, riprendi: stRiprendi, amico: stAmicoMostra, torNuovo: S => torNuovo(S), dodicesimo: stDodicesimo, nazAperto: stNazAperto, showMenu, fin: { nuova: () => torNuovoFinale(), carica: finCarica, file: finFile, risV: torRisV, ghost: () => finAmicoGhost(), primo: finPrimo, attende: finAttende }, bac: { premi: bacPremi, torneo: bacTorneo, stagione: bacStagione, mostra: bacMostra, coppa: bacCoppa } }, /* 1.2.36, collaudo_stagione */ set triL(v){ TRI_L = v; }, lay: m => { LAY_MARG = m; }, ombra: v => { OMBRA = !!v; }, ombraDi, ombraDir, down: e => { DOWN_E = e; }, vmgPoppa, layDir, layVisibile, apriEsercizio, get LESSONS(){ return LESSONS; }, rotLay, rotRiga, get progress(){ return progress; }, nomeSet, nomeGet, rot, rotFili, rotLargo, get riv(){ return riv; }, rotCalcola, rotAssoluta, rotBoa1Da, envTwd: () => env.twd, fromWF, envTwdAdd: d => { env.twd = norm360(env.twd + d); }, setGusts, rotLatiBarca, rotSpiega, rotTesto, rotRaffiche, ventoDa, norm180, ripos: (x, t) => { X_RIPOS = x; if (t !== undefined) T_RIPOS = t; }, gustLevel: () => gustLevel, salti: () => !!shiftSt, boa: (p, q, m, r) => { PASSO_M = p ?? 3; SOPRA_M = q ?? 2; M_DIR = m == null ? 3 : (m < 0 ? null : m); R_DIR = r ?? 15; }, windAt, envTws: () => env.tws, showStep, setShifts, // setShifts(null): i collaudi del timone e del boma misurano senza salti di vento (1.0.28)
+     completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
+-    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
++    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, v114a: (on, vEsp) => { V114A = !!on; if (vEsp !== undefined) V_ATT_ESP = vEsp; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
+     run: (dt, n) => { for (let k = 0; k < n; k++){ simulate(dt, curStep()); simTime += dt; sesTick(dt, true); } }, ses,
+     frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
+     briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
+diff --git a/js/regate.js b/js/regate.js
+index 5333bc3..9e09d07 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -357,6 +357,39 @@
+       " Di bolina, quando è davanti e vicino, proverà a stare fra te e la boa e a virare quando viri tu. È lecito perché gli serve per la classifica (regola 2, caso 78 di World Sailing). ";
+   }
+   const marcaFrase = () => !R || !R.marca || !tor ? "" : avNome(tor, R.marca - 1) + ", barca " + COLORI_BARCA[R.marca - 1] + ", ti marca in quest'ultima regata: di bolina proverà a stare fra te e la boa e a virare quando viri tu.";
++  /* 1.4.2 (voce 114 A, passo 3, docs/PROPOSTA-VOCE-114A.md §3; F165, F166, F169): prima dello sparo, fino a T_AVV s dal via, il rivale aspetta in una corsia sua
++     davanti al proprio posto di partenza, fra PROF_MIN e PROF_MAX lunghezze dietro la linea, al traverso piano (vela lascata sopra V_ATT nodi), e ai bordi della
++     corsia cambia mure, ma non con una barca entro R_MAN lunghezze: allora orza e si ferma. Chi deve cedere prima del via rallenta invece di girare (frena114) per
++     almeno T_ISTERESI s e finche' l'altra non si allontana, salvo con l'altra a meno di D_GIRA lunghezze o una barca dietro sulla stessa rotta entro R_MAN.
++     Ogni costante ha due estremi, principiante (bravura 0) ed esperto (100): finche' non c'e' la voce 82 la bravura e' 0 coi principianti e 100 con gli esperti.
++     Ipotesi nostre. V114A false: come fino alla 1.4.1 */
++  let V114A = true; /* 114 A passo 3, docs/PROPOSTA-VOCE-114A.md: la guida nuova prima del via, spenta finche' non e' misurata (la patch sperimentale/voce-114a/v114a.patch la accende) */
++  const K114 = { T_AVV: [45, 45], PROF_MIN: [4, 3], PROF_MAX: [9, 6], CORSIA: [2, 1.6], CORSIA_MAX: [4, 3], V_ATT: [3.5, 2.5], T_ISTERESI: [1.5, 3], R_MAN: [1.5, 3], D_GIRA: [1, 1] };
++  let V_ATT_ESP = null; /* per la misura delle varianti dell'esperto (2, 2,5, 3 nodi); null = K114 */
++  const k114 = (nome, b) => { const [a, z] = K114[nome], c = R && R.liv === "esperti" ? 1 : 0; return nome === "V_ATT" && c === 1 && V_ATT_ESP !== null ? V_ATT_ESP : a + (z - a) * c; };
++  function att114(b, w, twd){ /* la corsia: { dest } per tornarci, o { h } la prua dentro la corsia */
++    const s = b.S, L = BOAT.length, [bx, by] = toWF(s.x, s.y), nAv = R.boats.length - 1, passo = nAv > 3 ? 14 : 24;
++    const mezza = Math.min(k114("CORSIA", b) * passo, k114("CORSIA_MAX", b) * L) / 2, y0 = k114("PROF_MIN", b) * L, y1 = k114("PROF_MAX", b) * L, cx = b.waitX;
++    if (by < y0 - 1 || by > y1 + 1 || Math.abs(bx - cx) > mezza + 2){ const [x, y] = fromWF(clamp(bx, cx - mezza, cx + mezza), clamp(by, y0 + 1, y1 - 1)); b.attDir = undefined; return { dest: { x, y } }; }
++    if (b.attDir === undefined) b.attDir = bx < cx ? 1 : -1;
++    if ((b.attDir > 0 && bx > cx + mezza) || (b.attDir < 0 && bx < cx - mezza)){
++      const rm = k114("R_MAN", b) * L, vicina = R.boats.some(o => o !== b && o.fin === null && !o.dnf && Math.hypot(o.S.x - s.x, o.S.y - s.y) < rm);
++      if (vicina) return { h: twd + b.attDir * 45, ferma: true }; /* orza fino a fermarsi e aspetta */
++      b.attDir = -b.attDir; }
++    return { h: twd + b.attDir * 75 };
++  }
++  function frena114(b, desired, twd, side){ /* chi deve cedere prima del via: la prua per rallentare, o null (si gira come prima) */
++    const o = b.cedeA, s = b.S, L = BOAT.length; if (!o){ b.fr114 = null; return null; }
++    const d = Math.hypot(o.S.x - s.x, o.S.y - s.y);
++    if (d < k114("D_GIRA", b) * L) { b.fr114 = null; return null; }
++    const dietro = R.boats.some(x => x !== b && x !== o && x.fin === null && Math.hypot(x.S.x - s.x, x.S.y - s.y) < k114("R_MAN", b) * L &&
++      Math.abs(norm180(x.S.h - s.h)) < 45 && Math.abs(norm180(bearingTo(s, x.S) - s.h)) > 135); /* una barca dietro sulla stessa rotta: frenare la farebbe urtare (regola 12) */
++    if (dietro){ b.fr114 = null; return null; }
++    const f = b.fr114;
++    if (!f || f.o !== o) b.fr114 = { o, fino: R.t + k114("T_ISTERESI", b), d };
++    else { if (R.t > f.fino && d > f.d + 0.2){ b.fr114 = null; return null; } f.d = Math.max(f.d, d); }
++    return twd - side * 45; /* orza verso il vento, con la vela lasca (aiControl) */
++  }
+   function aiControl(b, dt){
+     const s = b.S, w = windAt(s.x, s.y), twd = w.twd, twa = norm180(twd - s.h), side = sgn(twa), A = Math.abs(twa);
+     const ai = b.ai;
+@@ -370,7 +403,7 @@
+       if (Math.hypot(s.x - px, s.y - py) < 12) hold = true;
+     }
+     // prima della partenza: blocco a sé, senza la logica di bolina generale
+-    let pre = false;
++    let pre = false; b.att114 = false; b.ferma114 = false;
+     // 1.0.16 (docs/archivio/PROPOSTA-PARTENZE.md): si aspetta quasi fermi da una a due lunghezze dietro la linea e si parte per essere a piena
+     // velocità allo zero (le misure sono nella proposta). Il blocco vale anche dopo lo sparo, finché chi è già partito non ha tagliato;
+     // l'avvicinamento resta alla logica generale, che sa fare i bordi.
+@@ -406,6 +439,7 @@
+       // ancora in avvicinamento, con la logica generale perché sa fare i bordi; si lasca quando lo scivolamento simulato finirebbe
+       // dentro la fascia d'attesa, cioè quando è il momento di smettere di spingere per fermarsi lì
+       else if (b.ripos) dest = { x: rx, y: ry }; // A: riposizionamento in corso
++      else if (V114A && far){ const a = att114(b, w, twd); b.att114 = true; if (a.dest) dest = a.dest; else { pre = true; b.preDesired = a.h; if (a.ferma) b.ferma114 = true; } } /* 1.4.2 (voce 114 A): l'attesa nella corsia */
+       else if (Math.hypot(s.x - px, s.y - py) > (far ? 8 : 6) && glideY(b, w) > 2 * L) dest = { x: px, y: py };
+       else if (X_RIPOS !== null && -R.t > T_RIPOS && by < 3 * L && bx - lat * by < X_RIPOS){ // A: vicino alla linea, scivolata verso l'estremo sinistro, con tempo per rimediare
+         b.ripos = true; b.riposN = (b.riposN || 0) + 1; dest = { x: rx, y: ry }; }
+@@ -464,7 +498,7 @@
+       if (tk && !vicino && (sgn(dd) === tk ? Math.abs(dd) > 172 : R.t - (b.tGybe ?? -1e9) < GYBE_MIN || Math.abs(dd) > 172)) desired = twd - tk * 172; }
+     // chi deve cedere si scosta (cedeAvv1b, qui sotto). Fino alla 1.0.78 la barca dell'1a aveva qui una regola 10 sua e uno scarto da qualsiasi barca davanti
+     if (R.giri && hold && b.gDebt > 0 && !b.ocs) hold = false; // 1.2.18 (docs/PROPOSTA-GIRI-AVVERSARI-GRUPPO.md §12, Ale): con un debito di giri non si aspetta fermi, anche a costo di rovinare la partenza
+-    if (!hold) desired = cedeAvv1b(b, desired, twd, side, ai);
++    if (!hold){ const nd = cedeAvv1b(b, desired, twd, side, ai), fr = V114A && R.t < 0 && b.leg === 0 && !b.goStart && !b.ocs ? frena114(b, desired, twd, side) : null; desired = fr !== null ? fr : nd; if (fr !== null) b.ferma114 = true; } /* 1.4.2 (voce 114 A): prima del via chi cede rallenta */
+     { const st = staccaAvv(b); if (st !== null){ desired = st; hold = false; } } /* 1.3.88 (voce 108): dopo un contatto in colpa, prima ci si allontana */
+     b.ndCede = !hold && b.cedeA && R.t >= 0 ? desired : null; /* la rotta su cui sta cedendo: passaggioScafi la usa per prevedere questa barca */
+     if (R.giri && !hold){ const sp = giroSpazioAI(b, desired, twd, ai); if (sp !== null) desired = sp; } // 1.2.18: con un debito e il gruppo vicino, si scosta il minimo che basta per avere spazio
+@@ -499,6 +533,7 @@
+     if ((hold && !abbrivio) || irons) sheet = 1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): per prendere abbrivio la vela si regola; con la vela che sbatte la barca dell'1b
+                                                   // non supera 2 nodi (sotto 1,1 m/s), non vira mai e scivolava al traverso per minuti, lontano dalla linea
+     if (b.stacca && b.stacca.piano) sheet = 1; /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
++    if (V114A && (b.ferma114 || (b.att114 && s.u * 1.944 > k114("V_ATT", b)))) sheet = 1; /* 1.4.2 (voce 114 A): in attesa piano, e chi cede frena */
+     if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata
+     if (s.heel > 22) sheet = Math.min(1, sheet + 0.2);
+     b.ctl.sheet += (sheet - b.ctl.sheet) * Math.min(1, dt * 3);
