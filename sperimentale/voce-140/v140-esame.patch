@@ -12,7 +12,7 @@ index 0caf404..02a4948 100644
      frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
      briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
 diff --git a/js/regate.js b/js/regate.js
-index cb6ab22..9290970 100644
+index cb6ab22..dd9ce4d 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -744,7 +744,7 @@
@@ -97,8 +97,8 @@ index cb6ab22..9290970 100644
       trovato nel giro dopo e' un contatto nuovo come lo sarebbe stato al passo dopo. Con un solo contatto il secondo giro non sposta niente. */
    const GIRI_SPINTA = 6;
 +  /* 1.3.97 (voce 140 A; Ale, 4 dic: «la giuria esamina almeno 2 s, poi il verdetto col perché»): i contatti col giocatore si decidono subito (la colpa e'
-+     gia' quella della prova dello spazio) ma penalita' e messaggio arrivano dopo ESAME s; all'arrivo del giocatore si chiudono tutti. V140E false: come prima */
-+  let V140E = true; const ESAME = 2.5;
++     gia' quella della prova dello spazio) ma penalita' e messaggio arrivano dopo T_GIURIA s; all'arrivo del giocatore si chiudono tutti. V140E false: come prima */
++  let V140E = true; const T_GIURIA = 2.5;
 +  function esamiOra(tutti){ if (!R.esami || !R.esami.length) return; const ora = R.esami.filter(e => tutti || R.t >= e.t); R.esami = R.esami.filter(e => !ora.includes(e)); for (const e of ora) e.f(); }
    function contacts(){
 +    esamiOra(false);
@@ -111,7 +111,7 @@ index cb6ab22..9290970 100644
        const why = motivoContatto(cc, guilty);
 -      if (R.punti) guilty.pp = (guilty.pp || 0) + 1; else if (R.giri){ if (guilty.me) giriDebito(); else guilty.gDebt = (guilty.gDebt || 0) + 2; } else guilty.pen += 15; // torneo: penalità sul punteggio (F15 44.3), non sul tempo; regata dei giri (1.0.61): il giocatore deve due giri
 +      const pena = () => { if (R.punti) guilty.pp = (guilty.pp || 0) + 1; else if (R.giri){ if (guilty.me) giriDebito(); else guilty.gDebt = (guilty.gDebt || 0) + 2; } else guilty.pen += 15; }; // torneo: penalità sul punteggio (F15 44.3), non sul tempo; regata dei giri (1.0.61): il giocatore deve due giri
-+      const esame = V140E && (A.me || B.me); if (!esame) pena(); /* 1.3.97 (voce 140 A): col giocatore la penalità arriva col verdetto, dopo ESAME s */
++      const esame = V140E && (A.me || B.me); if (!esame) pena(); /* 1.3.97 (voce 140 A): col giocatore la penalità arriva col verdetto, dopo T_GIURIA s */
        for (const o of [A, B]){ o.S.u *= 0.6; }
        const dx = mtv.nx, dy = mtv.ny, push = mtv.pen / 2 + 0.15; // si separano di 0,3 m fra gli scafi
        A.S.x += dx * push; A.S.y += dy * push; B.S.x -= dx * push; B.S.y -= dy * push; spinte++;
@@ -127,7 +127,7 @@ index cb6ab22..9290970 100644
 +          const pz = R.punti ? "+" + penPt() : R.giri ? "due giri" : "+15 s";
 +          toast(esame ? "Verdetto: " + (guilty.me ? "penalità a te, " + pz : "penalità a " + other.name) : guilty.me ? "Contatto! Penalità " + pz : "Contatto: penalità a " + other.name);
 +          R.lastRule = (guilty.me ? "Contatto con " + other.name + ": tu " : "Contatto: " + guilty.name + " ") + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri && guilty.me ? ". Penalità: due giri nello stesso verso, ciascuno con una virata e una strambata." : R.giri ? ". Penalità alla " + guilty.name + ": due giri." : ". Penalità di 15 secondi."); };
-+        if (esame){ toast("Contatto con " + other.name + ": la giuria esamina…"); R.lastRule = "Contatto con " + other.name + ": la giuria rivede gli ultimi secondi."; (R.esami = R.esami || []).push({ t: R.t + ESAME, f: () => { pena(); verdetto(); } }); }
++        if (esame){ toast("Contatto con " + other.name + ": la giuria esamina…"); R.lastRule = "Contatto con " + other.name + ": la giuria rivede gli ultimi secondi."; (R.esami = R.esami || []).push({ t: R.t + T_GIURIA, f: () => { pena(); verdetto(); } }); }
 +        else verdetto();
        }
      }
