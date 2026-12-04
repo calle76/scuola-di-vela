@@ -18,7 +18,7 @@ Lista e documenti in ordine prima di cominciare.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 139c | **Banco dei casi, altri casi della 18:** 95, 114, 118, 146, 147, 149 (boa di bolina e partenza), se servono | `CASE-BOOK-MAPPA.md`, `PROPOSTA-VOCE-139.md` | Opus |
+| 144 | **Lacune della giuria trovate dal banco (139c):** 146, la prova dello spazio (140 A) non vede la barca giuria e gli ostacoli (colpa a W 13 su 16); 147, PB in colpa 16 su 16 anche se S ha orzato 1,6 s prima del contatto (prima capire se è la scena). Prima la proposta | `PROPOSTA-VOCE-139.md` «139c» | Opus |
 
 ## Fase 2 — Partenza ordinata
 

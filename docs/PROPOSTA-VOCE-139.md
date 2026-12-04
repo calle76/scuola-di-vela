@@ -72,3 +72,7 @@ Quando il caso non ha contatto ci sono due scene: quella **fedele** (nessun cont
 ## 139b: boa di poppa (4 dicembre 2026, Opus)
 
 Fatto come nella riga di `DA-FARE.md`, senza proposta a parte (solo strumento, il gioco non cambia). Boa di poppa nel banco (`rif="boa2"`). Scene 75, 2, 59 (col contatto aggiunto): **concordano** tutte (16, 16, 15 prove su 16/16/15). Il caso 25 non entra (tocca il boma: con i soli scafi il contatto non arriva mai nella fase del caso; tre stesure, alla terza avevo visto i verdetti della seconda e mi sono fermato), il 12 non è ricostruibile senza il disegno, il 63 non ha contatto. Restano da fare i casi 95, 114, 118, 146, 147, 149 (boa di bolina e partenza): voce nuova se servono.
+
+## 139c: partenza e tre barche (4 dicembre 2026, Opus)
+
+Barca giuria nel banco (`rif="cb"`). **146** instabile (3/16 a L, 13/16 a W 11): la prova dello spazio della 140 A non tiene conto della barca giuria (né di altri ostacoli) quando decide se chi doveva tenersi lontano aveva spazio. **147** non concorda (0/16, PB 10 in tutte): contatto 1,6 s dopo l'orzata di S (reazione 1,5 s); da capire se la scena lascia davvero a PB la poggiata (il caso parla solo di virare o tenere la rotta) o se la giuria non vede l'orzata dopo la poggiata. Due stesure per scena, poi fermo (lezione della 139b). Non entrati: 95, 114 (regola 31 solo per il giocatore), 118 (nessun contatto), 149 (i rivali non fanno giri). Le due lacune vanno nella voce 144.

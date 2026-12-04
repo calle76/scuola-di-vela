@@ -293,5 +293,22 @@
    "A 16": 1,
    "R 10": 11
   }
+ },
+ "c146c": {
+  "esito": "instabile",
+  "ok": 3,
+  "val": 16,
+  "colpe": {
+   "L 16": 3,
+   "W 11": 13
+  }
+ },
+ "c147c": {
+  "esito": "NON concorda",
+  "ok": 0,
+  "val": 16,
+  "colpe": {
+   "PB 10": 16
+  }
  }
 }

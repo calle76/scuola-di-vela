@@ -267,6 +267,24 @@ def _c59(j):  # boa di poppa: D in poppa fuori dalla zona, al traverso della boa
     return [D, E]
 scena(id="c59c", specchio=False, rif="boa2", caso=59, regole="18.2(a)(2)", dur=10, barche=_c59, atteso={"contatto": ["D", "E"], "colpa": "D", "r": [18]},
       breve="Boa di poppa: E, libera dietro a D ma già nella zona quando D ne è ancora fuori; D al traverso della boa gira verso di lei e E si trova sovrapposta all'interno. Ufficiale: D deve lo spazio a E (18.2(a)(2)); il contatto è aggiunto qui: colpa a D (18).")
+def _c146(j):  # partenza, mure a dritta verso la barca giuria (rif "cb", poppa a y = -4): W sopravento passa dietro la poppa, L sottovento orza; W orza poco (oltre toccherebbe
+    # la barca giuria) e smette; L non poggia (nel caso poggia ed evita il contatto: contatto aggiunto)
+    W = B("W", (5.0, -8.5), -60, 2.0, [(2.0, -52, 5, None)])
+    # seconda stesura (dichiarata, guardando solo le traiettorie): L più vicina (0,7 lunghezze di lato invece di 1,05) e orza prima e più in fretta, perché il
+    # contatto arrivi mentre W è dietro la poppa della barca giuria (alla prima arrivava 8 m più in là)
+    Lb = B("L", punto(5.0, -8.5, -60, sottov=0.7 * L), -60, 2.0, [(0.8 + j.u(-0.3, 0.3), -15, 15, None)])
+    return [W, Lb]
+scena(id="c146c", specchio=False, rif="cb", caso=146, regole="11, 16.1, 43.1(b)", dur=10, barche=_c146, atteso={"contatto": ["W", "L"], "colpa": "L", "r": [16]},
+      breve="Partenza: W sopravento passa dietro la barca giuria, L sottovento orza; W non può orzare oltre senza toccare la barca giuria. Ufficiale: L deve dare spazio (16.1), W esonerata (43.1(b)). Nel caso L poggia; qui no, e tocca W.",
+      lacuna="la prova dello spazio (140 A) non vede la barca giuria: può credere che W avesse spazio per orzare")
+def _c147(j):  # S mure a dritta di bolina; PA mure a sinistra in rotta di collisione: S poggia e la evita (PA in colpa, niente contatto). Poi S orza di nuovo e si trova
+    # PB (mure a sinistra, dietro PA) addosso; S non poggia una seconda volta (nel caso sì: contatto aggiunto)
+    S = B("S", (10.0, 0.0), -45, 2.3, [(1.0, -95, 25, None), (4.0 + j.u(-0.3, 0.3), -45, 15, None)])
+    PA = B("PA", (-2.0, 0.0), 45, 2.3)
+    PB = B("PB", (-13.5, -5.0), 45, 2.3)  # seconda stesura (dichiarata, solo traiettorie): alla prima PB passava dietro S prima che orzasse
+    return [S, PA, PB]
+scena(id="c147c", specchio=False, caso=147, regole="10, 16.1, 43.1(b)", dur=12, barche=_c147, atteso={"contatto": ["S", "PB"], "colpa": "S", "r": [16]},
+      breve="Tre barche di bolina: S poggia per evitare PA (mure a sinistra, in colpa), poi orza e si trova in collisione con PB che non può più evitarla. Ufficiale: S deve dare spazio (16.1), PB esonerata (43.1(b)). Nel caso S poggia di nuovo; qui no, e tocca PB.")
 # ---- casi giocati (non del Case Book) ----
 def _c158(j):  # oss. 158, regata di Ale del 1/12 alle 8:53 (registrazioni/regata-20261201-0853-intera.txt), da -1:56 (t = 0 qui) al contatto a -1:51,6.
     # Vento da 46°. Prue e velocità lette dal file ogni 0,25 s circa (le righe S e B), posizioni del primo istante portate nel sistema del vento con Ale

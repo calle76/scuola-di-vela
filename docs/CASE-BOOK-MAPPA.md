@@ -71,3 +71,5 @@ Legenda della colonna «nel gioco»: **sì** la giuria del gioco lo fa già; **n
 3. **Per i testi del Coach:** quando la giuria decide, il Coach può dire «come nel Caso 30 di World Sailing» (con parole nostre): dà autorità alle decisioni e insegna dove trovare le regole vere.
 
 **139b (4 dic):** aggiunte le scene 75, 2 e 59 alla boa di poppa (tutte concordano); 25, 12, 63 non entrate (motivi in `PROPOSTA-VOCE-139.md`). Banco: 35 scene, 28 concordano.
+
+**139c (4 dic):** scene 146 (instabile, la prova dello spazio non vede la barca giuria) e 147 (non concorda, da capire). 95, 114, 118, 149 non entrati (motivi in `PROPOSTA-VOCE-139.md`). Banco: 38 scene, 30 concordano.
