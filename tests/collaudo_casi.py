@@ -19,7 +19,7 @@ C = {c["id"]: c for c in (json.loads(r[r.find("CASO {") + 5:]) for r in p.stdout
 oggi = {}
 for k, c in C.items():
     e = BL.esito(c); oggi[k] = {"esito": e["esito"], "ok": e.get("ok"), "val": e["val"], "colpe": dict(sorted(e.get("colpe", {}).items()))}
-    print(f"  {k:6} caso {c['caso']:>3}: {e['esito']}, colpa giusta {e.get('ok')}/{e['val']}, il gioco dà {oggi[k]['colpe']}")
+    print(f"  {k:6} caso {str(c['caso'] or '-'):>3}: {e['esito']}, colpa giusta {e.get('ok')}/{e['val']}, il gioco dà {oggi[k]['colpe']}")
 if "--salva" in sys.argv:
     RIF.write_text(json.dumps(oggi, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print("riferimento salvato in", RIF); sys.exit(0)
 falli = []

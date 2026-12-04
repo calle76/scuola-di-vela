@@ -98,3 +98,10 @@ Letto il file della regata (`registrazioni/regata-20261204-1950-intera.txt`, rig
 - **Il difetto della guida (punto 2)** va nella 114 (fase 5), come esempio da rifare nel banco: «chi cede non gira verso l'altra».
 
 **Decisione di Ale (4 dic): voce 100 richiusa** senza B e C; la D (testo della 12) resta come voce piccola in `DA-FARE.md` («Idee per dopo»); il difetto della guida va nella 114.
+
+## Esito della D (4 dicembre 2026, Opus; via di Ale «chiudi e fai la D»): non entrata
+
+- **Scena nuova `c159b`** nel banco dei casi (`tests/banco_casi_scene.py`): la Rossa staccata dietro la Viola, stesse mure, più veloce, 0,2-0,6 m sottovento. Il gioco riproduce il caso: in 7 varianti su 8 colpa alla Rossa con la 15 (una con la 11).
+- **Correzione provata** (`sperimentale/voce-100/d.patch`): se l'affiancamento è nato da meno di 0,5 s e prima valeva la 12, il verdetto cita la 12. Solo il testo, la colpa non cambia. Banco intero su GitHub (giro 47418777065): `c159b` da 15 a 12 in 7 varianti su 8 come voluto, le altre 37 scene identiche **tranne `c53c`**.
+- **`c53c` è il caso ufficiale 53 del Case Book** (F177): L arriva da dietro sottovento, si sovrappone e tocca W subito dopo; la decisione dice che L infrange la **15**. La correzione lo faceva diventare 12, quindi **contraddice la fonte**. Il terzo contatto dell'oss. 159 è lo stesso schema: **la 15 citata dal gioco è giusta**, e la lettura del passo A («dovrebbe essere la 12») era sbagliata.
+- **Il gioco non cambia.** La scena `c159b` resta nel banco con la 15 attesa, come controllo.

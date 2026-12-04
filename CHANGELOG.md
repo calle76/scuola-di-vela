@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.1 — I rivali contano i propri errori (nessun effetto in acqua)
+
+- **Perché (voce 114 A, passo 2, via di Ale del 4 dic; `docs/PROPOSTA-VOCE-114A.md` §3.2, `docs/PROPOSTA-RIVALI-CHE-IMPARANO.md` §3):** la voce 82 farà crescere i rivali soprattutto dove sbagliano; servono i contatori degli errori, divisi per fase.
+- **Cosa cambia (`js/regate.js`, sottosezione «contatori degli errori dei rivali»):** ogni rivale conta contatti con colpa sua prima dello sparo, alla boa (entro la zona della boa che sta girando) e lontano, partenze anticipate allo sparo, zig-zag prima e dopo lo sparo (stessa definizione di `tests/leggi_regate.py`). Nel torneo entrano nel risultato della regata (campo `e`) e nello storico dei rivali (`progress.rivali[nome].st`, campi `eCPre`, `eCDopo`, `eCBoa`, `eOcs`, `eZzPre`, `eZz`; 0 nei salvataggi di prima). Nessuno li vede nel gioco; non usano numeri casuali e non cambiano la guida.
+- **Misurato (criteri N0b e C1 di `docs/PROPOSTA-VOCE-114A.md`, scritti prima):**
+  - **N0b:** 450 regate intere identiche carattere per carattere con e senza contatori (giro 47413794539); `polare.js`, `raffiche_e_virate.js` identici; `impronta1b.js` «25 corse identiche».
+  - **C1** (`tests/collaudo_contatori.py`, nuovo; 54 regate lunghe): contatti con colpa (21 prima dello sparo, 23 dopo) e partenze anticipate (11) uguali al file, rivale per rivale. Zig-zag uguali nel totale (363), ma 23 rivali su circa 190 ne hanno uno in più o in meno: **C1 non passato per gli zig-zag**, contatore lasciato così (dettaglio nella proposta).
+  - Primi tre giri del C1 inutili per un difetto del collaudo (le sigle delle barche).
+  - `collaudo_storico_rivali.py`: il conto di riferimento ora conosce i sei campi nuovi (R1b era rosso per questo); verde in Chromium e Firefox su GitHub con la patch.
+- **Fuori dalla versione, voce 100 D (non entrata):** citare la 12 invece della 15 per chi tocca appena affiancata da dietro cambiava anche il caso ufficiale 53 del banco (scena `c53c`, che dice 15). Il gioco era giusto; nuova scena `c159b` nel banco, con la 15 attesa.
+
 ## 1.4.0 — Chi è costretta da una terza barca è esonerata, la penalità va a chi l'ha costretta
 
 - **Perché (voce 140 C, via di Ale del 4 dic; caso 51 del Case Book, F177; 43.1(a), F15):** quando una barca manovra perché una terza non si tiene lontana e così ne tocca un'altra, il regolamento la esonera e squalifica la terza. Il gioco dava la colpa a chi toccava. Ale aveva accettato anche un contatto senza penalità per nessuno; il caso 51 invece la penalità la dà, alla terza barca.

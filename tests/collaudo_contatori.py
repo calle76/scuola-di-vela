@@ -6,7 +6,7 @@
 #   ocs       «avv_ocs X» entro 0,2 s dallo sparo;                                    divisione fra boa e lontano non si controlla, semplificazione dichiarata)
 #   zzPre, zz gli episodi Z di tests/leggi_regate.py (prima e dopo lo sparo)
 # Nel file le barche si chiamano col colore: si traducono con l'intestazione «# barche:» (corretto dopo il primo giro su GitHub, che dal file contava zero per tutti); nelle regate del collaudo il gioco dice la sigla di ogni barca (b.sigla, quella che usa il registratore), le registrazioni di Ale hanno l'intestazione.
-# C1: tutti i contatori uguali e almeno 20 errori in tutto (se no il controllo non ha misurato niente).
+# C1: tutti i contatori uguali e almeno 20 errori in tutto, contati sia dal gioco sia dal file (se no il controllo non ha misurato niente).
 # Uso: python tests/collaudo_contatori.py --semi 1-13 [--lungo]      (BROWSER=firefox; RADICE=copia del gioco)
 import asyncio, collections, json, os, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -54,7 +54,7 @@ async def main():
     from playwright.async_api import async_playwright
     a, z = (int(x) for x in arg("--semi", "1-2").split("-"))
     SEME = (pathlib.Path(__file__).resolve().parent / "esplora.py").read_text().split('SEME = """')[1].split('"""')[0]
-    tot = collections.Counter(); diversi = []; errs = []; nreg = 0; senza = 0
+    tot = collections.Counter(); ftot = collections.Counter(); diversi = []; errs = []; nreg = 0; senza = 0
     async with async_playwright() as p:
         br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
         for seme in range(a, z + 1):
@@ -69,15 +69,16 @@ async def main():
                     if e is None: e = dict(cPre=0, cDopo=0, cBoa=0, ocs=0, zzPre=0, zz=0)
                     g = dict(cPre=e["cPre"], dopo=e["cDopo"] + e["cBoa"], ocs=e["ocs"], zzPre=e["zzPre"], zz=e["zz"])
                     for x, v in g.items(): tot[x] += v
+                    for x, v in f[nome].items(): ftot[x] += v
                     riga["barche"][nome] = dict(gioco=g, file=f[nome])
                     if g != f[nome]: diversi.append((seme, k, nome, g, f[nome]))
                 if all(e is None for e in r["err"].values()) and not riga["barche"]: senza += 1
                 print(json.dumps(riga, ensure_ascii=False), flush=True)
         await br.close()
-    print(f"\n== {nreg} regate; errori della pagina {errs[:2]}; errori contati dal gioco {dict(tot)} ({sum(tot.values())} in tutto); regate senza nessun errore {senza}")
+    print(f"\n== {nreg} regate; errori della pagina {errs[:2]}; errori contati dal gioco {dict(tot)} ({sum(tot.values())} in tutto); dal file {dict(ftot)} ({sum(ftot.values())}); regate senza nessun errore {senza}")
     print(f"rivali con contatori diversi dal file: {len(diversi)}")
     for d in diversi[:20]: print("  ", d)
-    ok = not diversi and sum(tot.values()) >= 20 and not errs
+    ok = not diversi and sum(tot.values()) >= 20 and sum(ftot.values()) >= 20 and not errs  # il minimo su tutte e due le parti del confronto (METODO.md, 4 dic)
     print("C1:", "OK" if ok else "NO"); sys.exit(0 if ok else 1)
 
 asyncio.run(main())

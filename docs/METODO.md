@@ -135,3 +135,12 @@ La prima stesura dei «rivali che imparano» (Claude Chat) aggiungeva tre strati
 
 La voce 100 è stata riaperta dall'oss. 159 con «la Verde dopo la boa supera Ale da sottovento»; il passo A, rileggendo il file, ha trovato la Verde ancora sul lato di bolina (colonna «lato» delle righe B): la regola 17 non c'entrava. **Applicato da ora:** quando un caso giocato fa riaprire una voce, prima di scrivere la proposta si controllano nel file lato, mure e boa di ciascuna barca. E sul PC di Ale `awk` legge i decimali con la virgola (lingua italiana): si lancia con `LC_ALL=C`, se no 363.5 diventa 363.
 
+
+## Un collaudo nuovo si prova su una corsa sola prima di mandarlo su GitHub (4 dicembre 2026)
+
+Il collaudo dei contatori (C1, voce 114 A) è andato su GitHub due volte contando zero errori dal file: nel file le barche hanno la sigla (il colore), nel gioco il nome del rivale. Il controllo «almeno 20 errori in tutto» non l'avrebbe visto, perché contava i numeri del gioco e non quelli del file. **Applicato da ora:** un collaudo nuovo si prova in locale su una corsa sola (col freno), e si guarda a mano che **tutte e due** le parti del confronto abbiano numeri diversi da zero; il minimo di casi si conta su ciascuna parte, non su una sola.
+- **Aggiunta (stesso giorno):** un collaudo lanciato con `timeout` che supera i 10 minuti passa da solo in background e **continua a girare**. Rilanciarlo «perché sembra fermo» fa girare due collaudi insieme (successo con `collaudo_storico_rivali.py`). Prima di rilanciare si guarda che il primo sia finito davvero: **non con `ps`**, che nella sandbox non vede i comandi lanciati prima, ma con l’elenco dei compiti in background (e si ferma il vecchio con TaskStop), e i collaudi lunghi si lanciano subito in background, senza `timeout`.
+
+## Prima di dire «regola sbagliata nel testo», cercare il caso ufficiale (4 dicembre 2026)
+
+Nella 100 passo A avevo scritto che il terzo contatto dell'oss. 159 andava citato con la 12, senza fonte. Il banco dei casi l'ha smentito: il caso 53 (scena `c53c`) dice 15 per lo stesso schema. **Applicato da ora:** una proposta che cambia la regola citata o la colpa si confronta prima con `docs/CASE-BOOK-MAPPA.md` e con le scene del banco. Il banco intero con e senza la modifica (un giro Misura, pochi minuti) si lancia **prima** di scrivere documenti e versioni.
