@@ -1,5 +1,5 @@
 # Riproduce oss. 155: ripassa Ale e Blu del file 14:34 (380-397,48 s) dentro aggiornaPrecedenze/chiCede1516, scena ruotata col vento a nord
-# Uso: python sperimentale/voce-99/riproduci155.py  (BROWSER=firefox; FERMA=Ale|Blu TF=secondi: prua di quella barca tenuta ferma da TF, le controprove di docs/PROPOSTA-VOCE-99.md)
+# Uso: python sperimentale/voce-99/riproduci155.py  (BROWSER=firefox; FERMA=Ale|Blu TF=secondi: prua di quella barca tenuta ferma da TF, le controprove di docs/archivio/PROPOSTA-VOCE-99.md)
 import asyncio, json, math, os, pathlib, sys
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(os.environ["RADICE"]).resolve() if os.environ.get("RADICE") else pathlib.Path(__file__).resolve().parents[2]

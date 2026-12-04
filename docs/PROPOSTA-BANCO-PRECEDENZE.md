@@ -29,7 +29,7 @@ Ale (28 nov): «lo si può inserire con altri problemi per fare tutto un caldero
 | Caso noto | Famiglia | Dove è descritto |
 | --- | --- | --- |
 | rivale che passa sopra la boa nel verso sbagliato dopo il punto 2 e perde il giro | F5 | voce 92, `PROPOSTA-VOCE-92-BOA.md` |
-| rivale che dopo aver ceduto alla boa scende 14 m sotto (punto 2), giro 25 s dopo | F5 | voce 99 (b), `PROPOSTA-VOCE-99.md` |
+| rivale che dopo aver ceduto alla boa scende 14 m sotto (punto 2), giro 25 s dopo | F5 | voce 99 (b), `archivio/PROPOSTA-VOCE-99.md` |
 | rivale che per scendere al punto 2 va di lasco fino a 40 m di lato | F5 | `PROPOSTA-VOCE-92-BOA.md`, esito C1 |
 | rivale con diritto allo spazio (regola 18) che cede lo stesso | F5 | voce 49 B, oss. 155 |
 | zig-zag di chi «ci ripensa» | F2, F3 | sezione sotto, oss. 155 |

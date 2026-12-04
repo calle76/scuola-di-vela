@@ -4,16 +4,13 @@
 **Regola di Ale (17 nov):** i «via» grossi tutti insieme quando tornano i crediti; con pochi crediti solo testi, collaudi, proposte. Le voci sui rivali si misurano sulle regate del torneo; la Scuola basta che non peggiori.
 **Mod.:** Opus per motore, guida dei rivali, fisica e cause; Sonnet per testi, collaudi, proposte, correzioni piccole.
 
-## Fase 0 — Pulizia (leggera, anche coi crediti bassi)
+## Fase 0 — Pulizia (fatta il 4 dic: 133, 131 e 109 chiuse, 112 rimandata alla 114)
 
 Lista e documenti in ordine prima di cominciare.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 133 | **Ordine nei documenti:** proposte di voci chiuse ancora in `docs/` (110, 111, 115, 116, 117, 99, 92-BOA, 122-108) da portare in `archivio/`; `PIANO-CHIUSURA-DERIVA.md` superato | `archivio/INDICE-PROPOSTE.md` | — |
-| 112 | **Pulizia degli interruttori delle misure** (V104, V105A/B, V106, R18…): via quelli con la decisione presa; mezza giornata ogni tanto | — | Sonnet |
-| 109 | **Misure del gioco com'è salvate per versione** (metodo dei professionisti, 29 nov): il giro «Misura» oggi rimisura ogni volta il gioco accanto alla patch; si misura una volta per versione e si confronta solo la variante. Costo basso. **Fatta in parte (29 nov):** riferimento nel giro «Misura» e `tests/salva_riferimento.sh`, misure della 1.3.85 in `tests/misure-salvate/`; manca il controllo (dalla risposta di Project Origin) che il gioco com'è rimisurato su un'altra macchina di GitHub dia gli stessi numeri del file salvato | — | Sonnet |
-| 131 | **Testi da rifare per le 4 regate con lo scarto:** lezione 21 e finestra del torneo parlano ancora di 3 regate | `CARRIERA.md` §10 punto 4 | — |
+| 112 | **Pulizia degli interruttori delle misure:** fatta la scelta del 4 dic: V106, V122, V108 (decisi, accesi) restano perché servono al banco (`banco_tocchi.py --v106`) e a quattro mutanti (i1, m04, m05, m03); V105A/B servono alla 105 aperta. Si toglie insieme alla 114, quando quelle righe si riscrivono comunque | — | Sonnet |
 
 ## Fase 1 — Giuria giusta
 
@@ -106,7 +103,7 @@ Deriva finita, manuale, uscita verso il Fiocco.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 39 | **Chiusura di Deriva:** tappe 1-4 fatte; mancano rivali migliori, punti da sistemare, uscita | `PIANO-CHIUSURA-DERIVA.md` | — |
+| 39 | **Chiusura di Deriva:** tappe 1-4 fatte; mancano rivali migliori, punti da sistemare, uscita | `CARRIERA.md` §10-11 (il piano vecchio: `archivio/PIANO-CHIUSURA-DERIVA.md`) | — |
 | 7 | **Oro della prova 5:** aspetta i tempi a mano di Ale | `CHANGELOG.md` 1.2.11-12 | — |
 | 130 | **Manuale del giocatore:** bozza ferma al 4 ottobre (cosa il gioco insegna, simula e semplifica); da riprendere a gioco quasi finito | `MANUALE-bozza.md` | — |
 

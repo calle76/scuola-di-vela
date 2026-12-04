@@ -90,7 +90,7 @@ Nel gioco finito: carriera, e per ogni livello aperto l'**Allenamento** (regata 
 1. **Posto riservato col contratto (scelta A del 24 nov):** con la classifica che decide il circuito, lo sponsor nazionale non tiene più nel nazionale chi finisce negli ultimi 3. Consiglio di Claude: toglierlo.
 2. Scala della bravura sopra 50, che in acqua quasi non si sente (misure del 24 nov, voce 82).
 3. Le due liste dei nomi; i volti.
-4. La lezione 21 e i testi della finestra del torneo da rifare per le 4 regate con lo scarto.
+4. [fatto, 1.3.83] La lezione 21 e i testi della finestra del torneo per le 4 regate con lo scarto.
 
 ## 11. Ordine dei lavori [deciso, 28 nov sera, con la variante]
 

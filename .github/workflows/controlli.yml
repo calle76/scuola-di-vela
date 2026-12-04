@@ -1,4 +1,4 @@
-# Controlli veloci a ogni push su main (voce 117, docs/PROPOSTA-VOCE-117.md, 29 novembre 2026).
+# Controlli veloci a ogni push su main (voce 117, docs/archivio/PROPOSTA-VOCE-117.md, 29 novembre 2026).
 # Cinque controlli: collaudo_versione.py, controllo_commenti.py, polare.js e raffiche_e_virate.js (carattere per carattere col
 # riferimento), impronta1b.js (al bit). Durano un paio di minuti; il giro lungo (collaudi.yml) resta di notte o a mano.
 # A mano: gh workflow run controlli.yml [-f patch=sperimentale/mutanti/...] (la patch serve per i mutanti: un errore finto

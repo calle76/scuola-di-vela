@@ -69,7 +69,7 @@ async def main():
             f = min(1, (t - 2) / 2); x0, y0 = 3.5, 3.5; x1, y1 = -2.1 - 1.4, -2.1 + 1.4
             return (x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, 315)
         await caso("15f affiancamento da dietro sottovento, contatto 1 s dopo", scena(20, lambda t: (0, 0, 315), Bf, uA=2, uB=3), "B", 15)
-        # 1.3.82 (voce 99, oss. 155, docs/PROPOSTA-VOCE-99.md, criterio A2): affiancate con le stesse mure (a dritta, di poppa), la sopravento diventa l'altra senza manovre
+        # 1.3.82 (voce 99, oss. 155, docs/archivio/PROPOSTA-VOCE-99.md, criterio A2): affiancate con le stesse mure (a dritta, di poppa), la sopravento diventa l'altra senza manovre
         f_ = lambda h: (math.sin(math.radians(h)), -math.cos(math.radians(h))); n_ = lambda h: (math.cos(math.radians(h)), math.sin(math.radians(h)))
         # 15g: A dritta a 200° (3 m/s); B più lenta (2,5 m/s) a 270°, 4 m avanti e 3 m a sinistra della prua di A, le attraversa la prua: la precedenza passa ad A per il moto di B → niente 15
         def Ag(t): return (3 * t * f_(200)[0], 3 * t * f_(200)[1], 200)

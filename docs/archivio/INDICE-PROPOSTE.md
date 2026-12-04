@@ -141,3 +141,10 @@ Proposte di voci chiuse, superate o lasciate ferme senza una voce in `../DA-FARE
 | [`PROPOSTA-VOCE-104.md`](PROPOSTA-VOCE-104.md) | zig-zag di chi «ci ripensa» | `sperimentale/voce-104/LEGGIMI.md` | non entrata, unita alla voce 114 |
 | [`PROPOSTA-VOCE-126.md`](PROPOSTA-VOCE-126.md) | nazionale con un amico e finale con l'amico come fantasma | `sperimentale/voce-126/` | 1.3.89 e 1.3.90 |
 | [`PROPOSTA-VOCE-122-108.md`](PROPOSTA-VOCE-122-108.md) | tocco nuovo dopo un contatto (122) e il rivale in colpa che si stacca (108) | `sperimentale/voce-122-108/`, `sperimentale/voce-108-bis/` | 1.3.88 (122) e 1.3.91 (108) |
+| [`PROPOSTA-VOCE-99.md`](PROPOSTA-VOCE-99.md) | colpa per la regola 15 e la Blu alla boa 1 (oss. 155) | `sperimentale/voce-99/` | 1.3.82 |
+| [`PROPOSTA-VOCE-110.md`](PROPOSTA-VOCE-110.md) | collaudi su GitHub anche per le modifiche non ancora entrate | `.github/workflows/collaudi.yml` | — |
+| [`PROPOSTA-VOCE-111.md`](PROPOSTA-VOCE-111.md) | lettore automatico delle regate di Ale e Lucio | `tests/leggi_regate.py` | — |
+| [`PROPOSTA-VOCE-115.md`](PROPOSTA-VOCE-115.md) | i mutanti (errori finti) per controllare i controlli | `sperimentale/mutanti/LEGGIMI.md` | — |
+| [`PROPOSTA-VOCE-116.md`](PROPOSTA-VOCE-116.md) | invarianti: regole che il gioco controlla da solo a ogni passo | `tests/collaudo_invarianti.py` | 1.3.86 |
+| [`PROPOSTA-VOCE-117.md`](PROPOSTA-VOCE-117.md) | i controlli veloci partono da soli a ogni push | `.github/workflows/controlli.yml` | — |
+| [`PIANO-CHIUSURA-DERIVA.md`](PIANO-CHIUSURA-DERIVA.md) | piano di chiusura di Deriva (14 nov), superato da `CARRIERA.md` | — | — |

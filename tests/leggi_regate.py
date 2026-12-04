@@ -1,4 +1,4 @@
-# Lettore automatico delle regate di Ale e Lucio (voce 111, docs/PROPOSTA-VOCE-111.md, 29 novembre 2026). Non è un collaudo: dice dove guardare.
+# Lettore automatico delle regate di Ale e Lucio (voce 111, docs/archivio/PROPOSTA-VOCE-111.md, 29 novembre 2026). Non è un collaudo: dice dove guardare.
 # Legge i file `regata-….txt` del registratore (una regata = il file «-intera», o i suoi pezzi in ordine) e cerca, con gli stessi conti del banco:
 #  Z  zig-zag (banco_precedenze.py): tre cambi di idea di fila («cede:X» che si accende o si spegne) in 10 s, con la prua girata di almeno 10° fra un cambio e l'altro
 #  I  barche incollate (voce 106 e 108): contorni degli scafi (sagoma di js/regate.js) a meno di 0,5 m per più di 10 s di fila

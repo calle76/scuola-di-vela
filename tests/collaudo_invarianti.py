@@ -1,4 +1,4 @@
-# Invarianti (1.3.86, voce 116, docs/PROPOSTA-VOCE-116.md): regate intere col pilota e semi fissi; a ogni passo il gioco controlla da solo sei regole
+# Invarianti (1.3.86, voce 116, docs/archivio/PROPOSTA-VOCE-116.md): regate intere col pilota e semi fissi; a ogni passo il gioco controlla da solo sei regole
 # (I1 scafi non compenetrati, I2 una colpa per contatto, I3 numeri finiti e possibili, I4 boe in ordine, I5 tempo in avanti, I6 penalità non negative)
 # e scrive in R.inv quelle rotte. Qui si leggono R.inv e R.invConti (quante volte ha controllato ogni regola).
 #   Scuola: seme s, regata s % 4 (bastone, raffiche, salti di vento, giri di penalità); torneo di Deriva: regata s % 4, principianti i semi dispari, esperti i pari.

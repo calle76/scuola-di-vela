@@ -79,7 +79,7 @@ jobs:
         with:
           node-version: "20.19.2"
 
-      # Voce 110 (docs/PROPOSTA-VOCE-110.md): una modifica non ancora entrata si prova qui, applicata con git apply; il riepilogo la nomina in cima.
+      # Voce 110 (docs/archivio/PROPOSTA-VOCE-110.md): una modifica non ancora entrata si prova qui, applicata con git apply; il riepilogo la nomina in cima.
       - name: Patch (solo se indicata, voce 110)
         if: inputs.patch != ''
         env:
