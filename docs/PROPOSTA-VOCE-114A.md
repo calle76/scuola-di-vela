@@ -153,3 +153,19 @@ Codice in `js/regate.js` (sottosezione «contatori degli errori dei rivali»), p
   - **Tre correzioni dichiarate al contatore degli zig-zag**, fatte dopo aver visto i numeri: l'episodio va prima o dopo lo sparo secondo il primo cambio, come il lettore; la barca si guarda negli istanti delle righe del file (ogni 6 passi, sfasati di 2); la prua si arrotonda al grado, come nel file.
   - **Ultimo giro** (47417715526): totali uguali (363 = 363; zig-zag prima del via 75 contro 74, dopo 233 contro 234), ma **23 rivali su circa 190 hanno uno zig-zag in più o in meno** del file. **C1 non passato per gli zig-zag**: la soglia era «uguali». Contatti e partenze anticipate passano.
   - **Cosa ne segue (scelta di Claude):** il contatore resta così. Per la voce 82 conta la somma di una stagione, e lì la differenza è sotto l'1%. Non cerco oltre la causa (regola «niente diagnosi lunghe su chi non passa di poco»).
+
+## Passo 3: prima prova della guida nuova (4 dicembre 2026, non entrata)
+
+Patch `sperimentale/voce-114a/v114a.patch` (corsia d'attesa, frenata di chi cede, costanti del §3.1 così come scritte). Banco F6L sui semi di guardia 23001-24200, giro 47425710652; nel gioco non cambia niente.
+
+| | 1.4.1 | con la guida nuova | criterio |
+|---|---|---|---|
+| contatti prima del via, tutti | 1540 | **2083 (+35%)** | P1: −40% → **no** |
+| di cui regola 10 (mure opposte) | 258 | **957** | |
+| zig-zag prima del via | 5134 | 5142 (uguale) | P2: −60% → **no** |
+| poppa sopra 4 nodi prima di −45 s, esperti | 21020 s-barca | 5338 (−75%) | P7: −80% → no, di poco |
+| poppa, principianti | 21654 | 23496 (+9%) | P7 → **no** |
+| partite entro 15 s | 81,2% | 84,5% | P4 → sì |
+| partenze anticipate | 13,0% | 11,9% | |
+
+**Causa probabile (da verificare):** nella corsia tutti vanno al traverso alternando le mure nella stessa fascia di profondità, quindi si incrociano a mure opposte (regola 10 quasi quadruplicata). I principianti, con la corsia più larga e profonda, ci entrano poco e restano come prima. Gli zig-zag non calano perché la frenata vale solo per chi cede e i cambi di «cede a» restano.
