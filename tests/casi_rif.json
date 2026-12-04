@@ -80,12 +80,12 @@
   }
  },
  "c13": {
-  "esito": "NON concorda",
-  "ok": 0,
+  "esito": "concorda",
+  "ok": 14,
   "val": 16,
   "colpe": {
    "A 15": 2,
-   "A 16": 14
+   "B 11": 14
   }
  },
  "c46": {
@@ -97,12 +97,11 @@
   }
  },
  "c46c": {
-  "esito": "instabile",
-  "ok": 4,
+  "esito": "concorda",
+  "ok": 16,
   "val": 16,
   "colpe": {
-   "L 16": 12,
-   "W 11": 4
+   "W 11": 16
   }
  },
  "c24a": {
@@ -195,12 +194,11 @@
   }
  },
  "c105": {
-  "esito": "instabile",
-  "ok": 11,
+  "esito": "concorda",
+  "ok": 16,
   "val": 16,
   "colpe": {
-   "P 10": 11,
-   "S 16": 5
+   "P 10": 16
   }
  },
  "c23": {
@@ -254,12 +252,11 @@
  },
  "c158": {
   "esito": "instabile",
-  "ok": 9,
+  "ok": 12,
   "val": 14,
   "colpe": {
    "A 13": 2,
-   "A 16": 3,
-   "R 10": 9
+   "R 10": 12
   }
  }
 }

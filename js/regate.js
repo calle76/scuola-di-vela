@@ -744,7 +744,7 @@
       else if (k < 0 && b.me) roundToast(-1);
       else if (k > 0 && b.me) toast("Hai rimediato: ora girala lasciandola a sinistra");
     } else if (b.leg === R.marks.length + 1){
-      if (prev < 0 && wy >= 0 && onLine){ if (R.giri){ if (b.me) giriMancanti(b); else giriMancantiAI(b); } b.fin = R.t + b.pen; if (b.me) toast("Arrivato!"); }
+      if (prev < 0 && wy >= 0 && onLine){ if (b.me) esamiOra(true); if (R.giri){ if (b.me) giriMancanti(b); else giriMancantiAI(b); } b.fin = R.t + b.pen; if (b.me) toast("Arrivato!"); }
     }
   }
 
@@ -877,7 +877,7 @@
       b.manovra = b.tkP !== undefined && (tk !== b.tkP || vir !== b.virP); b.tkP = tk; b.virP = vir;
       b.storiaH = b.storiaH || [];
       if (!b.storiaH.length || R.t - b.storiaH[b.storiaH.length - 1][0] >= PREC_PASSO){ b.storiaH.push([R.t, b.S.h]); while (b.storiaH.length && R.t - b.storiaH[0][0] > T15 + 1) b.storiaH.shift(); }
-      if (V138 && (!b.storiaS || !b.storiaS.length || R.t - b.storiaS[b.storiaS.length - 1][0] >= PREC_PASSO)){ /* 1.3.96 (voce 138): anche posizione, velocita' e virata, per l'esonero della 43.1(a) */
+      if ((V138 || V140) && (!b.storiaS || !b.storiaS.length || R.t - b.storiaS[b.storiaS.length - 1][0] >= PREC_PASSO)){ /* 1.3.96 (voce 138): anche posizione, velocita' e virata, per l'esonero della 43.1(a) */
         (b.storiaS = b.storiaS || []).push([R.t, b.S.x, b.S.y, b.S.h, b.S.u, vir]); while (R.t - b.storiaS[0][0] > T15 + 1) b.storiaS.shift(); }
     }
     const bs = R.boats;
@@ -947,11 +947,47 @@
     }
     return min < MARGINE_14 ? { regola: allora.regola, t0: sk[0], min } : null;
   }
+  /* 1.3.97 (voce 140 A, docs/PROPOSTA-VOCE-140.md; F15 16.1 e definizione di «spazio», F177 casi 24, 25, 75, 105): «la prova dello spazio». Quando la colpa
+     sarebbe di H per la 16, si rifanno al calcolatore gli ultimi secondi con l'altra barca (K) condotta bene: K segue la sua rotta vera fino a T_REAZ s dopo che
+     H ha cominciato a cambiare rotta (primo campione della finestra con la prua a DH140 gradi o piu' da quella di inizio finestra), poi gira via da H a W_MAN
+     gradi/s fino a G_MAX gradi, alla sua velocita'; H fa quello che ha fatto (storiaS) e poi dritta per T_DOPO s. Se gli scafi restano a MARGINE_14 m o piu'
+     (la misura di distScafi), K aveva spazio per tenersi lontana: la colpa e' sua, con la regola di base. Ipotesi nostre: T_REAZ, W_MAN, G_MAX, DH140, T_DOPO.
+     V140 false: come fino alla 1.3.96 */
+  let V140 = true, T_REAZ = 1, W_MAN = 15, G_MAX = 40; const DH140 = 2, T_DOPO = 1;
+  function statoA(s, t){ /* stato di una storia al tempo t, interpolato fra i campioni (dritto oltre l'ultimo) */
+    let k = 0; while (k < s.length - 1 && s[k + 1][0] <= t) k++;
+    const a = s[k], b = s[k + 1];
+    if (!b || t <= a[0]){ const dt = Math.max(0, t - a[0]), f = [Math.sin(a[3] * D2R), -Math.cos(a[3] * D2R)]; return { x: a[1] + f[0] * a[4] * dt, y: a[2] + f[1] * a[4] * dt, h: a[3], u: a[4] }; }
+    const q = (t - a[0]) / (b[0] - a[0]); return { x: a[1] + (b[1] - a[1]) * q, y: a[2] + (b[2] - a[2]) * q, h: a[3] + norm180(b[3] - a[3]) * q, u: a[4] + (b[4] - a[4]) * q };
+  }
+  function provaSpazio(H, K){
+    const sH = H.storiaS, sK = K.storiaS; if (!sH || !sK || sH.length < 2 || sK.length < 2) return null;
+    const w = sH.filter(q => R.t - q[0] <= T15 + 1e-9); if (!w.length) return null;
+    const h0 = w[0][3], c0 = w.find(q => Math.abs(norm180(q[3] - h0)) >= DH140); if (!c0) return null;
+    const tr = c0[0] + T_REAZ, h2 = BOAT.length / 2; let k = statoA(sK, Math.min(tr, R.t)), giro = 0, verso = 0, min = 1e9;
+    for (let t = Math.min(tr, R.t); t <= R.t + T_DOPO + 1e-9; t += PASSO_ACC){
+      const h = t <= R.t ? statoA(sH, t) : (() => { const e = statoA(sH, R.t), f = [Math.sin(e.h * D2R), -Math.cos(e.h * D2R)], dt = t - R.t; return { x: e.x + f[0] * e.u * dt, y: e.y + f[1] * e.u * dt, h: e.h, u: e.u }; })();
+      if (t > tr - 1e-9){
+        if (!verso){ const brg = bearingTo(k, h); verso = norm180(brg - k.h) >= 0 ? -1 : 1; } /* H a dritta di K: K gira a sinistra, e viceversa */
+        const dg = Math.min(W_MAN * PASSO_ACC, G_MAX - giro); if (dg > 0){ k.h += verso * dg; giro += dg; }
+      }
+      const fk = [Math.sin(k.h * D2R), -Math.cos(k.h * D2R)], fh = [Math.sin(h.h * D2R), -Math.cos(h.h * D2R)];
+      min = Math.min(min, distSeg(k.x - fk[0] * h2, k.y - fk[1] * h2, k.x + fk[0] * h2, k.y + fk[1] * h2, h.x - fh[0] * h2, h.y - fh[1] * h2, h.x + fh[0] * h2, h.y + fh[1] * h2));
+      k.x += fk[0] * k.u * PASSO_ACC; k.y += fk[1] * k.u * PASSO_ACC;
+    }
+    return { spazio: min >= MARGINE_14, min, t0: c0[0] };
+  }
   function chiCede1516(A, B, guida){
-    const c = chiCede1516v(A, B, guida);
-    if (!V138 || guida || !R.r1516 || !(c.regola >= 10 && c.regola <= 16) || c.regola === 14) return c;
+    let c = chiCede1516v(A, B, guida);
+    if (guida || !R.r1516) return c;
+    if (V140 && c.regola === 16){ const H = c.cede, K = H === A ? B : A;
+      /* 16.2 (F15): l'altra, a mure diverse, sta passando a poppa di H (rotte che si incrociano, K dietro il traverso di H): H non deve cambiare rotta se cosi'
+         l'altra dovrebbe subito cambiare la sua, anche se potrebbe farlo; la prova dello spazio non vale (collaudo_regole_15_16, 16a e S2; caso 92) */
+      const hH = prua16(H) ?? H.S.h, poppa16_2 = tackOf(H) !== tackOf(K) && Math.abs(norm180(hH - K.S.h)) > 60 && Math.abs(norm180(bearingTo(H.S, K.S) - hH)) > 90; /* con la prua di H prima del cambio */
+      const e = poppa16_2 ? null : provaSpazio(H, K); if (e && e.spazio) c = { cede: K, regola: c.base.regola, base: c.base, e140: e }; }
+    if (!V138 || !(c.regola >= 10 && c.regola <= 16) || c.regola === 14) return c;
     const K = c.cede, O = K === A ? B : A, e = esonero138(K, O);
-    return e ? { cede: O, regola: e.regola, base: c.base || c, e138: e } : c;
+    return e ? { cede: O, regola: e.regola, base: c.base || c, e138: e, e140: c.e140 } : c;
   }
   function chiCede1516v(A, B, guida){
     const base = chiCede(A, B);
@@ -1248,7 +1284,10 @@
               18: cc.r183 ? v("hai", "ha") + " virato dentro la zona della boa e " + v("dovevi", "doveva") + " lasciare spazio a chi era già mure a dritta"
                           : v("dovevi", "doveva") + " lasciare spazio alla boa all'altra barca, che ne aveva diritto (era all'interno, o era entrata prima nella zona)",
               21.1: v("stavi", "stava") + " tornando dietro la linea dopo una partenza anticipata e " + v("dovevi", "doveva") + " lasciare strada a chi non lo faceva",
-              21.2: v("stavi", "stava") + " scontando una penalità e " + v("dovevi", "doveva") + " lasciare strada a chi non la scontava" })[cc.regola] + " (regola " + cc.regola + ")";
+              21.2: v("stavi", "stava") + " scontando una penalità e " + v("dovevi", "doveva") + " lasciare strada a chi non la scontava" })[cc.regola] + " (regola " + cc.regola + ")" +
+      /* 1.3.97 (voci 138 e 140 A): il perche' del verdetto quando la giuria ha guardato gli ultimi secondi (F15 16.1 e 43.1(a), parafrasate) */
+      (cc.e140 ? ": l'altra barca ha cambiato rotta, ma " + v("ti", "le") + " lasciava lo spazio per scansar" + v("ti", "si") + " reagendo subito (regola 16.1)" : "") +
+      (cc.e138 ? ": l'altra barca ha manovrato perché " + v("non ti tenevi", "non si teneva") + " lontan" + v("o", "a") + ", ed è esonerata (regola 43.1(a))" : "");
   }
   /* 1.3.85 (voce 106, docs/PROPOSTA-VOCE-106.md): un contatto finisce anche quando gli scafi si separano di D_STACCO m (prima solo con i centri oltre 8 m): un tocco
      dopo e' un contatto nuovo. 2 m: provati 0,5, 1 e 2 m, scelto il piu' grande che passa (ipotesi nostra, sperimentale/voce-106/LEGGIMI.md); con un tempo
@@ -1267,7 +1306,13 @@
      la terza. Il giro sulle coppie si ripete finche' non spinge piu' nessuno, al massimo GIRI_SPINTA volte (ipotesi nostra); un tocco
      trovato nel giro dopo e' un contatto nuovo come lo sarebbe stato al passo dopo. Con un solo contatto il secondo giro non sposta niente. */
   const GIRI_SPINTA = 6;
+  /* 1.3.97 (voce 140 A; Ale, 4 dic: «la giuria esamina almeno 2 s, poi il verdetto col perché»): i contatti col giocatore si decidono e si penalizzano subito
+     (la colpa e' gia' quella della prova dello spazio: invarianti, giri e classifica non cambiano), ma il verdetto (messaggio, riga della regola, motivo nel
+     riquadro) compare dopo T_GIURIA s; fino ad allora il riquadro dice che la giuria esamina. All'arrivo del giocatore si chiudono tutti. V140E false: come prima */
+  let V140E = true; const T_GIURIA = 2.5;
+  function esamiOra(tutti){ if (!R.esami || !R.esami.length) return; const ora = R.esami.filter(e => tutti || R.t >= e.t); R.esami = R.esami.filter(e => !ora.includes(e)); for (const e of ora) e.f(); }
   function contacts(){
+    esamiOra(false);
     for (let g = 0; g < GIRI_SPINTA; g++){ if (!contattiGiro(g)) break; if (TOAST_LOG) R.giriSpinta = Math.max(R.giriSpinta || 0, g + 1); } /* R.giriSpinta: per le misure, solo #collaudo */
   }
   function contInfo(key){ const I = R.contInfo || (R.contInfo = {}); return I[key] || (I[key] = { t: R.t, sep: 0 }); } /* voce 122: quando e' nato il contatto e quanto si sono staccati */
@@ -1304,6 +1349,7 @@
         Object.assign(R.contLog[R.contLog.length - 1], { g: guilty === A ? i : j, r: cc.regola, g0: c0.cede === A ? i : j, r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }
       const why = motivoContatto(cc, guilty);
       if (R.punti) guilty.pp = (guilty.pp || 0) + 1; else if (R.giri){ if (guilty.me) giriDebito(); else guilty.gDebt = (guilty.gDebt || 0) + 2; } else guilty.pen += 15; // torneo: penalità sul punteggio (F15 44.3), non sul tempo; regata dei giri (1.0.61): il giocatore deve due giri
+      const esame = V140E && (A.me || B.me); /* 1.3.97 (voce 140 A): col giocatore il verdetto si mostra dopo T_GIURIA s; la penalita' conta subito */
       for (const o of [A, B]){ o.S.u *= 0.6; }
       const dx = mtv.nx, dy = mtv.ny, push = mtv.pen / 2 + 0.15; // si separano di 0,3 m fra gli scafi
       A.S.x += dx * push; A.S.y += dy * push; B.S.x -= dx * push; B.S.y -= dy * push; spinte++;
@@ -1317,9 +1363,13 @@
         regAdd("contacts"); if (guilty.me) regAdd("contactsPen");
         const other = A.me ? B : A;
         other.toccate = (other.toccate || "") + (guilty.me ? "t" : "s"); // 1.2.30: t = colpa tua, s = colpa sua (del rivale)
-        if (guilty.me) R.rqMotivo = "contatto con " + laN(other); // 1.2.35: con i nomi diceva «con la Lucia Pavan»
-        toast(guilty.me ? "Contatto! Penalità " + (R.punti ? "+" + penPt() : R.giri ? "due giri" : "+15 s") : "Contatto: penalità a " + other.name);
-        R.lastRule = (guilty.me ? "Contatto con " + other.name + ": tu " : "Contatto: " + guilty.name + " ") + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri && guilty.me ? ". Penalità: due giri nello stesso verso, ciascuno con una virata e una strambata." : R.giri ? ". Penalità alla " + guilty.name + ": due giri." : ". Penalità di 15 secondi.");
+        const verdetto = () => {
+          if (guilty.me) R.rqMotivo = "contatto con " + laN(other); // 1.2.35: con i nomi diceva «con la Lucia Pavan»
+          const pz = R.punti ? "+" + penPt() : R.giri ? "due giri" : "+15 s";
+          toast(esame ? "Verdetto: " + (guilty.me ? "penalità a te, " + pz : "penalità a " + other.name) : guilty.me ? "Contatto! Penalità " + pz : "Contatto: penalità a " + other.name);
+          R.lastRule = (guilty.me ? "Contatto con " + other.name + ": tu " : "Contatto: " + guilty.name + " ") + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri && guilty.me ? ". Penalità: due giri nello stesso verso, ciascuno con una virata e una strambata." : R.giri ? ". Penalità alla " + guilty.name + ": due giri." : ". Penalità di 15 secondi."); };
+        if (esame){ toast("Contatto con " + other.name + ": la giuria esamina…"); R.lastRule = "Contatto con " + other.name + ": la giuria rivede gli ultimi secondi."; R.esameFino = R.t + T_GIURIA; (R.esami = R.esami || []).push({ t: R.t + T_GIURIA, f: verdetto }); }
+        else verdetto();
       }
     }
     return spinte;
@@ -1428,7 +1478,8 @@
     const recente = R.rqT != null && R.t - R.rqT < RQ_PERM, deb = R.need > R.done, scont = R.rqScont != null && R.t - R.rqScont < RQ_SCONTATA;
     const oltre = R.segnali && opt.hint && R.t < 0 && me.fin === null && toWF(me.S.x, me.S.y)[1] <= 0;
     if (f.X) righe.push([me.ocs ? "X: torna dietro la linea" : "X: richiamo per altre barche", "#FFD447", 700, 14]);
-    if (deb){
+    if (deb && R.esameFino > R.t) righe.push(["La giuria esamina il contatto…", "#FFFFFF", 700, 14]); /* 1.3.97 (voce 140 A) */
+    else if (deb){
       const m = R.need - R.done;
       const fatti = R.done - R.base;   // 1.0.74: solo i giri della penalità aperta (prima anche quelli delle penalità già scontate, osservazione 72)
       righe.push(["Penalità: " + m + (m === 1 ? " giro" : " giri") + " da fare" + (fatti ? " · fatti " + fatti : ""), "#FFFFFF", 700, 14]);

@@ -38,7 +38,9 @@ CONTATTO = """async ([lato, seme]) => {
   const R = sv.R, me = R.boats[0], o = R.boats[1]; while (R.t < 30){ sv.pilota(dt); sv.run(dt, 1); }
   const needPrima = R.need, penMePrima = me.pen, penOPrima = o.pen, debOPrima = o.gDebt || 0, listaPrima = R.penList.length; o.S.h = me.S.h; o.S.u = me.S.u; o.S.x = me.S.x + lato; o.S.y = me.S.y;   // lato: ±1,2 m in x (scafi affiancati e che si toccano)
   for (let k = 0; k < 3; k++){ sv.pilota(dt); sv.run(dt, 1); }
-  return { inc: R.need - needPrima, incPenMe: me.pen - penMePrima, incPenO: o.pen - penOPrima, incDebO: (o.gDebt || 0) - debOPrima, lista: R.penList.slice(listaPrima), regola: R.lastRule, contatti: Object.keys(R.contacts).length };
+  const r = { inc: R.need - needPrima, incPenMe: me.pen - penMePrima, incPenO: o.pen - penOPrima, incDebO: (o.gDebt || 0) - debOPrima, lista: R.penList.slice(listaPrima), contatti: Object.keys(R.contacts).length };
+  for (let k = 0; k < 160; k++){ sv.pilota(dt); sv.run(dt, 1); } /* 1.3.97 (voce 140 A): la riga della regola arriva col verdetto, dopo 2,5 s */
+  r.regola = R.lastRule; return r;
 }"""
 # 1.2.16 (docs/PROPOSTA-GIRI-GIOCATORE.md, G2-G6): dopo il debito si gira con la barra a «barra» (frazione); caso "lento" fino alla penalità scontata; caso numero = sosta
 # di tanti secondi a barra al centro a metà giro (180°); caso "indietro" = a metà giro 40° nel verso opposto. Poi di nuovo nel verso fino a 400° netti.

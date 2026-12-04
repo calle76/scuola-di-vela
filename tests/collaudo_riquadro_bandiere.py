@@ -179,7 +179,7 @@ async def main():
                 r = await pg.evaluate(CONTATTO, [lato, seme]); mot.append(r)
         conc = [r for r in mot if r["inc"] >= 1]
         chk("Q4d contatto con colpa del giocatore (debito di due giri): il riquadro dice il motivo «Per: contatto con la …» (%d casi con colpa su %d)" % (len(conc), len(mot)), len(conc) >= 2 and metro.tutti(r["righe"] and any(x.startswith("Per: contatto con la ") for x in r["righe"]) for r in conc), str(mot[:2]))
-        chk("Q4f prima del verdetto (2,5 s) il riquadro dice «La giuria esamina il contatto…» (%d casi con colpa)" % len(conc), len(conc) >= 2 and metro.tutti(r["righe0"] and any(x.startswith("La giuria esamina") for x in r["righe0"]) for r in conc), [r["righe0"] for r in conc][:2])
+        chk("Q4f prima del verdetto (2,5 s) il riquadro dice «La giuria esamina il contatto…» (%d casi con colpa)" % len(conc), len(conc) >= 2 and metro.tutti(r["righe0"] and any(x.startswith("La giuria esamina") for x in r["righe0"]) for r in conc), str([r["righe0"] for r in conc][:2]))
         senza = [r for r in mot if r["inc"] == 0 and r["deb0"] == 0]
         chk("Q4e quando la colpa non è del giocatore e non c'è debito, il riquadro non parla di penalità (%d casi su %d; ne servono almeno 2, se no il metro non ha misurato)" % (len(senza), len(mot)), len(senza) >= 2 and metro.tutti(not r["righe"] or not any(x.startswith("Penalità") for x in r["righe"]) for r in senza))
         # ---- Q5 ----
