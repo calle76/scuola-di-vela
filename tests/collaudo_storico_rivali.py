@@ -24,7 +24,8 @@ def chk(ok, m):
     global n_casi; n_casi += 1
     print(("OK   " if ok else "FALLITO ") + m, flush=True)
     if not ok: bad.append(m)
-CAMPI = ["n", "dav", "die", "pDav", "pDie", "fuori", "cont", "cS", "cT"]
+CAMPI = ["n", "dav", "die", "pDav", "pDie", "fuori", "cont", "cS", "cT", "eCPre", "eCDopo", "eCBoa", "eOcs", "eZzPre", "eZz"]
+E_CAMPI = {"eCPre": "cPre", "eCDopo": "cDopo", "eCBoa": "cBoa", "eOcs": "ocs", "eZzPre": "zzPre", "eZz": "zz"}   # 1.4.1 (voce 114 A): gli errori del rivale nel registro («e»), sommati
 def atteso(ris_lista, i):
     """contatori attesi per il rivale i (indice nella regata) dal registro; calcolo nostro"""
     st = dict.fromkeys(CAMPI, 0)
@@ -46,6 +47,7 @@ def atteso(ris_lista, i):
         c = x.get("c") or ""
         if c:
             st["cont"] += 1; st["cS"] += "s" in c; st["cT"] += "t" in c
+        for k, v in E_CAMPI.items(): st[k] += (x.get("e") or {}).get(v, 0)
     return st
 CORRI = """async ([ritiro, seme]) => { const sv = __sv, dt = 1 / 60; if (seme !== undefined) __seed(seme); document.getElementById("torGo").click();
   const R = sv.R, me = R.boats[0];
@@ -131,7 +133,7 @@ async def main():
         print(f"RIPORTATO R4: rivali comparsi in due tornei diversi della stessa pagina (somma dentro R1): {sovr}", flush=True)
         # ---- R1b: registri costruiti, passati davvero a stoAgg ----
         import random
-        rnd = random.Random(5); tipi_b = dict.fromkeys(["contS", "contT", "contST", "fuori", "dsq", "mioNonArr", "rivNonArr", "lMancante", "dav", "die"], 0); dif_b = []; n_b = 0
+        rnd = random.Random(5); tipi_b = dict.fromkeys(["contS", "contT", "contST", "fuori", "dsq", "mioNonArr", "rivNonArr", "lMancante", "dav", "die", "err"], 0); dif_b = []; n_b = 0
         ctx, pg, errs = await pagina(b); await apri(pg, 3); await pg.evaluate(CORRI, [True])   # una regata chiusa col ritiro: il torneo esiste
         for caso in range(200):
             r = []
@@ -141,6 +143,7 @@ async def main():
                 if rnd.random() < 0.85: x["l"] = round(rnd.uniform(170, 200), 2)
                 if j and rnd.random() < 0.1: x["x"] = True
                 if j and rnd.random() < 0.3: x["c"] = rnd.choice(["s", "t", "st"])
+                if j and rnd.random() < 0.3: x["e"] = {v: rnd.randint(0, 3) for v in E_CAMPI.values() if rnd.random() < 0.6}   # 1.4.1: errori del rivale, anche parziali
                 r.append(x)
             await pg.evaluate("([r, ] ) => { const T = __sv.tor; T.ris = [r]; for (const a of T.av) { progress.rivali[a.nome] = { ...(progress.rivali[a.nome] || {}) }; delete progress.rivali[a.nome].st; } __sv.stoAgg(T, 0); }", [r])
             got = await pg.evaluate("() => { const T = __sv.tor; return T.av.map(a => progress.rivali[a.nome].st); }")
@@ -150,7 +153,7 @@ async def main():
                 x = r[i]; c = x.get("c", "")
                 tipi_b["contS"] += c == "s"; tipi_b["contT"] += c == "t"; tipi_b["contST"] += c == "st"; tipi_b["fuori"] += bool(x.get("x")); tipi_b["dsq"] += bool(x.get("dsq")) or bool(r[0].get("dsq"))
                 tipi_b["mioNonArr"] += r[0]["fin"] is None; tipi_b["rivNonArr"] += x["fin"] is None; tipi_b["lMancante"] += "l" not in x or "l" not in r[0]
-                tipi_b["dav"] += a["dav"]; tipi_b["die"] += a["die"]
+                tipi_b["dav"] += a["dav"]; tipi_b["die"] += a["die"]; tipi_b["err"] += bool(x.get("e"))
         chk(not dif_b and n_b == 600 and all(v >= 10 for v in tipi_b.values()), f"R1b {n_b} confronti su registri costruiti, differenze {len(dif_b)}: {dif_b[:2]}; casi per tipo {tipi_b}")
         await ctx.close()
         # ---- R3: arrivi identici alla 1.3.36 ----

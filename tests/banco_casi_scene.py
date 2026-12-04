@@ -309,6 +309,6 @@ def _c159b(j):  # oss. 159, terzo contatto (voce 100 D): la Viola di bolina mure
     # (2,3 nodi), quasi nella sua scia: 0,4 m sottovento (dubbio: 0,2-0,6 m), la prua parte 2,5 m dietro la poppa della Viola (dubbio 2-3 m). Numeri dal file della regata.
     V = B("V", (0, 0), -45, 0.57); R_ = B("R", punto(0, 0, -45, avanti=-(4.2 + j.u(2.0, 3.0)), sottov=j.u(0.2, 0.6)), -45, 1.18)
     return [V, R_]
-scena(id="c159b", specchio=False, caso=None, regole="12, 15", dur=12, barche=_c159b, atteso={"contatto": ["R", "V"], "colpa": "R", "r": [12]},
-      breve="Oss. 159, terzo contatto (regata di Ale, 4/12 19:50): la Rossa, staccata dietro la Viola e più veloce, la tocca da dietro quasi nella scia. Colpa alla Rossa; la regola è la 12 (l'affiancamento nasce nell'urto).",
-      lacuna="voce 100 D: oggi citata la 15 (l'affiancamento di un istante cambia la precedenza, autore la più veloce)")
+scena(id="c159b", specchio=False, caso=None, regole="12, 15", dur=12, barche=_c159b, atteso={"contatto": ["R", "V"], "colpa": "R", "r": [15]},
+      breve="Oss. 159, terzo contatto (regata di Ale, 4/12 19:50): la Rossa, staccata dietro la Viola e più veloce, la tocca da dietro quasi nella scia, appena sovrapposta sottovento. Colpa alla Rossa per la 15, come nel caso 53 (scena c53c).",
+      lacuna="voce 100 D (4 dic): la correzione che citava la 12 cambiava anche il caso ufficiale 53 (c53c, da 15 a 12): non entrata, la 15 è giusta")
