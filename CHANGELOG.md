@@ -180,6 +180,10 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 Prove che **non sono versioni del gioco**: vivono in `sperimentale/` e non toccano `index.html`. Verificato a ogni passo che, per una barca a una vela sola, polare, virate e raffiche restino identiche a quelle del gioco.
 
+- **Voce 137, tappa 1: i cali (misurati, non ancora nel gioco)** (5 dicembre 2026; `docs/PROPOSTA-VENTO-SUL-CAMPO.md` §13-14; patch `sperimentale/voce-137/t1.patch`, strumento `tests/misura_cali.py`): con i rivali come oggi passano C2, C3, C8, C9, C10, C11 e R1 su guardia (7001-7300) e conferma (7301-7600); C1 passa ma la passa anche il gioco di oggi; manca V (immagini in `sperimentale/voce-137/`). Con la regola dei rivali che evitano i cali R1 non passa in conferma (−20%).
+
+- **Voce 114 A, terza strada (non entrata)** (5 dicembre 2026; patch `v114c-posti.patch`, `v114d.patch`): i posti sulla linea dati secondo dove si nasce non cambiano niente (contatti +4%); con l'attesa a dritta sopra, esperti ancora −15% e partite entro 15 s −3,7 punti.
+
 - **Voce 114 A, passo 3: due guide dell'attesa prima del via (non entrate)** (4-5 dicembre 2026; `docs/PROPOSTA-VOCE-114A.md` «Passo 3»; patch `sperimentale/voce-114a/v114a.patch` e `v114b.patch`): la prima (corsia a mure alterne) porta i contatti prima del via da 1540 a 2083; la seconda (attesa su una mura sola, a dritta, F165) zig-zag −70%, poppa veloce −92%, contatti dei principianti −46% ma degli esperti −15% e partite entro 15 s −4,8 punti: P1, P1b, P4 non passati. Banco F6L, semi di guardia 23001-24200; misura della 1.4.1 salvata in `tests/misure-salvate/v1.4.1/`.
 
 - **Voce 144, prova dello spazio (non entrata)** (4 dicembre 2026; `docs/PROPOSTA-VOCE-144.md` «Esito»; patch `sperimentale/voce-144/v144.patch`): A («l'ultima manovra», cambiata dopo la prima misura) porta il caso 147 da 0 a 9 su 16 (soglia 14), ma nelle 450 regate la regola 16 passa da 21 a 40 contatti e la colpa del pilota da 182 a 185 (giro 47395676136). B (ostacoli) non misurata: la scena del 146 mette W troppo vicina a L e il gioco la dà già in colpa prima dell'orzata. Il gioco resta alla 1.4.0.

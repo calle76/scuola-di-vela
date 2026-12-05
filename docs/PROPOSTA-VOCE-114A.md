@@ -202,3 +202,28 @@ Patch `sperimentale/voce-114a/v114a.patch` (corsia d'attesa, frenata di chi cede
 5. **Meno partite entro 15 s:** con la v2 le barche arrivano dalla zona alla linea più presto e aspettano ferme più a lungo; allo sparo sono più vicine e più veloci (esperti con 5 rivali: 4,4 m e 2,9 nodi contro 6,8 m e 0,8), ma più barche non tagliano entro 15 s e il conteggio «ocs» del banco raddoppia: probabilmente barche che finiscono fuori dagli estremi. Ipotesi, non verificata.
 
 **Cosa proporrei per una terza versione (decide Ale; nessun codice finché non c'è il via):** (a) **assegnare il posto sulla linea in base a dove la barca nasce** (ordinati da sinistra a destra), così nessuno attraversa il campo: è un cambio piccolo, fuori dalla guida, e da misurare prima da solo sulla 1.4.1 (forse toglie già buona parte dei contatti prima di −45 s); (b) poi la v2 sopra, con la zona degli esperti non più stretta di quella dei principianti (la differenza fra i due resta nella velocità e nella frenata); (c) per P4, guardare dove finiscono le barche che non partono entro 15 s prima di cambiare l'avvicinamento.
+
+## Passo 3: terza strada (5 dicembre 2026, via di Ale «114 A prova terza strada»; non entrata)
+
+Due patch misurate insieme sul banco F6L, semi di guardia 23001-24200, 1.4.1 dal riferimento salvato:
+- **`v114c-posti.patch`** (giro 47437340715): solo il posto sulla linea dato secondo dove la barca nasce, da sinistra a destra (il sorteggio resta, per non cambiare le estrazioni dopo);
+- **`v114d.patch`** (giro 47437345662): i posti nuovi più l'attesa a dritta della seconda versione, con la zona degli esperti larga come quella dei principianti (`CORSIA` 2 e `CORSIA_MAX` 4 lunghezze invece di 1,6 e 3; cambio dichiarato prima del giro).
+
+| | 1.4.1 | solo posti (c) | posti + attesa a dritta (d) | criterio | esito di (d) |
+|---|---|---|---|---|---|
+| contatti prima del via, principianti | 893 | 940 | 401 (−55%) | P1: −40% | sì |
+| contatti prima del via, esperti | 647 | 668 | 547 (−15%) | P1: −40% | **no** |
+| esperti meno dei principianti | sì | sì | no (547 > 401) | P1b | **no** |
+| zig-zag prima del via | 5134 | 5257 | 1300 (−75%) | P2: −60% | sì |
+| poppa sopra 4 nodi prima di −45 s | 42674 | 43419 | 3469 (−92%) | P7: −80% | sì |
+| partite entro 15 s | 81,2% | 80,6% | 77,5% (−3,7 punti) | P4: non oltre −2 | **no** |
+| regola 10 | 258 | 278 | 428 | — | peggio |
+
+**I posti dati secondo dove si nasce non servono** (contatti +4%): l'ipotesi del punto 3 della seconda versione era sbagliata, o almeno non è la causa che conta. La terza strada non passa negli stessi punti della seconda. **Mi fermo qui sulla 114 A** (tre tentativi; la regola di Ale era fermarsi dopo due).
+
+**Cosa ho capito in più (sonda su 40 semi di guardia, 23001-23040, con la patch d, 19 contatti prima del via):**
+- **Negli esperti 5 contatti con la regola 10 hanno una barca già nella zona,** una delle due girata mure a sinistra (prua da 24° a 108° dal vento sul lato sinistro). Dentro la zona la guida chiede sempre mure a dritta; a girarle è il cedere: la frenata (`frena114`) si annulla se una barca è «dietro sulla stessa rotta» entro `R_MAN`, e allora si cede come oggi, cambiando rotta (`cedeAvv1b`), anche fino a virare o strambare. **`R_MAN` vale 3 lunghezze per gli esperti e 1,5 per i principianti:** l'esperto rinuncia a frenare il doppio delle volte. È la spiegazione più probabile di P1 e P1b, ma non è verificata.
+- **Una barca ferma che deve cedere non si scansa** (2 dei 19 contatti: la colpevole era ferma, sotto 0,6 nodi).
+- **Restano le entrate nella zona:** in 10 dei 19 contatti, prima di −45 s, una delle due non era ancora entrata.
+
+**Se si volesse riprovare (decide Ale), l'idea più piccola e misurabile:** nella zona chi cede frena sempre, senza l'eccezione della barca dietro (`R_MAN`), e se è ferma e deve cedere poggia restando a dritta invece di girare. È un cambio di una riga; da provare prima con un giro solo, sugli stessi semi di guardia.

@@ -171,3 +171,37 @@ Riassume in un posto solo quello che vale per la **tappa 1 (i cali)**, dopo le l
 **Rischi in più rispetto al §4:** le registrazioni e la moviola devono ridisegnare i cali (controllare `js/registratore.js` e `js/moviola.js` prima di scrivere codice); la rotta ottimale (`js/rotta.js`) usa `ventoDa` e quindi li vedrà da sola, ma i suoi collaudi cambiano; la regola «la bolina dura circa N minuti» delle lezioni e del Coach va ricontrollata col vento medio un po' più basso.
 
 **Costo:** medio. Un interruttore in `js/gioco.js`, poche righe in `ventoDa` e `updateGusts`, il disegno, la regola dei rivali in `js/regate.js`; un giro «Misura» con 2-3 valori di `CALI_INT` insieme (scelta sui semi di guardia, conferma sugli altri), poi il giro completo. **Serve da Ale:** il via alla tappa 1 (consiglio di Claude: sì, dopo la 114 A) e, a lavoro fatto, il giudizio sulle immagini (V).
+
+## 14. Tappa 1: esito della misura (5 dicembre 2026, Opus; via di Ale «137 ok tappa 1»; il gioco non cambia)
+
+Patch `sperimentale/voce-137/t1.patch` (tre interruttori: `CALI`, `CALI_X`, `CALI_RIV`, tutti spenti), strumento `tests/misura_cali.py`, regate lunghe del torneo con gli esperti e il pilota dei collaudi. Misura del gioco di oggi salvata in `tests/misure-salvate/v1.4.1/` (`cali-7001-7300`, `cali-7301-7600`). Una sola variante, `CALI_X` = 3 (le altre due previste, 2 e 4, non sono servite: vedi C1).
+
+**Due correzioni dichiarate prima della misura vera** (dopo una prova su 2-4 semi di guardia):
+- **C1 torna alla definizione del 30 novembre** (vento sentito sotto il 90% del medio della regata, dal 10 al 30%). La versione del §13 («dentro una zona di calo, 10-20%») era appoggiata su un errore mio: il «35-42% in raffica» della voce 63 era misurato come «vento almeno 2 nodi sopra», non come «dentro la zona»; dentro le zone delle raffiche il pilota sta l'80% della bolina. La quota dentro le zone di calo si riporta.
+- **C9 si misura sul PC**, gioco e patch sullo stesso computer: su GitHub i pezzi girano su computer diversi (tempo per passo del gioco di oggi da 0,055 a 0,096 ms fra un pezzo e l'altro), e il +24% del primo giro era quello.
+
+| # | Soglia | Gioco di oggi (guardia / conferma) | Cali, rivali come oggi (guardia / conferma) | Cali con la regola dei rivali (guardia / conferma) | Esito |
+|---|---|---|---|---|---|
+| N0 | identico a cali spenti | — | 12 regate identiche (7001-7012, PC); `polare`, `raffiche_e_virate`, `impronta1b` identici | | sì |
+| C1 | 10-30% sotto il 90% del medio | 12,8% / 12,8% | 14,0% / 14,2% | 12,0% / 13,1% | sì, **ma passa anche il gioco di oggi: il criterio non distingue** |
+| (dentro un calo) | riportato | 0 | 41% / 41% | 31% / 29% | — |
+| C2 | mediana 1,08-1,16, 99° ≤ 1,30 | 1,122-1,272 / 1,122-1,272 | 1,124-1,285 / 1,128-1,289 | 1,123-1,285 / 1,124-1,283 | sì |
+| C3 | ±5% | 1,118 / 1,118 | −1,9% / −2,0% | −2,0% / −1,6% | sì |
+| C10 | media 30-120 s | — | 43 / 39 s | 41 / 45 s | sì |
+| C11 | 8-15% (sotto 8 nodi ≥ 10%) | 9,6% / 9,5% | 10,1% / 10,2% | 9,8% / 9,9% | sì; **sotto 8 nodi non misurato**: il torneo ha solo 10 e 12 nodi |
+| C13 | riportato | 6,9 contro 9,6% | 7,5 contro 10,1% | 6,9 contro 9,8% | la parte lenta è la maggiore, come in F157 |
+| C14 | riportato | — | — | — | non misurato: manca il pilota che vira sugli scarsi (tappa 2) |
+| C8 | non oltre −10 punti | 37,1% / 38,7% | 35,6% / 35,9% | 41,9% / 40,0% | sì |
+| C9 | ≤ +10% (PC) | 0,2017 ms | +4,7% | — | sì |
+| R1 | distacco rivali-pilota ±10% | −33,2 / −36,5 s | −34,2 (+3%) / −34,0 (−7%) | −32,3 (−3%) / **−29,3 (−20%)** | **sì senza la regola dei rivali; no con la regola** (conferma) |
+| K7 | pannello invariato | — | la patch disegna solo sull'acqua | | da collaudare quando entra |
+| V | Ale e Lucio | — | immagini in `sperimentale/voce-137/cali-chromium.png` e `cali-firefox.png` (calo chiaro in basso a destra, raffica scura in alto a sinistra, vista allontanata) | | **aspetta Ale** |
+
+**R1 si misura così (scelta di Claude, la stessa per tutte le colonne):** media di (arrivo del rivale − arrivo del pilota) sui rivali arrivati prima della fine della corsa, che si ferma quando arriva il pilota; circa 200 rivali su 900 non arrivano in tempo e restano fuori. È una misura parziale, e lo dico.
+
+**La regola dei rivali scatta davvero:** prova sul PC, semi 7001-7006: da 4 a 16 virate «per un calo» a regata, con 3 rivali.
+
+**Cosa ne segue (consiglio di Claude, decide Ale):**
+1. **I cali passano tutti i criteri misurabili, in guardia e in conferma, se i rivali restano come oggi.** Manca solo V. Se Ale e Lucio dicono che il calo si vede, si possono accendere **nell'allenamento**, come diceva l'ordine del §13 (versione nuova del gioco, collaudi coi confronti al bit rifatti).
+2. **Nel torneo no, per ora:** la regola semplice dei rivali (virare prima per evitare un calo visto davanti) rende gli esperti più facili nella conferma (−20%). Virare presto costa più di quanto rende un calo evitato: andrebbe pesato (virare solo se il calo è profondo e lungo sulla rotta), da provare con le sue due fermate.
+3. **C1 andrà riscritto** per la tappa 2 o per una nuova misura: il gioco di oggi lo passa già.
