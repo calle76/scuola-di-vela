@@ -207,6 +207,7 @@
         const rx = (i + hash(i, j, k)) * cell + rippleOff[0], ry = (j + hash(j, i, k + 7)) * cell + rippleOff[1];
         let l = len * (0.5 + hash(i, k, j));
         const gk = gusts.length ? gustAt(rx, ry) : 0;
+        if (gk < -0.03) l *= Math.max(0.35, 1 + gk * 4); /* 1.4.2 (voce 137, F150): nel calo l'acqua e' piu' liscia, trattini piu' corti */
         if (gk > 0.04){
           l *= 1 + gk * 2;
           ctx.strokeStyle = `rgba(0,14,28,${Math.min(0.6, gk * 1.8).toFixed(3)})`;
@@ -237,6 +238,9 @@
     for (const gg of gusts){
       ctx.save(); ctx.translate(gg.x, gg.y); ctx.rotate(to); ctx.scale(1, 1.4);
       const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, gg.r);
+      if (gg.k < 0){ const c = Math.min(0.3, 0.3 * gg.life * Math.min(1, -gg.k / 0.15)); /* 1.4.2 (voce 137, F150): il calo e' una chiazza piu' chiara */
+        rg.addColorStop(0, `rgba(225,240,250,${c.toFixed(3)})`); rg.addColorStop(0.65, `rgba(225,240,250,${(c * 0.6).toFixed(3)})`); rg.addColorStop(1, "rgba(225,240,250,0)");
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, gg.r, 0, Math.PI * 2); ctx.fill(); ctx.restore(); continue; }
       const a = Math.min(0.6, 0.55 * gg.life * Math.min(1.2, gg.k / 0.3));
       rg.addColorStop(0, `rgba(0,16,32,${Math.max(0, a).toFixed(3)})`); rg.addColorStop(0.65, `rgba(0,16,32,${Math.max(0, a * 0.6).toFixed(3)})`); rg.addColorStop(1, "rgba(0,16,32,0)");
       ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, gg.r, 0, Math.PI * 2); ctx.fill();

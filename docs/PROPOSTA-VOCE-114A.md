@@ -227,3 +227,19 @@ Due patch misurate insieme sul banco F6L, semi di guardia 23001-24200, 1.4.1 dal
 - **Restano le entrate nella zona:** in 10 dei 19 contatti, prima di −45 s, una delle due non era ancora entrata.
 
 **Se si volesse riprovare (decide Ale), l'idea più piccola e misurabile:** nella zona chi cede frena sempre, senza l'eccezione della barca dietro (`R_MAN`), e se è ferma e deve cedere poggia restando a dritta invece di girare. È un cambio di una riga; da provare prima con un giro solo, sugli stessi semi di guardia.
+
+## Passo 3: quarta prova, «nella zona chi cede frena sempre» (5 dicembre 2026, via di Ale «prova l'idea»; non entrata)
+
+Patch `sperimentale/voce-114a/v114e.patch` = `v114d` più due cambi: nella zona d'attesa chi cede frena anche con una barca dietro (niente eccezione `R_MAN`), e se è già ferma poggia restando a dritta con la vela regolata. Banco F6L, semi di guardia, giro 47469281110.
+
+| | 1.4.1 | terza (d) | quarta (e) | soglia | esito |
+|---|---|---|---|---|---|
+| contatti prima del via, principianti | 893 | 401 | 417 (−53%) | −40% | sì |
+| contatti prima del via, esperti | 647 | 547 | 530 (−18%) | −40% | **no** |
+| esperti meno dei principianti | sì | no | no (530 > 417) | P1b | **no** |
+| zig-zag prima del via | 5134 | 1300 | 1364 (−73%) | −60% | sì |
+| partite entro 15 s | 81,2% | 77,5% | 77,8% (−3,4 punti) | non oltre −2 | **no** |
+
+**Quasi identica alla terza: l'eccezione della barca dietro non era la causa che conta** (la sonda locale su 40 semi dava già 24 contatti contro 19). La spiegazione del punto «Cosa ho capito in più» qui sopra è quindi **smentita**. Quattro prove, nessuna passa P1 per gli esperti e P4; tutte passano P2 e P7.
+
+**Cosa resta vero dopo quattro prove:** aspettare a dritta toglie gli zig-zag e la poppa veloce, e dimezza i contatti dei principianti; gli esperti restano intorno a −15/−18% e partono un po' peggio. Non so ancora perché gli esperti non migliorano: una differenza che non ho toccato è la profondità della zona (3-6 lunghezze contro 4-9 dei principianti) insieme agli altri parametri di `aiParams` (gli esperti stringono di più il vento e hanno più `react`). **Consiglio di Claude:** fermare la 114 A come voce a sé e riprenderla dentro la 114 (macchina a stati), dove la partenza diventa uno stato; tenere la patch `v114e` come punto di partenza. Decide Ale.

@@ -13,7 +13,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.1"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.2"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -42,10 +42,10 @@
   // (js/rotta.js) con quello registrato. Stessi conti di prima, nello stesso ordine: la regata non cambia (criterio S6 della proposta)
   const windAt = (x, y) => ventoDa(gusts, shiftSt ? shiftDeg : 0, simTime, x, y);
   function ventoDa(gs, sd, sim, x, y){
-    let k = 0, sh = 0, kMax = 0;
-    for (const g of gs){ const d2 = gustGeom(g, x, y); if (d2 < 1){ const f = (g.big ? Math.min(1, (1 - d2) * 4) : (1 - d2) ** 2) * g.life; k += f * g.k; if (f * g.k > kMax) kMax = f * g.k; sh += f * g.sh; } } // la raffica garantita ha un fronte netto
+    let k = 0, sh = 0, kMax = 0, kMin = 0;
+    for (const g of gs){ const d2 = gustGeom(g, x, y); if (d2 < 1){ const f = (g.big ? Math.min(1, (1 - d2) * 4) : (1 - d2) ** 2) * g.life; k += f * g.k; if (f * g.k > kMax) kMax = f * g.k; if (f * g.k < kMin) kMin = f * g.k; sh += f * g.sh; } } // la raffica garantita ha un fronte netto
     /* 1.3.44 (voce 78, docs/PROPOSTA-RAFFICHE-VERE.md): nelle regate lunghe la raffica più forte conta tutta, le altre sovrapposte solo per RAFF_SOMMA (le rare erano più forti che in mare) */
-    if (gustZona) k = kMax + RAFF_SOMMA * (k - kMax);
+    if (gustZona) k = kMax + kMin + RAFF_SOMMA * (k - kMax - kMin); /* 1.4.2 (voce 137): anche il calo piu' profondo conta tutto; senza cali kMin = 0 e il conto e' quello di prima */
     const osc = gustLevel ? Math.sin(sim / 45) * 3 + Math.sin(sim / 17) * 1.5 : 0;
     const twd = env.twd + sh + osc;
     return { twd: norm360(twd + sd), tws: env.tws * (1 + k) };
@@ -66,12 +66,25 @@
   let gustZona = false;
   const RAFF_SOMMA = 0.3; /* 1.3.44 (voce 78): peso delle raffiche sovrapposte oltre la più forte, solo nelle regate lunghe; ipotesi nostra, scelta sui fattori di raffica NOAA (F105) coi semi 1-200 della copia in Node, confermata sui 2001-2200 */
   const RAFF_R = [80, 80], RAFF_VITA = [120, 120], RAFF_INT = 7, RAFF_DIST = [150, 150], RAFF_LAT = 3; // raggio e vita: minimo e ampiezza (80-160 m, 120-240 s); intervallo: 7 volte quello di oggi (6 nella prima stesura: 35-42% di bolina in raffica, sul bordo della soglia; ritoccato e riconfermato sui semi 301-310); distanza sopravento 150-300 m; larghezza: 3 volte. Scelti sui semi 1-10 (tre prove), confermati sui 101-110
+  /* 1.4.2 (voce 137, tappa 1, docs/PROPOSTA-VENTO-SUL-CAMPO.md §13; F150, F151, F157): i cali, zone di vento debole come le raffiche delle regate lunghe (stesso raggio,
+     stessa vita, stessa deriva sottovento) ma con k negativo, da -CALI_K[0] a -(CALI_K[0] + CALI_K[1]): al centro il vento e' dall'80 al 90% del medio (ipotesi nostra, stima da F151).
+     Nascono con un orologio loro, CALI_X volte piu' rado di quello delle raffiche, e non contano nel tetto delle 12 raffiche. Solo nelle regate lunghe (gustZona).
+     CALI false: nessuna estrazione in piu', gioco identico */
+  let CALI = false, CALI_X = 3, caliTimer = 0, CALI_FORZA = null; /* 1.4.2: CALI si decide all'apertura della regata (solo nell'allenamento, decisione di Ale del 5 dic); CALI_FORZA, per le misure, lo impone */
+  const CALI_K = [0.10, 0.10], CALI_MAX = 6;
+  function spawnCalo(dist, lat, mature, P = S){
+    const to = (env.twd + 180) * D2R, ax = Math.sin(to), ay = -Math.cos(to);
+    gusts.push({ x: P.x - ax * dist - ay * lat, y: P.y - ay * dist + ax * lat, r: RAFF_R[0] + Math.random() * RAFF_R[1], k: -(CALI_K[0] + Math.random() * CALI_K[1]),
+      sh: (Math.random() - 0.5) * (gustLevel === 1 ? 12 : 20), age: mature ? 3 : 0, ttl: RAFF_VITA[0] + Math.random() * RAFF_VITA[1], life: mature ? 1 : 0, calo: true });
+  }
+  const caliIn = () => CALI && gustZona && gustLevel;
   function setGusts(level, all = false, zona = false){
     gustLevel = level; gustAll = all; gustZona = zona; gusts.length = 0;
     /* 1.3.40 (voce 75, docs/PROPOSTA-RAFFICHE-AL-VIA.md; Lucio, 21 nov: scuffia appena dopo «Parti»): nelle regate lunghe le 4 raffiche iniziali, larghe 80-160 m, a 22-95 m
        stavano tutte sulla barca e si sommavano (vento al via 1,6-1,9 volte la media, 40 semi su 40). Ora nascono sparse come le altre (RAFF_DIST, RAFF_LAT); senza zone com'era */
     if (level){ if (zona) for (let i = 0; i < 4; i++) spawnGust(RAFF_DIST[0] + Math.random() * RAFF_DIST[1], (Math.random() - 0.5) * 90 * RAFF_LAT, true);
       else { spawnGust(22, -14, true); spawnGust(45, 18, true); spawnGust(70, -6, true); spawnGust(95, 25, true); } gustTimer = 3; }
+    if (caliIn()){ spawnCalo(RAFF_DIST[0] + Math.random() * RAFF_DIST[1], (Math.random() - 0.5) * 90 * RAFF_LAT, true); caliTimer = (gustLevel === 1 ? 4 : 2.6) * RAFF_INT * CALI_X * Math.random(); } /* 1.4.2 (voce 137): un calo gia' in acqua all'inizio */
   }
   function updateGusts(dt){
     if (shiftSt) shiftDeg = stepShift(shiftSt, dt, Math.random, !(mode === "race" && R && R.t < 0)); // il salto persistente comincia al via (la linea è allineata poco prima)
@@ -80,11 +93,15 @@
     for (let i = gusts.length - 1; i >= 0; i--) if (gusts[i].age > gusts[i].ttl) gusts.splice(i, 1);
     if (!gustLevel) return;
     gustTimer -= dt;
-    if (gustTimer <= 0 && gusts.length < 12){
+    if (gustTimer <= 0 && (CALI ? gusts.filter(g => !g.calo).length : gusts.length) < 12){
       gustTimer = (gustLevel === 1 ? 4 : 2.6) * (0.6 + Math.random() * 0.8) * (gustZona ? RAFF_INT : 1);
       // torneo dell'1b: sopravento a una barca a caso (prima solo al giocatore, e un avversario lontano navigava senza raffiche)
       spawnGust(gustZona ? RAFF_DIST[0] + Math.random() * RAFF_DIST[1] : 55 + Math.random() * 60, (Math.random() - 0.5) * 90 * (gustZona ? RAFF_LAT : 1), false, gustAll && mode === "race" && R ? R.boats[Math.floor(Math.random() * R.boats.length)].S : S);
     }
+    if (caliIn()){ caliTimer -= dt; /* 1.4.2 (voce 137, tappa 1): l'orologio dei cali */
+      if (caliTimer <= 0 && gusts.filter(g => g.calo).length < CALI_MAX){
+        caliTimer = (gustLevel === 1 ? 4 : 2.6) * (0.6 + Math.random() * 0.8) * RAFF_INT * CALI_X;
+        spawnCalo(RAFF_DIST[0] + Math.random() * RAFF_DIST[1], (Math.random() - 0.5) * 90 * RAFF_LAT, false, gustAll && mode === "race" && R ? R.boats[Math.floor(Math.random() * R.boats.length)].S : S); } }
   }
 
   // ---------- lettura per le condizioni ----------

@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.2 — I cali di vento nell'allenamento
+
+- **Perché (voce 137, tappa 1; via di Ale del 5 dic, «1 sì»: il calo nelle immagini si distingue):** il vento era diverso da un punto all'altro solo per le raffiche; mancavano i buchi di vento da evitare (`docs/PROPOSTA-VENTO-SUL-CAMPO.md` §13-14; F150, F151, F157).
+- **Cosa cambia:** nelle regate lunghe **dell'allenamento** (non nel torneo) nascono anche i cali: zone come le raffiche (80-160 m, 2-4 minuti, scendono col vento) con il vento più debole, al centro dal 10 al 20% in meno (ipotesi nostra), disegnate come chiazze più chiare con l'acqua più liscia. Un orologio a parte, tre volte più rado di quello delle raffiche; al più 6 cali in acqua. Nel conto del vento anche il calo più profondo conta tutto (`ventoDa`). Il riquadro dell'allenamento lo dice. I rivali non li evitano: la regola provata li rendeva più facili del 20% (R1 non passato).
+- **Misure (guardia 7001-7300, conferma 7301-7600, regate lunghe col pilota):** vento medio sentito in bolina −2%; fattore di raffica 1,12-1,13; 39-45 s fra una raffica e un calo; variazione del vento su 10 minuti 10%; distacco dei rivali +3% e −7%; tempo di calcolo +4,7% (sul PC). Con i cali spenti (torneo, Scuola) il gioco è identico.
+- **Collaudi:** giro completo con la patch (47469372062): solo i rossi già noti in Firefox (`triangolo` T2b 14 su 17, `avversari1b` scenario 5 8 su 10).
+
 ## 1.4.1 — I rivali contano i propri errori (nessun effetto in acqua)
 
 - **Perché (voce 114 A, passo 2, via di Ale del 4 dic; `docs/PROPOSTA-VOCE-114A.md` §3.2, `docs/PROPOSTA-RIVALI-CHE-IMPARANO.md` §3):** la voce 82 farà crescere i rivali soprattutto dove sbagliano; servono i contatori degli errori, divisi per fase.
@@ -180,7 +187,9 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 Prove che **non sono versioni del gioco**: vivono in `sperimentale/` e non toccano `index.html`. Verificato a ogni passo che, per una barca a una vela sola, polare, virate e raffiche restino identiche a quelle del gioco.
 
-- **Voce 137, tappa 1: i cali (misurati, non ancora nel gioco)** (5 dicembre 2026; `docs/PROPOSTA-VENTO-SUL-CAMPO.md` §13-14; patch `sperimentale/voce-137/t1.patch`, strumento `tests/misura_cali.py`): con i rivali come oggi passano C2, C3, C8, C9, C10, C11 e R1 su guardia (7001-7300) e conferma (7301-7600); C1 passa ma la passa anche il gioco di oggi; manca V (immagini in `sperimentale/voce-137/`). Con la regola dei rivali che evitano i cali R1 non passa in conferma (−20%).
+- **Voce 114 A, quarta prova (non entrata)** (5 dicembre 2026; patch `v114e.patch`): nella zona chi cede frena sempre; quasi uguale alla terza (esperti −18%, partite entro 15 s −3,4 punti).
+
+- **Voce 137, tappa 1: i cali (misurati; entrati nell'allenamento con la 1.4.2)** (5 dicembre 2026; `docs/PROPOSTA-VENTO-SUL-CAMPO.md` §13-14; patch `sperimentale/voce-137/t1.patch`, strumento `tests/misura_cali.py`): con i rivali come oggi passano C2, C3, C8, C9, C10, C11 e R1 su guardia (7001-7300) e conferma (7301-7600); C1 passa ma la passa anche il gioco di oggi; manca V (immagini in `sperimentale/voce-137/`). Con la regola dei rivali che evitano i cali R1 non passa in conferma (−20%).
 
 - **Voce 114 A, terza strada (non entrata)** (5 dicembre 2026; patch `v114c-posti.patch`, `v114d.patch`): i posti sulla linea dati secondo dove si nasce non cambiano niente (contatti +4%); con l'attesa a dritta sopra, esperti ancora −15% e partite entro 15 s −3,7 punti.
 

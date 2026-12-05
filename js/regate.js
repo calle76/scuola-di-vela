@@ -206,6 +206,7 @@
     freshState(px, py, norm360(env.twd + spots[0].s * (spots[0].a || 90)), 0.35);
     S.cerchio = es && es.def.cerchio ? { x: px, y: py, r: es.def.cerchio } : null; /* 1.3.58 (voce 27) */
     if (es && es.def.linea){ S.u = es.def.linea[3]; ctl.sheet = 1; info = step(S, ctl, local, 0); } // 1.2.2 (C2): ferma, con la vela tutta lascata che sbatte
+    CALI = CALI_FORZA !== null ? CALI_FORZA : !!rc.all; /* 1.4.2 (voce 137, tappa 1): i cali solo nell'allenamento; valgono solo nelle regate lunghe (gustZona) */
     setGusts(rc.gusts, !!rc.tor, !!rc.lungo);
     if (rc.shifts) setShifts(Math.random() < 1 / 3 ? "pers" : "osc"); // un salto persistente una regata su tre
     if (es && es.def.salto){ setShifts("pers"); shiftSt.rate = es.def.salto; shiftSt.drift = 0; shiftDeg = stepShift(shiftSt, 0, Math.random); } /* 1.3.45 (voce 79): esercizio della lezione 11, vento persistente che gira a destra a def.salto gradi al secondo */
@@ -319,6 +320,19 @@
   let MANOVRE = true, RINVIO_MAX = 4;
   const RINVIO_D = 2 * BOAT.length;
   const guarda = () => MANOVRE && R.r1516;
+  /* 1.4.2 (voce 137, tappa 1, docs/PROPOSTA-VENTO-SUL-CAMPO.md §13 e §3 bis): di bolina il rivale guarda le chiazze chiare entro VISTA metri (principiante 60, esperto 150;
+     ipotesi nostre). Se sulla rotta di adesso c'e' un calo e sull'altra mura no, vira prima del tempo. Guarda solo le zone disegnate, mai il vento in un punto. CALI_RIV false: come prima */
+  let CALI_RIV = false;
+  const CALI_VISTA = [60, 150];
+  function caloSu(s, h, vista){ /* un calo attraversato dalla rotta h entro vista metri */
+    const hx = Math.sin(h * D2R), hy = -Math.cos(h * D2R);
+    return gusts.some(g => { if (!(g.k < 0) || g.life < 0.5) return false; const dx = g.x - s.x, dy = g.y - s.y, av = dx * hx + dy * hy, lat = Math.abs(dx * hy - dy * hx);
+      return av > 0 && av < vista && lat < g.r * 0.7; });
+  }
+  function caloDavanti(b, twd, ai){
+    const v = CALI_VISTA[R && R.liv === "esperti" ? 1 : 0];
+    return caloSu(b.S, twd - b.side * ai.up, v) && !caloSu(b.S, twd + b.side * ai.up, v);
+  }
   function cambiaBordoGuarda(b, ai, twd, ang){ // ang: l'angolo dal vento del bordo nuovo (ai.up di bolina, l'angolo di poppa)
     if (guarda() && (b.rinvio || 0) < RINVIO_MAX && passaggio(b, twd + b.side * ang) < RINVIO_D){ b.boardMax += 1; b.rinvio = (b.rinvio || 0) + 1; return; } // la nuova prua: twd - (-side)·ang
     cambiaBordo(b, ai);
@@ -427,7 +441,7 @@
         if (best !== b.side && b.boardT > 8){ b.side = best; b.boardT = 0; } // isteresi: niente virate a raffica
       } else if (mt !== null){ /* 1.3.50: marca, niente virate a tempo; vira sulle mure del giocatore se la rotta nuova è libera (la stessa prova di cambiaBordoGuarda) */
         if (mt !== b.side && R.t - b.mDiv >= MARCA_REAZ && b.boardT > 8 && passaggio(b, twd + b.side * ai.up) >= RINVIO_D){ b.side = -b.side; b.boardT = 0; b.mDiv = R.t; }
-      } else if (b.boardT > b.boardMax) cambiaBordoGuarda(b, ai, twd, ai.up);
+      } else if (b.boardT > b.boardMax || (CALI_RIV && b.leg >= 1 && b.boardT > 8 && caloDavanti(b, twd, ai))) cambiaBordoGuarda(b, ai, twd, ai.up); /* 1.4.2 (voce 137): anche per evitare un calo visto davanti */
       desired = twd - b.side * ai.up;
     } else if (Math.abs(rel) > (DOWN_E === null || b.leg < 1 ? ai.down : vmgPoppa(w.tws) - DOWN_E + ai.down - 155)){ // bersaglio in poppa piena: lasco con abbattute (1.2.24: angolo dalla polare)
       if (b.boardT > b.boardMax) cambiaBordoGuarda(b, ai, twd, DOWN_E === null || b.leg < 1 ? ai.down : vmgPoppa(w.tws) - DOWN_E + ai.down - 155);
@@ -2019,6 +2033,7 @@
   const torBrief = () => (tor.all ? "Allenamento, una regata come quelle del torneo (" + torFormato(tor, 0) + "). Punti come nel torneo: " : "Torneo, " + torNome(tor.ris.length) + ". Punti: ") + "1 al primo, 2 al secondo e così via; chi non arriva o si ritira ne prende " +
     torDnf() + (torGiri(tor, tor.ris.length) ? ". In questa regata un contatto con colpa costa due giri di penalità e toccare una boa un giro (regola 44.2); chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva"
       : ". Un contatto con colpa vale " + penPt() + " in più in questa regata invece dei 15 s (penalità sul punteggio, regola 44.3)") + ". Chi non arriva entro metà del tempo della prima, contato dal suo arrivo, non si classifica. " +
+    (tor.all && tor.lungo ? "Nell'allenamento il vento ha anche i cali: chiazze più chiare e lisce dove il vento è più debole, che scendono col vento come le raffiche. Quanto è debole il vento in un calo (nel mezzo dal 10 al 20% in meno) è una nostra stima. I rivali non li evitano. " : "") +
     (OMBRA ? "Le vele si tolgono il vento: sottovento a un'altra barca, nel suo cono d'ombra, ne arriva meno, fino a circa metà quando è vicinissima, e l'effetto finisce a una decina di lunghezze. Di bolina conviene non restare sottovento e dietro a un'altra; in poppa chi sta dietro copre chi sta davanti. È un modello semplice, tratto da misure in galleria del vento su barche più grandi. " : "");
   // punti di una regata, nell'ordine delle barche: r = [{ fin, pp }], fin = tempo d'arrivo o null (non arrivata o ritirata), pp = penalità
   function torPunti(r){
