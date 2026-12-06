@@ -6,6 +6,8 @@
 
 **Prima delle domande, da segnare:** che barche ha portato (derive singole? a due? quali, senza marchi nel gioco), da quanti anni, se fa o ha fatto regate e a che livello, se insegna. Serve per pesare le risposte.
 
+**Pagina da compilare** (stesse domande, bottoni V/F/D e tasto «Copia le risposte» da incollare a Claude): https://claude.ai/artifact/SUj7xnvFC6AYwxhCYEsaXN
+
 **Come compilarlo:** per le affermazioni della parte A basta V (vero), F (falso) o D (dipende), **sempre con due parole di nota quando è F o D** (nel foglio di novembre un «Falso» senza nota non è servito a niente). I numeri si danno come fascia («fra 10 e 20»). Le domande con ★ bloccano un lavoro in corso: se il tempo è poco, si fanno quelle.
 
 ---
