@@ -1,12 +1,14 @@
 # Misura della voce 63 (docs/PROPOSTA-PERCORSO-LUNGO.md, criteri L1-L3 scritti prima): regate del torneo col pilota sul giocatore (__sv.pilota) e rivali,
 # con le regate lunghe accese o spente (__sv.lungo, __sv.lati). Per regata: tempo all'arrivo del giocatore dal via, virate dopo il via, tempo di bolina in raffica
 # (vento sulla barca almeno 2 nodi sopra quello impostato), durata delle raffiche sulla barca (tratti di fila), velocità di bolina dentro e fuori, rivali non arrivati.
-# Uso: python tests/misura_percorso_lungo.py PRIMO ULTIMO [lungo 0|1] [BAS,TRI]   (SALVA=file.json; un campione al secondo di gioco)
+# Uso: python tests/misura_percorso_lungo.py PRIMO ULTIMO (oppure --semi PRIMO-ULTIMO) [lungo 0|1] [BAS,TRI]   (SALVA=file.json; un campione al secondo di gioco)
 import asyncio, json, os, pathlib, statistics as st, sys
 from playwright.async_api import async_playwright
 URL = (pathlib.Path(os.environ.get("RADICE") or pathlib.Path(__file__).resolve().parent.parent) / "index.html").as_uri() + "#collaudo"
-A, B = int(sys.argv[1]), int(sys.argv[2]); LUNGO = len(sys.argv) > 3 and sys.argv[3] == "1"
-LATI = [int(x) for x in sys.argv[4].split(",")] if len(sys.argv) > 4 else None
+AR = sys.argv[1:]
+if AR and AR[0] == "--semi": AR = AR[1].split("-") + AR[2:]   # 6 dic 2026: anche dal giro «Misura» di GitHub (--semi A-B lungo BAS,TRI)
+A, B = int(AR[0]), int(AR[1]); LUNGO = len(AR) > 2 and AR[2] == "1"
+LATI = [int(x) for x in AR[3].split(",")] if len(AR) > 3 else None
 JS = """([k, seme, lungo, lati]) => {
   const sv = __sv, sel = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change')); };
   const semina = () => (s => { Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })(seme);
