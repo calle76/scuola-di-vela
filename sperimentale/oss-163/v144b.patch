@@ -1,0 +1,124 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 016ccad..2cc142a 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,14 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.4 — La regola 13 solo per chi sta virando davvero
++
++- **Perché (oss. 163, dalla giuria sulle regate di Ale del 6 dic):** due contatti citati con la 13 («era in virata») quando la Blu non stava virando. In `chiCede` (`js/regate.js`) la 13 valeva se `A.virando !== B.virando`: una barca che non ha mai virato ha lo stato indefinito, una che ha finito una virata ha `false`, e il confronto li dava diversi. La colpa andava a chi aveva virato prima, anche minuti prima. La stessa funzione decide la colpa al contatto, il semaforo e chi cede nella guida dei rivali; nei due casi di Ale la colpa era giusta per caso.
++- **Cosa cambia:** i due stati si confrontano come «in virata sì o no».
++- **Il metro di Z3 (`collaudo_regola18.py`), corretto insieme:** la colpa «senza la 18» del registro dei contatti (solo `#collaudo`) non passava dalla 140 C (colpa alla terza barca che ha costretto, 1.4.0) e scriveva una terza barca colpevole come se fosse una delle due del contatto. Con le regate cambiate è uscito un caso (seme 2914, contatto fra le barche 2 e 3, colpa alla 1 per la 140 C): Z3 rosso senza c'entrare con la 18. Ora la colpa «senza la 18» passa anche dalla 140 C (senza contare due volte `R.n140c`, che serve al banco) e la barca è quella giusta.
++- **Il metro di K4 (`collaudo_regola21.py`), corretto insieme:** il caso costruito sposta un'avversaria accanto al giocatore che sconta. Con la guida nuova, al seme 404 il giocatore è vicino alla linea e l'avversaria spostata risulta oltre la linea (21.1): fra due barche subordinate la 21 non vale e la colpa va alla 11, giustamente; K4 era rosso in Firefox (2 casi su 10). Ora quei casi si contano a parte e ne servono almeno 8 validi su 10 (sono 8, tutti con la 21.2).
++- **Misure (criteri K1-K4 in `docs/OSSERVAZIONI-GIOCANDO.md`, scritti prima):** K1 regate col pilota (semi 8001-8012, Chromium): contatti giudicati con la 13 senza nessuna barca in virata da 1 a 0 (contatti in tutto da 29 a 23). K3 `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` identici. K4 giro «Misura» (450 regate, semi 5451-5600, giro 47643162361): la 13 citata da 83 a 45 volte, contatti da 501 a 490, regola 10 da 112 a 129, 11 da 129 a 144; coppie appaiate dopo il via da 18 a 26; tempo medio dei rivali alla boa di bolina da 343,4 a 342,8 s. Le regate della Scuola cambiano: il riferimento di R3 e Z1 (`collaudo_regole_15_16.py`, `collaudo_regola18.py`) e di `collaudo_freccia.py` passa da `v1.3.91` a `v1.4.4`.
++
+ ## 1.4.3 — In moviola il vento sull'acqua si muove; la layline col senno di poi
+ 
+ - **Perché (oss. 160 e 161, domande di Ale del 6 dic):** in moviola le chiazze di raffiche e cali restavano quelle della fine della regata (le frecce sulla barca no, dalla 1.3.69); il Coach diceva «hai virato oltre la layline» col vento dell'istante della virata, anche quando poi il vento girava e la virata si rivelava giusta (regata di Ale delle 08:12: «36 m oltre», poi il vento gira di 28° e Ale vira altre due volte prima della boa).
+diff --git a/js/gioco.js b/js/gioco.js
+index 206d951..bab6c33 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -13,7 +13,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.3"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.4"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/regate.js b/js/regate.js
+index 1c5f222..b028402 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -864,7 +864,7 @@
+       const sa = subordinata(A), sb = subordinata(B);
+       if ((sa !== 0) !== (sb !== 0)) return { cede: sa ? A : B, regola: sa || sb };
+     }
+-    if (A.virando !== B.virando) return { cede: A.virando ? A : B, regola: 13 };                 // 13: chi vira cede a chi non vira
++    if (!!A.virando !== !!B.virando) return { cede: A.virando ? A : B, regola: 13 }; /* 1.4.4 (oss. 163): mai virato (indefinito) e virata finita (false) sono lo stesso stato */                 // 13: chi vira cede a chi non vira
+     if (A.virando) return { cede: latDi(A, B) < 0 ? B : A, regola: 13 };                           // entrambe in virata: cede quella a sinistra dell'altra, o quella dietro
+     if (tA !== tB) return { cede: tA < 0 ? A : B, regola: 10 };
+     if (dietroA(A.S, B.S)) return { cede: A, regola: 12 };                                       // 12: stesse mure, non affiancate, cede quella dietro
+@@ -1453,8 +1453,8 @@
+       // mure di ciascuna col vento nel suo punto
+       let cc = chiCede1516(A, B); { const c3 = esonero140c(A, B, cc); if (c3) cc = c3; } const guilty = cc.cede; errContatto(guilty); // 1.3.10: con le regole 15 e 16 nelle regate di Deriva; 1.4.0: o la terza barca che ha costretto (140 C)
+       (R.contColpa = R.contColpa || {})[key] = { g: guilty, r: cc.regola, e140c: !!cc.e140c }; /* 1.3.46 (voce 55): chi ha la colpa del contatto, per il registratore */
+-      if (R.contLog){ const z = R18; R18 = false; const c0 = chiCede1516(A, B); R18 = z; /* 1.3.49: per collaudo_regola18 (solo #collaudo): colpa con e senza la regola 18, distanza dalla boa */
+-        Object.assign(R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty), r: cc.regola, g0: c0.cede === A ? i : j, r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }
++      if (R.contLog){ const z = R18; R18 = false; let c0 = chiCede1516(A, B); { const n = R.n140c, c3 = esonero140c(A, B, c0); R.n140c = n; if (c3) c0 = c3; } R18 = z; /* 1.3.49: per collaudo_regola18 (solo #collaudo): colpa con e senza la regola 18, distanza dalla boa; 1.4.4 (oss. 163): anche la 140 C, come la colpa vera */
++        Object.assign(R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty), r: cc.regola, g0: R.boats.indexOf(c0.cede), r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }
+       const why = motivoContatto(cc, guilty);
+       if (R.punti) guilty.pp = (guilty.pp || 0) + 1; else if (R.giri){ if (guilty.me) giriDebito(); else guilty.gDebt = (guilty.gDebt || 0) + 2; } else guilty.pen += 15; // torneo: penalità sul punteggio (F15 44.3), non sul tempo; regata dei giri (1.0.61): il giocatore deve due giri
+       const esame = V140E && (A.me || B.me); /* 1.3.97 (voce 140 A): col giocatore il verdetto si mostra dopo T_GIURIA s; la penalita' conta subito */
+diff --git a/tests/collaudo_freccia.py b/tests/collaudo_freccia.py
+index 7b87e13..c2a1c5a 100644
+--- a/tests/collaudo_freccia.py
++++ b/tests/collaudo_freccia.py
+@@ -12,7 +12,7 @@ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parents[1]
+ BASE = (ROOT / "index.html").as_uri()
+ BR = os.environ.get("BROWSER", "chromium")
+-RIF = "v1.3.91"   # 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 notte (voce 123): una regata su 8 cambia in Firefox con le spinte ripetute nei mucchi (verificato: uguale anche contro la 1.3.86, quindi la cambia la 1.3.87). 1.3.35 (8305615) fino al 27 nov 2026 (voce 92): dalla barca M nessuna regata può essere identica; ora guardia di non-regressione sulla 1.3.61
++RIF = "v1.4.4"   # 6 dic 2026 (oss. 163, 1.4.4): la regola 13 senza virata cambiava apposta guida e colpe. Prima: 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 notte (voce 123): una regata su 8 cambia in Firefox con le spinte ripetute nei mucchi (verificato: uguale anche contro la 1.3.86, quindi la cambia la 1.3.87). 1.3.35 (8305615) fino al 27 nov 2026 (voce 92): dalla barca M nessuna regata può essere identica; ora guardia di non-regressione sulla 1.3.61
+ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
+ bad = []; n_casi = 0
+diff --git a/tests/collaudo_regola18.py b/tests/collaudo_regola18.py
+index 7cf7f8a..730031d 100644
+--- a/tests/collaudo_regola18.py
++++ b/tests/collaudo_regola18.py
+@@ -11,7 +11,7 @@ import asyncio, math, os, pathlib, subprocess, sys, tempfile
+ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parent.parent
+ arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+-NREG = int(arg("--regate", "90")); DA = int(arg("--semi-da", "2801")); RIF = arg("--rif", "v1.3.91")   # 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): la 1.3.85 conta i secondi contatti, 2 regate della Scuola su 12 cambiano apposta. 1.3.59 (voce 84): la barca M cambia i tempi di tutte le regate; Z1 confronta con la prima versione che ha la stessa barca (prima v1.3.48) # 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
++NREG = int(arg("--regate", "90")); DA = int(arg("--semi-da", "2801")); RIF = arg("--rif", "v1.4.4")   # 6 dic 2026 (oss. 163, 1.4.4): la regola 13 senza virata cambiava apposta guida e colpe. Prima: 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): la 1.3.85 conta i secondi contatti, 2 regate della Scuola su 12 cambiano apposta. 1.3.59 (voce 84): la barca M cambia i tempi di tutte le regate; Z1 confronta con la prima versione che ha la stessa barca (prima v1.3.48) # 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
+ LUNGO = "--lungo" in sys.argv; NT = 4  # dalla 1.3.83 anche lunghe (prima 3)
+ fail, casi = [], {}
+ def chk(parte, ok, testo):
+diff --git a/tests/collaudo_regola21.py b/tests/collaudo_regola21.py
+index fb63e63..21e3a4a 100644
+--- a/tests/collaudo_regola21.py
++++ b/tests/collaudo_regola21.py
+@@ -41,8 +41,8 @@ CASO21_1 = """async ([quale, seme]) => { const sv = __sv; const prep = %s; const
+   return { con, base }; }""" % (PREP, GRIGLIA)
+ CONTATTO = """async ([lato, seme]) => { const sv = __sv; const prep = %s; const me = await prep(sv, 'gira', 1, seme); const R = sv.R, o = R.boats[1];
+   const dt = 1 / 60; const need0 = R.need, pen0 = me.pen, l0 = R.penList.length, scont = me.sconta; o.S.h = sv.S.h; o.S.u = sv.S.u; o.S.x = sv.S.x + lato; o.S.y = sv.S.y;
+-  for (let k = 0; k < 3; k++){ sv.ctl.tiller = 1; sv.ctl.sheet = sv.autoSheet(); sv.run(dt, 1); }
+-  return { inc: R.need - need0, scont, voci: R.penList.slice(l0), regola: R.lastRule }; }""" % PREP
++  let altra = 0; for (let k = 0; k < 3; k++){ sv.ctl.tiller = 1; sv.ctl.sheet = sv.autoSheet(); sv.run(dt, 1); altra = Math.max(altra, subordinata(o)); }
++  return { inc: R.need - need0, scont, voci: R.penList.slice(l0), regola: R.lastRule, altra }; }""" % PREP
+ PESO = """async ([seme, dir]) => { const sv = __sv; const dt = 1 / 60; const lv = document.getElementById('aiLevel'); lv.value = 'principianti'; lv.dispatchEvent(new Event('change')); __seed(seme); sv.simTime = 0; sv.fast(0); sv.openItem(["r", 3]);
+   const R = sv.R, me = R.boats[0]; while (R.t < 25){ sv.pilota(dt); sv.run(dt, 1); } const l0 = R.penList.length, need0 = R.need; giriDebito(); const n0 = R.need, t0 = R.t; let cap = false;
+   while (R.t < t0 + 90 && R.done < R.need && !cap){ sv.ctl.tiller = dir; sv.ctl.sheet = sv.autoSheet(); sv.run(dt, 1); if (sv.S.capsized) cap = true; }
+@@ -91,8 +91,11 @@ async def main():
+         tot3 = sum(len(r["con"]) for r in K3)
+         chk("K3 debito estinto: non si sconta più e valgono di nuovo le regole 10-13 in tutte le %d posizioni" % tot3, metro.tutti(not r["sconta"] and r["done"] >= r["need"] for r in K3) and metro.tutti(10 <= c["regola"] <= 13 for r in K3 for c in r["con"]), "estinti %d su %d" % (sum(1 for r in K3 if r["done"] >= r["need"]), len(K3)))
+         # ---- K4 ----
+-        K4 = [await pg.evaluate(CONTATTO, [lato, 400 + k]) for lato in (1.2, -1.2) for k in range(1, 6)]
+-        chk("K4 contatto vero mentre il giocatore sconta: debito +2 e la regola 21.2 nel motivo (%d casi, di cui con colpa 21.2 %d)" % (len(K4), sum(1 for r in K4 if any("regola 21.2" in v for v in r["voci"]))), metro.tutti(r["scont"] for r in K4) and metro.tutti(r["inc"] == 2 and any("regola 21.2" in v for v in r["voci"]) for r in K4 if r["voci"]) and sum(1 for r in K4 if r["voci"]) >= 8, "incrementi: %s" % sorted({r["inc"] for r in K4}))
++        K4t = [await pg.evaluate(CONTATTO, [lato, 400 + k]) for lato in (1.2, -1.2) for k in range(1, 6)]
++        # 6 dic 2026 (1.4.4, oss. 163): fuori i casi in cui anche l'avversaria spostata accanto diventa subordinata (21.1: si trova oltre la linea): fra due barche
++        # subordinate la 21 non vale e la colpa è delle regole 10-13, giustamente (seme 404 dalla 1.4.4). Restano da contare e devono essere almeno 8 su 10.
++        K4 = [r for r in K4t if not r["altra"]]
++        chk("K4 contatto vero mentre il giocatore sconta: debito +2 e la regola 21.2 nel motivo (%d casi validi su %d, di cui con colpa 21.2 %d)" % (len(K4), len(K4t), sum(1 for r in K4 if any("regola 21.2" in v for v in r["voci"]))), metro.tutti(r["scont"] for r in K4) and metro.tutti(r["inc"] == 2 and any("regola 21.2" in v for v in r["voci"]) for r in K4 if r["voci"]) and sum(1 for r in K4 if r["voci"]) >= 8, "incrementi: %s" % sorted({r["inc"] for r in K4}))
+         # ---- M (21.1) ----
+         M = {q: [await pg.evaluate(CASO21_1, [q, 500 + k]) for k in range(1, 4)] for q in ("ai", "entrambe", "io", "sconta_e_ocs")}
+         ok = metro.tutti(c["cede"] == "ai" and c["regola"] == 21.1 for r in M["ai"] for c in r["con"])
+diff --git a/tests/collaudo_regole_15_16.py b/tests/collaudo_regole_15_16.py
+index 35889fb..a156c1a 100644
+--- a/tests/collaudo_regole_15_16.py
++++ b/tests/collaudo_regole_15_16.py
+@@ -12,7 +12,7 @@ import asyncio, json, math, os, pathlib, subprocess, sys, tempfile
+ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parent.parent
+ arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+-NREG = int(arg("--regate", "200")); RIF = arg("--rif", "v1.3.91") # 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): la 1.3.85 conta i secondi contatti, 2 regate della Scuola su 12 cambiano apposta. 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
++NREG = int(arg("--regate", "200")); RIF = arg("--rif", "v1.4.4") # 6 dic 2026 (oss. 163, 1.4.4): la regola 13 senza virata cambiava apposta guida e colpe. Prima: 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): la 1.3.85 conta i secondi contatti, 2 regate della Scuola su 12 cambiano apposta. 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
+ LUNGO = "--lungo" in sys.argv; NT = 4  # dalla 1.3.83 anche lunghe (prima 3)   # regate di un torneo
+ fail, casi = [], {}
+ def chk(parte, ok, testo):
