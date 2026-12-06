@@ -164,3 +164,7 @@ La 163 era `A.virando !== B.virando` con `virando` indefinito per chi non ha mai
 ## Il costo di un calcolo si misura prima di scrivere la proposta (6 dicembre 2026)
 
 La proposta della 162 pesava i momenti coi metri sulla rotta ottimale; solo implementando ho misurato che calcolarla all'arrivo costa circa 1 s (e c'è solo in Deriva), e il metro è cambiato dopo il via. E il pannello: in Firefox la schermata finale del torneo ha 24 px liberi, in Chromium più di 250. **Cambio:** una proposta che usa un calcolo esistente in un momento nuovo (all'arrivo, a ogni passo) ne misura prima il tempo; una frase nuova in un riquadro si prova prima in Firefox col caso più lungo.
+
+## Prima di lanciare le varianti, una regata di prova per ciascuna (6 dicembre 2026)
+
+Nella 137 A la variante A1 («solo anticipa») rimandava anche lei: è uscita identica alla A2, 300 regate su 300, e ho dovuto rifare il giro. La prova sul PC aveva solo le varianti s, 0, 1 e 4. **Cambio:** prima di un giro con più varianti, sul PC una regata per **ogni** variante con lo stesso seme, e un contatore che mostri la differenza (qui «rimandate» doveva essere 0 in A1). E dalla stessa voce: una regola che «evita» qualcosa si misura contro la stessa barca senza la regola (R2), non solo contro il pilota: è lì che si è visto che non serviva.

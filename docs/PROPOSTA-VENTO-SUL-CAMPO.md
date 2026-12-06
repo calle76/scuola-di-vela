@@ -263,3 +263,21 @@ R2 dice se la regola serve: se nessuna variante la passa, **la regola non entra*
 **Esito:** i cali restano come sono (−10/−20%) per la giornata normale; una **giornata «vicino a terra»** con cali più profondi resta un'idea per la tappa 3, appoggiata a F173 e dichiarata. Si va avanti con la 137 A (§15).
 
 **Cambi dichiarati prima di vedere i risultati (6 dic, avvio della misura):** (1) il riferimento di R1 non è più quello salvato `v1.4.1` ma i cali spenti rimisurati sulla 1.4.6 (variante «s»), perché la 1.4.4 ha cambiato la guida dei rivali (regola 13); (2) la corsa continua dopo l'arrivo del pilota finché arrivano tutti i rivali (al più 1500 s): R1 e C8 restano calcolati come nel §14 (solo i rivali arrivati prima del pilota), R2 usa tutti i rivali arrivati in tutte e due le regate; (3) una virata diversa cambia i numeri a caso di tutto il resto della regata, quindi R2 è un confronto rumoroso: conta la media su circa 900 coppie, non la singola regata. Strumenti: `tests/misura_cali.py --varianti s,0,1,2,3,4`, lettore `tests/leggi_137a.py`; patch `sperimentale/voce-137/v137a.patch` (`CALI_RIV` = 0 spenta, 1 regola del §14, 2-4 = A1-A3).
+
+## 17. 137 A: esito sui semi di guardia (6 dicembre 2026, Opus; il gioco non cambia)
+
+Giri «Misura» 47674599530 (gioco 1.4.6: cali spenti, cali senza regola, regola del §14; semi 7001-7600, riferimenti in `tests/misure-salvate/v1.4.6/cali137a-*.txt.gz`), 47675801283 (A2, A3) e 47676892039 (A1 corretta: nel primo giro la patch faceva rimandare anche A1, che era uscita identica ad A2; errore mio, corretto e rimisurato). 300 regate per variante, 900 rivali, nessun errore della pagina. R2 = arrivo con la regola − senza, stessi semi e stesse barche (± errore tipo).
+
+| Var. | R1 (±10% sui cali spenti, −33,1 s) | R2 (≤ 0 s) | scatta | R3 virate (≤ +10%) | C8 (≥ 33,8%) | Esito |
+| --- | --- | --- | --- | --- | --- | --- |
+| cali senza regola | −34,2 s (+3%) | — | — | 6635 | 36,1% | riferimento |
+| regola del §14 | −34,2 s (+3%) | **+4,0 ± 1,1 s** | — | **+20,2%** | 34,9% | no |
+| A1 anticipa | −31,8 s (−4%) | **+3,0 ± 1,0 s** | 99% | +8,2% | 35,4% | no |
+| A2 anticipa e rimanda | −31,8 s (−4%) | **+1,3 ± 1,0 s** | 100% | +5,3% | 35,3% | no |
+| A3 solo cali profondi | −34,0 s (+3%) | **+1,6 ± 0,9 s** | 84% | +3,5% | 37,0% | no |
+
+(C8 senza cali sulla 1.4.6: 43,8%; con i cali e i rivali come oggi 36,1%, −7,7 punti: passa.)
+
+**Nessuna variante passa R2: evitare i cali non fa arrivare prima i rivali, con nessuna delle quattro regole.** Meno virate in più vuol dire meno danno (da +4,0 s a +1,3-1,6 s), ma il guadagno non arriva mai sopra lo zero. Sonda: delle virate anticipate, l'84% finisce comunque dentro una zona di calo entro 60 s (A3: 610 su 708). I cali sono grandi (80-160 m di raggio) e scendono col vento: virare per evitarne uno spesso porta in un altro, o nello stesso. La misura è grossolana (conta anche il bordo esterno della zona, dove il vento cala poco) ed è solo un indizio.
+
+**Come previsto nel §15, la regola non entra e la conferma non si fa** (non c'è una variante scelta). È coerente col §16: coi cali di oggi il vento medio cala del 2% e c'è poco da guadagnare evitandoli. **Per il torneo:** i cali con i rivali come oggi passano R1 (+3%) e C8 (−7,7 punti); si dichiara che i rivali non li evitano. Accenderli nel torneo cambia una decisione di Ale (5 dic: solo nell'allenamento): decide lui.
