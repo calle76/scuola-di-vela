@@ -28,3 +28,4 @@ Ogni patch qui rompe il gioco apposta con un errore piccolo; il controllo indica
 | `m10-anticipo-non-visto.patch` | allo sparo nessuno risulta oltre la linea |
 | `m11-penalita-5-s.patch` | penalità di 5 s invece di 15 (Scuola) |
 | `m12-semaforo-verde.patch` | semaforo verde a chi deve cedere |
+| `m13-non-cede-finestra-stretta.patch` | voce 121 (S2): un rivale che deve cedere smette per sempre di cedere a quella barca, solo se al momento della decisione la distanza è 6,0-6,5 m e le prue differiscono di 12-13°: difetto raro, da trovare con `tests/banco_cerca.py --differenza` |
