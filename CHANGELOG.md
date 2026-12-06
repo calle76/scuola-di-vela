@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.6 — Il momento decisivo nel file della regata
+
+- **Perché (oss. 164):** leggendo la regata di Ale del 6 dic alle 15:31 non si poteva sapere quale momento decisivo il gioco gli avesse mostrato (era il salto di vento, l'ha detto Ale): il registratore non lo scriveva.
+- **Cosa cambia:** all'arrivo del giocatore il file riceve una riga `E momento_decisivo n tipo peso t testo` per ogni momento scelto (n 1 il decisivo); la legenda del file lo spiega. Solo il registratore: la regata non cambia.
+- **Collaudo:** `collaudo_momenti.py` R1: in ogni regata con dei momenti il file ha una riga per momento, il decisivo per primo, col testo della moviola. Il collaudo legge il file aperto o, se la registrazione si è già chiusa (chi arriva ultimo: si chiude nello stesso passo, seme 9003), l'ultimo salvato.
+- **Misure (patch `v146`, giro 47664024730):** R1 40 su 40 regate in guardia e conferma, Chromium e Firefox; `collaudo_registrazione`, `collaudo_rotta_leggibile`, `collaudo_versione` verdi; `leggi_regate.py --prova` OK.
+
 ## 1.4.5 — Il momento decisivo più vario
 
 - **Perché (voce 162, oss. 162; scelta e via di Ale del 6 dic, `docs/archivio/PROPOSTA-VOCE-162.md`):** il momento decisivo era sempre «i posti guadagnati». Ora può essere anche **posti persi**, **un salto di vento** (preso bene o male) o **la manovra fatta meglio** (pulita, senza un'altra manovra entro 15 s, che fa guadagnare nel minuto dopo e col posto tenuto fino all'arrivo; «giro di boa» se una boa è girata entro 10 s). Il via no: lo dice già il Coach.

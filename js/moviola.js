@@ -66,18 +66,23 @@
       if (best) C.push({ peso: best.m, t: best.t, tipo: "manovra", breve: best.nome.replace(/^(il|la) /, "") + " a " + rivTempo(best.t), txt: best.nome + " a " + rivTempo(best.t) + " (" + rivMetri(best.m) + " nel minuto dopo)" }); }
     return C.filter(c => c.peso >= DEC_MIN).sort((a, b) => b.peso - a.peso).slice(0, DEC_MAX);
   }
+  /* 1.4.6 (oss. 164): i momenti scelti vanno anche nel file della registrazione, il decisivo per primo (n 1), con tipo, peso in metri, istante e testo della moviola */
+  function rivDecRegistra(){
+    if (!ses.on) return;
+    riv.segni.filter(g => g.dec).sort((a, b) => b.primo - a.primo).forEach((g, n) => sesEv("momento_decisivo", (n + 1) + " " + (g.tipo || "guadagnati") + " " + Math.round(g.peso || 0) + " " + g.t.toFixed(1) + " " + g.label));
+  }
   function rivDeciso(){
     const C = RIV_DEC_VARI ? rivCandidati() : [];
     if (C.length){
       /* breve: la riga della schermata finale, su una riga sola accanto a «Guardalo» (in Firefox la schermata del torneo ha solo 24 px liberi a 1360x650) */
       C.forEach((c, n) => riv.segni.push({ label: (n ? "Un altro momento: " : "Il momento decisivo: ") + c.txt, breve: "Momento decisivo: " + c.breve, primo: !n, auto: true, dec: true, peso: c.peso, tipo: c.tipo, t: c.t }));
-      riv.segni.sort((a, b) => a.t - b.t); finDecAggiorna(); return; }
+      riv.segni.sort((a, b) => a.t - b.t); rivDecRegistra(); finDecAggiorna(); return; }
     const L = riv.pos1; let best = null;
     for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length && L[j][0] - L[i][0] <= RIV_DEC; j++){ const g = L[i][1] - L[j][1]; if (g > 0 && (!best || g > best.g)) best = { g, t0: L[i][0], t1: L[j][0] }; }
     if (best){
       riv.segni.push({ label: "Il momento decisivo: " + best.g + (best.g > 1 ? " posti guadagnati" : " posto guadagnato") + " in " + Math.max(1, Math.round(best.t1 - best.t0)) + " s", auto: true, dec: true, primo: true, peso: 0, tipo: "guadagnati", t: best.t0 + RIV_PRIMA });
       riv.segni.sort((a, b) => a.t - b.t); }
-    finDecAggiorna(); /* 1.3.94: la riga a fine regata, subito */
+    rivDecRegistra(); finDecAggiorna(); /* 1.3.94: la riga a fine regata, subito */
   }
   function rivCapture(t, dt){ // a ogni passo della regata, dal conto alla rovescia finché il giocatore non ha finito (o si è ritirato)
     if (!R || (R.phase !== "pre" && R.phase !== "race")) return;

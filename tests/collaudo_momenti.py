@@ -7,6 +7,7 @@
 # D4 manovra pulita: nelle regate di D1 nessuna manovra scelta con un'altra manovra del giocatore entro 15 s, e almeno 5 manovre scelte (il controllo non è vuoto).
 # D5 boa: «giro di boa» se e solo se una boa è girata entro 10 s dalla manovra scelta.
 # D6 schermata finale a 1360x650 con la frase breve più lunga possibile: riquadro dentro la finestra, niente scorrimento (la frase intera resta nella moviola).
+# R1 (1.4.6, oss. 164): il file della regata ha una riga «momento_decisivo» per ogni momento, il decisivo per primo (file aperto, o l'ultimo salvato se la registrazione si è già chiusa).
 # Più: nessun errore di pagina, e la pagina senza #collaudo si apre senza errori. Uso: collaudo_momenti.py [primo seme=9001] [ultimo=9040]
 import asyncio, pathlib, sys, os, collections
 from playwright.async_api import async_playwright
@@ -15,7 +16,8 @@ src = open(ROOT / "tests/collaudo_moviola.py").read(); SEME = src.split('SEME = 
 CORSA = """async (seme) => { const sv = __sv, dt = 1 / 60; sv.simTime = 0; __seed(seme); document.getElementById("torGo").click();
   const R = sv.R, me = R.boats[0]; while (R.t < 1500 && me.fin === null && !me.dnf){ sv.pilota(dt); sv.run(dt, 1); }
   return { fin: me.fin, dec: riv.segni.filter(g => g.dec).map(g => ({ t: g.t, tipo: g.tipo, peso: g.peso || 0, label: g.label, breve: g.breve || g.label, primo: !!g.primo })).sort((a, b) => b.primo - a.primo),
-           man: riv.manT.map(x => x[0]), boe: riv.boeT.slice(), riga: document.getElementById("finDecTxt").textContent }; }"""
+           man: riv.manT.map(x => x[0]), boe: riv.boeT.slice(), riga: document.getElementById("finDecTxt").textContent,
+           reg: (sv.ses && sv.ses.on ? sv.ses.lines : typeof regPezzi !== "undefined" && regPezzi.length ? regPezzi[regPezzi.length - 1].testo.split(String.fromCharCode(10)) : []).filter(l => l.startsWith("E ") && l.includes(" momento_decisivo ")) }; }"""   # il file aperto, o quello già chiuso (se il giocatore arriva ultimo si chiude subito)
 COSTRUITO = """() => {
   const fila = (n, f) => { const L = []; for (let t = 0; t <= n; t++) L.push(f(t)); return L; }, salva = [riv.pos1, riv.manT, riv.boeT], out = {};
   /* D2: 4 barche; rivali a 4 m/s, il giocatore a 4 m/s tranne fra 50 e 70 s (1 m/s): perde 60 m e 2 posti (da 1° a 3°) */
@@ -36,7 +38,7 @@ async def main():
         print("  OK " if c else "  NO ", m, flush=True)
         if not c: ko.append(m)
     async with async_playwright() as p:
-        b = await getattr(p, br).launch(); vince = collections.Counter(); nman = viol = boa_ko = 0; errs = []
+        b = await getattr(p, br).launch(); vince = collections.Counter(); nman = viol = boa_ko = 0; errs = []; reg_ok = reg_n = 0
         for seme in range(a, z + 1):
             pg = await b.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.add_init_script(SEME); await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(200)
@@ -44,6 +46,10 @@ async def main():
             r = await pg.evaluate(CORSA, seme); d = r["dec"]
             print(br, seme, "arrivo", r["fin"] and round(r["fin"]), [(g["tipo"], round(g["peso"])) for g in d], "|", r["riga"], flush=True)
             if d: vince[d[0]["tipo"]] += 1
+            if d:   # R1 (1.4.6, oss. 164): nel file una riga per momento, il decisivo per primo, col testo della moviola
+                reg_n += 1; ok = len(r["reg"]) == len(d) and r["reg"][0].split(" momento_decisivo ")[1].startswith("1 " + d[0]["tipo"] + " ") and r["reg"][0].endswith(d[0]["label"])
+                reg_ok += ok
+                if not ok: print("    file:", r["reg"], flush=True)
             if d and not (d[0]["primo"] and d[0]["peso"] >= max(g["peso"] for g in d) and r["riga"] == d[0]["breve"] + "." and sum(g["label"].startswith("Il momento decisivo") for g in d) == 1):
                 ko.append(f"riga finale o momento decisivo sbagliati, seme {seme}"); print("  NO  riga finale:", r["riga"], d, flush=True)
             for g in d:
@@ -67,6 +73,7 @@ async def main():
         chk(all(vince[k] >= 1 for k in ("guadagnati", "persi", "salto", "manovra")), f"D1b ogni tipo vince almeno una volta: {dict(vince)}")
         chk(viol == 0 and nman >= 5, f"D4 manovre scelte pulite: {nman - viol} su {nman} (servono almeno 5)")
         chk(boa_ko == 0 and nman >= 5, f"D5 «giro di boa» solo con una boa entro 10 s: {boa_ko} sbagliate su {nman}")
+        chk(reg_n >= 20 and reg_ok == reg_n, f"R1 momenti nel file della regata: {reg_ok} su {reg_n} regate")
         chk(not errs, f"errori di pagina: {errs[:2]}")
         pg = await b.new_page(viewport={"width": 1360, "height": 650}); e2 = []; pg.on("pageerror", lambda e: e2.append(str(e)))
         await pg.goto((ROOT / "index.html").as_uri()); await pg.wait_for_timeout(500)

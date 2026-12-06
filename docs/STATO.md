@@ -2,10 +2,11 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 6 dicembre 2026 (gioco alla **1.4.5**, tag `v1.4.5`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 6 dicembre 2026 (gioco alla **1.4.6**, tag `v1.4.6`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
+- **6 dic sera, dopo:** regata di Ale delle 15:31 letta (quarto, nessun contatto suo; prima verifica in regata della 163: la 13 citata era giusta); momento decisivo mostrato: il salto di vento. **1.4.6:** il file della regata registra i momenti scelti (oss. 164).
 - **6 dic sera (Opus, via di Ale «Via 162»):** **1.4.5: il momento decisivo più vario** (posti guadagnati o persi, salto di vento preso bene o male, la manovra pulita che ha deciso la regata, il giro di boa solo se è lei); metro **sulla flotta** invece che sulla rotta ottimale (costa 1 s di calcolo e c'è solo in Deriva: cambio dichiarato). Su 160 regate col pilota nessun tipo oltre il 58%; in Firefox la schermata finale ha solo 24 px liberi, quindi lì va una frase breve. Da sentire da Ale e Lucio se i momenti scelti convincono giocando.
 - **6 dic pomeriggio (Opus, via di Ale «vai con la 163 e poi la 162»):** **1.4.4:** la regola 13 si cita solo per chi sta virando davvero (oss. 163): il confronto sbagliato decideva anche colpe e guida dei rivali (450 regate: la 13 da 83 a 45, contatti da 501 a 490). Corretti insieme due metri (Z3 di `collaudo_regola18`, K4 di `collaudo_regola21`); riferimento delle regate della Scuola ora `v1.4.4`. **162:** proposta in `PROPOSTA-VOCE-162.md`, aspetta il via.
 - **6 dic (Opus, domande di Ale sulle 5 regate di allenamento del 5-6 dic):** **1.4.3:** in moviola le chiazze di raffiche e cali si muovono (oss. 160); il Coach dice «oltre la layline» solo se la virata lo è anche col vento con cui arrivi alla boa (oss. 161). Criteri tutti passati in Chromium e Firefox (la prima patch aveva un difetto, trovato dal collaudo: mancavano le raffiche nate fra due copie). **Giuria sui 9 contatti di Ale:** colpa giusta 9 su 9; in 2 la regola citata è la 13 invece della 10 (oss. 163, difetto piccolo del testo). **Oss. 162:** Ale ha scelto i tipi di momento decisivo (posti persi, salto di vento, manovra fatta meglio); proposta da scrivere.

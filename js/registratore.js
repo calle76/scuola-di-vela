@@ -274,6 +274,7 @@
     "#   il file è un pezzo: il primo va dall'inizio del conto alla rovescia a t=" + PEZZO_0 + ", gli altri durano " + PEZZO_S + " s; le prime righe S e B di ogni pezzo sono le ultime del pezzo prima (un fotogramma in comune) e danno le posizioni di tutte le barche;",
     "#   F t nome posto tempo pen_s pen_pt stato   riga di controllo, una per barca, alla chiusura (posto e tempo solo per chi ha già tagliato l'arrivo, altrimenti «-»);",
     "#   E registrazione_chiusa arrivo|interrotta|manuale|pagina_chiusa   fine del file; E segno_rivedi n   segno n del giocatore (tasto O) per «Rivedi»;",
+    "#   E momento_decisivo n tipo peso t testo   (dalla 1.4.6) all'arrivo del giocatore, i momenti scelti per la moviola: n 1 il decisivo, poi gli altri; tipo guadagnati|persi|salto|manovra, peso in metri sulla flotta (0: solo posti), t l'istante del segno;",
     "#   E semaforo rosso|giallo|verde|spento nome   (dalla 1.3.46) il colore del semaforo del giocatore e la barca con cui è calcolato, a ogni cambio dell'uno o dell'altra, anche se sullo schermo è spento (semaforo=sì|no nelle impostazioni);",
     "#   contatto_barche nome1 nome2 colpa nome regola N   (dalla 1.3.46) chi ha preso la penalità del contatto e per quale regola;",
     "#   dopo l'arrivo del giocatore (dalla 1.3.46) le righe continuano fino all'arrivo di tutti o per " + REG_DOPO + " s; si chiude prima se esci, apri la rotta ottimale o scarichi;",
