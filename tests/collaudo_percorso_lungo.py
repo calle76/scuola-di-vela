@@ -3,7 +3,7 @@
 #   P2 un torneo lungo intero, col pilota sul giocatore: dalla 1.3.83 (voce 103, tappa a, PROPOSTA-CARRIERA-TAPPA-A.md A2 e A4) 3 tornei a semi fissi: finiscono dopo 4 regate,
 #      ogni barca ha uno scarto e il totale è la somma meno la peggiore; la marcatura (R.marca) mai nelle regate 1-3. Prima: 3 regate senza scarto
 #   P3 un torneo corto già cominciato (salvato senza n né lungo) resta di 4 regate corte, con lo scarto
-#   P4 (L1-L3) 5 semi × bastone e triangolo: durata mediana fra 9 e 11 minuti; virate dopo il via mediana almeno 4; bolina in raffica fra 20% e 40%.
+#   P4 (L1-L3) 5 semi × bastone e triangolo: durata mediana fra 9 e 12 minuti (fino alla 1.4.6 fra 9 e 11; Ale, 6 dic 2026: coi cali nel torneo è giusto che i tempi si allunghino, i lati non si accorciano; triangolo 10,6 → 11,1 in Chromium); virate dopo il via mediana almeno 4; bolina in raffica fra 20% e 40%.
 #      Durata di una raffica sulla barca (soglia della proposta 20 s: 17-26 s secondo i semi) e velocità di bolina dentro meno fuori (soglia +0,6: +0,2/+0,6) si riportano
 #      e basta: soglie della proposta non raggiunte sempre, detto nel CHANGELOG 1.3.26 (20 nov). Non sono diventate soglie più basse
 #   P5 testi: lezione 21 dice quattro regate, lezione e menu non dicono più tre regate (1.3.83)
@@ -76,7 +76,7 @@ async def main():
             X = [x for x in R if x["tri"] == tri and x["fin"]]; d = [v for x in X for v in x["dur"]]
             dur = st.median(x["fin"] for x in X) / 60; vir = st.median(x["vir"] for x in X); raf = sum(x["nr"] for x in X) / max(1, sum(x["nb"] for x in X)); dr = st.median(d) if d else 0
             dv = [x["vin"] - x["vout"] for x in X if x["vin"] and x["vout"]]
-            chk("P4", len(X) == 5 and 9 <= dur <= 11 and vir >= 4 and 0.2 <= raf <= 0.4,
+            chk("P4", len(X) == 5 and 9 <= dur <= 12 and vir >= 4 and 0.2 <= raf <= 0.4,
                 f"P4 {nome}: {len(X)} regate, durata mediana {dur:.1f} min, virate {vir}, bolina in raffica {100 * raf:.0f}%, raffica sulla barca {dr} s (solo riportata); velocità dentro meno fuori {st.median(dv) if dv else 0:+.2f} nodi (solo riportata)")
         await ctx.close(); await b.close()
         chk("P1", not errs, f"errori della pagina {errs[:3]}")
