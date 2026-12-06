@@ -122,7 +122,7 @@ async def main():
         "scarti massimi: inizio %.2f s, fine %.2f s; copie per regata %d-%d" % (max(abs(r["f0"] - r["tPrimo"]) for r in nuovo), max(abs(r["f1"] - fineDi(r)) for r in nuovo), min(r["copie"] for r in nuovo), max(r["copie"] for r in nuovo)))
     tot = sum(r["segni"] for r in nuovo)
     chk("V4 segni: le 2 O di ogni regata a 40 e 90 s (entro 0,2 s) e un segno per ogni contatto o boa toccata dell'elenco, con le tacche sul cursore; almeno 20 segni (segni %d, automatici %d, prima del via %d)" % (tot, sum(r["segniAuto"] for r in nuovo), sum(r["segniPrimaDelVia"] for r in nuovo)),
-        tot >= 20 and metro.tutti((r["segniMan"] == 2 and all(abs(a - b) <= 0.2 for a, b in zip(r["orariO"], [40, 90])) and r["segniAuto"] == r["attesiAuto"] and r.get("segniDec", 0) <= 1 and r["tacche"] == r["segni"] for r in nuovo), minimo=n))
+        tot >= 20 and metro.tutti((r["segniMan"] == 2 and all(abs(a - b) <= 0.2 for a, b in zip(r["orariO"], [40, 90])) and r["segniAuto"] == r["attesiAuto"] and r.get("segniDec", 0) <= 3 and r["tacche"] == r["segni"] for r in nuovo), minimo=n))
     def tasti_ok(r):
         s, T = r["s0"], dict()
         seq = r["tasti"]; p = [x[1] for x in seq]; e = []

@@ -1826,7 +1826,7 @@
   // A regata finita il riepilogo e la classifica passano dal pannello a un riquadro sopra il mare: il pannello non sfora più.
   // I riquadri #rDone e #standings restano compilati (i collaudi li leggono), solo nascosti dalla classe .fin.
   /* 1.3.94 (voce 128, pezzo 4): la riga del momento decisivo; la chiamano finShow e rivDeciso (js/moviola.js), che calcola il segno dopo l'arrivo del giocatore */
-  function finDecAggiorna(){ const dg = rivCount() ? rivDecSegno() : null; $("finDecRow").hidden = !dg; $("finDecTxt").textContent = dg ? dg.label + "." : ""; }
+  function finDecAggiorna(){ const dg = rivCount() ? rivDecSegno() : null; $("finDecRow").hidden = !dg; $("finDecTxt").textContent = dg ? (dg.breve || dg.label) + "." : ""; /* 1.4.5 (voce 162): la frase breve */ }
   function finShow(){
     const on = R.phase === "done" && !$("rDone").hidden;
     document.querySelector(".panel").classList.toggle("fin", on);

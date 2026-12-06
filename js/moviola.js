@@ -16,16 +16,66 @@
   const rivCount = () => riv.all.length > 1 ? 1 : 0;   // per il pulsante Rivedi: c'è qualcosa da rivedere
 
   // ---- registrazione ----
-  function rivReset(){ riv.all = []; riv.segni = []; riv.acc = 0; riv.nMan = 0; riv.tagliata = false; riv.fine = null; riv.pos1 = []; riv.pAcc = 1; $("finDecRow").hidden = true; } /* 1.3.94: la riga del momento decisivo della regata prima non resta */
+  function rivReset(){ riv.all = []; riv.segni = []; riv.acc = 0; riv.nMan = 0; riv.tagliata = false; riv.fine = null; riv.pos1 = []; riv.pAcc = 1; riv.manT = []; riv.boeT = []; riv.nm = null; riv.nt = 0; riv.leg = null; /* 1.4.5 (voce 162) */ $("finDecRow").hidden = true; } /* 1.3.94: la riga del momento decisivo della regata prima non resta */
   /* voce 128 (docs/PROPOSTA-VOCE-128.md, pezzo 2; Ale 30 nov: «se è un tasto sulla moviola ok, si può vedere o no»): il momento decisivo è un segno in più, raggiunto con
      «segno dopo»; «Rivedi» parte come prima. Dal via il posto del giocatore ogni secondo (riv.pos1, classifica di ranking()); all'arrivo il tratto di RIV_DEC s in cui ha
      guadagnato più posti diventa un segno. RIV_DEC: ipotesi nostra. Solo con altre barche in acqua; niente segno se non ha mai guadagnato posti */
   const RIV_DEC = 25;
+  /* 1.4.5 (voce 162, docs/archivio/PROPOSTA-VOCE-162.md; via di Ale del 6 dic): il momento decisivo puo' essere anche posti persi, un salto di vento o la manovra fatta meglio.
+     Metro comune: i metri guadagnati sui rivali in corsa (metri all'arrivo, come in coaClou: distanza dalla prossima boa piu' i lati dopo), non sulla rotta ottimale
+     (costa circa 1 s di calcolo e c'e' solo in Deriva: scelta dichiarata nella proposta). Segni nella moviola: al massimo DEC_MAX, il piu' pesante e' «il momento decisivo».
+     Costanti, ipotesi nostre: DEC_MIN m, salto di almeno SALTO_MIN gradi in SALTO_FIN s (vento del campo senza raffiche), effetto misurato nei SALTO_FIN s dopo il salto
+     e nei MAN_FIN s dopo la manovra; manovra pulita senza altre manovre entro DEC_ZZ s; giro di boa se una boa e' girata entro DEC_BOA s. RIV_DEC_VARI false: come nella 1.4.4 */
+  const DEC_MIN = 10, SALTO_MIN = 10, SALTO_FIN = 60, MAN_FIN = 60, DEC_ZZ = 15, DEC_BOA = 10, DEC_MAX = 3;
+  let RIV_DEC_VARI = true;
+  function rivResti(){ /* metri all'arrivo di ogni barca; null per chi non e' in corsa */
+    const M = R.marks.map(m => [m.x, m.y]).concat([[(R.pin.x + R.cb.x) / 2, (R.pin.y + R.cb.y) / 2]]), dopo = M.map(() => 0);
+    for (let k = M.length - 2; k >= 0; k--) dopo[k] = dopo[k + 1] + Math.hypot(M[k + 1][0] - M[k][0], M[k + 1][1] - M[k][1]);
+    return R.boats.map(b => b.fin !== null || b.dnf || b.dsq || b.ocs || b.leg < 1 || b.leg > M.length ? null : Math.round(Math.hypot(b.S.x - M[b.leg - 1][0], b.S.y - M[b.leg - 1][1]) + dopo[b.leg - 1]));
+  }
+  function rivGuadagno(L, i, j){ /* metri guadagnati dal giocatore sui rivali in corsa fra le righe i e j di riv.pos1 (media sui rivali); null se non si puo' dire */
+    const a = L[i][2], b = L[j][2]; if (!a || !b || a[0] === null || b[0] === null) return null;
+    let s = 0, n = 0; for (let k = 1; k < a.length; k++) if (a[k] !== null && b[k] !== null){ s += (b[k] - b[0]) - (a[k] - a[0]); n++; }
+    return n ? s / n : null;
+  }
+  const rivRiga = (L, t) => { let j = 0; while (j < L.length - 1 && L[j][0] < t) j++; return j; };
+  const rivMetri = m => (m >= 0 ? "+" : "−") + Math.abs(Math.round(m)) + " m sulla flotta";
+  function rivCandidati(){
+    const L = riv.pos1, C = [], fine = L.length ? L[L.length - 1][1] : 0;
+    /* posti guadagnati e persi: il tratto di RIV_DEC s col cambio di posto piu' grande */
+    for (const verso of [1, -1]){ let best = null;
+      for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length && L[j][0] - L[i][0] <= RIV_DEC; j++){ const g = (L[i][1] - L[j][1]) * verso; if (g > 0 && (!best || g > best.g)) best = { g, i, j }; }
+      if (!best) continue; const m = rivGuadagno(L, best.i, best.j); if (m === null || m * verso <= 0) continue;
+      const posti = best.g + (best.g > 1 ? " posti " : " posto ") + (verso > 0 ? (best.g > 1 ? "guadagnati" : "guadagnato") : (best.g > 1 ? "persi" : "perso")) + " in " + Math.max(1, Math.round(L[best.j][0] - L[best.i][0])) + " s";
+      C.push({ peso: Math.abs(m), t: L[best.i][0] + RIV_PRIMA, tipo: verso > 0 ? "guadagnati" : "persi", breve: posti,
+        txt: best.g + (best.g > 1 ? " posti " : " posto ") + (verso > 0 ? (best.g > 1 ? "guadagnati" : "guadagnato") : (best.g > 1 ? "persi" : "perso")) + " in " + Math.max(1, Math.round(L[best.j][0] - L[best.i][0])) + " s (" + rivMetri(m) + ")" }); }
+    /* salto di vento: il vento del campo cambia di almeno SALTO_MIN gradi in SALTO_FIN s; conta quanto hai guadagnato nei SALTO_FIN s dopo */
+    { let best = null;
+      for (let i = 0, dopo = -1e9; i < L.length; i++){ if (L[i][0] < dopo) continue; const j = rivRiga(L, L[i][0] + SALTO_FIN); if (L[j][0] - L[i][0] < SALTO_FIN - 1.5) break;
+        const d = norm180(L[j][3] - L[i][3]); if (Math.abs(d) < SALTO_MIN) continue;
+        let js = i; while (js < j && Math.abs(norm180(L[js][3] - L[i][3])) < SALTO_MIN) js++; /* il secondo in cui il salto arriva a SALTO_MIN */
+        const k = rivRiga(L, L[js][0] + SALTO_FIN); dopo = L[js][0] + SALTO_FIN; if (L[k][0] - L[js][0] < SALTO_FIN - 1.5) continue;
+        const m = rivGuadagno(L, js, k); if (m !== null && (!best || Math.abs(m) > Math.abs(best.m))) best = { m, t: L[js][0], d: Math.round(Math.abs(d)) }; }
+      if (best) C.push({ peso: Math.abs(best.m), t: best.t, tipo: "salto", breve: "salto di vento preso " + (best.m > 0 ? "bene" : "male") + ", " + rivTempo(best.t), txt: "il salto di vento di " + best.d + "° a " + rivTempo(best.t) + ", preso " + (best.m > 0 ? "bene" : "male") + " (" + rivMetri(best.m) + " nel minuto dopo)" }); }
+    /* la manovra fatta meglio: pulita (nessun'altra entro DEC_ZZ s), che fa guadagnare nei MAN_FIN s dopo, col posto tenuto fino all'arrivo */
+    { let best = null; const T = riv.manT.filter(x => x[0] >= 0);
+      for (const [tm, tipo] of T){ if (riv.manT.some(x => x[0] !== tm && Math.abs(x[0] - tm) <= DEC_ZZ)) continue; /* anche le manovre prima del via */
+        const i = rivRiga(L, tm), k = rivRiga(L, tm + MAN_FIN); if (L[k][0] - tm < MAN_FIN - 1.5) continue;
+        const m = rivGuadagno(L, i, k); if (m === null || m <= 0 || fine > L[k][1]) continue;
+        if (!best || m > best.m) best = { m, t: tm, nome: riv.boeT.some(b => Math.abs(b - tm) <= DEC_BOA) ? "il giro di boa" : "la " + tipo + " pulita" }; }
+      if (best) C.push({ peso: best.m, t: best.t, tipo: "manovra", breve: best.nome.replace(/^(il|la) /, "") + " a " + rivTempo(best.t), txt: best.nome + " a " + rivTempo(best.t) + " (" + rivMetri(best.m) + " nel minuto dopo)" }); }
+    return C.filter(c => c.peso >= DEC_MIN).sort((a, b) => b.peso - a.peso).slice(0, DEC_MAX);
+  }
   function rivDeciso(){
+    const C = RIV_DEC_VARI ? rivCandidati() : [];
+    if (C.length){
+      /* breve: la riga della schermata finale, su una riga sola accanto a «Guardalo» (in Firefox la schermata del torneo ha solo 24 px liberi a 1360x650) */
+      C.forEach((c, n) => riv.segni.push({ label: (n ? "Un altro momento: " : "Il momento decisivo: ") + c.txt, breve: "Momento decisivo: " + c.breve, primo: !n, auto: true, dec: true, peso: c.peso, tipo: c.tipo, t: c.t }));
+      riv.segni.sort((a, b) => a.t - b.t); finDecAggiorna(); return; }
     const L = riv.pos1; let best = null;
     for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length && L[j][0] - L[i][0] <= RIV_DEC; j++){ const g = L[i][1] - L[j][1]; if (g > 0 && (!best || g > best.g)) best = { g, t0: L[i][0], t1: L[j][0] }; }
     if (best){
-      riv.segni.push({ label: "Il momento decisivo: " + best.g + (best.g > 1 ? " posti guadagnati" : " posto guadagnato") + " in " + Math.max(1, Math.round(best.t1 - best.t0)) + " s", auto: true, dec: true, t: best.t0 + RIV_PRIMA });
+      riv.segni.push({ label: "Il momento decisivo: " + best.g + (best.g > 1 ? " posti guadagnati" : " posto guadagnato") + " in " + Math.max(1, Math.round(best.t1 - best.t0)) + " s", auto: true, dec: true, primo: true, peso: 0, tipo: "guadagnati", t: best.t0 + RIV_PRIMA });
       riv.segni.sort((a, b) => a.t - b.t); }
     finDecAggiorna(); /* 1.3.94: la riga a fine regata, subito */
   }
@@ -33,7 +83,10 @@
     if (!R || (R.phase !== "pre" && R.phase !== "race")) return;
     if (riv.fine === R) return;   // dopo l'arrivo del giocatore non si copia più
     const me = R.boats[0], ultimo = me.fin !== null || me.dnf;
-    if (R.t >= 0 && R.boats.length > 1 && !R.es){ riv.pAcc += dt; if (riv.pAcc >= 1 || ultimo){ riv.pAcc = 0; riv.pos1.push([t, ranking().indexOf(me) + 1]); } if (ultimo) rivDeciso(); } /* voce 128 */
+    if (R.t >= 0 && R.boats.length > 1 && !R.es){ riv.pAcc += dt; if (riv.pAcc >= 1 || ultimo){ riv.pAcc = 0; riv.pos1.push([t, ranking().indexOf(me) + 1, rivResti(), ventoDa([], shiftSt ? shiftDeg : 0, simTime, 0, 0).twd]); } if (ultimo) rivDeciso(); } /* voce 128 */
+    { const n = (S.tacks || 0) + (S.gybesC || 0) + (S.gybesV || 0); /* 1.4.5 (voce 162): le manovre e i giri di boa del giocatore, per il momento decisivo */
+      if (riv.nm !== null && n > riv.nm) riv.manT.push([t, (S.tacks || 0) > riv.nt ? "virata" : "strambata"]); riv.nm = n; riv.nt = S.tacks || 0;
+      if (riv.leg !== null && me.leg > riv.leg && riv.leg >= 1) riv.boeT.push(t); riv.leg = me.leg; }
     riv.acc += dt; if (riv.acc < RIV_DT && !ultimo && riv.all.length) return; riv.acc = 0;
     const fr = { t, b: R.boats.map(b => { const s = b.S; return [s.x, s.y, s.h, s.heel, s.u, s.dispBoom, s.boom, s.boomSide, s.capsized ? 1 : 0, s.hike || 0]; }) };
     if (R.ombra) fr.c = [me.cop || 0, me.copDa ? R.boats.indexOf(me.copDa) : -1]; // 1.3.3 (docs/PROPOSTA-COACH.md): quanto vento toglie il cono al giocatore, e chi; solo lettura
@@ -67,7 +120,7 @@
   }
   /* 1.3.94 (voce 128, pezzo 4; Ale 1 dic: «il momento decisivo non l'ho visto a fine regata»): la schermata finale lo annuncia e «Guardalo» apre la moviola
      10 s prima del segno, cioe' all'inizio del tratto in cui hai guadagnato posti. «Rivedi» resta com'era */
-  const rivDecSegno = () => riv.segni.find(g => g.dec) || null;
+  const rivDecSegno = () => riv.segni.find(g => g.dec && g.primo) || null; /* 1.4.5 (voce 162): il piu' pesante, segnato da rivDeciso (a pari peso il primo dei candidati) */
   function rivApriDec(){
     const g = rivDecSegno(); if (!g) return;
     rivApri(); if (!riv.on) return;

@@ -53,7 +53,7 @@ CORRI = """async () => { const sv = __sv, dt = 1 / 60;
   const R = sv.R, me = R.boats[0];
   while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf)){ if (me.fin === null && !me.dnf) sv.pilota(dt); sv.run(dt, 1); }
   if (me.fin === null && !me.dnf) return { fallita: "pilota non arrivato" };
-  const rv = sv.riv, dec = rv.segni.filter(g => g.dec).map(g => ({ t: g.t, label: g.label })), pos1 = rv.pos1.slice(), t0 = rv.all[0].t;
+  const rv = sv.riv, dec = rv.segni.filter(g => g.dec).map(g => ({ t: g.t, label: g.label, breve: g.breve || g.label, primo: !!g.primo, peso: g.peso || 0 })).sort((a, b) => b.primo - a.primo), /* 1.4.5 (voce 162): il primo e' il momento decisivo */ pos1 = rv.pos1.slice(), t0 = rv.all[0].t;
   const primo = rv.segni.find(g => g.t >= t0 && !g.dec), atteso = Math.min(Math.max((primo ? primo.t : 0) - 10 - t0, 0), rv.all[rv.all.length - 1].t - t0);
   const riga = document.getElementById("finDecRow"), fo = document.getElementById("finOv").getBoundingClientRect();
   const dRiga = { vista: !riga.hidden, testo: document.getElementById("finDecTxt").textContent, finDentro: fo.top >= 0 && fo.bottom <= innerHeight && fo.left >= 0 && fo.right <= innerWidth };
@@ -114,12 +114,15 @@ async def main():
                 x = await pg.evaluate(CORRI)
                 if "fallita" in x: no(f"T8 {nomeB} regata {r + 1}: {x['fallita']}"); continue
                 b = deciso(x["pos1"]); d = x["dec"]
-                ok3 = (b is None and not d) or (b is not None and len(d) == 1 and abs(d[0]["t"] - 10 - b[1]) < 1e-6 and f"{b[0]} post" in d[0]["label"])
+                if d and d[0]["peso"] > 0:   # 1.4.5 (voce 162): momenti nuovi; da 1 a 3, uno solo «Il momento decisivo», il piu' pesante, pesi da DEC_MIN (10 m) in su
+                    ok3 = 1 <= len(d) <= 3 and d[0]["primo"] and d[0]["peso"] >= max(g["peso"] for g in d) and d[0]["label"].startswith("Il momento decisivo: ") and all(not g["label"].startswith("Il momento decisivo") and g["peso"] >= 10 for g in d[1:]) and d[-1]["peso"] >= 10
+                else:   # ripiego: come nella 1.4.4
+                    ok3 = (b is None and not d) or (b is not None and len(d) == 1 and abs(d[0]["t"] - 10 - b[1]) < 1e-6 and f"{b[0]} post" in d[0]["label"])
                 ok3 = ok3 and abs(x["inizio"] - x["atteso"]) < 1e-6 and len(x["pos1"]) > 30
                 print(f"  T3 {nomeB} regata {r + 1}: {len(x['pos1'])} posti registrati, guadagno massimo {b and b[0]}, segno {d and d[0]['label']}, Rivedi da {x['inizio']:.1f} s (atteso {x['atteso']:.1f})")
                 if not ok3: no(f"T3 {nomeB} regata {r + 1}: {b} / {d} / {x['inizio']} {x['atteso']}")
                 q = x["dRiga"]   # T3b (1.3.94, voce 128 pezzo 4): la riga a fine regata se e solo se c'è il segno, stessa scritta, «Guardalo» apre la moviola all'inizio del tratto
-                ok3b = q["vista"] == bool(d) and q["finDentro"] and (not d or (q["testo"] == d[0]["label"] + "." and q["aperta"] and abs(q["pos"] - q["atteso"]) < 1e-6))
+                ok3b = q["vista"] == bool(d) and q["finDentro"] and (not d or (q["testo"] == d[0]["breve"] + "." and q["aperta"] and abs(q["pos"] - q["atteso"]) < 1e-6))
                 print(f"  T3b {nomeB} regata {r + 1}: riga {'vista' if q['vista'] else 'nascosta'} «{q['testo']}», Guardalo da {q.get('pos')} (atteso {q.get('atteso')}), riquadro dentro la finestra {q['finDentro']}")
                 if not ok3b: no(f"T3b {nomeB} regata {r + 1}: {q} / {d}")
             v = await pg.evaluate("""() => { const T = __sv.tor, att = __sv.st.bac.premi(T), B = __sv.progress.bacheca, el = document.getElementById('bacNuovi');

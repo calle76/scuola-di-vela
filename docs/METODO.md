@@ -160,3 +160,7 @@ Il giro rosso della 1.4.3 (V1, 3 casi su 60) provava la patch `v143`; la session
 ## Uno stato che può mancare si confronta come sì/no (6 dicembre 2026)
 
 La 163 era `A.virando !== B.virando` con `virando` indefinito per chi non ha mai virato e `false` per chi ha finito: per settimane la 13 è stata citata, e la colpa decisa, contro chi aveva virato prima (38 contatti su 501 nelle 450 regate di misura). È uscita solo leggendo a mano i contatti di Ale. **Cambio:** i confronti fra stati booleani che nascono a metà regata si scrivono con `!!`; e quando due collaudi diventano rossi dopo una correzione del gioco, si guarda prima se il metro dipendeva dalla scena che la correzione ha cambiato (qui Z3 e K4, tutti e due difetti del metro).
+
+## Il costo di un calcolo si misura prima di scrivere la proposta (6 dicembre 2026)
+
+La proposta della 162 pesava i momenti coi metri sulla rotta ottimale; solo implementando ho misurato che calcolarla all'arrivo costa circa 1 s (e c'è solo in Deriva), e il metro è cambiato dopo il via. E il pannello: in Firefox la schermata finale del torneo ha 24 px liberi, in Chromium più di 250. **Cambio:** una proposta che usa un calcolo esistente in un momento nuovo (all'arrivo, a ogni passo) ne misura prima il tempo; una frase nuova in un riquadro si prova prima in Firefox col caso più lungo.
