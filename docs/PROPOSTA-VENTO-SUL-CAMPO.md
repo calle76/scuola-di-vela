@@ -205,3 +205,46 @@ Patch `sperimentale/voce-137/t1.patch` (tre interruttori: `CALI`, `CALI_X`, `CAL
 1. **I cali passano tutti i criteri misurabili, in guardia e in conferma, se i rivali restano come oggi.** Manca solo V. Se Ale e Lucio dicono che il calo si vede, si possono accendere **nell'allenamento**, come diceva l'ordine del §13 (versione nuova del gioco, collaudi coi confronti al bit rifatti).
 2. **Nel torneo no, per ora:** la regola semplice dei rivali (virare prima per evitare un calo visto davanti) rende gli esperti più facili nella conferma (−20%). Virare presto costa più di quanto rende un calo evitato: andrebbe pesato (virare solo se il calo è profondo e lungo sulla rotta), da provare con le sue due fermate.
 3. **C1 andrà riscritto** per la tappa 2 o per una nuova misura: il gioco di oggi lo passa già.
+
+## 15. Tappa 1, parte dei rivali: la regola pesata (6 dicembre 2026, Opus; fermata 1, il codice del gioco non cambia)
+
+**Il problema (§14):** con la regola semplice (vira appena vedi un calo sulla tua rotta e non sull'altra) gli esperti diventano più facili del 20% nella conferma (R1 da −36,5 a −29,3 s). Cause possibili, **non ancora misurate** (si misurano col primo giro, vedi «Sonda»): (a) **virate in più**: la regola fa virare a metà bordo e il bordo dopo riparte da zero, quindi la bolina ha più virate, e ogni virata costa secondi; (b) **virate verso il lato sbagliato o oltre la layline**: la regola non guarda dove sta la boa; (c) **calo che si sposta**: i cali scendono col vento verso chi risale, e uno visto a 150 m sulla rotta può non esserci più quando ci si arriva (o esserci anche sull'altra mura).
+
+**Il modello più semplice plausibile: anticipare, non aggiungere.** Il rivale non fa virate in più per un calo, **sposta** quelle che farebbe comunque:
+1. **Anticipa:** vira per un calo visto davanti solo se la virata a tempo era vicina, cioè `boardT ≥ ANT × boardMax` (esperto `ANT` = 0,5, principiante 0,8: l'esperto anticipa di più).
+2. **Rimanda:** se la virata a tempo è arrivata ma sulla rotta dopo la virata c'è un calo e su quella di adesso no, il rivale prosegue al più `RIMANDO` secondi in più (esperto 20 s, principiante 0: il principiante non ci pensa). È lo stesso meccanismo del rinvio per le barche vicine (`cambiaBordoGuarda`), con un suo tetto.
+3. **Solo cali che contano:** conta solo un calo con `|k| ≥ K_MIN` (0,15: la metà più profonda, i cali vanno da −0,10 a −0,20) e che la rotta attraversa nel cuore (distanza laterale sotto 0,5 × raggio invece di 0,7).
+4. **Mai oltre la layline:** né anticipa né rimanda entro 30 m dal bersaglio (la regola `near` di oggi) e non rimanda se il bordo di adesso è già oltre la layline (`LAY_MARG`, come oggi).
+`VISTA` resta 60 m per i principianti e 150 per gli esperti. Il rivale guarda solo le zone disegnate, mai il vento in un punto (§3 bis). **Tutte le costanti nuove sono ipotesi nostre** (`ANT`, `RIMANDO`, `K_MIN`, lato 0,5), con i due estremi che chiede la voce 82; nessuna fonte dà numeri per questo, le fonti (F151, F165) dicono solo che conviene evitare i buchi e stare dove c'è pressione.
+
+**Varianti, tutte in un giro (scelta sui semi di guardia 7001-7300, conferma su 7301-7600 mai guardati con questa regola):**
+
+| Var. | Cosa | Perché |
+| --- | --- | --- |
+| A0 | regola del §14 (`CALI_RIV` di oggi) | per confronto, rifatta sullo stesso giro |
+| A1 | solo «anticipa» (punto 1), cali di ogni profondità | dice quanto pesava la causa (a) |
+| A2 | A1 + «rimanda» (punti 1-2) | |
+| A3 | A2 + solo cali profondi e nel cuore (punti 1-3) | la regola completa |
+
+Il punto 4 è in tutte le varianti A1-A3. Si sceglie sui semi di guardia la variante che passa tutti i criteri; se ne passa più d'una, la più semplice (prima nella tabella). Poi la conferma, solo sulla scelta.
+
+**Criteri (soglie scritte ora, attese nostre):**
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| N0 | `CALI_RIV` spento: regate identiche al carattere a quelle della 1.4.6 (stessi semi), `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` | identici |
+| R1 | Distacco medio rivali esperti − pilota, misurato come nel §14, rispetto al gioco senza cali (riferimento salvato `v1.4.1`, −33,2 / −36,5 s) | entro ±10% |
+| R2 | **nuovo:** la regola deve aiutare i rivali, non solo non danneggiarli. Stessi semi, cali accesi, con la regola contro senza: tempo d'arrivo medio dei rivali arrivati in tutte e due | con la regola non più lenti (differenza ≤ 0 s), e la regola scatta in almeno 1 regata su 2 |
+| R3 | Virate di bolina per rivale, con la regola contro senza | non più del 10% in più |
+| C8 | Regate vinte dal più forte fra rivali con le stesse doti | non più di 10 punti sotto oggi (37,1 / 38,7%) |
+| C1-C3 | quelli del §14 | come nel §14 (i cali non cambiano: solo la guida) |
+
+R2 dice se la regola serve: se nessuna variante la passa, **la regola non entra** e nel torneo i cali vanno con i rivali come oggi (R1 passava, +3% / −7%), dichiarando che i rivali non li vedono. È un esito accettabile e lo dico prima.
+
+**Sonda (solo riportata, nello stesso giro):** per rivale e regata, virate di bolina, virate «per un calo» anticipate e rimandate, e quante delle anticipate finiscono comunque in un calo entro 60 s (causa c).
+
+**Strumento:** `tests/misura_cali.py` prende `--riv 0..3` (la variante) e registra per rivale le virate e i tempi; giro «Misura» di GitHub con la patch in `sperimentale/voce-137/` (4 varianti × 600 semi, il gioco senza cali già salvato in `tests/misure-salvate/v1.4.1/`). Il codice nuovo è una funzione in `js/regate.js` accanto a `caloDavanti`, con un interruttore; spento = gioco identico.
+
+**Rischi:** il distacco R1 resta una misura parziale (circa 200 rivali su 900 non arrivano prima del pilota e restano fuori, §14); R2 si misura solo sui rivali arrivati in tutte e due le regate, e lo dico nel rapporto. Il «rimanda» allunga un bordo: vicino ad altre barche può cambiare i contatti; se la variante scelta è A2 o A3, prima di entrare nel gioco si guardano anche i contatti in bolina (`collaudo_avversari_deriva`, `collaudo_regola21`).
+
+**Costo:** medio-basso: circa 30 righe nella patch, un giro «Misura» (circa 20 pezzi), poi la conferma. **Serve da Ale:** il via («Via 137 A»).

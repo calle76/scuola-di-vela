@@ -32,7 +32,7 @@ L'ambiente in cui corrono i rivali: va fatto prima di tararli.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 137 | **Vento diverso sul campo** (Ale, 30 nov: «venti e raffiche si possono migliorare?»): tappa 1 cali (buchi di vento), tappa 2 salto che arriva da sopravento e si vede, tappa 3 lato con più pressione; solo regate lunghe, interruttori spenti = gioco identico. Fonti tutte lette (1° dic, §9). **Tappa 1 misurata il 5 dic (§14):** i cali passano tutti i criteri misurabili con i rivali come oggi (guardia e conferma); manca V (**immagini per Ale** in `sperimentale/voce-137/`); la regola dei rivali per evitarli non passa R1 in conferma (esperti più facili del 20%). Consiglio: cali nell'allenamento dopo V, torneo più avanti | `PROPOSTA-VENTO-SUL-CAMPO.md` | Opus |
+| 137 | **Vento diverso sul campo** (Ale, 30 nov: «venti e raffiche si possono migliorare?»): tappa 1 cali (buchi di vento), tappa 2 salto che arriva da sopravento e si vede, tappa 3 lato con più pressione; solo regate lunghe, interruttori spenti = gioco identico. Fonti tutte lette (1° dic, §9). **Tappa 1:** cali nell'allenamento dalla 1.4.2 (§14). **Parte dei rivali (137 A):** la regola semplice li rendeva più facili del 20%; **proposta della regola pesata (§15, 6 dic): «anticipare, non aggiungere» virate, 4 varianti in un giro, aspetta il via.** Poi tappa 2 (salto che arriva) | `PROPOSTA-VENTO-SUL-CAMPO.md` | Opus |
 
 ## Fase 4 — Onde
 
