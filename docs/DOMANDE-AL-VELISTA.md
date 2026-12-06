@@ -1,0 +1,89 @@
+# Domande per un velista esperto (6 dicembre 2026)
+
+**Perché:** Ale ha trovato un velista esperto (6 dic). Fino a oggi la credibilità del gioco veniva solo da fonti scritte e video; il primo foglio compilato da un velista (F79, 12 nov) è stato utile, ma alcune risposte senza nota non si sono potute usare.
+
+**Come si usano le risposte (come per F79):** una persona sola è **una fonte** (🔶 in `CONTENUTI-DA-VERIFICARE.md`), non un verdetto. Se dice la stessa cosa di una fonte scritta, la voce si chiude. Se la contraddice, si annota e decide Ale. I numeri che dà entrano come «parere di un velista», citato con la sigla nuova F181, mai come misura. Niente nomi propri nel gioco, se non lo vuole lui.
+
+**Prima delle domande, da segnare:** che barche ha portato (derive singole? a due? quali, senza marchi nel gioco), da quanti anni, se fa o ha fatto regate e a che livello, se insegna. Serve per pesare le risposte.
+
+**Come compilarlo:** per le affermazioni della parte A basta V (vero), F (falso) o D (dipende), **sempre con due parole di nota quando è F o D** (nel foglio di novembre un «Falso» senza nota non è servito a niente). I numeri si danno come fascia («fra 10 e 20»). Le domande con ★ bloccano un lavoro in corso: se il tempo è poco, si fanno quelle.
+
+---
+
+## A. Affermazioni rapide (V / F / D + nota), circa 15 minuti
+
+### Vento: cali, raffiche, salti (il lavoro di questi giorni)
+
+| # | Affermazione | V/F/D | Nota |
+| --- | --- | --- | --- |
+| ★1 | In una giornata normale di 10 nodi, in mare aperto, dentro un calo il vento scende al massimo del 10-20% | | se no: di quanto? |
+| ★2 | Un calo si vede sull'acqua: è una chiazza più chiara e più liscia | | |
+| ★3 | Un calo è grande come una raffica (qualche decina fino a un paio di centinaia di metri) e scende col vento come lei | | |
+| ★4 | Virare apposta per evitare un calo che si vede davanti di solito non conviene: la virata costa più di quanto si guadagna | | quando conviene? |
+| ★5 | Un salto di vento si vede arrivare guardando le barche più avanti: se puntano più alte arriva un buono, se poggiano uno scarso | | |
+| ★6 | Il salto scende lungo il campo più o meno alla velocità del vento: dalla boa di bolina alla linea ci mette un paio di minuti | | quanto, a occhio? |
+| 7 | In vento oscillante, un'oscillazione completa (da un lato all'altro e ritorno) dura fra 3 e 10 minuti | | il gioco la fa di circa 2-2,5 min: troppo corta? |
+| 8 | Si vira sullo scarso quando il vento è girato di almeno 5-10° rispetto alla media | | che numero usi tu? |
+| 9 | Una raffica cambia anche direzione, non solo forza | | di solito buono o scarso? |
+| 10 | Vicino alla boa conviene fare al più una virata in più: virare 3 volte negli ultimi 80 m è uno spreco | | |
+
+### Partenza e regata
+
+| # | Affermazione | V/F/D | Nota |
+| --- | --- | --- | --- |
+| ★11 | Negli ultimi minuti prima del via le derive aspettano quasi ferme a una o due lunghezze dietro la linea, con la vela che sbatte, e accelerano negli ultimi 5-10 secondi | | |
+| ★12 | In una flotta di club è normale che una barca su 5-10 parta in anticipo | | quante, a occhio? |
+| 13 | Prima del via chi deve lasciare strada di solito rallenta o poggia, più che virare | | |
+| 14 | Nei bordi di bolina un buon timoniere vira più per i salti che «a tempo» o per arrivare alla layline | | |
+| 15 | Un timoniere esperto stringe il vento qualche grado più di un principiante (nel gioco circa 45° contro 49-54°) | | quanti gradi di differenza? |
+
+### Barca (deriva singola) e manovre: dubbi vecchi senza fonte
+
+| # | Affermazione | V/F/D | Nota |
+| --- | --- | --- | --- |
+| 16 | Dopo una virata mancata, con la barca ferma e la prua nel vento, la prua poggia da sola (anche lentamente) | | |
+| 17 | Per uscire dai ferri arretrando: barra verso il boma finché arretra, poi al centro e si cazza | | va bene anche col boma non spinto? |
+| 18 | Uscendo dai ferri, mentre si cazza, la barra va un po' dal lato opposto al boma, non al centro | | |
+| 19 | Una deriva singola è più lenta in poppa piena che al traverso o al lasco | | |
+| 20 | Con la vela già tutta lasca e ancora troppo sbandamento, orzare un poco aiuta | | |
+| 21 | Prima della strambata si cazza il boma a circa 45° dal centro barca | | quanto, su una deriva? |
+| 22 | Al traverso il boma va a circa 40° | | |
+| 23 | Con circa 60° di sbandamento una deriva singola scuffia | | |
+| 24 | Fatta bene, dalla scuffia alla barca che naviga passano 15-20 secondi | | |
+| 25 | Durante il raddrizzamento le scotte vanno lasciate libere | | e per ripartire? |
+| 26 | Le cause dell'orziera sono: raffiche, onde, barca sbandata, vele troppo cazzate, peso dell'equipaggio troppo a poppa | | ne manca qualcuna? ne avanza? |
+| 27 | Su una deriva singola i filetti della randa stanno vicino all'albero (non sulla balumina) | | |
+| 28 | Navigare oltre la poppa col vento dal lato del boma (in inglese «by the lee») in italiano non ha un nome preciso | | come lo chiami tu? |
+
+### Onde e urti (voci ferme per mancanza di misure)
+
+| # | Affermazione | V/F/D | Nota |
+| --- | --- | --- | --- |
+| 29 | Con onde di 20-30 cm una deriva singola di bolina perde circa il 5-10% di velocità | | quanto, a sensazione? |
+| 30 | In poppa con onda si va «a S»: si poggia sulla discesa e si orza nella risalita | | |
+| 31 | Un contatto fra due derive a 1-2 nodi di avvicinamento di solito non fa danni; a 3 nodi o più sì | | da che velocità ti preoccupi? |
+
+---
+
+## B. Domande aperte (10-15 minuti di chiacchierata, Ale scrive le risposte)
+
+1. ★ **Cali:** come li riconosci, quanto sono grandi, quanto durano? Ci badi in bolina o pensi solo ai salti?
+2. ★ **Salti:** quanto prima vedi arrivare un salto sulle barche davanti? Lo usi davvero in regata?
+3. ★ **Prima del via:** cosa fa una flotta di club negli ultimi 3 minuti? Dove si mettono le barche, quanto si muovono, quanti contatti ci sono di solito?
+4. **Rivali:** cosa sbaglia più spesso un principiante in regata, e cosa fa sempre giusto un esperto? (ci serve per dare ai rivali del gioco difetti credibili)
+5. **Lato del campo:** come scegli il lato prima del via (pressione, salti, costa)?
+6. **Onde:** in bolina, cosa cambia nel modo di portare una deriva quando c'è onda?
+7. **Libri o video:** quali consiglieresti a chi vuole capire il vento in regata e la conduzione di una deriva? (vanno in `LIBRERIA.md`)
+
+---
+
+## C. Prova giocata (la più utile, 15-20 minuti)
+
+Fargli giocare **una regata di allenamento** (Deriva, bastone, 10 nodi, rivali esperti), con la registrazione automatica accesa. Chiedergli di **premere M** ogni volta che qualcosa gli sembra falso (la barca, il vento, i rivali, la giuria), e dire a voce perché; Ale scrive accanto all'ora del gioco una riga per ogni M (il file registra il momento, non la frase).
+
+Alla fine, tre domande:
+1. La barca si comporta come una deriva vera? Cosa è troppo facile o troppo difficile?
+2. Il vento (raffiche, cali, salti) somiglia a quello vero?
+3. I rivali si comportano come una flotta di club? Cosa non farebbe mai un velista vero?
+
+**Dopo:** Ale mette nella cartella `registrazioni/` il file della regata e il foglio fotografato in `fonti-pdf/`; Claude legge tutto e aggiorna `CONTENUTI-DA-VERIFICARE.md` voce per voce.

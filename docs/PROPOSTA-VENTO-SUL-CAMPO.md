@@ -281,3 +281,52 @@ Giri «Misura» 47674599530 (gioco 1.4.6: cali spenti, cali senza regola, regola
 **Nessuna variante passa R2: evitare i cali non fa arrivare prima i rivali, con nessuna delle quattro regole.** Meno virate in più vuol dire meno danno (da +4,0 s a +1,3-1,6 s), ma il guadagno non arriva mai sopra lo zero. Sonda: delle virate anticipate, l'84% finisce comunque dentro una zona di calo entro 60 s (A3: 610 su 708). I cali sono grandi (80-160 m di raggio) e scendono col vento: virare per evitarne uno spesso porta in un altro, o nello stesso. La misura è grossolana (conta anche il bordo esterno della zona, dove il vento cala poco) ed è solo un indizio.
 
 **Come previsto nel §15, la regola non entra e la conferma non si fa** (non c'è una variante scelta). È coerente col §16: coi cali di oggi il vento medio cala del 2% e c'è poco da guadagnare evitandoli. **Per il torneo:** i cali con i rivali come oggi passano R1 (+3%) e C8 (−7,7 punti); si dichiara che i rivali non li evitano. Accenderli nel torneo cambia una decisione di Ale (5 dic: solo nell'allenamento): decide lui.
+
+## 18. Tappa 2 pronta per il via: il salto che arriva (6 dicembre 2026, Opus; fermata 1, il codice non cambia)
+
+Riassume quello che vale per la tappa 2 dopo una rilettura del codice della 1.4.6 (`js/gioco.js`: `ventoDa`, `windAt`, `setShifts`; `js/motore.js`: `newShift`, `stepShift`; `js/rotta.js`: `rotCopia`, `rotVento`). Spiegata ad Ale in chat il 6 dic («ok»).
+
+**Com'è oggi (letto nel codice):** il salto è un numero solo, `shiftDeg`, uguale in tutto il campo nello stesso istante; `ventoDa` lo somma alla direzione di ogni punto, insieme a una piccola oscillazione veloce (`osc`, ±4,5°, anche lei uguale ovunque) e al salto proprio di ogni raffica (`g.sh`, già locale). Quando gira, gira per tutti insieme.
+
+**Il modello più semplice plausibile:** il salto in un punto è quello che c'era più sopravento un po' di tempo prima. Il gioco tiene la storia di `shiftDeg` (un valore ogni 0,5 s, ultimi 240 s) e `ventoDa` legge il valore di `τ = d / c` secondi fa, dove `d` è la distanza lungo il vento fra il punto e una linea di riferimento `D_REF` metri sopra la boa di bolina; lo stesso ritardo per `osc`. Il salto proprio delle raffiche resta com'è (scende già con loro). Prima di `τ` secondi dall'inizio la storia non c'è: si usa il primo valore. La velocità del vento non cambia: è solo direzione.
+- Con 10 nodi e `c` = 0,8 × vento (circa 4 m/s), dalla boa alla linea (620 m) il salto ci mette circa 2 minuti e mezzo: è circa metà del periodo dell'oscillazione del gioco (mezza oscillazione 60-75 s, già accorciata e dichiarata). Lungo la bolina convivono quindi scarso e buono: chi sta in alto può avere già il buono mentre chi sta in basso ha ancora lo scarso. È il punto della tappa, ed è anche il rischio maggiore (vedi «Rischi»).
+
+**Costanti (tutte ipotesi nostre):**
+
+| Costante | Valore | Appoggio |
+| --- | --- | --- |
+| `c` | due varianti nello stesso giro: 0,8 × vento (come le zone di oggi) e 1,0 × vento | F158, F164: le strutture grandi viaggiano circa alla velocità media del vento; una rivista dice la velocità del salto «particolarmente incerta» |
+| `D_REF` | 150 m sopra la boa | nessuna: serve solo che tutto il campo stia sottovento alla linea di riferimento |
+| storia | 240 s, un valore ogni 0,5 s | basta per `d` fino a circa 900 m con `c` = 4 m/s |
+
+**Cosa vede il giocatore:** niente di nuovo sull'acqua (F160: i salti non si leggono sulle increspature); si vedono gli angoli delle barche davanti. Nelle regate lunghe i rivali sono 5; il fantasma (con un amico) idem.
+
+**Criteri (soglie scritte ora; guardia 7001-7300, conferma 7301-7600; si misura prima il gioco com'è sugli stessi semi):**
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| N0 | Interruttore spento: regate identiche al carattere alla 1.4.7, `polare.js`, `raffiche_e_virate.js`, `impronta1b.js`, confronti al bit dei collaudi | identici |
+| C4 | Ritardo misurato del salto fra due punti a 300 m lungo il vento (correlazione delle due serie) | 300/c entro ±10% (controlla che il codice faccia quello che dice) |
+| C5 | La regola della lezione 11 resta vera: in vento oscillante il pilota che vira sugli scarsi batte quello che vira a tempo | in almeno 60 regate su 100 |
+| C6 | Il pilota che vira quando vede scarse le barche davanti batte quello che vira quando è scarso lui | in almeno 55 regate su 100; se no, la tappa non entra |
+| C6b | Lo stesso, ma con un «oracolo» che legge il vento 150 m sopravento sulla propria rotta | solo riportato: dice quanto vale l'informazione al massimo |
+| C2, C3, C11 | velocità del vento | identici a interruttore acceso (cambia solo la direzione); se no c'è un errore |
+| C8 | Vince il più forte fra rivali con le stesse doti | non più di 10 punti sotto la 1.4.7 |
+| C9 | Tempo per passo (sul PC) | non più del 10% in più |
+| R1 | Distacco rivali esperti − pilota (come nel §14) | entro ±10% della 1.4.7 |
+| K7 | Pannello a 1360x650 | zero pixel in più |
+| V | Si capisce dalle barche davanti che il salto sta arrivando | Ale e Lucio, su un video o una regata giocata |
+
+**Due piloti nuovi, solo per le misure** (`tests/`, mai nel gioco): (1) vira sugli scarsi: vira quando il vento sentito è più di `S_SOGLIA` gradi più scarso della media degli ultimi 60 s (F168: «quando il vento passa la media»); (2) vira sugli scarsi visti: come (1), ma guarda la prua delle barche entro 200 m davanti e sopravento e vira quando sono scarse loro; senza barche davanti fa come (1). `S_SOGLIA` 5°: ipotesi nostra. Sono anche lo strumento della misura dell'idea 136.
+
+**Cosa va toccato (dalla rilettura; ogni pezzo controllato a parte):**
+- `ventoDa` e `windAt`: la storia e il ritardo (poche righe).
+- `js/rotta.js`: oggi registra un solo `sd` per istante; deve leggere la stessa storia (si ricava dai campioni che registra già).
+- Moviola e file della regata: la moviola ridisegna il vento registrato; da controllare se legge `sd` come la rotta.
+- Aiuto «scarso/buono», layline, frecce del vento e Coach: da controllare uno per uno se usano il vento nel punto della barca (`windAt`, giusto) o il salto globale (`shiftDeg`, da cambiare o da dire).
+- I rivali: oggi virano a tempo e non guardano i salti, quindi non cambiano; R1 e C8 controllano che non diventino più facili. Una loro regola per i salti è una voce a parte (dentro la 114), solo se C6 dice che leggere le barche davanti rende.
+- Testi: lezione 11 e riquadro del torneo, da rileggere.
+
+**Rischi:** (1) con l'onda del salto lunga quanto la bolina, «virare sullo scarso» può diventare meno netto, perché in alto è già buono; C5 lo controlla. Se C5 non passa con nessuna delle due `c`, si dice e si decide con Ale (periodo dell'oscillazione più lungo, che però allunga anche le regate senza propagazione). (2) Tutti i confronti al bit delle regate lunghe cambiano a interruttore acceso. (3) Il costo è grosso: vento, rotta ottimale, moviola, aiuti, due piloti, banco.
+
+**Ordine:** passo 1, la patch del vento con l'interruttore e C4, N0, C9 (sul PC); passo 2, i due piloti e il giro «Misura» con le due `c` (C5, C6, C6b, C8, R1); passo 3, se passa, aiuti, Coach, rotta, moviola, testi e V; poi il giro completo. **Serve da Ale:** il via («Via tappa 2»).
