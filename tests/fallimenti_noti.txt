@@ -27,9 +27,15 @@ ESITO: FALLITO
 ~~ collaudo_coach.py (regate lunghe) | tutti | E2: costo del passo misurato con l'orologio (+6,2% su GitHub in Chromium, 21 nov 2026; sul PC entro la soglia)
 E2 passo di simulazione
 
-== collaudo_avversari_deriva.py | chromium | caso 83 (giocatore fermo allo spillo): dalla 1.3.91 (voce 108, Ale 30 nov) un contatto a −110 s fa staccare la Blu e cambia l'avvicinamento di tutte e tre: in 5 varianti su 10 escono in due o tre (le varianti cambiano solo il punto del giocatore, non la storia di prima). Prezzo dichiarato e accettato delle partenze fuori linea in più
-FALLITO caso 83: 5 su 10 (soglia 9)
+== collaudo_avversari_deriva.py | chromium | caso 83 (giocatore fermo allo spillo): dalla 1.3.91 (voce 108, Ale 30 nov) un contatto a −110 s fa staccare la Blu e cambia l'avvicinamento di tutte e tre: in 5 varianti su 10 escono in due o tre (le varianti cambiano solo il punto del giocatore, non la storia di prima). Prezzo dichiarato e accettato delle partenze fuori linea in più. Dalla 1.4.4 (oss. 163, la 13 solo per chi vira davvero) 0 su 10: i rivali non cedono più per errore e arrivano lanciati; accettato da Ale il 6 dic, da far tornare verde nella 114 (attesa del via)
+FALLITO caso 83: 0 su 10 (soglia 9)
 ESITO chromium FALLITO
 
 == collaudo_partenze.py | firefox | criterio (1): dalla 1.3.91 (voce 108, Ale 30 nov) esperti 15,0% di richiami contro principianti 13,3% (una partenza su 60), tutti e due sotto i limiti del 20% e del 30%; prezzo accettato delle partenze fuori linea in più. Dalla 1.4.4 (oss. 163, la 13 senza virata) principianti 11,7%: stessa natura, due partenze su 60
 criteri della partenza: FALLITO; fuori criterio: ['(1) bastone, 10 nodi: esperti 15.0% più dei principianti 11.7%', '(1) raffiche, 12 nodi: esperti 15.0% più dei principianti 11.7%']
+
+== collaudo_avversari1b.py | firefox | scenario 5: dalla 1.4.4 (giro completo del 6 dic) in 2 varianti su 10 una barca su 3 non gira entro 60 s (Chromium OK); accettato da Ale il 6 dic, da riguardare nella 114
+  scenario 5 variante 1: NO  contatti 0 (regola 13: 0), distanza minima A-B 5.6 m, deviazione 0°, velocità minima 1000000000, piantate 0, girate 2/3 []
+  scenario 5 variante 3: NO  contatti 0 (regola 13: 0), distanza minima A-B 7 m, deviazione 0°, velocità minima 1000000000, piantate 0, girate 2/3 []
+scenario 5 (tutte girano entro 60 s, nessuna piantata): 8 su 10 FALLITO
+ESITO: FALLITO (scenari [5])
