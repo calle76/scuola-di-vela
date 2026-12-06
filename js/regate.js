@@ -206,7 +206,7 @@
     freshState(px, py, norm360(env.twd + spots[0].s * (spots[0].a || 90)), 0.35);
     S.cerchio = es && es.def.cerchio ? { x: px, y: py, r: es.def.cerchio } : null; /* 1.3.58 (voce 27) */
     if (es && es.def.linea){ S.u = es.def.linea[3]; ctl.sheet = 1; info = step(S, ctl, local, 0); } // 1.2.2 (C2): ferma, con la vela tutta lascata che sbatte
-    CALI = CALI_FORZA !== null ? CALI_FORZA : !!rc.all; /* 1.4.2 (voce 137, tappa 1): i cali solo nell'allenamento; valgono solo nelle regate lunghe (gustZona) */
+    CALI = CALI_FORZA !== null ? CALI_FORZA : !!rc.tor; /* 1.4.2 (voce 137, tappa 1): i cali nell'allenamento; 1.4.7 (par. 17, Ale 6 dic): anche nel torneo, coi rivali che non li evitano; valgono solo nelle regate lunghe (gustZona) */
     setGusts(rc.gusts, !!rc.tor, !!rc.lungo);
     if (rc.shifts) setShifts(Math.random() < 1 / 3 ? "pers" : "osc"); // un salto persistente una regata su tre
     if (es && es.def.salto){ setShifts("pers"); shiftSt.rate = es.def.salto; shiftSt.drift = 0; shiftDeg = stepShift(shiftSt, 0, Math.random); } /* 1.3.45 (voce 79): esercizio della lezione 11, vento persistente che gira a destra a def.salto gradi al secondo */
@@ -2033,7 +2033,7 @@
   const torBrief = () => (tor.all ? "Allenamento, una regata come quelle del torneo (" + torFormato(tor, 0) + "). Punti come nel torneo: " : "Torneo, " + torNome(tor.ris.length) + ". Punti: ") + "1 al primo, 2 al secondo e così via; chi non arriva o si ritira ne prende " +
     torDnf() + (torGiri(tor, tor.ris.length) ? ". In questa regata un contatto con colpa costa due giri di penalità e toccare una boa un giro (regola 44.2); chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva"
       : ". Un contatto con colpa vale " + penPt() + " in più in questa regata invece dei 15 s (penalità sul punteggio, regola 44.3)") + ". Chi non arriva entro metà del tempo della prima, contato dal suo arrivo, non si classifica. " +
-    (tor.all && tor.lungo ? "Nell'allenamento il vento ha anche i cali: chiazze più chiare e lisce dove il vento è più debole, che scendono col vento come le raffiche. Quanto è debole il vento in un calo (nel mezzo dal 10 al 20% in meno) è una nostra stima. I rivali non li evitano. " : "") +
+    (tor.lungo ? "Il vento ha anche i cali: chiazze più chiare e lisce dove il vento è più debole, che scendono col vento come le raffiche. Quanto è debole il vento in un calo (nel mezzo dal 10 al 20% in meno) è una nostra stima. I rivali non li evitano. " : "") +
     (OMBRA ? "Le vele si tolgono il vento: sottovento a un'altra barca, nel suo cono d'ombra, ne arriva meno, fino a circa metà quando è vicinissima, e l'effetto finisce a una decina di lunghezze. Di bolina conviene non restare sottovento e dietro a un'altra; in poppa chi sta dietro copre chi sta davanti. È un modello semplice, tratto da misure in galleria del vento su barche più grandi. " : "");
   // punti di una regata, nell'ordine delle barche: r = [{ fin, pp }], fin = tempo d'arrivo o null (non arrivata o ritirata), pp = penalità
   function torPunti(r){

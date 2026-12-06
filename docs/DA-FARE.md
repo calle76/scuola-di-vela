@@ -32,7 +32,7 @@ L'ambiente in cui corrono i rivali: va fatto prima di tararli.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 137 | **Vento diverso sul campo** (Ale, 30 nov: «venti e raffiche si possono migliorare?»): tappa 1 cali (buchi di vento), tappa 2 salto che arriva da sopravento e si vede, tappa 3 lato con più pressione; solo regate lunghe, interruttori spenti = gioco identico. Fonti tutte lette (1° dic, §9). **Tappa 1:** cali nell'allenamento dalla 1.4.2 (§14). **137 A misurata il 6 dic (§17): nessuna regola per evitare i cali fa arrivare prima i rivali (da +1,3 a +4,0 s), non entra; ricerca sulla profondità (§16): i cali di oggi stanno dove dice la misura in mare aperto. Aspetta Ale: cali anche nel torneo, coi rivali come oggi?** **Tappa 2 (salto che arriva): proposta pronta (§18, 6 dic), aspetta il via** | `PROPOSTA-VENTO-SUL-CAMPO.md` | Opus |
+| 137 | **Vento diverso sul campo** (Ale, 30 nov: «venti e raffiche si possono migliorare?»): tappa 1 cali (buchi di vento), tappa 2 salto che arriva da sopravento e si vede, tappa 3 lato con più pressione; solo regate lunghe, interruttori spenti = gioco identico. Fonti tutte lette (1° dic, §9). **Tappa 1:** cali nell'allenamento dalla 1.4.2 (§14). **137 A misurata il 6 dic (§17): nessuna regola per evitare i cali fa arrivare prima i rivali (da +1,3 a +4,0 s), non entra; ricerca sulla profondità (§16): i cali di oggi stanno dove dice la misura in mare aperto. **Cali anche nel torneo dalla 1.4.7** (Ale, 6 dic; regate lunghe più lunghe, accettato).** **Tappa 2 (salto che arriva): proposta pronta (§18, 6 dic), aspetta il via** | `PROPOSTA-VENTO-SUL-CAMPO.md` | Opus |
 
 ## Fase 4 — Onde
 

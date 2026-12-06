@@ -6,6 +6,14 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.7 — I cali di vento anche nel torneo
+
+- **Perché (voce 137, Ale 6 dic):** la misura della 137 A (`docs/PROPOSTA-VENTO-SUL-CAMPO.md` §17) dice che nessuna regola per evitare i cali fa arrivare prima i rivali (da +1,3 a +4,0 s su 900 coppie), e che coi rivali come oggi i cali passano i criteri anche nel torneo; la ricerca del §16 dice che la loro profondità sta dove dice la misura in mare aperto (F157). Ale: «ok».
+- **Cosa cambia:** i cali nascono in tutte le regate lunghe di Deriva (torneo, stagione, finale e allenamento), non solo nell'allenamento. Il riquadro del torneo lo dice, con «I rivali non li evitano». La Scuola e le regate corte non cambiano.
+- **Misure (semi di guardia 7001-7300, gioco 1.4.6, regate lunghe col pilota e gli esperti):** distacco dei rivali dal pilota −34,2 s contro −33,1 senza cali (+3%); vince il rivale più forte nel 36,1% delle regate contro 43,8 (−7,7 punti, limite −10).
+- **Durata (Ale, 6 dic: «non accorciare niente, è giusto che i tempi si allunghino se si va più piano»):** coi cali le regate lunghe durano di più: in `collaudo_percorso_lungo` bastone 9,4 → 10,1 min, triangolo 10,6 → 11,1 (Chromium). I lati restano 620 e 470 m; il criterio P4 passa da 9-11 a 9-12 minuti, dichiarandolo (`DECISIONI.md`).
+- **Collaudi (giro completo 47678526287 con la patch `v147`):** tre rossi, nessuno un difetto del gioco: P4 del percorso lungo (sopra); `collaudo_coach_regata` P2 (un «scarso di 11°» con lo scarto letto a 11,50°: il metro non ammetteva il confine del mezzo grado, ora mezzo grado più 0,05) e D1 (49 commenti controllati su 50 minimi in Chromium: ora 5 semi invece di 4, la soglia resta). Confronti al bit, `polare`, `raffiche_e_virate` e tutti gli altri verdi; rifatti `coach_regata` (giro 47687495236) e `percorso_lungo` (47687739662) verdi in Chromium e Firefox.
+
 ## 1.4.6 — Il momento decisivo nel file della regata
 
 - **Perché (oss. 164):** leggendo la regata di Ale del 6 dic alle 15:31 non si poteva sapere quale momento decisivo il gioco gli avesse mostrato (era il salto di vento, l'ha detto Ale): il registratore non lo scriveva.

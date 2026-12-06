@@ -52,7 +52,7 @@ Senza finire il torneo non si passa mai. Ripetere una cosa senza migliorare non 
 
 **L'allenamento (1.3.51) [fatto]:** in Deriva, al posto delle regate dei salti e dei giri (che restano nel codice per gli esercizi delle lezioni), una regata singola come quelle del torneo, con scelta di percorso, penalità, barche (4 o 6) e livello dei rivali; dalla 1.3.55 i rivali si possono scegliere dalla lista dei 20 (i posti liberi si sorteggiano); salva solo il record del tempo per percorso e numero di barche. `PROPOSTA-ALLENAMENTO.md`.
 
-**I cali di vento nell'allenamento (1.4.2) [fatto]:** nelle regate lunghe dell'allenamento, oltre alle raffiche, ci sono zone di vento più debole (chiazze chiare, dal 10 al 20% in meno nel mezzo, stima nostra); nel torneo no, finché i rivali non sanno evitarli senza perderci (voce 137, `PROPOSTA-VENTO-SUL-CAMPO.md` §14).
+**I cali di vento (1.4.2 allenamento, 1.4.7 torneo) [fatto]:** nelle regate lunghe, oltre alle raffiche, ci sono zone di vento più debole (chiazze chiare, dal 10 al 20% in meno nel mezzo, stima nostra). Dalla 1.4.7 anche nel torneo: i rivali li attraversano senza regole per evitarli, perché nessuna regola provata li faceva andare più forte (voce 137, `PROPOSTA-VENTO-SUL-CAMPO.md` §17).
 
 **La marcatura nell'ultima regata (1.3.50) [fatto]:** nell'ultima regata di ogni torneo il rivale a cui il duello con te decide la classifica ti marca di bolina (vira quando viri tu, da davanti e vicino); lo dicono il testo della regata e il Coach. Lecita perché gli serve per la classifica (regola 2, Caso 78). `PROPOSTA-MARCATURA.md`.
 
