@@ -16,7 +16,7 @@ Lista e documenti in ordine prima di cominciare.
 
 È il metro con cui si misura tutto il resto: prima il banco coi casi ufficiali, poi le correzioni. **139 fatta il 4 dic; 138 fatta il 4 dic (1.3.96: 43.1(a) per chi vira o cambia rotta costretta; il caso di Ale resta sul margine)** (`PROPOSTA-VOCE-139.md` «Esito»; `tests/collaudo_casi.py`): 31 scene da 24 casi, 21 concordano, 5 no, 3 no perché il gioco giudica solo i contatti, 2 instabili.
 
-**Riaperta piccola (6 dic):** **163** regola citata 13 («era in virata») invece di 10 in 2 contatti di Ale su 9 (regata delle 08:12; la colpa è giusta): capire nel codice (`aggiornaVirate`) e correggere il testo; dettaglio in `OSSERVAZIONI-GIOCANDO.md`, 6 dic.
+**163 chiusa il 6 dic (1.4.4):** la 13 citata senza virata era un confronto sbagliato che decideva anche colpe e guida (`CHANGELOG.md` 1.4.4).
 
 ## Fase 2 — Partenza ordinata
 
@@ -90,7 +90,7 @@ Schermate e momenti di festa sopra a un gioco fermo.
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 128 | **Trofei e proclamazione** — **bacheca e momento decisivo fatti (1.3.92); resta la proclamazione (pezzo 3)**, (Ale, 30 nov, da proporre a fine lavori): non solo la classifica. Idee: giro d'onore a finale chiusa (le barche in cerchio attorno al vincitore, tromba, si salta con un tasto); podio sul pontile con «Salva la foto»; bacheca dei trofei nel menu (tappe, circuiti, finale, trofei di gioco come «senza penalità»), con l'albo d'oro; con l'amico la scena la vedono tutti e due. Nomi inventati, mai titoli ufficiali (principio 5); suoni con licenza libera. Altre idee (30 nov): moviola automatica del momento decisivo (dove il posto è cambiato di più); trofeo con la rotta della regata incisa, da salvare; coppa challenge che passa di mano coi nomi incisi (con l'amico, la vostra coppa); premi dai fatti (partenza perfetta, fair play, rimonta, salto preso meglio); rivali e Coach che reagiscono; tradizioni vere solo con fonte. Più forti: moviola del momento decisivo e coppa che passa di mano. Con l'amico (Ale): la festa parte in tutte e due le pagine quando la finale si chiude, per chi aspetta al caricamento dell'ultimo file. **Proposta scritta (30 nov), aspetta il via** | `PROPOSTA-VOCE-128.md` | — |
-| 162 | **Momento decisivo più vario** (Ale, 6 dic): oltre ai posti guadagnati, posti persi, salto di vento, la manovra fatta meglio (la boa solo se è lei); non il via. Proposta da scrivere (come scegliere il più importante) | `DECISIONI.md` 6 dic, oss. 162 | — |
+| 162 | **Momento decisivo più vario** (Ale, 6 dic): oltre ai posti guadagnati, posti persi, salto di vento, la manovra fatta meglio (la boa solo se è lei); non il via. **Proposta scritta, aspetta il via di Ale** | `PROPOSTA-VOCE-162.md` | — |
 | 142 | **Schermate di festa** (Ale, 1° dic): vittoria di una regata, fine torneo con podio e coppa, fine stagione col riassunto e il Coach; suoni da migliorare; menu (`docs/menu-bozze/`). Solo se non sconvolgono il codice | `docs/menu-bozze/` | Sonnet |
 | 58 | **Un volto per tutti i partecipanti** (immagini di Ale) | `PROPOSTA-SCHEDA-RIVALI.md` | — |
 

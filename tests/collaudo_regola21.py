@@ -41,8 +41,8 @@ CASO21_1 = """async ([quale, seme]) => { const sv = __sv; const prep = %s; const
   return { con, base }; }""" % (PREP, GRIGLIA)
 CONTATTO = """async ([lato, seme]) => { const sv = __sv; const prep = %s; const me = await prep(sv, 'gira', 1, seme); const R = sv.R, o = R.boats[1];
   const dt = 1 / 60; const need0 = R.need, pen0 = me.pen, l0 = R.penList.length, scont = me.sconta; o.S.h = sv.S.h; o.S.u = sv.S.u; o.S.x = sv.S.x + lato; o.S.y = sv.S.y;
-  for (let k = 0; k < 3; k++){ sv.ctl.tiller = 1; sv.ctl.sheet = sv.autoSheet(); sv.run(dt, 1); }
-  return { inc: R.need - need0, scont, voci: R.penList.slice(l0), regola: R.lastRule }; }""" % PREP
+  let altra = 0; for (let k = 0; k < 3; k++){ sv.ctl.tiller = 1; sv.ctl.sheet = sv.autoSheet(); sv.run(dt, 1); altra = Math.max(altra, subordinata(o)); }
+  return { inc: R.need - need0, scont, voci: R.penList.slice(l0), regola: R.lastRule, altra }; }""" % PREP
 PESO = """async ([seme, dir]) => { const sv = __sv; const dt = 1 / 60; const lv = document.getElementById('aiLevel'); lv.value = 'principianti'; lv.dispatchEvent(new Event('change')); __seed(seme); sv.simTime = 0; sv.fast(0); sv.openItem(["r", 3]);
   const R = sv.R, me = R.boats[0]; while (R.t < 25){ sv.pilota(dt); sv.run(dt, 1); } const l0 = R.penList.length, need0 = R.need; giriDebito(); const n0 = R.need, t0 = R.t; let cap = false;
   while (R.t < t0 + 90 && R.done < R.need && !cap){ sv.ctl.tiller = dir; sv.ctl.sheet = sv.autoSheet(); sv.run(dt, 1); if (sv.S.capsized) cap = true; }
@@ -91,8 +91,11 @@ async def main():
         tot3 = sum(len(r["con"]) for r in K3)
         chk("K3 debito estinto: non si sconta più e valgono di nuovo le regole 10-13 in tutte le %d posizioni" % tot3, metro.tutti(not r["sconta"] and r["done"] >= r["need"] for r in K3) and metro.tutti(10 <= c["regola"] <= 13 for r in K3 for c in r["con"]), "estinti %d su %d" % (sum(1 for r in K3 if r["done"] >= r["need"]), len(K3)))
         # ---- K4 ----
-        K4 = [await pg.evaluate(CONTATTO, [lato, 400 + k]) for lato in (1.2, -1.2) for k in range(1, 6)]
-        chk("K4 contatto vero mentre il giocatore sconta: debito +2 e la regola 21.2 nel motivo (%d casi, di cui con colpa 21.2 %d)" % (len(K4), sum(1 for r in K4 if any("regola 21.2" in v for v in r["voci"]))), metro.tutti(r["scont"] for r in K4) and metro.tutti(r["inc"] == 2 and any("regola 21.2" in v for v in r["voci"]) for r in K4 if r["voci"]) and sum(1 for r in K4 if r["voci"]) >= 8, "incrementi: %s" % sorted({r["inc"] for r in K4}))
+        K4t = [await pg.evaluate(CONTATTO, [lato, 400 + k]) for lato in (1.2, -1.2) for k in range(1, 6)]
+        # 6 dic 2026 (1.4.4, oss. 163): fuori i casi in cui anche l'avversaria spostata accanto diventa subordinata (21.1: si trova oltre la linea): fra due barche
+        # subordinate la 21 non vale e la colpa è delle regole 10-13, giustamente (seme 404 dalla 1.4.4). Restano da contare e devono essere almeno 8 su 10.
+        K4 = [r for r in K4t if not r["altra"]]
+        chk("K4 contatto vero mentre il giocatore sconta: debito +2 e la regola 21.2 nel motivo (%d casi validi su %d, di cui con colpa 21.2 %d)" % (len(K4), len(K4t), sum(1 for r in K4 if any("regola 21.2" in v for v in r["voci"]))), metro.tutti(r["scont"] for r in K4) and metro.tutti(r["inc"] == 2 and any("regola 21.2" in v for v in r["voci"]) for r in K4 if r["voci"]) and sum(1 for r in K4 if r["voci"]) >= 8, "incrementi: %s" % sorted({r["inc"] for r in K4}))
         # ---- M (21.1) ----
         M = {q: [await pg.evaluate(CASO21_1, [q, 500 + k]) for k in range(1, 4)] for q in ("ai", "entrambe", "io", "sconta_e_ocs")}
         ok = metro.tutti(c["cede"] == "ai" and c["regola"] == 21.1 for r in M["ai"] for c in r["con"])

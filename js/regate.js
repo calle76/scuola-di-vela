@@ -864,7 +864,7 @@
       const sa = subordinata(A), sb = subordinata(B);
       if ((sa !== 0) !== (sb !== 0)) return { cede: sa ? A : B, regola: sa || sb };
     }
-    if (A.virando !== B.virando) return { cede: A.virando ? A : B, regola: 13 };                 // 13: chi vira cede a chi non vira
+    if (!!A.virando !== !!B.virando) return { cede: A.virando ? A : B, regola: 13 }; /* 1.4.4 (oss. 163): mai virato (indefinito) e virata finita (false) sono lo stesso stato */                 // 13: chi vira cede a chi non vira
     if (A.virando) return { cede: latDi(A, B) < 0 ? B : A, regola: 13 };                           // entrambe in virata: cede quella a sinistra dell'altra, o quella dietro
     if (tA !== tB) return { cede: tA < 0 ? A : B, regola: 10 };
     if (dietroA(A.S, B.S)) return { cede: A, regola: 12 };                                       // 12: stesse mure, non affiancate, cede quella dietro
@@ -1453,8 +1453,8 @@
       // mure di ciascuna col vento nel suo punto
       let cc = chiCede1516(A, B); { const c3 = esonero140c(A, B, cc); if (c3) cc = c3; } const guilty = cc.cede; errContatto(guilty); // 1.3.10: con le regole 15 e 16 nelle regate di Deriva; 1.4.0: o la terza barca che ha costretto (140 C)
       (R.contColpa = R.contColpa || {})[key] = { g: guilty, r: cc.regola, e140c: !!cc.e140c }; /* 1.3.46 (voce 55): chi ha la colpa del contatto, per il registratore */
-      if (R.contLog){ const z = R18; R18 = false; const c0 = chiCede1516(A, B); R18 = z; /* 1.3.49: per collaudo_regola18 (solo #collaudo): colpa con e senza la regola 18, distanza dalla boa */
-        Object.assign(R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty), r: cc.regola, g0: c0.cede === A ? i : j, r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }
+      if (R.contLog){ const z = R18; R18 = false; let c0 = chiCede1516(A, B); { const n = R.n140c, c3 = esonero140c(A, B, c0); R.n140c = n; if (c3) c0 = c3; } R18 = z; /* 1.3.49: per collaudo_regola18 (solo #collaudo): colpa con e senza la regola 18, distanza dalla boa; 1.4.4 (oss. 163): anche la 140 C, come la colpa vera */
+        Object.assign(R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty), r: cc.regola, g0: R.boats.indexOf(c0.cede), r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }
       const why = motivoContatto(cc, guilty);
       if (R.punti) guilty.pp = (guilty.pp || 0) + 1; else if (R.giri){ if (guilty.me) giriDebito(); else guilty.gDebt = (guilty.gDebt || 0) + 2; } else guilty.pen += 15; // torneo: penalità sul punteggio (F15 44.3), non sul tempo; regata dei giri (1.0.61): il giocatore deve due giri
       const esame = V140E && (A.me || B.me); /* 1.3.97 (voce 140 A): col giocatore il verdetto si mostra dopo T_GIURIA s; la penalita' conta subito */

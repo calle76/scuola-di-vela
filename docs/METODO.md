@@ -156,3 +156,7 @@ Nella 137 avevo riscritto C1 («dentro una zona di calo, 10-20%») partendo dal 
 ## Dopo un'interruzione, prima di rilanciare: la patch è quella del codice di adesso? (6 dicembre 2026)
 
 Il giro rosso della 1.4.3 (V1, 3 casi su 60) provava la patch `v143`; la sessione interrotta aveva già corretto il difetto nei file, ma non nella patch. Sul PC i 10 semi passavano, su GitHub no, e la differenza sembrava di ambiente. **Cambio:** a ripresa di lavoro, `diff` fra la patch committata e `git diff` del momento prima di leggere un giro come esito; a ogni correzione dopo un giro, patch nuova con un nome nuovo (`v143b`), mai la stessa.
+
+## Uno stato che può mancare si confronta come sì/no (6 dicembre 2026)
+
+La 163 era `A.virando !== B.virando` con `virando` indefinito per chi non ha mai virato e `false` per chi ha finito: per settimane la 13 è stata citata, e la colpa decisa, contro chi aveva virato prima (38 contatti su 501 nelle 450 regate di misura). È uscita solo leggendo a mano i contatti di Ale. **Cambio:** i confronti fra stati booleani che nascono a metà regata si scrivono con `!!`; e quando due collaudi diventano rossi dopo una correzione del gioco, si guarda prima se il metro dipendeva dalla scena che la correzione ha cambiato (qui Z3 e K4, tutti e due difetti del metro).
