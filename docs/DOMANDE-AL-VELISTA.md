@@ -76,6 +76,12 @@
 5. **Lato del campo:** come scegli il lato prima del via (pressione, salti, costa)?
 6. **Onde:** in bolina, cosa cambia nel modo di portare una deriva quando c'è onda?
 7. **Libri o video:** quali consiglieresti a chi vuole capire il vento in regata e la conduzione di una deriva? (vanno in `LIBRERIA.md`)
+8. ★ **Salto, quando:** quanti secondi prima lo vedi arrivare, e su barche a che distanza davanti a te?
+9. ★ **Salto, come:** arriva come una linea che scende tutta insieme, o a chiazze, prima su un lato del campo?
+10. ★ **Salto e forza:** insieme al salto cambia anche la forza del vento, o solo la direzione?
+11. ★ **Salto, in pratica:** in regata vale la pena guardare le barche davanti, o è meglio fidarsi della bussola?
+
+(8-11 aggiunte il 6 dic sera per la tappa 2 della 137, il salto che si vede arrivare: `PROPOSTA-VENTO-SUL-CAMPO.md` §18.)
 
 ---
 
