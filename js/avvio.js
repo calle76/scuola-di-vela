@@ -8,9 +8,9 @@
     requestAnimationFrame(frame);
     try { tick(now); }
     catch (err){ if (String(err) !== lastErr){ lastErr = String(err); console.error(err); const dove = /([\w-]+\.js):(\d+)/.exec(String(err && err.stack || "")); // 1.2.28: file e riga dell'errore (Firefox e Chromium li danno diversi nel testo, uguali qui)
-      $("errBox").hidden = false; $("errBox").textContent = "Errore interno: " + lastErr + (dove ? " [" + dove[1] + ":" + dove[2] + "]" : "") + ". Il gioco prosegue; se qualcosa non risponde, torna al menu."; } }
+      $("errBox").hidden = false; $("errTxt").textContent = "Errore interno: " + lastErr + (dove ? " [" + dove[1] + ":" + dove[2] + "]" : "") + ". Il gioco prosegue; se qualcosa non risponde, torna al menu."; errFoto(err); } } /* 1.4.8 (voce 119 A): il file dell'errore, registratore.js */
   }
-  function errPulisci(){ lastErr = ""; $("errBox").hidden = true; $("errBox").textContent = ""; } // 1.2.28: il riquadro dell'errore non resta più da una regata alla successiva
+  function errPulisci(){ lastErr = ""; $("errBox").hidden = true; $("errTxt").textContent = ""; } // 1.2.28: il riquadro dell'errore non resta più da una regata alla successiva
   function tick(now){
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (mode === "menu"){ suoniAgg(dt, true, true); return; } // 1.2.5: nel menu i suoni continui tacciono

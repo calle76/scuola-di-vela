@@ -138,7 +138,7 @@
     if (h) ses.msgT[h] = (ses.msgT[h] || 0) + dt;
     const rule = mode === "race" && !$("rRule").hidden ? $("rRule").textContent : "";
     if (rule !== L.rule){ L.rule = rule; if (rule) sesLine("P " + sesT() + " " + rule); }
-    const err = $("errBox").hidden ? "" : $("errBox").textContent;
+    const err = $("errBox").hidden ? "" : $("errTxt").textContent; /* 1.4.8: solo il testo, senza il bottone */
     if (err !== L.err){ L.err = err; if (err) sesLine("X " + sesT() + " " + err); }
     const dlg = sesDlg();
     for (const k in dlg) if (dlg[k] !== L.dlg[k]) sesEv("dialogo", k + (dlg[k] ? "_aperto" : "_chiuso"));
@@ -379,4 +379,49 @@
   regIdb("readonly", st => { const q = st.getAll(); q.onsuccess = () => { q.result.forEach(p => { if (!regPezzi.some(x => x.id === p.id)) regPezzi.push(p); }); regUi(); }; });
   regUi();
   addEventListener("beforeunload", e => { if (ses.dirty){ e.preventDefault(); e.returnValue = ""; } }); // registrazione non scaricata
-
+  // ---- file dell'errore (1.4.8, voce 119 A, docs/PROPOSTA-VOCE-119.md) ----
+  // A ogni errore nuovo del ciclo (messaggio diverso dal precedente) si scrive un file di testo: versione, browser, messaggio e pila completa, dove si era,
+  // impostazioni, vento, lo stato della barca e di tutte le barche della regata (righe VENTO, GIOCATORE, BARCA: nomi lunghi, per non confonderle con le
+  // righe S e B della registrazione), le ultime righe della registrazione in corso. Si tengono gli ultimi ERR_MAX
+  // in localStorage (con #lab no, come il resto). Solo lettura: non tocca il motore né Math.random; ogni campo che dà errore si scrive «?».
+  const ERR_KEY = "scuolaVelaSim.errori", ERR_MAX = 3, ERR_RIGHE = 300; /* ipotesi nostre: file tenuti; righe della registrazione, 30 s di regata a 10 al secondo */
+  let errFiles = [];
+  try { errFiles = JSON.parse(localStorage.getItem(ERR_KEY) || "[]"); if (!Array.isArray(errFiles)) errFiles = []; } catch (e) { errFiles = []; }
+  function errValori(o, prof){ // numeri, testi brevi, sì/no, liste corte di numeri; gli oggetti dentro fino a prof livelli; niente funzioni né elementi della pagina
+    const out = {};
+    let chiavi = []; try { chiavi = Object.keys(o); } catch (e) { return "?"; }
+    for (const k of chiavi){
+      let v; try { v = o[k]; } catch (e) { out[k] = "?"; continue; }
+      if (typeof v === "number") out[k] = Number.isFinite(v) ? +v.toPrecision(7) : String(v);
+      else if (typeof v === "boolean" || v === null) out[k] = v;
+      else if (typeof v === "string") out[k] = v.length > 60 ? v.slice(0, 60) + "…" : v;
+      else if (Array.isArray(v)) out[k] = v.length <= 8 && v.every(x => typeof x === "number") ? v.map(x => Number.isFinite(x) ? +x.toPrecision(7) : String(x)) : "[" + v.length + "]";
+      else if (v && typeof v === "object" && !(v instanceof Node) && !(v instanceof Set) && !(v instanceof Map)) out[k] = prof > 0 ? errValori(v, prof - 1) : "{…}";
+    }
+    return out;
+  }
+  const errVisti = new Set(); /* un file per messaggio e al più 10 per pagina aperta (ipotesi nostra): due errori che si alternano a ogni fotogramma non riempiono niente */
+  function errFoto(err){
+    if (errVisti.has(String(err)) || errVisti.size >= 10) return; errVisti.add(String(err));
+    try {
+      const d = new Date(), righe = ["# SCUOLA DI VELA - file dell'errore (dalla 1.4.8): da mandare a chi cura il gioco",
+        "# gioco " + VERSIONE + " · " + p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear() + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds()) + " · " + navigator.userAgent];
+      const parte = (titolo, f) => { try { righe.push(...[].concat(f())); } catch (e) { righe.push("# " + titolo + ": non leggibile (" + e + ")"); } };
+      parte("giocatore", () => nomeGet().trim() ? ["# giocatore: " + nomeGet().trim()] : []);
+      parte("errore", () => ["X " + String(err), "# pila:", ...String(err && err.stack || "(nessuna)").split("\n").map(s => "#   " + s)]);
+      parte("dove", () => "# dove: " + sesModeName() + " · tempo di simulazione " + simTime.toFixed(2) + " s" + (mode === "race" && R ? " · regata t=" + R.t.toFixed(2) + " fase " + R.phase : ""));
+      parte("impostazioni", () => "# impostazioni: " + sesSet());
+      parte("vento", () => "VENTO " + JSON.stringify(errValori(env, 1)));
+      parte("barca", () => "GIOCATORE " + JSON.stringify(errValori(S, 1)));
+      parte("barche", () => mode === "race" && R ? R.boats.map((b, i) => "BARCA " + i + " " + regNome(b) + " " + JSON.stringify(errValori(b, 1))) : []);
+      parte("registrazione", () => ses.on && ses.lines.length ? ["# ultime righe della registrazione in corso:", ...ses.lines.slice(-ERR_RIGHE)] : ["# nessuna registrazione in corso"]);
+      const rec = { quando: p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()), file: d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()), testo: righe.join("\n") + "\n" };
+      errFiles.unshift(rec); errFiles.length = Math.min(errFiles.length, ERR_MAX);
+      if (!LAB) try { localStorage.setItem(ERR_KEY, JSON.stringify(errFiles)); } catch (e) {}
+      errUi();
+    } catch (e) {}
+  }
+  function errScarica(){ const f = errFiles[0]; if (f) sesFile("errore-" + f.file + ".txt", f.testo); }
+  function errUi(){ $("errLast").disabled = !errFiles.length; }
+  $("errGet").onclick = errScarica; $("errLast").onclick = errScarica;
+  errUi();

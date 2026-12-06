@@ -317,8 +317,8 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
 <dialog id="derivaDlg" aria-labelledby="dvTitle"><div class="qz" id="dvBody"></div></dialog>
 <dialog id="torDlg" aria-labelledby="torTitle"><div class="qz" id="torBody"></div></dialog>
 <dialog id="regDlg" aria-labelledby="regTitle"><div class="qz"><div class="qz-top"><h2 id="regTitle">Regate registrate</h2><button id="regClose" class="linkish">Chiudi</button></div>
-  <p id="regInfo">In regata il gioco registra da solo, dal conto alla rovescia all'arrivo, a pezzi di 5 minuti. Restano in questo browser (le ultime 5 regate), senza nessuna connessione. «Scarica l'ultima regata» dà un solo file con tutti i suoi pezzi.</p>
-  <div class="optrow"><button id="regLast">Scarica l'ultima regata</button></div>
+  <p id="regInfo">In regata il gioco registra da solo, dal conto alla rovescia all'arrivo, a pezzi di 5 minuti. Restano in questo browser (le ultime 5 regate), senza nessuna connessione. «Scarica l'ultima regata» dà un solo file con tutti i suoi pezzi. Se il gioco va in errore, salva anche un file dell'errore (gli ultimi 3): mandarlo a chi cura il gioco aiuta a correggerlo.</p>
+  <div class="optrow"><button id="regLast">Scarica l'ultima regata</button><button id="errLast">Scarica l'ultimo errore</button></div>
   <div class="optrow" id="regBox"><select autocomplete="off" aria-label="Pezzi di regata registrati"></select><button id="regGet">Scarica</button><button id="regDel">Cancella tutte</button></div></div></dialog>
 
 <dialog id="gloss" aria-labelledby="glTitle">
@@ -432,7 +432,7 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
     </section>
 
     <div class="hint" id="hint">—</div>
-    <div class="hint bad" id="errBox" hidden></div>
+    <div class="hint bad" id="errBox" hidden><span id="errTxt"></span> <button id="errGet" class="linkish">Scarica il file dell'errore</button></div>
 
     <div class="sem" id="sem">
       <button data-a="cazza"><strong>Cazza</strong><small>tira la scotta · W o ↑</small></button>
