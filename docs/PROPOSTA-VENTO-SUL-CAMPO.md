@@ -248,3 +248,16 @@ R2 dice se la regola serve: se nessuna variante la passa, **la regola non entra*
 **Rischi:** il distacco R1 resta una misura parziale (circa 200 rivali su 900 non arrivano prima del pilota e restano fuori, §14); R2 si misura solo sui rivali arrivati in tutte e due le regate, e lo dico nel rapporto. Il «rimanda» allunga un bordo: vicino ad altre barche può cambiare i contatti; se la variante scelta è A2 o A3, prima di entrare nel gioco si guardano anche i contatti in bolina (`collaudo_avversari_deriva`, `collaudo_regola21`).
 
 **Costo:** medio-basso: circa 30 righe nella patch, un giro «Misura» (circa 20 pezzi), poi la conferma. **Serve da Ale:** il via («Via 137 A»).
+
+## 16. Ricerca del 6 dicembre: quanto è profondo un calo? (Opus, Ale «vai con la 3, poi la 1»)
+
+**Una misura diretta della profondità di un calo non l'ho trovata.** Ricerche in rete su cali e raffiche nelle regate, fattori di raffica sul mare, campi di regata misurati con più anemometri. Quello che c'è:
+- **Nessun libro o articolo letto dà «il calo è al N% del medio» misurato.** Le pagine di vela ripetono il riassunto di Bethwaite (F151: metà acqua raffica, metà calo; raffiche +30-40%); il libro resta in `LIBRERIA.md`.
+- **Fattori di raffica sul mare misurati (boe e piattaforme):** circa 1,25-1,34 per la raffica di pochi secondi rispetto alla media (risultati di ricerca, non letti interi: non diventano fonti). Dicono quanto sale il vento, non quanto scende in un calo.
+- **F180 (Pezzoli e Bellasio 2014, campi di regata di Santander):** letta; misure a terra e in barca solo nei grafici, e differenze fra zone del campo su scala di chilometri (brezza contro gradiente), non cali di cento metri. Utile per la tappa 3, non qui.
+
+**Quello che si può dire con una misura vera (F157, già letta):** sul mare, a 10 nodi, lo scarto tipo del vento in un punto è circa il 10% (14% a 6 nodi). Se il vento si distribuisce come una campana (ipotesi nostra), sta sotto il 90% del medio circa il 16% del tempo e sotto l'80% circa il 2-3%. Nel gioco, col pilota in bolina: 12,8% del tempo sotto il 90% senza cali, **14,0% con i cali**; scarto tipo **10,1%** (§14, C1 e C11). **Con i cali di oggi il gioco sta già dove dice la misura in mare aperto.** Renderli più profondi lo porterebbe sopra, a meno di cambiare tipo di giornata.
+
+**Limiti, detti:** F157 misura sopra i 10 m; vicino all'acqua, all'altezza di una vela di deriva, il vento varia un po' di più, ma quanto non è misurato. Vicino a terra varia molto di più (F173: circa 5 nodi fra due punti della stessa baia).
+
+**Esito:** i cali restano come sono (−10/−20%) per la giornata normale; una **giornata «vicino a terra»** con cali più profondi resta un'idea per la tappa 3, appoggiata a F173 e dichiarata. Si va avanti con la 137 A (§15).

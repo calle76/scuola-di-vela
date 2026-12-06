@@ -8,23 +8,32 @@
 import asyncio, json, os, pathlib, statistics, sys
 ROOT = pathlib.Path(os.environ.get("RADICE") or pathlib.Path(__file__).resolve().parent.parent)
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
-X = float(arg("--x", "3")); RIV = arg("--riv", "0") == "1"; SPENTO = "--spento" in sys.argv
+X = float(arg("--x", "3")); RIV = int(arg("--riv", "0")); SPENTO = "--spento" in sys.argv
+# 137 A (par. 15): --varianti s,0,1,2,3,4 corre ogni seme con ogni variante (s = cali spenti; numero = CALI_RIV), pagina nuova per regata
+VAR = arg("--varianti", None)
 
 CORSA = """async ([seme, acceso, x, riv]) => {
   const sv = __sv, sel = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change')); };
   const semina = () => (s => { Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })(seme);
   const patch = !!sv.cali; if (patch) sv.cali(acceso, x, riv);
+  const avv = () => sv.R.boats.filter(b => !b.me);
   sv.fast(0); sel('aiLevel', 'esperti'); sel('cdSel', '60'); window.confirm = () => true; sv.lungo = true; sv.opt.coachReg = false;
   semina(); sv.torApri(); document.getElementById('torGo').click(); sv.rot.spento = true; semina(); sv.simTime = 0; sv.openItem(["r", "t"]);
   const R = sv.R, me = R.boats[0], dt = 1 / 60; R.tor = false; let acc = 0, passi = 0, ms = 0;
   const P = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) P.push(fromWF(-150 + i * 100, -R.up * (0.15 + 0.7 * j / 3)));
   const L = P.map(() => []), B = [], dentro = (g, s) => gustGeom(g, s.x, s.y) < 1 && g.life > 0.5;
-  while (R.t < 1500 && me.fin === null && !me.dnf){ sv.pilota(dt); const t0 = performance.now(); sv.run(dt, 1); ms += performance.now() - t0; passi++;
-    if (R.t >= 0 && (acc += dt) >= 0.5){ acc = 0; P.forEach(([x, y], k) => L[k].push(+windAt(x, y).tws.toFixed(4)));
+  const AV = avv(), lato = AV.map(b => b.side), vir = AV.map(() => 0), ant = AV.map(() => 0), antT = AV.map(() => null), antHit = AV.map(() => 0);
+  const aperti = () => (me.fin === null && !me.dnf) || AV.some(b => b.fin === null && !b.dnf);
+  while (R.t < 1500 && aperti()){ if (me.fin === null && !me.dnf) sv.pilota(dt); const t0 = performance.now(); sv.run(dt, 1); ms += performance.now() - t0; passi++;
+    if (R.t > 0) AV.forEach((b, i) => { if (b.fin !== null) return; const w = windAt(b.S.x, b.S.y);
+      if (b.side !== lato[i] && Math.abs(norm180(w.twd - b.S.h)) < 70) vir[i]++; lato[i] = b.side;
+      if ((b.cAnt || 0) > ant[i]){ ant[i] = b.cAnt; antT[i] = R.t; }
+      if (antT[i] !== null && R.t - antT[i] < 60 && gusts.some(g => g.k < 0 && dentro(g, b.S))){ antHit[i]++; antT[i] = null; } });
+    if (me.fin === null && R.t >= 0 && (acc += dt) >= 0.5){ acc = 0; P.forEach(([x, y], k) => L[k].push(+windAt(x, y).tws.toFixed(4)));
       const w = windAt(me.S.x, me.S.y), twa = Math.abs(norm180(w.twd - me.S.h));
       B.push([+w.tws.toFixed(4), twa < 70 ? 1 : 0, gusts.some(g => g.k < 0 && dentro(g, me.S)) ? 1 : 0, gusts.some(g => g.k > 0 && dentro(g, me.S)) ? 1 : 0]); } }
   const av = R.boats.filter(b => !b.me);
-  return { patch, tws: env.tws, up: R.up, L, B, msPasso: ms / Math.max(1, passi), fin: me.fin, riv: av.map(b => ({ up: +b.ai.up.toFixed(2), fin: b.fin, dnf: !!b.dnf })) }; }"""
+  return { patch, tws: env.tws, up: R.up, L, B, msPasso: ms / Math.max(1, passi), fin: me.fin, riv: av.map((b, i) => ({ i, up: +b.ai.up.toFixed(2), fin: b.fin, dnf: !!b.dnf, vir: vir[i], ant: b.cAnt || 0, rim: b.cRim || 0, antHit: antHit[i] })) }; }"""
 
 def fattori(serie, n=240):   # intervalli di 2 minuti (240 letture), media mobile di 5 s (10 letture): come misura_raffiche_vere.py
     out = []
@@ -35,7 +44,7 @@ def fattori(serie, n=240):   # intervalli di 2 minuti (240 letture), media mobil
 
 def misure(seme, r):
     B, tw = r["B"], r["tws"]; bol = [q for q in B if q[1]]
-    o = dict(seme=seme, patch=r["patch"], acceso=r["patch"] and not SPENTO, x=X, riv=RIV, tws=tw, nB=len(B), nBol=len(bol), msPasso=round(r["msPasso"], 4), fin=r["fin"])
+    o = dict(seme=seme, patch=r["patch"], acceso=r["patch"] and not SPENTO, x=X, riv=RIV, var=("s" if SPENTO else RIV), tws=tw, nB=len(B), nBol=len(bol), msPasso=round(r["msPasso"], 4), fin=r["fin"])
     o["calo"] = round(sum(q[2] for q in bol) / max(1, len(bol)), 4)                        # C1
     o["sotto90"] = round(sum(1 for q in bol if q[0] < 0.9 * tw) / max(1, len(bol)), 4)
     mB = statistics.mean(q[0] for q in bol) if bol else 0                                   # C1 (definizione del 30 nov): sotto il 90% del vento medio sentito di bolina in quella regata
@@ -56,7 +65,7 @@ def misure(seme, r):
         if len(w) >= 60: sd1.append(statistics.pstdev(w) / statistics.mean(w))
     o["sd10"] = [round(v, 4) for v in sd10]; o["sd1"] = round(statistics.mean(sd1), 4) if sd1 else None
     o["fatt"] = [round(v, 3) for v in fattori(r["L"])]                                       # C2
-    riv = r["riv"]; arr = [x for x in riv if x["fin"] is not None]                         # C8: vince il rivale che stringe di più (ai.up più basso)?
+    riv = r["riv"]; arr = [x for x in riv if x["fin"] is not None and (r["fin"] is None or x["fin"] <= r["fin"])]  # come nel par. 14: i rivali arrivati prima del pilota                         # C8: vince il rivale che stringe di più (ai.up più basso)?
     o["forteVince"] = (min(arr, key=lambda x: x["fin"])["up"] == min(x["up"] for x in riv)) if arr else None
     o["riv"] = riv
     return o
@@ -66,7 +75,11 @@ async def corri(a, z):
     SEME = (pathlib.Path(__file__).resolve().parent / "esplora.py").read_text().split('SEME = """')[1].split('"""')[0]
     async with async_playwright() as p:
         br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
+        global SPENTO, RIV
+        varianti = VAR.split(",") if VAR else [None]
         for seme in range(a, z + 1):
+          for v in varianti:
+            if v is not None: SPENTO, RIV = (v == "s"), (0 if v == "s" else int(v))
             errs = []; ctx = await br.new_context(); pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
             await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(150)
             r = await pg.evaluate(CORSA, [seme, not SPENTO, X, RIV]); await ctx.close()
