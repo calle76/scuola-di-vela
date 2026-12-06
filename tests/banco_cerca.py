@@ -107,7 +107,7 @@ async def main():
                                         ensure_ascii=False, separators=(",", ":")), flush=True)
             tutte_n.append(1); return {"seme": seme, "u": g, "punti": p, "gen": gen, "sp": -out.get("dMin", 1e9), "nuova": nuova, "n": len(tutte_n)}
         for rid in range(a, z + 1):
-            base = 30000 + 1000 * rid; semi = (s for s in range(base, base + 1000) if s % MOD == RESTO)
+            base = 30000 + 1000 * rid; semi = (s for s in __import__("itertools").chain(range(base, base + 1000), range(10_000_000 + 100_000 * rid, 10_100_000 + 100_000 * rid)) if s % MOD == RESTO)  # 6 dic: 1000 semi non bastavano a 400 scene a caso per famiglia F3c; i primi 1000 restano quelli di prima
             mut = random.Random(rid * 1_000_003 + 17); tutte = []; tutte_n.clear()
             pop = [await valuta(next(semi), None, 0, None) for _ in range(POP)]; tutte += pop
             for gen in range(1, GEN):

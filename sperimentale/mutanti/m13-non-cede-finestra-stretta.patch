@@ -6,7 +6,7 @@ index 74b53e5..9f471e5 100644
      }
      if (!best){ b.cedeA = null; b.rottaU = null; b.cedeDa = null; return desired; }
      const o = best.o, devo = (guarda() && R.t >= 0 ? chiCede1516(b, o, true) : chiCede(b, o)).cede === b; b.cedeA = devo ? o : null; // 1.3.11: in Deriva anche le regole 15 e 16; 1.3.56: solo dopo lo sparo
-+    if (devo && b.m121 !== o && best.d >= 6 && best.d < 6.5 && Math.abs(norm180(o.S.h - s.h)) >= 12 && Math.abs(norm180(o.S.h - s.h)) < 13) b.m121 = o; /* MUTANTE 121: difetto raro messo apposta */
++    if (devo && b.m121 !== o && best.d >= 6 && best.d < 6.1 && Math.abs(norm180(o.S.h - s.h)) >= 12 && Math.abs(norm180(o.S.h - s.h)) < 12.5) b.m121 = o; /* MUTANTE 121: difetto raro messo apposta */
 +    if (b.m121 === o){ b.cedeA = null; b.rottaU = null; return desired; }
      // ha la precedenza: tiene la rotta (regole 14 e 16) fino a ULTIMO lunghezze
      if (!devo && best.d > ULTIMO * L){ b.rottaU = null; return desired; }
