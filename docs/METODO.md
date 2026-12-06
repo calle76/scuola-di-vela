@@ -176,3 +176,8 @@ Coi cali nel torneo il triangolo lungo è passato da 10,6 a 11,1 minuti, fuori d
 ## Uno strumento nuovo si prova coi mutanti prima di credere al suo «niente» (6 dicembre 2026)
 
 Nella 118 TypeScript dava 269 segnalazioni e nessun errore vero: sembrava dire «codice pulito». Il primo mutante (`R.mraks`) è passato senza essere visto, perché TypeScript non conosce la forma degli oggetti del gioco. **Cambio:** ogni controllo nuovo entra con almeno un mutante per tipo di errore che dice di trovare (qui 10: 9 visti, 1 limite dichiarato) e con una soglia minima di cose guardate (qui 5000 letture), sotto la quale esce rosso.
+
+## Una ricerca automatica sfrutta i bordi del metro (6 dicembre 2026)
+
+Nella 121 il punteggio contava i contatti «dopo il primo secondo», la regola del lettore per scartare le barche messe in acqua sovrapposte. La ricerca ha imparato subito a mettere le barche quasi attaccate: 603 contatti su circa 700 fra 1 e 2 s. **Cambio:** prima di dare un metro a uno strumento che ottimizza, chiedersi che cosa farebbe per gonfiarlo senza trovare niente; i bordi delle esclusioni vanno resi larghi (qui: barche ad almeno una lunghezza all'inizio) e il primo giro va letto anche nella distribuzione, non solo nel totale.
+
