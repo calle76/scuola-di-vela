@@ -13,7 +13,7 @@ import asyncio, os, pathlib, re, statistics as st, sys
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BR = os.environ.get("BROWSER", "chromium")
-NS = int(sys.argv[sys.argv.index("--semi") + 1]) if "--semi" in sys.argv else 4
+NS = int(sys.argv[sys.argv.index("--semi") + 1]) if "--semi" in sys.argv else 5  # 1.4.7: 5 semi invece di 4, perché con i cali nel torneo D1 aveva 49 commenti su 50 minimi (metro troppo scarso, non soglia)
 fail, casi = [], {}
 def chk(parte, ok, testo):
     casi[parte] = casi.get(parte, 0) + 1
@@ -79,7 +79,7 @@ async def main():
             for c in a["snap"]:
                 t = c["testo"]; ok = None; tipo = None
                 if "cono d'ombra" in t: tipo = "cono"; ok = c["cop"] > 0.10 and c["copDa"] is not None and c["copDa"] in t
-                elif "scarso di" in t: tipo = "scarso"; n = int(re.search(r"scarso di (\d+)°", t).group(1)); ok = c["sc"] >= 7 and abs(n - round(c["sc"])) <= 0 and 30 <= c["twa"] <= 75
+                elif "scarso di" in t: tipo = "scarso"; n = int(re.search(r"scarso di (\d+)°", t).group(1)); ok = c["sc"] >= 7 and abs(n - c["sc"]) <= 0.55 and 30 <= c["twa"] <= 75  # 1.4.7: era «n uguale a round(sc)»; al confine del mezzo grado (seme 504, 11 detto con 11,500 letto qui un attimo dopo) il metro sbagliava: ora mezzo grado più 0,05 di margine
                 elif t.startswith("Boa girata") or t.startswith("Alla boa"): tipo = "boa"; ok = f"sei {c['posVero']}°" in t or f"sei {c['posPrima']}°" in t  # 1.3.96: vale anche la posizione prima del passo (seme 501, regata 2: due barche alla boa a pari distanza, il sorpasso a 1 cm cade nello stesso passo)
                 elif "partito prima" in t: tipo = "ocs"; ok = bool(c["ocs"])
                 elif t.startswith("Bella partenza"): tipo = "partenza"; ok = c["tLinea"] is not None and c["tLinea"] <= 3
