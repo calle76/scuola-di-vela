@@ -168,3 +168,7 @@ La proposta della 162 pesava i momenti coi metri sulla rotta ottimale; solo impl
 ## Prima di lanciare le varianti, una regata di prova per ciascuna (6 dicembre 2026)
 
 Nella 137 A la variante A1 («solo anticipa») rimandava anche lei: è uscita identica alla A2, 300 regate su 300, e ho dovuto rifare il giro. La prova sul PC aveva solo le varianti s, 0, 1 e 4. **Cambio:** prima di un giro con più varianti, sul PC una regata per **ogni** variante con lo stesso seme, e un contatore che mostri la differenza (qui «rimandate» doveva essere 0 in A1). E dalla stessa voce: una regola che «evita» qualcosa si misura contro la stessa barca senza la regola (R2), non solo contro il pilota: è lì che si è visto che non serviva.
+
+## Un effetto voluto che sposta una fascia decisa da Ale: chiedere prima di ritarare (6 dicembre 2026)
+
+Coi cali nel torneo il triangolo lungo è passato da 10,6 a 11,1 minuti, fuori dai 9-11 decisi da Ale. Ho lanciato subito tre misure per accorciare i lati, come nella 1.3.66; Ale: «non accorciare niente, è giusto che i tempi si allunghino se si va più piano». Tre giri «Misura» buttati. **Cambio:** quando un rosso viene da un effetto voluto della modifica (non da un difetto) e la fascia è una scelta di Ale, prima si riporta il numero e si chiede; si ritara solo dopo la risposta.
