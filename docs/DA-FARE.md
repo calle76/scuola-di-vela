@@ -64,8 +64,8 @@ Fanno trovare e rifare i difetti; si inseriscono fra una fase e l'altra.
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 102 | **Banco delle precedenze:** tappe 1, 2 e 3 fatte (29-30 nov; 6800 scene). Tappa 3: partenza misurata (coppie incollate 6-7%, regole 15 e 13 le più usate prima del via, 1 barca su 7 non partita entro 15 s); sorpassi e virate convergenti con pochi contatti veri (giuria misurata poco). **Obiettivo (Ale, 29 nov): banco completo per i livelli dopo** | `PROPOSTA-BANCO-PRECEDENZE.md` (esiti) | Opus |
-| 119 | **Errori dei giocatori salvati in automatico:** quando il gioco va in errore, il file della regata tiene seme e stato, così il caso si rifà identico. Chiude la voce 22 e aiuta oss. 150 e voce 17. Costo medio | voce 22 | Opus |
-| 121 | **Ricerca automatica dei casi peggiori nel banco:** le scene si spostano verso più contatti o più zig-zag invece di restare a caso; trova i difetti rari in minuti. Costo medio | voce 102 | Opus |
+| 119 | **Errori dei giocatori salvati in automatico:** parte A, file dell'errore con pila completa e stato delle barche, scaricabile dal riquadro rosso; parte B, seme in ogni modo e registro dei fotogrammi, rifatto identico da `tests/rifai_errore.py`. Chiude la voce 22 (la 118 ha escluso un nome sbagliato) e aiuta oss. 150 e voce 17. **Proposta pronta (6 dic), aspetta il via** (anche solo la parte A) | `PROPOSTA-VOCE-119.md` | Opus |
+| 121 | **Ricerca automatica dei casi peggiori nel banco:** genoma della scena (dado truccato dentro le fasce di oggi), algoritmo evolutivo, 20 ricerche insieme sul giro «Misura», casi raggruppati. **Proposta pronta (6 dic), aspetta il via** | `PROPOSTA-VOCE-121.md` | Opus |
 | 120 | **Analisi di sensibilità delle costanti «ipotesi nostra»:** ognuna variata nel giro «Misura»; quelle che contano poco si semplificano, per quelle che contano molto si cerca una fonte (principio 4). Costo medio, tante varianti insieme | — | Opus |
 
 ## Fase 7 — Carriera e storia
