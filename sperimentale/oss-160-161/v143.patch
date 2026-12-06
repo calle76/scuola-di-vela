@@ -1,0 +1,260 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 27d62f7..ff6f014 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.3 — In moviola il vento sull'acqua si muove; la layline col senno di poi
++
++- **Perché (oss. 160 e 161, domande di Ale del 6 dic):** in moviola le chiazze di raffiche e cali restavano quelle della fine della regata (le frecce sulla barca no, dalla 1.3.69); il Coach diceva «hai virato oltre la layline» col vento dell'istante della virata, anche quando poi il vento girava e la virata si rivelava giusta (regata di Ale delle 08:12: «36 m oltre», poi il vento gira di 28° e Ale vira altre due volte prima della boa).
++- **Cosa cambia:** (a) `js/rotta.js` copia le raffiche anche prima del via, in una lista a parte (`rot.pre`, con un orologio suo: `rot.reg` e la rotta ottimale restano come prima); `rivRaffiche` dà le raffiche dell'istante rivisto, e `js/disegno.js` disegna quelle (chiazze e increspature) a moviola aperta; le frecce prima del via ora usano anche loro il vento di quell'istante. (b) `rotOltreVirata`: una virata è «oltre» solo se lo è anche col vento medio alla boa nei 30 s prima del giro (`LAY_ARR`, ipotesi nostra); i metri detti sono i minori dei due. Interruttore `rot.laySenno` (spento = come prima).
++- **Collaudo nuovo:** `tests/collaudo_moviola_vento.py` (criteri V1-V4, L1-L5 scritti prima, in `docs/OSSERVAZIONI-GIOCANDO.md`).
++
+ ## 1.4.2 — I cali di vento nell'allenamento
+ 
+ - **Perché (voce 137, tappa 1; via di Ale del 5 dic, «1 sì»: il calo nelle immagini si distingue):** il vento era diverso da un punto all'altro solo per le raffiche; mancavano i buchi di vento da evitare (`docs/PROPOSTA-VENTO-SUL-CAMPO.md` §13-14; F150, F151, F157).
+diff --git a/js/disegno.js b/js/disegno.js
+index 7bce7cc..3bb150c 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -188,7 +188,8 @@
+     rippleOff[0] += wx * env.tws * 0.35 * dt; rippleOff[1] += wy * env.tws * 0.35 * dt;
+     // 1.0.19 (docs/archivio/PROPOSTA-INCRESPATURE.md): dentro le chiazze un secondo strato di trattini, più fitti e con uno scorrimento proprio,
+     // quello del vento della raffica più forte in acqua. Lo sfasamento sta dentro una cella, così i trattini restano sullo schermo.
+-    let kMax = 0; for (const gg of gusts) kMax = Math.max(kMax, gg.k * gg.life);
++    const GS = (rivRaffiche() || {}).gs || gusts; /* 1.4.3 (oss. 160): in moviola le chiazze dell'istante rivisto (js/rotta.js), non quelle della fine della regata */
++    let kMax = 0; for (const gg of GS) kMax = Math.max(kMax, gg.k * gg.life);
+     ripplePh[0] = (ripplePh[0] + wx * env.tws * kMax * 0.35 * dt) % 7; ripplePh[1] = (ripplePh[1] + wy * env.tws * kMax * 0.35 * dt) % 7;
+     // attorno al centro dello schermo (non alla barca): con la barca spostata (prua in alto, tasto vista) le celle restano le stesse
+     const cell = 7, R = Math.hypot(W, H) / v.ppm / 2 + cell, sdx = W / 2 - v.cx, sdy = H / 2 - v.cy, vc = Math.cos(v.rot), vs = Math.sin(v.rot);
+@@ -206,7 +207,7 @@
+       for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) for (let k = 0; k < nk; k++){
+         const rx = (i + hash(i, j, k)) * cell + rippleOff[0], ry = (j + hash(j, i, k + 7)) * cell + rippleOff[1];
+         let l = len * (0.5 + hash(i, k, j));
+-        const gk = gusts.length ? gustAt(rx, ry) : 0;
++        const gk = GS.length ? gustAt(rx, ry, GS) : 0;
+         if (gk < -0.03) l *= Math.max(0.35, 1 + gk * 4); /* 1.4.2 (voce 137, F150): nel calo l'acqua e' piu' liscia, trattini piu' corti */
+         if (gk > 0.04){
+           l *= 1 + gk * 2;
+@@ -235,7 +236,7 @@
+     }
+     ctx.globalAlpha = 1;
+     // raffiche: chiazze scure a gradiente, disegnate sempre (non dipendono dalle increspature)
+-    for (const gg of gusts){
++    for (const gg of GS){
+       ctx.save(); ctx.translate(gg.x, gg.y); ctx.rotate(to); ctx.scale(1, 1.4);
+       const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, gg.r);
+       if (gg.k < 0){ const c = Math.min(0.3, 0.3 * gg.life * Math.min(1, -gg.k / 0.15)); /* 1.4.2 (voce 137, F150): il calo e' una chiazza piu' chiara */
+diff --git a/js/gioco.js b/js/gioco.js
+index f54e706..206d951 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -13,7 +13,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.2"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.3"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -50,9 +50,9 @@
+     const twd = env.twd + sh + osc;
+     return { twd: norm360(twd + sd), tws: env.tws * (1 + k) };
+   }
+-  function gustAt(x, y){
++  function gustAt(x, y, gs = gusts){ /* gs: 1.4.3, la moviola passa le raffiche registrate */
+     let k = 0;
+-    for (const g of gusts){ const d2 = gustGeom(g, x, y); if (d2 < 1) k += (1 - d2) * g.life * g.k; }
++    for (const g of gs){ const d2 = gustGeom(g, x, y); if (d2 < 1) k += (1 - d2) * g.life * g.k; }
+     return k;
+   }
+   function spawnGust(dist, lat, mature, P = S){
+diff --git a/js/rotta.js b/js/rotta.js
+index 9eb78fb..5d41273 100644
+--- a/js/rotta.js
++++ b/js/rotta.js
+@@ -16,20 +16,23 @@
+   // abbattuta 0,0 s: 1 s è un minimo nostro perché la rotta non cambi mure a ogni passo); SCARSO 6°; settori di 2° (§2 D); passo 1 s.
+   // ======================================================================
+   const ROT_REG = 0.5, ROT_DT = 1, T_VIR = 2, T_ABB = 1, ROT_SETT = 2, ROT_BOA = 2, ROT_LATO_MAX = 900, ROT_TMAX = 1800, SCARSO = 6, ROT_RAFF = 1.12;
+-  const rot = { reg: [], barche: [], acc: 0, res: null, on: false, spento: false, giroLibero: false }; /* giroLibero (voce 50): true spegne il controllo del lato della boa (spento nella 1.3.23, acceso dalla 1.3.24 quando R1-R3 sono passati su semi nuovi) */
++  const rot = { reg: [], barche: [], acc: 0, res: null, on: false, spento: false, giroLibero: false, laySenno: true }; /* giroLibero (voce 50): true spegne il controllo del lato della boa (spento nella 1.3.23, acceso dalla 1.3.24 quando R1-R3 sono passati su semi nuovi) */
+ 
+   // ---- registrazione ----
+-  function rotReset(){ rot.reg = []; rot.barche = R ? R.boats.map(() => ({ taglio: null, giri: [] })) : []; rot.acc = 1e9; rot.res = null; rot.on = false; rot.calc = false; }
++  function rotReset(){ rot.reg = []; rot.pre = []; rot.accPre = 1e9; /* 1.4.3 (oss. 160) */ rot.barche = R ? R.boats.map(() => ({ taglio: null, giri: [] })) : []; rot.acc = 1e9; rot.res = null; rot.on = false; rot.calc = false; }
+   function rotCapture(dt){ // dal ciclo della regata (updateRace), dopo raceLegs; solo lettura
+-    if (!R || !R.rotta || rot.spento || R.t < 0 || R.t > ROT_TMAX) return;
++    if (!R || !R.rotta || rot.spento || R.t > ROT_TMAX) return;
++    /* 1.4.3 (oss. 160, Ale: «nella moviola finale i venti non si muovono?»): prima del via le raffiche vanno in una lista a parte (rot.pre), con un orologio a parte, solo per la moviola; rot.reg resta com'era */
++    if (R.t < 0){ rot.accPre += dt; if (rot.accPre >= ROT_REG - 1e-9){ rot.accPre = 0; rot.pre.push(rotCopia()); } return; }
+     R.boats.forEach((b, k) => { const o = rot.barche[k]; if (!o) return;
+       if (!o.taglio && b.leg >= 1) o.taglio = { t: R.t, x: b.S.x, y: b.S.y, h: b.S.h, leg: b.leg };
+       else if (o.taglio && b.leg - 1 > o.giri.length + (o.taglio.leg - 1)) o.giri.push({ t: R.t, x: b.S.x, y: b.S.y }); });
+     rot.acc += dt; if (rot.acc < ROT_REG - 1e-9) return; rot.acc = 0;
+-    rot.reg.push({ t: R.t, sim: simTime, sd: shiftSt ? shiftDeg : 0, g: gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.age, g.ttl, g.big ? 1 : 0]) });
++    rot.reg.push(rotCopia());
+   }
+-  function rotRaffiche(t){ // le raffiche all'istante t (dalla copia precedente, spostate come in updateGusts) e salto e tempo del gioco
+-    const A = rot.reg; let lo = 0, hi = A.length - 1;
++  const rotCopia = () => ({ t: R.t, sim: simTime, sd: shiftSt ? shiftDeg : 0, g: gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.age, g.ttl, g.big ? 1 : 0]) });
++  function rotRaffiche(t, A = rot.reg){ // le raffiche all'istante t (dalla copia precedente, spostate come in updateGusts) e salto e tempo del gioco; A: rot.reg, o rot.pre prima del via (1.4.3)
++    let lo = 0, hi = A.length - 1;
+     if (t <= A[0].t) hi = 0; else if (t >= A[hi].t) lo = hi; else while (hi - lo > 1){ const m = (lo + hi) >> 1; if (A[m].t <= t) lo = m; else hi = m; }
+     const a = A[lo], b = A[hi], dt = Math.max(0, t - a.t), f = b.t > a.t ? Math.min(1, dt / (b.t - a.t)) : 0;
+     const to = (env.twd + 180) * D2R, vx = Math.sin(to) * env.tws * 0.8, vy = -Math.cos(to) * env.tws * 0.8, gs = [];
+@@ -41,9 +44,14 @@
+   // 1.3.69 (domanda di Ale del 27 nov): a moviola aperta le frecce del vento sulla barca (drawWindArrows) restavano quelle dell'ultimo istante prima di «Rivedi»;
+   // ora il vento reale è quello registrato nell'istante rivisto (prima del via: quello allo sparo, il primo registrato), col cono d'ombra registrato (riv.cop), e l'apparente si ricava dalla velocità
+   // registrata (senza lo scarroccio, che la moviola non tiene). null se la moviola è chiusa o la regata non ha il vento registrato: allora restano quelle del gioco
+-  function rotVentoMoviola(x, y, h, u){
++  /* 1.4.3 (oss. 160): le raffiche dell'istante rivisto (prima del via da rot.pre, se c'è); null a moviola chiusa o senza vento registrato. Le usano le frecce e l'acqua (js/disegno.js) */
++  function rivRaffiche(){
+     if (!riv.on || rot.reg.length < 2) return null;
+-    const w0 = rotVento(x, y, rotRaffiche(rivT0() + riv.pos)), w = Object.assign({}, w0, { tws: w0.tws * (1 - (riv.cop || 0)) }), to = (w.twd + 180) * D2R, ax = Math.sin(to) * w.tws - Math.sin(h * D2R) * u, ay = -Math.cos(to) * w.tws + Math.cos(h * D2R) * u;
++    const T = rivT0() + riv.pos; return rotRaffiche(T, T < 0 && rot.pre.length ? rot.pre : rot.reg);
++  }
++  function rotVentoMoviola(x, y, h, u){
++    const Q = rivRaffiche(); if (!Q) return null;
++    const w0 = rotVento(x, y, Q), w = Object.assign({}, w0, { tws: w0.tws * (1 - (riv.cop || 0)) }), to = (w.twd + 180) * D2R, ax = Math.sin(to) * w.tws - Math.sin(h * D2R) * u, ay = -Math.cos(to) * w.tws + Math.cos(h * D2R) * u;
+     return { tw: w, aw: { awFrom: norm360(Math.atan2(-ax, ay) / D2R), aws: Math.hypot(ax, ay) } };
+   }
+ 
+@@ -170,6 +178,19 @@
+     const w = rotVento(mk.x, mk.y, rotRaffiche(t)), b = Math.abs(norm180(bearingTo(mk, { x, y }) - (w.twd + 180)));
+     return { g: b - rotLay(w.tws), d: Math.hypot(x - mk.x, y - mk.y) };
+   }
++  /* 1.4.3 (oss. 161): gradi oltre la layline col vento medio alla boa negli LAY_ARR s prima del giro (tB); LAY_ARR ipotesi nostra: un salto breve a metà bordo non conta, uno che dura fino alla boa sì */
++  const LAY_ARR = 30;
++  function rotOltreVirata(mk, f, tB){ // metri oltre la layline della virata f ({x, y, t}) per la boa mk girata a tB; 0 se non è oltre
++    const o = rotOltre(mk, f.x, f.y, f.t); let m = o.g >= LAY_TOLL ? o.d * Math.sin(o.g * D2R) : 0;
++    if (m > 0 && rot.laySenno){ const a = rotOltreArrivo(mk, f.x, f.y, tB); m = a.g >= LAY_TOLL ? Math.min(m, a.d * Math.sin(a.g * D2R)) : 0; }
++    return m;
++  }
++  function rotOltreArrivo(mk, x, y, tB){
++    let sx = 0, sy = 0, sw = 0, n = 0;
++    for (let t = Math.max(rot.reg[0].t, tB - LAY_ARR); t <= tB + 1e-9; t += 1){ const w = rotVento(mk.x, mk.y, rotRaffiche(t)); sx += Math.sin(w.twd * D2R); sy += Math.cos(w.twd * D2R); sw += w.tws; n++; }
++    const twd = norm360(Math.atan2(sx, sy) / D2R), b = Math.abs(norm180(bearingTo(mk, { x, y }) - (twd + 180)));
++    return { g: b - rotLay(sw / n), d: Math.hypot(x - mk.x, y - mk.y) };
++  }
+ 
+   // ---- layline in acqua (1.2.23, docs/PROPOSTA-LAYLINE.md, pezzo 2) ----
+   // Aiuto disattivabile (⚙ «Layline»): nelle regate fuori dalla Scuola (R.rotta), non negli esercizi, fino al giro della boa di bolina.
+@@ -222,11 +243,12 @@
+         const inGiro = f => { let s = 0; for (let i = 1; i < tu.length; i++) if (Math.abs(tu[i].t - f.t) <= 10) s += norm180(tu[i].h - tu[i - 1].h); return Math.abs(s) >= 270; };
+         for (let n = 5; n < tu.length; n += 5){ const f = tu[n], g = tu[n - 5]; if (mure(f.x, f.y, f.h, f.t) !== mure(g.x, g.y, g.h, g.t) && !inGiro(f)) vir.push(f); }
+         /* 1.3.13: la prima virata fatta oltre la layline (fino alla 1.3.12 solo l'ultima del lato: con un'altra virata vicino alla boa la frase non usciva) */
+-        const oltreDi = f => { const o = rotOltre(mk, f.x, f.y, f.t); return o.g >= LAY_TOLL ? o.d * Math.sin(o.g * D2R) : 0; };
+-        const ul = vir.find(f => oltreDi(f) >= LAY_MIN) || vir[vir.length - 1], o2 = ul ? rotOltre(mk, ul.x, ul.y, ul.t) : null, oltreM = o2 ? o2.d * Math.sin(Math.max(0, o2.g) * D2R) : 0;
++        /* 1.4.3 (oss. 161, Ale: «poi il vento si sposta e ho avuto ragione»): con rot.laySenno la virata è oltre solo se lo è anche col vento con cui arrivi alla boa (rotOltreArrivo); i metri sono i minori dei due */
++        const oltreDi = f => rotOltreVirata(mk, f, b);
++        const ul = vir.find(f => oltreDi(f) >= LAY_MIN) || vir[vir.length - 1], oltreM = ul ? oltreDi(ul) : 0;
+         const vicine = vir.filter(f => Math.hypot(f.x - mk.x, f.y - mk.y) < LAY_VICINO).length;
+-        L.lay = { oltre: o2 && o2.g >= LAY_TOLL && oltreM >= LAY_MIN ? Math.round(oltreM) : 0, vicine, t: ul ? ul.t : null, tv: vir.filter(f => Math.hypot(f.x - mk.x, f.y - mk.y) < LAY_VICINO).map(f => f.t)[0] ?? null }; // 1.3.3: per il coach
+-        if (o2 && o2.g >= LAY_TOLL && oltreM >= LAY_MIN) motivi.push({ j, peso: L.tu - L.ott + 0.5, txt: `Hai virato per la boa ${Math.round(oltreM)} m oltre la layline: virando prima avresti fatto meno strada.` });
++        L.lay = { oltre: oltreM >= LAY_MIN ? Math.round(oltreM) : 0, vicine, t: ul ? ul.t : null, tv: vir.filter(f => Math.hypot(f.x - mk.x, f.y - mk.y) < LAY_VICINO).map(f => f.t)[0] ?? null }; // 1.3.3: per il coach
++        if (oltreM >= LAY_MIN) motivi.push({ j, peso: L.tu - L.ott + 0.5, txt: `Hai virato per la boa ${Math.round(oltreM)} m oltre la layline: virando prima avresti fatto meno strada.` });
+         else if (vicine >= 2) motivi.push({ j, peso: L.tu - L.ott + 0.5, txt: `Negli ultimi ${LAY_VICINO} m prima della boa hai virato ${vicine} volte: arrivando sulla layline ne basta una.` }); }
+       // lato del campo: con il vento che ruota di almeno 2 SCARSO nel lato, la rotta ottimale va dalla parte della rotazione
+       if (L.nome === "Bolina" && op.length > 2){ const wa = rotVento(op[0].x, op[0].y, rotRaffiche(oa)).twd, wb = rotVento(op[0].x, op[0].y, rotRaffiche(ob)).twd, rr = norm180(wb - wa);
+diff --git a/tests/collaudo_moviola_vento.py b/tests/collaudo_moviola_vento.py
+new file mode 100644
+index 0000000..b1aed4a
+--- /dev/null
++++ b/tests/collaudo_moviola_vento.py
+@@ -0,0 +1,80 @@
++# Vento in moviola e layline col senno di poi (1.4.3; oss. 160 e 161 di docs/OSSERVAZIONI-GIOCANDO.md, criteri scritti prima del codice, 6 dic 2026).
++# V1 a moviola aperta le chiazze dell'acqua (rivRaffiche) sono quelle dell'istante rivisto: dopo il via (+60 s e +120 s) ogni chiazza viva in quell'istante
++#    (copiata durante la regata) ha in moviola una chiazza entro 1 m, e viceversa; almeno 1 chiazza per caso. V2 lo stesso prima del via (-30 s).
++# V3 il disegno le usa: a moviola aperta, stessa scena con rivRaffiche spenta, i pixel cambiano. V4 a moviola chiusa rivRaffiche è null; nessun errore.
++# L1 vento fermo: metri uguali a prima (rot.laySenno false) entro 1 m. L2 salto di 20° verso la barca da 40 s dopo la virata fino alla boa: nessuna frase.
++# L3 salto di 20° dall'altra parte: la frase resta, coi metri della virata. L4 salto di 10 s a metà, finito prima degli ultimi 30 s: la frase resta.
++# L5 regate col pilota (lay.oltre dei lati di bolina): frasi della layline con la regola nuova sottoinsieme delle vecchie; quante spariscono si riporta. Uso: collaudo_moviola_vento.py [semi=10]
++import asyncio, pathlib, sys, os
++from playwright.async_api import async_playwright
++ROOT = pathlib.Path(__file__).resolve().parent.parent
++src = open(ROOT / "tests/collaudo_moviola.py").read(); SEME = src.split('SEME = """')[1].split('"""')[0]
++RUN = """async (seme) => {
++  const sv = __sv, dt = 1 / 60; sv.simTime = 0; __seed(seme);
++  document.getElementById("torGo").click();
++  const R = sv.R, me = R.boats[0], vere = {}, tempi = [-30, 60, 120]; let n = 0;
++  while (R.t < 1500 && me.fin === null && !me.dnf){ sv.pilota(dt); sv.run(dt, 1); n++;
++    for (const T of tempi) if (!vere[T] && R.t >= T) vere[T] = gusts.filter(g => g.life > 0.05).map(g => [g.x, g.y]); }
++  racePanel(); const chiusa = rivRaffiche(); rivApri();
++  const casi = [];
++  for (const T of tempi){ if (!vere[T]) continue; riv.pos = rivPosDi(T); rivApplica();
++    const Q = rivRaffiche(), mv = Q.gs.filter(g => g.life > 0.05).map(g => [g.x, g.y]), d = (a, L) => Math.min(1e9, ...L.map(b => Math.hypot(a[0] - b[0], a[1] - b[1])));
++    const peggio = Math.max(0, ...vere[T].map(a => d(a, mv)), ...mv.map(a => d(a, vere[T])));
++    casi.push({ T, n: vere[T].length, nm: mv.length, peggio: +peggio.toFixed(2) }); }
++  /* V3: pixel con e senza le raffiche della moviola, stesso istante */
++  riv.pos = rivPosDi(60); rivApplica(); riv.playing = false;
++  const px = async () => { await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); const c = document.querySelector('canvas'); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data; };
++  const a = await px(); const vera = window.rivRaffiche; window.rivRaffiche = () => null; const b = await px(); window.rivRaffiche = vera;
++  let diff = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 6) diff++;
++  /* L5: frasi della layline con e senza la regola nuova */
++  let l5 = null; const ott = rotCalcola(0);
++  if (ott){ const fr = () => rotSpiega(ott).lati.map(L => L.lay ? L.lay.oltre : null).filter(x => x !== null);
++    rot.laySenno = false; const v = fr(); rot.laySenno = true; const nu = fr(); l5 = { vecchie: v, nuove: nu }; }
++  rivChiudi(); return { chiusa: chiusa === null, dopo: rivRaffiche() === null, casi, diff, l5 };
++}"""
++LAY = """() => { const sv = __sv; sv.setGusts(0); sv.setShifts(null);
++  const mk = R.marks[0], W = env.twd, lay = rotLay(env.tws), out = {};
++  const ang = (W + 180 + lay + 10) * D2R, f = { x: mk.x + Math.sin(ang) * 200, y: mk.y - Math.cos(ang) * 200, t: 50 };   /* 10° oltre, 200 m: circa 35 m */
++  const prova = sdi => { rot.reg = []; for (let t = 0; t <= 400; t++) rot.reg.push({ t, sim: 0, sd: sdi(t), g: [] }); return rotOltreVirata(mk, f, 300); };
++  const vecchio = sdi => { rot.laySenno = false; const m = prova(sdi); rot.laySenno = true; return m; };
++  out.L1 = [prova(t => 0), vecchio(t => 0)];
++  out.L2 = [prova(t => t >= 90 ? 20 : 0), vecchio(t => t >= 90 ? 20 : 0)];
++  out.L3 = [prova(t => t >= 90 ? -20 : 0), vecchio(t => t >= 90 ? -20 : 0)];
++  out.L4 = [prova(t => t >= 150 && t < 160 ? 20 : 0), vecchio(t => t >= 150 && t < 160 ? 20 : 0)];
++  return out; }"""
++async def main():
++    br = os.environ.get("BROWSER", "chromium"); ko = []; nsemi = int(sys.argv[1]) if len(sys.argv) > 1 else 10
++    def chk(c, m):
++        if not c: ko.append(m); print("  NO ", m, flush=True)
++    async with async_playwright() as p:
++        b = await getattr(p, br).launch(); tot = {"sparite": 0, "vecchie": 0, "nuove": 0}
++        for seme in range(1, nsemi + 1):
++            pg = await b.new_page(viewport={"width": 1360, "height": 650}); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
++            await pg.add_init_script(SEME); await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(200)
++            await pg.evaluate("() => { __sv.fast(0); __sv.store = 'scuolaVelaSim.v1'; __sv.torApri(); }")
++            r = await pg.evaluate(RUN, 8000 + seme); print(br, "seme", seme, {k: v for k, v in r.items() if k != "l5"}, flush=True)
++            chk(r["chiusa"] and r["dopo"], f"V4 seme {seme}: non null a moviola chiusa")
++            for c in r["casi"]:
++                chk(c["n"] >= 1 and c["peggio"] <= 1, f"V{'2' if c['T'] < 0 else '1'} seme {seme} t={c['T']}: {c}")
++            chk(len(r["casi"]) == 3, f"V1/V2 seme {seme}: istanti misurati {len(r['casi'])} su 3")
++            chk(r["diff"] > 0, f"V3 seme {seme}: pixel uguali con e senza le raffiche della moviola")
++            l5 = r["l5"]
++            if l5:
++                print("   L5 vecchie:", l5["vecchie"], " nuove:", l5["nuove"], flush=True)
++                chk(all(v > 0 or n == 0 for v, n in zip(l5["vecchie"], l5["nuove"])), f"L5 seme {seme}: frase nuova che prima non c'era {l5}")
++                tot["vecchie"] += sum(1 for v in l5["vecchie"] if v > 0); tot["nuove"] += sum(1 for v in l5["nuove"] if v > 0)
++            chk(not errs, f"errori seme {seme}: {errs[:2]}")
++            if seme == 1:
++                L = await pg.evaluate(LAY); print("   L:", L, flush=True)
++                chk(L["L1"][0] > 10 and abs(L["L1"][0] - L["L1"][1]) <= 1, f"L1 {L['L1']}")
++                chk(L["L2"][0] < 10 and L["L2"][1] >= 10, f"L2 {L['L2']}")
++                chk(L["L3"][0] >= 10 and abs(L["L3"][0] - L["L3"][1]) <= 1, f"L3 {L['L3']}")
++                chk(L["L4"][0] >= 10 and abs(L["L4"][0] - L["L4"][1]) <= 1, f"L4 {L['L4']}")
++            await pg.close()
++        pg = await b.new_page(viewport={"width": 1360, "height": 650}); e2 = []; pg.on("pageerror", lambda e: e2.append(str(e)))
++        await pg.goto((ROOT / "index.html").as_uri()); await pg.wait_for_timeout(500)
++        chk(not e2 and await pg.evaluate("() => typeof window.__sv") == "undefined", f"V4 pagina senza #collaudo: {e2[:2]}")
++        await b.close()
++    print("L5 frasi della layline: prima", tot["vecchie"], "ora", tot["nuove"], flush=True)
++    print("ESITO", br, "FALLITO (" + str(len(ko)) + ")" if ko else "OK"); sys.exit(1 if ko else 0)
++asyncio.run(main())
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index f89d61c..066702b 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -79,6 +79,7 @@ TESTS=(
+     "collaudo_contatto_vero.py|py|chiaro|0||collaudo_contatto_vero.py"
+     "collaudo_moviola.py (8 regate)|py|chiaro|0||collaudo_moviola.py 8"
+     "collaudo_frecce_moviola.py (6 regate)|py|chiaro|0||collaudo_frecce_moviola.py 6"
++    "collaudo_moviola_vento.py (10 regate)|py|chiaro|0||collaudo_moviola_vento.py 10"
+     "collaudo_registrazione.py (8 regate)|py|chiaro|0||collaudo_registrazione.py 8"
+     "collaudo_giri.py (12 prove)|py|chiaro|0||collaudo_giri.py 12"
+     "collaudo_boa.py (12 prove)|py|chiaro|0||collaudo_boa.py 12"
