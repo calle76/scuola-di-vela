@@ -16,34 +16,45 @@
   // abbattuta 0,0 s: 1 s è un minimo nostro perché la rotta non cambi mure a ogni passo); SCARSO 6°; settori di 2° (§2 D); passo 1 s.
   // ======================================================================
   const ROT_REG = 0.5, ROT_DT = 1, T_VIR = 2, T_ABB = 1, ROT_SETT = 2, ROT_BOA = 2, ROT_LATO_MAX = 900, ROT_TMAX = 1800, SCARSO = 6, ROT_RAFF = 1.12;
-  const rot = { reg: [], barche: [], acc: 0, res: null, on: false, spento: false, giroLibero: false }; /* giroLibero (voce 50): true spegne il controllo del lato della boa (spento nella 1.3.23, acceso dalla 1.3.24 quando R1-R3 sono passati su semi nuovi) */
+  const rot = { reg: [], barche: [], acc: 0, res: null, on: false, spento: false, giroLibero: false, laySenno: true }; /* giroLibero (voce 50): true spegne il controllo del lato della boa (spento nella 1.3.23, acceso dalla 1.3.24 quando R1-R3 sono passati su semi nuovi) */
 
   // ---- registrazione ----
-  function rotReset(){ rot.reg = []; rot.barche = R ? R.boats.map(() => ({ taglio: null, giri: [] })) : []; rot.acc = 1e9; rot.res = null; rot.on = false; rot.calc = false; }
+  function rotReset(){ rot.reg = []; rot.pre = []; rot.accPre = 1e9; /* 1.4.3 (oss. 160) */ rot.barche = R ? R.boats.map(() => ({ taglio: null, giri: [] })) : []; rot.acc = 1e9; rot.res = null; rot.on = false; rot.calc = false; }
   function rotCapture(dt){ // dal ciclo della regata (updateRace), dopo raceLegs; solo lettura
-    if (!R || !R.rotta || rot.spento || R.t < 0 || R.t > ROT_TMAX) return;
+    if (!R || !R.rotta || rot.spento || R.t > ROT_TMAX) return;
+    /* 1.4.3 (oss. 160, Ale: «nella moviola finale i venti non si muovono?»): prima del via le raffiche vanno in una lista a parte (rot.pre), con un orologio a parte, solo per la moviola; rot.reg resta com'era */
+    if (R.t < 0){ rot.accPre += dt; if (rot.accPre >= ROT_REG - 1e-9){ rot.accPre = 0; rot.pre.push(rotCopia()); } return; }
     R.boats.forEach((b, k) => { const o = rot.barche[k]; if (!o) return;
       if (!o.taglio && b.leg >= 1) o.taglio = { t: R.t, x: b.S.x, y: b.S.y, h: b.S.h, leg: b.leg };
       else if (o.taglio && b.leg - 1 > o.giri.length + (o.taglio.leg - 1)) o.giri.push({ t: R.t, x: b.S.x, y: b.S.y }); });
     rot.acc += dt; if (rot.acc < ROT_REG - 1e-9) return; rot.acc = 0;
-    rot.reg.push({ t: R.t, sim: simTime, sd: shiftSt ? shiftDeg : 0, g: gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.age, g.ttl, g.big ? 1 : 0]) });
+    rot.reg.push(rotCopia());
   }
-  function rotRaffiche(t){ // le raffiche all'istante t (dalla copia precedente, spostate come in updateGusts) e salto e tempo del gioco
-    const A = rot.reg; let lo = 0, hi = A.length - 1;
+  const rotCopia = () => ({ t: R.t, sim: simTime, sd: shiftSt ? shiftDeg : 0, g: gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.age, g.ttl, g.big ? 1 : 0]) });
+  function rotRaffiche(t, A = rot.reg, nuove = false){ // le raffiche all'istante t (dalla copia precedente, spostate come in updateGusts) e salto e tempo del gioco; A: rot.reg, o rot.pre prima del via (1.4.3)
+    let lo = 0, hi = A.length - 1;
     if (t <= A[0].t) hi = 0; else if (t >= A[hi].t) lo = hi; else while (hi - lo > 1){ const m = (lo + hi) >> 1; if (A[m].t <= t) lo = m; else hi = m; }
     const a = A[lo], b = A[hi], dt = Math.max(0, t - a.t), f = b.t > a.t ? Math.min(1, dt / (b.t - a.t)) : 0;
     const to = (env.twd + 180) * D2R, vx = Math.sin(to) * env.tws * 0.8, vy = -Math.cos(to) * env.tws * 0.8, gs = [];
     for (const [x, y, r, k, sh, age, ttl, big] of a.g){ const ag = age + dt; if (ag > ttl) continue;
       gs.push({ x: x + vx * dt, y: y + vy * dt, r, k, sh, big: !!big, life: Math.max(0, Math.min(1, ag / 3, (ttl - ag) / 3)) }); }
+    /* 1.4.3 (oss. 160, collaudo V1): con nuove (solo la moviola) anche le raffiche nate fra le due copie, dalla copia dopo riportate indietro; la rotta ottimale non le usa, i suoi conti restano quelli di prima */
+    if (nuove && b !== a){ const db = b.t - t; for (const [x, y, r, k, sh, age, ttl, big] of b.g){ const ag = age - db; if (age - (b.t - a.t) >= 0 || ag < 0) continue;
+      gs.push({ x: x - vx * db, y: y - vy * db, r, k, sh, big: !!big, life: Math.max(0, Math.min(1, ag / 3, (ttl - ag) / 3)) }); } }
     return { gs, sd: a.sd + (b.sd - a.sd) * f, sim: a.sim + dt };
   }
   const rotVento = (x, y, Q) => ventoDa(Q.gs, Q.sd, Q.sim, x, y); // Q = rotRaffiche(t)
   // 1.3.69 (domanda di Ale del 27 nov): a moviola aperta le frecce del vento sulla barca (drawWindArrows) restavano quelle dell'ultimo istante prima di «Rivedi»;
   // ora il vento reale è quello registrato nell'istante rivisto (prima del via: quello allo sparo, il primo registrato), col cono d'ombra registrato (riv.cop), e l'apparente si ricava dalla velocità
   // registrata (senza lo scarroccio, che la moviola non tiene). null se la moviola è chiusa o la regata non ha il vento registrato: allora restano quelle del gioco
-  function rotVentoMoviola(x, y, h, u){
+  /* 1.4.3 (oss. 160): le raffiche dell'istante rivisto (prima del via da rot.pre, se c'è); null a moviola chiusa o senza vento registrato. Le usano le frecce e l'acqua (js/disegno.js) */
+  function rivRaffiche(){
     if (!riv.on || rot.reg.length < 2) return null;
-    const w0 = rotVento(x, y, rotRaffiche(rivT0() + riv.pos)), w = Object.assign({}, w0, { tws: w0.tws * (1 - (riv.cop || 0)) }), to = (w.twd + 180) * D2R, ax = Math.sin(to) * w.tws - Math.sin(h * D2R) * u, ay = -Math.cos(to) * w.tws + Math.cos(h * D2R) * u;
+    const T = rivT0() + riv.pos; return rotRaffiche(T, T < 0 && rot.pre.length ? rot.pre : rot.reg, true);
+  }
+  function rotVentoMoviola(x, y, h, u){
+    const Q = rivRaffiche(); if (!Q) return null;
+    const w0 = rotVento(x, y, Q), w = Object.assign({}, w0, { tws: w0.tws * (1 - (riv.cop || 0)) }), to = (w.twd + 180) * D2R, ax = Math.sin(to) * w.tws - Math.sin(h * D2R) * u, ay = -Math.cos(to) * w.tws + Math.cos(h * D2R) * u;
     return { tw: w, aw: { awFrom: norm360(Math.atan2(-ax, ay) / D2R), aws: Math.hypot(ax, ay) } };
   }
 
@@ -170,6 +181,19 @@
     const w = rotVento(mk.x, mk.y, rotRaffiche(t)), b = Math.abs(norm180(bearingTo(mk, { x, y }) - (w.twd + 180)));
     return { g: b - rotLay(w.tws), d: Math.hypot(x - mk.x, y - mk.y) };
   }
+  /* 1.4.3 (oss. 161): gradi oltre la layline col vento medio alla boa negli LAY_ARR s prima del giro (tB); LAY_ARR ipotesi nostra: un salto breve a metà bordo non conta, uno che dura fino alla boa sì */
+  const LAY_ARR = 30;
+  function rotOltreVirata(mk, f, tB){ // metri oltre la layline della virata f ({x, y, t}) per la boa mk girata a tB; 0 se non è oltre
+    const o = rotOltre(mk, f.x, f.y, f.t); let m = o.g >= LAY_TOLL ? o.d * Math.sin(o.g * D2R) : 0;
+    if (m > 0 && rot.laySenno){ const a = rotOltreArrivo(mk, f.x, f.y, tB); m = a.g >= LAY_TOLL ? Math.min(m, a.d * Math.sin(a.g * D2R)) : 0; }
+    return m;
+  }
+  function rotOltreArrivo(mk, x, y, tB){
+    let sx = 0, sy = 0, sw = 0, n = 0;
+    for (let t = Math.max(rot.reg[0].t, tB - LAY_ARR); t <= tB + 1e-9; t += 1){ const w = rotVento(mk.x, mk.y, rotRaffiche(t)); sx += Math.sin(w.twd * D2R); sy += Math.cos(w.twd * D2R); sw += w.tws; n++; }
+    const twd = norm360(Math.atan2(sx, sy) / D2R), b = Math.abs(norm180(bearingTo(mk, { x, y }) - (twd + 180)));
+    return { g: b - rotLay(sw / n), d: Math.hypot(x - mk.x, y - mk.y) };
+  }
 
   // ---- layline in acqua (1.2.23, docs/PROPOSTA-LAYLINE.md, pezzo 2) ----
   // Aiuto disattivabile (⚙ «Layline»): nelle regate fuori dalla Scuola (R.rotta), non negli esercizi, fino al giro della boa di bolina.
@@ -222,11 +246,12 @@
         const inGiro = f => { let s = 0; for (let i = 1; i < tu.length; i++) if (Math.abs(tu[i].t - f.t) <= 10) s += norm180(tu[i].h - tu[i - 1].h); return Math.abs(s) >= 270; };
         for (let n = 5; n < tu.length; n += 5){ const f = tu[n], g = tu[n - 5]; if (mure(f.x, f.y, f.h, f.t) !== mure(g.x, g.y, g.h, g.t) && !inGiro(f)) vir.push(f); }
         /* 1.3.13: la prima virata fatta oltre la layline (fino alla 1.3.12 solo l'ultima del lato: con un'altra virata vicino alla boa la frase non usciva) */
-        const oltreDi = f => { const o = rotOltre(mk, f.x, f.y, f.t); return o.g >= LAY_TOLL ? o.d * Math.sin(o.g * D2R) : 0; };
-        const ul = vir.find(f => oltreDi(f) >= LAY_MIN) || vir[vir.length - 1], o2 = ul ? rotOltre(mk, ul.x, ul.y, ul.t) : null, oltreM = o2 ? o2.d * Math.sin(Math.max(0, o2.g) * D2R) : 0;
+        /* 1.4.3 (oss. 161, Ale: «poi il vento si sposta e ho avuto ragione»): con rot.laySenno la virata è oltre solo se lo è anche col vento con cui arrivi alla boa (rotOltreArrivo); i metri sono i minori dei due */
+        const oltreDi = f => rotOltreVirata(mk, f, b);
+        const ul = vir.find(f => oltreDi(f) >= LAY_MIN) || vir[vir.length - 1], oltreM = ul ? oltreDi(ul) : 0;
         const vicine = vir.filter(f => Math.hypot(f.x - mk.x, f.y - mk.y) < LAY_VICINO).length;
-        L.lay = { oltre: o2 && o2.g >= LAY_TOLL && oltreM >= LAY_MIN ? Math.round(oltreM) : 0, vicine, t: ul ? ul.t : null, tv: vir.filter(f => Math.hypot(f.x - mk.x, f.y - mk.y) < LAY_VICINO).map(f => f.t)[0] ?? null }; // 1.3.3: per il coach
-        if (o2 && o2.g >= LAY_TOLL && oltreM >= LAY_MIN) motivi.push({ j, peso: L.tu - L.ott + 0.5, txt: `Hai virato per la boa ${Math.round(oltreM)} m oltre la layline: virando prima avresti fatto meno strada.` });
+        L.lay = { oltre: oltreM >= LAY_MIN ? Math.round(oltreM) : 0, vicine, t: ul ? ul.t : null, tv: vir.filter(f => Math.hypot(f.x - mk.x, f.y - mk.y) < LAY_VICINO).map(f => f.t)[0] ?? null }; // 1.3.3: per il coach
+        if (oltreM >= LAY_MIN) motivi.push({ j, peso: L.tu - L.ott + 0.5, txt: `Hai virato per la boa ${Math.round(oltreM)} m oltre la layline: virando prima avresti fatto meno strada.` });
         else if (vicine >= 2) motivi.push({ j, peso: L.tu - L.ott + 0.5, txt: `Negli ultimi ${LAY_VICINO} m prima della boa hai virato ${vicine} volte: arrivando sulla layline ne basta una.` }); }
       // lato del campo: con il vento che ruota di almeno 2 SCARSO nel lato, la rotta ottimale va dalla parte della rotazione
       if (L.nome === "Bolina" && op.length > 2){ const wa = rotVento(op[0].x, op[0].y, rotRaffiche(oa)).twd, wb = rotVento(op[0].x, op[0].y, rotRaffiche(ob)).twd, rr = norm180(wb - wa);

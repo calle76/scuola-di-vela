@@ -188,7 +188,8 @@
     rippleOff[0] += wx * env.tws * 0.35 * dt; rippleOff[1] += wy * env.tws * 0.35 * dt;
     // 1.0.19 (docs/archivio/PROPOSTA-INCRESPATURE.md): dentro le chiazze un secondo strato di trattini, più fitti e con uno scorrimento proprio,
     // quello del vento della raffica più forte in acqua. Lo sfasamento sta dentro una cella, così i trattini restano sullo schermo.
-    let kMax = 0; for (const gg of gusts) kMax = Math.max(kMax, gg.k * gg.life);
+    const GS = (rivRaffiche() || {}).gs || gusts; /* 1.4.3 (oss. 160): in moviola le chiazze dell'istante rivisto (js/rotta.js), non quelle della fine della regata */
+    let kMax = 0; for (const gg of GS) kMax = Math.max(kMax, gg.k * gg.life);
     ripplePh[0] = (ripplePh[0] + wx * env.tws * kMax * 0.35 * dt) % 7; ripplePh[1] = (ripplePh[1] + wy * env.tws * kMax * 0.35 * dt) % 7;
     // attorno al centro dello schermo (non alla barca): con la barca spostata (prua in alto, tasto vista) le celle restano le stesse
     const cell = 7, R = Math.hypot(W, H) / v.ppm / 2 + cell, sdx = W / 2 - v.cx, sdy = H / 2 - v.cy, vc = Math.cos(v.rot), vs = Math.sin(v.rot);
@@ -206,7 +207,7 @@
       for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) for (let k = 0; k < nk; k++){
         const rx = (i + hash(i, j, k)) * cell + rippleOff[0], ry = (j + hash(j, i, k + 7)) * cell + rippleOff[1];
         let l = len * (0.5 + hash(i, k, j));
-        const gk = gusts.length ? gustAt(rx, ry) : 0;
+        const gk = GS.length ? gustAt(rx, ry, GS) : 0;
         if (gk < -0.03) l *= Math.max(0.35, 1 + gk * 4); /* 1.4.2 (voce 137, F150): nel calo l'acqua e' piu' liscia, trattini piu' corti */
         if (gk > 0.04){
           l *= 1 + gk * 2;
@@ -235,7 +236,7 @@
     }
     ctx.globalAlpha = 1;
     // raffiche: chiazze scure a gradiente, disegnate sempre (non dipendono dalle increspature)
-    for (const gg of gusts){
+    for (const gg of GS){
       ctx.save(); ctx.translate(gg.x, gg.y); ctx.rotate(to); ctx.scale(1, 1.4);
       const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, gg.r);
       if (gg.k < 0){ const c = Math.min(0.3, 0.3 * gg.life * Math.min(1, -gg.k / 0.15)); /* 1.4.2 (voce 137, F150): il calo e' una chiazza piu' chiara */

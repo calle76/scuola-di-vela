@@ -13,7 +13,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.2"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.3"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -50,9 +50,9 @@
     const twd = env.twd + sh + osc;
     return { twd: norm360(twd + sd), tws: env.tws * (1 + k) };
   }
-  function gustAt(x, y){
+  function gustAt(x, y, gs = gusts){ /* gs: 1.4.3, la moviola passa le raffiche registrate */
     let k = 0;
-    for (const g of gusts){ const d2 = gustGeom(g, x, y); if (d2 < 1) k += (1 - d2) * g.life * g.k; }
+    for (const g of gs){ const d2 = gustGeom(g, x, y); if (d2 < 1) k += (1 - d2) * g.life * g.k; }
     return k;
   }
   function spawnGust(dist, lat, mature, P = S){

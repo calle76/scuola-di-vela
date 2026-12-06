@@ -152,3 +152,7 @@ Nella 114 A ho provato due guide nuove dell'attesa prima del via, tutte e due so
 ## Una soglia appoggiata su un numero di un'altra misura: prima si rilegge come era misurato (5 dicembre 2026)
 
 Nella 137 avevo riscritto C1 («dentro una zona di calo, 10-20%») partendo dal «35-42% di bolina in raffica» della voce 63. Quel numero però voleva dire «vento almeno 2 nodi sopra», non «dentro la zona»: dentro le zone delle raffiche si sta l'80% della bolina. L'ho visto solo con la prima prova dello strumento, e ho dovuto tornare alla definizione di prima. **Applicato da ora:** quando una soglia nuova si appoggia su un numero misurato da un'altra voce, si copia nella proposta anche la definizione di quel numero, e lo strumento nuovo misura tutte e due le cose. In più: il tempo di calcolo non si confronta fra pezzi di GitHub (computer diversi, fino a +75%), solo sullo stesso computer.
+
+## Dopo un'interruzione, prima di rilanciare: la patch è quella del codice di adesso? (6 dicembre 2026)
+
+Il giro rosso della 1.4.3 (V1, 3 casi su 60) provava la patch `v143`; la sessione interrotta aveva già corretto il difetto nei file, ma non nella patch. Sul PC i 10 semi passavano, su GitHub no, e la differenza sembrava di ambiente. **Cambio:** a ripresa di lavoro, `diff` fra la patch committata e `git diff` del momento prima di leggere un giro come esito; a ogni correzione dopo un giro, patch nuova con un nome nuovo (`v143b`), mai la stessa.
