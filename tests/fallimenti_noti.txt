@@ -31,5 +31,5 @@ E2 passo di simulazione
 FALLITO caso 83: 5 su 10 (soglia 9)
 ESITO chromium FALLITO
 
-== collaudo_partenze.py | firefox | criterio (1): dalla 1.3.91 (voce 108, Ale 30 nov) esperti 15,0% di richiami contro principianti 13,3% (una partenza su 60), tutti e due sotto i limiti del 20% e del 30%; prezzo accettato delle partenze fuori linea in più
-criteri della partenza: FALLITO; fuori criterio: ['(1) bastone, 10 nodi: esperti 15.0% più dei principianti 13.3%', '(1) raffiche, 12 nodi: esperti 15.0% più dei principianti 13.3%']
+== collaudo_partenze.py | firefox | criterio (1): dalla 1.3.91 (voce 108, Ale 30 nov) esperti 15,0% di richiami contro principianti 13,3% (una partenza su 60), tutti e due sotto i limiti del 20% e del 30%; prezzo accettato delle partenze fuori linea in più. Dalla 1.4.4 (oss. 163, la 13 senza virata) principianti 11,7%: stessa natura, due partenze su 60
+criteri della partenza: FALLITO; fuori criterio: ['(1) bastone, 10 nodi: esperti 15.0% più dei principianti 11.7%', '(1) raffiche, 12 nodi: esperti 15.0% più dei principianti 11.7%']
