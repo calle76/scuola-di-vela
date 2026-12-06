@@ -7,6 +7,8 @@ Ogni patch qui rompe il gioco apposta con un errore piccolo; il controllo indica
 | `k3a-massa-170.patch` | massa della barca 170 kg invece di 160 (`js/motore.js`) | `polare`, `impronta1b` (voce 117, K3a) |
 | `k3b-commento.patch` | un `//` a metà riga che si mangia il messaggio «Arrivato!» (`js/regate.js`) | `controllo_commenti` (K3b) |
 | `k3c-versione.patch` | `VERSIONE` 1.3.86 senza voce nel `CHANGELOG.md` (`js/gioco.js`) | `collaudo_versione` (K3c) |
+| `k3d-nome-proprieta.patch` | `R.mraks` invece di `R.marks` (`js/regate.js`) | `controllo_nomi` parte B (voce 118) |
+| `k3e-nome-funzione.patch` | `clmap(` invece di `clamp(` (`js/gioco.js`) | `controllo_nomi` parte A (voce 118) |
 | `i1.patch` | scafi non più spinti fuori nei contatti (`js/regate.js`) | `collaudo_invarianti` I1 (voce 116, V3); si prova con una copia del gioco: `RADICE=copia` |
 | `i4.patch` | dopo una boa il lato sale di 2 (`js/regate.js`) | `collaudo_invarianti` I4 (V3) |
 

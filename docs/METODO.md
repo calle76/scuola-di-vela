@@ -172,3 +172,7 @@ Nella 137 A la variante A1 («solo anticipa») rimandava anche lei: è uscita id
 ## Un effetto voluto che sposta una fascia decisa da Ale: chiedere prima di ritarare (6 dicembre 2026)
 
 Coi cali nel torneo il triangolo lungo è passato da 10,6 a 11,1 minuti, fuori dai 9-11 decisi da Ale. Ho lanciato subito tre misure per accorciare i lati, come nella 1.3.66; Ale: «non accorciare niente, è giusto che i tempi si allunghino se si va più piano». Tre giri «Misura» buttati. **Cambio:** quando un rosso viene da un effetto voluto della modifica (non da un difetto) e la fascia è una scelta di Ale, prima si riporta il numero e si chiede; si ritara solo dopo la risposta.
+
+## Uno strumento nuovo si prova coi mutanti prima di credere al suo «niente» (6 dicembre 2026)
+
+Nella 118 TypeScript dava 269 segnalazioni e nessun errore vero: sembrava dire «codice pulito». Il primo mutante (`R.mraks`) è passato senza essere visto, perché TypeScript non conosce la forma degli oggetti del gioco. **Cambio:** ogni controllo nuovo entra con almeno un mutante per tipo di errore che dice di trovare (qui 10: 9 visti, 1 limite dichiarato) e con una soglia minima di cose guardate (qui 5000 letture), sotto la quale esce rosso.

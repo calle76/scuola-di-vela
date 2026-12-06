@@ -1,0 +1,269 @@
+js/avvio.js:18	TS2339	Property 'pause' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/avvio.js:18	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/avvio.js:18	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/avvio.js:18	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/avvio.js:18	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/avvio.js:20	TS2339	Property 'pause' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/avvio.js:31	TS2339	Property '__sv' does not exist on type 'Window & typeof globalThis'.
+js/base.js:6	TS2339	Property 'getContext' does not exist on type 'HTMLElement'.
+js/contenuti.js:920	TS2322	Type 'string | (string | number)[][]' is not assignable to type '(string | number)[] | readonly (string | number)[][]'.   Type 'string' is not assignable to type '(string | number)[] | readonly (string | number)[][]'.
+js/contenuti.js:927	TS2339	Property 'some' does not exist on type 'string | (string | number)[][]'.   Property 'some' does not exist on type 'string'.
+js/disegno.js:10	TS2322	Type 'string | number' is not assignable to type 'string'.   Type 'number' is not assignable to type 'string'.
+js/disegno.js:17	TS2339	Property 'scrollWidth' does not exist on type 'ParentNode'.
+js/disegno.js:17	TS2339	Property 'clientWidth' does not exist on type 'ParentNode'.
+js/disegno.js:23	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/disegno.js:24	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/disegno.js:26	TS2339	Property 'noRight' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string
+js/disegno.js:33	TS2339	Property 'hintKind' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: strin
+js/disegno.js:76	TS2339	Property 'course' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string;
+js/disegno.js:81	TS2339	Property 'turnHint' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: strin
+js/disegno.js:90	TS2339	Property 'tiller' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string;
+js/disegno.js:91	TS2339	Property 'pause' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/disegno.js:91	TS2339	Property 'hud' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; al
+js/disegno.js:94	TS2339	Property 'sem' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; al
+js/disegno.js:94	TS2339	Property 'sem' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; al
+js/disegno.js:98	TS2339	Property 'pause' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/disegno.js:118	TS2339	Property 'width' does not exist on type 'HTMLElement'.
+js/disegno.js:118	TS2339	Property 'height' does not exist on type 'HTMLElement'.
+js/disegno.js:176	TS2339	Property 'zoom' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; a
+js/disegno.js:176	TS2339	Property 'zoom' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; a
+js/disegno.js:285	TS2339	Property 'rose' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; a
+js/disegno.js:285	TS2339	Property 'maneuvers' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: stri
+js/disegno.js:285	TS2339	Property 'target' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string;
+js/disegno.js:286	TS2339	Property 'arrows' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string;
+js/disegno.js:286	TS2339	Property 'hud' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; al
+js/disegno.js:286	TS2339	Property 'pause' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/disegno.js:286	TS2339	Property 'hud' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; al
+js/disegno.js:287	TS2339	Property 'labels' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string;
+js/disegno.js:287	TS2339	Property 'labels' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string;
+js/disegno.js:288	TS2339	Property 'scena' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/disegno.js:292	TS2339	Property 'hud' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; al
+js/disegno.js:295	TS2339	Property 'pause' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/disegno.js:295	TS2339	Property 'rose' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; a
+js/disegno.js:295	TS2339	Property 'hud' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; al
+js/disegno.js:374	TS2345	Argument of type 'number[]' is not assignable to parameter of type '[any, any]'.   Target requires 2 element(s) but source may have fewer.
+js/disegno.js:374	TS2345	Argument of type 'number[]' is not assignable to parameter of type '[any, any]'.   Target requires 2 element(s) but source may have fewer.
+js/disegno.js:401	TS2365	Operator '<' cannot be applied to types 'number' and 'string | number'.
+js/disegno.js:702	TS2339	Property 'pause' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/disegno.js:762	TS2339	Property 'scarsoRiga' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: str
+js/disegno.js:780	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:126	TS2339	Property 'checked' does not exist on type 'HTMLElement'.
+js/gioco.js:168	TS2362	The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+js/gioco.js:170	TS2362	The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+js/gioco.js:201	TS2365	Operator '+' cannot be applied to types 'number' and 'string | number'.
+js/gioco.js:230	TS2365	Operator '+' cannot be applied to types 'number' and 'string | number'.
+js/gioco.js:240	TS2551	Property 'close' does not exist on type 'HTMLElement'. Did you mean 'closest'?
+js/gioco.js:241	TS2339	Property 'showModal' does not exist on type 'HTMLElement'.
+js/gioco.js:272	TS2345	Argument of type 'string | number' is not assignable to parameter of type 'number'.   Type 'string' is not assignable to type 'number'.
+js/gioco.js:290	TS2551	Property 'close' does not exist on type 'HTMLElement'. Did you mean 'closest'?
+js/gioco.js:291	TS2339	Property 'showModal' does not exist on type 'HTMLElement'.
+js/gioco.js:340	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:342	TS2551	Property 'close' does not exist on type 'HTMLElement'. Did you mean 'closest'?
+js/gioco.js:343	TS2339	Property 'showModal' does not exist on type 'HTMLElement'.
+js/gioco.js:358	TS2339	Property 'filter' does not exist on type 'string | (string | number)[][]'.   Property 'filter' does not exist on type 'string'.
+js/gioco.js:385	TS2339	Property 'filter' does not exist on type 'string | (string | number)[][]'.   Property 'filter' does not exist on type 'string'.
+js/gioco.js:392	TS2365	Operator '+' cannot be applied to types 'string | number' and 'string | number'.
+js/gioco.js:392	TS2345	Argument of type '(string | number)[]' is not assignable to parameter of type '[any, any]'.   Target requires 2 element(s) but source may have fewer.
+js/gioco.js:416	TS2339	Property 'onclick' does not exist on type 'Element'.
+js/gioco.js:416	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/gioco.js:417	TS2339	Property 'onclick' does not exist on type 'Element'.
+js/gioco.js:417	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/gioco.js:417	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/gioco.js:418	TS2339	Property 'closest' does not exist on type 'EventTarget'.
+js/gioco.js:419	TS2339	Property 'closest' does not exist on type 'EventTarget'.
+js/gioco.js:428	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/gioco.js:429	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/gioco.js:430	TS2339	Property 'files' does not exist on type 'HTMLElement'.
+js/gioco.js:433	TS2339	Property 'onclick' does not exist on type 'Element'.
+js/gioco.js:433	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/gioco.js:434	TS2339	Property 'onclick' does not exist on type 'Element'.
+js/gioco.js:434	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/gioco.js:435	TS2339	Property 'closest' does not exist on type 'EventTarget'.
+js/gioco.js:453	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/gioco.js:453	TS2339	Property 'showModal' does not exist on type 'HTMLElement'.
+js/gioco.js:454	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/gioco.js:454	TS2339	Property 'showModal' does not exist on type 'HTMLElement'.
+js/gioco.js:455	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:456	TS2551	Property 'close' does not exist on type 'HTMLElement'. Did you mean 'closest'?
+js/gioco.js:457	TS2551	Property 'close' does not exist on type 'HTMLElement'. Did you mean 'closest'?
+js/gioco.js:458	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:465	TS2339	Property 'showModal' does not exist on type 'HTMLElement'.
+js/gioco.js:482	TS2551	Property 'close' does not exist on type 'HTMLElement'. Did you mean 'closest'?
+js/gioco.js:522	TS2339	Property 'onclick' does not exist on type 'Element'.
+js/gioco.js:524	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/gioco.js:526	TS2339	Property 'disabled' does not exist on type 'Element'.
+js/gioco.js:543	TS2339	Property 'checked' does not exist on type 'HTMLElement'.
+js/gioco.js:557	TS2339	Property 'disabled' does not exist on type 'HTMLElement'.
+js/gioco.js:558	TS2339	Property 'disabled' does not exist on type 'HTMLElement'.
+js/gioco.js:567	TS2339	Property 'hidden' does not exist on type 'Element'.
+js/gioco.js:567	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/gioco.js:583	TS2339	Property 'allow' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/gioco.js:583	TS2339	Property 'allow' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/gioco.js:648	TS2339	Property 'env' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefine
+js/gioco.js:651	TS2339	Property 'pause' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefi
+js/gioco.js:652	TS2339	Property 'pause' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefi
+js/gioco.js:652	TS2339	Property 'autoTrim' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: und
+js/gioco.js:654	TS2339	Property 'noRight' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: unde
+js/gioco.js:655	TS2339	Property 'scenaH' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undef
+js/gioco.js:655	TS2339	Property 'scenaH' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undef
+js/gioco.js:658	TS2339	Property 'scenaMobile' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: 
+js/gioco.js:658	TS2339	Property 'scenaMobile' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: 
+js/gioco.js:660	TS2339	Property 'startIrons' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: u
+js/gioco.js:661	TS2339	Property 'startFermo' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: u
+js/gioco.js:661	TS2339	Property 'startFermo' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: u
+js/gioco.js:662	TS2339	Property 'cerchio' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: unde
+js/gioco.js:662	TS2339	Property 'cerchio' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: unde
+js/gioco.js:663	TS2339	Property 'shifts' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undef
+js/gioco.js:663	TS2339	Property 'shifts' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undef
+js/gioco.js:664	TS2339	Property 'startCapsized' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?
+js/gioco.js:668	TS2339	Property 'mark' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:668	TS2339	Property 'mark' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:668	TS2339	Property 'mark' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:668	TS2339	Property 'mark' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:668	TS2339	Property 'mark' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:668	TS2339	Property 'mark' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:668	TS2339	Property 'mark' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:669	TS2339	Property 'course' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undef
+js/gioco.js:670	TS2339	Property 'tiller' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undef
+js/gioco.js:670	TS2339	Property 'pause' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefi
+js/gioco.js:677	TS2339	Property 'sem' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefine
+js/gioco.js:677	TS2339	Property 'sem' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefine
+js/gioco.js:678	TS2339	Property 'done' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:678	TS2339	Property 'done' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:681	TS2339	Property 'pause' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefi
+js/gioco.js:682	TS2339	Property 'cond' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:682	TS2339	Property 'cond' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefin
+js/gioco.js:682	TS2339	Property 'esercizio' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: un
+js/gioco.js:683	TS2339	Property 'esercizio' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: un
+js/gioco.js:684	TS2339	Property 'final' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefi
+js/gioco.js:685	TS2339	Property 'final' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefi
+js/gioco.js:686	TS2339	Property 'final' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefi
+js/gioco.js:687	TS2339	Property 'sem' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefine
+js/gioco.js:687	TS2339	Property 'tiller' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undef
+js/gioco.js:687	TS2339	Property 'sheet' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefi
+js/gioco.js:687	TS2339	Property 'turnHint' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: und
+js/gioco.js:688	TS2339	Property 'hud' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefine
+js/gioco.js:689	TS2339	Property 'pause' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefi
+js/gioco.js:689	TS2339	Property 'hintKind' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: und
+js/gioco.js:689	TS2339	Property 'hud' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: undefine
+js/gioco.js:724	TS2339	Property 'final' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/gioco.js:728	TS2339	Property 'autoTrim' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: strin
+js/gioco.js:729	TS2339	Property 'ripresa' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string
+js/gioco.js:779	TS2339	Property 'round' does not exist on type '{ x: number; y: number; label: string; }'.
+js/gioco.js:779	TS2339	Property 'out' does not exist on type '{ x: number; y: number; label: string; }'.
+js/gioco.js:819	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:820	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:821	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:837	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/gioco.js:837	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/gioco.js:838	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/gioco.js:838	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/gioco.js:838	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/gioco.js:838	TS2339	Property 'tagName' does not exist on type 'EventTarget'.
+js/gioco.js:838	TS2339	Property 'type' does not exist on type 'EventTarget'.
+js/gioco.js:838	TS2339	Property 'type' does not exist on type 'EventTarget'.
+js/gioco.js:838	TS2339	Property 'closest' does not exist on type 'EventTarget'.
+js/gioco.js:850	TS2339	Property 'tagName' does not exist on type 'EventTarget'.
+js/gioco.js:863	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:865	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:868	TS2339	Property 'closest' does not exist on type 'EventTarget'.
+js/gioco.js:869	TS2345	Argument of type 'boolean' is not assignable to parameter of type 'string'.
+js/gioco.js:873	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:874	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:875	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:876	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:877	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:878	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:879	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:880	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:881	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:882	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:883	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/gioco.js:888	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:888	TS2367	This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+js/gioco.js:889	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/gioco.js:889	TS2367	This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+js/gioco.js:896	TS2339	Property 'noRight' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string
+js/gioco.js:917	TS2339	Property 'turnHint' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: strin
+js/laboratorio.js:97	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/laboratorio.js:97	TS2339	Property 'classList' does not exist on type 'ParentNode'.
+js/laboratorio.js:118	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/laboratorio.js:118	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/laboratorio.js:119	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/laboratorio.js:121	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/laboratorio.js:121	TS2551	Property 'select' does not exist on type 'HTMLElement'. Did you mean 'onselect'?
+js/laboratorio.js:122	TS2339	Property 'blur' does not exist on type 'Element'.
+js/moviola.js:156	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/moviola.js:161	TS2339	Property 'disabled' does not exist on type 'HTMLElement'.
+js/moviola.js:161	TS2339	Property 'disabled' does not exist on type 'HTMLElement'.
+js/moviola.js:181	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/moviola.js:185	TS2339	Property 'tagName' does not exist on type 'EventTarget'.
+js/regate.js:216	TS2551	Property 'marks' does not exist on type '{ cd: any; t: number; phase: string; es: any; liv: any; up: number; tri: boolean; tor: boolean; all: boolean; r1516: boolean; prec: {}; ombra: boolean; punti: boolean; rotta: bool
+js/regate.js:217	TS2551	Property 'marks' does not exist on type '{ cd: any; t: number; phase: string; es: any; liv: any; up: number; tri: boolean; tor: boolean; all: boolean; r1516: boolean; prec: {}; ombra: boolean; punti: boolean; rotta: bool
+js/regate.js:236	TS2339	Property 'marca' does not exist on type '{ cd: any; t: number; phase: string; es: any; liv: any; up: number; tri: boolean; tor: boolean; all: boolean; r1516: boolean; prec: {}; ombra: boolean; punti: boolean; rotta: bool
+js/regate.js:236	TS2532	Object is possibly 'undefined'.
+js/regate.js:240	TS2339	Property 'brief' does not exist on type '{ cd: any; t: number; phase: string; es: any; liv: any; up: number; tri: boolean; tor: boolean; all: boolean; r1516: boolean; prec: {}; ombra: boolean; punti: boolean; rotta: bool
+js/regate.js:245	TS2339	Property 'brief' does not exist on type '{ cd: any; t: number; phase: string; es: any; liv: any; up: number; tri: boolean; tor: boolean; all: boolean; r1516: boolean; prec: {}; ombra: boolean; punti: boolean; rotta: bool
+js/regate.js:1226	TS2367	This comparison appears to be unintentional because the types '1 | -1' and '0' have no overlap.
+js/regate.js:1227	TS2367	This comparison appears to be unintentional because the types '1 | -1' and '0' have no overlap.
+js/regate.js:1641	TS2365	Operator '+' cannot be applied to types 'string | number' and 'number'.
+js/regate.js:1645	TS2365	Operator '+' cannot be applied to types 'string | number' and 'number'.
+js/regate.js:1645	TS2365	Operator '+' cannot be applied to types 'string | number' and 'number'.
+js/regate.js:1661	TS1313	The body of an 'if' statement cannot be the empty statement.
+js/regate.js:1742	TS2339	Property 'esercizio' does not exist on type '{ zoom: number; labels: string[]; text: string[]; pause: boolean; title: string; tiller?: undefined; turnHint?: undefined; autoTrim?: undefined; hud?: undefined; hintKind?: un
+js/regate.js:2179	TS2551	Property 'close' does not exist on type 'HTMLElement'. Did you mean 'closest'?
+js/regate.js:2186	TS2339	Property 'onclick' does not exist on type 'Element'.
+js/regate.js:2186	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/regate.js:2186	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/regate.js:2187	TS2339	Property 'focus' does not exist on type 'Element'.
+js/regate.js:2192	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/regate.js:2192	TS2339	Property 'showModal' does not exist on type 'HTMLElement'.
+js/regate.js:2202	TS2339	Property 'onclick' does not exist on type 'Element'.
+js/regate.js:2202	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/regate.js:2206	TS2339	Property 'focus' does not exist on type 'Element'.
+js/regate.js:2287	TS2339	Property 'onclick' does not exist on type 'Element'.
+js/regate.js:2287	TS2339	Property 'dataset' does not exist on type 'Element'.
+js/regate.js:2317	TS2551	Property 'close' does not exist on type 'HTMLElement'. Did you mean 'closest'?
+js/regate.js:2323	TS2339	Property 'files' does not exist on type 'HTMLElement'.
+js/regate.js:2329	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/regate.js:2337	TS2339	Property 'showModal' does not exist on type 'HTMLElement'.
+js/regate.js:2551	TS2339	Property 'mio' does not exist on type '{ posto: string; tws: number; bat: any[][]; col: number[]; } | { posto: string; tws: number; bat: any[]; } | { posto: string; tws: number; bat: any[]; } | { posto: string; tws: numb
+js/regate.js:2552	TS2339	Property 'mio' does not exist on type '{ posto: string; tws: number; bat: any[][]; col: number[]; } | { posto: string; tws: number; bat: any[]; } | { posto: string; tws: number; bat: any[]; } | { posto: string; tws: numb
+js/regate.js:2552	TS2339	Property 'rit' does not exist on type '{ posto: string; tws: number; bat: any[][]; col: number[]; } | { posto: string; tws: number; bat: any[]; } | { posto: string; tws: number; bat: any[]; } | { posto: string; tws: numb
+js/regate.js:2596	TS2339	Property 'files' does not exist on type 'HTMLElement'.
+js/regate.js:2686	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/regate.js:2686	TS2339	Property 'showModal' does not exist on type 'HTMLElement'.
+js/regate.js:2698	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/regate.js:2705	TS2339	Property 'files' does not exist on type 'EventTarget'.
+js/regate.js:2818	TS2339	Property 'pause' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/regate.js:2818	TS2339	Property 'hud' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; al
+js/regate.js:2830	TS2339	Property 'pause' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string; 
+js/regate.js:2830	TS2339	Property 'tiller' does not exist on type '{ title: string; tiller: boolean; turnHint: boolean; autoTrim: boolean; hud: number; hintKind: string; text: (string | (() => string))[]; cond: (I: any) => boolean; done: string;
+js/registratore.js:19	TS2339	Property 'isContentEditable' does not exist on type 'Element'.
+js/registratore.js:19	TS2339	Property 'type' does not exist on type 'Element'.
+js/registratore.js:27	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/registratore.js:27	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/registratore.js:27	TS2339	Property 'open' does not exist on type 'HTMLElement'.
+js/registratore.js:225	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/registratore.js:256	TS2339	Property 'checked' does not exist on type 'EventTarget'.
+js/registratore.js:299	TS2339	Property 'value' does not exist on type 'Element'.
+js/registratore.js:304	TS2339	Property 'value' does not exist on type 'Element'.
+js/registratore.js:305	TS2339	Property 'disabled' does not exist on type 'HTMLElement'.
+js/registratore.js:305	TS2339	Property 'disabled' does not exist on type 'HTMLElement'.
+js/registratore.js:305	TS2339	Property 'disabled' does not exist on type 'HTMLElement'.
+js/registratore.js:314	TS2339	Property 'selectedIndex' does not exist on type 'Element'.
+js/registratore.js:364	TS2339	Property 'value' does not exist on type 'Element'.
+js/registratore.js:371	TS2339	Property 'id' does not exist on type 'EventTarget'.
+js/registratore.js:371	TS2339	Property 'showModal' does not exist on type 'HTMLElement'.
+js/registratore.js:372	TS2551	Property 'close' does not exist on type 'HTMLElement'. Did you mean 'closest'?
+js/rotta.js:214	TS2339	Property 'value' does not exist on type 'EventTarget'.
+js/rotta.js:391	TS2339	Property 'src' does not exist on type 'HTMLElement'.
+js/rotta.js:391	TS2339	Property 'alt' does not exist on type 'HTMLElement'.
+js/rotta.js:394	TS2339	Property 'closest' does not exist on type 'EventTarget'.
+js/rotta.js:498	TS2339	Property 'disabled' does not exist on type 'HTMLElement'.
+js/rotta.js:507	TS2339	Property 'disabled' does not exist on type 'HTMLElement'.
+js/rotta.js:512	TS2339	Property 'disabled' does not exist on type 'HTMLElement'.
+js/suoni.js:44	TS2551	Property 'webkitAudioContext' does not exist on type 'Window & typeof globalThis'. Did you mean 'AudioContext'?
+js/suoni.js:56	TS2339	Property 'buf' does not exist on type '{ vento: { fl: any; g: any; }; acqua: { fl: any; g: any; }; vela: { fl: any; g: any; }; }'.
+js/suoni.js:125	TS2339	Property 'value' does not exist on type 'HTMLElement'.
+js/suoni.js:125	TS2339	Property 'value' does not exist on type 'EventTarget'.

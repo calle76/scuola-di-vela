@@ -1,0 +1,5 @@
+forti	1	js/suoni.js:109
+nascosta	7	js/contenuti.js:1001 js/contenuti.js:1089 js/gioco.js:162 js/gioco.js:354 js/gioco.js:385 js/gioco.js:509
+rq	1	js/gioco.js:498
+tocchi	4	js/regate.js:1443 js/regate.js:1443 js/regate.js:1451 js/regate.js:1451
+webkitAudioContext	1	js/suoni.js:44

@@ -1,0 +1,13 @@
+diff --git a/js/regate.js b/js/regate.js
+index 74b53e5..ed6337a 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -277,7 +277,7 @@
+       }
+       const [x, y] = fromWF(b.me ? 0 : b.startX, 0); return { x, y, kind: "line" };
+     }
+-    if (b.leg <= R.marks.length){
++    if (b.leg <= R.mraks.length){
+       if (b.me) return { ...R.marks[b.leg - 1], kind: "mark" };
+       // avversari: tre punti di passaggio per lasciare la boa a sinistra (coordinate del vento, boa in (0, -R.up))
+       // 0: poco sotto e a destra della boa; 1: oltre la boa, verso sinistra (qui si attraversa la semiretta e la boa è girata);

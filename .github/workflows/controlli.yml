@@ -1,6 +1,6 @@
 # Controlli veloci a ogni push su main (voce 117, docs/archivio/PROPOSTA-VOCE-117.md, 29 novembre 2026).
-# Cinque controlli: collaudo_versione.py, controllo_commenti.py, polare.js e raffiche_e_virate.js (carattere per carattere col
-# riferimento), impronta1b.js (al bit). Durano un paio di minuti; il giro lungo (collaudi.yml) resta di notte o a mano.
+# Sei controlli: collaudo_versione.py, controllo_commenti.py, polare.js e raffiche_e_virate.js (carattere per carattere col
+# riferimento), impronta1b.js (al bit); dal 6 dic 2026 controllo_nomi.js (voce 118: nomi e proprietà sbagliati, con TypeScript). Durano un paio di minuti; il giro lungo (collaudi.yml) resta di notte o a mano.
 # A mano: gh workflow run controlli.yml [-f patch=sperimentale/mutanti/...] (la patch serve per i mutanti: un errore finto
 # che deve far diventare rosso il suo controllo). Non scrive niente nel repository e non usa chiavi né password.
 name: Controlli
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   controlli:
-    name: Cinque controlli veloci
+    name: Controlli veloci
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -50,6 +50,9 @@ jobs:
           "$RUNNER_TEMP/venv/bin/pip" install --quiet "playwright==1.60.0"
           "$RUNNER_TEMP/venv/bin/playwright" install --with-deps chromium
 
+      - name: TypeScript 6.0.3 (per controllo_nomi.js; sul PC c'è la copia di VS Code, stessa versione)
+        run: npm install --prefix "$RUNNER_TEMP/ts" --no-save --no-audit --no-fund typescript@6.0.3
+
       - name: Controlli
         run: |
           PY="$RUNNER_TEMP/venv/bin/python"
@@ -70,11 +73,12 @@ jobs:
           prova impronta1b node tests/fisica/impronta1b.js
           prova controllo_commenti python3 tests/controllo_commenti.py
           prova collaudo_versione "$PY" tests/collaudo_versione.py
+          prova controllo_nomi env TS="$RUNNER_TEMP/ts/node_modules/typescript" node tests/controllo_nomi.js
           # criterio K4: cosa ha confrontato ogni controllo (le ultime righe della sua uscita)
-          for n in polare raffiche_e_virate impronta1b controllo_commenti collaudo_versione; do
+          for n in polare raffiche_e_virate impronta1b controllo_commenti collaudo_versione controllo_nomi; do
             { echo ""; echo "**$n**, ultime righe:"; echo '```'; tail -n 4 "$RUNNER_TEMP/$n.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
-          echo "rossi: $rossi su 5"
+          echo "rossi: $rossi su 6"
           [ $rossi -eq 0 ]
 
       - name: Niente scritto nel repository (criterio G6)

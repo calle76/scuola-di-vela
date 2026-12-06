@@ -1,0 +1,7 @@
+js/regate.js:916	no-unused-vars	'h' is assigned a value but never used.
+js/regate.js:974	no-unused-vars	'fb' is assigned a value but never used.
+js/suoni.js:62	no-undef	'SUONI_DATI' is not defined.
+js/suoni.js:96	no-undef	'SUONI_DATI' is not defined.
+js/suoni.js:100	no-undef	'SUONI_DATI' is not defined.
+js/suoni.js:104	no-undef	'SUONI_DATI' is not defined.
+js/suoni.js:108	no-undef	'SUONI_DATI' is not defined.

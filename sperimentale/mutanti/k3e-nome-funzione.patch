@@ -1,0 +1,13 @@
+diff --git a/js/gioco.js b/js/gioco.js
+index b082157..a450a4f 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -120,7 +120,7 @@
+   let AUTO_HEEL0 = 12, AUTO_K = 1.5; // ipotesi nostre: sbandata (gradi) da cui si lasca e gradi di boma per grado di sbandata in più
+   function autoSheet(sicura){
+     const A = Math.abs(info.awa), lasca = sicura ? AUTO_K * Math.max(0, Math.abs(S.heel) - AUTO_HEEL0) : 0, target = Math.max(BOAT.minBoom, A - 17) + lasca;
+-    return clamp((target - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1);
++    return clmap((target - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1);
+   }
+   const autoSheetAttiva = () => opt.autoSheet && (mode === "mission" || mode === "free") && !S.capsized;
+   function autoSheetSpegni(){ if (!opt.autoSheet) return; opt.autoSheet = false; $("autoSheetOpt").checked = false; toast("Scotta automatica spenta: la scotta è tua"); }
