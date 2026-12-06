@@ -7,7 +7,8 @@
 # Spostando gli u la scena resta dentro le fasce di oggi. Algoritmo evolutivo: 40 scene a caso, si tengono le 10 col punteggio più alto, 3 figli
 # ciascuna (ogni u più un numero a caso con scarto SCARTO, rimbalzato ai bordi) e 10 scene nuove a caso, per GEN generazioni (400 scene con i valori
 # della proposta). Il figlio tiene il seme del padre (stessa famiglia, stessi numeri a caso nel gioco). Tutto col seme fissato: rifatta, la ricerca è uguale.
-# Punteggi (--cerca): contatti = contatti dopo il primo secondo (le barche messe in acqua sovrapposte non contano, come nel lettore);
+# Punteggi (--cerca): contatti = contatti dopo DOPO secondi (--dopo, 1 s come il lettore: le barche messe in acqua sovrapposte non contano). Primo giro (6 dic):
+#   con 1 s la ricerca ha imparato a mettere le barche quasi attaccate (contatti fra 1 e 2 s); dichiarato dopo averlo visto, per la seconda prova --dopo 3;
 #   zigzag = 10 per barca a zig-zag + cambi di idea (cede/non cede) di tutte le barche; boa (F5) = per barca i secondi oltre 60 senza girare (non girata in
 #   70 s: 15); giuria = controlli c1, c2, c3 falliti (c4 e c5 chiedono corse in più: con --c45 anche quelli).
 # Spareggio (aggiunto il 6 dic dopo la prova di 12 scene, prima di ogni misura, dichiarato): a parità di punti vince la scena con la distanza minima
@@ -27,7 +28,7 @@ RADICE = pathlib.Path(os.environ.get("RADICE") or QUI.parent)
 URL = (RADICE / "index.html").as_uri() + "#collaudo"
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 POP, TIENI, FIGLI, NUOVE = int(arg("--pop", 40)), int(arg("--tieni", 10)), int(arg("--figli", 3)), int(arg("--nuove", 10))
-GEN, SCARTO, GRUPPO = int(arg("--gen", 10)), float(arg("--scarto", 0.1)), 0.15
+GEN, SCARTO, GRUPPO, DOPO = int(arg("--gen", 10)), float(arg("--scarto", 0.1)), 0.15, float(arg("--dopo", 1.0))
 FAM, CERCA, CASO, C45, DIFF = arg("--fam", "F3c"), arg("--cerca", "contatti"), "--caso" in sys.argv, "--c45" in sys.argv, "--differenza" in sys.argv
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
@@ -63,7 +64,7 @@ def scena(seme, dado):
     return P, dado.u[:dado.i]
 
 def punteggio(P, ins, out):
-    if CERCA == "contatti": return sum(1 for c in ins["cont"] if c["t"] >= 1.0)
+    if CERCA == "contatti": return sum(1 for c in ins["cont"] if c["t"] >= DOPO)
     if CERCA == "zigzag": return sum(10 * bool(m.get("zigzag")) + m.get("cambi", 0) for m in out.get("barche", {}).values())
     if CERCA == "boa": return round(sum(15 if m.get("girata") is None else max(0.0, m["girata"] - 60) for m in out.get("barche", {}).values()), 1)
     if CERCA == "giuria": return sum(1 for c in out.get("ctl", []) if c.get("ok") is False)
@@ -102,7 +103,7 @@ async def main():
                 ib = await corri(P, None, T3.SCENA6 if FAM == "F6" else T2.SCENA2, url_base); ob = T3.misure6(P, ib) if FAM == "F6" else T2.misure2(P, ib, {})
                 nuova = punteggio(P, ib, ob) == 0
             print("SCENA " + json.dumps({"ricerca": rid, "gen": gen, "seme": seme, "padre": padre, "punti": p, "nuova": nuova, "n": len(tutte_n) + 1, "u": [round(x, 6) for x in g],
-                                         "par": {k: v for k, v in out.items() if k not in ("barche", "ctl", "cont", "car", "pen")}, "cont": out.get("cont"), "ctl": out.get("ctl")},
+                                         "par": {k: v for k, v in out.items() if k not in ("barche", "ctl", "cont", "car", "pen")}, "cont": out.get("cont"), "ctl": out.get("ctl"), "b": out.get("barche")},
                                         ensure_ascii=False, separators=(",", ":")), flush=True)
             tutte_n.append(1); return {"seme": seme, "u": g, "punti": p, "gen": gen, "sp": -out.get("dMin", 1e9), "nuova": nuova, "n": len(tutte_n)}
         for rid in range(a, z + 1):
