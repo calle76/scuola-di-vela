@@ -1,0 +1,242 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 2cc142a..f058400 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.5 — Il momento decisivo più vario
++
++- **Perché (voce 162, oss. 162; scelta e via di Ale del 6 dic, `docs/PROPOSTA-VOCE-162.md`):** il momento decisivo era sempre «i posti guadagnati». Ora può essere anche **posti persi**, **un salto di vento** (preso bene o male) o **la manovra fatta meglio** (pulita, senza un'altra manovra entro 15 s, che fa guadagnare nel minuto dopo e col posto tenuto fino all'arrivo; «giro di boa» se una boa è girata entro 10 s). Il via no: lo dice già il Coach.
++- **Cosa cambia (`js/moviola.js`, `rivCandidati`):** a fine regata un candidato per tipo, pesato coi metri guadagnati o persi sui rivali in corsa; in moviola al massimo 3 segni sopra i 10 m, il più pesante è «Il momento decisivo», gli altri «Un altro momento»; la schermata finale e «Guardalo» seguono il più pesante. Senza candidati sopra i 10 m resta il segno dei posti guadagnati com'era.
++- **Cambio dalla proposta, dichiarato:** il metro è **sulla flotta** (metri all'arrivo di ogni barca, come nella frase «clou» del Coach, meno la media dei rivali), non sulla rotta ottimale: calcolarla all'arrivo costa circa 1 s (948-1026 ms in 3 regate del torneo, misurato) e c'è solo in Deriva. Di conseguenza un salto è «preso bene» se nel minuto dopo hai guadagnato metri sulla flotta, non se eri sulle mure della rotta ottimale (D3 riscritto così prima delle misure).
++- **Collaudo nuovo:** `tests/collaudo_momenti.py` (D1-D6), su semi di guardia 9001-9040 e di conferma 9041-9080; `collaudo_bacheca.py` T3 e T3b aggiornati (il segno più pesante; col ripiego il controllo di prima).
++
+ ## 1.4.4 — La regola 13 solo per chi sta virando davvero
+ 
+ - **Perché (oss. 163, dalla giuria sulle regate di Ale del 6 dic):** due contatti citati con la 13 («era in virata») quando la Blu non stava virando. In `chiCede` (`js/regate.js`) la 13 valeva se `A.virando !== B.virando`: una barca che non ha mai virato ha lo stato indefinito, una che ha finito una virata ha `false`, e il confronto li dava diversi. La colpa andava a chi aveva virato prima, anche minuti prima. La stessa funzione decide la colpa al contatto, il semaforo e chi cede nella guida dei rivali; nei due casi di Ale la colpa era giusta per caso.
+diff --git a/js/gioco.js b/js/gioco.js
+index bab6c33..3cf9e0b 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -13,7 +13,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.4"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.5"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/moviola.js b/js/moviola.js
+index d82bc31..6131335 100644
+--- a/js/moviola.js
++++ b/js/moviola.js
+@@ -16,16 +16,64 @@
+   const rivCount = () => riv.all.length > 1 ? 1 : 0;   // per il pulsante Rivedi: c'è qualcosa da rivedere
+ 
+   // ---- registrazione ----
+-  function rivReset(){ riv.all = []; riv.segni = []; riv.acc = 0; riv.nMan = 0; riv.tagliata = false; riv.fine = null; riv.pos1 = []; riv.pAcc = 1; $("finDecRow").hidden = true; } /* 1.3.94: la riga del momento decisivo della regata prima non resta */
++  function rivReset(){ riv.all = []; riv.segni = []; riv.acc = 0; riv.nMan = 0; riv.tagliata = false; riv.fine = null; riv.pos1 = []; riv.pAcc = 1; riv.manT = []; riv.boeT = []; riv.nm = null; riv.nt = 0; riv.leg = null; /* 1.4.5 (voce 162) */ $("finDecRow").hidden = true; } /* 1.3.94: la riga del momento decisivo della regata prima non resta */
+   /* voce 128 (docs/PROPOSTA-VOCE-128.md, pezzo 2; Ale 30 nov: «se è un tasto sulla moviola ok, si può vedere o no»): il momento decisivo è un segno in più, raggiunto con
+      «segno dopo»; «Rivedi» parte come prima. Dal via il posto del giocatore ogni secondo (riv.pos1, classifica di ranking()); all'arrivo il tratto di RIV_DEC s in cui ha
+      guadagnato più posti diventa un segno. RIV_DEC: ipotesi nostra. Solo con altre barche in acqua; niente segno se non ha mai guadagnato posti */
+   const RIV_DEC = 25;
++  /* 1.4.5 (voce 162, docs/PROPOSTA-VOCE-162.md; via di Ale del 6 dic): il momento decisivo puo' essere anche posti persi, un salto di vento o la manovra fatta meglio.
++     Metro comune: i metri guadagnati sui rivali in corsa (metri all'arrivo, come in coaClou: distanza dalla prossima boa piu' i lati dopo), non sulla rotta ottimale
++     (costa circa 1 s di calcolo e c'e' solo in Deriva: scelta dichiarata nella proposta). Segni nella moviola: al massimo DEC_MAX, il piu' pesante e' «il momento decisivo».
++     Costanti, ipotesi nostre: DEC_MIN m, salto di almeno SALTO_MIN gradi in SALTO_FIN s (vento del campo senza raffiche), effetto misurato nei SALTO_FIN s dopo il salto
++     e nei MAN_FIN s dopo la manovra; manovra pulita senza altre manovre entro DEC_ZZ s; giro di boa se una boa e' girata entro DEC_BOA s. RIV_DEC_VARI false: come nella 1.4.4 */
++  const DEC_MIN = 10, SALTO_MIN = 10, SALTO_FIN = 60, MAN_FIN = 60, DEC_ZZ = 15, DEC_BOA = 10, DEC_MAX = 3;
++  let RIV_DEC_VARI = true;
++  function rivResti(){ /* metri all'arrivo di ogni barca; null per chi non e' in corsa */
++    const M = R.marks.map(m => [m.x, m.y]).concat([[(R.pin.x + R.cb.x) / 2, (R.pin.y + R.cb.y) / 2]]), dopo = M.map(() => 0);
++    for (let k = M.length - 2; k >= 0; k--) dopo[k] = dopo[k + 1] + Math.hypot(M[k + 1][0] - M[k][0], M[k + 1][1] - M[k][1]);
++    return R.boats.map(b => b.fin !== null || b.dnf || b.dsq || b.ocs || b.leg < 1 || b.leg > M.length ? null : Math.round(Math.hypot(b.S.x - M[b.leg - 1][0], b.S.y - M[b.leg - 1][1]) + dopo[b.leg - 1]));
++  }
++  function rivGuadagno(L, i, j){ /* metri guadagnati dal giocatore sui rivali in corsa fra le righe i e j di riv.pos1 (media sui rivali); null se non si puo' dire */
++    const a = L[i][2], b = L[j][2]; if (!a || !b || a[0] === null || b[0] === null) return null;
++    let s = 0, n = 0; for (let k = 1; k < a.length; k++) if (a[k] !== null && b[k] !== null){ s += (b[k] - b[0]) - (a[k] - a[0]); n++; }
++    return n ? s / n : null;
++  }
++  const rivRiga = (L, t) => { let j = 0; while (j < L.length - 1 && L[j][0] < t) j++; return j; };
++  const rivMetri = m => (m >= 0 ? "+" : "−") + Math.abs(Math.round(m)) + " m sulla flotta";
++  function rivCandidati(){
++    const L = riv.pos1, C = [], fine = L.length ? L[L.length - 1][1] : 0;
++    /* posti guadagnati e persi: il tratto di RIV_DEC s col cambio di posto piu' grande */
++    for (const verso of [1, -1]){ let best = null;
++      for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length && L[j][0] - L[i][0] <= RIV_DEC; j++){ const g = (L[i][1] - L[j][1]) * verso; if (g > 0 && (!best || g > best.g)) best = { g, i, j }; }
++      if (!best) continue; const m = rivGuadagno(L, best.i, best.j); if (m === null || m * verso <= 0) continue;
++      C.push({ peso: Math.abs(m), t: L[best.i][0] + RIV_PRIMA, tipo: verso > 0 ? "guadagnati" : "persi",
++        txt: best.g + (best.g > 1 ? " posti " : " posto ") + (verso > 0 ? (best.g > 1 ? "guadagnati" : "guadagnato") : (best.g > 1 ? "persi" : "perso")) + " in " + Math.max(1, Math.round(L[best.j][0] - L[best.i][0])) + " s (" + rivMetri(m) + ")" }); }
++    /* salto di vento: il vento del campo cambia di almeno SALTO_MIN gradi in SALTO_FIN s; conta quanto hai guadagnato nei SALTO_FIN s dopo */
++    { let best = null;
++      for (let i = 0, dopo = -1e9; i < L.length; i++){ if (L[i][0] < dopo) continue; const j = rivRiga(L, L[i][0] + SALTO_FIN); if (L[j][0] - L[i][0] < SALTO_FIN - 1.5) break;
++        const d = norm180(L[j][3] - L[i][3]); if (Math.abs(d) < SALTO_MIN) continue;
++        let js = i; while (js < j && Math.abs(norm180(L[js][3] - L[i][3])) < SALTO_MIN) js++; /* il secondo in cui il salto arriva a SALTO_MIN */
++        const k = rivRiga(L, L[js][0] + SALTO_FIN); dopo = L[js][0] + SALTO_FIN; if (L[k][0] - L[js][0] < SALTO_FIN - 1.5) continue;
++        const m = rivGuadagno(L, js, k); if (m !== null && (!best || Math.abs(m) > Math.abs(best.m))) best = { m, t: L[js][0], d: Math.round(Math.abs(d)) }; }
++      if (best) C.push({ peso: Math.abs(best.m), t: best.t, tipo: "salto", txt: "il salto di vento di " + best.d + "° a " + rivTempo(best.t) + ", preso " + (best.m > 0 ? "bene" : "male") + " (" + rivMetri(best.m) + " nel minuto dopo)" }); }
++    /* la manovra fatta meglio: pulita (nessun'altra entro DEC_ZZ s), che fa guadagnare nei MAN_FIN s dopo, col posto tenuto fino all'arrivo */
++    { let best = null; const T = riv.manT.filter(x => x[0] >= 0);
++      for (const [tm, tipo] of T){ if (T.some(x => x[0] !== tm && Math.abs(x[0] - tm) <= DEC_ZZ)) continue;
++        const i = rivRiga(L, tm), k = rivRiga(L, tm + MAN_FIN); if (L[k][0] - tm < MAN_FIN - 1.5) continue;
++        const m = rivGuadagno(L, i, k); if (m === null || m <= 0 || fine > L[k][1]) continue;
++        if (!best || m > best.m) best = { m, t: tm, nome: riv.boeT.some(b => Math.abs(b - tm) <= DEC_BOA) ? "il giro di boa" : "la " + tipo + " pulita" }; }
++      if (best) C.push({ peso: best.m, t: best.t, tipo: "manovra", txt: best.nome + " a " + rivTempo(best.t) + " (" + rivMetri(best.m) + " nel minuto dopo)" }); }
++    return C.filter(c => c.peso >= DEC_MIN).sort((a, b) => b.peso - a.peso).slice(0, DEC_MAX);
++  }
+   function rivDeciso(){
++    const C = RIV_DEC_VARI ? rivCandidati() : [];
++    if (C.length){
++      C.forEach((c, n) => riv.segni.push({ label: (n ? "Un altro momento: " : "Il momento decisivo: ") + c.txt, auto: true, dec: true, peso: c.peso, tipo: c.tipo, t: c.t }));
++      riv.segni.sort((a, b) => a.t - b.t); finDecAggiorna(); return; }
+     const L = riv.pos1; let best = null;
+     for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length && L[j][0] - L[i][0] <= RIV_DEC; j++){ const g = L[i][1] - L[j][1]; if (g > 0 && (!best || g > best.g)) best = { g, t0: L[i][0], t1: L[j][0] }; }
+     if (best){
+-      riv.segni.push({ label: "Il momento decisivo: " + best.g + (best.g > 1 ? " posti guadagnati" : " posto guadagnato") + " in " + Math.max(1, Math.round(best.t1 - best.t0)) + " s", auto: true, dec: true, t: best.t0 + RIV_PRIMA });
++      riv.segni.push({ label: "Il momento decisivo: " + best.g + (best.g > 1 ? " posti guadagnati" : " posto guadagnato") + " in " + Math.max(1, Math.round(best.t1 - best.t0)) + " s", auto: true, dec: true, peso: 0, tipo: "guadagnati", t: best.t0 + RIV_PRIMA });
+       riv.segni.sort((a, b) => a.t - b.t); }
+     finDecAggiorna(); /* 1.3.94: la riga a fine regata, subito */
+   }
+@@ -33,7 +81,10 @@
+     if (!R || (R.phase !== "pre" && R.phase !== "race")) return;
+     if (riv.fine === R) return;   // dopo l'arrivo del giocatore non si copia più
+     const me = R.boats[0], ultimo = me.fin !== null || me.dnf;
+-    if (R.t >= 0 && R.boats.length > 1 && !R.es){ riv.pAcc += dt; if (riv.pAcc >= 1 || ultimo){ riv.pAcc = 0; riv.pos1.push([t, ranking().indexOf(me) + 1]); } if (ultimo) rivDeciso(); } /* voce 128 */
++    if (R.t >= 0 && R.boats.length > 1 && !R.es){ riv.pAcc += dt; if (riv.pAcc >= 1 || ultimo){ riv.pAcc = 0; riv.pos1.push([t, ranking().indexOf(me) + 1, rivResti(), ventoDa([], shiftSt ? shiftDeg : 0, simTime, 0, 0).twd]); } if (ultimo) rivDeciso(); } /* voce 128 */
++    { const n = (S.tacks || 0) + (S.gybesC || 0) + (S.gybesV || 0); /* 1.4.5 (voce 162): le manovre e i giri di boa del giocatore, per il momento decisivo */
++      if (riv.nm !== null && n > riv.nm) riv.manT.push([t, (S.tacks || 0) > riv.nt ? "virata" : "strambata"]); riv.nm = n; riv.nt = S.tacks || 0;
++      if (riv.leg !== null && me.leg > riv.leg && riv.leg >= 1) riv.boeT.push(t); riv.leg = me.leg; }
+     riv.acc += dt; if (riv.acc < RIV_DT && !ultimo && riv.all.length) return; riv.acc = 0;
+     const fr = { t, b: R.boats.map(b => { const s = b.S; return [s.x, s.y, s.h, s.heel, s.u, s.dispBoom, s.boom, s.boomSide, s.capsized ? 1 : 0, s.hike || 0]; }) };
+     if (R.ombra) fr.c = [me.cop || 0, me.copDa ? R.boats.indexOf(me.copDa) : -1]; // 1.3.3 (docs/PROPOSTA-COACH.md): quanto vento toglie il cono al giocatore, e chi; solo lettura
+@@ -67,7 +118,7 @@
+   }
+   /* 1.3.94 (voce 128, pezzo 4; Ale 1 dic: «il momento decisivo non l'ho visto a fine regata»): la schermata finale lo annuncia e «Guardalo» apre la moviola
+      10 s prima del segno, cioe' all'inizio del tratto in cui hai guadagnato posti. «Rivedi» resta com'era */
+-  const rivDecSegno = () => riv.segni.find(g => g.dec) || null;
++  const rivDecSegno = () => riv.segni.filter(g => g.dec).sort((a, b) => (b.peso || 0) - (a.peso || 0))[0] || null; /* 1.4.5 (voce 162): il piu' pesante */
+   function rivApriDec(){
+     const g = rivDecSegno(); if (!g) return;
+     rivApri(); if (!riv.on) return;
+diff --git a/tests/collaudo_bacheca.py b/tests/collaudo_bacheca.py
+index 8798baa..0c8fba0 100644
+--- a/tests/collaudo_bacheca.py
++++ b/tests/collaudo_bacheca.py
+@@ -53,7 +53,7 @@ CORRI = """async () => { const sv = __sv, dt = 1 / 60;
+   const R = sv.R, me = R.boats[0];
+   while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf)){ if (me.fin === null && !me.dnf) sv.pilota(dt); sv.run(dt, 1); }
+   if (me.fin === null && !me.dnf) return { fallita: "pilota non arrivato" };
+-  const rv = sv.riv, dec = rv.segni.filter(g => g.dec).map(g => ({ t: g.t, label: g.label })), pos1 = rv.pos1.slice(), t0 = rv.all[0].t;
++  const rv = sv.riv, dec = rv.segni.filter(g => g.dec).map(g => ({ t: g.t, label: g.label, peso: g.peso || 0 })).sort((a, b) => b.peso - a.peso), /* 1.4.5 (voce 162): il primo e' il piu' pesante */ pos1 = rv.pos1.slice(), t0 = rv.all[0].t;
+   const primo = rv.segni.find(g => g.t >= t0 && !g.dec), atteso = Math.min(Math.max((primo ? primo.t : 0) - 10 - t0, 0), rv.all[rv.all.length - 1].t - t0);
+   const riga = document.getElementById("finDecRow"), fo = document.getElementById("finOv").getBoundingClientRect();
+   const dRiga = { vista: !riga.hidden, testo: document.getElementById("finDecTxt").textContent, finDentro: fo.top >= 0 && fo.bottom <= innerHeight && fo.left >= 0 && fo.right <= innerWidth };
+@@ -114,7 +114,10 @@ async def main():
+                 x = await pg.evaluate(CORRI)
+                 if "fallita" in x: no(f"T8 {nomeB} regata {r + 1}: {x['fallita']}"); continue
+                 b = deciso(x["pos1"]); d = x["dec"]
+-                ok3 = (b is None and not d) or (b is not None and len(d) == 1 and abs(d[0]["t"] - 10 - b[1]) < 1e-6 and f"{b[0]} post" in d[0]["label"])
++                if d and d[0]["peso"] > 0:   # 1.4.5 (voce 162): momenti nuovi; da 1 a 3, uno solo «Il momento decisivo», il piu' pesante, pesi da DEC_MIN (10 m) in su
++                    ok3 = 1 <= len(d) <= 3 and d[0]["label"].startswith("Il momento decisivo: ") and all(not g["label"].startswith("Il momento decisivo") and g["peso"] >= 10 for g in d[1:]) and d[-1]["peso"] >= 10
++                else:   # ripiego: come nella 1.4.4
++                    ok3 = (b is None and not d) or (b is not None and len(d) == 1 and abs(d[0]["t"] - 10 - b[1]) < 1e-6 and f"{b[0]} post" in d[0]["label"])
+                 ok3 = ok3 and abs(x["inizio"] - x["atteso"]) < 1e-6 and len(x["pos1"]) > 30
+                 print(f"  T3 {nomeB} regata {r + 1}: {len(x['pos1'])} posti registrati, guadagno massimo {b and b[0]}, segno {d and d[0]['label']}, Rivedi da {x['inizio']:.1f} s (atteso {x['atteso']:.1f})")
+                 if not ok3: no(f"T3 {nomeB} regata {r + 1}: {b} / {d} / {x['inizio']} {x['atteso']}")
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 066702b..30bf49a 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -80,6 +80,8 @@ TESTS=(
+     "collaudo_moviola.py (8 regate)|py|chiaro|0||collaudo_moviola.py 8"
+     "collaudo_frecce_moviola.py (6 regate)|py|chiaro|0||collaudo_frecce_moviola.py 6"
+     "collaudo_moviola_vento.py (10 regate)|py|chiaro|0||collaudo_moviola_vento.py 10"
++    "collaudo_momenti.py guardia (40 regate)|py|chiaro|0||collaudo_momenti.py 9001 9040"
++    "collaudo_momenti.py conferma (40 regate)|py|chiaro|0||collaudo_momenti.py 9041 9080"
+     "collaudo_registrazione.py (8 regate)|py|chiaro|0||collaudo_registrazione.py 8"
+     "collaudo_giri.py (12 prove)|py|chiaro|0||collaudo_giri.py 12"
+     "collaudo_boa.py (12 prove)|py|chiaro|0||collaudo_boa.py 12"
+diff --git a/tests/collaudo_momenti.py b/tests/collaudo_momenti.py
+new file mode 100644
+index 0000000..6c99ee4
+--- /dev/null
++++ b/tests/collaudo_momenti.py
+@@ -0,0 +1,75 @@
++# Momento decisivo più vario (1.4.5; voce 162, docs/PROPOSTA-VOCE-162.md, criteri scritti prima del codice, 6 dic 2026).
++# D1 varietà: regate del torneo col pilota (rivali principianti, semi dati): il tipo del momento decisivo (il segno più pesante) non supera il 70% delle regate
++#    che ne hanno uno, e ognuno dei quattro tipi (guadagnati, persi, salto, manovra) vince almeno una volta.
++# D2 posti persi, caso costruito (dati passati a rivCandidati): 2 posti persi fra 50 e 70 s: c'è il candidato «persi», col tratto che comincia a 50 s ±5 s.
++# D3 salto, caso costruito: vento che gira di 20° a 100 s; guadagno sulla flotta dopo: «preso bene»; perdita: «preso male»; tratto a 100 s ±5 s.
++#    (Nella proposta «bene» era «sulle mure della rotta ottimale»: cambiato col metro, sulla flotta, perché la rotta ottimale costa circa 1 s di calcolo; dichiarato nel CHANGELOG.)
++# D4 manovra pulita: nelle regate di D1 nessuna manovra scelta con un'altra manovra del giocatore entro 15 s, e almeno 5 manovre scelte (il controllo non è vuoto).
++# D5 boa: «giro di boa» se e solo se una boa è girata entro 10 s dalla manovra scelta.
++# D6 schermata finale a 1360x650 con la frase più lunga possibile: riquadro dentro la finestra, niente scorrimento.
++# Più: nessun errore di pagina, e la pagina senza #collaudo si apre senza errori. Uso: collaudo_momenti.py [primo seme=9001] [ultimo=9040]
++import asyncio, pathlib, sys, os, collections
++from playwright.async_api import async_playwright
++ROOT = pathlib.Path(__file__).resolve().parent.parent
++src = open(ROOT / "tests/collaudo_moviola.py").read(); SEME = src.split('SEME = """')[1].split('"""')[0]
++CORSA = """async (seme) => { const sv = __sv, dt = 1 / 60; sv.simTime = 0; __seed(seme); document.getElementById("torGo").click();
++  const R = sv.R, me = R.boats[0]; while (R.t < 1500 && me.fin === null && !me.dnf){ sv.pilota(dt); sv.run(dt, 1); }
++  return { fin: me.fin, dec: riv.segni.filter(g => g.dec).map(g => ({ t: g.t, tipo: g.tipo, peso: g.peso || 0, label: g.label })).sort((a, b) => b.peso - a.peso),
++           man: riv.manT.map(x => x[0]), boe: riv.boeT.slice(), riga: document.getElementById("finDecTxt").textContent }; }"""
++COSTRUITO = """() => {
++  const fila = (n, f) => { const L = []; for (let t = 0; t <= n; t++) L.push(f(t)); return L; }, salva = [riv.pos1, riv.manT, riv.boeT], out = {};
++  /* D2: 4 barche; rivali a 4 m/s, il giocatore a 4 m/s tranne fra 50 e 70 s (1 m/s): perde 60 m e 2 posti (da 1° a 3°) */
++  let me = 1000; riv.pos1 = fila(200, t => { if (t > 0) me -= (t > 50 && t <= 70) ? 1 : 4; const r = 1000 - 4 * t + 5; return [t, t < 55 ? 1 : t < 70 ? 2 : 3, [me, r, r + 20, r + 40], 0]; });
++  riv.manT = []; riv.boeT = []; out.D2 = rivCandidati();
++  for (const v of [5, 3]){ let m = 1000; /* D3: vento da 0 a 20 gradi a 100 s; dopo il salto il giocatore va a v m/s, i rivali a 4 */
++    riv.pos1 = fila(220, t => { if (t > 0) m -= t > 100 ? v : 4; const r = 1000 - 4 * t; return [t, 2, [m, r - 30, r + 30, r + 60], t < 100 ? 0 : 20]; });
++    out["D3_" + v] = rivCandidati(); }
++  [riv.pos1, riv.manT, riv.boeT] = salva; return out; }"""
++D6 = """() => { const txt = "Il momento decisivo: il salto di vento di 45° a 59:59, preso male (−999 m sulla flotta nel minuto dopo).";
++  const ov = document.getElementById("finOv"), riga = document.getElementById("finDecRow"); riga.hidden = false; document.getElementById("finDecTxt").textContent = txt;
++  const r = ov.getBoundingClientRect(), q = ov.firstElementChild || ov;
++  return { visto: !ov.hidden && r.width > 0, dentro: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth,
++           scorre: Math.max(ov.scrollHeight - ov.clientHeight, q.scrollHeight - q.clientHeight, ov.scrollWidth - ov.clientWidth, document.documentElement.scrollHeight - innerHeight) }; }"""
++async def main():
++    br = os.environ.get("BROWSER", "chromium"); ko = []; a = int(sys.argv[1]) if len(sys.argv) > 1 else 9001; z = int(sys.argv[2]) if len(sys.argv) > 2 else 9040
++    def chk(c, m):
++        print("  OK " if c else "  NO ", m, flush=True)
++        if not c: ko.append(m)
++    async with async_playwright() as p:
++        b = await getattr(p, br).launch(); vince = collections.Counter(); nman = viol = boa_ko = 0; errs = []
++        for seme in range(a, z + 1):
++            pg = await b.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e)))
++            await pg.add_init_script(SEME); await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(200)
++            await pg.evaluate("() => { __sv.fast(0); __sv.store = 'scuolaVelaSim.v1'; __sv.torApri(); }")
++            r = await pg.evaluate(CORSA, seme); d = r["dec"]
++            print(br, seme, "arrivo", r["fin"] and round(r["fin"]), [(g["tipo"], round(g["peso"])) for g in d], "|", r["riga"], flush=True)
++            if d: vince[d[0]["tipo"]] += 1
++            if d and not r["riga"].startswith(d[0]["label"]): ko.append(f"riga finale diversa dal segno più pesante, seme {seme}")
++            for g in d:
++                if g["tipo"] != "manovra": continue
++                nman += 1; altre = [t for t in r["man"] if abs(t - g["t"]) <= 15]
++                if len(altre) != 1: viol += 1; print("    manovra non pulita:", g["label"], altre, flush=True)
++                if ("giro di boa" in g["label"]) != any(abs(t - g["t"]) <= 10 for t in r["boe"]): boa_ko += 1; print("    boa sbagliata:", g["label"], r["boe"], flush=True)
++            if seme == a:
++                c = await pg.evaluate(COSTRUITO)
++                p2 = [x for x in c["D2"] if x["tipo"] == "persi"]
++                chk(p2 and abs(p2[0]["t"] - 10 - 50) <= 5 and "2 posti persi" in p2[0]["txt"], f"D2 posti persi costruiti: {p2[:1]}")
++                for v, att in ((5, "bene"), (3, "male")):
++                    s3 = [x for x in c[f"D3_{v}"] if x["tipo"] == "salto"]
++                    chk(s3 and abs(s3[0]["t"] - 100) <= 5 and ("preso " + att) in s3[0]["txt"] and "20°" in s3[0]["txt"], f"D3 salto di 20° preso {att}: {s3[:1]}")
++                s6 = await pg.evaluate(D6)
++                chk(s6["visto"] and s6["dentro"] and s6["scorre"] <= 0, f"D6 schermata finale con la frase più lunga a 1360x650: {s6}")
++            await pg.close()
++        tot = sum(vince.values())
++        print("momento decisivo per tipo:", dict(vince), "su", tot, "regate", flush=True)
++        chk(tot >= 20 and max(vince.values()) <= 0.7 * tot, f"D1a nessun tipo oltre il 70%: {dict(vince)} su {tot}")
++        chk(all(vince[k] >= 1 for k in ("guadagnati", "persi", "salto", "manovra")), f"D1b ogni tipo vince almeno una volta: {dict(vince)}")
++        chk(viol == 0 and nman >= 5, f"D4 manovre scelte pulite: {nman - viol} su {nman} (servono almeno 5)")
++        chk(boa_ko == 0 and nman >= 5, f"D5 «giro di boa» solo con una boa entro 10 s: {boa_ko} sbagliate su {nman}")
++        chk(not errs, f"errori di pagina: {errs[:2]}")
++        pg = await b.new_page(viewport={"width": 1360, "height": 650}); e2 = []; pg.on("pageerror", lambda e: e2.append(str(e)))
++        await pg.goto((ROOT / "index.html").as_uri()); await pg.wait_for_timeout(500)
++        chk(not e2 and await pg.evaluate("() => typeof window.__sv") == "undefined", f"pagina senza #collaudo: {e2[:2]}")
++        await b.close()
++    print("ESITO", br, "FALLITO (" + str(len(ko)) + ")" if ko else "OK"); sys.exit(1 if ko else 0)
++asyncio.run(main())
