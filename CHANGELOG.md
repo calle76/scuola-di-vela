@@ -6,6 +6,14 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.9 — Lo stato della guida dei rivali e lo zig-zag di rotta, solo per le misure (voce 114, tappa 0)
+
+- **Perché (voce 114, `docs/PROPOSTA-VOCE-114.md`, via di Ale del 7 dic alle tappe 0, 1 e 2):** undici prove sulla guida dei rivali (104 e 114 A) non sono entrate, e nessuno strumento diceva in che fase della guida era una barca quando toccava: le cause si indovinavano.
+- **Cosa cambia:** solo con `#collaudo`. Ogni rivale ha un'etichetta dello stato della sua guida (`st114`: attesa, avvicinamento, partenza, rientro, rotta, boa, stacco, giri, arrivata, scuffiata), letta dai rami che la guida già percorre; il registro dei contatti (`R.contLog`) scrive lo stato delle due barche (`s114`) e chi cedeva a chi (`c114`). Nuovo metro **zig-zag di rotta** (`R.zzR`), contato solo dalla prua: tre accostate di almeno 10° di verso alterno, la terza arrivata a 10° entro 10 s dall'inizio della prima, stesse mure, fuori dai giri, con un'altra barca entro 30 m. In acqua non cambia niente (non usa numeri casuali e non tocca la guida).
+- **Misure (giri «Misura» con la patch `sperimentale/voce-114/t0.patch`, contro la 1.4.8):** N1 **identici** tolti i campi nuovi: banco tappa 1 semi 2001-3000 (giro 47730121871), tappa 2 12401-13600 (47730125435), F6L 23001-24200 (47730128843), 450 regate intere 5001-5150 (47730482926); 0 righe diverse su 5367 (`sperimentale/voce-114/confronta_t0.py`). S1: stato presente in 2016 contatti su 2016. S2: un mutante (attesa scritta come avvicinamento) cambia la sonda. **T1 non passato:** il metro nuovo ritrova 94 dei 130 zig-zag del metro vecchio in F2 (72%, soglia 80%); nei casi guardati il vecchio conta anche uno scarto solo seguito da un «cede» che si accende e si spegne con la prua ferma. D'ora in poi si riportano tutti e due.
+- **Sonda:** prima del via (F6L) il 61% dei contatti avviene in attesa, il 36% in avvicinamento; in 2 su 3 una barca stava cedendo all'altra. Nelle regate intere metà dei contatti fra rivali è in avvicinamento, e in 7 su 10 una barca cedeva all'altra.
+- Controlli veloci: `polare`, `raffiche_e_virate`, `impronta1b` identici; `controllo_commenti` OK.
+
 ## 1.4.8 — Il file dell'errore (voce 119 A)
 
 - **Perché (voce 119, via di Ale 6 dic alla parte A):** quando il gioco va in errore mentre si gioca, il riquadro rosso dava solo il messaggio e una riga; casi come la voce 22 («property "t"» in Firefox, Lucio) sono rimasti senza causa. La 118 ha escluso un nome sbagliato nel codice.

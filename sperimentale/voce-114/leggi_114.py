@@ -1,0 +1,85 @@
+# Voce 114 (docs/PROPOSTA-VOCE-114.md §6): lettore dei giri «Misura». Non promuove né boccia: stampa i numeri dei criteri, base contro variante.
+#   banco (righe SCENA di tests/banco_precedenze.py, anche --tappa 2): per famiglia zig-zag di rotta (barche con almeno uno), zig-zag del metro vecchio,
+#     contatti, tempo perso da chi ha ceduto (mediana), e chi cede nelle scene pulite (Z5: scene in cui l'insieme di chi cede è diverso dalla base)
+#   regate (sperimentale/voce-114/misura_114.py): contatti, colpe del pilota, coppie dopo il via, arrivo mediano, zig-zag di rotta, R1 (esperti)
+#   sonda: stato delle due barche nei contatti fra rivali (righe con s114)
+#   t1: il metro nuovo contro il vecchio (barche F2 col vecchio zig-zag che hanno anche quello di rotta)
+# Uso: python3 leggi_114.py banco BASE.txt VARIANTE.txt | regate BASE VAR | sonda FILE | t1 FILE
+import collections, json, statistics, sys
+
+def scene(f):
+    S = {}
+    for r in open(f, encoding="utf-8"):
+        if r.startswith("SCENA "): s = json.loads(r[6:]); S[s["seme"]] = s
+    return S
+
+def barche(s): return [k for k in "ABCDEFG" if isinstance(s.get(k), dict)]
+
+def banco(fb, fv):
+    B, V = scene(fb), scene(fv); comuni = sorted(set(B) & set(V))
+    print(f"scene: base {len(B)}, variante {len(V)}, comuni {len(comuni)}")
+    for fam in sorted({B[k]["fam"] for k in comuni}):
+        ks = [k for k in comuni if B[k]["fam"] == fam]; riga = []
+        for nome, S in (("base", B), ("var", V)):
+            zr = sum(1 for k in ks for x in barche(S[k]) if S[k][x].get("zigzagR", 0) > 0)
+            zv = sum(1 for k in ks for x in barche(S[k]) if S[k][x].get("zigzag"))
+            co = sum(len(S[k]["cont"]) for k in ks)
+            pe = [S[k][x]["perso"] for k in ks for x in "AB" if x in S[k] and S[k][x].get("cede") and S[k][x].get("perso") is not None]
+            riga.append(f"{nome}: zzR {zr}, zz vecchio {zv}, contatti {co}, perso da chi cede {round(statistics.median(pe), 2) if pe else '-'} s ({len(pe)})")
+        pul = [k for k in ks if B[k].get("pulita")]
+        dif = sum(1 for k in pul if {x for x in barche(B[k]) if B[k][x].get("cede")} != {x for x in barche(V[k]) if V[k][x].get("cede")})
+        print(f"{fam} ({len(ks)} scene): " + " | ".join(riga) + (f" | pulite {len(pul)}, chi cede diverso {dif}" if pul else ""))
+
+def regate(f):
+    D = dict(cont=0, pil=0, zr=0, zrPre=0, zzPre=0, zz=0, r1=[], sum=None)
+    for r in open(f, encoding="utf-8"):
+        p = r.split(" ", 3)
+        if p[0] == "CONT": c = json.loads(p[3]); D["cont"] += 1; D["pil"] += c.get("gn") == "Tu"
+        elif p[0] == "ZZ": z = json.loads(p[3]); D["zr"] += len(z["zr"]); D["zrPre"] += sum(1 for q in z["zr"] if q[0] < 0); D["zzPre"] += z["zzPre"]; D["zz"] += z["zz"]
+        elif p[0] == "FIN":
+            z = json.loads(p[3])
+            if z["liv"] == "esperti" and z["pil"] is not None: D["r1"] += [x - z["pil"] for x in z["riv"] if x is not None]
+        elif r.startswith('{"conf"'):
+            s = json.loads(r); D["sum"] = s if D["sum"] is None else {k: (D["sum"][k] + v if isinstance(v, int) and k != "lungo" else D["sum"].get(k)) for k, v in s.items()}
+    return D
+
+def regate2(fb, fv):
+    for nome, f in (("base", fb), ("var", fv)):
+        D = regate(f); s = D["sum"] or {}
+        print(f"{nome}: regate {s.get('regate')}, contatti {D['cont']}, colpe del pilota {D['pil']}, coppie dopo il via {s.get('coppie_dopo_via')}, non arrivati {s.get('non_arrivati')},"
+              f" zig-zag di rotta {D['zr']} (prima del via {D['zrPre']}), zig-zag vecchio {D['zz'] + D['zzPre']} (prima {D['zzPre']}),"
+              + (f" R1 {statistics.mean(D['r1']):.1f} s su {len(D['r1'])}" if D["r1"] else " R1 -"))
+    print("arrivo mediano: si legge dalle righe M4 dei pezzi (una per pezzo):", end=" ")
+    for f in (fb, fv):
+        m = [json.loads(r)["M4"] for r in open(f, encoding="utf-8") if r.startswith('{"conf"') and json.loads(r)["M4"] is not None]
+        print(f"{statistics.median(m):.1f}" if m else "-", end="  ")
+    print()
+
+def sonda(f):
+    st, ced, n = collections.Counter(), collections.Counter(), 0
+    for r in open(f, encoding="utf-8"):
+        if r.startswith("SCENA "):
+            s = json.loads(r[6:]); L = [(c.get("s114"), c.get("c114")) for c in s["cont"]]
+        elif r.startswith("{") and '"stPre"' in r: L = [(c[3], c[4]) for c in json.loads(r)["stPre"]]
+        elif r.startswith("CONT "): c = json.loads(r.split(" ", 3)[3]); L = [(c.get("s114"), c.get("c114"))] if c.get("s114") and None not in c["s114"] else []
+        else: continue
+        for a, b in L:
+            n += 1
+            st[" + ".join(sorted(x or "?" for x in a)) if a else "senza stato"] += 1
+            ced["cedeva " + ("all'altra" if b and 2 in b else "a una terza" if b and 1 in b else "nessuna") if b else "senza dato"] += 1
+    print(f"contatti guardati {n}; con lo stato {n - st['senza stato']}")
+    for k, v in st.most_common(): print(f"  {v:5d}  {k}")
+    for k, v in ced.most_common(): print(f"  {v:5d}  {k}")
+
+def t1(f):
+    S = scene(f); F2 = [s for s in S.values() if s["fam"] == "F2"]
+    vec = [(s, x) for s in F2 for x in "AB" if s[x].get("zigzag")]; nuo = [(s, x) for s in F2 for x in "AB" if s[x].get("zigzagR", 0) > 0]
+    tutti = sum(1 for s in F2 for x in "AB" if s[x].get("zigzag") and s[x].get("zigzagR", 0) > 0)
+    print(f"F2: {len(F2)} scene; zig-zag vecchio {len(vec)} barche, di rotta {len(nuo)} barche (soglia >= 100); vecchi ritrovati dal nuovo {tutti} ({100 * tutti / len(vec):.0f}%, soglia 80%)" if vec else "nessuno zig-zag vecchio")
+
+if __name__ == "__main__":
+    c = sys.argv[1]
+    if c == "banco": banco(sys.argv[2], sys.argv[3])
+    elif c == "regate": regate2(sys.argv[2], sys.argv[3])
+    elif c == "sonda": sonda(sys.argv[2])
+    elif c == "t1": t1(sys.argv[2])
