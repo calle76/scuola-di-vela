@@ -515,3 +515,19 @@ Niente costanti nuove oltre ai 60 s (ipotesi di Claude: copre il tratto in cui l
 **Semi nuovi** (controllati: mai usati): guardia regate 6701-6850, banco tappa 1 41001-42000, tappa 2 43001-44200, tappa 3 49001-49600, F6L 46001-47200; conferma regate 6851-7000, tappa 1 42001-43000, tappa 2 44201-45400, tappa 3 49601-50200, F6L 47201-48400. Sui semi di guardia si misurano tutte le famiglie, base e varianti lanciate insieme (lezione del 7 dic in `METODO.md`). Si conferma la migliore che passa sulla guardia; se nessuna passa, mi fermo e lo riporto.
 
 **Rischi:** prima del via la memoria può tenere una barca in una manovra mentre dovrebbe andare alla linea (partenze in ritardo, P2); vicino alla linea dopo lo sparo può allungare le coppie incollate.
+
+**S1 e S2 sui semi di guardia (7 dic sera): non passano.** `collaudo_partenze.py` fallisce con tutte e due in Chromium e Firefox (rivali non partiti entro 60 s, anticipate e non rientrate; giri 47860203166, 47860274073); `avversari1b` e `avversari_deriva` verdi. Misure del banco tappe 1-3 annullate (inutili con K già fallito); regate (base 47859813691, S1 47859933756, S2 47860055556) e F6L (47859907093, 47860030262, 47860155442):
+
+| | 1.4.11 | S1 | S2 |
+| --- | --- | --- | --- |
+| ZS zig-zag in partenza (regate) | 2232 | 1816 (−19%) | 1749 (−22%) |
+| ZL, ZB | 407, 579 | 398, 609 | 394, 572 |
+| contatti regate | 437 | 397 | 306 (−30%) |
+| colpe del pilota | 126 | 114 | 74 |
+| F6L contatti prima del via; 0-15 s | 1569; 415 | 1569; 313 | 1167; 215 |
+| F6L zig-zag prima del via | 5479 | 5479 | 3189 |
+| P1 partenze anticipate F6L; «fuori» regate | 13,2%; 185 | 15,9%; 240 | 16,9%; 274 |
+| P2 partite entro 15 s F6L | 81,9% | 75,0% | 74,5% |
+| arrivo mediano | 595,4 s | 596,0 | 594,5 |
+
+Lettura: la memoria toglie contatti e zig-zag, ma tiene la barca nella manovra quando dovrebbe andare alla linea o rientrare. **S3** (`sp3.patch`, stessi criteri e semi di guardia): come S2, ma la memoria si spegne a chi ha deciso di partire (`goStart`) e a chi è in anticipo (`ocs`), e dopo lo sparo vale vicino alla linea solo a chi l'ha già passata (tratto 1).
