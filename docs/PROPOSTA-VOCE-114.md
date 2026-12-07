@@ -410,3 +410,5 @@ Il banco della partenza di H3+P1 (47801640560) non era ancora finito quando ho s
 - (a) far entrare **H3 da sola** accettando Z4b +14% e un acqua libera −21% invece di −40%: meno zig-zag, nessun danno misurato;
 - (b) provare H4 sui semi di conferma accettando un tempo perso più alto per chi cede (si scriverebbe prima la soglia nuova, per esempio +50%, e il motivo);
 - (c) fermare la 114 qui.
+
+**Decisione di Ale (7 dic):** strada (a), H3 da sola. Entrata nella **1.4.10** (versione pulita, senza sonda, identica al bit a `h3.patch` su 40 scene del banco e 15 regate intere; `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` identici; pagina senza `#collaudo` aperta senza errori in Chromium e Firefox).
