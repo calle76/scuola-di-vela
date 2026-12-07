@@ -193,3 +193,7 @@ Dalla 104 lo zig-zag dei rivali si spiegava coi cambi di idea («cedo sì / cedo
 ## La scena di banco che isola un caso non dice quanto pesa nelle regate (7 dicembre 2026)
 
 Nella famiglia F2 il 59% degli zig-zag era di chi ha la precedenza, e su quello si è costruita la memoria H1/H3: −79% in F2, ma solo −7/−13% nelle regate intere, dove la stessa sonda ha poi mostrato che il 77% è di chi deve cedere. **Applicato subito:** prima di scegliere su quale causa intervenire, la sonda va letta anche nelle regate intere, e la causa si sceglie su quelle; il banco serve per provarla.
+
+## Un criterio letto dallo stato della guida si sposta quando la guida cambia (7 dicembre 2026)
+
+Le «coppie dopo il via» contavano solo i rivali che sapevano di cedere: la decisione bloccata le faceva crescere da 25 a 226 senza che le barche stessero affiancate di più (dalle traiettorie: 565 → 537). Per giorni H3+T1 e H4 sono sembrate peggiori per questo. **Applicato subito:** prima di usare un criterio su una variante, controllare se legge una variabile che la variante cambia; se sì, affiancargli un conto dalle sole traiettorie (coppieT in `misura_114.py`).

@@ -269,3 +269,51 @@ Patch `h4.patch`: H3 più la decisione bloccata della `t1`, accesa solo dopo il 
 Limitata a dopo il via e lontano dalle boe, la decisione bloccata non rompe più partenze e collaudi, ma nelle regate toglie poco (il «cede acceso e spento» di chi deve cedere scende da 1382 a 943) e porta i suoi costi: le coppie quadruplicano e in F2 chi cede e chi ha la precedenza perdono molto più tempo. **Non entra; il gioco resta alla 1.4.9.**
 
 **Bilancio del giorno (Claude):** cinque varianti (t1, H1/H2, H3, H3+T1, H4), nessuna passa. Due cose risultano solide: H3 da sola non costa niente e sistema lo scenario 5, ma vale poco nelle regate; bloccare la decisione di chi cede riduce i contatti ma allunga i cedimenti e moltiplica le coppie, in ogni forma provata. Prima di un'altra variante della stessa famiglia conviene capire con una sonda perché le coppie crescono (chi blocca la decisione resta accanto all'altra più a lungo?) e ripensare il criterio Z2: −40% nelle regate intere chiede di toccare anche la guida di base (585 zig-zag dopo il via, mai toccata) e l'avvicinamento prima del via (tappa 2).
+
+## 7 dicembre, seconda parte (via di Ale «prosegui pure, hai tutta la mattina per testare e cercare fonti»)
+
+**1. Le coppie: il conto vecchio dipendeva da ciò che misura.** «Coppie dopo il via» conta un rivale che *sa di cedere* all'altra (`cedeA`) per 10 s accanto a lei: la decisione bloccata tiene acceso proprio `cedeA`, quindi le coppie crescevano per costruzione. Conto nuovo **coppieT** (`misura_114.py`, solo traiettorie: due rivali in regata dopo il via, a meno di 12,6 m e prue entro 20° per almeno 10 s), soglia C3T +20% scritta prima di misurare. Giri senza riferimento (ognuno misura anche la 1.4.9): H3 47769903271, H3+T1 47769914293, H4 47769924857.
+
+| | coppie (vecchio) | coppieT | secondi affiancate oltre i 10 |
+| --- | --- | --- | --- |
+| 1.4.9 | 25 | 565 | 16854 |
+| H3 | 26 | 621 (+10%) | 14696 |
+| H3+T1 | 226 | 537 (−5%) | 12280 |
+| H4 | 106 | 579 (+2%) | 13760 |
+| H5 | 75 | 506 (−10%) | 12106 |
+
+C3 resta bocciato com'era scritto; C3T passa per tutte. Le barche affiancate a lungo non aumentano: diminuisce anzi il tempo passato affiancate.
+
+**2. Fonti (F181, nuova; F15 già in elenco).** Regolamento di regata (F15): chi ha la precedenza non deve manovrare finché non è chiaro che l'altra non si tiene discosta (regola 14), e se cambia rotta deve lasciarle spazio (16.1); tenersi discosta vuol dire che chi ha la precedenza può tenere la sua rotta senza manovrare. Regolamento per prevenire gli abbordi in mare (F181, buona pratica marinaresca, non regola di regata): chi deve manovrare lo fa presto e in modo deciso; **va evitata una serie di piccoli cambi di rotta** (regola 8(b)); l'effetto si controlla **finché l'altra non è definitivamente passata e lontana** (8(d)); chi ha la precedenza tiene rotta e velocità (17). Le fonti danno ragione alla direzione presa (memoria, scarto tenuto): uno zig-zag è proprio la «serie di piccoli cambi» da evitare. Non dicono quanto tempo costa cedere bene: la soglia Z4 (+10%) è nostra, e una manovra «decisa» costa probabilmente di più di quella di oggi.
+
+**3. H5** (`h5.patch`): H4 più lo scarto di chi cede che, con la decisione bloccata, non si rimpicciolisce né cambia verso (regola 8(b)) finché ne basta uno così. Giri: banco 47770315589, tappa 2 47770329063, regate 47770342065, collaudi 47770354914 (avversari), 47770367765 (partenze).
+
+| # | Soglia | 1.4.9 | H5 | Esito |
+| --- | --- | --- | --- | --- |
+| Z1 zig-zag F2 | −60% | 159 | 20 (−87%) | sì |
+| Z2 regate intere | −40% | 3694 | 2986 (−19%) | **no** |
+| Z4 perso da chi cede F2 | +10% | 4,42 s | 6,36 (+44%) | **no** |
+| Z4b perso da chi ha la precedenza F2 | +10% | 1,95 s | 2,98 (+53%) | **no** |
+| C1 contatti F1, F2, F3, F4, F5, regate | +5% | 26, 11, 16, 7, 58, 481 | 28, 12, 14, 7, 50, 447 | **no** per F1 e F2 (due e uno in più) |
+| C2 colpe del pilota | +5% | 125 | 122 | sì |
+| C3T coppie dalle traiettorie | +20% | 565 | 506 | sì |
+| T2, R1 | ±1%, ±10% | 595,0 s, −31,2 s | 594,6, −31,8 | sì |
+| partenze | verdi o noti | — | noti | sì |
+| `avversari1b` scenario 5 | verdi o noti | Chromium 10/10, Firefox 8/10 | **8/10 e 7/10** | **no** |
+
+Non entra.
+
+**4. Dove nascono gli zig-zag che restano** (`h5s.patch`, solo sonda, identica al bit a H5; giro 47774650460; lettore `leggi_114.py dove`). Dei 1521 zig-zag dopo il via di chi deve cedere:
+
+| | quanti |
+| --- | --- |
+| vicino a boa o linea (meno di 40 m), dove la decisione bloccata è spenta | **1170 (77%)** (cede acceso e spento 659, guida di base 374) |
+| lontano, decisione bloccata | 286 (19%) |
+| lontano, decisione libera | 65 (4%) |
+
+**Cosa dice:** in acqua libera il lavoro è fatto (lo zig-zag F2 è sceso dell'87%); quello che resta nelle regate nasce **vicino alle boe e alla linea**, dove le regole sono altre (spazio alla boa, regola 18) e dove ogni memoria provata finora rompe lo scenario 5. Per arrivare al −40% bisogna lavorare lì, con un modello diverso, non allargare quello dell'acqua libera.
+
+**Proposta di Claude per il passo dopo (decide Ale):**
+- (a) dividere «vicino» in boa e linea (la sonda può dirlo) e guardare a mano una decina di zig-zag alla boa con la moviola, prima di scrivere una regola;
+- (b) rivedere con Ale le soglie Z2 (−40% sulle regate intere: forse da dividere fra acqua libera e zona della boa) e Z4 (+10%: le fonti chiedono una manovra decisa, che costa tempo). Una soglia cambiata va confermata su semi mai guardati;
+- (c) H3 da sola (la memoria per chi ha la precedenza lontano da boa e linea) è l'unica variante senza costi eccetto Z4b (+14%) e Z2: se Ale accetta Z4b, potrebbe entrare da sola come primo passo.
