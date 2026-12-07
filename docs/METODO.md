@@ -206,3 +206,7 @@ Ho riportato ad Ale quattro barche «partite in anticipo» che erano invece rego
 
 M1b è stata scelta sui semi di guardia misurando regate e banco tappa 1, ma non la tappa 2; in conferma la famiglia della boa (F5) è uscita fuori soglia, e a quel punto non si poteva più correggere senza consumare semi nuovi. Insieme: la base della conferma (la versione in uso sugli stessi semi) si lancia nello stesso momento della variante, non dopo. **Applicato:** da oggi i giri di guardia comprendono banco tappa 1, tappa 2 e regate, per la base e per ogni variante, lanciati insieme.
 
+
+## Un riferimento al bit si sposta nella versione che cambia apposta quello che confronta (8 dicembre 2026)
+
+La 1.4.11 cambiava la guida dopo il via, ma cinque collaudi confrontavano ancora al bit con la v1.4.10; con soli giri mirati nessuno se n'è accorto, e il giro completo della 1.4.12 li ha trovati rossi tutti insieme, facendo sembrare colpevole la versione sbagliata. **Applicato subito:** quando una versione cambia apposta la guida o le regate, nella stessa versione si cercano i riferimenti (`grep -ln 'RIF.*v1\.' tests/*.py`) e si spostano su di lei, con la controprova che con il cambio spento tornano identici. E un rosso del giro completo si confronta sempre con lo stesso collaudo sulla versione di prima (giro mirato senza patch) prima di dare la colpa alla versione nuova.

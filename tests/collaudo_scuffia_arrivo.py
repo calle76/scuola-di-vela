@@ -35,13 +35,21 @@ async def main():
             ctx = await b.new_context(viewport={"width": 1360, "height": 650}); await ctx.add_init_script(SEME)
             pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
             await pg.goto(url); await pg.wait_for_timeout(300); return ctx, pg
-        a1 = []; a2 = []
+        a1 = []; a2 = []; saltate = []
+        # 8 dic 2026 (1.4.12): A1 vuole regate in cui il pilota arriva; se una regata finisce senza il suo arrivo (Firefox, seme 907 del torneo, dalla 1.4.11:
+        # riquadro e pulsante gia' nascosti, ma il caso «arrivato» non c'e') si prende il seme dopo dello stesso tipo, fino a 10 arrivi per tipo (al piu' 20 semi in tutto)
+        for torneo in (False, True):
+            k = 1 if torneo else 0; presi = 0
+            while presi < 5 and k < 40:
+                ctx, pg = await pagina(); r = await pg.evaluate(CORRI, [900 + k, torneo, False]); await ctx.close()
+                if r["fin"] is None and not r["cap"] and not r["btn"]: saltate.append(900 + k)
+                else: a1.append((k, torneo, r)); presi += 1
+                k += 2
         for k in range(10):
             torneo = k % 2 == 1
-            ctx, pg = await pagina(); r = await pg.evaluate(CORRI, [900 + k, torneo, False]); await ctx.close(); a1.append((k, torneo, r))
             ctx, pg = await pagina(); r = await pg.evaluate(CORRI, [900 + k, torneo, True]); await ctx.close(); a2.append((k, torneo, r))
         sb1 = [x for x in a1 if x[2]["fin"] is None or x[2]["cap"] or x[2]["btn"] or not x[2]["ris"]]
-        chk(len(a1) == 10 and not sb1, f"A1 arrivato e rovesciato: riquadro nascosto in {10 - len(sb1)} regate su {len(a1)} (5 semplici, 5 del torneo); sbagliate {sb1[:2]}")
+        chk(len(a1) == 10 and not sb1 and len(saltate) <= 10, f"A1 arrivato e rovesciato: riquadro nascosto in {len(a1) - len(sb1)} regate su {len(a1)} (5 semplici, 5 del torneo); sbagliate {sb1[:2]}; semi senza arrivo del pilota, sostituiti: {saltate}")
         sb2 = [x for x in a2 if x[2].get("a") != [True, True, True]]
         chk(len(a2) == 10 and not sb2, f"A2 controprova, rovesciato a metà regata: riquadro e pulsante visibili e tasto A che raddrizza in {10 - len(sb2)} su {len(a2)}; sbagliate {sb2[:2]}")
         ctx, pg = await pagina()

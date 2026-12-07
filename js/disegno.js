@@ -194,6 +194,7 @@
     // attorno al centro dello schermo (non alla barca): con la barca spostata (prua in alto, tasto vista) le celle restano le stesse
     const cell = 7, R = Math.hypot(W, H) / v.ppm / 2 + cell, sdx = W / 2 - v.cx, sdy = H / 2 - v.cy, vc = Math.cos(v.rot), vs = Math.sin(v.rot);
     const mx = S.x + (sdx * vc + sdy * vs) / v.ppm, my = S.y + (-sdx * vs + sdy * vc) / v.ppm;
+    const GSv = GS.filter(g => Math.hypot(g.x - mx, g.y - my) < R + g.r * 1.4); /* 1.4.12 (voce 165): con le raffiche su tutto il campo solo quelle vicine allo schermo; le altre non toccano nessuna cella, il disegno e' lo stesso */
     // sotto zoom 0,5 le increspature sfumano e sotto 0,35 non si disegnano (a zoom lontano sono migliaia di tratti illeggibili e rallentano)
     const ez = camZoom * zoomQ, ripA = clamp((ez - RIP_Z0) / (RIP_Z1 - RIP_Z0), 0, 1);
     ctx.strokeStyle = colors.ripple; ctx.lineCap = "round"; ctx.lineWidth = Math.max(0.04, 1.1 / v.ppm); ctx.globalAlpha = ripA;
@@ -207,7 +208,7 @@
       for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) for (let k = 0; k < nk; k++){
         const rx = (i + hash(i, j, k)) * cell + rippleOff[0], ry = (j + hash(j, i, k + 7)) * cell + rippleOff[1];
         let l = len * (0.5 + hash(i, k, j));
-        const gk = GS.length ? gustAt(rx, ry, GS) : 0;
+        const gk = GSv.length ? gustAt(rx, ry, GSv) : 0;
         if (gk < -0.03) l *= Math.max(0.35, 1 + gk * 4); /* 1.4.2 (voce 137, F150): nel calo l'acqua e' piu' liscia, trattini piu' corti */
         if (gk > 0.04){
           l *= 1 + gk * 2;
@@ -236,7 +237,7 @@
     }
     ctx.globalAlpha = 1;
     // raffiche: chiazze scure a gradiente, disegnate sempre (non dipendono dalle increspature)
-    for (const gg of GS){
+    for (const gg of GSv){
       ctx.save(); ctx.translate(gg.x, gg.y); ctx.rotate(to); ctx.scale(1, 1.4);
       const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, gg.r);
       if (gg.k < 0){ const c = Math.min(0.3, 0.3 * gg.life * Math.min(1, -gg.k / 0.15)); /* 1.4.2 (voce 137, F150): il calo e' una chiazza piu' chiara */

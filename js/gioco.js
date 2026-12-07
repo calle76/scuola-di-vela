@@ -13,7 +13,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.11"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.12"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -78,8 +78,42 @@
       sh: (Math.random() - 0.5) * (gustLevel === 1 ? 12 : 20), age: mature ? 3 : 0, ttl: RAFF_VITA[0] + Math.random() * RAFF_VITA[1], life: mature ? 1 : 0, calo: true });
   }
   const caliIn = () => CALI && gustZona && gustLevel;
+  /* 1.4.12 (voce 165, docs/PROPOSTA-VOCE-165.md; Ale, 7 dic: «le raffiche non possono nascere dal mare?», «su tutto il campo e sempre»): nelle regate lunghe raffiche e cali
+     nascono in punti a caso di tutto il campo, con la stessa densita' ovunque, invece che sopravento a una barca (prima del via erano tutte sulla linea: in raffica il 61% del tempo
+     contro il 47% dopo, 13 regate di Ale su 13). campo: rettangolo nelle coordinate del vento (x di traverso, y verso sottovento) allargato di CAMPO_E; dentro nascono con un ritmo
+     per metro quadro, dal bordo sopravento entrano quelle nate piu' su (eta' e durata come le avrebbero); all'apertura il campo e' gia' pieno. Forza, raggio, durata e deriva come prima.
+     RAFF_RHO: raffiche per metro quadro (ipotesi di Claude, tarata in voce 165). RAFF_CAMPO false: come la 1.4.11 */
+  let RAFF_CAMPO = true, RAFF_RHO = 1.6e-5, campo = null; /* 1.6e-5: scelta di Ale del 7 dic («come il mare»), docs/PROPOSTA-VOCE-165.md */
+  const CAMPO_E = 230;
+  const campoTtl = sb => sb ? Math.sqrt(RAFF_VITA[0] ** 2 + Math.random() * ((RAFF_VITA[0] + RAFF_VITA[1]) ** 2 - RAFF_VITA[0] ** 2)) : RAFF_VITA[0] + Math.random() * RAFF_VITA[1]; /* sb: durata pesata sulla durata, come quella delle raffiche che si trovano gia' in acqua */
+  function campoNasce(calo, xw, yw, eta){ /* eta: null = nasce adesso; altrimenti gia' in vita, con eta' a caso fino alla sua durata */
+    const ttl = campoTtl(eta !== null), age = eta === null ? 0 : Math.random() * ttl, [x, y] = fromWF(xw, yw);
+    const g = { x, y, r: RAFF_R[0] + Math.random() * RAFF_R[1], k: calo ? -(CALI_K[0] + Math.random() * CALI_K[1]) : gustLevel === 1 ? 0.2 + Math.random() * 0.2 : 0.35 + Math.random() * 0.3,
+      sh: (Math.random() - 0.5) * (gustLevel === 1 ? 12 : 20), age, ttl, life: Math.max(0, Math.min(1, age / 3, (ttl - age) / 3)) };
+    if (calo) g.calo = true; gusts.push(g);
+  }
+  function campoApri(){ /* js/regate.js, startRace, con le boe gia' messe */
+    campo = null; if (!(RAFF_CAMPO && gustZona && gustLevel && R)) return;
+    const P = R.marks.concat([R.pin, R.cb]).map(m => toWF(m.x, m.y)), X = P.map(p => p[0]), Y = P.map(p => p[1]);
+    const c = { x0: Math.min(...X) - R.up / 2 - CAMPO_E, x1: Math.max(...X) + R.up / 2 + CAMPO_E, y0: Math.min(...Y) - 150 - CAMPO_E, y1: Math.max(...Y) + 250 + CAMPO_E };
+    const area = (c.x1 - c.x0) * (c.y1 - c.y0), v = env.tws * 0.8, eT = RAFF_VITA[0] + RAFF_VITA[1] / 2;
+    c.tipi = [false].concat(caliIn() ? [true] : []).map(calo => { const rho = RAFF_RHO / (calo ? CALI_X : 1), nasc = rho / eT * area, entr = rho * v * (c.x1 - c.x0);
+      return { calo, nasc, tot: nasc + entr, t: 0, n0: rho * area }; });
+    campo = c;
+    for (const T of c.tipi){ let n = 0; for (let s = -Math.log(1 - Math.random()); s < T.n0; s -= Math.log(1 - Math.random())) n++; /* quante in acqua all'apertura: a caso, con media n0 */
+      for (let i = 0; i < n; i++) campoNasce(T.calo, c.x0 + Math.random() * (c.x1 - c.x0), c.y0 + Math.random() * (c.y1 - c.y0), 1);
+      T.t = -Math.log(1 - Math.random()) / T.tot; }
+  }
+  function campoPasso(dt){
+    const c = campo;
+    for (let i = gusts.length - 1; i >= 0; i--) if (toWF(gusts[i].x, gusts[i].y)[1] > c.y1) gusts.splice(i, 1); /* uscita sottovento dal campo: non tocca piu' nessuno */
+    for (const T of c.tipi){ T.t -= dt;
+      while (T.t <= 0){ T.t += -Math.log(1 - Math.random()) / T.tot; const x = c.x0 + Math.random() * (c.x1 - c.x0);
+        if (Math.random() * T.tot < T.nasc) campoNasce(T.calo, x, c.y0 + Math.random() * (c.y1 - c.y0), null); else campoNasce(T.calo, x, c.y0, 1); } }
+  }
   function setGusts(level, all = false, zona = false){
-    gustLevel = level; gustAll = all; gustZona = zona; gusts.length = 0;
+    gustLevel = level; gustAll = all; gustZona = zona; gusts.length = 0; campo = null;
+    if (level && zona && RAFF_CAMPO) return; /* 1.4.12 (voce 165): le raffiche iniziali le mette campoApri, quando le boe ci sono */
     /* 1.3.40 (voce 75, docs/PROPOSTA-RAFFICHE-AL-VIA.md; Lucio, 21 nov: scuffia appena dopo «Parti»): nelle regate lunghe le 4 raffiche iniziali, larghe 80-160 m, a 22-95 m
        stavano tutte sulla barca e si sommavano (vento al via 1,6-1,9 volte la media, 40 semi su 40). Ora nascono sparse come le altre (RAFF_DIST, RAFF_LAT); senza zone com'era */
     if (level){ if (zona) for (let i = 0; i < 4; i++) spawnGust(RAFF_DIST[0] + Math.random() * RAFF_DIST[1], (Math.random() - 0.5) * 90 * RAFF_LAT, true);
@@ -92,6 +126,7 @@
     for (const g of gusts){ g.x += ax * env.tws * 0.8 * dt; g.y += ay * env.tws * 0.8 * dt; g.age += dt; g.life = Math.max(0, Math.min(1, g.age / 3, (g.ttl - g.age) / 3)); }
     for (let i = gusts.length - 1; i >= 0; i--) if (gusts[i].age > gusts[i].ttl) gusts.splice(i, 1);
     if (!gustLevel) return;
+    if (campo){ campoPasso(dt); return; } /* 1.4.12 (voce 165) */
     gustTimer -= dt;
     if (gustTimer <= 0 && (CALI ? gusts.filter(g => !g.calo).length : gusts.length) < 12){
       gustTimer = (gustLevel === 1 ? 4 : 2.6) * (0.6 + Math.random() * 0.8) * (gustZona ? RAFF_INT : 1);
