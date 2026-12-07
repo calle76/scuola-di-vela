@@ -15,11 +15,14 @@ ROOT = pathlib.Path(os.environ.get("RADICE") or pathlib.Path(__file__).resolve()
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 ZZ_T, ZZ_G, POPPA_A, POPPA_KN, T_ATT = 10.0, 10.0, 120.0, 4.0, -45.0
 VATT = float(arg("--vatt")) if arg("--vatt") else None   # 114 A passo 3: V_ATT dell'esperto in nodi (solo col gioco che ha __sv.v114a)
+LUNGO = "--lungo" in sys.argv   # 7 dic (voce 114, partenza a stati, passo 0): regata lunga come quella di Ale (__sv.lungo), con le raffiche della zona
+CAMPO = arg("--campo")          # 7 dic: "on" / "off" = raffiche su tutto il campo della 1.4.12 accese o spente (__sv.raffCampo); assente = come il gioco
 
-CORSA = """([seme, liv, n5, k, vatt]) => {
+CORSA = """([seme, liv, n5, k, vatt, lungo, campo]) => {
   const sv = __sv, sel = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('change')); };
   const semina = () => (s => { Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })(seme * 7 + k);
   sv.fast(0); sel('aiLevel', liv); sel('cdSel', '180'); window.confirm = () => true; if (vatt !== null && sv.v114a) sv.v114a(true, vatt); /* 114 A passo 3: V_ATT dell'esperto */
+  if (lungo) sv.lungo = true; if (campo !== null){ if (!sv.raffCampo) throw new Error('raffCampo assente'); sv.raffCampo(campo === 'on'); } /* 7 dic, voce 114 passo 0 */
   if (sv.tor){ sv.torApri(); document.getElementById('torRit').click(); }
   semina(); sv.torApri(); document.getElementById('torGo').click();
   const T = sv.tor;
@@ -69,7 +72,7 @@ def misure(seme, liv, n5, k, r):
     out["poppa"] = round(sum(0.1 for rb in rec for q in rb if q[0] < T_ATT and q[2] > 0 and abs(q[4]) > POPPA_A and q[5] > POPPA_KN), 1)
     sparo = [min(rb, key=lambda q: abs(q[0])) for rb in rec]
     out["ySparo"] = [q[2] for q in sparo]; out["knSparo"] = [q[5] for q in sparo]; out["xSparo"] = [q[1] for q in sparo]
-    out["car"] = r["car"]; out["up"] = r["up"]; out["err"] = r.get("err"); out["vatt"] = VATT  # 1.4.1: i contatori del gioco (null prima della 1.4.1)
+    out["car"] = r["car"]; out["up"] = r["up"]; out["err"] = r.get("err"); out["vatt"] = VATT; out["lungo"] = LUNGO; out["campo"] = CAMPO  # 1.4.1: i contatori del gioco (null prima della 1.4.1)
     return out
 
 async def corri(a, z, cart):
@@ -82,7 +85,7 @@ async def corri(a, z, cart):
             liv = "principianti" if seme % 2 else "esperti"; n5 = (seme // 2) % 2 == 1; k = (seme // 4) % 2
             ctx = await br.new_context(); pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
             await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(150)
-            r = await pg.evaluate(CORSA, [seme, liv, n5, k, VATT]); await ctx.close()
+            r = await pg.evaluate(CORSA, [seme, liv, n5, k, VATT, LUNGO, CAMPO]); await ctx.close()
             m = misure(seme, liv, n5, k, r); m["errori"] = errs[-2:] if errs else []
             print(json.dumps(m, ensure_ascii=False), flush=True)
             if cart:
