@@ -1,0 +1,13 @@
+diff --git a/js/regate.js b/js/regate.js
+index 2456150..dfc3c05 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -565,7 +565,7 @@
+      o dopo SCARTO_MAX s. Solo dopo lo sparo e oltre 40 m da boa e linea (lontano98): vicino alla boa rompeva lo scenario 5 di collaudo_avversari1b.
+      Prima scansava sotto ULTIMO e tornava sopra: il 59% degli zig-zag della famiglia F2. Semi di conferma: zig-zag F2 145 -> 37, acqua libera -21%, tempo perso
+      da chi ha la precedenza +14% (accettato da Ale il 7 dic: la manovra tenuta e' quella delle regole). V114H 0: com'era fino alla 1.4.9. T_MIN_CEDO: ipotesi nostre */
+-  let V114H = 1;
++  let V114H = 0;
+   const T_MIN_CEDO = [1.5, 3]; /* secondi: principiante, esperto */
+   function esceHp(b, desired){
+     const c = b.hp114, o = c.o, s = b.S, L = BOAT.length;
