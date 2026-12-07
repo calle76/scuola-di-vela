@@ -464,3 +464,25 @@ Il banco della partenza di H3+P1 (47801640560) non era ancora finito quando ho s
 Il tempo in più non viene da pochi casi: chi cede perde in media 1,7 s in più a manovra nelle scene senza uscita per tempo massimo, 2,4 in quelle con.
 
 **Decisione di Ale (7 dic, presa dopo aver visto questi numeri):** «Se si riducono drasticamente gli zig-zag vale la pena tenerla. Se i tempi totali della regata non peggiorano significa che va bene.» Da qui Z4 e Z4b si riportano ma non bocciano; restano a bocciare T2 (arrivo mediano ±1%) e R1. C1 resta. Conferma di M1 su semi mai usati (regate 5901-6050, banco 7001-8000 e 16001-17200) e collaudi partenze e avversari in corso: giri 47832597401 (1.4.10), 47832614510, 47832629802, 47832645568, 47832660422, 47832676309.
+
+**M1 ai collaudi e M1b sui semi di conferma** (7 dic, pomeriggio). M1 fa fallire lo scenario 5 di `collaudo_avversari1b.py` (8 su 10 in Chromium, 7 su 10 in Firefox; giro 47832676309): scartata, la sua conferma è stata annullata. M1b passa i collaudi dei rivali e delle partenze in tutti e due i browser (47836694715, 47836712215).
+
+Conferma di M1b (base 1.4.10 con sonda: regate 47832597401, banco 47843233447 e 47843251971; M1b: 47836730980, 47836749363, 47836766997):
+
+| # | Soglia | 1.4.10 | M1b | Esito |
+| --- | --- | --- | --- | --- |
+| ZL acqua libera | −25% | 620 | 383 (−38%) | sì |
+| ZB boe e linee | +10% | 662 | 643 | sì |
+| ZS partenza | +10% | 2281 | 2277 | sì |
+| Z1 zig-zag F2 | non peggio | 35 | 20 | sì |
+| Z4, Z4b (si riportano) | — | 3,85 / 2,20 s | 6,13 / 3,04 s | riportati |
+| C1 contatti regate | +5% più uno | 528 | 501 | sì |
+| C1 contatti F1, F2 | idem | 29, 8 | 29, 8 | sì |
+| C1 contatti tappa 2 F3, F4, G1, G2, G3 | idem | 19, 7, 0, 142, 20 | 18, 7, 0, 142, 8 | sì |
+| C1 contatti F5 (boa, 2-3 barche) | idem (al più 46) | 43 | **49** (13 in più, 7 in meno) | **no** |
+| C2 colpe del pilota | +5% | 150 | 135 | sì |
+| C3T coppie dalle traiettorie | +20% | 629 | 574 | sì |
+| T2 arrivo mediano | ±1% | 596,5 s | 598,0 (+0,25%) | sì |
+| R1 distacco esperti | ±10% | −29,0 s | −30,5 (+5%) | sì |
+
+Chi cede secondo le regole cambia in 1 scena su 500 (F2). La tappa 2 sui semi di guardia non era stata misurata: F5 non era visibile prima.
