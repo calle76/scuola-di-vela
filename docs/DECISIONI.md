@@ -298,3 +298,4 @@ Da prendere **prima** di cominciare il livello a cui servono.
 - **7 dic 2026 (Ale), voce 114:** «procedi come credi»: provata H4 (H3 + decisione bloccata solo dopo il via e lontano da boe e linea). Esito: non entrata (`PROPOSTA-VOCE-114.md`).
 - **7 dic 2026 (Ale), voce 114:** «prosegui pure, hai tutta la mattina per testare e cercare fonti»: coppie dalle traiettorie, fonti COLREG, H5, sonda della distanza da boa e linea. Esito in `PROPOSTA-VOCE-114.md`.
 - **7 dic 2026 (Ale), voce 114:** «Ok procedi» e «Prosegui proviamo»: sonda per zona, casi ricostruiti, P1-P3 sulla partenza. Esito: nessuna entrata (`PROPOSTA-VOCE-114.md`).
+- **7 dic 2026 (Ale), voce 114:** «Soglie divise per zona»: partenza, boe e linee, acqua libera; scritte da Claude dopo i semi di guardia e valide solo sui semi di conferma. Esito: nessuna candidata passa (`PROPOSTA-VOCE-114.md`).

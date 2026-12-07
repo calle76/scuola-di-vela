@@ -384,3 +384,29 @@ P3 (`p3.patch`: il lato si aggiorna una volta sola, quando la barca taglia la li
 Z2 si riporta ancora, com'è, senza soglia. C1 «oltre a un contatto» vuol dire che un solo contatto in più non basta a bocciare una famiglia piccola (F2 ha 11 contatti: +1 è +9%): aggiunta dichiarata ora, prima di misurare sui semi di conferma.
 
 **Candidate** (scelte prima di misurare): H3 (`h3z.patch`: la memoria per chi ha la precedenza oltre 40 m da boa e linea, con la sonda per zona), P1 (`p1.patch`: chi aspettava parte allo sparo), H3+P1 (`h3p1.patch`).
+
+**Esito sui semi di conferma** (regate 5601-5750, banco 4001-5000 e 14801-16000; giri: base s3 47801507074, H3 47801519276, P1 47801535592, H3+P1 47801549696; banco H3 47801563683, 47801578847; P1 47801595619, 47801609336; H3+P1 47801624075; collaudi H3+P1 partenze 47801655759 e avversari 47801670434, verdi; quelli di H3 e di P1 erano già verdi). La sonda non cambia la regata (N1 identici).
+
+| # | Soglia | 1.4.9 | H3 | P1 | H3+P1 |
+| --- | --- | --- | --- | --- | --- |
+| ZL acqua libera | −40% | 996 | 783 (−21%) **no** | 925 (−7%) **no** | 720 (−28%) **no** |
+| ZB boe e linee | +10% | 671 | 689 (+3%) sì | 728 (+8%) sì | 736 (+10%) sì, al limite |
+| ZS partenza | +10% | 2216 | 2216 (0%) sì | 2301 (+4%) sì | 2300 (+4%) sì |
+| Z2 (solo riportato) | — | 3883 | 3688 (−5%) | 3954 (+2%) | 3756 (−3%) |
+| Z1 zig-zag F2 | −60% | 145 | 37 (−74%) sì | 145 | 37 (−74%) sì |
+| Z4 perso da chi cede F2 | +10% | 4,69 s | 3,81 sì | 4,69 sì | 3,81 sì |
+| Z4b perso da chi ha la precedenza F2 | +10% | 1,85 s | 2,11 (+14%) **no** | 1,85 sì | 2,11 (+14%) **no** |
+| C1 contatti (F1, F2, F3, F4, F5, regate) | +5% | 16, 16, 8, 11, 58, 529 | 16, 16, 8, 11, 55, 515 sì | uguali, 505 sì | 16, 16, —, —, —, 499 sì |
+| C2 colpe del pilota | +5% | 142 | 138 sì | 135 sì | 130 sì |
+| C3T coppie dalle traiettorie | +20% | 590 | 624 (+6%) sì | 564 sì | 637 (+8%) sì |
+| T2, R1 | ±1%, ±10% | 595,5 s, −30,6 s | 594,1, −29,4 sì | 595,5, −30,1 sì | 595,2, −30,8 sì |
+| V collaudi | verdi o noti | | sì | sì | sì |
+
+Il banco della partenza di H3+P1 (47801640560) non era ancora finito quando ho scritto: non cambia la conclusione.
+
+**Cosa dice:** nessuna passa. H3 conferma sui semi nuovi quello che faceva sui semi di guardia (F2 −74%, nessun danno, Z4b +14%), ma in acqua libera toglie solo il 21%: il resto dell'acqua libera è di **chi deve cedere** (sonda del 7 dic: 626 su 911 in acqua libera), e l'unico modo provato per toglierlo (la decisione bloccata, H4 e H5) costa molto tempo (+40% e oltre a chi cede). P1 non serve: nella partenza non toglie niente.
+
+**Decisione che spetta ad Ale** (è di gusto, non tecnica): quanto tempo può perdere una barca che cede per non zig-zagare. Le fonti (F181, COLREG 8 e 16) chiedono una manovra presto e decisa, e una manovra decisa costa tempo; la soglia Z4 (+10%) è nostra. Tre strade:
+- (a) far entrare **H3 da sola** accettando Z4b +14% e un acqua libera −21% invece di −40%: meno zig-zag, nessun danno misurato;
+- (b) provare H4 sui semi di conferma accettando un tempo perso più alto per chi cede (si scriverebbe prima la soglia nuova, per esempio +50%, e il motivo);
+- (c) fermare la 114 qui.
