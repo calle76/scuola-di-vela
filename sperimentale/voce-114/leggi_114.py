@@ -47,7 +47,7 @@ def regate(f):
 def regate2(fb, fv):
     for nome, f in (("base", fb), ("var", fv)):
         D = regate(f); s = D["sum"] or {}
-        print(f"{nome}: regate {s.get('regate')}, contatti {D['cont']}, colpe del pilota {D['pil']}, coppie dopo il via {s.get('coppie_dopo_via')}, non arrivati {s.get('non_arrivati')},"
+        print(f"{nome}: regate {s.get('regate')}, contatti {D['cont']}, colpe del pilota {D['pil']}, coppie dopo il via {s.get('coppie_dopo_via')} (dalle traiettorie {s.get('coppieT')}, {s.get('coppieT_s')} s, con una che cede {s.get('coppieT_cede')}), non arrivati {s.get('non_arrivati')},"
               f" zig-zag di rotta {D['zr']} (prima del via {D['zrPre']}), zig-zag vecchio {D['zz'] + D['zzPre']} (prima {D['zzPre']}),"
               + (f" R1 {statistics.mean(D['r1']):.1f} s su {len(D['r1'])}" if D["r1"] else " R1 -"))
     print("arrivo mediano: si legge dalle righe M4 dei pezzi (una per pezzo):", end=" ")
