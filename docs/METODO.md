@@ -201,3 +201,8 @@ Le «coppie dopo il via» contavano solo i rivali che sapevano di cedere: la dec
 ## Prima di leggere una traccia, controllare nel codice il verso delle coordinate; e tre semi non bastano per scegliere (7 dicembre 2026)
 
 Ho riportato ad Ale quattro barche «partite in anticipo» che erano invece regolari: avevo supposto che il lato giusto della linea avesse y negativo, e nel gioco è il contrario (`b.ocs` scatta con `wy <= 0`). E P1 sul PC dimezzava gli zig-zag su tre semi (54 → 27) e nelle 450 regate non cambiava niente. **Applicato subito:** in ogni lettura di traccia si cita la riga di codice che fissa il verso; una prova sul PC serve solo a vedere che il codice gira, la decisione di lanciare si prende guardando i casi ricostruiti (sono spariti?), non il conto su pochi semi.
+
+## Sui semi di guardia si misurano tutte le famiglie che si misureranno in conferma (7 dicembre 2026)
+
+M1b è stata scelta sui semi di guardia misurando regate e banco tappa 1, ma non la tappa 2; in conferma la famiglia della boa (F5) è uscita fuori soglia, e a quel punto non si poteva più correggere senza consumare semi nuovi. Insieme: la base della conferma (la versione in uso sugli stessi semi) si lancia nello stesso momento della variante, non dopo. **Applicato:** da oggi i giri di guardia comprendono banco tappa 1, tappa 2 e regate, per la base e per ogni variante, lanciati insieme.
+
