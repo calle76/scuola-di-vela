@@ -33,6 +33,11 @@ CORSA = A["CORSA"].replace("while (R.t < 1500 && R.phase !== 'done'){ if (R.boat
   " const ok = o && Math.hypot(o.S.x - b.S.x, o.S.y - b.S.y) < 12.6 && Math.abs(norm180(o.S.h - b.S.h)) < 20; b.__cp = ok && b.__ck === k ? (b.__cp || 0) + 1 : ok ? 1 : 0; b.__ck = k; if (b.__cp >= 10) cop.add(k); if (b.__cp === 10 && R.t >= 0){ window.__copDopo++; (window.__ep = window.__ep || []).push({ t: Math.round(R.t), b: b.name, o: o.name, leg: b.leg, oleg: o.leg, d: +Math.hypot(o.S.x - b.S.x, o.S.y - b.S.y).toFixed(1), twa: Math.round(norm180(windAt(b.S.x, b.S.y).twd - b.S.h)), otwa: Math.round(norm180(windAt(b.S.x, b.S.y).twd - o.S.h)), u: +b.S.u.toFixed(1), ou: +o.S.u.toFixed(1) }); } });").replace("return { fin: R.boats[0].fin };",
   "return { finP: R.boats[0].fin, liv: R.liv, zr: R.zzR || [], err: R.boats.slice(1).map(b => b.err || null), log: R.contLog || [], fin: R.boats.slice(1).map(b => b.fin), fuori: R.boats.slice(1).filter(b => b.fuori).length, piant: window.__piant, coppie: window.__cop.size, copDopo: window.__copDopo, copT: window.__ct || { n: 0, s: 0, ced: 0 }, fermi: window.__fe || [], bol: (window.__bolT || []).slice(1), cz: (window.__czOut || []).slice(1).map(c => [+c.cede.toFixed(1), c.vir]), ep: window.__ep || [], lib: R.nLibera || 0, ins: R.nInsegue || 0 };")
 CORSA = CORSA.replace("if (acc >= 1){ acc = 0;", "if (acc >= 1){ acc = 0; (window.__pb = window.__pb || []).push({ t: R.t, p: R.boats.map(b => [b.S.x, b.S.y, b.S.h]) }); if (window.__pb.length > 32) window.__pb.shift();", 1)
+# 7 dic notte (voce 114, partenza a stati, passo 1, metro S1/S2): per ogni rivale i secondi (campione ogni secondo) sotto 1 nodo fra 0 e 60 s dallo sparo,
+# anche non di fila, e l'ultimo di quei secondi; riga FERMO60 per chi ne ha più di 20 (il caso della Grigia, regata di Ale del 7 dic 20:09).
+CORSA = CORSA.replace("if (acc >= 1){ acc = 0;", "if (acc >= 1){ acc = 0; if (R.t >= 0 && R.t <= 60){ const f6 = window.__f6 || (window.__f6 = R.boats.map(() => ({ s: 0, u: -1 }))); R.boats.forEach((b, i) => { if (i && b.fin === null && !b.dnf && b.S.u < 0.5144){ f6[i].s++; f6[i].u = Math.round(R.t); } }); }", 1)
+CORSA = CORSA.replace("return { finP:", "return { f60: (window.__f6 || []).map((f, i) => i && f.s > 20 ? { b: R.boats[i].name, s: f.s, ultimo: f.u, st: R.boats[i].st114 || null } : null).filter(Boolean), finP:", 1)
+assert "__f6" in CORSA and "f60:" in CORSA
 assert "__piant" in CORSA and "__pb" in CORSA and "e.dietro" in CORSA and "contLog" in CORSA and "__cop" in CORSA and "cop.add" in CORSA
 
 # 23 nov (voci 4B e 3 insieme, docs/PROPOSTA-COPPIE.md §15): configurazioni come elenco di pezzi uniti da «+»: off; m4 / m8 / m12 (versione B intera, RINVIO_MAX);
@@ -76,6 +81,7 @@ async def main():
                     print("FIN", s, k, json.dumps({"liv": r["liv"], "pil": r["finP"], "riv": r["fin"]}), flush=True)
                     print("ZZ", s, k, json.dumps({"zr": r["zr"], "zzPre": sum((e or {}).get("zzPre", 0) for e in r["err"]), "zz": sum((e or {}).get("zz", 0) for e in r["err"])}), flush=True)
                     for e in r["fermi"]: print("FERMO", s, k, json.dumps(e), flush=True)
+                    for e in r.get("f60", []): print("FERMO60", s, k, json.dumps(e), flush=True)
                     print("BOL", s, k, json.dumps(r["bol"]), json.dumps(r["cz"]), flush=True)
                     for e in r["ep"]: print("EP", s, k, json.dumps(e), flush=True)
             out = {"conf": conf, "semi": f"{SEMI[0]}-{SEMI[-1]}", "regate": NK * len(SEMI), "lungo": LUNGO, "M1": m1, "M2": m2, "M3": m3, "M4": round(statistics.median(arrivi), 1) if arrivi else None,

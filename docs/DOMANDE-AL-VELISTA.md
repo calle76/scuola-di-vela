@@ -37,6 +37,7 @@
 | ★12 | In una flotta di club è normale che una barca su 5-10 parta in anticipo | | quante, a occhio? |
 | 13 | Prima del via chi deve lasciare strada di solito rallenta o poggia, più che virare | | |
 | 14 | Nei bordi di bolina un buon timoniere vira più per i salti che «a tempo» o per arrivare alla layline | | |
+| 13b | Prima del via, in una flotta di club, gli esperti si toccano meno dei principianti (anche se stanno più vicini alla linea e più stretti) | | o si toccano quanto gli altri ma partono meglio? (aggiunta il 7 dic, voce 114) |
 | 15 | Un timoniere esperto stringe il vento qualche grado più di un principiante (nel gioco circa 45° contro 49-54°) | | quanti gradi di differenza? |
 
 ### Barca (deriva singola) e manovre: dubbi vecchi senza fonte

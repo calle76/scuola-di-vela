@@ -1,0 +1,1 @@
+passo0 F6L --lungo, gioco=1.4.11 patch=1.4.12 (campo.patch), semi di guardia 29001-30200 (conferma 30201-31400 non toccati) 47934452453
