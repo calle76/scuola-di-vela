@@ -116,6 +116,26 @@ def dove(f):  # h5s.patch: per gli zig-zag dopo il via di chi deve cedere, quant
     n = sum(C.values()); print(f"zig-zag dopo il via di chi deve cedere: {n}")
     for k, v in sorted(C.items()): print(f"    {v:5d} ({100 * v / n:4.0f}%)  classe {k[0]}, {k[1]}, decisione {k[2]}")
 
+def zona(f):  # s3.patch: zig-zag dopo il via per zona (boa verso cui va, boa appena girata, linea, acqua libera; 40 m come lontano98) e per chi crede di cedere; stampa 12 casi alla boa
+    C = collections.Counter(); casi = []
+    for r in open(f, encoding="utf-8"):
+        if not r.startswith("ZZ "): continue
+        _, s, k, j = r.split(" ", 3)
+        for q in json.loads(j)["zr"]:
+            z = q[2] if len(q) > 2 else None
+            if q[0] < 0 or not z or "dm" not in z: continue
+            zo = "boa davanti" if z["dm"] is not None and z["dm"] < 40 else "boa appena girata" if z["pm"] is not None and z["pm"] < 40 else "linea" if z["dl"] < 40 else "acqua libera"
+            chi = "cede spento" if z.get("hp") is None else "ha la precedenza" if z["hp"] >= 0.5 else "deve cedere"
+            C[(zo, chi, classe(z)[:1])] += 1
+            if zo == "boa davanti" and len(casi) < 12 and z["ob"] and z["ob"][3] == 0: casi.append((s, k, q[0], q[1], zo, chi, classe(z), z))
+    n = sum(C.values()); print(f"zig-zag dopo il via: {n}")
+    tot = collections.Counter()
+    for (zo, chi, cl), v in C.items(): tot[zo] += v
+    for zo, v in tot.most_common(): print(f"  {zo}: {v} ({100 * v / n:.0f}%)")
+    for k, v in sorted(C.items()): print(f"    {v:5d}  {k[0]}, {k[1]}, classe {k[2]}")
+    print("casi alla boa (seme, regata, t, barca):")
+    for c in casi: print("  ", c[:7], {x: c[7][x] for x in ("dm", "lg", "ob", "oo", "sc", "rf", "st")})
+
 def zz(f):
     G = collections.defaultdict(collections.Counter)
     for r in open(f, encoding="utf-8"):
@@ -139,3 +159,4 @@ if __name__ == "__main__":
     elif c == "zz": zz(sys.argv[2])
     elif c == "s3": s3(sys.argv[2])
     elif c == "dove": dove(sys.argv[2])
+    elif c == "zona": zona(sys.argv[2])
