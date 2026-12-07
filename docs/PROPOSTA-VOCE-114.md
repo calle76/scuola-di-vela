@@ -535,3 +535,22 @@ Lettura: la memoria toglie contatti e zig-zag, ma tiene la barca nella manovra q
 **S3 sui semi di guardia: non passa** (regate 47879636083, F6L 47879661129; collaudi 47879688338 partenze **rosso**: 2 rivali non partiti entro 60 s in Chromium, 2 in Firefox; `avversari1b` e `avversari_deriva` verdi). Contro la 1.4.11: zig-zag in partenza 2232 → 1868 (**−16%**, soglia −25%), contatti regate 437 → 369, colpe 126 → 100, «fuori» 185 → 209 (**+13%**, soglia +10% più uno), arrivo 595,4 → 597,2 s; F6L: contatti prima del via 1569 → 1175, da 0 a 15 s 415 → 357, zig-zag prima del via 5479 → 3254, anticipate 13,2% → 13,0%, partite entro 15 s 81,9% → 81,1%. Fuori soglia: ZS, P1 e K. Come scritto, mi fermo: nessuna delle tre passa; la conferma non si fa.
 
 **Bilancio (Claude):** prima del via la memoria toglie un quarto dei contatti e quasi metà degli zig-zag senza toccare le partenze anticipate (S3); quello che resta rotto sono pochi rivali che non partono e lo zig-zag dei primi 30 s, dove la memoria accanto alla linea fa danni (S1, S2). La memoria da sola non sa quando la barca deve smettere di scansare per partire: è il lavoro della guida «a stati» (aspetto, mi avvicino, parto), più grosso.
+
+## Proposta B: la memoria vicino alle boe (7 dicembre 2026, sera; Ale: «come credi meglio tu»)
+
+Con la 1.4.11 i contatti nelle scene della boa con 2 o 3 barche (F5) sono saliti da 43 a 49: la memoria, accesa fino a 40 m dalla boa, cambia come le barche ci arrivano. Prima cosa della tappa: riportarli dove erano, senza perdere quello che la 1.4.11 ha dato. Due prove, che cambiano solo la distanza dalla boa sotto cui la memoria si spegne (la linea resta com'è):
+
+- **B60** (`b60.patch`): 60 m. **B80** (`b80.patch`): 80 m. Ipotesi di Claude: una barca a 4-5 nodi fa 40 m in circa 8-10 s, il tempo in cui si decide l'avvicinamento alla boa.
+
+**Criteri** (soglie di Claude, scritte prima di misurare; base: 1.4.11 con la sonda `s5`, e per F5 anche la 1.4.10 con la sonda `s4` sugli stessi semi):
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| B1 | contatti F5 | al più quelli della 1.4.10 sugli stessi semi, +5% più uno |
+| ZB | zig-zag boe e linee (regate) | al più +10% sulla 1.4.11 |
+| ZL | zig-zag in acqua libera | al più +10% sulla 1.4.11 |
+| C1 | contatti: regate, F1 F2, tappa 2, tappa 3 | ognuno al più +5% più uno sulla 1.4.11 |
+| C2, T2, R1 | colpe del pilota; arrivo mediano; distacco esperti | +5%; ±1%; ±10% |
+| K | `avversari1b`, `avversari_deriva`, `giri_avversari` | verdi in Chromium e Firefox |
+
+**Semi nuovi** (mai usati): guardia regate 7701-7850, banco tappa 1 53001-54000, tappa 2 51001-52200, tappa 3 55001-55600; conferma regate 7851-8000, tappa 1 54001-55000, tappa 2 52201-53400, tappa 3 55601-56200. Si conferma la migliore che passa; se nessuna passa mi fermo.
