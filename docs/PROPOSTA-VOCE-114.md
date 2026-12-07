@@ -444,3 +444,23 @@ Il banco della partenza di H3+P1 (47801640560) non era ancora finito quando ho s
 **Ordine:** (0) sonda: durata delle manovre di chi cede in F2 con la `t1`, per controllare l'ipotesi del punto 4; (1) M senza il punto 4; (2) M con il punto 4; tutte e due misurate insieme sui semi di guardia; (3) la migliore sui semi di conferma.
 
 **Rischi:** barche che restano affiancate a lungo (C3T); contatti se si smette troppo presto; chi deve cedere a una barca e ne incontra una terza mentre ricorda la prima (oggi la scelta della barca più vicina nel tempo si rifà a ogni passo; con la memoria no: si esce se una terza barca diventa più vicina nel tempo di metà).
+
+**M1 e M1b sui semi di guardia** (giri: 1.4.10 con sonda `s4.patch` 47821758695 e banco 47821801222; M1 47821774660 e 47821816834; M1b 47821788173 e 47821834193). Controllo dell'ipotesi del punto 4, sul PC (40 scene) e su GitHub (1000): le manovre ricordate finiscono quasi tutte perché l'altra è passata (F1 591, F2 347), per tempo massimo solo 62 in F2: **ipotesi smentita**, il punto 4 (navigare paralleli) non si prova. M1b (scarto scelto ogni volta da capo) è peggio di M1 in tutto e si scarta.
+
+| # | Soglia | 1.4.10 | M1 | Esito |
+| --- | --- | --- | --- | --- |
+| ZL acqua libera | −25% | 675 | 294 (−56%) | sì |
+| ZB boe e linee | +10% | 629 | 574 (−9%) | sì |
+| ZS partenza | +10% | 2124 | 2124 | sì |
+| Z1 zig-zag F2 | non peggio | 34 | 20 | sì |
+| Z4 perso da chi cede F2 | +15% | 3,55 s | 6,38 (+80%) | **no** |
+| Z4b perso da chi ha la precedenza F2 | +10% | 2,22 s | 3,00 (+35%) | **no** |
+| C1 contatti F1, F2, regate | +5% oltre un contatto | 26, 11, 479 | 28, 12, 443 | **no** per F1 (+2) |
+| C2 colpe del pilota | +5% | 131 | 118 | sì |
+| C3T coppie dalle traiettorie | +20% | 621 | 538 | sì |
+| T2 arrivo mediano | ±1% | 594,1 s | 595,3 (+0,2%) | sì |
+| R1 distacco esperti | ±10% | −29,6 s | −31,4 | sì |
+
+Il tempo in più non viene da pochi casi: chi cede perde in media 1,7 s in più a manovra nelle scene senza uscita per tempo massimo, 2,4 in quelle con.
+
+**Decisione di Ale (7 dic, presa dopo aver visto questi numeri):** «Se si riducono drasticamente gli zig-zag vale la pena tenerla. Se i tempi totali della regata non peggiorano significa che va bene.» Da qui Z4 e Z4b si riportano ma non bocciano; restano a bocciare T2 (arrivo mediano ±1%) e R1. C1 resta. Conferma di M1 su semi mai usati (regate 5901-6050, banco 7001-8000 e 16001-17200) e collaudi partenze e avversari in corso: giri 47832597401 (1.4.10), 47832614510, 47832629802, 47832645568, 47832660422, 47832676309.
