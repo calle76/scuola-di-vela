@@ -64,3 +64,11 @@ Banco F6L con la regata lunga (`--lungo`), semi di guardia 29001-30200 (1200 sce
 | nodi mediani allo sparo, 3 / 5 rivali | 4,8-4,9 / 1,0-1,5 | 4,8-4,9 / 1,0-1,3 |
 
 Le raffiche sparse tolgono un decimo dei contatti prima del via, più agli esperti (−14%) che ai principianti (−4%). **P1b ora è vero già nella base:** gli esperti si toccano meno dei principianti, con 3 e con 5 rivali. Da notare: **con 5 rivali la barca mediana allo sparo va a 1-1,3 nodi** e un rivale su quattro non parte entro 15 s; è la flotta ammassata sulla linea, la stessa delle partenze «disastrose» di Ale. La base dei criteri è la colonna 1.4.12.
+
+## Passo 1, misurato (8 dic 2026): lo SBLOCCO non entra, il metro non vede il caso
+
+Patch `sperimentale/voce-114-partenza/sblocco.patch` (T_SBL 8/5 s, sotto 1 nodo si conta, sopra 3 si esce, bolina larga a ai.up + 20°, solo dopo lo sparo: prima del via chi aspetta fermo vicino alla linea lo fa apposta, scelta dichiarata). Giri 47944105650 (regate intere, semi 31001-31150, 450 regate) e 47944124414 (F6L lungo, semi 29001-30200).
+
+- **S2 non passa:** sulla 1.4.12 il metro FERMO60 (più di 20 s sotto 1 nodo nei primi 60 s dopo lo sparo) trova **0 casi in 450 regate** (soglia: almeno 20). Il metro misura davvero: con la soglia a 0 s, sul seme 31001, vede le barche al passaggio (1 s ciascuna). Il caso della Grigia (Ale, 7 dic 20:09) nelle regate simulate col pilota non si presenta.
+- **Lo SBLOCCO quasi non scatta:** F6L identico salvo una barca (partite entro 15 s 3916 → 3917, anticipate 659 → 660); regate intere: contatti 427 → 428, non arrivati 499 → 505, arrivo mediano 604,0 s uguale.
+- **Decisione (mia, dichiarata):** lo SBLOCCO non entra; un rimedio a un caso che non si riesce a riprodurre non si misura. Il caso della Grigia resta un'osservazione: se ricapitasse in una regata di Ale o Lucio, il file della regata dà il seme per riprodurlo. Si passa al passo 2, che attacca quello che il passo 0 ha visto davvero: la flotta ammassata sulla linea con 5 rivali (1-1,3 nodi allo sparo, un rivale su quattro non parte entro 15 s).
