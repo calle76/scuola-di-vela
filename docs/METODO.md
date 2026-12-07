@@ -197,3 +197,7 @@ Nella famiglia F2 il 59% degli zig-zag era di chi ha la precedenza, e su quello 
 ## Un criterio letto dallo stato della guida si sposta quando la guida cambia (7 dicembre 2026)
 
 Le «coppie dopo il via» contavano solo i rivali che sapevano di cedere: la decisione bloccata le faceva crescere da 25 a 226 senza che le barche stessero affiancate di più (dalle traiettorie: 565 → 537). Per giorni H3+T1 e H4 sono sembrate peggiori per questo. **Applicato subito:** prima di usare un criterio su una variante, controllare se legge una variabile che la variante cambia; se sì, affiancargli un conto dalle sole traiettorie (coppieT in `misura_114.py`).
+
+## Prima di leggere una traccia, controllare nel codice il verso delle coordinate; e tre semi non bastano per scegliere (7 dicembre 2026)
+
+Ho riportato ad Ale quattro barche «partite in anticipo» che erano invece regolari: avevo supposto che il lato giusto della linea avesse y negativo, e nel gioco è il contrario (`b.ocs` scatta con `wy <= 0`). E P1 sul PC dimezzava gli zig-zag su tre semi (54 → 27) e nelle 450 regate non cambiava niente. **Applicato subito:** in ogni lettura di traccia si cita la riga di codice che fissa il verso; una prova sul PC serve solo a vedere che il codice gira, la decisione di lanciare si prende guardando i casi ricostruiti (sono spariti?), non il conto su pochi semi.

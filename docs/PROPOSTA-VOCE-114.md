@@ -317,3 +317,42 @@ Non entra.
 - (a) dividere «vicino» in boa e linea (la sonda può dirlo) e guardare a mano una decina di zig-zag alla boa con la moviola, prima di scrivere una regola;
 - (b) rivedere con Ale le soglie Z2 (−40% sulle regate intere: forse da dividere fra acqua libera e zona della boa) e Z4 (+10%: le fonti chiedono una manovra decisa, che costa tempo). Una soglia cambiata va confermata su semi mai guardati;
 - (c) H3 da sola (la memoria per chi ha la precedenza lontano da boa e linea) è l'unica variante senza costi eccetto Z4b (+14%) e Z2: se Ale accetta Z4b, potrebbe entrare da sola come primo passo.
+
+## 7 dicembre, terza parte (via di Ale «Ok procedi», poi «Prosegui proviamo»): dove stanno gli zig-zag, e la partenza
+
+**Sonda s3** (`s3.patch`, solo `#collaudo`; regate identiche al bit alla 1.4.9; giri 47779311911 e 47780524009; lettore `leggi_114.py zona`). Zig-zag dopo il via nelle regate intere, per zona (40 m come la regola della voce 98):
+
+| Zona | Zig-zag |
+| --- | --- |
+| entro 40 m dall'asse della linea | 984 (37%) |
+| acqua libera | 911 (34%) |
+| boa verso cui va | 403 (15%) |
+| partita in anticipo negli ultimi 15 s | 245 (9%) |
+| boa appena girata | 110 (4%) |
+
+Per tempo: **1085 zig-zag su 2653 avvengono nei primi 30 s dopo il via** (193 di barche partite in anticipo). Con i 1041 prima del via, la partenza fa il 57% di tutti gli zig-zag delle regate intere.
+
+**Sei casi ricostruiti** (`traccia_114.py`, che rigioca la regata con la sonda e registra ogni 0,5 s; casi scelti a caso col seme 114). *Correzione:* in un primo rapporto ad Ale avevo letto i quattro casi di partenza come barche partite in anticipo; avevo sbagliato il verso della linea (nel gioco il lato giusto ha y positivo). Sono barche **regolari**, 1,5-10 m dietro la linea e dentro gli estremi, quasi ferme allo sparo. La causa, letta nel codice: chi allo sparo non aveva ancora deciso di partire (aspettava che un'altra liberasse la rotta, `rinvioVia`) esce dal blocco della partenza, che vale solo prima del via o per chi è già partito (`(R.t < 0 || b.goStart)`), e passa alla guida generale; questa punta a un punto 25 m oltre la linea e spesso sceglie l'altra bolina, cioè di virare da ferma. Il blocco per poca velocità la fa prima poggiare, poi vira, poi incontra le altre e cede: lo zig-zag. I due casi alla boa sono invece un vero «cede acceso e spento»: la barca vuole virare per la boa, una rivale con la precedenza è a 15 m, e la guida passa a ogni istante da «cedo» a «non cedo».
+
+**P1** (`p1.patch`): allo sparo chi è dietro la linea, regolare e dentro gli estremi, e non aveva ancora deciso di partire, parte subito con la rotta di partenza. Criteri scritti prima di misurare: **ZP** zig-zag nei primi 30 s dopo il via −40%; Z2 come sempre (−40% sulle regate intere, riportato com'è); C1 contatti +5%; C2 colpe del pilota +5%; C3T coppie dalle traiettorie +20%; T2 arrivo mediano ±1%; R1 ±10%; collaudi partenze e avversari verdi o noti. Prova sul PC (semi 5001-5003, 9 regate): zig-zag nei primi 30 s da 54 a 27.
+
+**Esito di P1, P2, P1+P2, P3** (giri: P1 regate 47792660746, banco della partenza 47792673595, banco 47792689567, partenze 47792705659, avversari 47792719790; P2 47795500733, 47795514064, 47795526806, 47795542066; P1+P2 47795556319, 47795569328, 47795581931, 47795596897). Riferimento per le coppie dalle traiettorie: la 1.4.9 del giro 47769903271.
+
+| # | Soglia | 1.4.9 | P1 | P2 | P1+P2 |
+| --- | --- | --- | --- | --- | --- |
+| ZP zig-zag nei primi 30 s | −40% | 1085 | 1089 (0%) **no** | 828 (−24%) **no** | 828 (−24%) **no** |
+| Z2 zig-zag regate intere | −40% | 3694 | 3661 (−1%) **no** | 3632 (−2%) **no** | 3859 (+4%) **no** |
+| C1 contatti regate | +5% | 481 | 467 sì | 442 sì | 436 sì |
+| C2 colpe del pilota | +5% | 125 | 118 sì | 123 sì | 116 sì |
+| C3T coppie dalle traiettorie | +20% | 565 | 574 sì | 665 (+18%) sì | 714 (+26%) **no** |
+| T2 arrivo mediano | ±1% | 595,0 s | 595,5 sì | 593,2 sì | 599,8 sì |
+| R1 distacco esperti | ±10% | −31,2 s | −30,8 sì | −33,4 sì | −31,4 sì |
+| banco della partenza (F3-F5, G1-G3) | contatti +5% | | identici | identici | identici |
+| partenze | verdi o noti | | sì | **no**: 4 barche dei principianti non partono entro 60 s (Chromium), 1 in Firefox | **no**, idem |
+| avversari | verdi o noti | | sì | sì | sì |
+
+P3 (`p3.patch`: il lato si aggiorna una volta sola, quando la barca taglia la linea) provata solo sul PC, semi 5001-5003 (9 regate): zig-zag nei primi 30 s da 54 a 50, contatti da 13 a 12; non mandata su GitHub perché non può avvicinarsi al −40%.
+
+**Cosa dice:** nessuna entra; il gioco resta alla 1.4.9. P1 corregge un difetto vero (chi allo sparo stava aspettando non «partiva» più) ma pesa pochissimo nelle 450 regate: i tre semi provati sul PC (54 → 27) non erano rappresentativi, e il PC e GitHub danno lo stesso numero su quei semi. P2 toglie un quarto degli zig-zag dei primi 30 s ma ne fa nascere altrettanti dopo, e lascia ferme dietro la linea alcune barche dei principianti: il lato «vecchio» durante l'avvicinamento non era solo un difetto, serviva alla partenza. Lo zig-zag dei primi 30 s ha più cause (partenza ritardata, lato vecchio, virate appena tagliata la linea in mezzo alle altre, cedimenti con le barche vicine), nessuna da sola grande.
+
+**Proposta di Claude per il passo dopo (decide Ale):** fermare qui la ricerca di varianti per lo zig-zag e decidere sui criteri. Il −40% sulle regate intere si è rivelato fuori portata per ogni correzione locale provata (otto varianti in un giorno, la migliore −37% con costi alti). Due strade: (a) riscrivere la soglia per zona (acqua libera, boa, partenza) con soglie scritte prima e confermate su semi nuovi, e far entrare le correzioni che la passano in acqua libera (H3, eventualmente P1 che non costa niente); (b) mettere la 114 in pausa e passare alla voce dopo di `DA-FARE.md`.
