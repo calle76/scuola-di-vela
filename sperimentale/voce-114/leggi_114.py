@@ -77,9 +77,34 @@ def t1(f):
     tutti = sum(1 for s in F2 for x in "AB" if s[x].get("zigzag") and s[x].get("zigzagR", 0) > 0)
     print(f"F2: {len(F2)} scene; zig-zag vecchio {len(vec)} barche, di rotta {len(nuo)} barche (soglia >= 100); vecchi ritrovati dal nuovo {tutti} ({100 * tutti / len(vec):.0f}%, soglia 80%)" if vec else "nessuno zig-zag vecchio")
 
+# Sonda dello zig-zag (idea 1, 7 dic): classi in quest'ordine, scritte prima di misurare: 1 correzioni dopo (ft >= 0,2), 2 guida di base (r0 >= 10°),
+# 3 cede acceso e spento (oo >= 2), 4 scarto rifatto (fc >= 0,8 e sc >= 2), 5 altro. Causa trovata: una classe >= 50% in F2.
+def classe(z):
+    if z is None: return "senza riassunto"
+    if z["ft"] >= 0.2: return "1 correzioni dopo (" + z["tg"] + ")"
+    if z["r0"] >= 10: return "2 guida di base"
+    if z["oo"] >= 2: return "3 cede acceso e spento"
+    if z["fc"] >= 0.8 and z["sc"] >= 2: return "4 scarto rifatto"
+    return "5 altro"
+
+def zz(f):
+    G = collections.defaultdict(collections.Counter)
+    for r in open(f, encoding="utf-8"):
+        if r.startswith("SCENA "):
+            s = json.loads(r[6:]); L = [(s["fam"] + (" ha la precedenza" if z[1] == s.get("ha0") else " deve cedere" if s.get("ha0") else " precedenza ?"), z[2] if len(z) > 2 else None) for z in s.get("zr", [])]
+        elif r.startswith("{") and '"zzR"' in r: continue  # F6L: i riassunti sono nella riga grezza solo se il lettore li tiene (vedi sotto)
+        elif r.startswith("ZZ "): z = json.loads(r.split(" ", 3)[3]); L = [("regate " + ("prima" if q[0] < 0 else "dopo"), q[2] if len(q) > 2 else None) for q in z["zr"]]
+        elif r.startswith("ZRF "): q = json.loads(r[4:]); L = [("F6L " + ("prima" if q[0] < 0 else "dopo"), q[2] if len(q) > 2 else None)]
+        else: continue
+        for fam, z in L: G[fam][classe(z)] += 1
+    for fam, C in sorted(G.items()):
+        n = sum(C.values()); print(f"{fam}: {n} zig-zag")
+        for k, v in sorted(C.items()): print(f"    {v:5d} ({100 * v / n:4.0f}%)  {k}")
+
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "banco": banco(sys.argv[2], sys.argv[3])
     elif c == "regate": regate2(sys.argv[2], sys.argv[3])
     elif c == "sonda": sonda(sys.argv[2])
     elif c == "t1": t1(sys.argv[2])
+    elif c == "zz": zz(sys.argv[2])

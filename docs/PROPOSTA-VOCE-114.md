@@ -166,3 +166,26 @@ Regate intere con `t2`: contatti 481 → 200 (−58%), colpe del pilota 125 → 
 **Mi fermo qui** (§6: quinta prova della 114 A, P1 esperti e P4 non passano). Il gioco resta alla 1.4.9; le patch restano in `sperimentale/voce-114/`.
 
 **Idee per riprovare (decide Ale), dalla più piccola:** (1) una sonda sugli istanti dello zig-zag di rotta (stato, scarto scelto, verso) per trovare la causa vera, prima di ogni altra guida; (2) lo stato «cedo» solo dopo lo sparo e lontano dalla partenza: la tappa 1 da sola peggiora già le partenze (−7,7 punti), mentre i suoi effetti buoni sono nelle regate e alla boa; (3) un metro delle coppie fatto solo dalla traiettoria, come per lo zig-zag, prima di giudicare C3.
+
+## Idea 1: la sonda dello zig-zag (7 dicembre 2026, via di Ale «Ok con la 1»; il gioco non cambia)
+
+Patch `sperimentale/voce-114/sonda.patch` (solo `#collaudo`): in ogni zig-zag di rotta si riassumono i 10 s prima (rotta voluta dalla guida prima del «cede», rotta finale, «cede» acceso o spento, scarto scelto, correzioni dopo). Classi e soglia scritte prima di misurare: 1 correzioni dopo (almeno il 20% del tempo), 2 guida di base (rotta prima del «cede» che varia di almeno 10°), 3 cede acceso e spento (almeno 2 volte), 4 scarto rifatto (cede attivo almeno l'80% del tempo e scarto cambiato almeno 2 volte), 5 altro; causa trovata se una classe fa almeno il 50% in F2. Controprova: con la `t1` la classe 3 deve crollare.
+
+Giri «Misura» contro il riferimento 1.4.9: banco 47751821389, controprova `sonda-t1.patch` 47751830399, regate 47751839415. **La sonda non cambia la regata:** identici al bit (banco e regate alla 1.4.9, controprova alla `t1`). Lettore: `leggi_114.py zz`.
+
+| Dove | zig-zag | 1 correzioni | 2 guida di base | 3 cede acceso e spento | 4 scarto rifatto | 5 altro |
+| --- | --- | --- | --- | --- | --- | --- |
+| F2, chi ha la precedenza | 175 | 0 | 0 | **167 (95%)** | 2 | 6 |
+| F2, chi deve cedere | 123 | 8 | 0 | **99 (80%)** | 16 | 0 |
+| F2 con la `t1`, chi ha la precedenza | 133 | 0 | 0 | **115 (86%)** | 15 | 3 |
+| F2 con la `t1`, chi deve cedere | 71 | 8 | 0 | 1 | **58 (82%)** | 4 |
+| regate, dopo il via | 2653 | 143 | 602 (23%) | **1687 (64%)** | 123 | 98 |
+| regate, prima del via | 1041 | 156 | **547 (53%)** | 271 (26%) | 31 | 36 |
+
+**Causa trovata (classe 3, 89% in F2), e sono due:**
+1. **Chi ha la precedenza** (59% degli zig-zag in F2): scansa all'ultimo quando l'altra è a meno di `ULTIMO` (1,5 lunghezze) e smette appena la distanza risale, senza memoria (`cedeAvv1b`, «ha la precedenza: tiene la rotta fino a ULTIMO lunghezze»). La tappa 1 non lo toccava, ed è per questo che lo zig-zag non è sceso. È il campo della voce 105 A.
+2. **Chi deve cedere** (41%): oggi cambia idea su chi cede; con la decisione bloccata (`t1`) la causa diventa lo scarto scelto di nuovo a ogni passo (58 su 71). Bloccando la decisione i suoi zig-zag scendono da 123 a 71 (−42%).
+
+Prima del via la metà degli zig-zag nasce dalla guida generale che porta verso il punto d'attesa (classe 2), cioè quella che la tappa 2 sostituisce. Non ho distinto chi ha la precedenza nelle regate intere (il file non lo scrive): se servisse, la sonda può segnarlo.
+
+**Proposta di Claude per il passo dopo (decide Ale):** prima chi ha la precedenza, la causa più grossa e la più semplice: uno scarto all'ultimo che, una volta cominciato, dura finché l'altra non è passata (si allontana con gli scafi oltre 2 lunghezze) o per al più `T_MIN_CEDO`; misurato da solo, senza la `t1`, con gli stessi criteri della tappa 1 (Z1, Z4, C1-C3, partenze). Poi, se serve, chi deve cedere: la `t1` più lo scarto tenuto fino a un evento.
