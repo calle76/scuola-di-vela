@@ -61,7 +61,7 @@ SCENA = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.open
   const cont = R.contLog.filter(c => (c.i === iA && c.j === iB) || (c.i === iB && c.j === iA)).map(c => Object.assign({ t: +(c.t - 120).toFixed(2), g: c.g === iA ? "A" : "B", r: c.r }, c.s114 ? { s114: c.i === iA ? c.s114 : c.s114.slice().reverse(), c114: c.i === iA ? c.c114 : c.c114.slice().reverse() } : {})); /* 1.4.9 (voce 114): stato di A e B nel contatto */
   const zr = (R.zzR || []).filter(z => z[1] === iA || z[1] === iB).map(z => [+(z[0] - 120).toFixed(2), z[1] === iA ? "A" : "B", z[2] || null]); /* 1.4.9 (voce 114): zig-zag di rotta; 1.4.10 il riassunto della sonda */
   const mot = (R.cambi104 || []).filter(c => c[1] === iA || c[1] === iB).map(c => [+(c[0] - 120).toFixed(2), c[1] === iA ? "A" : "B", c[2]]); /* voce 104 */
-  return { zr, mot, rec, cont, pen: R.penList.slice(pen0), up, car: Bs.map(b => (b.char || "") + " " + Math.round((b.ai && b.ai.up) || 0)), nomi: Bs.map(b => b.name) }; }"""
+  return { zr, esM: R.esM || null, mot, rec, cont, pen: R.penList.slice(pen0), up, car: Bs.map(b => (b.char || "") + " " + Math.round((b.ai && b.ai.up) || 0)), nomi: Bs.map(b => b.name) }; }"""
 SCENA = SCENA.replace("DUR_", str(DUR)).replace("HZ_", str(HZ)).replace("U0", str(U0))
 
 def parametri(seme):
@@ -82,7 +82,7 @@ N1 = lambda a: (a + 540) % 360 - 180
 COL = {"A": 1, "B": 8}
 
 def misure(P, ins, soli):
-    rec = ins["rec"]; out = {k: P[k] for k in P}; out["car"] = ins["car"]; out["cont"] = ins["cont"]; out["pen"] = ins["pen"]; out["zr"] = ins.get("zr", [])
+    rec = ins["rec"]; out = {k: P[k] for k in P}; out["car"] = ins["car"]; out["cont"] = ins["cont"]; out["pen"] = ins["pen"]; out["zr"] = ins.get("zr", []); out["esM"] = ins.get("esM")  # voce 114, proposta M: perché finiscono le manovre ricordate (solo con la patch)
     d = [((r[1] - r[8]) ** 2 + (r[2] - r[9]) ** 2) ** 0.5 for r in rec]; k = min(range(len(d)), key=d.__getitem__)
     tc = ins["cont"][0]["t"] if ins["cont"] else rec[k][0]; out["dMin"] = round(d[k], 2); out["tCPA"] = tc
     ha0 = next((r[15] for r in rec if r[15] >= 0), -1); out["ha0"] = "AB"[ha0] if ha0 >= 0 else None
