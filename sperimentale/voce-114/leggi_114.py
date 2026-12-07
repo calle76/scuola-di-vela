@@ -124,7 +124,7 @@ def zona(f):  # s3.patch: zig-zag dopo il via per zona (boa verso cui va, boa ap
         for q in json.loads(j)["zr"]:
             z = q[2] if len(q) > 2 else None
             if q[0] < 0 or not z or "dm" not in z: continue
-            zo = "boa davanti" if z["dm"] is not None and z["dm"] < 40 else "boa appena girata" if z["pm"] is not None and z["pm"] < 40 else "linea" if z["dl"] < 40 else "acqua libera"
+            zo = "partita in anticipo (ultimi 15 s)" if z.get("oc") else "boa davanti" if z["dm"] is not None and z["dm"] < 40 else "boa appena girata" if z["pm"] is not None and z["pm"] < 40 else "linea" if z["dl"] < 40 else "acqua libera"
             chi = "cede spento" if z.get("hp") is None else "ha la precedenza" if z["hp"] >= 0.5 else "deve cedere"
             C[(zo, chi, classe(z)[:1])] += 1
             if zo == "boa davanti" and len(casi) < 12 and z["ob"] and z["ob"][3] == 0: casi.append((s, k, q[0], q[1], zo, chi, classe(z), z))

@@ -3,7 +3,7 @@
 # «SCENA», «CONT», «ZZ», «FIN» e simili) si leggono, si tolgono le chiavi nuove a ogni livello e si riscrivono; il resto deve essere uguale carattere per carattere.
 # Uso: python3 confronta_t0.py gioco.txt patch.txt
 import json, sys
-NUOVE = {"s114", "c114", "zr", "zigzagR", "zzR", "stPre"}
+NUOVE = {"s114", "c114", "zr", "zigzagR", "zzR", "stPre", "coppieT", "coppieT_s", "coppieT_cede"}
 
 def pulisci(x):
     if isinstance(x, dict): return {k: pulisci(v) for k, v in x.items() if k not in NUOVE}

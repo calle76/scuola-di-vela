@@ -1,5 +1,5 @@
 diff --git a/js/regate.js b/js/regate.js
-index 9ca972f..2bb92b5 100644
+index 9ca972f..65d237f 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -479,18 +479,21 @@
@@ -77,7 +77,7 @@ index 9ca972f..2bb92b5 100644
      return scelta === null ? desired : scelta;
    }
    const GYBE_MIN = 10, SCARTO_MAX = 25; // secondi, ipotesi nostre
-@@ -1359,12 +1368,34 @@
+@@ -1359,12 +1368,35 @@
       accostate di verso alterno, ognuna di almeno ZR_G gradi, la terza arrivata a ZR_G gradi entro ZR_T s dall'inizio della prima, con le stesse mure all'inizio e
       alla fine, fuori dai giri di penalita' e con un'altra barca entro ZR_D m. Solo rivali, solo con #collaudo (R.zzR: [t, indice]); nessun effetto in acqua */
    const ZR_G = 10, ZR_T = 10, ZR_D = 30;
@@ -91,7 +91,7 @@ index 9ca972f..2bb92b5 100644
 +    let ob = null, od = 1e9;
 +    for (const o of R.boats) if (o !== b && o.fin === null && !o.dnf){ const d = Math.hypot(o.S.x - s.x, o.S.y - s.y); if (d < od){ od = d; ob = o; } }
 +    const om = ob && ob.leg >= 1 && ob.leg <= R.marks.length ? Math.round(Math.hypot(R.marks[ob.leg - 1].x - ob.S.x, R.marks[ob.leg - 1].y - ob.S.y)) : null;
-+    return { dm: m(b.leg - 1), pm: m(b.leg - 2), dl: Math.round(Math.abs(toWF(s.x, s.y)[1])), lg: b.leg, ob: ob ? [ob.name, Math.round(od), om, ob.me ? 1 : 0] : null };
++    return { dm: m(b.leg - 1), pm: m(b.leg - 2), dl: Math.round(Math.abs(toWF(s.x, s.y)[1])), lg: b.leg, oc: b.ocsT != null && R.t - b.ocsT < 15 ? 1 : 0, ob: ob ? [ob.name, Math.round(od), om, ob.me ? 1 : 0] : null };
 +  }
 +  function sondaZr(b, t0){
 +    const S = (b.zrS || []).filter(q => q[0] >= t0 - 1e-9); if (!S.length) return null;
@@ -105,6 +105,7 @@ index 9ca972f..2bb92b5 100644
    function zzRotta(){
      for (const b of R.boats){
        if (b.me || b.fin !== null || b.dnf) continue;
++      if (b.ocs) b.ocsT = R.t; /* sonda s3: ultima volta oltre la linea al via */
        const s = b.S, z = b.zr || (b.zr = { u: s.h, p: s.h, ext: s.h, et: R.t, em: tackOf(b), dir: 0, tp: [] });
        z.u += norm180(s.h - z.p); z.p = s.h;
        if (b.S.capsized || b.st114 === "giri"){ z.dir = 0; z.ext = z.u; z.et = R.t; z.em = tackOf(b); z.tp = []; continue; }
@@ -112,7 +113,7 @@ index 9ca972f..2bb92b5 100644
        const svolta = () => { z.tp.push({ t: z.et, m: z.em }); if (z.tp.length > 3) z.tp.shift(); z.ext = z.u; z.et = R.t; z.em = tackOf(b); };
        if (z.dir === 0){ if (Math.abs(z.u - z.ext) >= ZR_G){ z.dir = sgn(z.u - z.ext); svolta(); } else continue; }
        else if ((z.u - z.ext) * z.dir > 0){ z.ext = z.u; z.et = R.t; z.em = tackOf(b); continue; }
-@@ -1374,7 +1405,7 @@
+@@ -1374,7 +1406,7 @@
        const p0 = z.tp[0];
        if (R.t - p0.t > ZR_T || p0.m !== tackOf(b)) continue;
        if (!R.boats.some(o => o !== b && o.fin === null && !o.dnf && Math.hypot(o.S.x - s.x, o.S.y - s.y) < ZR_D)) continue;
