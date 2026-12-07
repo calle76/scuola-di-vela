@@ -47,8 +47,8 @@ SCENA = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.open
     put(A, { x: Q.x + w[0] * P.g + f[0] * P.a, y: Q.y + w[1] * P.g + f[1] * P.a }, hS - (P.chi === "A" ? P.c : 0), P.fA * U0);
   }
   lontano(C, 1); if (solo === "A") lontano(B, 2); if (solo === "B") lontano(A, 2);
-  R.prec = {}; R.r16 = {}; R.contacts = {}; R.contLog = []; R.contColpa = {}; R.cambi104 = [];
-  for (const b of R.boats){ delete b.storiaH; delete b.tkP; delete b.virP; delete b.sgV; delete b.cedeA; delete b.rottaU; delete b.cedeDa; }
+  R.prec = {}; R.r16 = {}; R.contacts = {}; R.contLog = []; R.contColpa = {}; R.cambi104 = []; R.zzR = [];
+  for (const b of R.boats){ delete b.zr; delete b.storiaH; delete b.tkP; delete b.virP; delete b.sgV; delete b.cedeA; delete b.rottaU; delete b.cedeDa; }
   const iA = R.boats.indexOf(A), iB = R.boats.indexOf(B), key = Math.min(iA, iB) + "-" + Math.max(iA, iB), pen0 = R.penList.length;
   const rec = [], ogni = Math.round(1 / (dt * HZ_)), Bs = [A, B];
   for (let n = 0; n * dt < DUR_ + 1e-9; n++){
@@ -58,9 +58,10 @@ SCENA = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.open
         p && p.autore ? (p.autore === A ? 0 : 1) : -1]); }
     sv.run(dt, 1);
   }
-  const cont = R.contLog.filter(c => (c.i === iA && c.j === iB) || (c.i === iB && c.j === iA)).map(c => ({ t: +(c.t - 120).toFixed(2), g: c.g === iA ? "A" : "B", r: c.r }));
+  const cont = R.contLog.filter(c => (c.i === iA && c.j === iB) || (c.i === iB && c.j === iA)).map(c => Object.assign({ t: +(c.t - 120).toFixed(2), g: c.g === iA ? "A" : "B", r: c.r }, c.s114 ? { s114: c.i === iA ? c.s114 : c.s114.slice().reverse(), c114: c.i === iA ? c.c114 : c.c114.slice().reverse() } : {})); /* 1.4.9 (voce 114): stato di A e B nel contatto */
+  const zr = (R.zzR || []).filter(z => z[1] === iA || z[1] === iB).map(z => [+(z[0] - 120).toFixed(2), z[1] === iA ? "A" : "B"]); /* 1.4.9 (voce 114): zig-zag di rotta */
   const mot = (R.cambi104 || []).filter(c => c[1] === iA || c[1] === iB).map(c => [+(c[0] - 120).toFixed(2), c[1] === iA ? "A" : "B", c[2]]); /* voce 104 */
-  return { mot, rec, cont, pen: R.penList.slice(pen0), up, car: Bs.map(b => (b.char || "") + " " + Math.round((b.ai && b.ai.up) || 0)), nomi: Bs.map(b => b.name) }; }"""
+  return { zr, mot, rec, cont, pen: R.penList.slice(pen0), up, car: Bs.map(b => (b.char || "") + " " + Math.round((b.ai && b.ai.up) || 0)), nomi: Bs.map(b => b.name) }; }"""
 SCENA = SCENA.replace("DUR_", str(DUR)).replace("HZ_", str(HZ)).replace("U0", str(U0))
 
 def parametri(seme):
@@ -108,7 +109,7 @@ def misure(P, ins, soli):
                     if max(abs(N1(h - h0)) for h in hs) < 10: ok = False
                 if ok: zz = True; break
         out[x] = {"cede": len(ced) > 0, "anticipo": round(tc - ced[0], 1) if ced else None, "perso": round((ps - pi) / vmg, 2) if vmg else None,
-                  "piantate": pian, "virIns": vir(rec), "virSola": vir(sol), "scost": round(scost, 1), "dev16": round(dev, 1), "cambi": len(tg), "zigzag": zz}
+                  "piantate": pian, "virIns": vir(rec), "virSola": vir(sol), "scost": round(scost, 1), "dev16": round(dev, 1), "cambi": len(tg), "zigzag": zz, "zigzagR": sum(1 for z in ins.get("zr", []) if z[1] == x)}
     # controlli c1-c3 su ogni contatto (ognuno dice se ha guardato un caso)
     ctl = []
     for ct in ins["cont"]:

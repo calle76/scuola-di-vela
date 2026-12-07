@@ -36,8 +36,8 @@ CORSA = """([seme, liv, n5, k, vatt]) => {
     if (n % 6 === 0) av.forEach((b, i) => { const [wx, wy] = sv.toWF ? sv.toWF(b.S.x, b.S.y) : toWF(b.S.x, b.S.y), w = sv.windAt(b.S.x, b.S.y);
       rec[i].push([+R.t.toFixed(2), +wx.toFixed(2), +wy.toFixed(2), +b.S.h.toFixed(1), +n1(b.S.h - w.twd).toFixed(1), +(b.S.u * 1.944).toFixed(2), b.cedeA ? R.boats.indexOf(b.cedeA) : -1, b.leg]); });
   }
-  const cont = (R.contLog || []).map(c => ({ t: +c.t.toFixed(2), i: c.i, j: c.j, g: c.g, r: c.r }));
-  return { t0, cd, rec, cont, ocs: [...ocs], leg: av.map(b => b.leg), idx: av.map(b => R.boats.indexOf(b)), car: av.map(b => b.char || ''), up: av.map(b => +((b.ai && b.ai.up) || 0).toFixed(1)), tri: !!R.tri, liv: R.liv, err: av.map(b => b.err || null) }; }"""
+  const cont = (R.contLog || []).map(c => Object.assign({ t: +c.t.toFixed(2), i: c.i, j: c.j, g: c.g, r: c.r }, c.s114 ? { s114: c.s114, c114: c.c114 } : {})); /* 1.4.9 (voce 114): stati nel contatto */
+  return { zr: R.zzR || [], t0, cd, rec, cont, ocs: [...ocs], leg: av.map(b => b.leg), idx: av.map(b => R.boats.indexOf(b)), car: av.map(b => b.char || ''), up: av.map(b => +((b.ai && b.ai.up) || 0).toFixed(1)), tri: !!R.tri, liv: R.liv, err: av.map(b => b.err || null) }; }"""
 
 def giro(storia, p, q):  # come tests/leggi_regate.py: quanto la prua si è allontanata, fra p e q, da quella di p
     hs = [h for t, h in storia if p <= t <= q]
@@ -63,6 +63,8 @@ def misure(seme, liv, n5, k, r):
                 if tg[i + 2] - tg[i] <= ZZ_T and all(giro(storia, p, q) >= ZZ_G for p, q in zip(tg[i:i + 2], tg[i + 1:i + 3])): zz += 1; zzT.append(tg[i]); i += 3
                 else: i += 1
     out["zz"] = zz; out["zzT"] = zzT
+    out["zzR"] = [round(z[0], 2) for z in r.get("zr", []) if z[1] in nomi and z[0] < 0]  # 1.4.9 (voce 114, tappa 0): zig-zag di rotta prima del via (istanti)
+    out["stPre"] = [[c["t"], c["r"], nomi.get(c["g"], "-"), c.get("s114"), c.get("c114")] for c in cont if c["t"] < 0]  # stati delle due barche (i, j) nei contatti prima del via
     out["ocs"] = len(r["ocs"]); out["partite"] = sum(1 for x in r["leg"] if x >= 1)
     out["poppa"] = round(sum(0.1 for rb in rec for q in rb if q[0] < T_ATT and q[2] > 0 and abs(q[4]) > POPPA_A and q[5] > POPPA_KN), 1)
     sparo = [min(rb, key=lambda q: abs(q[0])) for rb in rec]
@@ -97,7 +99,7 @@ def leggi(files):
         reg = collections.Counter(c[1] for c in cp)
         print(f"\n== {'tutti' if chiave is None else chiave[0] + ', ' + str(chiave[1]) + ' rivali'}: {len(G)} regate, {nb} barche")
         print(f"  contatti prima del via {len(cp)} ({len(cp) / len(G):.2f} a regata), per regola {dict(sorted(reg.items(), key=lambda x: str(x[0])))}; da 0 a 15 s {sum(len(s['cDopo']) for s in G)}")
-        print(f"  zig-zag prima del via {sum(s['zz'] for s in G)} ({sum(s['zz'] for s in G) / len(G):.2f} a regata); prima di -45 s {sum(1 for s in G for t in s['zzT'] if t < T_ATT)}")
+        print(f"  zig-zag prima del via {sum(s['zz'] for s in G)} ({sum(s['zz'] for s in G) / len(G):.2f} a regata); prima di -45 s {sum(1 for s in G for t in s['zzT'] if t < T_ATT)}; zig-zag di rotta {sum(len(s.get('zzR', [])) for s in G)} (prima di -45 s {sum(1 for s in G for t in s.get('zzR', []) if t < T_ATT)})")
         print(f"  partenze anticipate {sum(s['ocs'] for s in G)} su {nb} ({100 * sum(s['ocs'] for s in G) / nb:.1f}%); partite entro 15 s {sum(s['partite'] for s in G)} ({100 * sum(s['partite'] for s in G) / nb:.1f}%)")
         print(f"  poppa sopra 4 nodi prima di -45 s: {sum(s['poppa'] for s in G):.0f} secondi-barca ({sum(s['poppa'] for s in G) / nb:.1f} a barca)")
         ys = sorted(y for s in G for y in s["ySparo"]); ks = sorted(v for s in G for v in s["knSparo"])

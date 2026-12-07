@@ -23,8 +23,8 @@ SCENA2 = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.ope
   P.barche.forEach((q, k) => { const b = slot[q.k], leg = q.leg === "arrivo" ? R.marks.length + 1 : 1;
     if (solo && !solo.includes(q.k)){ put(b, { x: ref.x + 5000 + 300 * far++, y: ref.y + 5000 }, twd - 50, 0, 1); return; }
     put(b, W(q.x, q.y), twd + q.h, q.u, leg); if (q.vira) b.side = -b.side; });
-  R.prec = {}; R.r16 = {}; R.contacts = {}; R.contLog = []; R.contColpa = {}; R.cambi104 = []; R.zona = {}; R.zonaFatta = {}; R.semUntil = 1e9; sv.ctl.tiller = 0; sv.ctl.sheet = 0.6;
-  for (const b of R.boats){ for (const k of ["storiaH", "tkP", "virP", "sgV", "cedeA", "rottaU", "cedeDa", "tk18", "v183", "p2", "virT"]) delete b[k]; }
+  R.prec = {}; R.r16 = {}; R.contacts = {}; R.contLog = []; R.contColpa = {}; R.cambi104 = []; R.zzR = []; R.zona = {}; R.zonaFatta = {}; R.semUntil = 1e9; sv.ctl.tiller = 0; sv.ctl.sheet = 0.6;
+  for (const b of R.boats){ for (const k of ["zr", "storiaH", "tkP", "virP", "sgV", "cedeA", "rottaU", "cedeDa", "tk18", "v183", "p2", "virT"]) delete b[k]; }
   const iG = P.barche.map(q => R.boats.indexOf(slot[q.k])), lab = i => iG.indexOf(i), coppie = [];
   for (let a = 0; a < usati.length; a++) for (let c = a + 1; c < usati.length; c++) coppie.push([a, c]);
   const g = P.barche.findIndex(q => q.k === "G"), gq = P.barche[g], semC = { verde: 1, rosso: 2, giallo: 3 };
@@ -41,9 +41,10 @@ SCENA2 = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.ope
       riga.push(semC[R.sem] || 0); rec.push(riga); }
     sv.run(dt, 1);
   }
-  const cont = R.contLog.filter(c => lab(c.i) >= 0 && lab(c.j) >= 0).map(c => ({ t: +(c.t - 120).toFixed(2), i: lab(c.i), j: lab(c.j), g: lab(c.g), r: c.r }));
+  const cont = R.contLog.filter(c => lab(c.i) >= 0 && lab(c.j) >= 0).map(c => Object.assign({ t: +(c.t - 120).toFixed(2), i: lab(c.i), j: lab(c.j), g: lab(c.g), r: c.r }, c.s114 ? { s114: c.s114, c114: c.c114 } : {})); /* 1.4.9 (voce 114): stati di i e j */
+  const zr = (R.zzR || []).filter(z => lab(z[1]) >= 0).map(z => [+(z[0] - 120).toFixed(2), P.barche[lab(z[1])].k]); /* 1.4.9 (voce 114): zig-zag di rotta */
   const mot = (R.cambi104 || []).filter(c => lab(c[1]) >= 0).map(c => [+(c[0] - 120).toFixed(2), P.barche[lab(c[1])].k, c[2]]); /* voce 104 */
-  return { mot, rec, cont, pen: R.penList.slice(pen0), car: usati.map(b => b.me ? "giocatore" : (b.char || "") + " " + Math.round((b.ai && b.ai.up) || 0)), nomi: usati.map(b => b.name) }; }"""
+  return { zr, mot, rec, cont, pen: R.penList.slice(pen0), car: usati.map(b => b.me ? "giocatore" : (b.char || "") + " " + Math.round((b.ai && b.ai.up) || 0)), nomi: usati.map(b => b.name) }; }"""
 
 def fwd(h): return (math.sin(math.radians(h)), math.cos(math.radians(h)))
 def sinistra(h): return (-math.cos(math.radians(h)), math.sin(math.radians(h)))  # lato sinistro della prua, nel sistema del vento
@@ -121,7 +122,7 @@ def misure2(P, ins, soli):
         tg = [r for a, r in zip(rec, rec[1:]) if a[c + 4] != r[c + 4]]; m["cambi"] = len(tg); zz = False
         for i in range(len(tg) - 2):
             if tg[i + 2][0] - tg[i][0] <= 10 and all(max(abs(N1(h[c + 2] - p[c + 2])) for h in rec if p[0] <= h[0] <= q_[0]) >= 10 for p, q_ in zip(tg[i:i + 2], tg[i + 1:i + 3])): zz = True; break
-        m["zigzag"] = zz; m["cede"] = any(r[c + 4] >= 0 for r in rec)
+        m["zigzag"] = zz; m["zigzagR"] = sum(1 for z in ins.get("zr", []) if z[1] == kk); m["cede"] = any(r[c + 4] >= 0 for r in rec)
         if kk in soli:
             sol = soli[kk]["rec"]; sc = c  # nella corsa da sola le altre sono lontane ma registrate: stessa colonna
             m["scost"] = round(max(math.hypot(a[c] - b_[sc], a[c + 1] - b_[sc + 1]) for a, b_ in zip(rec, sol)), 1)
