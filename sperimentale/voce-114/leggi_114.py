@@ -105,6 +105,17 @@ def s3(f):  # S3: nelle scene F2 il segno nuovo concorda con chi ha la precedenz
             n += 1; ok += (q["hp"] >= 0.5) == (z[1] == s["ha0"])
     print(f"S3: {ok} su {n} concordano" + (f" ({100 * ok / n:.0f}%, soglia 80%)" if n else " (nessun caso: non misurato)"))
 
+def dove(f):  # h5s.patch: per gli zig-zag dopo il via di chi deve cedere, quanto erano lontani da boa e linea (lo) e con la decisione bloccata accesa (cd)
+    C = collections.Counter()
+    for r in open(f, encoding="utf-8"):
+        if not r.startswith("ZZ "): continue
+        for q in json.loads(r.split(" ", 3)[3])["zr"]:
+            z = q[2] if len(q) > 2 else None
+            if q[0] < 0 or not z or "lo" not in z or z.get("hp") is None or z["hp"] >= 0.5: continue
+            C[(classe(z)[:1], "lontano" if z["lo"] >= 0.5 else "vicino a boa o linea", "bloccata" if z["cd"] >= 0.5 else "libera")] += 1
+    n = sum(C.values()); print(f"zig-zag dopo il via di chi deve cedere: {n}")
+    for k, v in sorted(C.items()): print(f"    {v:5d} ({100 * v / n:4.0f}%)  classe {k[0]}, {k[1]}, decisione {k[2]}")
+
 def zz(f):
     G = collections.defaultdict(collections.Counter)
     for r in open(f, encoding="utf-8"):
@@ -127,3 +138,4 @@ if __name__ == "__main__":
     elif c == "t1": t1(sys.argv[2])
     elif c == "zz": zz(sys.argv[2])
     elif c == "s3": s3(sys.argv[2])
+    elif c == "dove": dove(sys.argv[2])
