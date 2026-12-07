@@ -248,3 +248,24 @@ Nelle regate intere il grosso è **chi deve cedere**, al contrario della famigli
 **Cosa dice:** H3 risolve lo scenario 5 e non costa niente su contatti, colpe, tempi, partenze e collaudi; ma da sola tocca il 20% dello zig-zag delle regate (−7%), e chi ha la precedenza perde il 14% di tempo in più. H3+T1 arriva vicino alla soglia sulle regate (−37%) e quasi dimezza contatti e colpe, ma rompe le partenze, fa esplodere le coppie e fa perdere più tempo a tutti, come la `t1` da sola. **Nessuna entra; il gioco resta alla 1.4.9.**
 
 **Proposta di Claude per il passo dopo (decide Ale):** la causa grossa nelle regate è chi deve cedere che accende e spegne il «cede» (1382 zig-zag su 2653 dopo il via). La `t1` lo blocca ma rompe partenze e coppie. Provare la decisione bloccata **solo dopo il via e solo oltre 40 m da boa e linea** (come H3), insieme a H3, con gli stessi criteri; prima del via resta la guida di oggi (lì il grosso è la guida di base, tappa 2).
+
+## H4 (7 dicembre, via di Ale «procedi come credi»): non entrata
+
+Patch `h4.patch`: H3 più la decisione bloccata della `t1`, accesa solo dopo il via e oltre 40 m da boa e linea. Stessi criteri. Giri: banco 47765455781, tappa 2 47765466997, regate 47765478486, collaudi avversari 47765489743, partenze 47765501536.
+
+| # | Soglia | 1.4.9 | H4 | Esito |
+| --- | --- | --- | --- | --- |
+| Z1 zig-zag F2 | −60% | 159 | 29 (−82%) | sì |
+| Z2 regate intere | −40% | 3694 | 3101 (−16%) | **no** |
+| Z4 perso da chi cede F2 | +10% | 4,42 s | 6,21 (+40%) | **no** |
+| Z4b perso da chi ha la precedenza F2 | +10% | 1,95 s | 3,22 (+65%) | **no** |
+| C1 contatti (F1-F5, regate) | +5% | 26, 11, 16, 7, 58, 481 | 27 (+4%), 12 (+9%), 14, 7, 54, 453 | **no** per F2 (un contatto in più su 11) |
+| C2 colpe del pilota | +5% | 125 | 125 | sì |
+| C3 coppie dopo il via | +20% | 25 | 106 | **no** |
+| T2 arrivo mediano | ±1% | 595,0 s | 592,5 | sì |
+| R1 distacco esperti | ±10% | −31,2 s | −32,0 | sì |
+| collaudi avversari e partenze | verdi o noti | — | verdi o noti | sì |
+
+Limitata a dopo il via e lontano dalle boe, la decisione bloccata non rompe più partenze e collaudi, ma nelle regate toglie poco (il «cede acceso e spento» di chi deve cedere scende da 1382 a 943) e porta i suoi costi: le coppie quadruplicano e in F2 chi cede e chi ha la precedenza perdono molto più tempo. **Non entra; il gioco resta alla 1.4.9.**
+
+**Bilancio del giorno (Claude):** cinque varianti (t1, H1/H2, H3, H3+T1, H4), nessuna passa. Due cose risultano solide: H3 da sola non costa niente e sistema lo scenario 5, ma vale poco nelle regate; bloccare la decisione di chi cede riduce i contatti ma allunga i cedimenti e moltiplica le coppie, in ogni forma provata. Prima di un'altra variante della stessa famiglia conviene capire con una sonda perché le coppie crescono (chi blocca la decisione resta accanto all'altra più a lungo?) e ripensare il criterio Z2: −40% nelle regate intere chiede di toccare anche la guida di base (585 zig-zag dopo il via, mai toccata) e l'avvicinamento prima del via (tappa 2).

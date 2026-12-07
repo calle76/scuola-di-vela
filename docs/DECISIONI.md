@@ -295,3 +295,4 @@ Da prendere **prima** di cominciare il livello a cui servono.
 - **7 dic 2026 (Ale), voce 114:** «Ok con la 1»: dopo le tappe 1 e 2 non entrate si fa la sonda dello zig-zag (idea 1), senza cambiare il gioco.
 - **7 dic 2026 (Ale), voce 114:** «Ok»: si prova la memoria per chi ha la precedenza (scarto all'ultimo che dura finché l'altra non è passata), da sola. Esito: non entrata (`PROPOSTA-VOCE-114.md`).
 - **7 dic 2026 (Ale), voce 114:** «via tappa 0, 1 e 2 insieme»: sonda con chi ha la precedenza nelle regate, H3 (memoria lontano da boa e linea), H3+T1. Esito: nessuna entrata (`PROPOSTA-VOCE-114.md`).
+- **7 dic 2026 (Ale), voce 114:** «procedi come credi»: provata H4 (H3 + decisione bloccata solo dopo il via e lontano da boe e linea). Esito: non entrata (`PROPOSTA-VOCE-114.md`).
