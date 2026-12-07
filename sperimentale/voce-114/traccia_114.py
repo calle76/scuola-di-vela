@@ -9,7 +9,7 @@ src = (ROOT / "sperimentale" / "voce-114" / "misura_114.py").read_text().split("
 sys.argv = [sys.argv[0], "--semi", f"{s}-{s}", "--conf", "m4", "--lungo"]
 A = {"__file__": str(ROOT / "sperimentale" / "voce-114" / "misura_114.py")}; exec(src, A)
 REG = ("if (R.t >= " + str(T - 20) + " && R.t <= " + str(T + 5) + " && Math.round((R.t + R.cd) * 60) % 30 === 0) (window.__tr = window.__tr || []).push({ t: +R.t.toFixed(2), twd: +sv.envTwd().toFixed(1), "
-       "b: R.boats.map(b => [b.name, +b.S.x.toFixed(1), +b.S.y.toFixed(1), Math.round(b.S.h), +b.S.u.toFixed(2), b.leg, b.cedeA ? b.cedeA.name : null, b.m114 ? [Math.round(b.m114[0]), Math.round(b.m114[1]), Math.round(b.m114[2]), b.m114[3], b.m114[5]] : null, b.sc114 == null ? null : b.sc114, b.virando ? 1 : 0, b.fin !== null ? 1 : 0]) });")
+       "b: R.boats.map(b => [b.name, +b.S.x.toFixed(1), +b.S.y.toFixed(1), Math.round(b.S.h), +b.S.u.toFixed(2), b.leg, b.cedeA ? b.cedeA.name : null, b.m114 ? [Math.round(b.m114[0]), Math.round(b.m114[1]), Math.round(b.m114[2]), b.m114[3], b.m114[5]] : null, b.sc114 == null ? null : b.sc114, b.virando ? 1 : 0, b.fin !== null ? 1 : 0, b.goStart ? 1 : 0, b.st114 || null, b.ocs ? 1 : 0, b.preDesired == null ? null : Math.round(b.preDesired)]) });")
 CORSA = A["CORSA"]
 P = "sv.pilota(dt); sv.run(dt, 1);"
 assert CORSA.count(P) == 1, CORSA.count(P)
