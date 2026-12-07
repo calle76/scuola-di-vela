@@ -185,3 +185,7 @@ Nella 121 il punteggio contava i contatti «dopo il primo secondo», la regola d
 
 Nella 114 il criterio T1 chiedeva che lo zig-zag di rotta ritrovasse l'80% di quelli del metro vecchio. Il 72% è sembrato un difetto del metro nuovo; a mano, 2 casi persi su 5 erano del vecchio, che conta un «cede» acceso e spento con la prua ferma. La soglia presumeva che il vecchio fosse giusto. **Cambio:** quando un criterio misura un metro nuovo contro uno vecchio, prima di scrivere la soglia si guardano a mano 5 casi del vecchio, e la soglia si scrive sui casi che sono davvero quello che si vuole contare.
 
+## Una causa vista solo dal metro che la contiene va verificata con un altro metro prima di costruirci sopra (7 dicembre 2026)
+
+Dalla 104 lo zig-zag dei rivali si spiegava coi cambi di idea («cedo sì / cedo no»), perché il metro contava proprio quelli. La tappa 1 della 114 li ha bloccati: il metro vecchio è sceso da 130 a 1, lo zig-zag di rotta è rimasto 159 → 162. Otto prove (7 della 104 e questa) sono state costruite su una causa mai guardata dalla traiettoria. **Cambio:** prima di costruire una correzione su una causa, una sonda con un metro che non dipende da quella causa (qui la prua) dice se la causa c'è; la tappa 0 avrebbe potuto farlo contando quanti zig-zag di rotta cadono durante un «cede» acceso e spento.
+

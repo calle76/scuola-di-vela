@@ -120,3 +120,49 @@ Il via alla **tappa 0** (riscrittura a stati senza effetti, più la sonda). Le t
 ## Tappa 1: una prova scartata prima di misurare (7 dicembre 2026)
 
 La prima stesura (rotta di scarto fissata all'ingresso; uscita quando le barche si allontanano con gli scafi oltre 2 lunghezze) è stata provata sul PC su 40 scene del banco (semi 2001-2040): in F2 zig-zag 6 → 0, ma contatti 0 → 4 e tempo perso da chi cede 5,4 → 15,6 s. Due barche quasi parallele non si allontanano quasi mai, quindi si cedeva per tutti i 25 s, e la rotta fissa non seguiva l'altra barca. **Cambiata prima di ogni misura su GitHub (dichiarato):** lo scarto si sceglie a ogni passo come oggi; restano fissi solo l'altra barca e il «cedo»; si esce quando la rotta che il rivale vorrebbe tenere passa ad almeno `D_ESCI` lunghezze dall'altra barca (dopo `T_MIN_CEDO`). Varianti nello stesso giro: `t1` (`D_ESCI` 2 lunghezze, come l'entrata) e `t1b` (3). Sulle stesse 40 scene: `t1` zig-zag di rotta 8 → 4 barche, contatti 0 → 0, perso 5,4 → 5,9 s.
+
+## Esito delle tappe 1 e 2 (7 dicembre 2026, Opus): non entrate, mi fermo come scritto al §6
+
+Giri «Misura» contro il riferimento 1.4.9 (`tests/misure-salvate/v1.4.9/`), semi di guardia: `t1` banco tappa 1 47734215506, tappa 2 47734225170, regate 47734234769, F6L 47734244557; `t1b` banco 47734254111 e 47734263167; `t2` F6L 47734272557, regate 47734281338. Collaudi con patch: avversari 47734325674 (`t1`) e 47734347244 (`t2`), partenze 47734336929 (`t1`) e 47734357763 (`t2`). Lettore `sperimentale/voce-114/leggi_114.py`.
+
+**Tappa 1 (`t1`, `D_ESCI` 2 lunghezze; `t1b` 3 lunghezze tra parentesi)**
+
+| # | Soglia | 1.4.9 | t1 (t1b) | Esito |
+| --- | --- | --- | --- | --- |
+| Z1 zig-zag di rotta F2 | −60% | 159 barche | 162 (161) | **no** (il metro vecchio: 130 → 1, per costruzione) |
+| Z2 zig-zag di rotta F3, G3 | −40% | 0 e 0 | 0 e 0 | non misurato: nessun caso nemmeno oggi |
+| Z2 regate intere | −40% | 3694 | 2356 (−36%) | **no** |
+| Z4 perso da chi cede F2 | +10% | 4,42 s | 6,71 (7,92) | **no** (+52%) |
+| Z5 chi cede nelle scene pulite | uguale | — | 5 diverse su 105 in F2 (5) | **no** |
+| C1 contatti fra rivali | +5% | F1 26, F2 11, F3 16, F4 7, F5 58, regate 481 | 27, 12, 14, 7, 30, 289 | F2 +1 contatto (+9%), il resto sì; regate −40%, boa F5 −48% |
+| C2 colpe del pilota | +5% | 125 | 84 | sì (−33%) |
+| C3 coppie dopo il via | +20% | 25 | 239 | **no** (×10; il metro conta chi «cede a X» da 10 s, e lo stato «cedo» dura di più per costruzione: in parte è il metro) |
+| T2 arrivo mediano | ±1% | 595,0 s | 595,2 | sì |
+| R1 distacco esperti | ±10% | −31,2 s | −33,7 (+8%) | sì |
+| V1 caso 83, scenario 5 Firefox | verdi | noti | caso 83 noto in un browser; scenario 5 8 su 10 | **no** |
+| partenze (`collaudo_partenze`) | verde | noto in Firefox | Chromium: 2 rivali non partiti entro 60 s | **no** |
+| `giri_avversari` | verde | verde | G1: un giro di 355° su 296 (Firefox) | **no**, al limite |
+
+**Cosa si impara (il dato più importante):** bloccare la decisione toglie i cambi di idea ma **non lo zig-zag della barca** (F2: 159 → 162). Lo zig-zag che si vede in acqua non nasce dal «cedo sì / cedo no» (l'ipotesi della 104, vista solo col metro che conta proprio quei cambi), ma da altro: la candidata più probabile, non verificata, è lo scarto scelto di nuovo a ogni passo fra 15°, 28°, 45° e 60° e fra i due versi. Effetti forti e utili: contatti nelle regate intere −40%, alla boa (F5) −48%, col giocatore (G3) 19 → 5, colpe del pilota −33%. Effetti cattivi: si cede più a lungo (perso +52%) e si parte peggio (F6L partite entro 15 s 81,0% → 73,3%, anticipate 13,1% → 18,1%).
+
+**Tappa 2 (`t2` = attesa della `v114e` sopra la `t1`), criteri della 114 A §5**
+
+| # | Soglia | 1.4.9 | t2 | Esito |
+| --- | --- | --- | --- | --- |
+| P1 contatti prima del via, principianti | −40% | 928 | 354 (−62%) | sì |
+| P1 esperti | −40% | 603 | 388 (−36%) | **no** (con la sola v114e era −18%) |
+| P1b esperti meno dei principianti | sì | sì | no (388 > 354) | **no** |
+| P2 zig-zag prima del via | −60% | 5494 (di rotta 7196) | 1091 (1909) | sì (−80%, di rotta −73%) |
+| P4 partite entro 15 s | non oltre −2 punti | 81,0% | 74,0% | **no** (−7,0) |
+| P5 partenze anticipate | non oltre +3 punti | 13,1% | 24,0% | **no** (+10,9) |
+| P6 `collaudo_partenze` | verde | — | ritardo mediano principianti 6,7-7,1 s, un rivale non partito | **no** |
+| P7 poppa sopra 4 nodi | −80% | 42382 s-barca | 3918 | sì (−91%) |
+| R1 distacco esperti | ±10% | −31,2 s | −36,1 (+16%) | **no** |
+| Z2 regate intere | −40% | 3694 | 1691 (−54%) | sì |
+| V1 caso 83 | verde | noto | verde in tutti e due i browser | sì; scenario 5 Firefox resta 8 su 10 |
+
+Regate intere con `t2`: contatti 481 → 200 (−58%), colpe del pilota 125 → 60, coppie 25 → 213, arrivo mediano 594,7 s.
+
+**Mi fermo qui** (§6: quinta prova della 114 A, P1 esperti e P4 non passano). Il gioco resta alla 1.4.9; le patch restano in `sperimentale/voce-114/`.
+
+**Idee per riprovare (decide Ale), dalla più piccola:** (1) una sonda sugli istanti dello zig-zag di rotta (stato, scarto scelto, verso) per trovare la causa vera, prima di ogni altra guida; (2) lo stato «cedo» solo dopo lo sparo e lontano dalla partenza: la tappa 1 da sola peggiora già le partenze (−7,7 punti), mentre i suoi effetti buoni sono nelle regate e alla boa; (3) un metro delle coppie fatto solo dalla traiettoria, come per lo zig-zag, prima di giudicare C3.
