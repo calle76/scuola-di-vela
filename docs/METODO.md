@@ -181,3 +181,7 @@ Nella 118 TypeScript dava 269 segnalazioni e nessun errore vero: sembrava dire �
 
 Nella 121 il punteggio contava i contatti «dopo il primo secondo», la regola del lettore per scartare le barche messe in acqua sovrapposte. La ricerca ha imparato subito a mettere le barche quasi attaccate: 603 contatti su circa 700 fra 1 e 2 s. **Cambio:** prima di dare un metro a uno strumento che ottimizza, chiedersi che cosa farebbe per gonfiarlo senza trovare niente; i bordi delle esclusioni vanno resi larghi (qui: barche ad almeno una lunghezza all'inizio) e il primo giro va letto anche nella distribuzione, non solo nel totale.
 
+## Un metro nuovo confrontato col vecchio: prima si guardano a mano i casi del vecchio (7 dicembre 2026)
+
+Nella 114 il criterio T1 chiedeva che lo zig-zag di rotta ritrovasse l'80% di quelli del metro vecchio. Il 72% è sembrato un difetto del metro nuovo; a mano, 2 casi persi su 5 erano del vecchio, che conta un «cede» acceso e spento con la prua ferma. La soglia presumeva che il vecchio fosse giusto. **Cambio:** quando un criterio misura un metro nuovo contro uno vecchio, prima di scrivere la soglia si guardano a mano 5 casi del vecchio, e la soglia si scrive sui casi che sono davvero quello che si vuole contare.
+

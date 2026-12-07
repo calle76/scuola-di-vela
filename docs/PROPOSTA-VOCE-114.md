@@ -102,3 +102,21 @@ Tutte le tappe: i collaudi delle regate e delle partenze verdi o noti; `collaudo
 ## 8. Cosa serve da Ale
 
 Il via alla **tappa 0** (riscrittura a stati senza effetti, più la sonda). Le tappe 1 e 2 hanno criteri scritti qui e partono dopo che Ale ha visto la sonda; se Ale preferisce dare il via a 0, 1 e 2 insieme (regola dei «via» grossi), la fermata dopo la sonda resta solo se la causa non è dove la proposta la mette.
+
+## Esito della tappa 0 (7 dicembre 2026, Opus; via di Ale «Via alle tappe»): entrata come 1.4.9
+
+**Cosa è stato fatto, più piccolo di quanto scritto al §4:** la guida non è stata spostata in funzioni diverse; ogni rivale ha un'etichetta (`st114`) letta dai rami che `aiControl` già percorre, più il registro degli stati nei contatti e il metro dello zig-zag di rotta, tutto solo con `#collaudo`. Spostare il codice si fa nelle tappe 1 e 2, dove cambia davvero (scelta di Claude: lo stesso risultato per la sonda, a rischio zero). Il registratore delle regate non scrive ancora lo stato (rimandato: alla sonda basta `#collaudo`).
+
+| # | Esito |
+| --- | --- |
+| N0 | `polare`, `raffiche_e_virate`, `impronta1b` identici: **sì** |
+| N1 | identici tolti i campi nuovi, 0 righe diverse su 5367: banco tappa 1 (1000 scene, giro 47730121871), tappa 2 (1200, 47730125435), F6L (1200 regate, 47730128843), regate intere (450, 47730482926): **sì**. Non misurate F6 e F7 (dichiarato: F6L copre il prima del via, F7 ha prue fisse) |
+| S1 | stato in 2016 contatti su 2016: **sì** |
+| S2 | mutante «attesa scritta come avvicinamento»: la sonda cambia (7 su 9 contatti): **sì** |
+| T1 | metro nuovo contro il vecchio in F2: 159 barche (soglia 100, sì), ritrova 94 dei 130 vecchi (72%, soglia 80%): **no**. Su 5 casi persi guardati a mano: 2 sono uno scarto solo seguito da «cede» che si accende e si spegne con la prua ferma entro 3-5° (il vecchio li conta, ma la barca non va di qua e di là), 3 al limite (11 s invece di 10, accostate di circa 10°, oscillazioni sotto 10°). Il metro non si ritocca per passare: si riportano tutti e due, decide Ale quale vale |
+
+**Sonda:** prima del via (F6L) 934 contatti su 1531 con tutte e due le barche in attesa, 558 in avvicinamento; in 1003 una cedeva all'altra, in 202 a una terza, in 326 nessuna. Nelle regate intere (217 contatti fra rivali): 109 in avvicinamento, 33 rientrando, 31 in rotta, 23 alla boa; in 156 una cedeva all'altra. La causa sta dove la proposta la mette (lo stato «cedo» c'entra in due contatti su tre): si prosegue. In più: nelle regate intere l'attesa lunga quasi non c'è (1 contatto), il grosso è l'avvicinamento, che la tappa 2 non tocca.
+
+## Tappa 1: una prova scartata prima di misurare (7 dicembre 2026)
+
+La prima stesura (rotta di scarto fissata all'ingresso; uscita quando le barche si allontanano con gli scafi oltre 2 lunghezze) è stata provata sul PC su 40 scene del banco (semi 2001-2040): in F2 zig-zag 6 → 0, ma contatti 0 → 4 e tempo perso da chi cede 5,4 → 15,6 s. Due barche quasi parallele non si allontanano quasi mai, quindi si cedeva per tutti i 25 s, e la rotta fissa non seguiva l'altra barca. **Cambiata prima di ogni misura su GitHub (dichiarato):** lo scarto si sceglie a ogni passo come oggi; restano fissi solo l'altra barca e il «cedo»; si esce quando la rotta che il rivale vorrebbe tenere passa ad almeno `D_ESCI` lunghezze dall'altra barca (dopo `T_MIN_CEDO`). Varianti nello stesso giro: `t1` (`D_ESCI` 2 lunghezze, come l'entrata) e `t1b` (3). Sulle stesse 40 scene: `t1` zig-zag di rotta 8 → 4 barche, contatti 0 → 0, perso 5,4 → 5,9 s.
