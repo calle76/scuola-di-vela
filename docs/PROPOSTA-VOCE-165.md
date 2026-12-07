@@ -63,3 +63,20 @@ Regate lunghe di allenamento col pilota (bastone e triangolo), vento letto su tu
 | arrivo del giocatore (mediana) | 619 s | 630 | 631 | 629 |
 
 **Nessuna densità passa tutti i criteri.** A3 e A4 non passano con nessuna delle tre. Lettura (Claude): anche dopo il via le barche di oggi stanno in raffica più del mare intorno, perché le raffiche nascono sopravento a loro. Lo si vede dai punti fissi: 41% sulla linea, 38% a metà bolina, 18% alla boa, dove le barche passano poco. A3 e A4 erano scritti come «come oggi», quindi chiedono di tenere anche questo effetto. Il metro con una fonte (A6, il fattore di raffica confrontato con le stazioni NOAA della voce 78) con r16 è identico a oggi. Per far passare A3 e A4 servirebbe circa r24, ma allora la raffica prima del via ci sarebbe quasi sempre (A2 sopra il 95%) e il fattore di raffica salirebbe sopra quello di oggi. Le soglie non si cambiano: la scelta va ad Ale.
+
+## Conferma sui semi 28201-28400 (r16, scelta di Ale; giro 47912441164, Chromium)
+
+| | oggi | r16 | soglia | passa |
+| --- | --- | --- | --- | --- |
+| A1 in raffica prima / dopo il via | 62,6 / 45,9 (+16,7) | 30,9 / 32,7 (−1,9) | entro 5 punti | sì |
+| A2 regate con raffica prima del via (giocatore) | 100% (100%) | **97%** (92%) | 30-95% | **no, di 2 punti** |
+| A3, A4 | 45,9; 23,3% | 32,7; 18,9% | — | scelta di Ale (DECISIONI, 7 dic) |
+| A5 linea / metà / boa dopo il via | 40,4 / 39,1 / 19,1 | 31,6 / 33,0 / 33,1 | entro 8 punti | sì |
+| A6 fattore di raffica 2 min | 1,140 | 1,145 | ±0,03 | sì |
+| A7 raffiche in acqua; tempo per regata | 8,8 (15); 3,4 s | 37,6 (64); 3,6 s | si riporta | — |
+
+A2 conta «almeno una barca su sei ha 5 s di raffica in 3 minuti»: con raffiche uguali dappertutto e in raffica il 31% del tempo, quasi ogni partenza ne ha una per qualcuno. Per il giocatore è il 92%, e prima del via passa in raffica la metà del tempo di prima (31% contro 63%). Il numero si riporta com'è.
+
+**Collaudi K** (giri 47912419033, 47912425617, 47912433137): `collaudo_raffiche_al_via` e `collaudo_moviola_vento` verdi in Chromium e Firefox. `collaudo_percorso_lungo` verde in Chromium, **rosso in Firefox**: P4 triangolo, bolina in raffica 5% su 5 regate (soglia 12%). Con le raffiche sparse su tutto il campo 5 regate sono poche: sui 400 di scelta e conferma, un gruppo di 5 regate resta sotto il 12% dal 3 al 8% delle volte. Per capire se Firefox va diverso, la conferma gira anche in Firefox (giro 47915666924).
+
+**Conferma in Firefox** (stessi semi, giro 47915666924): oggi 60,1 / 45,1; r16 in raffica prima 31,9% e dopo 33,6% (A1 −1,7, sì); A2 94% (giocatore 89%, sì); A5 32,7 / 33,4 / 33,8 (sì); A6 1,144 contro 1,141 (sì); bolina in raffica 18,4%, come in Chromium. Firefox non va diverso. Il rosso di P4 è il caso su 5 regate: in Firefox un gruppo di 5 regate resta sotto il 12% dal 7 al 9% delle volte. **A7:** tempo per regata senza disegno 3,5 → 4,8 s in Firefox (+37%, oltre il ±20% scritto), 3,4 → 3,6 s in Chromium (+6%). Si misura il costo di un fotogramma con il disegno (sotto).
