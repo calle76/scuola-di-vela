@@ -42,7 +42,7 @@ index 3bb150c..7d1142b 100644
        const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, gg.r);
        if (gg.k < 0){ const c = Math.min(0.3, 0.3 * gg.life * Math.min(1, -gg.k / 0.15)); /* 1.4.2 (voce 137, F150): il calo e' una chiazza piu' chiara */
 diff --git a/js/gioco.js b/js/gioco.js
-index 4262638..6eadf4e 100644
+index 4262638..611b9d7 100644
 --- a/js/gioco.js
 +++ b/js/gioco.js
 @@ -78,8 +78,42 @@
@@ -54,7 +54,7 @@ index 4262638..6eadf4e 100644
 +     contro il 47% dopo, 13 regate di Ale su 13). campo: rettangolo nelle coordinate del vento (x di traverso, y verso sottovento) allargato di CAMPO_E; dentro nascono con un ritmo
 +     per metro quadro, dal bordo sopravento entrano quelle nate piu' su (eta' e durata come le avrebbero); all'apertura il campo e' gia' pieno. Forza, raggio, durata e deriva come prima.
 +     RAFF_RHO: raffiche per metro quadro (ipotesi di Claude, tarata in voce 165). RAFF_CAMPO false: come la 1.4.11 */
-+  let RAFF_CAMPO = true, RAFF_RHO = 2e-5, campo = null;
++  let RAFF_CAMPO = true, RAFF_RHO = 1.6e-5, campo = null; /* 1.6e-5: scelta di Ale del 7 dic («come il mare»), docs/PROPOSTA-VOCE-165.md */
 +  const CAMPO_E = 230;
 +  const campoTtl = sb => sb ? Math.sqrt(RAFF_VITA[0] ** 2 + Math.random() * ((RAFF_VITA[0] + RAFF_VITA[1]) ** 2 - RAFF_VITA[0] ** 2)) : RAFF_VITA[0] + Math.random() * RAFF_VITA[1]; /* sb: durata pesata sulla durata, come quella delle raffiche che si trovano gia' in acqua */
 +  function campoNasce(calo, xw, yw, eta){ /* eta: null = nasce adesso; altrimenti gia' in vita, con eta' a caso fino alla sua durata */

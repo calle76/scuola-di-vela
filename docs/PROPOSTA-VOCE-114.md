@@ -554,3 +554,16 @@ Con la 1.4.11 i contatti nelle scene della boa con 2 o 3 barche (F5) sono saliti
 | K | `avversari1b`, `avversari_deriva`, `giri_avversari` | verdi in Chromium e Firefox |
 
 **Semi nuovi** (mai usati): guardia regate 7701-7850, banco tappa 1 53001-54000, tappa 2 51001-52200, tappa 3 55001-55600; conferma regate 7851-8000, tappa 1 54001-55000, tappa 2 52201-53400, tappa 3 55601-56200. Si conferma la migliore che passa; se nessuna passa mi fermo.
+
+**B60 e B80 sui semi di guardia (letti il 7 dic, notte): non entrano.** Giri in `sperimentale/voce-114/giri_B.txt`; collaudi K (`avversari1b`, `avversari_deriva`, `giri_avversari`) verdi con tutte e due in Chromium e Firefox. Il giro della base 1.4.10 per B1 (`s4` t2, 47892488494) è fallito: `s4.patch` è scritta per la 1.4.10 e non si applica alla 1.4.11, quindi B1 non si può calcolare come scritto. Non serve rifarlo: **sugli stessi 200 scenari F5 la 1.4.11 fa 42 contatti, B60 44, B80 45**. Spegnere la memoria più lontano dalla boa non abbassa i contatti F5, li alza di poco. Il resto sta tutto in soglia, contro la 1.4.11:
+
+| | 1.4.11 (s5) | B60 | B80 |
+| --- | --- | --- | --- |
+| contatti F5 (tappa 2) | 42 | 44 | 45 |
+| ZB zig-zag boe e linee (450 regate) | 646 | 625 | 651 |
+| ZL acqua libera | 440 | 439 | 464 (+5,5%) |
+| contatti regate; colpe del pilota | 458; 123 | 462; 125 | 459; 124 |
+| arrivo mediano; R1 | 591,5 s; −30,1 s | 593,6; −29,4 | 594,3; −28,6 |
+| tappa 1 (F1, F2), tappa 3, F3 F4 G1-G3 | — | identici | identici |
+
+Lettura (Claude): con 200 scenari F5 uno scarto di ±6 contatti è dentro il caso (la radice di 43 è 6,5). Il «43 → 49» che ha fatto nascere la B era sui semi di conferma della M1b, e sui semi di guardia nuovi la 1.4.11 fa 42. Il peggioramento di F5 dato alla 1.4.11 non si distingue dal caso. Consiglio: niente B; F5 si riguarda con la guida a stati alle boe.

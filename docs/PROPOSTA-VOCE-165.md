@@ -46,3 +46,20 @@ Regate lunghe di allenamento col pilota (bastone e triangolo), vento letto su tu
 - Più raffiche in acqua: costo di calcolo nel vento di ogni barca e nel disegno (A7).
 - Il campo è disegnato sul percorso: una barca molto fuori dal campo (oltre 230 m) non trova più raffiche. Si riporta quante volte succede.
 - Le misure della voce 114 (giri B) sono fatte col vento di oggi: dopo questa voce la base delle misure della 114 cambia.
+
+## Esito sui semi di scelta 28001-28200 (giro 47900887788, 7 dic notte)
+
+200 regate per configurazione, Chromium. Con l'interruttore spento (`off`) la patch dà le stesse righe al bit del gioco di oggi (tempi esclusi).
+
+| | oggi | r10 | r13 | r16 |
+| --- | --- | --- | --- | --- |
+| A1 in raffica prima / dopo il via | 60,7 / 45,1 (+15,6) | 21,2 / 22,6 | 28,0 / 27,8 | 33,9 / 32,9 (+0,9) |
+| A2 regate con raffica prima del via (giocatore) | 100% (100%) | 84% (76%) | 94% (90%) | 95% (93%) |
+| A3 dopo il via, scarto da oggi | — | −22,5 | −17,3 | **−12,2** (soglia ±5) |
+| A4 bolina in raffica del giocatore | 23,9% | 12,2% | 15,5% | **18,5%** (soglia 20-40%) |
+| A5 linea / metà / boa dopo il via | 40,9 / 38,5 / 18,5 | 22,7 / 23,6 / 23,7 | 27,3 / 27,6 / 27,5 | 32,9 / 33,3 / 32,8 |
+| A6 fattore di raffica 2 min (metà bolina) | 1,142 | 1,127 | 1,136 | 1,142 |
+| A7 raffiche in acqua (media, massimo); tempo per regata | 8,8, 15; 3,7 s | 23,5, 45; 3,9 s | 30,5, 55; 3,9 s | 37,9, 64; 3,9 s |
+| arrivo del giocatore (mediana) | 619 s | 630 | 631 | 629 |
+
+**Nessuna densità passa tutti i criteri.** A3 e A4 non passano con nessuna delle tre. Lettura (Claude): anche dopo il via le barche di oggi stanno in raffica più del mare intorno, perché le raffiche nascono sopravento a loro. Lo si vede dai punti fissi: 41% sulla linea, 38% a metà bolina, 18% alla boa, dove le barche passano poco. A3 e A4 erano scritti come «come oggi», quindi chiedono di tenere anche questo effetto. Il metro con una fonte (A6, il fattore di raffica confrontato con le stazioni NOAA della voce 78) con r16 è identico a oggi. Per far passare A3 e A4 servirebbe circa r24, ma allora la raffica prima del via ci sarebbe quasi sempre (A2 sopra il 95%) e il fattore di raffica salirebbe sopra quello di oggi. Le soglie non si cambiano: la scelta va ad Ale.

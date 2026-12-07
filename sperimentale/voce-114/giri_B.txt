@@ -17,3 +17,4 @@ b60 Kgiri_avversari 47892836489
 b80 Kavversari1b 47892861201
 b80 Kavversari_deriva 47892883620
 b80 Kgiri_avversari 47892907862
+# esito (7 dic notte): K verdi; s4 t2 fallito (s4.patch non si applica alla 1.4.11); F5 42 / 44 / 45: B non entra (PROPOSTA-VOCE-114.md, fine)
