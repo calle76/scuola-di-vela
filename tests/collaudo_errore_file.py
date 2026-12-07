@@ -12,6 +12,8 @@
 import asyncio, json, os, pathlib, sys
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+import re as _re
+VER = _re.search(r'VERSIONE = "([^"]+)"', (ROOT / "js" / "gioco.js").read_text()).group(1)   # 7 dic 2026: la versione si legge dal gioco (prima era scritta «1.4.8» e falliva dalla 1.4.9)
 BASE = (ROOT / "index.html").as_uri()
 PH = "() => { const p = document.querySelector('.panel'); return p.scrollHeight - p.clientHeight; }"
 ROMPI = """([dove, msg]) => { const o = dove === "barca1" ? R.boats[1] : S, k = dove === "barca1" ? "leg" : "u", v = o[k];
@@ -39,7 +41,7 @@ async def prova(br, hash_):
     ok(f"E1 [{tag}] riquadro col testo e il bottone", vis["box"] and vis["txt"].startswith("Errore interno: Error: errore di prova 119 regata") and vis["bott"], vis["txt"][:80])
     testo, nome = await scarica(pg, "#errGet"); r = testo.split("\n")
     pila = [x for x in r if x.startswith("#   ")]; B = [x for x in r if x.startswith("BARCA ")]
-    ok(f"E1 [{tag}] file: nome, versione, messaggio", nome.startswith("errore-") and nome.endswith(".txt") and "# gioco 1.4.8" in testo and "X Error: errore di prova 119 regata" in r, nome)
+    ok(f"E1 [{tag}] file: nome, versione, messaggio", nome.startswith("errore-") and nome.endswith(".txt") and f"# gioco {VER}" in testo and "X Error: errore di prova 119 regata" in r, nome)
     ok(f"E1 [{tag}] file: pila completa", len(pila) >= 2, f"{len(pila)} righe")
     ok(f"E1 [{tag}] file: dove, impostazioni, vento, barca", any(x.startswith("# dove: regata") and " t=" in x for x in r) and any(x.startswith("# impostazioni: frecce=") for x in r) and any(x.startswith("VENTO {") for x in r) and any(x.startswith("GIOCATORE {") for x in r))
     b1 = json.loads(B[1].split(" ", 3)[3]) if len(B) > 1 else {}
