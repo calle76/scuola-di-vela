@@ -412,3 +412,35 @@ Il banco della partenza di H3+P1 (47801640560) non era ancora finito quando ho s
 - (c) fermare la 114 qui.
 
 **Decisione di Ale (7 dic):** strada (a), H3 da sola. Entrata nella **1.4.10** (versione pulita, senza sonda, identica al bit a `h3.patch` su 40 scene del banco e 15 regate intere; `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` identici; pagina senza `#collaudo` aperta senza errori in Chromium e Firefox).
+
+## Proposta M: memoria per chiunque faccia una manovra (7 dicembre 2026, Ale: «Deve avere memoria chiunque faccia una manovra»)
+
+**Il modello più semplice plausibile.** La 1.4.10 dà memoria solo a chi ha la precedenza. M la dà anche a chi deve cedere, con le stesse regole di base:
+1. **Quando comincia una manovra per un'altra barca la ricorda**: con chi (`o`), in che verso, di quanto, da quando.
+2. **Finché la ricorda** non ridecide chi cede né contro chi, non cambia verso e non rimpicciolisce lo scarto; può allargarlo se non basta (F181, COLREG 8(b): niente serie di piccoli cambi; F15, regola 16.1 per chi ha la precedenza).
+3. **La dimentica quando l'altra è passata, visto dalle traiettorie** (COLREG 8(d): «finché l'altra non è definitivamente passata e libera»): le due si allontanano (il punto di minima distanza è già alle spalle) **e** la rotta che vorrebbe tenere passa ad almeno 2 lunghezze. Più i casi di sempre: l'altra arriva o scuffia, è oltre la distanza di guardia, è passato il tempo massimo di uno scarto, almeno `T_MIN_CEDO` s.
+4. **Novità rispetto alla `t1`, per le barche affiancate con le stesse mure**, che non si allontanano mai: chi deve cedere smette di scansare e **naviga parallela** all'altra (stessa prua) quando la distanza fra gli scafi resta di almeno `D_AFF` per `T_AFF` s di fila. È il modo vero di tenersi discosta (F15, definizione: l'altra può tenere la sua rotta senza manovrare). Ipotesi su cui si basa: il +40% di tempo perso della decisione bloccata (H4, H5) veniva soprattutto da qui, perché la rotta voluta di una barca affiancata non passa mai a 2 lunghezze e lo scarto durava fino al tempo massimo. L'ipotesi si controlla per prima, con la sonda (quanto dura la manovra di chi cede in F2 con la `t1`).
+5. **Dove:** solo in acqua libera (dopo il via, oltre 40 m da boa e linea), come la 1.4.10. Boe e partenza restano fuori: lì ogni memoria provata ha fatto danni (scenario 5, barche ferme dietro la linea).
+
+**Costanti nuove (ipotesi nostre):** `D_AFF` 1 lunghezza fra gli scafi, `T_AFF` 3 s. Riusate: `T_MIN_CEDO` [1,5; 3] s, 2 lunghezze, `SCARTO_MAX`, 40 m.
+
+**Criteri** (base: la 1.4.10; soglie scelte da Claude, scritte prima di misurare):
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| ZL | zig-zag in acqua libera, regate intere | −25% rispetto alla 1.4.10 (circa −40% rispetto alla 1.4.9) |
+| ZB, ZS | boe e linee, partenza | non oltre +10% |
+| Z1 | zig-zag F2 | non peggio della 1.4.10 |
+| Z4 | tempo perso F2 da chi cede | non oltre +15% (la manovra decisa costa qualcosa; la `t1` costava +40%) |
+| Z4b | tempo perso F2 da chi ha la precedenza | non oltre +10% |
+| C1 | contatti per famiglia e regate | non oltre +5% (oltre a un contatto) |
+| C2 | colpe del pilota | non oltre +5% |
+| C3T | coppie dalle traiettorie | non oltre +20% |
+| T2, R1 | arrivo mediano, distacco esperti | ±1%, ±10% |
+| V | collaudi partenze e avversari | verdi o noti |
+
+**Semi:** si lavora sui semi di guardia (regate 5001-5150, banco 2001-3000 e 12401-13600); la conferma va su semi mai usati: regate 5901-6050, banco 7001-8000 e 16001-17200. Quello che non passa la conferma non entra.
+
+**Ordine:** (0) sonda: durata delle manovre di chi cede in F2 con la `t1`, per controllare l'ipotesi del punto 4; (1) M senza il punto 4; (2) M con il punto 4; tutte e due misurate insieme sui semi di guardia; (3) la migliore sui semi di conferma.
+
+**Rischi:** barche che restano affiancate a lungo (C3T); contatti se si smette troppo presto; chi deve cedere a una barca e ne incontra una terza mentre ricorda la prima (oggi la scelta della barca più vicina nel tempo si rifà a ogni passo; con la memoria no: si esce se una terza barca diventa più vicina nel tempo di metà).
