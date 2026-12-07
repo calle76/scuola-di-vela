@@ -486,3 +486,32 @@ Conferma di M1b (base 1.4.10 con sonda: regate 47832597401, banco 47843233447 e 
 | R1 distacco esperti | ±10% | −29,0 s | −30,5 (+5%) | sì |
 
 Chi cede secondo le regole cambia in 1 scena su 500 (F2). La tappa 2 sui semi di guardia non era stata misurata: F5 non era visibile prima.
+
+## Proposta S: la memoria anche in partenza (7 dicembre 2026, Ale: «se funziona prova anche nelle partenze e poi boe»; «Ok»)
+
+Dalla 1.4.11 la memoria (di chi ha la precedenza, 1.4.10, e di chi cede, 1.4.11) vale solo dopo lo sparo e oltre 40 m da boa e linea (`lontano98`). La partenza (prima del via e primi 30 s) fa ancora più della metà degli zig-zag. Due prove, una dentro l'altra:
+
+- **S1** (`sp1.patch`): la memoria vale anche vicino alla linea di partenza nei primi 60 s dopo lo sparo (tratto 0 o 1, boa a oltre 40 m).
+- **S2** (`sp2.patch`): S1 e in più prima dello sparo.
+
+Niente costanti nuove oltre ai 60 s (ipotesi di Claude: copre il tratto in cui le barche sono ancora vicine alla linea). Base: la 1.4.11 con la sonda (`s5.patch`, la s4 portata sulla 1.4.11).
+
+**Criteri** (soglie scelte da Claude, scritte prima di misurare; come la proposta M, con la decisione di Ale sul tempo perso):
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| ZS | zig-zag in partenza (prima del via e primi 30 s, regate intere) | −25% |
+| ZF | zig-zag prima del via nel banco F6L | non peggio |
+| ZL, ZB | zig-zag in acqua libera, boe e linee | al più +10% |
+| C1 | contatti: regate, banco F1 F2, tappa 2 (F3 F4 F5 G1-G3), tappa 3 (F6 F3c F4c), F6L prima e dopo il via | ognuno al più +5% più un contatto |
+| C2 | colpe del pilota | al più +5% |
+| P1 | partenze anticipate (F6L) e «fuori» delle regate | al più +10% più una |
+| P2 | rivali partiti entro 15 s (F6L) | al più −3 punti |
+| P3 | piantati (regate) | al più uno in più |
+| T2, R1 | arrivo mediano; distacco degli esperti | ±1%; ±10% |
+| Z4 | tempo perso a manovra | si riporta, non boccia (Ale) |
+| K | `collaudo_avversari1b`, partenze, `avversari_deriva` (caso 83 noto) | verdi in Chromium e Firefox |
+
+**Semi nuovi** (controllati: mai usati): guardia regate 6701-6850, banco tappa 1 41001-42000, tappa 2 43001-44200, tappa 3 49001-49600, F6L 46001-47200; conferma regate 6851-7000, tappa 1 42001-43000, tappa 2 44201-45400, tappa 3 49601-50200, F6L 47201-48400. Sui semi di guardia si misurano tutte le famiglie, base e varianti lanciate insieme (lezione del 7 dic in `METODO.md`). Si conferma la migliore che passa sulla guardia; se nessuna passa, mi fermo e lo riporto.
+
+**Rischi:** prima del via la memoria può tenere una barca in una manovra mentre dovrebbe andare alla linea (partenze in ritardo, P2); vicino alla linea dopo lo sparo può allungare le coppie incollate.
