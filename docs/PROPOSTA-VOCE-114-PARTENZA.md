@@ -48,3 +48,19 @@ Gli stessi della 114 A (§5: P1 −40% contatti prima del via per principianti e
 **Una domanda per il velista (in `DOMANDE-AL-VELISTA.md`):** P1b chiede che gli esperti si tocchino meno dei principianti prima del via. In una flotta vera gli esperti stanno più vicini alla linea e più stretti: è davvero così? Se la risposta fosse «gli esperti si toccano quanto gli altri, ma partono meglio», P1b andrebbe cambiato con una decisione di Ale, prima di misurare.
 
 **Semi:** da scegliere al passo 0, controllati mai usati. **Rischi:** stessi della 114 A (§6); in più lo SBLOCCO può far poggiare una barca addosso a una sottovento (si guardano i contatti di colpa del rivale nei 10 s dopo lo SBLOCCO).
+
+## Passo 0, misurato (8 dic 2026)
+
+Banco F6L con la regata lunga (`--lungo`), semi di guardia 29001-30200 (1200 scene, 4800 barche), Chromium, giro 47934452453; 1.4.11 contro 1.4.12 (raffiche su tutto il campo), nessun errore della pagina.
+
+| | 1.4.11 | 1.4.12 (base) |
+| --- | --- | --- |
+| contatti prima del via, tutti | 1710 | 1545 (−10%) |
+| principianti 3 / 5 rivali (a regata) | 0,57 / 2,56 | 0,53 / 2,45 |
+| esperti 3 / 5 rivali (a regata) | 0,39 / 2,17 | 0,34 / 1,83 |
+| zig-zag prima del via | 6082 | 5980 (−2%) |
+| partite entro 15 s | 81,3% | 81,6% |
+| anticipate | 14,2% | 13,7% |
+| nodi mediani allo sparo, 3 / 5 rivali | 4,8-4,9 / 1,0-1,5 | 4,8-4,9 / 1,0-1,3 |
+
+Le raffiche sparse tolgono un decimo dei contatti prima del via, più agli esperti (−14%) che ai principianti (−4%). **P1b ora è vero già nella base:** gli esperti si toccano meno dei principianti, con 3 e con 5 rivali. Da notare: **con 5 rivali la barca mediana allo sparo va a 1-1,3 nodi** e un rivale su quattro non parte entro 15 s; è la flotta ammassata sulla linea, la stessa delle partenze «disastrose» di Ale. La base dei criteri è la colonna 1.4.12.

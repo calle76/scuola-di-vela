@@ -1,1 +1,3 @@
 passo0 F6L --lungo, gioco=1.4.11 patch=1.4.12 (campo.patch), semi di guardia 29001-30200 (conferma 30201-31400 non toccati) 47934452453
+passo1 regate intere misura_114 --conf m4 --lungo, gioco=1.4.12 patch=sblocco, semi 31001-31150 47944105650
+passo1 F6L --lungo, gioco=1.4.12 patch=sblocco, semi 29001-30200 47944124414
