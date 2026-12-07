@@ -25,7 +25,7 @@ def banco(fb, fv):
             zv = sum(1 for k in ks for x in barche(S[k]) if S[k][x].get("zigzag"))
             co = sum(len(S[k]["cont"]) for k in ks)
             pe = [S[k][x]["perso"] for k in ks for x in "AB" if x in S[k] and S[k][x].get("cede") and S[k][x].get("perso") is not None]
-            ph = [S[k][S[k]["ha0"]]["perso"] for k in ks if S[k].get("ha0") in ("A", "B") and S[k][S[k]["ha0"]].get("perso") is not None]  # Z4b (7 dic): chi ha la precedenza
+            ph = [S[k][S[k]["ha0"]]["perso"] for k in ks if S[k].get("ha0") in ("A", "B") and isinstance(S[k].get(S[k]["ha0"]), dict) and S[k][S[k]["ha0"]].get("perso") is not None]  # Z4b (7 dic): chi ha la precedenza
             riga.append(f"{nome}: zzR {zr}, zz vecchio {zv}, contatti {co}, perso da chi cede {round(statistics.median(pe), 2) if pe else '-'} s ({len(pe)}), perso da chi ha la precedenza media {round(statistics.mean(ph), 2) if ph else '-'} s ({len(ph)})")
         pul = [k for k in ks if B[k].get("pulita")]
         dif = sum(1 for k in pul if {x for x in barche(B[k]) if B[k][x].get("cede")} != {x for x in barche(V[k]) if V[k][x].get("cede")})

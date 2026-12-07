@@ -189,3 +189,29 @@ Giri «Misura» contro il riferimento 1.4.9: banco 47751821389, controprova `son
 Prima del via la metà degli zig-zag nasce dalla guida generale che porta verso il punto d'attesa (classe 2), cioè quella che la tappa 2 sostituisce. Non ho distinto chi ha la precedenza nelle regate intere (il file non lo scrive): se servisse, la sonda può segnarlo.
 
 **Proposta di Claude per il passo dopo (decide Ale):** prima chi ha la precedenza, la causa più grossa e la più semplice: uno scarto all'ultimo che, una volta cominciato, dura finché l'altra non è passata (si allontana con gli scafi oltre 2 lunghezze) o per al più `T_MIN_CEDO`; misurato da solo, senza la `t1`, con gli stessi criteri della tappa 1 (Z1, Z4, C1-C3, partenze). Poi, se serve, chi deve cedere: la `t1` più lo scarto tenuto fino a un evento.
+
+## Memoria per chi ha la precedenza (7 dicembre 2026, via di Ale «Ok»): non entrata
+
+Patch `h1.patch` e `h2.patch` (con la sonda): chi ha la precedenza e ha cominciato a scansare all'ultimo continua lo scarto, scelto a ogni passo come prima, finché non esce. Esce dopo `T_MIN_CEDO` (1,5 s principianti, 3 s esperti) e, in H1, quando la rotta che vorrebbe tenere passa ad almeno 2 lunghezze dall'altra; in H2, quando le due si allontanano con gli scafi oltre 2 lunghezze. Criteri della tappa 1, più **Z4b** scritto prima di misurare: tempo perso da chi ha la precedenza non oltre +10%. Giri contro il riferimento 1.4.9: H1 banco 47754371907, tappa 2 47754381937, regate 47754392734; H2 47754403688, 47754413861, 47754424221; collaudi H1 avversari 47754434452, partenze 47754445109; H2 47754455615, 47754465514.
+
+| # | Soglia | 1.4.9 | H1 | Esito H1 |
+| --- | --- | --- | --- | --- |
+| Z1 zig-zag di rotta F2 | −60% | 159 barche | 34 (−79%); chi ha la precedenza 175 → 13 episodi | **sì** |
+| Z2 regate intere | −40% | 3694 | 3210 (−13%; dopo il via −19%, prima del via fermo) | **no** |
+| Z4 perso da chi cede F2 | +10% | 4,42 s | 3,55 | sì (meglio) |
+| Z4b perso da chi ha la precedenza F2 | +10% | 1,95 s | 2,22 (+14%) | **no** |
+| Z5 chi cede nelle scene pulite | uguale | — | 5 diverse su 105 | **no** per la lettera: in tutte e 5 oggi cedeva anche chi ha la precedenza, con H1 cede solo chi deve |
+| C1 contatti | +5% | F1 26, F2 11, F3 16, F4 7, F5 58, regate 481 | 26, 11, 15, 7, 59, 451 | sì |
+| C2 colpe del pilota | +5% | 125 | 124 | sì |
+| C3 coppie dopo il via | +20% | 25 | 33 (+32%) | **no** (numeri piccoli) |
+| T2 arrivo mediano | ±1% | 595,0 s | 594,7 | sì |
+| R1 distacco esperti | ±10% | −31,2 s | −30,9 | sì |
+| partenze | verde | noto in Firefox | verde | sì |
+| `giri_avversari` | verde | verde | verde | sì |
+| V1 scenario 5 Firefox, caso 83 | verdi | 8 su 10, noto | **5 su 10** (3 contatti, una piantata alla boa), caso 83 come oggi | **no**, peggio |
+
+H2 dà gli stessi numeri sul banco, regate un po' peggio (zig-zag −10%, coppie 36) e cambia il noto delle partenze in Firefox.
+
+**Cosa dice:** la memoria toglie quasi tutto lo zig-zag della famiglia F2 senza costi in contatti, colpe, tempi e partenze, ma nelle regate intere lo zig-zag cala solo del 13%: lì le cause sono anche altre (sonda: 25% guida di base dopo il via, 53% prima; il «cede acceso e spento» resta il 58% dopo il via, e non sappiamo ancora quanto è di chi deve cedere). E vicino alla boa (scenario 5) peggiora. **Non entra; il gioco resta alla 1.4.9.**
+
+**Idee per riprovare (decide Ale):** (a) H1 solo lontano dalla boa e dalla linea (come la regola della voce 98, 40 m), per lo scenario 5; (b) H1 insieme alla `t1` (decisione bloccata per chi deve cedere), misurate insieme, perché nelle regate intere il «cede acceso e spento» di chi deve cedere sembra pesare; (c) prima, la sonda nelle regate intere che segni chi ha la precedenza, per sapere quale delle due pesa di più.
