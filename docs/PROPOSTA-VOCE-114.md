@@ -356,3 +356,31 @@ P3 (`p3.patch`: il lato si aggiorna una volta sola, quando la barca taglia la li
 **Cosa dice:** nessuna entra; il gioco resta alla 1.4.9. P1 corregge un difetto vero (chi allo sparo stava aspettando non «partiva» più) ma pesa pochissimo nelle 450 regate: i tre semi provati sul PC (54 → 27) non erano rappresentativi, e il PC e GitHub danno lo stesso numero su quei semi. P2 toglie un quarto degli zig-zag dei primi 30 s ma ne fa nascere altrettanti dopo, e lascia ferme dietro la linea alcune barche dei principianti: il lato «vecchio» durante l'avvicinamento non era solo un difetto, serviva alla partenza. Lo zig-zag dei primi 30 s ha più cause (partenza ritardata, lato vecchio, virate appena tagliata la linea in mezzo alle altre, cedimenti con le barche vicine), nessuna da sola grande.
 
 **Proposta di Claude per il passo dopo (decide Ale):** fermare qui la ricerca di varianti per lo zig-zag e decidere sui criteri. Il −40% sulle regate intere si è rivelato fuori portata per ogni correzione locale provata (otto varianti in un giorno, la migliore −37% con costi alti). Due strade: (a) riscrivere la soglia per zona (acqua libera, boa, partenza) con soglie scritte prima e confermate su semi nuovi, e far entrare le correzioni che la passano in acqua libera (H3, eventualmente P1 che non costa niente); (b) mettere la 114 in pausa e passare alla voce dopo di `DA-FARE.md`.
+
+## Soglie per zona (7 dicembre 2026, scelta di Ale «Soglie divise per zona»)
+
+**Perché e con quale onestà.** Z2 (−40% degli zig-zag sulle regate intere) era una soglia unica su tre problemi diversi: la sonda ha mostrato che la partenza fa il 57% degli zig-zag, le boe circa il 20%, l'acqua libera il resto, e le correzioni provate lavorano solo in acqua libera. Le soglie nuove sono scritte **dopo** aver visto i risultati sui semi di guardia (5001-5150, banco 2001-3000 e 12401-13600): per questo valgono solo sui semi di **conferma**, scritti in questa proposta dall'inizio e mai usati: regate intere 5601-5750, banco 4001-5000 e 14801-16000. Scelte da Claude; quello che non passa sui semi di conferma non entra, e si riporta.
+
+**Zone** (`leggi_114.py zone`, dalla sonda s3; 40 m come la regola della voce 98):
+- **partenza**: prima del via e primi 30 s dopo;
+- **boe e linee**: dopo i primi 30 s, a meno di 40 m dalla boa verso cui va, da quella appena girata o dall'asse della linea;
+- **acqua libera**: tutto il resto dopo i primi 30 s.
+
+**Criteri** (base: la 1.4.9 con la sonda s3, sugli stessi semi):
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| ZL | zig-zag in acqua libera, regate intere | −40% |
+| ZB | zig-zag a boe e linee | non oltre +10% |
+| ZS | zig-zag in partenza | non oltre +10% |
+| Z1 | zig-zag di rotta F2 (banco) | −60% |
+| Z4, Z4b | tempo perso F2 da chi cede, da chi ha la precedenza | non oltre +10% (invariati) |
+| C1 | contatti per famiglia del banco e regate | non oltre +5% (oltre a un contatto) |
+| C2 | colpe del pilota | non oltre +5% |
+| C3T | coppie dalle traiettorie | non oltre +20% |
+| T2, R1 | arrivo mediano, distacco esperti | ±1%, ±10% |
+| V | collaudi partenze e avversari | verdi o fallimenti noti |
+
+Z2 si riporta ancora, com'è, senza soglia. C1 «oltre a un contatto» vuol dire che un solo contatto in più non basta a bocciare una famiglia piccola (F2 ha 11 contatti: +1 è +9%): aggiunta dichiarata ora, prima di misurare sui semi di conferma.
+
+**Candidate** (scelte prima di misurare): H3 (`h3z.patch`: la memoria per chi ha la precedenza oltre 40 m da boa e linea, con la sonda per zona), P1 (`p1.patch`: chi aspettava parte allo sparo), H3+P1 (`h3p1.patch`).

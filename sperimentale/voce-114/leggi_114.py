@@ -136,6 +136,19 @@ def zona(f):  # s3.patch: zig-zag dopo il via per zona (boa verso cui va, boa ap
     print("casi alla boa (seme, regata, t, barca):")
     for c in casi: print("  ", c[:7], {x: c[7][x] for x in ("dm", "lg", "ob", "oo", "sc", "rf", "st")})
 
+def zone(fs):  # soglie per zona (7 dic, PROPOSTA-VOCE-114.md «Soglie per zona»): partenza (prima del via e primi 30 s), boe e linee (dopo, entro 40 m), acqua libera
+    for f in fs:
+        C = collections.Counter()
+        for r in open(f, encoding="utf-8"):
+            if not r.startswith("ZZ "): continue
+            for q in json.loads(r.split(" ", 3)[3])["zr"]:
+                z = q[2] if len(q) > 2 else None
+                if q[0] < 30: C["partenza"] += 1
+                elif not z or "dm" not in z: C["senza sonda"] += 1
+                elif (z["dm"] is not None and z["dm"] < 40) or (z["pm"] is not None and z["pm"] < 40) or z["dl"] < 40: C["boe e linee"] += 1
+                else: C["acqua libera"] += 1
+        print(f, dict(C), "totale", sum(C.values()))
+
 def zz(f):
     G = collections.defaultdict(collections.Counter)
     for r in open(f, encoding="utf-8"):
@@ -160,3 +173,4 @@ if __name__ == "__main__":
     elif c == "s3": s3(sys.argv[2])
     elif c == "dove": dove(sys.argv[2])
     elif c == "zona": zona(sys.argv[2])
+    elif c == "zone": zone(sys.argv[2:])
