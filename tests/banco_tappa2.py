@@ -42,7 +42,7 @@ SCENA2 = """([P, solo]) => { const sv = __sv; sv.fast(0); __seed(P.seme); sv.ope
     sv.run(dt, 1);
   }
   const cont = R.contLog.filter(c => lab(c.i) >= 0 && lab(c.j) >= 0).map(c => Object.assign({ t: +(c.t - 120).toFixed(2), i: lab(c.i), j: lab(c.j), g: lab(c.g), r: c.r }, c.s114 ? { s114: c.s114, c114: c.c114 } : {})); /* 1.4.9 (voce 114): stati di i e j */
-  const zr = (R.zzR || []).filter(z => lab(z[1]) >= 0).map(z => [+(z[0] - 120).toFixed(2), P.barche[lab(z[1])].k]); /* 1.4.9 (voce 114): zig-zag di rotta */
+  const zr = (R.zzR || []).filter(z => lab(z[1]) >= 0).map(z => [+(z[0] - 120).toFixed(2), P.barche[lab(z[1])].k, z[2] || null]); /* 1.4.9 (voce 114): zig-zag di rotta */
   const mot = (R.cambi104 || []).filter(c => lab(c[1]) >= 0).map(c => [+(c[0] - 120).toFixed(2), P.barche[lab(c[1])].k, c[2]]); /* voce 104 */
   return { zr, mot, rec, cont, pen: R.penList.slice(pen0), car: usati.map(b => b.me ? "giocatore" : (b.char || "") + " " + Math.round((b.ai && b.ai.up) || 0)), nomi: usati.map(b => b.name) }; }"""
 
@@ -105,7 +105,7 @@ def cop(nb, a, c):
 
 def misure2(P, ins, soli):
     rec, nb = ins["rec"], len(P["barche"]); K = [b["k"] for b in P["barche"]]; out = {k: v for k, v in P.items() if k != "barche"}
-    out.update(car=ins["car"], cont=[dict(c, i=K[c["i"]], j=K[c["j"]], g=K[c["g"]]) for c in ins["cont"]], pen=ins["pen"])
+    out.update(zr=ins.get("zr", []), car=ins["car"], cont=[dict(c, i=K[c["i"]], j=K[c["j"]], g=K[c["g"]]) for c in ins["cont"]], pen=ins["pen"])
     ins_c = ins["cont"]; tf = rec[-1][0]
     if nb >= 2:
         c0 = cop(nb, 0, 1); d = [math.hypot(r[1] - r[9], r[2] - r[10]) for r in rec]; k = min(range(len(d)), key=d.__getitem__)
