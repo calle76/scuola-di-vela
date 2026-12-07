@@ -1,0 +1,203 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index cf18f42..8d784da 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.12 — Le raffiche nascono su tutto il campo (voce 165)
++
++- **Perché (Ale, 7 dic: «durante l'attesa del via c'è sempre una raffica?», «le raffiche non possono nascere dal mare?», via «su tutto il campo e sempre»):** nelle regate lunghe ogni raffica nasceva sopravento a una barca scelta a caso. Prima del via le barche stanno tutte vicino alla linea, e così ci finivano tutte le raffiche: in 13 regate di Ale su 13 almeno una raffica nell'attesa; sulla sua barca in raffica il 61% del tempo prima del via e il 47% dopo. Anche dopo il via le barche stavano in raffica più del mare intorno (punti fissi: linea 40%, metà bolina 39%, boa 19%).
++- **Cosa cambia (`js/gioco.js`, `campoApri`, `campoPasso`):** nelle regate lunghe (torneo e allenamento di Deriva) raffiche e cali nascono in punti a caso di tutto il campo, con la stessa densità ovunque. Il campo è un rettangolo attorno a linea e boe; le raffiche nate più sopravento entrano dal bordo. All'apertura il campo è già pieno. Forza, raggio, durata e deriva restano quelle di prima; non c'è più il tetto di 12 raffiche. Densità `RAFF_RHO` 1,6·10⁻⁵ per metro quadro, scelta di Ale («come il mare», `DECISIONI.md`). Scuola, lezioni e modalità libera non cambiano. Il disegno guarda solo le raffiche vicine allo schermo (`js/disegno.js`): il disegno resta lo stesso.
++- **Misure** (`docs/PROPOSTA-VOCE-165.md`, `tests/misura_raffiche_campo.py`; 200 regate di conferma su semi mai usati, Chromium e Firefox): in raffica prima del via 31-32% e dopo 33-34% (prima 60-63% e 45-46%); linea, metà bolina e boa 32-34% ciascuna; fattore di raffica di 2 minuti uguale (1,144 contro 1,141). **Fuori soglia, riportati:** partenze con almeno una raffica di 5 s per almeno una barca 97% in Chromium (soglia 95%; in Firefox 94%; per il giocatore 89-92%); bolina in raffica del giocatore 18-19% (prima 23-24%; accettato da Ale); tempo di una regata simulata senza disegno in Firefox +37% (Chromium +6%), mentre un fotogramma costa uguale (simulazione 0,2 ms, disegno con la stessa mediana). In acqua circa 38 raffiche invece di 9.
++- **Collaudi:** `collaudo_percorso_lungo.py` P4: la bolina in raffica si conta ora su 20 regate insieme (P4r, 10-40%) invece che su 5 per percorso (20-40%): con le raffiche sparse 5 regate erano poche (rosso in Firefox, 5% sul triangolo). Cambio dichiarato, motivo nel collaudo. Le regate lunghe non sono più uguali al bit a quelle della 1.4.11. `RAFF_CAMPO = false` riporta le raffiche di prima, al bit (controllato su 200 regate).
++
+ ## 1.4.11 — Anche chi deve cedere tiene la manovra (voce 114, proposta M)
+ 
+ - **Perché (voce 114, `docs/PROPOSTA-VOCE-114.md`, «Proposta M»; via di Ale del 7 dic: «deve avere memoria chiunque faccia una manovra»):** dopo la 1.4.10 il resto dello zig-zag in acqua libera era di chi deve cedere, che ridecideva a ogni istante chi cede e a chi.
+diff --git a/js/avvio.js b/js/avvio.js
+index f678821..6439343 100644
+--- a/js/avvio.js
++++ b/js/avvio.js
+@@ -39,7 +39,7 @@
+     suoni: { reg: suoniReg, val: suoniVal, agg: suoniAgg, imposta: suoniImposta, get liv(){ return suoniLiv; }, vol: z => zoomVol(z), get mondo(){ return sMondo ? sMondo.gain.value : null; }, get attivi(){ return suoniAttivi(); }, get fonte(){ return suoniFonte; }, get decodificaMs(){ return sReg ? sReg.ms : null; }, get ambFonte(){ return sAmbFonte; }, get ambMs(){ return sAmbMs; }, muta: suoniMuta, suona, gabbiano: () => sGabbiano(), scricchiolio: h => sScricchiolio(h), reset: seme => { sGabb = sScr = null; if (seme !== undefined) sSeme = seme; }, get master(){ return sMaster; }, get actx(){ return actx; } }, // 1.2.5; fonte e decodifica 1.2.7
+     openItem, chiCede, hullWorld, hullOverlap, estraiEsame, meriti, torPunti, torSerie, torChiudi, torEsci, torApri, get tor(){ return tor; }, startSpots, st: { nuova: stNuova, chiudi: stChiudiTappa, classifica: stClassifica, frasi: stFrasi, estrai: stEstrai, forza: stForza, mostra: stMostra, B: ST_B, ordine: stOrdine, codice: stCodice, leggi: stLeggiCodice, file: stFile, carica: stCarica, riprendi: stRiprendi, amico: stAmicoMostra, torNuovo: S => torNuovo(S), dodicesimo: stDodicesimo, nazAperto: stNazAperto, showMenu, fin: { nuova: () => torNuovoFinale(), carica: finCarica, file: finFile, risV: torRisV, ghost: () => finAmicoGhost(), primo: finPrimo, attende: finAttende }, bac: { premi: bacPremi, torneo: bacTorneo, stagione: bacStagione, mostra: bacMostra, coppa: bacCoppa } }, /* 1.2.36, collaudo_stagione */ set triL(v){ TRI_L = v; }, lay: m => { LAY_MARG = m; }, ombra: v => { OMBRA = !!v; }, ombraDi, ombraDir, down: e => { DOWN_E = e; }, vmgPoppa, layDir, layVisibile, apriEsercizio, get LESSONS(){ return LESSONS; }, rotLay, rotRiga, get progress(){ return progress; }, nomeSet, nomeGet, rot, rotFili, rotLargo, get riv(){ return riv; }, rotCalcola, rotAssoluta, rotBoa1Da, envTwd: () => env.twd, fromWF, envTwdAdd: d => { env.twd = norm360(env.twd + d); }, setGusts, rotLatiBarca, rotSpiega, rotTesto, rotRaffiche, ventoDa, norm180, ripos: (x, t) => { X_RIPOS = x; if (t !== undefined) T_RIPOS = t; }, gustLevel: () => gustLevel, salti: () => !!shiftSt, boa: (p, q, m, r) => { PASSO_M = p ?? 3; SOPRA_M = q ?? 2; M_DIR = m == null ? 3 : (m < 0 ? null : m); R_DIR = r ?? 15; }, windAt, envTws: () => env.tws, showStep, setShifts, // setShifts(null): i collaudi del timone e del boma misurano senza salti di vento (1.0.28)
+     completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
+-    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, cali: (on, x, riv) => { CALI_FORZA = on === null ? null : !!on; if (x !== undefined) CALI_X = x; if (riv !== undefined) CALI_RIV = !!riv; }, /* 1.4.2: voce 137, per le misure */ v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
++    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, cali: (on, x, riv) => { CALI_FORZA = on === null ? null : !!on; if (x !== undefined) CALI_X = x; if (riv !== undefined) CALI_RIV = !!riv; }, /* 1.4.2: voce 137, per le misure */ raffCampo: (on, rho) => { RAFF_CAMPO = !!on; if (rho !== undefined) RAFF_RHO = rho; }, get campo(){ return campo; }, /* 1.4.12: voce 165, per le misure */ v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
+     run: (dt, n) => { for (let k = 0; k < n; k++){ simulate(dt, curStep()); simTime += dt; sesTick(dt, true); } }, ses,
+     frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
+     briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
+diff --git a/js/disegno.js b/js/disegno.js
+index 3bb150c..7d1142b 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -194,6 +194,7 @@
+     // attorno al centro dello schermo (non alla barca): con la barca spostata (prua in alto, tasto vista) le celle restano le stesse
+     const cell = 7, R = Math.hypot(W, H) / v.ppm / 2 + cell, sdx = W / 2 - v.cx, sdy = H / 2 - v.cy, vc = Math.cos(v.rot), vs = Math.sin(v.rot);
+     const mx = S.x + (sdx * vc + sdy * vs) / v.ppm, my = S.y + (-sdx * vs + sdy * vc) / v.ppm;
++    const GSv = GS.filter(g => Math.hypot(g.x - mx, g.y - my) < R + g.r * 1.4); /* 1.4.12 (voce 165): con le raffiche su tutto il campo solo quelle vicine allo schermo; le altre non toccano nessuna cella, il disegno e' lo stesso */
+     // sotto zoom 0,5 le increspature sfumano e sotto 0,35 non si disegnano (a zoom lontano sono migliaia di tratti illeggibili e rallentano)
+     const ez = camZoom * zoomQ, ripA = clamp((ez - RIP_Z0) / (RIP_Z1 - RIP_Z0), 0, 1);
+     ctx.strokeStyle = colors.ripple; ctx.lineCap = "round"; ctx.lineWidth = Math.max(0.04, 1.1 / v.ppm); ctx.globalAlpha = ripA;
+@@ -207,7 +208,7 @@
+       for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) for (let k = 0; k < nk; k++){
+         const rx = (i + hash(i, j, k)) * cell + rippleOff[0], ry = (j + hash(j, i, k + 7)) * cell + rippleOff[1];
+         let l = len * (0.5 + hash(i, k, j));
+-        const gk = GS.length ? gustAt(rx, ry, GS) : 0;
++        const gk = GSv.length ? gustAt(rx, ry, GSv) : 0;
+         if (gk < -0.03) l *= Math.max(0.35, 1 + gk * 4); /* 1.4.2 (voce 137, F150): nel calo l'acqua e' piu' liscia, trattini piu' corti */
+         if (gk > 0.04){
+           l *= 1 + gk * 2;
+@@ -236,7 +237,7 @@
+     }
+     ctx.globalAlpha = 1;
+     // raffiche: chiazze scure a gradiente, disegnate sempre (non dipendono dalle increspature)
+-    for (const gg of GS){
++    for (const gg of GSv){
+       ctx.save(); ctx.translate(gg.x, gg.y); ctx.rotate(to); ctx.scale(1, 1.4);
+       const rg = ctx.createRadialGradient(0, 0, 0, 0, 0, gg.r);
+       if (gg.k < 0){ const c = Math.min(0.3, 0.3 * gg.life * Math.min(1, -gg.k / 0.15)); /* 1.4.2 (voce 137, F150): il calo e' una chiazza piu' chiara */
+diff --git a/js/gioco.js b/js/gioco.js
+index 4262638..819979e 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -13,7 +13,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.11"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.12"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -78,8 +78,42 @@
+       sh: (Math.random() - 0.5) * (gustLevel === 1 ? 12 : 20), age: mature ? 3 : 0, ttl: RAFF_VITA[0] + Math.random() * RAFF_VITA[1], life: mature ? 1 : 0, calo: true });
+   }
+   const caliIn = () => CALI && gustZona && gustLevel;
++  /* 1.4.12 (voce 165, docs/PROPOSTA-VOCE-165.md; Ale, 7 dic: «le raffiche non possono nascere dal mare?», «su tutto il campo e sempre»): nelle regate lunghe raffiche e cali
++     nascono in punti a caso di tutto il campo, con la stessa densita' ovunque, invece che sopravento a una barca (prima del via erano tutte sulla linea: in raffica il 61% del tempo
++     contro il 47% dopo, 13 regate di Ale su 13). campo: rettangolo nelle coordinate del vento (x di traverso, y verso sottovento) allargato di CAMPO_E; dentro nascono con un ritmo
++     per metro quadro, dal bordo sopravento entrano quelle nate piu' su (eta' e durata come le avrebbero); all'apertura il campo e' gia' pieno. Forza, raggio, durata e deriva come prima.
++     RAFF_RHO: raffiche per metro quadro (ipotesi di Claude, tarata in voce 165). RAFF_CAMPO false: come la 1.4.11 */
++  let RAFF_CAMPO = true, RAFF_RHO = 1.6e-5, campo = null; /* 1.6e-5: scelta di Ale del 7 dic («come il mare»), docs/PROPOSTA-VOCE-165.md */
++  const CAMPO_E = 230;
++  const campoTtl = sb => sb ? Math.sqrt(RAFF_VITA[0] ** 2 + Math.random() * ((RAFF_VITA[0] + RAFF_VITA[1]) ** 2 - RAFF_VITA[0] ** 2)) : RAFF_VITA[0] + Math.random() * RAFF_VITA[1]; /* sb: durata pesata sulla durata, come quella delle raffiche che si trovano gia' in acqua */
++  function campoNasce(calo, xw, yw, eta){ /* eta: null = nasce adesso; altrimenti gia' in vita, con eta' a caso fino alla sua durata */
++    const ttl = campoTtl(eta !== null), age = eta === null ? 0 : Math.random() * ttl, [x, y] = fromWF(xw, yw);
++    const g = { x, y, r: RAFF_R[0] + Math.random() * RAFF_R[1], k: calo ? -(CALI_K[0] + Math.random() * CALI_K[1]) : gustLevel === 1 ? 0.2 + Math.random() * 0.2 : 0.35 + Math.random() * 0.3,
++      sh: (Math.random() - 0.5) * (gustLevel === 1 ? 12 : 20), age, ttl, life: Math.max(0, Math.min(1, age / 3, (ttl - age) / 3)) };
++    if (calo) g.calo = true; gusts.push(g);
++  }
++  function campoApri(){ /* js/regate.js, startRace, con le boe gia' messe */
++    campo = null; if (!(RAFF_CAMPO && gustZona && gustLevel && R)) return;
++    const P = R.marks.concat([R.pin, R.cb]).map(m => toWF(m.x, m.y)), X = P.map(p => p[0]), Y = P.map(p => p[1]);
++    const c = { x0: Math.min(...X) - R.up / 2 - CAMPO_E, x1: Math.max(...X) + R.up / 2 + CAMPO_E, y0: Math.min(...Y) - 150 - CAMPO_E, y1: Math.max(...Y) + 250 + CAMPO_E };
++    const area = (c.x1 - c.x0) * (c.y1 - c.y0), v = env.tws * 0.8, eT = RAFF_VITA[0] + RAFF_VITA[1] / 2;
++    c.tipi = [false].concat(caliIn() ? [true] : []).map(calo => { const rho = RAFF_RHO / (calo ? CALI_X : 1), nasc = rho / eT * area, entr = rho * v * (c.x1 - c.x0);
++      return { calo, nasc, tot: nasc + entr, t: 0, n0: rho * area }; });
++    campo = c;
++    for (const T of c.tipi){ let n = 0; for (let s = -Math.log(1 - Math.random()); s < T.n0; s -= Math.log(1 - Math.random())) n++; /* quante in acqua all'apertura: a caso, con media n0 */
++      for (let i = 0; i < n; i++) campoNasce(T.calo, c.x0 + Math.random() * (c.x1 - c.x0), c.y0 + Math.random() * (c.y1 - c.y0), 1);
++      T.t = -Math.log(1 - Math.random()) / T.tot; }
++  }
++  function campoPasso(dt){
++    const c = campo;
++    for (let i = gusts.length - 1; i >= 0; i--) if (toWF(gusts[i].x, gusts[i].y)[1] > c.y1) gusts.splice(i, 1); /* uscita sottovento dal campo: non tocca piu' nessuno */
++    for (const T of c.tipi){ T.t -= dt;
++      while (T.t <= 0){ T.t += -Math.log(1 - Math.random()) / T.tot; const x = c.x0 + Math.random() * (c.x1 - c.x0);
++        if (Math.random() * T.tot < T.nasc) campoNasce(T.calo, x, c.y0 + Math.random() * (c.y1 - c.y0), null); else campoNasce(T.calo, x, c.y0, 1); } }
++  }
+   function setGusts(level, all = false, zona = false){
+-    gustLevel = level; gustAll = all; gustZona = zona; gusts.length = 0;
++    gustLevel = level; gustAll = all; gustZona = zona; gusts.length = 0; campo = null;
++    if (level && zona && RAFF_CAMPO) return; /* 1.4.12 (voce 165): le raffiche iniziali le mette campoApri, quando le boe ci sono */
+     /* 1.3.40 (voce 75, docs/PROPOSTA-RAFFICHE-AL-VIA.md; Lucio, 21 nov: scuffia appena dopo «Parti»): nelle regate lunghe le 4 raffiche iniziali, larghe 80-160 m, a 22-95 m
+        stavano tutte sulla barca e si sommavano (vento al via 1,6-1,9 volte la media, 40 semi su 40). Ora nascono sparse come le altre (RAFF_DIST, RAFF_LAT); senza zone com'era */
+     if (level){ if (zona) for (let i = 0; i < 4; i++) spawnGust(RAFF_DIST[0] + Math.random() * RAFF_DIST[1], (Math.random() - 0.5) * 90 * RAFF_LAT, true);
+@@ -92,6 +126,7 @@
+     for (const g of gusts){ g.x += ax * env.tws * 0.8 * dt; g.y += ay * env.tws * 0.8 * dt; g.age += dt; g.life = Math.max(0, Math.min(1, g.age / 3, (g.ttl - g.age) / 3)); }
+     for (let i = gusts.length - 1; i >= 0; i--) if (gusts[i].age > gusts[i].ttl) gusts.splice(i, 1);
+     if (!gustLevel) return;
++    if (campo){ campoPasso(dt); return; } /* 1.4.12 (voce 165) */
+     gustTimer -= dt;
+     if (gustTimer <= 0 && (CALI ? gusts.filter(g => !g.calo).length : gusts.length) < 12){
+       gustTimer = (gustLevel === 1 ? 4 : 2.6) * (0.6 + Math.random() * 0.8) * (gustZona ? RAFF_INT : 1);
+diff --git a/js/regate.js b/js/regate.js
+index b33a7c1..fda7ce7 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -215,6 +215,7 @@
+           boats: [], contacts: {}, penList: [], signals: new Set(), doneAt: null };
+     R.marks = [R.mark]; // le boe nell'ordine del giro, tutte da lasciare a sinistra; il bastone ne ha una
+     if (tri){ const [m2x, m2y] = fromWF(-0.866 * up, -0.5 * up); R.marks.push({ x: m2x, y: m2y, out: norm360(env.twd - 90) }); } // a sinistra guardando il vento: i lati al lasco sono a 120° dal vento
++    campoApri(); /* 1.4.12 (voce 165): raffiche e cali su tutto il campo (js/gioco.js) */
+     const me = { me: true, name: "Tu", S, ctl, info: null, wake, leg: 0, ocs: false, pen: 0, fin: null, prevWY: spots[0].y };
+     if (rc.tor) me.name = mioNome(); // 1.2.33
+     R.boats.push(me);
+diff --git a/tests/collaudo_coach.py b/tests/collaudo_coach.py
+index 911deeb..a1ef131 100644
+--- a/tests/collaudo_coach.py
++++ b/tests/collaudo_coach.py
+@@ -29,7 +29,7 @@ import asyncio, json, math, os, pathlib, re, subprocess, sys, tempfile
+ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parent.parent
+ arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+-NREG = int(arg("--regate", "20")); RIF = arg("--rif", "v1.4.10")   # 7 dic 2026 (1.4.10, voce 114): la memoria di chi ha la precedenza cambia apposta la guida; controprova col giro 47841304786 (memoria spenta = identiche alla v1.4.4). Prima: 6 dic 2026 (oss. 163, 1.4.4): la 13 senza virata cambiava guida e arrivi. Prima: 4 dic 2026 (1.3.98-1.3.99: giuria rivista e 140 B; K1 regata 2602-0 diversa dalla 1.3.97). 4 dic 2026 (voci 138 e 140 A, 1.3.96-1.3.97): la giuria cambia apposta chi prende la penalità in alcune regate (coach K1: regata 2605-3). 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): i secondi contatti cambiano apposta le penalità. (voce 105): la giuria con la 43.1(a) cambia apposta le penalità (con la 105 spenta la 1.3.84 è identica alla 1.3.82: verificato sul PC); prima v1.3.82; 1.3.10: le regole 15 e 16 cambiano apposta le penalità del torneo (riferimento 1.3.10, prima la 1.3.2); 27 nov 2026 (voce 92): la barca M (1.3.59-1.3.61) cambia apposta gli arrivi, riferimento la 1.3.61
++NREG = int(arg("--regate", "20")); RIF = arg("--rif", "v1.4.11")   #  dic 2026 (1.4.10, voce 114): la memoria di chi ha la precedenza cambia apposta la guida; controprova col giro 47841304786 (memoria spenta = identiche alla v1.4.4). Prima: 6 dic 2026 (oss. 163, 1.4.4): la 13 senza virata cambiava guida e arrivi. Prima: 4 dic 2026 (1.3.98-1.3.99: giuria rivista e 140 B; K1 regata 2602-0 diversa dalla 1.3.97). 4 dic 2026 (voci 138 e 140 A, 1.3.96-1.3.97): la giuria cambia apposta chi prende la penalità in alcune regate (coach K1: regata 2605-3). 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): i secondi contatti cambiano apposta le penalità. (voce 105): la giuria con la 43.1(a) cambia apposta le penalità (con la 105 spenta la 1.3.84 è identica alla 1.3.82: verificato sul PC); prima v1.3.82; 1.3.10: le regole 15 e 16 cambiano apposta le penalità del torneo (riferimento 1.3.10, prima la 1.3.2); 27 nov 2026 (voce 92): la barca M (1.3.59-1.3.61) cambia apposta gli arrivi, riferimento la 1.3.61
+ src = (ROOT / "tests" / "collaudo_rotta_assoluta.py").read_text().split("async def main")[0]
+ A = {"__file__": str(ROOT / "tests" / "collaudo_rotta_assoluta.py")}; exec(src, A); CORSA = A["CORSA"]
+ LUNGO = "--lungo" in sys.argv   # 1.3.27 (voce 66): le stesse prove sulle regate lunghe del torneo (bolina 560 m, triangolo 460 m); K1 saltato: il riferimento non ha regate lunghe
+diff --git a/tests/collaudo_freccia.py b/tests/collaudo_freccia.py
+index 59b9ff6..8ed31cd 100644
+--- a/tests/collaudo_freccia.py
++++ b/tests/collaudo_freccia.py
+@@ -12,7 +12,7 @@ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parents[1]
+ BASE = (ROOT / "index.html").as_uri()
+ BR = os.environ.get("BROWSER", "chromium")
+-RIF = "v1.4.10"   # 7 dic 2026 (1.4.10, voce 114): la memoria di chi ha la precedenza cambia apposta la guida; controprova col giro 47841304786 (memoria spenta = identiche alla v1.4.4). Prima: 6 dic 2026 (oss. 163, 1.4.4): la regola 13 senza virata cambiava apposta guida e colpe. Prima: 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 notte (voce 123): una regata su 8 cambia in Firefox con le spinte ripetute nei mucchi (verificato: uguale anche contro la 1.3.86, quindi la cambia la 1.3.87). 1.3.35 (8305615) fino al 27 nov 2026 (voce 92): dalla barca M nessuna regata può essere identica; ora guardia di non-regressione sulla 1.3.61
++RIF = "v1.4.11"   #  dic 2026 (1.4.10, voce 114): la memoria di chi ha la precedenza cambia apposta la guida; controprova col giro 47841304786 (memoria spenta = identiche alla v1.4.4). Prima: 6 dic 2026 (oss. 163, 1.4.4): la regola 13 senza virata cambiava apposta guida e colpe. Prima: 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 notte (voce 123): una regata su 8 cambia in Firefox con le spinte ripetute nei mucchi (verificato: uguale anche contro la 1.3.86, quindi la cambia la 1.3.87). 1.3.35 (8305615) fino al 27 nov 2026 (voce 92): dalla barca M nessuna regata può essere identica; ora guardia di non-regressione sulla 1.3.61
+ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
+ bad = []; n_casi = 0
+diff --git a/tests/collaudo_regola18.py b/tests/collaudo_regola18.py
+index a22fd54..2aacdb2 100644
+--- a/tests/collaudo_regola18.py
++++ b/tests/collaudo_regola18.py
+@@ -11,7 +11,7 @@ import asyncio, math, os, pathlib, subprocess, sys, tempfile
+ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parent.parent
+ arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+-NREG = int(arg("--regate", "90")); DA = int(arg("--semi-da", "2801")); RIF = arg("--rif", "v1.4.10")   # 7 dic 2026 (1.4.10, voce 114): la memoria di chi ha la precedenza cambia apposta la guida; controprova col giro 47841304786 (memoria spenta = identiche alla v1.4.4). Prima: 6 dic 2026 (oss. 163, 1.4.4): la regola 13 senza virata cambiava apposta guida e colpe. Prima: 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): la 1.3.85 conta i secondi contatti, 2 regate della Scuola su 12 cambiano apposta. 1.3.59 (voce 84): la barca M cambia i tempi di tutte le regate; Z1 confronta con la prima versione che ha la stessa barca (prima v1.3.48) # 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
++NREG = int(arg("--regate", "90")); DA = int(arg("--semi-da", "2801")); RIF = arg("--rif", "v1.4.11")   #  dic 2026 (1.4.10, voce 114): la memoria di chi ha la precedenza cambia apposta la guida; controprova col giro 47841304786 (memoria spenta = identiche alla v1.4.4). Prima: 6 dic 2026 (oss. 163, 1.4.4): la regola 13 senza virata cambiava apposta guida e colpe. Prima: 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): la 1.3.85 conta i secondi contatti, 2 regate della Scuola su 12 cambiano apposta. 1.3.59 (voce 84): la barca M cambia i tempi di tutte le regate; Z1 confronta con la prima versione che ha la stessa barca (prima v1.3.48) # 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
+ LUNGO = "--lungo" in sys.argv; NT = 4  # dalla 1.3.83 anche lunghe (prima 3)
+ fail, casi = [], {}
+ def chk(parte, ok, testo):
+diff --git a/tests/collaudo_regole_15_16.py b/tests/collaudo_regole_15_16.py
+index f242fa6..2ab945d 100644
+--- a/tests/collaudo_regole_15_16.py
++++ b/tests/collaudo_regole_15_16.py
+@@ -12,7 +12,7 @@ import asyncio, json, math, os, pathlib, subprocess, sys, tempfile
+ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parent.parent
+ arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+-NREG = int(arg("--regate", "200")); RIF = arg("--rif", "v1.4.10") # 7 dic 2026 (1.4.10, voce 114): la memoria di chi ha la precedenza cambia apposta la guida; controprova col giro 47841304786 (memoria spenta = identiche alla v1.4.4). Prima: 6 dic 2026 (oss. 163, 1.4.4): la regola 13 senza virata cambiava apposta guida e colpe. Prima: 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): la 1.3.85 conta i secondi contatti, 2 regate della Scuola su 12 cambiano apposta. 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
++NREG = int(arg("--regate", "200")); RIF = arg("--rif", "v1.4.11")   #  dic 2026 (1.4.10, voce 114): la memoria di chi ha la precedenza cambia apposta la guida; controprova col giro 47841304786 (memoria spenta = identiche alla v1.4.4). Prima: 6 dic 2026 (oss. 163, 1.4.4): la regola 13 senza virata cambiava apposta guida e colpe. Prima: 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): la 1.3.85 conta i secondi contatti, 2 regate della Scuola su 12 cambiano apposta. 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
+ LUNGO = "--lungo" in sys.argv; NT = 4  # dalla 1.3.83 anche lunghe (prima 3)   # regate di un torneo
+ fail, casi = [], {}
+ def chk(parte, ok, testo):
+diff --git a/tests/collaudo_storico_rivali.py b/tests/collaudo_storico_rivali.py
+index 2b3ff04..439d90e 100644
+--- a/tests/collaudo_storico_rivali.py
++++ b/tests/collaudo_storico_rivali.py
+@@ -15,7 +15,7 @@ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parents[1]
+ BASE = (ROOT / "index.html").as_uri()
+ BR = os.environ.get("BROWSER", "chromium")
+-RIF = "v1.4.10"   # 7 dic 2026 (1.4.10, voce 114): la memoria di chi ha la precedenza cambia apposta la guida; controprova col giro 47841304786 (memoria spenta = identiche alla v1.4.4). Prima: 6 dic 2026 (oss. 163, 1.4.4): la 13 senza virata cambiava guida e arrivi. Prima: 4 dic 2026 (1.3.98-1.3.99: R3 19 su 20 identiche alla 1.3.97). 4 dic 2026 (voci 138 e 140 A): la giuria cambia apposta chi prende la penalità (R3: 15-19 regate su 20 identiche alla 1.3.91). 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): i secondi contatti cambiano apposta le penalità. (voce 105): la giuria con la 43.1(a) cambia apposta le penalità (con la 105 spenta la 1.3.84 è identica alla 1.3.82: verificato sul PC); prima v1.3.82; 1.3.36 (ba7c653) fino al 27 nov 2026; # 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
++RIF = "v1.4.11"   #  dic 2026 (1.4.10, voce 114): la memoria di chi ha la precedenza cambia apposta la guida; controprova col giro 47841304786 (memoria spenta = identiche alla v1.4.4). Prima: 6 dic 2026 (oss. 163, 1.4.4): la 13 senza virata cambiava guida e arrivi. Prima: 4 dic 2026 (1.3.98-1.3.99: R3 19 su 20 identiche alla 1.3.97). 4 dic 2026 (voci 138 e 140 A): la giuria cambia apposta chi prende la penalità (R3: 15-19 regate su 20 identiche alla 1.3.91). 30 nov 2026 (voce 108, 1.3.91): il rivale in colpa si stacca dopo un contatto e cambia apposta guida, contatti e arrivi. 30 nov 2026 (voce 122): i ritocchi evitabili diventano contatti nuovi e cambiano apposta penalita' e arrivi. 29 nov 2026 sera (voce 123): nei mucchi di 3-4 barche le spinte ripetute cambiano apposta qualche regata (Scuola seme 305 in Firefox, coach 2604-1 in Firefox, 1 regata dello storico). 29 nov 2026 (voce 106): i secondi contatti cambiano apposta le penalità. (voce 105): la giuria con la 43.1(a) cambia apposta le penalità (con la 105 spenta la 1.3.84 è identica alla 1.3.82: verificato sul PC); prima v1.3.82; 1.3.36 (ba7c653) fino al 27 nov 2026; # 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
+ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
+ R3_ATTESA = int(os.environ.get("R3_ATTESA", 0)); R3_MARCA = os.environ.get("R3_MARCA") == "1"   # controprove di R3: attesa in più (il conto non deve cambiare); marcatura accesa (il conto deve scendere)
