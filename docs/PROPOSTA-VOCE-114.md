@@ -215,3 +215,36 @@ H2 dà gli stessi numeri sul banco, regate un po' peggio (zig-zag −10%, coppie
 **Cosa dice:** la memoria toglie quasi tutto lo zig-zag della famiglia F2 senza costi in contatti, colpe, tempi e partenze, ma nelle regate intere lo zig-zag cala solo del 13%: lì le cause sono anche altre (sonda: 25% guida di base dopo il via, 53% prima; il «cede acceso e spento» resta il 58% dopo il via, e non sappiamo ancora quanto è di chi deve cedere). E vicino alla boa (scenario 5) peggiora. **Non entra; il gioco resta alla 1.4.9.**
 
 **Idee per riprovare (decide Ale):** (a) H1 solo lontano dalla boa e dalla linea (come la regola della voce 98, 40 m), per lo scenario 5; (b) H1 insieme alla `t1` (decisione bloccata per chi deve cedere), misurate insieme, perché nelle regate intere il «cede acceso e spento» di chi deve cedere sembra pesare; (c) prima, la sonda nelle regate intere che segni chi ha la precedenza, per sapere quale delle due pesa di più.
+
+## Tappe 0, 1 e 2 del 7 dicembre (via di Ale «via tappa 0, 1 e 2 insieme»): non entrate
+
+Patch `s2.patch` (sonda che segna se la barca, col «cede» acceso, crede di avere la precedenza), `h3.patch` (memoria per chi ha la precedenza solo oltre 40 m da boa e linea, come la regola della voce 98), `h3t1.patch` (H3 più la decisione bloccata della `t1`). Criteri scritti prima di misurare: S3 (il segno concorda con chi ha la precedenza a inizio scena in almeno l'80% degli zig-zag F2) e N1 per la sonda; per H3 e H3+T1 gli stessi della prova di prima. Giri: s2 banco 47760500536, regate 47760513201; H3 47760524516, 47760536561, 47760547606, collaudi 47760591658, 47760603057; H3+T1 47760559205, 47760569338, 47760581016, collaudi 47760614814, 47760625430.
+
+**Tappa 0, la sonda.** N1: identici al bit (banco e regate). S3: 211 su 298, **71%, non passa**. I 5 discordanti guardati a mano sulle prime 40 scene sono tutti la barca che a inizio scena aveva la precedenza e che, nell'istante dello zig-zag, crede di dover cedere: la sonda segna bene quello che pensa la barca, ed è la barca che cambia idea. Il risultato che conta, nelle regate intere dopo il via:
+
+| Chi fa lo zig-zag (crede di…) | zig-zag | di cui «cede acceso e spento» |
+| --- | --- | --- |
+| dover cedere | 2040 (77%) | 1382 (68%) |
+| avere la precedenza | 534 (20%) | 305 (57%) |
+| «cede» mai acceso | 79 (3%) | — |
+
+Nelle regate intere il grosso è **chi deve cedere**, al contrario della famiglia F2 (dove era il 59% chi ha la precedenza). Questo spiega perché la memoria per chi ha la precedenza abbassa poco lo zig-zag delle regate.
+
+| # | Soglia | 1.4.9 | H3 | H3+T1 |
+| --- | --- | --- | --- | --- |
+| Z1 zig-zag F2 | −60% | 159 | 34 (−79%) sì | 29 (−82%) sì |
+| Z2 regate intere | −40% | 3694 | 3428 (−7%) **no** | 2320 (−37%) **no** |
+| Z4 perso da chi cede F2 | +10% | 4,42 s | 3,55 sì | 6,21 (+40%) **no** |
+| Z4b perso da chi ha la precedenza | +10% | 1,95 s | 2,22 (+14%) **no** | 3,22 (+65%) **no** |
+| Z5 scene pulite | uguale | — | 5 su 105, tutte verso la regola | 5 su 105, idem |
+| C1 contatti (F1-F5, regate) | +5% | 26, 11, 16, 7, 58, 481 | 26, 11, 15, 7, 57, 479 sì | 26, 12, 14, 7, 31, 294 sì (meglio) |
+| C2 colpe del pilota | +5% | 125 | 131 (+4,8%) sì | 86 sì |
+| C3 coppie dopo il via | +20% | 25 | 26 sì | 226 **no** |
+| T2 arrivo mediano | ±1% | 595,0 s | 594,1 sì | 594,8 sì |
+| R1 distacco esperti | ±10% | −31,2 s | −29,6 sì | −33,9 sì |
+| collaudi avversari | verdi o noti | — | **sì** (scenario 5 in Firefox torna al noto) | **no** (scenario 5, `giri_avversari` in Firefox) |
+| partenze | verdi o noti | — | sì | **no** (Chromium e Firefox) |
+
+**Cosa dice:** H3 risolve lo scenario 5 e non costa niente su contatti, colpe, tempi, partenze e collaudi; ma da sola tocca il 20% dello zig-zag delle regate (−7%), e chi ha la precedenza perde il 14% di tempo in più. H3+T1 arriva vicino alla soglia sulle regate (−37%) e quasi dimezza contatti e colpe, ma rompe le partenze, fa esplodere le coppie e fa perdere più tempo a tutti, come la `t1` da sola. **Nessuna entra; il gioco resta alla 1.4.9.**
+
+**Proposta di Claude per il passo dopo (decide Ale):** la causa grossa nelle regate è chi deve cedere che accende e spegne il «cede» (1382 zig-zag su 2653 dopo il via). La `t1` lo blocca ma rompe partenze e coppie. Provare la decisione bloccata **solo dopo il via e solo oltre 40 m da boa e linea** (come H3), insieme a H3, con gli stessi criteri; prima del via resta la guida di oggi (lì il grosso è la guida di base, tappa 2).

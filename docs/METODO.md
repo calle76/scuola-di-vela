@@ -189,3 +189,7 @@ Nella 114 il criterio T1 chiedeva che lo zig-zag di rotta ritrovasse l'80% di qu
 
 Dalla 104 lo zig-zag dei rivali si spiegava coi cambi di idea («cedo sì / cedo no»), perché il metro contava proprio quelli. La tappa 1 della 114 li ha bloccati: il metro vecchio è sceso da 130 a 1, lo zig-zag di rotta è rimasto 159 → 162. Otto prove (7 della 104 e questa) sono state costruite su una causa mai guardata dalla traiettoria. **Cambio:** prima di costruire una correzione su una causa, una sonda con un metro che non dipende da quella causa (qui la prua) dice se la causa c'è; la tappa 0 avrebbe potuto farlo contando quanti zig-zag di rotta cadono durante un «cede» acceso e spento.
 
+
+## La scena di banco che isola un caso non dice quanto pesa nelle regate (7 dicembre 2026)
+
+Nella famiglia F2 il 59% degli zig-zag era di chi ha la precedenza, e su quello si è costruita la memoria H1/H3: −79% in F2, ma solo −7/−13% nelle regate intere, dove la stessa sonda ha poi mostrato che il 77% è di chi deve cedere. **Applicato subito:** prima di scegliere su quale causa intervenire, la sonda va letta anche nelle regate intere, e la causa si sceglie su quelle; il banco serve per provarla.
