@@ -88,13 +88,30 @@ def classe(z):
     if z["fc"] >= 0.8 and z["sc"] >= 2: return "4 scarto rifatto"
     return "5 altro"
 
+# Tappa 0 del 7 dic: hp = fra gli istanti col «cede» acceso, la parte in cui la barca aveva la precedenza (s2.patch); >= 0,5 conta come «ha la precedenza»
+def hp(z):
+    if z is None or "hp" not in z: return ""
+    return ", cede spento" if z["hp"] is None else ", ha la precedenza" if z["hp"] >= 0.5 else ", deve cedere"
+
+def s3(f):  # S3: nelle scene F2 il segno nuovo concorda con chi ha la precedenza a inizio scena (soglia 80%, solo zig-zag col «cede» acceso)
+    n = ok = 0
+    for r in open(f, encoding="utf-8"):
+        if not r.startswith("SCENA "): continue
+        s = json.loads(r[6:])
+        if s["fam"] != "F2" or s.get("ha0") not in ("A", "B"): continue
+        for z in s.get("zr", []):
+            q = z[2] if len(z) > 2 else None
+            if q is None or q.get("hp") is None: continue
+            n += 1; ok += (q["hp"] >= 0.5) == (z[1] == s["ha0"])
+    print(f"S3: {ok} su {n} concordano" + (f" ({100 * ok / n:.0f}%, soglia 80%)" if n else " (nessun caso: non misurato)"))
+
 def zz(f):
     G = collections.defaultdict(collections.Counter)
     for r in open(f, encoding="utf-8"):
         if r.startswith("SCENA "):
             s = json.loads(r[6:]); L = [(s["fam"] + (" ha la precedenza" if z[1] == s.get("ha0") else " deve cedere" if s.get("ha0") else " precedenza ?"), z[2] if len(z) > 2 else None) for z in s.get("zr", [])]
         elif r.startswith("{") and '"zzR"' in r: continue  # F6L: i riassunti sono nella riga grezza solo se il lettore li tiene (vedi sotto)
-        elif r.startswith("ZZ "): z = json.loads(r.split(" ", 3)[3]); L = [("regate " + ("prima" if q[0] < 0 else "dopo"), q[2] if len(q) > 2 else None) for q in z["zr"]]
+        elif r.startswith("ZZ "): z = json.loads(r.split(" ", 3)[3]); L = [("regate " + ("prima" if q[0] < 0 else "dopo") + hp(q[2] if len(q) > 2 else None), q[2] if len(q) > 2 else None) for q in z["zr"]]
         elif r.startswith("ZRF "): q = json.loads(r[4:]); L = [("F6L " + ("prima" if q[0] < 0 else "dopo"), q[2] if len(q) > 2 else None)]
         else: continue
         for fam, z in L: G[fam][classe(z)] += 1
@@ -109,3 +126,4 @@ if __name__ == "__main__":
     elif c == "sonda": sonda(sys.argv[2])
     elif c == "t1": t1(sys.argv[2])
     elif c == "zz": zz(sys.argv[2])
+    elif c == "s3": s3(sys.argv[2])
