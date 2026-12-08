@@ -104,3 +104,19 @@ Via di Ale l'8 dic («vai con la parte A»). Fatto come al §3, con due differen
 | A-K6 | 2200 confronti con l'amico, 0 sbagliati; 800 tornei identici alla 1.4.14 per venti e doti |
 | A-K7 | `collaudo_impronta.py` contro la 1.4.14: regate libere uguali salvo l'immagine del mare, che cambia anche fra due copie identiche della 1.4.14 in cartelle diverse (difetto dello strumento); diversa la regata del torneo, come atteso |
 | A-K8 | `collaudo_nomi_rivali.py` verde (pannello e scheda senza eccesso, testo nuovo) in Chromium; Firefox nel giro |
+
+## 9. Parte B: com'è oggi la copertura (base misurata, 8 dic 2026, 1.4.15)
+
+`sperimentale/voce-167/misura_167b.py` (definizioni in testa al file), lettore `leggi_167b.py`; 450 regate lunghe del torneo col pilota per gruppo, Chromium, 0 errori. Giri 48062557475 (guardia 33001-33150) e 48062574383 (conferma 33151-33300).
+
+| | guardia | conferma |
+| --- | --- | --- |
+| episodi di copertura (più del 10% di vento tolto per almeno 2 s), a regata | 3,9 | 3,9 |
+| durata: mediana; 90% entro; oltre 20 s | 5,7 s; 19,2 s; 166 | 5,7 s; 19,9 s; 173 |
+| vento tolto medio nell'episodio | 18% | 18% |
+| come finisce: si separano senza virate / il coperto vira / boa / vira chi copre | 74% / 18% / 5% / 2% | 74% / 19% / 4% / 2% |
+| occasioni di testa a testa (stesso tratto, di bolina, entro 10 lunghezze; una per coppia ogni 30 s), a regata | 23,3 (fra rivali 11,4) | 22,5 (10,7) |
+| secondi nel cono a regata: prudente / normale / aggressiva / pilota | 11,5 / 11,4 / 11,8 / 14,7 | 10,7 / 11,8 / 12,2 / 16,1 |
+| colpe nei contatti dopo i 30 s, a barca: prudente / normale / aggressiva | 0,018 / 0,030 / 0,035 | 0,014 / 0,020 / 0,033 |
+
+**Cosa dice:** oggi la copertura c'è ma è casuale: episodi brevi (metà sotto 6 s), quasi sempre finiti perché le barche si separano da sole; chi è coperto vira per liberarsi meno di una volta su cinque, e il carattere non cambia niente (stessi secondi nel cono per tutti). Le occasioni per un testa a testa sono tante (più di 20 a regata). Già oggi gli aggressivi hanno più colpe dei normali dopo il via (0,035 contro 0,030; 0,033 contro 0,020), pur guidando uguale dopo lo sparo: B5 («non sopra i normali») va letto contro questa differenza di partenza. Il posto medio dei rivali conta solo gli arrivati (circa due su tre): non usarlo come metro così.
