@@ -95,6 +95,8 @@ async def main():
                 if not ok: sbagli.append((s, k, round(c["t"], 1), t[:70], {x: c[x] for x in ("cop", "copDa", "sc", "posVero", "tLinea", "leg")}))
         tot = sum(per_tipo.values())
         chk("P2", tot >= 10 and not sbagli, f"P2 commenti controllati {tot}, per tipo {per_tipo}; sbagliati {len(sbagli)}: {sbagli[:4]}")
+        # 8 dic 2026 (voce 169 D): il commento sul distacco arriva al più una volta per regata (3-5 per giro): P2 lo controlla solo se c'è. Guardia contro lo zero
+        chk("P2", per_tipo.get("distacco", 0) >= 1, f"P2d commenti sul distacco controllati: {per_tipo.get('distacco', 0)} (almeno 1)")
         # P3: stessi argomenti dei messaggi del gioco negli stessi 10 s
         argomenti = [("cono d'ombra", re.compile(r"cono|copert", re.I)), ("scarso", re.compile(r"scars", re.I))]
         dop = [(s, k, round(c["t"]), c["testo"][:40], m) for s, k, a in corse for c in a["snap"] for arg, rx in argomenti if arg in c["testo"] for (tm, m) in a["toasts"] if abs(tm - c["t"]) <= 10 and rx.search(m)]

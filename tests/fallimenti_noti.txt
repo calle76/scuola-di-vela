@@ -43,3 +43,8 @@ casi sbagliati: ["G12 il verso scelto: dall'andatura larga (>= 80° dal vento) o
 == collaudo_non_partite.py (salti) | firefox | dalla 1.4.13 (voce 114, partenza a stati): regata 2, esperti, 60 s, seme 12, la Rossa affiancata a 2-5 m alla barca del giocatore (che nel collaudo va dritta a 6 nodi) scarta per 40 s e finisce 120 m oltre lo spillo; coppia che si tiene (S8), da riprendere nelle boe della 114. Accettato da Ale l'8 dic
   NO  non partita: esperti 60 s seme 12 Rossa
 ESITO: FALLITO (1 non partite)
+
+== collaudo_pilota_lezioni.py (semi 1-100) | tutti | casi noti del pilota delle lezioni (docs/archivio/PROPOSTA-PILOTA-LEZIONI.md), identici in Chromium e Firefox in tutti i giri dalla 1.4.7 alla 1.4.16; voce 169 B (8 dic 2026): prima «da controllare» a mano
+  NO  - 5.8 Strambata controllata: guidando non completato 4 volte su 100
+  NO  - 6.2 Assorbire una raffica: guidando non completato 2 volte su 100
+  NO  - 6.3 La scuffia: già fatto dopo un colpo lungo 4 volte su 100

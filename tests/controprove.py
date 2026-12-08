@@ -67,6 +67,13 @@ CONTROPROVE = [
     ("pillez-mut", "mutante", ["collaudo_pilota_lezioni.py", "--veloce", "--solo", "2"], [("Math.abs(norm180(S.h - S.course)) < 6 && I.kn > 2, hold: 8", "Math.abs(norm180(S.h - S.course)) < 6 && I.kn > 2, hold: 80")], None,
      "«Tenere la rotta» chiede 80 s invece di 8"),
     ("pillez-neu", "neutra", ["collaudo_pilota_lezioni.py", "--veloce", "--solo", "2"], [NEUTRA_JS], None, "commento in regate.js"),
+    # 8 dic 2026 (voce 169 B): collaudo_partenze giudica anche ritardi e geometria (P0-P6); il mutante manda i rivali 25 m dietro la linea dopo lo sparo
+    ("partenze-mut", "mutante", ["collaudo_partenze.py"], [("fromWF(clamp(bx * 0.6, -LINE_HALF + 8, LINE_HALF - 8), -25)", "fromWF(clamp(bx * 0.6, -LINE_HALF + 8, LINE_HALF - 8), 25)")], "P4",
+     "dopo lo sparo i rivali puntano dietro la linea"),
+    # 8 dic 2026 (voce 169 B): A1i dell'allenamento decide anche in Firefox; il mutante d4 (vento dell'allenamento mezzo nodo più forte) deve far cadere A1i
+    ("allen-mut", "mutante", ["collaudo_allenamento.py", "A1"], [("wind: g.wind, tws: g.tws, gusts: 1,", "wind: g.wind, tws: tor.all ? g.tws + 0.5 : g.tws, gusts: 1,")], "A1i",
+     "vento dell'allenamento mezzo nodo più forte del torneo"),
+    ("allen-neu", "neutra", ["collaudo_allenamento.py", "A1"], [NEUTRA_JS], None, "commento in regate.js"),
     ("giri-mut", "mutante", ["collaudo_giri.py", "12"], [("G.done = G.giroDir && v !== G.giroDir ? G.base + 1 : G.done + 1;", "G.done = G.need;")], "B1",
      "un giro solo estingue tutto il debito (la 44.2 ne vuole due)"),
     ("giri-neu", "neutra", ["collaudo_giri.py", "12"], [NEUTRA_JS], None, "commento in regate.js"),

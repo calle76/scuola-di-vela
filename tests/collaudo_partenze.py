@@ -148,6 +148,10 @@ async def main():
     async with async_playwright() as p:
         b = await getattr(p, __import__("os").environ.get("BROWSER", "chromium")).launch()
         print(f"avversari: {LIV}; semi {SEMI_RIT[0]}-{SEMI_RIT[-1]} per tipo, passi fissi di 1/60 s, giocatore fermo")
+        # 8 dic 2026 (voce 169 B): la seconda parte ha un esito, con le soglie scritte in lancia_tutti.sh dal 13 ottobre 2026 (prima solo da leggere a mano):
+        # P1 con 180 e 300 s ritardo mediano entro 12 s («circa 12»); P2 distanza minima all'avvio almeno 20 m; P3 avvicinamento minimo almeno 14 m;
+        # P4 nessun avversario non partito; P5 da soli una barca sola in acqua; P6 nessun errore della pagina. P0: ha misurato davvero (partenze contate).
+        fuori2 = []
         for cd in ["60", "180", "300"]:
             rit = []; anticipi = 0; dmin = []; cpa = []; err = []; coppie = []
             for i, seme in enumerate(SEMI_RIT):
@@ -165,6 +169,13 @@ async def main():
                   f" su {len(rit)} partenze di avversari (non partiti: {mancanti}); ancora segnate come anticipate a +60 s {anticipi};"
                   f" distanza minima all'avvio {min(dmin)}-{max(dmin)} m;"
                   f" avvicinamento minimo {min(cpa)[0] if cpa else '—'} m" + (f" ({min(cpa)[1]})" if cpa else "") + f"; errori {err[:1]}", flush=True)
+            if not rit: fuori2.append(f"P0 {cd} s: nessuna partenza misurata")
+            else:
+                if cd != "60" and statistics.median(rit) > 12: fuori2.append(f"P1 {cd} s: ritardo mediano {statistics.median(rit):.1f} s")
+                if min(dmin) < 20: fuori2.append(f"P2 {cd} s: distanza minima {min(dmin)} m")
+                if cpa and min(cpa)[0] < 14: fuori2.append(f"P3 {cd} s: avvicinamento minimo {min(cpa)[0]} m")
+                if mancanti: fuori2.append(f"P4 {cd} s: non partiti {mancanti}")
+                if err: fuori2.append(f"P6 {cd} s: errori {err[:1]}")
             if len(coppie) > 4:
                 ys = [c[0] for c in coppie]; ds = [c[1] for c in coppie]
                 my = sum(ys)/len(ys); md = sum(ds)/len(ds)
@@ -183,6 +194,9 @@ async def main():
         await pg.click("#c"); await pg.keyboard.down("ArrowLeft"); await pg.wait_for_timeout(700)
         await pg.screenshot(path=str(OUT / "turn.png")); await pg.keyboard.up("ArrowLeft")
         print("errori:", errs[:1])
+        if await pg.evaluate("__sv.R.boats.length") != 1: fuori2.append("P5 da soli più di una barca in acqua")
+        if errs: fuori2.append(f"P6 da soli: errori {errs[:1]}")
         await b.close()
-    sys.exit(0 if esito == "OK" else 1)
+    print("ritardi e geometria: " + ("OK" if not fuori2 else "FALLITO; fuori criterio: " + str(fuori2)), flush=True)
+    sys.exit(0 if esito == "OK" and not fuori2 else 1)
 asyncio.run(main())

@@ -277,7 +277,7 @@ async def parte2():
                 else: print(f"  OK  piazzamento salvato: {v}", flush=True)
         await b.close()
     print("ESITO: " + ("FALLITO" if errori else "OK" if validi else "NON VALIDO"), flush=True)
-    sys.exit(1 if errori else 0)
+    sys.exit(1 if errori else 0 if validi else 3)   # 8 dic 2026 (voce 169 B): non valido esce con 3, che lancia_tutti.sh mette fra i NON VALIDI (prima 0, e il collaudo era «ambiguo»)
 
 if __name__ == "__main__":
     if "--tastiera" in sys.argv: asyncio.run(parte2())

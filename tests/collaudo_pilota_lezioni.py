@@ -442,12 +442,12 @@ async def main():
     corse_mani = sum(1 for x in ris)
     print(f"\nmisurato: {len(passi)} passi pratici, {corse_mani} corse a mani ferme, errori della pagina {len(errs)} {errs[:2]}")
     print("da guardare:" if problemi else "da guardare: niente")
-    for q in problemi: print("  - " + q)
+    for q in problemi: print("  NO  - " + q)   # 8 dic 2026 (voce 169 B): righe di fallimento, così i casi noti stanno in tests/fallimenti_noti.txt riga per riga
     valido = len(passi) == len(lezioni) * 0 + sum((6, 5, 9, 3, 6, 3, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1)[l] for l in lezioni) and not errs
     print("ESITO:", "NON VALIDO (passi mancanti o errori della pagina)" if not valido else ("OK" if not problemi else "DA GUARDARE"))
-    # 8 dic 2026 (voce 169 B): con --veloce (semi 1-3) «da guardare» è sempre stato «niente» in 46 giri: lì un caso da guardare è un fallimento (uscita 1).
-    # Con più semi i casi noti restano un rapporto da leggere (lancia_tutti.sh li mostra).
-    sys.exit(2 if not valido else 1 if ("--veloce" in a and problemi) else 0)
+    # 8 dic 2026 (voce 169 B): un caso da guardare è un fallimento (uscita 1). Con --veloce (semi 1-3) è sempre stato «niente» in 46 giri; i casi noti
+    # dei semi 1-100 (5.8, 6.2, 6.3, identici in tutti i giri dalla 1.4.7) sono in tests/fallimenti_noti.txt: se un numero cambia, il giro diventa rosso.
+    sys.exit(2 if not valido else 1 if problemi else 0)
 
 if __name__ == "__main__":   # importabile da collaudo_carriera_intera.py, che riusa PILOTA
     asyncio.run(main())

@@ -38,9 +38,11 @@ CORRI = """([tri, giri, sei, seme, come]) => { const sv = __sv, dt = 1 / 60; sv.
   else allen = T;
   __seed(seme * 7 + 1); openItem(["r", come === "torneo" ? "t" : "a"]);
   const R = sv.R, me = R.boats[0]; if (R.marca) return null;
+  const w0 = sv.windAt(0, 0), q = v => Math.round(v * 1000) / 1000;   /* 8 dic 2026 (voce 169 B): le impostazioni all'apertura, deterministiche anche in Firefox */
+  const imp = JSON.stringify({ t0: q(R.t), tri: !!R.tri, up: R.up, giri: !!R.giri, twd: q(w0.twd), tws: q(w0.tws), barche: R.boats.map(b => [b.name, b.char || "", q(b.S.x), q(b.S.y), q(b.S.h)]) });
   let n = 0; while (R.boats.some(b => b.fin === null && !b.dnf) && n++ < 60 * 1500){ if (me.fin === null) sv.pilota(dt); sv.run(dt, 1); }
   return { firma: R.boats.map(b => [b.fin, b.pp || 0, b.pen || 0, !!b.dnf, !!b.dsq, b.me ? R.need : b.gFatti || 0, Math.round(b.S.x * 100), Math.round(b.S.y * 100)].join(",")).join("|"),
-    arrivate: R.boats.filter(b => b.fin !== null).length, n: R.boats.length, pen: R.boats.reduce((a, b) => a + (b.pp || 0) + (b.gFatti || 0), 0) }; }"""
+    imp, arrivate: R.boats.filter(b => b.fin !== null).length, n: R.boats.length, pen: R.boats.reduce((a, b) => a + (b.pp || 0) + (b.gFatti || 0), 0) }; }"""
 async def corsa(b, *a):
     ctx, pg, errs = await pagina(b); r = await pg.evaluate(CORRI, list(a)); await ctx.close(); return r, errs
 # scelte a caso dal riquadro, coi clic; naz: solo nazionali
@@ -113,20 +115,23 @@ async def main():
     async with async_playwright() as p:
         b = await getattr(p, BR).launch()
         # ---- A1 ----
-        ug = tot = ug0 = diversi = arr = pen = 0; note = []
+        ug = tot = ug0 = diversi = arr = pen = imp = 0; note = []
         for tri in (False, True) if not SOLO or "A1" in SOLO else ():
             for giri in (False, True):
                 for sei in (False, True):
                     for s in range(5101, 5106):
                         ra, e1 = await corsa(b, tri, giri, sei, s, "allenamento"); rt, e2 = await corsa(b, tri, giri, sei, s, "torneo")
                         if ra is None or rt is None or e1 or e2: note.append((tri, giri, sei, s, ra is None, rt is None, (e1 + e2)[:1])); continue
-                        tot += 1; ug += ra["firma"] == rt["firma"]; arr += ra["arrivate"]; pen += ra["pen"]
+                        tot += 1; ug += ra["firma"] == rt["firma"]; arr += ra["arrivate"]; pen += ra["pen"]; imp += ra["imp"] == rt["imp"]
                         if ra["firma"] != rt["firma"]: note.append((tri, giri, sei, s))
                         if s == 5101:
                             r2, _ = await corsa(b, tri, giri, sei, s, "torneo"); ug0 += r2["firma"] == rt["firma"]
                             r3, _ = await corsa(b, tri, giri, sei, s + 100, "allenamento"); diversi += r3["firma"] != ra["firma"]
         msg = f"A1 allenamento e regata del torneo identici al bit: {ug} su {tot} (barche arrivate {arr}, penalità {pen}); torneo contro torneo {ug0} su 8; note {note[:4]}"
         if not SOLO or "A1" in SOLO: chk("A1", tot == 40 and diversi == 8, f"A1 metro: regate misurate {tot} su 40, con un altro seme diverse {diversi} su 8")
+        # 8 dic 2026 (voce 169 B): A1i, le impostazioni all'apertura (vento e forza sul campo, percorso, lati, giri, rivali, posizioni) identiche nei due browser;
+        # in Firefox è l'unico controllo che decide (il confronto al bit lì è solo riportato: il mutante d4, vento diverso, passava inosservato)
+        if not SOLO or "A1" in SOLO: chk("A1", imp == tot == 40, f"A1i impostazioni dell'allenamento e del torneo identiche: {imp} su {tot}")
         if SOLO and "A1" not in SOLO: pass
         elif BR == "chromium": chk("A1", ug == tot == 40, msg)
         else: print("RIPORTATO (firefox) " + msg, flush=True)
