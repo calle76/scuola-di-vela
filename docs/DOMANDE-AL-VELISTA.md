@@ -86,6 +86,8 @@
 13. ★ **Alla boa di bolina:** arrivi alla boa mure a sinistra e una barca mure a dritta ti arriva addosso a 2-3 lunghezze: cosa fai di solito, rallenti e le passi dietro, o tieni la rotta e viri dopo di lei? E un principiante, cosa sbaglia lì? (voce 114, `PROPOSTA-VOCE-114-BOE.md`)
 14. ★ **Coprire in bolina:** in una regata di club su derive, quando un avversario ti è subito dietro, viri quando vira lui per tenerlo nel tuo vento? Da quanto lontano vale la pena (lunghezze), e per quanto tempo prima di lasciarlo e pensare al lato? E se sei tu quello coperto, dopo quanti secondi viri o poggi per liberarti? (voce 167 B, `PROPOSTA-VOCE-167.md` §4)
 
+15. ★ **La tua regata dell'8 dic alle 18:51, a 5:50 (voce 168):** arrivate alla boa di bolina tutti e due mure a sinistra; la Rossa entra per prima nella zona, tu viri fuori dalla zona e vai mure a dritta; la Rossa tiene la rotta e al contatto sta poggiando per girare la boa. Di chi è la colpa? Una barca mure a sinistra che poggia per girare la boa è ancora «di bolina» per la 18.1(a)? (Il gioco ha dato la colpa a te per la regola 18; Claude pensa alla Rossa per la 10.)
+
 (8-11 aggiunte il 6 dic sera per la tappa 2 della 137, il salto che si vede arrivare: `PROPOSTA-VENTO-SUL-CAMPO.md` §18.)
 
 ---

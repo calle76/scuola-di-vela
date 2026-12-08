@@ -16,6 +16,8 @@ Lista e documenti in ordine prima di cominciare.
 
 È il metro con cui si misura tutto il resto: prima il banco coi casi ufficiali, poi le correzioni. **139 fatta il 4 dic; 138 fatta il 4 dic (1.3.96: 43.1(a) per chi vira o cambia rotta costretta; il caso di Ale resta sul margine)** (`PROPOSTA-VOCE-139.md` «Esito»; `tests/collaudo_casi.py`): 31 scene da 24 casi, 21 concordano, 5 no, 3 no perché il gioco giudica solo i contatti, 2 instabili.
 
+**168 (8 dic sera), proposta scritta, aspetta il via:** regola 18 alla boa di bolina, il verdetto non si ribalta se chi è mure a sinistra poggia all'ultimo (isteresi della 18.1(a), `PROPOSTA-VOCE-168.md`; caso del velista dell'8 dic 18:51; domanda 15 al velista). Opus.
+
 **163 chiusa il 6 dic (1.4.4):** la 13 citata senza virata era un confronto sbagliato che decideva anche colpe e guida (`CHANGELOG.md` 1.4.4).
 
 ## Fase 2 — Partenza ordinata
