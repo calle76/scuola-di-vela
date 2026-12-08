@@ -83,6 +83,7 @@
 11. ★ **Salto, in pratica:** in regata vale la pena guardare le barche davanti, o è meglio fidarsi della bussola?
 
 12. **Poppa:** in una regata di club su derive a una vela, con 8-12 nodi e senza onda, in poppa si sorpassa davvero? Cosa fai tu in poppa per guadagnare (raffiche, strambare sugli scarsi, coprire col tuo vento chi è davanti, interno alla boa)? (Ale, 8 dic: «in poppa è sempre abbastanza noioso»; `OSSERVAZIONI-GIOCANDO.md`, regata dell'8 dic 0:53)
+13. ★ **Alla boa di bolina:** arrivi alla boa mure a sinistra e una barca mure a dritta ti arriva addosso a 2-3 lunghezze: cosa fai di solito, rallenti e le passi dietro, o tieni la rotta e viri dopo di lei? E un principiante, cosa sbaglia lì? (voce 114, `PROPOSTA-VOCE-114-BOE.md`)
 
 (8-11 aggiunte il 6 dic sera per la tappa 2 della 137, il salto che si vede arrivare: `PROPOSTA-VENTO-SUL-CAMPO.md` §18.)
 
