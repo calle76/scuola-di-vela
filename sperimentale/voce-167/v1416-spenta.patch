@@ -1,0 +1,93 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 7ce9d55..9342453 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.16 — Il rivale coperto si libera (voce 167 B1)
++
++- **Perché (Ale, 8 dic: «l'aggressività è tattica, non contatto»; «il giocatore contro un rivale, che deve accorgersene e reagire»):** il cono d'ombra c'è dalla 1.2.25 per tutte le barche, ma nessun rivale reagiva quando era coperto: restava nel vento sporco finché le barche si separavano da sole (base misurata: vira per liberarsi meno di 1 volta su 5).
++- **Cosa cambia (`js/regate.js`, `reagisci167`; interruttore `V167B1`, `__sv.v167`):** nel torneo e nell'allenamento (dove c'è il cono), di bolina, dopo il via, un rivale con più del 10% di vento tolto per 8 s (principiante) o 4 s (esperto; il prudente un secondo prima) vira se la rotta nuova è libera; se in altri 4 s non ci riesce poggia di 8° finché esce, al più 15 s. Mai mentre cede a qualcuno, mai a 30 m dalla boa. Nessun numero a caso nuovo. Costanti: ipotesi nostre (`docs/PROPOSTA-VOCE-167.md` §4.2). Le regate libere e la Scuola non cambiano.
++- **Misure** (`sperimentale/voce-167/misura_167b.py`, `criteri_167b.py`; 450 regate lunghe del torneo per gruppo, semi di guardia 33001-33150 e di conferma 33151-33300 mai usati; §10): coperture di un rivale oltre 20 s −52,5% e −44,4% (soglia −40%); contatti dopo il via −8% e −11%; zig-zag di rotta +0,6% e +2,7% (soglia +10%); virate di bolina +0,9% e +1,0%; tempo d'arrivo uguale. **Fuori soglia, riportato:** rivali coperti che si liberano 18 → 28% e 18 → 26% contro il 40% richiesto (il criterio contava anche la poppa, dove B1 non agisce; in bolina 23 → 42% e 22 → 38%). Entrata per decisione di Ale (8 dic).
++- **Non entra la parte B2** (l'aggressivo che copre apposta): tre varianti, copertura causata dagli aggressivi 1,03-1,15 volte quella dei normali contro 2; la copertura non tiene nemmeno contro il pilota. Ferma (Ale, 8 dic); patch in `sperimentale/voce-167/b12.patch`.
++
+ ## 1.4.15 — Il carattere del rivale è della persona (voce 167 A)
+ 
+ - **Perché (Ale, 8 dic: «perché la Ferraresi una volta è aggressiva e l'altra no?»; «l'aggressività non deve aumentare gli scontri»):** il carattere (prudente, normale, aggressiva) si sorteggiava a ogni torneo, con una sola aggressiva per flotta; e l'aggressiva, prima del via, puntava le barche mure a sinistra, cioè cercava l'incrocio stretto.
+diff --git a/js/avvio.js b/js/avvio.js
+index 6439343..baed87d 100644
+--- a/js/avvio.js
++++ b/js/avvio.js
+@@ -39,7 +39,7 @@
+     suoni: { reg: suoniReg, val: suoniVal, agg: suoniAgg, imposta: suoniImposta, get liv(){ return suoniLiv; }, vol: z => zoomVol(z), get mondo(){ return sMondo ? sMondo.gain.value : null; }, get attivi(){ return suoniAttivi(); }, get fonte(){ return suoniFonte; }, get decodificaMs(){ return sReg ? sReg.ms : null; }, get ambFonte(){ return sAmbFonte; }, get ambMs(){ return sAmbMs; }, muta: suoniMuta, suona, gabbiano: () => sGabbiano(), scricchiolio: h => sScricchiolio(h), reset: seme => { sGabb = sScr = null; if (seme !== undefined) sSeme = seme; }, get master(){ return sMaster; }, get actx(){ return actx; } }, // 1.2.5; fonte e decodifica 1.2.7
+     openItem, chiCede, hullWorld, hullOverlap, estraiEsame, meriti, torPunti, torSerie, torChiudi, torEsci, torApri, get tor(){ return tor; }, startSpots, st: { nuova: stNuova, chiudi: stChiudiTappa, classifica: stClassifica, frasi: stFrasi, estrai: stEstrai, forza: stForza, mostra: stMostra, B: ST_B, ordine: stOrdine, codice: stCodice, leggi: stLeggiCodice, file: stFile, carica: stCarica, riprendi: stRiprendi, amico: stAmicoMostra, torNuovo: S => torNuovo(S), dodicesimo: stDodicesimo, nazAperto: stNazAperto, showMenu, fin: { nuova: () => torNuovoFinale(), carica: finCarica, file: finFile, risV: torRisV, ghost: () => finAmicoGhost(), primo: finPrimo, attende: finAttende }, bac: { premi: bacPremi, torneo: bacTorneo, stagione: bacStagione, mostra: bacMostra, coppa: bacCoppa } }, /* 1.2.36, collaudo_stagione */ set triL(v){ TRI_L = v; }, lay: m => { LAY_MARG = m; }, ombra: v => { OMBRA = !!v; }, ombraDi, ombraDir, down: e => { DOWN_E = e; }, vmgPoppa, layDir, layVisibile, apriEsercizio, get LESSONS(){ return LESSONS; }, rotLay, rotRiga, get progress(){ return progress; }, nomeSet, nomeGet, rot, rotFili, rotLargo, get riv(){ return riv; }, rotCalcola, rotAssoluta, rotBoa1Da, envTwd: () => env.twd, fromWF, envTwdAdd: d => { env.twd = norm360(env.twd + d); }, setGusts, rotLatiBarca, rotSpiega, rotTesto, rotRaffiche, ventoDa, norm180, ripos: (x, t) => { X_RIPOS = x; if (t !== undefined) T_RIPOS = t; }, gustLevel: () => gustLevel, salti: () => !!shiftSt, boa: (p, q, m, r) => { PASSO_M = p ?? 3; SOPRA_M = q ?? 2; M_DIR = m == null ? 3 : (m < 0 ? null : m); R_DIR = r ?? 15; }, windAt, envTws: () => env.tws, showStep, setShifts, // setShifts(null): i collaudi del timone e del boma misurano senza salti di vento (1.0.28)
+     completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
+-    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, cali: (on, x, riv) => { CALI_FORZA = on === null ? null : !!on; if (x !== undefined) CALI_X = x; if (riv !== undefined) CALI_RIV = !!riv; }, /* 1.4.2: voce 137, per le misure */ raffCampo: (on, rho) => { RAFF_CAMPO = !!on; if (rho !== undefined) RAFF_RHO = rho; }, get campo(){ return campo; }, /* 1.4.12: voce 165, per le misure */ v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
++    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, cali: (on, x, riv) => { CALI_FORZA = on === null ? null : !!on; if (x !== undefined) CALI_X = x; if (riv !== undefined) CALI_RIV = !!riv; }, /* 1.4.2: voce 137, per le misure */ raffCampo: (on, rho) => { RAFF_CAMPO = !!on; if (rho !== undefined) RAFF_RHO = rho; }, get campo(){ return campo; }, /* 1.4.12: voce 165, per le misure */ v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ v167: a => { V167B1 = !!a; }, /* 1.4.16: voce 167 B1, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
+     run: (dt, n) => { for (let k = 0; k < n; k++){ simulate(dt, curStep()); simTime += dt; sesTick(dt, true); } }, ses,
+     frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
+     briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
+diff --git a/js/gioco.js b/js/gioco.js
+index 5e92a9d..400bce8 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -13,7 +13,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.15"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.16"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/regate.js b/js/regate.js
+index a7ae61a..d924453 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -390,6 +390,26 @@
+       " Di bolina, quando è davanti e vicino, proverà a stare fra te e la boa e a virare quando viri tu. È lecito perché gli serve per la classifica (regola 2, caso 78 di World Sailing). ";
+   }
+   const marcaFrase = () => !R || !R.marca || !tor ? "" : avNome(tor, R.marca - 1) + ", barca " + COLORI_BARCA[R.marca - 1] + ", ti marca in quest'ultima regata: di bolina proverà a stare fra te e la boa e a virare quando viri tu.";
++  /* 1.4.16 (voce 167 B1, docs/PROPOSTA-VOCE-167.md §4 e §10): chi e' coperto reagisce. Solo dove c'e' il cono (R.ombra: torneo e allenamento), di bolina, dopo il via,
++     mai mentre cede a qualcuno. Chi resta nel cono con piu' di COP_SOGLIA di vento tolto per T_COP s (principiante, esperto; il prudente un secondo prima) vira se la rotta
++     nuova e' libera; se dopo altri 4 s non ci e' riuscito poggia di POGGIA_COP gradi finche' esce, al piu' 15 s. Nessun numero a caso: la virata non risorteggia il bordo.
++     Mai la barca 0 (il pilota dei collaudi usa questa guida: resta il giocatore che non reagisce). Costanti: ipotesi nostre (§4.2). V167B1 false: come la 1.4.15.
++     La parte B2 (l'aggressivo copre) e' stata provata e non entra (§10): sperimentale/voce-167/b12.patch */
++  let V167B1 = false;
++  const COP_SOGLIA = 0.10, T_COP = [8, 4], POGGIA_COP = 8;
++  const libera167 = b => R && R.ombra && b !== R.boats[0] && R.t >= 0 && b.fin === null && !b.dnf && !b.ocs && b.leg >= 1 && b.leg <= R.marks.length && !b.S.capsized && !(R.giri && b.gDebt > 0);
++  function cambiaBordo167(b){ b.side = -b.side; b.boardT = 0; b.rinvio = 0; }
++  function reagisci167(b, dt, twd, ai){ /* B1: 0 = niente, 1 = ha virato, altrimenti i gradi da poggiare */
++    if (!V167B1 || !libera167(b) || b.cedeA){ b.cT167 = 0; b.pog167 = null; return 0; }
++    const k = b.cop || 0;
++    if (k > COP_SOGLIA){ b.cT167 = (b.cT167 || 0) + dt; b.cF167 = 0; } else { b.cF167 = (b.cF167 || 0) + dt; if (b.cF167 > 1){ b.cT167 = 0; b.pog167 = null; } }
++    if (b.pog167 !== undefined && b.pog167 !== null){ if (R.t > b.pog167 || k <= COP_SOGLIA){ b.pog167 = null; b.cT167 = 0; return 0; } return POGGIA_COP; }
++    const tr = T_COP[R.liv === "esperti" ? 1 : 0] - (b.char === "prudente" ? 1 : 0);
++    if ((b.cT167 || 0) < tr || b.boardT <= 4) return 0;
++    if (passaggio(b, twd + b.side * ai.up) >= RINVIO_D){ cambiaBordo167(b); b.cT167 = 0; return 1; }
++    if (b.cT167 >= tr + 4){ b.pog167 = R.t + 15; return POGGIA_COP; }
++    return 0;
++  }
+   /* voce 114, partenza a stati, passo 2 (docs/PROPOSTA-VOCE-114-PARTENZA.md): prima del via ogni rivale e' in uno stato solo (b.ps114): ARRIVO (va alla sua zona
+      d'attesa, senza poppa sopra V_ATT, cede come sempre con la memoria della 1.4.10-1.4.11), ATTESA (nella zona, a dritta e piano come la patch v114e della 114 A;
+      chi cede frena, se ferma poggia restando a dritta; memoria accesa), da -T_AVV s AVVICINAMENTO (a dritta verso il punto d'attesa vicino alla linea), poi LANCIO
+@@ -489,14 +509,16 @@
+     else if (Math.abs(rel) < ai.up + (LAY_MARG === null || b.leg < 1 ? 0 : layLee(w.tws, ai.up) + LAY_MARG)){ // solo dopo il via: l'avvicinamento alla linea resta com'era // bolina: bordi alternati (1.2.23: fino alla layline col proprio scarroccio)
+       const near = Math.hypot(dest.x - s.x, dest.y - s.y) < 30;
+       const mt = near || !b.marca ? null : marcaOra(b); /* 1.3.50: le mure del giocatore marcato */
++      const rg167 = near || mt !== null ? 0 : reagisci167(b, dt, twd, ai); /* 1.4.16 (voce 167 B1): chi e' coperto si libera */
+       if (mt !== null){ b.marcaOn = true; if (!marcava || mt === b.side) b.mDiv = R.t; }
+       if (near){ // vicino al bersaglio: il bordo che punta più vicino
+         const best = Math.abs(norm180(twd - ai.up - brg)) < Math.abs(norm180(twd + ai.up - brg)) ? 1 : -1;
+         if (best !== b.side && b.boardT > 8){ b.side = best; b.boardT = 0; } // isteresi: niente virate a raffica
+       } else if (mt !== null){ /* 1.3.50: marca, niente virate a tempo; vira sulle mure del giocatore se la rotta nuova è libera (la stessa prova di cambiaBordoGuarda) */
+         if (mt !== b.side && R.t - b.mDiv >= MARCA_REAZ && b.boardT > 8 && passaggio(b, twd + b.side * ai.up) >= RINVIO_D){ b.side = -b.side; b.boardT = 0; b.mDiv = R.t; }
++      } else if (rg167 === 1){ /* 1.4.16 (voce 167 B1): ha appena virato per uscire dal cono */
+       } else if (b.boardT > b.boardMax || (CALI_RIV && b.leg >= 1 && b.boardT > 8 && caloDavanti(b, twd, ai))) cambiaBordoGuarda(b, ai, twd, ai.up); /* 1.4.2 (voce 137): anche per evitare un calo visto davanti */
+-      desired = twd - b.side * ai.up;
++      desired = twd - b.side * (ai.up + (rg167 > 1 ? rg167 : 0)); /* 1.4.16 (voce 167 B1): poggia per uscire dal cono */
+     } else if (Math.abs(rel) > (DOWN_E === null || b.leg < 1 ? ai.down : vmgPoppa(w.tws) - DOWN_E + ai.down - 155)){ // bersaglio in poppa piena: lasco con abbattute (1.2.24: angolo dalla polare)
+       if (b.boardT > b.boardMax) cambiaBordoGuarda(b, ai, twd, DOWN_E === null || b.leg < 1 ? ai.down : vmgPoppa(w.tws) - DOWN_E + ai.down - 155);
+       desired = twd - b.side * (DOWN_E === null || b.leg < 1 ? ai.down : vmgPoppa(w.tws) - DOWN_E + ai.down - 155); // solo dopo il via: prima della partenza resta com'era
