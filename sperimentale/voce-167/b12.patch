@@ -12,10 +12,10 @@ index 6439343..067633c 100644
      frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
      briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
 diff --git a/js/regate.js b/js/regate.js
-index a7ae61a..c00bec9 100644
+index a7ae61a..0e921be 100644
 --- a/js/regate.js
 +++ b/js/regate.js
-@@ -390,6 +390,39 @@
+@@ -390,6 +390,45 @@
        " Di bolina, quando è davanti e vicino, proverà a stare fra te e la boa e a virare quando viri tu. È lecito perché gli serve per la classifica (regola 2, caso 78 di World Sailing). ";
    }
    const marcaFrase = () => !R || !R.marca || !tor ? "" : avNome(tor, R.marca - 1) + ", barca " + COLORI_BARCA[R.marca - 1] + ", ti marca in quest'ultima regata: di bolina proverà a stare fra te e la boa e a virare quando viri tu.";
@@ -39,6 +39,12 @@ index a7ae61a..c00bec9 100644
 +    if (b.cT167 >= tr + 4){ b.pog167 = R.t + 15; b.esce167 = { t: R.t, m: "poggia" }; return POGGIA_COP; }
 +    return 0;
 +  }
++  const ATT_COP = 10; /* 9 dic, tarata sui semi di guardia: vira «sulle vele» di X quando X e' sull'asse del cono che avra' dopo la virata; dopo ATT_COP s vira comunque */
++  function sulleVele167(b, o){ /* X sara' nel cono di b dopo la virata? L'asse di adesso specchiato rispetto al vento (b di bolina), X entro ING_D e 1,5 lunghezze di lato */
++    const d = ombraDir(b); if (!d) return false; const twd = windAt(b.S.x, b.S.y).twd, dir = twd + 180 - norm180(d.dir - twd - 180);
++    const ux = Math.sin(dir * D2R), uy = -Math.cos(dir * D2R), dx = o.S.x - b.S.x, dy = o.S.y - b.S.y, lungo = dx * ux + dy * uy;
++    return lungo > 0 && lungo < ING_D && Math.abs(dx * uy - dy * ux) < 1.5 * OMB_LARGA;
++  }
 +  function copro167(b){ /* B2: le mure di X se b lo sta coprendo adesso, se no null; lo stato in b.ing167 = { o, t0 } */
 +    if (!V167B2 || b.char !== "aggressiva" || !libera167(b)){ b.ing167 = null; return null; }
 +    const mk = R.marks[b.leg - 1], dB = Math.hypot(b.S.x - mk.x, b.S.y - mk.y);
@@ -55,7 +61,7 @@ index a7ae61a..c00bec9 100644
    /* voce 114, partenza a stati, passo 2 (docs/PROPOSTA-VOCE-114-PARTENZA.md): prima del via ogni rivale e' in uno stato solo (b.ps114): ARRIVO (va alla sua zona
       d'attesa, senza poppa sopra V_ATT, cede come sempre con la memoria della 1.4.10-1.4.11), ATTESA (nella zona, a dritta e piano come la patch v114e della 114 A;
       chi cede frena, se ferma poggia restando a dritta; memoria accesa), da -T_AVV s AVVICINAMENTO (a dritta verso il punto d'attesa vicino alla linea), poi LANCIO
-@@ -488,15 +521,18 @@
+@@ -488,15 +527,19 @@
      else if (pre){ desired = b.preDesired; }
      else if (Math.abs(rel) < ai.up + (LAY_MARG === null || b.leg < 1 ? 0 : layLee(w.tws, ai.up) + LAY_MARG)){ // solo dopo il via: l'avvicinamento alla linea resta com'era // bolina: bordi alternati (1.2.23: fino alla layline col proprio scarroccio)
        const near = Math.hypot(dest.x - s.x, dest.y - s.y) < 30;
@@ -68,7 +74,9 @@ index a7ae61a..c00bec9 100644
          const best = Math.abs(norm180(twd - ai.up - brg)) < Math.abs(norm180(twd + ai.up - brg)) ? 1 : -1;
          if (best !== b.side && b.boardT > 8){ b.side = best; b.boardT = 0; } // isteresi: niente virate a raffica
        } else if (mt !== null){ /* 1.3.50: marca, niente virate a tempo; vira sulle mure del giocatore se la rotta nuova è libera (la stessa prova di cambiaBordoGuarda) */
-         if (mt !== b.side && R.t - b.mDiv >= MARCA_REAZ && b.boardT > 8 && passaggio(b, twd + b.side * ai.up) >= RINVIO_D){ b.side = -b.side; b.boardT = 0; b.mDiv = R.t; }
+-        if (mt !== b.side && R.t - b.mDiv >= MARCA_REAZ && b.boardT > 8 && passaggio(b, twd + b.side * ai.up) >= RINVIO_D){ b.side = -b.side; b.boardT = 0; b.mDiv = R.t; }
++        const ora = st === "copro" ? sulleVele167(b, b.ing167.o) || R.t - b.mDiv >= ATT_COP : R.t - b.mDiv >= MARCA_REAZ; /* voce 167 B2: chi copre aspetta il momento giusto */
++        if (mt !== b.side && ora && b.boardT > 8 && passaggio(b, twd + b.side * ai.up) >= RINVIO_D){ b.side = -b.side; b.boardT = 0; b.mDiv = R.t; }
 +      } else if (rg167 === 1){ /* voce 167 B1: ha appena virato per uscire dal cono */
        } else if (b.boardT > b.boardMax || (CALI_RIV && b.leg >= 1 && b.boardT > 8 && caloDavanti(b, twd, ai))) cambiaBordoGuarda(b, ai, twd, ai.up); /* 1.4.2 (voce 137): anche per evitare un calo visto davanti */
 -      desired = twd - b.side * ai.up;
