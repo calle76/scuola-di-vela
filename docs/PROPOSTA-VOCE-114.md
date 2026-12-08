@@ -583,3 +583,14 @@ Ale: «misura su GitHub, nelle regate intere, contatti e stranezze vicino alle b
 Linea dopo i 30 s: 3 contatti, 92 zig-zag, 16 coppie. Piantati 15 s: 0 ovunque (anche nelle misure di prima: il metro non vede niente, non dice che non succede). Giri delle boe dei rivali (dai 40 m al cambio di tratto): 1799, mediana 20,1 s, 90% entro 31,6 s, oltre 60 s 23 (1,3%), oltre 120 s 1. Contatti alla boa: 16 su 25 col pilota (il giocatore), regole 15 e 10 (8 ciascuna), 11 (5); 6 entro 10 m dalla boa. Principianti ed esperti quasi uguali (contatti alla boa 13 e 12).
 
 **Cosa dice:** per regata, alla boa ci sono circa 7 volte meno contatti che prima del via (0,06 contro 0,38) e meno della metà degli zig-zag (1,04 contro 1,48); i fermi mentre cedono quasi solo prima del via. Il tempo passato nelle due zone non è lo stesso (prima del via 60 s con tutte le barche; alla boa circa 20 s a barca per giro), quindi il confronto è per regata, non per minuto.
+
+**Le stesse cose nelle regate registrate** (Ale, 8 dic; `sperimentale/voce-114/leggi_boe_registrate.py`, solo lettura dei file). 87 regate intere; in 11 le boe non si stimano (in 9 la registrazione si ferma dopo 2-3 minuti, le partenze del 7-8 dic; le altre 2 non hanno rivali). Le boe non sono nel file: si stimano dai punti in cui i rivali cambiano tratto. «Boa» = entro 40 m da una boa qualsiasi (il tratto del giocatore non è nel file); linea e acqua libera insieme. Media per regata:
+
+| | regate (rivali) | contatti prima / via / boa / resto | zig-zag prima / boa | giri boa: mediana, oltre 60 s |
+| --- | --- | --- | --- | --- |
+| fino alla 1.3.83 | 60 (3) | 0,43 / 0,15 / 0,18 / 0,08 | 2,88 / 1,13 | 22,3 s, 3,0% |
+| 1.3.84 - 1.4.9 | 14 (4-5) | 3,50 / 0,71 / 0,21 / 0,36 | 9,50 / 3,43 | 19,9 s, 2,9% |
+| dalla 1.4.10 | 2 (5) | 2,50 / 0,50 / 0,50 / 1,00 | 9,00 / 1,50 | 19,6 s, 0% |
+| simulate 1.4.15 (sopra) | 450 (3) | 0,38 / 0,30 / 0,06 / 0,05 | 1,48 / 1,04 | 20,1 s, 1,3% |
+
+Contatti alla boa in tutto: 11, 3 e 1. Dalla 1.4.10 ci sono solo 2 regate intere: non dicono niente. Le regate registrate dopo la 1.3.84 sono quasi tutte allenamenti con 5 rivali e 180 s di preparazione, quelle di prima tornei con 3 rivali e 60 s: i gruppi non si confrontano fra loro alla pari.
