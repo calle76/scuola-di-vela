@@ -46,7 +46,7 @@ Senza finire il torneo non si passa mai. Ripetere una cosa senza migliorare non 
 | Competizione | piazzamenti nelle regate e nel torneo |
 | Abilità | prove con medaglie del livello; dal Fiocco anche le manovre da rifare riuscite |
 
-**Il cono d'ombra (1.2.25) [deciso]:** nel torneo, e poi in Deriva, le vele si tolgono il vento (`PROPOSTA-CONO-D-OMBRA.md`); il cono disegnato sul mare è un aiuto disattivabile, la fisica no. Scuola, prove e lezioni restano senza.
+**Il cono d'ombra (1.2.25) [deciso]:** nel torneo, e poi in Deriva, le vele si tolgono il vento (`PROPOSTA-CONO-D-OMBRA.md`); il cono disegnato sul mare è un aiuto disattivabile, la fisica no. Scuola, prove e lezioni restano senza. Dalla 1.4.16 un rivale coperto di bolina, dopo qualche secondo (prima l'esperto), vira o poggia per tornare al vento libero (`PROPOSTA-VOCE-167.md` §10).
 
 **Rivali (1.3.56) [fatto]:** in Deriva guardano prima di virare e di partire: con una barca sulla strada aspettano, al massimo 4 s per la virata e mai oltre lo sparo.
 
