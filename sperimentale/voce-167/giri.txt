@@ -1,1 +1,6 @@
 167 B base (8 dic): misura_167b --lungo, gioco 1.4.15, guardia 33001-33150 48062557475, conferma 33151-33300 48062574383 (semi 331xx usati solo dal banco della 121, altro strumento)
+167 B tappe B1-B2 (8 dic pomeriggio), misura_167b --lungo con --v167, gioco 1.4.15, criteri con criteri_167b.py:
+  guardia 33001-33150: b12 (prima stesura) --v167 1,0 48078026178; --v167 1,1 48078045640
+  guardia: b12 con la virata sulle vele (ATT_COP) --v167 1,1 48081515064; solo B2 --v167 0,1 48083860429
+  guardia: b12t (copertura stretta, TIENI_COP) --v167 1,1 48084182614
+  conferma 33151-33300: b12 --v167 1,0 (solo B1) 48088933896

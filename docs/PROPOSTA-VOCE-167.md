@@ -170,3 +170,39 @@ Via di Ale l'8 dic («vai con la parte A»). Fatto come al §3, con due differen
 | colpe nei contatti dopo i 30 s, a barca: prudente / normale / aggressiva | 0,018 / 0,030 / 0,035 | 0,014 / 0,020 / 0,033 |
 
 **Cosa dice:** oggi la copertura c'è ma è casuale: episodi brevi (metà sotto 6 s), quasi sempre finiti perché le barche si separano da sole; chi è coperto vira per liberarsi meno di una volta su cinque, e il carattere non cambia niente (stessi secondi nel cono per tutti). Le occasioni per un testa a testa sono tante (più di 20 a regata). Già oggi gli aggressivi hanno più colpe dei normali dopo il via (0,035 contro 0,030; 0,033 contro 0,020), pur guidando uguale dopo lo sparo: B5 («non sopra i normali») va letto contro questa differenza di partenza. Il posto medio dei rivali conta solo gli arrivati (circa due su tre): non usarlo come metro così.
+
+## 10. Esito di B1 e B2 (fermata 2, 8 dicembre 2026, pomeriggio; gioco fermo alla 1.4.15)
+
+Via di Ale («va bene così per tutto, procedi»). Patch `sperimentale/voce-167/b12.patch` (B1 e B2 con interruttori, `__sv.v167`), misura `misura_167b.py` con i conti nuovi del §4.3 decisi prima, lettore `criteri_167b.py`; giri in `sperimentale/voce-167/giri.txt`. 450 regate lunghe per giro, 0 errori in tutti. Il pilota dei collaudi usa la guida dei rivali: escluso da B1 e B2 (barca 0), resta il giocatore che non reagisce.
+
+**B1 (chi è coperto reagisce), costanti mai cambiate:**
+
+| # | Soglia | Guardia 33001-33150 | Conferma 33151-33300 | |
+| --- | --- | --- | --- | --- |
+| B1-K1 | rivali che si liberano ≥ 40% | 18,0 → **28,1%** | 17,6 → **26,4%** | **non passa** |
+| | (solo bolina, dove B1 agisce: lettura in più, non la soglia) | 22,7 → 41,7% | 21,8 → 37,8% | |
+| B1-K2 | episodi oltre 20 s, rivale coperto, ≤ −40% | 118 → 56 (−52,5%) | 117 → 65 (−44,4%) | passa |
+| B1-K3 | contatti dopo 30 s ≤ +5% | 49 → 45 (−8%) | 45 → 40 (−11%) | passa |
+| B1-K4 | zig-zag di rotta ≤ +10% | +0,6% | +2,7% | passa |
+| B1-K5 | virate ≤ +20% | +0,9% | +1,0% | passa |
+| B1-K6 | arrivo e posto alla prima boa (riportati) | arrivo −0,2%, arrivati 858 → 842 | +0,1%, 871 → 863 | |
+
+K1 è scritto male, e lo dico dopo aver visto i numeri: conta tutti gli episodi, anche quelli in poppa (circa 4 su 10), dove B1 per scelta non agisce, e quelli più corti del tempo di reazione (mediana 5,6 s contro 4-8 s), che finiscono da soli. Ma anche contando solo la bolina la conferma resta sotto (37,8%). **B1 non entra secondo le soglie; decide Ale** (§11).
+
+**B2 (l'aggressivo copre): non passa, tre varianti sui semi di guardia.**
+
+| Variante | B2-K1 cono causato aggressive / normali (≥ 2) | note |
+| --- | --- | --- |
+| base (giro 1.4.15) | 1,01 | |
+| b12, vira 3 s dopo X (come la marcatura) | 1,03 | 771 ingressi nello stato «copro», 0 rientri entro 60 s |
+| b12 + virata «sulle vele» (`ATT_COP` 10 s) | 1,15 | colpe aggressive 0,035 → 0,025; contatti −12% |
+| stessa, senza B1 (controllo) | 1,31 | B1 toglie un po' di copertura, ma non è la causa principale |
+| b12t + copertura stretta (`TIENI_COP` 5°) | 1,11 | peggio |
+
+Cosa si è visto: delle circa 720 coperture cominciate, solo il 38% mette davvero l'altro nel cono, e anche il pilota, che non reagisce mai, resta coperto 7 s di mediana, poi le barche si separano da sole (fine «altro»). Nel nostro modello il cono è stretto (una lunghezza per parte) e due barche di bolina sulle stesse mure si allontanano di lato per piccole differenze di velocità e di angolo: **tenere un'altra barca nel cono richiede una guida che oggi non c'è** (seguire la sua posizione, non solo le sue mure). Gli altri criteri di B2 andavano bene (B2-K2 90% entro 12,7 s, B2-K3 differenza −0,006, B2-K5 −0,12 posti, B2-K6 0 rientri). Nessuna variante entra; il gioco resta alla 1.4.15.
+
+## 11. Cosa decide Ale
+
+1. **B1:** entra così (passa tutto tranne K1, che misura anche dove B1 non agisce), oppure resta fuori.
+2. **B2:** ferma come le altre prove non entrate, oppure si riprova con una guida che segue la posizione dell'altra barca (lavoro più grosso: prima una scena di prova a due barche per vedere se la copertura riesce a tenere, poi il giro).
+3. B3 e B4 dipendono da B2 (il gradino rende aggressivo; il Coach consiglia di coprire): fermi finché B2 non passa.

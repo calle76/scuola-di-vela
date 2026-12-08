@@ -242,3 +242,7 @@ Il passo 1 delle boe aveva il criterio BZ8 «arrivo mediano dei rivali ±1%», m
 ## Una soglia fra due gruppi si scrive contro la base, non contro zero (8 dicembre 2026)
 
 Nell'impianto della 167 B avevo scritto «colpe degli aggressivi non sopra quelle dei normali». La base misurata dopo mostra che lo sono già oggi, con la stessa guida (0,035 contro 0,030 e 0,033 contro 0,020): la soglia sarebbe stata rossa prima di cambiare una riga, e passarla avrebbe chiesto di correggere il caso, non la modifica. **Regola:** quando un criterio confronta due gruppi (caratteri, livelli, rivali e pilota), si misura prima la differenza com'è oggi e la soglia dice di quanto può **cambiare**; se una soglia scritta prima della base va riletta, lo si dice nella proposta prima del giro.
+
+## Un criterio misura solo dove la modifica agisce; un comportamento nuovo si prova prima su una scena (8 dicembre 2026)
+
+Nella 167 B, B1-K1 contava anche gli episodi in poppa, dove B1 per scelta non fa niente: la soglia era irraggiungibile per come era scritta. B2 è stata provata tre volte sul giro intero (450 regate ciascuna) prima di capire che la copertura non tiene nemmeno contro il pilota, che non reagisce. **Regole:** (1) quando si scrive una soglia, la si ricontrolla dicendo «su quali casi agisce la modifica, e quanti sono fra quelli contati»; (2) un comportamento nuovo dei rivali (coprire, seguire) si prova prima su una scena piccola e ripetibile (due barche, il caso che deve riuscire) e solo dopo sul giro intero.
