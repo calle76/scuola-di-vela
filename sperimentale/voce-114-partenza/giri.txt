@@ -1,3 +1,17 @@
 passo0 F6L --lungo, gioco=1.4.11 patch=1.4.12 (campo.patch), semi di guardia 29001-30200 (conferma 30201-31400 non toccati) 47934452453
 passo1 regate intere misura_114 --conf m4 --lungo, gioco=1.4.12 patch=sblocco, semi 31001-31150 47944105650
 passo1 F6L --lungo, gioco=1.4.12 patch=sblocco, semi 29001-30200 47944124414
+passo2 F6L --lungo, patch=stati-a (esperti zona 3-6), semi 29001-30200, riferimento v1.4.12 47951046722
+passo2 regate intere misura_114 --conf m4 --lungo, patch=stati-a, semi 31001-31150, riferimento v1.4.12 47951051024
+passo2 F6L --lungo, patch=stati-b (esperti zona 4-9), semi 29001-30200, riferimento v1.4.12 47951055372
+passo2 regate intere misura_114 --conf m4 --lungo, patch=stati-b, semi 31001-31150, riferimento v1.4.12 47951061202
+passo2 F6L --lungo, patch=stati-c (a + dalla zona a dritta solo se il punto si prende), semi di guardia 29001-30200, riferimento v1.4.12 47980138867
+passo2 regate intere misura_114 --conf m4 --lungo, patch=stati-c, semi 31001-31150, riferimento v1.4.12 47980143759
+passo2 F6L --lungo, patch=stati-c, semi di CONFERMA 30201-31400 (mai usati; anche la 1.4.12) 47980149210
+passo2 F6L --lungo, patch=stati-d (stati-c con zona esperti 4-9), semi di guardia 29001-30200, riferimento v1.4.12 47982885231
+passo2 F6L --lungo, patch=stati-d, semi di CONFERMA 30201-31400 47984410470
+passo2 regate intere misura_114 --conf m4 --lungo, patch=stati-d, semi 31001-31150, riferimento v1.4.12 47984414653
+passo2 regate intere misura_114 --conf m4 --lungo, patch=stati-e (d + niente vela lasca durante i giri), semi 31001-31150, riferimento v1.4.12 47987972623
+passo2 collaudi K con stati-e: partenze 47987976470, avversari1b 47987980260, avversari_deriva 47987984226, giri_avversari 47987988574
+controllo: collaudo_giri_avversari sulla 1.4.12 senza patch 47991638939
+passo2 stati-f (d + con giri da scontare niente attesa): giri_avversari 47995327520, regate intere 47995332087

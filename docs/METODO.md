@@ -210,3 +210,11 @@ M1b è stata scelta sui semi di guardia misurando regate e banco tappa 1, ma non
 ## Un riferimento al bit si sposta nella versione che cambia apposta quello che confronta (8 dicembre 2026)
 
 La 1.4.11 cambiava la guida dopo il via, ma cinque collaudi confrontavano ancora al bit con la v1.4.10; con soli giri mirati nessuno se n'è accorto, e il giro completo della 1.4.12 li ha trovati rossi tutti insieme, facendo sembrare colpevole la versione sbagliata. **Applicato subito:** quando una versione cambia apposta la guida o le regate, nella stessa versione si cercano i riferimenti (`grep -ln 'RIF.*v1\.' tests/*.py`) e si spostano su di lei, con la controprova che con il cambio spento tornano identici. E un rosso del giro completo si confronta sempre con lo stesso collaudo sulla versione di prima (giro mirato senza patch) prima di dare la colpa alla versione nuova.
+
+## Le attese sui giri di GitHub consumano il limite delle chiamate (8 dicembre 2026)
+
+Notte dell'8 dic: sette `gh run watch` in fila (uno ogni 3 s per giro, per ore) hanno esaurito le 5000 chiamate l'ora e bloccato per qualche minuto anche lo scarico dei risultati. **Applicato subito:** per aspettare un giro si usa `gh run watch -i 60 ID` (una chiamata al minuto), un solo giro per volta, e si comincia dall'ultimo che finisce; `gh api rate_limit` non consuma il limite e dice quando si riapre.
+
+## Una prova che sembra fallire per un criterio può fallire per un altro: guardare dove stanno le barche prima di cambiare la parte sospetta (8 dicembre 2026)
+
+Passo 2 della partenza a stati: la prima versione faceva partire meno barche entro 15 s. Prima di toccare l'attesa, la distanza dallo spillo allo sparo ha mostrato che il 29% delle barche era oltre l'estremo, e dieci traiettorie la causa (l'avvicinamento a prua fissa con lo scarroccio). Una sola correzione, scelta sui semi di guardia, confermata sui semi mai usati. **Applicato subito:** nel banco F6L la frazione fuori dagli estremi allo sparo si guarda sempre insieme alle partite entro 15 s.

@@ -72,3 +72,51 @@ Patch `sperimentale/voce-114-partenza/sblocco.patch` (T_SBL 8/5 s, sotto 1 nodo 
 - **S2 non passa:** sulla 1.4.12 il metro FERMO60 (più di 20 s sotto 1 nodo nei primi 60 s dopo lo sparo) trova **0 casi in 450 regate** (soglia: almeno 20). Il metro misura davvero: con la soglia a 0 s, sul seme 31001, vede le barche al passaggio (1 s ciascuna). Il caso della Grigia (Ale, 7 dic 20:09) nelle regate simulate col pilota non si presenta.
 - **Lo SBLOCCO quasi non scatta:** F6L identico salvo una barca (partite entro 15 s 3916 → 3917, anticipate 659 → 660); regate intere: contatti 427 → 428, non arrivati 499 → 505, arrivo mediano 604,0 s uguale.
 - **Decisione (mia, dichiarata):** lo SBLOCCO non entra; un rimedio a un caso che non si riesce a riprodurre non si misura. Il caso della Grigia resta un'osservazione: se ricapitasse in una regata di Ale o Lucio, il file della regata dà il seme per riprodurlo. Si passa al passo 2, che attacca quello che il passo 0 ha visto davvero: la flotta ammassata sulla linea con 5 rivali (1-1,3 nodi allo sparo, un rivale su quattro non parte entro 15 s).
+
+## Passo 2, misurato (8 dic 2026, notte, in autonomia): la macchina a stati
+
+Patch `sperimentale/voce-114-partenza/stati-a.patch` e `stati-b.patch` (interruttore `V114S`; stati ARRIVO, ATTESA, AVVICINAMENTO, LANCIO, RIENTRO in `b.ps114`; attesa, frenata e costanti di `v114e` senza i posti secondo dove si nasce, che non servivano; memoria della 1.4.10-1.4.11 accesa solo in ARRIVO e ATTESA; frenata di chi cede solo in ATTESA). Variante a: zona degli esperti 3-6 lunghezze; b: 4-9 come i principianti. Base: la 1.4.12 dai riferimenti salvati `tests/misure-salvate/v1.4.12/` (i giri del passo 1). Giri in `giri.txt`.
+
+**Prima misura (a e b), semi di guardia 29001-30200:** contatti prima del via −67% principianti, −55% esperti; zig-zag −71%; poppa veloce −82%; **ma partite entro 15 s 81,6% → 72,7% (a) e 70,4% (b), e il 29-31% delle barche allo sparo era oltre lo spillo** (1.4.12: 4,4%), in mediana 12 m fuori. Le varianti a e b quasi uguali; a un po' meglio sulle partenze: si va avanti con la a.
+
+**Causa (sonda locale, 10 semi di guardia, traiettorie):** a −45 s la barca lascia la zona e va verso la linea a dritta con la prua fissa della bolina larga, a 6 nodi; con lo scarroccio e il vento locale fa circa 2 m di lato per ogni metro verso la linea (la zona era messa di lato per 1,4), arriva 10-35 m oltre lo spillo e lì aspetta ferma. **Correzione (`stati-c.patch`, una, dichiarata prima del giro):** dalla zona si va a dritta verso il punto d'attesa vicino alla linea, con la prua rifatta a ogni passo (al più il traverso), **solo se quel punto si prende su quelle mure** (più di ai.up + 4° dal vento); altrimenti l'avvicinamento di oggi, che sa fare i bordi (è quello che diceva la tabella). Prima prova scartata sulla sonda: puntare il punto ma tenendo sempre le mure a dritta (22 → 16 barche fuori su 42; con la c 6, la 1.4.12 5).
+
+| criterio | soglia | guardia (29001-30200) | conferma (30201-31400, mai usati) | esito |
+| --- | --- | --- | --- | --- |
+| P1 principianti | −40% | 896 → 402 (−55%) | 907 → 393 (−57%) | sì |
+| P1 esperti | −40% (non boccia, Ale) | 649 → 422 (−35%) | 658 → 459 (−30%) | no, riportato |
+| P1b esperti meno dei principianti | sì (non boccia) | 422 > 402 | 459 > 393 | no, riportato |
+| P2 zig-zag | −60% | 5980 → 2074 (−65%) | 5779 → 2194 (−62%) | sì |
+| P3 contatti 13 e 15 in F6 | −30% | F6 parte a −45 s: la patch non agisce, identica al bit (12 semi, 4 scene) | — | **no, per costruzione** |
+| P4 partite entro 15 s | non oltre −2 punti | 81,6 → 83,1% | 80,8 → 82,9% | sì |
+| P5 anticipate (banco) | +3 punti al più | 13,7 → 13,1% | 14,4 → 13,1% | sì |
+| P7 poppa sopra 4 nodi | −80% | −82% | −83% | sì |
+| fuori dagli estremi allo sparo | riportato | 4,4 → 6,3% | 4,8 → 5,0% | — |
+| nodi mediani allo sparo | riportato | 2,7 → 4,4 (5 rivali esperti 1,0 → 2,0; principianti 1,3 → 3,9) | 2,4 → 4,4 | — |
+
+**Regate intere** (450, semi 31001-31150, guardia): contatti 427 → 423; **S3** zig-zag di rotta dopo 30 s 990 → 1035 (+4,5%, soglia ±5%: sì, al limite); **R1** −39,0 → −40,1 s (sì); non arrivati 499 → 514; arrivo mediano 604,6 → 602,1 s; errori 0. **Da notare: colpe del pilota 116 → 144**, quasi tutte per la regola 10 (14 → 40): i rivali ora arrivano alla linea mure a dritta, e il pilota automatico mure a sinistra li incrocia. Per il giocatore vero è la regola giusta (a dritta ha la precedenza), ma è un cambiamento che si sente: prima del via ci saranno più barche a dritta da cui stare lontano. Contatti fra 0 e 30 s 134 → 154 (+15%).
+
+**Il problema del passo 0 (flotta ammassata con 5 rivali):** partite entro 15 s con 5 rivali 75,3 → 77,9% (conferma), nodi mediani allo sparo raddoppiati: migliora, non sparisce.
+
+**Variante d (`stati-d.patch`: la c con la zona degli esperti 4-9, come chiedeva `DECISIONI.md` del 7 dic; la zona profonda era stata provata solo senza la correzione dello spillo).** Ale (8 dic notte) ha chiesto perché gli esperti «non bocciano»: è la lettura di Claude della sua frase del 7 dic, scritta in `DECISIONI.md`; con la d la domanda non serve più, perché gli esperti passano.
+
+| criterio | soglia | guardia (29001-30200) | conferma (30201-31400) | esito |
+| --- | --- | --- | --- | --- |
+| P1 principianti | −40% | 896 → 402 (−55%) | 907 → 393 (−57%) | sì |
+| P1 esperti | −40% | 649 → 368 (−43%) | 658 → 379 (−42%) | sì |
+| P1b esperti meno dei principianti | sì | 368 < 402 | 379 < 393 | sì |
+| P2 zig-zag | −60% | 5980 → 2391 (−60,0%) | 5779 → 2348 (**−59,4%**) | **no in conferma, di 0,6 punti** |
+| P3 contatti 13 e 15 in F6 | −30% | invariati per costruzione | — | **no** |
+| P4 partite entro 15 s | non oltre −2 punti | 81,6 → 83,9% | 80,8 → 83,9% | sì |
+| P5 anticipate (banco) | +3 punti al più | 13,7 → 12,2% | 14,4 → 12,4% | sì |
+| P7 poppa sopra 4 nodi | −80% | −80,2% | −81,2% | sì |
+| fuori dagli estremi allo sparo | riportato | 4,4 → 4,4% | 4,8 → 4,1% | — |
+| 5 rivali: partite entro 15 s | riportato | — | 75,3 → 79,7% | — |
+
+**Regate intere della d** (450, semi 31001-31150): contatti 427 → 357 (−16%); colpe del pilota 116 → 111 (prima del via 68 → 51; dopo 30 s 9 → 22; regola 10 14 → 31); **S3** zig-zag di rotta dopo 30 s 990 → 963 (−2,7%, sì); **R1** −39,0 → −39,9 s (sì); non arrivati 499 → 529 (+6%); arrivo mediano 604,6 → 603,5 s; errori 0.
+
+**Collaudi K con la c e con la d (giri mirati):** `avversari1b` e `avversari_deriva` verdi in Chromium e Firefox. `collaudo_partenze`: con la c rosso in Chromium per il criterio (1) (esperti con più richiami dei principianti) e per una Rossa che non parte entro 60 s con 60 s di preparazione; con la d resta solo il criterio (1): esperti 1,7% contro 0,0% e 10,0% contro 5,0%, tutti sotto i limiti del 20% e del 30%. È lo stesso difetto già noto in Firefox dalla 1.3.91 (`fallimenti_noti.txt`). `collaudo_giri_avversari` G12 rosso: **difetto vero della patch**: un rivale con un giro da scontare prima del via, nella zona d'attesa, teneva la vela lasca e, quasi fermo, non riusciva a poggiare per cominciare il giro. Correzione in `stati-e.patch` (la vela lasca della 114 non vale mentre si scontano i giri); nel banco F6L la e è identica alla d al bit (6 semi), regate intere e collaudi rifatti con la e (giri in `giri.txt`).
+
+**Variante f (`stati-f.patch` = la d + «con giri da scontare non si aspetta»; la `stati-e` è tolta, la sua causa era sbagliata).** Il G12 rosso non veniva dalla vela lasca: sotto 0,6 m/s `giroAI` lascia la barca alla guida normale perché riparta, e prima del via, con la patch, la guida normale era l'attesa che la teneva ferma; il gioco ha già la regola «con un debito di giri non si aspetta fermi» (1.2.18) e la patch la scavalcava. Con la f: banco F6L identico alla d (non ha giri), regate intere stessi numeri della d; `collaudo_giri_avversari` verde in Chromium, **in Firefox G12 151 su 152**: un segmento a −45° dal vento e 0,46 m/s con variazione 0,0° nel primo secondo (la barca non gira né da una parte né dall'altra); con la d erano 147 su 153 e 169 su 172, tutti barche ferme a 52-60° (l'attesa). Sulla 1.4.12 senza patch lo stesso collaudo è verde (giro 47991638939). `P2` −59,4% accettato da Ale (8 dic, `DECISIONI.md`).
+
+**Stato a fine notte:** la `stati-f` passa P1 (principianti ed esperti), P1b, P4, P5, P7, S3, R1 in guardia e conferma; P2 accettato; P3 non applicabile (F6 identica); K: `avversari1b` e `avversari_deriva` verdi, `collaudo_partenze` solo il criterio (1) (esperti 1,7% e 10% di richiami contro 0% e 5% dei principianti, sotto i limiti; stessa natura del noto in Firefox), `giri_avversari` G12 1 su 152 in Firefox. **Non è entrata nel gioco:** decide Ale se accettare i due come noti (allora 1.4.13 con i riferimenti al bit dei 5 collaudi portati alla v1.4.13 e la controprova a interruttore spento) o se cercare prima il caso del G12.
