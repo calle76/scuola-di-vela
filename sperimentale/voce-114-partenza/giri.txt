@@ -15,3 +15,5 @@ passo2 regate intere misura_114 --conf m4 --lungo, patch=stati-e (d + niente vel
 passo2 collaudi K con stati-e: partenze 47987976470, avversari1b 47987980260, avversari_deriva 47987984226, giri_avversari 47987988574
 controllo: collaudo_giri_avversari sulla 1.4.12 senza patch 47991638939
 passo2 stati-f (d + con giri da scontare niente attesa): giri_avversari 47995327520, regate intere 47995332087
+controprova al bit, stati-f spenta: coach 47998664470, freccia 47998670059, regole_15_16 47998675569, regola18 47998680758, storico_rivali 47998686541
+sonda G12: stati-f-sonda (f + seme dei segmenti del G12), giri_avversari 48007186143
