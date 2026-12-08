@@ -230,3 +230,7 @@ Ho scritto la Z4 della regola 18 con il nome corto del file (`collaudo_regola18.
 ## Un sorteggio nuovo non deve spostare i numeri a caso degli altri (8 dicembre 2026)
 
 Nella 1.4.15 (voce 167 A) il carattere nuovo nasceva con `Math.random`, e ogni numero a caso dopo scivolava di uno: sarebbero cambiati anche venti e doti, e i confronti con la 1.4.14 non avrebbero più detto cosa cambia per davvero. **Regola:** un sorteggio nuovo usa un generatore suo, con un seme che c'è già (come `stRnd`), e quello che sostituisce si fa ancora e si scarta; poi si controlla che il resto sia identico alla versione di prima (qui 800 tornei su 800). E lo strumento: l'immagine del mare di `collaudo_impronta.py` cambia fra due copie identiche della pagina in cartelle con nomi diversi; quando si confrontano versioni con `--pagina`, prima si confrontano due copie uguali, per sapere quali differenze sono dello strumento.
+
+## Un «non ora» va scritto col suo criterio di ripresa (8 dicembre 2026)
+
+La voce 49 B era ferma dal 24 novembre con un criterio scritto allora (Z7: si fa se nelle regate giocate c'è un contatto alla boa con un debito di spazio aperto ogni cinque regate). L'8 dic è bastata una lettura di 10 secondi delle registrazioni per chiuderla (0 su 33). **Regola:** ogni voce messa «non ora» porta con sé il dato che la farebbe riaprire o chiudere e dove si legge; alla revisione di fine blocco si rileggono quei dati.

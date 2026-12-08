@@ -1,6 +1,6 @@
 # Voce 114, le boe a stati (fermata 1, 8 dicembre 2026)
 
-*Via di Ale alla proposta: «Scrivi pure» (8 dic). Questa è solo la proposta: niente codice nel gioco finché Ale non dà il via. Gioco alla 1.4.15. Le misure da cui parte sono in fondo a `PROPOSTA-VOCE-114.md` («Misura prima della proposta delle boe» e «Le stesse cose nelle regate registrate»).*
+*Ale: «Scrivi pure» (8 dic); **via alla proposta e 49 B chiusa (8 dic, «Sì»)**. Questa è solo la proposta: niente codice nel gioco finché Ale non dà il via. Gioco alla 1.4.15. Le misure da cui parte sono in fondo a `PROPOSTA-VOCE-114.md` («Misura prima della proposta delle boe» e «Le stesse cose nelle regate registrate»).*
 
 ## Da dove si parte
 
