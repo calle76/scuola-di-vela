@@ -1,5 +1,5 @@
 diff --git a/js/regate.js b/js/regate.js
-index fda7ce7..5a571a5 100644
+index fda7ce7..c9f2f6e 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -372,6 +372,38 @@
@@ -54,8 +54,8 @@ index fda7ce7..5a571a5 100644
        // ancora in avvicinamento, con la logica generale perché sa fare i bordi; si lasca quando lo scivolamento simulato finirebbe
        // dentro la fascia d'attesa, cioè quando è il momento di smettere di spingere per fermarsi lì
        else if (b.ripos) dest = { x: rx, y: ry }; // A: riposizionamento in corso
-+      else if (V114S && far){ const a = att114(b, w, twd); b.att114 = true; b.mem114 = true; st = b.z114 ? "attesa" : "arrivo"; if (a.dest) dest = a.dest; else { pre = true; b.preDesired = a.h; if (a.ferma) b.ferma114 = true; } } /* voce 114 passo 2: ARRIVO e ATTESA */
-+      else if (V114S && b.z114 && by > 2.5 * L && glideY(b, w) > 2 * L && rP114(b, s, twd, yW) * HOLD_S > ai.up + 4){ pre = true; b.preDesired = twd + HOLD_S * Math.min(90, rP114(b, s, twd, yW) * HOLD_S); } /* voce 114 passo 2: AVVICINAMENTO dalla zona, a dritta, verso il punto d'attesa vicino alla linea (fra la bolina stretta e il traverso, rifatto a ogni passo: con la prua fissa della bolina larga lo scarroccio portava oltre lo spillo) */
++      else if (V114S && far && !(R.giri && b.gDebt > 0)){ /* con giri da scontare non si aspetta (come hold qui sotto, 1.2.18): quasi ferma giroAI lascia la barca alla guida normale perche' riparta, e l'attesa la teneva ferma (G12 di collaudo_giri_avversari) */ const a = att114(b, w, twd); b.att114 = true; b.mem114 = true; st = b.z114 ? "attesa" : "arrivo"; if (a.dest) dest = a.dest; else { pre = true; b.preDesired = a.h; if (a.ferma) b.ferma114 = true; } } /* voce 114 passo 2: ARRIVO e ATTESA */
++      else if (V114S && !(R.giri && b.gDebt > 0) && b.z114 && by > 2.5 * L && glideY(b, w) > 2 * L && rP114(b, s, twd, yW) * HOLD_S > ai.up + 4){ pre = true; b.preDesired = twd + HOLD_S * Math.min(90, rP114(b, s, twd, yW) * HOLD_S); } /* voce 114 passo 2: AVVICINAMENTO dalla zona, a dritta, verso il punto d'attesa vicino alla linea (fra la bolina stretta e il traverso, rifatto a ogni passo: con la prua fissa della bolina larga lo scarroccio portava oltre lo spillo) */
        else if (Math.hypot(s.x - px, s.y - py) > (far ? 8 : 6) && glideY(b, w) > 2 * L) dest = { x: px, y: py };
        else if (X_RIPOS !== null && -R.t > T_RIPOS && by < 3 * L && bx - lat * by < X_RIPOS){ // A: vicino alla linea, scivolata verso l'estremo sinistro, con tempo per rimediare
          b.ripos = true; b.riposN = (b.riposN || 0) + 1; dest = { x: rx, y: ry }; }
@@ -73,7 +73,7 @@ index fda7ce7..5a571a5 100644
      let sheet = sheetFor(b.info, ai);
      if ((hold && !abbrivio) || irons) sheet = 1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): per prendere abbrivio la vela si regola; con la vela che sbatte la barca dell'1b
                                                    // non supera 2 nodi (sotto 1,1 m/s), non vira mai e scivolava al traverso per minuti, lontano dalla linea
-+    if (V114S && gm === null && ((b.ferma114 && !b.poggia114) || (b.att114 && s.u * 1.944 > k114("V_ATT")))) sheet = 1; /* voce 114 passo 2: in ARRIVO e ATTESA piano, e chi cede frena; non mentre sconta i giri (G12 di collaudo_giri_avversari: ferma con la vela lasca non riusciva a poggiare) */
++    if (V114S && ((b.ferma114 && !b.poggia114) || (b.att114 && s.u * 1.944 > k114("V_ATT")))) sheet = 1; /* voce 114 passo 2: in ARRIVO e ATTESA piano, e chi cede frena */
      if (b.stacca && b.stacca.piano) sheet = 1; /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
      if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata
      if (s.heel > 22) sheet = Math.min(1, sheet + 0.2);
