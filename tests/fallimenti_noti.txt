@@ -44,7 +44,14 @@ casi sbagliati: ["G12 il verso scelto: dall'andatura larga (>= 80° dal vento) o
   NO  non partita: esperti 60 s seme 12 Rossa
 ESITO: FALLITO (1 non partite)
 
-== collaudo_pilota_lezioni.py (semi 1-100) | tutti | casi noti del pilota delle lezioni (docs/archivio/PROPOSTA-PILOTA-LEZIONI.md), identici in Chromium e Firefox in tutti i giri dalla 1.4.7 alla 1.4.16; voce 169 B (8 dic 2026): prima «da controllare» a mano
+== collaudo_pilota_lezioni.py (semi 1-100) | tutti | casi noti del pilota delle lezioni (docs/archivio/PROPOSTA-PILOTA-LEZIONI.md), dieci, identici in Chromium e Firefox nel giro completo della 1.4.17 (48177545748); voce 169 B (8-9 dic 2026): prima «da controllare» a mano (il primo elenco ne aveva 3: letti dalle sole ultime 4 righe dei registri)
+  NO  - 1.11 La scotta: cazzare: già fatto dopo un colpo lungo 14 volte su 100
+  NO  - 1.12 Troppo cazzata: già fatto dopo un colpo lungo 2 volte su 100
+  NO  - 2.5 Barra sopravento: si poggia: già fatto dopo un colpo lungo 6 volte su 100
+  NO  - 2.6 Tenere la rotta: guidando non completato 1 volte su 100
+  NO  - 3.3 Traverso: già fatto dopo un colpo lungo 1 volte su 100
+  NO  - 3.4 Lasco e gran lasco: già fatto dopo un colpo lungo 1 volte su 100
+  NO  - 3.5 Poppa: già fatto dopo un colpo lungo 4 volte su 100
   NO  - 5.8 Strambata controllata: guidando non completato 4 volte su 100
   NO  - 6.2 Assorbire una raffica: guidando non completato 2 volte su 100
   NO  - 6.3 La scuffia: già fatto dopo un colpo lungo 4 volte su 100
