@@ -218,3 +218,7 @@ Notte dell'8 dic: sette `gh run watch` in fila (uno ogni 3 s per giro, per ore) 
 ## Una prova che sembra fallire per un criterio può fallire per un altro: guardare dove stanno le barche prima di cambiare la parte sospetta (8 dicembre 2026)
 
 Passo 2 della partenza a stati: la prima versione faceva partire meno barche entro 15 s. Prima di toccare l'attesa, la distanza dallo spillo allo sparo ha mostrato che il 29% delle barche era oltre l'estremo, e dieci traiettorie la causa (l'avvicinamento a prua fissa con lo scarroccio). Una sola correzione, scelta sui semi di guardia, confermata sui semi mai usati. **Applicato subito:** nel banco F6L la frazione fuori dagli estremi allo sparo si guarda sempre insieme alle partite entro 15 s.
+
+## Un collaudo lungo si rifà dove è fallito, non sul PC con un limite di tempo a caso (8 dicembre 2026)
+
+Per ritrovare il caso del G12 ho rifatto il collaudo dei giri in Firefox sul PC con `timeout 3600` e `GIRI_CACHE`: la cache riscrive a ogni regata tutto il file (176 MB alla fine), il collaudo è diventato lentissimo e il limite di un'ora l'ha fermato a metà, senza uscita. Su GitHub, con una sonda di tre righe nella patch, il caso è uscito al primo giro. **Applicato subito:** per trovare un caso in un collaudo lungo si manda su GitHub la patch con una riga di stampa (seme e traiettoria), non si rifà il collaudo sul PC; `GIRI_CACHE` solo per poche regate.

@@ -2,13 +2,13 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 8 dicembre 2026 (gioco alla **1.4.12**, tag `v1.4.12`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 8 dicembre 2026 (gioco alla **1.4.13**, tag `v1.4.13`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **8 dic notte (Opus): 1.4.12 chiusa, le raffiche delle regate lunghe nascono su tutto il campo** (voce 165, Ale: «su tutto il campo e sempre», densità «come il mare»). In raffica prima del via 31-32% invece di 60-63%, dopo 33-34% invece di 45-46%; fuori soglia e riportati: almeno una raffica in partenza 97% (soglia 95%), bolina in raffica 18-19% (accettato da Ale), regata simulata senza disegno in Firefox +37% (un fotogramma costa uguale). Dettaglio: `PROPOSTA-VOCE-165.md`, `CHANGELOG.md`.
 - **Errore della 1.4.11 trovato col giro completo:** cinque collaudi confrontavano al bit con la v1.4.10, che la 1.4.11 cambia apposta; erano rossi già sulla 1.4.11. Ora riferimento v1.4.11, verdi; lezione in `METODO.md`. `scuffia_arrivo` in Firefox: il pilota non arriva nel seme 907, la regata ora si sostituisce. Il suono H5 è rosso una volta su due in Chromium (picco +1 dB), da tenere d'occhio.
-- **8 dic, notte: voce 114, partenza a stati, passo 2 fatto, non ancora nel gioco** (`PROPOSTA-VOCE-114-PARTENZA.md`, fine). Patch `sperimentale/voce-114-partenza/stati-f.patch` (stati ARRIVO, ATTESA, AVVICINAMENTO, LANCIO, RIENTRO; zona d'attesa degli esperti 4-9 lunghezze; dalla zona alla linea a dritta solo se il punto si prende su quelle mure; con giri da scontare niente attesa). Conferma (semi 30201-31400 mai usati): contatti prima del via principianti −57%, esperti −42% (ora meno dei principianti), zig-zag −59,4% (P2 accettato da Ale), poppa veloce −81%, partite entro 15 s 80,8 → 83,9%; regate intere contatti 427 → 357, R1 uguale. **Restano, da decidere per Ale:** `collaudo_partenze` criterio (1) (esperti con qualche richiamo in più dei principianti, sotto i limiti, come il noto in Firefox) e `collaudo_giri_avversari` G12 1 segmento su 152 in Firefox (verde sulla 1.4.12). Se accettati: 1.4.13 con i 5 riferimenti al bit portati alla v1.4.13.
+- **8 dic: 1.4.13, i rivali prima del via guidati a stati** (voce 114, `PROPOSTA-VOCE-114-PARTENZA.md` passo 2; `CHANGELOG.md`). Conferma su semi mai usati: contatti prima del via principianti −57%, esperti −42% (ora meno dei principianti), zig-zag −59,4% (accettato da Ale), poppa veloce −81%, partiti entro 15 s 80,8 → 83,9%; regate intere contatti 427 → 357. Due fallimenti noti nuovi accettati da Ale (`collaudo_partenze` (1) in Chromium, G12 1 su 152 in Firefox); `avversari_deriva` caso 83 tornato verde. **Prossimo nella 114: le boe** (alle boe prima F5 sotto 46 contatti). Da tenere d'occhio giocando: più rivali mure a dritta sulla linea.
 - **7 dic, voce 114 fino alla 1.4.11** (dettaglio in `PROPOSTA-VOCE-114.md`): 1.4.10 chi ha la precedenza tiene la manovra; 1.4.11 anche chi cede (acqua libera −38%, contatti 528 → 501; F5 alla boa 43 → 49 accettato da Ale). Non entrate: memoria in partenza (proposta S, rompe le partenze), memoria più lontana dalla boa (proposta B, F5 42-45).
 - **6 dic:** 1.4.3-1.4.8 (moviola delle raffiche, la 13 solo per chi vira, momento decisivo vario, cali nel torneo, file dell'errore); 137 A non entra; 121 provata e non entrata. Dettaglio nel `CHANGELOG.md` e in `archivio/STATO-storico-novembre.md`.
 - **Piano in fasi (Ale, 1° dic):** `DA-FARE.md`, dalla prima riga della prima fase aperta.
@@ -18,7 +18,7 @@
 
 ## Cosa aspetta Ale
 
-- **Voce 114, partenza a stati (8 dic):** accettare come noti `collaudo_partenze` (1) e il G12 1 su 152 in Firefox, e allora la 1.4.13 entra; oppure prima si cerca il caso del G12. Risposta sulla poppa «noiosa» in `OSSERVAZIONI-GIOCANDO.md` (regata dell'8 dic 0:53): se vuoi, voce nuova «rivali che giocano la poppa».
+- **1.4.13 da provare giocando:** una regata a testa (Ale in Chromium, Lucio in Firefox): i rivali prima del via sono più ordinati? Risposta sulla poppa «noiosa» in `OSSERVAZIONI-GIOCANDO.md` (regata dell'8 dic 0:53): se vuoi, voce nuova «rivali che giocano la poppa».
 - **1.4.12 da provare giocando:** una regata lunga a testa (Ale in Chromium, Lucio in Firefox): dire se scatta e se le raffiche sparse sembrano giuste.
 - **Voce 82:** ordine e scala, ricambio dei rivali sì o no, 3 nomi, poi il via.
 - **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti): tipo A bastone, sul punteggio, 4 barche, 2 a testa (voce 2); tipo B triangolo, giri, 6 barche, 3 a testa (regola 18, Z7). Tasto M sui momenti alla boa, scaricare dopo ogni regata (restano le ultime 5), a mano una riga per ogni M e chi ha giocato.
