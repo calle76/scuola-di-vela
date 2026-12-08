@@ -1,0 +1,12 @@
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 353cf78..4e6b710 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -118,6 +118,7 @@ TESTS=(
+     "collaudo_sei_barche.py --veloce|py|chiaro|1||collaudo_sei_barche.py"
+     "collaudo_nazionale.py|py|chiaro|1||collaudo_nazionale.py"
+     "collaudo_triangolo.py|py|chiaro|1||collaudo_triangolo.py"
++    "collaudo_triangolo.py (semi 21-60)|py|chiaro|1||collaudo_triangolo.py 21 60"
+     "collaudo_avversari_deriva.py|py|chiaro|0||collaudo_avversari_deriva.py"
+     "collaudo_distacchi_testo.py|py|chiaro|1||collaudo_distacchi_testo.py"
+     "collaudo_penalita_testo.py|py|chiaro|1||collaudo_penalita_testo.py"
