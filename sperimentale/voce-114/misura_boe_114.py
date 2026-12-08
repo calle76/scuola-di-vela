@@ -13,6 +13,11 @@
 #   FER   rivale sotto 0,5 m/s per almeno 5 s di fila mentre cede a qualcuno (prima del via può essere attesa voluta: si riporta a parte)
 #   PIA   rivale sotto 0,2 m/s per 15 s di fila (dopo lo sparo)
 #   GIRO  per ogni rivale e ogni boa: secondi dall'entrata nei 40 m al giro (cambio di tratto); «lento» oltre 60 s
+# 8 dic, passo 0 della proposta delle boe (docs/PROPOSTA-VOCE-114-BOE.md), solo letture: TZ secondi passati dai rivali in ogni zona; per ogni zig-zag in zona boa
+#   (riga ZZB) i 10 s prima, campionati 10 volte al secondo: tog = quante volte cambia il «cede» (acceso, spento o verso un'altra barca), on = parte del tempo acceso,
+#   stessa = a un certo momento cedeva a una barca diretta alla stessa boa (stesso tratto), lati = cambi del bordo voluto (b.side); classe scritta PRIMA di misurare:
+#   C1 tog >= 2 e stessa (il «cedo / non cedo» con una barca diretta alla stessa boa: la causa della proposta), C2 tog >= 2 con barche d'altro tratto,
+#   C3 «cede» acceso per almeno metà del tempo senza cambi, C4 il resto (guida di base: bordi, giro). Più la traccia di tutte le barche, 2 volte al secondo, dei 12 s prima.
 # Uso: python misura_boe_114.py --semi 32001-32010 --lungo   (BROWSER=firefox); una riga REG per regata con i conti per zona, poi le righe di dettaglio.
 import asyncio, json, os, pathlib, sys
 from playwright.async_api import async_playwright
@@ -36,14 +41,20 @@ NUOVO = r"""
     return perp < 40 && lungo > -40 && lungo < ll + 40 ? 'linea' : 'libera'; };
   const viva = b => b.fin === null && !b.dnf;
   const n = R.boats.length, cp = {}, fz = R.boats.map(() => ({ s: 0, z: '' })), lenti = R.boats.map(() => 0), pi = new Set(), gz = R.boats.map(() => ({ leg: -1, t0: null, dm: 0 }));
-  let cl0 = 0, zr0 = 0, acc = 0;
+  let cl0 = 0, zr0 = 0, acc = 0, ns = 0; const tz = {}, rg = R.boats.map(() => []), fr = []; out.zzb = [];
   while (R.t < 1500 && R.phase !== 'done'){
-    if (R.boats[0].fin === null) sv.pilota(dt); sv.run(dt, 1); acc += dt;
+    if (R.boats[0].fin === null) sv.pilota(dt); sv.run(dt, 1); acc += dt; ns++;
+    for (let i = 1; i < n; i++){ const b = R.boats[i]; if (!viva(b)) continue; const z = zona(b); tz[z] = (tz[z] || 0) + dt;
+      if (ns % 6 === 0){ rg[i].push([R.t, b.cedeA ? R.boats.indexOf(b.cedeA) : -1, b.cedeA ? b.cedeA.leg : null, b.side]); while (rg[i].length && rg[i][0][0] < R.t - 12) rg[i].shift(); } }
+    if (ns % 30 === 0){ fr.push({ t: +R.t.toFixed(1), b: R.boats.map(b => [+b.S.x.toFixed(1), +b.S.y.toFixed(1), Math.round(b.S.h), +b.S.u.toFixed(2), b.leg, b.cedeA ? R.boats.indexOf(b.cedeA) : -1, viva(b) ? 1 : 0]) }); while (fr.length && fr[0].t < R.t - 12) fr.shift(); }
     const cl = R.contLog || [];
     for (; cl0 < cl.length; cl0++){ const e = cl[cl0], bi = R.boats[e.i], bj = R.boats[e.j], zi = zona(bi), zj = zona(bj);
       out.cont.push({ t: +e.t.toFixed(1), z: zi === 'boa' || zj === 'boa' ? 'boa' : zi, riv: e.i !== 0 && e.j !== 0, r: e.r, leg: [bi.leg, bj.leg], dm: Math.round(Math.min(dist(bi, bi.leg - 1), dist(bi, bi.leg - 2), dist(bj, bj.leg - 1), dist(bj, bj.leg - 2))) }); }
     const zr = R.zzR || [];
-    for (; zr0 < zr.length; zr0++){ const b = R.boats[zr[zr0][1]]; out.zz.push({ t: zr[zr0][0], z: zona(b), leg: b.leg }); }
+    for (; zr0 < zr.length; zr0++){ const b = R.boats[zr[zr0][1]]; const z = zona(b); out.zz.push({ t: zr[zr0][0], z, leg: b.leg });
+      if (z === 'boa'){ const i = zr[zr0][1], W = rg[i].filter(q => q[0] >= R.t - 10); let tog = 0, lati = 0; for (let q = 1; q < W.length; q++){ if (W[q][1] !== W[q - 1][1]) tog++; if (W[q][3] !== W[q - 1][3]) lati++; }
+        const on = W.length ? W.filter(q => q[1] >= 0).length / W.length : 0, stessa = W.some(q => q[1] >= 0 && q[2] === b.leg);
+        out.zzb.push({ t: zr[zr0][0], i, leg: b.leg, st: b.st114 || null, tog, on: +on.toFixed(2), stessa, lati, cl: tog >= 2 && stessa ? 'C1' : tog >= 2 ? 'C2' : on >= 0.5 ? 'C3' : 'C4', dm: Math.round(Math.min(dist(b, b.leg - 1), dist(b, b.leg - 2))), tr: fr.slice() }); } }
     for (let i = 1; i < n; i++){ const b = R.boats[i], g = gz[i];
       if (!viva(b) || R.t < 0) continue;
       if (b.leg !== g.leg){ if (g.t0 !== null && b.leg === g.leg + 1) out.giro.push({ b: i, boa: g.leg, s: +(R.t - g.t0).toFixed(1) }); g.leg = b.leg; g.t0 = null; }
@@ -56,7 +67,7 @@ NUOVO = r"""
         if (viva(b) && b.cedeA && b.S.u < 0.5){ if (!f.s){ f.z = zona(b); f.t = Math.round(R.t); } f.s++; } else { if (f.s >= 5) out.fer.push({ t: f.t, s: f.s, z: f.z }); f.s = 0; }
         if (R.t > 0 && viva(b)){ lenti[i] = b.S.u < 0.2 ? lenti[i] + 1 : 0; if (lenti[i] === 15 && !pi.has(i)){ pi.add(i); out.pia.push({ t: Math.round(R.t), z: zona(b), leg: b.leg }); } } } }
   }
-  window.__mb = out;
+  out.tz = tz; out.mk = M.map(m => [+m.x.toFixed(1), +m.y.toFixed(1)]); window.__mb = out;
 """
 CORSA = A["CORSA"].replace(VECCHIO, NUOVO).replace("return { fin: R.boats[0].fin };",
   "return { finP: R.boats[0].fin, liv: R.liv, fin: R.boats.slice(1).map(b => b.fin), nb: R.marks.length, ...window.__mb };")
@@ -84,6 +95,8 @@ async def main():
                 for c in ("zz", "cop", "fer", "pia"):
                     for e in r[c]: print(c.upper(), s, k, json.dumps(e), flush=True)
                 print("GIRO", s, k, json.dumps(r["giro"]), flush=True)
+                print("TZ", s, k, json.dumps({z: round(v, 1) for z, v in r["tz"].items()}), flush=True)
+                for e in r["zzb"]: print("ZZB", s, k, json.dumps({**e, "mk": r["mk"], "nomi": None}), flush=True)
         print(json.dumps({"semi": f"{SEMI[0]}-{SEMI[-1]}", "regate": NK * len(SEMI), "lungo": LUNGO, "errori": len(errs), "primi_errori": errs[:3]}), flush=True)
         await br.close()
 asyncio.run(main())
