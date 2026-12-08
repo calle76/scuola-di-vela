@@ -222,3 +222,7 @@ Passo 2 della partenza a stati: la prima versione faceva partire meno barche ent
 ## Un collaudo lungo si rifà dove è fallito, non sul PC con un limite di tempo a caso (8 dicembre 2026)
 
 Per ritrovare il caso del G12 ho rifatto il collaudo dei giri in Firefox sul PC con `timeout 3600` e `GIRI_CACHE`: la cache riscrive a ogni regata tutto il file (176 MB alla fine), il collaudo è diventato lentissimo e il limite di un'ora l'ha fermato a metà, senza uscita. Su GitHub, con una sonda di tre righe nella patch, il caso è uscito al primo giro. **Applicato subito:** per trovare un caso in un collaudo lungo si manda su GitHub la patch con una riga di stampa (seme e traiettoria), non si rifà il collaudo sul PC; `GIRI_CACHE` solo per poche regate.
+
+## Una voce fra i noti si prova con il nome che usa il giro (8 dicembre 2026)
+
+Ho scritto la Z4 della regola 18 con il nome corto del file (`collaudo_regola18.py`), ma il giro la cerca con il nome completo di `tests/lancia_tutti.sh` (`collaudo_regola18.py (regola 18, voce 49)`): il giro dopo sarebbe tornato rosso. **Da ora:** il nome si copia dall'elenco di `lancia_tutti.sh`, e prima del commit si prova `python3 tests/noti.py esito "<nome del giro>" <browser> <uscita>`, che deve dire NOTO.
