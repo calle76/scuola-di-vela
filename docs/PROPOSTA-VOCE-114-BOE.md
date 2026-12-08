@@ -108,3 +108,23 @@ Alla boa lo zig-zag è **10 volte più fitto** che in acqua libera, quasi come p
 **Due cose che non sapevamo** (contate sulle tracce a 2 campioni al secondo, quindi per difetto):
 - **l'altra barca è spesso il pilota, cioè il giocatore:** in 171 dei 362 casi C1 la barca cede, almeno per un momento, al pilota; in 240 a un rivale (alcuni a tutti e due);
 - **in 73 casi C1 su 362 (20%) le due barche cedono ciascuna all'altra nello stesso momento.** Le due guide non sono d'accordo su chi ha la precedenza (probabilmente perché una giudica con le regole 15-16 e l'altra con le 10-13, o per la memoria della 1.4.11; da verificare). Col modello proposto, se tutte e due rallentano restano ferme insieme: **rischio nuovo**, da controllare al passo 1 con BZ4, BZ5 e le coppie (BZ6).
+
+## Cessioni reciproche (8 dic; Ale: «fai prima il passo più breve e vai avanti»)
+
+**Causa trovata leggendo il codice:** `chiCede(A, B)` giudica la regola 11 (chi è sopravento) dalla prua di A, e la 12 (chi è dietro) provando prima A. Con prue molto diverse, come alla boa fra chi arriva e chi riparte, la risposta cambia a seconda di chi chiede. La giuria chiede sempre nell'ordine «numero più basso prima» (`aggiornaPrecedenze`, contatti, semaforo); la guida dei rivali dal proprio punto di vista (`cedeAvv1b`). Così due barche possono cedere ciascuna all'altra, e un rivale può decidere diversamente dalla giuria. Su 2 semi di prova si vedono anche altre due fonti: la memoria della 1.4.11 rimasta accesa quando la precedenza è passata all'altra, e casi in cui la regola di base dice una cosa e la barca ne fa un'altra (15-16 o altro, da contare).
+
+**Correzione** (difetto chiaro, senza proposta; `sperimentale/voce-114/canonico.patch`, interruttore `V114C`): la guida chiede chi cede nello stesso ordine della giuria. La giuria non cambia. Misura: `misura_boe_114.py` con le righe REC (ogni episodio di cessione reciproca: memoria, regole di base dai due lati, zona).
+
+**Criteri** (soglie di Claude, scritte prima di misurare; base: 1.4.15 sugli stessi semi):
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| CR0 | il metro vede: episodi di cessione reciproca sulla base | almeno 100 |
+| CR1 | episodi di cessione reciproca, tutte le zone | almeno −30% |
+| CR2 | zig-zag alla boa | non oltre +5% |
+| CR3 | contatti per zona (prima del via, primi 30 s, boa, acqua libera) | non oltre +5% e un contatto |
+| CR4 | giri della boa oltre 60 s; mediana del giro | non più della base; ±10% |
+| CR5 | zig-zag prima del via e nei primi 30 s; non arrivati | ±5%; non oltre +5% |
+| K | `avversari1b`, `avversari_deriva` (caso 83 noto), `giri_avversari`, `regola18`, `regole_15_16`, Chromium e Firefox | verdi o noti |
+
+Semi: guardia 32001-32150, conferma 32151-32300 (mai usati). Passa solo se passa sui semi di conferma.

@@ -18,6 +18,9 @@
 #   stessa = a un certo momento cedeva a una barca diretta alla stessa boa (stesso tratto), lati = cambi del bordo voluto (b.side); classe scritta PRIMA di misurare:
 #   C1 tog >= 2 e stessa (il «cedo / non cedo» con una barca diretta alla stessa boa: la causa della proposta), C2 tog >= 2 con barche d'altro tratto,
 #   C3 «cede» acceso per almeno metà del tempo senza cambi, C4 il resto (guida di base: bordi, giro). Più la traccia di tutte le barche, 2 volte al secondo, dei 12 s prima.
+# 8 dic, cessioni reciproche (Ale: «fai prima il passo più breve»): riga REC per ogni episodio in cui due barche (pilota compreso) cedono ciascuna all'altra,
+#   campionato 10 volte al secondo: inizio, durata, zona, tratti, memoria della 1.4.11 (cm) e della 1.4.10 (hp114) di ciascuna, cosa dicono le regole di base
+#   (sv.chiCede) dai due lati, virate e mure. Solo letture.
 # Uso: python misura_boe_114.py --semi 32001-32010 --lungo   (BROWSER=firefox); una riga REG per regata con i conti per zona, poi le righe di dettaglio.
 import asyncio, json, os, pathlib, sys
 from playwright.async_api import async_playwright
@@ -41,11 +44,15 @@ NUOVO = r"""
     return perp < 40 && lungo > -40 && lungo < ll + 40 ? 'linea' : 'libera'; };
   const viva = b => b.fin === null && !b.dnf;
   const n = R.boats.length, cp = {}, fz = R.boats.map(() => ({ s: 0, z: '' })), lenti = R.boats.map(() => 0), pi = new Set(), gz = R.boats.map(() => ({ leg: -1, t0: null, dm: 0 }));
-  let cl0 = 0, zr0 = 0, acc = 0, ns = 0; const tz = {}, rg = R.boats.map(() => []), fr = []; out.zzb = [];
+  let cl0 = 0, zr0 = 0, acc = 0, ns = 0; const tz = {}, rg = R.boats.map(() => []), fr = []; out.zzb = []; out.rec = []; const rc = {};
   while (R.t < 1500 && R.phase !== 'done'){
     if (R.boats[0].fin === null) sv.pilota(dt); sv.run(dt, 1); acc += dt; ns++;
     for (let i = 1; i < n; i++){ const b = R.boats[i]; if (!viva(b)) continue; const z = zona(b); tz[z] = (tz[z] || 0) + dt;
       if (ns % 6 === 0){ rg[i].push([R.t, b.cedeA ? R.boats.indexOf(b.cedeA) : -1, b.cedeA ? b.cedeA.leg : null, b.side]); while (rg[i].length && rg[i][0][0] < R.t - 12) rg[i].shift(); } }
+    if (ns % 6 === 0) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++){ const a = R.boats[i], c = R.boats[j], k = i + '-' + j, mu = viva(a) && viva(c) && a.cedeA === c && c.cedeA === a;
+      if (mu && !rc[k]){ const ba = sv.chiCede(a, c), bc = sv.chiCede(c, a); rc[k] = { t: +R.t.toFixed(1), i, j, za: zona(a), zc: zona(c), leg: [a.leg, c.leg], cm: [!!a.cm, !!c.cm], cmSu: [a.cm ? R.boats.indexOf(a.cm.o) : -1, c.cm ? R.boats.indexOf(c.cm.o) : -1], hp: [!!a.hp114, !!c.hp114],
+        base: [ba.cede === a ? i : j, bc.cede === c ? j : i], reg: [ba.regola, bc.regola], mure: [tackOf(a), tackOf(c)], vir: [a.virando ? 1 : 0, c.virando ? 1 : 0], d: +Math.hypot(a.S.x - c.S.x, a.S.y - c.S.y).toFixed(1), dur: 0 }; out.rec.push(rc[k]); }
+      if (mu) rc[k].dur = +(R.t - rc[k].t).toFixed(1); else delete rc[k]; }
     if (ns % 30 === 0){ fr.push({ t: +R.t.toFixed(1), b: R.boats.map(b => [+b.S.x.toFixed(1), +b.S.y.toFixed(1), Math.round(b.S.h), +b.S.u.toFixed(2), b.leg, b.cedeA ? R.boats.indexOf(b.cedeA) : -1, viva(b) ? 1 : 0]) }); while (fr.length && fr[0].t < R.t - 12) fr.shift(); }
     const cl = R.contLog || [];
     for (; cl0 < cl.length; cl0++){ const e = cl[cl0], bi = R.boats[e.i], bj = R.boats[e.j], zi = zona(bi), zj = zona(bj);
@@ -96,6 +103,7 @@ async def main():
                     for e in r[c]: print(c.upper(), s, k, json.dumps(e), flush=True)
                 print("GIRO", s, k, json.dumps(r["giro"]), flush=True)
                 print("TZ", s, k, json.dumps({z: round(v, 1) for z, v in r["tz"].items()}), flush=True)
+                for e in r["rec"]: print("REC", s, k, json.dumps(e), flush=True)
                 for e in r["zzb"]: print("ZZB", s, k, json.dumps({**e, "mk": r["mk"], "nomi": None}), flush=True)
         print(json.dumps({"semi": f"{SEMI[0]}-{SEMI[-1]}", "regate": NK * len(SEMI), "lungo": LUNGO, "errori": len(errs), "primi_errori": errs[:3]}), flush=True)
         await br.close()
