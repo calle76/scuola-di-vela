@@ -81,6 +81,7 @@ async def a7(b):
         await ctx.close()
     chk("A7", ok == 16, f"A7 S3 regate partite e finite coi rivali scelti, 0 errori: {ok} su 16 (arrivato {fin}); note {note[:1]}")
     # S4
+    # 8 dic 2026 (1.4.16): dalla 1.4.15 (voce 167 A) il rivale nuovo si salva coi tratti e col carattere (`car`); il criterio diceva «solo tratti» ed era rosso dalla 1.4.15 (trovato nel giro completo della 1.4.16)
     ctx, pg, errs = await pagina(b)
     r = await pg.evaluate("() => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.store = 'scuolaVelaSim.v1'; sv.skipBrief = true; progress.torneo = torNuovo(); progress.rivali['Sara Fontana'].st = { n: 3 }; saveProgress();"
       " const foto = () => JSON.parse(localStorage.getItem(sv.store)), a = foto(), q = (" + SCEGLI + """)([8501, false, false, 2, true]); allSel.chi = [q.chi[0], "Sara Fontana", q.chi[1]]; allScelti(allen); document.getElementById("allGo").click();
@@ -89,8 +90,8 @@ async def a7(b):
     # 30 nov 2026 (1.3.91, voce 108): col seme 8501 in Firefox il pilota resta fuori dalla finestra d'arrivo dopo due contatti; S4 guarda cosa si salva, quindi
     # vale anche la regata chiusa dalla finestra (dichiarato), e allora il record («best») non deve cambiare
     finita = r["fin"] is not None or (r["stato"]["dnf"] and "best" not in r["d"])
-    chk("A7", finita and "Sara Fontana" in r["nomi"] and set(r["d"]) <= {"done", "best", "rivali"} and r["vecchi"] == [] and r["nVecchi"] == 10 and len(r["nuovi"]) == 10 and all(x[1] == "tr" for x in r["nuovi"]) and not errs,
-        f"A7 S4 arrivato {r['fin']} (stato {r['stato']}), in acqua {r['nomi']}; cambiati {r['d']}; rivali già nati cambiati {r['vecchi']} su {r['nVecchi']}, nuovi {len(r['nuovi'])} (solo tratti {all(x[1] == 'tr' for x in r['nuovi'])}); errori {errs[:1]}")
+    chk("A7", finita and "Sara Fontana" in r["nomi"] and set(r["d"]) <= {"done", "best", "rivali"} and r["vecchi"] == [] and r["nVecchi"] == 10 and len(r["nuovi"]) == 10 and all(x[1] in ("tr", "tr,car", "car,tr") for x in r["nuovi"]) and not errs,
+        f"A7 S4 arrivato {r['fin']} (stato {r['stato']}), in acqua {r['nomi']}; cambiati {r['d']}; rivali già nati cambiati {r['vecchi']} su {r['nVecchi']}, nuovi {len(r['nuovi'])} (solo tratti e carattere {all(x[1] in ('tr', 'tr,car', 'car,tr') for x in r['nuovi'])}: {sorted(set(x[1] for x in r['nuovi']))}); errori {errs[:1]}")
     await ctx.close()
     # S5, pagina di chi gioca, caso peggiore: i cinque nomi più lunghi
     DLG = "() => { const d = document.getElementById('torDlg'), q = d.getBoundingClientRect(), t = [...d.querySelectorAll('button')].filter(x => x.scrollWidth > x.clientWidth + 1).length; return [d.scrollHeight - d.clientHeight, d.scrollWidth - d.clientWidth, Math.max(0, q.bottom - innerHeight), Math.max(0, -q.top), Math.max(0, ...[...d.querySelectorAll('.qz')].map(x => x.scrollHeight - x.clientHeight)), t]; }"

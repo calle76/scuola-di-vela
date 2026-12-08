@@ -203,6 +203,8 @@ Cosa si è visto: delle circa 720 coperture cominciate, solo il 38% mette davver
 
 ## 11. Cosa decide Ale
 
+**Decisione di Ale (8 dic): «metti B1 e ferma B2».** B1 entra nella 1.4.16; B2, B3, B4 ferme.
+
 1. **B1:** entra così (passa tutto tranne K1, che misura anche dove B1 non agisce), oppure resta fuori.
 2. **B2:** ferma come le altre prove non entrate, oppure si riprova con una guida che segue la posizione dell'altra barca (lavoro più grosso: prima una scena di prova a due barche per vedere se la copertura riesce a tenere, poi il giro).
 3. B3 e B4 dipendono da B2 (il gradino rende aggressivo; il Coach consiglia di coprire): fermi finché B2 non passa.
