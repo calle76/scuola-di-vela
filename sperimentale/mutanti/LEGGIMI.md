@@ -41,3 +41,5 @@ Ogni patch qui rompe il gioco apposta con un errore piccolo; il controllo indica
 | `d5-torneo-dnf-sbagliato.patch` | chi non arriva prende un punto in più | `torneo` C1 |
 | `d6-coach-distacco-sbagliato.patch` | il Coach dice il distacco con 3 s in più | `coach_regata` P2 |
 | `d7-distacco-80.patch` | il distacco mostrato è l'80% di quello vero | `triangolo` T2b |
+
+**Esito (8 dic sera):** presi 7 su 7 in Chromium, 6 su 7 in Firefox (d4 non visto in Firefox: lì A1 è solo riportato). Dettaglio in `docs/PROPOSTA-VOCE-169.md`, Esito.
