@@ -21,3 +21,5 @@ b80 Kgiri_avversari 47892907862
 boe passo 0 (8 dic): base 1.4.15 misura_boe_114 --lungo semi 32001-32150 48044820766; sonda 48052346652
 canonico (8 dic): misura guardia 32001-32150 48055684892, conferma 32151-32300 48055702433; collaudi solo=avversari 48055717263, solo=regol 48055731798
 canonico (esito 8 dic): CR1 no (1025->1031, 1147->1149; 85% memoria 1.4.11), base diverse 27->4, 40->4; collaudi: Scuola non al bit (atteso), G12 Firefox 166/167 (noto cambiato). Non entra da sola. Variante canonico-m: riferimenti tests/misure-salvate/v1.4.15/regateboe-*
+canonico-m: guardia 48059301361, conferma 48059317962
+boa1 (passo 1, sopra canonico): guardia 48059858929, conferma 48059875138

@@ -128,3 +128,38 @@ Alla boa lo zig-zag è **10 volte più fitto** che in acqua libera, quasi come p
 | K | `avversari1b`, `avversari_deriva` (caso 83 noto), `giri_avversari`, `regola18`, `regole_15_16`, Chromium e Firefox | verdi o noti |
 
 Semi: guardia 32001-32150, conferma 32151-32300 (mai usati). Passa solo se passa sui semi di conferma.
+
+### Esito delle cessioni reciproche (8 dic)
+
+Giri in `sperimentale/voce-114/giri_B.txt`; confronto `confronta_boe.py`. Gioco com'è dai riferimenti `tests/misure-salvate/v1.4.15/regateboe-*` (stesse regate, al bit).
+
+| | guardia (32001-32150) | conferma (32151-32300) |
+| --- | --- | --- |
+| **canonico** (solo l'ordine della giuria): episodi | 1025 → 1031 (**CR1 no**) | 1147 → 1149 (**CR1 no**) |
+| …di cui con le regole di base diverse dai due lati | 27 → 4 | 40 → 4 |
+| …contatti alla boa; giri oltre 60 s | 25 → 28 (CR3 no); 23 → 26 (CR4 no) | 31 → 28; 23 → 20 |
+| **canonico-m** (in più la memoria della 1.4.11 si cancella se l'altra mi cede): episodi | 1025 → 292 (−72%, sì) | 1147 → 362 (−68%, sì) |
+| …zig-zag alla boa | 467 → 514 (+10%, CR2 no) | 552 → 454 (−18%, sì) |
+| …contatti alla boa | 25 → 34 (CR3 no) | 31 → 19 (sì) |
+| …zig-zag in acqua libera (non è un criterio) | 452 → 495 (+10%) | 443 → 503 (+14%) |
+
+L'85% delle cessioni reciproche viene dalla memoria della 1.4.11 (una barca lontana dalla sua boa continua a cedere, l'altra decide da capo e cede anche lei), non dall'ordine delle regole. **canonico** fa quello che deve (le risposte diverse dai due lati spariscono) ma da sola non cambia il totale: non entra. **canonico-m** passa tutto sui semi di conferma e non passa sui semi di guardia; alla boa i due gruppi vanno in direzioni opposte (con 20-35 contatti è il caso), mentre lo zig-zag in acqua libera cresce su tutti e due. Collaudi di **canonico** (giri 48055717263, 48055731798): Scuola non più identica al bit a v1.4.15 (`regola18` Z1, `regole_15_16` R3: atteso, cambia la guida), `giri_avversari` G12 in Firefox 166 su 167 (lo stesso difetto noto, prima 151 su 152); nessun difetto nuovo. Per **canonico-m** i collaudi non sono stati lanciati.
+
+## Passo 1, misurato (8 dic): non entra
+
+Patch `boa1.patch` (stato BOA sopra canonico). Scelte dichiarate prima di misurare: lo stato vale solo nell'avvicinamento (entro 40 m dalla boa da girare, dopo i primi 30 s), con l'altra barca diretta alla stessa boa; una cessione finita non ricomincia con la stessa barca prima del giro. Giri 48059858929 (guardia), 48059875138 (conferma).
+
+| # | guardia | conferma |
+| --- | --- | --- |
+| **BZ1** zig-zag alla boa, −50% | 467 → 343 (**−27%, no**) | 552 → 401 (**−27%, no**) |
+| BZ2 contatti alla boa, +20% | 25 → 36 (no) | 31 → 29 (sì) |
+| BZ4 giri oltre 60 s / 120 s | 23 → 26 (no) / 1 → 1 | 23 → 15 / 0 → 0 (sì) |
+| BZ5 mediana del giro | 20,1 → 20,2 s (sì) | 20,4 → 20,4 s (sì) |
+| BZ6 coppie alla boa | 101 → 89 (sì) | 92 → 98 (sì) |
+| BZ7 contatti e zig-zag fuori dalla boa, ±5% | acqua libera −11% e −14%, zig-zag primi 30 s −8% (no) | contatti in acqua libera −18%, zig-zag +5,2% (no) |
+| BZ8 non arrivati | 486 → 432 (sì) | 475 → 474 (sì) |
+| cessioni reciproche alla boa | 238 → 330 | 262 → 367 |
+
+BZ8 dice solo i non arrivati: **l'arrivo mediano dei rivali lo strumento non lo registra** (errore mio, visto dopo il lancio). BZ3 (banco F5) e i collaudi K non sono stati lanciati: BZ1 non passa già.
+
+**Cosa dice:** il «rallenta» toglie un quarto degli zig-zag alla boa, sempre lo stesso quarto su tutti e due i gruppi di semi, non la metà. Gli zig-zag che restano sono ancora per il 67-70% «cedo / non cedo» (C1), quasi tutti nello stato BOA: la frenata finisce presto (dopo T_BOA, quando la distanza cresce, o per l'uscita d'emergenza a meno di una lunghezza prevista, frequente alla boa dove le barche stanno a 5-10 m) e dopo si torna alla guida di prima. E come temuto le cessioni reciproche alla boa crescono (+39%, +40%): chi frena tiene il «cedo» fisso mentre l'altra decide da capo. La seconda variante dichiarata (T_BOA 8/5 s) era solo per un mancato di poco: non la provo. **Il gioco resta alla 1.4.15.** Decide Ale.

@@ -42,3 +42,23 @@ for z in ["pre", "via"]:
     print(f"CR5 zig-zag {z} {a} -> {b} ({pc(a, b)}, ±5%): {'sì' if abs(b - a) <= 0.05 * a else 'NO'}")
 print(f"CR5 non arrivati {g['nonArr']} -> {p['nonArr']} ({pc(g['nonArr'], p['nonArr'])}, +5%): {'sì' if p['nonArr'] <= 1.05 * g['nonArr'] else 'NO'}")
 print(f"(per riferimento: zig-zag in acqua libera {g['zz']['libera']} -> {p['zz']['libera']}, linea {g['zz']['linea']} -> {p['zz']['linea']}; contatti linea {g['cont']['linea']} -> {p['cont']['linea']})")
+
+# ---- criteri BZ del passo 1 (docs/PROPOSTA-VOCE-114-BOE.md «Criteri»); BZ3 (banco F5) e K a parte; BZ8 arrivo mediano non registrato da misura_boe_114.py ----
+def cop(f):
+    c = collections.Counter()
+    for r in open(f, encoding="utf-8"):
+        if r.startswith("REG "): j = json.loads(r.split(" ", 3)[3]); [c.update({z: j["conta"]["cop"][z]}) for z in Z]
+    return c
+if "--bz" in sys.argv:
+    cg2, cp2 = cop(sys.argv[1]), cop(sys.argv[2]); a, b = g["zz"]["boa"], p["zz"]["boa"]
+    print("\n== criteri BZ")
+    print(f"BZ1 zig-zag alla boa {a} -> {b} ({pc(a, b)}, almeno -50%): {'sì' if b <= 0.5 * a else 'NO'}")
+    a, b = g["cont"]["boa"], p["cont"]["boa"]; print(f"BZ2 contatti alla boa {a} -> {b} (al più +20%): {'sì' if b <= 1.2 * a else 'NO'}")
+    l1, l2 = sum(s > 120 for s in g["giri"]), sum(s > 120 for s in p["giri"])
+    print(f"BZ4 giri oltre 60 s {lg} -> {lp}, oltre 120 s {l1} -> {l2}: {'sì' if lp <= lg and l2 <= l1 else 'NO'}")
+    print(f"BZ5 mediana del giro {mg:.1f} -> {mp:.1f} s (±10%): {'sì' if abs(mp - mg) <= 0.1 * mg else 'NO'}")
+    a, b = cg2["boa"], cp2["boa"]; print(f"BZ6 coppie alla boa {a} -> {b} (al più +20%): {'sì' if b <= 1.2 * a else 'NO'}")
+    for k in ("cont", "zz"):
+        for z in ("pre", "via", "libera"):
+            a, b = g[k][z], p[k][z]; print(f"BZ7 {k} {z} {a} -> {b} ({pc(a, b)}, ±5%): {'sì' if abs(b - a) <= 0.05 * a else 'NO'}")
+    print(f"BZ8 non arrivati {g['nonArr']} -> {p['nonArr']} (al più +5%): {'sì' if p['nonArr'] <= 1.05 * g['nonArr'] else 'NO'}; arrivo mediano: non registrato")

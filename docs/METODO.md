@@ -234,3 +234,7 @@ Nella 1.4.15 (voce 167 A) il carattere nuovo nasceva con `Math.random`, e ogni n
 ## Un «non ora» va scritto col suo criterio di ripresa (8 dicembre 2026)
 
 La voce 49 B era ferma dal 24 novembre con un criterio scritto allora (Z7: si fa se nelle regate giocate c'è un contatto alla boa con un debito di spazio aperto ogni cinque regate). L'8 dic è bastata una lettura di 10 secondi delle registrazioni per chiuderla (0 su 33). **Regola:** ogni voce messa «non ora» porta con sé il dato che la farebbe riaprire o chiudere e dove si legge; alla revisione di fine blocco si rileggono quei dati.
+
+## Ogni criterio deve avere la sua misura nello strumento prima del lancio (8 dicembre 2026)
+
+Il passo 1 delle boe aveva il criterio BZ8 «arrivo mediano dei rivali ±1%», ma `misura_boe_114.py` non registra i tempi d'arrivo: me ne sono accorto scrivendo il confronto, con i giri già partiti. **Regola:** prima di lanciare, per ogni riga della tabella dei criteri si indica la riga dell'uscita dello strumento da cui si legge; una riga senza sorgente si aggiunge allo strumento prima, o si dichiara non misurata.
