@@ -330,3 +330,25 @@ Riassume quello che vale per la tappa 2 dopo una rilettura del codice della 1.4.
 **Rischi:** (1) con l'onda del salto lunga quanto la bolina, «virare sullo scarso» può diventare meno netto, perché in alto è già buono; C5 lo controlla. Se C5 non passa con nessuna delle due `c`, si dice e si decide con Ale (periodo dell'oscillazione più lungo, che però allunga anche le regate senza propagazione). (2) Tutti i confronti al bit delle regate lunghe cambiano a interruttore acceso. (3) Il costo è grosso: vento, rotta ottimale, moviola, aiuti, due piloti, banco.
 
 **Ordine:** passo 1, la patch del vento con l'interruttore e C4, N0, C9 (sul PC); passo 2, i due piloti e il giro «Misura» con le due `c` (C5, C6, C6b, C8, R1); passo 3, se passa, aiuti, Coach, rotta, moviola, testi e V; poi il giro completo. **Serve da Ale:** il via («Via tappa 2»).
+
+## 19. Tappa 2: esito dei passi 1 e 2 (8 dicembre 2026, sera, Opus; via di Ale dell'8 dic; il gioco non cambia)
+
+**Cosa è stato fatto.** Patch `sperimentale/voce-137/t2.patch` (`js/gioco.js`: storia di `shiftDeg` ogni 0,5 s, ultimi 480 valori; `windAt` legge salto e oscillazione veloce di `τ = d / c` secondi fa, con `d` la distanza lungo il vento dalla linea 150 m sopra la boa; solo regate lunghe in corsa, non negli esercizi; geometria calcolata una volta per passo. `js/avvio.js`: `__sv.salto(c)`, `__sv.salSd`). Interruttore `SALTO_C` = 0 di serie. Strumenti: `tests/misura_salto.py` (C4, C8, R1, C9, N0) e `tests/misura_piloti_salto.py` (C5, C6, C6b). Regata lunga del torneo, esperti, 4 barche, preparazione 60 s, pilota dei collaudi; **semi 7001-7100** (i primi 100 dei semi di guardia; quelli di conferma non sono serviti, vedi C6). Varianti c = 0 (spento), 0,8 e 1,0 volte il vento. Giri Misura 48122889655 e 48128895734 (C4-C9), 48123526177 (piloti, 1600 regate); confronti al bit con la patch: giro 48122973707. Nessun errore della pagina; il pilota arriva sempre.
+
+| # | Soglia (scritta il 6 dic) | c = 0,8 | c = 1,0 | Esito |
+| --- | --- | --- | --- | --- |
+| N0 | spento = identico | 100 regate su 100 identiche (vento e arrivo); confronti al bit verdi in Chromium e Firefox (8 collaudi per browser) | | passa |
+| C4 | ritardo fra due punti a 300 m entro ±10% | +0,1% (peggiore +0,5%); controllo esatto: scarto massimo 0,042° | +0,3%; 0,014° | passa |
+| C5 | scarsi batte tempo in almeno 60 su 100 | 69 (−31,7 s mediani) | 77 (−43,8 s) | passa (oggi, c = 0: 71) |
+| **C6** | visti batte scarsi in almeno 55 su 100; se no la tappa non entra | **38** (+3,7 s) | **31** (+3,9 s) | **non passa** (c = 0: 39) |
+| C6b | oracolo contro scarsi, solo riportato | 15 (+38,7 s) | 18 (+25,2 s) | (c = 0: 49, +0,1 s) |
+| C8 | non più di 10 punti sotto il gioco di oggi | 37,0% contro 38,9% | 34,0% | passa |
+| R1 | distacco rivali − pilota entro ±10% | −22,5 s contro −25,0 (−10,0%, sul bordo) | −24,4 s (−2,4%) | passa |
+| C9 | tempo per passo non più del 10% | GitHub, 100 semi: +5,1% | +6,6% | passa su GitHub; sul PC, 5 semi: +14/+15% (vedi sotto) |
+| C2, C3 | velocità del vento identica | fattore di raffica 1,146 contro 1,144; vento medio 1,0731 contro 1,0744 | 1,144; 1,0741 | statistiche uguali; le serie non sono identiche e non possono esserlo: le raffiche nascono attorno alla barca del giocatore, che col salto fa un'altra strada (criterio scritto male, lo dico) |
+
+**C9 sul PC.** Su 5 semi le regate intere fanno +14% e +15% per passo. Nella stessa regata, alternando c = 0 e 0,8 nella stessa pagina, 300 000 letture del vento costano uguale (268/274, 284/268, 253/237 ms) e 600 passi vanno anzi un 4% più veloci: la differenza viene da regate diverse, non dal codice. Riportato così, la soglia non cambia.
+
+**Perché C6 non passa (lettura, non misura nuova).** Il pilota «visti» vira quando le barche davanti, fino a 200 m sopravento, mostrano uno scarso: lo scarso gli arriva circa 40-60 s dopo, mentre lui sta ancora prendendo il buono, e l'oscillazione dura 60-75 s per metà. Vira quindi in anticipo e perde (anche l'oracolo, che vede il vento vero 150 m sopra, perde 15 e 18 volte su 100). A c = 0 (salto uguale ovunque) le barche davanti dicono la stessa cosa del proprio vento, solo con più rumore: 39 su 100. **Così come è scritto, il salto che arriva non premia chi guarda le barche davanti; la tappa 2 non entra** (regola scritta prima). Il gioco resta alla 1.4.16.
+
+**Cosa si potrebbe fare (decide Ale; sarebbe un criterio nuovo, da scrivere prima):** un pilota che usa le barche davanti per *aspettare* invece che per anticipare (vira sul proprio scarso solo se le barche davanti non sono già tornate al buono; idea nostra, senza fonte che la confermi). Oppure lasciare la tappa 2 e passare alla tappa 3 (lato con più pressione). La patch resta in `sperimentale/voce-137/t2.patch`.

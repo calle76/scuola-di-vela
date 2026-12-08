@@ -12,28 +12,32 @@ index baed87d..c482bf8 100644
      frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
      briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
 diff --git a/js/gioco.js b/js/gioco.js
-index 400bce8..c0fb11b 100644
+index 400bce8..8d0d78a 100644
 --- a/js/gioco.js
 +++ b/js/gioco.js
-@@ -40,7 +40,30 @@
-   function setShifts(kind){ shiftSt = kind ? newShift(kind, Math.random) : null; shiftDeg = shiftSt ? stepShift(shiftSt, 0, Math.random) : 0; }
+@@ -37,10 +37,33 @@
+   }
+   // ---- salti di vento dell'1b (1.0.28) ----
+   let shiftSt = null, shiftDeg = 0; // stato del generatore (newShift, js/motore.js) e gradi di cui il vento è girato rispetto al medio
+-  function setShifts(kind){ shiftSt = kind ? newShift(kind, Math.random) : null; shiftDeg = shiftSt ? stepShift(shiftSt, 0, Math.random) : 0; }
++  function setShifts(kind){ shiftSt = kind ? newShift(kind, Math.random) : null; shiftDeg = shiftSt ? stepShift(shiftSt, 0, Math.random) : 0; salOn = false; salSt.length = 0; } /* salOn, salSt: 137 tappa 2, salto nuovo = storia nuova */
    // 1.2.22: il vento da uno stato dato (raffiche gs, salto sd, tempo del gioco sim); windAt lo chiede con lo stato di adesso, la rotta ottimale
    // (js/rotta.js) con quello registrato. Stessi conti di prima, nello stesso ordine: la regata non cambia (criterio S6 della proposta)
 -  const windAt = (x, y) => ventoDa(gusts, shiftSt ? shiftDeg : 0, simTime, x, y);
 +  /* 137 tappa 2 (docs/PROPOSTA-VENTO-SUL-CAMPO.md §18): il salto arriva da sopravento. Il salto (e l'oscillazione veloce) in un punto e' quello di tau = d / c secondi fa,
 +     d la distanza lungo il vento dalla linea SALTO_DREF metri sopra la boa di bolina, c = SALTO_C volte il vento. Solo regate lunghe in corsa; SALTO_C = 0: spento, conti di prima.
 +     La storia di shiftDeg ha un valore ogni SALTO_DT secondi (ultimi SALTO_N); prima dell'inizio della storia vale il primo valore */
-+  let SALTO_C = 0; const SALTO_DREF = 150, SALTO_DT = 0.5, SALTO_N = 480, salSt = [];
-+  const salAcceso = () => SALTO_C > 0 && !!shiftSt && gustZona && mode === "race" && !!R && !R.es;
-+  function salRegistra(){
++  let SALTO_C = 0, salOn = false; const SALTO_DREF = 150, SALTO_DT = 0.5, SALTO_N = 480, salSt = [], salG = { ax: 0, ay: 0, rx: 0, ry: 0, k: 0 };
++  function salRegistra(){ /* una volta per passo: la storia, se e' accesa e la geometria (vento e boa non cambiano dentro un passo) */
++    salOn = gustZona && mode === "race" && !!R && !R.es;
 +    if (salSt.length && simTime < salSt[salSt.length - 1][0]) salSt.length = 0; /* tempo ricominciato */
 +    if (!salSt.length || simTime - salSt[salSt.length - 1][0] >= SALTO_DT - 1e-9){ salSt.push([simTime, shiftDeg]); if (salSt.length > SALTO_N) salSt.shift(); }
-+  }
-+  function salTau(x, y){
++    if (!salOn) return;
 +    const to = (env.twd + 180) * D2R, ax = Math.sin(to), ay = -Math.cos(to);
-+    const d = (x - (R.mark.x - ax * SALTO_DREF)) * ax + (y - (R.mark.y - ay * SALTO_DREF)) * ay;
-+    return Math.max(0, d) / (SALTO_C * env.tws);
++    Object.assign(salG, { ax, ay, rx: R.mark.x - ax * SALTO_DREF, ry: R.mark.y - ay * SALTO_DREF, k: 1 / (SALTO_C * env.tws) });
 +  }
++  const salAcceso = () => SALTO_C > 0 && salOn && !!shiftSt;
++  const salTau = (x, y) => Math.max(0, (x - salG.rx) * salG.ax + (y - salG.ry) * salG.ay) * salG.k;
 +  function salSdA(T){ /* shiftDeg all'istante T (interpolato); dopo l'ultimo valore della storia, fra quello e il valore di adesso */
 +    if (T >= simTime || !salSt.length) return shiftDeg;
 +    const n = salSt.length;
