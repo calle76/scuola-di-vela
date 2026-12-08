@@ -18,3 +18,6 @@ b80 Kavversari1b 47892861201
 b80 Kavversari_deriva 47892883620
 b80 Kgiri_avversari 47892907862
 # esito (7 dic notte): K verdi; s4 t2 fallito (s4.patch non si applica alla 1.4.11); F5 42 / 44 / 45: B non entra (PROPOSTA-VOCE-114.md, fine)
+boe passo 0 (8 dic): base 1.4.15 misura_boe_114 --lungo semi 32001-32150 48044820766; sonda 48052346652
+canonico (8 dic): misura guardia 32001-32150 48055684892, conferma 32151-32300 48055702433; collaudi solo=avversari 48055717263, solo=regol 48055731798
+canonico (esito 8 dic): CR1 no (1025->1031, 1147->1149; 85% memoria 1.4.11), base diverse 27->4, 40->4; collaudi: Scuola non al bit (atteso), G12 Firefox 166/167 (noto cambiato). Non entra da sola. Variante canonico-m: riferimenti tests/misure-salvate/v1.4.15/regateboe-*
