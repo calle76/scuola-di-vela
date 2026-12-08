@@ -17,6 +17,7 @@
 
 ## Cosa aspetta Ale
 
+- **Voce 169 (affidabilità dei collaudi, proposta scritta):** il via, e la scelta sul `triangolo` (correggere o mettere fra i noti). Voce 137 sospesa (Ale, 8 dic sera).
 - **Voce 168 (regola 18 alla boa, proposta scritta):** il via, e la risposta del velista alla domanda 15. Penalità ricontrollate l'8 dic sera: di Ale 7 giuste, 1 sbagliata (1° dic, già corretta dalla 1.3.96), 1 dubbia (4 dic); del velista 1 giusta e 1 probabilmente sbagliata (`OSSERVAZIONI-GIOCANDO.md`, fine).
 - **Voce 137, tappa 2 (decisione):** non entra per C6 (§19). Due strade: un pilota che usa le barche davanti per aspettare invece che per anticipare (criterio nuovo, da scrivere prima), oppure la tappa 3 (lato con più pressione).
 - **1.4.16 da provare giocando:** un rivale coperto (soprattutto esperto) dovrebbe virare o poggiare dopo pochi secondi. Nell'allenamento controllare la scelta «Rivali» prima di partire: ricaricando la pagina torna «principianti».

@@ -1,0 +1,33 @@
+# Voce 169 — Affidabilità dei collaudi (fermata 1)
+
+*8 dicembre 2026, sera, Opus. Chiesta da Ale («ricontrolla i test, che siano affidabili, se c'è qualcosa da migliorare»). Misure con `tests/storia_esiti.py` sui giri scaricati (58 giri, 344 pezzi, 6881 esiti, 23 giri completi).*
+
+## Cosa regge
+
+- **Nessun collaudo instabile:** 24 casi in cui lo stesso collaudo è girato due volte in giri diversi con gioco, collaudi e patch identici: sempre lo stesso esito. Le differenze che sembravano instabilità venivano tutte da collaudi cambiati fra un giro e l'altro. Il campione è piccolo (24): si riguarda a ogni giro con lo stesso strumento.
+- **I fallimenti noti sono severi:** valgono solo con le righe identiche; un numero diverso, anche in meglio, torna rosso.
+- **I mutanti della giuria** (voce 115, 13) sono stati tutti presi; la 43.1(a) cieca è stata corretta allora.
+
+## Cosa non va (in ordine di peso)
+
+1. **Il giro completo è quasi sempre rosso: 2 verdi su 23.** I rossi abituali: `triangolo` (Firefox, 9 su 23, difetto vecchio dalla 1.3.87, non fra i noti), `avversari1b` (Firefox), i confronti al bit (`coach`, `storico_rivali`, `regole_15_16`, `freccia`, `invarianti`) rossi «attesi» a ogni cambio della guida dei rivali. Un rosso nuovo si perde fra quelli abituali; alla 1.4.11 il riferimento al bit non era stato spostato e nessuno se n'era accorto subito.
+2. **Tre collaudi non danno mai un verdetto:** `collaudo_rotta`, `collaudo_fasce`, `collaudo_pilota_lezioni` (veloce) sono «da controllare» in 46 giri su 46: stampano numeri da confrontare a mano con `COLLAUDI.md`. Non se ne accorgerebbero di un errore.
+3. **104 collaudi su 126 non hanno una controprova** (né in `controprove.py` né fra i mutanti): non sappiamo se cadrebbero davanti a un errore vero.
+4. **La giuria della regola 18 ha un buco non coperto:** il caso del velista (voce 168, 18.1(a) con poggiata in boa) non è in nessun collaudo né nel banco dei casi.
+5. **Tre voci dei noti erano vecchie** (passavano in tutti gli ultimi tre giri): **tolte subito** (`avversari_deriva` Chromium, `regola18` Firefox, `partenze` Firefox).
+
+## Proposta
+
+| Parte | Cosa | Criterio (atteso nostro) |
+| --- | --- | --- |
+| A | Nel riepilogo del giro una sezione **«CAMBIATI AL BIT»** separata dai rossi: un confronto al bit che cambia va lì, con la versione di riferimento; il giro è rosso solo se la voce del `CHANGELOG.md` della versione non lo dichiara (riga «cambia al bit: nomi»). | mutante: un cambio della guida non dichiarato fa rosso; dichiarato, no |
+| B | `rotta`, `fasce`, `pilota_lezioni` (veloce): il confronto con l'atteso scritto in `COLLAUDI.md` diventa automatico, con le stesse soglie. | 3 mutanti (uno per collaudo) cadono; giro senza mutanti verde |
+| C | `triangolo` T2b/D1: o si corregge il difetto (voce 105) o entra fra i noti con il via di Ale. | dopo C, sul gioco di oggi almeno 1 giro completo verde |
+| D | Una controprova (mutante) per i 10 collaudi lunghi più usati che non ne hanno: `percorso_lungo`, `triangolo`, `non_partite`, `partenze`, `giri_avversari`, `regola18`, `allenamento`, `torneo`, `invarianti` (I3-I6), `coach_regata`. | ogni mutante cade nel suo collaudo |
+| E | Con la 168: una scena della 18.1(a) alla boa nel banco dei casi. | dentro la 168 |
+
+Costo stimato: A e B piccoli (solo `tests/`), D medio (10 giri mirati), C dipende dal difetto. Nessuna parte tocca `js/` o `index.html` (salvo C se si corregge il difetto).
+
+## Serve da Ale
+
+Il via («via 169»), e su C: correggere il triangolo o metterlo fra i noti.
