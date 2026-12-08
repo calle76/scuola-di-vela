@@ -238,3 +238,7 @@ La voce 49 B era ferma dal 24 novembre con un criterio scritto allora (Z7: si fa
 ## Ogni criterio deve avere la sua misura nello strumento prima del lancio (8 dicembre 2026)
 
 Il passo 1 delle boe aveva il criterio BZ8 «arrivo mediano dei rivali ±1%», ma `misura_boe_114.py` non registra i tempi d'arrivo: me ne sono accorto scrivendo il confronto, con i giri già partiti. **Regola:** prima di lanciare, per ogni riga della tabella dei criteri si indica la riga dell'uscita dello strumento da cui si legge; una riga senza sorgente si aggiunge allo strumento prima, o si dichiara non misurata.
+
+## Una soglia fra due gruppi si scrive contro la base, non contro zero (8 dicembre 2026)
+
+Nell'impianto della 167 B avevo scritto «colpe degli aggressivi non sopra quelle dei normali». La base misurata dopo mostra che lo sono già oggi, con la stessa guida (0,035 contro 0,030 e 0,033 contro 0,020): la soglia sarebbe stata rossa prima di cambiare una riga, e passarla avrebbe chiesto di correggere il caso, non la modifica. **Regola:** quando un criterio confronta due gruppi (caratteri, livelli, rivali e pilota), si misura prima la differenza com'è oggi e la soglia dice di quanto può **cambiare**; se una soglia scritta prima della base va riletta, lo si dice nella proposta prima del giro.

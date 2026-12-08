@@ -1,6 +1,6 @@
 # Voce 167 — Il carattere del rivale è della persona
 
-*Proposta (fermata 1), 8 dicembre 2026, Claude (Opus); riscritta lo stesso giorno dopo le indicazioni di Ale. Nessuna riga di `js/` toccata. La parte A aspetta il via; la parte B si scrive per intero dopo le boe della 114.*
+*Proposta (fermata 1), 8 dicembre 2026, Claude (Opus); riscritta lo stesso giorno dopo le indicazioni di Ale. Parte A fatta (1.4.15, §8). Parte B: proposta intera al §4 (8 dic sera), base al §9; aspetta il via.*
 
 ## 1. Cosa chiede Ale
 
@@ -50,38 +50,88 @@ Quote: **ipotesi nostra**, scelte perché la media resti circa quella di oggi (1
 
 Sempre `polare.js` e `raffiche_e_virate.js`. Soglie su semi 1-500, conferma su 501-1000. Collaudi al bit sulle regate del torneo con la v1.4.14 diventano rossi apposta: elenco scritto prima del giro (lezione della 1.4.11). Da ritoccare: `collaudo_aggressiva.py` (oggi prova la caccia: va riscritto o messo da parte fino a B).
 
-## 4. Parte B — dopo le boe della 114 (qui solo l'impianto; proposta intera allora)
+## 4. Parte B — proposta intera (fermata 1, 8 dicembre 2026, sera)
 
-**Idea:** l'aggressività è pressione tattica dentro le regole, non contatto. **Fra tutte le barche**: rivale contro giocatore, rivale contro rivale, e **il giocatore contro un rivale** (che deve accorgersene e reagire).
+*Scritta sulla base misurata del §9. Nessuna riga di `js/` toccata. Quattro tappe, ognuna una versione con le sue due fermate; si parte dalla prima solo col via di Ale.*
 
-**B1. Cosa fa l'aggressivo dopo il via**, quando ha un avversario vicino e alla pari (testa a testa):
-- **copertura:** vira sulle sue vele, così che l'altro finisca nel suo cono d'ombra (F102, Chieffi: la virata «sulle vele» lo spinge dalla parte sbagliata; F75 per quanto vento toglie);
-- **virata sotto la prua** dell'altro, che lo rallenta col proprio vento deviato (F102: da verificare se il nostro cono la rende);
-- **risposta alle virate** dell'avversario (marcatura, come oggi nell'ultima regata, ma come stile e non solo verso il giocatore).
+**Idea (Ale, §1):** l'aggressività è pressione tattica dentro le regole, non contatto. Vale **fra tutte le barche**: rivale contro rivale, rivale contro giocatore, giocatore contro rivale (che deve accorgersene e reagire).
 
-Il **prudente** fa l'opposto: si tiene in aria pulita, vira al traverso a distanza (F102, terza virata), lascia stare i duelli. Il **normale** non cerca nessuno.
+**Cosa dice la base (§9):** la copertura oggi c'è ma è casuale (3,9 episodi a regata, metà sotto 6 s) e **nessuno la cerca né se ne libera**: il coperto vira per uscirne meno di 1 volta su 5. Le occasioni di testa a testa ci sono (più di 20 a regata). Quindi prima va fatto il pezzo che manca a tutti (reagire), poi quello che fa l'aggressivo (cercare).
 
-**B2. Chi è coperto reagisce** (oggi nessuno lo fa): dopo qualche secondo nel cono vira o poggia per avere vento libero, come il Coach dice al giocatore. Il modo dipende dal carattere (l'aggressivo risponde e ingaggia, il prudente si allontana). Così anche la copertura del giocatore funziona come in mare: un rivale coperto soffre, poi si libera.
+### 4.1 Modello, il più semplice plausibile
 
-**B3. Il gradino con una ragione:** un rivale sale di un gradino (prudente → normale → aggressivo) per una regata se **marca** qualcuno (oggi la marcatura, allargata) o se **cerca punti** (nell'ultima regata, vincendola passerebbe primo: stesso conto di `marcaScelta`). Una riga lo dice prima della regata.
+Tutto solo nel torneo e nell'allenamento (dove c'è il cono, `R.ombra`), **solo di bolina** (tratti `leg ≥ 1`, dopo il via), mai a meno di 30 m dalla boa (il «vicino» della guida di oggi), mai con giri da scontare, mai mentre la barca cede a qualcuno (`cedeA`): **le regole di precedenza vengono sempre prima** (F115: chi rompe un'altra regola mentre marca rompe anche la 2). **Nessun numero a caso nuovo** (lezione della A: così tutto il resto resta uguale al seme). Ogni tappa ha il suo interruttore; spento = 1.4.15 al bit.
 
-**B4. Prezzo vero:** chi copre uno si lega a lui e lascia passare gli altri: l'aggressivo non vince per forza.
+**Tappa B1 — chi è coperto reagisce (tutti i rivali).** Se un rivale resta nel cono di un'altra barca (rivale o giocatore) con più del 10% di vento tolto per `T_REAZ` secondi di fila, **vira**, con la prova di oggi (`cambiaBordoGuarda`: solo se la rotta nuova è libera, altrimenti rimanda di 1 s). Se in `T_REAZ + 4` s non è riuscito a virare, **poggia** di `POGGIA_COP` gradi finché esce dal cono (al massimo 15 s), che è la seconda via d'uscita detta dal Coach al giocatore («vira o poggia», `rotta.js` 448). Dopo una virata così, il bordo nuovo non scade prima di 8 s (l'isteresi di oggi). Il carattere conta solo nella prontezza: il prudente reagisce 1 s prima. In poppa niente (il cono in poppa ha la sua domanda al velista, la 12).
 
-**B5. Criteri già fissati ora** (per non sceglierli dopo): contatti e penalità degli aggressivi **non sopra quelli dei normali**; contatti totali non sopra la versione di prima; la copertura deve funzionare davvero (tempo nel cono e secondi persi del coperto, misurati); ogni coperto, rivale o giocatore, ha una via d'uscita che i rivali usano (tempo medio nel cono sotto una soglia da dichiarare). Fonti da rileggere: F102 (sul video, la trascrizione è di Gemini), F115, F116, F75; domanda al velista: quando e quanto si copre in una regata di derive, quando si smette.
+**Tappa B2 — l'aggressivo copre.** Un rivale aggressivo, di bolina, **davanti** (più vicino alla boa) a un avversario dello stesso tratto, a meno di `ING_D`, entra nello stato **«copro X»** (si aggancia alla 114: `st114 = "copro"`, come «cedo a X»). In quello stato fa quello che fa oggi la marcatura (1.3.50, F116: «virare quando vira lui»), ma verso chiunque: niente virate a tempo, e quando X cambia mure lui vira sulle stesse mure dopo `MARCA_REAZ` s se la rotta nuova è libera. Scelta di X: il più vicino fra quelli dietro entro `ING_D`; se X è il giocatore o un rivale non fa differenza. **Esce** dallo stato quando X è oltre `ING_D`, quando X passa davanti, alla boa, o dopo `ING_MAX` s; con la stessa barca non rientra prima di `ING_PAUSA` s (isteresi: è il rischio della 104). **Prezzo vero (F116):** mentre copre X non guarda il lato né i cali, quindi gli altri possono passarlo.
+- **Il prudente** fa l'opposto senza regole nuove: reagisce prima (B1) e non copre mai. **Il normale** non copre, salvo il gradino (B3).
+- **La virata sotto la prua (F102) non si fa:** il nostro cono toglie vento solo sottovento e dietro a chi lo fa (F75); il vento deviato davanti alla prua non c'è nel modello. Semplificazione dichiarata; se un giorno il cono cambia, si riprende.
 
-**B7. Il Coach consiglia anche a te di marcare e coprire** (Ale, 8 dic: «ora mi avvisa solo che un avversario potrebbe farlo a me»). Tre momenti: (1) prima dell'ultima regata, solo quando il conto della classifica lo conferma (`marcaScelta` rovesciato: l'unico avversario che può ancora passarti), «ti basta arrivare davanti a X: marcala»; (2) in regata, davanti a quell'avversario sulle stesse mure e vicino, una frase breve come quella del cono d'ombra (`rotta.js` 446), che si spegne con gli aiuti (principio 3); (3) a fine regata, nella moviola, «qui potevi coprirla» (con la voce 59). Viene con B e non prima: senza B2 un rivale coperto non si libera, e il consiglio insegnerebbe una copertura troppo facile. Frasi solo da fonti (F102 sul video, F115, F116) e domanda al velista. Criteri: consiglio giusto ogni volta che compare (verificato col conto, 100% su tutti i casi contati e più di 0); quanto spesso compare (soglia da dichiarare); chi lo segue (pilota che marca contro pilota che non marca, stessi semi) guadagna davvero posti, riportato com'è.
+**Tappa B3 — il gradino con una ragione.** Nell'ultima regata del torneo un rivale sale di un gradino per quella regata (prudente → normale, normale → aggressivo; l'aggressivo resta) se **la sua classifica dipende da un solo avversario**: lo stesso conto di oggi (`marcaScelta`: arrivandogli subito davanti finisce la serie davanti, subito dietro finisce dietro), allargato a ogni coppia, giocatore compreso. Quell'avversario diventa il suo X preferito in B2 (lo copre anche se non è il più vicino, sempre entro `ING_D`). È lecito perché serve alla sua classifica (F115, caso 78). La marcatura di oggi verso il giocatore diventa un caso di questo. **Una riga prima della regata** solo per i rivali che marcano il giocatore (come oggi) più una riga sola «fra i rivali: X marca Y» se ce n'è; testo da rileggere con Ale.
 
-**B6. Dove si aggancia:** è uno stato in più della guida a stati della 114 («ingaggio con X»), con isteresi, come «cedo a X». Per questo dopo la 114. Prepara la 82 (la bravura in bolina può pesare su come si copre).
+**Tappa B4 — il Coach consiglia anche a te (B7, Ale 8 dic: «ora mi avvisa solo che un avversario potrebbe farlo a me»).** Tre momenti: (1) prima dell'ultima regata, solo quando il conto lo conferma (`marcaScelta` rovesciato: l'unico avversario che può ancora passarti), «ti basta arrivare davanti a X: marcala»; (2) in regata, davanti a quell'avversario, sulle stesse mure e entro `ING_D`, una frase breve come quella del cono (`rotta.js` 448), che si spegne con gli aiuti (principio 3); (3) a fine regata, nella moviola, «qui potevi coprirla» (con la voce 59, quindi forse più tardi). Viene dopo B1 e B2 e non prima: senza B1 un rivale coperto non si libera e il consiglio insegnerebbe una copertura troppo facile. Frasi solo da fonti (F116, F115; F102 dopo averla controllata sul video) e domanda al velista (B14 in `DOMANDE-AL-VELISTA.md`).
 
-## 5. Costanti nuove
+### 4.2 Costanti nuove (tutte ipotesi nostre, con due estremi principiante/esperto dove è abilità)
 
-A: le quote della tabella (ipotesi nostra). B: distanza e tempo dell'ingaggio, tempo prima di reagire nel cono, durata del gradino: tutte da dichiarare nella proposta di B.
+| Costante | Valore | Perché |
+| --- | --- | --- |
+| `COP_SOGLIA` | 10% di vento tolto | la stessa soglia della misura e della riga «coperta» del registratore |
+| `T_REAZ` | principiante 8 s, esperto 4 s; prudente −1 s | la mediana di oggi è 5,7 s: l'esperto deve uscire prima che finisca da sé, il principiante dopo |
+| `POGGIA_COP` | 8° | il cono è largo una lunghezza per parte (F75, Hooper): a 2 m/s, poggiando di 8° ci si sposta di lato di 0,28 m/s, fuori in 10-15 s; di più costa troppa strada |
+| `ING_D` | 6 lunghezze (25 m) | a 6 lunghezze il cono toglie ancora circa il 16% sull'asse (F75 fino a 2 altezze d'albero, poi la nostra retta fino a zero a 10 lunghezze); più in là la copertura non serve |
+| `MARCA_REAZ` | 3 s (già nel gioco, 1.3.50) | stesso numero della marcatura di oggi |
+| `ING_MAX` | 90 s | circa metà di un bordo di bolina lungo; F116 non dà un tempo |
+| `ING_PAUSA` | 60 s con la stessa barca | isteresi contro l'accendi-spegni della 104 |
 
-## 6. Rischi
+### 4.3 Criteri (soglie dichiarate ora)
 
-1. **A toglie la caccia: le partenze degli esperti diventano più facili.** A-K4 e A-K5 lo misurano; se il posto medio dei rivali peggiora oltre il 10% lo riporto, non lo correggo in A.
-2. **Salvataggi:** un carattere già visto può cambiare una volta (la Ferraresi aggressiva ieri può nascere prudente). Detto nel `CHANGELOG.md`.
-3. **B è guida dei rivali vera**, lavoro grosso: senza la 114 rischia gli stessi zig-zag della 104 (ingaggio che si accende e si spegne). Per questo dopo.
+Misura: `misura_167b.py` con l'interruttore della tappa acceso e spento **nello stesso giro**, regate lunghe del torneo col pilota, 450 regate per gruppo. Si tarano le costanti sui semi di guardia **33001-33150**, si conferma sui semi **33151-33300** senza toccare niente; se serve una seconda taratura, conferma nuova su **33301-33450** (mai guardati). Prima del giro, alla misura si aggiungono due conti: virate dei rivali dopo i 30 s e zig-zag di rotta (stessa definizione di `misura_boe_114.py`); il lettore separa gli episodi per chi è coperto (rivale o pilota) e per chi copre. Il pilota non reagisce né copre: i suoi numeri si riportano a parte.
+
+| # | Tappa | Cosa | Soglia |
+| --- | --- | --- | --- |
+| B1-K1 | B1 | rivali coperti che virano o poggiano per liberarsi | da 18% a **almeno 40%** degli episodi con un rivale coperto |
+| B1-K2 | B1 | episodi con un rivale coperto oltre 20 s | **almeno −40%** (base 166 e 173, rivali e pilota insieme: il lettore li separa prima) |
+| B1-K3 | B1 | contatti dopo i 30 s, tutte le barche | **non sopra** lo spento oltre +5% (rumore) |
+| B1-K4 | B1 | zig-zag di rotta dei rivali | non sopra +10% (la soglia della 114) |
+| B1-K5 | B1 | virate dei rivali per regata | non sopra +20%; riportato anche per carattere |
+| B1-K6 | B1 | tempo d'arrivo dei rivali arrivati, e posto alla prima boa | riportati (atteso: un po' più veloci) |
+| B2-K1 | B2 | secondi nel cono **causati**, per regata e per barca che copre: aggressive contro normali | aggressive **almeno 2 volte** le normali (oggi circa uguali: il conto per chi copre si fa nello spento) |
+| B2-K2 | B2 | durata degli episodi coperti da un aggressivo, con un rivale coperto | mediana **non sopra 15 s**, 90% entro 40 s: ogni coperto ha un'uscita |
+| B2-K3 | B2 | colpe dopo i 30 s: aggressive meno normali | **la differenza non cresce più di 0,010 a barca** rispetto allo spento (vedi sotto) |
+| B2-K4 | B2 | contatti dopo i 30 s, tutte le barche | non sopra lo spento oltre +5% |
+| B2-K5 | B2 | prezzo vero: posto alla prima boa e all'arrivo (arrivati) degli aggressivi rispetto ai normali | non migliore di **0,5 posti** rispetto allo spento (coprire non deve diventare un trucco per vincere); riportato com'è |
+| B2-K6 | B2 | ingressi nello stato «copro» con la stessa barca entro 60 s | **0** (controllo del metro: più di 0 ingressi in tutto) |
+| B2-K7 | B2 | zig-zag di rotta e virate | come B1-K4 e B1-K5 |
+| B3-K1 | B3 | rivale col gradino e suo X | uguali al conto di classifica nel 100% dei casi, con più di 0 casi contati (500 tornei, pagina) |
+| B3-K2 | B3 | righe prima della regata a 1360×650 | nessun pixel di eccesso, nomi più lunghi, Chromium e Firefox |
+| B4-K1 | B4 | consiglio di marcare | giusto ogni volta che compare (conto rovesciato, 100% con più di 0 casi); quante volte compare, riportato |
+| B4-K2 | B4 | chi lo segue guadagna | pilota che marca contro pilota che non marca, stessi semi: posti guadagnati riportati com'è |
+| tutte | — | regate libere, Scuola, lezioni | identiche al bit (`collaudo_impronta.py`); sempre `polare.js` e `raffiche_e_virate.js` |
+
+**B5 di prima, letto onestamente.** Il §4 di prima diceva «contatti e penalità degli aggressivi non sopra quelli dei normali». La base mostra che già oggi, con la stessa guida, gli aggressivi hanno più colpe (0,035 contro 0,030; 0,033 contro 0,020): quella soglia sarebbe rossa prima di cambiare una riga. La propongo come B2-K3 (la differenza non deve **crescere**). È un cambio di soglia fatto **prima** di misurare, e lo dico qui.
+
+**Collaudi al bit:** le regate del torneo cambiano apposta. Prima del giro scrivo l'elenco di quelli che diventeranno rossi e la controprova con la patch all'indietro (come per la A, lezione della 1.4.11).
+
+### 4.4 Ordine e lavoro
+
+B1 → B2 → B3 → B4, una versione per tappa (1.4.16-1.4.19 se entrano tutte). Ogni tappa: patch in `sperimentale/voce-167/`, giro mirato su GitHub (spento e acceso, guardia), poi conferma, poi in `js/regate.js` (B4 in `rotta.js`) solo se passa. Opus per B1-B3, Sonnet per i testi di B3 e B4.
+
+**Con la 114 ferma alle boe:** B si aggancia agli stati della 114 come etichetta (`st114`), senza aspettare che la 114 sia finita. Il rischio della 104 (stato che si accende e spegne) lo coprono `ING_PAUSA` e B2-K6, e gli zig-zag (B1-K4).
+
+## 5. Rischi di B
+
+1. **Virate in più = barche più lente:** reagire costa una virata (circa 2-3 lunghezze). B1-K5 e B1-K6 lo misurano; se i rivali arrivano più tardi lo riporto, non lo correggo di nascosto.
+2. **Accendi-spegni (la 104):** lo stato «copro» potrebbe alternarsi con la virata a tempo. Coperto da `ING_PAUSA`, B2-K6, B1-K4.
+3. **Più contatti:** due barche che virano insieme e vicine sono la scena delle virate convergenti del banco. Le precedenze restano prima di tutto; B1-K3 e B2-K4.
+4. **Il giocatore coperto non ha aiuti nuovi:** la frase del Coach c'è già; il gioco diventa più difficile per chi resta nel cono. Da guardare nelle regate giocate.
+5. **Fonti deboli sul quanto:** F116 dice quando conviene coprire, non per quanto; F102 è un riassunto di Gemini. I tempi sono ipotesi nostre; la domanda B14 al velista li controlla.
+
+## 6. Cosa serve da Ale
+
+1. Il via, tappa per tappa (si può dare a B1 e B2 insieme: sono la parte grossa).
+2. Dire se va bene leggere B5 come «la differenza non cresce» (§4.3).
+3. Se capita, la domanda B14 al velista.
 
 ## 7. Lavoro (fermata 2 di A, se c'è il via)
 
