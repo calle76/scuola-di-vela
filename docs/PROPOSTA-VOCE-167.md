@@ -99,7 +99,8 @@ Via di Ale l'8 dic («vai con la parte A»). Fatto come al §3, con due differen
 | A-K1 | 2002 confronti, 0 sbagliati (Chromium e Firefox). Controprova col sorteggio di prima: 2015 sbagliati |
 | A-K2 | 200 gruppi su 200 con le quote giuste |
 | A-K3 | torneo a 4 barche 0,94 (flotte con 0/1/2/3 aggressivi: 267, 538, 187, 8); nazionale 1,07 (213, 523, 247, 17: con 3 c'è il dodicesimo, che viene dallo zonale). Torneo libero a 6 barche non misurato (la pagina di collaudo non lo crea da sola): atteso 1,5 |
-| A-K4, A-K5 | **non ancora misurati:** banco F6L su GitHub, serve il push |
+| A-K4 | banco F6L, regata lunga, semi 29001-30200 (giri 48034308326 e 48034314191): contatti prima del via esperti 368 → 304 (−17%). Passa |
+| A-K5 | partenze anticipate esperti 301 → 270 (−10,3%): soglia ±10%, **fuori di 0,3 punti in meglio**, riportato com'è. Posto medio dei rivali non misurato (il banco non arriva in fondo). Principianti senza soglia: anticipate 287 → 315 (+10%), contatti 402 → 405 |
 | A-K6 | 2200 confronti con l'amico, 0 sbagliati; 800 tornei identici alla 1.4.14 per venti e doti |
 | A-K7 | `collaudo_impronta.py` contro la 1.4.14: regate libere uguali salvo l'immagine del mare, che cambia anche fra due copie identiche della 1.4.14 in cartelle diverse (difetto dello strumento); diversa la regata del torneo, come atteso |
 | A-K8 | `collaudo_nomi_rivali.py` verde (pannello e scheda senza eccesso, testo nuovo) in Chromium; Firefox nel giro |
