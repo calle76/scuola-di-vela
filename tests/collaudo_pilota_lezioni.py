@@ -445,7 +445,9 @@ async def main():
     for q in problemi: print("  - " + q)
     valido = len(passi) == len(lezioni) * 0 + sum((6, 5, 9, 3, 6, 3, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1)[l] for l in lezioni) and not errs
     print("ESITO:", "NON VALIDO (passi mancanti o errori della pagina)" if not valido else ("OK" if not problemi else "DA GUARDARE"))
-    sys.exit(2 if not valido else 0)   # i casi «da guardare» sono un rapporto, non un fallimento dello script: si leggono (lancia_tutti.sh li mostra)
+    # 8 dic 2026 (voce 169 B): con --veloce (semi 1-3) «da guardare» è sempre stato «niente» in 46 giri: lì un caso da guardare è un fallimento (uscita 1).
+    # Con più semi i casi noti restano un rapporto da leggere (lancia_tutti.sh li mostra).
+    sys.exit(2 if not valido else 1 if ("--veloce" in a and problemi) else 0)
 
 if __name__ == "__main__":   # importabile da collaudo_carriera_intera.py, che riusa PILOTA
     asyncio.run(main())

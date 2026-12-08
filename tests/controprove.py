@@ -55,6 +55,18 @@ CONTROPROVE = [
     ("regole-mut13", "mutante", ["collaudo_regole.py"], [("if (A.virando !== B.virando) return { cede: A.virando ? A : B, regola: 13 };", "if (false) return { cede: A.virando ? A : B, regola: 13 };")], None,
      "regola 13 spenta: chi vira non cede più"),
     ("regole-neu", "neutra", ["collaudo_regole.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    # 8 dic 2026 (voce 169 B): collaudo_rotta ha un esito automatico; il mutante allarga la tolleranza della rotta da 6° a 60° (a mani ferme si completa)
+    ("rotta-mut", "mutante", ["collaudo_rotta.py"], [("Math.abs(norm180(S.h - S.course)) < 6 && I.kn > 2, hold: 8", "Math.abs(norm180(S.h - S.course)) < 60 && I.kn > 2, hold: 8")], "R1",
+     "tolleranza della rotta 60° invece di 6°"),
+    ("rotta-neu", "neutra", ["collaudo_rotta.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    # 8 dic 2026 (voce 169 B): collaudo_fasce ha un esito automatico; il mutante non fa mai finire la prova 5 (la linea d'arrivo non conta)
+    ("fasce-mut", "mutante", ["collaudo_fasce.py", "2", "15"], [("if (f >= 0){ reached = true; S.time -= (1 - f) * dt; }", "if (f >= 0 && missionIdx !== 4){ reached = true; S.time -= (1 - f) * dt; }")], "F1",
+     "la prova 5 non finisce mai"),
+    ("fasce-neu", "neutra", ["collaudo_fasce.py", "2", "15"], [NEUTRA_JS], None, "commento in regate.js"),
+    # 8 dic 2026 (voce 169 B): collaudo_pilota_lezioni --veloce esce con 1 se c'è un caso da guardare; il mutante chiede 80 s in rotta invece di 8 (lezione 2)
+    ("pillez-mut", "mutante", ["collaudo_pilota_lezioni.py", "--veloce", "--solo", "2"], [("Math.abs(norm180(S.h - S.course)) < 6 && I.kn > 2, hold: 8", "Math.abs(norm180(S.h - S.course)) < 6 && I.kn > 2, hold: 80")], None,
+     "«Tenere la rotta» chiede 80 s invece di 8"),
+    ("pillez-neu", "neutra", ["collaudo_pilota_lezioni.py", "--veloce", "--solo", "2"], [NEUTRA_JS], None, "commento in regate.js"),
     ("giri-mut", "mutante", ["collaudo_giri.py", "12"], [("G.done = G.giroDir && v !== G.giroDir ? G.base + 1 : G.done + 1;", "G.done = G.need;")], "B1",
      "un giro solo estingue tutto il debito (la 44.2 ne vuole due)"),
     ("giri-neu", "neutra", ["collaudo_giri.py", "12"], [NEUTRA_JS], None, "commento in regate.js"),

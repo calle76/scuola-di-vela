@@ -165,7 +165,7 @@ async def main():
             for url in (BASE + "#collaudo", VECCHIA):
                 f.append(await torneo_r3(b, url, seme, R3_ATTESA if url != VECCHIA else 0))
             for x, y in zip(*f): tot += 1; uguali += x == y
-        chk(tot == 20 and uguali == 20, f"R3 {uguali} regate su {tot} identiche al bit alla {RIF} (arrivi, penalità, giri, posizioni finali)")
+        chk(tot == 20 and uguali == 20, f"[al bit] R3 {uguali} regate su {tot} identiche al bit alla {RIF} (arrivi, penalità, giri, posizioni finali)")
         # ---- R5: pannello ----
         for n6 in (False, True):
             ctx, pg, errs = await pagina(b); await apri(pg, 7)

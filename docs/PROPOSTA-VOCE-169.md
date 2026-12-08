@@ -31,3 +31,11 @@ Costo stimato: A e B piccoli (solo `tests/`), D medio (10 giri mirati), C dipend
 ## Serve da Ale
 
 Il via («via 169»), e su C: correggere il triangolo o metterlo fra i noti.
+
+## Esito (8 dic sera, via di Ale: «via 169, correggere triangolo»)
+
+- **A fatta** (`tests/noti.py`, `tests/lancia_tutti.sh`): segno `[al bit]` nei cinque confronti al bit; sezione «CAMBIATI AL BIT» che non fa rosso solo con la dichiarazione «cambia al bit rispetto alla vX.Y.Z: nomi» nella prima voce del CHANGELOG. Provata su cinque uscite: non dichiarato → rosso; al bit più un fallimento vero → rosso; dichiarato → sezione a parte; dichiarato per un altro collaudo → rosso; riferimento diverso → rosso. Usata davvero con la 1.4.17 (coach, storico_rivali).
+- **B fatta:** `rotta` (R0-R3), `fasce` (F0-F2: le fasce di tempo restano a `collaudo_medaglie`), `pilota_lezioni --veloce` (uscita 1 se c'è un caso da guardare) ora decidono da soli e sono «chiari» nel giro; mutanti presi 3 su 3, neutre verdi 3 su 3 (`controprove.py --solo rotta|fasce|pillez`). Restano «ambigui» `pilota_lezioni` semi 1-100, `competizione` (tastiera) e `partenze`: da fare come questi.
+- **C fatta, 1.4.17:** la causa non era la misura del distacco (prima ipotesi provata e scartata: D1b dopo la boa 2 da 51/55 a 14/55) ma la rotta dei rivali all'arrivo del triangolo. Numeri nel `CHANGELOG.md`.
+- **D:** sette mutanti in `sperimentale/mutanti/d1-d7`, sette giri mirati lanciati (48159109284-48159150012); esito sotto quando finiscono.
+- **E:** con la voce 168.

@@ -72,4 +72,11 @@ async def main():
         await pg.screenshot(path=str(OUT / "course.png"))
         print("errori:", errs)
         await b.close()
-asyncio.run(main())
+        # 8 dic 2026 (voce 169 B): esito automatico con l'atteso di docs/COLLAUDI.md (prima «ambiguo», da confrontare a mano: mai confrontato in 46 giri).
+        # R0 il collaudo ha provato davvero (almeno un tentativo per parte), R1 a mani ferme mai completato, R2 con le correzioni sempre completato, R3 nessun errore della pagina.
+        ok = [("R0 tentativi fatti", FERMI > 0 and CORREZIONI > 0), ("R1 senza correzioni completati 0", fermi == 0),
+              ("R2 con correzioni completati tutti", len(riusciti) == CORREZIONI), ("R3 nessun errore della pagina", not errs)]
+        for nome, v in ok: print(("OK      " if v else "FALLITO ") + nome)
+        print("ESITO:", "OK" if all(v for _, v in ok) else "FALLITO")
+        return all(v for _, v in ok)
+sys.exit(0 if asyncio.run(main()) else 1)

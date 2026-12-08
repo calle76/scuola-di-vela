@@ -132,7 +132,7 @@ async def main():
             if LUNGO and n > 0:   # 21 nov 2026 (indagine GitHub contro PC): una pagina NUOVA per ogni regata lunga, perché nella stessa pagina la regata dipende da quelle fatte prima (stato che resta) e cambia da una macchina all'altra
                 await pg.close(); pg, _e, _el = await regate(br, (ROOT / "index.html").as_uri(), NREG); pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.evaluate(CORSA, [k, s, 0]); es = await pg.evaluate(ESITO)
-            if not LUNGO: chk("K1", es == rif[n], f"K1 regata {s}-{k}: arrivi e penalità diversi dal riferimento {RIF}: {es} contro {rif[n]}")
+            if not LUNGO: chk("K1", es == rif[n], f"[al bit] K1 regata {s}-{k}: arrivi e penalità diversi dal riferimento {RIF}: {es} contro {rif[n]}")
             g0 = await pg.evaluate(REGC)
             await pg.wait_for_timeout(300)   # 1.3.43: la schermata finale (e il pulsante) la mostra il pannello, aggiornato ogni 0,1 s dai fotogrammi (js/avvio.js); letto subito dopo la corsa, in Chromium mancava in 2-5 regate su 20 (K0), dopo l'attesa 0 su 20
             if not await pg.is_visible("#finRot"): nmanca += 1; print(f"  {s}-{k}: pulsante «Rotta ottimale» non visibile (voce 40): regata non controllata", flush=True); continue   # 1.3.32

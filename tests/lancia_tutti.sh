@@ -122,7 +122,7 @@ TESTS=(
     "collaudo_distacchi_testo.py|py|chiaro|1||collaudo_distacchi_testo.py"
     "collaudo_penalita_testo.py|py|chiaro|1||collaudo_penalita_testo.py"
     "collaudo_orologio_giri.py|py|chiaro|1||collaudo_orologio_giri.py"
-    "collaudo_rotta.py|py|ambiguo|0||collaudo_rotta.py"
+    "collaudo_rotta.py|py|chiaro|0||collaudo_rotta.py"
     "collaudo_torneo.py (giocatore)|py|chiaro|0||collaudo_torneo.py --giocatore"
     "collaudo_raddrizzata.py|py|chiaro|1||collaudo_raddrizzata.py"
     "collaudo_virate2.py|py|chiaro|1||collaudo_virate2.py"
@@ -153,7 +153,7 @@ TESTS=(
     "collaudo_prova_giri.py|py|chiaro|0||collaudo_prova_giri.py"
     "collaudo_carriera_esame.py|py|chiaro|0||collaudo_carriera_esame.py"
     "collaudo_carriera_intera.py|py|chiaro|0||collaudo_carriera_intera.py"
-    "collaudo_pilota_lezioni.py (veloce)|py|ambiguo|0||collaudo_pilota_lezioni.py --veloce"
+    "collaudo_pilota_lezioni.py (veloce)|py|chiaro|0||collaudo_pilota_lezioni.py --veloce"
     "collaudo_pilota_lezioni.py (semi 1-100)|py|ambiguo|1||collaudo_pilota_lezioni.py --semi 1-100"
     "collaudo_pilota_lezioni.py (senza #collaudo)|py|chiaro|0||collaudo_pilota_lezioni.py --reale"
     "collaudo_competizione.py (veloce)|py|chiaro|0||collaudo_competizione.py --veloce"
@@ -208,7 +208,7 @@ TESTS=(
     "collaudo_allenamento.py (allenamento, voce 36)|py|chiaro|1||collaudo_allenamento.py"
     "collaudo_layline.py (torneo lungo, voce 66c)|py|chiaro|1||collaudo_layline.py --lungo"
     "collaudo_pannello.py (1360x768)|py|chiaro|0||collaudo_pannello.py 1360 768"
-    "collaudo_fasce.py|py|ambiguo|0||collaudo_fasce.py"
+    "collaudo_fasce.py|py|chiaro|0||collaudo_fasce.py"
     "collaudo_fantasma.py|py|chiaro|0||collaudo_fantasma.py"
     "collaudo_registro.py|py|chiaro|1||collaudo_registro.py"
     "collaudo_giro_boa.py|py|chiaro|1||collaudo_giro_boa.py"
@@ -373,6 +373,8 @@ fallito() {
     stato="${r%%$'\t'*}"; motivo="${r#*$'\t'}"
     if [ "$stato" = NOTO ]; then
         STATUS[idx]=NOTO; NOTE[idx]="$motivo"; echo "$name: NOTO ($durata) — $motivo"
+    elif [ "$stato" = ALBIT ]; then
+        STATUS[idx]=AL_BIT; NOTE[idx]="$motivo"; echo "$name: CAMBIATO AL BIT ($durata) — $motivo"
     elif [ "$stato" = TEMPO ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
         STATUS[idx]=DA_CONTROLLARE; NOTE[idx]="solo misure di tempo, su GitHub non fanno rosso: $motivo"; echo "$name: DA CONTROLLARE ($durata) — ${NOTE[idx]}"
     else
@@ -427,7 +429,7 @@ while [ "${#pending[@]}" -gt 0 ] || [ "$RUNNING" -gt 0 ]; do
 done
 T1=$(date +%s)
 
-OK=0; FALLITI=0; DA_CONTROLLARE=0; SALTATI=0; NON_VALIDI=0; NOTI=0
+OK=0; FALLITI=0; DA_CONTROLLARE=0; SALTATI=0; NON_VALIDI=0; NOTI=0; AL_BIT=0
 for ((i=0; i<M; i++)); do
     case "${STATUS[i]}" in
         OK) OK=$((OK+1)) ;;
@@ -436,6 +438,7 @@ for ((i=0; i<M; i++)); do
         SALTATO) SALTATI=$((SALTATI+1)) ;;
         NON_VALIDO) NON_VALIDI=$((NON_VALIDI+1)) ;;
         NOTO) NOTI=$((NOTI+1)) ;;
+        AL_BIT) AL_BIT=$((AL_BIT+1)) ;;
     esac
 done
 
@@ -484,6 +487,17 @@ else
         echo "  - ${NAME[i]} — ${NOTE[i]}"
     done
 fi
+echo
+echo "CAMBIATI AL BIT (solo confronti al bit, dichiarati nella prima voce del CHANGELOG.md; non fanno diventare rosso il giro):"
+if [ "$AL_BIT" = 0 ]; then
+    echo "  nessuno"
+else
+    for ((i=0; i<M; i++)); do
+        [ "${STATUS[i]}" = AL_BIT ] || continue
+        echo "  - ${NAME[i]} — ${NOTE[i]}"
+        grep -F "[al bit]" "${OUTFILE[i]}" | head -n 3 | sed 's/^/      /'
+    done
+fi
 if [ "${#ORA_PASSA[@]}" -gt 0 ]; then
     echo
     echo "ERANO FALLIMENTI NOTI E ORA PASSANO (togliere la voce da tests/fallimenti_noti.txt, dicendolo):"
@@ -511,7 +525,7 @@ if [ "$SALTATI" -gt 0 ]; then
 fi
 
 echo
-echo "Riepilogo: $OK OK, $FALLITI falliti, $NOTI noti, $NON_VALIDI non validi per l'ambiente, $DA_CONTROLLARE da controllare, $SALTATI saltati. Tempo totale: $((T1-T0))s."
+echo "Riepilogo: $OK OK, $FALLITI falliti, $NOTI noti, $AL_BIT cambiati al bit (dichiarati), $NON_VALIDI non validi per l'ambiente, $DA_CONTROLLARE da controllare, $SALTATI saltati. Tempo totale: $((T1-T0))s."
 echo "Uscita completa di ogni collaudo in: ${OUTDIR#$REPO/}/"
 
 if [ "$FALLITI" = 0 ]; then

@@ -325,7 +325,10 @@
       else if (b.rp === 2 && near(2, 8)){ b.rp = 0; b.p2 = true; } // 1.2.27: p2 = già passato dal punto 2 per questa boa, sopraDaSinistra non lo rimanda più (docs/PROPOSTA-BOA-PIANTATA.md §12)
       const [x, y] = fromWF(P[b.rp || 0][0], P[b.rp || 0][1]); return { x, y, kind: "mark" };
     }
-    if (!b.me){ const [x, y] = fromWF(b.startX * 0.8, 0); return { x, y, kind: "finish" }; }
+    // 1.4.17 (voce 169 C): sul triangolo l'arrivo si prende dalla boa 2, 120 m di lato (wx negativo): ogni rivale punta alla metà della linea
+    // vicina alla boa, sparso col suo posto di partenza (da -31,5 a -3,5 m). Prima puntava a startX * 0,8 come sul bastone: chi era partito
+    // dall'altra parte faceva fino al 40% di strada in più quasi parallelo alla linea (D1 di collaudo_triangolo, seme 9).
+    if (!b.me){ const [x, y] = fromWF(R.tri ? (b.startX * 0.8 - LINE_HALF) / 2 : b.startX * 0.8, 0); return { x, y, kind: "finish" }; }
     return { ...R.center, kind: "finish" };
   }
 

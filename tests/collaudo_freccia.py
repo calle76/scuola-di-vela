@@ -130,7 +130,7 @@ async def main():
                 ctx = await b.new_context(viewport={"width": 1360, "height": 650}); await ctx.add_init_script(SEME)
                 pg = await ctx.new_page(); await pg.goto(url); await pg.wait_for_timeout(300); r.append(await pg.evaluate(CORSA, [seme])); await ctx.close()
             n5 += 1; uguali += r[0] == r[1]
-        chk(n5 == 8 and uguali == 8, f"F5 {uguali} regate su {n5} identiche al bit (150 s col pilota, con disegno) alla {RIF}")
+        chk(n5 == 8 and uguali == 8, f"[al bit] F5 {uguali} regate su {n5} identiche al bit (150 s col pilota, con disegno) alla {RIF}")
         # ---- F7: come un giocatore ----
         ctx, pg, errs = await pagina(b, "", seme=False)
         await pg.evaluate("() => { const d = document.querySelector('#livSel [data-v=deriva]'); d && d.click(); }"); await pg.click("#goTor"); await pg.wait_for_timeout(200)

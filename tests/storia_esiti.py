@@ -17,7 +17,7 @@ for f in glob.glob("tests/output/giri/*/*.txt"):
     patch = next((m.group(1) for l in L for m in [re.search(r"PATCH: (\S+)", l)] if m), "")
     sez = None
     for l in L:
-        m = re.match(r"^(FALLITI|DA CONTROLLARE|NOTI|OK|ERANO FALLIMENTI NOTI E ORA PASSANO|NON VALIDI|SALTATI)\b.*:$", l)
+        m = re.match(r"^(FALLITI|DA CONTROLLARE|NOTI|OK|ERANO FALLIMENTI NOTI E ORA PASSANO|NON VALIDI|SALTATI|CAMBIATI AL BIT)\b.*:$", l)
         if m: sez = m.group(1); continue
         if l.startswith("Riepilogo:"): sez = None; continue
         m = re.match(r"^  - (\S+\.(?:py|js|sh))( \([^)]*\))?", l)

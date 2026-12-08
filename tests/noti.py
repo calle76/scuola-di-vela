@@ -1,7 +1,7 @@
 # Fallimenti noti (1 novembre 2026, docs/PROPOSTA-COLLAUDI-SU-GITHUB.md §10): dice se un collaudo FALLITO è fallito
 # esattamente come già sappiamo, così il giro diventa rosso solo per un fallimento nuovo o cambiato.
 # Uso (lo chiama tests/lancia_tutti.sh):
-#   noti.py esito  <nome nel giro> <browser> <file di uscita>   -> stampa NOTO, TEMPO o NUOVO, e un motivo
+#   noti.py esito  <nome nel giro> <browser> <file di uscita>   -> stampa NOTO, TEMPO, ALBIT o NUOVO, e un motivo
 #   noti.py c-e    <nome nel giro> <browser>                    -> esce con 0 se il collaudo ha una voce «noto» per quel browser
 #   noti.py righe  <file di uscita>                             -> stampa le righe di fallimento (per scrivere una voce nuova)
 # L'elenco è in tests/fallimenti_noti.txt.
@@ -36,12 +36,36 @@ def per(nome, browser):
     return [v for v in voci() if v[1] == nome and v[2] in (browser, "tutti")]
 
 
+def dichiarati_al_bit():
+    """Dalla prima voce del CHANGELOG.md (fino al secondo «## »): [(«v1.4.16», {nomi})] dalle righe «cambia al bit rispetto alla v…: a, b»."""
+    righe, dentro = [], False
+    for r in (pathlib.Path(__file__).resolve().parent.parent / "CHANGELOG.md").read_text(encoding="utf-8").splitlines():
+        if r.startswith("## "):
+            if dentro: break
+            dentro = True
+        elif dentro: righe.append(r)
+    out = []
+    for m in re.finditer(r"cambia al bit rispetto alla (v[0-9.]+[0-9]):\s*([^.\n]+)", "\n".join(righe)):
+        out.append((m[1], {x.strip(" `*") for x in re.split(r"[,;]| e ", m[2]) if x.strip(" `*")}))
+    return out
+
+
 def esito(nome, browser, file):
     testo = pathlib.Path(file).read_text(encoding="utf-8", errors="replace")
     tutte = set(r.rstrip() for r in testo.splitlines())
     fall = righe_fallimento(testo)
     if any("Traceback" in r for r in fall):
         return "NUOVO", "errore di Python nell'uscita"
+    # 8 dic 2026 (voce 169 A): un collaudo caduto SOLO su confronti al bit (righe col segno «[al bit]») va fra i CAMBIATI AL BIT, che non fanno
+    # rosso, se la prima voce del CHANGELOG.md lo dichiara: una riga «cambia al bit rispetto alla vX.Y.Z: nome, nome» con la versione di
+    # riferimento che compare nelle righe fallite. Non dichiarato (o dichiarato per un riferimento diverso): resta FALLITO, col motivo.
+    singole = [r for r in fall if not RIASSUNTO.match(r)]
+    if singole and all("[al bit]" in r for r in singole):
+        stem = nome.split(" (")[0].removesuffix(".py"); breve = stem.removeprefix("collaudo_")
+        for rif, nomi in dichiarati_al_bit():
+            if all(rif in r for r in singole) and (stem in nomi or breve in nomi):
+                return "ALBIT", f"cambiato al bit rispetto alla {rif}, dichiarato nel CHANGELOG"
+        return "NUOVO", "cambiato al bit e NON dichiarato nella prima voce del CHANGELOG («cambia al bit rispetto alla vX.Y.Z: " + breve + "»): o la modifica non lo voleva, o il riferimento va spostato"
     motivi = []
     for tipo, _, _, motivo, righe in per(nome, browser):
         if tipo == "noto":

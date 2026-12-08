@@ -120,7 +120,7 @@ async def main():
             subprocess.run(f"git -C {ROOT} archive {RIF} | tar -x -C {tmp}", shell=True, check=True)
             rif = await scuola((pathlib.Path(tmp) / "index.html").as_uri())
         ora = await scuola((ROOT / "index.html").as_uri())
-        chk("Z1", rif == ora and len(ora) == 12, f"Z1 le regate della Scuola: {sum(a == b for a, b in zip(rif, ora))} su 12 identiche a {RIF}")
+        chk("Z1", rif == ora and len(ora) == 12, f"[al bit] Z1 le regate della Scuola: {sum(a == b for a, b in zip(rif, ora))} su 12 identiche a {RIF}")
         # ---- Z3-Z5: torneo col pilota
         src = (ROOT / "tests" / "collaudo_rotta_assoluta.py").read_text().split("async def main")[0]
         A_ = {"__file__": str(ROOT / "tests" / "collaudo_rotta_assoluta.py")}; exec(src, A_)

@@ -49,6 +49,7 @@ CORSA = """
 async def main(n, quali):
     async with async_playwright() as p:
         b = await getattr(p, __import__("os").environ.get("BROWSER", "chromium")).launch(); errs = []
+        tutte = []   # (prova, finite, corse)
         for idx in quali:
             tempi = []; note = []
             for k in range(n * (3 if idx == 4 else 1)):
@@ -61,6 +62,16 @@ async def main(n, quali):
                 else: note.append(f"non finita (vento {vento})")
                 e = {a: v for a, v in reg.items() if v}
                 if e: note.append(f"vento {vento}: {e}")
+            tutte.append((idx + 1, len(tempi), n * (3 if idx == 4 else 1)))
+            if not tempi: print(f"prova {idx+1}: finite 0 su {n * (3 if idx == 4 else 1)} | {note}", flush=True); continue
             print(f"prova {idx+1}: finite {len(tempi)} su {n * (3 if idx == 4 else 1)} | tempi {[round(x,1) for x in tempi]} | mediana {statistics.median(tempi):.1f} | min {min(tempi):.1f} | max {max(tempi):.1f} | {note}", flush=True)
         print("errori:", errs); await b.close()
-asyncio.run(main(int(sys.argv[1]) if len(sys.argv) > 1 else 8, [int(c) - 1 for c in (sys.argv[2] if len(sys.argv) > 2 else "12345")]))
+        # 8 dic 2026 (voce 169 B): esito automatico (prima «ambiguo», mai confrontato in 46 giri). I tempi non hanno soglia qui: le fasce le controlla
+        # collaudo_medaglie.py dalla 1.2.11. Qui F0 ogni prova chiesta ha corso, F1 ogni corsa di ogni prova arriva in fondo, F2 nessun errore della pagina.
+        ok = [("F0 prove corse " + str([q for q, _, c in tutte]), len(tutte) == len(quali) and all(c > 0 for _, _, c in tutte)),
+              ("F1 tutte le corse finite " + str([f"{q}: {f}/{c}" for q, f, c in tutte]), all(f == c for _, f, c in tutte)),
+              ("F2 nessun errore della pagina", not errs)]
+        for nome, v in ok: print(("OK      " if v else "FALLITO ") + nome)
+        print("ESITO:", "OK" if all(v for _, v in ok) else "FALLITO")
+        return all(v for _, v in ok)
+sys.exit(0 if asyncio.run(main(int(sys.argv[1]) if len(sys.argv) > 1 else 8, [int(c) - 1 for c in (sys.argv[2] if len(sys.argv) > 2 else "12345")])) else 1)
