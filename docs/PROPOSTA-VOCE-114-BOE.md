@@ -84,3 +84,27 @@ La regola 18 nella guida (49 B, vedi sopra); chi ha la precedenza che scansa all
 1. Il via (o le correzioni) a questa proposta.
 2. Decidere se la 49 B si chiude (nessun contatto con un debito di spazio aperto in 33 regate registrate).
 3. Quando c'è, portare la domanda B13 al velista.
+
+## Passo 0, misurato (8 dic 2026)
+
+Giro 48052346652: le stesse 450 regate della base (semi 32001-32150, Chromium, 0 errori), con la sonda in `misura_boe_114.py`; le regate sono identiche al bit a quelle del giro 48044820766 (righe dei giri delle boe uguali). Lettore: `leggi_boe_114.py`.
+
+**(a) Zig-zag al minuto**, sul tempo passato dai rivali in ogni zona:
+
+| zona | minuti dei rivali | zig-zag | al minuto |
+| --- | --- | --- | --- |
+| prima del via | 1350 | 666 | 0,49 |
+| primi 30 s | 675 | 865 | 1,28 |
+| boa (40 m) | 1177 | 467 | **0,40** |
+| linea | 429 | 92 | 0,21 |
+| acqua libera | 11290 | 452 | **0,04** |
+
+Alla boa lo zig-zag è **10 volte più fitto** che in acqua libera, quasi come prima del via.
+
+**(b) Le cause** (classi scritte nello strumento prima di lanciarlo): degli zig-zag alla boa, **C1 (il «cedo / non cedo» con una barca diretta alla stessa boa) 362 su 467, 78%**; C2 (lo stesso con una barca d'altro tratto, quasi sempre una che ha appena girato o sta per girare) 73, 16%; C3 (cede acceso fisso) 12; C4 (guida di base) 20. Nel 76% dei casi la guida era già nello stato «boa».
+
+**10 casi scelti a caso (seme 114), letti uno per uno:** 6 sono chiaramente C1 (la barca passa da «cedo» a «non cedo» con una barca a 5-15 m diretta alla stessa boa e la prua va di qua e di là); 2 lo sono in parte (il «cede» si accende solo per 1-2 s, con l'altra a 20-23 m); 2 no (una barca che gira la boa largo, con una virata e un'orzata del giro, classificata C1 per un «cede» acceso un istante). Due dei sei sono lo stesso episodio, 3 s dopo. **La soglia del passo 0 (almeno 6 su 10) è raggiunta, al limite.**
+
+**Due cose che non sapevamo** (contate sulle tracce a 2 campioni al secondo, quindi per difetto):
+- **l'altra barca è spesso il pilota, cioè il giocatore:** in 171 dei 362 casi C1 la barca cede, almeno per un momento, al pilota; in 240 a un rivale (alcuni a tutti e due);
+- **in 73 casi C1 su 362 (20%) le due barche cedono ciascuna all'altra nello stesso momento.** Le due guide non sono d'accordo su chi ha la precedenza (probabilmente perché una giudica con le regole 15-16 e l'altra con le 10-13, o per la memoria della 1.4.11; da verificare). Col modello proposto, se tutte e due rallentano restano ferme insieme: **rischio nuovo**, da controllare al passo 1 con BZ4, BZ5 e le coppie (BZ6).
