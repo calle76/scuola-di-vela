@@ -17,3 +17,6 @@ controllo: collaudo_giri_avversari sulla 1.4.12 senza patch 47991638939
 passo2 stati-f (d + con giri da scontare niente attesa): giri_avversari 47995327520, regate intere 47995332087
 controprova al bit, stati-f spenta: coach 47998664470, freccia 47998670059, regole_15_16 47998675569, regola18 47998680758, storico_rivali 47998686541
 sonda G12: stati-f-sonda (f + seme dei segmenti del G12), giri_avversari 48007186143
+scatto (avvicinamento fra -55 e -35 s per rivale): F6L guardia 48019049590, conferma 48019055119 (gioco = 1.4.13 rimisurato con tScatto)
+  esito scatto (8 dic): flotta che scatta nella stessa finestra di 3 s 75,5/76,5% -> 46,7/47,6% (guardia/conferma); contatti prima del via 770->818, 772->853; partite entro 15 s 83,9->81,4% (entrambi); zig-zag 2391->2476, 2348->2433
+giro completo 1.4.13: 48010589854 rosso in Firefox: non_partite (regata 2, esperti 60 s, seme 12, Rossa: scarta per 40 s prima del via e finisce a 150 m oltre lo spillo; con V114S spento parte; uguale con la patch scatto) e regola18 Z4 (0 contatti decisi dalla 18 su 5 nella zona; prima 1). Controlli veloci rossi: ps114 scritto e mai letto
