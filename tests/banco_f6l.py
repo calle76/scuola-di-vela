@@ -8,7 +8,7 @@
 # Misure per seme (riga JSON): contatti fra rivali prima del via (tempo, regola, colpa), contatti da 0 a +15 s, zig-zag prima del via (definizione di
 # tests/leggi_regate.py: tre cambi di «cede a X» in 10 s con la prua girata di almeno 10° fra un cambio e l'altro), partenze anticipate, rivali partiti
 # entro +15 s, secondi-barca in poppa (oltre 120° dal vento) sopra 4 nodi prima di -45 s dietro la linea (zona d'attesa), distanza dalla linea e nodi allo sparo.
-# Uso: python tests/banco_f6l.py --semi 23001-23010 [--file cartella] [--vatt 2.5]      (BROWSER=firefox; RADICE=copia del gioco)
+# 8 dic: anche tScatto (quando ogni rivale scatta verso la linea). Uso: python tests/banco_f6l.py --semi 23001-23010 [--file cartella] [--vatt 2.5]      (BROWSER=firefox; RADICE=copia del gioco)
 #      python tests/banco_f6l.py --leggi uscita.txt [altre...]          riassunto per gruppo (livello e numero di rivali)
 import asyncio, collections, json, math, os, pathlib, sys
 ROOT = pathlib.Path(os.environ.get("RADICE") or pathlib.Path(__file__).resolve().parent.parent)
@@ -72,6 +72,13 @@ def misure(seme, liv, n5, k, r):
     out["poppa"] = round(sum(0.1 for rb in rec for q in rb if q[0] < T_ATT and q[2] > 0 and abs(q[4]) > POPPA_A and q[5] > POPPA_KN), 1)
     sparo = [min(rb, key=lambda q: abs(q[0])) for rb in rec]
     out["ySparo"] = [q[2] for q in sparo]; out["knSparo"] = [q[5] for q in sparo]; out["xSparo"] = [q[1] for q in sparo]
+    sc = []  # 8 dic (voce 114, Ale: «scattano tutti a -40»): per barca il primo istante fra -70 s e il via in cui passa da sotto a sopra 2,5 nodi (None se non succede)
+    for rb in rec:
+        z = None
+        for q0, q1 in zip(rb, rb[1:]):
+            if -70 < q1[0] < 0 and q0[5] < 2.5 <= q1[5]: z = q1[0]; break
+        sc.append(z)
+    out["tScatto"] = sc
     out["car"] = r["car"]; out["up"] = r["up"]; out["err"] = r.get("err"); out["vatt"] = VATT; out["lungo"] = LUNGO; out["campo"] = CAMPO  # 1.4.1: i contatori del gioco (null prima della 1.4.1)
     return out
 
@@ -106,6 +113,8 @@ def leggi(files):
         print(f"  partenze anticipate {sum(s['ocs'] for s in G)} su {nb} ({100 * sum(s['ocs'] for s in G) / nb:.1f}%); partite entro 15 s {sum(s['partite'] for s in G)} ({100 * sum(s['partite'] for s in G) / nb:.1f}%)")
         print(f"  poppa sopra 4 nodi prima di -45 s: {sum(s['poppa'] for s in G):.0f} secondi-barca ({sum(s['poppa'] for s in G) / nb:.1f} a barca)")
         ys = sorted(y for s in G for y in s["ySparo"]); ks = sorted(v for s in G for v in s["knSparo"])
+        sp = sorted(max(v) - min(v) for s in G for v in [[x for x in s.get("tScatto", []) if x is not None]] if len(v) >= 2)
+        if sp: print(f"  scatto verso la linea (da -70 s, primo passaggio sopra 2,5 nodi): differenza fra il primo e l'ultimo rivale, mediana {sp[len(sp) // 2]:.1f} s su {len(sp)} regate")
         print(f"  allo sparo: distanza dalla linea mediana {ys[len(ys) // 2]:.1f} m, nodi mediani {ks[len(ks) // 2]:.1f}")
 
 if __name__ == "__main__":

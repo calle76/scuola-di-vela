@@ -1,0 +1,27 @@
+diff --git a/js/regate.js b/js/regate.js
+index c9f2f6e..dfeea3a 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -379,7 +379,12 @@
+      due estremi principiante ed esperto); ZONA_ESP: la profondita' della zona degli esperti in lunghezze (variante a: 3-6; variante b: 4-9 come i principianti).
+      V114S false: come la 1.4.12 */
+   let V114S = true, ZONA_ESP = [4, 9];
+-  const K114 = { T_AVV: [45, 45], CORSIA: [2, 2], CORSIA_MAX: [4, 4], V_ATT: [3.5, 2.5], T_ISTERESI: [1.5, 3], R_MAN: [1.5, 3], D_GIRA: [1, 1] };
++  const K114 = { CORSIA: [2, 2], CORSIA_MAX: [4, 4], V_ATT: [3.5, 2.5], T_ISTERESI: [1.5, 3], R_MAN: [1.5, 3], D_GIRA: [1, 1] };
++  /* voce 114 (Ale, 8 dic: «a meno 40 scattano tutti verso la linea, sembra un comando coordinato»): il momento in cui il rivale lascia la zona e comincia l'AVVICINAMENTO
++     e' suo, fra T_AVV114[0] e T_AVV114[1] s dal via, diverso per barca e per regata (media 45, come prima: ipotesi nostra). Il sorteggio non usa Math.random (non cambia raffiche ne' altre estrazioni):
++     un numero fisso dalla posizione nella flotta e dal posto di partenza */
++  const T_AVV114 = [35, 55];
++  const tAvv114 = b => b.tAvv114 ?? (b.tAvv114 = T_AVV114[0] + (T_AVV114[1] - T_AVV114[0]) * (x => x - Math.floor(x))(Math.sin((R.boats.indexOf(b) + 1) * 12.9898 + (b.startX || 0) * 78.233) * 43758.5453));
+   const k114 = nome => { const c = R && R.liv === "esperti" ? 1 : 0; if (nome === "PROF_MIN") return c ? ZONA_ESP[0] : 4; if (nome === "PROF_MAX") return c ? ZONA_ESP[1] : 9; const [a, z] = K114[nome]; return a + (z - a) * c; };
+   function att114(b, w, twd){ /* da v114e: la zona e' un rettangolo davanti al proprio posto; ci si entra dall'angolo dietro a destra (guardando il vento) e si risale piano a dritta;
+      nella meta' sinistra o vicino al bordo verso la linea si orza fino a fermarsi. Si rifa' l'entrata solo se spinta oltre 4 lunghezze. Ritorna { dest } o { h, ferma } */
+@@ -433,7 +438,7 @@
+       const yW = 1.5 * L, yF = 6 * L; // il punto d'attesa (metà della fascia) e il punto dove si attende il proprio turno, abbastanza dietro perché la deriva non conti
+       if (b.waitX === undefined) // attesa e ritrovo spostati di lato quanto la barca scivolerà (verso -x in coordinate del vento), così il taglio cade fra le boe
+         b.waitX = clamp(b.startX + lat * yW, lat * yW - (LINE_HALF - 2), LINE_HALF - 2); // dentro gli estremi sia l'attesa sia il taglio
+-      const far = -R.t > 45; st = b.goStart ? "partenza" : far ? "attesa" : "avvicinamento"; // l'avvicinamento comincia a 45 s dal via: più presto si aspetterebbe vicino alla linea per minuti, scivolando fuori dagli estremi
++      const far = -R.t > (V114S ? tAvv114(b) : 45); st = b.goStart ? "partenza" : far ? "attesa" : "avvicinamento"; // l'avvicinamento comincia a 45 s dal via: più presto si aspetterebbe vicino alla linea per minuti, scivolando fuori dagli estremi
+       const [px, py] = far ? fromWF(b.waitX + lat * (yF - yW), yF) : fromWF(b.waitX, yW);
+       if (!b.goStart && -R.t <= 30){ // quattro volte al secondo simula la propria partenza con step() e parte quando serve
+         b.simT = (b.simT || 0) - dt;
