@@ -69,6 +69,8 @@ Il **prudente** fa l'opposto: si tiene in aria pulita, vira al traverso a distan
 
 **B5. Criteri già fissati ora** (per non sceglierli dopo): contatti e penalità degli aggressivi **non sopra quelli dei normali**; contatti totali non sopra la versione di prima; la copertura deve funzionare davvero (tempo nel cono e secondi persi del coperto, misurati); ogni coperto, rivale o giocatore, ha una via d'uscita che i rivali usano (tempo medio nel cono sotto una soglia da dichiarare). Fonti da rileggere: F102 (sul video, la trascrizione è di Gemini), F115, F116, F75; domanda al velista: quando e quanto si copre in una regata di derive, quando si smette.
 
+**B7. Il Coach consiglia anche a te di marcare e coprire** (Ale, 8 dic: «ora mi avvisa solo che un avversario potrebbe farlo a me»). Tre momenti: (1) prima dell'ultima regata, solo quando il conto della classifica lo conferma (`marcaScelta` rovesciato: l'unico avversario che può ancora passarti), «ti basta arrivare davanti a X: marcala»; (2) in regata, davanti a quell'avversario sulle stesse mure e vicino, una frase breve come quella del cono d'ombra (`rotta.js` 446), che si spegne con gli aiuti (principio 3); (3) a fine regata, nella moviola, «qui potevi coprirla» (con la voce 59). Viene con B e non prima: senza B2 un rivale coperto non si libera, e il consiglio insegnerebbe una copertura troppo facile. Frasi solo da fonti (F102 sul video, F115, F116) e domanda al velista. Criteri: consiglio giusto ogni volta che compare (verificato col conto, 100% su tutti i casi contati e più di 0); quanto spesso compare (soglia da dichiarare); chi lo segue (pilota che marca contro pilota che non marca, stessi semi) guadagna davvero posti, riportato com'è.
+
 **B6. Dove si aggancia:** è uno stato in più della guida a stati della 114 («ingaggio con X»), con isteresi, come «cedo a X». Per questo dopo la 114. Prepara la 82 (la bravura in bolina può pesare su come si copre).
 
 ## 5. Costanti nuove
@@ -84,3 +86,20 @@ A: le quote della tabella (ipotesi nostra). B: distanza e tempo dell'ingaggio, t
 ## 7. Lavoro (fermata 2 di A, se c'è il via)
 
 Una versione (1.4.15): `rivaleTr` → anche `car`; tornei, finale, finale con l'amico e allenamento leggono il carattere della persona; caccia prima del via spenta; scheda; `ST_FORMA` 2. Collaudi: A-K1, A-K2, A-K3, A-K6, A-K8 in pagina (uno per volta, col freno); A-K4, A-K5 in un giro «Misura» mirato; `collaudo_nomi_rivali.py`, `collaudo_impronta.py`, i collaudi dell'amico; polare e raffiche. Modello: Opus.
+
+## 8. Esito della parte A (fermata 2, 8 dicembre 2026, 1.4.15)
+
+Via di Ale l'8 dic («vai con la parte A»). Fatto come al §3, con due differenze dichiarate:
+- **`ST_FORMA` resta 1** (la proposta diceva 2): il carattere con l'amico esce da un generatore suo (`stRnd(seme, 2)` zonale, `3` nazionale) e non entra nelle classifiche calcolate (`stOrdine` usa solo le doti); i file restano compatibili, e venti, doti e numeri di guida sono identici alla 1.4.14 (A-K6, 800 tornei su 800).
+- **Il carattere nasce con un generatore suo** (seme dalle doti del gruppo) e il sorteggio di prima si fa ancora, scartato: così tutti gli altri numeri a caso restano quelli della 1.4.14 (la prima versione consumava Math.random: scartata prima di misurare il resto).
+- **La caccia è spenta solo nel torneo** (`R.tor`, rivali con nome); nelle regate libere resta, perché il testo prima della regata la promette («aggressiva in partenza») e `collaudo_aggressiva.py` la misura lì. Si toglie del tutto con la parte B.
+
+| # | Esito |
+| --- | --- |
+| A-K1 | 2002 confronti, 0 sbagliati (Chromium e Firefox). Controprova col sorteggio di prima: 2015 sbagliati |
+| A-K2 | 200 gruppi su 200 con le quote giuste |
+| A-K3 | torneo a 4 barche 0,94 (flotte con 0/1/2/3 aggressivi: 267, 538, 187, 8); nazionale 1,07 (213, 523, 247, 17: con 3 c'è il dodicesimo, che viene dallo zonale). Torneo libero a 6 barche non misurato (la pagina di collaudo non lo crea da sola): atteso 1,5 |
+| A-K4, A-K5 | **non ancora misurati:** banco F6L su GitHub, serve il push |
+| A-K6 | 2200 confronti con l'amico, 0 sbagliati; 800 tornei identici alla 1.4.14 per venti e doti |
+| A-K7 | `collaudo_impronta.py` contro la 1.4.14: regate libere uguali salvo l'immagine del mare, che cambia anche fra due copie identiche della 1.4.14 in cartelle diverse (difetto dello strumento); diversa la regata del torneo, come atteso |
+| A-K8 | `collaudo_nomi_rivali.py` verde (pannello e scheda senza eccesso, testo nuovo) in Chromium; Firefox nel giro |

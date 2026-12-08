@@ -26,7 +26,7 @@ BOZZA = """(seme) => { const sv = __sv; window.confirm = () => true;
   document.getElementById('torIndietro').click(); const dopo = document.getElementById('torBody').textContent;
   document.getElementById('torGo').click(); return { prima, dopo, bott, n0, vuote, sc, av: sv.tor.av.map(a => ({ nome: a.nome, tr: a.ai.tr, char: a.char })) }; }"""
 RIGA = {"partenza": ["parte bene", "nella media", "parte tardi"], "bolina": ["stringe bene", "nella media", "va larga"]}
-SPIEGA = {"prudente": "prudente: si lancia", "normale": "normale, niente di particolare", "aggressiva": "aggressiva: punta le barche"}
+SPIEGA = {"prudente": "prudente: si lancia", "normale": "normale, niente di particolare", "aggressiva": "aggressiva di carattere, ma per ora parte come una normale"}
 CORSA = """(seme) => { const sv = __sv, dt = 1 / 60;
   const semina = s => { Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
   sv.fast(0); semina(seme + 7); sv.simTime = 0; sv.openItem(["r", "t"]);

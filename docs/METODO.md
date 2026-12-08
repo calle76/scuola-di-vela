@@ -226,3 +226,7 @@ Per ritrovare il caso del G12 ho rifatto il collaudo dei giri in Firefox sul PC 
 ## Una voce fra i noti si prova con il nome che usa il giro (8 dicembre 2026)
 
 Ho scritto la Z4 della regola 18 con il nome corto del file (`collaudo_regola18.py`), ma il giro la cerca con il nome completo di `tests/lancia_tutti.sh` (`collaudo_regola18.py (regola 18, voce 49)`): il giro dopo sarebbe tornato rosso. **Da ora:** il nome si copia dall'elenco di `lancia_tutti.sh`, e prima del commit si prova `python3 tests/noti.py esito "<nome del giro>" <browser> <uscita>`, che deve dire NOTO.
+
+## Un sorteggio nuovo non deve spostare i numeri a caso degli altri (8 dicembre 2026)
+
+Nella 1.4.15 (voce 167 A) il carattere nuovo nasceva con `Math.random`, e ogni numero a caso dopo scivolava di uno: sarebbero cambiati anche venti e doti, e i confronti con la 1.4.14 non avrebbero più detto cosa cambia per davvero. **Regola:** un sorteggio nuovo usa un generatore suo, con un seme che c'è già (come `stRnd`), e quello che sostituisce si fa ancora e si scarta; poi si controlla che il resto sia identico alla versione di prima (qui 800 tornei su 800). E lo strumento: l'immagine del mare di `collaudo_impronta.py` cambia fra due copie identiche della pagina in cartelle con nomi diversi; quando si confrontano versioni con `--pagina`, prima si confrontano due copie uguali, per sapere quali differenze sono dello strumento.
