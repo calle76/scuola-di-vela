@@ -29,3 +29,15 @@ Ogni patch qui rompe il gioco apposta con un errore piccolo; il controllo indica
 | `m11-penalita-5-s.patch` | penalità di 5 s invece di 15 (Scuola) |
 | `m12-semaforo-verde.patch` | semaforo verde a chi deve cedere |
 | `m13-non-cede-finestra-stretta.patch` | voce 121 (S2): un rivale che deve cedere smette per sempre di cedere a quella barca, solo se al momento della decisione la distanza è 6,0-6,1 m e le prue differiscono di 12,0-12,1° (prima 6,0-6,5 m e 12-13°: col caso 24 scene su 1666; poi 12,0-12,5°: 9 su 2000, ancora troppo frequente): difetto raro, da trovare con `tests/banco_cerca.py --differenza` |
+
+**Voce 169 D (8 dic sera):** un mutante per ciascuno dei collaudi lunghi che non ne avevano (`regola18` e `invarianti` li hanno già: m08, i1, i4). Scelti dai criteri scritti in testa ai collaudi, prima di lanciarli; uno per giro mirato (`-f patch=… -f solo=NOME`). Esito in `docs/PROPOSTA-VOCE-169.md`.
+
+| Patch | Errore finto | Deve diventare rosso |
+| --- | --- | --- |
+| `d1-percorso-lungo-560.patch` | bolina lunga 560 m invece di 620 | `percorso_lungo` P1 |
+| `d2-non-partite-dietro.patch` | dopo lo sparo i rivali puntano 25 m dietro la linea | `non_partite` |
+| `d3-giro-rivali-a-meta.patch` | il giro di penalità dei rivali vale a 180°, senza virata né strambata | `giri_avversari` G1 |
+| `d4-allenamento-vento-diverso.patch` | nell'allenamento il vento è di mezzo nodo più forte che nel torneo | `allenamento` A1 |
+| `d5-torneo-dnf-sbagliato.patch` | chi non arriva prende un punto in più | `torneo` C1 |
+| `d6-coach-distacco-sbagliato.patch` | il Coach dice il distacco con 3 s in più | `coach_regata` P2 |
+| `d7-distacco-80.patch` | il distacco mostrato è l'80% di quello vero | `triangolo` T2b |

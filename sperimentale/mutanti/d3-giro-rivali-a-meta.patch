@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1343,7 +1343,7 @@
+     const sg = sgn(norm180(twd - s.h)); // gli avversari non hanno i contatori di virate e strambate del giocatore: si contano qui, dal cambio di mura (con il vento davanti: virata, dietro: strambata)
+     if (sg !== 0 && b.gS !== 0 && sg !== b.gS){ if (Math.abs(norm180(twd - s.h)) < 90) b.gTk++; else b.gGy++; }
+     if (sg !== 0) b.gS = sg;
+-    if (b.gCum >= 360 && b.gTk > 0 && b.gGy > 0){ // un giro fatto
++    if (b.gCum >= 180){ // un giro fatto
+       b.gDebt--; b.gFatti = (b.gFatti || 0) + 1; b.gCum = 0; b.gTk = 0; b.gGy = 0;
+       if (b.gDebt <= 0){ b.gCum = null; b.sconta = false; b.gV = 0; b.boardT = 0; R.penList.push(laN(b, true) + ", penalità scontata: i giri sono fatti."); return null; }
+     }

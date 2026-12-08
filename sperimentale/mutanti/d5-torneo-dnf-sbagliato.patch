@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -2178,7 +2178,7 @@
+     (OMBRA ? "Le vele si tolgono il vento: sottovento a un'altra barca, nel suo cono d'ombra, ne arriva meno, fino a circa metà quando è vicinissima, e l'effetto finisce a una decina di lunghezze. Di bolina conviene non restare sottovento e dietro a un'altra; in poppa chi sta dietro copre chi sta davanti. È un modello semplice, tratto da misure in galleria del vento su barche più grandi. " : "");
+   // punti di una regata, nell'ordine delle barche: r = [{ fin, pp }], fin = tempo d'arrivo o null (non arrivata o ritirata), pp = penalità
+   function torPunti(r){
+-    const dnf = r.length + 1, pen = Math.round(2 * dnf) / 10; // A5.2; 44.3(c): 20% dei punti di chi non arriva, al decimo
++    const dnf = r.length + 2, pen = Math.round(2 * dnf) / 10; // A5.2; 44.3(c): 20% dei punti di chi non arriva, al decimo
+     // ponytail: due arrivi allo stesso tempo hanno lo stesso posto (A7 farebbe la media): con i decimi di secondo non capita
+     return r.map(b => b.fin === null ? dnf : Math.min(dnf, 1 + r.filter(o => o.fin !== null && o.fin < b.fin).length + b.pp * pen));
+   }

@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -292,7 +292,7 @@
+     if (b.leg === 0 || b.ocs){
+       if (b.ocs){ const [x, y] = fromWF(0, 20); return { x, y, kind: "line" }; }
+       if (!b.me && R.t >= 0){ // dopo il segnale: un punto oltre la linea, davanti alla barca
+-        const bx = toWF(b.S.x, b.S.y)[0], [x, y] = fromWF(clamp(bx * 0.6, -LINE_HALF + 8, LINE_HALF - 8), -25); return { x, y, kind: "line" };
++        const bx = toWF(b.S.x, b.S.y)[0], [x, y] = fromWF(clamp(bx * 0.6, -LINE_HALF + 8, LINE_HALF - 8), 25); return { x, y, kind: "line" };
+       }
+       const [x, y] = fromWF(b.me ? 0 : b.startX, 0); return { x, y, kind: "line" };
+     }

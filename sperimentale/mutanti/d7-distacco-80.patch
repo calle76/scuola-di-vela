@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1919,7 +1919,7 @@
+     const pm = strada(me), pb = strada(b);
+     if (pm === null || pb === null) return null;
+     const t = pb >= pm ? quando(b, pm) : quando(me, pb);
+-    return t === null ? null : (pb >= pm ? 1 : -1) * (R.t - t);
++    return t === null ? null : (pb >= pm ? 1 : -1) * 0.8 * (R.t - t);
+   }
+   function ranking(){
+     const score = b => b.dsq ? -2e6 : b.fin !== null ? 1e7 - b.fin : b.dnf ? -2e6 : (b.ocs ? -1e6 : b.leg * 1e4 - Math.hypot(b.S.x - targetOf(b).x, b.S.y - targetOf(b).y));
