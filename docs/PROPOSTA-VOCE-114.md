@@ -567,3 +567,19 @@ Con la 1.4.11 i contatti nelle scene della boa con 2 o 3 barche (F5) sono saliti
 | tappa 1 (F1, F2), tappa 3, F3 F4 G1-G3 | — | identici | identici |
 
 Lettura (Claude): con 200 scenari F5 uno scarto di ±6 contatti è dentro il caso (la radice di 43 è 6,5). Il «43 → 49» che ha fatto nascere la B era sui semi di conferma della M1b, e sui semi di guardia nuovi la 1.4.11 fa 42. Il peggioramento di F5 dato alla 1.4.11 non si distingue dal caso. Consiglio: niente B; F5 si riguarda con la guida a stati alle boe.
+
+## Misura prima della proposta delle boe (8 dicembre 2026, gioco 1.4.15)
+
+Ale: «misura su GitHub, nelle regate intere, contatti e stranezze vicino alle boe per regata, confrontati con quelli prima del via». Strumento nuovo, senza patch: `sperimentale/voce-114/misura_boe_114.py` (zone e stranezze scritte in testa al file prima di misurare), lettore `leggi_boe_114.py`. Giro 48044820766: 450 regate lunghe del torneo col pilota, semi 32001-32150 (mai usati), Chromium, 0 errori della pagina. Zone: prima dello sparo; primi 30 s; boa (dopo, entro 40 m dalla boa verso cui si va o da quella appena girata); linea; acqua libera.
+
+| per 450 regate (media per regata; % di regate con almeno un caso) | prima del via | primi 30 s | boe | acqua libera |
+| --- | --- | --- | --- | --- |
+| contatti, tutti | 172 (0,38; 31%) | 135 (0,30; 26%) | 25 (0,06; 5%) | 18 (0,04; 4%) |
+| contatti fra rivali | 61 (0,14; 12%) | 46 (0,10; 10%) | 9 (0,02; 2%) | 9 (0,02; 2%) |
+| zig-zag di rotta | 666 (1,48; 64%) | 865 (1,92; 62%) | 467 (1,04; 41%) | 452 (1,00; 46%) |
+| coppie incollate (10 s) | 248 (0,55; 48%) | 83 (0,18; 17%) | 101 (0,22; 17%) | 369 (0,82; 40%) |
+| fermi mentre cedono (5 s) | 144 (0,32; 30%) | 4 | 1 | 0 |
+
+Linea dopo i 30 s: 3 contatti, 92 zig-zag, 16 coppie. Piantati 15 s: 0 ovunque (anche nelle misure di prima: il metro non vede niente, non dice che non succede). Giri delle boe dei rivali (dai 40 m al cambio di tratto): 1799, mediana 20,1 s, 90% entro 31,6 s, oltre 60 s 23 (1,3%), oltre 120 s 1. Contatti alla boa: 16 su 25 col pilota (il giocatore), regole 15 e 10 (8 ciascuna), 11 (5); 6 entro 10 m dalla boa. Principianti ed esperti quasi uguali (contatti alla boa 13 e 12).
+
+**Cosa dice:** per regata, alla boa ci sono circa 7 volte meno contatti che prima del via (0,06 contro 0,38) e meno della metà degli zig-zag (1,04 contro 1,48); i fermi mentre cedono quasi solo prima del via. Il tempo passato nelle due zone non è lo stesso (prima del via 60 s con tutte le barche; alla boa circa 20 s a barca per giro), quindi il confronto è per regata, non per minuto.
