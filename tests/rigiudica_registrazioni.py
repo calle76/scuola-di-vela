@@ -40,7 +40,12 @@ def interp(T, t):  # T ordinata per tempo
 def media_ang(v):
     s = sum(math.sin(math.radians(x)) for x in v); c = sum(math.cos(math.radians(x)) for x in v); return math.degrees(math.atan2(s, c)) % 360
 
-def scena(tr, t, n1, n2):
+def vento_a(T1, T2, q, mezza=0.5):
+    # direzione vera del vento all'istante q: media circolare di prua + twa (colonna 5) delle due barche nei campioni entro ± mezza secondi (arrotondata a 1°: la media li liscia)
+    v = [r[5] for T in (T1, T2) for r in T if abs(r[0] - q) <= mezza]
+    return media_ang(v) if v else None
+
+def scena(tr, t, n1, n2, vero=False):
     T1, T2 = sorted(tr.get(n1, [])), sorted(tr.get(n2, []))
     if not T1 or not T2: return None, None
     passi = [round(t - FIN + 0.1 * k, 2) for k in range(int(FIN / 0.1) + 1)]
@@ -48,19 +53,21 @@ def scena(tr, t, n1, n2):
     for q in passi:
         a, b = interp(T1, q), interp(T2, q)
         if a is None or b is None: return None, None
-        S.append([q, *a, *b])
+        S.append([q, *a, *b] + ([vento_a(T1, T2, q)] if vero else []))
+        if vero and S[-1][-1] is None: return None, None
     tw = media_ang([r[5] for r in T1 if t - FIN <= r[0] <= t] + [r[5] for r in T2 if t - FIN <= r[0] <= t])
     return S, tw
 
-CASO = """([snap, twR, conf]) => { const sv = __sv; sv.fast(0); sv.openItem(["r", 3]); sv.r18(false); if (conf === 0){ sv.v138(false); sv.v140(false); } else if (conf === 1){ sv.v138(true, 4, false); sv.v140(true, 1); } else { sv.v138(true, 4, true); sv.v140(true, 1.5); }
+CASO = """([snap, twR, conf, spost]) => { const sv = __sv; sv.fast(0); sv.openItem(["r", 3]); sv.r18(false); if (conf === 0){ sv.v138(false); sv.v140(false); } else if (conf === 1){ sv.v138(true, 4, false); sv.v140(true, 1); } else { sv.v138(true, 4, true); sv.v140(true, 1.5); }
   const A = R.boats[0], B = R.boats[1]; R.boats.slice(2).forEach((b, k) => { b.S.x = 5000 + 300 * k; b.S.y = 5000; });
   const twP = sv.windAt(0, 0).twd, d = (twP - twR) * Math.PI / 180, c = Math.cos(d), s = Math.sin(d), x0 = snap[snap.length - 1][1], y0 = snap[snap.length - 1][2];
   const rot = (x, y) => [x0 + (x - x0) * c - (y - y0) * s, y0 + (x - x0) * s + (y - y0) * c];
+  const vero = snap[0].length > 9; if (vero) shiftSt = {};   /* vento vero: il vento di ogni passo = twP + (vento registrato - twR) */
   R.prec = {}; R.phase = "race"; for (const b of R.boats){ delete b.storiaH; delete b.storiaS; delete b.tkP; delete b.virP; delete b.sgV; b.virando = false; b.ocs = false; b.sconta = false; }
-  for (const q of snap){ R.t = q[0]; const [ax, ay] = rot(q[1], q[2]), [bx, by] = rot(q[5], q[6]);
+  for (const q of snap){ R.t = q[0]; if (vero) shiftDeg = ((q[9] - twR + 540) % 360) - 180 + spost; const [ax, ay] = rot(q[1], q[2]), [bx, by] = rot(q[5], q[6]);
     Object.assign(A.S, { x: ax, y: ay, h: (q[3] + twP - twR + 720) % 360, u: q[4] }); Object.assign(B.S, { x: bx, y: by, h: (q[7] + twP - twR + 720) % 360, u: q[8] });
     aggiornaVirate(); aggiornaPrecedenze(); }
-  const r = chiCede1516(A, B); sv.r18(true); sv.v138(true, 4, true); sv.v140(true, 1.5);
+  const r = chiCede1516(A, B); if (vero){ shiftSt = null; shiftDeg = 0; } sv.r18(true); sv.v138(true, 4, true); sv.v140(true, 1.5);
   return { g: r.cede === A ? 0 : 1, r: r.regola, e138: !!r.e138, e140: !!r.e140 }; }"""
 
 def geom(S, tw, n1, n2):
@@ -74,13 +81,17 @@ def geom(S, tw, n1, n2):
 
 async def main():
     det = "--dettaglio" in sys.argv
+    SPOSTA = float(sys.argv[sys.argv.index("--sposta") + 1]) if "--sposta" in sys.argv else 0.0   # solo per provare che il vento arriva alla giuria (V3): gradi aggiunti al vento di ogni passo
+    VERO = "--vento-vero" in sys.argv   # 9 dic 2026 (docs/PROPOSTA-RIGIUDICA-VENTO-VERO.md): il vento di ogni istante, letto dal file, invece della media
+    FILTRO = sys.argv[sys.argv.index("--file") + 1] if "--file" in sys.argv else ""   # solo i file il cui nome contiene questo testo
     visti = {}; dati = {}
     for f in sorted(glob.glob(str(ROOT / "registrazioni" / "regata-*.txt"))):
+        if FILTRO and FILTRO not in f: continue
         inizio, ver, tr, ev = leggi(f)
         for e in ev:
             k = (inizio, round(e[0], 1), tuple(sorted(e[1:3])))
             if k in visti: continue
-            S, tw = scena(tr, e[0], e[1], e[2])
+            S, tw = scena(tr, e[0], e[1], e[2], VERO)
             if S is None: continue
             visti[k] = (pathlib.Path(f).name, ver, e); dati[k] = (S, tw)
     tot_ev = len(visti)
@@ -95,7 +106,7 @@ async def main():
             if reg is not None and int(reg) not in RIGIUDICABILI: cont["non rigiudicati (regola registrata " + str(reg) + ")"] += 1; continue
             S, tw = dati[k]; out = []
             for conf in (0, 1, 2):
-                r = await pg.evaluate(CASO, [S, tw, conf]); out.append(((n1, n2)[r["g"]], r["r"], r["e138"], r["e140"]))
+                r = await pg.evaluate(CASO, [S, tw, conf, SPOSTA]); out.append(((n1, n2)[r["g"]], r["r"], r["e138"], r["e140"]))
             base, v96, v97 = out   # base: 138 e 140 spente (1.3.95); v96: la 1.3.97 (138 senza il controllo della 1.3.98, reazione 1 s); v97: la 1.3.98
             if reg is None:   # file vecchi (prima della 1.3.46): nessun verdetto registrato, nessun metro
                 cont["senza verdetto registrato (file prima della 1.3.46), rigiudicati"] += 1
@@ -105,6 +116,9 @@ async def main():
                     righe.append(f"{nome[7:20]} v{ver} t={t:7.2f} {n1}-{n2}: (non registrato) | base {base[0]} {base[1]} | 1.3.97 {v96[0]} {v96[1]}{' (43.1a)' if v96[2] else ''}{' (16.1 spazio)' if v96[3] else ''} | 1.3.98 {v97[0]} {v97[1]}{' (43.1a)' if v97[2] else ''}{' (16.1 spazio)' if v97[3] else ''}" + geom(S, tw, n1, n2))
                 continue
             ok_metro = base[0] == colpa and base[1] == int(reg)
+            ok_oggi = v97[0] == colpa and v97[1] == int(reg)   # 9 dic 2026: la giuria di oggi (colonna 1.3.98) contro il verdetto registrato dal gioco
+            cont["giuria di oggi = registrato"] += ok_oggi
+            if not ok_oggi and (det or "--elenco" in sys.argv): righe.append(f"  OGGI DIVERSO {nome[7:20]} v{ver} t={t:7.2f} {n1}-{n2}: registrato {colpa} {reg:g} | oggi {v97[0]} {v97[1]}")
             cont["rigiudicati"] += 1; cont["base = registrato" if ok_metro else "base diverso dal registrato"] += 1
             cambia = (base[0], base[1]) != (v97[0], v97[1]) or (v96[0], v96[1]) != (v97[0], v97[1])
             if ok_metro and v96[0] != v97[0]: cont["colpevole diverso fra 1.3.97 e 1.3.98 (metro buono)"] += 1
