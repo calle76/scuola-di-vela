@@ -67,11 +67,18 @@ def esito(nome, browser, file):
                 return "ALBIT", f"cambiato al bit rispetto alla {rif}, dichiarato nel CHANGELOG"
         return "NUOVO", "cambiato al bit e NON dichiarato nella prima voce del CHANGELOG («cambia al bit rispetto alla vX.Y.Z: " + breve + "»): o la modifica non lo voleva, o il riferimento va spostato"
     motivi = []
+    # 9 dic 2026 (voce 170): un collaudo può avere insieme un fallimento noto e una misura di tempo (collaudo_sei_barche: N2 noto, N4 tempo).
+    # Allora, per la voce «==», le righe che contengono un frammento della voce «~~» e le righe di riassunto (ESITO, che cambia col numero) non
+    # contano come «in più»; se una riga di tempo è caduta davvero, l'esito è TEMPO (DA CONTROLLARE su GitHub, FALLITO sul PC), non NOTO.
+    tempo_fr = [f for t, _, _, _, rr in per(nome, browser) if t == "tempo" for f in rr]
+    fall_n = [r for r in fall if not any(f in r for f in tempo_fr) and not RIASSUNTO.match(r)] if tempo_fr else fall
+    tempo_cadute = [r for r in fall if tempo_fr and not RIASSUNTO.match(r) and any(f in r for f in tempo_fr)]
     for tipo, _, _, motivo, righe in per(nome, browser):
         if tipo == "noto":
             mancano = [r for r in righe if r not in tutte]
-            in_piu = [r for r in fall if r not in righe]
+            in_piu = [r for r in fall_n if r not in righe]
             if not mancano and not in_piu:
+                if tempo_cadute: return "TEMPO", motivo + "; in più solo misure di tempo: " + tempo_cadute[0][:120]
                 return "NOTO", motivo
             if mancano:
                 motivi.append("fallimento noto cambiato, manca: " + mancano[0][:160])

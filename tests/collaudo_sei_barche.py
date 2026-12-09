@@ -139,4 +139,5 @@ async def main():
             elif r6 > 2 * r4: no(f"N3: {r6:.3f} contro {r4:.3f} per coppia")
         await ch.close()
     print("\nESITO:", "OK" if not errori else f"FALLITO ({len(errori)})")
+    sys.exit(1 if errori else 0)   # 9 dic 2026 (voce 170): prima usciva sempre con 0 e il giro, che decide dal codice d'uscita, lo segnava OK anche FALLITO
 if __name__ == "__main__": asyncio.run(main())

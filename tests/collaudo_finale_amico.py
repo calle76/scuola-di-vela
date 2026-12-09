@@ -182,4 +182,5 @@ async def main():
         if not stessa or [a["nome"] for a in va["av"]] != doti or g or not g2 or vb["nome"] != "Anna" or not cod.endswith("F"): no("K10 finale dal codice")
         await ch.close(); await ff.close()
     print("\nESITO:", "OK" if not errori else f"FALLITO ({len(errori)})")
+    sys.exit(1 if errori else 0)   # 9 dic 2026 (voce 170): prima usciva sempre con 0 e il giro, che decide dal codice d'uscita, lo segnava OK anche FALLITO
 asyncio.run(main())

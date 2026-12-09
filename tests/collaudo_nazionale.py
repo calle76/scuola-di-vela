@@ -275,4 +275,5 @@ async def main():
                 if tit != "Tappa 1 di 4" or "cinque" not in testo or len(errori) > n0: no(f"pagina vera {nome}: «{tit}»")
                 await br.close()
     print("\nESITO:", "OK" if not errori else f"FALLITO ({len(errori)})")
+    sys.exit(1 if errori else 0)   # 9 dic 2026 (voce 170): prima usciva sempre con 0 e il giro, che decide dal codice d'uscita, lo segnava OK anche FALLITO
 asyncio.run(main())

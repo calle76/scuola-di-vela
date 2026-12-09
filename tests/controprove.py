@@ -180,6 +180,30 @@ CONTROPROVE = [
     ("v170a-nazionale-mut", "mutante", ["collaudo_nazionale.py"], [('const stNazAperto = () => modo !== "carriera" || !!(', "const stNazAperto = () => true || !!(")], None,
      "N9: in carriera il nazionale si apre anche senza diritto"),
     ("v170a-nazionale-neu", "neutra", ["collaudo_nazionale.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    # 9 dic 2026 (voce 170), gruppo b: punti e regole (giri, segnali, boa e regola 21 hanno già le loro righe più sopra)
+    ("v170b-431a-mut", "mutante", ["collaudo_431a.py"], [("let V105A = false, V105B = true,", "let V105A = false, V105B = false,")], None,
+     "Q2: giuria della 43.1(a) spenta (come il mutante m03 della voce 115)"),
+    ("v170b-431a-neu", "neutra", ["collaudo_431a.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170b-cono-mut", "mutante", ["collaudo_cono.py"], [("return ombraAsse(lungo) * (1 - lato / OMB_LARGA) * o.porta;", "return 0.7 * ombraAsse(lungo) * (1 - lato / OMB_LARGA) * o.porta;")], None,
+     "K1: il cono toglie il 30% di vento in meno di quanto dice F75"),
+    ("v170b-cono-neu", "neutra", ["collaudo_cono.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170b-distacchi-mut", "mutante", ["collaudo_distacchi.py"], [("return t === null ? null : (pb >= pm ? 1 : -1) * (R.t - t);", "return t === null ? null : (pb >= pm ? 1 : -1) * (R.t - t) * 1.5;")], None,
+     "D1: durante la regata il distacco è una volta e mezza quello vero"),
+    ("v170b-distacchi-neu", "neutra", ["collaudo_distacchi.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170b-distacchi_testo-mut", "mutante", ["collaudo_distacchi_testo.py"], [('r > 0 ? r + " s avanti" : r < 0 ? -r + " s dietro"', 'r > 0 ? r + " s dietro" : r < 0 ? -r + " s avanti"')], None,
+     "D1: «avanti» e «dietro» scambiati nella classifica"),
+    ("v170b-distacchi_testo-neu", "neutra", ["collaudo_distacchi_testo.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170b-layline-mut", "mutante", ["collaudo_layline.py"], [("const layDir = w => { const a = rotLay(w.tws);", "const layDir = w => { const a = rotLay(w.tws) + 1;")], None,
+     "P2: layline disegnate un grado più aperte della polare"),
+    ("v170b-layline-neu", "neutra", ["collaudo_layline.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170b-linea-mut", "mutante", ["collaudo_linea.py"], [("if (f >= 0){ reached = true; S.time -= (1 - f) * dt; }", "if (f >= 0){ reached = true; }")], None,
+     "parte 1: il tempo d'arrivo è quello del passo, non l'istante interpolato del taglio"),
+    ("v170b-linea-neu", "neutra", ["collaudo_linea.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170b-regola17-mut", "mutante", ["collaudo_regola17.py"], [("let V98 = true;", "let V98 = false;")], None,
+     "criterio 1: il rivale che supera da sottovento torna come fino alla 1.3.77"),
+    ("v170b-regola17-neu", "neutra", ["collaudo_regola17.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170b-penalita_testo-mut", "mutante", ["collaudo_penalita_testo.py"], [('b.pen ? " · " + b.pen / 15 + " penalità (+"', 'b.pen ? " · " + b.pen / 10 + " penalità (+"')], None,
+     "P1: il numero delle penalità contato a 10 s l'una invece che a 15"),
 ]
 
 # 9 dic 2026 (voce 170): la prova dello strumento (--prova). Un mutante che si sa preso, la sua neutra, e un «mutante» che non cambia niente:
@@ -221,9 +245,9 @@ def main():
     filtri = [f for f in solo.split(",") if f] or [""]
     righe = [r for r in (PROVA_STRUMENTO if "--prova" in a else CONTROPROVE) if any(f in r[0] for f in filtri)]
     if "--matrice" in a:   # voce 170: i collaudi di un gruppo, uno per lavoro di GitHub (l'id senza «-mut»/«-neu»), in JSON
-        gruppo = a[a.index("--matrice") + 1]; vis = []
+        gruppi = a[a.index("--matrice") + 1].split(","); vis = []   # più inizi separati da virgole (per rilanciare solo alcuni collaudi)
         for r in CONTROPROVE:
-            if r[0].startswith(gruppo):
+            if any(r[0].startswith(g) for g in gruppi if g):
                 k = r[0].rsplit("-", 1)[0] + "-"
                 if k not in vis: vis.append(k)
         print(json.dumps(vis)); return 0 if vis else 1
