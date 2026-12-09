@@ -183,6 +183,10 @@ CONTROPROVE = [
     # 9 dic 2026 (voce 170), gruppo b: punti e regole (giri, segnali, boa e regola 21 hanno già le loro righe più sopra)
     ("v170b-431a-mut", "mutante", ["collaudo_431a.py"], [("let V105A = false, V105B = true,", "let V105A = false, V105B = false,")], None,
      "Q2: giuria della 43.1(a) spenta (come il mutante m03 della voce 115)"),
+    # scritta DOPO il giro 48261743319, dichiarato: con la sola V105B spenta l'uscita resta identica (22 su 22), perché dalla 1.3.96 la stessa colpa la dà
+    # anche l'esonero della voce 138 (V138): mutante equivalente su queste scene. Questa spegne tutte e due le strade della 43.1(a)
+    ("v170b-431a-mut2", "mutante", ["collaudo_431a.py"], [("let V105A = false, V105B = true,", "let V105A = false, V105B = false,"), ("let V138 = true, W138 = 4;", "let V138 = false, W138 = 4;")], None,
+     "Q2: le due giurie della 43.1(a) spente (V105B e V138)"),
     ("v170b-431a-neu", "neutra", ["collaudo_431a.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170b-cono-mut", "mutante", ["collaudo_cono.py"], [("return ombraAsse(lungo) * (1 - lato / OMB_LARGA) * o.porta;", "return 0.7 * ombraAsse(lungo) * (1 - lato / OMB_LARGA) * o.porta;")], None,
      "K1: il cono toglie il 30% di vento in meno di quanto dice F75"),

@@ -41,7 +41,7 @@ Progetto personale e non commerciale: un simulatore didattico di vela, in un'uni
 ## Git
 
 - **Commit e push li fai tu** (Ale, 27 novembre 2026; dal 17 ottobre il push lo faceva lui). Paletti: si pusha solo `main` e i tag (`git push origin main --tags`), solo dopo un commit a collaudi verdi; **mai `--force`, mai altri rami**; su GitHub `main` è protetto contro sovrascrittura e cancellazione. Il push e `gh` escono dalla sandbox (`allowed_domains` github.com, api.github.com). Si committa solo a collaudi verdi e versione chiusa, aggiungendo i file **uno per uno** e dicendo sempre quali sono entrati e con che messaggio. Prima di committare, `git status --short` per controllare che non entri niente dell'ambiente.
-- **A ogni push partono da soli i cinque controlli veloci** (`controlli.yml`, voce 117): dopo il push Claude guarda l'esito con `gh run list --workflow controlli.yml -L 1` e lo scrive nel rapporto; se è rosso, si corregge col commit dopo.
+- **A ogni push partono da soli i controlli veloci** (`controlli.yml`, voce 117; sette dal 9 dic, con `controllo_uscite.py`): dopo il push Claude guarda l'esito con `gh run list --workflow controlli.yml -L 1` e lo scrive nel rapporto; se è rosso, si corregge col commit dopo.
 - **Mai `git add -A` né `git add .`**: i file `.gitmodules`, `.bashrc` e `.mcp.json` e la cartella `.codex/` li monta l'ambiente e vanno lasciati fuori.
 - Prima di chiudere, controlla che `index.html` e `js/` non risultino modificati nelle sessioni sul prototipo.
 

@@ -74,11 +74,12 @@ jobs:
           prova controllo_commenti python3 tests/controllo_commenti.py
           prova collaudo_versione "$PY" tests/collaudo_versione.py
           prova controllo_nomi env TS="$RUNNER_TEMP/ts/node_modules/typescript" node tests/controllo_nomi.js
+          prova controllo_uscite python3 tests/controllo_uscite.py   # voce 170: ogni collaudo chiaro del giro può uscire con un codice diverso da 0
           # criterio K4: cosa ha confrontato ogni controllo (le ultime righe della sua uscita)
-          for n in polare raffiche_e_virate impronta1b controllo_commenti collaudo_versione controllo_nomi; do
+          for n in polare raffiche_e_virate impronta1b controllo_commenti collaudo_versione controllo_nomi controllo_uscite; do
             { echo ""; echo "**$n**, ultime righe:"; echo '```'; tail -n 4 "$RUNNER_TEMP/$n.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
-          echo "rossi: $rossi su 6"
+          echo "rossi: $rossi su 7"
           [ $rossi -eq 0 ]
 
       - name: Niente scritto nel repository (criterio G6)
