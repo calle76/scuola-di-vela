@@ -1,5 +1,7 @@
 # Proposta: la marcatura nell'ultima regata del torneo (voce 74, passo 2, decisione 2)
 
+> **9 dic 2026 (Ale):** previsti anche i rivali che si marcano fra loro e il Coach che consiglia al giocatore di marcare, se serve (`DECISIONI.md`); non ancora proposti. Il registratore dovrà scrivere chi marca chi.
+>
 > **28 nov 2026 sera (Ale):** in futuro marcano i 2-3 rivali veri della storia, e il Coach lo dice quando la marcatura comincia (`CARRIERA.md` §7, voce 101). Quella di oggi (1.3.50) resta finché non c'è la storia.
 
 *Fermata 1, 23 novembre 2026, sera (Opus). Nessun codice finché non arriva il via. Viene da `PROPOSTA-STORICO-RIVALI.md` §«Passo 2, decisione 2»: Ale ha scelto la marcatura decisa dalla classifica al posto della «nemesi» (vietata dalla regola 2, Caso 78) e niente «cautela» senza fonte.*
