@@ -12,3 +12,20 @@
 **Criteri (attese nostre):** mutanti presi almeno 90%; neutre rimaste verdi 100%; il gioco (`js/`, `index.html`) non cambia.
 
 **Modello:** Opus per il punto 1 e per i gruppi (a) e (b); Sonnet per (c) e (d).
+
+## Esito (9 dicembre 2026, Opus; fermata 2)
+
+**Passo 1 fatto.** `.github/workflows/controprove.yml`: un lavoro per collaudo e browser (mutante e neutra insieme), al massimo 18 insieme; `tests/controprove.py` ha `--matrice` (i collaudi di un gruppo, anche più inizi separati da virgole) e `--prova`. **Prova dello strumento** (giro 48256318527): mutante vero preso, neutra verde, mutante finto (un commento) «non preso»: lo strumento distingue.
+
+**Gruppo a** (salvataggi e carriera, 9 collaudi; giri 48256318527 e 48261311063): neutre **18 su 18** verdi; mutanti **12 su 18** al primo giro, **18 su 18** dopo la correzione qui sotto.
+- Presi subito: `ricarica` (Suoni non ricordato), `carriera` (stesso salvataggio: cade su K2), `carriera_file` (C1 fantasmi persi), `carriera_intera` (I1 voto 19), `medaglie` (M3d 0 su 6), `libretto` (L2 10 punti invece di 9).
+- **Difetto dei collaudi trovato:** `bacheca`, `stagione` e `nazionale` vedevano il mutante (righe «NO», «ESITO: FALLITO») ma uscivano con 0, e il giro decide i collaudi «chiari» solo dal codice d'uscita. Stesso difetto in altri cinque: `finale_amico`, `nazionale_amico`, `sei_barche`, `stagione_amico`, `scheda_rivali` (questo non è nel giro). Corretti tutti e otto (`sys.exit(1 if errori else 0)`). Nei giri vecchi era tutto OK davvero, tranne **`sei_barche`: falliva di nascosto dalla nascita** (14 nov; N2, contatti nei primi 25 s, criterio non passato e 1.2.38 chiusa così da Ale; nei giri notturni 48-65 regate su 100 a novembre, 9 su 100 nella 1.4.17; più N4, il tempo di calcolo, 1,84-2,28 contro 1,8 in Firefox su GitHub). Ora è fra i noti (`fallimenti_noti.txt`: N2 «==» per browser, N4 «~~» di tempo); `noti.py` sa combinare le due voci nello stesso collaudo (controprova: una riga N2 cambiata, una riga in più o una in meno danno rosso).
+- **Perché non si ripeta:** `tests/controllo_uscite.py` (fra i controlli di ogni push, ora sette): ogni collaudo chiaro del giro deve avere un'uscita diversa da 0. Controprova: sulla versione di ieri trova i sette del giro, su una copia rotta apposta trova quello rotto.
+
+**Gruppo b** (punti e regole, 8 collaudi; giro 48261743319): neutre verdi in tutti; mutanti presi in `cono` (K1), `distacchi_testo` (D1), `layline` (P2), `linea` (tempo non interpolato), `penalita_testo` (P1), `distacchi` (vedi sotto), in tutti e due i browser. **Non presi:**
+- `431a` con la sola giuria della 43.1(a) della voce 105 spenta (`V105B`): uscita identica (22 su 22), perché dalla 1.3.96 la stessa colpa la dà anche l'esonero della voce 138 (`V138`). Mutante equivalente, non collaudo cieco. Un secondo mutante, **scritto dopo aver visto il giro (dichiarato)**, spegne tutte e due: preso (colpa giusta 1 su 23 in Firefox, 2 su 22 in Chromium; giro 48263811004). Nota per la voce 112 (interruttori): su queste scene `V105B` non serve più.
+- **`regola17`: il collaudo non distingue più la correzione della voce 98.** Con `V98` spenta i contatti sono 2 su 20 nella scena «affiancata» (0 su 20 «dietro»), e la soglia è «al massimo 2»: verde. Alla 1.3.78 senza la correzione erano 14 su 20: altre migliorie della guida dei rivali fanno oggi lo stesso lavoro. **Da decidere (Ale):** rinforzare il collaudo (per esempio il secondo criterio della proposta, «almeno il 50% in meno del gioco senza la correzione», misurato col gioco con `V98` spenta invece della 1.3.77) oppure accettarlo così, dichiarato.
+
+**Criteri:** mutanti presi almeno 90%: gruppi a e b insieme, sui primi mutanti scritti, 18 su 18 (a, dopo la correzione dell'uscita) e 12 su 16 (b, distacchi compreso): 30 su 34, **88%, sotto la soglia** (i 4 non presi sono `431a` e `regola17` nei due browser). Neutre verdi **100%**. Gioco (`js/`, `index.html`) **non cambiato**.
+
+**Resta:** gruppi c (lezioni ed esami) e d (disegno, schermate, suoni, menu), circa 60 collaudi; Sonnet, stesse regole.

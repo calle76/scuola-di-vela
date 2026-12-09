@@ -16,7 +16,7 @@ Lista e documenti in ordine prima di cominciare.
 
 È il metro con cui si misura tutto il resto: prima il banco coi casi ufficiali, poi le correzioni. **139 fatta il 4 dic; 138 fatta il 4 dic (1.3.96: 43.1(a) per chi vira o cambia rotta costretta; il caso di Ale resta sul margine)** (`PROPOSTA-VOCE-139.md` «Esito»; `tests/collaudo_casi.py`): 31 scene da 24 casi, 21 concordano, 5 no, 3 no perché il gioco giudica solo i contatti, 2 instabili.
 
-**170 (9 dic), PROSSIMA (Ale: «prossima sessione», prima della 168):** controprove per i circa 90 collaudi che non ne hanno; prima un giro su GitHub per `controprove.py`, poi un mutante e una neutra per collaudo, a gruppi (`PROPOSTA-VOCE-170.md`). Opus per il giro e i gruppi a-b (salvataggi, carriera, punti, regole), Sonnet per il resto.
+**170 (9 dic), in corso:** passo 1 e gruppi a-b fatti il 9 dic (`PROPOSTA-VOCE-170.md` «Esito»): giro `controprove.yml`, 17 collaudi con mutante e neutra; trovati 8 collaudi che uscivano sempre con 0 (corretti; `sei_barche` falliva di nascosto dal 14 nov) e `controllo_uscite.py` fra i controlli; **da decidere (Ale): `regola17` non distingue più la correzione della voce 98.** Restano i gruppi c (lezioni ed esami) e d (disegno, schermate, suoni, menu): Sonnet.
 
 **169 (8 dic), via di Ale, chiusa salvo E (con la 168):** A, B, C (1.4.17), D e le cose piccole fatte; nessun collaudo più «ambiguo» nel giro (`PROPOSTA-VOCE-169.md`, Esito e Seguito). Opus.
 
