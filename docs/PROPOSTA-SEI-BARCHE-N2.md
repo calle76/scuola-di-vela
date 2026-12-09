@@ -42,3 +42,10 @@ Il via. Mod.: Sonnet (solo collaudo).
 ## Poi (stessa voce 170, dopo)
 
 Controprove (mutante e neutra) per i collaudi fuori dai gruppi a-d: fisica, `etichette`, `fantasma`, `momenti`, `registratore*`, `rotta_*` e gli altri senza riga.
+
+## Esito (9 dic 2026, fatto dopo il via implicito di Ale: «vai con il resto»)
+
+- **Cambiato in `tests/collaudo_sei_barche.py`:** pagina nuova per ogni torneo, seme e corsa nello stesso `evaluate`.
+- **C1 passato:** due giri in Chromium su PC con elenco N2 identico regata per regata (7 su 200: 3 su 100 a 4 barche, 4 su 100 a 6; contatti 81 e 175); lo stesso nei giri GitHub 48375869666 e 48376003373, Chromium e Firefox. Prima: 9 su 100 e 7 su 100, con regate diverse fra un giro e l'altro.
+- **C2:** N3 0,86 (soglia 2); N4 (tempo) non misurato sul PC (altri script in corsa), su GitHub resta il noto di tempo. **C3 (mutante): non fatto**; dichiarato.
+- **Noti riscritti** (`tests/fallimenti_noti.txt`). Il totale N2 (7 su 200) non cambia il verdetto di Ale del 1.2.38.
