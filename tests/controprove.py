@@ -329,7 +329,8 @@ def lancia(riga, base, tieni):
     script = cartella / "tests" / cmd[0]
     if cmd[0].endswith(".js"): args, cwd = ["node", str(script)] + cmd[1:], script.parent
     else: args, cwd = [PY, str(script)] + cmd[1:], cartella
-    try: p = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=3600, env=dict(os.environ, GIT_DIR=str(ROOT / ".git")))   # 9 dic 2026: la copia sta in una sottocartella del repository, e «git archive» da lì darebbe solo quella cartella (collaudo_riquadro_bandiere: Q6); con GIT_DIR vede tutto; codice, uscita = p.returncode, p.stdout + p.stderr
+    # 9 dic 2026: la copia sta in una sottocartella del repository e «git archive» da lì darebbe solo quella cartella (riquadro_bandiere, campo_q, freccia: confronto con una versione vecchia); con GIT_DIR vede tutto
+    try: p = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=3600, env=dict(os.environ, GIT_DIR=str(ROOT / ".git"))); codice, uscita = p.returncode, p.stdout + p.stderr
     except subprocess.TimeoutExpired: codice, uscita = None, "oltre un'ora"
     (base / (cid + ".txt")).write_text(uscita, encoding="utf-8")
     righe_cadute = [l for l in uscita.splitlines() if any(s in l for s in SEGNI)]
