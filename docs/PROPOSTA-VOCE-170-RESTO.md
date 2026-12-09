@@ -40,3 +40,8 @@ Non è una regressione: già alla 1.4.1 (4 dic) il C1 «non passato per gli zig-
 ## Cosa serve da Ale
 
 Il via, dopo i fix già in corso. Ordine consigliato: h (con la causa di `contatori`), poi g, e, f.
+
+## Esito parziale (9 dic 2026, sera, Sonnet; giro `controprove.yml` 48402602203, gruppo `v170e`)
+
+- **`marcatura`: mutante NON preso, in tutti e due i browser** (neutra verde). Mutante: `marcaScelta` sceglie fra i candidati quello con **più** punti di differenza invece che con meno. Il collaudo (K1) non lo vede. **Causa probabile, non misurata:** i due scelgono lo stesso rivale quando c'è un solo candidato che decide la classifica; la differenza compare solo con due o più candidati, che nei 20+20 tornei del collaudo possono mancare. Da fare: contare nel collaudo quanti tornei hanno almeno 2 candidati (se zero, il K1 non misura la regola «meno punti di differenza»), poi un secondo mutante o tornei costruiti. **Non si ritira**: riga lasciata in `controprove.py` come difetto del collaudo da correggere.
+- Gli altri 30 collaudi del resto non sono stati toccati (crediti finiti la sera del 9 dic); ordine consigliato: h, g, e, f.
