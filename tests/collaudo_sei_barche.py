@@ -46,7 +46,7 @@ def ripiego(P, cd):   # la forma del ripiego per n > 4 (startSpots): due file a 
 
 TORNEO = """([seme, sei]) => { const sv = __sv; __seed(seme); if (sv.tor){ sv.torApri(); const r = document.getElementById('torRit'); if (r) r.click(); }
   delete sv.progress.torneo; delete sv.progress.stagione; sv.torApri(); if (sei) document.getElementById('torN6').click(); return sv.tor ? -1 : document.querySelectorAll('#torBody .tor-sei').length; }"""
-CORRI = """async (dt) => { const sv = __sv; dt = 1 / 60;
+CORRI = """async (seme) => { const sv = __sv; const dt = 1 / 60; __seed(seme);
   document.getElementById("torGo").click();
   const R = sv.R, me = R.boats[0], t0 = R.t; let n = 0, presto = 0, fino = 0;
   while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf)){ if (me.fin === null && !me.dnf) sv.pilota(dt); sv.run(dt, 1);
@@ -108,11 +108,12 @@ async def main():
         tot = {4: [0, 0, 0, 0], 6: [0, 0, 0, 0]}   # regate, contatti, presto, ferme
         for t in range(1 if VELOCE else NT):
             for sei in ((1,) if VELOCE else (0, 1)):
+                # 9 dic 2026 (PROPOSTA-SEI-BARCHE-N2): pagina nuova per ogni torneo, seme e corsa nello stesso evaluate (prima: tre evaluate e 100 regate nella stessa pagina, l'elenco N2 cambiava da un giro all'altro)
+                await pg.close(); pg = await pagina(ch, "Chromium")
                 b = await pg.evaluate(TORNEO, [880 + t, sei])
                 if b != 1: no(f"torneo {t}: la scelta delle barche non c'è ({b})")
                 for k in range(4):
-                    await pg.evaluate("s => __seed(s)", (880 + t) * 100 + k)
-                    r = await pg.evaluate(CORRI)
+                    r = await pg.evaluate(CORRI, (880 + t) * 100 + k)
                     n = 6 if sei else 4
                     if r["barche"] != n: no(f"torneo {t} regata {k + 1}: {r['barche']} barche invece di {n}")
                     tot[n][0] += 1; tot[n][1] += r["contatti"]; tot[n][2] += r["presto"]; tot[n][3] += r["ferma"]
