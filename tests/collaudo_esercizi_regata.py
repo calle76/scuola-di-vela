@@ -127,6 +127,14 @@ async def main():
         C1ok = [r for r in R.get(("C1", "buono"), []) if r["esito"] == "ok"]; C2ok = [r for r in R.get(("C2", "buono"), []) if r["esito"] == "ok"]
         if "C1" in LEZ: chk("R6 C1: chi completa ha tagliato la linea entro 5 s dal via a più di 3,5 nodi, senza anticipo", metro.tutti(r["taglio"] and r["taglio"][0] <= 5 and r["taglio"][1] > 3.5 and r["ocs0"] is False for r in C1ok), f"casi {len(C1ok)}")
         if "C2" in LEZ: chk("R7 C2: chi completa era fermo al via (sotto 1 nodo) e ha tagliato la linea entro il limite", metro.tutti(r["v0"] is not None and r["v0"] <= 1 and r["taglio"] and r["taglio"][0] <= LIM_C2 for r in C2ok), f"casi {len(C2ok)}")
+        # 9 dic 2026 (voce 170, controprova c-d): nessun pilota taglia la linea in tempo ma piano, quindi la soglia dei 3,5 nodi di C1 non era mai messa alla prova
+        # (il mutante «soglia tolta» non veniva visto). Controllo diretto: il criterio dell'esercizio su casi costruiti a mano, e deve aver letto davvero 6 casi.
+        if "C1" in LEZ:
+            c1 = await pg.evaluate("""() => { const e = LESSONS.flatMap(L => L.steps).find(s => s.esercizio && /Parti veloce/.test(s.title)).esercizio;
+              return [[3, 2, false], [3, 3.4, false], [3, 4, false], [6, 4, false], [3, 4, true], [5, 3.6, false]].map(([t, v, ocs0]) => [t, v, ocs0, !!e.fatto({}, {}, { taglio: { t, v }, ocs0 })]); }""")
+            attesi = {(3, 2, False): False, (3, 3.4, False): False, (3, 4, False): True, (6, 4, False): False, (3, 4, True): False, (5, 3.6, False): True}
+            chk("R8 C1: il criterio dell'esercizio boccia il taglio piano (2 e 3,4 nodi), tardi (6 s) e in anticipo, e premia 4 nodi a 3 s e 3,6 nodi a 5 s (6 casi a mano)",
+                metro.tutti(attesi[(t, v, o)] == f for t, v, o, f in c1) and len(c1) == 6, str(c1))
         chk("A1 nessun errore di pagina (collaudo)", not errs, str(errs[:2]))
         await ctx.close()
         # ---- E3: niente salvato ----
