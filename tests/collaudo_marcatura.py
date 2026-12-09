@@ -54,6 +54,18 @@ def serie(ris, n_scarto=4):
         tenuti = sorted(v for k, v in enumerate(x["p"]) if k != x["sc"])
         return (round(x["tot"], 9), tenuti, list(reversed(x["p"])))
     return sorted(out, key=chiave)   # sorted è stabile: a parità piena resta l'ordine delle barche, come il sort del gioco
+def candidati(ris):
+    """10 dic 2026 (voce 170, resto): i rivali per cui arrivare subito davanti o dietro al giocatore cambia l'ordine, con la differenza di punti: serve a sapere se K1 mette alla prova la scelta «meno punti di differenza» (con un solo candidato o con differenze uguali, un mutante che sceglie il più lontano non si vede)"""
+    cl = serie(ris); ordine = [x["i"] for x in cl]; tot = {x["i"]: x["tot"] for x in cl}; n = len(ris[0]); out = []
+    def davanti(i, seq):
+        r = [None] * n
+        for k, x in enumerate(seq): r[x] = {"fin": k + 1, "pp": 0}
+        s = [x["i"] for x in serie(ris + [r])]; return s.index(i) < s.index(0)
+    for i in range(1, n):
+        altri = [x for x in ordine if x not in (0, i)]
+        if davanti(i, [i, 0] + altri) and not davanti(i, [0, i] + altri): out.append(abs(tot[i] - tot[0]))
+    return out
+
 def marcatore(ris):
     """indice della barca (1..n) che deve marcare, 0 se nessuna: il rivale per cui arrivare subito davanti o subito dietro al giocatore nell'ultima regata cambia l'ordine fra loro"""
     cl = serie(ris); ordine = [x["i"] for x in cl]; tot = {x["i"]: x["tot"] for x in cl}; n = len(ris[0])
@@ -106,7 +118,7 @@ async def banco():
             n = await pg.evaluate("() => (__sv.tor || torBozza).n || 4")
             for k in range(n - 1): r = await pg.evaluate(CORRI, [True, 0])
             T = await pg.evaluate("() => JSON.parse(JSON.stringify(__sv.tor))"); await ctx.close()
-            atteso = marcatore(T["ris"]); riga = {"seme": sd, "n": n, "atteso": atteso, "nomi": [a.get("nome") for a in T["av"]], "errori": list(errs)}
+            atteso = marcatore(T["ris"]); riga = {"seme": sd, "n": n, "atteso": atteso, "cand": candidati(T["ris"]), "nomi": [a.get("nome") for a in T["av"]], "errori": list(errs)}
             for var in (True, False):
                 ctx, pg, errs = await pagina(b); await riprendi(pg, T, sd + 50000, var)
                 r = await pg.evaluate(CORRI, [True, atteso]); await ctx.close()
@@ -136,6 +148,8 @@ def somma():
     # K1
     diverse = [(x["fam"], x["seme"], x["atteso"], x["con"]["marca"], x["senza"]["marca"]) for x in righe if x["con"]["marca"] != x["atteso"] or x["senza"]["marca"] != 0]
     con = [x for x in righe if x["atteso"]]; senza = [x for x in righe if not x["atteso"]]
+    due = [x for x in righe if len(set(x.get("cand", []))) >= 2]   # 10 dic: tornei con almeno due candidati a distanze diverse (dove la scelta si vede)
+    print(f"K1b: tornei con almeno 2 candidati a distanze diverse: {len(due)} su {len(righe)} (con un candidato solo, o a pari distanza, la regola «meno punti di differenza» non è messa alla prova)")
     err = [(x["fam"], x["seme"], e) for x in righe for e in x["errori"] + x["con"]["errori"] + x["senza"]["errori"]]
     chk(not diverse and len(con) >= 20 and len(senza) >= 20 and not err, f"K1 scelte diverse {len(diverse)} {diverse[:3]} su {len(righe)} tornei: con marcatore {len(con)} (corti {sum(x['fam'] == 'corti' for x in con)}), senza {len(senza)}; errori {err[:1]}")
     # K3
