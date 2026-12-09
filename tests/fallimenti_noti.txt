@@ -76,3 +76,6 @@ ESITO: FALLITO (1 non partite)
 
 ~~ collaudo_sei_barche.py --veloce | tutti | N4: tempo di calcolo con 6 barche contro 4 misurato con l'orologio (1,84 e 2,08 contro 1,8 nel giro della 1.4.17, su GitHub)
 N4 
+
+~~ collaudo_contatori.py | tutti | C1 zig-zag: il gioco conta i cambi a ogni passo di 1/60 s, il file a una riga al secondo per barca; contatti e partenze anticipate uguali, zig-zag uguali nel totale ma 1-2 di scarto su qualche rivale (1.4.1, accettato da Ale il 9 dic 2026; il collaudo non è in nessun giro)
+C1: NO
