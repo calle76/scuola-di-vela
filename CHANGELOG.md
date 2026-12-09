@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.19 — I premi del torneo dicono perché ci sono o no (voce 172, Ale, 9 dic)
+
+- **Perché (Ale, 9 dic):** nel suo torneo (4 regate, giocate in momenti diversi, pagina ricaricata) senza colpe né penalità la classifica finale non ha dato «Fair play» né «Senza penalità». Non riprodotto in 6 tornei puliti col pilota (tutti e due i premi dati); un ricaricamento fra due regate non perde le righe del torneo (controllato). Per poter vedere la causa la prossima volta, il gioco scrive perché.
+- **Cosa cambia (`js/regate.js`, `js/registratore.js`; solo testo):** (1) `bacDettaglio`: per ognuno dei quattro premi, sì o no e il motivo, dalle STESSE righe che decidono i premi (`bacPremi` ne prende solo gli id, nell'ordine di prima: condizioni identiche alla 1.4.18); (2) la classifica finale del torneo mostra il paragrafo «Premi del torneo» sotto «Nuovo in bacheca» (per esempio «Fair play: no, contatto con colpa tua alle regate 2»); (3) ogni registrazione di una regata di torneo ha in testa la riga `# torneo (1.4.19): N regate già registrate prima di questa; …` coi quattro premi sulle regate fatte fino a lì (la prima regata: «prima regata, nessun premio ancora deciso»). Nessun effetto in acqua. `__sv.st.bac` espone `dettaglio` e `perche` per i collaudi.
+- **Collaudo nuovo `collaudo_premi_perche.py`** (criteri scritti prima, `PROPOSTA-PREMI-PERCHE.md`): P1a 48 tornei costruiti 48 su 48; P1b, P2 e P3 su 6 tornei veri 6 su 6 (Chromium, in locale; i 40 tornei e Firefox su GitHub); pannello a 1360x650 senza pixel di eccesso, anche a 6 barche; P5 riga in testa. Controprove `v172-`: due mutanti (il Fair play ignora la colpa, Senza penalità ignora i giri) e una neutra. **Non provato dal collaudo:** che fuori dal torneo la riga manchi (per costruzione).
+- **Collaudi:** `polare.js`, `raffiche_e_virate.js` e `impronta1b.js` identici (25 corse identiche); `collaudo_bacheca` e `collaudo_versione` verdi; la riga in testa al file cambia, quindi i collaudi che leggono l'intestazione («# barche:», registratore) restano da vedere nel giro.
+
 ## 1.4.18 — La registrazione dice chi è il marcatore (Ale, 9 dic)
 
 - **Perché (Ale, 9 dic, regata delle 18:19):** il commento finale parlava di marcatura ma nel file non c'era modo di sapere se un marcatore fosse stato assegnato: l'evento `marca` compare solo quando la marcatura comincia.

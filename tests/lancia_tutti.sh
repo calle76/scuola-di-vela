@@ -114,6 +114,8 @@ TESTS=(
     "collaudo_nazionale_amico.py|py|chiaro|1||collaudo_nazionale_amico.py --vera"
     "collaudo_finale_amico.py|py|chiaro|1||collaudo_finale_amico.py --semi 1,2"
     "collaudo_bacheca.py|py|chiaro|1||collaudo_bacheca.py"
+    "collaudo_premi_perche.py --veloce|py|chiaro|1||collaudo_premi_perche.py"
+    "collaudo_premi_perche.py|py|chiaro|0||collaudo_premi_perche.py"
     "collaudo_errore_file.py|py|chiaro|0||collaudo_errore_file.py"
     "collaudo_sei_barche.py --veloce|py|chiaro|1||collaudo_sei_barche.py"
     "collaudo_nazionale.py|py|chiaro|1||collaudo_nazionale.py"

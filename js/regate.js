@@ -2057,14 +2057,28 @@
   const BAC_PREMI = { partenza: ["Partenza perfetta", "sulla linea entro 1 s dal via"], fair: ["Fair play", "un torneo senza contatti per colpa tua"], rimonta: ["Rimonta", "ultimo alla prima boa, poi sul podio"], pulito: ["Senza penalità", "un torneo senza punti di penalità né giri"] };
   const BAC_LINEA = 1; /* secondi dal via per la partenza perfetta: ipotesi nostra */
   const bac = () => progress.bacheca || (progress.bacheca = { coppe: {}, premi: {}, amici: {} });
+  /* 1.4.19 (voce 172, docs/PROPOSTA-PREMI-PERCHE.md): per ognuno dei quattro premi, se c'e' e perche', dalle STESSE righe (ris) che decidono i premi: bacPremi ne prende solo gli id,
+     nell'ordine di prima (partenza, fair, rimonta, pulito). Condizioni identiche a quelle della 1.4.18. */
+  function bacDettaglio(T, ris = T.ris){
+    const rg = k => "regata " + (k + 1), lista = ks => ks.map(k => k + 1).join(", ");
+    let mi = null; ris.forEach((r, k) => { const o = r[0]; if (o.l !== undefined && !o.x && (mi === null || o.l < mi.l)) mi = { l: o.l, k }; });
+    const okP = mi !== null && mi.l <= BAC_LINEA;
+    const colpe = []; ris.forEach((r, k) => { if (r.slice(1).some(o => (o.c || "").includes("t"))) colpe.push(k); });
+    const rim = r => { const b = r.filter(o => o.b !== undefined); if (r[0].b === undefined || b.length < r.length || r[0].fin === null || r[0].dsq) return null;
+      return { ultimo: b.every(o => o === r[0] || o.b < r[0].b), p: torPunti(r)[0] }; };
+    const rims = ris.map(rim); const okR = rims.some(x => x && x.ultimo && x.p <= 3);
+    const kR = rims.findIndex(x => x && x.ultimo && x.p <= 3), kU = rims.findIndex(x => x && x.ultimo);
+    const pen = []; ris.forEach((r, k) => { const o = r[0]; if (o.pp || o.g || o.dsq) pen.push(k); });
+    const nP = ris.length;
+    return [
+      { id: "partenza", ok: okP, motivo: mi === null ? "nessuna regata con la linea tagliata in orario" : okP ? "sulla linea a " + mi.l.toFixed(1) + " s dal via (" + rg(mi.k) + ")" : "la migliore a " + mi.l.toFixed(1) + " s dal via (" + rg(mi.k) + "), serve " + BAC_LINEA + " s o meno" },
+      { id: "fair", ok: colpe.length === 0, motivo: colpe.length ? "contatto con colpa tua alle regate " + lista(colpe) : "nessun contatto con colpa tua in " + nP + " regate" },
+      { id: "rimonta", ok: okR, motivo: okR ? "ultimo alla prima boa, poi " + rims[kR].p + "° (" + rg(kR) + ")" : kU >= 0 ? "ultimo alla prima boa ma poi " + rims[kU].p + "° (" + rg(kU) + "), serve il podio" : rims.some(x => x) ? "mai ultimo alla prima boa" : "nessuna regata con la prima boa registrata e l'arrivo" },
+      { id: "pulito", ok: pen.length === 0, motivo: pen.length ? "penalità alle regate " + lista(pen) + " (" + pen.map(k => { const o = ris[k][0]; return o.dsq ? "squalifica" : o.pp ? o.pp + " punti" : o.g + " giri"; }).join(", ") + ")" : "0 punti e 0 giri in " + nP + " regate" }];
+  }
+  const bacPerche = (T, ris = T.ris) => bacDettaglio(T, ris).map(d => BAC_PREMI[d.id][0] + ": " + (d.ok ? "sì" : "no") + ", " + d.motivo);
   function bacPremi(T, ris = T.ris){ /* gli id dei premi vinti in questo torneo, dai fatti delle righe (ris: le righe che valgono) */
-    const io = ris.map(r => r[0]), out = [];
-    if (io.some(o => o.l !== undefined && o.l <= BAC_LINEA && !o.x)) out.push("partenza");
-    if (!ris.some(r => r.slice(1).some(o => (o.c || "").includes("t")))) out.push("fair");
-    if (ris.some(r => { const b = r.filter(o => o.b !== undefined); if (r[0].b === undefined || b.length < r.length || r[0].fin === null || r[0].dsq) return false;
-      const ultimo = b.every(o => o === r[0] || o.b < r[0].b), p = torPunti(r)[0]; return ultimo && p <= 3; })) out.push("rimonta");
-    if (io.every(o => !o.pp && !o.g && !o.dsq)) out.push("pulito");
-    return out;
+    return bacDettaglio(T, ris).filter(d => d.ok).map(d => d.id);
   }
   function bacCoppa(tipo, pos){ if (pos < 1 || pos > 3) return null; const c = bac().coppe[tipo] || (bac().coppe[tipo] = [0, 0, 0]); c[pos - 1]++; return ["oro", "argento", "bronzo"][pos - 1] + ": " + BAC_COPPE[tipo]; }
   function bacTorneo(T, pos){ /* a torneo chiuso: coppa (torneo libero o finale) e premi; torna le righe «nuovo in bacheca» */
@@ -2273,7 +2287,7 @@
     const pos = torSerie(torRisV(tor)).findIndex(x => x.i === 0) + 1, mer = modo === "carriera" ? ([6, 4, 3, 2][pos - 1] || 0) + (tor.ris.every(r => !r[0].pp && !r[0].g && !r[0].dsq) ? 1 : 0) : 0;
     const old = progress.torneoFatto || { pos: 9, mer: 0 };
     progress.torneoFatto = { pos: Math.min(pos, old.pos), mer: Math.max(mer, old.mer) }; // il migliore di sempre, piazzamento e meriti
-    tor.fine = { pos, mer, nuovi: tor.all ? [] : bacTorneo(tor, pos) }; delete progress.torneo; /* voce 128: la bacheca */
+    tor.fine = { pos, mer, nuovi: tor.all ? [] : bacTorneo(tor, pos), perche: tor.all ? [] : bacPerche(tor, torRisV(tor)) }; delete progress.torneo; /* voce 128: la bacheca */
     if (tor.finale) albAgg(tor, pos);
     if (tor.finale){ const f = progress.finaleFatta; progress.finaleFatta = { pos: f ? Math.min(f.pos, pos) : pos }; if (modo === "carriera"){ delete progress.finale; finChiudiSp(); } } // 1.3.7: la finale; 1.3.83: poi gli sponsor
     if (tor.st !== undefined && progress.stagione && !progress.stagione.fine) stChiudiTappa(tor);
@@ -2455,7 +2469,7 @@
       + (!tor && !inSt && !T.finale && !T.fine && finAperta() || T.fine && inSt && finAttesa() ? `<button id="finApri">${finAttesa() ? "Corri la finale" : "La finale"}</button>` : "") // 1.3.7; 1.3.83: subito dopo l'ultima tappa
       + (T.finale && T.fine && spAttivo() ? `<button id="finSp">Lo sponsor</button>` : ""); /* 1.3.83: le offerte arrivate dopo la finale */
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">${inSt ? "Tappa " + (T.st + 1) + " di " + ST_N : T.finale ? "La finale" : "Torneo"}</h2><span>${fa ? "codice " + escH(fa.codice) + (T.fine || k ? " · " : "") : ""}${T.fine ? "finito" : k ? "dopo la regata " + k + " di " + torN(T) : ""}</span></div>
-      ${nota ? `<p class="manca">${nota}</p>` : ""}${fine}${T.fine && T.fine.nuovi && T.fine.nuovi.length ? `<p class="st-p" id="bacNuovi"><b>Nuovo in bacheca:</b> ${T.fine.nuovi.join("; ")}.</p>` : ""}${notaFin}${notaAm}${testa}${nomeIn}${tab}
+      ${nota ? `<p class="manca">${nota}</p>` : ""}${fine}${T.fine && T.fine.nuovi && T.fine.nuovi.length ? `<p class="st-p" id="bacNuovi"><b>Nuovo in bacheca:</b> ${T.fine.nuovi.join("; ")}.</p>` : ""}${T.fine && T.fine.perche && T.fine.perche.length ? `<p class="st-p" id="bacPerche"><b>Premi del torneo:</b><br>${T.fine.perche.join("<br>")}</p>` : ""}${notaFin}${notaAm}${testa}${nomeIn}${tab}
       <div class="row">${T.fine ? `<button class="primary" id="torMenu">Torna al menu</button><button id="torRivali">I rivali</button>${stBtn}${btnAm}${fa ? "" : `<button id="torBac">Bacheca</button>`}`
         : `${aspetta ? btnAm : `<button class="primary" id="torGo">${k ? "Corri la regata " + (k + 1) : inSt ? "Inizia la tappa" : "Inizia il torneo"}</button>${btnAm}`}${tor || T.finale && finAttesa() ? `<button id="torRit">Ritirati dal${inSt ? "la tappa" : " torneo"}</button>` : ""}<button id="torRivali">I rivali</button>${stBtn}${!tor && !fa ? `<button id="torBac">Bacheca</button>` : ""}${T.finale && !tor && !fa && modo === "libero" ? `<button id="finAmico">Con un amico</button>` : ""}<button id="torMenu">${inGioco ? "Menu" : "Chiudi"}</button>`}</div>`;
     const chiudi = () => $("torDlg").close();

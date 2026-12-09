@@ -10,7 +10,7 @@
   const SES_KEY = { ArrowLeft: "←", ArrowRight: "→", ArrowUp: "↑", ArrowDown: "↓", " ": "spazio", cazza: "W(cazza)", lasca: "S(lasca)", q: "Q(vista)" }; // solo i tasti del gioco
   const SES_CNT = [["tacks", "virata"], ["gybesC", "strambata"], ["gybesV", "strambata_vela_aperta"], ["capsizes", "scuffia"], ["markIdx", "boa"]];
   const sesNuova = () => ({ on: false, offAt: null, pause: 0, start: null, set0: "", lines: [], t: 0, sim: 0, nextS: 0, dirty: false, flash: 0, marks: [], cnt: {}, andT: {}, msgN: {}, msgT: {}, stepT: {}, stepName: {}, L: null,
-    auto: false, taglio: 0, pz: 0, p0: 0, ult: 0, nome: "", quando: "", sit: "", marc: "" }); // da auto in poi: registrazione automatica di regata (1.0.60)
+    auto: false, taglio: 0, pz: 0, p0: 0, ult: 0, nome: "", quando: "", sit: "", marc: "", torn: "" }); // da auto in poi: registrazione automatica di regata (1.0.60)
   const ses = sesNuova();
   const sesTs = () => ses.auto && R ? R.t : ses.t; // registrazione automatica: t = secondi di regata (negativi prima del via)
   const sesT = () => sesTs().toFixed(ses.auto ? 2 : 1); // automatica: centesimi, perché le righe sono 10 al secondo
@@ -208,7 +208,7 @@
   "#  V t nome tws coperta%   (dalla 1.3.57) il vento vero nel punto di un avversario, in nodi con raffiche e salti ma senza il cono d'ombra, e il vento che il cono gli toglie; una riga al secondo",
   "#  D t nome virata|partenza N   (dalla 1.3.57, regate di Deriva) l'avversario rimanda la virata (N-esimo rinvio di questo bordo) o la partenza (N-esimo rinvio) perché ha una barca sulla strada",
   "#  E zona nome1 deve_spazio nome2 [18.3]   (dalla 1.3.49, regate di Deriva) nome1 deve lo spazio alla boa a nome2 (regola 18); zona_fine nome1 nome2 quando il debito finisce",
-  "#  E marca nome / marca_fine nome   (dalla 1.3.50, ultima regata del torneo) il rivale comincia o smette di marcarti di bolina (docs/PROPOSTA-MARCATURA.md); dalla 1.4.18 l'intestazione ha la riga «# marcatura: …» col rivale assegnato (o «nessun marcatore assegnato»), anche se poi non marca mai",
+  "#  E marca nome / marca_fine nome   (dalla 1.3.50, ultima regata del torneo) il rivale comincia o smette di marcarti di bolina (docs/PROPOSTA-MARCATURA.md); dalla 1.4.19 l'intestazione di ogni regata di torneo ha anche «# torneo: …» (regate già registrate e, per i quattro premi, sì o no col motivo, sulle regate fatte prima di questa); dalla 1.4.18 l'intestazione ha la riga «# marcatura: …» col rivale assegnato (o «nessun marcatore assegnato»), anche se poi non marca mai",
   "#  E coperta nome da nome2 N%   (dalla 1.2.25, solo nel torneo) nel cono d'ombra di nome2 con più del 10% di vento tolto da 2 s; libera nome quando ne esce",
   "#  Q t testo   motivo di una penalità, la stessa voce dell'elenco a fine regata",
   "#  L t lezione.passo «titolo»   passo di lezione mostrato",
@@ -318,7 +318,7 @@
     const testo = ["# SCUOLA DI VELA - registrazione di regata, formato 3",
       "# gioco " + VERSIONE + " · " + ses.nome + " · inizio " + ses.quando + " · pezzo " + ses.pz + (fine ? " (" + fine + ")" : "") + " · da t=" + ses.p0.toFixed(1) + " a t=" + ses.ult.toFixed(1) + " (secondi di regata)",
       ...(nomeGet().trim() ? ["# giocatore: " + nomeGet().trim()] : []), // 1.2.33
-      "# impostazioni all'inizio: " + ses.set0, "# " + ses.sit, ...(ses.marc ? ["# " + ses.marc] : []),
+      "# impostazioni all'inizio: " + ses.set0, "# " + ses.sit, ...(ses.marc ? ["# " + ses.marc] : []), ...(ses.torn ? ["# " + ses.torn] : []),
       "# marcatori fin qui: " + (ses.marks.map(m => "M" + m.n + " a " + regClock(m.t)).join(" · ") || "nessuno"),
       ...SES_LEGENDA, ...REG_LEGENDA, ...ses.lines, ""].join("\n");
     regAggiungi({ id: ses.start.getTime() + "-" + ses.pz, reg: ses.start.getTime(), n: ses.pz, fine, quando: ses.quando, nome: ses.nome, file, testo });
@@ -334,6 +334,7 @@
     const d = ses.start = new Date();
     Object.assign(ses, { auto: true, set0: sesSet(), taglio: PEZZO_0, pz: 1, p0: R.t, ult: R.t, nome: sesModeName(), quando: p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()),
       sit: "barche: " + R.boats.map(b => regNome(b) + (b.sigla && b.sigla !== b.name ? " = " + b.name : "") + (b.char ? " (" + b.char + ")" : "")).join(", "),
+      torn: R.tor && !R.all && typeof tor !== "undefined" && tor ? (tor.ris && tor.ris.length ? "torneo (1.4.19): " + tor.ris.length + " regate già registrate prima di questa; " + bacPerche(tor, torRisV(tor)).join(" · ") : "torneo (1.4.19): prima regata, nessun premio ancora deciso") : "",
       marc: R.marca === undefined ? "" : "marcatura (1.4.18): " + (R.marca ? regNome(R.boats[R.marca]) + " è il rivale che ti marca di bolina in questa regata (eventi marca / marca_fine)" : "nessun marcatore assegnato (non è l'ultima regata del torneo, o nessun rivale decide la classifica)") });
     sesBase(); ses.on = true; sesEv("registrazione_automatica"); sesMarksUi();
   }
