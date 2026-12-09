@@ -28,4 +28,19 @@
 
 **Criteri:** mutanti presi almeno 90%: gruppi a e b insieme, sui primi mutanti scritti, 18 su 18 (a, dopo la correzione dell'uscita) e 12 su 16 (b, distacchi compreso): 30 su 34, **88%, sotto la soglia** (i 4 non presi sono `431a` e `regola17` nei due browser). Dopo il secondo mutante della `431a` e il rinforzo di `regola17`: 34 su 34. Neutre verdi **100%**. Gioco (`js/`, `index.html`) **non cambiato**.
 
-**Resta:** gruppi c (lezioni ed esami) e d (disegno, schermate, suoni, menu), circa 60 collaudi; Sonnet, stesse regole.
+## Esito dei gruppi c e d (9 dicembre 2026, Sonnet; fermata 2)
+
+**Fatto:** 29 collaudi con un mutante e una neutra (`v170c-`: quiz, rivedere, esame_nuove, carriera_esame, esercizi_regata, lezione_salti, stare_fermi, ordine_scuola, ricomincia; `v170d-`: schermate, riquadro_regata, riquadro_bandiere, suoni, suoni_si_sentono, suoni_zoom, menu, menu_livelli, nomi, pulsanti, vista, campo_q, freccia, segnali_deriva, scuffia_arrivo, orologio_giri, errore_file, nomi_rivali, suggerimento, laboratorio). Mutanti scritti dai criteri in testa, controllati che si applichino (uno no, corretto prima del lancio). Giri: 48273752469 (c), 48279032086 e 48281017533 (d), 48300730369 e 48300737659 (rifacimenti), 48322959363. Fuori dai gruppi, di proposito: `etichette` (metro sul numero di disegni, 10 minuti), `fantasma` (nessun criterio scritto), i collaudi di fisica; `lezioni`, `esame`, `deriva_lezioni`, `pannello_lezioni`, `pilota_lezioni`, `pannello`, `moviola` avevano già le righe.
+
+**Neutre:** verdi in tutti, nei due browser (`suoni_si_sentono` solo Chromium: in Firefox senza schermo l'audio resta sospeso), dopo la correzione qui sotto.
+
+**Mutanti presi:** 27 collaudi su 29 al primo mutante buono, nei due browser. Non presi:
+- **`lezione_salti`** (mutante 1: limite di virate in `fatto` a 99): **mutante incompleto, non collaudo cieco.** La bocciatura di chi vira sugli scarsi sta in tre punti (`fatto`, `es.prima`, «Hai virato più di 2 volte» in `saltoEsFallito`). Il mutante 2 ne spegneva due. Il **3 (scritto dopo aver visto i giri, dichiarato)** cambia la costante `virate` e spegne `es.prima`: preso nei due browser (L1, pilota B).
+- **`esercizi_regata`** (C1 «Parti veloce», soglia 3,5 nodi tolta in `fatto` e in `fallito`, mutante 1 e 2): **non preso in nessuno dei due browser, in tutti e due i mutanti. Il collaudo non vede il mutante.** Causa: il pilota che sbaglia C1 («tardi») sbaglia sul tempo (taglia dopo 5 s, 0 su 10), non sulla velocità; chi completa è sempre veloce (R6 controlla la velocità solo su di loro). Nessun pilota taglia la linea in tempo ma piano.
+
+**Proposta per rinforzare `esercizi_regata`** (da approvare, non fatta): un pilota «piano» per C1 che parte vicino alla linea e cazza solo al via (come dice l'intestazione, E2), oppure, più semplice e deterministico, un controllo diretto di `esercizio.fatto` con un `es` costruito a mano (taglio a 3 s e 2 nodi → falso; a 3 s e 4 nodi → vero). Soglia: boccia il mutante 1 e il 2 in tutti e due i browser.
+
+**Difetto dello strumento trovato (e corretto):** `riquadro_bandiere`, `campo_q` e `freccia` confrontano con una versione vecchia con `git archive` dalla cartella della copia, che sta dentro `tests/output/`: l'archivio dava vuoto, e anche la neutra cadeva. Ora `controprove.py` lancia i collaudi con `GIT_DIR` del repository. Un mio errore nel mezzo (un commento a metà riga che si mangiava il codice) ha fatto fallire subito un giro intero (nessun risultato): corretto, riprovato in locale.
+
+**Criteri:** mutanti presi almeno 90%: 28 su 29 collaudi (97%); neutre verdi 100%. Gioco (`js/`, `index.html`) non cambiato.
+
