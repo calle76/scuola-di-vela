@@ -2,17 +2,20 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 9 dicembre 2026, mattina (gioco alla **1.4.17**, tag `v1.4.17`; oggi solo `tests/`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 9 dicembre 2026, sera (gioco alla **1.4.19**, tag `v1.4.18`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **9 dic mattina: voce 170 (controprove), passo 1 e gruppi a-b** (`PROPOSTA-VOCE-170.md` «Esito»; solo `tests/`, gioco invariato). Giro nuovo `controprove.yml` (un lavoro per collaudo e browser; prova dello strumento giusta). 17 collaudi con mutante e neutra: neutre tutte verdi; mutanti 30 su 34 (88%, sotto la soglia del 90%). **Trovato un difetto dei collaudi:** otto uscivano sempre con 0 anche con «FALLITO», e il giro li segnava OK; corretti. Solo uno nascondeva un rosso vero: `sei_barche` (N2, accettato da Ale alla 1.2.38; N4 tempo), ora fra i noti. Nuovo `controllo_uscite.py` fra i controlli di ogni push (sette). Non presi: `431a` (mutante equivalente: c'è anche la V138; un secondo mutante è preso) e `regola17` (non distingueva più la correzione della 98: **rinforzato** su richiesta di Ale, ora confronta col gioco a correzione spenta: 0 contatti contro 5, mutante preso).
-- **8 dic sera:** 1.4.17 (rivali sul triangolo); 1.4.16 (167 B1, il rivale coperto vira o poggia); `triangolo` T2b/D1 difetto vecchio; da confermare prima di toglierli dai noti `avversari_deriva` (Chromium), `regola18` e `partenze` (Firefox). Voce 137 tappa 2 non entra (C6), sospesa (Ale).
-- **Prima, 7-8 dic (dettaglio in `CHANGELOG.md` e nelle proposte):** 1.4.15 carattere del rivale della persona (167 A); 167 B2-B4 ferme; 1.4.13 rivali prima del via a stati, 1.4.14 pulizia; 1.4.10-1.4.11 memoria di chi ha la precedenza e di chi cede (114). **Boe della 114 ferme** (Ale, 8 dic: passo 1 «rallenta» non entrato, `PROPOSTA-VOCE-114-BOE.md`). **Aperto:** `collaudo_non_partite.py` regata 2, esperti, seme 12 (Firefox: la Rossa scarta 40 s fino a 120 m oltre lo spillo); suono H5 rosso una volta su due in Chromium (picco +1 dB). Da tenere d'occhio giocando: più rivali mure a dritta sulla linea.
+- **9 dic sera (gioco alla 1.4.19, tag `v1.4.18` messo; il tag della 1.4.19 dopo i giri verdi):** **1.4.18**: la registrazione scrive chi è il marcatore assegnato (riga `# marcatura`). **1.4.19 (voce 172)**: la classifica finale del torneo e la testa di ogni registrazione dicono, per ognuno dei quattro premi, sì o no e il motivo (`PROPOSTA-PREMI-PERCHE.md`, `collaudo_premi_perche.py`, controprove `v172-`); i premi assegnati restano identici. Origine: nel torneo di Ale senza colpe né penalità «niente nuovi» in bacheca; **non riprodotto** (6 tornei puliti col pilota hanno dato i premi; il ricaricamento fra regate non perde le righe). **Ale ripete un torneo il 10 dic e guarda la riga «Premi del torneo».**
+- **`sei_barche` N2 sistemato** (elenco uguale in 2 giri su PC e 2 su GitHub: 7 regate su 200; noti riscritti; causa: regate nella stessa pagina con `evaluate` separati).
+- **Rigiudicatore col vento vero** (`PROPOSTA-RIGIUDICA-VENTO-VERO.md`, Esito): il vento non spiega i disaccordi (120 su 153 uguali, vero o costante); il caso 14:32 a 16,7 s non era un disaccordo (era la giuria vecchia); resta aperto il 17:56 a 456,6 s (registrato Verde 16, rigiudicato Rossa 10) e 33 disaccordi su 153: il rigiudicatore non è un riferimento esatto.
+- **Voce 170, resto (proposta scritta, aspetta il via):** 31 collaudi senza nessuna controprova su 126, in quattro gruppi (`PROPOSTA-VOCE-170-RESTO.md`); `collaudo_contatori` rosso dalla 1.4.1 (zig-zag, campionamenti diversi), fuori da ogni giro.
+- **Idee nuove di Ale (9 dic):** i rivali si marcheranno fra loro e il Coach consiglierà al giocatore di marcare (`DECISIONI.md`, voce 101); voce 171: prova con venti AROME/PredictWind (licenze e scala da verificare).
+- **Regate di Ale del 9 dic** (14:12, 14:32, 17:56, 18:19: 3°, 1°, 2°, 3°; nessun contatto con colpa sua; quella delle 18:01 non è sua): lette in `OSSERVAZIONI-GIOCANDO.md`. Scontri non troppi (2-3 a regata contro 5 del 4-6 dic); la coppia Rossa-Verde incollata alle 17:56 è il difetto noto.
+- **Prima, 8-9 dic mattina:** 1.4.17 (rivali sul triangolo); voce 170 gruppi a-d chiusi; `esercizi_regata` rinforzato; 1.4.16 e 167 B1; boe della 114 ferme.
 - **Piano in fasi (Ale, 1° dic):** `DA-FARE.md`, dalla prima riga della prima fase aperta.
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, bacheca, con un amico zonale, nazionale e finale col fantasma, stagione, finale, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
-- **Fermi o lasciati così (Ale):** oss. 147; oss. 150 (rara); voce 87 con la 88 (onde); partenze anticipate (fonte F147).
-- **GitHub (risposte date il 30 nov):** progetto pubblico, si può copiare ma non modificare; nessuna notifica per fork o copie.
+- **Fermi o lasciati così (Ale):** oss. 147; oss. 150 (rara); voce 87 con la 88 (onde); partenze anticipate (fonte F147); voce 137 tappa 2 sospesa (C6).
 
 ## Cosa aspetta Ale
 
