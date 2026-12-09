@@ -223,9 +223,16 @@ CONTROPROVE = [
     ("v170c-carriera_esame-neu", "neutra", ["collaudo_carriera_esame.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170c-esercizi_regata-mut", "mutante", ["collaudo_esercizi_regata.py"], [("!!es.taglio && !es.ocs0 && es.taglio.t <= 5 && es.taglio.v > 3.5", "!!es.taglio && !es.ocs0 && es.taglio.t <= 5 && es.taglio.v > 0")], None,
      "E2: l'esercizio C1 («Parti veloce») passa anche tagliando la linea a bassa velocità"),
+    # scritta DOPO il giro 48273752469, dichiarato: il mutante 1 non cambiava niente, perché «piano» (sotto 3,5 nodi) boccia l'esercizio anche in fallito; questo spegne tutte e due
+    ("v170c-esercizi_regata-mut2", "mutante", ["collaudo_esercizi_regata.py"], [("es.taglio.t <= 5 && es.taglio.v > 3.5", "es.taglio.t <= 5 && es.taglio.v > 0"), ("es.taglio.v <= 3.5 ? \"Hai tagliato", "es.taglio.v <= 0 ? \"Hai tagliato")], None,
+     "E2: C1 («Parti veloce») passa anche tagliando la linea piano, in fatto e in fallito"),
     ("v170c-esercizi_regata-neu", "neutra", ["collaudo_esercizi_regata.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170c-lezione_salti-mut", "mutante", ["collaudo_lezione_salti.py"], [("(es.virate || 0) <= SALTO_ES.virate", "(es.virate || 0) <= 99")], None,
      "L1: l'esercizio «Vai verso il salto» non boccia più chi vira a ogni scarso"),
+    # scritta DOPO il giro 48273752469, dichiarato: il mutante 1 non cambiava niente, perché la bocciatura di chi vira sugli scarsi sta anche in saltoEsFallito (es.prima);
+    # questo spegne tutte e due i punti (conteggio delle virate in fatto e es.prima in fallito)
+    ("v170c-lezione_salti-mut2", "mutante", ["collaudo_lezione_salti.py"], [("(es.virate || 0) <= SALTO_ES.virate", "(es.virate || 0) <= 99"), ("&& !es.prima) es.prima = Math.round(dLay);", "&& false) es.prima = Math.round(dLay);"), ("&& !es.prima && (es.virate", "&& (es.virate")], None,
+     "L1: né il conteggio delle virate né la virata prima della layline bocciano più l'esercizio"),
     ("v170c-lezione_salti-neu", "neutra", ["collaudo_lezione_salti.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170c-stare_fermi-mut", "mutante", ["collaudo_stare_fermi.py"], [("const FERMI_S = 30, FERMI_R = 8, FERMI_KN = 1;", "const FERMI_S = 30, FERMI_R = 80, FERMI_KN = 9;")], None,
      "F2: il cerchio da 80 m e la soglia a 9 nodi: «Stare fermi» si completa senza toccare la scotta"),
