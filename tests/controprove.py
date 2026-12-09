@@ -233,6 +233,9 @@ CONTROPROVE = [
     # questo spegne tutte e due i punti (conteggio delle virate in fatto e es.prima in fallito)
     ("v170c-lezione_salti-mut2", "mutante", ["collaudo_lezione_salti.py"], [("(es.virate || 0) <= SALTO_ES.virate", "(es.virate || 0) <= 99"), ("&& !es.prima) es.prima = Math.round(dLay);", "&& false) es.prima = Math.round(dLay);"), ("&& !es.prima && (es.virate", "&& (es.virate")], None,
      "L1: né il conteggio delle virate né la virata prima della layline bocciano più l'esercizio"),
+    # scritta DOPO il giro 48300730369, dichiarato: anche il mutante 2 era incompleto, la bocciatura sta in tre punti (fatto, es.prima e «Hai virato più di 2 volte» in saltoEsFallito); questo cambia la costante (virate 2 → 99, vale per fatto e fallito) e spegne es.prima
+    ("v170c-lezione_salti-mut3", "mutante", ["collaudo_lezione_salti.py"], [("virate: 2, tMax: 300", "virate: 99, tMax: 300"), ("&& !es.prima) es.prima = Math.round(dLay);", "&& false) es.prima = Math.round(dLay);"), ("&& !es.prima && (es.virate", "&& (es.virate")], None,
+     "L1: né il limite di virate né la virata prima della layline bocciano più l'esercizio (in nessuno dei tre punti)"),
     ("v170c-lezione_salti-neu", "neutra", ["collaudo_lezione_salti.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170c-stare_fermi-mut", "mutante", ["collaudo_stare_fermi.py"], [("const FERMI_S = 30, FERMI_R = 8, FERMI_KN = 1;", "const FERMI_S = 30, FERMI_R = 80, FERMI_KN = 9;")], None,
      "F2: il cerchio da 80 m e la soglia a 9 nodi: «Stare fermi» si completa senza toccare la scotta"),
