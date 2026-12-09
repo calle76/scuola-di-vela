@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.18 — La registrazione dice chi è il marcatore (Ale, 9 dic)
+
+- **Perché (Ale, 9 dic, regata delle 18:19):** il commento finale parlava di marcatura ma nel file non c'era modo di sapere se un marcatore fosse stato assegnato: l'evento `marca` compare solo quando la marcatura comincia.
+- **Cosa cambia (`js/registratore.js`, solo il testo del file):** nell'intestazione di ogni pezzo una riga `# marcatura (1.4.18): …` col rivale assegnato nell'ultima regata del torneo, oppure «nessun marcatore assegnato»; nelle regate fuori dal torneo la riga non c'è. Gli eventi `marca` e `marca_fine` restano come prima. Nessun effetto in acqua: motore, rivali e giuria invariati.
+- **Collaudi:** da confermare nel giro; il riferimento al bit resta la v1.4.17 (regate identiche, cambia solo il testo del file).
+
 ## 1.4.17 — I rivali prendono l'arrivo dal lato giusto, sul triangolo (voce 169 C)
 
 - **Perché (Ale, 8 dic: «correggere triangolo»):** `collaudo_triangolo` T2b/D1 era rosso in 9 giri completi su 23 (Firefox dalla 1.3.87, poi anche Chromium: 14 su 16 contro la soglia del 90%). Prima ipotesi (la strada che manca all'arrivo contata solo in direzione del vento, senza lo spostamento di lato) **provata e scartata**: D1 identico e D1b dopo la boa 2 da 51/55 a 14/55; tolta. **Causa vera:** sull'ultimo lato ogni rivale puntava a `startX × 0,8`, il suo posto di partenza, come sul bastone; sul triangolo l'arrivo si prende dalla boa 2, 120 m di lato, e chi era partito dall'altra parte faceva fino al 40% di strada in più quasi parallelo alla linea (seme 9: Elena si avvicinava alla linea a un terzo della velocità del giocatore, distacco letto 5,6 s contro 2,2 veri). Il distacco mostrato era giusto per come è definito; sbagliata era la rotta dei rivali.
