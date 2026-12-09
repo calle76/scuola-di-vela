@@ -8,6 +8,8 @@ Gioco 1.4.18 → 1.4.19. Cambia solo il testo della classifica finale e della re
 
 Misurato il 9 dic con un pilota in torneo (4 regate di fila, fino alla classifica): su 25 tornei, i 6 senza colpe né penalità hanno dato tutti e due i premi; la lettera «colpa tua» corrisponde alle righe «Tu, contatto con…». **Il caso di Ale non è riprodotto.** Una prova con la pagina ricaricata a metà torneo non vale: dopo il ricaricamento le regate 3 e 4 vanno diversamente, quindi non confrontabili. Non sappiamo se è un difetto del gioco, del salvataggio dopo ore, o altro.
 
+**Aggiunta (9 dic sera):** Ale ha giocato le quattro regate in momenti diversi, ricaricando la pagina fra una e l'altra. Controllato in Chromium (2 tornei, uno senza colpe e uno con una colpa alla regata 2): le righe del torneo (`tor.ris`) dopo il ricaricamento sono **identiche** a prima, comprese le lettere di colpa e le penalità. Il ricaricamento fra due regate completate non perde dati; resta da provare il ricaricamento **a regata in corso o a regata finita ma non ancora registrata** (`torAperta`), che potrebbe perdere o rigiocare una regata. Il caso di Ale non è ancora spiegato.
+
 ## Proposta
 
 1. `bacPremi` oltre agli id dei premi restituisce, per ognuno dei quattro (Partenza perfetta, Fair play, Rimonta, Senza penalità), **sì o no e il motivo**: per esempio «Fair play: no, contatto con colpa tua alla regata 2», «Senza penalità: sì, 0 punti e 0 giri in 4 regate», «Partenza perfetta: no, la migliore è stata a 3,2 s dal via». I motivi si leggono dalle stesse righe che decidono i premi, non da un secondo conto.
