@@ -42,5 +42,7 @@
 
 **Difetto dello strumento trovato (e corretto):** `riquadro_bandiere`, `campo_q` e `freccia` confrontano con una versione vecchia con `git archive` dalla cartella della copia, che sta dentro `tests/output/`: l'archivio dava vuoto, e anche la neutra cadeva. Ora `controprove.py` lancia i collaudi con `GIT_DIR` del repository. Un mio errore nel mezzo (un commento a metà riga che si mangiava il codice) ha fatto fallire subito un giro intero (nessun risultato): corretto, riprovato in locale.
 
+**Rinforzo fatto (Ale: «fallo qui», 9 dic):** `collaudo_esercizi_regata.py` ha il controllo **R8**: il criterio di C1 su 6 casi costruiti a mano (2 e 3,4 nodi: no; 6 s: no; in anticipo: no; 4 nodi a 3 s e 3,6 a 5 s: sì); passa sul gioco vero. Giro 48328771212: mutante 1 e 2 **presi** nei due browser (R8), neutra verde. **Criteri finali: mutanti 29 collaudi su 29 (100%) dopo i secondi mutanti dichiarati; neutre verdi 100%.** Voce 170 chiusa.
+
 **Criteri:** mutanti presi almeno 90%: 28 su 29 collaudi (97%); neutre verdi 100%. Gioco (`js/`, `index.html`) non cambiato.
 
