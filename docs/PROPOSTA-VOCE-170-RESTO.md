@@ -33,6 +33,10 @@ Gli stessi passi dei gruppi a-d (un mutante scritto dai criteri in testa al coll
 - I collaudi lunghi (`avversari_deriva`, `registrazioni_ricche`) possono sforare il tempo del lavoro: si fa una variante `--veloce` solo se esiste già.
 - Il lavoro di Claude (scrivere 31 mutanti dai criteri) è la parte lunga; Sonnet basta, con revisione di Opus solo per il gruppo f.
 
+## `collaudo_contatori`: la causa (9 dic 2026, letta, non rimisurata)
+
+Non è una regressione: già alla 1.4.1 (4 dic) il C1 «non passato per gli zig-zag» è dichiarato nel `CHANGELOG.md` e in `PROPOSTA-VOCE-114A.md` (totali uguali, 363 contro 363; 23 rivali su circa 190 con uno zig-zag in più o in meno). Il 9 dic: 8 regate, contatti, partenze anticipate e zig-zag prima del via nei totali 39 (gioco) contro 36 (file); 2 rivali su 8 diversi (zzPre 3 contro 2, zz 5 contro 3). **Causa probabile (da misurare):** il gioco conta i cambi di «cede a X» a ogni passo di 1/60 s, il lettore dal file li conta sulle righe B (una al secondo per barca): due tempi di campionamento diversi danno episodi un po' diversi ai bordi della finestra di 10 s. Non è in nessun giro, quindi nessuno l'ha mai visto rosso. **Proposta (non fatta, la soglia non si cambia senza dirlo):** C1 resta «uguali» per contatti e partenze anticipate; per gli zig-zag il criterio diventa «totale entro ±10% e ogni rivale entro ±2» (**soglia nuova, scelta dopo aver visto 39/36 e 3/2, 5/3**), oppure il gioco conta sullo stesso campionamento del file. Se l'esito è rimandato, il collaudo va nei noti come «accettato» con questa riga. Decide Ale quale delle due.
+
 ## Cosa serve da Ale
 
 Il via, dopo i fix già in corso. Ordine consigliato: h (con la causa di `contatori`), poi g, e, f.
