@@ -1,0 +1,119 @@
+# Controprove dei collaudi su GitHub Actions (voce 170, docs/PROPOSTA-VOCE-170.md, 9 dicembre 2026).
+# Lancia tests/controprove.py per un gruppo di righe (per esempio v170a): un lavoro per collaudo e browser (mutante e neutra insieme),
+# al massimo 18 lavori insieme (GitHub ne fa girare circa 20). Con «prova» (di norma sì) c'è anche la prova dello strumento:
+# un mutante vero preso, una neutra verde, un mutante finto NON preso. Solo a mano (gh workflow run controprove.yml -f gruppo=v170a).
+# Non scrive niente nel repository e non usa chiavi né password; il gioco vero non si tocca (le modifiche stanno in copie dentro tests/output/).
+name: Controprove
+
+on:
+  workflow_dispatch:
+    inputs:
+      gruppo:
+        description: "Inizio dell'id delle righe da lanciare (per esempio v170a); un lavoro per collaudo"
+        type: string
+        default: "v170a"
+      browser:
+        description: "Browser, in JSON (per esempio [\"chromium\"]); di norma tutti e due"
+        type: string
+        default: '["chromium", "firefox"]'
+      prova:
+        description: "Anche la prova dello strumento (vero preso, neutra verde, finto non preso)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controprove-${{ github.ref }}-${{ inputs.gruppo }}
+  cancel-in-progress: true
+
+jobs:
+  elenco:
+    name: Collaudi del gruppo
+    runs-on: ubuntu-24.04
+    outputs:
+      collaudi: ${{ steps.m.outputs.collaudi }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env:
+          GRUPPO: ${{ inputs.gruppo }}
+        run: |
+          c=$(python3 tests/controprove.py --matrice "$GRUPPO")
+          echo "collaudi: $c"
+          echo "collaudi=$c" >> "$GITHUB_OUTPUT"
+
+  controprove:
+    needs: elenco
+    name: ${{ matrix.collaudo }} ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        collaudo: ${{ fromJSON(needs.elenco.outputs.collaudi) }}
+        browser: ${{ fromJSON(inputs.browser) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.19.2"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Playwright 1.60.0 e i browser (come tests/prepara_ambiente.sh)
+        run: |
+          python -m venv .venv-collaudi
+          .venv-collaudi/bin/pip install --quiet "playwright==1.60.0"
+          .venv-collaudi/bin/playwright install --with-deps chromium firefox
+      - name: ffmpeg (per i collaudi dei suoni)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Controprove
+        env:
+          BROWSER: ${{ matrix.browser }}
+          C: ${{ matrix.collaudo }}
+        run: |
+          set +e
+          .venv-collaudi/bin/python tests/controprove.py --solo "$C" 2>&1 | tee riepilogo.txt
+          esito=${PIPESTATUS[0]}
+          { echo "### $C ${{ matrix.browser }} (uscita $esito)"; echo '```'; grep -E "^(OK|SBAGLIATA)|RIEPILOGO|NON PRESI" riepilogo.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $esito
+      - name: Uscite complete come allegato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: controprove-${{ matrix.collaudo }}${{ matrix.browser }}
+          path: |
+            riepilogo.txt
+            tests/output/controprove/
+          retention-days: 30
+          if-no-files-found: warn
+
+  prova:
+    if: inputs.prova
+    name: Prova dello strumento
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Playwright 1.60.0 e Chromium
+        run: |
+          python -m venv .venv-collaudi
+          .venv-collaudi/bin/pip install --quiet "playwright==1.60.0"
+          .venv-collaudi/bin/playwright install --with-deps chromium
+      - name: Prova
+        run: |
+          set +e
+          .venv-collaudi/bin/python tests/controprove.py --prova 2>&1 | tee riepilogo.txt
+          esito=${PIPESTATUS[0]}
+          { echo "### Prova dello strumento (uscita $esito)"; echo '```'; grep -E "^(OK|SBAGLIATA)|PROVA DELLO" riepilogo.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $esito

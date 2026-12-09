@@ -12,9 +12,12 @@
 #      .venv-collaudi/bin/python tests/controprove.py --parallelo 3   fino a 3 insieme
 #      .venv-collaudi/bin/python tests/controprove.py --solo giri     solo le righe il cui id contiene «giri»
 #      .venv-collaudi/bin/python tests/controprove.py --elenco        stampa la tabella senza lanciare niente
+#      .venv-collaudi/bin/python tests/controprove.py --solo a-,b-   più filtri, separati da virgole (voce 170)
+#      .venv-collaudi/bin/python tests/controprove.py --matrice v170a  i collaudi del gruppo in JSON (per il lavoro di GitHub, controprove.yml)
+#      .venv-collaudi/bin/python tests/controprove.py --prova     prova dello strumento: un mutante vero, una neutra, un mutante finto (deve risultare non preso)
 #      --tieni lascia le copie (di norma si cancellano, salvo quelle con un esito diverso dall'atteso)
 # Esce con 1 se una controprova non dà l'esito atteso.
-import concurrent.futures, datetime, os, pathlib, shutil, subprocess, sys, time
+import concurrent.futures, datetime, json, os, pathlib, shutil, subprocess, sys, time
 import sorgente
 
 QUI = pathlib.Path(__file__).resolve().parent
@@ -148,6 +151,44 @@ CONTROPROVE = [
     ("f16n-derlez", "neutra", ["collaudo_deriva_lezioni.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("f16n-panlez", "neutra", ["collaudo_pannello_lezioni.py"], [NEUTRA_HTML], None, "commento nella pagina"),
     ("f16n-finale", "neutra", ["collaudo_finale.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    # 9 dic 2026 (voce 170, docs/PROPOSTA-VOCE-170.md), gruppo a: salvataggi e carriera. Un mutante e una neutra per collaudo, scritti dai criteri
+    # in testa al collaudo (non da come è fatto) prima di lanciarli. Si lanciano a gruppi su GitHub (.github/workflows/controprove.yml, un lavoro per collaudo e browser).
+    ("v170a-ricarica-mut", "mutante", ["collaudo_ricarica.py"], [("if (v && v in SUONI_LIV) suoniLiv = v;", "if (false && v in SUONI_LIV) suoniLiv = v;")], None,
+     "la scelta «Suoni» non si ricorda dopo F5"),
+    ("v170a-ricarica-neu", "neutra", ["collaudo_ricarica.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170a-carriera-mut", "mutante", ["collaudo_carriera.py"], [('m === "carriera" ? ["scuolaVelaCarriera.v1", "scuolaVelaGhostCarriera.v1"]', 'm === "carriera" ? ["scuolaVelaSim.v1", "scuolaVelaGhost.v1"]')], None,
+     "K1: carriera e gioco libero nello stesso salvataggio"),
+    ("v170a-carriera-neu", "neutra", ["collaudo_carriera.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170a-carriera_file-mut", "mutante", ["collaudo_carriera_file.py"], [('ghosts = f.ghosts && typeof f.ghosts === "object" ? f.ghosts : {};', "ghosts = {};")], None,
+     "C1: caricando una carriera i fantasmi del file si perdono"),
+    ("v170a-carriera_file-neu", "neutra", ["collaudo_carriera_file.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170a-carriera_intera-mut", "mutante", ["collaudo_carriera_intera.py"], [("{ superato: true, voto: qz.score, n, data: oggi() }", "{ superato: true, voto: qz.score - 1, n, data: oggi() }")], None,
+     "I1: l'esame superato si salva con un punto in meno"),
+    ("v170a-carriera_intera-neu", "neutra", ["collaudo_carriera_intera.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170a-medaglie-mut", "mutante", ["collaudo_medaglie.py"], [("if (sec <= b[k]) return k + 1;", "if (sec <= b[k]) return Math.min(3, k + 2);")], None,
+     "M3d: ogni medaglia scende di un gradino (oro → argento, argento → bronzo)"),
+    ("v170a-medaglie-neu", "neutra", ["collaudo_medaglie.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170a-libretto-mut", "mutante", ["collaudo_libretto.py"], [('cono: Math.floor(MERITI[1][2] * VIS.reduce((a, i) => { const s = p.quiz?.["q" + i], q = quizDi(i); return a + (s === undefined ? 0 : s * 5 >= q.length * 4 ? 2', 'cono: Math.floor(MERITI[1][2] * VIS.reduce((a, i) => { const s = p.quiz?.["q" + i], q = quizDi(i); return a + (s === undefined ? 0 : s * 5 >= q.length * 3 ? 2')], None,
+     "L1: Conoscenza dà 2 punti dal 60% invece che dall'80%"),
+    ("v170a-libretto-neu", "neutra", ["collaudo_libretto.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170a-stagione-mut", "mutante", ["collaudo_stagione.py"], [("if (a.tot !== b.tot) return a.tot - b.tot;", "if (a.tot !== b.tot) return b.tot - a.tot;")], None,
+     "Z3: la classifica del circuito mette primo chi ha più punti"),
+    ("v170a-stagione-neu", "neutra", ["collaudo_stagione.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170a-bacheca-mut", "mutante", ["collaudo_bacheca.py"], [("o.l <= BAC_LINEA && !o.x", "o.l < BAC_LINEA && !o.x")], None,
+     "T1: la partenza perfetta esclude chi passa la linea a 1,0 s esatti"),
+    ("v170a-bacheca-neu", "neutra", ["collaudo_bacheca.py"], [NEUTRA_JS], None, "commento in regate.js"),
+    ("v170a-nazionale-mut", "mutante", ["collaudo_nazionale.py"], [('const stNazAperto = () => modo !== "carriera" || !!(', "const stNazAperto = () => true || !!(")], None,
+     "N9: in carriera il nazionale si apre anche senza diritto"),
+    ("v170a-nazionale-neu", "neutra", ["collaudo_nazionale.py"], [NEUTRA_JS], None, "commento in regate.js"),
+]
+
+# 9 dic 2026 (voce 170): la prova dello strumento (--prova). Un mutante che si sa preso, la sua neutra, e un «mutante» che non cambia niente:
+# lo strumento deve dire OK, OK e SBAGLIATA (il finto non è preso). Se il terzo risultasse OK, lo strumento conterebbe presi anche i mutanti che non fanno niente.
+PROVA_STRUMENTO = [
+    ("prova-vero", "mutante", ["collaudo_rotta.py"], [("Math.abs(norm180(S.h - S.course)) < 6 && I.kn > 2, hold: 8", "Math.abs(norm180(S.h - S.course)) < 60 && I.kn > 2, hold: 8")], "R1",
+     "tolleranza della rotta 60° invece di 6° (come rotta-mut): deve risultare preso"),
+    ("prova-neutra", "neutra", ["collaudo_rotta.py"], [NEUTRA_JS], None, "commento in regate.js: deve restare verde"),
+    ("prova-finto", "mutante", ["collaudo_rotta.py"], [NEUTRA_JS], None, "un commento spacciato per mutante: deve risultare NON preso"),
 ]
 
 SEGNI = ("FALLITO", "NO ", "ERRORE", "NON VALIDO")
@@ -177,7 +218,15 @@ def main():
     a = sys.argv[1:]
     solo = a[a.index("--solo") + 1] if "--solo" in a else ""
     par = int(a[a.index("--parallelo") + 1]) if "--parallelo" in a else 1
-    righe = [r for r in CONTROPROVE if solo in r[0]]
+    filtri = [f for f in solo.split(",") if f] or [""]
+    righe = [r for r in (PROVA_STRUMENTO if "--prova" in a else CONTROPROVE) if any(f in r[0] for f in filtri)]
+    if "--matrice" in a:   # voce 170: i collaudi di un gruppo, uno per lavoro di GitHub (l'id senza «-mut»/«-neu»), in JSON
+        gruppo = a[a.index("--matrice") + 1]; vis = []
+        for r in CONTROPROVE:
+            if r[0].startswith(gruppo):
+                k = r[0].rsplit("-", 1)[0] + "-"
+                if k not in vis: vis.append(k)
+        print(json.dumps(vis)); return 0 if vis else 1
     if "--elenco" in a:
         for r in righe: print("%-16s %-8s %-40s %s" % (r[0], r[1], " ".join(r[2]), r[5]))
         return 0
@@ -192,6 +241,13 @@ def main():
     mut = [e for e in esiti if e[0][1] == "mutante"]; neu = [e for e in esiti if e[0][1] == "neutra"]
     print("RIEPILOGO: mutanti presi %d su %d; neutre rimaste OK %d su %d" % (sum(e[4] for e in mut), len(mut), sum(e[4] for e in neu), len(neu)))
     sbagliate = [e[0][0] for e in esiti if not e[4]]
+    if "--prova" in a:   # voce 170: giusto solo se il vero è preso, la neutra resta verde e il finto NON è preso
+        attese = {"prova-vero": True, "prova-neutra": True, "prova-finto": False}
+        bene = len(esiti) == 3 and all(attese[e[0][0]] == e[4] for e in esiti)
+        print("PROVA DELLO STRUMENTO:", "OK (vero preso, neutra verde, finto non preso)" if bene else "FALLITA: " + str([(e[0][0], e[4]) for e in esiti]))
+        return 0 if bene else 1
+    nonpresi = [e[0][0] for e in mut if not e[4]]
+    if nonpresi: print("MUTANTI NON PRESI: %s" % ", ".join(nonpresi))
     if sbagliate: print("da guardare (copie lasciate in %s): %s" % (base, ", ".join(sbagliate)))
     return 1 if sbagliate or not esiti else 0
 
