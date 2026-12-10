@@ -39,7 +39,7 @@ Non è una regressione: già alla 1.4.1 (4 dic) il C1 «non passato per gli zig-
 
 ## Cosa serve da Ale
 
-Il via, dopo i fix già in corso. Ordine consigliato: h (con la causa di `contatori`), poi g, e, f.
+Il via c'è (Ale, 9-10 dic: «fai la 170 finché puoi»). Niente altro, salvo la risposta di Opus al dubbio sul K1 della marcatura (sezione in fondo).
 
 ## Esito parziale (9-10 dic 2026, Sonnet; giri `controprove.yml` 48402602203, 48433016555 e 48433673058)
 
@@ -55,3 +55,16 @@ Il via, dopo i fix già in corso. Ordine consigliato: h (con la causa di `contat
 
 **Il controllo K1 della marcatura (chi deve marcare) non gira in nessun giro.** Sta nel «banco» di `collaudo_marcatura.py` (36 minuti i tornei corti, di più i lunghi); i giri eseguono solo la parte `altri` (K2, K7, K8, K9). Quindi se la scelta del marcatore si rompesse, nessun giro lo direbbe, e la controprova sulla scelta non è misurabile oggi. Aggiunto K1b (solo informazione): conta i tornei con almeno 2 candidati a distanze diverse; il giro `collaudo_marcatura` del 10 dic non ne ha stampato il numero che io abbia letto, quindi **non so quanti tornei mettano alla prova la regola «meno punti di differenza»**.
 Domande per Opus: (1) conviene far girare il banco ogni tanto su GitHub (costa tempo, non crediti), o ridurlo a pochi tornei scelti con 2+ candidati e metterlo in un giro? (2) un solo mutante sulla scelta (più lontano invece che più vicino) basta, o serve anche uno sul caso «nessun candidato»?
+
+## Per la prossima sessione (stato al 10 dic 2026, sera)
+
+**Fatti 13 su 31, mutanti presi 13 su 13 in Chromium e Firefox** (righe in `tests/controprove.py`: gruppi `v170e-`, `v170f-`, `v170g-`). **Restano 18:**
+
+- **e (8):** `boma2` (BOMA2.angle, il boma spinto resta a 80°), `boma_poppa`, `virate2` (virata «oltre» la bolina `ai.up` di più di 15°), `scotta_automatica`, `moto_mare` (solo disegno: la riga è in `disegno.js`), `raffiche_al_via`, `moviola_vento`, `frecce_moviola` (disegno e moviola).
+- **f (4):** `aggressiva`, `avversari1b`, `avversari_deriva` (rossi noti), `guardiano_avversari`.
+- **g (4):** `registratore`, `torneo_versione`, `finale_subito`, `rotta_assoluta` (per le prime due la riga da rovesciare non è immediata: non scritta a caso).
+- **h (2):** `contatori` (tra i noti) e `impronta` (vuole un riferimento salvato, non sta in nessun giro): probabilmente restano fuori, da dire ad Ale.
+
+**Come si fa (metodo di questi giri):** leggere i criteri in testa al collaudo; trovare con `grep -c` una riga del gioco che compaia una sola volta e rovesciarla; aggiungere in `tests/controprove.py` la riga `-mut` e la `-neu` (neutre: `NEUTRA_JS` per `js/regate.js`, `NEUTRA_MOTORE` per `js/motore.js`); push; `gh workflow run controprove.yml -f gruppo=<prefisso>`; leggere l'esito con `gh run view ID --json jobs`. Due giri insieme vanno bene (gruppi con prefissi diversi). `aiuto_scarso` dura circa 40 minuti: non è bloccato.
+
+**Da ricordare:** una controprova che non prende il mutante si riporta, non si toglie. Il K1 della marcatura non gira in nessun giro (dubbio per Opus sopra).
