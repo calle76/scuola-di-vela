@@ -21,7 +21,7 @@
 
 ## Cosa aspetta Ale
 
-- **Torneo del 10 dic con la 1.4.19 (Ale):** giocato, file letti; manca il testo del paragrafo «Premi del torneo» (il motivo di ogni premio, sì o no): serve a capire perché mancavano Fair play e Senza penalità il 9 dic.
+- **Premi del torneo:** nel torneo del 10 dic (1.4.19) c'erano (Ale); la mancanza del 9 dic resta non riprodotta, Ale continua a guardarli.
 - **Risposte del velista** (domande 9, 10, 11, 13, 14 e i chiarimenti su 10, 13, 14): Ale le manda, vanno in `DOMANDE-AL-VELISTA.md`.
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo): far girare il banco ogni tanto o ridurlo?
 - **Giro completo del 9 dic sera (48331805993):** un solo rosso, `sei_barche`, poi sistemato; `riquadro_bandiere` Q7 (tempo) solo da controllare in Chromium. Dopo il 9 dic non c'è stato un giro completo: farlo a fine blocco.
