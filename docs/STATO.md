@@ -6,6 +6,7 @@
 
 ## Dove siamo
 
+- **Regate di Ale del 10 dic** (torneo intero più una; 1° in tutte e cinque): giuria giusta, nessuna sua colpa, marcatura assente e correttamente (aveva già vinto); la Blu si perde alla boa 1 (`OSSERVAZIONI-GIOCANDO.md`, fine).
 - **10 dic (nessuna versione nuova, solo controprove):** voce 170 resto, 13 collaudi su 31 con controprova, mutanti presi 13 su 13 nei due browser; restano 18 (elenco e metodo in `PROPOSTA-VOCE-170-RESTO.md`, «Per la prossima sessione»). **Il mutante sulla scelta del marcatore (K1) non è provabile: K1 sta nel banco di 36 minuti, fuori da ogni giro** (dubbio per Opus, stessa proposta). `collaudo_contatori` tra i noti (Ale, 9 dic).
 - **9 dic sera (gioco alla 1.4.19, tag `v1.4.19`; giri mirati verdi: `premi_perche` con 40 tornei, registratore, controprove `v172-` in due browser):** **1.4.18**: la registrazione scrive chi è il marcatore assegnato (riga `# marcatura`). **1.4.19 (voce 172)**: la classifica finale del torneo e la testa di ogni registrazione dicono, per ognuno dei quattro premi, sì o no e il motivo (`PROPOSTA-PREMI-PERCHE.md`, `collaudo_premi_perche.py`, controprove `v172-`); i premi assegnati restano identici. Origine: nel torneo di Ale senza colpe né penalità «niente nuovi» in bacheca; **non riprodotto** (6 tornei puliti col pilota hanno dato i premi; il ricaricamento fra regate non perde le righe). **Ale ripete un torneo il 10 dic e guarda la riga «Premi del torneo».**
 - **`sei_barche` N2 sistemato** (elenco uguale in 2 giri su PC e 2 su GitHub: 7 regate su 200; noti riscritti; causa: regate nella stessa pagina con `evaluate` separati).
@@ -20,7 +21,7 @@
 
 ## Cosa aspetta Ale
 
-- **Torneo del 10 dic con la 1.4.19 (Ale):** giocarlo e mandare i file delle regate più il testo del paragrafo «Premi del torneo» (il motivo di ogni premio, sì o no): serve a capire perché mancavano Fair play e Senza penalità il 9 dic.
+- **Torneo del 10 dic con la 1.4.19 (Ale):** giocato, file letti; manca il testo del paragrafo «Premi del torneo» (il motivo di ogni premio, sì o no): serve a capire perché mancavano Fair play e Senza penalità il 9 dic.
 - **Risposte del velista** (domande 9, 10, 11, 13, 14 e i chiarimenti su 10, 13, 14): Ale le manda, vanno in `DOMANDE-AL-VELISTA.md`.
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo): far girare il banco ogni tanto o ridurlo?
 - **Giro completo del 9 dic sera (48331805993):** un solo rosso, `sei_barche`, poi sistemato; `riquadro_bandiere` Q7 (tempo) solo da controllare in Chromium. Dopo il 9 dic non c'è stato un giro completo: farlo a fine blocco.
