@@ -108,7 +108,7 @@ Deriva finita, manuale, uscita verso il Fiocco.
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 39 | **Chiusura di Deriva:** tappe 1-4 fatte; mancano rivali migliori, punti da sistemare, uscita | `CARRIERA.md` §10-11 (il piano vecchio: `archivio/PIANO-CHIUSURA-DERIVA.md`) | — |
-| 7 | **Oro della prova 5:** aspetta i tempi a mano di Ale | `CHANGELOG.md` 1.2.11-12 | — |
+| 7 | **Oro della prova 5:** primo tempo di Ale 4:51 (oro 285 s), e la posizione di nascita della barca gli pare strana (`OSSERVAZIONI-GIOCANDO.md`, fine) | `CHANGELOG.md` 1.2.11-12 | — |
 | 130 | **Manuale del giocatore:** bozza ferma al 4 ottobre (cosa il gioco insegna, simula e semplifica); da riprendere a gioco quasi finito | `MANUALE-bozza.md` | — |
 
 ## Ferme finché non arriva qualcosa da fuori
