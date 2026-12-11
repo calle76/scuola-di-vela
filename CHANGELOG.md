@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.26 — Salti di vento più lenti nelle regate lunghe (voce 171, Ale, 11 dic)
+
+- **Perché:** i salti erano stati accorciati a 2-2,5 minuti per una bolina di 300 m; nelle regate lunghe oggi è di 620 m. Nel vento vero di Canet (Zenodo 15422609, CC BY 4.0) la direzione cambia di circa 3° in un minuto, nel gioco di 16°.
+- **Cosa cambia:** solo nelle regate lunghe di Deriva il vento va e viene in 3,5-4,8 minuti (mezza oscillazione 105-145 s, ipotesi nostra dentro le fonti); ampiezza e Scuola come prima. Il testo della regata dice «ogni quattro minuti». `SALTI_LENTI` false: come prima.
+- **Misura** (`PROPOSTA-VENTO-VERO.md`): cambio in un minuto 16° → 9-10°; vantaggio di chi vira sugli scarsi 38 → 45 s; su 900 regate contatti 654 → 651, non arrivati 1000 → 869. **Costo:** contatti alla boa 16 → 34 su 1350 regate.
+- **Collaudo `registrazioni_ricche`:** rosso già dalla 1.4.25 (non era stato lanciato): i rivali rinviano la partenza meno spesso. Da 6 a 24 regate e minimo di partenze rinviate da 10 a 5.
+
 ## 1.4.25 — I rivali non si bloccano più a vicenda prima del via (voce 114 A, Ale, 11 dic)
 
 - **Il difetto:** nelle regate di Deriva con 5 rivali il 29% delle barche era ferma allo sparo. Chi doveva partire rimandava se c'era una barca entro 2 lunghezze dalla sua rotta, senza un massimo: ferme vicine, si aspettavano fino allo sparo.

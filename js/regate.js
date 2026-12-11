@@ -228,6 +228,8 @@
     CALI = CALI_FORZA !== null ? CALI_FORZA : !!rc.tor; /* 1.4.2 (voce 137, tappa 1): i cali nell'allenamento; 1.4.7 (par. 17, Ale 6 dic): anche nel torneo, coi rivali che non li evitano; valgono solo nelle regate lunghe (gustZona) */
     setGusts(rc.gusts, !!rc.tor, !!rc.lungo);
     if (rc.shifts) setShifts(Math.random() < 1 / 3 ? "pers" : "osc"); // un salto persistente una regata su tre
+    /* voce 171 (docs/PROPOSTA-VENTO-VERO.md): nelle regate lunghe la mezza oscillazione va da 60-75 s a 105-145 s (fonti: periodo 3,5-8 minuti; bolina di 620 m); ampiezza com'era */
+    if (SALTI_LENTI && rc.shifts && rc.lungo && shiftSt){ const h0 = shiftSt.H, k = (105 + (h0 - 60) / 15 * 40) / h0; shiftSt.H *= k; shiftSt.d *= k; shiftSt.t *= k; shiftDeg = stepShift(shiftSt, 0, Math.random); }
     if (es && es.def.salto){ setShifts("pers"); shiftSt.rate = es.def.salto; shiftSt.drift = 0; shiftDeg = stepShift(shiftSt, 0, Math.random); } /* 1.3.45 (voce 79): esercizio della lezione 11, vento persistente che gira a destra a def.salto gradi al secondo */
     const [pinX, pinY] = fromWF(-LINE_HALF, 0), [cbX, cbY] = fromWF(LINE_HALF, 0), [mX, mY] = fromWF(0, -up), [cX, cY] = fromWF(0, 0);
     R = { cd, t: -cd, phase: "pre", es: es || null, liv, /* 1.3.54: il livello vero, per la registrazione */ up, tri, tor: !!rc.tor, all: !!rc.all, r1516: !es && (!!rc.tor || rc.scuola === false), prec: {}, /* r1516 (1.3.10): regole 15 e 16, solo nelle regate di Deriva */ ombra: OMBRA && !!rc.tor, punti: !!rc.tor && !rc.giri, rotta: !es && (!!rc.tor || rc.scuola === false), giri: !!rc.giri, segnali: !!rc.segnali, need: 0, done: 0, base: 0, giro: null, giroDir: 0, pin: { x: pinX, y: pinY }, cb: { x: cbX, y: cbY }, mark: { x: mX, y: mY, out: env.twd }, center: { x: cX, y: cY },
@@ -268,7 +270,7 @@
   // il testo che si legge prima della regata (dopo la creazione delle barche: dice i caratteri degli avversari)
   function introRegata(rc, liv){
     let t = (rc.tor ? torBrief() + marcaRiga() : "") + "Vento da " + cardName(env.twd) + ", " + rc.tws + " nodi" + (rc.gusts ? " con raffiche" : "") +
-      (rc.tor ? (rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni due minuti circa, oppure ruota sempre dalla stessa parte" : "") : rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni due minuti circa, oppure ruota sempre dalla stessa parte. Boa a 300 m" : "") +
+      (rc.tor ? (rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni " + (rc.lungo && SALTI_LENTI ? "quattro" : "due") + " minuti circa, oppure ruota sempre dalla stessa parte" : "") : rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni due minuti circa, oppure ruota sempre dalla stessa parte. Boa a 300 m" : "") +
       ". Partenza tra la barca giuria e la boa arancione, " + (rc.tri ? "girare la boa 1 e poi la boa 2, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : "girare la boa gialla di bolina lasciandola a sinistra e tornare a tagliare la stessa linea") + ". Allo scadere del conto alla rovescia devi essere dietro la linea: conviene aspettare vicino alla linea, quasi fermo con la vela lascata, e cazzare negli ultimi secondi per essere già veloce allo zero. Se tagli prima dello zero vieni richiamato: torna dietro la linea e riparti subito, senza attese." +
       (liv === "nessuno" ? " Sei da solo: dalla seconda regata gareggi contro il fantasma del tuo record."
         : rc.tor ? "" // 1.2.35: nel torneo i rivali si leggono nel pulsante «I rivali», non qui (Ale, 14 nov: «è un doppione»)
@@ -341,6 +343,7 @@
   // prima del via facevano uscire dalla linea più barche (docs/PROPOSTA-COPPIE.md §15, variante x4). RINVIO_MAX 4 s e RINVIO_D = 2 lunghezze: ipotesi nostre.
   // Accesa nella 1.3.56 (via di Ale del 25 nov; §17, senza la regola 18 nella guida: passa tutto tranne M1, -47% e -48% contro -50%). MANOVRE = false: com'era fino alla 1.3.55
   let MANOVRE = true, RINVIO_MAX = 4;
+  let SALTI_LENTI = true; /* voce 171; false: come fino alla 1.4.25 */
   const RINVIO_D = 2 * BOAT.length;
   const guarda = () => MANOVRE && R.r1516;
   /* 1.4.2 (voce 137, tappa 1, docs/PROPOSTA-VENTO-SUL-CAMPO.md §13 e §3 bis): di bolina il rivale guarda le chiazze chiare entro VISTA metri (principiante 60, esperto 150;

@@ -10,7 +10,7 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BR = os.environ.get("BROWSER", "chromium")
 PRIMA = sys.argv[sys.argv.index("--prima") + 1] if "--prima" in sys.argv else None
-SEMI = range(1, 7)
+SEMI = range(1, 25)   # 11 dic: da 6 a 24 regate, per H2
 CORSA = """async (seme) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.lungo = true; window.confirm = () => true; sv.store = 'scuolaVelaSim.v1';
   const semina = () => (s => { Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })(seme);
   semina(); sv.torApri(); if (document.getElementById('torRit')){ document.getElementById('torRit').click(); sv.torApri(); } document.getElementById('torGo').click(); semina(); sv.simTime = 0;
@@ -62,6 +62,7 @@ async def main():
         chk(ok4 == n4, f"G4 dopo l'arrivo: giusto in {ok4} regate su {n4}")
         chk(mx <= 1024 * 1024 and mxi <= 2.5 * 1024 * 1024, f"G5 peso: pezzo più grande {mx / 1024:.0f} KB (al più 1024), file intero più grande {mxi / 1024:.0f} KB (al più 2560)")
         # H2-H3 (1.3.57, seconda aggiunta della proposta): rinvii della 4B e vento dei rivali
+        # 11 dic: dalla 1.4.25 i rivali rinviano la partenza meno spesso (RINVIO_D dimezzata): minimo partenze da 10 a 5, su 24 regate invece di 6
         okD = nV = nP = nZ = 0; sbV = tv = 0; gap = 0.0
         for seme, r in out.items():
             vis = [x for t, x in r["rin"] if t <= r["ultimaT"] + 0.1]; okD += sorted(vis) == sorted(r["righeD"]); nZ += not vis   # 1.3.83: una regata senza rinvii (seme 4 in Firefox, 0 visti e 0 nel file) non è un errore; che si misuri lo garantiscono i totali (almeno 10 e 10)
@@ -72,7 +73,7 @@ async def main():
                 tv += 1; sbV += w is None or abs(f - w) > 0.0501
                 if n in ult: gap = max(gap, t - ult[n])
                 ult[n] = t
-        chk(okD == len(out) and nV >= 10 and nP >= 10, f"H2 rinvii: file uguale al visto in {okD} regate su {len(out)}; virate {nV}, partenze {nP} (almeno 10 e 10); regate senza rinvii {nZ}")
+        chk(okD == len(out) and nV >= 10 and nP >= 5, f"H2 rinvii: file uguale al visto in {okD} regate su {len(out)}; virate {nV}, partenze {nP} (almeno 10 e 5); regate senza rinvii {nZ}")
         chk(tv >= 1000 and sbV == 0 and gap <= 1.5, f"H3 vento dei rivali: {tv} righe V (almeno 1000), diverse dal ricalcolo {sbV}, distanza massima {gap:.2f} s (al più 1,5)")
         # H5: i lettori vecchi danno la stessa uscita su un file con e senza le righe nuove
         if os.environ.get("H5_CARTELLA"):
