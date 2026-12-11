@@ -1,0 +1,92 @@
+diff -ru a/js/avvio.js c/js/avvio.js
+--- a/js/avvio.js	2026-12-11 20:28:16.331025921 +0100
++++ c/js/avvio.js	2026-12-11 21:33:49.300627470 +0100
+@@ -38,7 +38,7 @@
+       me.capW = 0; me.info = info; me.me = false; aiControl(me, dt); me.me = true; return ctl.tiller; },
+     suoni: { reg: suoniReg, val: suoniVal, agg: suoniAgg, imposta: suoniImposta, get liv(){ return suoniLiv; }, vol: z => zoomVol(z), get mondo(){ return sMondo ? sMondo.gain.value : null; }, get attivi(){ return suoniAttivi(); }, get fonte(){ return suoniFonte; }, get decodificaMs(){ return sReg ? sReg.ms : null; }, get ambFonte(){ return sAmbFonte; }, get ambMs(){ return sAmbMs; }, muta: suoniMuta, suona, gabbiano: () => sGabbiano(), scricchiolio: h => sScricchiolio(h), reset: seme => { sGabb = sScr = null; if (seme !== undefined) sSeme = seme; }, get master(){ return sMaster; }, get actx(){ return actx; } }, // 1.2.5; fonte e decodifica 1.2.7
+     openItem, chiCede, hullWorld, hullOverlap, estraiEsame, meriti, torPunti, torSerie, torChiudi, torEsci, torApri, get tor(){ return tor; }, startSpots, st: { nuova: stNuova, chiudi: stChiudiTappa, classifica: stClassifica, frasi: stFrasi, estrai: stEstrai, forza: stForza, mostra: stMostra, B: ST_B, ordine: stOrdine, codice: stCodice, leggi: stLeggiCodice, file: stFile, carica: stCarica, riprendi: stRiprendi, amico: stAmicoMostra, torNuovo: S => torNuovo(S), dodicesimo: stDodicesimo, nazAperto: stNazAperto, showMenu, fin: { nuova: () => torNuovoFinale(), carica: finCarica, file: finFile, risV: torRisV, ghost: () => finAmicoGhost(), primo: finPrimo, attende: finAttende }, bac: { premi: bacPremi, dettaglio: bacDettaglio, perche: bacPerche, torneo: bacTorneo, stagione: bacStagione, mostra: bacMostra, coppa: bacCoppa } }, /* 1.2.36, collaudo_stagione */ set triL(v){ TRI_L = v; }, lay: m => { LAY_MARG = m; }, ombra: v => { OMBRA = !!v; }, ombraDi, ombraDir, down: e => { DOWN_E = e; }, vmgPoppa, layDir, layVisibile, apriEsercizio, get LESSONS(){ return LESSONS; }, rotLay, rotRiga, get progress(){ return progress; }, nomeSet, nomeGet, rot, rotFili, rotLargo, get riv(){ return riv; }, rotCalcola, rotAssoluta, rotBoa1Da, envTwd: () => env.twd, fromWF, envTwdAdd: d => { env.twd = norm360(env.twd + d); }, setGusts, rotLatiBarca, rotSpiega, rotTesto, rotRaffiche, ventoDa, norm180, ripos: (x, t) => { X_RIPOS = x; if (t !== undefined) T_RIPOS = t; }, gustLevel: () => gustLevel, salti: () => !!shiftSt, boa: (p, q, m, r) => { PASSO_M = p ?? 3; SOPRA_M = q ?? 2; M_DIR = m == null ? 3 : (m < 0 ? null : m); R_DIR = r ?? 15; }, windAt, envTws: () => env.tws, showStep, setShifts, // setShifts(null): i collaudi del timone e del boma misurano senza salti di vento (1.0.28)
+-    completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
++    completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, lato: on => { LATO = !!on; LATO_RIV = !!on; }, get latoC(){ return campo ? campo.lato : 0; }, kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
+     ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, cali: (on, x, riv) => { CALI_FORZA = on === null ? null : !!on; if (x !== undefined) CALI_X = x; if (riv !== undefined) CALI_RIV = !!riv; }, /* 1.4.2: voce 137, per le misure */ raffCampo: (on, rho) => { RAFF_CAMPO = !!on; if (rho !== undefined) RAFF_RHO = rho; }, get campo(){ return campo; }, /* 1.4.12: voce 165, per le misure */ v173: on => { V173 = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ v167: a => { V167B1 = !!a; }, /* 1.4.16: voce 167 B1, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
+     run: (dt, n) => { for (let k = 0; k < n; k++){ simulate(dt, curStep()); simTime += dt; sesTick(dt, true); } }, ses,
+     frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
+diff -ru a/js/gioco.js c/js/gioco.js
+--- a/js/gioco.js	2026-12-11 20:28:16.323025745 +0100
++++ c/js/gioco.js	2026-12-11 21:33:49.324627948 +0100
+@@ -48,7 +48,7 @@
+     if (gustZona) k = kMax + kMin + RAFF_SOMMA * (k - kMax - kMin); /* 1.4.2 (voce 137): anche il calo piu' profondo conta tutto; senza cali kMin = 0 e il conto e' quello di prima */
+     const osc = gustLevel ? Math.sin(sim / 45) * 3 + Math.sin(sim / 17) * 1.5 : 0;
+     const twd = env.twd + sh + osc;
+-    return { twd: norm360(twd + sd), tws: env.tws * (1 + k) };
++    return { twd: norm360(twd + sd), tws: env.tws * (1 + k) * pressLato(x, y) };
+   }
+   function gustAt(x, y, gs = gusts){ /* gs: 1.4.3, la moviola passa le raffiche registrate */
+     let k = 0;
+@@ -85,6 +85,15 @@
+      RAFF_RHO: raffiche per metro quadro (ipotesi di Claude, tarata in voce 165). RAFF_CAMPO false: come la 1.4.11 */
+   let RAFF_CAMPO = true, RAFF_RHO = 1.6e-5, campo = null; /* 1.6e-5: scelta di Ale del 7 dic («come il mare»), docs/PROPOSTA-VOCE-165.md */
+   let RAFF_X = 1, CALO_VITA = 1; /* voce 171, giornate di vento: forza delle raffiche e durata dei cali; 1 = com'era */
++  /* voce 137, tappa 3 (docs/PROPOSTA-VENTO-SUL-CAMPO.md §20): un lato del campo (campo.lato, -1 o +1 lungo x di traverso al vento) ha piu' raffiche e meno cali.
++     LATO_P: quota delle raffiche nate nella meta' forte (i cali al contrario); ipotesi nostra. Stesso numero e stessa forza: cambia solo dove nascono. LATO false: come prima */
++  let LATO = false, LATO_P = 0.5, LATO_D = 0.06, LATO_W = 150; /* seconda prova (§22): raffiche dappertutto (LATO_P 0,5) e vento medio LATO_D piu' forte da un bordo del campo all'altro, su +-LATO_W metri dall'asse (F173); ipotesi nostre */
++  const pressLato = (x, y) => campo && campo.lato ? 1 + LATO_D / 2 * Math.max(-1, Math.min(1, toWF(x, y)[0] * campo.lato / LATO_W)) : 1;
++  function campoX(c, calo){
++    if (!c.lato) return c.x0 + Math.random() * (c.x1 - c.x0);
++    const u = Math.random(), p = calo ? 1 - LATO_P : LATO_P, forte = u < p, f = forte ? u / p : (u - p) / (1 - p);
++    const [a, b] = forte === (c.lato > 0) ? [0, c.x1] : [c.x0, 0]; return a + f * (b - a);
++  }
+   const CAMPO_E = 230;
+   const campoTtl = sb => sb ? Math.sqrt(RAFF_VITA[0] ** 2 + Math.random() * ((RAFF_VITA[0] + RAFF_VITA[1]) ** 2 - RAFF_VITA[0] ** 2)) : RAFF_VITA[0] + Math.random() * RAFF_VITA[1]; /* sb: durata pesata sulla durata, come quella delle raffiche che si trovano gia' in acqua */
+   function campoNasce(calo, xw, yw, eta){ /* eta: null = nasce adesso; altrimenti gia' in vita, con eta' a caso fino alla sua durata */
+@@ -100,16 +109,16 @@
+     const area = (c.x1 - c.x0) * (c.y1 - c.y0), v = env.tws * 0.8, eT = RAFF_VITA[0] + RAFF_VITA[1] / 2;
+     c.tipi = [false].concat(caliIn() ? [true] : []).map(calo => { const rho = RAFF_RHO / (calo ? CALI_X : 1), nasc = rho / eT * area, entr = rho * v * (c.x1 - c.x0);
+       return { calo, nasc, tot: nasc + entr, t: 0, n0: rho * area }; });
+-    campo = c;
++    c.lato = LATO ? (Math.random() < 0.5 ? -1 : 1) : 0; campo = c;
+     for (const T of c.tipi){ let n = 0; for (let s = -Math.log(1 - Math.random()); s < T.n0; s -= Math.log(1 - Math.random())) n++; /* quante in acqua all'apertura: a caso, con media n0 */
+-      for (let i = 0; i < n; i++) campoNasce(T.calo, c.x0 + Math.random() * (c.x1 - c.x0), c.y0 + Math.random() * (c.y1 - c.y0), 1);
++      for (let i = 0; i < n; i++) campoNasce(T.calo, campoX(c, T.calo), c.y0 + Math.random() * (c.y1 - c.y0), 1);
+       T.t = -Math.log(1 - Math.random()) / T.tot; }
+   }
+   function campoPasso(dt){
+     const c = campo;
+     for (let i = gusts.length - 1; i >= 0; i--) if (toWF(gusts[i].x, gusts[i].y)[1] > c.y1) gusts.splice(i, 1); /* uscita sottovento dal campo: non tocca piu' nessuno */
+     for (const T of c.tipi){ T.t -= dt;
+-      while (T.t <= 0){ T.t += -Math.log(1 - Math.random()) / T.tot; const x = c.x0 + Math.random() * (c.x1 - c.x0);
++      while (T.t <= 0){ T.t += -Math.log(1 - Math.random()) / T.tot; const x = campoX(c, T.calo);
+         if (Math.random() * T.tot < T.nasc) campoNasce(T.calo, x, c.y0 + Math.random() * (c.y1 - c.y0), null); else campoNasce(T.calo, x, c.y0, 1); } }
+   }
+   function setGusts(level, all = false, zona = false){
+diff -ru a/js/regate.js c/js/regate.js
+--- a/js/regate.js	2026-12-11 20:28:16.327025833 +0100
++++ c/js/regate.js	2026-12-11 21:33:49.320627869 +0100
+@@ -377,6 +377,20 @@
+     const v = CALI_VISTA[R && R.liv === "esperti" ? 1 : 0];
+     return caloSu(b.S, twd - b.side * ai.up, v) && !caloSu(b.S, twd + b.side * ai.up, v);
+   }
++  /* voce 137, tappa 3 (§20): al primo bordo di bolina il rivale conta le raffiche che vede entro CALI_VISTA, sopravento, a sinistra e a destra di se'; se una parte
++     ne ha almeno una in piu', tiene di piu' il bordo che va verso quella (LATO_K volte il bordo piu' lungo) o vira presto. Solo zone disegnate. LATO_K: ipotesi nostra */
++  let LATO_RIV = false; const LATO_K = 1.5, LATO_VEDE = [0.55, 0.75];
++  function latoVisto(b){
++    const v = CALI_VISTA[R && R.liv === "esperti" ? 1 : 0], [bx, by] = toWF(b.S.x, b.S.y); let n = 0;
++    for (const g of gusts){ if (!(g.k > 0) || g.life < 0.5) continue; const [gx, gy] = toWF(g.x, g.y); if (gy < by && Math.hypot(gx - bx, gy - by) - g.r < v) n += Math.sign(gx - bx); /* basta vederne il bordo */ }
++    return Math.abs(n) >= 1 ? Math.sign(n) : 0;
++  }
++  function latoScelta(b, ai, twd){
++    b.latoFatto = true; const l = Math.random() < LATO_VEDE[R && R.liv === "esperti" ? 1 : 0] ? campo.lato : -campo.lato; /* §22: chi guarda l'acqua lo indovina con questa probabilita' (ipotesi nostra) */
++    const h = (twd - b.side * ai.up) * D2R, [x0] = toWF(b.S.x, b.S.y), [x1] = toWF(b.S.x + Math.sin(h), b.S.y - Math.cos(h)), verso = Math.sign(x1 - x0);
++    b.latoV = verso === l ? 1 : -1;
++    if (verso === l) b.boardMax = Math.max(b.boardMax, b.boardT + ai.boardMax * LATO_K); else b.boardMax = Math.min(b.boardMax, b.boardT + 8);
++  }
+   function cambiaBordoGuarda(b, ai, twd, ang){ // ang: l'angolo dal vento del bordo nuovo (ai.up di bolina, l'angolo di poppa)
+     if (guarda() && (b.rinvio || 0) < RINVIO_MAX && passaggio(b, twd + b.side * ang) < RINVIO_D){ b.boardMax += 1; b.rinvio = (b.rinvio || 0) + 1; return; } // la nuova prua: twd - (-side)·ang
+     cambiaBordo(b, ai);
+@@ -542,6 +556,7 @@
+       } else if (mt !== null){ /* 1.3.50: marca, niente virate a tempo; vira sulle mure del giocatore se la rotta nuova è libera (la stessa prova di cambiaBordoGuarda) */
+         if (mt !== b.side && R.t - b.mDiv >= MARCA_REAZ && b.boardT > 8 && passaggio(b, twd + b.side * ai.up) >= RINVIO_D){ b.side = -b.side; b.boardT = 0; b.mDiv = R.t; }
+       } else if (rg167 === 1){ /* 1.4.16 (voce 167 B1): ha appena virato per uscire dal cono */
++      } else if (LATO_RIV && campo && campo.lato && b.leg === 1 && !b.latoFatto){ latoScelta(b, ai, twd); /* voce 137, tappa 3 */
+       } else if (b.boardT > b.boardMax || (CALI_RIV && b.leg >= 1 && b.boardT > 8 && caloDavanti(b, twd, ai))) cambiaBordoGuarda(b, ai, twd, ai.up); /* 1.4.2 (voce 137): anche per evitare un calo visto davanti */
+       desired = twd - b.side * (ai.up + (rg167 > 1 ? rg167 : 0)); /* 1.4.16 (voce 167 B1): poggia per uscire dal cono */
+     } else if (Math.abs(rel) > (DOWN_E === null || b.leg < 1 ? ai.down : vmgPoppa(w.tws) - DOWN_E + ai.down - 155)){ // bersaglio in poppa piena: lasco con abbattute (1.2.24: angolo dalla polare)
