@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1121,7 +1121,7 @@
+      correzione di DH140 gradi: all'indietro dal contatto, l'ultimo tratto in cui la prua di H gira ad almeno W_VERA gradi/s sempre dalla stessa parte (un campione
+      lento in mezzo non lo interrompe). W_VERA: ipotesi nostra. Il tratto vale se gira di almeno G16 in tutto (aggiunto dopo
+      aver visto il 9 dic 14:32: uno scarto finale di 5-7 gradi non e' la virata). Nessun tratto cosi': come prima. V173 false: come nella 1.4.20 */
+-  let V173 = true; const W_VERA = 8;
++  let V173 = false; const W_VERA = 8;
+   function inizioVirata(w, hOra){
+     const q = w.concat([[R.t, 0, 0, hOra]]); let k0 = -1, lenti = 0, tot = 0, verso = 0;
+     for (let k = q.length - 1; k > 0; k--){
