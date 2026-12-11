@@ -22,7 +22,7 @@
 
 ## Cosa aspetta Ale
 
-- **Via da dare:** nessuno. Il semaforo rosso dubbio delle 19:27 (10 dic) non è ancora guardato.
+- **Via da dare:** posti dei rivali più verso la barca giuria (`PROPOSTA-PARTENZA-VELISTA.md`, voce 114 A). Guardati l'11 dic: il semaforo delle 19:27 era giusto; la Blu che «cede» mentre orza resta così (`OSSERVAZIONI-GIOCANDO.md`).
 - **Premi del torneo:** nel torneo del 10 dic (1.4.19) c'erano (Ale); la mancanza del 9 dic resta non riprodotta, Ale continua a guardarli.
 - **Risposte del velista arrivate l'11 dic** (`DOMANDE-AL-VELISTA.md`, in fondo): niente cambiato nel gioco. Contrasto più utile: prima del via si sta ammassati alla barca giuria, per la 114 A. I chiarimenti sono chiesti nella pagina.
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo): far girare il banco ogni tanto o ridurlo?
