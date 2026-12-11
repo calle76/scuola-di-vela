@@ -403,3 +403,25 @@ Patch `lato2_06/10/15.patch`: raffiche come oggi (LATO_P 0,5), vento medio più 
 **Nessuna variante passa C7: la tappa 3 non entra e non si fa la conferma.** Il conteggio «rivali verso il lato forte» di `misura_lato.py` è sbagliato (conta se il primo bordo andava già dalla parte scelta, non se la parte scelta è quella forte): non si usa.
 
 **Perché (lettura, non misura nuova):** anche con il 6% di vento in più fra i due piloti il guadagno è di 2-3 s su circa 380 s di bolina. Nel gioco, di bolina a 10-12 nodi, più vento dà poca velocità in più (raffica +24% → +2-5%, voce 175; polare 10 → 15 nodi a 45°: 5,2 → 5,5 nodi) e il pilota tiene sempre lo stesso angolo dal vento, quindi non stringe di più nella pressione. Se nelle derive vere, con 10-12 nodi, la pressione valga di più di bolina (velocità e angolo), è una domanda per la fisica (`FISICA-E-TARATURE.md`, confronto con Day 2017) e per il velista, non per questa voce.
+
+## 23. Voce 178: il lato con più vento a 6-8 nodi (12 dicembre 2026, in autonomia; via di Ale dell'11 dic; il gioco non cambia)
+
+Stessa patch della §22 (`lato2_06/10/15.patch`) e stessi criteri della §20, con il vento della regata forzato a 6, 7 o 8 nodi (6 + seme % 3, 100 semi per vento): strumento `sperimentale/voce-178/misura_lato_leggero.py` (copia di `misura_lato.py`, cambia solo il vento), lettura per vento `per_vento.py`. Giri: guardia 48878609760 (6%), 48878620989 (10%), 48878632615 (15%); conferma 48891451798 (15%); W3 48891545049 (900 regate intere, semi 86001-86900, `misura_intere_leggero.py`).
+
+**Semi di guardia 7001-7300:**
+
+| Differenza | vento in bolina forte / debole | C7 (≥ 60%) | guadagno (2-8%) | per vento: 6 / 7 / 8 nodi |
+| --- | --- | --- | --- | --- |
+| 6% | 1,085 / 1,053 | 147 su 279 (52,7%) | 1,0% | 53,6 / 48,9 / 55,4% |
+| 10% | 1,094 / 1,049 | 157 su 278 (56,5%) | 1,3% | 61,1 / 48,3 / 59,6% |
+| **15%** | 1,102 / 1,035 | **171 su 281 (60,9%)** | **2,7%** | 65,6 / 55,9 / 61,1% |
+
+Col 15% C7 passa di poco; anche C8 (39,7 → 37,3%), R1 (−32,0 → −34,3 s, +7%), C3 (+1,4%), C9 (0,070 → 0,067 ms). **Conferma su 7301-7600 (mai guardati), 15%:** C7 **172 su 279 (61,6%), guadagno 2,9%** (per vento 65,2 / 59,3 / 60,4%); C8 39,7 → 41,3%; R1 −35,7 → −34,5 s; C3 1,0695 → 1,0871 (+1,6%); C9 0,065 → 0,064 ms. **Tutto confermato.**
+
+**W3 (900 regate intere a 6-8 nodi, lato acceso contro spento): contatti 419 → 377 (−10%, passa); non arrivati 911 → 996 (+9,3%, soglia +5%): non passa**, e in tutti e tre i venti (6: 319 → 338; 7: 283 → 312; 8: 309 → 346). Il pilota arriva sempre: i non arrivati sono rivali rimasti fuori dalla finestra d'arrivo (circa uno per regata anche senza il lato, come a 10-12 nodi).
+
+**La voce 178 non entra** (W3). Altre cose viste:
+- Il guadagno c'è col vento leggero e non a 10-12 nodi, come atteso (polare a 45°: 6 → 10 nodi = da 3,7 a 5,2 nodi): la lettura della §22 era giusta. A 7 nodi il guadagno è sempre il più piccolo, senza una causa letta.
+- **La differenza di vento sentita è circa metà di quella nominale** (15% nominale → 6,1-6,5% fra i due piloti), perché il pilota sta fra 20 e 120 m dall'asse e il vento cresce su ±150 m (punto trovato dal revisore a contesto pulito, voce 177).
+- In 19-22 coppie su 300 il pilota forzato a stare da una parte non arriva (forte 8-11, debole 8-13): escluse da C7, come nella §22.
+- **Nel gioco oggi non ci sono regate sotto gli 8 nodi** (tornei e stagione: 10 o 12 nodi; la giornata «vento leggero» della 1.4.27 non scatta mai): anche se fosse passata, la 178 sarebbe rimasta spenta finché non ci sono regate a vento leggero. **Decisione per Ale:** volere regate a 6-8 nodi nel torneo? Allora si riprova la 178 con un modo per tenere i rivali dentro la finestra d'arrivo.
