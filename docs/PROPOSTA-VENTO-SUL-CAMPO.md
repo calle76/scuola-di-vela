@@ -389,3 +389,17 @@ Patch `sperimentale/voce-137/lato.patch` (accesa: `lato_on.patch`), strumento `m
 | — | rivali | verso il lato forte 319, verso l'altro 302, nessuna scelta 279 su 900: **contando le raffiche non lo riconoscono** | |
 
 **Perché (lettura):** spostare il 65% delle raffiche su una metà dà solo il 3,4% di vento in più a chi ci sta; e in bolina la raffica aggiunge appena il 2-5% di velocità (misura dell'11 dic, voce 175), quindi il guadagno sparisce nel rumore dei salti. Anche i rivali, che contano poche raffiche entro 60-150 m, sbagliano quasi una volta su due. **La tappa così non entra.** Una variante più forte (per esempio una differenza fissa di vento fra i due lati, come i 5 nodi di Sydney, F173) sarebbe una proposta nuova, da scegliere su questi semi e confermare su 7301-7600: decide Ale.
+
+## 22. Tappa 3, seconda prova: un lato col vento medio più forte (11 dicembre 2026; «sì» di Ale; il gioco non cambia)
+
+Patch `lato2_06/10/15.patch`: raffiche come oggi (LATO_P 0,5), vento medio più forte da un bordo all'altro del campo del 6, 10 o 15% (±150 m dall'asse, F173); i rivali indovinano il lato con probabilità 0,55 (principianti) e 0,75 (esperti), ipotesi nostre. Giri 48870122968, 48870141658, 48870158817 (semi 7001-7300).
+
+| Differenza | vento in bolina, forte / debole | C7 forte batte debole (≥ 60%) | guadagno mediano (2-8%) | C8 (≥ 33%) | R1 (±10%, −21,2 s) |
+| --- | --- | --- | --- | --- | --- |
+| 6% | 1,082 / 1,057 | 140 su 287 (48,8%) | −0,5 s (−0,1%) | 37,3% | −22,1 s |
+| 10% | 1,095 / 1,046 | 159 su 285 (55,8%) | +2,6 s (0,7%) | 42,7% | −22,3 s |
+| 15% | 1,102 / 1,037 | 151 su 284 (53,2%) | +2,3 s (0,6%) | 44,3% | −22,1 s |
+
+**Nessuna variante passa C7: la tappa 3 non entra e non si fa la conferma.** Il conteggio «rivali verso il lato forte» di `misura_lato.py` è sbagliato (conta se il primo bordo andava già dalla parte scelta, non se la parte scelta è quella forte): non si usa.
+
+**Perché (lettura, non misura nuova):** anche con il 6% di vento in più fra i due piloti il guadagno è di 2-3 s su circa 380 s di bolina. Nel gioco, di bolina a 10-12 nodi, più vento dà poca velocità in più (raffica +24% → +2-5%, voce 175; polare 10 → 15 nodi a 45°: 5,2 → 5,5 nodi) e il pilota tiene sempre lo stesso angolo dal vento, quindi non stringe di più nella pressione. Se nelle derive vere, con 10-12 nodi, la pressione valga di più di bolina (velocità e angolo), è una domanda per la fisica (`FISICA-E-TARATURE.md`, confronto con Day 2017) e per il velista, non per questa voce.
