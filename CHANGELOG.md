@@ -11,6 +11,7 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 - **L'errore (della 1.4.21):** `inizioVirata` prendeva il verso dal confronto con la prua di 5 s prima; chi gira prima da una parte e poi dall'altra faceva saltare il verdetto da un passo all'altro. `collaudo_semaforo` in Firefox: semaforo verde e colpa al giocatore (seme 2, principianti). La 1.4.21 è stata pubblicata prima di vedere questo rosso.
 - **Correzione:** il verso è quello dell'ultima virata ad almeno 8°/s. **Seconda correzione fatta dopo aver visto i risultati**, dichiarata.
 - **Misura:** verdetti cambiati rispetto alla 1.4.20: 5 su 215 (i 4 di prima più un contatto fra due rivali, 21 nov 22:55, da Rossa 13 a Verde 16, non verificato). Casi ufficiali: 38 scene uguali e **147c migliora** (colpa giusta 9 prove su 16, prima 0); riferimento `casi_rif.json` aggiornato per quella sola scena.
+- `collaudo_giri_avversari` in Firefox: il caso noto G12 (seme 12) è lo stesso, cambiano i conteggi (149 su 150 invece di 151 su 152): aggiornato `fallimenti_noti.txt`.
 - `collaudo_giuria_virata.py`: V5 (la regola è accesa appena caricata la pagina); la prima controprova non mordeva, rifatta, e una seconda per V5.
 
 ## 1.4.21 — La giuria conta il tempo di reazione dalla virata vera (voce 173, Ale, 11 dic)
