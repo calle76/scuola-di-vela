@@ -24,7 +24,7 @@
 
 - **Via da dare:** nessuno. Il semaforo rosso dubbio delle 19:27 (10 dic) non è ancora guardato.
 - **Premi del torneo:** nel torneo del 10 dic (1.4.19) c'erano (Ale); la mancanza del 9 dic resta non riprodotta, Ale continua a guardarli.
-- **Risposte del velista** (9, 10, 11, 13, 14): il testo non è in nessun documento; Ale le incolla, oppure il velista le riscrive nella pagina e manda il file.
+- **Risposte del velista arrivate l'11 dic** (`DOMANDE-AL-VELISTA.md`, in fondo): niente cambiato nel gioco. Contrasto più utile: prima del via si sta ammassati alla barca giuria, per la 114 A. I chiarimenti sono chiesti nella pagina.
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo): far girare il banco ogni tanto o ridurlo?
 - **Giro completo del 9 dic sera (48331805993):** un solo rosso, `sei_barche`, poi sistemato; `riquadro_bandiere` Q7 (tempo) solo da controllare in Chromium. Dopo il 9 dic non c'è stato un giro completo: farlo a fine blocco.
 - **`sei_barche` N2 sistemato (9 dic):** causa confermata (regate nella stessa pagina con `evaluate` separati); ora l'elenco è uguale in due giri su PC e in due su GitHub, in tutti e due i browser (7 regate su 200); noti riscritti. Gioco alla **1.4.18** (la registrazione scrive il marcatore assegnato); voce 171 nuova (prova con venti AROME/PredictWind, da verificare licenze); proposta `PROPOSTA-RIGIUDICA-VENTO-VERO.md` aspetta il via. Le regate di Ale del 9 dic (14:12, 14:32, 17:56, 18:19; quella delle 18:01 non è sua) sono lette in `OSSERVAZIONI-GIOCANDO.md`.

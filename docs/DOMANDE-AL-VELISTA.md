@@ -2,11 +2,11 @@
 
 **Perché:** Ale ha trovato un velista esperto (6 dic). Fino a oggi la credibilità del gioco veniva solo da fonti scritte e video; il primo foglio compilato da un velista (F79, 12 nov) è stato utile, ma alcune risposte senza nota non si sono potute usare.
 
-**Come si usano le risposte (come per F79):** una persona sola è **una fonte** (🔶 in `CONTENUTI-DA-VERIFICARE.md`), non un verdetto. Se dice la stessa cosa di una fonte scritta, la voce si chiude. Se la contraddice, si annota e decide Ale. I numeri che dà entrano come «parere di un velista», citato con la sigla nuova F181, mai come misura. Niente nomi propri nel gioco, se non lo vuole lui.
+**Come si usano le risposte (come per F79):** una persona sola è **una fonte** (🔶 in `CONTENUTI-DA-VERIFICARE.md`), non un verdetto. Se dice la stessa cosa di una fonte scritta, la voce si chiude. Se la contraddice, si annota e decide Ale. I numeri che dà entrano come «parere di un velista», citato con la sigla F182 (F181 è il COLREG), mai come misura. Niente nomi propri nel gioco, se non lo vuole lui.
 
 **Prima delle domande, da segnare:** che barche ha portato (derive singole? a due? quali, senza marchi nel gioco), da quanti anni, se fa o ha fatto regate e a che livello, se insegna. Serve per pesare le risposte.
 
-**Pagina da compilare (dall'11 dic, da mandare al velista):** https://calle76.github.io/scuola-di-vela/domande-velista.html (`domande-velista.html`; «Salva e scarica» dà `risposte-velista-….txt`, che Ale mette in `registrazioni/`). Le risposte già date (9, 10, 11, 13, 14) **non sono in nessun documento**: quando Ale le incolla si scrivono qui e nella costante `GIA` della pagina. Vecchia pagina privata: https://claude.ai/artifact/SUj7xnvFC6AYwxhCYEsaXN
+**Pagina da compilare (dall'11 dic, da mandare al velista):** https://calle76.github.io/scuola-di-vela/domande-velista.html (`domande-velista.html`; «Salva e scarica» dà `risposte-velista-….txt`, che Ale mette in `registrazioni/`). Le risposte dell'11 dic sono in fondo e nella costante `GIA` della pagina. Vecchia pagina privata: https://claude.ai/artifact/SUj7xnvFC6AYwxhCYEsaXN
 
 **Come compilarlo:** per le affermazioni della parte A basta V (vero), F (falso) o D (dipende), **sempre con due parole di nota quando è F o D** (nel foglio di novembre un «Falso» senza nota non è servito a niente). I numeri si danno come fascia («fra 10 e 20»). Le domande con ★ bloccano un lavoro in corso: se il tempo è poco, si fanno quelle.
 
@@ -102,3 +102,61 @@ Alla fine, tre domande:
 3. I rivali si comportano come una flotta di club? Cosa non farebbe mai un velista vero?
 
 **Dopo:** Ale mette nella cartella `registrazioni/` il file della regata e il foglio fotografato in `fonti-pdf/`; Claude legge tutto e aggiorna `CONTENUTI-DA-VERIFICARE.md` voce per voce.
+
+---
+
+## Risposte dell'11 dicembre 2026 (F182)
+
+File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati dal passaggio in PDF: rimessi qui; il resto è copiato com'è). Risposte: 17 frasi su 32, 12 domande aperte su 15. Vuote: frasi 17-31, aperte 7, 8, 15, parte C, esperienza.
+
+**Aperte**
+
+- **B1:** Senti la vela perdere potenza, osservò il mare e gli altri. Possono durare tanto. Dipende dal periodo e zone. Anche 30 minuti o un ora
+- **B2:** Lo vedo in base a dove sono le barche. Si, lo uso. Anche a centinaia di metri
+- **B3:** Pochi contatti. Solitamente di sta ammassati sulla barca giuria, per partire mura a dritta sopravvento. Naturalmente dipende dal vento.
+- **B4:** Bella domanda
+- **B5:** Costa e direzione e corrente
+- **B6:** Spostamento Pesi
+- **B9:** Dipende. Entrambe i casi. Però è molto frequente a zone
+- **B10:** Arrivano raffiche forza ce direzione. Solitamente solo la direzione cambia gradualmente, al girare del sole o comunque gradualmente. Discorso diverso sottocosta con orografia non omogenea
+- **B11:** No bussola. Solo barche, come reagiscono, mare e filetti
+- **B12:** Coprire dal vento e cercare vmg
+- **B13:** Passi dietro se riesci ma all'ultimo per non perdere posizione. O si vira se riesci a rimanere fra boa e giuria
+- **B14:** Da 1 a 3 , circa. Se sei davanti a volte è meglio fare il tuo percorso migliore, ma se è match race allora si cerca il confronto è si marca l'avversario. Se sono dietro mi sbarca subito
+
+**Vero o falso**
+
+- **A1:** V
+- **A2:** D, più liscia
+- **A3:** F, cala gradualmente, a meno di essere coperto dalla costa
+- **A4:** D, se la vedi ampia e comunque dovrai fare un bordo, meglio anticipare
+- **A5:** V
+- **A6:** F
+- **A7:** D, dura di più ma difficilmente oscilla di 180 gradi
+- **A8:** V, cerco di ridurre la distanza alla boa
+- **A9:** D, entrambe i casi
+- **A10:** F
+- **A11:** D, girare ti permettere di cercare gli spazi migliori per entrare
+- **A12:** F
+- **A13:** D, entrambe, meglio lasciare le vele
+- **A14:** V
+- **A13b:** V
+- **A15:** V
+- **A16:** D
+
+**Lettura di Claude (una fonte, non un verdetto; nel gioco non è cambiato niente)**
+
+| Punto | Cosa dice | Il gioco | Conseguenza |
+| --- | --- | --- | --- |
+| Salti visti sulle barche davanti (A5, B2, B11) | Vero; si usano, niente bussola | lezioni e tappa 2 della 137 | conferma |
+| Virare sugli scarsi, per i salti (A8, A14) | Vero | soglia 7° | conferma |
+| Esperti: più stretti al vento e meno contatti (A15, A13b) | Vero | 45° contro 49-54° | conferma |
+| Profondità dei cali (A1) | Vero, 10-20% | cali dell'allenamento | conferma |
+| Forma dei cali (A3, B1) | Falso: calano piano, anche 30-60 minuti | chiazze come le raffiche | **in contrasto** con F150, F151, F157: si annota |
+| Durata dell'oscillazione (A7) | più di 3-10 minuti (legge forse la domanda come 180°) | 2-2,5 min, accorciata e dichiarata | in contrasto, già dichiarato |
+| Attesa prima del via (A11, B3) | ammassati vicino alla barca giuria, mure a dritta, girando per cercare spazio; pochi contatti | posti sparsi lungo la linea, in risalita piano | **in contrasto**: per la 114 A |
+| Chi cede prima del via (A13) | tutte e due le cose, meglio lascare | — | per la 114 |
+| Boa di bolina, mure a sinistra (B13) | passa dietro all'ultimo, o vira se resta spazio | — | per le boe della 114 |
+| Poppa (B12) | coprire col proprio vento e cercare la VMG | i rivali non lo fanno apposta | per i rivali in poppa |
+| Coprire (B14) | da 1 a 3 (lunghezze?); in flotta meglio il proprio percorso, marcare è da duello; se coperto si libera subito | marca fino a 10 lunghezze, solo se l'ultima regata è un duello | conferma la decisione di Ale dell'11 dic; `MARCA_D` forse larga |
+| A6, A10, A12 | Falso, senza nota | — | non si possono usare: chiesto il perché nella pagina |
