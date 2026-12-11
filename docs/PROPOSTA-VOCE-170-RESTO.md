@@ -68,3 +68,10 @@ Domande per Opus: (1) conviene far girare il banco ogni tanto su GitHub (costa t
 **Come si fa (metodo di questi giri):** leggere i criteri in testa al collaudo; trovare con `grep -c` una riga del gioco che compaia una sola volta e rovesciarla; aggiungere in `tests/controprove.py` la riga `-mut` e la `-neu` (neutre: `NEUTRA_JS` per `js/regate.js`, `NEUTRA_MOTORE` per `js/motore.js`); push; `gh workflow run controprove.yml -f gruppo=<prefisso>`; leggere l'esito con `gh run view ID --json jobs`. Due giri insieme vanno bene (gruppi con prefissi diversi). `aiuto_scarso` dura circa 40 minuti: non è bloccato.
 
 **Da ricordare:** una controprova che non prende il mutante si riporta, non si toglie. Il K1 della marcatura non gira in nessun giro (dubbio per Opus sopra).
+
+## Esito finale (11 dic 2026, Opus; giri 48717852205, 48717856242 e 48719597131)
+
+- **14 collaudi in più, in tutto 27 su 31.** Primo giro: 12 mutanti presi su 14, in Chromium e Firefox. Neutre tutte verdi, salvo `avversari1b` in Firefox (rosso noto, scenario 5).
+- **Non preso 1, `moviola_vento` (V3): collaudo cieco.** Confrontava i pixel con e senza le raffiche, ma cambiano anche le frecce e l'acqua animata. Aggiunto V3b (il mare legge davvero le raffiche dell'istante rivisto, con le frecce ferme): mutante preso in tutti e due i browser.
+- **Non preso 2, `aggressiva`:** togliere la distanza a cui smette di puntare (15 m) non cambia l'esito. Secondo mutante, dichiarato dopo (non si scansa neppure): preso in Firefox, **non in Chromium**. M1 per il gruppo f: 2 su 3, **sotto il 90%**. Pesa poco: dalla 1.4.15 l'aggressiva non punta nessuno nel torneo.
+- **4 senza controprova, per come sono fatti:** `virate2` (è sempre rosso e i suoi noti accettano qualunque numero: **un peggioramento non lo vedrebbe nessuno**), `guardiano_avversari` (solo informativo, esce sempre con 0), `contatori` (sempre rosso, tra i noti), `impronta` (vuole un riferimento salvato).

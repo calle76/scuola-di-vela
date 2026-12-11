@@ -261,3 +261,7 @@ Le prime controprove della voce 170 hanno dato tre mutanti «non presi» (`bache
 ## Un mutante deve spegnere tutti i punti dove sta la regola, e ogni correzione dello strumento si prova prima del giro (9 dicembre 2026, voce 170 c-d)
 
 Tre mutanti su `lezione_salti` e due su `esercizi_regata` non sono stati presi perché la bocciatura sta in più punti (`fatto`, `fallito`, una costante): prima di scrivere il mutante, cercare tutte le righe che usano la soglia (`grep`), e spegnerle insieme. Solo se anche così passa, il collaudo è cieco (così è per C1 in `esercizi_regata`: nessun pilota sbaglia sulla velocità). E una modifica a `controprove.py` si prova in locale su un collaudo rapido prima di pushare: un commento a metà riga ha fatto fallire un giro intero senza risultati.
+
+## Un cambio di schermata si collauda da ogni uscita, e una finestra finale in più passa dai collaudi di tutte le finestre (11 dicembre 2026, 1.4.20)
+
+La 1.4.19 aveva aggiunto cinque righe alla classifica finale e lanciato solo il suo collaudo: la finale, più alta, usciva dai 650 px. E la moviola si provava solo chiudendola col suo pulsante: lasciandola aperta la regata dopo si bloccava. **Regola:** chi tocca `torMostra` lancia anche `finale_subito` e `finale_amico`; chi apre una modalità (moviola, rotta ottimale) la prova uscendo da ogni pulsante visibile. E per una differenza di pixel con l'acqua animata serve contare che cosa il disegno legge, perché i pixel cambiano sempre (`moviola_vento` V3b).
