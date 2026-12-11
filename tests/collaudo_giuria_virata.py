@@ -3,6 +3,7 @@
 #   V1 10 dic 18:47: la Blu orza addosso ad Ale da 272° a 216°: colpa Blu, regola 16 (con la 1.4.20: Ale, 11)
 #   V2 29 nov 17:49: la Verde orza addosso alla Rossa: colpa Verde, 16
 #   V3 9 dic 14:32: uno scarto di 5-7° all'ultimo non è una virata: colpa Rossa, 10 (come prima)
+#   V5 appena caricata la pagina la regola è accesa
 #   V4 con V173 spento V1 torna com'era (Ale, 11): la scena mette davvero alla prova la modifica
 import asyncio, json, os, pathlib, sys
 from playwright.async_api import async_playwright
@@ -17,7 +18,8 @@ async def main():
         async def prova(nome, s, conf, att):
             nonlocal n; n += 1; r = await pg.evaluate(CASO, [s["S"], s["tw"], conf, 0]); v = [s["ab"[r["g"]]], r["r"]]
             ok = v == att; print(("OK   " if ok else "FALLITO ") + f"{nome} {s['nome']}: {v}, atteso {att}"); ok or ko.append(nome)
+        n += 1; acc = await pg.evaluate("V173 === true"); print("OK   V5" if acc else "FALLITO V5 regola spenta al caricamento"); acc or ko.append("V5")
         for k, s in enumerate(SCENE): await prova(f"V{k + 1}", s, 3, s["atteso"])
         await prova("V4 (spento)", SCENE[0], 2, ["Tu", 11]); await b.close()
-    print("errori:", errs); ok = not ko and n == 4 and not errs; print("ESITO:", "OK" if ok else "FALLITO"); sys.exit(0 if ok else 1)
+    print("errori:", errs); ok = not ko and n == 5 and not errs; print("ESITO:", "OK" if ok else "FALLITO"); sys.exit(0 if ok else 1)
 asyncio.run(main())

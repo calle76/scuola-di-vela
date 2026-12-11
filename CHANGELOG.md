@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.22 — La virata vera: il verso è quello dell'ultima virata (correzione della 1.4.21, 11 dic)
+
+- **L'errore (della 1.4.21):** `inizioVirata` prendeva il verso dal confronto con la prua di 5 s prima; chi gira prima da una parte e poi dall'altra faceva saltare il verdetto da un passo all'altro. `collaudo_semaforo` in Firefox: semaforo verde e colpa al giocatore (seme 2, principianti). La 1.4.21 è stata pubblicata prima di vedere questo rosso.
+- **Correzione:** il verso è quello dell'ultima virata ad almeno 8°/s. **Seconda correzione fatta dopo aver visto i risultati**, dichiarata.
+- **Misura:** verdetti cambiati rispetto alla 1.4.20: 5 su 215 (i 4 di prima più un contatto fra due rivali, 21 nov 22:55, da Rossa 13 a Verde 16, non verificato). Casi ufficiali: 38 scene uguali e **147c migliora** (colpa giusta 9 prove su 16, prima 0); riferimento `casi_rif.json` aggiornato per quella sola scena.
+- `collaudo_giuria_virata.py`: V5 (la regola è accesa appena caricata la pagina); la prima controprova non mordeva, rifatta, e una seconda per V5.
+
 ## 1.4.21 — La giuria conta il tempo di reazione dalla virata vera (voce 173, Ale, 11 dic)
 
 - **Perché:** nella regata di Ale del 10 dic (18:47) la Blu orza addosso da 272° a 216° e la colpa andava ad Ale: la «prova dello spazio» faceva partire la reazione da una correzione di 3°, due secondi e mezzo prima dell'orzata.

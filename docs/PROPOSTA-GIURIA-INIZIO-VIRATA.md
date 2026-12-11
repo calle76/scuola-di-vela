@@ -30,4 +30,4 @@ L'inizio è la **virata vera**: dal contatto si torna indietro finché la prua d
 
 ## Esito (11 dic 2026): entrata nella 1.4.21
 
-J1, J2, J3 passano; J4 passa ma prova poco (la modifica non capita in quelle regate). Condizione dei 10° aggiunta dopo aver visto i risultati (CHANGELOG 1.4.21). Resta Blu che «cede» mentre orza.
+J1, J2, J3 passano; J4 passa ma prova poco (la modifica non capita in quelle regate). Condizione dei 10° aggiunta dopo aver visto i risultati (CHANGELOG 1.4.21). Nella 1.4.22 il verso è quello dell'ultima virata (la 1.4.21 saltava da un passo all'altro): 5 verdetti cambiati, caso 147c da 0 a 9 su 16. Resta Blu che «cede» mentre orza.

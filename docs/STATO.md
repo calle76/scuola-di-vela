@@ -2,12 +2,12 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 11 dicembre 2026 (gioco alla **1.4.21**, tag `v1.4.21`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 11 dicembre 2026 (gioco alla **1.4.22**, tag `v1.4.22`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **Regate di Ale del 10 dic** (torneo intero più una; 1° in tutte e cinque): giuria giusta, nessuna sua colpa, marcatura assente e correttamente (aveva già vinto); la Blu si perde alla boa 1 (`OSSERVAZIONI-GIOCANDO.md`, fine).
-- **11 dic, 1.4.21 (voce 173):** la giuria conta la reazione dalla virata vera; la penalità di Ale delle 18:47 ora va alla Blu (4 verdetti cambiati su 215 registrati). Pagina per il velista: https://calle76.github.io/scuola-di-vela/domande-velista.html
+- **11 dic, 1.4.21 e 1.4.22 (voce 173):** la giuria conta la reazione dalla virata vera; la penalità di Ale delle 18:47 ora va alla Blu (5 verdetti cambiati su 215 registrati). Pagina per il velista: https://calle76.github.io/scuola-di-vela/domande-velista.html
 - **11 dic, 1.4.20:** corretto l'errore «reading 't'» segnalato da Ale (moviola o rotta ottimale lasciata aperta: la regata dopo partiva bloccata) e un danno nello stesso punto (i rivali ancora in gara finivano dalle posizioni della moviola, quindi il loro arrivo nel torneo cambiava); i motivi dei premi ora dietro «Premi: perché?» (la classifica della finale usciva dai 650 px, due rossi nel giro 48588669091). Collaudo nuovo `collaudo_moviola_via.py`. Giro completo 48719601830 tutto verde.
 - **Voce 170, resto: chiusa (27 su 31 con controprova, 26 prese in tutti e due i browser).** `aggressiva` presa solo in Firefox col secondo mutante; `moviola_vento` era cieca sulle raffiche del mare, corretta. Non provabili con questo strumento: `virate2`, `guardiano_avversari`, `contatori`, `impronta` (`PROPOSTA-VOCE-170-RESTO.md`, fine).
 - **9 dic sera (gioco alla 1.4.19, tag `v1.4.19`; giri mirati verdi: `premi_perche` con 40 tornei, registratore, controprove `v172-` in due browser):** **1.4.18**: la registrazione scrive chi è il marcatore assegnato (riga `# marcatura`). **1.4.19 (voce 172)**: la classifica finale del torneo e la testa di ogni registrazione dicono, per ognuno dei quattro premi, sì o no e il motivo (`PROPOSTA-PREMI-PERCHE.md`, `collaudo_premi_perche.py`, controprove `v172-`); i premi assegnati restano identici. Origine: nel torneo di Ale senza colpe né penalità «niente nuovi» in bacheca; **non riprodotto** (6 tornei puliti col pilota hanno dato i premi; il ricaricamento fra regate non perde le righe). **Ale ripete un torneo il 10 dic e guarda la riga «Premi del torneo».**

@@ -1118,14 +1118,16 @@
     const q = (t - a[0]) / (b[0] - a[0]); return { x: a[1] + (b[1] - a[1]) * q, y: a[2] + (b[2] - a[2]) * q, h: a[3] + norm180(b[3] - a[3]) * q, u: a[4] + (b[4] - a[4]) * q };
   }
   /* 1.4.21 (voce 173, docs/PROPOSTA-GIURIA-INIZIO-VIRATA.md; F15 16.1, F177 casi 25 e 75): il tempo di reazione di K si conta dalla virata vera di H, non dalla prima
-     correzione di DH140 gradi: all'indietro dal contatto, l'ultimo tratto in cui la prua di H gira ad almeno W_VERA gradi/s dalla parte del cambio di rotta (un campione
+     correzione di DH140 gradi: all'indietro dal contatto, l'ultimo tratto in cui la prua di H gira ad almeno W_VERA gradi/s sempre dalla stessa parte (un campione
      lento in mezzo non lo interrompe). W_VERA: ipotesi nostra. Il tratto vale se gira di almeno G16 in tutto (aggiunto dopo
      aver visto il 9 dic 14:32: uno scarto finale di 5-7 gradi non e' la virata). Nessun tratto cosi': come prima. V173 false: come nella 1.4.20 */
   let V173 = true; const W_VERA = 8;
   function inizioVirata(w, hOra){
-    const verso = sgn(norm180(hOra - w[0][3])), q = w.concat([[R.t, 0, 0, hOra]]); let k0 = -1, lenti = 0, tot = 0;
+    const q = w.concat([[R.t, 0, 0, hOra]]); let k0 = -1, lenti = 0, tot = 0, verso = 0;
     for (let k = q.length - 1; k > 0; k--){
-      const dt = q[k][0] - q[k - 1][0], dh = verso * norm180(q[k][3] - q[k - 1][3]); if (dt < 1e-6) continue;
+      const dt = q[k][0] - q[k - 1][0], d0 = norm180(q[k][3] - q[k - 1][3]); if (dt < 1e-6) continue;
+      if (k0 < 0) verso = sgn(d0); /* il verso e' quello dell'ultima virata, non del cambio netto dall'inizio della finestra: quello salta quando la prua di adesso incrocia quella di allora */
+      const dh = verso * d0;
       if (dh / dt >= W_VERA){ k0 = k - 1; lenti = 0; tot += dh; }
       else if (k0 >= 0 && ++lenti > 1){ if (tot >= G16) break; k0 = -1; lenti = 0; tot = 0; }
     }

@@ -304,11 +304,12 @@
   }
  },
  "c147c": {
-  "esito": "NON concorda",
-  "ok": 0,
+  "esito": "instabile",
+  "ok": 9,
   "val": 16,
   "colpe": {
-   "PB 10": 16
+   "PB 10": 7,
+   "S 16": 9
   }
  }
 }
