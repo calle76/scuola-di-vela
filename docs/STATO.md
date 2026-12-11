@@ -2,11 +2,12 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 11 dicembre 2026 (gioco alla **1.4.23**, tag `v1.4.23`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 11 dicembre 2026 (gioco alla **1.4.24**, tag `v1.4.24`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **Regate di Ale del 10 dic** (torneo intero più una; 1° in tutte e cinque): giuria giusta, nessuna sua colpa, marcatura assente e correttamente (aveva già vinto); la Blu si perde alla boa 1 (`OSSERVAZIONI-GIOCANDO.md`, fine).
+- **11 dic, 1.4.24:** il momento decisivo c'è anche per chi resta fuori dalla finestra d'arrivo; giro completo della 1.4.23 (48777571330) letto, manca solo Chromium 2/4.
 - **11 dic, 1.4.21 e 1.4.22 (voce 173):** la giuria conta la reazione dalla virata vera; la penalità di Ale delle 18:47 ora va alla Blu (5 verdetti cambiati su 215 registrati). Pagina per il velista: https://calle76.github.io/scuola-di-vela/domande-velista.html
 - **11 dic, 1.4.20:** corretto l'errore «reading 't'» segnalato da Ale (moviola o rotta ottimale lasciata aperta: la regata dopo partiva bloccata) e un danno nello stesso punto (i rivali ancora in gara finivano dalle posizioni della moviola, quindi il loro arrivo nel torneo cambiava); i motivi dei premi ora dietro «Premi: perché?» (la classifica della finale usciva dai 650 px, due rossi nel giro 48588669091). Collaudo nuovo `collaudo_moviola_via.py`. Giro completo 48719601830 tutto verde.
 - **Voce 170, resto: chiusa (27 su 31 con controprova, 26 prese in tutti e due i browser).** `aggressiva` presa solo in Firefox col secondo mutante; `moviola_vento` era cieca sulle raffiche del mare, corretta. Non provabili con questo strumento: `virate2`, `guardiano_avversari`, `contatori`, `impronta` (`PROPOSTA-VOCE-170-RESTO.md`, fine).
@@ -22,7 +23,7 @@
 
 ## Cosa aspetta Ale
 
-- **Via da dare:** posti dei rivali più verso la barca giuria (`PROPOSTA-PARTENZA-VELISTA.md`, voce 114 A). Guardati l'11 dic: il semaforo delle 19:27 era giusto; la Blu che «cede» mentre orza resta così (`OSSERVAZIONI-GIOCANDO.md`).
+- **Provati l'11 dic e non entrati:** regola 18 alla boa (168) e posti dei rivali verso la barca giuria (114 A): `PROPOSTA-VOCE-168.md` e `PROPOSTA-PARTENZA-VELISTA.md`, Esito. Il semaforo delle 19:27 era giusto; la Blu che «cede» mentre orza resta così.
 - **Premi del torneo:** nel torneo del 10 dic (1.4.19) c'erano (Ale); la mancanza del 9 dic resta non riprodotta, Ale continua a guardarli.
 - **Risposte del velista arrivate l'11 dic** (`DOMANDE-AL-VELISTA.md`, in fondo): niente cambiato nel gioco. Contrasto più utile: prima del via si sta ammassati alla barca giuria, per la 114 A. I chiarimenti sono chiesti nella pagina.
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo): far girare il banco ogni tanto o ridurlo?
@@ -30,7 +31,7 @@
 - **`sei_barche` N2 sistemato (9 dic):** causa confermata (regate nella stessa pagina con `evaluate` separati); ora l'elenco è uguale in due giri su PC e in due su GitHub, in tutti e due i browser (7 regate su 200); noti riscritti. Gioco alla **1.4.18** (la registrazione scrive il marcatore assegnato); voce 171 nuova (prova con venti AROME/PredictWind, da verificare licenze); proposta `PROPOSTA-RIGIUDICA-VENTO-VERO.md` aspetta il via. Le regate di Ale del 9 dic (14:12, 14:32, 17:56, 18:19; quella delle 18:01 non è sua) sono lette in `OSSERVAZIONI-GIOCANDO.md`.
 - **Voce 170 chiusa (9 dic):** gruppi c e d fatti, 29 collaudi su 29 vedono il mutante (`PROPOSTA-VOCE-170.md`); `esercizi_regata` rinforzato con R8.
 - **1.4.17 chiusa (voce 169 C, 8 dic sera):** sul triangolo i rivali puntano alla parte della linea d'arrivo vicina alla boa 2 (prima facevano fino al 40% di strada in più): `collaudo_triangolo` verde nei due browser, rivali circa 5 s più veloci sul triangolo, contatti invariati. Voce 169 A, B e D fatte (confronti al bit dichiarati nel CHANGELOG, tre collaudi con esito automatico, sette mutanti dei collaudi lunghi presi 7 su 7 in Chromium e 6 su 7 in Firefox); riferimento al bit `v1.4.17`. Nessun collaudo più «ambiguo». Giro completo della 1.4.17 (48177545748, letto per intero): rossi solo `pilota_lezioni` semi 1-100 (elenco dei noti incompleto, errore di Claude) e `etichette` (minimo del metro, i triangoli durano meno), corretti il 9 dic. Voce 137 sospesa (Ale, 8 dic sera).
-- **Voce 168 (regola 18 alla boa, proposta scritta):** il via; il velista (11 dic) ha risposto alla 15: precedenza a chi è mure a dritta, d'accordo con la proposta. Penalità ricontrollate l'8 dic sera: di Ale 7 giuste, 1 sbagliata (1° dic, già corretta dalla 1.3.96), 1 dubbia (4 dic); del velista 1 giusta e 1 probabilmente sbagliata (`OSSERVAZIONI-GIOCANDO.md`, fine).
+- Penalità ricontrollate l'8 dic sera: di Ale 7 giuste, 1 sbagliata (1° dic, già corretta dalla 1.3.96), 1 dubbia (4 dic); del velista 1 giusta e 1 probabilmente sbagliata (`OSSERVAZIONI-GIOCANDO.md`, fine).
 - **Voce 137, tappa 2 (decisione):** non entra per C6 (§19). Due strade: un pilota che usa le barche davanti per aspettare invece che per anticipare (criterio nuovo, da scrivere prima), oppure la tappa 3 (lato con più pressione).
 - **1.4.16 da provare giocando:** un rivale coperto (soprattutto esperto) dovrebbe virare o poggiare dopo pochi secondi. Nell'allenamento controllare la scelta «Rivali» prima di partire: ricaricando la pagina torna «principianti».
 - **1.4.13 da provare giocando:** una regata a testa (Ale in Chromium, Lucio in Firefox): i rivali prima del via sono più ordinati? Risposta sulla poppa «noiosa» in `OSSERVAZIONI-GIOCANDO.md` (regata dell'8 dic 0:53): se vuoi, voce nuova «rivali che giocano la poppa».

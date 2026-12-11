@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.24 — Il momento decisivo anche a chi resta fuori dalla finestra d'arrivo (11 dic)
+
+- **Il difetto:** nel torneo, se la finestra d'arrivo si chiudeva prima dell'arrivo del giocatore, la moviola restava senza «momento decisivo». La finestra si controllava dopo la copia per la moviola, e nello stesso passo la regata finiva. Trovato dal giro completo della 1.4.23 (`collaudo_bacheca`, Firefox): con la giuria della 173 quella regata finisce così.
+- **Correzione:** la copia per la moviola viene dopo il controllo della finestra (una riga spostata in `updateRace`).
+- **Collaudi:** `collaudo_coach` e `collaudo_storico_rivali` ora si confrontano con la v1.4.22: la giuria della 173 cambia apposta alcune regate (dimenticato nella 1.4.22; con la 173 spenta tornano identiche alla v1.4.17, giro 48790057959). Elenco noto di `sei_barche` in Firefox: un contatto in meno, stessa causa. Prove verdi nel giro 48790062688.
+
 ## 1.4.23 — Il Coach dice che un rivale «potrebbe» marcarti (voce 174, Ale, 11 dic)
 
 - **Perché:** il Coach annunciava la marcatura come certa, ma il rivale marca solo se gli torna comodo (davanti, a meno di 42 m, di bolina, strada libera): nelle 5 regate registrate controllate è successo in una. Ale: «non deve essere automatico, mi sta bene che il Coach avvisi "potrebbe marcarti, stai lontano"».

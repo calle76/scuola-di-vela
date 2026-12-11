@@ -160,5 +160,5 @@ File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati
 | Boa di bolina, mure a sinistra (B13) | passa dietro all'ultimo, o vira se resta spazio | — | per le boe della 114 |
 | Poppa (B12) | coprire col proprio vento e cercare la VMG | i rivali non lo fanno apposta | per i rivali in poppa |
 | Coprire (B14) | da 1 a 3 (lunghezze?); in flotta meglio il proprio percorso, marcare è da duello; se coperto si libera subito | marca fino a 10 lunghezze, solo se l'ultima regata è un duello | conferma la decisione di Ale dell'11 dic; `MARCA_D` forse larga |
-| Contatto dell'8 dic alla boa (B15) | mure a dritta ha la precedenza (regola 10), quindi colpa alla Rossa | colpa a lui, regola 18 | d'accordo con Claude e con la proposta 168; ma è parte in causa, e sulla 18.1(a) non risponde |
+| Contatto dell'8 dic alla boa (B15) | mure a dritta ha la precedenza (regola 10), quindi colpa alla Rossa | colpa a lui, regola 18 | provato l'11 dic: tolta la 18, resta colpa sua per la **regola 15** (precedenza presa 3,6 s prima); Claude aveva sbagliato a contare il tempo (`PROPOSTA-VOCE-168.md`, Esito) |
 | A6, A10, A12 | Falso, senza nota | — | non si possono usare: chiesto il perché nella pagina |

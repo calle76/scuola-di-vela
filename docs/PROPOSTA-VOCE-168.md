@@ -47,3 +47,12 @@ Strumento nuovo per C1: una variante di `tests/rigiudica_registrazioni.py` che r
 ## 6. Serve da Ale
 
 Il via («via 168»). Utile prima: la risposta del velista alla domanda del §2.
+
+## Esito (11 dic 2026, via di Ale): NON entra, C1 non passa
+
+Codice provato: `sperimentale/voce-168/v168.patch` (memoria di coppia di T181 = 3 s: la 18 resta sospesa se poco prima le due barche erano di bolina su mure opposte).
+
+- **C1 non passa.** La 18 viene sospesa, ma nella scena delle 18:51 la colpa resta alla stessa barca per la **regola 15** (con T181 2, 3 e 5): il velista acquista la precedenza finendo la virata a 346,24 s e il contatto è a 349,84 s, cioè **3,6 s** dopo. La prova dello spazio della Rossa (reazione 1,5 s, 15°/s) dà 0,37-0,64 m, sotto il margine di 1 m del gioco. Nel documento e nelle osservazioni si leggeva «regola 15 rispettata»: **era sbagliato**, il tempo era contato dalla prua al vento.
+- **C2 passa:** `collaudo_casi` verde in Chromium e Firefox (giro 48784610304). **C3 non misurato** (inutile dopo C1).
+- **C4:** 450 regate lunghe (giro 48784573193): **1 verdetto cambiato** (seme 80116, da 18 a 15; la colpa resta alla stessa barca). **C5 passa:** contatti alla boa 7 e 7, in tutto 380 e 380.
+- **Conclusione:** il difetto della 18 c'è, ma è rarissimo (1 su 450 regate) e nel caso vero cambia solo il motivo, non chi ha torto. Il gioco resta com'è.

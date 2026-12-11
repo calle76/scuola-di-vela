@@ -65,13 +65,12 @@ ESITO: FALLITO (1 non partite)
   NO  N2 torneo 15 (4 barche) regata 4: 1 contatti nei primi 25 s
   NO  N2 torneo 20 (6 barche) regata 3: 1 contatti nei primi 25 s
 
-== collaudo_sei_barche.py --veloce | firefox | N2: un contatto nei primi 25 s dopo la nascita in 7 regate su 200 (3 su 100 a 4 barche, 4 su 100 a 6); criterio non passato dalla nascita, 1.2.38 chiusa così da Ale (CHANGELOG 1.2.38); elenco stabile dal 9 dic 2026 (pagina nuova per torneo, seme e corsa nello stesso evaluate, PROPOSTA-SEI-BARCHE-N2.md): uguale in due giri su PC e nei giri GitHub 48376003373 e 48375869666, Chromium e Firefox
+== collaudo_sei_barche.py --veloce | firefox | N2: un contatto nei primi 25 s dopo la nascita in 6 regate su 200 (2 su 100 a 4 barche, 4 su 100 a 6; una in meno dalla 1.4.22: la giuria della voce 173 cambia il torneo 15, con V173 spenta torna, giro 48790057959); criterio non passato dalla nascita, 1.2.38 chiusa così da Ale (CHANGELOG 1.2.38); elenco stabile dal 9 dic 2026 (pagina nuova per torneo, seme e corsa nello stesso evaluate, PROPOSTA-SEI-BARCHE-N2.md): uguale in due giri su PC e nei giri GitHub 48376003373 e 48375869666, Chromium e Firefox
   NO  N2 torneo 1 (6 barche) regata 1: 1 contatti nei primi 25 s
   NO  N2 torneo 3 (4 barche) regata 4: 1 contatti nei primi 25 s
   NO  N2 torneo 5 (6 barche) regata 2: 1 contatti nei primi 25 s
   NO  N2 torneo 11 (4 barche) regata 3: 1 contatti nei primi 25 s
   NO  N2 torneo 12 (6 barche) regata 1: 1 contatti nei primi 25 s
-  NO  N2 torneo 15 (4 barche) regata 4: 1 contatti nei primi 25 s
   NO  N2 torneo 20 (6 barche) regata 3: 1 contatti nei primi 25 s
 
 ~~ collaudo_sei_barche.py --veloce | tutti | N4: tempo di calcolo con 6 barche contro 4 misurato con l'orologio (1,84 e 2,08 contro 1,8 nel giro della 1.4.17, su GitHub)

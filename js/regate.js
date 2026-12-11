@@ -1854,9 +1854,10 @@
     semaforo();
     if (R.t >= 0 && Math.floor(R.t * 2) !== Math.floor(prevT * 2)) for (const b of R.boats){ // strada fatta ogni 0,5 s, per i distacchi
       const p = b.fin === null ? strada(b) : null; if (p !== null) (b.hist = b.hist || []).push([R.t, p]); }
-    recSample(R.t, dt); rivCapture(R.t, dt);
+    recSample(R.t, dt);
     const me = R.boats[0];
     if (R.tor) torFinestra();
+    rivCapture(R.t, dt); /* 1.4.24: dopo la finestra d'arrivo; prima, a chi restava fuori dalla finestra mancava il momento decisivo */
     if (R.tor && (me.fin !== null || me.dnf) && R.phase !== "done"){ R.phase = "done"; R.doneAt = R.t; R.all ? allArrivo() : torArrivo(); }
     if (me.fin !== null && R.phase !== "done") salvaArrivo(me);
     if (R.es) esControlla(me);
