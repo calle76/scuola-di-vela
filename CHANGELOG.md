@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.20 — La moviola lasciata aperta non blocca più la regata dopo; i motivi dei premi dietro un pulsante (Ale, 10-11 dic)
+
+- **Errore «reading 't'» (`registrazioni/errore-20261210-184730.txt`, riprodotto identico):** con la moviola o la rotta ottimale (la schermata del Coach) ancora aperta si poteva premere «Torneo» nel pannello e correre la regata dopo: la regata partiva azzerando la registrazione ma con la moviola accesa, quindi bloccata. Lo stesso con «Ricomincia», «Cambia vento» e col menu (la lezione aperta dopo restava ferma). Ora `rivChiudi` si chiama da `startRace`, `torChiudi`, `showMenu` e dal pulsante «Torneo».
+- **Danno trovato nello stesso punto:** con la moviola aperta `torChiudi` finiva la regata dei rivali ancora in gara partendo dalle posizioni mostrate nella moviola, quindi il loro arrivo registrato nel torneo cambiava. Ora riparte dalle posizioni vere.
+- **Pannello della finale:** i motivi dei premi (1.4.19) allungavano la classifica finale oltre i 650 px (65-103 px: `collaudo_finale_amico` K7 e `collaudo_finale_subito` D2 rossi nel giro 48588669091). Ora stanno dietro il pulsante «Premi: perché?».
+- **Collaudi:** nuovo `collaudo_moviola_via.py` (V1-V4; sulla 1.4.19: 10 controlli rossi); `collaudo_premi_perche` apre il pulsante. Controprove `v173-`.
+
 ## 1.4.19 — I premi del torneo dicono perché ci sono o no (voce 172, Ale, 9 dic)
 
 - **Perché (Ale, 9 dic):** nel suo torneo (4 regate, giocate in momenti diversi, pagina ricaricata) senza colpe né penalità la classifica finale non ha dato «Fair play» né «Senza penalità». Non riprodotto in 6 tornei puliti col pilota (tutti e due i premi dati); un ricaricamento fra due regate non perde le righe del torneo (controllato). Per poter vedere la causa la prossima volta, il gioco scrive perché.

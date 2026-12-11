@@ -59,6 +59,7 @@ CORRI = """async (seme) => { const sv = __sv, dt = 1 / 60; __seed(seme); documen
   document.getElementById("rTor").click(); return f; }"""
 FINE = """() => { const T = __sv.tor; return { perche: T.fine ? T.fine.perche : null, nuovi: T.fine ? T.fine.nuovi : null, premi: __sv.st.bac.premi(T), vecchi: (%s)(T),
   det: __sv.st.bac.dettaglio(T), el: (document.getElementById('bacPerche') || {}).textContent || null }; }""" % VECCHIA
+APRI = """() => { document.getElementById('torPerche').click(); return { el: (document.getElementById('bacPerche') || {}).innerText || null }; }"""
 PANNELLO = """() => { const d = document.getElementById('torDlg'), q = document.getElementById('torBody'), r = d.getBoundingClientRect();
   const btn = [...q.querySelectorAll('button')].map(b => b.getBoundingClientRect().bottom);
   return { aperto: d.open, dentro: r.top >= 0 && r.bottom <= innerHeight, scorreRiquadro: d.scrollHeight - d.clientHeight, scorreContenuto: q.scrollHeight - q.clientHeight,
@@ -112,7 +113,9 @@ async def main():
             sol = sorted(v["premi"]) == sorted(v["vecchi"]) and sorted(n[len("premio "):] for n in nuovi) == sorted(NOMI[i] for i in v["premi"])
             if sol: ok2 += 1
             else: no(f"P2 torneo {t}: nuovi {v['premi']}, 1.4.18 {v['vecchi']}, nuovi {nuovi}")
-            if not v["el"] or "Premi del torneo" not in v["el"]: no(f"P3 torneo {t}: manca il paragrafo «Premi del torneo» nella classifica finale")
+            pq = await pg2.evaluate(APRI)   # 1.4.20: i motivi stanno dietro il pulsante «Premi: perché?»
+            if not pq["el"] or any(r not in pq["el"] for r in pe): no(f"P3 torneo {t}: «Premi: perché?» non mostra i motivi: {pq}")
+            pannello(await pg2.evaluate(PANNELLO), f"torneo {t}, i motivi"); await pg2.evaluate("document.getElementById('torIndietro').click()")
             pn = await pg2.evaluate(PANNELLO)
             if not pn["aperto"] or pn["scorreRiquadro"] > 0 or pn["scorreContenuto"] > 0 or pn["larg"] > 0 or not pn["dentro"]: no(f"P3 torneo {t} classifica finale: {pn}")
             peggio = pn if peggio is None or pn["scorreContenuto"] > peggio["scorreContenuto"] else peggio
@@ -127,6 +130,7 @@ async def main():
         pg3 = await pagina(bt); await pg3.evaluate(TORNEO, [999, 1])
         for k in range(4): await pg3.evaluate(CORRI, 99900 + k)
         v6 = await pg3.evaluate(FINE); pannello(await pg3.evaluate(PANNELLO), "classifica finale, torneo a 6 barche")
+        await pg3.evaluate(APRI); pannello(await pg3.evaluate(PANNELLO), "i motivi, torneo a 6 barche")
         if not v6["perche"] or len(v6["perche"]) != 4: no(f"P3 6 barche: {v6['perche']}")
         await bt.close()
     print("\nESITO:", "OK" if not errori else f"FALLITO ({len(errori)})")

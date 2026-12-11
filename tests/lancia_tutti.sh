@@ -117,6 +117,7 @@ TESTS=(
     "collaudo_premi_perche.py --veloce|py|chiaro|1||collaudo_premi_perche.py"
     "collaudo_premi_perche.py|py|chiaro|0||collaudo_premi_perche.py"
     "collaudo_errore_file.py|py|chiaro|0||collaudo_errore_file.py"
+    "collaudo_moviola_via.py|py|chiaro|0||collaudo_moviola_via.py"
     "collaudo_sei_barche.py --veloce|py|chiaro|1||collaudo_sei_barche.py"
     "collaudo_nazionale.py|py|chiaro|1||collaudo_nazionale.py"
     "collaudo_triangolo.py|py|chiaro|1||collaudo_triangolo.py"

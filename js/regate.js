@@ -208,6 +208,7 @@
   // regata già partita), def.linea (1.2.2, stato di partenza: [dx, dy, gradi dal vento, velocità m/s] dal centro della linea, dy > 0 dietro; vela tutta lascata), def.obiettivo (riga del pannello), def.brief, def.fatto(R, me) e def.fallito(R, me) (l'obiettivo, separato dallo stato di partenza).
   // Un esercizio non salva niente: niente record, fantasma, piazzamenti, regate fatte né registrazioni automatiche.
   function startRace(i, wind, es){
+    rivChiudi(); /* 1.4.20: con la moviola (o la rotta ottimale) ancora aperta la regata nuova partiva bloccata, «reading 't'» */
     mode = "race"; raceIdx = i; showCards("race"); regReset();
     if (i === "a") tor = allen; /* 1.3.51: l'allenamento, una regata del torneo da sola; il torneo salvato (progress.torneo) non si tocca */
     const rc = i === "t" || i === "a" ? torRc() : RACES[i], liv = es ? es.def.avversari || "nessuno" : rc.tor ? tor.liv : opt.aiLevel; // "t": la regata del torneo in corso (torneo dell'1b)
@@ -2235,6 +2236,7 @@
   // chiude la regata del torneo: le barche che navigano ancora arrivano (simulazione accelerata, senza il giocatore) o restano
   // fuori dalla finestra; poi il risultato entra nel torneo e si salva
   function torChiudi(){
+    rivChiudi(); /* 1.4.20: la moviola aperta tiene le barche dove le mostra; la regata si finisce dalle posizioni vere */
     if (!R || !R.tor || R.all || R.torOk || !tor) return;
     const dt = 1 / 60;
     for (let k = 0; k < 60 * 1800 && R.boats.some(b => b.fin === null && !b.dnf); k++){ updateGusts(dt); updateRace(dt); simTime += dt; }
@@ -2447,6 +2449,11 @@
   }
   let torSchedaN = 0; // la scheda aperta (0 Rossa, 1 Verde, 2 Blu); resta quella finché la pagina è aperta
   let torBozza = null; // 1.2.35: il torneo proposto prima di cominciare resta lo stesso andando e tornando da «I rivali»; torApri ne fa sempre uno nuovo
+  function torPercheMostra(T, nota){ /* 1.4.20: i motivi dei quattro premi (1.4.19) in una schermata a parte: nella classifica finale non stavano nei 650 px */
+    $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Premi del torneo</h2></div>
+      <p class="st-p" id="bacPerche">${T.fine.perche.join("<br>")}</p><div class="row"><button class="primary" id="torIndietro">Indietro</button></div>`;
+    $("torIndietro").onclick = () => torMostra(nota);
+  }
   function torMostra(nota){
     const T = tor || torBozza || (torBozza = torNuovo()), k = T.ris.length, inGioco = mode === "race";
     const fa = T.amico, nomi = [escH(mioNome()), ...T.av.map((l, i) => avNome(T, i)), ...(fa ? [escH(fa.nome) + " (fantasma)"] : [])], car = T.av.map((a, i) => avNomeBarca(T, i)).join(", ");
@@ -2468,13 +2475,14 @@
     const stBtn = (inSt || T.finale && finAttesa() ? `<button id="stCirc">Il circuito</button>` : !tor && !(S && !S.fine) && !T.finale ? `<button id="stCirc">Stagione (${ST_N} tappe)</button>` : "")
       + (!tor && !inSt && !T.finale && !T.fine && finAperta() || T.fine && inSt && finAttesa() ? `<button id="finApri">${finAttesa() ? "Corri la finale" : "La finale"}</button>` : "") // 1.3.7; 1.3.83: subito dopo l'ultima tappa
       + (T.finale && T.fine && spAttivo() ? `<button id="finSp">Lo sponsor</button>` : ""); /* 1.3.83: le offerte arrivate dopo la finale */
-    $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">${inSt ? "Tappa " + (T.st + 1) + " di " + ST_N : T.finale ? "La finale" : "Torneo"}</h2><span>${fa ? "codice " + escH(fa.codice) + (T.fine || k ? " · " : "") : ""}${T.fine ? "finito" : k ? "dopo la regata " + k + " di " + torN(T) : ""}</span></div>
-      ${nota ? `<p class="manca">${nota}</p>` : ""}${fine}${T.fine && T.fine.nuovi && T.fine.nuovi.length ? `<p class="st-p" id="bacNuovi"><b>Nuovo in bacheca:</b> ${T.fine.nuovi.join("; ")}.</p>` : ""}${T.fine && T.fine.perche && T.fine.perche.length ? `<p class="st-p" id="bacPerche"><b>Premi del torneo:</b><br>${T.fine.perche.join("<br>")}</p>` : ""}${notaFin}${notaAm}${testa}${nomeIn}${tab}
+    $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">${inSt ? "Tappa " + (T.st + 1) + " di " + ST_N : T.finale ? "La finale" : "Torneo"}</h2><span>${fa ? "codice " + escH(fa.codice) + (T.fine || k ? " · " : "") : ""}${T.fine ? "finito" + (T.fine.perche && T.fine.perche.length ? ` · <button id="torPerche" style="all:unset;cursor:pointer;text-decoration:underline">Premi: perché?</button>` : "") : k ? "dopo la regata " + k + " di " + torN(T) : ""}</span></div>
+      ${nota ? `<p class="manca">${nota}</p>` : ""}${fine}${T.fine && T.fine.nuovi && T.fine.nuovi.length ? `<p class="st-p" id="bacNuovi"><b>Nuovo in bacheca:</b> ${T.fine.nuovi.join("; ")}.</p>` : ""}${notaFin}${notaAm}${testa}${nomeIn}${tab}
       <div class="row">${T.fine ? `<button class="primary" id="torMenu">Torna al menu</button><button id="torRivali">I rivali</button>${stBtn}${btnAm}${fa ? "" : `<button id="torBac">Bacheca</button>`}`
         : `${aspetta ? btnAm : `<button class="primary" id="torGo">${k ? "Corri la regata " + (k + 1) : inSt ? "Inizia la tappa" : "Inizia il torneo"}</button>${btnAm}`}${tor || T.finale && finAttesa() ? `<button id="torRit">Ritirati dal${inSt ? "la tappa" : " torneo"}</button>` : ""}<button id="torRivali">I rivali</button>${stBtn}${!tor && !fa ? `<button id="torBac">Bacheca</button>` : ""}${T.finale && !tor && !fa && modo === "libero" ? `<button id="finAmico">Con un amico</button>` : ""}<button id="torMenu">${inGioco ? "Menu" : "Chiudi"}</button>`}</div>`;
     const chiudi = () => $("torDlg").close();
     $("torMenu").onclick = () => { if (inGioco && !torEsciOk()) return; chiudi(); if (T.fine) tor = null; if (inGioco || T.fine) showMenu(); };
     if ($("torRivali")) $("torRivali").onclick = () => torSchedeMostra(T, nota);
+    if ($("torPerche")) $("torPerche").onclick = () => torPercheMostra(T, nota); /* 1.4.20 */
     if ($("torBac")) $("torBac").onclick = () => bacMostra(() => torMostra(nota)); /* voce 128 */
     if ($("finSalva")) $("finSalva").onclick = () => finSalva(finFile(T), fa); /* voce 126 */
     if ($("finCarica")){ const inp = $("finFileIn"); $("finCarica").onclick = () => inp.click();
@@ -2494,7 +2502,7 @@
       delete progress.torneo; tor = null; if (inSt) stChiudiTappa(null); saveProgress(); chiudi(); showMenu(); };
     releaseKeys(); $("torDlg").showModal();
   }
-  $("rTor").onclick = () => { torChiudi(); torMostra(); };
+  $("rTor").onclick = () => { rivChiudi(); torChiudi(); torMostra(); };
   $("rRet").onclick = () => { const me = R && R.boats[0];
     if (!me || !R.tor || R.phase === "done" || !confirm("Ritirarti da questa regata? Prendi " + (R.boats.length + 1 + (tor && tor.amico && R.tor ? 1 : 0)) + " punti, come chi non arriva.")) return;
     me.dnf = me.ret = true; };

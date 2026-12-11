@@ -21,6 +21,8 @@
 
 ## Cosa aspetta Ale
 
+- **Via da dare (10 dic sera):** correzione della moviola aperta al via e proposta sulla giuria (penalità delle 18:47 sbagliata; alle 19:27 semaforo rosso dubbio a 584-591 s, barche al limite dell'ingaggio): `OSSERVAZIONI-GIOCANDO.md`, fine.
+
 - **Premi del torneo:** nel torneo del 10 dic (1.4.19) c'erano (Ale); la mancanza del 9 dic resta non riprodotta, Ale continua a guardarli.
 - **Risposte del velista** (domande 9, 10, 11, 13, 14 e i chiarimenti su 10, 13, 14): Ale le manda, vanno in `DOMANDE-AL-VELISTA.md`.
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo): far girare il banco ogni tanto o ridurlo?
