@@ -4,7 +4,7 @@
 
 ## 1. Il caso
 
-Boa di bolina da lasciare a sinistra. Rossa e il velista arrivano mure a sinistra; la Rossa entra per prima nella zona (12,6 m), il velista è a 21 m e sta virando: il gioco apre il debito «Massimo deve lo spazio alla Rossa» (`aggiornaZona18`, `js/regate.js`). Massimo finisce la virata fuori dalla zona ed è mure a dritta; da qui le due barche sono di bolina con mure opposte e il debito è sospeso (`debito18` → `mureOpposteBolina`, 18.1(a)(1)). Per 5,6 s la Rossa tiene la rotta; al contatto sta poggiando per girare la boa e passa da 73° a 76° dal vento. Oltre `BOL_MAX` = 75° non è più «di bolina», la sospensione cade, il debito torna a contare e con la 43.1(b) la colpa va a Massimo. Al decimo di secondo prima sarebbe andata alla Rossa (regola 10).
+Boa di bolina da lasciare a sinistra. Rossa e il velista arrivano mure a sinistra; la Rossa entra per prima nella zona (12,6 m), il velista è a 21 m e sta virando: il gioco apre il debito «il velista deve lo spazio alla Rossa» (`aggiornaZona18`, `js/regate.js`). Il velista finisce la virata fuori dalla zona ed è mure a dritta; da qui le due barche sono di bolina con mure opposte e il debito è sospeso (`debito18` → `mureOpposteBolina`, 18.1(a)(1)). Per 5,6 s la Rossa tiene la rotta; al contatto sta poggiando per girare la boa e passa da 73° a 76° dal vento. Oltre `BOL_MAX` = 75° non è più «di bolina», la sospensione cade, il debito torna a contare e con la 43.1(b) la colpa va al velista. Al decimo di secondo prima sarebbe andata alla Rossa (regola 10).
 
 **Il difetto:** la sospensione della 18.1(a) si decide nell'istante del contatto, su una soglia di prua. Una barca mure a sinistra che poggia all'ultimo per girare la boa si «guadagna» lo spazio contro una mure a dritta.
 
