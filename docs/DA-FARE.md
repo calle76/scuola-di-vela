@@ -18,7 +18,9 @@ Lista e documenti in ordine prima di cominciare.
 
 **170 (9 dic), in corso:** passo 1 e gruppi a-b fatti il 9 dic (`PROPOSTA-VOCE-170.md` «Esito»): giro `controprove.yml`, 17 collaudi con mutante e neutra; trovati 8 collaudi che uscivano sempre con 0 (corretti; `sei_barche` falliva di nascosto dal 14 nov) e `controllo_uscite.py` fra i controlli; `regola17` rinforzato (confronto con la correzione spenta). **Voce 170 chiusa il 9 dic** (gruppi c e d fatti, `esercizi_regata` rinforzato). **Da fare dopo la 170 (giro completo 48331805993, 9 dic):** (1) `collaudo_sei_barche.py` è l'unico rosso, in tutti e due i browser: l'elenco dei suoi N2 nei noti (righe «==» scritte il 9 dic dal giro 48177545748) non coincide più (Chromium: 6 regate con contatto nei primi 25 s contro 9; Firefox: 10 contro 7, con regate diverse): l'elenco esatto non è stabile fra un giro e l'altro; **fatto il 9 dic** (`PROPOSTA-SEI-BARCHE-N2.md`, «Esito»): pagina nuova per torneo e seme e corsa nello stesso evaluate; elenco N2 uguale in due giri su PC e in due giri GitHub, Chromium e Firefox (7 regate su 200); noti riscritti. (2) **fatto l'11 dic: 27 su 31** (`PROPOSTA-VOCE-170-RESTO.md`, fine). Resta il dubbio per Opus sul K1 della marcatura e i noti di `virate2`, che accettano qualunque numero.
 
-**173 (11 dic), proposta scritta, aspetta il via:** nella «prova dello spazio» il tempo di reazione parte dalla virata vera, non dalla prima correzione di 2° (`PROPOSTA-GIURIA-INIZIO-VIRATA.md`, caso di Ale del 10 dic 18:47); dopo, Blu che «cede» mentre orza. Opus.
+**173 fatta (1.4.21).** Resta, a parte: Blu che risulta «cede» mentre orza addosso (memoria `b.cm`). Opus.
+
+**174 (11 dic), proposta scritta, aspetta il via:** chi deve marcare viene a cercarti (`PROPOSTA-MARCATURA-CERCA.md`; Ale: «se deve marcarlo deve farlo»). Opus.
 
 **169 (8 dic), via di Ale, chiusa salvo E (con la 168):** A, B, C (1.4.17), D e le cose piccole fatte; nessun collaudo più «ambiguo» nel giro (`PROPOSTA-VOCE-169.md`, Esito e Seguito). Opus.
 

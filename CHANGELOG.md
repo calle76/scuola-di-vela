@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.21 — La giuria conta il tempo di reazione dalla virata vera (voce 173, Ale, 11 dic)
+
+- **Perché:** nella regata di Ale del 10 dic (18:47) la Blu orza addosso da 272° a 216° e la colpa andava ad Ale: la «prova dello spazio» faceva partire la reazione da una correzione di 3°, due secondi e mezzo prima dell'orzata.
+- **Cosa cambia (`provaSpazio`, `inizioVirata`):** l'inizio è l'ultimo tratto in cui chi ha la precedenza gira ad almeno 8°/s (`W_VERA`, ipotesi nostra) dalla parte del cambio; deve valere almeno 10° in tutto (`G16`): **condizione aggiunta dopo aver visto i risultati**, perché il 9 dic alle 14:32 uno scarto finale di 5-7° spostava a torto la colpa sulla Blu. Se non c'è un tratto così, come prima.
+- **Misura:** J1 passa; J2: su 215 contatti registrati cambiano **4 verdetti** (4 dic 19:50, 5 dic 15:24, 10 dic 18:47: da Ale all'altra barca; 29 nov 17:49: torna quello registrato allora); J3: 39 scene dei casi ufficiali uguali al riferimento; J4: 20 regate e 2 tornei identici alla 1.4.20 con `V173` spento, **ma anche acceso**: lì non capita mai, quindi J4 prova poco.
+- **Collaudo nuovo `collaudo_giuria_virata.py`** (tre contatti veri, V1-V4), controprova `v175-`. `rigiudica_registrazioni.py` stampa i verdetti che cambiano con la 173.
+
 ## 1.4.20 — La moviola lasciata aperta non blocca più la regata dopo; i motivi dei premi dietro un pulsante (Ale, 10-11 dic)
 
 - **Errore «reading 't'» (`registrazioni/errore-20261210-184730.txt`, riprodotto identico):** con la moviola o la rotta ottimale (la schermata del Coach) ancora aperta si poteva premere «Torneo» nel pannello e correre la regata dopo: la regata partiva azzerando la registrazione ma con la moviola accesa, quindi bloccata. Lo stesso con «Ricomincia», «Cambia vento» e col menu (la lezione aperta dopo restava ferma). Ora `rivChiudi` si chiama da `startRace`, `torChiudi`, `showMenu` e dal pulsante «Torneo».

@@ -1117,10 +1117,25 @@
     if (!b || t <= a[0]){ const dt = Math.max(0, t - a[0]), f = [Math.sin(a[3] * D2R), -Math.cos(a[3] * D2R)]; return { x: a[1] + f[0] * a[4] * dt, y: a[2] + f[1] * a[4] * dt, h: a[3], u: a[4] }; }
     const q = (t - a[0]) / (b[0] - a[0]); return { x: a[1] + (b[1] - a[1]) * q, y: a[2] + (b[2] - a[2]) * q, h: a[3] + norm180(b[3] - a[3]) * q, u: a[4] + (b[4] - a[4]) * q };
   }
+  /* 1.4.21 (voce 173, docs/PROPOSTA-GIURIA-INIZIO-VIRATA.md; F15 16.1, F177 casi 25 e 75): il tempo di reazione di K si conta dalla virata vera di H, non dalla prima
+     correzione di DH140 gradi: all'indietro dal contatto, l'ultimo tratto in cui la prua di H gira ad almeno W_VERA gradi/s dalla parte del cambio di rotta (un campione
+     lento in mezzo non lo interrompe). W_VERA: ipotesi nostra. Il tratto vale se gira di almeno G16 in tutto (aggiunto dopo
+     aver visto il 9 dic 14:32: uno scarto finale di 5-7 gradi non e' la virata). Nessun tratto cosi': come prima. V173 false: come nella 1.4.20 */
+  let V173 = true; const W_VERA = 8;
+  function inizioVirata(w, hOra){
+    const verso = sgn(norm180(hOra - w[0][3])), q = w.concat([[R.t, 0, 0, hOra]]); let k0 = -1, lenti = 0, tot = 0;
+    for (let k = q.length - 1; k > 0; k--){
+      const dt = q[k][0] - q[k - 1][0], dh = verso * norm180(q[k][3] - q[k - 1][3]); if (dt < 1e-6) continue;
+      if (dh / dt >= W_VERA){ k0 = k - 1; lenti = 0; tot += dh; }
+      else if (k0 >= 0 && ++lenti > 1){ if (tot >= G16) break; k0 = -1; lenti = 0; tot = 0; }
+    }
+    return k0 < 0 || tot < G16 ? null : q[k0];
+  }
   function provaSpazio(H, K){
     const sH = H.storiaS, sK = K.storiaS; if (!sH || !sK || sH.length < 2 || sK.length < 2) return null;
     const w = sH.filter(q => R.t - q[0] <= T15 + 1e-9); if (!w.length) return null;
-    const h0 = w[0][3], c0 = w.find(q => Math.abs(norm180(q[3] - h0)) >= DH140); if (!c0) return null;
+    const h0 = w[0][3]; let c0 = w.find(q => Math.abs(norm180(q[3] - h0)) >= DH140); if (!c0) return null;
+    if (V173) c0 = inizioVirata(w, H.S.h) || c0;
     const tr = c0[0] + T_REAZ, h2 = BOAT.length / 2; let k = statoA(sK, Math.min(tr, R.t)), giro = 0, verso = 0, min = 1e9;
     for (let t = Math.min(tr, R.t); t <= R.t + T_DOPO + 1e-9; t += PASSO_ACC){
       const h = t <= R.t ? statoA(sH, t) : (() => { const e = statoA(sH, R.t), f = [Math.sin(e.h * D2R), -Math.cos(e.h * D2R)], dt = t - R.t; return { x: e.x + f[0] * e.u * dt, y: e.y + f[1] * e.u * dt, h: e.h, u: e.u }; })();

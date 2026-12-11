@@ -59,6 +59,7 @@ def scena(tr, t, n1, n2, vero=False):
     return S, tw
 
 CASO = """([snap, twR, conf, spost]) => { const sv = __sv; sv.fast(0); sv.openItem(["r", 3]); sv.r18(false); if (conf === 0){ sv.v138(false); sv.v140(false); } else if (conf === 1){ sv.v138(true, 4, false); sv.v140(true, 1); } else { sv.v138(true, 4, true); sv.v140(true, 1.5); }
+  V173 = conf === 3;   /* voce 173 (1.4.21): solo la quarta colonna */
   const A = R.boats[0], B = R.boats[1]; R.boats.slice(2).forEach((b, k) => { b.S.x = 5000 + 300 * k; b.S.y = 5000; });
   const twP = sv.windAt(0, 0).twd, d = (twP - twR) * Math.PI / 180, c = Math.cos(d), s = Math.sin(d), x0 = snap[snap.length - 1][1], y0 = snap[snap.length - 1][2];
   const rot = (x, y) => [x0 + (x - x0) * c - (y - y0) * s, y0 + (x - x0) * s + (y - y0) * c];
@@ -67,7 +68,7 @@ CASO = """([snap, twR, conf, spost]) => { const sv = __sv; sv.fast(0); sv.openIt
   for (const q of snap){ R.t = q[0]; if (vero) shiftDeg = ((q[9] - twR + 540) % 360) - 180 + spost; const [ax, ay] = rot(q[1], q[2]), [bx, by] = rot(q[5], q[6]);
     Object.assign(A.S, { x: ax, y: ay, h: (q[3] + twP - twR + 720) % 360, u: q[4] }); Object.assign(B.S, { x: bx, y: by, h: (q[7] + twP - twR + 720) % 360, u: q[8] });
     aggiornaVirate(); aggiornaPrecedenze(); }
-  const r = chiCede1516(A, B); if (vero){ shiftSt = null; shiftDeg = 0; } sv.r18(true); sv.v138(true, 4, true); sv.v140(true, 1.5);
+  const r = chiCede1516(A, B); if (vero){ shiftSt = null; shiftDeg = 0; } sv.r18(true); sv.v138(true, 4, true); sv.v140(true, 1.5); V173 = true;
   return { g: r.cede === A ? 0 : 1, r: r.regola, e138: !!r.e138, e140: !!r.e140 }; }"""
 
 def geom(S, tw, n1, n2):
@@ -105,6 +106,11 @@ async def main():
             t, n1, n2, colpa, reg = e
             if reg is not None and int(reg) not in RIGIUDICABILI: cont["non rigiudicati (regola registrata " + str(reg) + ")"] += 1; continue
             S, tw = dati[k]; out = []
+            r3 = await pg.evaluate(CASO, [S, tw, 3, SPOSTA]); r2 = await pg.evaluate(CASO, [S, tw, 2, SPOSTA])   # voce 173: con e senza
+            cont["voce 173: confrontati con e senza"] += 1
+            if (r3["g"], r3["r"]) != (r2["g"], r2["r"]):
+                cont["voce 173: verdetto diverso"] += 1
+                righe.append(f"V173 {nome[7:20]} v{ver} t={t:7.2f} {n1}-{n2}: registrato {colpa} {reg} | 1.4.20 {(n1, n2)[r2['g']]} {r2['r']} | voce 173 {(n1, n2)[r3['g']]} {r3['r']}")
             for conf in (0, 1, 2):
                 r = await pg.evaluate(CASO, [S, tw, conf, SPOSTA]); out.append(((n1, n2)[r["g"]], r["r"], r["e138"], r["e140"]))
             base, v96, v97 = out   # base: 138 e 140 spente (1.3.95); v96: la 1.3.97 (138 senza il controllo della 1.3.98, reazione 1 s); v97: la 1.3.98

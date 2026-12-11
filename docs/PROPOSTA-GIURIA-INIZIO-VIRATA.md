@@ -28,4 +28,6 @@ L'inizio è la **virata vera**: dal contatto si torna indietro finché la prua d
 
 **Nello stesso momento, a parte:** Blu risultava «cede a Tu» mentre orzava addosso ad Ale. Causa probabile, letta nel codice e non misurata: la memoria di chi cede (`b.cm`, 1.4.11) tiene Blu «cede» anche quando la giuria dice il contrario (`devo = b.cm ? true : …`). È guida, non giuria: se J1-J4 passano, si misura dopo.
 
-**Serve da Ale:** il via.
+## Esito (11 dic 2026): entrata nella 1.4.21
+
+J1, J2, J3 passano; J4 passa ma prova poco (la modifica non capita in quelle regate). Condizione dei 10° aggiunta dopo aver visto i risultati (CHANGELOG 1.4.21). Resta Blu che «cede» mentre orza.
