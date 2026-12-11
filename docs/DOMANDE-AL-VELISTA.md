@@ -107,7 +107,7 @@ Alla fine, tre domande:
 
 ## Risposte dell'11 dicembre 2026 (F182)
 
-File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati dal passaggio in PDF: rimessi qui; il resto è copiato com'è). Risposte: 17 frasi su 32, 12 domande aperte su 15. Vuote: frasi 17-31, aperte 7, 8, 15, parte C, esperienza.
+File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati dal passaggio in PDF: rimessi qui; il resto è copiato com'è). Risposte: 17 frasi su 32, 13 domande aperte su 15. Vuote: frasi 17-31, aperte 7, 8, parte C, esperienza.
 
 **Aperte**
 
@@ -123,6 +123,7 @@ File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati
 - **B12:** Coprire dal vento e cercare vmg
 - **B13:** Passi dietro se riesci ma all'ultimo per non perdere posizione. O si vira se riesci a rimanere fra boa e giuria
 - **B14:** Da 1 a 3 , circa. Se sei davanti a volte è meglio fare il tuo percorso migliore, ma se è match race allora si cerca il confronto è si marca l'avversario. Se sono dietro mi sbarca subito
+- **B15** (aggiunta l'11 dic alle 13:21): Se io sono Mure a dritta dovrei avere la precedenza se lui è Mure a sx
 
 **Vero o falso**
 
@@ -159,4 +160,5 @@ File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati
 | Boa di bolina, mure a sinistra (B13) | passa dietro all'ultimo, o vira se resta spazio | — | per le boe della 114 |
 | Poppa (B12) | coprire col proprio vento e cercare la VMG | i rivali non lo fanno apposta | per i rivali in poppa |
 | Coprire (B14) | da 1 a 3 (lunghezze?); in flotta meglio il proprio percorso, marcare è da duello; se coperto si libera subito | marca fino a 10 lunghezze, solo se l'ultima regata è un duello | conferma la decisione di Ale dell'11 dic; `MARCA_D` forse larga |
+| Contatto dell'8 dic alla boa (B15) | mure a dritta ha la precedenza (regola 10), quindi colpa alla Rossa | colpa a lui, regola 18 | d'accordo con Claude e con la proposta 168; ma è parte in causa, e sulla 18.1(a) non risponde |
 | A6, A10, A12 | Falso, senza nota | — | non si possono usare: chiesto il perché nella pagina |
