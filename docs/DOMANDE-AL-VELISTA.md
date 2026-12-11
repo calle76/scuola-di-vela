@@ -162,3 +162,8 @@ File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati
 | Coprire (B14) | da 1 a 3 (lunghezze?); in flotta meglio il proprio percorso, marcare è da duello; se coperto si libera subito | marca fino a 10 lunghezze, solo se l'ultima regata è un duello | conferma la decisione di Ale dell'11 dic; `MARCA_D` forse larga |
 | Contatto dell'8 dic alla boa (B15) | mure a dritta ha la precedenza (regola 10), quindi colpa alla Rossa | colpa a lui, regola 18 | provato l'11 dic: tolta la 18, resta colpa sua per la **regola 15** (precedenza presa 3,6 s prima); Claude aveva sbagliato a contare il tempo (`PROPOSTA-VOCE-168.md`, Esito) |
 | A6, A10, A12 | Falso, senza nota | — | non si possono usare: chiesto il perché nella pagina |
+
+**Domande nuove (12 dic 2026, voce 176; da mettere nella prossima pagina per il velista):**
+- C1 Nelle regate di derive che conosce c'è la boa di disimpegno? A che distanza dalla boa di bolina, più o meno (metri o lunghezze)?
+- C2 Il cancello di poppa quanto è largo, più o meno? Come sceglie quale boa girare (quella più sottovento, il lato dove vuole andare in bolina, quella con meno barche)?
+- C3 (voce 175) In poppa, come si accorge che è arrivata una raffica: la barca accelera, la scotta tira di più, il rumore, l'acqua? Cosa sente per primo?

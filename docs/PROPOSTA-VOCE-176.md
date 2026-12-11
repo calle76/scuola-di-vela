@@ -1,0 +1,44 @@
+# Voce 176: cancello di poppa e boa di disimpegno nel bastone (12 dicembre 2026, Opus, in autonomia; via di Ale: «solo fonti e proposta, niente codice»)
+
+**Fermata 1. Il codice del gioco non cambia.**
+
+## Cosa c'è oggi
+
+Le regate lunghe a bastone (`LATO_BAS` 620 m) sono: partenza – boa di bolina lasciata a sinistra – arrivo in poppa sulla linea di partenza (±12 m dalla boa). Una boa sola, un giro solo: il cancello oggi **non ha dove stare** (in fondo alla poppa c'è l'arrivo), la boa di disimpegno sì.
+
+## Fonti (lette il 12 dic)
+
+| | Cosa dice (parafrasi) |
+| --- | --- |
+| **F15** RRS 2025-2028 (copia locale) | *Definizioni, «Sail the Course» (b)(3):* al cancello si passa **fra le due boe**, venendo dalla boa precedente. **18.1(a):** la 18 vale fra barche che devono lasciare **la stessa boa dallo stesso lato** con almeno una nella zona: due barche dirette alle due boe diverse del cancello non sono in regola 18 fra loro. **18.4** (strambare nella zona): **non vale alla boa di un cancello**. **32.2(c):** il percorso si può ridurre arrivando fra le boe del cancello. **33:** il lato dopo un cancello si può cambiare. *Appendice S, percorsi LA e WA:* «Partenza – 1 – 1a – 2s/2p – …», cioè boa di bolina, **boa di disimpegno 1a**, cancello 2s/2p (s = lasciata a dritta, p = a sinistra) |
+| **F186** World Sailing, *Race Management Manual*, marzo 2018 (§J.2.3, §J.3.4, §J.3.1) | **Cancello:** di solito alla boa di poppa; serve a chi vuole andare a sinistra nella bolina dopo, che gira la boa di destra senza attraversare la flotta che scende. Larghezza **minimo 7 lunghezze** (una lunghezza libera fra le zone di 3), **di solito 9-10, al massimo 10**. **Boa di disimpegno:** **50-100 m** a sinistra della boa 1 (a destra se si gira a dritta); allontana chi ha girato dalla flotta che ancora risale; distanza e angolo dipendono dal tipo di barca (si chiede alla classe). La linea di partenza sta di solito circa 0,05 miglia (circa 90 m) sottovento alla boa di poppa |
+| **F187** RYA, «Gate marks», pagina per i circoli | Almeno 7 lunghezze, consigliate **8-10**; il cancello va messo **perpendicolare al vento di poppa** e bilanciato (metà flotta per parte); se una boa manca e non è sostituita (RRS 34), secondo il Q&A 2009-034 non c'è più cancello e la boa rimasta non ha lato: consigliano un'istruzione «la boa rimasta si lascia a sinistra» |
+| *Sailing World* (articolo, solo dall'estratto della ricerca: in `LIBRERIA.md`) | Disimpegno a **8-10 lunghezze**, così il tratto fra 1 e 1a è un traverso; un esempio a circa 30 m |
+
+Con la barca del gioco (4,2 m): cancello di 9-10 lunghezze = **38-42 m**; disimpegno 50-100 m o 8-10 lunghezze = **35-100 m**: le fonti non coincidono, per le derive piccole il valore basso.
+
+## Proposta: due tappe
+
+**Tappa A — boa di disimpegno (piccola).** Percorso: partenza – 1 (a sinistra) – **1a** (a sinistra) – arrivo in poppa come oggi. 1a a **50 m** a sinistra della boa 1, di traverso al vento (ipotesi nostra, il valore basso di F186). Tocca: le boe del percorso (`R.marks`), il giro delle boe dei rivali (già generale: `roundCheck` su `R.marks[b.leg - 1]`), il disegno, la moviola, il registratore, il Coach («dove hai perso»), le lezioni che descrivono il bastone. La regola 18 c'è già per tutte le boe da girare: alla 1a vale com'è.
+
+**Tappa B — cancello (grande).** Serve un secondo giro: «partenza – 1 – 1a – 2s/2p – 1 – 1a – arrivo» (LA2 di F15), con i lati accorciati perché la regata non duri il doppio (per esempio 2 × 400 m invece di 620, da misurare sul tempo di oggi). Cancello di **40 m** (9,5 lunghezze), perpendicolare al vento medio. Tocca molto di più:
+- **Percorso e giro:** «passare fra le due boe venendo da sopravento», poi girare una delle due; arrivo fra le boe se si riduce (32.2(c)) non serve.
+- **Rivali:** scelgono la boa del cancello: quella più sottovento (il vento è girato), quella dal lato del vento che stanno cercando nella bolina dopo, o quella con meno barche; per gli esperti anche la vicinanza (meno strada). Costante nuova: quanto pesa ciascun motivo (ipotesi).
+- **Giuria:** la 18 fra barche dirette alla **stessa** boa del cancello; fra boe diverse no (18.1(a)); la 18.4 non vale al cancello (oggi nel gioco la 18.4 non c'è, quindi niente da togliere). Nuovi casi nel banco dei casi ufficiali (voce 139), se ce ne sono sul cancello.
+- **Coach e lezioni:** una lezione di Deriva («quale boa del cancello») e il Coach che lo dice dopo la regata.
+
+**Criteri che proporrei (da confermare al via; semi di guardia e conferma come sempre):**
+- A1 durata della regata lunga entro ±5% (A) o ±10% (B) di oggi.
+- A2 contatti alla boa 1 e alla 1a, sommati, non oltre quelli di oggi alla boa 1 (la 1a serve a separare).
+- B1 con il cancello squadrato e vento senza salti, i rivali si dividono fra 40 e 60% per boa; con un salto persistente, almeno il 60% sceglie la boa più sottovento.
+- B2 contatti al cancello non oltre +10% di quelli di oggi alla boa di poppa (che oggi non c'è: si confronta con la boa 1).
+- B3 banco della giuria: nessun verdetto di regola 18 fra barche dirette a boe diverse del cancello (controllo con campione non vuoto: almeno 20 incroci guardati).
+- Sempre: N0 interruttore spento = gioco identico al bit; pannello a 1360x650; collaudi scelti da `collaudi_da_lanciare.py`.
+
+**Rischi.** (1) Con 4-6 barche il disimpegno separa poco: il guadagno è più di realismo che di gioco. (2) Il cancello con due giri cambia la durata delle regate e tutte le tarature fatte sui 620 m (salti lenti, giornate, lato con più vento): va misurato prima. (3) I rivali che scelgono la boa del cancello sono un pezzo nuovo della guida: le voci sui rivali si misurano sul torneo.
+
+## Cosa serve da Ale
+
+1. **Il via alla tappa A** (piccola, chiara, valori dalle fonti).
+2. **Una scelta per la tappa B:** il cancello porta con sé il secondo giro. Vanno bene **due giri più corti** (stessa durata) nelle regate lunghe? Oppure il cancello solo in un percorso nuovo a scelta nell'allenamento?
+3. Domanda per il velista (da aggiungere a `DOMANDE-AL-VELISTA.md`): nelle regate di derive che conosce, il disimpegno a che distanza è, e il cancello quanto è largo?

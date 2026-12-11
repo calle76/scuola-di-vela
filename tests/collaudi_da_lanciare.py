@@ -83,6 +83,7 @@ nomi = collections.defaultdict(set)   # nome -> file js dove è cambiato
 funzioni = collections.defaultdict(set)
 cambiati = set()
 corrente, righe_nuove, html = None, [], False
+lunghe = []   # righe oltre 250 caratteri: (segno, nomi, file)
 for r in diff.splitlines():
     if r.startswith("+++ "):
         p = r[4:].strip()
@@ -96,8 +97,15 @@ for r in diff.splitlines():
         if f: funzioni[f].add(corrente)
         continue
     if corrente and (r.startswith("+") or r.startswith("-")) and not r.startswith(("+++", "---")):
+        if len(r) > 250:   # riga lunghissima (l'oggetto dei collaudi in avvio.js): contano solo i nomi che cambiano, dopo
+            lunghe.append((r[0], nomi_da_riga(r[1:], html), corrente)); continue
         for w in nomi_da_riga(r[1:], html):
             nomi[w].add(corrente)
+piu = set().union(*[n for seg, n, f in lunghe if seg == "+"]) if lunghe else set()
+meno = set().union(*[n for seg, n, f in lunghe if seg == "-"]) if lunghe else set()
+for seg, n, f in lunghe:
+    for w in n - (meno if seg == "+" else piu):
+        nomi[w].add(f)
 
 elenco = collaudi()
 testi = {}

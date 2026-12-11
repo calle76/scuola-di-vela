@@ -36,3 +36,5 @@
 
 | M. Green, «How Long Does It Take to Stop?», *Transportation Human Factors* 2(3), 2000 | articolo (a pagamento) | Tempi di reazione umani (F178): letto solo un riassunto; servirebbe per confermare 1,25 e 1,5 s. Aggiunto il 4 dic 2026 |
 | World Sailing, *Call Book for Match Racing 2025* (https://arbitrage.ffvoile.fr/media/ctidurc5/2025-callbook-for-match-racing.pdf) e *Team Racing Umpire Manual* (sezione «Hunting upwind: rule 16.2») | rete | Come gli arbitri giudicano chi ha la precedenza e cambia rotta («hunting», regola 16): utile per la voce 114 | F15 |
+| *Sailing World*, articolo sulla boa di disimpegno (https://www.sailingworld.com/?p=70620) | rete | Distanza del disimpegno (8-10 lunghezze, tratto al traverso): letto solo l'estratto della ricerca, 12 dic 2026 | voce 176 |
+| World Sailing, Q&A 2009-034 (boa del cancello mancante) | rete | Citata da F187, non letta | voce 176 |
