@@ -1,5 +1,5 @@
 # Controlli veloci a ogni push su main (voce 117, docs/archivio/PROPOSTA-VOCE-117.md, 29 novembre 2026).
-# Sei controlli: collaudo_versione.py, controllo_commenti.py, polare.js e raffiche_e_virate.js (carattere per carattere col
+# Otto controlli (dal 12 dic 2026 anche controllo_testi.js, voce 177 c): collaudo_versione.py, controllo_commenti.py, polare.js e raffiche_e_virate.js (carattere per carattere col
 # riferimento), impronta1b.js (al bit); dal 6 dic 2026 controllo_nomi.js (voce 118: nomi e proprietà sbagliati, con TypeScript). Durano un paio di minuti; il giro lungo (collaudi.yml) resta di notte o a mano.
 # A mano: gh workflow run controlli.yml [-f patch=sperimentale/mutanti/...] (la patch serve per i mutanti: un errore finto
 # che deve far diventare rosso il suo controllo). Non scrive niente nel repository e non usa chiavi né password.
@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # voce 177: controllo_testi.js guarda anche i tag delle versioni
 
       - name: Node come sul PC (v20.19.2)
         uses: actions/setup-node@v4
@@ -75,11 +77,12 @@ jobs:
           prova collaudo_versione "$PY" tests/collaudo_versione.py
           prova controllo_nomi env TS="$RUNNER_TEMP/ts/node_modules/typescript" node tests/controllo_nomi.js
           prova controllo_uscite python3 tests/controllo_uscite.py   # voce 170: ogni collaudo chiaro del giro può uscire con un codice diverso da 0
+          prova controllo_testi env TS="$RUNNER_TEMP/ts/node_modules/typescript" node tests/controllo_testi.js   # voce 177 c: patente, versioni, marchi, STATO.md, tag
           # criterio K4: cosa ha confrontato ogni controllo (le ultime righe della sua uscita)
-          for n in polare raffiche_e_virate impronta1b controllo_commenti collaudo_versione controllo_nomi controllo_uscite; do
+          for n in polare raffiche_e_virate impronta1b controllo_commenti collaudo_versione controllo_nomi controllo_uscite controllo_testi; do
             { echo ""; echo "**$n**, ultime righe:"; echo '```'; tail -n 4 "$RUNNER_TEMP/$n.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
-          echo "rossi: $rossi su 7"
+          echo "rossi: $rossi su 8"
           [ $rossi -eq 0 ]
 
       - name: Niente scritto nel repository (criterio G6)
