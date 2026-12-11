@@ -2,11 +2,12 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 11 dicembre 2026 (gioco alla **1.4.24**, tag `v1.4.24`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 11 dicembre 2026 (gioco alla **1.4.25**, tag `v1.4.25`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **Regate di Ale del 10 dic** (torneo intero più una; 1° in tutte e cinque): giuria giusta, nessuna sua colpa, marcatura assente e correttamente (aveva già vinto); la Blu si perde alla boa 1 (`OSSERVAZIONI-GIOCANDO.md`, fine).
+- **11 dic, 1.4.25:** i rivali non si bloccano più a vicenda prima del via (`PROPOSTA-PARTENZA-FERME.md`).
 - **11 dic, 1.4.24:** il momento decisivo c'è anche per chi resta fuori dalla finestra d'arrivo; giro completo della 1.4.23 (48777571330) letto, manca solo Chromium 2/4.
 - **11 dic, 1.4.21 e 1.4.22 (voce 173):** la giuria conta la reazione dalla virata vera; la penalità di Ale delle 18:47 ora va alla Blu (5 verdetti cambiati su 215 registrati). Pagina per il velista: https://calle76.github.io/scuola-di-vela/domande-velista.html
 - **11 dic, 1.4.20:** corretto l'errore «reading 't'» segnalato da Ale (moviola o rotta ottimale lasciata aperta: la regata dopo partiva bloccata) e un danno nello stesso punto (i rivali ancora in gara finivano dalle posizioni della moviola, quindi il loro arrivo nel torneo cambiava); i motivi dei premi ora dietro «Premi: perché?» (la classifica della finale usciva dai 650 px, due rossi nel giro 48588669091). Collaudo nuovo `collaudo_moviola_via.py`. Giro completo 48719601830 tutto verde.
@@ -23,7 +24,7 @@
 
 ## Cosa aspetta Ale
 
-- **Due via (11 dic):** `PROPOSTA-PARTENZA-FERME.md` (pronta, misurata) e `PROPOSTA-VENTO-VERO.md` (da misurare).
+- **Un via (11 dic):** salti più lenti, misurati e passati (`PROPOSTA-VENTO-VERO.md`, Esito); da guardare prima gli scontri alla boa (6 → 16).
 - **Provati l'11 dic e non entrati:** regola 18 alla boa (168) e posti dei rivali verso la barca giuria (114 A): `PROPOSTA-VOCE-168.md` e `PROPOSTA-PARTENZA-VELISTA.md`, Esito. Il semaforo delle 19:27 era giusto; la Blu che «cede» mentre orza resta così.
 - **Premi del torneo:** nel torneo del 10 dic (1.4.19) c'erano (Ale); la mancanza del 9 dic resta non riprodotta, Ale continua a guardarli.
 - **Risposte del velista arrivate l'11 dic** (`DOMANDE-AL-VELISTA.md`, in fondo): niente cambiato nel gioco. Contrasto più utile: prima del via si sta ammassati alla barca giuria, per la 114 A. I chiarimenti sono chiesti nella pagina.

@@ -31,3 +31,7 @@ Il **ritmo**. I salti furono accorciati a 2-2,5 minuti per una bolina di 300 m (
 **Rischio:** meno salti per regata, quindi conta di più la fortuna del momento; W2 decide.
 
 **Serve da Ale:** il via.
+
+## Esito della misura (via di Ale alla misura, 11 dic; il gioco non cambia)
+
+Patch `sperimentale/vento-171/lenti.patch`, una sola variante. W1: 16° → 9-10° (40 regate; passa). W2: vantaggio mediano di chi vira sugli scarsi 38,1 → 44,9 s su 300 regate (semi 8001-8300, giro 48802096166), vinte 76 → 74% (passa). W3: contatti 352 → 344, non arrivati 528 → 452 su 450 regate (83001-83450, giro 48802115806; passa). W4: arrivo mediano 604 → 609 s (passa). **Da guardare prima di farla entrare:** contatti alla boa 6 → 16, colpe del pilota 109 → 119.

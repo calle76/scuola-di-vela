@@ -21,3 +21,7 @@ Conferma: 1200 partenze mai guardate (63001-64200, giro 48798487272) e 450 regat
 **Costi:** anticipate +1,8 punti; barche non arrivate nelle 450 regate 536 → 552 (soglia non scritta, riportato). **Non misurati:** Firefox e i collaudi della Scuola; la regola vale anche lì: si misurano dopo il via, o la si limita alle regate lunghe.
 
 **Serve da Ale:** il via.
+
+## Esito: entrata nella 1.4.25 (via di Ale, 11 dic)
+
+Vale in tutte le regate di Deriva; la Scuola non ha questa regola. In Firefox, regata dei salti: 5 barche non partite su 1080 invece di 4.

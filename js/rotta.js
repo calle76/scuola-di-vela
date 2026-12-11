@@ -416,7 +416,7 @@
   function crAggiorna(dt){
     if (!crAttivo()) return;
     const me = R.boats[0], c = R.cr || (R.cr = { ult: -1e9, cur: null, log: [], part: false, cop: 0, sc: 0, leg: 0, pos: null, need: R.need || 0, done: R.done || 0, pp: 0, pen: 0, vicino: false, sponsor: false });
-    if (c.coda && c.cur && R.t - c.cur.t0 >= CR_MIN_VISTO){ const q = c.coda; c.coda = null; crDi(q.umore, q.testo, true); }
+    if (c.coda && c.cur && R.t - c.cur.t0 >= CR_MIN_VISTO){ const q = c.coda; c.coda = null; if (me.ocs || !q.testo.startsWith("Sei partito prima")) crDi(q.umore, q.testo, true); } /* 1.4.25: se intanto è già tornato dietro la linea, il rimprovero in coda non serve più */
     if (me.fin !== null || me.dnf) return;
     /* 1.3.38 (voce 74, passo 2 a): lo storico dei rivali, una volta per regata da STO_T s; se il Coach ha appena parlato riprova, ma solo prima del via */
     if (!c.sto && R.tor && tor && R.t >= STO_T){ const f = stoFrase(tor); if (!f || R.t >= 0 || crDi("serio", f)) c.sto = true; }
