@@ -4,7 +4,7 @@
 
 ## 1. Il caso
 
-Boa di bolina da lasciare a sinistra. Rossa e Massimo arrivano mure a sinistra; la Rossa entra per prima nella zona (12,6 m), Massimo è a 21 m e sta virando: il gioco apre il debito «Massimo deve lo spazio alla Rossa» (`aggiornaZona18`, `js/regate.js`). Massimo finisce la virata fuori dalla zona ed è mure a dritta; da qui le due barche sono di bolina con mure opposte e il debito è sospeso (`debito18` → `mureOpposteBolina`, 18.1(a)(1)). Per 5,6 s la Rossa tiene la rotta; al contatto sta poggiando per girare la boa e passa da 73° a 76° dal vento. Oltre `BOL_MAX` = 75° non è più «di bolina», la sospensione cade, il debito torna a contare e con la 43.1(b) la colpa va a Massimo. Al decimo di secondo prima sarebbe andata alla Rossa (regola 10).
+Boa di bolina da lasciare a sinistra. Rossa e il velista arrivano mure a sinistra; la Rossa entra per prima nella zona (12,6 m), il velista è a 21 m e sta virando: il gioco apre il debito «Massimo deve lo spazio alla Rossa» (`aggiornaZona18`, `js/regate.js`). Massimo finisce la virata fuori dalla zona ed è mure a dritta; da qui le due barche sono di bolina con mure opposte e il debito è sospeso (`debito18` → `mureOpposteBolina`, 18.1(a)(1)). Per 5,6 s la Rossa tiene la rotta; al contatto sta poggiando per girare la boa e passa da 73° a 76° dal vento. Oltre `BOL_MAX` = 75° non è più «di bolina», la sospensione cade, il debito torna a contare e con la 43.1(b) la colpa va a Massimo. Al decimo di secondo prima sarebbe andata alla Rossa (regola 10).
 
 **Il difetto:** la sospensione della 18.1(a) si decide nell'istante del contatto, su una soglia di prua. Una barca mure a sinistra che poggia all'ultimo per girare la boa si «guadagna» lo spazio contro una mure a dritta.
 
@@ -32,7 +32,7 @@ Niente altro cambia: il debito si apre come oggi, la guida dei rivali non cambia
 
 | # | Cosa | Soglia |
 | --- | --- | --- |
-| C1 | La scena di Massimo (18:51, 5:50) rigiudicata con la regola 18 accesa e la boa ricostruita dal file | colpa alla Rossa, regola 10, con tutte e tre le varianti di `T181` |
+| C1 | La scena del velista (18:51, 5:50) rigiudicata con la regola 18 accesa e la boa ricostruita dal file | colpa alla Rossa, regola 10, con tutte e tre le varianti di `T181` |
 | C2 | Casi ufficiali (`collaudo_casi.py`) | nessuna scena cambia esito |
 | C3 | `collaudo_regola18.py` e gli altri confronti al bit | cambiano solo i contatti alla boa con mure opposte; si contano e se ne leggono 10 a mano: in nessuno la colpa nuova contraddice la regola 10 fra due barche di bolina |
 | C4 | Giro «Misura» di 450 regate lunghe (semi mai usati): contatti alla boa con verdetto cambiato | riportato; se oltre il 10% dei contatti alla boa, si guarda prima di decidere |

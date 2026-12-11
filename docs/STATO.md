@@ -18,7 +18,7 @@
 ## Cosa aspetta Ale
 
 - **1.4.27 da provare giocando:** una regata lunga a testa: i salti più lenti e le giornate (dal mare, da terra) si riconoscono? i rivali partono meglio?
-- **Da segnalare:** in `OSSERVAZIONI-GIOCANDO.md` (riga ~370) e `PROPOSTA-VOCE-168.md` c'è il nome di giocatore del velista, in un repo pubblico: toglierlo?
+- **Nome del velista:** tolto dai documenti l'11 dic (resta nella storia di git).
 - **Dopo l'11 dic non c'è stato un giro completo:** farlo a fine blocco (l'ultimo, 9 dic sera, 48331805993).
 - **Premi del torneo:** Ale continua a guardarli (mancanza del 9 dic non riprodotta).
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo).
