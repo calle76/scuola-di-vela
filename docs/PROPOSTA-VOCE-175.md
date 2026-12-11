@@ -28,3 +28,26 @@ La fisica c'è: in poppa una raffica dà +17-18% di velocità entro 5 s (misura 
 ## Rischi
 
 La schiuma potrebbe comparire anche all'uscita da una virata o da una strambata (la barca riaccelera): è giusto (accelera davvero), ma va guardato che non sia continua. Il fruscio della raffica c'è anche in bolina: lì è coerente (la raffica c'è) e S2 mette il tetto.
+
+## Esito (12 dicembre 2026)
+
+**Cambi di disegno fatti sui semi di guardia 1-4, prima di guardare la conferma (soglie invariate):**
+- la **spinta** non si misura più contro la media degli ultimi 3 s (poi 20 s): le raffiche del gioco crescono piano (da 1,10 a 1,13 in 15 s), quindi non c'è uno scatto da vedere, e la media lunga accendeva la schiuma dopo ogni virata in bolina. Ora è **la velocità sopra la polare col vento medio a quell'angolo** (`rotVel`): da +4% (niente) a +10% (schiuma piena), lisciata su mezzo secondo;
+- il **fruscio** parte dal 105% del vento medio ed è pieno al 125%, con peso 0,45; sparisce sopra 7 m/s di vento apparente (bolina), per S2;
+- **tolto «acqua più forte con la spinta»**: copriva il suono delle onde (`collaudo_suoni_si_sentono`, onde +1,8 dB contro +2) senza servire ai criteri.
+- `collaudo_suoni.py`: le formule del vento (G2) e la crescita col vento apparente (S3) ora contano il fruscio della raffica (`suoniVal.raffica`); il resto identico.
+
+**Misura** (giro 48895332525, 24 regate lunghe del torneo col pilota, 6 a 10 e 6 a 12 nodi per gruppo; prima due giri falliti per lo strumento, che su GitHub non riusciva a stampare righe grandi):
+
+| | 10 nodi, guardia | 12 nodi, guardia | 10 nodi, conferma | 12 nodi, conferma |
+| --- | --- | --- | --- | --- |
+| S1 vento in poppa, dentro / fuori (≥ 1,6) | oggi 1,24 → **2,43** | oggi 1,26 → **1,91** | oggi 1,42 → **2,82** | oggi 1,33 → **2,07** |
+| S2 massimo in bolina (≤ 0,6) | 0,415 | 0,577 | 0,433 | 0,516 |
+| V1 schiuma nei primi 5 s di raffica in poppa (≥ 0,4) / fuori (≤ 0,1) | **0,53** / 0,01 | **0,60** / 0,04 | **0,42** / 0,01 | **0,69** / 0,01 |
+| V2 schiuma nei primi 5 s di raffica in bolina (< poppa) | 0,09 | 0,04 | 0,08 | 0,05 |
+
+**K1:** 24 regate su 24 con arrivi e posizioni identici al bit; `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` identici. **Collaudi** scelti da `collaudi_da_lanciare.py` (giro 48891392636, Chromium e Firefox): verdi. Schermata a 1360x650 guardata: la scia del giocatore più bianca e larga dietro la barca, senza eccessi. **Passa: entra nella 1.4.28.**
+
+**Limiti:** la schiuma si vede anche quando la barca va più forte della polare per altri motivi (per esempio su un'onda, che oggi non c'è); il fruscio è un segno da gioco, non un suono misurato. Domanda C3 al velista: cosa si sente per primo in poppa quando arriva la raffica.
+
+**Revisore a contesto pulito (12 dic), nessun grave; punti accolti:** V1 si regge su poche entrate in raffica in poppa (2, 9, 5 e 7 per cella; i campioni ogni 0,2 s sono ripetuti sulla stessa entrata), con 0,42 contro 0,4 in conferma a 10 nodi; S1 e V1 dicono che il segno si accende quando il vento sulla barca cresce, non che chi gioca lo senta (quello lo dice Ale giocando); S2 non è messo alla prova dalla modifica (il fruscio sparisce in bolina per costruzione: il massimo 0,577 è quello di prima); S3 ora esclude il fruscio, quindi controlla solo la parte di prima. **Deciso prima di guardare:** altri 48 semi mai guardati (25-72) solo per contare meglio V1; se in uno dei due venti V1 scende sotto 0,4, la 175 non entra.

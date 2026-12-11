@@ -62,17 +62,18 @@ def leggi(files):
         if bol: print(f"   S2 volume del vento in bolina: massimo {max(c[3] for c in bol):.3f} (soglia <= 0,6), medio {st.mean(c[3] for c in bol):.3f}")
         if G[0]["ha"]:
             for nome, tw in (("poppa", lambda a: a > 140), ("bolina", lambda a: a < 70)):
-                pr, quiete = [], []
+                pr, quiete, n_ent = [], [], 0
                 for s in G:
                     C = s["C"]; ent = []; cambi = []
                     for i in range(1, len(C)):
                         if (C[i][2] >= 1.12) != (C[i - 1][2] >= 1.12): cambi.append(C[i][0])
                         if C[i][2] >= 1.12 and C[i - 1][2] < 1.12: ent.append(C[i][0])
+                    n_ent += sum(1 for i in range(1, len(C)) if C[i][2] >= 1.12 and C[i - 1][2] < 1.12 and tw(C[i][1]))
                     for c in C:
                         if not tw(c[1]): continue
                         if any(0 <= c[0] - e <= 5 for e in ent): pr.append(c[4])
                         elif c[2] < 1.12 and all(abs(c[0] - e) > 10 for e in cambi): quiete.append(c[4])
-                print(f"   V {nome}: spinta nei primi 5 s di raffica {st.mean(pr) if pr else float('nan'):.3f} ({len(pr)} campioni); fuori, lontano dai cambi {st.mean(quiete) if quiete else float('nan'):.3f} ({len(quiete)})")
+                print(f"   V {nome}: spinta nei primi 5 s di raffica {st.mean(pr) if pr else float('nan'):.3f} ({len(pr)} campioni, {n_ent} entrate in raffica); fuori, lontano dai cambi {st.mean(quiete) if quiete else float('nan'):.3f} ({len(quiete)})")
 def confronta(a, b):
     A = {s["seme"]: s["fine"] for s in righe(a)}; B = {s["seme"]: s["fine"] for s in righe(b)}
     comuni = sorted(set(A) & set(B)); diversi = [k for k in comuni if A[k] != B[k]]
