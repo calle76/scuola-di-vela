@@ -26,11 +26,16 @@ RUN = """async (seme) => {
   const px = async () => { await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); const c = document.querySelector('canvas'); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data; };
   const a = await px(); const vera = window.rivRaffiche; window.rivRaffiche = () => null; const b = await px(); window.rivRaffiche = vera;
   let diff = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 6) diff++;
+  /* V3b (11 dic 2026, voce 170): V3 da sola era vera anche col mare che mostra le raffiche sbagliate (cambiano le frecce, e l'acqua e' animata): qui si conta che il disegno
+     del mare legga davvero le raffiche di rivRaffiche, con le frecce tenute ferme */
+  const fr0 = window.rotVentoMoviola, fisso = fr0(S.x, S.y, S.h, S.u); let letti = 0; window.rotVentoMoviola = () => fisso;
+  window.rivRaffiche = () => { const Q = vera(); return Object.assign({}, Q, { gs: Q.gs.map(g => new Proxy(g, { get: (o, k) => { letti++; return o[k]; } })) }); };
+  await px(); window.rivRaffiche = vera; window.rotVentoMoviola = fr0;
   /* L5: frasi della layline con e senza la regola nuova */
   let l5 = null; const ott = rotCalcola(0);
   if (ott){ const fr = () => rotSpiega(ott).lati.map(L => L.lay ? L.lay.oltre : null).filter(x => x !== null);
     rot.laySenno = false; const v = fr(); rot.laySenno = true; const nu = fr(); l5 = { vecchie: v, nuove: nu }; }
-  rivChiudi(); return { chiusa: chiusa === null, dopo: rivRaffiche() === null, casi, diff, l5 };
+  rivChiudi(); return { chiusa: chiusa === null, dopo: rivRaffiche() === null, casi, diff, letti, l5 };
 }"""
 LAY = """() => { const sv = __sv; sv.setGusts(0); sv.setShifts(null);
   const mk = R.marks[0], W = env.twd, lay = rotLay(env.tws), out = {};
@@ -58,6 +63,7 @@ async def main():
                 chk(c["n"] >= 1 and c["peggio"] <= 1, f"V{'2' if c['T'] < 0 else '1'} seme {seme} t={c['T']}: {c}")
             chk(len(r["casi"]) == 3, f"V1/V2 seme {seme}: istanti misurati {len(r['casi'])} su 3")
             chk(r["diff"] > 0, f"V3 seme {seme}: pixel uguali con e senza le raffiche della moviola")
+            chk(r["letti"] > 0, f"V3b seme {seme}: il mare non disegna le raffiche dell'istante rivisto")
             l5 = r["l5"]
             if l5:
                 print("   L5 vecchie:", l5["vecchie"], " nuove:", l5["nuove"], flush=True)
