@@ -20,9 +20,15 @@ CORSA = """async (seme) => {
   }
   while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf)) sv.run(dt, 1);
   return { nodi, ha, fine: R.boats.map(b => [b.name, b.fin === null ? null : +b.fin.toFixed(4), Math.round(b.S.x * 1000), Math.round(b.S.y * 1000)]), C }; }"""
+def scrivi(riga):
+    """Su GitHub Playwright rende l'uscita non bloccante e le righe grandi fallivano (BlockingIOError): si scrive a pezzi, riprovando."""
+    import time
+    sys.stdout.flush(); b = (riga + "\n").encode("utf-8"); fd = sys.stdout.fileno()
+    while b:
+        try: b = b[os.write(fd, b):]
+        except BlockingIOError: time.sleep(0.05)
 async def corri(a, z):
     from playwright.async_api import async_playwright
-    os.set_blocking(sys.stdout.fileno(), True)   # su GitHub l'uscita diventava non bloccante e le righe grandi fallivano (BlockingIOError)
     SEME = (ROOT / "tests" / "esplora.py").read_text().split('SEME = """')[1].split('"""')[0]
     async with async_playwright() as p:
         br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
@@ -30,7 +36,7 @@ async def corri(a, z):
             errs = []; ctx = await br.new_context(); pg = await ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
             await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(150)
             r = await pg.evaluate(CORSA, seme); await ctx.close()
-            print(json.dumps(dict(seme=seme, errori=errs[-2:], **r), ensure_ascii=False), flush=True)
+            scrivi(json.dumps(dict(seme=seme, errori=errs[-2:], **r), ensure_ascii=False))
         await br.close()
 def righe(f):
     """Le righe JSON, rimettendo insieme quelle spezzate a 64 KB nelle uscite di GitHub."""
