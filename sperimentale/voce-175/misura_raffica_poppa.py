@@ -15,13 +15,14 @@ CORSA = """async (seme) => {
   let k = 0;
   while (R.t < 1500 && me.fin === null && !me.dnf){
     sv.pilota(dt); sv.run(dt, 1); sv.suoni.agg(dt, false, false);
-    if (R.t > 0 && ++k % 6 === 0 && !sv.S.capsized){ const w = sv.windAt(sv.S.x, sv.S.y), twa = Math.abs(sv.norm180(w.twd - sv.S.h));
+    if (R.t > 0 && ++k % 12 === 0 && !sv.S.capsized){ const w = sv.windAt(sv.S.x, sv.S.y), twa = Math.abs(sv.norm180(w.twd - sv.S.h));
       C.push([+R.t.toFixed(2), Math.round(twa), +(w.tws / sv.envTws()).toFixed(4), +sv.suoni.val.vento.toFixed(4), ha ? +sv.spinta.toFixed(3) : null, +sv.S.u.toFixed(3)]); }
   }
   while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf)) sv.run(dt, 1);
   return { nodi, ha, fine: R.boats.map(b => [b.name, b.fin === null ? null : +b.fin.toFixed(4), Math.round(b.S.x * 1000), Math.round(b.S.y * 1000)]), C }; }"""
 async def corri(a, z):
     from playwright.async_api import async_playwright
+    os.set_blocking(sys.stdout.fileno(), True)   # su GitHub l'uscita diventava non bloccante e le righe grandi fallivano (BlockingIOError)
     SEME = (ROOT / "tests" / "esplora.py").read_text().split('SEME = """')[1].split('"""')[0]
     async with async_playwright() as p:
         br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
@@ -31,8 +32,19 @@ async def corri(a, z):
             r = await pg.evaluate(CORSA, seme); await ctx.close()
             print(json.dumps(dict(seme=seme, errori=errs[-2:], **r), ensure_ascii=False), flush=True)
         await br.close()
+def righe(f):
+    """Le righe JSON, rimettendo insieme quelle spezzate a 64 KB nelle uscite di GitHub."""
+    out, cur = [], ""
+    for x in open(f, encoding="utf-8"):
+        x = x.rstrip("\n")
+        if x.startswith("{") or x.startswith("##"):
+            if cur: out.append(cur)
+            cur = x if x.startswith("{") else ""
+        else: cur += x
+    if cur: out.append(cur)
+    return [json.JSONDecoder().raw_decode(x)[0] for x in out]   # raw_decode: ignora quello che segue (la riga del freno)
 def leggi(files):
-    S = [json.loads(x) for f in files for x in open(f, encoding="utf-8") if x.startswith("{")]
+    S = [s for f in files for s in righe(f)]
     print(f"== {len(S)} regate; errori della pagina {sum(bool(s['errori']) for s in S)}")
     for nodi in (10, 12):
         G = [s for s in S if s["nodi"] == nodi]
@@ -56,7 +68,7 @@ def leggi(files):
                         elif c[2] < 1.12 and all(abs(c[0] - e) > 10 for e in cambi): quiete.append(c[4])
                 print(f"   V {nome}: spinta nei primi 5 s di raffica {st.mean(pr) if pr else float('nan'):.3f} ({len(pr)} campioni); fuori, lontano dai cambi {st.mean(quiete) if quiete else float('nan'):.3f} ({len(quiete)})")
 def confronta(a, b):
-    A = {json.loads(x)["seme"]: json.loads(x)["fine"] for x in open(a) if x.startswith("{")}; B = {json.loads(x)["seme"]: json.loads(x)["fine"] for x in open(b) if x.startswith("{")}
+    A = {s["seme"]: s["fine"] for s in righe(a)}; B = {s["seme"]: s["fine"] for s in righe(b)}
     comuni = sorted(set(A) & set(B)); diversi = [k for k in comuni if A[k] != B[k]]
     print(f"K1: {len(comuni)} regate confrontate, arrivi e posizioni diversi in {len(diversi)} {diversi[:10]}")
 if __name__ == "__main__":
