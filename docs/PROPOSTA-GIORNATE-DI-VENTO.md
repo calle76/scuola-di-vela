@@ -45,3 +45,12 @@ Nelle regate con vento fino a 8 nodi, «dal mare» diventa **«vento leggero»**
 **Rischi:** con salti piccoli la lezione sugli scarsi conta meno; i record di regate con giornate diverse si confrontano meno bene.
 
 **Serve da Ale:** il via.
+
+## Esito della misura (via di Ale alla misura, 11 dic; il gioco non cambia)
+Patch `sperimentale/vento-171/giornate.patch`; per le giornate una alla volta `g_*.patch` («leggero» a 8 nodi).
+- **G1** (40 regate per giornata, cambio mediano in 60 s): dal mare 3,7° (≤ 5), da terra 9,0° (≤ 11), leggero 14,6° (10-18): passa. Per confronto: «oggi» 13,3°, «gira» 4,1°, gioco 1.4.26 mescolato 10,2°.
+- **G5** da terra / dal mare = 2,4 (≥ 1,5): passa.
+- **G2** (300 regate per giornata, chi vira sugli scarsi contro chi vira a tempo): dal mare −24,6 s, vince 243 su 300; da terra −46,9 s, 278; oggi −54,8 s, 288; leggero −62,4 s, 294: passa. «Gira» +19,8 s, vince 101 su 300: non passa, ma è il salto persistente com'è già nel gioco (lì virare sugli scarsi non è la tattica giusta).
+- **G3** (900 regate, 85001-85900): contatti 674 → 661, non arrivati 887 → 906 (+2,1%), alla boa 30 → 17: passa.
+- **G4** arrivo mediano 610 → 614 s (+0,8%): passa.
+Nota: il vento leggero non esce nel torneo (vento 10 o 12 nodi).
