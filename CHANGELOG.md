@@ -6,6 +6,11 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.23 — Il Coach dice che un rivale «potrebbe» marcarti (voce 174, Ale, 11 dic)
+
+- **Perché:** il Coach annunciava la marcatura come certa, ma il rivale marca solo se gli torna comodo (davanti, a meno di 42 m, di bolina, strada libera): nelle 5 regate registrate controllate è successo in una. Ale: «non deve essere automatico, mi sta bene che il Coach avvisi "potrebbe marcarti, stai lontano"».
+- **Cosa cambia:** solo le frasi (Coach a −100 s, testo della regata, riga del file di registrazione). I rivali si comportano come prima. La parte «viene a cercarti» di `PROPOSTA-MARCATURA-CERCA.md` è ritirata.
+
 ## 1.4.22 — La virata vera: il verso è quello dell'ultima virata (correzione della 1.4.21, 11 dic)
 
 - **L'errore (della 1.4.21):** `inizioVirata` prendeva il verso dal confronto con la prua di 5 s prima; chi gira prima da una parte e poi dall'altra faceva saltare il verdetto da un passo all'altro. `collaudo_semaforo` in Firefox: semaforo verde e colpa al giocatore (seme 2, principianti). La 1.4.21 è stata pubblicata prima di vedere questo rosso.

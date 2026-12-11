@@ -1,5 +1,7 @@
 # Proposta: chi deve marcare viene a cercarti (voce 174, 11 dic 2026, fermata 1)
 
+**RITIRATA da Ale l'11 dic:** la marcatura non deve essere automatica; il Coach avvisa che un rivale «potrebbe» marcare, e il rivale lo fa solo se gli conviene (frasi cambiate nella 1.4.23, rivali come prima).
+
 Nessun codice cambiato. Ale, 11 dic: «Se deve marcarlo deve farlo». Segue `PROPOSTA-MARCATURA.md` (1.3.50).
 
 ## Il fatto

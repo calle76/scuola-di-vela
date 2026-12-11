@@ -20,7 +20,7 @@ Lista e documenti in ordine prima di cominciare.
 
 **173 fatta (1.4.21).** Resta, a parte: Blu che risulta «cede» mentre orza addosso (memoria `b.cm`). Opus.
 
-**174 (11 dic), proposta scritta, aspetta il via:** chi deve marcare viene a cercarti (`PROPOSTA-MARCATURA-CERCA.md`; Ale: «se deve marcarlo deve farlo»). Opus.
+**174 fatta (1.4.23):** il Coach dice «potrebbe marcarti»; «viene a cercarti» ritirata da Ale.
 
 **169 (8 dic), via di Ale, chiusa salvo E (con la 168):** A, B, C (1.4.17), D e le cose piccole fatte; nessun collaudo più «ambiguo» nel giro (`PROPOSTA-VOCE-169.md`, Esito e Seguito). Opus.
 

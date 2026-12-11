@@ -2,7 +2,7 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 11 dicembre 2026 (gioco alla **1.4.22**, tag `v1.4.22`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 11 dicembre 2026 (gioco alla **1.4.23**, tag `v1.4.23`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
@@ -22,7 +22,7 @@
 
 ## Cosa aspetta Ale
 
-- **Via da dare:** voce 174, chi deve marcare viene a cercarti (`PROPOSTA-MARCATURA-CERCA.md`). Il semaforo rosso dubbio delle 19:27 (10 dic) non è ancora guardato.
+- **Via da dare:** nessuno. Il semaforo rosso dubbio delle 19:27 (10 dic) non è ancora guardato.
 - **Premi del torneo:** nel torneo del 10 dic (1.4.19) c'erano (Ale); la mancanza del 9 dic resta non riprodotta, Ale continua a guardarli.
 - **Risposte del velista** (9, 10, 11, 13, 14): il testo non è in nessun documento; Ale le incolla, oppure il velista le riscrive nella pagina e manda il file.
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo): far girare il banco ogni tanto o ridurlo?

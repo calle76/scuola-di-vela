@@ -335,7 +335,7 @@
     Object.assign(ses, { auto: true, set0: sesSet(), taglio: PEZZO_0, pz: 1, p0: R.t, ult: R.t, nome: sesModeName(), quando: p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()),
       sit: "barche: " + R.boats.map(b => regNome(b) + (b.sigla && b.sigla !== b.name ? " = " + b.name : "") + (b.char ? " (" + b.char + ")" : "")).join(", "),
       torn: R.tor && !R.all && typeof tor !== "undefined" && tor ? (tor.ris && tor.ris.length ? "torneo (1.4.19): " + tor.ris.length + " regate già registrate prima di questa; " + bacPerche(tor, torRisV(tor)).join(" · ") : "torneo (1.4.19): prima regata, nessun premio ancora deciso") : "",
-      marc: R.marca === undefined ? "" : "marcatura (1.4.18): " + (R.marca ? regNome(R.boats[R.marca]) + " è il rivale che ti marca di bolina in questa regata (eventi marca / marca_fine)" : "nessun marcatore assegnato (non è l'ultima regata del torneo, o nessun rivale decide la classifica)") });
+      marc: R.marca === undefined ? "" : "marcatura (1.4.18): " + (R.marca ? regNome(R.boats[R.marca]) + " è il rivale che potrebbe marcarti di bolina in questa regata (eventi marca / marca_fine)" : "nessun marcatore assegnato (non è l'ultima regata del torneo, o nessun rivale decide la classifica)") });
     sesBase(); ses.on = true; sesEv("registrazione_automatica"); sesMarksUi();
   }
   function sesChiudi(motivo){

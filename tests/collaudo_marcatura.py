@@ -183,17 +183,17 @@ def somma():
     sbagl = []; fuori = []; ritardi = 0; frasi = 0
     for x in righe:
         m = x["atteso"]; br = x["con"]["brief"]; nb = nome_barca(x["nomi"], m) if m else None
-        if m and not (("Ultima regata: " + nb) in br and "ti marca" in br): sbagl.append((x["fam"], x["seme"], "riga"))
-        if not m and "ti marca" in br: sbagl.append((x["fam"], x["seme"], "riga in più"))
-        if "ti marca" in x["senza"]["brief"]: sbagl.append((x["fam"], x["seme"], "riga con la marcatura spenta"))
-        L = [c for c in x["con"]["log"] if "ti marca in quest'ultima regata" in c[1]]
-        att = f"{x['nomi'][m - 1]}, barca {COLORI[m - 1]}, ti marca in quest'ultima regata" if m else None
+        if m and not (("Ultima regata: " + nb) in br and "potrebbe marcarti" in br): sbagl.append((x["fam"], x["seme"], "riga"))
+        if not m and "potrebbe marcarti" in br: sbagl.append((x["fam"], x["seme"], "riga in più"))
+        if "potrebbe marcarti" in x["senza"]["brief"]: sbagl.append((x["fam"], x["seme"], "riga con la marcatura spenta"))
+        L = [c for c in x["con"]["log"] if "potrebbe marcarti in quest'ultima regata" in c[1]]
+        att = f"{x['nomi'][m - 1]}, barca {COLORI[m - 1]}, potrebbe marcarti in quest'ultima regata" if m else None
         if m and (len(L) != 1 or not L[0][1].startswith(att)): sbagl.append((x["fam"], x["seme"], "Coach", [c[1][:40] for c in L]))
         if not m and L: sbagl.append((x["fam"], x["seme"], "Coach in più"))
         for t, _ in L:
             frasi += 1
             if not -101 <= t <= -99:
-                if any(t - 31 < c[0] < t and "ti marca" not in c[1] for c in x["con"]["log"]): ritardi += 1
+                if any(t - 31 < c[0] < t and "potrebbe marcarti" not in c[1] for c in x["con"]["log"]): ritardi += 1
                 else: fuori.append((x["fam"], x["seme"], t))
     chk(not sbagl and not fuori and frasi == len(con), f"K7 righe e frasi sbagliate {len(sbagl)} {sbagl[:3]}; frasi del Coach {frasi} su {len(con)} tornei con marcatore, fuori tempo {fuori[:3]}, ritardate da un commento nei 30 s prima (a parte) {ritardi}")
 
@@ -235,7 +235,7 @@ async def altri():
             await pg.evaluate("() => { const T = torBozza || __sv.tor; (" + COSTRUISCI + ")(T); progress.torneo = T; __sv.torApri(); }")
             r = await pg.evaluate("""async () => { const sv = __sv; sv.opt.coachReg = false; document.getElementById("torGo").click(); const R = sv.R;
               while (R.t < -60) sv.run(1 / 60, 1); return { marca: R.marca, brief: R.brief, log: R.cr ? R.cr.log.length : 0 }; }""")
-            off += r["log"]; righe_ok += r["marca"] == 1 and "ti marca" in r["brief"]; await ctx.close()
+            off += r["log"]; righe_ok += r["marca"] == 1 and "potrebbe marcarti" in r["brief"]; await ctx.close()
         chk(off == 0 and righe_ok == 5, f"K7 Coach spento: {off} frasi in 5 regate; riga nel testo presente in {righe_ok} su 5")
         # K8 nome più lungo: testo della regata e riquadro del Coach
         ctx, pg, errs = await pagina(b); await apri(pg, 3501)
@@ -265,7 +265,7 @@ async def altri():
             if await pg.evaluate("() => typeof R !== 'undefined' && !!R && R.t >= -95"): break
             await pg.wait_for_timeout(1000)
         r9 = await pg.evaluate("() => ({ log: R.cr ? R.cr.log.map(c => c.testo) : [], t: R.t })")
-        frase = any(f"{nome}, barca rossa, ti marca" in x for x in r9["log"])
+        frase = any(f"{nome}, barca rossa, potrebbe marcarti" in x for x in r9["log"])
         chk(f"Ultima regata: {nome} (barca rossa)" in testo and frase and not errs, f"K9 pagina da giocatore (t = {r9['t']:.0f} s): riga nel testo {'sì' if nome in testo else 'NO'}, frase del Coach {'sì' if frase else 'NO'}; errori {errs[:1]}")
         await ctx.close(); await b.close()
 

@@ -181,7 +181,7 @@ CONTROPROVE = [
      "P1: il Fair play ignora la lettera «colpa tua»"),
     ("v172-premi-mut-giri", "mutante", ["collaudo_premi_perche.py", "--veloce"], [("if (o.pp || o.g || o.dsq) pen.push(k);", "if (o.pp || o.dsq) pen.push(k);")], None,
      "P1: Senza penalità ignora i giri di penalità"),
-    ("v170e-marcatura-mut", "mutante", ["collaudo_marcatura.py", "altri"], [('", barca " + COLORI_BARCA[R.marca - 1] + ", ti marca', '", barca " + COLORI_BARCA[R.marca] + ", ti marca')], None,
+    ("v170e-marcatura-mut", "mutante", ["collaudo_marcatura.py", "altri"], [('", barca " + COLORI_BARCA[R.marca - 1] + ", potrebbe marcarti', '", barca " + COLORI_BARCA[R.marca] + ", potrebbe marcarti')], None,
      "K9: la frase della marcatura nomina la barca sbagliata (la parte «altri», l'unica nel giro; K1 sta nel banco di 36 minuti, fuori da ogni giro)"),
     ("v170e-marcatura-neu", "neutra", ["collaudo_marcatura.py", "altri"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170f-ritiro_provvisorio-mut", "mutante", ["collaudo_ritiro_provvisorio.py"], [("const si = p.k === tor.ris.length; if (si) torRegistra(p.r); else saveProgress();", "const si = false; if (si) torRegistra(p.r); else saveProgress();")], None,

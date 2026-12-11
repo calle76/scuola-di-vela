@@ -390,10 +390,10 @@
   function marcaRiga(){ /* la riga del testo della regata; "" se nessuno marca */
     if (!R || !R.marca || !tor) return "";
     const m = R.marca - 1, cl = torSerie(tor.ris), dav = cl.findIndex(x => x.i === R.marca) < cl.findIndex(x => x.i === 0);
-    return "Ultima regata: " + avNomeBarca(tor, m) + (dav ? " è davanti a te in classifica e ti marca: se gli arrivi davanti lo passi." : " è dietro di te in classifica e ti marca: se ti arriva davanti ti passa.") +
-      " Di bolina, quando è davanti e vicino, proverà a stare fra te e la boa e a virare quando viri tu. È lecito perché gli serve per la classifica (regola 2, caso 78 di World Sailing). ";
+    return "Ultima regata: " + avNomeBarca(tor, m) + (dav ? " è davanti a te in classifica e potrebbe marcarti: se gli arrivi davanti lo passi." : " è dietro di te in classifica e potrebbe marcarti: se ti arriva davanti ti passa.") +
+      " Di bolina, se ti è davanti e vicino, può mettersi fra te e la boa e virare quando viri tu: se puoi, stagli lontano. È lecito perché gli serve per la classifica (regola 2, caso 78 di World Sailing). ";
   }
-  const marcaFrase = () => !R || !R.marca || !tor ? "" : avNome(tor, R.marca - 1) + ", barca " + COLORI_BARCA[R.marca - 1] + ", ti marca in quest'ultima regata: di bolina proverà a stare fra te e la boa e a virare quando viri tu.";
+  const marcaFrase = () => !R || !R.marca || !tor ? "" : avNome(tor, R.marca - 1) + ", barca " + COLORI_BARCA[R.marca - 1] + ", potrebbe marcarti in quest'ultima regata: se di bolina ti si mette davanti e vira quando viri tu, cerca di stargli lontano.";
   /* 1.4.16 (voce 167 B1, docs/PROPOSTA-VOCE-167.md §4 e §10): chi e' coperto reagisce. Solo dove c'e' il cono (R.ombra: torneo e allenamento), di bolina, dopo il via,
      mai mentre cede a qualcuno. Chi resta nel cono con piu' di COP_SOGLIA di vento tolto per T_COP s (principiante, esperto; il prudente un secondo prima) vira se la rotta
      nuova e' libera; se dopo altri 4 s non ci e' riuscito poggia di POGGIA_COP gradi finche' esce, al piu' 15 s. Nessun numero a caso: la virata non risorteggia il bordo.
