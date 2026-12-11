@@ -1,0 +1,13 @@
+diff --git a/js/regate.js b/js/regate.js
+index 3ec24bf..1f2dff0 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -239,7 +239,7 @@
+     if (rc.tor) me.name = mioNome(); // 1.2.33
+     R.boats.push(me);
+     if (es && es.def.boa){ R.phase = "race"; me.leg = 1; }
+-    const slots = (nAv > 3 ? [-28, -14, 0, 14, 28].slice(0, nAv) : [-24, 2, 24]).sort(() => Math.random() - 0.5);
++    const PV = rc.tor && rc.lungo, /* voce 114 A, F182: nelle regate lunghe i posti verso la barca giuria */ slots = (nAv > 3 ? (PV ? [-20, -4, 8, 18, 28] : [-28, -14, 0, 14, 28]).slice(0, nAv) : PV ? [-16, 8, 26] : [-24, 2, 24]).sort(() => Math.random() - 0.5);
+     const aggro = sorteggiaAggressiva(liv, nAv);
+     (liv === "nessuno" ? [] : flotta).forEach((look, k) => {
+       const spot = spots[k + 1];
