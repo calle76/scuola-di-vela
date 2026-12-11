@@ -23,6 +23,7 @@
 
 ## Cosa aspetta Ale
 
+- **Due via (11 dic):** `PROPOSTA-PARTENZA-FERME.md` (pronta, misurata) e `PROPOSTA-VENTO-VERO.md` (da misurare).
 - **Provati l'11 dic e non entrati:** regola 18 alla boa (168) e posti dei rivali verso la barca giuria (114 A): `PROPOSTA-VOCE-168.md` e `PROPOSTA-PARTENZA-VELISTA.md`, Esito. Il semaforo delle 19:27 era giusto; la Blu che «cede» mentre orza resta così.
 - **Premi del torneo:** nel torneo del 10 dic (1.4.19) c'erano (Ale); la mancanza del 9 dic resta non riprodotta, Ale continua a guardarli.
 - **Risposte del velista arrivate l'11 dic** (`DOMANDE-AL-VELISTA.md`, in fondo): niente cambiato nel gioco. Contrasto più utile: prima del via si sta ammassati alla barca giuria, per la 114 A. I chiarimenti sono chiesti nella pagina.
