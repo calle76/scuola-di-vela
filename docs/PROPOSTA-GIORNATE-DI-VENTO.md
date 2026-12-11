@@ -54,3 +54,5 @@ Patch `sperimentale/vento-171/giornate.patch`; per le giornate una alla volta `g
 - **G3** (900 regate, 85001-85900): contatti 674 → 661, non arrivati 887 → 906 (+2,1%), alla boa 30 → 17: passa.
 - **G4** arrivo mediano 610 → 614 s (+0,8%): passa.
 Nota: il vento leggero non esce nel torneo (vento 10 o 12 nodi).
+
+**Entrata nella 1.4.27** (via di Ale, 11 dic): giornata detta nel testo prima della regata; vento da terra lasciato a ±7-12°.

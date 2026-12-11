@@ -352,3 +352,24 @@ Riassume quello che vale per la tappa 2 dopo una rilettura del codice della 1.4.
 **Perché C6 non passa (lettura, non misura nuova).** Il pilota «visti» vira quando le barche davanti, fino a 200 m sopravento, mostrano uno scarso: lo scarso gli arriva circa 40-60 s dopo, mentre lui sta ancora prendendo il buono, e l'oscillazione dura 60-75 s per metà. Vira quindi in anticipo e perde (anche l'oracolo, che vede il vento vero 150 m sopra, perde 15 e 18 volte su 100). A c = 0 (salto uguale ovunque) le barche davanti dicono la stessa cosa del proprio vento, solo con più rumore: 39 su 100. **Così come è scritto, il salto che arriva non premia chi guarda le barche davanti; la tappa 2 non entra** (regola scritta prima). Il gioco resta alla 1.4.16.
 
 **Cosa si potrebbe fare (decide Ale; sarebbe un criterio nuovo, da scrivere prima):** un pilota che usa le barche davanti per *aspettare* invece che per anticipare (vira sul proprio scarso solo se le barche davanti non sono già tornate al buono; idea nostra, senza fonte che la confermi). Oppure lasciare la tappa 2 e passare alla tappa 3 (lato con più pressione). La patch resta in `sperimentale/voce-137/t2.patch`.
+
+## 20. Tappa 3 pronta per il via: il lato con più vento (11 dicembre 2026; scelta di Ale «b»; fermata 1, il codice non cambia)
+
+**Modello più semplice plausibile.** In ogni regata lunga un lato del campo, sinistro o destro guardando il vento e sorteggiato, ha **più raffiche e meno cali**. Si fa spostando dove nascono raffiche e cali di traverso al vento (`campoNasce`, voce 165), senza cambiarne il numero né la forza: il vento medio del campo resta quello di oggi, cambia solo dove sta.
+- `PRESS_LATO` = 0,65: quota delle raffiche nate nella metà forte (oggi 0,5); i cali al contrario (0,35). **Ipotesi nostra**: le fonti (F102, F173, F180) dicono che il lato con più vento esiste e va scelto, non quanto pesa.
+- Il lato si vede **solo dall'acqua** (raffiche più scure, già disegnate): nessuna scritta e nessun avviso del Coach.
+- Vale in tutte le giornate di vento (1.4.27); nella Scuola niente.
+
+**Rivali (§3 bis, la tappa entra solo con la loro parte).** Prima del via ogni rivale conta le raffiche che vede entro `VISTA` (60 m principianti, 150 esperti) a sinistra e a destra della boa, e se una parte ne ha almeno una in più fa più lungo il primo bordo verso quella. Conta solo quello che vedrebbe un velista, mai il vento di tutto il campo. Da leggere nel codice alla fermata 2: come oggi il rivale sceglie il primo bordo e quanto lo tiene.
+
+**Criteri (attese nostre, scritte ora; semi di guardia 7001-7300, conferma su 7301-7600 mai guardati):**
+- **C7** il pilota che va verso il lato forte batte quello che va dall'altra parte in almeno 60 regate su 100, con un guadagno mediano fra il 2 e l'8% del tempo di bolina.
+- **C8** fra rivali con le stesse doti, le regate vinte dal più forte non più di 10 punti sotto il valore di oggi.
+- **R1** col pilota dei collaudi contro gli esperti, il distacco medio entro ±10% di quello di oggi (i rivali non diventano più facili).
+- **C3** vento medio sentito in bolina entro ±5%.
+- **W3** su 900 regate intere: contatti e non arrivati non oltre +5%.
+- **N0, C9, K7** come sempre: interruttore spento = gioco identico al bit, calcolo non oltre +10%, pannello a 1360x650.
+
+**Rischi.** Se il lato forte pesa troppo la regata si decide al primo bordo (C7 ha anche il tetto dell'8%); se i rivali non lo vedono, gli esperti diventano più facili (R1). Con le giornate «dal mare» i salti sono piccoli e il lato può contare più dei salti: è plausibile, ma va guardato.
+
+**Serve da Ale:** il via.

@@ -13,7 +13,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.26"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.27"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -84,12 +84,13 @@
      per metro quadro, dal bordo sopravento entrano quelle nate piu' su (eta' e durata come le avrebbero); all'apertura il campo e' gia' pieno. Forza, raggio, durata e deriva come prima.
      RAFF_RHO: raffiche per metro quadro (ipotesi di Claude, tarata in voce 165). RAFF_CAMPO false: come la 1.4.11 */
   let RAFF_CAMPO = true, RAFF_RHO = 1.6e-5, campo = null; /* 1.6e-5: scelta di Ale del 7 dic («come il mare»), docs/PROPOSTA-VOCE-165.md */
+  let RAFF_X = 1, CALO_VITA = 1; /* voce 171, giornate di vento: forza delle raffiche e durata dei cali; 1 = com'era */
   const CAMPO_E = 230;
   const campoTtl = sb => sb ? Math.sqrt(RAFF_VITA[0] ** 2 + Math.random() * ((RAFF_VITA[0] + RAFF_VITA[1]) ** 2 - RAFF_VITA[0] ** 2)) : RAFF_VITA[0] + Math.random() * RAFF_VITA[1]; /* sb: durata pesata sulla durata, come quella delle raffiche che si trovano gia' in acqua */
   function campoNasce(calo, xw, yw, eta){ /* eta: null = nasce adesso; altrimenti gia' in vita, con eta' a caso fino alla sua durata */
-    const ttl = campoTtl(eta !== null), age = eta === null ? 0 : Math.random() * ttl, [x, y] = fromWF(xw, yw);
-    const g = { x, y, r: RAFF_R[0] + Math.random() * RAFF_R[1], k: calo ? -(CALI_K[0] + Math.random() * CALI_K[1]) : gustLevel === 1 ? 0.2 + Math.random() * 0.2 : 0.35 + Math.random() * 0.3,
-      sh: (Math.random() - 0.5) * (gustLevel === 1 ? 12 : 20), age, ttl, life: Math.max(0, Math.min(1, age / 3, (ttl - age) / 3)) };
+    const ttl = campoTtl(eta !== null) * (calo ? CALO_VITA : 1), age = eta === null ? 0 : Math.random() * ttl, [x, y] = fromWF(xw, yw);
+    const g = { x, y, r: RAFF_R[0] + Math.random() * RAFF_R[1], k: RAFF_X * (calo ? -(CALI_K[0] + Math.random() * CALI_K[1]) : gustLevel === 1 ? 0.2 + Math.random() * 0.2 : 0.35 + Math.random() * 0.3),
+      sh: RAFF_X * (Math.random() - 0.5) * (gustLevel === 1 ? 12 : 20), age, ttl, life: Math.max(0, Math.min(1, age / 3, (ttl - age) / 3)) };
     if (calo) g.calo = true; gusts.push(g);
   }
   function campoApri(){ /* js/regate.js, startRace, con le boe gia' messe */

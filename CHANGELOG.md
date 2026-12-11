@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.27 — Giornate di vento diverse nelle regate lunghe (voce 171, idea e via di Ale, 11 dic)
+
+- **Cosa cambia:** ogni regata lunga di Deriva pesca una giornata, uguale per tutte le barche e detta nel testo prima della regata: **dal mare** (30%: salti ±4-7°, lenti, raffiche più deboli), **da terra** (30%: ±7-12°, più rapidi, raffiche più forti), **come oggi** (15%), **che ruota sempre dalla stessa parte** (25%). Sotto gli 8 nodi «dal mare» diventa **vento leggero** (nel torneo oggi non succede: vento 10 o 12 nodi). `GIORNATE` false: come la 1.4.26.
+- **Fonti:** misure al secondo di Sisal (F184), Canet (F183) e Langtjern (F185); ampiezze da terra, percentuali e forza delle raffiche sono ipotesi nostre.
+- **Misura** (`PROPOSTA-GIORNATE-DI-VENTO.md`): cambio in un minuto dal mare 3,7°, da terra 9,0°, leggero 14,6°; virare sugli scarsi conviene in tutte le giornate tranne quella che ruota (come già prima); 900 regate: contatti 674 → 661, alla boa 30 → 17, non arrivati +2%, durata +1%. **Limite:** da terra il vento gira circa il doppio delle misure (scelta di Ale: resta così, i libri danno salti più grandi).
+
 ## 1.4.26 — Salti di vento più lenti nelle regate lunghe (voce 171, Ale, 11 dic)
 
 - **Perché:** i salti erano stati accorciati a 2-2,5 minuti per una bolina di 300 m; nelle regate lunghe oggi è di 620 m. Nel vento vero di Canet (Zenodo 15422609, CC BY 4.0) la direzione cambia di circa 3° in un minuto, nel gioco di 16°.
