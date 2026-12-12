@@ -31,12 +31,12 @@ C = C.replace(V, r"""
       if (b.leg !== legQ[i]){ if (legQ[i] === 1 || (R.canc && legQ[i] === 4)) giri.m1++; if (R.canc && legQ[i] === 3) giri.g++; legQ[i] = b.leg; } });
     const CL = R.contLog || []; while (nC.v < CL.length){ const c = CL[nC.v++]; if (c.t < 0) continue; const P = [R.boats[c.i], R.boats[c.j]];
       const dd = q => Math.min(...P.map(b => Math.hypot(b.S.x - q.x, b.S.y - q.y)));
-      cont.push({ t: +c.t.toFixed(1), leg: P.map(b => b.leg), d1: +dd(R.mark).toFixed(1), dg: R.canc ? +Math.min(...R.canc.g.map(dd)).toFixed(1) : null }); }
+      cont.push({ i: c.i, j: c.j, g: c.g, r: c.r, st: P.map(b => { const [wx, wy] = toWF(b.S.x, b.S.y); return [Math.round(wx), Math.round(wy), Math.round(norm180(b.S.h - env.twd)), b.rp || 0, b.gk ?? -1, b.gPass ? 1 : 0, +b.S.u.toFixed(1)]; }), t: +c.t.toFixed(1), leg: P.map(b => b.leg), d1: +dd(R.mark).toFixed(1), dg: R.canc ? +Math.min(...R.canc.g.map(dd)).toFixed(1) : null }); }
     if (R.canc && !(ns % 30)) for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++){ const A = R.boats[i], B = R.boats[j];
       if (A.leg === 3 && B.leg === 3 && A.fin === null && B.fin === null && mkOf(A) !== mkOf(B) && Math.hypot(A.S.x - B.S.x, A.S.y - B.S.y) < 2 * ZONA18) b18.incroci.add(i + '-' + j); }
     if (R.t < 0 || R.boats[0].fin !== null || ns % 120) continue;
     const rk = ranking(), me = R.boats[0], im = rk.indexOf(me);
-    for (const b of R.boats){ if (b.me || b.fin !== null || b.dnf) continue; const d = distacco(b); if (d === null || Math.abs(d) < 2) continue; dis.n++; if ((d > 0) !== (rk.indexOf(b) < im)) dis.no++; }
+    for (const b of R.boats){ if (b.me || b.fin !== null || b.dnf) continue; const d = distacco(b); if (d === null || Math.abs(d) < 2) continue; dis.n++; if ((d > 0) !== (rk.indexOf(b) < im)){ dis.no++; (dis.casi = dis.casi || []).push({ t: +R.t.toFixed(1), i: R.boats.indexOf(b), d: +d.toFixed(2), legs: [me.leg, b.leg], s: [strada(me), strada(b)].map(v => v === null ? null : +v.toFixed(2)), rk: [im, rk.indexOf(b)] }); } }
   }
   window.__m = { tipo, man, salti, fra, scelte, b18c: b18.cattivi, b18i: b18.incroci.size, dis,
     canc: R.canc ? { g: R.canc.g.map(m => [m.x, m.y]) } : null, m1: [R.mark.x, R.mark.y], nm: R.marks.length, up: R.up,
