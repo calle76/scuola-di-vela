@@ -294,6 +294,10 @@ La regata leggera esiste solo nei tornei lunghi, e i collaudi con `#collaudo` gi
 
 Il W3 della 178 (e l'A3 della 176 A) bocciavano con «rivali non arrivati +9% e +14%», ma lo strumento fermava la regata all'arrivo del pilota: contava i rivali dietro di lui. L'ha scoperto guardare *dove* fossero quei rivali, il punto chiesto dal revisore. **Cambio applicato:** quando un criterio boccia una voce da solo, prima del verdetto si guardano 3-4 casi a mano (dove, quando, perché) e si fa una controprova che il metro veda la cosa (qui: un rivale spostato di 3 km deve risultare non arrivato).
 
+## L'esito dei controlli dopo il push si legge subito, non a fine blocco (1.4.29, 12 dicembre 2026)
+
+Dopo il push della 1.4.29 il controllo dei nomi era rosso (una proprietà `T.leggera` scritta e mai letta), e lo è rimasto per quattro push perché l'esito l'ho guardato solo alla fine. **Cambio:** dopo ogni push si aspetta `controlli.yml` (un minuto) e lo si legge prima di passare ad altro; sul PC lo stesso controllo si fa prima del commit con `TS=/usr/share/code/resources/app/extensions/node_modules/typescript node tests/controllo_nomi.js`.
+
 ## Pratiche professionali da ripassare a fine sessione (12 dicembre 2026)
 
 Ale aveva chiesto di proporre da solo le pratiche dei professionisti; la revisione indipendente non l'ho mai proposta, è arrivata da lui (voce 177). Causa: mi fidavo dei controlli sul codice e sulle misure, che non vedono gli errori di ragionamento. **Cambio applicato:** alla domanda di fine sessione si ripassa questo elenco e si dice quale manca o è usata poco:

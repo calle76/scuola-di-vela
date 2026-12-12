@@ -2070,7 +2070,7 @@
       const T = { ver: VERSIONE, liv, n: LUNGO ? TOR_N_LUNGO : TOR_N, lungo: LUNGO, regate: [0, 1, 2, 3].slice(0, LUNGO ? TOR_N_LUNGO : TOR_N).map(() => ({ wind: Math.floor(Math.random() * 8) * 45, tws: tp ? tp.tws : Math.random() < 0.5 ? 10 : 12 })), // 1.2.21: forza del vento sorteggiata
                av: (tp ? tp.bat[0].slice(1) : torScegli(nAv)).map((nome, k) => ({ nome, ai: aiTratti(liv, S && S.gruppo ? S.gruppo[nome] : rivaleTr(nome)), char: (carattere(k, aggro), carDi(nome, S)) })), ris: [] }; /* 1.4.15 (voce 167 A): il carattere è della persona; il sorteggio di prima si fa ancora, perché i numeri a caso dopo restino gli stessi */
       if (tp) T.st = S.tappe.indexOf(tp);
-      if (LEGGERA && T.lungo){ const k = Math.floor(Math.random() * T.n), n = 6 + Math.floor(Math.random() * 3); T.regate[k].tws = n; T.leggera = k; } /* voce 179 */
+      if (LEGGERA && T.lungo){ const k = Math.floor(Math.random() * T.n), n = 6 + Math.floor(Math.random() * 3); T.regate[k].tws = n; } /* voce 179 */
       return T;
     } finally { Math.random = M; }
   }
