@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.29 — Una regata leggera in ogni torneo (voce 179, Ale, 12 dic)
+
+- **Cosa cambia:** nei tornei lunghi esattamente una regata su quattro, sorteggiata, ha 6, 7 o 8 nodi (prima sempre 10 o 12). I due numeri a caso si pescano alla fine della creazione del torneo: rivali, direzioni e forza delle altre regate restano quelli di prima (controllato su 1000 tornei: 0 differenze). Con un amico escono dal codice come il resto. L'elenco delle tappe della stagione dice «10 nodi (una regata 6-8)». Conseguenza voluta: la giornata «vento leggero» della 1.4.27, che prima non scattava mai, ora esiste. Interruttore `LEGGERA` (`js/regate.js`); spento = 1.4.28.
+- **Misure (`docs/PROPOSTA-VOCE-179.md`, Esito):** L1 1000 tornei su 1000 con una regata leggera, 6/7/8 nodi 33,3/33,4/33,3%. Regate intere a 6-8 contro 10-12 sugli stessi semi (giri 48947039265 e 48947041720): rivali non arrivati +8,4% (guardia 9001-9300) e +3,2% (conferma 9301-9600), soglia +10%; contatti −44% e −36%; il pilota arriva sempre; durata 1,30-1,32 volte (soglia 1,6); distacco esperti − pilota da −27 a −38 s (i rivali restano più indietro col vento leggero, come alla 178).
+- **Collaudi:** giro mirato con la patch (giri 48955470375 e 48955473082, 18 collaudi scelti da `collaudi_da_lanciare.py` più torneo, stagione e pannello, nei due browser): nessun rosso, nessun confronto al bit cambiato (i collaudi girano coi tornei corti di `#collaudo`, dove la regata leggera non c'è; la provano le varianti «regate lunghe» di torneo, stagione, finale e Deriva superata, verdi); un «da controllare» di sola misura di tempo (`riquadro_bandiere` Q7 in Firefox, 8,1%). Controlli veloci verdi (`polare`, `raffiche_e_virate`, `impronta1b` 25 corse identiche, commenti, versione).
+
 ## 1.4.28 — La raffica in poppa si sente e si vede (voce 175, Ale, 11 dic: «non sento differenze se ho una raffica e vado di poppa»)
 
 - **Perché non si sentiva:** in poppa la fisica dà già +17% di velocità nella raffica, ma i segni per chi gioca erano al massimo proprio a quelle velocità (la scia è piena da 3,9 nodi, i baffi alla prua da 5,4) e il suono del vento segue il vento apparente, che in poppa è basso.

@@ -48,3 +48,21 @@ Se entra, si riprova la **178** (lato con più vento) sulle regate leggere, guar
 **Costo:** basso nel codice (una manciata di righe in `torNuovo` più i testi), medio nelle misure (un giro «Misura» e il giro mirato dei collaudi del torneo). Opus per il codice, Sonnet per i testi.
 
 **Serve da Ale:** il via («via 179»).
+
+## Esito (12 dicembre 2026; via di Ale; entra nella 1.4.29)
+
+| # | Soglia | Misura | Esito |
+| --- | --- | --- | --- |
+| N0 | interruttore spento identico | `LEGGERA` false: il codice nuovo non pesca numeri a caso; controlli veloci identici; L1 sul gioco senza patch: 0 regate leggere su 1000 tornei (il metro vede lo zero) | passa |
+| L1 | 1 per torneo; 6/7/8 fra 28 e 38% | 1000 tornei su 1000 con una; 33,3 / 33,4 / 33,3%. Direzioni, rivali e regate non leggere uguali a prima in 1000 tornei su 1000 (`misura_l1.py`) | passa |
+| L2 | non arrivati e contatti non oltre +10% | guardia 9001-9300: non arrivati 285 → 309 (+8,4%), contatti 200 → 113 (−44%); **conferma 9301-9600: 282 → 291 (+3,2%), 211 → 136 (−36%)** | passa |
+| L3 | pilota arriva 100% | 600 su 600 in tutti e due i venti | passa |
+| L4 | durata ≤ 1,6 volte | 812 contro 621 s mediani: 1,31 (guardia 1,30, conferma 1,32) | passa |
+| L5 | distacco esperti − pilota, riportato | 10-12 nodi −27,4 s; 6-8 nodi −37,9 s: col vento leggero i rivali restano più indietro (come alla 178) | riportato |
+| L6 | giornata «vento leggero», riportato | lettura del codice (`giornataPesca`): con 8 nodi o meno la scelta «mare» diventa «leggero», cioè il 30% delle regate leggere; le misure L2-L4 la contengono già | riportato |
+| K7 | pannello | «6 nodi» è più corto di «10 nodi»; `collaudo_pannello` 1360x650 e 1360x768 verdi | passa |
+| T | collaudi | giro mirato verde nei due browser (vedi `CHANGELOG.md` 1.4.29) | passa |
+
+**Strumenti:** `sperimentale/voce-179/misura_l1.py`, `leggi_l2.py`; regate intere con `sperimentale/voce-168/misura_intere.py` (10-12) e `voce-178/misura_intere_leggero.py` (6-8), giri Misura 48947039265 e 48947041720, nessun errore della pagina. Le regate intere sono state misurate sul gioco 1.4.28 col vento forzato: è lo stesso gioco della regata leggera, senza bisogno della patch.
+
+**Da tenere d'occhio:** L5 dice che col vento leggero gli esperti sono circa 10 s più lontani dal pilota: le regate leggere sono un po' più facili. **Prossimo passo della voce:** riprovare la 178 (lato con più vento) su queste regate, guardando prima dove sono i rivali non arrivati.
