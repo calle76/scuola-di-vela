@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.29"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.30"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -49,7 +49,7 @@
     if (gustZona) k = kMax + kMin + RAFF_SOMMA * (k - kMax - kMin); /* 1.4.2 (voce 137): anche il calo piu' profondo conta tutto; senza cali kMin = 0 e il conto e' quello di prima */
     const osc = gustLevel ? Math.sin(sim / 45) * 3 + Math.sin(sim / 17) * 1.5 : 0;
     const twd = env.twd + sh + osc;
-    return { twd: norm360(twd + sd), tws: env.tws * (1 + k) };
+    return { twd: norm360(twd + sd), tws: env.tws * (1 + k) * pressLato(x, y) };
   }
   function gustAt(x, y, gs = gusts){ /* gs: 1.4.3, la moviola passa le raffiche registrate */
     let k = 0;
@@ -86,6 +86,15 @@
      RAFF_RHO: raffiche per metro quadro (ipotesi di Claude, tarata in voce 165). RAFF_CAMPO false: come la 1.4.11 */
   let RAFF_CAMPO = true, RAFF_RHO = 1.6e-5, campo = null; /* 1.6e-5: scelta di Ale del 7 dic («come il mare»), docs/PROPOSTA-VOCE-165.md */
   let RAFF_X = 1, CALO_VITA = 1; /* voce 171, giornate di vento: forza delle raffiche e durata dei cali; 1 = com'era */
+  /* voce 137, tappa 3 (docs/PROPOSTA-VENTO-SUL-CAMPO.md §20): un lato del campo (campo.lato, -1 o +1 lungo x di traverso al vento) ha piu' raffiche e meno cali.
+     LATO_P: quota delle raffiche nate nella meta' forte (i cali al contrario); ipotesi nostra. Stesso numero e stessa forza: cambia solo dove nascono. LATO false: come la 1.4.29 (1.4.30, voce 178: acceso solo a 8,5 nodi o meno) */
+  let LATO = true, LATO_P = 0.5, LATO_D = 0.15, LATO_W = 150; /* seconda prova (§22): raffiche dappertutto (LATO_P 0,5) e vento medio LATO_D piu' forte da un bordo del campo all'altro, su +-LATO_W metri dall'asse (F173); ipotesi nostre */
+  const pressLato = (x, y) => campo && campo.lato ? 1 + LATO_D / 2 * Math.max(-1, Math.min(1, toWF(x, y)[0] * campo.lato / LATO_W)) : 1;
+  function campoX(c, calo){
+    if (!c.lato) return c.x0 + Math.random() * (c.x1 - c.x0);
+    const u = Math.random(), p = calo ? 1 - LATO_P : LATO_P, forte = u < p, f = forte ? u / p : (u - p) / (1 - p);
+    const [a, b] = forte === (c.lato > 0) ? [0, c.x1] : [c.x0, 0]; return a + f * (b - a);
+  }
   const CAMPO_E = 230;
   const campoTtl = sb => sb ? Math.sqrt(RAFF_VITA[0] ** 2 + Math.random() * ((RAFF_VITA[0] + RAFF_VITA[1]) ** 2 - RAFF_VITA[0] ** 2)) : RAFF_VITA[0] + Math.random() * RAFF_VITA[1]; /* sb: durata pesata sulla durata, come quella delle raffiche che si trovano gia' in acqua */
   function campoNasce(calo, xw, yw, eta){ /* eta: null = nasce adesso; altrimenti gia' in vita, con eta' a caso fino alla sua durata */
@@ -101,16 +110,16 @@
     const area = (c.x1 - c.x0) * (c.y1 - c.y0), v = env.tws * 0.8, eT = RAFF_VITA[0] + RAFF_VITA[1] / 2;
     c.tipi = [false].concat(caliIn() ? [true] : []).map(calo => { const rho = RAFF_RHO / (calo ? CALI_X : 1), nasc = rho / eT * area, entr = rho * v * (c.x1 - c.x0);
       return { calo, nasc, tot: nasc + entr, t: 0, n0: rho * area }; });
-    campo = c;
+    c.lato = LATO && env.tws * KN <= 8.5 ? (Math.random() < 0.5 ? -1 : 1) : 0; campo = c; /* voce 178 dopo la 179: solo nelle regate leggere */
     for (const T of c.tipi){ let n = 0; for (let s = -Math.log(1 - Math.random()); s < T.n0; s -= Math.log(1 - Math.random())) n++; /* quante in acqua all'apertura: a caso, con media n0 */
-      for (let i = 0; i < n; i++) campoNasce(T.calo, c.x0 + Math.random() * (c.x1 - c.x0), c.y0 + Math.random() * (c.y1 - c.y0), 1);
+      for (let i = 0; i < n; i++) campoNasce(T.calo, campoX(c, T.calo), c.y0 + Math.random() * (c.y1 - c.y0), 1);
       T.t = -Math.log(1 - Math.random()) / T.tot; }
   }
   function campoPasso(dt){
     const c = campo;
     for (let i = gusts.length - 1; i >= 0; i--) if (toWF(gusts[i].x, gusts[i].y)[1] > c.y1) gusts.splice(i, 1); /* uscita sottovento dal campo: non tocca piu' nessuno */
     for (const T of c.tipi){ T.t -= dt;
-      while (T.t <= 0){ T.t += -Math.log(1 - Math.random()) / T.tot; const x = c.x0 + Math.random() * (c.x1 - c.x0);
+      while (T.t <= 0){ T.t += -Math.log(1 - Math.random()) / T.tot; const x = campoX(c, T.calo);
         if (Math.random() * T.tot < T.nasc) campoNasce(T.calo, x, c.y0 + Math.random() * (c.y1 - c.y0), null); else campoNasce(T.calo, x, c.y0, 1); } }
   }
   function setGusts(level, all = false, zona = false){

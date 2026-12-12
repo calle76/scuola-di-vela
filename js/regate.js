@@ -391,6 +391,14 @@
     const v = CALI_VISTA[R && R.liv === "esperti" ? 1 : 0];
     return caloSu(b.S, twd - b.side * ai.up, v) && !caloSu(b.S, twd + b.side * ai.up, v);
   }
+  /* voce 178 (1.4.30; §20-§23 di docs/PROPOSTA-VENTO-SUL-CAMPO.md): al primo bordo di bolina il rivale sceglie il lato piu' ventoso, indovinandolo con probabilita'
+     LATO_VEDE (principianti, esperti); tiene di piu' il bordo che va verso quel lato (LATO_K volte il bordo piu' lungo) o vira presto. LATO_K, LATO_VEDE: ipotesi nostre */
+  let LATO_RIV = true; const LATO_K = 1.5, LATO_VEDE = [0.55, 0.75];
+  function latoScelta(b, ai, twd){
+    b.latoFatto = true; const l = Math.random() < LATO_VEDE[R && R.liv === "esperti" ? 1 : 0] ? campo.lato : -campo.lato; /* §22: chi guarda l'acqua lo indovina con questa probabilita' (ipotesi nostra) */
+    const h = (twd - b.side * ai.up) * D2R, [x0] = toWF(b.S.x, b.S.y), [x1] = toWF(b.S.x + Math.sin(h), b.S.y - Math.cos(h)), verso = Math.sign(x1 - x0);
+    if (verso === l) b.boardMax = Math.max(b.boardMax, b.boardT + ai.boardMax * LATO_K); else b.boardMax = Math.min(b.boardMax, b.boardT + 8);
+  }
   function cambiaBordoGuarda(b, ai, twd, ang){ // ang: l'angolo dal vento del bordo nuovo (ai.up di bolina, l'angolo di poppa)
     if (guarda() && (b.rinvio || 0) < RINVIO_MAX && passaggio(b, twd + b.side * ang) < RINVIO_D){ b.boardMax += 1; b.rinvio = (b.rinvio || 0) + 1; return; } // la nuova prua: twd - (-side)·ang
     cambiaBordo(b, ai);
@@ -556,6 +564,7 @@
       } else if (mt !== null){ /* 1.3.50: marca, niente virate a tempo; vira sulle mure del giocatore se la rotta nuova è libera (la stessa prova di cambiaBordoGuarda) */
         if (mt !== b.side && R.t - b.mDiv >= MARCA_REAZ && b.boardT > 8 && passaggio(b, twd + b.side * ai.up) >= RINVIO_D){ b.side = -b.side; b.boardT = 0; b.mDiv = R.t; }
       } else if (rg167 === 1){ /* 1.4.16 (voce 167 B1): ha appena virato per uscire dal cono */
+      } else if (LATO_RIV && campo && campo.lato && b.leg === 1 && !b.latoFatto){ latoScelta(b, ai, twd); /* voce 137, tappa 3 */
       } else if (b.boardT > b.boardMax || (CALI_RIV && b.leg >= 1 && b.boardT > 8 && caloDavanti(b, twd, ai))) cambiaBordoGuarda(b, ai, twd, ai.up); /* 1.4.2 (voce 137): anche per evitare un calo visto davanti */
       desired = twd - b.side * (ai.up + (rg167 > 1 ? rg167 : 0)); /* 1.4.16 (voce 167 B1): poggia per uscire dal cono */
     } else if (Math.abs(rel) > (DOWN_E === null || b.leg < 1 ? ai.down : vmgPoppa(w.tws) - DOWN_E + ai.down - 155)){ // bersaglio in poppa piena: lasco con abbattute (1.2.24: angolo dalla polare)

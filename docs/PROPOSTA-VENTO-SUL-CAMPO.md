@@ -493,3 +493,8 @@ Patch `t2b.patch`, strumento `tests/misura_piloti_salto.py` (piloti del §24), g
 **W3 passa** (0 → 0; contatti −11%). Gli altri criteri della 178 erano già passati (§23: C7 60,9% e 61,6% in conferma, C8, R1, C3, C9). Il «+9%» del conto vecchio dice un'altra cosa: col lato acceso il pilota dei collaudi ha qualche rivale in più dietro di sé al suo arrivo, cioè i rivali, che indovinano il lato forte solo nel 55% (principianti) e 75% (esperti) dei casi, perdono un po' rispetto a lui (R1 era +7%, entro il ±10%). **La 178 potrebbe entrare: decide Ale** (il verdetto cambia per un metro corretto, non per una soglia cambiata).
 
 **Stesso difetto altrove (voce 180):** il W3 delle giornate di vento (G3), della voce 176 A (A3, +13,7%), della 179 (L2), della 92 (C4, +7 e +4) e il «non arrivati» o l'«arrivo mediano dei rivali» di misura_114, misura_manovre, misura_giuria e altri strumenti sulla stessa corsa: da rileggere uno per uno.
+
+## 28. Voce 178 nel gioco: 1.4.30 (12 dicembre 2026; Ale: «sì certo»)
+
+La patch `lato179.patch` entra con gli interruttori accesi (`LATO`, `LATO_RIV` = true), senza due parti mai usate (la funzione `latoVisto` della prima prova e il dato `b.latoV`, scritto e mai letto): il gioco nuovo dà le stesse regate della misura del §27, al bit, sui semi 86001-86003 (3 su 3). Giri mirati verdi (`CHANGELOG.md` 1.4.30). Della 137 sono nel gioco la tappa 1 (cali) e la tappa 3 nelle regate leggere; la tappa 2 non è entrata.
+

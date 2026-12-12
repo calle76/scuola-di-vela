@@ -6,19 +6,18 @@
 
 ## Dove siamo
 
-- **12 dic (pomeriggio):** **1.4.29** (voce 179): in ogni torneo lungo una regata su quattro, sorteggiata, a 6, 7 o 8 nodi; il resto del torneo resta com'era. Rivali non arrivati +8,4% e +3,2% (guardia e conferma, soglia +10%), contatti −40%, regate un terzo più lunghe; gli esperti restano ~10 s più indietro col vento leggero. La giornata «vento leggero» ora esiste. Giro mirato verde; **giro completo sulla 1.4.29 lanciato** (da leggere).
-- **137 tappa 2 rifatta (idea di Ale: virare quando il salto arriva, non quando si vede): non entra** (§26: 30-35 su 300 contro 55; anche l'oracolo che aspetta perde contro chi vira sul proprio scarso). Della 137 restano solo i cali, già nel gioco.
-- **171 chiusa** (Ale): AROME è aperto ma orario, PredictWind non si legge; la prova non vale il lavoro.
-- **1.4.28** (voce 175): in poppa la raffica si vede e si sente. **178 e 176 A non entrano** (rivali non arrivati +9,3% e +13,7%).
-- **Lezioni nuove** in `METODO.md`: il pilota di misura deve fare l'idea come un velista (riga da far leggere ad Ale); un collaudo verde può non passare dalla modifica; `collaudi_da_lanciare.py` divide gli elenchi lunghi.
-- **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento e regata leggera, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
-- **Fermi o lasciati così (Ale):** oss. 147 e 150; voce 87 con la 88 (onde); 137 tappe 2 e 3, 168 non entrate.
+- **12 dic (pomeriggio):** **1.4.30** (voce 178, «sì certo» di Ale): nelle regate a 8,5 nodi o meno un lato del campo, sorteggiato, ha fino al 15% di vento in più; i rivali lo indovinano nel 55% (principianti) o 75% (esperti) dei casi. Chi sta sul lato giusto vince 61% delle coppie (guardia e conferma); rivali fuori tempo 0 → 0, contatti −11%. Giri mirati verdi.
+- **Errore di misura trovato (§27 di `PROPOSTA-VENTO-SUL-CAMPO.md`):** gli strumenti delle regate intere si fermano all'arrivo del pilota, e il loro «non arrivati» contava i rivali **dietro al pilota**. Aveva bocciato la 178 (ora entrata) e la 176 A; lo stesso conto è in 92, giornate di vento, 114, 179: **si rivede nella voce 180, prossimo lavoro** (sessione nuova consigliata).
+- **1.4.29** (voce 179): una regata su quattro del torneo lungo a 6-8 nodi. Giro completo verde. I controlli dopo il push erano rossi per quattro push (un dato scritto e mai letto): corretto, lezione in `METODO.md` (l'esito si legge subito).
+- **137 chiusa nei fatti** (tappa 2 rifatta non entra, §26; tappa 3 = la 178, entrata). **171 chiusa** (Ale). **1.4.28** (voce 175): in poppa la raffica si vede e si sente.
+- **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera col lato più ventoso, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
+- **Fermi o lasciati così (Ale):** oss. 147 e 150; voce 87 con la 88 (onde); 168 non entrata.
 
 ## Cosa aspetta Ale
 
-- **Da provare giocando (1.4.27-1.4.29):** in poppa la raffica si vede e si sente? Giornate di vento si riconoscono? La regata leggera (6-8 nodi) è giocabile o troppo lenta e a caso?
-- **137:** togliere la riga dalla lista (resta solo la tappa 1, fatta)? **179:** riprovare subito la 178 sulle regate leggere?
-- **176:** boa di disimpegno spenta o accettata per realismo? Tappa B (cancello) sì o no.
+- **Da provare giocando (1.4.27-1.4.30):** in poppa la raffica si vede e si sente? Giornate di vento si riconoscono? La regata leggera (6-8 nodi) è giocabile o troppo lenta e a caso? Nella regata leggera si sente che un lato va più forte?
+- **137:** togliere la riga dalla lista (tappa 1 e tappa 3 nel gioco, tappa 2 non entrata)?
+- **176:** aspetta la voce 180 (il numero che bocciava la A era sbagliato); poi boa di disimpegno e tappa B.
 - **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md` (Ale le gira).
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo).
 - **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti): tipo A bastone e tipo B triangolo come da voce 2; tasto M sui momenti alla boa, una riga a mano per ogni M.
