@@ -18,7 +18,7 @@
 ## Cosa aspetta Ale
 
 - **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 guardati con la giuria a posteriori. Li facciamo?
-- **176 B (cancello):** via dato, «percorsi reali»: criteri da scrivere dalle fonti. **181 (suoni):** pagina d'ascolto pronta, `sperimentale/voce-181/ascolto/ascolto.html` (doppio clic): scegli le registrazioni.
+- **176 B (cancello):** patch pronta (LA2, boline 480 m, circa 17½ minuti, scelta B di Ale), ancora applicata ai file di `js/` sul PC (non committata: è identica a `sperimentale/voce-176b/v176b.patch`). Alla prima conferma tre soglie fuori (contatti al cancello, un disaccordo, virate per bolina con 400 m). Prossima sessione: leggere il giro 49042022924. **181 (suoni):** via di Ale (13 dic), registrazioni scelte da Claude; pagina per Lucio pubblicata. Si fa dopo il cancello.
 - **Da provare giocando:** la regata leggera (una su quattro): si sente che un lato va più forte? La boa di disimpegno e il rivale che non si ferma dopo la boa.
 - **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md`. **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`).
 - **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti); tasto M sui momenti alla boa. **Lucio:** oss. 135 e lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` da solo, senza altre parole dopo (ultima il 12 dic alle 19.21).
