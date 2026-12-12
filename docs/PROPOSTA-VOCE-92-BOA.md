@@ -37,3 +37,12 @@ Il C4 di allora contava i rivali dietro al pilota al suo arrivo, non quelli fuor
 - **C4** regate intere del torneo lungo, `sperimentale/voce-180/chiusa.py --da sperimentale/voce-168/misura_intere.py --giri`, guardia 92001-92300, conferma 92301-92600 (mai guardati): rivali davvero fuori dalla finestra non in aumento; arrivo mediano dei rivali entro ±2 s; contatti non oltre +5%.
 - **C5** (il difetto) giri di boa dei rivali oltre 60 s (da 20 m dalla boa a quando la girano): non più del gioco di oggi in tutti e due i gruppi; riportati anche quelli oltre 120 s.
 - C3 di allora (scena di `esplora.py 28 28` sulla 1.3.81) non si rifà: il gioco è cambiato, la scena non è più quella.
+
+**Esito della ripresa (12 dic, sulla 1.4.31; giri 48994249229 guardia, 48994256775 conferma, 48994264664 N0, 48994272710 collaudo):**
+- **N0** 30 regate su 30 con arrivi identici al bit (cambia solo il nome del pezzo): passa.
+- **C1** scenario 5 in Firefox 10 su 10 (col gioco di oggi 7 su 10, noto); **C2** tutti e cinque gli scenari 10 su 10 in Chromium e in Firefox: passano. `avversari1b` cambia al bit (atteso: la patch cambia la guida).
+- **C4** rivali davvero fuori dalla finestra 0 → 0 e 0 → 0; arrivo mediano dei rivali 623,4 → 622,3 s (−1,1) e 622,7 → 622,8 s (+0,1); contatti 216 → 221 (+2,3%) e 205 → 204: passa.
+- **C5** giri di boa dei rivali oltre 60 s 8 → 2 e 7 → 3 su 1800; oltre 120 s 1 → 0 e 0 → 0; mediana 9,1 s uguale: passa.
+- Conto vecchio (rivali dietro al pilota), solo per riferimento: 317 → 315 e 297 → 298.
+
+Prima di entrare nel gioco: revisore a contesto pulito (`docs/REVISORE.md`, tocca `js/regate.js`) e giro mirato dei collaudi scelti da `collaudi_da_lanciare.py`. **Decide Ale.**
