@@ -475,3 +475,21 @@ Patch `t2b.patch`, strumento `tests/misura_piloti_salto.py` (piloti del §24), g
 - **Anche l'oracolo che aspetta, che conosce il vento vero 150 m più su, perde contro chi vira sul proprio scarso** (58-66% delle regate decise). Nel modello del gioco, sapere prima che salto arriva non vale più di sentirlo: la regola della lezione 11 (C5, 71-75%) basta già a prendere quasi tutto il guadagno. Le giornate di vento della 1.4.27 (salti più lenti) non cambiano il verdetto dell'8 dic.
 - Il pilota che legge le barche vira 9-12 volte a regata contro 3-4 di `scarsi`: le prue dei rivali seguono anche i salti delle raffiche locali, che a chi sta dietro non arrivano (detto nel §24 prima del giro). Errore del ±20% o ±50% sul momento: nessuna differenza misurabile (±3 regate).
 - Non si indaga oltre (regola del giro della lista). La patch `t2b.patch` resta per chi volesse riprovare con un'altra regola.
+
+## 27. Voce 178 dopo la 179: il W3 era misurato male (12 dicembre 2026; via di Ale «sì certo»; il gioco non cambia)
+
+**Il difetto (trovato guardando dove sono i non arrivati, punto del revisore del §23).** Gli strumenti delle regate intere (`sperimentale/voce-168/misura_intere.py`, `voce-178/misura_intere_leggero.py` e tutti quelli costruiti sulla corsa di `tests/collaudo_rotta_assoluta.py`) fermano la regata quando arriva il pilota (`R.phase === 'done'`) e contano come «non arrivati» i rivali che in quel momento sono ancora in acqua. Nel gioco, dopo l'arrivo del giocatore, la regata continua (`torChiudi`) finché i rivali arrivano o si chiude la finestra (primo arrivato × 1,5). **Il «non arrivati» del W3 contava i rivali dietro al pilota**, non quelli fuori dalla finestra.
+
+**Strumento nuovo:** `sperimentale/voce-178/misura_dove.py` (stesse regate, poi `torChiudi` come nel gioco; per ogni rivale davvero fuori dalla finestra: lato del percorso, distanza dalla boa, giri, scuffia). **Controprova** (`controprova_dove.py`): un rivale spostato di 3 km all'arrivo del pilota risulta fuori dalla finestra in 2 regate su 2: il metro vede i non arrivati.
+
+**Misura** (patch `lato179.patch`: il lato della §22 al 15%, solo con 8,5 nodi o meno, sulla 1.4.29; vento forzato a 6-8 nodi; semi 86001-86900 come il W3 del §23; giro 48960343838; un pezzo del gioco senza patch, 86601-86630, fallito all'installazione del browser: confronto sugli 870 semi comuni; nessun errore della pagina):
+
+| | lato spento | lato acceso |
+| --- | --- | --- |
+| **rivali davvero fuori dalla finestra** | **0** | **0** |
+| conto vecchio (rivali dietro al pilota al suo arrivo) | 885 | 965 (+9,0%) |
+| contatti | 415 | 369 (−11%) |
+
+**W3 passa** (0 → 0; contatti −11%). Gli altri criteri della 178 erano già passati (§23: C7 60,9% e 61,6% in conferma, C8, R1, C3, C9). Il «+9%» del conto vecchio dice un'altra cosa: col lato acceso il pilota dei collaudi ha qualche rivale in più dietro di sé al suo arrivo, cioè i rivali, che indovinano il lato forte solo nel 55% (principianti) e 75% (esperti) dei casi, perdono un po' rispetto a lui (R1 era +7%, entro il ±10%). **La 178 potrebbe entrare: decide Ale** (il verdetto cambia per un metro corretto, non per una soglia cambiata).
+
+**Stesso difetto altrove (voce 180):** il W3 delle giornate di vento (G3), della voce 176 A (A3, +13,7%), della 179 (L2), della 92 (C4, +7 e +4) e il «non arrivati» o l'«arrivo mediano dei rivali» di misura_114, misura_manovre, misura_giuria e altri strumenti sulla stessa corsa: da rileggere uno per uno.

@@ -290,6 +290,10 @@ L'8 dic la tappa 2 era stata bocciata con un pilota che virava appena vedeva lo 
 
 La regata leggera esiste solo nei tornei lunghi, e i collaudi con `#collaudo` girano coi tornei corti: zero confronti al bit cambiati non voleva dire «niente è cambiato», ma «quasi nessun collaudo ci passa». La provano solo le varianti «regate lunghe». E con 18 nomi in `solo` GitHub ha rifiutato il giro. **Cambi applicati:** nel rapporto di un giro mirato si dice quali collaudi passano davvero dalla modifica; `collaudi_da_lanciare.py` divide da solo l'elenco in più giri sotto i 220 caratteri.
 
+## Un numero che boccia va guardato da vicino prima di crederci (voce 178, 12 dicembre 2026)
+
+Il W3 della 178 (e l'A3 della 176 A) bocciavano con «rivali non arrivati +9% e +14%», ma lo strumento fermava la regata all'arrivo del pilota: contava i rivali dietro di lui. L'ha scoperto guardare *dove* fossero quei rivali, il punto chiesto dal revisore. **Cambio applicato:** quando un criterio boccia una voce da solo, prima del verdetto si guardano 3-4 casi a mano (dove, quando, perché) e si fa una controprova che il metro veda la cosa (qui: un rivale spostato di 3 km deve risultare non arrivato).
+
 ## Pratiche professionali da ripassare a fine sessione (12 dicembre 2026)
 
 Ale aveva chiesto di proporre da solo le pratiche dei professionisti; la revisione indipendente non l'ho mai proposta, è arrivata da lui (voce 177). Causa: mi fidavo dei controlli sul codice e sulle misure, che non vedono gli errori di ragionamento. **Cambio applicato:** alla domanda di fine sessione si ripassa questo elenco e si dice quale manca o è usata poco:
