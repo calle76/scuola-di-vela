@@ -21,7 +21,7 @@
 - **176 B (cancello):** via dato, «percorsi reali»: criteri da scrivere dalle fonti. **181 (suoni):** pagina d'ascolto pronta, `sperimentale/voce-181/ascolto/ascolto.html` (doppio clic): scegli le registrazioni.
 - **Da provare giocando:** la regata leggera (una su quattro): si sente che un lato va più forte? La boa di disimpegno e il rivale che non si ferma dopo la boa.
 - **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md`. **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`).
-- **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti); tasto M sui momenti alla boa. **Lucio:** oss. 135 e lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` da solo, senza altre parole dopo (ultima riuscita il 1° dic; il 12 dic non è partita).
+- **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti); tasto M sui momenti alla boa. **Lucio:** oss. 135 e lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` da solo, senza altre parole dopo (ultima il 12 dic alle 19.21).
 - **Idea di Ale non in lista (25 nov):** i rivali guardano l'ingaggio prima di virare.
 
 **Mappa del gioco** (pagina per Ale, stesso link, si aggiorna a ogni fine blocco insieme a questa pagina): https://claude.ai/artifact/FUqqri6oT1ZyJmGSst3HS4
