@@ -12,6 +12,7 @@ GIOCO = pathlib.Path(os.environ.get("RADICE", ROOT))
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 a, b_ = arg("--semi", "1-2").split("-"); SEMI = range(int(a), int(b_) + 1)
 LUNGO = "--lungo" in sys.argv
+F0, F1 = [int(x) for x in arg("--finestra", "0,60").split(",")]  # revisore 12 dic: finestra prima del giro di boa, in s (0,60 = gli ultimi 60 s)
 NK = 3 if LUNGO else 4
 src = (ROOT / "tests" / "collaudo_rotta_assoluta.py").read_text().split("async def main")[0]
 A = {"__file__": str(ROOT / "tests" / "collaudo_rotta_assoluta.py")}; exec(src, A)
@@ -35,7 +36,7 @@ NUOVO = r"""
   }
   let n = 0, gV = 0, gN = 0;
   for (const [t, i, leg, v, nw] of letture){ const tm = fineLato[0][leg], tb = fineLato[i][leg]; if (tm === undefined || tb === undefined) continue;
-    if (t < Math.min(tm, tb) - 60 || t >= Math.min(tm, tb)) continue; const vero = tb < tm ? 1 : 0; n++; gV += v === vero; gN += nw === vero; }
+    if (t < Math.min(tm, tb) - __F[1] || t >= Math.min(tm, tb) - __F[0]) continue; const vero = tb < tm ? 1 : 0; n++; gV += v === vero; gN += nw === vero; }
   window.__m = { ...out, n, gV, gN };
 """
 CORSA = A["CORSA"].replace(VECCHIO, NUOVO).replace("return { fin: R.boats[0].fin };", "return { liv: R.liv, ...window.__m };")
@@ -49,6 +50,7 @@ async def main():
                 pg = await br.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e)))
                 await pg.goto((GIOCO / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(300)
                 await pg.evaluate("v => { __sv.lungo = v; }", LUNGO)
+                await pg.evaluate("f => { window.__F = f; }", [F0, F1])
                 r = await pg.evaluate(CORSA, [k, s, 0]); await pg.close()
                 print("REG", s, k, json.dumps(r), flush=True)
         print(json.dumps({"semi": f"{SEMI[0]}-{SEMI[-1]}", "regate": NK * len(SEMI), "lungo": LUNGO, "errori": len(errs), "primi_errori": errs[:3]}), flush=True)
