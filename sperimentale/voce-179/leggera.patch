@@ -1,0 +1,31 @@
+diff --git a/js/regate.js b/js/regate.js
+index fd3d1fc..6c348bc 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -2050,6 +2050,9 @@
+   const TOR_N = 4, TOR_FIN = 0.5; // TOR_FIN: ipotesi nostra, la finestra la scrivono le istruzioni di regata. TOR_N: regate dei tornei corti, e da quante regate c'è lo scarto
+   // 1.3.26 (voce 63, Ale 20 nov: «tre regate per tappa o per torneo»): un torneo lungo (T.lungo) ha TOR_N_LUNGO regate. 1.3.83 (voce 103, tappa a, docs/PROPOSTA-CARRIERA-TAPPA-A.md;
+   // CARRIERA.md §2, Ale 28 nov): 4 regate con lo scarto anche nei tornei lunghi (prima 3, senza scarto). Ogni torneo si ricorda come è nato: uno cominciato prima finisce con le sue regate
++  /* voce 179 (docs/PROPOSTA-VOCE-179.md, Ale 12 dic): nei tornei lunghi esattamente una regata, sorteggiata, a 6, 7 o 8 nodi; i due numeri a caso si pescano alla fine
++     di torNuovo, dopo rivali e caratteri, perche' il resto del torneo resti quello di prima. LEGGERA false: come la 1.4.28 */
++  let LEGGERA = true;
+   const TOR_N_LUNGO = 4, torN = T => (T && T.n) || TOR_N;
+   const TOR_GIRI = k => k >= 2; // regate coi giri di penalità: la 3 e la 4
+   let tor = null; // il torneo in corso: lo stesso oggetto di progress.torneo
+@@ -2067,6 +2070,7 @@
+       const T = { ver: VERSIONE, liv, n: LUNGO ? TOR_N_LUNGO : TOR_N, lungo: LUNGO, regate: [0, 1, 2, 3].slice(0, LUNGO ? TOR_N_LUNGO : TOR_N).map(() => ({ wind: Math.floor(Math.random() * 8) * 45, tws: tp ? tp.tws : Math.random() < 0.5 ? 10 : 12 })), // 1.2.21: forza del vento sorteggiata
+                av: (tp ? tp.bat[0].slice(1) : torScegli(nAv)).map((nome, k) => ({ nome, ai: aiTratti(liv, S && S.gruppo ? S.gruppo[nome] : rivaleTr(nome)), char: (carattere(k, aggro), carDi(nome, S)) })), ris: [] }; /* 1.4.15 (voce 167 A): il carattere è della persona; il sorteggio di prima si fa ancora, perché i numeri a caso dopo restino gli stessi */
+       if (tp) T.st = S.tappe.indexOf(tp);
++      if (LEGGERA && T.lungo){ const k = Math.floor(Math.random() * T.n), n = 6 + Math.floor(Math.random() * 3); T.regate[k].tws = n; T.leggera = k; } /* voce 179 */
+       return T;
+     } finally { Math.random = M; }
+   }
+@@ -2781,7 +2785,7 @@
+     const S = nuova ? stBozza || (stBozzaModo = modo, stBozza = stNuova(null, stCircScelto === "naz" && stNazAperto() ? "naz" : "zon")) : progress.stagione, am = !!S.codice, naz = stNaz(S);
+     const fatte = S.tappe.filter(stFatta), k = fatte.length, n = S.tappe[0].bat.flat().length;
+     const cl = k ? stClassifica(S) : [], pos = cl.findIndex(x => x.id === "*") + 1;
+-    const elenco = `<p>${S.tappe.map((t, j) => `${j + 1}) ${t.posto}, ${t.tws} nodi: ${stFatta(t) ? `${stOrdine(S, t).indexOf("*") + 1}°` : "con " + t.bat[0].slice(1).join(", ")}`).join("<br>")}</p>`;
++    const elenco = `<p>${S.tappe.map((t, j) => `${j + 1}) ${t.posto}, ${t.tws} nodi${LEGGERA ? " (una regata 6-8)" : ""}: ${stFatta(t) ? `${stOrdine(S, t).indexOf("*") + 1}°` : "con " + t.bat[0].slice(1).join(", ")}`).join("<br>")}</p>`;
+     const spiega = !nuova || k ? "" : am ? /* k con nuova: stagione ripresa dal file (1.3.16), la spiegazione non sta nei 650 px */ `<p>${naz ? "Nazionale" : "Stagione"} con un amico, livello ${S.liv}. ${S.io === "A" ? "Manda all'amico il codice <b>" + S.codice + "</b>: scrivendolo in «Ho un codice» avrà le stesse tappe, gli stessi venti e gli stessi rivali." : "Codice " + S.codice + "."} Siete in 12${naz ? " (voi due e i dieci nazionali)" : ""}: tu e l'amico correte ognuno nella sua batteria, quando volete; dopo ogni tappa vi mandate il file del risultato e la classifica del circuito vi mette insieme. Punti: 1 al primo, 12 all'ultimo.${naz ? " I primi 6 corrono la finale; se ci siete tutti e due, la correte insieme." : ""}</p>`
+       : naz ? `<p>Quattro tappe, in 12: tu, dieci rivali nazionali, più forti di quelli dello zonale, e ${stNome(S.tappe[0].bat.flat().find(id => !RIVALI_NAZIONALE.some(r => r[0] === id) && id !== "*"), S)}, che viene dal tuo zonale. A ogni tappa due batterie da 6: tu corri nella tua un torneo di 4 regate contro 5 rivali; l'altra corre lo stesso giorno, ma il suo arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 5 rivali. Punti: 1 al primo, 12 all'ultimo. I primi 6 corrono la finale${modo === "carriera" ? ", subito dopo l'ultima tappa" : ""}.</p>`
+       : `<p>Quattro tappe. A ogni tappa la flotta del circuito, tu e 10 rivali, si divide in tre batterie: tu corri nella tua un torneo di 4 regate contro 3 rivali; le altre due corrono lo stesso giorno, ma il loro arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 3 rivali. Il posto nella tappa vale i punti: 1 al primo, 11 all'ultimo. Dopo 4 tappe vince chi ne ha meno; i primi 3 hanno diritto al nazionale.</p>`;
