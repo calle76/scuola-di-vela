@@ -57,7 +57,7 @@ def leggi(files):
         vb = [s["ventoBol"] for s in G if s["ventoBol"]]
         print(f"-- {v}: {len(G)} regate; C8 vince il rivale che stringe di più {100 * sum(fv) / max(1, len(fv)):.1f}%; R1 distacco rivali − pilota {st.mean(d):.1f} s; "
               f"C3 vento in bolina {st.mean(vb):.4f}; C9 ms per passo {st.median(s['msPasso'] for s in G):.3f}; pilota non arrivato {sum(s['fin'] is None for s in G)}; "
-              f"rivali verso il lato forte {sum(x['lv'] == 1 for s in G for x in s['riv'])}, via {sum(x['lv'] == -1 for s in G for x in s['riv'])}, nessuno {sum(x['lv'] == 0 for s in G for x in s['riv'])}")
+              f"rivali col primo bordo dalla parte scelta (NON e' il lato forte: conteggio sbagliato, voce 177) {sum(x['lv'] == 1 for s in G for x in s['riv'])}, via {sum(x['lv'] == -1 for s in G for x in s['riv'])}, nessuno {sum(x['lv'] == 0 for s in G for x in s['riv'])}")
     c = [(T[(k, 'forte')], T[(k, 'debole')]) for k in semi if (k, 'forte') in T and (k, 'debole') in T and T[(k, 'forte')]['fin'] and T[(k, 'debole')]['fin']]
     if c:
         g = [(b["fin"] - a["fin"]) / max(1, (a["tBol"] + b["tBol"]) / 2) * 100 for a, b in c]

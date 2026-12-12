@@ -386,7 +386,7 @@ Patch `sperimentale/voce-137/lato.patch` (accesa: `lato_on.patch`), strumento `m
 | R1 | distacco entro ±10% | −21,2 → −22,7 s (+7%) | passa |
 | W3 | contatti e non arrivati non oltre +5% | contatti 629 → **681 (+8,3%)**, alla boa 12 → 18; non arrivati 908 → 913 | **non passa** |
 | C9 | non oltre +10% | 0,069 → 0,077 ms per passo (+12%) | **non passa** (di poco, misura di tempo) |
-| — | rivali | verso il lato forte 319, verso l'altro 302, nessuna scelta 279 su 900: **contando le raffiche non lo riconoscono** | |
+| — | rivali | verso il lato forte 319, verso l'altro 302, nessuna scelta 279 su 900: ~~contando le raffiche non lo riconoscono~~ **conteggio sbagliato, non si usa** (correzione del 12 dic: conta se il primo bordo andava già dalla parte scelta, non se è la parte forte; lo stesso errore detto sotto per il §22, trovato dal revisore a contesto pulito, voce 177) | |
 
 **Perché (lettura):** spostare il 65% delle raffiche su una metà dà solo il 3,4% di vento in più a chi ci sta; e in bolina la raffica aggiunge appena il 2-5% di velocità (misura dell'11 dic, voce 175), quindi il guadagno sparisce nel rumore dei salti. Anche i rivali, che contano poche raffiche entro 60-150 m, sbagliano quasi una volta su due. **La tappa così non entra.** Una variante più forte (per esempio una differenza fissa di vento fra i due lati, come i 5 nodi di Sydney, F173) sarebbe una proposta nuova, da scegliere su questi semi e confermare su 7301-7600: decide Ale.
 
