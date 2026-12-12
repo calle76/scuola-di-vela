@@ -48,3 +48,26 @@ Semi nuovi: guardia 183151-183300 e conferma 183301-183450, mai guardati (i 1830
 ## Cosa serve da Ale
 
 Il via.
+
+## Esito (12 dicembre 2026, sera; via di Ale: «ok»)
+
+**Seconda falla trovata da C2, corretta e dichiarata.** La prima stesura (solo la classifica per strada fatta) lasciava 54 disaccordi su 78.805 letture (giro 49016849671; il gioco di oggi 4513). Guardati i casi: tutti con le due barche all'altezza di una boa, dove la strada fatta si ferma (in bolina è al più l'altezza della boa) ed è **uguale per tutte e due**. Lì la classifica teneva l'ordine com'era, e il distacco contava i secondi da quando il rivale era arrivato a quell'altezza: **cresceva di 1 s al secondo** (nei casi: 5, 7, 9, 11, 13 s). È un difetto del distacco della 1.0.33, non della modifica. **Correzione, decisa dopo aver visto C2 (lo dico):** a pari strada è avanti chi ci è arrivato prima, nella classifica e nel distacco, che diventa la differenza fra i due istanti di arrivo a quell'altezza. Le soglie non cambiano; C1 e C2 rimisurati su semi nuovi.
+
+| Criterio | Soglia | Guardia 183151-183300 (prima stesura) | Conferma 183301-183450 (prima stesura) | **Versione finale**, semi nuovi 183631-183780 e 183781-183810 |
+| --- | --- | --- | --- | --- |
+| C1 classifica giusta su chi gira prima la boa | nuova ≥ vecchia − 1 punto | 89,29 → 93,43% (+4,1), 81.551 letture | 89,51 → 93,01% (+3,5), 81.108 | **89,60 → 93,94% (+4,3)**, 81.630 letture, 450 regate |
+| C2 disaccordi di almeno 2 s | 0 (non decide) | — | — | **0 su 78.735** (gioco di oggi sugli stessi semi: 5391) |
+| C3 cambi di posto del pilota | ≤ +10% | −43,5% | −41,4% | **−44,5%** (5360 → 2974) |
+| C4 niente cambia in acqua | identico al bit | — | — | **4160 righe su 4160** (450 regate, semi 183451-183600, giro 49018423824), 0 errori della pagina |
+
+Giri: 49015252576 (guardia), 49015667915 (conferma), 49017705515 (C1 finale), 49018420557 (C2 finale). Salti del distacco oltre 5 s in 2 s: 285 → 288 su circa 78.700 letture (solo riportato). `impronta1b.js`, `polare.js`, `raffiche_e_virate.js` identici. Firefox: vedi i collaudi.
+
+**Revisore** (Sonnet, `REVISORE.md`): nessun punto grave. Cosa ne è venuto:
+- **C4 dice solo che la simulazione non cambia** (lo strumento non legge né classifica né distacco). Quello che cambia davvero (Coach, moviola, torneo provvisorio) l'hanno controllato i collaudi: `coach_regata`, `storico_rivali` e `torneo` sono verdi in Chromium, senza confronti al bit cambiati.
+- **C1 regata per regata** (semi 183631-183780, versione finale): meglio in 313 regate, peggio in 58, uguale in 79; media +4,6 punti per regata, errore standard 0,35.
+- **C1 a metà lato**, dove c'erano i disaccordi (finestra da 60 a 240 s prima del giro di boa; semi nuovi 183811-183910, 300 regate, giro 49020789762): vecchia 81,9%, nuova 84,8% (+2,9 punti), meglio in 188 regate e peggio in 87.
+- **Semi:** i 54 casi del C2 della prima stesura venivano dai semi 183601-183630 (giro 49016849671): quei semi non si sono più usati. Il C2 finale è su 90 regate.
+- **Triangolo:** promesso «solo riportato» nei rischi, **non misurato** (lo strumento corre solo il torneo a bastone).
+- **Distacco vuoto a pari strada:** se manca la storia di una delle due barche il distacco resta vuoto per un istante; letture note 78.739 → 78.735 (4 in meno su circa 78.700).
+
+**Collaudi:** giri mirati 49019270141 e 49020529625 (18 collaudi, due browser): tutti verdi. In Firefox `storico_rivali` R3 e `regola18` Z1 sono cambi al bit già dichiarati nella 1.4.32 (uguali col gioco senza patch, giri 49022722297 e 49022725368), riportati nella voce della 1.4.33.

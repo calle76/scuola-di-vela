@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.33 — Classifica e distacchi dicono la stessa cosa (voce 183, Ale, 12 dic: «a volte c'è confusione chi è davanti e quanti secondi»)
+
+- **Perché:** l'ordine della classifica in regata metteva avanti chi era più vicino in linea d'aria al prossimo bersaglio; il distacco («4 s avanti») guarda la strada fatta nella direzione del vento (dalla 1.0.33). In bolina, con le barche su lati opposti, i due conti si contraddicevano: in 450 regate lunghe del torneo (giro 49013183417) il 7,0% delle letture aveva un rivale sotto in classifica ma «avanti» (o il contrario) di almeno 2 s, in 433 regate su 450, quasi tutto in bolina.
+- **Cosa cambia (`js/regate.js`, `ranking()`; interruttore `V183`, `__sv.v183`):** chi naviga è in classifica secondo la stessa strada fatta del distacco; senza strada (prima del via, partenza anticipata) resta la distanza in linea d'aria; chi è arrivato, i tempi d'arrivo come prima. Usano la stessa classifica anche il Coach («sei 2°»), il posto nella moviola e il momento decisivo, la fila provvisoria del torneo e l'orologio sopra la mappa. La simulazione non cambia.
+- **Seconda correzione (trovata dal criterio C2):** all'altezza di una boa la strada fatta si ferma ed è uguale per le barche che ci sono arrivate; lì il distacco cresceva di 1 s al secondo (difetto della 1.0.33) e la classifica teneva l'ordine com'era. Ora a pari strada è avanti chi ci è arrivato prima, e il distacco è la differenza fra i due arrivi. Decisa dopo aver visto C2, dichiarato.
+- **Misure (`docs/PROPOSTA-VOCE-183.md`, «Esito»; 450 regate lunghe del torneo per gruppo, semi mai guardati):** la classifica indovina chi gira per primo la boa successiva nel 93,9% delle letture contro l'89,6% (+4,3 punti; soglia: non peggio di 1 punto); disaccordi fra classifica e distacco 0 su 78.735 (prima 5391); cambi di posto del giocatore −44,5%; tempi d'arrivo e posti identici al bit (4160 righe su 4160).
+- **Collaudi:** giri mirati con `sperimentale/voce-183/v1433.patch` (49019270141 e 49020529625: i 18 scelti da `collaudi_da_lanciare.py`, nei due browser): tutti verdi, compresi `collaudo_distacchi` (D1, D2), `collaudo_distacchi_testo`, `collaudo_coach_regata` e `collaudo_torneo`. In Firefox `storico_rivali` R3 (18 su 20) e `regola18` Z1 (11 su 12) escono uguali col gioco senza patch (giri 49022722297 e 49022725368): sono i cambi al bit già dichiarati nella 1.4.32, riportati qui sotto. `riquadro_bandiere` Q7 solo misura di tempo.
+- **Revisore** (`docs/PROPOSTA-VOCE-183.md`, «Esito»): nessun punto grave; C4 dice solo che la simulazione non cambia; C1 regata per regata e a metà lato aggiunti.
+- cambia al bit rispetto alla v1.4.17: regola18
+- cambia al bit rispetto alla v1.4.22: storico_rivali
+
 ## 1.4.32 — Il rivale non si ferma più a cedere dopo la boa (voce 92, Ale, 12 dic: «sì riprendi la 92»)
 
 - **Cosa cambia:** un rivale che arriva alla boa di bolina da sinistra, dopo averla girata una volta, non si mette più ad aspettare chi gli sta sopra: prima poteva fermarsi a cedere anche per mezzo minuto e perdere un minuto (regata di Ale del 12 dic: la Blu). Una riga di `sopraDaSinistra` in `js/regate.js` (interruttore `V92`; spento = 1.4.31, controllato al bit su 30 regate).

@@ -1,6 +1,6 @@
 # Voce 181: registrazioni candidate (12 dicembre 2026, sera)
 
-Ricerca su Freesound (agente di lettura delle pagine); licenza **CC0** controllata sulla pagina di ognuna. Nessun file scaricato ancora. Le ricerche «sailboat water hull», «sailing waves», «dinghy sailing», «sea spray boat» (filtro CC0) e **tutta la seconda ricerca (scotta, boa, bandiere, scafo ormeggiato)** sono state rifiutate dal sito (429, troppe richieste): da rifare.
+Ricerca su Freesound (agente di lettura delle pagine); licenza **CC0** controllata sulla pagina di ognuna. Nessun file scaricato ancora. Le ricerche «sailboat water hull», «sailing waves», «dinghy sailing», «sea spray boat» (filtro CC0) sono state rifiutate dal sito (429, troppe richieste); la seconda ricerca (scotta, boa, bandiere) è stata rifatta più piano e completata (sotto).
 
 ## Mare (f): sciabordio leggero (a), mare pieno (b), spruzzi e prua (c)
 
@@ -24,3 +24,21 @@ Ricerca su Freesound (agente di lettura delle pagine); licenza **CC0** controlla
 Scartate: 826468 (voci, moto, musica). Non aperte: 640632 e 195892 (motore), 760339 (gemella di 760338).
 
 **Semplificazione da dichiarare:** nessuna è registrata su una deriva; molte sono sotto coperta di barche più grandi.
+
+## Scotta (g), boa (h), barca giuria (i): seconda ricerca, licenza CC0 controllata sulla pagina
+
+| Per | ID | Titolo | Autore | Durata | Cosa dice la pagina |
+| --- | --- | --- | --- | --- | --- |
+| g | 170614 | Pulley Sounds | Sassaby | 0:39 | una carrucola con la cima regolata, registrata in studio |
+| g | 394222 | Large rope pulley operated.wav | mikewest | 0:22 | carrucola grande azionata, studio |
+| g | 429215 | 14 - Polea.wav | MichaelGillighan | ? | «una carrucola o una cima tirata» (licenza vista solo nei risultati: da controllare) |
+| h | 110593 | Boje 2.mp3 | korbel | 0:11 | acqua che sciaborda vicino a una barca, etichetta «buoy» |
+| h | 110594 | Boje 3.mp3 | korbel | ? | come sopra (licenza da controllare) |
+| h | 538009 | fender buoy.wav | bruno.auzet | 2:23 | **già nel gioco** (il colpo alla boa); altri tratti con onde e vento si possono ritagliare |
+| i | 187364 | A flag flapping in the wind in the Mojave Desert | felix.blume | 3:00 | bandiera al vento; **auto lontane** sulla strada |
+| i | 386797 | flag_flap_2.wav | RichieMcMullen | 0:05 | bandiera; un commento dice che sembra un sacchetto di carta |
+| i | 572258 | Flag flapping in wind, noisy BAHAMAS | TRP | ? | bandiera su un pennone (licenza da controllare) |
+| i | 476936 | Cable knocking on a metal post, flag flapping | felix.blume | ? | drizza che batte su un palo e bandiera: come un pennone di barca (licenza da controllare) |
+| i (scafo) | 851577, 637980 | — | — | — | vedi la tabella del mare |
+
+**Pochi per la scotta:** nessuna registrazione dice «cima cazzata in un bozzello di barca»; si sceglie a orecchio, oppure la registra Ale con una cima e un bozzello (licenza nostra).
