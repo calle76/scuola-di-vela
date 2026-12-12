@@ -2,13 +2,13 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 12 dicembre 2026, sera (gioco alla **1.4.30**, tag `v1.4.30`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 12 dicembre 2026, sera tardi (gioco alla **1.4.32**, tag `v1.4.32`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **1.4.31 (12 dic, voce 176 A, Ale: «sì la voglio»):** nelle regate lunghe a bastone, dopo la boa di bolina, la **boa di disimpegno** 50 m più a sinistra. Tutte le barche girano le due boe (300/300 due volte), primo arrivo +2,2-2,5%, nessun rivale fuori tempo. Accettati da Ale: contatti alle boe 3 → 4 in un gruppo, giri lenti dei rivali nelle regate leggere 43 → 46 su 600 regate. Le situazioni di spazio alla boa crescono del 55-65% (le boe sono due).
 - **1.4.32 (12 dic, voce 92, Ale: «sì ok»):** il rivale non si ferma più a cedere dopo la boa. Giri di boa lenti dei rivali 8 → 2 e 7 → 3 (Chromium), 7 → 1 (Firefox); collaudo dei rivali 10 su 10 nei due browser. Accettati i ritorni sotto la boa 24 → 39 su 600 regate (brevi). Revisore fatto.
-- **Voce 180 parte 1 fatta:** il vecchio «non arrivati» contava i rivali dietro al pilota; `sperimentale/voce-180/chiusa.py` chiude le regate come il gioco (0 fuori tempo su 3600). Le altre misure col conto vecchio non hanno deciso niente; resta la parte 2 (revisore sugli esiti passati).
+- **Voce 180 fatta (12 dic):** parte 1, il «non arrivati» rifatto con `sperimentale/voce-180/chiusa.py` (0 rivali fuori tempo su 3600 regate); parte 2, undici esiti entrati (barca, giuria, vento, rivali) riletti da undici revisori: **nessun errore grave**; la 1.4.16 entrata è identica al bit al codice misurato (450 regate, giro 49010082470). Dettagli: `PROPOSTA-VOCE-180.md`, «Esito parte 2».
 - **Chiuse senza cambiare il gioco:** 182 (la tinta del lato forte non si riconosce; Ale: non deve rivelare il lato) e 137.
 - **1.4.30** (178): nelle regate a 8,5 nodi o meno un lato ha fino al 15% di vento in più. **1.4.29** (179): una regata su quattro del torneo a 6-8 nodi.
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera col lato più ventoso, boa di disimpegno, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
@@ -16,12 +16,11 @@
 
 ## Cosa aspetta Ale
 
-- **176 A:** col conto giusto passa: la facciamo entrare (conferma e collaudi, poi versione)? Tappa B (cancello) da decidere.
-- **182:** tinta più forte della proporzione (dichiarata) o niente?
-- **92:** riprenderla (patch da riportare sul gioco di oggi e rimisurare)?
-- **Da provare giocando:** la regata leggera (una su quattro): si sente che un lato va più forte?
+- **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 guardati con la giuria a posteriori. Li facciamo?
+- **176 B (cancello di poppa):** la vuoi? **181 (suoni stereo):** proposta in arrivo.
+- **Da provare giocando:** la regata leggera (una su quattro): si sente che un lato va più forte? La boa di disimpegno e il rivale che non si ferma dopo la boa.
 - **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md`. **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`).
-- **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti); tasto M sui momenti alla boa. **Lucio:** oss. 135 e lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 1° dic).
+- **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti); tasto M sui momenti alla boa. **Lucio:** oss. 135 e lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` da solo, senza altre parole dopo (ultima riuscita il 1° dic; il 12 dic non è partita).
 - **Idea di Ale non in lista (25 nov):** i rivali guardano l'ingaggio prima di virare.
 
 **Mappa del gioco** (pagina per Ale, stesso link, si aggiorna a ogni fine blocco insieme a questa pagina): https://claude.ai/artifact/FUqqri6oT1ZyJmGSst3HS4

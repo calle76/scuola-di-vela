@@ -39,3 +39,22 @@ Una decina di esiti che hanno fatto entrare qualcosa nel gioco (prima barca, poi
 **Regola nuova** (in `METODO.md`): «non arrivati» si misura solo con `chiusa.py` (o chiudendo la regata con `torChiudi`); il conto dei rivali dietro al pilota, se serve, si chiama così.
 
 **Altre misure col conto vecchio (12 dic):** riletti gli esiti di `misura_manovre`, `misura_giuria`, `misura_boe`, `misura_r16`/`misura_r17`, `misura_bolina_coppie`, `misura_114`, `misura_boe_114` (proposte 114 boe e partenza, 138, regola 17, avversari di bolina, marcatura, 105, regola 18 B). In nessuna il «non arrivati» ha deciso un «non entra»: dove c'era una soglia è passata o la proposta è stata fermata da altri criteri. Gli unici verdetti decisi dal conto vecchio erano W3 (178), A3 (176 A) e C4 (92), già rifatti.
+
+## Esito parte 2 (12 dicembre 2026, sera)
+
+**Undici esiti entrati**, uno per revisore a contesto pulito (Sonnet, `REVISORE.md`, senza `STATO.md`): barca nuova 1.3.59, barca ferma 1.3.63, lasco 1.3.65, by the lee 1.3.68; giuria 1.3.84 (105), 1.3.96 (138), 1.3.97 e 1.4.0 (140); vento 1.4.12 (165), 1.4.26 e 1.4.27 (171); rivali 1.4.15 e 1.4.16 (167), 1.4.25 (114 A). Rapporti riassunti in `sperimentale/voce-180/revisori.md`.
+
+**Nessun errore grave in nessuno degli undici:** nessuna conclusione che ha fatto entrare qualcosa nel gioco risulta sbagliata. 39 punti medi e 16 piccoli, quasi tutti di tre tipi già coperti dalle regole venute dopo:
+- **scelte fatte dopo aver visto i numeri e misurate sugli stessi semi** (margine di 35° del by the lee, candidato M fra pari merito, a0 = 1°, «solo (B)» della 105, parte C della 140, T_REAZ): tutte dichiarate allora; oggi vale la regola dei semi (guardia e conferma mai guardati);
+- **numeri piccoli letti come miglioramenti** (contatti −6%/−8%/−11% dentro il rumore; «30 → 17» alla boa dove lo stesso codice oscilla fra 18 e 30): vanno letti «non peggiora»; oggi vale la regola del 12 dic sul numero di eventi e sul margine;
+- **metri che passano per costruzione** (S2 del by the lee con forze simmetriche; G1-G2 della 138 con la stessa formula del codice; K2 della 167 e della 105, che calano perché la correzione chiude l'episodio o la giuria non assegna più): oggi vale la lezione «un contatore del meccanismo non misura il danno».
+
+**Un punto controllato con una misura:** il revisore della 167 notava che la 1.4.16 entrata (`v1416.patch`, riscritta) non è il codice misurato (`b12.patch --v167 1,0`). Giro 49010082470: `misura_167b.py --lungo --v167 1,0` sul gioco al tag v1.4.16, semi di conferma 33151-33300 (450 regate), contro il lato patch del giro di allora 48088933896: **righe dei posti, tempi d'arrivo, virate, zig-zag e colpe identiche al bit, 2250 su 2250**; coperture 1741 su 1741 identiche, salvo i campi di conto che solo la patch di misura scrive (`fine`, `rv`). Controprova: il gioco 1.4.15 senza B1 differisce in 818 righe su 2250, quindi il confronto vede le differenze. **Il codice entrato è quello misurato.**
+
+**Un punto del revisore non regge:** «`DECISIONI.md` riga 305 dice ancora 12-40%»: nel file non c'è (controllato con grep).
+
+**Punti che restano aperti e toccano il gioco di oggi** (nessuno cambia un verdetto; si fanno solo se Ale li vuole):
+1. **Giuria 138, zona 0,5-2 m** (G1-G2 passano per costruzione; il caso di Ale resta instabile, 9 su 14, già noto): la parte che decide davvero si controlla con la giuria a posteriori su una decina di contatti veri.
+2. **Giuria 140, criterio A4 mai fatto** (20 colpe cambiate da guardare a mano) e T_REAZ 1 → 1,5 s non separato dalla 138 (7 colpevoli cambiati su 54 registrazioni).
+3. **By the lee oltre i 190° apparenti:** le forze simmetriche non hanno fonte (Magnander arriva a 190°); detto ora in `CONTENUTI-DA-VERIFICARE.md`.
+4. **Vento 171:** le regate oscillanti restano a 13,3° (le fonti circa 3°): «più vicino al vento vero» vale per la media delle giornate, non per quelle oscillanti.

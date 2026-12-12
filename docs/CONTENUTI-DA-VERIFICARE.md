@@ -492,6 +492,7 @@ Cercati in `js/contenuti.js` (testi visibili: lezioni, quiz d'esame, glossario) 
 - **Deciso:** dalla 1.3.73 nel gioco non si usa: il pannello dice «Sei oltre la poppa, col vento dal lato del boma». Nei documenti e nel codice «strapoggio» resta solo come etichetta interna. Da cercare un nome italiano scritto (manuale FIV, glossario nautico) prima di usarne uno in una lezione (voce 87).
 - **Testo portato da Ale (27 nov, sera; origine non indicata, quindi non citabile):** «sailing by the lee» non ha un termine italiano univoco; si dice in modo descrittivo «navigare con la randa sopravvento», «oltre la poppa piena», «con il boma sul lato sbagliato». Sulle barche con attrezzatura tradizionale precede quasi sempre una strambata involontaria; sulle derive (ILCA) e in regata si usa apposta per scendere sottovento, avere aria libera o difendere la rotta senza strambare. Coerente con la scelta della 1.3.73 e col motore; per una lezione serve comunque una fonte scritta con autore.
 - **Deciso da Ale (27 nov, sera):** si chiama «by the lee», il nome delle fonti (1.3.74), spiegato fra parentesi nel pannello.
+- **Limite del motore (revisore della voce 180, 12 dic 2026):** le forze della vela sono simmetriche rispetto alla poppa (usano il valore assoluto dell'angolo del vento apparente). Le fonti (Magnander) arrivano a 190° apparenti; il gioco tiene la barca in by the lee fino a circa 35° oltre la poppa, e oltre i 190° quelle forze sono un'ipotesi nostra senza fonte.
 
 ## Risposte di un velista (F182, 11 dicembre 2026)
 
