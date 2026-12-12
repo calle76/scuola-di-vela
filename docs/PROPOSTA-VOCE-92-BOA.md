@@ -26,3 +26,14 @@ Dopo il punto 2 (`b.p2`) la regola torna a valere, ma con margine 0 invece di `P
 - **C3** `esplora.py 28 28`: la Verde della regata 2 arriva.
 - **C4** giro «Misura» (run 46165684057 e 46165691339, insieme alla correzione (a) della voce 99, contro la 1.3.81): rivali non arrivati **507 → 514 e 466 → 470** (soglia: non in aumento), **non passa**; arrivo mediano +1,6 e +1,0 s, contatti −1,8% e −0,4%. Con la sola (a) (voce 99, A5): 507 → 513 e 466 → 464; la parte della voce 92 aggiunge +1 e +6.
 - Il codice è in `sperimentale/voce-99/v99-e-92.patch` (con la (a)). Scelta per Ale: lasciarla così (scenario 5 rosso in Firefox, 7 su 10) o accettare il piccolo aumento dei non arrivati.
+
+## Ripresa (12 dicembre 2026, Ale: «sì riprendi la 92»)
+
+Il C4 di allora contava i rivali dietro al pilota al suo arrivo, non quelli fuori tempo (voce 180, `PROPOSTA-VOCE-180.md`): il «non passa» non era una misura. La parte della voce 99 (a) è già nel gioco; resta la riga di `sopraDaSinistra` con `V92`, riportata senza cambiarla sulla 1.4.31: `sperimentale/voce-92/v92_1431.patch` (spenta: `v92_1431_n0.patch`).
+
+**Criteri (scritti prima di misurare; soglie di allora dove c'erano):**
+- **N0** `V92` false: arrivi identici al bit al gioco su 30 regate (92601-92630).
+- **C1** `collaudo_avversari1b.py` scenario 5 in Firefox: almeno 9 su 10. **C2** `collaudo_avversari1b.py` intero, Chromium e Firefox: ogni scenario almeno 9 su 10.
+- **C4** regate intere del torneo lungo, `sperimentale/voce-180/chiusa.py --da sperimentale/voce-168/misura_intere.py --giri`, guardia 92001-92300, conferma 92301-92600 (mai guardati): rivali davvero fuori dalla finestra non in aumento; arrivo mediano dei rivali entro ±2 s; contatti non oltre +5%.
+- **C5** (il difetto) giri di boa dei rivali oltre 60 s (da 20 m dalla boa a quando la girano): non più del gioco di oggi in tutti e due i gruppi; riportati anche quelli oltre 120 s.
+- C3 di allora (scena di `esplora.py 28 28` sulla 1.3.81) non si rifà: il gioco è cambiato, la scena non è più quella.

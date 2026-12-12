@@ -1,0 +1,23 @@
+diff --git a/js/regate.js b/js/regate.js
+index 3446092..c6558c4 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -331,7 +331,9 @@
+       // Deriva (docs/PROPOSTA-AVVERSARI-DERIVA.md, §11): chi può già puntare il punto oltre la boa senza virare, passando sopra la boa, non cerca il punto 0: mancandolo di poco virava indietro e si piantava (regata di Ale, 17:59)
+       const dxP = wx - P[1][0], dyP = wy - P[1][1], sulBordo = !due && wx > 3 && dxP > 0 && dyP > 0 && Math.atan2(dxP, dyP) >= PASSO_A * D2R && wy - dyP * wx / dxP < my - PASSO_M;
+       // docs/PROPOSTA-DERIVA-SU-MAIN.md §6: da sinistra della boa la retta verso il punto 0 passava sopra la boa, cioè dal lato sbagliato: prima si va al punto 2, sotto e a sinistra
+-      const sopraDaSinistra = !due && !b.rp && !b.p2 && wx < -3 && wy + (P[0][1] - wy) * (0 - wx) / (P[0][0] - wx) < my + PASSO_SX;
++      /* voce 92 (docs/PROPOSTA-VOCE-92-BOA.md): dopo il punto 2 (p2) la regola vale ancora, con margine 0: solo se la retta passa sopra il centro della boa. Spenta del tutto (1.2.27),
++         una barca spinta lontano a sinistra cedendo passava sopra la boa nel verso sbagliato e perdeva il giro (collaudo_avversari1b, scenario 5, Firefox). V92 = false: come prima */
++      const sopraDaSinistra = !due && !b.rp && (!b.p2 || V92) && wx < -3 && wy + (P[0][1] - wy) * (0 - wx) / (P[0][0] - wx) < my + (b.p2 ? 0 : PASSO_SX);
+       // giro diretto (docs/PROPOSTA-BOA-PIANTATA.md §8): mure a dritta, a destra della boa e vicina, se di bolina passa sopra la boa con margine punta subito oltre
+       // e tiene la bolina finché non l'ha superata; prima virava verso il punto 0 e, cambiato bersaglio a metà virata, rivirava senza velocità
+       const tanB = Math.tan((b.ai.up + 3) * D2R), diretto = M_DIR !== null && !due && !b.rp && wx > 0 && norm180(b.S.h - windOf(b)) < 0 && Math.hypot(wx - mx, wy - my) < R_DIR && wy - wx / tanB < my - M_DIR;
+@@ -682,6 +684,7 @@
+   let DOWN_E = 0; // 1.2.24: scelto sui semi 1131-1160 e confermato sui 1161-1190 (poppa persi 11,0 -> 6,5 s; PROPOSTA-AVVERSARI-ROTTA.md §6-7)
+   function vmgPoppa(tws){ const r = rotRiga(tws); let best = -1, a = 170; ROT_TWA.forEach((t, n) => { if (t < 120) return; const v = r[n][0] * Math.cos((180 - t) * D2R); if (v > best){ best = v; a = t; } }); return a; }
+   function layLee(tws, a){ const r = rotRiga(tws), x = Math.max(0, Math.min(r.length - 1.001, (a - 30) / 5)), i = Math.floor(x), f = x - i; return r[i][1] * (1 - f) + r[i + 1][1] * f; } // scarroccio in gradi con la prua a «a» gradi dal vento
++  let V92 = true; /* voce 92: sopraDaSinistra dopo il punto 2 (targetOf) */
+   const PASSO_SX = 3; // metri: da sinistra della boa la retta verso il punto 0 deve passare sotto la boa di tanto (PROPOSTA-DERIVA-SU-MAIN §6; prima usava PASSO_M)
+   const U_ABBRIVIO = 1.6; // 1.1.1 (B1): m/s fino ai quali si prende abbrivio prima di virare (circa 3,1 nodi); ipotesi nostra
+   const V_AVV = 0.1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, A): m/s di avvicinamento sotto i quali, con gli scafi a più di una lunghezza, l'altra barca non è un pericolo; ipotesi nostra, scelta sui semi 1-20 (con 0,3: contatti +25%), confermata sui semi 21-40

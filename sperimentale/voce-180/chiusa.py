@@ -5,6 +5,7 @@
 # in più: dnfVeri (rivali davvero fuori dalla finestra), dietro (rivali senza arrivo quando arriva il pilota: il conto vecchio),
 # finVera (arrivi dopo la chiusura), lim (la finestra). Non promuove né boccia.
 # Uso: python sperimentale/voce-180/chiusa.py --da sperimentale/voce-176/misura_disimpegno.py --semi 9001-9010     |   --leggi gioco.txt patch.txt
+#      --giri: anche i secondi di ogni giro di boa (da 20 m dalla boa a quando la si gira), per la voce 92
 #      --controprova: al suo arrivo il pilota sposta di 3 km tutti i rivali ancora in acqua (il metro deve dare dnfVeri = dietro)
 import asyncio, json, os, pathlib, re, statistics, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -23,6 +24,14 @@ def corsa(script):
       if ({ctrl}) for (const v of R.boats) if (!v.me && v.fin === null) v.S.x += 3000;
       sv.torChiudi(); return Object.assign(o, {{ dietro, dnfVeri: R.boats.filter(b => !b.me && b.dnf).length, finVera: R.boats.map(b => b.fin), lim: R.torLim ?? null }}); }})("""
     C = C[:k] + chiudi + C[k:j + 1] + ")" + C[j + 1:]
+    if "--giri" in sys.argv:   # voce 92: per ogni barca e boa, secondi da quando entra a 20 m dalla boa da girare a quando la gira (campione ogni 0,25 s)
+        w = "while (R.t < 1500 && R.phase !== 'done'){"; assert C.count(w) == 1, "ciclo della corsa non trovato"
+        G = ("const giri = [], gIn = R.boats.map(() => null), gLeg = R.boats.map(b => b.leg); let gAcc = 0;\n  " + w +
+             " gAcc += dt; if (gAcc >= 0.25){ gAcc = 0; R.boats.forEach((b, i) => { if (b.leg !== gLeg[i]){ if (gIn[i] !== null && gLeg[i] >= 1) giri.push([i, gLeg[i], +(R.t - gIn[i]).toFixed(1)]);"
+             " gIn[i] = null; gLeg[i] = b.leg; } const m = b.leg >= 1 && b.leg <= R.marks.length ? R.marks[b.leg - 1] : null;"
+             " if (m && gIn[i] === null && Math.hypot(b.S.x - m.x, b.S.y - m.y) < 20) gIn[i] = R.t; }); }")
+        C = C.replace(w, G, 1).replace("return Object.assign(o, { dietro,", "return Object.assign(o, { giri, dietro,", 1)
+        assert "{ giri, dietro," in C
     return C, m.group(1)
 
 async def corri(script, a, z):
@@ -47,5 +56,10 @@ def leggi(fs):
         print(f"{f}: {len(D)} regate ({len(comuni)} in comune), errori {sum(bool(x['errori']) for x in X)}, pilota non arrivato {sum(x['fin'][0] is None for x in X)}; "
               f"rivali DAVVERO fuori dalla finestra {sum(x['dnfVeri'] for x in X)} (in {sum(x['dnfVeri'] > 0 for x in X)} regate); "
               f"conto vecchio (dietro al pilota) {sum(x['dietro'] for x in X)}; contatti {len(c)} (dopo il via {sum(k['t'] >= 0 for k in c)})")
+        arr = [v for x in X for v in x["finVera"][1:] if v is not None]
+        if arr: print(f"   arrivo mediano dei rivali (chiusura del gioco) {statistics.median(arr):.1f} s")
+        if "giri" in X[0]:
+            g = [d for x in X for i, l, d in x["giri"] if i > 0]
+            if g: print(f"   giri di boa dei rivali {len(g)}, mediana {statistics.median(g):.1f} s, oltre 60 s {sum(d > 60 for d in g)}, oltre 120 s {sum(d > 120 for d in g)}")
 if "--leggi" in sys.argv: leggi(sys.argv[sys.argv.index("--leggi") + 1:])
 else: asyncio.run(corri(sys.argv[sys.argv.index("--da") + 1], *(int(x) for x in sys.argv[sys.argv.index("--semi") + 1].split("-"))))
