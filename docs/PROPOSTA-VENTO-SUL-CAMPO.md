@@ -498,3 +498,15 @@ Patch `t2b.patch`, strumento `tests/misura_piloti_salto.py` (piloti del §24), g
 
 La patch `lato179.patch` entra con gli interruttori accesi (`LATO`, `LATO_RIV` = true), senza due parti mai usate (la funzione `latoVisto` della prima prova e il dato `b.latoV`, scritto e mai letto): il gioco nuovo dà le stesse regate della misura del §27, al bit, sui semi 86001-86003 (3 su 3). Giri mirati verdi (`CHANGELOG.md` 1.4.30). Della 137 sono nel gioco la tappa 1 (cali) e la tappa 3 nelle regate leggere; la tappa 2 non è entrata.
 
+
+## 29. Voce 182: il lato più ventoso si vede (12 dicembre 2026; Ale: «entra»)
+
+**Modello:** nelle regate leggere (lato acceso, 1.4.30) l'acqua ha una tinta che segue `pressLato`: più scura verso il lato forte, più chiara verso il debole, con la **stessa scala delle chiazze** (raffica: 0,55 × k / 0,3; calo: 0,3 × k / 0,15), con k = ±7,5% al bordo (`LATO_D` / 2). Nessuna costante nuova. Solo disegno: vento, raffiche e fisica non cambiano. Patch `sperimentale/voce-182/tinta.patch`; strumento `sperimentale/voce-182/misura_scuro.py` (pilota fino a 150 s, poi lo stesso istante disegnato con e senza tinta, 1360×650; luminosità mediana della metà dello schermo verso il lato forte contro quella verso il debole).
+
+**Prima prova (semi 18201-18203, guardati):** a vista normale lo schermo copre circa 70 m del campo e la tinta cambia su 300 m: differenza fra le due metà dovuta alla tinta 0,6-4 su 255, cioè invisibile; a vista lontana (zoom 0,25) 5-9 su 255, sotto le chiazze delle raffiche, che restano la cosa più scura sullo schermo. Le due metà differiscono già senza tinta (fondo del mare sfumato dall'alto in basso, chiazze, ombre).
+
+**Criteri (scritti prima del giro; semi mai guardati: guardia 18301-18330, conferma 18331-18360):**
+- **V1** vista lontana (zoom 0,25, tasto 2 sei volte): la metà verso il lato forte è più scura con la tinta in almeno l'80% delle schermate **e** almeno 25 punti più spesso che senza tinta (il metro deve distinguere la tinta dal fondo).
+- **V2** vista normale (zoom 1): solo riportato.
+- **V3** fisica identica: `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` uguali con la patch.
+- **V4** regate non leggere: nessun cambio (dal codice: la tinta si disegna solo con `campo.lato`).
