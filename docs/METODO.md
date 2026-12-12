@@ -327,3 +327,6 @@ Il revisore della 167 ha notato che la 1.4.16 era stata riscritta (`v1416.patch`
 
 ## Un criterio «per costruzione» si misura lo stesso (voce 183, 12 dicembre 2026)
 Il C2 della 183 («zero disaccordi fra classifica e distacco») doveva valere per costruzione e non decideva; misurato, ha dato 54 casi e così ha trovato un secondo difetto, vecchio di mesi: all'altezza di una boa il distacco cresceva di 1 s al secondo. **Cambio:** i criteri che passano per costruzione restano nella proposta e si misurano; non decidono, ma ogni caso che non torna si guarda. In più: le righe «cambia al bit rispetto alla vX» della versione prima, se valgono ancora (lo dice un giro col gioco senza patch), si riportano nella voce nuova del diario, perché i collaudi leggono solo la prima voce.
+
+## I collaudi cambiati per una patch stanno con la patch (voce 176 B, 13 dicembre 2026)
+Ho messo in `tests/` due collaudi già adattati al cancello mentre il cancello era solo una patch: sul gioco di `main` sarebbero falliti. **Cambio:** finché la versione non si chiude, i collaudi adattati stanno in `sperimentale/voce-NNN/` accanto alla patch; in `tests/` entrano col commit della versione.
