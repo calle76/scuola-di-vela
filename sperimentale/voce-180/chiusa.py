@@ -1,0 +1,51 @@
+# Voce 180 (12 dic 2026): rifà le misure delle regate intere con la chiusura del gioco. Prende la corsa di uno strumento costruito su
+# tests/collaudo_rotta_assoluta.py (misura_intere.py, misura_intere_leggero.py, misura_disimpegno.py, ...), la lascia identica fino all'arrivo
+# del pilota e poi, invece di fermarsi, chiude la regata come il gioco (sv.torChiudi: le barche in acqua arrivano o restano fuori dalla
+# finestra, primo arrivato x 1,5). Il risultato dello strumento resta quello di prima (preso prima della chiusura, contatti compresi);
+# in più: dnfVeri (rivali davvero fuori dalla finestra), dietro (rivali senza arrivo quando arriva il pilota: il conto vecchio),
+# finVera (arrivi dopo la chiusura), lim (la finestra). Non promuove né boccia.
+# Uso: python sperimentale/voce-180/chiusa.py --da sperimentale/voce-176/misura_disimpegno.py --semi 9001-9010     |   --leggi gioco.txt patch.txt
+#      --controprova: al suo arrivo il pilota sposta di 3 km tutti i rivali ancora in acqua (il metro deve dare dnfVeri = dietro)
+import asyncio, json, os, pathlib, re, statistics, sys
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+def corsa(script):
+    p = ROOT / script; src = p.read_text()
+    A_ = {"__file__": str(p)}; exec(src.split("async def corri")[0], A_); C = A_["C"]
+    m = re.search(r"r = await q\.evaluate\(C, (\[[^\]]*\])\)", src); assert m, "argomenti della corsa non trovati"
+    i = C.rfind("return { "); assert i > 0 and "fin:" in C[i:i + 400], "ultimo return senza fin"
+    k, d = i + len("return "), 0
+    for j in range(k, len(C)):   # fine dell'oggetto restituito, contando le graffe
+        d += {"{": 1, "}": -1}.get(C[j], 0)
+        if d == 0: break
+    ctrl = "1" if "--controprova" in sys.argv else "0"
+    chiudi = f"""(o => {{ const dietro = R.boats.filter(b => !b.me && b.fin === null).length;
+      if ({ctrl}) for (const v of R.boats) if (!v.me && v.fin === null) v.S.x += 3000;
+      sv.torChiudi(); return Object.assign(o, {{ dietro, dnfVeri: R.boats.filter(b => !b.me && b.dnf).length, finVera: R.boats.map(b => b.fin), lim: R.torLim ?? null }}); }})("""
+    C = C[:k] + chiudi + C[k:j + 1] + ")" + C[j + 1:]
+    return C, m.group(1)
+
+async def corri(script, a, z):
+    from playwright.async_api import async_playwright
+    C, arg = corsa(script)
+    os.set_blocking(sys.stdout.fileno(), True)
+    async with async_playwright() as p:
+        b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
+        for s in range(a, z + 1):
+            q = await b.new_page(); errs = []; q.on("pageerror", lambda e: errs.append(str(e)))
+            await q.goto((ROOT / "index.html").as_uri() + "#collaudo"); await q.wait_for_timeout(200); await q.evaluate("() => { __sv.lungo = true; }")
+            r = await q.evaluate(C, eval(arg)); await q.close(); print(json.dumps({"seme": s, **r, "errori": errs[:2]}), flush=True)
+        await b.close()
+
+def leggi(fs):
+    R = {}
+    for f in fs:
+        X = [json.loads(l) for l in open(f) if l.startswith("{")]; R[f] = {x["seme"]: x for x in X}
+    comuni = sorted(set.intersection(*(set(v) for v in R.values())))
+    for f, D in R.items():
+        X = [D[s] for s in comuni]; c = [k for x in X for k in x.get("cont", [])]
+        print(f"{f}: {len(D)} regate ({len(comuni)} in comune), errori {sum(bool(x['errori']) for x in X)}, pilota non arrivato {sum(x['fin'][0] is None for x in X)}; "
+              f"rivali DAVVERO fuori dalla finestra {sum(x['dnfVeri'] for x in X)} (in {sum(x['dnfVeri'] > 0 for x in X)} regate); "
+              f"conto vecchio (dietro al pilota) {sum(x['dietro'] for x in X)}; contatti {len(c)} (dopo il via {sum(k['t'] >= 0 for k in c)})")
+if "--leggi" in sys.argv: leggi(sys.argv[sys.argv.index("--leggi") + 1:])
+else: asyncio.run(corri(sys.argv[sys.argv.index("--da") + 1], *(int(x) for x in sys.argv[sys.argv.index("--semi") + 1].split("-"))))

@@ -1,0 +1,13 @@
+diff --git a/js/regate.js b/js/regate.js
+index daa86b0..51e3579 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -361,7 +361,7 @@
+   let MANOVRE = true, RINVIO_MAX = 4;
+   /* Voce 171 (docs/PROPOSTA-GIORNATE-DI-VENTO.md): ogni regata lunga pesca una giornata di vento, uguale per tutte le barche. Per giornata: ampiezza dei salti (gradi per parte), mezza
+      oscillazione (secondi), forza delle raffiche. «oggi» e «gira» lasciano tutto com'era. Ritmi dalle misure (F183-F185), il resto ipotesi nostre. GIORNATE false: come la 1.4.26 */
+-  let GIORNATE = true, GIORNATA_FORZA = null, giornata = null;
++  let GIORNATE = false, GIORNATA_FORZA = null, giornata = null;
+   const GIORNATA_D = { mare: { A: [4, 7], H: [150, 250], raff: 0.7 }, terra: { A: [7, 12], H: [90, 130], raff: 1.2 }, leggero: { A: [10, 15], H: [60, 100], raff: 1, calo: 1.5 }, oggi: null, gira: null };
+   function giornataPesca(rc){
+     giornata = null; RAFF_X = 1; CALO_VITA = 1; if (!(GIORNATE && rc.shifts && rc.lungo)) return;
