@@ -60,3 +60,15 @@ La schiuma potrebbe comparire anche all'uscita da una virata o da una strambata 
 - **Conferma** su 48 semi mai usati, **121-168** (24 a 10 nodi, 24 a 12): devono passare S1, S2, V1 (≥ 0,4 dentro, ≤ 0,1 fuori), V2 e K1 (arrivi identici al bit), **in tutti e due i venti**; con almeno 20 entrate in raffica in poppa per vento, altrimenti si allarga a 169-216 prima di concludere.
 - I semi 1-72, già guardati, si rimisurano solo come controllo e non decidono.
 - Poi collaudi scelti da `collaudi_da_lanciare.py` su GitHub, revisore a contesto pulito, e solo allora la versione.
+
+**Esito della seconda prova (12 dic):**
+
+| | 10 nodi | 12 nodi |
+| --- | --- | --- |
+| **Conferma 121-168** (decide; giro 48918383139): S1 (≥ 1,6) | 2,70 | 1,96 |
+| S2 massimo in bolina (≤ 0,6) | 0,456 | 0,597 |
+| V1 schiuma nei primi 5 s di raffica in poppa (≥ 0,4) / fuori (≤ 0,1) | **0,593** (24 entrate) / 0,009 | **0,857** (40 entrate) / 0,014 |
+| V2 in bolina (< poppa) | 0,079 | 0,065 |
+| Controllo 1-72 (già guardati, non decide; giro 48918386141): V1 | 0,541 (33 entrate) | 0,768 (44 entrate) |
+
+K1: arrivi identici al bit in 48 + 72 regate. Collaudi scelti da `collaudi_da_lanciare.py` (giro 48918979435, Chromium e Firefox): verdi. **Passa.** S2 a 12 nodi è a 0,003 dal tetto, ma è il suono di prima (il fruscio sparisce in bolina): la modifica non lo tocca.
