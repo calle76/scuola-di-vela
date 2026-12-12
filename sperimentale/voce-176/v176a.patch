@@ -1,0 +1,118 @@
+diff --git a/js/avvio.js b/js/avvio.js
+index cf08b72..bd21ba8 100644
+--- a/js/avvio.js
++++ b/js/avvio.js
+@@ -39,7 +39,7 @@
+     suoni: { reg: suoniReg, val: suoniVal, agg: suoniAgg, imposta: suoniImposta, get liv(){ return suoniLiv; }, vol: z => zoomVol(z), get mondo(){ return sMondo ? sMondo.gain.value : null; }, get attivi(){ return suoniAttivi(); }, get fonte(){ return suoniFonte; }, get decodificaMs(){ return sReg ? sReg.ms : null; }, get ambFonte(){ return sAmbFonte; }, get ambMs(){ return sAmbMs; }, muta: suoniMuta, suona, gabbiano: () => sGabbiano(), scricchiolio: h => sScricchiolio(h), reset: seme => { sGabb = sScr = null; if (seme !== undefined) sSeme = seme; }, get master(){ return sMaster; }, get actx(){ return actx; } }, // 1.2.5; fonte e decodifica 1.2.7
+     openItem, chiCede, hullWorld, hullOverlap, estraiEsame, meriti, torPunti, torSerie, torChiudi, torEsci, torApri, get tor(){ return tor; }, startSpots, st: { nuova: stNuova, chiudi: stChiudiTappa, classifica: stClassifica, frasi: stFrasi, estrai: stEstrai, forza: stForza, mostra: stMostra, B: ST_B, ordine: stOrdine, codice: stCodice, leggi: stLeggiCodice, file: stFile, carica: stCarica, riprendi: stRiprendi, amico: stAmicoMostra, torNuovo: S => torNuovo(S), dodicesimo: stDodicesimo, nazAperto: stNazAperto, showMenu, fin: { nuova: () => torNuovoFinale(), carica: finCarica, file: finFile, risV: torRisV, ghost: () => finAmicoGhost(), primo: finPrimo, attende: finAttende }, bac: { premi: bacPremi, dettaglio: bacDettaglio, perche: bacPerche, torneo: bacTorneo, stagione: bacStagione, mostra: bacMostra, coppa: bacCoppa } }, /* 1.2.36, collaudo_stagione */ set triL(v){ TRI_L = v; }, lay: m => { LAY_MARG = m; }, ombra: v => { OMBRA = !!v; }, ombraDi, ombraDir, down: e => { DOWN_E = e; }, vmgPoppa, layDir, layVisibile, apriEsercizio, get LESSONS(){ return LESSONS; }, rotLay, rotRiga, get progress(){ return progress; }, nomeSet, nomeGet, rot, rotFili, rotLargo, get riv(){ return riv; }, rotCalcola, rotAssoluta, rotBoa1Da, envTwd: () => env.twd, fromWF, envTwdAdd: d => { env.twd = norm360(env.twd + d); }, setGusts, rotLatiBarca, rotSpiega, rotTesto, rotRaffiche, ventoDa, norm180, ripos: (x, t) => { X_RIPOS = x; if (t !== undefined) T_RIPOS = t; }, gustLevel: () => gustLevel, salti: () => !!shiftSt, boa: (p, q, m, r) => { PASSO_M = p ?? 3; SOPRA_M = q ?? 2; M_DIR = m == null ? 3 : (m < 0 ? null : m); R_DIR = r ?? 15; }, windAt, envTws: () => env.tws, showStep, setShifts, // setShifts(null): i collaudi del timone e del boma misurano senza salti di vento (1.0.28)
+     completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
+-    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, cali: (on, x, riv) => { CALI_FORZA = on === null ? null : !!on; if (x !== undefined) CALI_X = x; if (riv !== undefined) CALI_RIV = !!riv; }, /* 1.4.2: voce 137, per le misure */ raffCampo: (on, rho) => { RAFF_CAMPO = !!on; if (rho !== undefined) RAFF_RHO = rho; }, get campo(){ return campo; }, /* 1.4.12: voce 165, per le misure */ v173: on => { V173 = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ v167: a => { V167B1 = !!a; }, /* 1.4.16: voce 167 B1, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
++    ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, cali: (on, x, riv) => { CALI_FORZA = on === null ? null : !!on; if (x !== undefined) CALI_X = x; if (riv !== undefined) CALI_RIV = !!riv; }, /* 1.4.2: voce 137, per le misure */ raffCampo: (on, rho) => { RAFF_CAMPO = !!on; if (rho !== undefined) RAFF_RHO = rho; }, get campo(){ return campo; }, /* 1.4.12: voce 165, per le misure */ v173: on => { V173 = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ v167: a => { V167B1 = !!a; }, /* 1.4.16: voce 167 B1, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, disimpegno: (on, m) => { DISIMPEGNO = !!on; if (m !== undefined) DISIMP_M = m; }, /* voce 176 A, per le misure */ roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
+     run: (dt, n) => { for (let k = 0; k < n; k++){ simulate(dt, curStep()); simTime += dt; sesTick(dt, true); } }, ses,
+     frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
+     briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
+diff --git a/js/disegno.js b/js/disegno.js
+index 7d1142b..e0756c5 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -316,7 +316,7 @@
+   function frNome(){
+     if (mode !== "race" || !R) return "";
+     const g = goal(); if (!g) return "";
+-    return g.kind === "line" ? "Linea" : g.kind === "finish" ? "Arrivo" : R.tri ? "Boa " + R.boats[0].leg : "Boa";
++    return g.kind === "line" ? "Linea" : g.kind === "finish" ? "Arrivo" : R.tri ? "Boa " + R.boats[0].leg : R.dis && R.boats[0].leg === 2 ? "Disimpegno" : "Boa";
+   }
+   function frScala(dist, t){ return dist > FR_LONTANO ? 1 + FR_PULSA * (0.5 + 0.5 * Math.sin(2 * Math.PI * FR_HZ * t)) : 1; }
+   function offscreenArrow(v, m){
+diff --git a/js/regate.js b/js/regate.js
+index 6fb6995..c289846 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -71,7 +71,7 @@
+   // 1.3.26 (voce 63, docs/PROPOSTA-PERCORSO-LUNGO.md; via di Ale del 20 nov): regate lunghe in Deriva (torneo, stagione, finale), bolina del bastone e lato del triangolo in metri,
+   // misurati col pilota per 9-11 minuti (semi 1-10 di scelta, 101-110 di conferma: mediane 10,3 e 10,0 min). Accese per chi gioca; con #collaudo spente, finché i collaudi
+   // scritti per le regate corte non sono adattati (__sv.lungo = true le accende: tests/collaudo_percorso_lungo.py, tests/misura_percorso_lungo.py)
+-  let LUNGO = !(location.hash === "#collaudo" || location.hash === "#collaudo-lab"), LATO_BAS = 620, LATO_TRI = 470; /* 1.3.66 (voce 92): con la barca M le regate lunghe duravano meno di 9 minuti (bastone 560 m: 8,6-8,9 in collaudo_percorso_lungo, 9,36 sui semi 1-10); scelti 620 e 470 m sui semi 1-10 (10,26 e 9,77 min), confermati sui 101-110 in Chromium e Firefox (10,85 e 9,81). Prima: triangolo da 460 a 440 m il 21 nov: stava nella metà alta dei 9-11 minuti (10,0-11,1, in Firefox fuori fascia); riconfermato sui semi 601-610 */
++  let LUNGO = !(location.hash === "#collaudo" || location.hash === "#collaudo-lab"), LATO_BAS = 620, LATO_TRI = 470, DISIMPEGNO = false, DISIMP_M = 50; /* voce 176 A: boa di disimpegno nelle regate lunghe a bastone, 50 m a sinistra della boa 1 guardando il vento (F186: 50-100 m) */ /* 1.3.66 (voce 92): con la barca M le regate lunghe duravano meno di 9 minuti (bastone 560 m: 8,6-8,9 in collaudo_percorso_lungo, 9,36 sui semi 1-10); scelti 620 e 470 m sui semi 1-10 (10,26 e 9,77 min), confermati sui 101-110 in Chromium e Firefox (10,85 e 9,81). Prima: triangolo da 460 a 440 m il 21 nov: stava nella metà alta dei 9-11 minuti (10,0-11,1, in Firefox fuori fascia); riconfermato sui semi 601-610 */
+   let TRI_L = 140; // 1.0.55: lato del triangolo del torneo, in metri: il più piccolo con la mediana del pilota fra 4 e 5,5 minuti (C8: 4,03 sui semi 1-20, 4,16 sui 61-80); __sv.triL serve alla misura
+   const FLEET_LOOK = [
+     { name: "Rossa", hull: "#E9E4DF", sail: "#F6D5D0", sailor: "#C7362F" },
+@@ -238,6 +238,7 @@
+           boats: [], contacts: {}, penList: [], signals: new Set(), doneAt: null };
+     R.marks = [R.mark]; // le boe nell'ordine del giro, tutte da lasciare a sinistra; il bastone ne ha una
+     if (tri){ const [m2x, m2y] = fromWF(-0.866 * up, -0.5 * up); R.marks.push({ x: m2x, y: m2y, out: norm360(env.twd - 90) }); } // a sinistra guardando il vento: i lati al lasco sono a 120° dal vento
++    if (!tri && rc.lungo && DISIMPEGNO && !es){ const [ox, oy] = fromWF(-DISIMP_M, -up); R.marks.push({ x: ox, y: oy, out: norm360(env.twd - 45) }); R.dis = true; } /* voce 176 A: si arriva da destra e si scende in poppa, l'esterno della curva e' a nord-ovest */
+     campoApri(); /* 1.4.12 (voce 165): raffiche e cali su tutto il campo (js/gioco.js) */
+     const me = { me: true, name: "Tu", S, ctl, info: null, wake, leg: 0, ocs: false, pen: 0, fin: null, prevWY: spots[0].y };
+     if (rc.tor) me.name = mioNome(); // 1.2.33
+@@ -273,7 +274,7 @@
+   function introRegata(rc, liv){
+     let t = (rc.tor ? torBrief() + marcaRiga() : "") + "Vento da " + cardName(env.twd) + ", " + rc.tws + " nodi" + (rc.gusts ? " con raffiche" : "") +
+       (giornata ? GIORNATA_T[giornata] : rc.tor ? (rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni " + (rc.lungo && SALTI_LENTI ? "quattro" : "due") + " minuti circa, oppure ruota sempre dalla stessa parte" : "") : rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni due minuti circa, oppure ruota sempre dalla stessa parte. Boa a 300 m" : "") +
+-      ". Partenza tra la barca giuria e la boa arancione, " + (rc.tri ? "girare la boa 1 e poi la boa 2, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : "girare la boa gialla di bolina lasciandola a sinistra e tornare a tagliare la stessa linea") + ". Allo scadere del conto alla rovescia devi essere dietro la linea: conviene aspettare vicino alla linea, quasi fermo con la vela lascata, e cazzare negli ultimi secondi per essere già veloce allo zero. Se tagli prima dello zero vieni richiamato: torna dietro la linea e riparti subito, senza attese." +
++      ". Partenza tra la barca giuria e la boa arancione, " + (rc.tri ? "girare la boa 1 e poi la boa 2, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : R.dis ? "girare la boa gialla di bolina e poi la boa di disimpegno, " + DISIMP_M + " m più a sinistra, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : "girare la boa gialla di bolina lasciandola a sinistra e tornare a tagliare la stessa linea") + ". Allo scadere del conto alla rovescia devi essere dietro la linea: conviene aspettare vicino alla linea, quasi fermo con la vela lascata, e cazzare negli ultimi secondi per essere già veloce allo zero. Se tagli prima dello zero vieni richiamato: torna dietro la linea e riparti subito, senza attese." +
+       (liv === "nessuno" ? " Sei da solo: dalla seconda regata gareggi contro il fantasma del tuo record."
+         : rc.tor ? "" // 1.2.35: nel torneo i rivali si leggono nel pulsante «I rivali», non qui (Ale, 14 nov: «è un doppione»)
+         : " Ogni avversario ha il suo carattere: " + R.boats.filter(b => !b.me).map(b => "la " + b.name + " è " + CHAR_TEXT[b.char]).join(", ") +
+@@ -895,7 +896,7 @@
+       if (k < 0){ b.wrongMarks = (b.wrongMarks || 0) + 1; if (b.me) regAdd("wrongMarks"); }
+       if (b.rnd >= 1){
+         if (b.leg === 1) b.tBoa1 = R.t; // 1.2.30: quando ha girato la prima boa
+-        if (b.me) toast(!R.tri ? "Boa girata: ora all'arrivo" : ultima ? "Boa 2 girata: ora all'arrivo" : "Boa 1 girata: ora la boa 2");
++        if (b.me) toast(R.dis ? (ultima ? "Boa di disimpegno girata: ora all'arrivo" : "Boa di bolina girata: ora la boa di disimpegno") : !R.tri ? "Boa girata: ora all'arrivo" : ultima ? "Boa 2 girata: ora all'arrivo" : "Boa 1 girata: ora la boa 2");
+         b.leg++; b.rnd = 0; b.rndA = undefined; b.rp = 0; b.p2 = false;
+       }
+       else if (k < 0 && b.me) roundToast(-1);
+@@ -1933,10 +1934,11 @@
+   // centro della linea: chi tagliava l'arrivo a 15 m dal centro sembrava indietro. Ogni barca se la ricorda ogni 0,5 s; il distacco è
+   // da quanti secondi la barca davanti aveva la strada che ho fatto io: un tempo vero, senza le penalità.
+   function strada(b){
+-    if (b.fin !== null) return (R.tri ? 3 : 2) * R.up;
++    if (b.fin !== null) return (R.tri ? 3 : 2) * R.up + (R.dis ? DISIMP_M : 0);
+     if (b.leg === 0 || b.ocs) return null;
+     if (R.tri) return stradaTri(b);
+     const wy = toWF(b.S.x, b.S.y)[1];
++    if (R.dis) return b.leg === 1 ? Math.min(R.up, -wy) : b.leg === 2 ? R.up + clamp(-toWF(b.S.x, b.S.y)[0], 0, DISIMP_M) : DISIMP_M + 2 * R.up + Math.min(0, wy); /* voce 176 A: il lato al disimpegno conta i metri verso sinistra */
+     return b.leg === 1 ? Math.min(R.up, -wy) : 2 * R.up + Math.min(0, wy);
+   }
+   // sul triangolo (1.0.55) la strada si misura lungo il lato, da 0 a L: la direzione del vento ne vedrebbe la metà sui lati al lasco (§8.7 punto 5).
+@@ -1988,7 +1990,7 @@
+     if (b.S.capsized) return "scuffiata!";
+     if (b.ocs) return "partenza anticipata";
+     if (b.leg >= 1 && b.leg <= R.marks.length && b.rnd < 0) return "boa girata dal lato sbagliato";
+-    return (R.tri ? ["prima della partenza", "di bolina", "verso la boa 2", "verso l'arrivo"] : ["prima della partenza", "di bolina", "verso l'arrivo"])[b.leg];
++    return (R.tri ? ["prima della partenza", "di bolina", "verso la boa 2", "verso l'arrivo"] : R.dis ? ["prima della partenza", "di bolina", "verso la boa di disimpegno", "verso l'arrivo"] : ["prima della partenza", "di bolina", "verso l'arrivo"])[b.leg];
+   }
+   function racePanel(){
+     if (!R) return;
+@@ -2932,7 +2934,7 @@
+     else { ctx.fillStyle = R.t < 0 ? "#F2C14E" : "#2B5DB8"; ctx.fillRect(0.2, -3.2, 1.2, 0.8); }
+     ctx.restore();
+     // boa di bolina; sul triangolo due boe, e quella da girare ora ha un anello
+-    const next = R.tri ? R.boats[0].leg : 0;
++    const next = R.tri || R.dis ? R.boats[0].leg : 0;
+     R.marks.forEach((mk, k) => {
+       ctx.fillStyle = "#F2D43C"; ctx.beginPath(); ctx.arc(mk.x, mk.y, Math.max(0.9, 3 / v.ppm), 0, Math.PI * 2); ctx.fill();
+       if (next === k + 1){ ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 0.2; ctx.beginPath(); ctx.arc(mk.x, mk.y, Math.max(1.8, 6 / v.ppm), 0, Math.PI * 2); ctx.stroke(); }
+@@ -3006,7 +3008,7 @@
+       const tb = ctx.textBaseline, C = [R.pin, R.cb, ...R.marks].map(q => toScreen(v, q.x, q.y)), cx = C.reduce((a, q) => a + q[0], 0) / C.length, cy = C.reduce((a, q) => a + q[1], 0) / C.length;
+       R.marks.forEach((mk, k) => { const [gx, gy] = toScreen(v, mk.x, mk.y), d = Math.hypot(gx - cx, gy - cy) || 1, ux = (gx - cx) / d, uy = (gy - cy) / d;
+         ctx.fillStyle = "#fff"; ctx.textAlign = ux > 0.35 ? "left" : ux < -0.35 ? "right" : "center"; ctx.textBaseline = uy > 0.35 ? "top" : uy < -0.35 ? "bottom" : "middle";
+-        ctx.fillText(R.tri ? "Boa " + (k + 1) + " · lasciala a sinistra" : "Boa di bolina · lasciala a sinistra", gx + ux * 16, gy + uy * 16); });
++        ctx.fillText(R.tri ? "Boa " + (k + 1) + " · lasciala a sinistra" : k ? "Boa di disimpegno · lasciala a sinistra" : "Boa di bolina · lasciala a sinistra", gx + ux * 16, gy + uy * 16); });
+       ctx.textBaseline = tb; }
+     if (!(rot.on && riv.on)) drawOrologio(R.boats[0], ranking()); // 1.2.41: nella rotta ottimale niente orologio sopra la mappa (Ale, 15 nov 2026)
+     ctx.restore();
+diff --git a/js/rotta.js b/js/rotta.js
+index 3187b63..9d235ae 100644
+--- a/js/rotta.js
++++ b/js/rotta.js
+@@ -216,7 +216,7 @@
+   // ---- dove hai perso ----
+   function rotSpiega(ott){ // confronto col giocatore (riv.all a 10 al secondo): secondi per lato e fino a due motivi
+     const me = R.boats[0], o = rot.barche[0], fine = me.fin;
+-    const tLati = o.giri.map(g => g.t).concat(fine !== null ? [fine] : []), nomi = R.tri ? ["Bolina", "Lasco", "Lasco"] : ["Bolina", "Poppa"];
++    const tLati = o.giri.map(g => g.t).concat(fine !== null ? [fine] : []), nomi = R.tri ? ["Bolina", "Lasco", "Lasco"] : R.dis ? ["Bolina", "Disimpegno", "Poppa"] : ["Bolina", "Poppa"]; /* voce 176 A */
+     const lati = ott.lati.map((t, j) => { const a0 = j ? ott.lati[j - 1] : ott.t0, b0 = j ? tLati[j - 1] : o.taglio.t;
+       return { nome: (R.tri && j === 2) ? "Ultimo lasco" : nomi[j] || "Lato " + (j + 1), ott: t - a0, tu: tLati[j] !== undefined ? tLati[j] - b0 : null }; });
+     const traccia = (t0, t1) => riv.all.filter(f => f.t >= t0 && f.t <= t1).map(f => ({ t: f.t, x: f.b[0][0], y: f.b[0][1], h: f.b[0][2] }));

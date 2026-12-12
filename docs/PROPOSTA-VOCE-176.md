@@ -42,3 +42,16 @@ Con la barca del gioco (4,2 m): cancello di 9-10 lunghezze = **38-42 m**; disimp
 1. **Il via alla tappa A** (piccola, chiara, valori dalle fonti).
 2. **Una scelta per la tappa B:** il cancello porta con sé il secondo giro. Vanno bene **due giri più corti** (stessa durata) nelle regate lunghe? Oppure il cancello solo in un percorso nuovo a scelta nell'allenamento?
 3. Domanda per il velista (da aggiungere a `DOMANDE-AL-VELISTA.md`): nelle regate di derive che conosce, il disimpegno a che distanza è, e il cancello quanto è largo?
+
+## Tappa A: criteri fissati al via (12 dicembre 2026, prima di scrivere codice)
+
+Via di Ale il 12 dic. Boa **1a** a 50 m a sinistra della boa 1 guardando il vento, alla stessa altezza (`fromWF(-50, -up)`), da lasciare a sinistra; **solo nelle regate lunghe a bastone del torneo e dell'allenamento** (`rc.lungo && !tri`), con un interruttore (`DISIMPEGNO`). Le regate brevi, le lezioni e il triangolo non cambiano.
+- **N0** interruttore spento: regate identiche al bit a oggi; `polare`, `raffiche_e_virate`, `impronta1b` identici.
+- **A0** (il metro misura davvero) in ogni regata tutte le barche arrivate hanno girato la 1a nell'ordine giusto; almeno 200 regate guardate.
+- **A1** durata media della regata (arrivo del primo) entro +5% di oggi.
+- **A2** contatti nella zona delle boe di bolina (boa 1 più 1a) non oltre quelli di oggi alla boa 1.
+- **A3** rivali non arrivati non oltre +5% di oggi (il criterio W3 della 178).
+- **A4** il pilota del collaudo arriva in tutte le regate.
+- Semi: guardia 177001-177300, conferma 177301-177600 (mai guardati); 10 e 12 nodi alternati come nel torneo. Strumento: le regate intere della voce 168 (`misura_intere.py`).
+- Poi: pannello a 1360x650, collaudi scelti da `collaudi_da_lanciare.py` su GitHub, revisore a contesto pulito.
+- **Precisato prima di misurare:** lo strumento è `sperimentale/voce-176/misura_disimpegno.py` (regate intere col pilota, **solo regate a bastone**: nel torneo le dispari sono triangoli, dove non cambia niente). A2 conta i contatti dopo il via con una delle due barche a meno di 13,6 m (tre lunghezze) dalla boa 1 **o dal punto dove sta la 1a**, misurati dalle posizioni delle barche: lo stesso metro con e senza la boa. N0 si misura con `v176a_n0.patch` (stesso codice, senza l'aggancio che accende la boa): arrivi identici al bit al gioco di oggi.
