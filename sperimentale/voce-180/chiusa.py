@@ -5,7 +5,7 @@
 # in più: dnfVeri (rivali davvero fuori dalla finestra), dietro (rivali senza arrivo quando arriva il pilota: il conto vecchio),
 # finVera (arrivi dopo la chiusura), lim (la finestra). Non promuove né boccia.
 # Uso: python sperimentale/voce-180/chiusa.py --da sperimentale/voce-176/misura_disimpegno.py --semi 9001-9010     |   --leggi gioco.txt patch.txt
-#      --giri: anche i secondi di ogni giro di boa (da 20 m dalla boa a quando la si gira), per la voce 92
+#      --giri: anche i secondi di ogni giro di boa (da 20 m dalla boa a quando la si gira), per la voce 92; e (rim) ogni volta che un rivale torna a puntare il punto 2 sotto la boa
 #      --controprova: al suo arrivo il pilota sposta di 3 km tutti i rivali ancora in acqua (il metro deve dare dnfVeri = dietro)
 import asyncio, json, os, pathlib, re, statistics, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -26,12 +26,12 @@ def corsa(script):
     C = C[:k] + chiudi + C[k:j + 1] + ")" + C[j + 1:]
     if "--giri" in sys.argv:   # voce 92: per ogni barca e boa, secondi da quando entra a 20 m dalla boa da girare a quando la gira (campione ogni 0,25 s)
         w = "while (R.t < 1500 && R.phase !== 'done'){"; assert C.count(w) == 1, "ciclo della corsa non trovato"
-        G = ("const giri = [], gIn = R.boats.map(() => null), gLeg = R.boats.map(b => b.leg); let gAcc = 0;\n  " + w +
+        G = ("const giri = [], rim = [], gRp = R.boats.map(() => 0), gIn = R.boats.map(() => null), gLeg = R.boats.map(b => b.leg); let gAcc = 0;\n  " + w +
              " gAcc += dt; if (gAcc >= 0.25){ gAcc = 0; R.boats.forEach((b, i) => { if (b.leg !== gLeg[i]){ if (gIn[i] !== null && gLeg[i] >= 1) giri.push([i, gLeg[i], +(R.t - gIn[i]).toFixed(1)]);"
-             " gIn[i] = null; gLeg[i] = b.leg; } const m = b.leg >= 1 && b.leg <= R.marks.length ? R.marks[b.leg - 1] : null;"
+             " gIn[i] = null; gLeg[i] = b.leg; } if (b.rp === 2 && gRp[i] !== 2) rim.push([i, b.leg, b.p2 ? 1 : 0, +R.t.toFixed(1)]); gRp[i] = b.rp; const m = b.leg >= 1 && b.leg <= R.marks.length ? R.marks[b.leg - 1] : null;"
              " if (m && gIn[i] === null && Math.hypot(b.S.x - m.x, b.S.y - m.y) < 20) gIn[i] = R.t; }); }")
-        C = C.replace(w, G, 1).replace("return Object.assign(o, { dietro,", "return Object.assign(o, { giri, dietro,", 1)
-        assert "{ giri, dietro," in C
+        C = C.replace(w, G, 1).replace("return Object.assign(o, { dietro,", "return Object.assign(o, { giri, rim, dietro,", 1)
+        assert "{ giri, rim, dietro," in C
     return C, m.group(1)
 
 async def corri(script, a, z):
@@ -61,6 +61,9 @@ def leggi(fs):
         if "giri" in X[0]:
             g = [d for x in X for i, l, d in x["giri"] if i > 0]
             if g: print(f"   giri di boa dei rivali {len(g)}, mediana {statistics.median(g):.1f} s, oltre 60 s {sum(d > 60 for d in g)}, oltre 120 s {sum(d > 120 for d in g)}")
+        if "rim" in X[0]:   # voce 92, revisore: ogni volta che un rivale torna a puntare il punto 2 sotto la boa; «dopo p2» = ci era già passato per questa boa (rimbalzo)
+            r = [x for x in X for k in x["rim"] if k[0] > 0]; r2 = [(x["seme"], k[0], k[1]) for x in X for k in x["rim"] if k[0] > 0 and k[2]]
+            print(f"   rivali verso il punto 2: {len(r)} volte, di cui dopo esserci già passati {len(r2)} (in {len(set(r2))} giri di boa)")
 NOTE = {"--da", "--semi", "--leggi", "--giri", "--controprova"}   # 12 dic: un'opzione sconosciuta ferma lo strumento (un giro era partito con --giri ignorato)
 for a in sys.argv[1:]:
     if a.startswith("--") and a not in NOTE: raise SystemExit("opzione sconosciuta: " + a)
