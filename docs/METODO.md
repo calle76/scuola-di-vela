@@ -278,6 +278,10 @@ Due errori in un giorno, visti solo dopo. (1) La raffica in poppa sembrava dare 
 
 Nella 175 il criterio V1 sembrava passare con centinaia di campioni, ma erano 2-9 entrate in raffica per gruppo, ripetute ogni 0,2 s; con 26 entrate su semi nuovi è sceso sotto soglia (0,387 contro 0,4). Nella 178 C7 passava di un punto e dipendeva da come si contavano le coppie scartate. **Cambio applicato:** il lettore della 175 scrive ora il numero di eventi accanto ai campioni; da qui in avanti ogni criterio dichiara nella proposta **quanti eventi indipendenti** servono (non quanti campioni) e, se passa con meno di due punti di margine, si allarga il gruppo di conferma prima di chiudere. Il revisore a contesto pulito (voce 177) l'ha visto in entrambi i casi: si lancia prima di ogni esito che fa entrare qualcosa nel gioco.
 
+## Prima di una prova con dati di fuori, la loro scala (voce 171, 12 dicembre 2026)
+
+La prova coi venti di un servizio meteo è caduta al primo controllo: il passo dei dati (un'ora) è più lungo del fenomeno da confrontare (oscillazioni di minuti). **Cambio applicato:** in ogni proposta che usa dati esterni si scrive, accanto alla licenza, il passo nel tempo e nello spazio dei dati e quello del fenomeno; se il primo è più grosso, la proposta si ferma lì.
+
 ## Pratiche professionali da ripassare a fine sessione (12 dicembre 2026)
 
 Ale aveva chiesto di proporre da solo le pratiche dei professionisti; la revisione indipendente non l'ho mai proposta, è arrivata da lui (voce 177). Causa: mi fidavo dei controlli sul codice e sulle misure, che non vedono gli errori di ragionamento. **Cambio applicato:** alla domanda di fine sessione si ripassa questo elenco e si dice quale manca o è usata poco:
