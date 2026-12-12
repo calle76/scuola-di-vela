@@ -8,12 +8,13 @@
   const local = { twd: 0, tws: 10 / KN };
   let gustLevel = 0, gustTimer = 0, gustAll = false; // gustAll: torneo dell'1b, le raffiche nascono attorno a tutte le barche
   const gusts = [], wake = [];
+  let uLento = 0, spinta = 0; /* voce 175 (docs/PROPOSTA-VOCE-175.md): quanto la barca va piu' forte della polare col vento medio a quell'angolo (rotVel, js/rotta.js), da 0 a 1, lisciata su mezzo secondo; solo per disegno e suoni, non entra nel calcolo */
   const ctl = { sheet: 0.4, tiller: 0 };
   const opt = { helm: "barra", view: "prua", autoCenter: true, autoCenterComp: false, hint: true, arrows: true, dead: true, sem: false, allInstr: false, ghost: true, aiLevel: "principianti", countdown: 180, autoSheet: false, scarso: "regate", layline: "regate", cono: true, coachReg: true, zona: true }; /* zona (1.3.49): la zona della regola 18 disegnata attorno alle boe, nelle regate di Deriva */ /* coachReg (1.3.28): il Coach durante le regate di Deriva */ // layline (1.2.23): "no", "regate" (non nel torneo), "tutte"
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.27"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.28"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -22,7 +23,7 @@
           tacks: 0, gybesV: 0, gybesC: 0, capsizes: 0, markIdx: 0, time: 0, finished: false,
           lessonMark: null, markReached: false, shake: 0, toast: null, indietro: 0 };
     ctl.sheet = sheet; ctl.tiller = 0;
-    wake.length = 0; shiftSt = null; shiftDeg = 0; // i salti li rimettono la navigazione libera e le regate dell'1b
+    wake.length = 0; spinta = 0; shiftSt = null; shiftDeg = 0; // i salti li rimettono la navigazione libera e le regate dell'1b
     Object.assign(local, env);
     info = step(S, ctl, local, 0);
     S.dispBoom = S.boomSide * S.boom;
@@ -1042,9 +1043,10 @@
     S.shake = Math.max(0, S.shake - dt);
     if (S.toast){ S.toast.t -= dt; if (S.toast.t <= 0) S.toast = null; }
     wakeT += dt;
+    { const u = Math.max(0, S.u); uLento = rotVel(Math.abs(norm180(local.twd - S.h)), env.tws); const k = S.capsized || uLento < 0.5 ? 0 : clamp((u / uLento - 1.04) / 0.04, 0, 1); spinta += (k - spinta) * Math.min(1, dt / 0.5); } /* voce 175: da 4% a 8% sopra la polare, da niente a schiuma piena; ipotesi nostre. In raffica di poppa +17%, di bolina +2-5% */
     if (wakeT > 0.08 && !S.capsized){
       wakeT = 0; const h = S.h * D2R;
-      wake.push({ x: S.x - Math.sin(h) * 2.1, y: S.y + Math.cos(h) * 2.1, nx: Math.cos(h), ny: Math.sin(h), t: simTime });
+      wake.push({ x: S.x - Math.sin(h) * 2.1, y: S.y + Math.cos(h) * 2.1, nx: Math.cos(h), ny: Math.sin(h), t: simTime, k: spinta });
       if (wake.length > 140) wake.shift();
     }
     if (S.lessonMark && !S.markReached){

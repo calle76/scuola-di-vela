@@ -178,7 +178,10 @@
     // continui: vento apparente, velocità, vela che sbatte (ipotesi nostre le curve; crescono sempre coi numeri, criterio S3)
     const aws = Math.max(0, info.aws || 0), u = Math.abs(S.u || 0);
     const sbatte = !S.capsized && aws > 1 && (Math.abs(info.awa) < BOAT.luffA0 + BOAT.luffW * 0.5 || info.alpha < 6);
-    suoniVal.vento = muto ? 0 : 0.03 + 0.42 * Math.pow(Math.min(1.5, aws / 10), 1.5);
+    /* voce 175: fruscio della raffica, dove il vento apparente e' basso (poppa): g = vento vero sulla barca oltre il 105% del medio, al massimo al 125%;
+       pesa (1 - aws / 7) e sparisce sopra 7 m/s apparenti (bolina), per non superare il tetto S2. 0,45, 105-125% e 7 m/s: ipotesi nostre */
+    const gRaff = env.tws > 0 ? clamp((local.tws / env.tws - 1.05) / 0.20, 0, 1) * clamp(1 - aws / 7, 0, 1) : 0;
+    suoniVal.raffica = gRaff; suoniVal.vento = muto ? 0 : 0.03 + 0.42 * Math.pow(Math.min(1.5, aws / 10), 1.5) + 0.45 * gRaff;
     suoniVal.acqua = muto ? 0 : S.capsized ? 0.04 : 0.04 + 0.4 * Math.min(1, u / 3);
     sFase += dt * (3 + 0.45 * aws) * 2 * Math.PI;
     suoniVal.vela = muto ? 0 : S.pushing ? 0.12 : sbatte ? 0.28 * Math.min(1, aws / 8) * (0.35 + 0.65 * Math.max(0, Math.sin(sFase))) : 0;
@@ -192,7 +195,7 @@
     else { sProssimo -= dt; if (sProssimo <= 0){ suoniVal.colpi++; sProssimo = (0.6 + sRand() * 0.8) / suoniVal.ritmo;
       if (suoniAttivi() && sReg) try { sColpo(COLPI_VOL * Math.min(1, aws / 8)); } catch(e){} } }
     // 1.2.9 (PROPOSTA-SUONI-FINE.md §3, ipotesi nostre): vento registrato, sciabordio, sartiame sopra i 12 nodi apparenti, gorgoglio con la pala in stallo
-    suoniVal.ventoVel = 0.9 + 0.2 * Math.min(1, aws / 10); suoniVal.ventoFiltro = 1000 + 350 * aws;
+    suoniVal.ventoVel = 0.9 + 0.2 * Math.min(1, aws / 10); suoniVal.ventoFiltro = 1000 + 350 * aws + 900 * gRaff; /* voce 175 */
     suoniVal.zoomVol = zoomVol(userZoom);
     suoniVal.onde = muto ? 0 : 0.10 + 0.08 * Math.min(1, local.tws / 8);
     const kSart = Math.min(1, Math.max(0, aws * KN - 12) / 10); suoniVal.sartiame = muto ? 0 : 0.22 * kSart; suoniVal.sartiameVel = 0.9 + 0.2 * kSart;

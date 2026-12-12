@@ -51,6 +51,20 @@
       }
       ctx.strokeStyle = colors.foam; ctx.globalAlpha = Math.min(1, Math.abs(u) / 2) * alpha; ctx.stroke(); ctx.globalAlpha = 1;
     }
+    if (wk.length && wk[wk.length - 1].k !== undefined) drawSchiuma(wk, maxAge); /* voce 175: solo la scia del giocatore ha la spinta */
+  }
+  function drawSchiuma(wk, maxAge){ /* voce 175 (docs/PROPOSTA-VOCE-175.md): dove la barca accelerava la scia e' piu' bianca e larga; disegno, non calcolo */
+    ctx.lineCap = "round";
+    for (let i = wk.length - 1; i > 0; i--){
+      const w = wk[i], q = wk[i - 1], age = simTime - w.t; if (age > maxAge) break;
+      const k = Math.min(w.k || 0, q.k || 0); if (k < 0.05) continue;
+      const f = k * (1 - age / maxAge);
+      for (const side of [-1, 1]){
+        const sp = 0.35 + age * 0.35, sq = 0.35 + (simTime - q.t) * 0.35;
+        ctx.strokeStyle = "rgba(255,255,255," + (0.75 * f).toFixed(3) + ")"; ctx.lineWidth = 0.12 + 0.35 * f;
+        ctx.beginPath(); ctx.moveTo(w.x + w.nx * sp * side, w.y + w.ny * sp * side); ctx.lineTo(q.x + q.nx * sq * side, q.y + q.ny * sq * side); ctx.stroke();
+      }
+    }
   }
 
   // ---- regate: elenco, posizioni di partenza, avvio, boe da puntare ----

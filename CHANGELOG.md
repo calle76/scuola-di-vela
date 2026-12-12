@@ -6,6 +6,14 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.28 — La raffica in poppa si sente e si vede (voce 175, Ale, 11 dic: «non sento differenze se ho una raffica e vado di poppa»)
+
+- **Perché non si sentiva:** in poppa la fisica dà già +17% di velocità nella raffica, ma i segni per chi gioca erano al massimo proprio a quelle velocità (la scia è piena da 3,9 nodi, i baffi alla prua da 5,4) e il suono del vento segue il vento apparente, che in poppa è basso.
+- **Cosa cambia (disegno e suono, la fisica no):** (1) **schiuma nella scia** del giocatore quando la barca va più forte della polare col vento medio a quell'angolo: da +4% niente, da +8% piena; (2) **fruscio della raffica** nel suono del vento quando il vento sulla barca supera il 105% del medio (pieno al 125%), solo con vento apparente basso (in bolina non suona). Costanti tutte ipotesi nostre; semplificazione dichiarata: in barca la raffica in poppa si sente anche sul corpo e sulla scotta.
+- **Misura** (`PROPOSTA-VOCE-175.md`): la prima prova (schiuma piena a +10%) non è passata sui semi nuovi (0,387 contro 0,4 a 10 nodi); la seconda (+8%, criteri riscritti prima) sì: conferma su 48 regate mai guardate, schiuma nei primi 5 s di raffica in poppa 0,59 (24 raffiche) e 0,86 (40), fuori 0,01; volume del vento dentro la raffica contro fuori 2,70 e 1,96 volte (soglia 1,6); in bolina al più 0,597 (tetto 0,6, suono di prima). Regate identiche al bit (120 su 120), `polare`, `raffiche_e_virate`, `impronta1b` identici.
+- **Collaudi:** `collaudo_suoni.py` conta il fruscio della raffica nelle formule del vento (G2) e nella crescita col vento apparente (S3, che ora controlla solo la parte di prima). Una prima versione alzava anche l'acqua con la spinta: copriva il suono delle onde (`collaudo_suoni_si_sentono`), tolta. Collaudi scelti con `tests/collaudi_da_lanciare.py`: giro 48918979435 verde.
+- **Anche (voce 177, senza cambiare il gioco):** `tests/collaudi_da_lanciare.py`, il revisore a contesto pulito (`docs/REVISORE.md`), `tests/controllo_testi.js` fra i controlli a ogni push (otto).
+
 ## 1.4.27 — Giornate di vento diverse nelle regate lunghe (voce 171, idea e via di Ale, 11 dic)
 
 - **Cosa cambia:** ogni regata lunga di Deriva pesca una giornata, uguale per tutte le barche e detta nel testo prima della regata: **dal mare** (30%: salti ±4-7°, lenti, raffiche più deboli), **da terra** (30%: ±7-12°, più rapidi, raffiche più forti), **come oggi** (15%), **che ruota sempre dalla stessa parte** (25%). Sotto gli 8 nodi «dal mare» diventa **vento leggero** (nel torneo oggi non succede: vento 10 o 12 nodi). `GIORNATE` false: come la 1.4.26.
