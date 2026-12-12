@@ -457,3 +457,21 @@ Col 15% C7 passa di poco; anche C8 (39,7 → 37,3%), R1 (−32,0 → −34,3 s, 
 - **AROME (Météo-France, F186):** dati aperti con la **Licence Ouverte 2.0** (si possono usare citando la fonte; il testo della licenza non l'ho letto, da confermare), scaricabili senza chiave. **Passo di 1 ora** e griglia di circa 2-3 km (0,025°): non vede raffiche, cali e oscillazioni di qualche minuto, cioè quello che conta in una regata di 10-25 minuti. Al più dà l'andamento lento di una giornata (rotazione di qualche grado all'ora), che il gioco ha già come rotazione persistente. Anche il pacchetto più fine (0,01°) ha passo di 1 ora. Non ho controllato se nei file ci siano il vento a 10 m e le raffiche: sta nella documentazione Météo-France.
 - **PredictWind (F187):** servizio commerciale; il testo delle condizioni non si legge con i nostri strumenti. **Serve la lettura a mano** (Ale), cercando le parole «redistribute», «personal use», «commercial», «data».
 - **Lettura (non misura):** con un passo di un'ora nessuno dei due può dire qualcosa sulle oscillazioni di 2-8 minuti del gioco. Per quelle le fonti utili restano le misure ad alta frequenza già usate (F183-F185). Consiglio di Claude: la prova coi dati AROME non vale il lavoro (file da centinaia di MB per un dato che il gioco ha già); si chiude la 171 se Ale è d'accordo, o si tiene solo la lettura delle condizioni di PredictWind.
+
+## 26. Tappa 2 rifatta: esito (12 dicembre 2026; via di Ale; il gioco non cambia)
+
+Patch `t2b.patch`, strumento `tests/misura_piloti_salto.py` (piloti del §24), giro Misura 48943450806: 7200 regate con la patch, semi 7001-7300, c = 0, 0,8 e 1,0 volte il vento; nessun errore della pagina, il pilota arriva sempre. Un pezzo del gioco senza patch (7271-7280) è fallito all'installazione del browser: non serve a questa lettura (le tre `c` stanno tutte nella parte con la patch).
+
+| c | C5 scarsi batte tempo (≥ 60%) | **C6 attesa batte scarsi (≥ 55%)** | attesa20 | attesa50 | visti (anticipa) | oracolo (anticipa) | oracoloA (aspetta) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 225 su 300 (75%) | 90 (30%), +2,6 s | 95 | 97 | 92 | 121 | 84 |
+| 0,8 | 216 (72%) | **90 (30%)**, +5,0 s | 92 | 86 | 99 | 83 | 108 |
+| 1,0 | 214 (71%) | **105 (35%)**, +0,8 s | 105 | 99 | 101 | 87 | 99 |
+
+**Le regate alla pari** (stesso arrivo al centesimo, 38-51 su 300 per `attesa`) contano come non vinte nel C6 com'è scritto; tolte, `attesa` vince comunque solo il 34% (c = 0,8) e il 41% (c = 1,0) delle regate decise. **C6 non passa: la tappa 2 non entra, e si chiude** (§24: «se non passa, la tappa 2 si chiude per davvero»). Non si fa la conferma.
+
+**Cosa si vede (lettura, non misura nuova):**
+- Aspettare va meglio che anticipare solo per l'oracolo a c = 0,8 (108 contro 83, 42% contro 31% delle decise), la direzione detta da Ale; non basta.
+- **Anche l'oracolo che aspetta, che conosce il vento vero 150 m più su, perde contro chi vira sul proprio scarso** (58-66% delle regate decise). Nel modello del gioco, sapere prima che salto arriva non vale più di sentirlo: la regola della lezione 11 (C5, 71-75%) basta già a prendere quasi tutto il guadagno. Le giornate di vento della 1.4.27 (salti più lenti) non cambiano il verdetto dell'8 dic.
+- Il pilota che legge le barche vira 9-12 volte a regata contro 3-4 di `scarsi`: le prue dei rivali seguono anche i salti delle raffiche locali, che a chi sta dietro non arrivano (detto nel §24 prima del giro). Errore del ±20% o ±50% sul momento: nessuna differenza misurabile (±3 regate).
+- Non si indaga oltre (regola del giro della lista). La patch `t2b.patch` resta per chi volesse riprovare con un'altra regola.
