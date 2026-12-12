@@ -277,3 +277,18 @@ Due errori in un giorno, visti solo dopo. (1) La raffica in poppa sembrava dare 
 ## Contare gli eventi, non i campioni (voci 175 e 178, 12 dicembre 2026)
 
 Nella 175 il criterio V1 sembrava passare con centinaia di campioni, ma erano 2-9 entrate in raffica per gruppo, ripetute ogni 0,2 s; con 26 entrate su semi nuovi è sceso sotto soglia (0,387 contro 0,4). Nella 178 C7 passava di un punto e dipendeva da come si contavano le coppie scartate. **Cambio applicato:** il lettore della 175 scrive ora il numero di eventi accanto ai campioni; da qui in avanti ogni criterio dichiara nella proposta **quanti eventi indipendenti** servono (non quanti campioni) e, se passa con meno di due punti di margine, si allarga il gruppo di conferma prima di chiudere. Il revisore a contesto pulito (voce 177) l'ha visto in entrambi i casi: si lancia prima di ogni esito che fa entrare qualcosa nel gioco.
+
+## Pratiche professionali da ripassare a fine sessione (12 dicembre 2026)
+
+Ale aveva chiesto di proporre da solo le pratiche dei professionisti; la revisione indipendente non l'ho mai proposta, è arrivata da lui (voce 177). Causa: mi fidavo dei controlli sul codice e sulle misure, che non vedono gli errori di ragionamento. **Cambio applicato:** alla domanda di fine sessione si ripassa questo elenco e si dice quale manca o è usata poco:
+1. **Revisione indipendente** dei rapporti (`REVISORE.md`), anche all'indietro (voce 180).
+2. **Soglie e analisi scritte prima** dei risultati (pre-registrazione): già usata.
+3. **Semi di guardia e di conferma separati** (dati mai visti): già usata.
+4. **Numero di eventi indipendenti e margine** dichiarati (non solo campioni): dal 12 dic.
+5. **Controprova** (il metro misura davvero: mutanti, campione non vuoto): già usata.
+6. **Integrazione continua** (controlli a ogni push, giri completi): già usata.
+7. **Analisi delle cause di un errore** (perché è nato, non solo come si corregge) e lezione in `METODO.md`: già usata.
+8. **Elenco dei rischi e dei limiti** in ogni esito: da tenere.
+9. **Revisione esterna da un esperto del campo** (il velista): domande a ogni voce nautica.
+10. **Riproducibilità:** chi rilancia lo stesso comando ottiene gli stessi numeri (strumenti e patch in `sperimentale/`).
+Quando ne manca una, si propone ad Ale senza aspettare.
