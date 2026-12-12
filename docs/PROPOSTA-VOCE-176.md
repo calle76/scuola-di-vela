@@ -123,3 +123,11 @@ Semi di guardia 186001-186300 e di conferma 186301-186600 (mai usati), regate lu
 ### Cosa serve da Ale
 
 Niente adesso: il via c'è. Nella prossima pagina per il velista c'è la domanda C4 (giri, durata, accorciare col vento leggero).
+
+### Aggiornamento (12 dic sera, Ale: «se i tratti sono così corti non si fanno manovre»; «sì, 15 minuti»)
+
+Superato il punto «Lunghezza» sopra: i lati non si accorciano a 260 m. **Decisione di Ale:** le regate lunghe a bastone col cancello durano **circa 15 minuti** (prima 9-11).
+- `L_LA2` si sceglie fra **450, 480 e 510 m** sui semi di guardia: quello con l'arrivo mediano del primo, a 10-12 nodi, più vicino a 15 minuti.
+- **B1 diventa:** arrivo mediano del primo a 10-12 nodi fra 14,25 e 15,75 minuti (±5%); a 6-8 nodi lo riporto e basta (lo sistema la tappa B2).
+- **B8 nuovo, manovre:** virate più strambate per regata, del primo e della media dei rivali, non meno di oggi (1.4.33, stessi semi). Lo stesso per le virate per bolina, se il lato è più corto di oggi.
+- B7 (tattica del vento) resta riportato; con lati di 450-510 m il rischio 1 è più piccolo.
