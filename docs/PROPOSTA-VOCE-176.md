@@ -78,3 +78,48 @@ Giri: guardia 48919419231 (un pezzo del gioco di oggi fallito su GitHub, semi 17
 **Revisore a contesto pulito sulla 1.4.31 (12 dic):** nessun grave; tre medi. (1) le misure sono a 10-12 nodi, ma una regata su quattro del torneo è a 6-8: **criterio aggiunto prima di guardare** (giro 48985920338, semi 176101-176700 mai usati, `chiusa.py --da misura_intere_leggero.py --giri`, gioco 1.4.30 contro patch 1.4.31): rivali davvero fuori dalla finestra non oltre +5% e non più di 3 in più; arrivo mediano dei rivali entro +5%; giri di boa oltre 60 s non più di oggi. (2) «0 → 0» dice poco: si riporta anche il margine fra l'ultimo arrivato e la finestra. (3) i debiti di regola 18 (zone di boa con un obbligo di spazio, non penalità) salgono: guardia 765 → 1185, conferma 806 → 1328 (+55% e +65%), perché c'è una boa in più; vanno nel rapporto.
 
 **Regate leggere (giri 48985920338 e 48986845746, semi 176101-176700, 600 regate per parte, 6-8 nodi, bastone e triangolo come nel torneo; le stesse regate al bit nei due giri):** rivali davvero fuori dalla finestra 1 → 1 (passa); arrivo mediano dei rivali 799,8 → 811,3 s (+1,4%, passa); margine dell'ultimo arrivato dalla finestra: mediana 299 → 306 s, minimo 107 → 107. **Giri di boa dei rivali oltre 60 s: 43 → 46 (soglia «non più di oggi»: non passa)**; alla boa di bolina 43 su 1800 → 45 su 1800, alla seconda boa 0 su 899 → 1 su 1799; oltre 120 s 3 → 4. Mediana del giro 14,9 → 12,8 s. Il primo giro (48985920338) non aveva i giri: lo strumento con `--giri` non era ancora su GitHub (lezione in `METODO.md`). **Ale, 12 dic: accettato, la boa entra nella 1.4.31.**
+
+## Tappa B: proposta (12 dicembre 2026, sera; via di Ale: «ok fallo», «segui i regolamenti, fai percorsi reali»)
+
+### Cosa dicono le fonti (rilette oggi)
+
+- **F15, Appendice S (percorsi standard):** il bastone con disimpegno e arrivo in poppa è il percorso **LA**: LA2 = partenza – 1 – 1a – cancello (2s/2p) – 1 – 1a – arrivo; LA3 e LA4 aggiungono un giro ciascuno. Il comitato indica il percorso entro il segnale di avviso (S 7.1).
+- **F186, Manuale di gestione delle regate di World Sailing:** §J.4 ha anche **LA1** (partenza – 1 – 1a – arrivo, il percorso del gioco di oggi); il numero dopo la lettera è il numero di giri. §F.4.10: la lunghezza del percorso si sceglie conoscendo la velocità delle barche a quel vento, per arrivare al **tempo obiettivo** del primo arrivato. Appendice 1 (pag. 45): nel bastone **partenza e arrivo 0,05 miglia (circa 93 m) sottovento al cancello**. §J.2.3: cancello di 7-10 lunghezze, di solito 9-10. §J.3.4: disimpegno a 50-100 m (già nel gioco, 50 m).
+- **Istruzioni di regata di un circolo italiano** (`fonti-pdf/Istruzioni-Lupidi-18.pdf`, campionato invernale di derive, 2018): percorso indicato col pennello numerico; «la lunghezza del percorso sarà decisa in base all'intensità del vento», durata circa 50 minuti.
+
+### Il modello più semplice
+
+**B1, il cancello (questa tappa).** Nelle regate lunghe a bastone (torneo e allenamento) il percorso diventa **LA2**. Regate brevi, lezioni, esercizi, Scuola e triangolo non cambiano.
+- **Geometria:** linea di partenza e arrivo come oggi; il **cancello** è sull'asse del campo, **93 m sopravvento alla linea** (F186), largo **40 m** (9,5 lunghezze), perpendicolare al vento medio della regata (F187). La boa 1 è a una bolina `L_LA2` sopra il cancello, il disimpegno 50 m a sinistra come oggi.
+- **Lunghezza:** la durata resta quella di oggi (tempo obiettivo del gioco: le regate lunghe di 9-11 minuti, decisione di Ale del 20 nov). `L_LA2` si sceglie fra tre valori (230, 260, 290 m: stima dal percorso di oggi, 620 m su e giù più il disimpegno, contro quattro lati più 2 × 93 m) sui semi di guardia: quello con l'arrivo mediano del primo più vicino a oggi a 10-12 nodi. Il gioco dice il percorso nel testo della regata («Percorso LA2: …»).
+- **Giro del cancello:** si passa fra le due boe venendo dal disimpegno e si gira una delle due a scelta, lasciando la boa di sinistra (guardando il vento) a sinistra e quella di destra a destra, come «2p» e «2s» di F15.
+- **Rivali, quale boa (ipotesi nostre):** a 60 m dal cancello scelgono la boa **più sottovento** nel vento che sentono in quel momento, se è più bassa di almeno 1 lunghezza (4 m); altrimenti quella più vicina alla loro rotta. Gli esperti, a parità, quella dal lato dove hanno girato meglio la prima bolina (il lato del loro bordo più lungo). Nessun numero a caso nuovo.
+- **Giuria:** la regola 18 vale fra barche dirette alla **stessa** boa del cancello, non fra boe diverse (18.1(a)); la 18.4 nel gioco non c'è. Le zone delle due boe (3 lunghezze, 12,6 m) non si toccano con 40 m di cancello.
+- **Tutto il resto che usa il percorso:** strada fatta e distacchi (voce 183) per più giri, classifica, freccia («Cancello: boa di sinistra o di destra»), scritte sulle boe, panne, moviola, registratore, Coach, nome del lato nel pannello («di bolina, 2° giro»).
+
+**B2, la lunghezza secondo il vento (tappa dopo, separata).** Come nelle regate vere (F186 §F.4.10; istruzioni italiane §20) il comitato del gioco accorcerebbe il percorso col vento leggero per restare nel tempo obiettivo: oggi a 6-8 nodi le regate durano 1,3 volte. Si fa dopo B1 e si misura a parte, per non mescolare due cambi (lezione della 167).
+
+### Criteri (soglie scritte prima, attese nostre)
+
+Semi di guardia 186001-186300 e di conferma 186301-186600 (mai usati), regate lunghe del torneo, metà principianti e metà esperti, venti del torneo (una su quattro leggera); regate chiuse come il gioco (`chiusa.py`). Chromium; la conferma anche in Firefox.
+
+- **B0 percorso:** tutte le barche arrivate hanno passato 1, 1a, il cancello (fra le due boe), 1, 1a nell'ordine giusto, in ogni regata. Controprova: con un rivale che salta il cancello (mutante) lo strumento lo segnala.
+- **B1 durata:** arrivo mediano del primo a 10-12 nodi entro ±5% di oggi (1.4.33, stessi semi); a 6-8 nodi entro ±10%.
+- **B2 scelta della boa del cancello:** con le giornate senza salto persistente ogni boa fra 35 e 65% dei passaggi dei rivali; con il salto persistente almeno il 60% dei passaggi sulla boa più sottovento. Si scrive accanto il numero di passaggi (almeno 300 per gruppo).
+- **B3 contatti al cancello:** per passaggio, non oltre 1,1 volte quelli alla boa 1 per giro di boa, nelle stesse regate.
+- **B4 giuria:** nelle regate e nel banco, nessun verdetto di regola 18 fra due barche dirette a boe diverse del cancello, con almeno 20 incroci del genere guardati (campione non vuoto).
+- **B5 rivali davvero fuori tempo** (`chiusa.py`): non oltre lo 0,5% dei rivali.
+- **B6 distacchi:** 0 disaccordi fra classifica e distacco (`misura_distacchi.py`); `collaudo_distacchi.py` D1 verde.
+- **B7 tattica del vento (solo riportata, non decide):** vantaggio di chi va sul lato più ventoso nelle regate leggere (voce 178) e di chi vira sui salti (voce 171), prima e dopo. Con lati più corti è probabile che cali: se cala oltre la metà lo dico ad Ale prima di chiudere.
+- **N0:** interruttore spento = 1.4.33 identico al bit; regate brevi, Scuola e triangolo identici al bit anche acceso; pannello a 1360x650 nel caso peggiore; collaudi scelti da `collaudi_da_lanciare.py`, nei due browser; revisore prima del rapporto.
+
+### Rischi
+
+1. **Lati più corti** (circa 260 m invece di 620): salti lenti (171), giornate e lato più ventoso (178) sono tarati sui 620 m; B7 lo misura, B2 (lunghezza secondo il vento) non lo risolve.
+2. **La guida dei rivali al cancello è nuova:** contatti e rallentamenti si misurano (B3); il cancello porta più giri di boa per regata (4 invece di 2).
+3. **Strada e distacchi con più giri** (183): la strada deve crescere sempre lungo tutto il percorso; B6.
+4. **Lezioni di Deriva** che descrivono il percorso lungo: da rileggere e, se serve, adattare (voce 87 ferma, non toccata).
+
+### Cosa serve da Ale
+
+Niente adesso: il via c'è. Nella prossima pagina per il velista c'è la domanda C4 (giri, durata, accorciare col vento leggero).

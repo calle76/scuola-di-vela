@@ -166,4 +166,5 @@ File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati
 **Domande nuove (12 dic 2026, voce 176; da mettere nella prossima pagina per il velista):**
 - C1 Nelle regate di derive che conosce c'è la boa di disimpegno? A che distanza dalla boa di bolina, più o meno (metri o lunghezze)?
 - C2 Il cancello di poppa quanto è largo, più o meno? Come sceglie quale boa girare (quella più sottovento, il lato dove vuole andare in bolina, quella con meno barche)?
+- C4 (voce 176 B) Quanti giri fate di solito nelle regate di derive (2, 3?), quanto dura una prova e quanto è lunga più o meno una bolina? Il comitato accorcia il percorso col vento leggero?
 - C3 (voce 175) In poppa, come si accorge che è arrivata una raffica: la barca accelera, la scotta tira di più, il rumore, l'acqua? Cosa sente per primo?
