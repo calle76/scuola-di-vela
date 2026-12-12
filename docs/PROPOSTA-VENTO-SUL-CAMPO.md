@@ -519,3 +519,5 @@ La patch `lato179.patch` entra con gli interruttori accesi (`LATO`, `LATO_RIV` =
 | conferma 18331-18360 | 18 / 14 | **20 / 14** (67% / 47%) | 5,9 / −0,7 |
 
 **V1 non passa:** 80% e 67% (soglia 80% in tutti e due i gruppi), e solo +13 e +20 punti sul «senza» (soglia +25). V3 passa (`impronta1b.js` 25 corse identiche; i banchi della fisica non caricano `disegno.js`); V4 dal codice. **Con la scala delle raffiche la tinta non si riconosce**: il vento in più al bordo è il 7,5%, una raffica debole è il 20-40%. Le chiazze e il fondo dello schermo contano più della tinta. **Decisione per Ale:** (a) una tinta più forte della proporzione (per esempio tre volte), dichiarata come esagerazione per farla vedere; (b) lasciarla fuori. Il gioco non cambia.
+
+**Decisione di Ale (12 dic): non entra.** Una tinta più forte del vero sarebbe la soluzione per chi gioca: il lato forte si deve indovinare, non leggere dal colore. La patch resta in `sperimentale/voce-182/`.

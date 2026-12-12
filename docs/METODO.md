@@ -315,3 +315,6 @@ Quando ne manca una, si propone ad Ale senza aspettare.
 
 ## Un nome nel rapporto non è una misura: «non arrivati» contava altro (voce 180, 12 dicembre 2026)
 Cinque criteri (W3, A3, G3, L2, C4) avevano un numero chiamato «non arrivati» che contava i rivali dietro al pilota al suo arrivo: due verdetti sbagliati (178, 176 A) e uno (92) senza base. Rifatti con la chiusura del gioco (`sperimentale/voce-180/chiusa.py`): 0 rivali davvero fuori tempo su 3600 regate. **Cambio:** ogni numero di un criterio si scrive con *come* è contato (non solo il nome), e prima di usarlo per bocciare si controlla su una regata che conti la cosa del nome (controprova: il caso che il nome descrive deve far salire il numero).
+
+## Lo strumento va su GitHub prima del giro (voce 176, 12 dicembre 2026)
+Un giro «Misura» è partito con `--giri` ma con `chiusa.py` ancora solo sul PC: l'opzione è stata ignorata senza errori e il criterio C5 non è stato misurato; giro rifatto. **Cambio:** prima di lanciare, `git status` sugli strumenti usati dal giro; dopo, si controlla nella prima riga d'uscita che il campo nuovo ci sia. Da ora `chiusa.py` si ferma con un'opzione che non conosce.

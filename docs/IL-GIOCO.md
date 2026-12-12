@@ -56,6 +56,8 @@ Senza finire il torneo non si passa mai. Ripetere una cosa senza migliorare non 
 
 **La regata leggera (1.4.29) [fatto]:** in ogni torneo lungo (anche nelle tappe, nell'allenamento non c'è il torneo) una regata su quattro, sorteggiata, si corre a 6, 7 o 8 nodi invece di 10 o 12 (Ale, 12 dic, voce 179); circa tre su dieci di queste pescano la giornata «vento leggero e ballerino» (1.4.27). Le regate leggere durano circa un terzo in più.
 
+**La boa di disimpegno (1.4.31) [fatto]:** nelle regate lunghe a bastone (torneo e allenamento) dopo la boa di bolina si gira una seconda boa, 50 m più a sinistra guardando il vento, poi si scende all'arrivo; tutte e due a sinistra. Serve al realismo del percorso (Ale, 12 dic, voce 176 A): nel gioco gli scontri alla boa erano già rari. Il triangolo e le regate brevi non cambiano.
+
 **Il lato con più vento (1.4.30) [fatto]:** nelle regate con 8,5 nodi o meno un lato del campo, sorteggiato, ha fino al 15% di vento in più (voce 178, Ale, 12 dic). I rivali al primo bordo di bolina provano a indovinarlo (55% principianti, 75% esperti). Niente scritte: lo si scopre dalla velocità della barca.
 
 **La marcatura nell'ultima regata (1.3.50) [fatto]:** nell'ultima regata di ogni torneo il rivale a cui il duello con te decide la classifica ti marca di bolina (vira quando viri tu, da davanti e vicino); lo dicono il testo della regata e il Coach. Lecita perché gli serve per la classifica (regola 2, Caso 78). `PROPOSTA-MARCATURA.md`.

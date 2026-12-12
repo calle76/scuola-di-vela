@@ -61,5 +61,8 @@ def leggi(fs):
         if "giri" in X[0]:
             g = [d for x in X for i, l, d in x["giri"] if i > 0]
             if g: print(f"   giri di boa dei rivali {len(g)}, mediana {statistics.median(g):.1f} s, oltre 60 s {sum(d > 60 for d in g)}, oltre 120 s {sum(d > 120 for d in g)}")
+NOTE = {"--da", "--semi", "--leggi", "--giri", "--controprova"}   # 12 dic: un'opzione sconosciuta ferma lo strumento (un giro era partito con --giri ignorato)
+for a in sys.argv[1:]:
+    if a.startswith("--") and a not in NOTE: raise SystemExit("opzione sconosciuta: " + a)
 if "--leggi" in sys.argv: leggi(sys.argv[sys.argv.index("--leggi") + 1:])
 else: asyncio.run(corri(sys.argv[sys.argv.index("--da") + 1], *(int(x) for x in sys.argv[sys.argv.index("--semi") + 1].split("-"))))

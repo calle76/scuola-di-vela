@@ -1,6 +1,6 @@
 # La freccia dell'obiettivo più visibile (1.3.36, voce 72, docs/PROPOSTA-FRECCIA-OBIETTIVO.md). Soglie scritte nella proposta prima del codice.
 #   F1 grandezza: lunghezza >= 30 px, larghezza >= 24 px, contorno presente (pixel scuro appena fuori dal bordo, pixel arancione al centro)
-#   F2 il nome: partenza «Linea», boa 1/boa 2 del triangolo («Boa 1», «Boa 2»; a bastone «Boa»), arrivo «Arrivo»; tabella scritta qui (stato forzato), >= 40 casi
+#   F2 il nome: partenza «Linea», boa 1/boa 2 del triangolo («Boa 1», «Boa 2»; a bastone «Boa», e «Disimpegno» per la boa di disimpegno delle regate lunghe, dalla 1.4.31), arrivo «Arrivo»; tabella scritta qui (stato forzato), >= 40 casi
 #   F3 la pulsazione: oltre 150 m la scala oscilla fra 1,00 e 1,15 (±0,02), sotto 150 m resta 1; 20 situazioni lontane e 20 vicine, a freccia disegnata davvero
 #   F4 non copre: a 1360x650 e 1280x720, con bandiere, penalità e Coach in vista, nessuna sovrapposizione fra freccia (con nome e distanza) e i tre riquadri, 16 angoli
 #   F5 la regata non cambia: arrivi e posizioni identici al bit con la freccia nuova e con quella della 1.3.35 (commit 8305615), pilota, 8 semi
@@ -57,7 +57,7 @@ async def main():
         for k, seme, lungo in [(0, 1, False), (1, 2, False), (1, 3, True), (0, 4, True), (1, 5, False)]:
             await pg.close(); await ctx.close(); ctx, pg, errs = await pagina(b); a = await pg.evaluate(APRI, [k, seme, lungo, "nessuno"])
             n = a["marks"]; tab = [(0, -10, "Linea", False), (0, 5, "Linea", True)]
-            for leg in range(1, n + 1): tab.append((leg, 40 + leg, ("Boa " + str(leg)) if a["tri"] else "Boa", False))
+            for leg in range(1, n + 1): tab.append((leg, 40 + leg, ("Boa " + str(leg)) if a["tri"] else "Disimpegno" if leg == 2 else "Boa", False))  # 1.4.31: a bastone nelle regate lunghe la seconda boa e' quella di disimpegno
             tab.append((n + 1, 300, "Arrivo", False))
             for leg, t, att, ocs in tab:
                 for dist, ang in ((500, 30), (700, 220)):
