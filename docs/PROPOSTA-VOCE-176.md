@@ -154,3 +154,7 @@ Superato il punto «Lunghezza» sopra: i lati non si accorciano a 260 m. **Decis
 **Vento leggero** (186301-186400, 6-7 nodi, solo riportato; giro 49035944126): il primo arriva a 20,2 minuti a 7 nodi e a 22,0 a 6 nodi (oggi 13,6 e 14,7): 1,5 volte. È il lavoro della tappa B2 (percorso più corto col vento leggero). Senza salto persistente la boa di destra scende al 31%; contatti al cancello 5 su 800 passaggi.
 
 **Non ancora fatti:** Firefox, collaudi mirati, B7 (tattica del vento: c'è lo strumento della 178 per il lato più ventoso; per i salti non c'è uno strumento), revisore.
+
+### Seconda conferma, con le boline di 480 m (Ale, 13 dic: «B»), soglie scritte prima di vedere i risultati
+
+Semi nuovi 187001-187300 (600 regate a bastone, Chromium; giro 49042022924). Cambia solo **B1:** con 480 m i semi di guardia davano 17,35 minuti a 12 nodi e 18,37 a 10 nodi; la soglia diventa **16,5-19,0 minuti** a 10-12 nodi (circa ±5% attorno a quelle misure). **B8:** le virate per bolina, del pilota e dei rivali, non meno di oggi (oggi 9,6 e 8,0). Tutte le altre soglie restano quelle scritte sopra, B3 compreso.
