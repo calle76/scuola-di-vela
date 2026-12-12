@@ -2,27 +2,24 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 12 dicembre 2026 (gioco alla **1.4.27**, tag `v1.4.27`, invariato). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 12 dicembre 2026 (gioco alla **1.4.28**, tag `v1.4.28`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **12 dic, lavoro da solo (via di Ale dell'11):** nessuna versione nuova; il gioco resta la 1.4.27.
-- **177 a-c fatte:** `tests/collaudi_da_lanciare.py` (sceglie i collaudi dal diff), revisore a contesto pulito (`REVISORE.md`, trova errori veri nei casi passati e in quelli nuovi), `tests/controllo_testi.js` negli otto controlli a ogni push. La d resta in lista.
-- **175 non entra, per poco** (`PROPOSTA-VOCE-175.md`): fruscio del vento nella raffica in poppa passa largo; schiuma nella scia 0,387 contro 0,4 a 10 nodi su 26 entrate mai guardate (regola scritta prima). Le modifiche sono in `sperimentale/voce-175/v175.patch`.
-- **178 non entra** (§23 di `PROPOSTA-VENTO-SUL-CAMPO.md`): a 6-8 nodi il lato più ventoso conviene (C7 60,9% e 61,6% in conferma) ma i rivali non arrivati crescono del 9,3% (soglia 5%). Nel gioco non ci sono regate sotto gli 8 nodi.
-- **176 solo fonti e proposta** (`PROPOSTA-VOCE-176.md`, F186-F187): disimpegno a 50 m (tappa A), cancello di 40 m con due giri (tappa B).
-- **Lezione nuova** in `METODO.md`: contare gli eventi, non i campioni.
-- **Giro completo del 12 dic** (48896783916, sulla 1.4.27): un solo rosso, `collaudo_registro` caso «contatto» in Firefox (non deterministico, già descritto in `COLLAUDI.md`); rilanciato da solo (48907119995) verde in Chromium e Firefox. Gli altri rossi sono noti o solo misure di tempo.
+- **12 dic:** **1.4.28** (voce 175): in poppa la raffica si vede (schiuma nella scia, piena a +8% sopra la polare, seconda prova) e si sente (fruscio del vento); la fisica non cambia. Prima prova (+10%) non passata sui semi nuovi.
+- **Giro completo sulla 1.4.28** (48922438427): verde salvo `collaudo_torneo` Chromium, browser chiuso a metà («Target closed», nessun numero fuori soglia); rilanciato da solo (48929658220) verde in tutti gli 8 pezzi. Gli altri: solo casi noti e misure di tempo (`sei_barche` N4).
+- **177 a-c fatte:** `tests/collaudi_da_lanciare.py`, revisore a contesto pulito (`REVISORE.md`, usato su ogni esito: ha trovato punti veri ogni volta), `tests/controllo_testi.js` negli otto controlli a ogni push.
+- **178 non entra** (§23 di `PROPOSTA-VENTO-SUL-CAMPO.md`): a 6-8 nodi il lato più ventoso conviene (C7 61%) ma i rivali non arrivati crescono del 9,3%. **176 A non entra** (`PROPOSTA-VOCE-176.md`): rivali non arrivati +13,7%; contatti alla boa di bolina quasi assenti già oggi (3 su 300 regate). Stesso nodo: la finestra d'arrivo scarta più rivali quando la regata si allunga.
+- **Voci nuove (Ale, 12 dic):** 179 (una regata su quattro del torneo a 6-8 nodi, poi si riprova la 178), 180 (revisione all'indietro degli esiti, estesa se trova difetti), 181 (suoni stereo e suoni nuovi).
+- **Lezioni nuove** in `METODO.md`: contare gli eventi, non i campioni; elenco fisso delle pratiche professionali da ripassare a fine sessione.
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto e giornate di vento, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
 - **Fermi o lasciati così (Ale):** oss. 147 e 150; voce 87 con la 88 (onde); 137 tappe 2 e 3 e 168 non entrate.
 
 ## Cosa aspetta Ale
 
-- **175:** seconda prova in corso (schiuma piena al +8%, Ale 12 dic).
-- **176:** via alla tappa A dato il 12 dic; per la B (cancello) decide Ale.
-- **178:** Ale (12 dic): una regata su quattro a 6-8 nodi (voce 179), poi si riprova.
-- **1.4.27 da provare giocando:** salti più lenti e giornate di vento si riconoscono?
-- **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md` (cancello, raffica in poppa).
+- **1.4.28 e 1.4.27 da provare giocando:** in poppa la raffica si vede e si sente? Salti più lenti e giornate di vento si riconoscono?
+- **176:** boa di disimpegno spenta o accettata per realismo? Tappa B (cancello) sì o no.
+- **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md` (Ale le gira).
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo).
 - **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti): tipo A bastone e tipo B triangolo come da voce 2; tasto M sui momenti alla boa, una riga a mano per ogni M.
 - **Lucio:** il finale dell'oss. 135 e la lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 1° dic).

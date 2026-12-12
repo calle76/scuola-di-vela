@@ -129,3 +129,4 @@ Il gioco sta diventando una carriera contro rivali che si conoscono. Il mio cons
 
 - **Voce 177 a-c (chiusa il 12 dic):** `tests/collaudi_da_lanciare.py`, revisore a contesto pulito (`docs/REVISORE.md`), `tests/controllo_testi.js` nei controlli a ogni push (`PROPOSTA-VOCE-177.md`). La d resta in lista.
 - **Voce 178 (chiusa il 12 dic, non entra):** lato con più vento a 6-8 nodi: C7 passa al 15% (60,9% guardia, 61,6% conferma) ma W3 no (non arrivati +9,3%); nel gioco non ci sono regate sotto gli 8 nodi (`PROPOSTA-VENTO-SUL-CAMPO.md` §23).
+- **Voce 175 (chiusa il 12 dic):** raffica in poppa: schiuma nella scia (piena a +8%, seconda prova) e fruscio del vento nella 1.4.28 (`PROPOSTA-VOCE-175.md`).
