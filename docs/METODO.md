@@ -312,3 +312,6 @@ Ale aveva chiesto di proporre da solo le pratiche dei professionisti; la revisio
 9. **Revisione esterna da un esperto del campo** (il velista): domande a ogni voce nautica.
 10. **Riproducibilità:** chi rilancia lo stesso comando ottiene gli stessi numeri (strumenti e patch in `sperimentale/`).
 Quando ne manca una, si propone ad Ale senza aspettare.
+
+## Un nome nel rapporto non è una misura: «non arrivati» contava altro (voce 180, 12 dicembre 2026)
+Cinque criteri (W3, A3, G3, L2, C4) avevano un numero chiamato «non arrivati» che contava i rivali dietro al pilota al suo arrivo: due verdetti sbagliati (178, 176 A) e uno (92) senza base. Rifatti con la chiusura del gioco (`sperimentale/voce-180/chiusa.py`): 0 rivali davvero fuori tempo su 3600 regate. **Cambio:** ogni numero di un criterio si scrive con *come* è contato (non solo il nome), e prima di usarlo per bocciare si controlla su una regata che conti la cosa del nome (controprova: il caso che il nome descrive deve far salire il numero).

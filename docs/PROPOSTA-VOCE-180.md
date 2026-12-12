@@ -23,3 +23,17 @@ Altri strumenti con lo stesso conto (`misura_manovre.py`, `misura_giuria.py`, `m
 Una decina di esiti che hanno fatto entrare qualcosa nel gioco (prima barca, poi giuria e rivali), ognuno a un revisore a contesto pulito (`REVISORE.md`). Elenco dopo la parte 1.
 
 ## Esito
+
+**Parte 1 (12 dic, giri 48976411762, 48976421498, 48976429280, 48976436511; gioco 1.4.30; nessun errore della pagina).** Il conto vecchio rifatto dà **esattamente** i numeri di allora (277 → 315, 887 → 906, 285 e 282): lo strumento nuovo è identico al vecchio fino all'arrivo del pilota. Controprova: 2 regate su 2 con `dnfVeri` = `dietro` (3 e 2); su un seme della 176 (9001) il metro ha visto un rivale davvero fuori tempo, quindi lo zero sotto non è un metro cieco.
+
+| Voce | Criterio | Conto vecchio (dietro al pilota) | **Rivali davvero fuori dalla finestra** | Verdetto col conto giusto |
+| --- | --- | --- | --- | --- |
+| 176 A | A3 ≤ +5% | 277 → 315 (+13,7%) | **0 → 0** (300 + 300 regate) | **passa** (allora: non passa) |
+| giornate | G3 ≤ +5% | 887 → 906 (con giornate) | **0 → 0** (900 + 900) | passa (come allora) |
+| 179 | L2 ≤ +10% | guardia 285 → 361, conferma 282 → 346 (col lato della 1.4.30) | **0 e 0 → 0 e 0** | passa (come allora) |
+| 92 | C4 non in aumento | 507 → 514, 466 → 470 | non rimisurato: la patch è della 1.3.81 | **il metro di allora era il conto vecchio** (`misura_r100.py` si ferma all'arrivo del pilota): il «non passa» non era una misura dei non arrivati |
+| 114 boe | BZ8, CR5 | — | — | non cambia: bocciate da BZ1 e BZ7 |
+
+**Cosa dice:** nel gioco di oggi un rivale fuori dalla finestra d'arrivo è rarissimo (0 su 3600 regate con 3 rivali ciascuna). Il «non arrivati» dei criteri W3, A3, G3, L2, C4 misurava in realtà quanti rivali stanno **dietro al pilota dei collaudi**, cioè quanto il pilota va forte rispetto ai rivali: un numero che cambia appena la regata cambia. Due verdetti erano sbagliati: la 178 (già corretta, entrata nella 1.4.30) e la **176 A**, che col conto giusto passa A3; gli altri criteri della 176 A erano passati (A2 3 contro 4 contatti, cioè il problema quasi non c'è). La **92** va rifatta sul gioco di oggi se Ale vuole riprenderla.
+
+**Regola nuova** (in `METODO.md`): «non arrivati» si misura solo con `chiusa.py` (o chiudendo la regata con `torChiudi`); il conto dei rivali dietro al pilota, se serve, si chiama così.

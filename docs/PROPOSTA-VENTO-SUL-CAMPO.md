@@ -510,3 +510,12 @@ La patch `lato179.patch` entra con gli interruttori accesi (`LATO`, `LATO_RIV` =
 - **V2** vista normale (zoom 1): solo riportato.
 - **V3** fisica identica: `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` uguali con la patch.
 - **V4** regate non leggere: nessun cambio (dal codice: la tinta si disegna solo con `campo.lato`).
+
+**Esito (giro 48981241782, 60 regate leggere, nessun errore della pagina).** Controllo: sul gioco senza patch «con» e «senza» tinta sono identici in 60 su 60 (il metro vede lo zero). Con la patch, schermate con la metà verso il lato forte più scura:
+
+| | vista normale (zoom 1), con / senza | vista lontana (zoom 0,25), con / senza | differenza mediana delle due metà, lontana (su 255), con / senza |
+| --- | --- | --- | --- |
+| guardia 18301-18330 | 23 / 19 su 30 | **24 / 20** (80% / 67%) | 14,0 / 5,2 |
+| conferma 18331-18360 | 18 / 14 | **20 / 14** (67% / 47%) | 5,9 / −0,7 |
+
+**V1 non passa:** 80% e 67% (soglia 80% in tutti e due i gruppi), e solo +13 e +20 punti sul «senza» (soglia +25). V3 passa (`impronta1b.js` 25 corse identiche; i banchi della fisica non caricano `disegno.js`); V4 dal codice. **Con la scala delle raffiche la tinta non si riconosce**: il vento in più al bordo è il 7,5%, una raffica debole è il 20-40%. Le chiazze e il fondo dello schermo contano più della tinta. **Decisione per Ale:** (a) una tinta più forte della proporzione (per esempio tre volte), dichiarata come esagerazione per farla vedere; (b) lasciarla fuori. Il gioco non cambia.
