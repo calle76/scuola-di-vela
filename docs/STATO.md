@@ -2,22 +2,22 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 12 dicembre 2026 (gioco alla **1.4.28**, tag `v1.4.28`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 12 dicembre 2026, pomeriggio (gioco alla **1.4.29**, tag `v1.4.29`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **12 dic:** **1.4.28** (voce 175): in poppa la raffica si vede (schiuma nella scia, piena a +8% sopra la polare, seconda prova) e si sente (fruscio del vento); la fisica non cambia. Prima prova (+10%) non passata sui semi nuovi.
-- **Giro completo sulla 1.4.28** (48922438427): verde salvo `collaudo_torneo` Chromium, browser chiuso a metà («Target closed», nessun numero fuori soglia); rilanciato da solo (48929658220) verde in tutti gli 8 pezzi. Gli altri: solo casi noti e misure di tempo (`sei_barche` N4).
-- **177 a-c fatte:** `tests/collaudi_da_lanciare.py`, revisore a contesto pulito (`REVISORE.md`, usato su ogni esito: ha trovato punti veri ogni volta), `tests/controllo_testi.js` negli otto controlli a ogni push.
-- **178 non entra** (§23 di `PROPOSTA-VENTO-SUL-CAMPO.md`): a 6-8 nodi il lato più ventoso conviene (C7 61%) ma i rivali non arrivati crescono del 9,3%. **176 A non entra** (`PROPOSTA-VOCE-176.md`): rivali non arrivati +13,7%; contatti alla boa di bolina quasi assenti già oggi (3 su 300 regate). Stesso nodo: la finestra d'arrivo scarta più rivali quando la regata si allunga.
-- **Voci nuove (Ale, 12 dic):** 179 (una regata su quattro del torneo a 6-8 nodi, poi si riprova la 178), 180 (revisione all'indietro degli esiti, estesa se trova difetti), 181 (suoni stereo e suoni nuovi).
-- **Lezioni nuove** in `METODO.md`: contare gli eventi, non i campioni; elenco fisso delle pratiche professionali da ripassare a fine sessione.
-- **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto e giornate di vento, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
-- **Fermi o lasciati così (Ale):** oss. 147 e 150; voce 87 con la 88 (onde); 137 tappe 2 e 3 e 168 non entrate.
+- **12 dic (pomeriggio):** **1.4.29** (voce 179): in ogni torneo lungo una regata su quattro, sorteggiata, a 6, 7 o 8 nodi; il resto del torneo resta com'era. Rivali non arrivati +8,4% e +3,2% (guardia e conferma, soglia +10%), contatti −40%, regate un terzo più lunghe; gli esperti restano ~10 s più indietro col vento leggero. La giornata «vento leggero» ora esiste. Giro mirato verde; **giro completo sulla 1.4.29 lanciato** (da leggere).
+- **137 tappa 2 rifatta (idea di Ale: virare quando il salto arriva, non quando si vede): non entra** (§26: 30-35 su 300 contro 55; anche l'oracolo che aspetta perde contro chi vira sul proprio scarso). Della 137 restano solo i cali, già nel gioco.
+- **171 chiusa** (Ale): AROME è aperto ma orario, PredictWind non si legge; la prova non vale il lavoro.
+- **1.4.28** (voce 175): in poppa la raffica si vede e si sente. **178 e 176 A non entrano** (rivali non arrivati +9,3% e +13,7%).
+- **Lezioni nuove** in `METODO.md`: il pilota di misura deve fare l'idea come un velista (riga da far leggere ad Ale); un collaudo verde può non passare dalla modifica; `collaudi_da_lanciare.py` divide gli elenchi lunghi.
+- **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento e regata leggera, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
+- **Fermi o lasciati così (Ale):** oss. 147 e 150; voce 87 con la 88 (onde); 137 tappe 2 e 3, 168 non entrate.
 
 ## Cosa aspetta Ale
 
-- **1.4.28 e 1.4.27 da provare giocando:** in poppa la raffica si vede e si sente? Salti più lenti e giornate di vento si riconoscono?
+- **Da provare giocando (1.4.27-1.4.29):** in poppa la raffica si vede e si sente? Giornate di vento si riconoscono? La regata leggera (6-8 nodi) è giocabile o troppo lenta e a caso?
+- **137:** togliere la riga dalla lista (resta solo la tappa 1, fatta)? **179:** riprovare subito la 178 sulle regate leggere?
 - **176:** boa di disimpegno spenta o accettata per realismo? Tappa B (cancello) sì o no.
 - **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md` (Ale le gira).
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo).

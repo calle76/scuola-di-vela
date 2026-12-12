@@ -161,5 +161,16 @@ if deboli:
     for n in sorted(deboli):
         print(f"  {n}: {', '.join(sorted(set(deboli[n])))[:160]}")
 solo = sorted({re.sub(r"\s.*$", "", n).removesuffix(".py") for n in forti if n not in sempre})
-print("\nPer il giro mirato: -f solo=" + ",".join(solo) if solo else "\nNessun collaudo mirato oltre ai controlli veloci.")
+# 12 dic 2026 (voce 179): GitHub rifiuta il giro se il nome del gruppo (che contiene «solo») è troppo lungo: con 18 nomi il giro non partiva.
+# Si stampano più righe, ognuna sotto LUNGH_SOLO caratteri, da lanciare come giri separati.
+LUNGH_SOLO = 220
+if solo:
+    righe, cur = [], []
+    for n in solo:
+        if cur and len(",".join(cur + [n])) > LUNGH_SOLO: righe.append(cur); cur = []
+        cur.append(n)
+    righe.append(cur)
+    print("\nPer il giro mirato" + (f" ({len(righe)} giri separati: un elenco troppo lungo fa fallire il giro)" if len(righe) > 1 else "") + ":")
+    for r in righe: print("  -f solo=" + ",".join(r))
+else: print("\nNessun collaudo mirato oltre ai controlli veloci.")
 print("Limite: escono solo i collaudi che nominano ciò che è cambiato; il giro completo a fine blocco resta.")

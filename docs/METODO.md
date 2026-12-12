@@ -282,6 +282,14 @@ Nella 175 il criterio V1 sembrava passare con centinaia di campioni, ma erano 2-
 
 La prova coi venti di un servizio meteo è caduta al primo controllo: il passo dei dati (un'ora) è più lungo del fenomeno da confrontare (oscillazioni di minuti). **Cambio applicato:** in ogni proposta che usa dati esterni si scrive, accanto alla licenza, il passo nel tempo e nello spazio dei dati e quello del fenomeno; se il primo è più grosso, la proposta si ferma lì.
 
+## Prima di bocciare un'idea, il pilota deve farla come un velista (voce 137, 12 dicembre 2026)
+
+L'8 dic la tappa 2 era stata bocciata con un pilota che virava appena vedeva lo scarso sulle barche davanti, 30-60 s prima che gli arrivasse: Ale l'ha visto a parole in un minuto («deve virare quando arriva nella sua posizione»). Rifatta col pilota giusto non è entrata lo stesso, ma la prima bocciatura misurava un'altra cosa. **Cambio applicato:** in ogni proposta con un pilota di misura c'è una riga «cosa fa il pilota, passo per passo, in parole da velista», da far leggere ad Ale prima del giro.
+
+## Un collaudo verde può non toccare la modifica; un giro mirato lungo non parte (voce 179, 12 dicembre 2026)
+
+La regata leggera esiste solo nei tornei lunghi, e i collaudi con `#collaudo` girano coi tornei corti: zero confronti al bit cambiati non voleva dire «niente è cambiato», ma «quasi nessun collaudo ci passa». La provano solo le varianti «regate lunghe». E con 18 nomi in `solo` GitHub ha rifiutato il giro. **Cambi applicati:** nel rapporto di un giro mirato si dice quali collaudi passano davvero dalla modifica; `collaudi_da_lanciare.py` divide da solo l'elenco in più giri sotto i 220 caratteri.
+
 ## Pratiche professionali da ripassare a fine sessione (12 dicembre 2026)
 
 Ale aveva chiesto di proporre da solo le pratiche dei professionisti; la revisione indipendente non l'ho mai proposta, è arrivata da lui (voce 177). Causa: mi fidavo dei controlli sul codice e sulle misure, che non vedono gli errori di ragionamento. **Cambio applicato:** alla domanda di fine sessione si ripassa questo elenco e si dice quale manca o è usata poco:
