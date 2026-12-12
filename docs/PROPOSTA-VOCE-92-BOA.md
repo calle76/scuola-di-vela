@@ -46,3 +46,18 @@ Il C4 di allora contava i rivali dietro al pilota al suo arrivo, non quelli fuor
 - Conto vecchio (rivali dietro al pilota), solo per riferimento: 317 → 315 e 297 → 298.
 
 Prima di entrare nel gioco: revisore a contesto pulito (`docs/REVISORE.md`, tocca `js/regate.js`) e giro mirato dei collaudi scelti da `collaudi_da_lanciare.py`. **Decide Ale.**
+
+**Revisore (12 dic, Sonnet, contesto pulito): nessun punto grave; quattro medi.** Risposte:
+- (1) *La causa non è provata*: confronto seme per seme coi dati già scaricati. Dei 15 giri oltre 60 s del gioco, 11 con la patch tornano sotto 60 s (stessa barca, stessa regata: per esempio 164,5 → 35,7 s), 3 restano lenti, 1 è identico (92359: 83,2 s, la riga non scatta). Con la patch nascono 2 giri lenti nuovi (92501: 53,1 → 89,3 s; 92521: 49,3 → 67,7 s).
+- (2) *Solo Chromium*: la guardia rifatta in Firefox (giro 49002148484). Criteri, scritti prima: gli stessi di C4 e C5.
+- (3) *Rimbalzi*: `chiusa.py --giri` conta ora ogni volta che un rivale torna a puntare il punto 2 sotto la boa, e se c'era già passato. Giro 49002259830, semi 92001-92600. Soglia, scritta prima (attesa nostra): giri di boa con un ritorno dopo il punto 2 non oltre quelli del gioco + 10%, o + 3 se sono meno di 30.
+- (4) *C4 non discrimina*: vero, 0 → 0; il giudizio poggia su C5, arrivo mediano e contatti.
+- (5) *Collaudi del giro di boa*: `collaudo_boa.py` e `collaudo_giro_boa.py` lanciati con la patch (giro 49002141534).
+
+**Esito dei controlli del revisore (12 dic):**
+- (2) **Firefox**, guardia 92001-92300 (giro 49002148484): fuori tempo 0 → 0; giri oltre 60 s **7 → 1**; arrivo mediano 619,6 → 619,5 s; contatti 197 → 197. Passa.
+- (3) **Rimbalzi** (giro 49002259830, 600 regate, Chromium): giri di boa in cui un rivale torna al punto 2 dopo esserci già passato **24 → 39** (soglia ≤ 27: **non passa**). Riportato com'è. Cosa c'è dentro: nel gioco quei 24 giri sono proprio i lenti (mediana 62,7 s, 13 oltre 60 s, massimo 164,5 s); con la patch sono di più ma brevi (mediana 36,3 s, 4 oltre 60 s, massimo 89,3 s); 2 giri su 39 con due ritorni, nessuno con tre. Il ritorno al punto 2 dopo esserci passati è il meccanismo stesso della correzione: il contatore scelto misura quante volte scatta, non se costa tempo. Nella stessa misura: giri oltre 60 s 15 → 5, oltre 120 s 1 → 0, contatti 421 → 425, arrivo mediano 623,0 → 622,5 s.
+- (5) `collaudo_boa.py` e `collaudo_giro_boa.py` con la patch (giro 49002141534): verdi nei due browser.
+- **Giro mirato della 1.4.32** (giri 49001977500 e 49001985957; 7 collaudi scelti da `collaudi_da_lanciare.py`, più torneo, stagione, finale, Deriva superata, avversari di Deriva, giri degli avversari, regate, esercizi di regata, con le varianti): Chromium tutto verde. Firefox: `avversari1b` era un fallimento noto e ora passa; cambiano al bit `regola18` Z1 (11 regate della Scuola su 12 identiche) e `storico_rivali` R3 (18 su 20), come atteso quando cambia la guida dei rivali; `giri_avversari` G12 è il noto di sempre (stesso segmento, seme 12, −45,08°, 0,46 m/s), con 157 segmenti invece di 156.
+
+**Decide Ale** sul punto (3).
