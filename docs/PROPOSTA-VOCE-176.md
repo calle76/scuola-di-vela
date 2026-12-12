@@ -131,3 +131,26 @@ Superato il punto «Lunghezza» sopra: i lati non si accorciano a 260 m. **Decis
 - **B1 diventa:** arrivo mediano del primo a 10-12 nodi fra 14,25 e 15,75 minuti (±5%); a 6-8 nodi lo riporto e basta (lo sistema la tappa B2).
 - **B8 nuovo, manovre:** virate più strambate per regata, del primo e della media dei rivali, non meno di oggi (1.4.33, stessi semi). Lo stesso per le virate per bolina, se il lato è più corto di oggi.
 - B7 (tattica del vento) resta riportato; con lati di 450-510 m il rischio 1 è più piccolo.
+
+### Esito della tappa B, prima misura (13 dicembre 2026, notte; patch `sperimentale/voce-176b/v176b.patch`, strumento `misura_cancello.py`)
+
+**Lato scelto sui semi di guardia** (186001-186100, 200 regate a bastone per variante; giri 49027401861, 49027409922, 49027418227, 49027426408). Bolina sopra il cancello di 400, 430, 460 e 480 m: il primo arriva a 15,0 / 15,8 / 16,8 / 17,4 minuti a 12 nodi e a 15,7 / 16,8 / 17,8 / 18,4 minuti a 10 nodi. Scelto **400 m**. Nella proposta c'erano 450-510 m: una regata di prova (seme 186001, 480 m) arrivava a 16,5 minuti, quindi **prima dei semi di guardia** ho aggiunto 400 e 430.
+
+**Conferma** (semi mai usati 186301-186600, 600 regate a bastone, Chromium; giro 49035826692; prima la 1.4.33, poi la patch):
+
+| Criterio | Soglia | 1.4.33 | Cancello | Esito |
+|---|---|---|---|---|
+| B0 percorso, cancello saltato | 0, e il mutante lo vede | – | 0; mutante: 80 su 80 visti (giro 49035834504) | sì |
+| B1 durata del primo, 12 / 10 nodi | 14,25-15,75 min | 10,0 / 10,7 | 14,85 / 15,73 | sì (10 nodi sul bordo) |
+| B2 senza salto persistente, boa di destra | 35-65% | – | 37% (1812 passaggi) | sì, di poco |
+| B2 salto persistente, boa più bassa | almeno 60% | – | 100% (588); vale per costruzione | sì |
+| B3 contatti per passaggio al cancello / per giro della boa 1 | non oltre 1,1 volte | 5 su 2400 (0,0021) | 17 su 2400 (0,0071) contro 6 su 4794 (0,0013): **5,5 volte** | **no** |
+| B4 verdetti 18 fra boe diverse del cancello | 0, almeno 20 incroci | – | 0 su 404 | sì |
+| B5 rivali davvero fuori tempo | non oltre 0,5% | 0 su 1800 | 1 su 1800 (0,06%) | sì |
+| B6 disaccordi classifica/distacco | 0 | 0 su 527 256 | **1** su 797 082 | **no**, di un caso |
+| B8 manovre per regata, pilota / rivali | non meno di oggi | 14,8 / 11,5 | 23,3 / 18,6 | sì |
+| B8 virate per bolina, pilota / rivali | non meno di oggi | 9,6 / 8,0 | **7,3 / 6,2** (−24%, −23%) | **no** |
+
+**Vento leggero** (186301-186400, 6-7 nodi, solo riportato; giro 49035944126): il primo arriva a 20,2 minuti a 7 nodi e a 22,0 a 6 nodi (oggi 13,6 e 14,7): 1,5 volte. È il lavoro della tappa B2 (percorso più corto col vento leggero). Senza salto persistente la boa di destra scende al 31%; contatti al cancello 5 su 800 passaggi.
+
+**Non ancora fatti:** Firefox, collaudi mirati, B7 (tattica del vento: c'è lo strumento della 178 per il lato più ventoso; per i salti non c'è uno strumento), revisore.

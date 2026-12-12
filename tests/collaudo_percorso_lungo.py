@@ -1,9 +1,9 @@
 # Regate lunghe di Deriva (1.3.26, voce 63, docs/PROPOSTA-PERCORSO-LUNGO.md; criteri L1-L3 scritti prima, soglie della proposta con la durata di Ale: 9-11 minuti).
-#   P1 per chi gioca (pagina senza #collaudo) un torneo nuovo è lungo: 4 regate (dalla 1.3.83; prima 3), bolina 620 m, triangolo 470 m (dalla 1.3.66; prima 560 e 440); con #collaudo resta corto finché non lo si accende
+#   P1 per chi gioca (pagina senza #collaudo) un torneo nuovo è lungo: 4 regate (dalla 1.3.83; prima 3), bastone col cancello, boa 1 a 493 m dalla linea (dalla 1.4.34, voce 176 B: 93 + 400; prima una bolina di 620 m), triangolo 470 m (dalla 1.3.66; prima 560 e 440); con #collaudo resta corto finché non lo si accende
 #   P2 un torneo lungo intero, col pilota sul giocatore: dalla 1.3.83 (voce 103, tappa a, PROPOSTA-CARRIERA-TAPPA-A.md A2 e A4) 3 tornei a semi fissi: finiscono dopo 4 regate,
 #      ogni barca ha uno scarto e il totale è la somma meno la peggiore; la marcatura (R.marca) mai nelle regate 1-3. Prima: 3 regate senza scarto
 #   P3 un torneo corto già cominciato (salvato senza n né lungo) resta di 4 regate corte, con lo scarto
-#   P4 (L1-L3) 5 semi × bastone e triangolo: durata mediana fra 9 e 12 minuti (fino alla 1.4.6 fra 9 e 11; Ale, 6 dic 2026: coi cali nel torneo è giusto che i tempi si allunghino, i lati non si accorciano; triangolo 10,6 → 11,1 in Chromium); virate dopo il via mediana almeno 4; bolina in raffica: dalla 1.4.12 è P4r, su 20 regate insieme (semi 201-210, bastone e triangolo) fra 10% e 40% (fino alla 1.4.11 su 5 regate per percorso fra 20% e 40%). Voce 165: con le raffiche su tutto il campo (scelta di Ale del 7 dic «come il mare», 18,5% di media su 600 regate) 5 regate erano poche, un gruppo restava sotto il 12% dal 3 al 9% delle volte; con 20 regate e il 10% succede circa 2 volte su 1000 (stima sulle 600 regate di docs/PROPOSTA-VOCE-165.md). Cambiato dopo il rosso di Firefox del 7 dic (5% sul triangolo, 5 regate): dichiarato.
+#   P4 (L1-L3) 5 semi × bastone e triangolo: durata mediana fra 9 e 12 minuti (bastone dalla 1.4.34 fra 14 e 17: due giri col cancello, Ale 12 dic 2026: circa 15 minuti) (fino alla 1.4.6 fra 9 e 11; Ale, 6 dic 2026: coi cali nel torneo è giusto che i tempi si allunghino, i lati non si accorciano; triangolo 10,6 → 11,1 in Chromium); virate dopo il via mediana almeno 4; bolina in raffica: dalla 1.4.12 è P4r, su 20 regate insieme (semi 201-210, bastone e triangolo) fra 10% e 40% (fino alla 1.4.11 su 5 regate per percorso fra 20% e 40%). Voce 165: con le raffiche su tutto il campo (scelta di Ale del 7 dic «come il mare», 18,5% di media su 600 regate) 5 regate erano poche, un gruppo restava sotto il 12% dal 3 al 9% delle volte; con 20 regate e il 10% succede circa 2 volte su 1000 (stima sulle 600 regate di docs/PROPOSTA-VOCE-165.md). Cambiato dopo il rosso di Firefox del 7 dic (5% sul triangolo, 5 regate): dichiarato.
 #      Durata di una raffica sulla barca (soglia della proposta 20 s: 17-26 s secondo i semi) e velocità di bolina dentro meno fuori (soglia +0,6: +0,2/+0,6) si riportano
 #      e basta: soglie della proposta non raggiunte sempre, detto nel CHANGELOG 1.3.26 (20 nov). Non sono diventate soglie più basse
 #   P5 testi: lezione 21 dice quattro regate, lezione e menu non dicono più tre regate (1.3.83)
@@ -36,8 +36,8 @@ async def main():
         # P1 e P5: pagina come la carica un giocatore
         ctx = await b.new_context(viewport={"width": 1360, "height": 650}); q = await ctx.new_page(); q.on("pageerror", lambda e: errs.append(str(e) + " @ " + str(getattr(e, "stack", ""))[:300]))
         await q.goto((ROOT / "index.html").as_uri()); await q.wait_for_timeout(400)
-        r = await q.evaluate("() => { const T = torNuovo(); return { n: T.n, lungo: T.lungo, reg: T.regate.length, sv: typeof window.__sv, lati: [LATO_BAS, LATO_TRI] }; }")
-        chk("P1", r == {"n": 4, "lungo": True, "reg": 4, "sv": "undefined", "lati": [620, 470]}, f"P1 senza #collaudo: torneo nuovo {r}")
+        r = await q.evaluate("() => { const T = torNuovo(); return { n: T.n, lungo: T.lungo, reg: T.regate.length, sv: typeof window.__sv, lati: [CANCELLO ? CANC_G + LATO_LA2 : LATO_BAS, LATO_TRI] }; }")
+        chk("P1", r == {"n": 4, "lungo": True, "reg": 4, "sv": "undefined", "lati": [493, 470]}, f"P1 senza #collaudo: torneo nuovo {r}")
         t = await q.evaluate("() => [LESSONS.find(L => L.steps && L.steps[0] && L.steps[0].title === 'Una serie di regate').steps[0].text[0], document.getElementById('menu').textContent]")
         chk("P5", "quattro regate" in t[0] and "tre regate" not in t[0] + t[1], f"P5 lezione 21: {t[0][:70]!r}; «tre regate» nel menu: {'tre regate' in t[1]}")
         await ctx.close()
@@ -60,7 +60,7 @@ async def main():
             somme = all(abs(x["tot"] - (sum(x["p"]) - x["p"][x["sc"]])) < 1e-9 for x in r["cl"] if x["sc"] >= 0)
             marca4 += r["marche"][3] > 0 if len(r["marche"]) == 4 else 0
             chk("P2", r["n"] == 4 and r["regate"] == 4 and r["fine"] and all(x >= 0 for x in r["scarti"]) and somme and "fra parentesi lo scarto" in r["leg"]
-                and [u for u, _ in r["ups"]] == [620, 470, 620, 470] and not any(r["marche"][:3]),
+                and [u for u, _ in r["ups"]] == [493, 470, 493, 470] and not any(r["marche"][:3]),
                 f"P2 torneo lungo seme {seme}: {r['regate']} regate, finito {r['fine']}, scarti {r['scarti']}, totali giusti {somme}, marcatura per regata {r['marche']}, lati {r['ups']}")
         print(f"P2: marcatura nella 4ª regata in {marca4} tornei su 3 (si riporta; il caso costruito è in collaudo_finale_subito)", flush=True)
         # P4: L1-L3
@@ -76,7 +76,7 @@ async def main():
             X = [x for x in R if x["tri"] == tri and x["fin"] and x["seme"] <= 205]; d = [v for x in X for v in x["dur"]]
             dur = st.median(x["fin"] for x in X) / 60; vir = st.median(x["vir"] for x in X); raf = sum(x["nr"] for x in X) / max(1, sum(x["nb"] for x in X)); dr = st.median(d) if d else 0
             dv = [x["vin"] - x["vout"] for x in X if x["vin"] and x["vout"]]
-            chk("P4", len(X) == 5 and 9 <= dur <= 12 and vir >= 4,
+            chk("P4", len(X) == 5 and ((14 <= dur <= 17) if not tri else (9 <= dur <= 12)) and vir >= 4,
                 f"P4 {nome}: {len(X)} regate, durata mediana {dur:.1f} min, virate {vir}, bolina in raffica {100 * raf:.0f}% (solo riportata, il criterio è P4r), raffica sulla barca {dr} s (solo riportata); velocità dentro meno fuori {st.median(dv) if dv else 0:+.2f} nodi (solo riportata)")
         Y = [x for x in R if x["fin"]]; raf = sum(x["nr"] for x in Y) / max(1, sum(x["nb"] for x in Y))
         chk("P4r", len(Y) == 20 and 0.10 <= raf <= 0.4, f"P4r bolina in raffica su {len(Y)} regate (10 bastone, 10 triangolo, semi 201-210): {100 * raf:.1f}%")
