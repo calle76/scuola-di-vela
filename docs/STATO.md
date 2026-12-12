@@ -7,7 +7,7 @@
 ## Dove siamo
 
 - **1.4.31 (12 dic, voce 176 A, Ale: «sì la voglio»):** nelle regate lunghe a bastone, dopo la boa di bolina, la **boa di disimpegno** 50 m più a sinistra. Tutte le barche girano le due boe (300/300 due volte), primo arrivo +2,2-2,5%, nessun rivale fuori tempo. Accettati da Ale: contatti alle boe 3 → 4 in un gruppo, giri lenti dei rivali nelle regate leggere 43 → 46 su 600 regate. Le situazioni di spazio alla boa crescono del 55-65% (le boe sono due).
-- **Voce 92 ripresa e misurata (12 dic):** la Blu che cede al pilota dopo la boa. Con la correzione: giri di boa lenti dei rivali 8 → 2 e 7 → 3 su 1800, collaudo dei rivali 10 su 10 in tutti gli scenari e nei due browser, nessun fuori tempo, contatti +2,3% e −0,5% (`PROPOSTA-VOCE-92-BOA.md`). Non ancora nel gioco: prima il revisore e il giro dei collaudi; decide Ale.
+- **1.4.32 (12 dic, voce 92, Ale: «sì ok»):** il rivale non si ferma più a cedere dopo la boa. Giri di boa lenti dei rivali 8 → 2 e 7 → 3 (Chromium), 7 → 1 (Firefox); collaudo dei rivali 10 su 10 nei due browser. Accettati i ritorni sotto la boa 24 → 39 su 600 regate (brevi). Revisore fatto.
 - **Voce 180 parte 1 fatta:** il vecchio «non arrivati» contava i rivali dietro al pilota; `sperimentale/voce-180/chiusa.py` chiude le regate come il gioco (0 fuori tempo su 3600). Le altre misure col conto vecchio non hanno deciso niente; resta la parte 2 (revisore sugli esiti passati).
 - **Chiuse senza cambiare il gioco:** 182 (la tinta del lato forte non si riconosce; Ale: non deve rivelare il lato) e 137.
 - **1.4.30** (178): nelle regate a 8,5 nodi o meno un lato ha fino al 15% di vento in più. **1.4.29** (179): una regata su quattro del torneo a 6-8 nodi.

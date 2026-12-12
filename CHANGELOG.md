@@ -6,6 +6,15 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.32 — Il rivale non si ferma più a cedere dopo la boa (voce 92, Ale, 12 dic: «sì riprendi la 92»)
+
+- **Cosa cambia:** un rivale che arriva alla boa di bolina da sinistra, dopo averla girata una volta, non si mette più ad aspettare chi gli sta sopra: prima poteva fermarsi a cedere anche per mezzo minuto e perdere un minuto (regata di Ale del 12 dic: la Blu). Una riga di `sopraDaSinistra` in `js/regate.js` (interruttore `V92`; spento = 1.4.31, controllato al bit su 30 regate).
+- **Misure (`docs/PROPOSTA-VOCE-92-BOA.md`, «Ripresa»; giri 48994249229 e 48994256775, guardia 92001-92300 e conferma 92301-92600, mai guardati, regate intere chiuse come il gioco):** giri di boa dei rivali oltre 60 s 8 → 2 e 7 → 3 su 1800; rivali davvero fuori tempo 0 → 0 e 0 → 0; arrivo mediano dei rivali −1,1 e +0,1 s; contatti 216 → 221 (+2,3%) e 205 → 204. `collaudo_avversari1b` 10 su 10 in ogni scenario nei due browser (lo scenario 5 in Firefox era 7 su 10). Il «non arrivati» che l'aveva fermata il 28 nov contava i rivali dietro al pilota (voce 180).
+- **Revisore e controlli in più (`PROPOSTA-VOCE-92-BOA.md`):** in Firefox giri oltre 60 s 7 → 1, contatti 197 → 197. Stessa barca nella stessa regata: 11 dei 15 giri lenti tornano normali, 2 nuovi lenti (68 e 89 s). Ritorni al punto 2 sotto la boa dopo esserci già passati 24 → 39 su 600 regate (soglia ≤ 27: **non passa, accettato da Ale il 12 dic**): con la patch sono brevi (mediana 36 s contro 63 s, massimo 89 contro 164,5 s), 2 giri su 39 con due ritorni.
+- **Collaudi:** giri mirati con `sperimentale/voce-92/gioco1432.patch` (49001977500, 49001985957, 49002141534: i 7 scelti da `collaudi_da_lanciare.py`, più boa, giro di boa, torneo, stagione, finale, Deriva superata, avversari di Deriva, giri degli avversari, regate, esercizi di regata). Chromium tutto verde. Firefox: `avversari1b` scenario 5 ora passa (tolto da `tests/fallimenti_noti.txt`); `giri_avversari` G12 il noto di sempre, stesso segmento, 156 su 157 (voce aggiornata); in Firefox:
+- cambia al bit rispetto alla v1.4.17: regola18
+- cambia al bit rispetto alla v1.4.22: storico_rivali
+
 ## 1.4.31 — Boa di disimpegno nelle regate lunghe a bastone (voce 176 A, Ale, 12 dic: «sì la voglio»)
 
 - **Cosa cambia:** nelle regate lunghe a bastone (torneo e allenamento; non le regate brevi, le lezioni, gli esercizi e il triangolo) dopo la boa di bolina c'è una seconda boa, «di disimpegno», 50 m più a sinistra guardando il vento, alla stessa altezza; si lasciano a sinistra tutte e due, poi si scende in poppa all'arrivo. Testo della regata, freccia («Disimpegno»), scritte sulle boe, pannello («verso la boa di disimpegno»), avvisi del giro, distacchi e «dove hai perso» la conoscono. Interruttore `DISIMPEGNO` in `js/regate.js`; 50 m è il valore basso della fonte F186, ipotesi nostra.

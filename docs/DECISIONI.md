@@ -326,3 +326,4 @@ Da prendere **prima** di cominciare il livello a cui servono.
 
 - **12 dic 2026 — voce 182 non entra (Ale):** niente tinta del lato più ventoso: proporzionata non si vede, più forte del vero darebbe la soluzione a chi gioca. Costo per cambiarla: basso (patch `sperimentale/voce-182/tinta.patch`, da rimisurare).
 - **12 dic 2026 — boa di disimpegno nelle regate lunghe a bastone (176 A, Ale: «sì la voglio»):** accettata per realismo anche se gli scontri alla boa quasi non cambiano (A2 3 contro 4 su 300); accettati anche i giri di boa lenti dei rivali nelle regate leggere (oltre 60 s: 43 contro 46 su 600 regate). Costo per cambiarla: basso (interruttore `DISIMPEGNO`).
+- **12 dic 2026 — voce 92 entra (1.4.32, Ale: «sì ok»):** il rivale non si ferma più a cedere dopo la boa; accettati i ritorni sotto la boa 24 → 39 su 600 regate (soglia 27), che con la correzione sono brevi. Costo per cambiarla: basso (interruttore `V92`).

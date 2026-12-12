@@ -318,3 +318,6 @@ Cinque criteri (W3, A3, G3, L2, C4) avevano un numero chiamato «non arrivati» 
 
 ## Lo strumento va su GitHub prima del giro (voce 176, 12 dicembre 2026)
 Un giro «Misura» è partito con `--giri` ma con `chiusa.py` ancora solo sul PC: l'opzione è stata ignorata senza errori e il criterio C5 non è stato misurato; giro rifatto. **Cambio:** prima di lanciare, `git status` sugli strumenti usati dal giro; dopo, si controlla nella prima riga d'uscita che il campo nuovo ci sia. Da ora `chiusa.py` si ferma con un'opzione che non conosce.
+
+## Un contatore del meccanismo non misura il danno (voce 92, 12 dicembre 2026)
+Per i «rimbalzi» chiesti dal revisore ho contato i ritorni al punto 2 sotto la boa: ma tornare al punto 2 è proprio ciò che fa la correzione, quindi il conto doveva crescere. La soglia (≤ 27) è caduta (39) mentre il danno vero, il tempo perso, calava (mediana 63 → 36 s). **Cambio:** quando un criterio conta un evento, accanto si scrive anche quanto costa (secondi, posti) e la soglia va sul costo; il conto dell'evento resta solo riportato.
