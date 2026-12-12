@@ -3,6 +3,7 @@
 #   C1  per il pilota e un rivale sullo stesso lato (dopo il via), nei 60 s prima che il primo dei due finisca quel lato (boa girata
 #       o arrivo), la classifica dice «avanti» chi lo finisce per primo? Letture ogni 2 s, giuste con la classifica vecchia e con la nuova.
 #   C3  cambi di posto del pilota (letture ogni 2 s, dal via al suo arrivo), con la vecchia e con la nuova.
+# Dalla 1.4.33 (interruttore V183) vecchia e nuova sono quelle del gioco (V183 spento e acceso); prima rankNuovo() qui sotto.
 # Righe REG con i conti di ogni regata. Uso: python misura_c1.py --semi 183151-183160 --lungo
 import asyncio, json, os, pathlib, sys
 from playwright.async_api import async_playwright
@@ -26,7 +27,8 @@ NUOVO = r"""
     if (me.fin === null) sv.pilota(dt); sv.run(dt, 1); ns++;
     R.boats.forEach((b, i) => { if (b.leg !== legPrima[i] || (b.fin !== null && fineLato[i][b.leg] === undefined)){ fineLato[i][legPrima[i]] = fineLato[i][legPrima[i]] ?? R.t; if (b.fin !== null) fineLato[i][b.leg] = fineLato[i][b.leg] ?? R.t; legPrima[i] = b.leg; } });
     if (R.t < 0 || me.fin !== null || ns % 120) continue;
-    const rv = ranking(), rn = rankNuovo(), iv = rv.indexOf(me), inn = rn.indexOf(me);
+    let rv, rn; if (typeof V183 !== 'undefined'){ V183 = false; rv = ranking(); V183 = true; rn = ranking(); } else { rv = ranking(); rn = rankNuovo(); }
+    const iv = rv.indexOf(me), inn = rn.indexOf(me);
     if (pv !== null){ out.cambiV += iv !== pv; out.cambiN += inn !== pn; } pv = iv; pn = inn;
     R.boats.forEach((b, i) => { if (b.me || b.fin !== null || b.dnf || b.leg !== me.leg || me.leg < 1 || b.ocs || me.ocs) return;
       letture.push([+R.t.toFixed(1), i, me.leg, rv.indexOf(b) < iv ? 1 : 0, rn.indexOf(b) < inn ? 1 : 0]); });

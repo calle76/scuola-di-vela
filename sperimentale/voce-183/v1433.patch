@@ -42,10 +42,14 @@ index bd91473..f23d6aa 100644
    function freshState(x, y, h, sheet){
      const twa = norm180(env.twd - h);
 diff --git a/js/regate.js b/js/regate.js
-index c6558c4..2271a1d 100644
+index c6558c4..ffc50f6 100644
 --- a/js/regate.js
 +++ b/js/regate.js
-@@ -1992,8 +1992,13 @@
+@@ -1989,12 +1989,20 @@
+     if (me.fin !== null) return b.fin !== null ? me.fin - b.fin : null; // dopo il mio arrivo: i tempi d'arrivo, con le penalità
+     const pm = strada(me), pb = strada(b);
+     if (pm === null || pb === null) return null;
++    if (V183 && pb === pm){ const tb = quando(b, pb), tm = quando(me, pm); return tb === null || tm === null ? null : tm - tb; } /* 1.4.33 (voce 183): a pari strada (all'altezza di una boa la strada si ferma) conta chi ci e' arrivato prima; prima il distacco cresceva di 1 s al secondo */
      const t = pb >= pm ? quando(b, pm) : quando(me, pb);
      return t === null ? null : (pb >= pm ? 1 : -1) * (R.t - t);
    }
@@ -55,8 +59,12 @@ index c6558c4..2271a1d 100644
 +  let V183 = true;
    function ranking(){
 -    const score = b => b.dsq ? -2e6 : b.fin !== null ? 1e7 - b.fin : b.dnf ? -2e6 : (b.ocs ? -1e6 : b.leg * 1e4 - Math.hypot(b.S.x - targetOf(b).x, b.S.y - targetOf(b).y));
+-    return [...R.boats].sort((a, b) => score(b) - score(a));
 +    const score = b => { if (b.dsq) return -2e6; if (b.fin !== null) return 1e7 - b.fin; if (b.dnf) return -2e6; if (b.ocs) return -1e6;
 +      const s = V183 ? strada(b) : null; return s !== null ? 1e6 + s : b.leg * 1e4 - Math.hypot(b.S.x - targetOf(b).x, b.S.y - targetOf(b).y); };
-     return [...R.boats].sort((a, b) => score(b) - score(a));
++    const pari = (a, b) => { if (!V183 || a.fin !== null || b.fin !== null) return 0; const s = strada(a); if (s === null || s !== strada(b)) return 0;
++      const ta = quando(a, s), tb = quando(b, s); return ta === null || tb === null ? 0 : ta - tb; }; /* a pari strada, avanti chi ci e' arrivato prima (come il distacco) */
++    return [...R.boats].sort((a, b) => score(b) - score(a) || pari(a, b));
    }
    function raceResults(prev, tot){
+     const rank = ranking(), pos = rank.indexOf(R.boats[0]) + 1;
