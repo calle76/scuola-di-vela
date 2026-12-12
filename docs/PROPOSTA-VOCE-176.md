@@ -55,3 +55,18 @@ Via di Ale il 12 dic. Boa **1a** a 50 m a sinistra della boa 1 guardando il vent
 - Semi: guardia 177001-177300, conferma 177301-177600 (mai guardati); 10 e 12 nodi alternati come nel torneo. Strumento: le regate intere della voce 168 (`misura_intere.py`).
 - Poi: pannello a 1360x650, collaudi scelti da `collaudi_da_lanciare.py` su GitHub, revisore a contesto pulito.
 - **Precisato prima di misurare:** lo strumento è `sperimentale/voce-176/misura_disimpegno.py` (regate intere col pilota, **solo regate a bastone**: nel torneo le dispari sono triangoli, dove non cambia niente). A2 conta i contatti dopo il via con una delle due barche a meno di 13,6 m (tre lunghezze) dalla boa 1 **o dal punto dove sta la 1a**, misurati dalle posizioni delle barche: lo stesso metro con e senza la boa. N0 si misura con `v176a_n0.patch` (stesso codice, senza l'aggancio che accende la boa): arrivi identici al bit al gioco di oggi.
+
+## Tappa A: esito sui semi di guardia (12 dicembre 2026) — non entra
+
+Giri: guardia 48919419231 (un pezzo del gioco di oggi fallito su GitHub, semi 177151-177180, rifatto nel giro 48921720626 sulla 1.4.28, che ha le regate identiche alla 1.4.27); N0 48921723437. 300 regate a bastone per parte, 10 e 12 nodi.
+
+| Criterio | Oggi | Con la boa di disimpegno | |
+| --- | --- | --- | --- |
+| A0 tutte le arrivate hanno girato tutte le boe (e la 1a c'è) | 300 su 300, 1 boa | 300 su 300, 2 boe | passa |
+| A1 arrivo del primo (≤ +5%) | 603,5 s | 616,5 s (+2,2%) | passa |
+| A2 contatti a meno di 13,6 m dalle boe di bolina (non oltre oggi) | 3 | 4 | **non passa** |
+| A3 rivali non arrivati (≤ +5%) | 277 | 315 (+13,7%) | **non passa** |
+| A4 pilota non arrivato | 0 | 0 | passa |
+| N0 boa spenta: regate identiche al bit | — | 300 su 300 | passa |
+
+**Non si fa la conferma: la tappa A non entra.** Lettura (non misura): (1) **il problema che la boa risolve nel gioco quasi non c'è**: 3 contatti alla boa di bolina in 300 regate con 4 barche, quindi A2 non può mostrare un miglioramento (3 contro 4 è rumore); (2) tutti i non arrivati, con e senza boa, sono rivali ancora in poppa quando la regata si chiude (nessuno resta alla 1a); i rivali arrivati hanno lo stesso distacco dal primo (11,6 contro 11,9 s); il criterio A3 è lo stesso che ha fermato la 178 e reagisce a ogni regata più lunga di qualche secondo; (3) i debiti di regola 18 salgono da 765 a 1185 (una zona in più). **Decisione per Ale:** la boa di disimpegno serve qui solo al realismo del percorso; tenerla spenta, o accettarla anche se i rivali fuori tempo crescono? Prima di riprovare andrebbe guardato perché la finestra d'arrivo scarta più rivali quando la regata si allunga (vale anche per la 178).
