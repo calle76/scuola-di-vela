@@ -18,10 +18,9 @@
 
 ## Cosa aspetta Ale
 
-- **Albero di lavoro:** le modifiche della 175 sono ancora nei file `js/` e in `tests/collaudo_suoni.py`, senza commit (il ripristino automatico non è stato permesso). Per toglierle: `git checkout -- CHANGELOG.md js/ tests/collaudo_suoni.py`.
-- **175:** ritarare la schiuma (piena al +8%) e riprovare su semi nuovi, oppure tenere solo il fruscio?
-- **176:** via alla tappa A (boa di disimpegno)? Per la B: cancello o no, quante regate.
-- **178:** si vogliono regate a 6-8 nodi nel torneo? Solo allora ha senso riprovarla.
+- **175:** seconda prova in corso (schiuma piena al +8%, Ale 12 dic).
+- **176:** via alla tappa A dato il 12 dic; per la B (cancello) decide Ale.
+- **178:** Ale (12 dic): una regata su quattro a 6-8 nodi (voce 179), poi si riprova.
 - **1.4.27 da provare giocando:** salti più lenti e giornate di vento si riconoscono?
 - **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md` (cancello, raffica in poppa).
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo).
