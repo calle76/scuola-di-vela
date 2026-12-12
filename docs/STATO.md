@@ -2,31 +2,32 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 11 dicembre 2026 (gioco alla **1.4.27**, tag `v1.4.27`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 12 dicembre 2026 (gioco alla **1.4.27**, tag `v1.4.27`, invariato). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **11 dic, giornata intera sul vento e sulla partenza:** 1.4.24 (momento decisivo), **1.4.25** (i rivali non si bloccano prima del via), **1.4.26** (salti più lenti nelle regate lunghe), **1.4.27** (giornate di vento: dal mare, da terra, come oggi, che gira; testo prima della regata). Misure su tre posti veri (F183-F185): `PROPOSTA-VENTO-VERO.md`, `PROPOSTA-GIORNATE-DI-VENTO.md`.
-- **137 tappa 3 (lato con più vento) chiusa, non entra** (§21-22 di `PROPOSTA-VENTO-SUL-CAMPO.md`): né le raffiche spostate né un lato col 6-15% di vento in più danno un vantaggio (C7 49-56% contro 60). Causa letta: di bolina a 10-12 nodi più vento dà solo +2-5% di velocità e il pilota non stringe di più. **Domanda aperta per la fisica e il velista:** la pressione di bolina vale di più nelle derive vere?
-- **Raffica in poppa** (domanda di Ale): misurata, +17-18% di velocità entro 5 s, come la fisica; non si sente perché la barca sbanda poco (voce 175). Il primo numero (+10%) era un mio errore (venti mescolati): lezione in `METODO.md`.
-- **Voci nuove:** 175 (far sentire la raffica in poppa), 176 (cancello di poppa e boa di disimpegno), 177 (controlli contro gli errori che Claude non vede, dal talk di L. Tan). **Prossima: 177**, poi 175, 176 e 178 (lato con più vento a 6-8 nodi) (Ale, 11 dic).
-- **Collaudo `registrazioni_ricche`:** era rosso dalla 1.4.25 e non lanciato; corretto nella 1.4.26 (24 regate, minimo 5 partenze rinviate).
-- **Regate di Ale del 10 dic** (1° in tutte e cinque): giuria giusta (`OSSERVAZIONI-GIOCANDO.md`, fine). Pagina per il velista: https://calle76.github.io/scuola-di-vela/domande-velista.html
-- **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
-- **Fermi o lasciati così (Ale):** oss. 147 e 150; voce 87 con la 88 (onde); 137 tappe 2 e 3 non entrate; 168 non entrata.
+- **12 dic, lavoro da solo (via di Ale dell'11):** nessuna versione nuova; il gioco resta la 1.4.27.
+- **177 a-c fatte:** `tests/collaudi_da_lanciare.py` (sceglie i collaudi dal diff), revisore a contesto pulito (`REVISORE.md`, trova errori veri nei casi passati e in quelli nuovi), `tests/controllo_testi.js` negli otto controlli a ogni push. La d resta in lista.
+- **175 non entra, per poco** (`PROPOSTA-VOCE-175.md`): fruscio del vento nella raffica in poppa passa largo; schiuma nella scia 0,387 contro 0,4 a 10 nodi su 26 entrate mai guardate (regola scritta prima). Le modifiche sono in `sperimentale/voce-175/v175.patch`.
+- **178 non entra** (§23 di `PROPOSTA-VENTO-SUL-CAMPO.md`): a 6-8 nodi il lato più ventoso conviene (C7 60,9% e 61,6% in conferma) ma i rivali non arrivati crescono del 9,3% (soglia 5%). Nel gioco non ci sono regate sotto gli 8 nodi.
+- **176 solo fonti e proposta** (`PROPOSTA-VOCE-176.md`, F186-F187): disimpegno a 50 m (tappa A), cancello di 40 m con due giri (tappa B).
+- **Lezione nuova** in `METODO.md`: contare gli eventi, non i campioni.
+- **Giro completo del 12 dic** (48896783916, sulla 1.4.27): un solo rosso, `collaudo_registro` caso «contatto» in Firefox (non deterministico, già descritto in `COLLAUDI.md`); rilanciato da solo (48907119995) verde in Chromium e Firefox. Gli altri rossi sono noti o solo misure di tempo.
+- **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto e giornate di vento, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
+- **Fermi o lasciati così (Ale):** oss. 147 e 150; voce 87 con la 88 (onde); 137 tappe 2 e 3 e 168 non entrate.
 
 ## Cosa aspetta Ale
 
-- **1.4.27 da provare giocando:** una regata lunga a testa: i salti più lenti e le giornate (dal mare, da terra) si riconoscono? i rivali partono meglio?
-- **Nome del velista:** tolto dai documenti l'11 dic (resta nella storia di git).
-- **Dopo l'11 dic non c'è stato un giro completo:** farlo a fine blocco (l'ultimo, 9 dic sera, 48331805993).
-- **Premi del torneo:** Ale continua a guardarli (mancanza del 9 dic non riprodotta).
+- **Albero di lavoro:** le modifiche della 175 sono ancora nei file `js/` e in `tests/collaudo_suoni.py`, senza commit (il ripristino automatico non è stato permesso). Per toglierle: `git checkout -- CHANGELOG.md js/ tests/collaudo_suoni.py`.
+- **175:** ritarare la schiuma (piena al +8%) e riprovare su semi nuovi, oppure tenere solo il fruscio?
+- **176:** via alla tappa A (boa di disimpegno)? Per la B: cancello o no, quante regate.
+- **178:** si vogliono regate a 6-8 nodi nel torneo? Solo allora ha senso riprovarla.
+- **1.4.27 da provare giocando:** salti più lenti e giornate di vento si riconoscono?
+- **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md` (cancello, raffica in poppa).
 - **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`, in fondo).
-- **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti): tipo A bastone, sul punteggio, 4 barche, 2 a testa (voce 2); tipo B triangolo, giri, 6 barche, 3 a testa (regola 18, Z7). Tasto M sui momenti alla boa, scaricare dopo ogni regata (restano le ultime 5), a mano una riga per ogni M e chi ha giocato.
-- **Lucio:** il finale dell'oss. 135 e rileggere la lezione 11 (testo del messaggio dato ad Ale il 28 nov).
-- **Fonti:** le pagine utili di https://www.racingrulesofsailing.org/ (regole 11, 15, 16, 18) in `fonti-pdf/`.
-- **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 1° dic, 9:21, con `fonti-pdf/`; dopo ci sono i PDF di `fonti-pdf/vento-137b/` e `partenze-114a/`).
-- **Idea di Ale non in lista (25 nov):** i rivali guardano l'ingaggio, non solo la distanza, prima di virare.
+- **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti): tipo A bastone e tipo B triangolo come da voce 2; tasto M sui momenti alla boa, una riga a mano per ogni M.
+- **Lucio:** il finale dell'oss. 135 e la lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 1° dic).
+- **Idea di Ale non in lista (25 nov):** i rivali guardano l'ingaggio prima di virare.
 
 **Mappa del gioco** (pagina per Ale, stesso link, si aggiorna a ogni fine blocco insieme a questa pagina): https://claude.ai/artifact/FUqqri6oT1ZyJmGSst3HS4
 
