@@ -378,3 +378,6 @@ In `corto.js` le classifiche con molti pari merito (somme di posti da 1 a 4) si 
 
 ## Un prototipo che riusa una simulazione si controlla al bit contro di essa, e si guarda in fotografia (voce 185, 13 dicembre 2026)
 Il prototipo di carta riscrive `corto.js` a passi: il confronto di tutte le carriere al bit, con un mutante che deve essere trovato, garantisce che il giocatore veda gli stessi numeri misurati. Il collaudo automatico passava, ma solo le fotografie hanno mostrato il riassunto di fine anno che ripeteva il diario e nascondeva il titolo. Applicato: per ogni pagina nuova da giocare, almeno tre fotografie guardate prima di consegnarla.
+
+## Il giocatore automatico deve poter usare quello che si misura (voce 185, 13 dicembre 2026, sera)
+S2 («osare rende») non passava con nessuna variante: il medio «ambizioso» vuole solo il timone e rifiutava il 70% delle porte vinte (da prodiere), quindi il premio non arrivava mai. Trovato solo seguendo le carriere una per una, dopo tre giri di varianti. Applicato: prima di misurare un premio, si conta su pochi semi quante volte il profilo scelto lo raccoglie davvero; se lo rifiuta per costruzione, si cambia profilo prima di guardare i risultati.

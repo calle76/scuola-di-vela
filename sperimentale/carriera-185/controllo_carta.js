@@ -38,7 +38,7 @@ esito('P1', p1.n > 0 && p1.uguali === p1.n && p1m.uguali < p1m.n,
 const TIPI_CAUSA = {
   circolo: /circolo ti iscrive/, barca: /è tua: ti richiamano/, squadra: /Una squadra .* ti cerca/, sponsor: /Uno sponsor ti offre/,
   notato: /hai vinto il titolo .* l'anno scorso|sei fra i più conosciuti/, fortuna: /^Fortuna:/,
-  prova: /regata di prova/, prestito: /Serve un prodiere/, trofeo: /trofeo/, rimedio: /farti notare/,
+  porta: /^Porta:/, albo: /^Albo:/, aperta: /ti avevano promesso il posto/, portaAperta: /La porta è aperta/, vinto: /Trofeo vinto/,
   sfortuna: /^Sfortuna:/, mollata: /hai mollato la tua barca/, persa: /perdi la barca/, mondo: /^Il mondo:/,
 };
 const contaCause = Object.fromEntries(Object.keys(TIPI_CAUSA).map((k) => [k, 0]));

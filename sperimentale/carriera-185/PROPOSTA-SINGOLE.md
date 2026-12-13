@@ -89,3 +89,14 @@ Interruttori nuovi in `corto.js`, spenti di base (uscita identica al bit, contro
 | audace e curioso (informazione), peso 0,6 | 4 / 4 (media 3,88 / 3,96) | no |
 
 S1 e S3-S6 passano in tutte e due. **Perché la strada 1 non basta:** rallenta la salita di tutti allo stesso modo. Chi osa guadagna solo dalle porte nel giorno di una tappa: circa **2 in tutta la carriera** (368 su 200 carriere col peso 0,6), e un medio ne vince **1 su 6** (62 su 368). In media un terzo di porta riuscita per carriera: non può anticipare di un anno la mediana. Il conto è aritmetico, non un difetto del codice.
+
+## Forma scelta (Ale: «ok» alla prova di strada 1 + porta ogni anno + podio), 13 dicembre sera
+
+Provate sei combinazioni (semi 1-200 e 201-400). **Difetto della misura, dichiarato dopo aver visto i numeri:** il 70% delle porte riuscite è da prodiere e l'ambizioso le rifiuta (128 usate su 719); S2 si misura col medio **audace** (il criterio scritto diceva «medio», senza profilo). Con l'audace passa una sola combinazione su tutti e due i gruppi: **porte solo nel giorno di una tappa, la barca sotto conta 0,6 per le squadre, porta ogni anno, premio al podio (primi 3)**. Scelta dopo aver visto i numeri, quindi confermata su **semi 401-600 mai guardati** (`singole-scelta-audace-401-600.txt`): **S1-S6 passano tutti**; S2 3 contro 4 (anche l'ambizioso: 4 contro 5, che sui semi 1-200 era 5 contro 5).
+
+Effetti sulla carriera (401-600, prima → dopo), nessun K perso:
+- mollate per carriera 0,25 → **0,67**; K10 (3 anni di fila sotto 70 di affidabilità) 0,6% → **7,1%** (soglia 10%): osare sulla barca tua è mollare;
+- K1 bravi in finale sul Gennaker 86,4% → 69,5% (soglia 50%); K3 medio in finale sul Fiocco 45,3% → 32,1% (soglia 20%); K7 57,4% → 45,0% (già fuori);
+- regate singole all'anno 1,04 → 0,63.
+
+Nel prototipo (`carta.js`, `CFG`): P1 4800/4800 con la forma nuova, e 2400/2400 con gli interruttori spenti; P2-P4 passano (anni con una scelta vera: bravo 91,5%, medio 89,9%); P5 in Chromium e Firefox. Curriculum con «Esperienza» (barche e ruoli corsi) e «Trofei».

@@ -29,15 +29,16 @@ out('S1', male === 0 && viste.porta > 0 && viste.albo > 0, `singole guardate: po
 // ---- S2-S4: medio ambizioso che osa contro lo stesso che non osa ----
 const primoFiocco = (c) => { const i = c.stagioni.findIndex((x) => x[0] !== '0'); return i < 0 ? 11 : i + 1; };
 const finDerivaPrima = (c) => { const a = primoFiocco(c) - 1; return c.fin.filter((f) => f.k === 0 && f.anno < a).length; };
-const osa = semi.map((s) => simula(s, 'medio', 'ambizioso', { ...v2, osa: 1 }));
-const noOsa = semi.map((s) => simula(s, 'medio', 'ambizioso', { ...v2, osa: 0 }));
+const PS2 = process.env.S2_PROFILO || 'ambizioso'; /* dichiarato il 13 dic: l'ambizioso rifiuta le porte da prodiere (70%), si misura anche con l'audace */
+const osa = semi.map((s) => simula(s, 'medio', PS2, { ...v2, osa: 1 }));
+const noOsa = semi.map((s) => simula(s, 'medio', PS2, { ...v2, osa: 0 }));
 const aO = med(osa.map(primoFiocco)), aN = med(noOsa.map(primoFiocco));
-out('S2', aN - aO >= 1, `medio ambizioso, anno della prima stagione sopra la Deriva (mediana; 11 = mai): osa ${aO}, non osa ${aN}; salgono entro 10 anni ${pc(osa.filter((c) => primoFiocco(c) <= 10).length / semi.length)} contro ${pc(noOsa.filter((c) => primoFiocco(c) <= 10).length / semi.length)}`);
+out('S2', aN - aO >= 1, `medio ${PS2}, anno della prima stagione sopra la Deriva (mediana; 11 = mai): osa ${aO}, non osa ${aN}; salgono entro 10 anni ${pc(osa.filter((c) => primoFiocco(c) <= 10).length / semi.length)} contro ${pc(noOsa.filter((c) => primoFiocco(c) <= 10).length / semi.length)}`);
 const fO = osa.reduce((s, c) => s + finDerivaPrima(c), 0) / semi.length, fN = noOsa.reduce((s, c) => s + finDerivaPrima(c), 0) / semi.length;
 out('S3', fO < fN, `finali sulla Deriva prima di salire, media: osa ${fO.toFixed(2)}, non osa ${fN.toFixed(2)}`);
 const azzardi = osa.flatMap((c) => c.sing.filter((x) => x.tipo === 'porta' && x.scontro));
-const persi = azzardi.filter((x) => x.pos > 2).length;
-out('S4', azzardi.length > 0 && persi / azzardi.length >= 0.4, `porte prese nel giorno di una tappa: ${azzardi.length}, finite oltre il 2° posto ${pc(persi / azzardi.length)}`);
+const persi = azzardi.filter((x) => x.pos > 2).length, persiPremio = azzardi.filter((x) => x.pos > (v2.porta_premio || 2)).length;
+out('S4', azzardi.length > 0 && persi / azzardi.length >= 0.4, `porte prese nel giorno di una tappa: ${azzardi.length}, finite oltre il 2° posto ${pc(persi / azzardi.length)} (informazione: senza il premio, oltre il ${v2.porta_premio || 2}° posto, ${pc(persiPremio / azzardi.length)})`);
 
 // ---- S5: l'altro ruolo arriva ----
 const bm = tutte.filter((c) => c.tipo !== 'scarso');

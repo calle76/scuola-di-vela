@@ -146,8 +146,8 @@ function simula(seme, tipo, profilo, cfg) {
     const finestra = (...p) => 1 + Math.floor(sub(30, anno, ...p)() * 10);
     if (V2) {
       /* porte: la prova di prima, più il prestito di prima solo verso l'alto; possono cadere su una tappa */
-      if (ks < 2 && sub(20, anno)() < 0.5) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'porta', w: finestra(1) }); }
-      for (const k of [1, 2]) if (k > ks && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'porta', w: finestra(2, k) });
+      if (ks < 2 && sub(20, anno)() < (cfg.p_porta !== undefined ? cfg.p_porta : 0.5)) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'porta', w: cfg.porta_tappa ? TAPPE[Math.floor(sub(30, anno, 1)() * 4)] : finestra(1) }); }
+      for (const k of [1, 2]) if (k > ks && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'porta', w: cfg.porta_tappa ? TAPPE[Math.floor(sub(30, anno, 2, k)() * 4)] : finestra(2, k) });
       /* albo: trofeo sulla barca della stagione, nell'altro ruolo dove c'è, mai su una tappa */
       const LIBERE = [1, 3, 5, 6, 8, 10];
       if (sub(23, anno)() < 0.4) { const ra = ks > 0 ? 1 - rr : 0; sing.push({ k: ks, r: ra, tipo: 'albo', w: LIBERE[Math.floor(sub(30, anno, 3)() * LIBERE.length)] }); }
@@ -179,7 +179,7 @@ function simula(seme, tipo, profilo, cfg) {
         conta(s.k, s.r, 1); aggiorna(s.k, s.r, 100 - 70 * (posRep - 1) / RIVALI_SINGOLA, 0.15);
         R.singole++; A.singole++; if (pos <= 2) R.notato++;
         R.sing.push({ tipo: s.tipo, k: s.k, r: s.r, anno, w, scontro, pos, ks, rr });
-        if (V2 && s.tipo === 'porta' && pos <= 2) portaAnno[s.k][s.r] = anno;
+        if (V2 && s.tipo === 'porta' && pos <= (cfg.porta_premio || 2)) portaAnno[s.k][s.r] = anno;
         if (V2 && s.tipo === 'albo' && pos === 1) R.trofei++;
         if (scontro) salta = true;
       }

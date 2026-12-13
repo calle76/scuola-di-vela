@@ -79,7 +79,7 @@ const C = window.Carta;
 const $ = (id) => document.getElementById(id);
 const md = (s) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const TIPO_OFF = { circolo: 'il circolo', barca: 'la tua barca', squadra: 'squadra', sponsor: 'sponsor' };
-const TIPO_SING = { prova: 'regata di prova', prestito: 'prestito', trofeo: 'trofeo', rimedio: 'per farsi notare' };
+const TIPO_SING = { porta: 'porta: regata di prova', albo: 'albo: trofeo', prova: 'regata di prova', prestito: 'prestito', trofeo: 'trofeo', rimedio: 'per farsi notare' };
 let gen = null, ultimo = null, R = null, seme = 0, talento = 'medio', scelte = [], diarioVisto = 0;
 
 function nomeOff(o) { return `${C.BARCHE[o.k]}, da ${C.RUOLO[o.r]}`; }
@@ -141,7 +141,7 @@ function calendario(cal, ora) {
   const tf = f === 'fuori' ? 'non ci sei' : f === 'dentro' ? '<b style="display:inline;color:#9c5d00">ci sei!</b>' : f && f.pos === 1 ? '<strong>titolo!</strong>' : f ? `${f.pos}° di 6` : 'i primi 6';
   caselle.push(`<div class="fin ${f === 'dentro' ? 'dentro' : f ? 'fatta' : ora === 4 ? 'ora' : ''}"><b>Finale</b>${tf}</div>`);
   const cl = cal.classifica;
-  const nota = cl == null ? 'Il campionato non è ancora cominciato.' : `Classifica: <b>${cl}° su 16</b> · in finale vanno i primi 6${f ? '' : cl <= 6 ? ' (per ora ci sei)' : ` (ti mancano ${cl - 6} posti)`}.`;
+  const nota = cl == null ? 'Il campionato non è ancora cominciato.' : `Classifica: <b>${cl}° su 16</b> · in finale vanno i primi 6${f ? '' : cl <= 6 ? ' (per ora ci sei)' : ` (ti ${cl - 6 === 1 ? 'manca 1 posto' : `mancano ${cl - 6} posti`})`}.`;
   return `<div class="cal">${caselle.join('')}</div><p class="calnota">Stagione ${C.sul(cal.ks)}, da ${C.RUOLO[cal.rr]}. ${nota}</p>`;
 }
 function momento(w, scontro) {
@@ -225,7 +225,7 @@ function disegnaDiario() {
 }
 
 function disegnaCv(cv) {
-  $('cv').innerHTML = `<table class="fasce"><tr><td>Risultati</td><td><b>${cv.risultati}</b></td></tr><tr><td>Affidabilità</td><td><b>${cv.affidabilita}</b></td></tr></table>
+  $('cv').innerHTML = `<table class="fasce"><tr><td>Risultati</td><td><b>${cv.risultati}</b></td></tr><tr><td>Affidabilità</td><td><b>${cv.affidabilita}</b></td></tr><tr><td>Esperienza</td><td>${cv.esperienza || '-'}</td></tr><tr><td>Trofei</td><td>${cv.trofei}</td></tr></table>
     <p class="nota" style="margin:6px 0 0">Mancano ancora correttezza, costanza e preparazione: senza regate vere non si misurano.</p>`;
 }
 function disegnaNumeri(n) {
