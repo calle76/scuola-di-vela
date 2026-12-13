@@ -100,3 +100,6 @@ Effetti sulla carriera (401-600, prima → dopo), nessun K perso:
 - regate singole all'anno 1,04 → 0,63.
 
 Nel prototipo (`carta.js`, `CFG`): P1 4800/4800 con la forma nuova, e 2400/2400 con gli interruttori spenti; P2-P4 passano (anni con una scelta vera: bravo 91,5%, medio 89,9%); P5 in Chromium e Firefox. Curriculum con «Esperienza» (barche e ruoli corsi) e «Trofei».
+
+## La fortuna diventa una regata (Ale, 13 dicembre sera)
+Ale, al primo anno, ha preso la fortuna ed è finito una stagione intera sul Fiocco senza aver mai corso: «dovrebbe arrivare una regata come proposta per farmi notare per l'anno dopo, non una stagione nel Fiocco»; «un conto è UNA regata». Interruttore `fortuna_singola`: la fortuna è una regata sola sulla barca sopra, mai nel giorno di una tappa; fra i primi 3 su 6, il posto lassù l'anno dopo (come la porta). Semi 601-800, mai guardati (`singole-fortuna-audace-601-800.txt`): S1-S6 passano (S2: osa 4, non osa 5); nessun K perso; mollate per carriera 0,70, K10 6,5%. Prototipo: P1 4800/4800, P2-P5 passano.

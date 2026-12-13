@@ -17,7 +17,8 @@ for (const s of semi) for (const t of ['bravo', 'medio', 'scarso']) for (const p
 for (const c of tutte) for (const x of c.sing) {
   viste[x.tipo] = (viste[x.tipo] || 0) + 1;
   let m = null;
-  if (x.tipo !== 'porta' && x.tipo !== 'albo') m = 'tipo vecchio';
+  if (!['porta', 'albo', 'fortuna'].includes(x.tipo)) m = 'tipo vecchio';
+  else if (x.tipo === 'fortuna' && (x.k <= x.ks || x.scontro)) m = 'fortuna non sopra o su una tappa';
   else if (x.k < x.ks) m = 'barca sotto';
   else if (x.tipo === 'porta' && x.k === x.ks) m = 'porta sulla barca della stagione';
   else if (x.tipo === 'albo' && x.ks > 0 && x.r === x.rr) m = 'albo nello stesso ruolo su Fiocco o Gennaker';

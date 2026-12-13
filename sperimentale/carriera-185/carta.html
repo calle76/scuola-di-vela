@@ -79,7 +79,7 @@ const C = window.Carta;
 const $ = (id) => document.getElementById(id);
 const md = (s) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const TIPO_OFF = { circolo: 'il circolo', barca: 'la tua barca', squadra: 'squadra', sponsor: 'sponsor' };
-const TIPO_SING = { porta: 'porta: regata di prova', albo: 'albo: trofeo', prova: 'regata di prova', prestito: 'prestito', trofeo: 'trofeo', rimedio: 'per farsi notare' };
+const TIPO_SING = { fortuna: 'fortuna: una regata', porta: 'porta: regata di prova', albo: 'albo: trofeo', prova: 'regata di prova', prestito: 'prestito', trofeo: 'trofeo', rimedio: 'per farsi notare' };
 let gen = null, ultimo = null, R = null, seme = 0, talento = 'medio', scelte = [], diarioVisto = 0;
 
 function nomeOff(o) { return `${C.BARCHE[o.k]}, da ${C.RUOLO[o.r]}`; }

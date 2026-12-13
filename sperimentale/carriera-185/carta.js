@@ -31,7 +31,7 @@
   const RIVALI_SINGOLA = 5; /* come corto.js: regata singola da 6 barche */
   const PROFILI = ['ambizioso', 'audace', 'prudente', 'stabile', 'completista', 'curioso', 'caso', 'derivista'];
   const TIPI = ['bravo', 'medio', 'scarso'];
-  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600 */
+  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600 */
 
   function corsa(bravure, rng, nRegate) {
     const tot = bravure.map(() => 0);
@@ -154,9 +154,11 @@
           cause.push(sponsor ? `Uno sponsor ti offre il timone di una barca del Gennaker: ${perche}.` : `Una squadra ${del(k)} ti cerca come ${RUOLO[r]}: ${perche}.`);
         }
       }
+      let fortunaS = null; /* Ale, 13 dic: la fortuna porta una regata sola sulla barca sopra, non una stagione */
       if (sub(13, anno)() < cfg.p_fortuna) {
         const top = Math.max(0, ...[0, 1, 2].filter((k) => reg[k][0] + reg[k][1] > 0 || mia[k]));
         const kf = Math.min(2, top + 1);
+        if (V2 && cfg.fortuna_singola) { if (top < 2 && !mia[kf]) fortunaS = { k: kf, r: sub(15, anno)() < 0.5 ? 0 : 1, tipo: 'fortuna' }; } else
         if (top < 2 && !mia[kf]) {
           const rf = sub(15, anno)() < 0.5 ? 0 : 1;
           off.push({ k: kf, r: rf, tipo: kf === 2 && rf === 0 ? 'sponsor' : 'squadra', fortuna: true });
@@ -198,6 +200,7 @@
         /* albo: trofeo sulla barca della stagione, nell'altro ruolo dove c'è, mai su una tappa */
         const LIBERE = [1, 3, 5, 6, 8, 10];
         if (sub(23, anno)() < 0.4) { const ra = ks > 0 ? 1 - rr : 0; sing.push({ k: ks, r: ra, tipo: 'albo', w: LIBERE[Math.floor(sub(30, anno, 3)() * LIBERE.length)] }); }
+        if (fortunaS && fortunaS.k > ks) sing.push({ ...fortunaS, w: LIBERE[Math.floor(sub(30, anno, 4)() * LIBERE.length)] });
       } else if (ks < 2 && sub(20, anno)() < 0.5) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'prova', w: finestra(1) }); }
       if (!V2) for (const k of [1, 2]) if (k !== ks && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'prestito', w: finestra(2, k) });
       if (!V2 && sub(23, anno)() < 0.4) {
@@ -217,6 +220,7 @@
           const vale = (x) => ` **A cosa serve:** solo alla tua reputazione ${sul(x.k)} da ${RUOLO[x.r]}, che decide le offerte dell'anno dopo; pesa la metà di una tappa, e se va male la abbassa. Non è più facile di una tappa: i rivali sono dello stesso campionato.`;
           const premio = cfg.porta_premio || 2;
           const causeS = qui.map((x) => x.tipo === 'porta' ? `Porta: una barca ${del(x.k)} ti invita a una regata di prova, da ${RUOLO[x.r]}${reg[x.k][x.r] === 0 ? ' (la prima volta in questo ruolo lassù)' : ''}. **Se arrivi fra i primi ${premio} su 6, l'anno prossimo il posto ${sul(x.k)} da ${RUOLO[x.r]} è tuo.** Contro rivali ${del(x.k)}, più forti di quelli che conosci.`
+            : x.tipo === 'fortuna' ? `Fortuna: un ${RUOLO[x.r]} ${del(x.k)} si è ritirato all'improvviso e serve qualcuno per una regata: chiamano te. Non è merito tuo, è un colpo di fortuna. **Se arrivi fra i primi ${premio} su 6, l'anno prossimo il posto ${sul(x.k)} da ${RUOLO[x.r]} è tuo.** Non cade nel giorno di una tappa.`
             : x.tipo === 'albo' ? `Albo: il trofeo ${del(x.k)}, da ${RUOLO[x.r]}${x.r !== rr ? `, l'altro ruolo, senza lasciare la stagione${reg[x.k][x.r] === 0 ? ' (la prima volta)' : ''}` : ''}. **Se lo vinci, va nell'albo e nel curriculum.** Non cade mai nel giorno di una tappa.`
             : (x.tipo === 'prova' ? `Una barca ${del(x.k)} ti invita a una regata di prova, da ${RUOLO[x.r]}: ti hanno notato.`
             : x.tipo === 'prestito' ? `Serve un prodiere ${sul(x.k)} per una regata: ti chiamano in prestito.`
@@ -231,12 +235,13 @@
           conta(s.k, s.r, 1); aggiorna(s.k, s.r, 100 - 70 * (posRep - 1) / RIVALI_SINGOLA, 0.15);
           R.singole++; A.singole++; if (pos <= 2) R.notato++;
           R.sing.push({ tipo: s.tipo, k: s.k, r: s.r, anno, w, scontro, pos, ks, rr });
-          if (V2 && s.tipo === 'porta' && pos <= (cfg.porta_premio || 2)) portaAnno[s.k][s.r] = anno;
+          if (V2 && s.tipo === 'fortuna') R.fortune++;
+        if (V2 && (s.tipo === 'porta' || s.tipo === 'fortuna') && pos <= (cfg.porta_premio || 2)) portaAnno[s.k][s.r] = anno;
           if (V2 && s.tipo === 'albo' && pos === 1) R.trofei++;
-          const nomeS = { porta: 'Regata di prova (porta)', albo: 'Trofeo (albo)', prova: 'Regata di prova', prestito: 'Regata in prestito', trofeo: 'Trofeo', rimedio: 'Regata per farsi notare' }[s.tipo];
-          const esito = s.tipo === 'porta' ? (pos <= (cfg.porta_premio || 2) ? ` **La porta è aperta:** l'anno prossimo il posto ${sul(s.k)} da ${RUOLO[s.r]} è tuo.` : ' La porta resta chiusa.')
+          const nomeS = { fortuna: 'Regata di fortuna', porta: 'Regata di prova (porta)', albo: 'Trofeo (albo)', prova: 'Regata di prova', prestito: 'Regata in prestito', trofeo: 'Trofeo', rimedio: 'Regata per farsi notare' }[s.tipo];
+          const esito = s.tipo === 'porta' || s.tipo === 'fortuna' ? (pos <= (cfg.porta_premio || 2) ? ` **La porta è aperta:** l'anno prossimo il posto ${sul(s.k)} da ${RUOLO[s.r]} è tuo.` : ' La porta resta chiusa.')
             : s.tipo === 'albo' ? (pos === 1 ? ' **Trofeo vinto: va nell\'albo.**' : '') : (pos <= 2 ? ' Ti hanno notato.' : '');
-          scrivi(`${nomeS} ${sul(s.k)} da ${RUOLO[s.r]}: ${pos}° su 6 barche.` + esito, pos <= 2 || (s.tipo === 'porta' && pos <= (cfg.porta_premio || 2)) ? 1 : 0);
+          scrivi(`${nomeS} ${sul(s.k)} da ${RUOLO[s.r]}: ${pos}° su 6 barche.` + esito, pos <= 2 || ((s.tipo === 'porta' || s.tipo === 'fortuna') && pos <= (cfg.porta_premio || 2)) ? 1 : 0);
           if (scontro) salta = true;
         }
         if (scontro) {
