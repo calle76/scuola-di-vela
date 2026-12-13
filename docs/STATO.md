@@ -6,12 +6,9 @@
 
 ## Dove siamo
 
-- **1.4.34 (13 dic, voce 176 B, Ale: «accetto, chiudi»):** nelle regate lunghe a bastone il **cancello**: due giri, due boe larghe 40 m a 93 m dalla linea, boline di 480 m, regata di circa 17-18 minuti. Tre conferme su semi nuovi, nei due browser. Fuori soglia e accettati da Ale: la boa di destra la prende il 22-23% dei rivali (atteso 35-65%), contatti al cancello circa 2 volte quelli alla boa 1, virate per bolina un po' meno (boline più corte). Revisore fatto.
-- **1.4.35 (13 dic, voce 181):** suoni stereo (vento, rivali, boa, barca giuria, contatti, gabbiano che passa) e suoni nuovi (mare che cambia e segue il vento, serie di onde, colpi di prua, scotta, acqua dei rivali). Nel menu: «stereo», «mono», «spenti». Fuori soglia e detti: M3 (il mare varia 8,8-9,7 dB, ma quello di prima da solo già 8,0-8,5), N1 (+6% sul passo), S2 (il metro balla di ±1,5 dB); limite del peso del file portato da 900 a 1400 KB, dichiarato dopo la misura.
-- **1.4.36 (13 dic):** correzioni dopo il giro completo: finestra delle impostazioni che sforava (scelte dei suoni più corte), due collaudi adattati alle regate lunghe.
+- **1.4.34-1.4.36 (13 dic):** cancello nelle regate lunghe (176 B); suoni stereo e nuovi (181); correzioni dopo il giro completo.
 - **1.4.37 (13 dic):** la layline si vede anche nella seconda bolina delle regate col cancello (regata di Ale delle 8.15). **1.4.38 (voce 184, Ale «entra così»):** i rivali scelgono il lato forte anche nella seconda bolina; contatti +5,8% nella conferma (soglia +5%), accettato.
 - **Onde (88), passo F, 13 dic:** velocità dell'acqua nell'onda, onde da più direzioni, 18 piloti a S, con 1, 5 e 50 km d'acqua libera: **le S non rendono in nessun caso** (da −1,5% a +0,1%, soglia +1%). F-a non rompe niente del passo E; F-b sì (O2). Il banco calcolava a 0,05 s e inventava una spinta all'indietro sulla barca ferma: col passo del gioco F0 passa 8 su 8. `PROPOSTA-ONDE-PASSO-F.md`, Esito.
-- **1.4.31-1.4.33 (12 dic):** boa di disimpegno; il rivale non si ferma più a cedere dopo la boa; classifica e distacchi dicono la stessa cosa.
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera, cancello, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
 - **Fermi o lasciati così (Ale):** oss. 147 e 150; voce 87 con la 88 (onde); 168 non entrata.
 
