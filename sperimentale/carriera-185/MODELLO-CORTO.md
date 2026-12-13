@@ -12,12 +12,12 @@ Riusa le regole già decise nella carriera aperta (`MODELLO-APERTA.md`): la barc
 
 - **Una stagione sola**, su una barca e in un ruolo, scelta a inizio anno fra le offerte. **Campionato unico da 16**: il giocatore prende il posto del rivale più debole. 4 tappe, nelle finestre 2, 4, 7 e 9; a ogni tappa le batterie da 4 si rimescolano. Ogni tappa sono **2 regate senza scarto**, e conta la somma dei posti nelle 2 regate dentro la batteria. La classifica della stagione è la somma dei posti di batteria delle 4 tappe.
 - **Finale** (finestra 11): i primi 6 del campionato, **3 regate** tutti insieme. Il titolo va al primo.
-- **Regate singole**: una regata sola contro 7 rivali presi a caso dal campionato di quella barca. Ognuna ha una finestra fra 1 e 10; se cade su una finestra di tappa, la si gioca saltando la tappa. I tipi:
+- **Regate singole**: una regata sola contro 5 rivali presi a caso (6 barche come nel gioco; fino al 13 dic sera erano 7, ma il gioco non ha regate da 8: Ale) dal campionato di quella barca. Ognuna ha una finestra fra 1 e 10; se cade su una finestra di tappa, la si gioca saltando la tappa. I tipi:
   - **prova** sulla barca sopra la più alta della stagione (Ale: «accetti una regata di prova nel Fiocco?»): arriva se la visibilità su quella barca è almeno 30, con probabilità 0,5 all'anno;
   - **prestito** («serve un prodiere») sul Fiocco o sul Gennaker, da prodiere: per ogni barca, probabilità 0,3 all'anno, se la visibilità da prodiere è almeno 20;
   - **trofeo** sulla barca e nel ruolo dove la reputazione è più alta: probabilità 0,4 all'anno, con reputazione almeno 25;
   - **rimedio**: dopo una tappa finita fra gli ultimi 4 del campionato, con probabilità 0,5, una regata singola sulla stessa barca per farsi notare (Ale: «se il torneo va male»).
-- Ogni regata singola sposta la reputazione di quella barca e di quel ruolo con peso 0,15, la metà di una tappa. Un piazzamento fra i primi 2 su 8 vale come «notato» per il curriculum.
+- Ogni regata singola sposta la reputazione di quella barca e di quel ruolo con peso 0,15, la metà di una tappa. Un piazzamento fra i primi 2 su 6 vale come «notato» per il curriculum.
 
 ## La bravura e la reputazione
 

@@ -124,7 +124,7 @@ function collega(lista) {
 function stagione(d) {
   const lista = d.off.map((o, i) => ({ testo: nomeOff(o), tag: o.fortuna ? 'fortuna' : TIPO_OFF[o.tipo], causa: d.cause[i], valore: o }));
   $('centro').innerHTML = `<h2>Anno ${d.anno + 1}: le offerte per la stagione</h2>
-    <p class="sotto">Una sola stagione all'anno: 4 tappe da 2 regate, poi la finale per i primi 6 su 16.${d.off.length === 1 ? ' Quest\'anno c\'è solo il circolo.' : ''}</p>${bottoni(lista)}`;
+    <p class="sotto">Una sola stagione all'anno: campionato da 16 barche, 4 tappe da 2 regate in batterie da 4 (tu e 3 rivali), poi la finale per i primi 6.${d.off.length === 1 ? ' Quest\'anno c\'è solo il circolo.' : ''}</p>${bottoni(lista)}`;
   collega(lista);
 }
 
@@ -132,7 +132,7 @@ function singola(d) {
   const lista = d.qui.map((s, i) => ({ testo: `${C.BARCHE[s.k]}, da ${C.RUOLO[s.r]}`, tag: TIPO_SING[s.tipo], causa: d.cause[i], valore: s }));
   lista.push({ testo: 'No, grazie', causa: d.scontro ? 'Corri la tappa.' : 'Resti a terra.', valore: null, no: true });
   $('centro').innerHTML = `<h2>Anno ${d.anno + 1}: ${d.qui.length > 1 ? 'arrivano due inviti' : 'arriva un invito'}</h2>
-    <p class="sotto">Una regata sola, contro 7 rivali di quella barca. Sei nella stagione ${C.sul(d.ks)}, da ${C.RUOLO[d.rr]}.</p>
+    <p class="sotto">Una regata sola, <b>6 barche</b>, come nel torneo del gioco: tu e 5 rivali presi a caso dal campionato di quella barca. Non fa parte del campionato. La tua stagione è ${C.sul(d.ks)}, da ${C.RUOLO[d.rr]}.</p>
     ${d.avviso ? `<div class="avviso">${md(d.avviso)}</div>` : ''}${bottoni(lista)}`;
   collega(lista);
 }

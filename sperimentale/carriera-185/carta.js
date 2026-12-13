@@ -28,6 +28,7 @@
   const FINALE = 11;
   const ANNI = 10;
   const N = 16;
+  const RIVALI_SINGOLA = 5; /* come corto.js: regata singola da 6 barche */
   const PROFILI = ['ambizioso', 'audace', 'prudente', 'stabile', 'completista', 'curioso', 'caso', 'derivista'];
   const TIPI = ['bravo', 'medio', 'scarso'];
   const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70 };
@@ -196,20 +197,21 @@
         qui.forEach((s) => R.offerte.push({ ...s, anno, singola: true }));
         let s = null;
         if (qui.length) {
+          const vale = (x) => ` **A cosa serve:** solo alla tua reputazione ${sul(x.k)} da ${RUOLO[x.r]}, che decide le offerte dell'anno dopo; pesa la metà di una tappa, e se va male la abbassa. Non è più facile di una tappa: i rivali sono dello stesso campionato.`;
           const causeS = qui.map((x) => (x.tipo === 'prova' ? `Una barca ${del(x.k)} ti invita a una regata di prova, da ${RUOLO[x.r]}: ti hanno notato.`
             : x.tipo === 'prestito' ? `Serve un prodiere ${sul(x.k)} per una regata: ti chiamano in prestito.`
-            : x.tipo === 'trofeo' ? `Ti invitano al trofeo ${del(x.k)}, da ${RUOLO[x.r]}: lì sei conosciuto.`
-            : `La tappa è andata male: c'è una regata sola ${sul(x.k)} per farti notare.`));
-          const avviso = !scontro ? '' : `Cade il giorno della ${ORD[TAPPE.indexOf(w)]} tappa: se la prendi, salti la tappa (conta come un 5° posto nella batteria).` + (ks > 0 && mia[ks] ? ` La barca ${del(ks)} è tua: saltare una tappa vuol dire **mollare**, e se ne ricordano per circa due anni.` : '');
+            : x.tipo === 'trofeo' ? `Ti invitano al trofeo ${del(x.k)}, da ${RUOLO[x.r]}: lì sei conosciuto. Non dà titoli.`
+            : `La tappa è andata male: c'è una regata sola ${sul(x.k)} per farti notare.`) + vale(x));
+          const avviso = !scontro ? '' : `Cade il giorno della ${ORD[TAPPE.indexOf(w)]} tappa ${del(ks)}: se la prendi, **salti la tappa**, che conta come un 5° posto in una batteria da 4 (peggio dell'ultimo), e in classifica scendi.` + (ks > 0 && mia[ks] ? ` La barca ${del(ks)} è tua: saltare una tappa vuol dire **mollare**, e se ne ricordano per circa due anni.` : '');
           s = yield { cosa: 'singola', anno, w, qui, cause: causeS, scontro, avviso, cx, ks, rr, numeri: numeri(), diario };
         }
         if (s) {
-          const altri = sub(31, anno, w).shuffle(mondo[s.k].filter((e) => !e.g)).slice(0, 7).map((e) => e.b);
+          const altri = sub(31, anno, w).shuffle(mondo[s.k].filter((e) => !e.g)).slice(0, RIVALI_SINGOLA).map((e) => e.b);
           const [pos, posRep] = regataMia(altri, s.k, s.r, [seme, TIPI.indexOf(tipo), 1000, 32, anno, w], 1);
-          conta(s.k, s.r, 1); aggiorna(s.k, s.r, 100 - 70 * (posRep - 1) / 7, 0.15);
+          conta(s.k, s.r, 1); aggiorna(s.k, s.r, 100 - 70 * (posRep - 1) / RIVALI_SINGOLA, 0.15);
           R.singole++; A.singole++; if (pos <= 2) R.notato++;
           const nomeS = { prova: 'Regata di prova', prestito: 'Regata in prestito', trofeo: 'Trofeo', rimedio: 'Regata per farsi notare' }[s.tipo];
-          scrivi(`${nomeS} ${sul(s.k)} da ${RUOLO[s.r]}: ${pos}° su 8.` + (pos <= 2 ? ' Ti hanno notato.' : ''), pos <= 2 ? 1 : 0);
+          scrivi(`${nomeS} ${sul(s.k)} da ${RUOLO[s.r]}: ${pos}° su 6 barche.` + (pos <= 2 ? ' Ti hanno notato.' : ''), pos <= 2 ? 1 : 0);
           if (scontro) salta = true;
         }
         if (scontro) {
@@ -230,7 +232,7 @@
               somma.set(me, somma.get(me) + posti[0]); altri.forEach((e, j) => somma.set(e, somma.get(e) + posti[j + 1]));
               conta(ks, rr, 2); aggiorna(ks, rr, 100 - 70 * (posRep - 1) / Math.max(1, bat.length - 1), 0.3);
               const clT = [...L].sort(perClassifica);
-              scrivi(`${ORD[TAPPE.indexOf(w)]} tappa (2 regate): ${posti[0]}° nella batteria da ${bat.length}. In classifica: ${clT.indexOf(me) + 1}° su 16.`);
+              scrivi(`${ORD[TAPPE.indexOf(w)]} tappa (2 regate): ${posti[0]}° nella batteria da ${bat.length} (tu e ${bat.length - 1} rivali). In classifica: ${clT.indexOf(me) + 1}° su 16.`);
             } else {
               const posti = corsa(bat.map((e) => e.b), nuovoRng(...seed), 2);
               bat.forEach((e, j) => somma.set(e, somma.get(e) + posti[j]));
@@ -250,7 +252,7 @@
             R.fin.push({ k: ks, r: rr, anno, pos, regate }); finali.add(ks);
             conta(ks, rr, 3); aggiorna(ks, rr, posRep === 1 ? 100 : 100 - 70 * (posRep - 1) / 5, 0.3);
             if (pos === 1) { R.tit.push({ k: ks, r: rr, anno, regate }); titoli.add(ks); titoloAnno[ks] = anno; }
-            scrivi(pos === 1 ? `Finale (3 regate): **hai vinto il titolo ${del(ks)}!**` : `Finale (3 regate): ${pos}° su 6.`, pos === 1 ? 2 : 1);
+            scrivi(pos === 1 ? `Finale (3 regate): **hai vinto il titolo ${del(ks)}!**` : `Finale (3 regate, i primi 6 del campionato): ${pos}° su 6.`, pos === 1 ? 2 : 1);
           } else scrivi(`Niente finale: ci vanno i primi 6, tu sei ${cl.indexOf(me) + 1}°.`);
         }
       }

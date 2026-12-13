@@ -25,11 +25,11 @@ function confronta(mod) {
 const p1 = confronta(carta);
 /* controprova: un mutante di carta.js (peso delle regate singole 0,15 → 0,16) deve dare carriere diverse */
 const src = fs.readFileSync(path.join(__dirname, 'carta.js'), 'utf8');
-const cambio = '100 - 70 * (posRep - 1) / 7, 0.15)';
+const cambio = '100 - 70 * (posRep - 1) / RIVALI_SINGOLA, 0.15)';
 if (!src.includes(cambio)) { console.log('controprova: riga del mutante non trovata'); process.exit(2); }
 const m = new Module(path.join(__dirname, 'carta-mutante.js'));
 m.paths = module.paths;
-m._compile(src.replace(cambio, '100 - 70 * (posRep - 1) / 7, 0.16)'), m.id);
+m._compile(src.replace(cambio, '100 - 70 * (posRep - 1) / RIVALI_SINGOLA, 0.16)'), m.id);
 const p1m = confronta(m.exports);
 esito('P1', p1.n > 0 && p1.uguali === p1.n && p1m.uguali < p1m.n,
   `carriere uguali a corto.js ${p1.uguali}/${p1.n}; controprova (mutante) uguali ${p1m.uguali}/${p1m.n}, deve essere meno di ${p1m.n}`);

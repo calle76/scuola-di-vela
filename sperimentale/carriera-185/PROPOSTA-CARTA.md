@@ -102,4 +102,13 @@ Cosa non convince:
 
 ## Risposte di Ale dopo aver giocato
 
-(da scrivere)
+**Prima partita (13 dic sera), medio:** 5 minuti. 89 regate, 1 finale (2° sul Fiocco al 5° anno), nessun titolo; dal 6° anno prodiere sul Gennaker fra l'11° e il 15° posto; nessuna mollata.
+- «A volte capivo le offerte, a volte no»: non capiva perché mollare una tappa, già sul Gennaker, per una regata singola (coppa? più facile? prova per uno sponsor?). Le ha sempre rifiutate, pensando che gli avrebbero solo ridotto la reputazione. **Era giusto:** sul Gennaker gli inviti arrivano solo da barche sotto, e saltare la tappa non conviene quasi mai; la pagina non diceva cosa si guadagna e cosa si perde.
+- «Corro contro 8 avversari? non si capisce» e «non abbiamo regate da 8 barche».
+
+**Corretto subito:**
+- ogni invito dice a cosa serve (solo la reputazione su quella barca, metà di una tappa, e se va male la abbassa; non è più facile; il trofeo non dà titoli) e cosa costa saltare la tappa (vale come un 5° posto in una batteria da 4);
+- quante barche ci sono, ovunque: batteria da 4 (tu e 3 rivali), campionato 16, finale 6, regata singola 6;
+- **la regata singola passa da 8 a 6 barche anche in `corto.js`** (`RIVALI_SINGOLA = 5`), come torneo e Allenamento del gioco. Rimisurato (`corto3-conferma-…`): sempre 7 su 10, nessun criterio cambia esito; numeri spostati al più di 0,3 punti (K3 46,8→47,1% e 45,4→45,3%; K7 57,6→57,4%). P1-P5 rilanciati: passano.
+
+**Resta per la proposta del gioco:** inviti che non hanno senso (una barca sotto nel giorno di una tappa, quando si è già in alto) vanno tolti o devono dare qualcosa di vero? Da decidere con Ale.

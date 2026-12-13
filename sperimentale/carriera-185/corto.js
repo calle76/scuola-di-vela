@@ -26,6 +26,7 @@ const TAPPE = [2, 4, 7, 9];
 const FINALE = 11;
 const ANNI = 10;
 const N = 16;
+const RIVALI_SINGOLA = 5; /* 13 dic, Ale: «non abbiamo regate da 8 barche»: la regata singola è da 6 barche come torneo e Allenamento del gioco (prima 7 rivali) */
 const PROFILI = ['ambizioso', 'audace', 'prudente', 'stabile', 'completista', 'curioso', 'caso', 'derivista'];
 const SALGONO = ['ambizioso', 'audace', 'stabile', 'completista', 'curioso'];
 const TIPI = ['bravo', 'medio', 'scarso'];
@@ -160,9 +161,9 @@ function simula(seme, tipo, profilo, cfg) {
       });
       if (prese.length) {
         const s = massimo(prese);
-        const altri = sub(31, anno, w).shuffle(mondo[s.k].filter((e) => !e.g)).slice(0, 7).map((e) => e.b);
+        const altri = sub(31, anno, w).shuffle(mondo[s.k].filter((e) => !e.g)).slice(0, RIVALI_SINGOLA).map((e) => e.b);
         const [pos, posRep] = regataMia(altri, s.k, s.r, [seme, TIPI.indexOf(tipo), 1000, 32, anno, w], 1);
-        conta(s.k, s.r, 1); aggiorna(s.k, s.r, 100 - 70 * (posRep - 1) / 7, 0.15);
+        conta(s.k, s.r, 1); aggiorna(s.k, s.r, 100 - 70 * (posRep - 1) / RIVALI_SINGOLA, 0.15);
         R.singole++; A.singole++; if (pos <= 2) R.notato++;
         if (scontro) salta = true;
       }
