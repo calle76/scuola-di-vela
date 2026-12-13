@@ -27,7 +27,7 @@
   let sSeme2 = 0x181;
   const sRand2 = () => { sSeme2 = sSeme2 + 0x6D2B79F5 | 0; let t = Math.imul(sSeme2 ^ sSeme2 >>> 15, 1 | sSeme2); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const sStereo = () => SUONI_181 && suoniLiv === "acceso";
-  Object.assign(suoniVal, { ventoPan: 0, rivVoci: 0, rivPan: [], rivColpi: 0, rivBoma: 0, mareW: [1, 0, 0], serie: 1, pieno: 0, spruzzi: 0, prua: 0, scotta: 0, boa: 0, boaPan: 0, giuria: 0, giuriaPan: 0, gabbPan: [], eventoPan: 0 });
+  Object.assign(suoniVal, { ventoPan: 0, rivVoci: 0, rivPan: [], mareW: [1, 0, 0], serie: 1, pieno: 0, spruzzi: 0, prua: 0, scotta: 0, boa: 0, boaPan: 0, giuria: 0, giuriaPan: 0, gabbPan: [] });
   let suoniFonte = "sintetici";                // «registrati» quando acqua e colpi sono decodificati; finché no (o se la decodifica fallisce) restano i sintetici
   let sReg = null, sProssimo = 0;               // suoni registrati decodificati; tempo al prossimo colpo di vela (s di gioco)
   let sAmb = null, sAmbFonte = "attesa", sAmbMs = null; // 1.2.9: gli altri suoni registrati, decodificati dopo acqua e colpi; se la decodifica fallisce il vento resta sintetico e gli altri tacciono
@@ -300,13 +300,13 @@
   function sLatoTocco(){
     if (!SUONI_181 || !R || !R.toccoUlt) return 0;
     const [i, j] = R.toccoUlt.split("-").map(Number), A = R.boats[i], B = R.boats[j]; if (!A || !B) return 0;
-    const v = K_EVENTO * sLato((A.S.x + B.S.x) / 2, (A.S.y + B.S.y) / 2); suoniVal.eventoPan = +v.toFixed(3); return sStereo() ? v : 0;
+    const v = K_EVENTO * sLato((A.S.x + B.S.x) / 2, (A.S.y + B.S.y) / 2); return sStereo() ? v : 0;
   }
   function sLatoBoa(){
     if (!SUONI_181) return 0;
     const L = sBoeVicine(); if (!L.length) return 0;
     const m = L.reduce((a, q) => Math.hypot(q.x - S.x, q.y - S.y) < Math.hypot(a.x - S.x, a.y - S.y) ? q : a);
-    const v = K_EVENTO * sLato(m.x, m.y); suoniVal.eventoPan = +v.toFixed(3); return sStereo() ? v : 0;
+    const v = K_EVENTO * sLato(m.x, m.y); return sStereo() ? v : 0;
   }
   function sColpoRiv(v, pan){ /* un colpo di vela di un rivale: come sColpo, col generatore sRand2 e dal suo lato */
     const C = SUONI_DATI.colpi, cerca = sRand2() < 0.7 ? 1 : 0, lista = []; C.forti.forEach((f, i) => { if (f === cerca) lista.push(i); });
@@ -351,11 +351,11 @@
         const d = Math.hypot(b.S.x - S.x, b.S.y - S.y); if (d >= D_RIV){ m.bs = b.S.boomSide; m.c = null; continue; }
         if (d < d1){ b2 = b1; d2 = d1; b1 = b; d1 = d; } else if (d < d2){ b2 = b; d2 = d; }
         const k = Math.pow(clamp((D_RIV - d) / (D_RIV - D_RIV_PIENO), 0, 1), 2), pan = K_RIV * sLato(b.S.x, b.S.y);
-        if (b.S.boomSide !== m.bs){ m.bs = b.S.boomSide; if (va && k > 0 && !b.S.capsized){ V.rivBoma++; if (suoniAttivi() && sAmb && !suoniMuta.rivali) try { sTaglio2(sAmb.eventi, SUONI_DATI.eventi.boma[Math.floor(sRand2() * SUONI_DATI.eventi.boma.length)], 0.3 * k, 0.04, pan); } catch(e){} } }
+        if (b.S.boomSide !== m.bs){ m.bs = b.S.boomSide; if (va && k > 0 && !b.S.capsized){ if (suoniAttivi() && sAmb && !suoniMuta.rivali) try { sTaglio2(sAmb.eventi, SUONI_DATI.eventi.boma[Math.floor(sRand2() * SUONI_DATI.eventi.boma.length)], 0.3 * k, 0.04, pan); } catch(e){} } }
         const bi = b.info, sb = !!bi && !b.S.capsized && bi.aws > 1 && (Math.abs(bi.awa) < BOAT.luffA0 + BOAT.luffW * 0.5 || bi.alpha < 6);
         if (!(va && sb && k > 0)) m.c = null;
         else { const rit = 1 + 0.35 * bi.aws * KN; if (m.c === null) m.c = (0.6 + sRand2() * 0.8) / rit; m.c -= dt;
-          if (m.c <= 0){ m.c = Math.max(0, m.c + (0.6 + sRand2() * 0.8) / rit); V.rivColpi++; if (suoniAttivi() && sReg && !suoniMuta.rivali) try { sColpoRiv(COLPI_VOL * Math.min(1, bi.aws / 8) * RIV_ACQUA * k, pan); } catch(e){} } } }
+          if (m.c <= 0){ m.c = Math.max(0, m.c + (0.6 + sRand2() * 0.8) / rit); if (suoniAttivi() && sReg && !suoniMuta.rivali) try { sColpoRiv(COLPI_VOL * Math.min(1, bi.aws / 8) * RIV_ACQUA * k, pan); } catch(e){} } } }
     }
     const rv = sRv; rv.length = 0; V.rivPan.length = 0;   /* i due piu' vicini (due canali d'acqua), trovati nel giro sopra */
     const voce = (b, d) => { if (!b) return;
