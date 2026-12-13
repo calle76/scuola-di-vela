@@ -120,3 +120,15 @@ Compito: trovare una misura di una deriva in onda, la condizione scritta per ria
 **Cercato e non trovato (per non rifarlo):** prove a vela di derive con l'altezza delle onde (la tesi di Clark 2014, Laser strumentato, è in un lago scelto apposta senza onde; Binns 2002 confronta col Laser in acqua piatta); dati delle boe nelle regate olimpiche di Enoshima (solo previsioni: 0,5-2 m); misure di onde sul Garda (solo previsioni); l'articolo del 1993 di Gerritsma, Keuning e Versluis e la tesi di Levadou (1994, le prove in vasca da cui viene la conferma di F196): il deposito di Delft rifiuta lo scarico automatico (in `LIBRERIA.md`); le misure di Lake George (Young e Verhagen 1996, onde su un lago di 20 × 10 km) per controllare le altezze SPM: sito fuori servizio il 13 dic (in `LIBRERIA.md`).
 
 **Consiglio di Claude (decide Ale).** La voce 88 si potrebbe riaprire **senza tarature nuove**: si sostituisce il termine di bolina «Caw costante» con la risposta di Delft per lo scafo dell'ILCA (una tabella fissa, calcolata una volta da F196), e si rifà il banco O1-O9 con le soglie di allora, sui semi di conferma. Atteso (non misurato): O7 molto più vicino (a 15 nodi metà del freno), O1 ancora no. La spinta in poppa (Froude-Krylov, F141) non cambia: Delft vale solo dal traverso in su. Costo: mezza giornata sul banco, niente nel gioco finché il banco non passa.
+
+**Prova veloce sul banco (13 dic, su richiesta di Ale: «una prova veloce invece di mezza giornata»).** Variante `sperimentale/onde-88/motore88d.js`: la resistenza in più di bolina viene dalla tabella di Delft per l'ILCA (`delft_ilca.json`, calcolata una volta da F196, componente per componente delle 5 onde del banco), il resto del motore 88 uguale; stesse soglie O1-O9 di novembre, semi 1-10 e 11-20 (numeri uguali nei due gruppi a meno di un decimo di punto). Il file corretto di Delft ha due blocchi tolti dagli autori perché sbagliati (Fn 0,25 a 120°, Fn 0,35 a 100°): riempiti con la media dei vicini (in bolina non si usano). **Errore mio nel primo lancio:** angolo delle onde col segno girato (freno in poppa invece che in bolina); corretto il metro, non le soglie, uscita del lancio sbagliato tenuta (`banco88d_misura_segno_sbagliato.txt`).
+
+| | Modello 88 (novembre) | Variante Delft | Soglia |
+|---|---|---|---|
+| O6 bolina 10 nodi | −6,3% | −3,9% | 3-15% ✔ |
+| O6 bolina 15 nodi | −12,4% | **−5,2%** | 8-25% ✘ |
+| O7 VMG di bolina 15 nodi | 3,24 | **3,50** | ≥ 3,7 ✘ |
+| O1 sotto 8 nodi, bolina 45° | −4,5 / −5,9% | −4,1 / −4,2% | < 1% ✘ |
+| O2, O4, O5 (poppa) | | uguali: la poppa non cambia | |
+
+**Cosa dice.** Con Delft la bolina con 15 nodi perde la metà (VMG da 3,24 a 3,50) ma resta sotto 3,7. E **O6 e O7 non possono passare insieme**: la barca M in acqua piatta fa già 3,70, quindi una perdita di almeno l'8% (O6) la porta per forza sotto 3,40. Il conflitto era nelle nostre soglie di novembre (O6 era una stima nostra a fiducia bassa, O7 viene da regate in mare con onde lunghe), non nel freno. Delft, l'unica fonte con prove in vasca dietro, dice una perdita del 4-5%. Sotto gli 8 nodi le onde frenano ancora del 4% di bolina (O1): con Delft non sparisce.

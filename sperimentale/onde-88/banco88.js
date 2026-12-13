@@ -1,7 +1,7 @@
 // Voce 88, passo 1: banco delle onde sopra la barca M (criteri O1-O8 come scritti in BANCO-ONDE.md prima di lanciarlo; O9 in o9/).
 // Uso: node banco88.js [misura|conferma]   (misura = semi 1-10, conferma = semi 11-20). Una misura per volta col freno.
 const fs = require("fs"), path = require("path");
-const src = fs.readFileSync(path.join(__dirname, "motore88.js"), "utf8");
+const src = fs.readFileSync(path.join(__dirname, process.env.MOTORE88 || "motore88.js"), "utf8");
 const { step, onde88crea, norm180, norm360 } = new Function(src + "\nreturn { step, onde88crea, norm180, norm360 };")();
 const KN = 1.943844, R = Math.PI / 180, FETCH = 5000, DT = 0.05;
 const gruppo = process.argv[2] || "misura", SEMI = gruppo === "conferma" ? [11,12,13,14,15,16,17,18,19,20] : [1,2,3,4,5,6,7,8,9,10];
