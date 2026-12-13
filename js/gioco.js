@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.33"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.34"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -795,10 +795,10 @@
   }
   // freccia curva attorno a una boa: il verso in cui girarla
   function drawRoundArrow(mk, r, col){
-    const c0 = (mk.out + 55 - 90) * D2R, c1 = (mk.out - 55 - 90) * D2R;
+    const sg = mk.sb ? -1 : 1, c0 = (mk.out + sg * 55 - 90) * D2R, c1 = (mk.out - sg * 55 - 90) * D2R; /* voce 176 B: sb, boa da lasciare a dritta, freccia nell'altro verso */
     ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 0.22; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.arc(mk.x, mk.y, r, c0, c1, true); ctx.stroke();
-    const ex = mk.x + Math.cos(c1) * r, ey = mk.y + Math.sin(c1) * r, tx = Math.sin(c1), ty = -Math.cos(c1), nx = Math.cos(c1), ny = Math.sin(c1);
+    ctx.beginPath(); ctx.arc(mk.x, mk.y, r, c0, c1, sg > 0); ctx.stroke();
+    const ex = mk.x + Math.cos(c1) * r, ey = mk.y + Math.sin(c1) * r, tx = sg * Math.sin(c1), ty = -sg * Math.cos(c1), nx = Math.cos(c1), ny = Math.sin(c1);
     ctx.beginPath(); ctx.moveTo(ex + tx * 1.4, ey + ty * 1.4); ctx.lineTo(ex + nx * 0.8, ey + ny * 0.8); ctx.lineTo(ex - nx * 0.8, ey - ny * 0.8); ctx.closePath(); ctx.fill();
   }
   // taglio della linea d'arrivo fra due posizioni consecutive: frazione del passo (0-1) in cui avviene, -1 se non c'è,

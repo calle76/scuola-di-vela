@@ -124,6 +124,9 @@
         if (ra === 2 && st === 3 && !pos) neg = 8; else if (ra === 3 && st === 2) pos = 16; ra = st; } /* un -1 dopo il +1 dello stesso passo non conta: la boa è già girata */
       return ra | neg | pos; };
     return c; };
+  /* voce 176 B: il cancello, per la rotta ottimale, e' il passaggio fra le due boe venendo da sopravento (il giro della boa scelta non si segue: semplificazione) */
+  const rotCancDi = mk => !mk.g ? rotCancBoa(mk) : (p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
+    if (!(py < -CANC_G && qy >= -CANC_G)) return null; const f = (-CANC_G - py) / (qy - py), x = px + (qx - px) * f; return Math.abs(x) < CANC_W / 2 ? f : null; };
   const rotCancArrivo = () => (p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
     if (!(py < 0 && qy >= 0)) return null; const f = -py / (qy - py), x = px + (qx - px) * f; return Math.abs(x) <= LINE_HALF ? f : null; };
 
@@ -132,7 +135,7 @@
     const o = rot.barche[k]; if (!o || !o.taglio || rot.reg.length < 2) return null;
     const tg = o.taglio, w = rotVento(tg.x, tg.y, rotRaffiche(tg.t));
     let p = { x: tg.x, y: tg.y, t: tg.t, s: norm180(tg.h - w.twd) < 0 ? 1 : -1 }; const lati = [], cat = [];
-    const canc = R.marks.slice(tg.leg - 1).map(rotCancBoa).concat([rotCancArrivo()]);
+    const canc = R.marks.slice(tg.leg - 1).map(rotCancDi).concat([rotCancArrivo()]);
     for (const c of canc){ const q = rotLato(p, c); if (!q) return null; lati.push(q.t);
       const pezzo = []; for (let r = q; r && r !== p; r = r.par) pezzo.push({ t: r.t, x: r.x, y: r.y, s: r.s, man: r.man }); cat.push(...pezzo.reverse());
       p = { x: q.x, y: q.y, t: q.t, s: q.s }; }
@@ -147,7 +150,7 @@
   const rotCatena = (q, p) => { const pezzo = []; for (let r = q; r && r !== p; r = r.par) pezzo.push({ t: r.t, x: r.x, y: r.y, s: r.s, man: r.man }); return pezzo.reverse(); }; // come in rotCalcola
   function rotAssoluta(forza){ // forza: indice del punto della linea da usare comunque (solo per i collaudi, A2)
     if (!R || rot.reg.length < 2 || !R.marks.length) return null;
-    const canc = R.marks.map(rotCancBoa).concat([rotCancArrivo()]), cand = [];
+    const canc = R.marks.map(rotCancDi).concat([rotCancArrivo()]), cand = [];
     for (let i = 0; i < ROT_ASS_N; i++){ const dx = (i - (ROT_ASS_N - 1) / 2) * ROT_ASS_PASSO, f = (dx + LINE_HALF) / (2 * LINE_HALF), p = { x: R.pin.x + (R.cb.x - R.pin.x) * f, y: R.pin.y + (R.cb.y - R.pin.y) * f, t: 0, s: 0 }, q = rotLato(p, canc[0]);
       cand.push({ dx, p, q, boa: q ? q.t : Infinity }); }
     const m = forza === undefined ? cand.reduce((a, b) => b.boa < a.boa ? b : a) : cand[forza]; if (!m.q) return null;
@@ -162,7 +165,7 @@
   // (misura degli avversari, docs/PROPOSTA-AVVERSARI-ROTTA.md): [{ lato, vero, ott, manOtt }], solo i lati finiti
   function rotLatiBarca(k){
     const o = rot.barche[k], b = R.boats[k]; if (!o || !o.taglio || rot.reg.length < 2) return [];
-    const inizi = [o.taglio].concat(o.giri), fini = o.giri.map(g => g.t).concat(b.fin !== null && !b.dsq ? [b.fin - (b.pen || 0)] : []), canc = R.marks.slice(o.taglio.leg - 1).map(rotCancBoa).concat([rotCancArrivo()]), out = [];
+    const inizi = [o.taglio].concat(o.giri), fini = o.giri.map(g => g.t).concat(b.fin !== null && !b.dsq ? [b.fin - (b.pen || 0)] : []), canc = R.marks.slice(o.taglio.leg - 1).map(rotCancDi).concat([rotCancArrivo()]), out = [];
     for (let j = 0; j < fini.length && j < canc.length; j++){
       const a = inizi[j], q = rotLato({ x: a.x, y: a.y, t: a.t, s: 0 }, canc[j]); if (!q) continue;
       let man = 0; for (let r = q; r && r.par; r = r.par) if (r.par.s && r.s !== r.par.s) man++;
@@ -216,7 +219,7 @@
   // ---- dove hai perso ----
   function rotSpiega(ott){ // confronto col giocatore (riv.all a 10 al secondo): secondi per lato e fino a due motivi
     const me = R.boats[0], o = rot.barche[0], fine = me.fin;
-    const tLati = o.giri.map(g => g.t).concat(fine !== null ? [fine] : []), nomi = R.tri ? ["Bolina", "Lasco", "Lasco"] : R.dis ? ["Bolina", "Disimpegno", "Poppa"] : ["Bolina", "Poppa"]; /* voce 176 A */
+    const tLati = o.giri.map(g => g.t).concat(fine !== null ? [fine] : []), nomi = R.tri ? ["Bolina", "Lasco", "Lasco"] : R.canc ? ["Bolina", "Disimpegno", "Poppa", "Bolina", "Disimpegno", "Poppa"] : R.dis ? ["Bolina", "Disimpegno", "Poppa"] : ["Bolina", "Poppa"]; /* voce 176 A */
     const lati = ott.lati.map((t, j) => { const a0 = j ? ott.lati[j - 1] : ott.t0, b0 = j ? tLati[j - 1] : o.taglio.t;
       return { nome: (R.tri && j === 2) ? "Ultimo lasco" : nomi[j] || "Lato " + (j + 1), ott: t - a0, tu: tLati[j] !== undefined ? tLati[j] - b0 : null }; });
     const traccia = (t0, t1) => riv.all.filter(f => f.t >= t0 && f.t <= t1).map(f => ({ t: f.t, x: f.b[0][0], y: f.b[0][1], h: f.b[0][2] }));

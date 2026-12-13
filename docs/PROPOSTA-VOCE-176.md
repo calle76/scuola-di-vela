@@ -207,3 +207,23 @@ Semi nuovi **188001-188300** (600 regate a bastone), **Chromium e Firefox**, pat
 ### Quarta conferma (13 dic), soglie scritte prima
 
 La correzione (1) cambia la guida dei rivali al cancello: semi nuovi **189001-189300**, Chromium e Firefox, soglie identiche alla terza conferma (quelle già fuori restano accettate da Ale se non peggiorano oltre la terza).
+
+**Esito della quarta conferma** (13 dic, semi 189001-189300, 600 regate a bastone; Chromium giro 49046348533, Firefox giro 49046354197):
+
+| Criterio | Soglia | Chromium: 1.4.33 / cancello | Firefox: 1.4.33 / cancello | Esito |
+|---|---|---|---|---|
+| B0 cancello saltato | 0 | – / 0 | – / 0 | sì |
+| B1 primo, 12 / 10 nodi | 16,5-19,0 min | 10,02-10,66 / 17,31-18,32 | 10,05-10,62 / 17,32-18,39 | sì |
+| B2 boa di destra senza salto | 35-65% | 23% (1808) | 22% (1808) | no, accettata; meglio della terza (21%, 20%) |
+| B2 boa più bassa col salto | almeno 60% | 100% (591) | 100% (592) | sì |
+| B3 contatti cancello / boa 1 | non oltre 1,1 volte | 0,0058 / 0,0031 = 1,9 volte | 0,0038 / 0,0019 = 2,0 volte | no, accettata; meglio della terza (3,9, 2,9) |
+| B3 solo riportato: col pilota fermo; fra soli rivali | – | 3; 0,0017 contro 0,0013 | 3; 0,0017 contro 0,0017 | – |
+| B4 verdetti 18 fra boe diverse | 0, almeno 20 incroci | 0 su 428 | 0 su 410 | sì |
+| B5 rivali fuori tempo | non oltre 0,5% | 2 / 1 su 1800 | 1 / 0 su 1800 | sì |
+| B6 disaccordi | 0 | 0 / 0 su 925 635 | 0 / 0 su 926 653 | sì |
+| B8 manovre per regata, pilota / rivali | non meno di oggi | 14,7-11,4 / 26,1-20,7 | 14,7-11,5 / 26,3-20,7 | sì |
+| B8 virate per bolina, pilota / rivali | non meno di oggi | 9,53-7,98 / 8,32-6,97 | 9,57-7,96 / 8,38-6,95 | no, accettata; **i rivali un punto sotto la terza** (87,3% di oggi contro 88,3% e 88,4%): alla lettera peggiora, di poco |
+
+**Scuffie dei rivali** (solo riportate): 2 e 1 su 1200 regate col cancello (1.4.33: 0), tutte nei primi due lati, principianti a 12 nodi. **Chiusa** come deciso da Ale il 13 dic (numeri simili alla terza), con la riga di B8 detta qui.
+
+**Collaudi mirati:** giri 49045720495, 49045727134, 49045734031 (patch prima della correzione del revisore) e 49050227545 (patch finale: percorso lungo, freccia, distacchi, torneo, giri degli avversari, coach, registratore): verdi tranne `regole_15_16` R3 in Firefox (11 su 12), uguale col gioco senza patch (giro 49047655940): cambio al bit vecchio, dichiarato nella 1.4.34.

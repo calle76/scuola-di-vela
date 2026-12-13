@@ -85,7 +85,7 @@
   // 1.3.26 (voce 63, docs/PROPOSTA-PERCORSO-LUNGO.md; via di Ale del 20 nov): regate lunghe in Deriva (torneo, stagione, finale), bolina del bastone e lato del triangolo in metri,
   // misurati col pilota per 9-11 minuti (semi 1-10 di scelta, 101-110 di conferma: mediane 10,3 e 10,0 min). Accese per chi gioca; con #collaudo spente, finché i collaudi
   // scritti per le regate corte non sono adattati (__sv.lungo = true le accende: tests/collaudo_percorso_lungo.py, tests/misura_percorso_lungo.py)
-  let LUNGO = !(location.hash === "#collaudo" || location.hash === "#collaudo-lab"), LATO_BAS = 620, LATO_TRI = 470, DISIMPEGNO = true, DISIMP_M = 50; /* voce 176 A: boa di disimpegno nelle regate lunghe a bastone, 50 m a sinistra della boa 1 guardando il vento (F186: 50-100 m) */ /* 1.3.66 (voce 92): con la barca M le regate lunghe duravano meno di 9 minuti (bastone 560 m: 8,6-8,9 in collaudo_percorso_lungo, 9,36 sui semi 1-10); scelti 620 e 470 m sui semi 1-10 (10,26 e 9,77 min), confermati sui 101-110 in Chromium e Firefox (10,85 e 9,81). Prima: triangolo da 460 a 440 m il 21 nov: stava nella metà alta dei 9-11 minuti (10,0-11,1, in Firefox fuori fascia); riconfermato sui semi 601-610 */
+  let LUNGO = !(location.hash === "#collaudo" || location.hash === "#collaudo-lab"), LATO_BAS = 620, LATO_TRI = 470, DISIMPEGNO = true, DISIMP_M = 50, CANCELLO = true, LATO_LA2 = 480, CANC_G = 93, CANC_W = 40, CANC_SCELTA = 60, CANC_BASSA = 4; /* voce 176 B (docs/PROPOSTA-VOCE-176.md, tappa B): nelle regate lunghe a bastone il percorso LA2 di F15 (due giri, cancello di poppa). CANC_G: cancello 93 m sopravvento alla linea (F186, 0,05 miglia); CANC_W: largo 40 m, 9,5 lunghezze (F186, F187); LATO_LA2: la bolina sopra il cancello, scelta per regate di circa 15 minuti (Ale, 12 dic); CANC_SCELTA, CANC_BASSA: a 60 m i rivali scelgono la boa piu' sottovento se e' piu' bassa di almeno 4 m, se no la piu' vicina (ipotesi nostre). CANCELLO false: come la 1.4.33 */ /* voce 176 A: boa di disimpegno nelle regate lunghe a bastone, 50 m a sinistra della boa 1 guardando il vento (F186: 50-100 m) */ /* 1.3.66 (voce 92): con la barca M le regate lunghe duravano meno di 9 minuti (bastone 560 m: 8,6-8,9 in collaudo_percorso_lungo, 9,36 sui semi 1-10); scelti 620 e 470 m sui semi 1-10 (10,26 e 9,77 min), confermati sui 101-110 in Chromium e Firefox (10,85 e 9,81). Prima: triangolo da 460 a 440 m il 21 nov: stava nella metà alta dei 9-11 minuti (10,0-11,1, in Firefox fuori fascia); riconfermato sui semi 601-610 */
   let TRI_L = 140; // 1.0.55: lato del triangolo del torneo, in metri: il più piccolo con la mediana del pilota fra 4 e 5,5 minuti (C8: 4,03 sui semi 1-20, 4,16 sui 61-80); __sv.triL serve alla misura
   const FLEET_LOOK = [
     { name: "Rossa", hull: "#E9E4DF", sail: "#F6D5D0", sailor: "#C7362F" },
@@ -252,7 +252,9 @@
           boats: [], contacts: {}, penList: [], signals: new Set(), doneAt: null };
     R.marks = [R.mark]; // le boe nell'ordine del giro, tutte da lasciare a sinistra; il bastone ne ha una
     if (tri){ const [m2x, m2y] = fromWF(-0.866 * up, -0.5 * up); R.marks.push({ x: m2x, y: m2y, out: norm360(env.twd - 90) }); } // a sinistra guardando il vento: i lati al lasco sono a 120° dal vento
-    if (!tri && rc.lungo && DISIMPEGNO && !es){ const [ox, oy] = fromWF(-DISIMP_M, -up); R.marks.push({ x: ox, y: oy, out: norm360(env.twd - 45) }); R.dis = true; } /* voce 176 A: si arriva da destra e si scende in poppa, l'esterno della curva e' a nord-ovest */
+    if (!tri && rc.lungo && DISIMPEGNO && !es){ const [ox, oy] = fromWF(-DISIMP_M, -up); R.marks.push({ x: ox, y: oy, out: norm360(env.twd - 45) }); R.dis = true; }
+    if (R.dis && CANCELLO){ const g = [-1, 1].map(s => { const [x, y] = fromWF(s * CANC_W / 2, -CANC_G); return { x, y, out: norm360(env.twd + 180), sb: s < 0 }; }), [gx, gy] = fromWF(0, -CANC_G); /* voce 176 B: percorso LA2, partenza - 1 - 1a - cancello - 1 - 1a - arrivo; la boa di sinistra (guardando il vento) si lascia a dritta (2s), quella di destra a sinistra (2p) */
+      R.canc = { x: gx, y: gy, out: norm360(env.twd + 180), g }; R.marks.push(R.canc, R.marks[0], R.marks[1]); } /* voce 176 A: si arriva da destra e si scende in poppa, l'esterno della curva e' a nord-ovest */
     campoApri(); /* 1.4.12 (voce 165): raffiche e cali su tutto il campo (js/gioco.js) */
     const me = { me: true, name: "Tu", S, ctl, info: null, wake, leg: 0, ocs: false, pen: 0, fin: null, prevWY: spots[0].y };
     if (rc.tor) me.name = mioNome(); // 1.2.33
@@ -288,7 +290,7 @@
   function introRegata(rc, liv){
     let t = (rc.tor ? torBrief() + marcaRiga() : "") + "Vento da " + cardName(env.twd) + ", " + rc.tws + " nodi" + (rc.gusts ? " con raffiche" : "") +
       (giornata ? GIORNATA_T[giornata] : rc.tor ? (rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni " + (rc.lungo && SALTI_LENTI ? "quattro" : "due") + " minuti circa, oppure ruota sempre dalla stessa parte" : "") : rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni due minuti circa, oppure ruota sempre dalla stessa parte. Boa a 300 m" : "") +
-      ". Partenza tra la barca giuria e la boa arancione, " + (rc.tri ? "girare la boa 1 e poi la boa 2, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : R.dis ? "girare la boa gialla di bolina e poi la boa di disimpegno, " + DISIMP_M + " m più a sinistra, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : "girare la boa gialla di bolina lasciandola a sinistra e tornare a tagliare la stessa linea") + ". Allo scadere del conto alla rovescia devi essere dietro la linea: conviene aspettare vicino alla linea, quasi fermo con la vela lascata, e cazzare negli ultimi secondi per essere già veloce allo zero. Se tagli prima dello zero vieni richiamato: torna dietro la linea e riparti subito, senza attese." +
+      ". Partenza tra la barca giuria e la boa arancione, " + (rc.tri ? "girare la boa 1 e poi la boa 2, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : R.canc ? "percorso a bastone di due giri: boa gialla di bolina e boa di disimpegno, " + DISIMP_M + " m più a sinistra, tutte e due lasciandole a sinistra; poi giù al cancello, due boe vicino alla linea: si passa in mezzo e se ne gira una, quella che conviene (la boa di destra guardando il vento si lascia a sinistra, quella di sinistra a destra); di nuovo bolina e disimpegno, e si torna a tagliare la stessa linea" : R.dis ? "girare la boa gialla di bolina e poi la boa di disimpegno, " + DISIMP_M + " m più a sinistra, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : "girare la boa gialla di bolina lasciandola a sinistra e tornare a tagliare la stessa linea") + ". Allo scadere del conto alla rovescia devi essere dietro la linea: conviene aspettare vicino alla linea, quasi fermo con la vela lascata, e cazzare negli ultimi secondi per essere già veloce allo zero. Se tagli prima dello zero vieni richiamato: torna dietro la linea e riparti subito, senza attese." +
       (liv === "nessuno" ? " Sei da solo: dalla seconda regata gareggi contro il fantasma del tuo record."
         : rc.tor ? "" // 1.2.35: nel torneo i rivali si leggono nel pulsante «I rivali», non qui (Ale, 14 nov: «è un doppione»)
         : " Ogni avversario ha il suo carattere: " + R.boats.filter(b => !b.me).map(b => "la " + b.name + " è " + CHAR_TEXT[b.char]).join(", ") +
@@ -308,6 +310,14 @@
   }
   // Cambia b.rp (punto di passaggio alla boa) e la chiamano anche classifica e disegno: i cambi dipendono solo dalla posizione,
   // quindi chiamarla più volte nello stesso istante non cambia la regata (misurato nella 1.0.1: 160 regate, stessi arrivi al bit).
+  /* voce 176 B: la boa del lato di b; al cancello quella scelta (rivali) o la piu' vicina. Senza cancello e' R.marks[b.leg - 1] */
+  function mkOf(b){ const m = R.marks[b.leg - 1]; if (!m || !m.g) return m;
+    return m.g[b.gk !== undefined ? b.gk : Math.hypot(b.S.x - m.g[1].x, b.S.y - m.g[1].y) < Math.hypot(b.S.x - m.g[0].x, b.S.y - m.g[0].y) ? 1 : 0]; }
+  function cancScelta(b, gm){ /* voce 176 B: la boa del cancello piu' sottovento nel vento che sente la barca, se lo e' di almeno CANC_BASSA m; se no la piu' vicina */
+    const w = windOf(b) * D2R, ux = -Math.sin(w), uy = Math.cos(w), p = gm.g.map(m => (m.x - gm.x) * ux + (m.y - gm.y) * uy);
+    if (Math.abs(p[0] - p[1]) >= CANC_BASSA) return p[1] > p[0] ? 1 : 0;
+    return Math.hypot(b.S.x - gm.g[1].x, b.S.y - gm.g[1].y) < Math.hypot(b.S.x - gm.g[0].x, b.S.y - gm.g[0].y) ? 1 : 0;
+  }
   function targetOf(b){
     if (b.leg === 0 || b.ocs){
       if (b.ocs){ const [x, y] = fromWF(0, 20); return { x, y, kind: "line" }; }
@@ -318,11 +328,24 @@
     }
     if (b.leg <= R.marks.length){
       if (b.me) return { ...R.marks[b.leg - 1], kind: "mark" };
+      const gm = R.marks[b.leg - 1];
+      if (gm.g){ /* voce 176 B: al cancello si punta il centro; a CANC_SCELTA m si sceglie la boa e la si gira coi tre punti della boa 1 ruotati di 180 gradi (2p) o specchiati (2s) */
+        const [wx, wy] = toWF(b.S.x, b.S.y);
+        if (b.gk === undefined && Math.hypot(b.S.x - gm.x, b.S.y - gm.y) < CANC_SCELTA) b.gk = cancScelta(b, gm);
+        if (b.gk === undefined) return { x: gm.x, y: gm.y, kind: "mark" };
+        const m = gm.g[b.gk], [mx, my] = toWF(m.x, m.y), sg = b.gk ? 1 : -1, o = b.rOff;
+        const P = [[-sg * (9 + o), 3], [sg * (16 + o), 10 + o * 0.5], [sg * 10, -14]].map(([dx, dy]) => [mx + dx, my + dy]), near = (k, r) => Math.hypot(wx - P[k][0], wy - P[k][1]) < r;
+        if (!b.gPass && wy > my && sg * (wx - mx) > 4 && b.rp !== 2) b.rp = 2; /* fuori dal cancello senza esserci passata in mezzo: si torna sopra e si rientra. 13 dic (revisore): solo sotto la linea del cancello; prima scattava anche in P2, sopra, e il bersaglio rimbalzava fra P0 e P2 */
+        else if (b.rp === 2 && near(2, 8)) b.rp = 0;
+        else if (!b.rp && (near(0, 5) || (b.gPass && wy > my))) b.rp = 1;
+        else if (b.rp === 1 && near(1, 6)) b.rp = 2;
+        const [x, y] = fromWF(P[b.rp || 0][0], P[b.rp || 0][1]); return { x, y, kind: "mark" };
+      }
       // avversari: tre punti di passaggio per lasciare la boa a sinistra (coordinate del vento, boa in (0, -R.up))
       // 0: poco sotto e a destra della boa; 1: oltre la boa, verso sinistra (qui si attraversa la semiretta e la boa è girata);
       // 2: solo se la boa è stata girata male o mancata: si torna sotto e a sinistra, per riprovare dal punto 0 passando sotto la boa
       // alla boa 2 (1.0.55) gli stessi punti ruotati di 90° attorno alla boa: lo «sopra» della boa 1 diventa il lato esterno a sinistra (ipotesi nostra, §8.7 punto 4)
-      const [wx, wy] = toWF(b.S.x, b.S.y), o = b.rOff, due = b.leg === 2, [mx, my] = due ? toWF(R.marks[1].x, R.marks[1].y) : [0, -R.up];
+      const [wx, wy] = toWF(b.S.x, b.S.y), o = b.rOff, due = b.leg === 2 || (R.canc && b.leg === 5), [mx, my] = due ? toWF(R.marks[b.leg - 1].x, R.marks[b.leg - 1].y) : [0, -R.up]; /* voce 176 B: col cancello la 1a e' anche il lato 5 */
       const P = due ? [[-3, -9 - o], [-10 - o * 0.5, 16 + o], [14, 10]].map(([dx, dy]) => [mx + dx, my + dy])
                     : [[9 + o, -R.up - 3], [-16 - o, -R.up - 10 - o * 0.5], [-10, -R.up + 14]];
       const near = (k, r) => Math.hypot(wx - P[k][0], wy - P[k][1]) < r;
@@ -429,7 +452,7 @@
   function marcaOra(b){ /* le mure del giocatore (1 o -1) se il marcatore lo sta marcando adesso, se no null */
     if (!b.marca || R.t < 0 || b.fin !== null || b.dnf || b.ocs || b.leg < 1 || b.leg > R.marks.length || b.S.capsized || (R.giri && b.gDebt > 0)) return null;
     const me = R.boats[0]; if (me.fin !== null || me.dnf || me.leg !== b.leg || me.S.capsized) return null;
-    const mk = R.marks[b.leg - 1];
+    const mk = mkOf(b);
     if (Math.hypot(b.S.x - mk.x, b.S.y - mk.y) >= Math.hypot(me.S.x - mk.x, me.S.y - mk.y) || Math.hypot(me.S.x - b.S.x, me.S.y - b.S.y) > MARCA_D) return null;
     return sgn(norm180(windAt(me.S.x, me.S.y).twd - me.S.h)) || null;
   }
@@ -549,7 +572,7 @@
       else { pre = true; hold = true; } // in attesa: si frena su tutta la linea e sui prolungamenti, non solo vicino agli estremi
       if (pre) b.boardT = 0; // il timer dei bordi non deve scadere durante l'attesa, altrimenti si vira appena tagliata la linea
     }
-    if (st === "rotta"){ const mk = R.marks[b.leg - 1]; if (mk && Math.hypot(mk.x - s.x, mk.y - s.y) < 40) st = "boa"; } /* 40 m: il «vicino alla boa» di cedeAvv1b */
+    if (st === "rotta"){ const mk = mkOf(b); if (mk && Math.hypot(mk.x - s.x, mk.y - s.y) < 40) st = "boa"; } /* 40 m: il «vicino alla boa» di cedeAvv1b */
     const brg = bearingTo(s, dest);
     const rel = norm180(brg - twd);
     b.boardT += dt;
@@ -724,7 +747,7 @@
     if (b.hp114 && (!V114H || esceHp(b, desired))) b.hp114 = null; /* 1.4.10 (voce 114) */
     if (b.cm && (!V114M || esceCm(b, desired))) b.cm = null; /* 1.4.11 */
     let best = null, bt = 1e9;
-    const mk98 = b.leg >= 1 && b.leg <= R.marks.length ? R.marks[b.leg - 1] : null, lontano98 = b.leg >= 1 && (!mk98 || Math.hypot(mk98.x - s.x, mk98.y - s.y) >= 40) && Math.abs(toWF(s.x, s.y)[1]) >= 40 || (V114S && b.leg === 0 && R.t < 0 && !!b.mem114); /* voce 114 passo 2: memoria in ARRIVO e ATTESA */ /* 1.3.79: la regola della voce 98 vale lasciata la linea e lontano dalla boa da girare (40 m, la distanza di «vicino alla boa» qui sotto): alla boa tre rivali insieme non giravano piu' entro 60 s (collaudo_avversari1b, scenario 5). 1.3.80: e a 40 m o piu' dalla linea di partenza e arrivo (subito dopo il via cambiava la storia delle regate costruite dai collaudi: collaudo_regola21 K4, seme 405) */
+    const mk98 = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null, lontano98 = b.leg >= 1 && (!mk98 || Math.hypot(mk98.x - s.x, mk98.y - s.y) >= 40) && Math.abs(toWF(s.x, s.y)[1]) >= 40 || (V114S && b.leg === 0 && R.t < 0 && !!b.mem114); /* voce 114 passo 2: memoria in ARRIVO e ATTESA */ /* 1.3.79: la regola della voce 98 vale lasciata la linea e lontano dalla boa da girare (40 m, la distanza di «vicino alla boa» qui sotto): alla boa tre rivali insieme non giravano piu' entro 60 s (collaudo_avversari1b, scenario 5). 1.3.80: e a 40 m o piu' dalla linea di partenza e arrivo (subito dopo il via cambiava la storia delle regate costruite dai collaudi: collaudo_regola21 K4, seme 405) */
     for (const o of R.boats){ // la barca col contatto più vicino nel tempo: chi passa a meno di due lunghezze entro T_CEDE s
       if (o === b || o.fin !== null || o.dnf || o.S.capsized) continue;
       const rx = o.S.x - s.x, ry = o.S.y - s.y, d = Math.hypot(rx, ry); if (d > D_CEDE) continue;
@@ -758,7 +781,7 @@
     const rotta = devo ? (sgn(norm180(twd - desired)) === side ? desired : twd - side * ai.up) : b.rottaU;
     const relB = norm180(bearingTo(s, o.S) - s.h);
     const prima = devo && tackOf(b) !== tackOf(o) ? -lato : (relB >= 0 ? -1 : 1); // la direzione preferita: mure diverse poggia e passa di poppa; se no, via dall'altra barca
-    const mk = b.leg >= 1 && b.leg <= R.marks.length ? R.marks[b.leg - 1] : null, boa = mk && mk.out !== undefined && Math.hypot(mk.x - s.x, mk.y - s.y) < 40 ? { x: mk.x, y: mk.y, ox: Math.sin(mk.out * D2R), oy: -Math.cos(mk.out * D2R) } : null;
+    const mk = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null, boa = mk && mk.out !== undefined && Math.hypot(mk.x - s.x, mk.y - s.y) < 40 ? { x: mk.x, y: mk.y, ox: Math.sin(mk.out * D2R), oy: -Math.cos(mk.out * D2R) } : null;
     let scelta = null, meglio = -1;
     /* 1.3.71 (voce 2, caso 81, docs/PROPOSTA-AVVERSARI-DERIVA.md §13.4-13.9): dopo lo sparo, chi cede a una barca con le mure diverse prova gli scarti anche dalla prua che
        aveva quando lo scarto è cominciato (dal traverso, partendo dalla bolina, poggiava al massimo a 110°) e li giudica con passaggioScafi. Solo fra mure diverse:
@@ -917,12 +940,19 @@
         else if (prev > 0 && wy <= 0 && !onLine){ b.ocs = true; if (b.me) regAdd("outLine"); if (b.me) toast("Sei passato fuori dalla linea: torna dietro e passa tra giuria e boa"); }
         else if (wy < -5 && !b.ocs){ b.ocs = true; if (b.me) regAdd("outLine"); } // oltre la linea senza averla tagliata: deve tornare indietro
       }
+    } else if (b.leg <= R.marks.length && R.marks[b.leg - 1].g){ /* voce 176 B: il cancello si passa fra le due boe venendo da sopravento (F15, Pass), poi se ne gira una nel suo verso */
+      const gm = R.marks[b.leg - 1];
+      if (prev < -CANC_G && wy >= -CANC_G && Math.abs(wx) < CANC_W / 2){ b.gPass = true; b.gr = [{}, {}]; }
+      else if (b.me && !b.gPass && prev < -CANC_G && wy >= -CANC_G) toast("Sei passato fuori dal cancello: torna sopra e passa fra le due boe"); /* 13 dic (revisore): prima nessun avviso */
+      if (b.gPass) for (let i = 0; i < 2; i++){ const m = gm.g[i], r = b.gr[i]; roundCheck(r, s.x, s.y, m);
+        if ((m.sb ? -r.rnd : r.rnd) >= 1){ b.gk = i; b.gScelta = i; if (b.me) toast("Cancello passato: ora la boa di bolina, secondo giro");
+          b.leg++; b.rnd = 0; b.rndA = undefined; b.rp = 0; b.p2 = false; b.gPass = false; b.gr = null; break; } }
     } else if (b.leg <= R.marks.length){ // 1.0.55: una boa (bastone) o due (triangolo); al cambio di lato il giro riparte da zero, come nelle prove (gioco.js)
       const k = roundCheck(b, s.x, s.y, R.marks[b.leg - 1]), ultima = b.leg === R.marks.length;
       if (k < 0){ b.wrongMarks = (b.wrongMarks || 0) + 1; if (b.me) regAdd("wrongMarks"); }
       if (b.rnd >= 1){
         if (b.leg === 1) b.tBoa1 = R.t; // 1.2.30: quando ha girato la prima boa
-        if (b.me) toast(R.dis ? (ultima ? "Boa di disimpegno girata: ora all'arrivo" : "Boa di bolina girata: ora la boa di disimpegno") : !R.tri ? "Boa girata: ora all'arrivo" : ultima ? "Boa 2 girata: ora all'arrivo" : "Boa 1 girata: ora la boa 2");
+        if (b.me) toast(R.canc && b.leg === 2 ? "Boa di disimpegno girata: ora il cancello, passa fra le due boe e girane una" : R.dis ? (ultima ? "Boa di disimpegno girata: ora all'arrivo" : "Boa di bolina girata: ora la boa di disimpegno") : !R.tri ? "Boa girata: ora all'arrivo" : ultima ? "Boa 2 girata: ora all'arrivo" : "Boa 1 girata: ora la boa 2");
         b.leg++; b.rnd = 0; b.rndA = undefined; b.rp = 0; b.p2 = false;
       }
       else if (k < 0 && b.me) roundToast(-1);
@@ -1284,7 +1314,7 @@
   const ZONA18 = 3 * BOAT.length, ZONA18_ESCE = 1, BOL_MAX = 75;
   const diBolina = b => Math.abs(norm180(windOf(b) - b.S.h)) <= BOL_MAX;
   const mureOpposteBolina = (A, B) => tackOf(A) !== tackOf(B) && diBolina(A) && diBolina(B);
-  const boaDi = b => b.fin === null && !b.dnf && b.leg >= 1 && b.leg <= R.marks.length ? R.marks[b.leg - 1] : null;
+  const boaDi = b => b.fin === null && !b.dnf && b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null; /* voce 176 B: al cancello la boa di ciascuno: fra boe diverse la 18 non vale (18.1(a)) */
   function aggiornaZona18(){
     if (!R18 || !R.r1516 || R.t < 0) return;
     const bs = R.boats, Z = R.zona = R.zona || {}, F = R.zonaFatta = R.zonaFatta || {};
@@ -1378,6 +1408,7 @@
   }
   function giroLontano(b){ // non vicino a una boa del percorso né, sull'ultimo lato, alla linea d'arrivo
     for (const m of R.marks) if (Math.hypot(m.x - b.S.x, m.y - b.S.y) < GIRO_AI_LONTANO) return false;
+    if (R.canc) for (const m of R.canc.g) if (Math.hypot(m.x - b.S.x, m.y - b.S.y) < GIRO_AI_LONTANO) return false; /* voce 176 B */
     return !(b.leg === R.marks.length + 1 && Math.abs(toWF(b.S.x, b.S.y)[1]) < GIRO_AI_LONTANO);
   }
   function giroSpazioAI(b, desired, twd, ai){ // la prua per allontanarsi dal gruppo prima dei giri, o null (si tiene la rotta): la deviazione più piccola, poggiando prima, con cui la previsione
@@ -1442,12 +1473,15 @@
     }
     return dentro ? 0 : best;
   }
+  /* voce 176 B: la boa k del percorso con la chiave della sua prima volta (col cancello la 1 e la 1a tornano); il cancello conta con le sue due boe */
+  function boaConta(out, k){ const m = R.marks[k]; if (m.g) out.push(["g0", m.g[0], BOA_R], ["g1", m.g[1], BOA_R]); else out.push(["m" + R.marks.indexOf(m), m, BOA_R]); }
+  function boeFisiche(){ const out = []; R.marks.forEach((m, k) => { if (R.marks.indexOf(m) === k) boaConta(out, k); }); return out; }
   function boeCheConta(me){
     const L = me.leg, out = [], linea = () => { out.push(["pin", R.pin, BOA_R]); out.push(["cb", R.cb, 0]); };
     if (L === 0) linea();
-    else if (L <= R.marks.length) out.push(["m" + (L - 1), R.marks[L - 1], BOA_R]);
+    else if (L <= R.marks.length) boaConta(out, L - 1);
     else linea();
-    if (L >= 2 && L <= R.marks.length + 1) out.push(["m" + (L - 2), R.marks[L - 2], BOA_R]);
+    if (L >= 2 && L <= R.marks.length + 1) boaConta(out, L - 2);
     return out;
   }
   // 1.0.63 (fetta 2b): per il giocatore ogni oggetto del percorso (spillo, comitato, boe) è anche un ostacolo fermo: lo scafo che lo tocca viene spinto fuori
@@ -1493,7 +1527,7 @@
     if (me.fin !== null || me.dnf) return;
     R.boaTocc = R.boaTocc || {}; R.boaUrto = R.boaUrto || {};
     const contano = new Set(boeCheConta(me).map(e => e[0]));
-    const tutte = [["pin", R.pin, BOA_R], ["cb", R.cb, 0], ...R.marks.map((mk, k) => ["m" + k, mk, BOA_R])]; // r = 0 per il comitato: ha la sua forma
+    const tutte = [["pin", R.pin, BOA_R], ["cb", R.cb, 0], ...boeFisiche()]; // r = 0 per il comitato: ha la sua forma
     for (const [key, mk, r] of tutte){
       if (Math.hypot(me.S.x - mk.x, me.S.y - mk.y) > r + 8){ delete R.boaUrto[key]; delete R.boaTocc[key]; continue; } // lontano: nessun controllo, e il tocco si può rifare
       const st = statoOggetto(me.S, key, mk, r);
@@ -1960,6 +1994,7 @@
   // centro della linea: chi tagliava l'arrivo a 15 m dal centro sembrava indietro. Ogni barca se la ricorda ogni 0,5 s; il distacco è
   // da quanti secondi la barca davanti aveva la strada che ho fatto io: un tempo vero, senza le penalità.
   function strada(b){
+    if (R.canc) return stradaLA2(b); /* voce 176 B */
     if (b.fin !== null) return (R.tri ? 3 : 2) * R.up + (R.dis ? DISIMP_M : 0);
     if (b.leg === 0 || b.ocs) return null;
     if (R.tri) return stradaTri(b);
@@ -1975,12 +2010,25 @@
     if (b.leg === 3) return 2 * L + clamp(L + 2 * wy, 0, L);
     return (b.leg - 1) * L + clamp((wx - lato[0]) * lato[2] + (wy - lato[1]) * lato[3], 0, L);
   }
+  /* voce 176 B: strada sul percorso LA2, lato per lato nella direzione del vento (o verso sinistra al disimpegno), come sul bastone */
+  function stradaLA2(b){
+    const U = R.up, D = DISIMP_M, B = U - CANC_G, T = [U, D, B, B, D, U], c = [0];
+    for (const t of T) c.push(c[c.length - 1] + t);
+    if (b.fin !== null) return c[6];
+    if (b.leg === 0 || b.ocs) return null;
+    const [wx, wy] = toWF(b.S.x, b.S.y), L = b.leg;
+    const q = L === 1 ? Math.min(U, -wy) : L === 2 || L === 5 ? clamp(-wx, 0, D) : L === 3 ? clamp(wy + U, 0, B) : L === 4 ? clamp(-CANC_G - wy, 0, B) : clamp(wy + U, 0, U); /* lato 6: 13 dic (revisore), girando il disimpegno la strada non scende piu' */
+    return c[L - 1] + q;
+  }
   function quando(b, p){ // primo istante in cui la barca b ha avuto la strada p (interpolato), null se mai
     const h = b.hist || [];
     for (let i = 0; i < h.length; i++) if (h[i][1] >= p){
       if (!i) return h[0][0];
       const [t0, p0] = h[i - 1], [t1, p1] = h[i]; return t0 + (t1 - t0) * (p - p0) / (p1 - p0 || 1);
     }
+    /* voce 176 B (13 dic): la memoria si aggiorna ogni 0,5 s; chi ha gia' la strada p ma non ancora nella memoria ci e' arrivato adesso.
+       Prima restava null: con tre barche ferme alla stessa strada (al cancello) la classifica usciva in un ordine incoerente col distacco (2 casi su 928 496) */
+    if (V183 && R.t >= 0 && b.fin === null){ const s = strada(b); if (s !== null && s >= p) return R.t; }
     return null;
   }
   function distacco(b){ // secondi della barca b da me: positivi se è davanti, negativi se è dietro; null se non si sa
@@ -2024,7 +2072,7 @@
     if (b.S.capsized) return "scuffiata!";
     if (b.ocs) return "partenza anticipata";
     if (b.leg >= 1 && b.leg <= R.marks.length && b.rnd < 0) return "boa girata dal lato sbagliato";
-    return (R.tri ? ["prima della partenza", "di bolina", "verso la boa 2", "verso l'arrivo"] : R.dis ? ["prima della partenza", "di bolina", "verso la boa di disimpegno", "verso l'arrivo"] : ["prima della partenza", "di bolina", "verso l'arrivo"])[b.leg];
+    return (R.tri ? ["prima della partenza", "di bolina", "verso la boa 2", "verso l'arrivo"] : R.canc ? ["prima della partenza", "di bolina", "verso la boa di disimpegno", "verso il cancello", "di bolina, secondo giro", "verso la boa di disimpegno", "verso l'arrivo"] : R.dis ? ["prima della partenza", "di bolina", "verso la boa di disimpegno", "verso l'arrivo"] : ["prima della partenza", "di bolina", "verso l'arrivo"])[b.leg];
   }
   function racePanel(){
     if (!R) return;
@@ -2266,7 +2314,7 @@
     el.href = u; el.download = "finale-" + a.codice + "-" + a.io + ".json"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
   function torRc(){
     const k = tor.ris.length, g = tor.regate[k];
-    return { title: tor.all ? "Allenamento: " + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? LATO_BAS : undefined, lungo: !!tor.lungo };
+    return { title: tor.all ? "Allenamento: " + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + LATO_LA2 : LATO_BAS) : undefined, lungo: !!tor.lungo };
   }
   const torBrief = () => (tor.all ? "Allenamento, una regata come quelle del torneo (" + torFormato(tor, 0) + "). Punti come nel torneo: " : "Torneo, " + torNome(tor.ris.length) + ". Punti: ") + "1 al primo, 2 al secondo e così via; chi non arriva o si ritira ne prende " +
     torDnf() + (torGiri(tor, tor.ris.length) ? ". In questa regata un contatto con colpa costa due giri di penalità e toccare una boa un giro (regola 44.2); chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva"
@@ -2972,10 +3020,10 @@
     else { ctx.fillStyle = R.t < 0 ? "#F2C14E" : "#2B5DB8"; ctx.fillRect(0.2, -3.2, 1.2, 0.8); }
     ctx.restore();
     // boa di bolina; sul triangolo due boe, e quella da girare ora ha un anello
-    const next = R.tri || R.dis ? R.boats[0].leg : 0;
-    R.marks.forEach((mk, k) => {
+    const next = R.tri || R.dis ? R.boats[0].leg : 0, prossima = R.canc ? R.marks[next - 1] : null; /* voce 176 B: col cancello le boe si disegnano una volta, con l'anello sulla prossima */
+    (R.canc ? boeFisiche().map(e => e[1]) : R.marks).forEach((mk, k) => {
       ctx.fillStyle = "#F2D43C"; ctx.beginPath(); ctx.arc(mk.x, mk.y, Math.max(0.9, 3 / v.ppm), 0, Math.PI * 2); ctx.fill();
-      if (next === k + 1){ ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 0.2; ctx.beginPath(); ctx.arc(mk.x, mk.y, Math.max(1.8, 6 / v.ppm), 0, Math.PI * 2); ctx.stroke(); }
+      if (R.canc ? mk === prossima || (prossima && prossima.g && prossima.g.includes(mk)) : next === k + 1){ ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 0.2; ctx.beginPath(); ctx.arc(mk.x, mk.y, Math.max(1.8, 6 / v.ppm), 0, Math.PI * 2); ctx.stroke(); }
       drawRoundArrow(mk, 7, "rgba(255,226,122,.9)");
       if (R.r1516 && opt.zona){ ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = Math.max(0.12, 1.2 / v.ppm); ctx.setLineDash([0.8, 0.8]); /* 1.3.49: la zona della regola 18, tre lunghezze */
         ctx.beginPath(); ctx.arc(mk.x, mk.y, ZONA18, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
@@ -3043,10 +3091,10 @@
       ctx.fillStyle = "rgba(10,24,36,.6)"; ctx.fillRect(sx - w / 2, p.y, w, h); ctx.fillStyle = b.S.sailorColor; ctx.fillText(et, sx, p.y + h / 2); ctx.globalAlpha = 1; });
     ctx.font = font(700, 13);
     { // 1.2.41: la scritta della boa va dalla parte opposta al centro del campo (linea e boe), così non copre la boa né le tracce che la girano (Ale, 15 nov 2026)
-      const tb = ctx.textBaseline, C = [R.pin, R.cb, ...R.marks].map(q => toScreen(v, q.x, q.y)), cx = C.reduce((a, q) => a + q[0], 0) / C.length, cy = C.reduce((a, q) => a + q[1], 0) / C.length;
-      R.marks.forEach((mk, k) => { const [gx, gy] = toScreen(v, mk.x, mk.y), d = Math.hypot(gx - cx, gy - cy) || 1, ux = (gx - cx) / d, uy = (gy - cy) / d;
+      const tb = ctx.textBaseline, C = [R.pin, R.cb, ...(R.canc ? boeFisiche().map(e => e[1]) : R.marks)].map(q => toScreen(v, q.x, q.y)), cx = C.reduce((a, q) => a + q[0], 0) / C.length, cy = C.reduce((a, q) => a + q[1], 0) / C.length;
+      (R.canc ? boeFisiche().map(e => e[1]) : R.marks).forEach((mk, k) => { const [gx, gy] = toScreen(v, mk.x, mk.y), d = Math.hypot(gx - cx, gy - cy) || 1, ux = (gx - cx) / d, uy = (gy - cy) / d;
         ctx.fillStyle = "#fff"; ctx.textAlign = ux > 0.35 ? "left" : ux < -0.35 ? "right" : "center"; ctx.textBaseline = uy > 0.35 ? "top" : uy < -0.35 ? "bottom" : "middle";
-        ctx.fillText(R.tri ? "Boa " + (k + 1) + " · lasciala a sinistra" : k ? "Boa di disimpegno · lasciala a sinistra" : "Boa di bolina · lasciala a sinistra", gx + ux * 16, gy + uy * 16); });
+        ctx.fillText(R.tri ? "Boa " + (k + 1) + " · lasciala a sinistra" : R.canc && k >= 2 ? (mk.sb ? "Cancello · lasciala a destra" : "Cancello · lasciala a sinistra") : k ? "Boa di disimpegno · lasciala a sinistra" : "Boa di bolina · lasciala a sinistra", gx + ux * 16, gy + uy * 16); });
       ctx.textBaseline = tb; }
     if (!(rot.on && riv.on)) drawOrologio(R.boats[0], ranking()); // 1.2.41: nella rotta ottimale niente orologio sopra la mappa (Ale, 15 nov 2026)
     ctx.restore();

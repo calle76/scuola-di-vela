@@ -57,7 +57,7 @@ async def main():
         for k, seme, lungo in [(0, 1, False), (1, 2, False), (1, 3, True), (0, 4, True), (1, 5, False)]:
             await pg.close(); await ctx.close(); ctx, pg, errs = await pagina(b); a = await pg.evaluate(APRI, [k, seme, lungo, "nessuno"])
             n = a["marks"]; tab = [(0, -10, "Linea", False), (0, 5, "Linea", True)]
-            for leg in range(1, n + 1): tab.append((leg, 40 + leg, ("Boa " + str(leg)) if a["tri"] else "Disimpegno" if leg == 2 else "Boa", False))  # 1.4.31: a bastone nelle regate lunghe la seconda boa e' quella di disimpegno
+            for leg in range(1, n + 1): tab.append((leg, 40 + leg, ("Boa " + str(leg)) if a["tri"] else {2: "Disimpegno", 3: "Cancello", 5: "Disimpegno"}.get(leg, "Boa") if n == 5 else "Disimpegno" if leg == 2 else "Boa", False))  # 1.4.34 (voce 176 B): col cancello cinque lati con boa  # 1.4.31: a bastone nelle regate lunghe la seconda boa e' quella di disimpegno
             tab.append((n + 1, 300, "Arrivo", False))
             for leg, t, att, ocs in tab:
                 for dist, ang in ((500, 30), (700, 220)):

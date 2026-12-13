@@ -316,7 +316,7 @@
   function frNome(){
     if (mode !== "race" || !R) return "";
     const g = goal(); if (!g) return "";
-    return g.kind === "line" ? "Linea" : g.kind === "finish" ? "Arrivo" : R.tri ? "Boa " + R.boats[0].leg : R.dis && R.boats[0].leg === 2 ? "Disimpegno" : "Boa";
+    return g.kind === "line" ? "Linea" : g.kind === "finish" ? "Arrivo" : R.tri ? "Boa " + R.boats[0].leg : R.canc && R.boats[0].leg === 3 ? "Cancello" : R.dis && (R.boats[0].leg === 2 || R.boats[0].leg === 5) ? "Disimpegno" : "Boa"; /* voce 176 B */
   }
   function frScala(dist, t){ return dist > FR_LONTANO ? 1 + FR_PULSA * (0.5 + 0.5 * Math.sin(2 * Math.PI * FR_HZ * t)) : 1; }
   function offscreenArrow(v, m){
