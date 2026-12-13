@@ -117,3 +117,11 @@ Cosa non convince:
 - **Difetto della pagina, corretto:** la classifica dopo ogni tappa si scriveva a metà tappa, prima che corressero le altre batterie. Per questo diceva «16° su 16» dopo l'ultima tappa e poi «Campionato: 12°». Sbagliava in 1760 anni su 3000 (100 semi, i 3 talenti, profilo «caso»); dopo la correzione 0 su 3000. I numeri non c'entravano: P1 è sempre 4800 su 4800.
 - **Regate per farsi notare:** fino a 4 in un anno (anno 9), quasi sempre 5° o 6° su 6 da medio in Deriva al primo anno. È il modello (dopo ogni tappa fra gli ultimi 4, con probabilità 0,5): è il rischio già scritto sopra, da guardare con Ale.
 - Il resto torna: salita al Gennaker al 7° anno (fortuna), sponsor perso per sfortuna all'8°, tappa saltata per il trofeo (dall'8° al 14° posto).
+
+**Ale dopo la seconda partita:** «non avevo capito di andare in finale, l'ho visto dopo; non ho la percezione che sto facendo una stagione e che sta arrivando qualcos'altro… si confonde». **Corretto (scelta di Claude):**
+- calendario della stagione sempre in vista al centro: 4 tappe col posto in batteria e la classifica, la finale, la classifica di adesso con «in finale vanno i primi 6 (ti mancano N posti)»;
+- gli inviti dicono quando arrivano («fra la 2ª e la 3ª tappa», «nel giorno della 4ª tappa»);
+- una fermata nuova, «Sei in finale!», prima delle 3 regate: il titolo lo vince chi vince la finale, non il primo in classifica;
+- «Campionato» diventa «classifica delle 4 tappe», per non confonderla con la finale.
+
+Misure dopo: P1 4800/4800; P3 clic per anno, mediana **4** (era 3: la fermata della finale), 90° percentile 5, soglia ≤ 4 e ≤ 7; P5 in Chromium e Firefox con 71 schermate «sei in finale» viste, 0 errori, 0 pixel fuori.

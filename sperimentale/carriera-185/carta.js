@@ -180,6 +180,7 @@
 
       // ---- regate singole dell'anno ----
       const sing = [];
+      const cal = { ks, rr, tappe: [null, null, null, null], finale: null, classifica: null }; /* il calendario della stagione, solo per la pagina (Ale: «non ho la percezione che sto facendo una stagione») */
       const finestra = (...p) => 1 + Math.floor(sub(30, anno, ...p)() * 10);
       if (ks < 2 && sub(20, anno)() < 0.5) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'prova', w: finestra(1) }); }
       for (const k of [1, 2]) if (k !== ks && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'prestito', w: finestra(2, k) });
@@ -203,7 +204,7 @@
             : x.tipo === 'trofeo' ? `Ti invitano al trofeo ${del(x.k)}, da ${RUOLO[x.r]}: lì sei conosciuto. Non dà titoli.`
             : `La tappa è andata male: c'è una regata sola ${sul(x.k)} per farti notare.`) + vale(x));
           const avviso = !scontro ? '' : `Cade il giorno della ${ORD[TAPPE.indexOf(w)]} tappa ${del(ks)}: se la prendi, **salti la tappa**, che conta come un 5° posto in una batteria da 4 (peggio dell'ultimo), e in classifica scendi.` + (ks > 0 && mia[ks] ? ` La barca ${del(ks)} è tua: saltare una tappa vuol dire **mollare**, e se ne ricordano per circa due anni.` : '');
-          s = yield { cosa: 'singola', anno, w, qui, cause: causeS, scontro, avviso, cx, ks, rr, numeri: numeri(), diario };
+          s = yield { cosa: 'singola', anno, w, qui, cause: causeS, scontro, avviso, cx, ks, rr, numeri: numeri(), diario, cal: JSON.parse(JSON.stringify(cal)) };
         }
         if (s) {
           const altri = sub(31, anno, w).shuffle(mondo[s.k].filter((e) => !e.g)).slice(0, RIVALI_SINGOLA).map((e) => e.b);
@@ -238,6 +239,8 @@
               bat.forEach((e, j) => somma.set(e, somma.get(e) + posti[j]));
             }
           }
+          cal.classifica = [...L].sort(perClassifica).indexOf(me) + 1;
+          cal.tappe[TAPPE.indexOf(w)] = mia_tappa ? { posto: mia_tappa[0], n: mia_tappa[1], classifica: cal.classifica } : { saltata: true, classifica: cal.classifica };
           if (mia_tappa) scrivi(`${ORD[TAPPE.indexOf(w)]} tappa (2 regate): ${mia_tappa[0]}° nella batteria da ${mia_tappa[1]} (tu e ${mia_tappa[1] - 1} rivali). In classifica: ${[...L].sort(perClassifica).indexOf(me) + 1}° su 16.`);
           else if (salta) scrivi(`In classifica dopo la tappa saltata: ${[...L].sort(perClassifica).indexOf(me) + 1}° su 16.`);
           if (!salta && w < 10) {
@@ -249,20 +252,26 @@
           const cl = [...L].sort(perClassifica);
           const fin6 = cl.slice(0, 6);
           if (fin6.includes(me)) {
+            cal.finale = 'dentro';
+            yield { cosa: 'finale', anno, ks, rr, classifica: cl.indexOf(me) + 1, numeri: numeri(), diario, cal: JSON.parse(JSON.stringify(cal)) };
             const altri = fin6.filter((e) => e !== me).map((e) => e.b);
             const [pos, posRep] = regataMia(altri, ks, rr, [seme, TIPI.indexOf(tipo), 1000, 8, anno], 3);
             R.fin.push({ k: ks, r: rr, anno, pos, regate }); finali.add(ks);
             conta(ks, rr, 3); aggiorna(ks, rr, posRep === 1 ? 100 : 100 - 70 * (posRep - 1) / 5, 0.3);
+            cal.finale = { pos };
             if (pos === 1) { R.tit.push({ k: ks, r: rr, anno, regate }); titoli.add(ks); titoloAnno[ks] = anno; }
             scrivi(pos === 1 ? `Finale (3 regate): **hai vinto il titolo ${del(ks)}!**` : `Finale (3 regate, i primi 6 del campionato): ${pos}° su 6.`, pos === 1 ? 2 : 1);
-          } else scrivi(`Niente finale: ci vanno i primi 6, tu sei ${cl.indexOf(me) + 1}°.`);
+          } else {
+            cal.finale = 'fuori';
+            scrivi(`Niente finale: ci vanno i primi 6, tu sei ${cl.indexOf(me) + 1}°.`);
+          }
         }
       }
       // ---- fine stagione ----
       const cl = [...L].sort(perClassifica);
       const posF = cl.indexOf(me) + 1;
       R.pos.push({ k: ks, r: rr, anno, pos: posF });
-      scrivi(`Campionato ${del(ks)}: ${posF}° su 16.`, 1);
+      scrivi(`Classifica delle 4 tappe ${del(ks)}: ${posF}° su 16.`, 1);
       if (mia[ks]) {
         mia[ks].storte = posF > N - 3 ? mia[ks].storte + 1 : 0;
         if (mia[ks].storte >= 2) { R.posti.push({ k: ks, dal: mia[ks].dal, fine: anno, come: 'perso', perFortuna: mia[ks].fortuna }); mia[ks] = null; scrivi(`Due stagioni di fila fra gli ultimi 3: perdi la barca ${del(ks)}.`, 2); }
@@ -290,7 +299,7 @@
       if (voci.length) scrivi('Il mondo: ' + voci.join('; ') + '. Arrivano giovani dalla barca sotto.');
       A.regate = regate - reg0;
       R.anni.push(A);
-      yield { cosa: 'fineanno', anno, posF, ks, rr, numeri: numeri(), curriculum: curriculum(), mia: mia.map((x) => !!x), R, diario };
+      yield { cosa: 'fineanno', anno, posF, ks, rr, numeri: numeri(), curriculum: curriculum(), mia: mia.map((x) => !!x), R, diario, cal: JSON.parse(JSON.stringify(cal)) };
     }
     for (const k of [1, 2]) if (mia[k]) R.posti.push({ k, dal: mia[k].dal, fine: ANNI - 1, come: 'fine', perFortuna: mia[k].fortuna });
     R.regate = regate;

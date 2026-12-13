@@ -42,6 +42,14 @@
   .riga { margin: 0 0 12px; }
   button.prim { font: inherit; background: #1f3b57; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
   button.prim:focus { outline: 3px solid #90cdf4; }
+  .cal { display: flex; gap: 6px; margin: 0 0 6px; }
+  .cal div { flex: 1; border: 1px solid #c9d4de; border-radius: 6px; padding: 4px 8px; background: #f8fafc; font-size: 13px; line-height: 1.3; }
+  .cal div b { display: block; font-size: 12px; color: #47596b; text-transform: uppercase; letter-spacing: .03em; }
+  .cal div.fatta { background: #e8f1fa; }
+  .cal div.ora { border: 2px solid #2b6cb0; background: #fff; }
+  .cal div.fin { border-color: #b7791f; }
+  .cal div.dentro { background: #fff4e0; border: 2px solid #d98a00; }
+  .calnota { font-size: 13px; color: #3c4b5a; margin: 0 0 12px; }
 </style>
 </head>
 <body>
@@ -108,7 +116,7 @@ function passo(risposta) {
   ultimo = r.value;
   disegnaDiario();
   if (ultimo.numeri) disegnaNumeri(ultimo.numeri);
-  ({ stagione, singola, fineanno })[ultimo.cosa](ultimo);
+  ({ stagione, singola, finale, fineanno })[ultimo.cosa](ultimo);
 }
 
 function bottoni(lista) {
@@ -121,6 +129,39 @@ function collega(lista) {
   const primo = document.querySelector('#centro .scelta'); if (primo) primo.focus();
 }
 
+const ORDN = ['1ª', '2ª', '3ª', '4ª'];
+const TAPPE_W = [2, 4, 7, 9];
+function calendario(cal, ora) {
+  /* ora: indice della prossima casella (0-3 tappe, 4 finale), -1 nessuna */
+  const caselle = cal.tappe.map((t, i) => {
+    const testo = !t ? (i === ora ? 'la prossima' : '&nbsp;') : t.saltata ? 'saltata' : `${t.posto}° di ${t.n} in batteria`;
+    return `<div class="${t ? 'fatta' : i === ora ? 'ora' : ''}"><b>${ORDN[i]} tappa</b>${testo}${t ? `<br>classifica ${t.classifica}°` : ''}</div>`;
+  });
+  const f = cal.finale;
+  const tf = f === 'fuori' ? 'non ci sei' : f === 'dentro' ? '<b style="display:inline;color:#9c5d00">ci sei!</b>' : f && f.pos === 1 ? '<strong>titolo!</strong>' : f ? `${f.pos}° di 6` : 'i primi 6';
+  caselle.push(`<div class="fin ${f === 'dentro' ? 'dentro' : f ? 'fatta' : ora === 4 ? 'ora' : ''}"><b>Finale</b>${tf}</div>`);
+  const cl = cal.classifica;
+  const nota = cl == null ? 'Il campionato non è ancora cominciato.' : `Classifica: <b>${cl}° su 16</b> · in finale vanno i primi 6${f ? '' : cl <= 6 ? ' (per ora ci sei)' : ` (ti mancano ${cl - 6} posti)`}.`;
+  return `<div class="cal">${caselle.join('')}</div><p class="calnota">Stagione ${C.sul(cal.ks)}, da ${C.RUOLO[cal.rr]}. ${nota}</p>`;
+}
+function momento(w, scontro) {
+  const fatte = TAPPE_W.filter((x) => x < w).length;
+  if (scontro) return `nel giorno della ${ORDN[fatte]} tappa`;
+  if (fatte === 0) return 'prima della 1ª tappa';
+  if (fatte === 4) return "dopo l'ultima tappa, prima della finale";
+  return `fra la ${ORDN[fatte - 1]} e la ${ORDN[fatte]} tappa`;
+}
+
+function finale(d) {
+  $('centro').innerHTML = `${calendario(d.cal, 4)}<h2>Anno ${d.anno + 1}: sei in finale!</h2>
+    <p class="sotto">Hai chiuso il campionato ${C.del(d.ks)} al <b>${d.classifica}° posto</b>: con i primi 6 corri la finale, 3 regate tutti insieme.
+    <b>Il titolo lo vince chi vince la finale</b>, non chi è primo in classifica.</p>
+    <button class="prim" id="avanti">Corri la finale (Invio)</button>`;
+  scelte = [];
+  $('avanti').onclick = () => passo(undefined);
+  $('avanti').focus();
+}
+
 function stagione(d) {
   const lista = d.off.map((o, i) => ({ testo: nomeOff(o), tag: o.fortuna ? 'fortuna' : TIPO_OFF[o.tipo], causa: d.cause[i], valore: o }));
   $('centro').innerHTML = `<h2>Anno ${d.anno + 1}: le offerte per la stagione</h2>
@@ -131,7 +172,8 @@ function stagione(d) {
 function singola(d) {
   const lista = d.qui.map((s, i) => ({ testo: `${C.BARCHE[s.k]}, da ${C.RUOLO[s.r]}`, tag: TIPO_SING[s.tipo], causa: d.cause[i], valore: s }));
   lista.push({ testo: 'No, grazie', causa: d.scontro ? 'Corri la tappa.' : 'Resti a terra.', valore: null, no: true });
-  $('centro').innerHTML = `<h2>Anno ${d.anno + 1}: ${d.qui.length > 1 ? 'arrivano due inviti' : 'arriva un invito'}</h2>
+  const prossima = d.cal.tappe.findIndex((t) => !t);
+  $('centro').innerHTML = `${calendario(d.cal, prossima < 0 ? 4 : prossima)}<h2>Anno ${d.anno + 1}, ${momento(d.w, d.scontro)}: ${d.qui.length > 1 ? 'arrivano due inviti' : 'arriva un invito'}</h2>
     <p class="sotto">Una regata sola, <b>6 barche</b>, come nel torneo del gioco: tu e 5 rivali presi a caso dal campionato di quella barca. Non fa parte del campionato. La tua stagione è ${C.sul(d.ks)}, da ${C.RUOLO[d.rr]}.</p>
     ${d.avviso ? `<div class="avviso">${md(d.avviso)}</div>` : ''}${bottoni(lista)}`;
   collega(lista);
@@ -140,8 +182,8 @@ function singola(d) {
 function fineanno(d) {
   const righe = d.diario.filter((x) => x.anno === d.anno && x.peso >= 1).map((x) => `<p>${md(x.testo)}</p>`).join('');
   const ultimoAnno = d.anno + 1 >= C.ANNI;
-  $('centro').innerHTML = `<h2>Fine dell'anno ${d.anno + 1}</h2>
-    <p class="sotto">Campionato ${C.del(d.ks)}, da ${C.RUOLO[d.rr]}: <b>${d.posF}° su 16</b>.</p>
+  $('centro').innerHTML = `${calendario(d.cal, -1)}<h2>Fine dell'anno ${d.anno + 1}</h2>
+    <p class="sotto">${C.BARCHE[d.ks]}, da ${C.RUOLO[d.rr]}: classifica delle tappe <b>${d.posF}° su 16</b>${d.cal.finale && d.cal.finale.pos ? `, finale <b>${d.cal.finale.pos === 1 ? 'vinta: titolo!' : d.cal.finale.pos + '° di 6'}</b>` : ', niente finale'}.</p>
     <div>${righe}</div><p class="nota">Le tappe, una per una, sono nel diario a destra.</p>
     <p class="nota">Barche tue: ${[1, 2].filter((k) => d.mia[k]).map((k) => C.BARCHE[k]).join(', ') || 'nessuna (la Deriva del circolo c\'è sempre)'}.</p>
     <button class="prim" id="avanti">${ultimoAnno ? 'Vedi la carriera' : `Avanti all'anno ${d.anno + 2}`} (Invio)</button>`;
@@ -160,7 +202,7 @@ function fine() {
   }).join('');
   $('centro').innerHTML = `<h2>La tua carriera, dieci anni</h2>
     <p class="sotto">${R.regate} regate · ${R.fin.length} finali · ${R.tit.length} titoli${R.tit.length ? ' (' + R.tit.map((t) => C.BARCHE[t.k] + ' ' + (t.anno + 1) + '° anno').join(', ') + ')' : ''} · regate singole ${R.singole} · mollate ${R.mollate}</p>
-    <table><tr><th>Anno</th><th>Barca</th><th>Ruolo</th><th>Campionato</th><th>Finale</th><th>Singole</th><th>Regate</th><th>Affid.</th></tr>${righe}</table>
+    <table><tr><th>Anno</th><th>Barca</th><th>Ruolo</th><th>Tappe</th><th>Finale</th><th>Singole</th><th>Regate</th><th>Affid.</th></tr>${righe}</table>
     <p class="nota">Nel gioco vero la carriera non finisce: dal 10° anno ci si ritira quando si vuole. Qui si ferma a dieci.</p>
     <p class="nota">Domande per dopo (da scrivere in fondo a PROPOSTA-CARTA.md): quanto ci hai messo? quante volte hai esitato davvero? hai sempre capito perché arrivava un'offerta? cosa hai saltato senza leggere? ti va di rigiocare lo stesso mondo con altre scelte? cosa mancava?</p>
     <button class="prim" id="ancora">Rigioca lo stesso mondo (Invio)</button>

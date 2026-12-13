@@ -17,6 +17,7 @@ async def main():
         await pg.goto(PAGINA.as_uri())
         finite, fermate_tot, fuori, centro_scorre, max_fermate = 0, 0, [], 0, 0
         anni_visti = 0
+        finali_viste = 0
         for i in range(20):
             rng = random.Random(1000 + i)
             tastiera = i % 2 == 1
@@ -46,6 +47,8 @@ async def main():
                     finite += 1; break
                 if m["titolo"].startswith("Fine dell"):
                     anni_visti += 1
+                if "sei in finale" in m["titolo"]:
+                    finali_viste += 1
                 if m["scelte"]:
                     k = rng.randrange(m["scelte"])
                     if tastiera: await pg.keyboard.press(str(k + 1))
@@ -64,10 +67,11 @@ async def main():
             await pg.click("#nuovo")
         await b.close()
     print(f"{BR}: carriere finite {finite}/20, anni visti {anni_visti} (attesi 200), fermate per carriera in media {fermate_tot / 20:.1f} (massimo {max_fermate})")
+    print(f"schermate «sei in finale»: {finali_viste} (devono essere più di 0)")
     print(f"pagina fuori da 1360x650: {len(fuori)} schermate {fuori[:3]}")
     print(f"schermate in cui il riquadro centrale scorre: {centro_scorre} (informazione)")
     print(f"errori: {len(errori)} {errori[:5]}")
-    ok = finite == 20 and anni_visti == 200 and not fuori and not errori
+    ok = finite == 20 and anni_visti == 200 and finali_viste > 0 and not fuori and not errori
     print("P5 PASSA" if ok else "P5 NO")
     sys.exit(0 if ok else 1)
 
