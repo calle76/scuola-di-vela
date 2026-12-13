@@ -149,3 +149,4 @@ Proposte di voci chiuse, superate o lasciate ferme senza una voce in `../DA-FARE
 | [`PROPOSTA-VOCE-116.md`](PROPOSTA-VOCE-116.md) | invarianti: regole che il gioco controlla da solo a ogni passo | `tests/collaudo_invarianti.py` | 1.3.86 |
 | [`PROPOSTA-VOCE-117.md`](PROPOSTA-VOCE-117.md) | i controlli veloci partono da soli a ogni push | `.github/workflows/controlli.yml` | — |
 | [`PIANO-CHIUSURA-DERIVA.md`](PIANO-CHIUSURA-DERIVA.md) | piano di chiusura di Deriva (14 nov), superato da `CARRIERA.md` | — | — |
+| [`PROPOSTA-CARRIERA-A-EVENTI-prima-forma.md`](PROPOSTA-CARRIERA-A-EVENTI-prima-forma.md) | la carriera a eventi, prima forma (voce 185), superata da `../PROPOSTA-CARRIERA-APERTA.md` | 12. Esito della simulazione «a numeri» (13 dic 2026) | — |

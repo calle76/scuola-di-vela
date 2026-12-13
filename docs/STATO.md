@@ -14,7 +14,7 @@
 
 ## Cosa aspetta Ale
 
-- **Carriera a eventi (185):** decisione 1 presa (sì; sponsor veri solo sulle barche costose). Simulazione «a numeri» fatta (`sperimentale/carriera-185/MODELLO.md`, Esito): passano E2, E3, E5; **no E1, E4 (196 regate contro 60-80; già 148 senza eventi), E6**. Da decidere come accorciare (struttura più corta, passaggio che salta lo zonale, traguardo diverso); poi le decisioni 2-4; il velista (D1-D4) resta.
+- **Carriera aperta (185):** sì (Ale, 13 dic); dopo la simulazione della prima forma (allungava: 196 regate, già 148 senza eventi) Ale ha cambiato forma: niente carriera di base, offerte dal mondo, la carriera si costruisce da sé. **Proposta riscritta** (`PROPOSTA-CARRIERA-APERTA.md`: criticità N1-N11, criteri C1-C9, decisioni 2-7): aspetta che Ale la guardi.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
 - **Da decidere (181):** con la scotta automatica il fruscio della scotta suona anche senza toccare i tasti (la scotta si muove davvero). Va bene così?
 - **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 con la giuria a posteriori. Li facciamo?

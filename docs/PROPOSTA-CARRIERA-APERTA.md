@@ -1,0 +1,131 @@
+# Proposta: la carriera aperta (voce 185, seconda forma)
+
+**Scritta il 13 dicembre 2026, sera (Opus), dall'idea di Ale.** È la fermata 1: solo proposta, nessun codice e nessuna simulazione finché Ale non l'ha guardata. Prende il posto della prima forma (`archivio/PROPOSTA-CARRIERA-A-EVENTI-prima-forma.md`), che resta per il risultato della simulazione (§12 lì).
+
+## 1. Perché una seconda forma
+
+La prima forma metteva gli eventi **sopra** la carriera di oggi (stagione, scala dello sponsor, promozione di livello). La simulazione ha mostrato che così la carriera si allunga: per il giocatore bravo del modello si passa da 148 a 196 regate fino al Gennaker, e il traguardo di 60-80 regate era sbagliato già in partenza. Ale (13 dic): **«l'errore è pensare ancora che di base si debba fare la carriera di adesso»**. Con le sue parole:
+
+- la carriera è originale per ogni partita;
+- «rifiutare tutto» non esiste: si accetta qualcosa e si rifiuta altro, e la carriera si costruisce da sé;
+- si può puntare a stabilirsi sulle barche grosse accettando qualcosa su quelle leggere, o il contrario;
+- chi è più bravo ha più scelta, chi lo è meno ha meno occasioni;
+- voler completare qualcosa vuol dire rifiutare altro: non c'è un modo giusto o sbagliato;
+- chi non vince mai resta nelle derive, allo zonale e forse al nazionale; per chi è bravo, salire o scendere di barca è questione di gusto e di opportunità.
+
+Le fonti dicono la stessa cosa: si sale dove c'è un posto, l'esperienza si accumula su più barche, e un ruolo da equipaggio può essere una crescita (F200-F202).
+
+## 2. L'idea in una riga
+
+**Non c'è una strada principale: c'è un mondo che corre ogni anno, e al giocatore arrivano offerte per correrci. Quelle che accetta formano la sua carriera.**
+
+## 3. I pezzi
+
+### 3.1 Il mondo
+Ogni barca (Deriva, Fiocco, Gennaker, poi Tattica) ha il suo zonale e il suo nazionale con la classifica dell'anno, i trofei e la finale, come oggi (`CARRIERA.md` §2). Il mondo corre **anche senza il giocatore**: i rivali «a numeri» salgono, scendono, crescono e smettono, e **cambiano barca anche loro** (§7, criticità N7).
+
+### 3.2 Il calendario
+L'anno è diviso in **finestre** (proposta: 12). Ogni appuntamento occupa una finestra: tappa di un circuito, trofeo, finale, allenamento. Le tappe delle barche diverse cadono in finestre in parte diverse, così due impegni a volte si possono tenere insieme e a volte si scontrano. **Lo scontro è la scelta**: è questo che rende vero «completare vuol dire rifiutare». Quante finestre e come cadono sono ipotesi nostre, da tarare con la simulazione.
+
+### 3.3 Le offerte
+Un'offerta dice: **barca, ruolo, impegno, chi la fa, perché, entro quando**.
+- **Impegno:** una tappa, un trofeo, un circuito intero, una stagione da sostituto, un posto fisso in una squadra.
+- **Chi la fa:** il circolo (derive), una squadra, un timoniere che cerca il prodiere, lo sponsor (solo barche costose, §3.6).
+- **Perché:** nasce da un **bisogno del mondo** (un infortunio, una pausa, una squadra che si allarga, un circuito che cerca iscritti) incrociato con la **reputazione** del giocatore (§3.4). Mai a caso puro, e il Coach dice perché è arrivata (come E5 della prima forma).
+- **Scade:** chi non risponde entro la finestra la perde. Rifiutare non chiude niente e non si paga.
+
+### 3.4 La reputazione
+È il curriculum di oggi a quattro valori (`CARRIERA.md` §5), **per barca e per ruolo**, più quanto si è visti: risultati recenti, titoli, barche vicine.
+- **Il bravo** riceve più offerte, e su barche più costose.
+- **Lo scarso** riceve sempre qualcosa: il circolo lo iscrive allo zonale delle derive, e qualche bisogno del mondo arriva anche a lui.
+- **Il costo:** andare male su una barca grande abbassa la reputazione lì, e le offerte di quella barca diminuiscono per un po'. Accettare troppo in alto ha un rischio vero.
+
+### 3.5 Il posto nei circuiti
+Zonale e nazionale restano, con le salite e le discese della classifica (sono il mondo). L'iscrizione a un circuito vale un anno. Chi lascia un circuito **ritrova il suo posto per un anno di assenza** (Ale: «si torna dove si era»); dopo riparte dallo zonale. L'anno è un'ipotesi nostra.
+
+### 3.6 Gli sponsor
+Solo sulle barche costose (Ale, 13 dic; F203). Lo sponsor offre una campagna (barca, circuito, trofei) e chiede obiettivi: **la scala di oggi resta, ma dentro il contratto**, non più come cancello fra i livelli. Il contratto occupa il calendario: gli appuntamenti dello sponsor hanno la precedenza, e mancarli pesa sul rinnovo (come i trofei oggi). Quali barche sono «costose» lo decide Ale (§9).
+
+### 3.7 Gli obiettivi scelti
+Il giocatore si sceglie da 1 a 3 obiettivi da una lista: un titolo, un trofeo, un ruolo, una barca, «un anno senza penalità», e altri. Il Coach li propone a inizio anno e la bacheca li tiene. Danno la direzione senza imporla, e sono il motivo per rifiutare.
+
+### 3.8 Ruoli e compagno
+Come nella prima forma (§3.3 lì): prodiere e timoniere sulle barche a due; il fiocco lo regola sempre il compagno, con l'aiuto «compagno che fa da solo». Restano aperte le decisioni 2 e 3.
+
+## 4. Cosa resta e cosa sparisce
+
+**Resta:** tappe di 4 regate con lo scarto, finale, curriculum a quattro valori, rivali che crescono e il loro ricambio, la storia, il gioco libero, la Scuola con le lezioni.
+**Sparisce:** «i livelli si aprono uno dopo l'altro» (`IL-GIOCO.md` §1); «lo sponsor decide il livello» (`CARRIERA.md` §3); il contratto che scade e rimanda giù di livello (resta solo per gli sponsor); la stagione come cosa unica (diventa il calendario).
+
+## 5. Le criticità nuove
+
+| | Criticità | Peso | Come si risponde |
+|---|---|---|---|
+| N1 | **Le barche devono esistere prima.** Un'offerta sul Fiocco nella prima ora ha senso solo se il Fiocco è nel gioco, con i rivali che lo guidano. Oggi c'è solo Deriva: la carriera aperta mostra il suo valore solo con almeno due barche. | **grosso** | Ordine dei lavori (§10): su Deriva sola si fanno calendario, offerte del circolo, trofei e obiettivi; le offerte su altre barche si accendono quando le barche entrano |
+| N2 | **Imparare prima di correre.** È un simulatore didattico: un'offerta sul Gennaker non può saltare le lezioni del Gennaker. | grosso | Ogni barca nuova si apre con un allenamento e le sue lezioni facoltative; l'offerta resta valida durante l'allenamento (l'idea di Ale della prima forma) |
+| N3 | **Nessuna strategia deve vincere sempre** (per esempio «accetta sempre la barca più grande»). | grosso | Costi veri (reputazione che cala, calendario, posto perso dopo un anno) e misura con i profili (C4) |
+| N4 | **Senza meta ci si perde.** | medio | Obiettivi scelti (§3.7) e Coach che li propone |
+| N5 | **Il tempo di Ale e Lucio.** Un anno pieno di offerte accettate può durare troppo. | medio | Tetto di finestre a carico del giocatore (C7) |
+| N6 | **La carriera finisce?** Prima il traguardo era il Gennaker da timoniere; ora non c'è. | medio | Decisione di Ale (§9): mai, oppure un ritiro dopo un numero di anni, con il riassunto |
+| N7 | **I rivali cambiano barca anche loro**, altrimenti il mondo è finto (il giocatore è l'unico che si muove). La storia deve seguirli. | medio | Stesse regole d'offerta per i rivali «a numeri»; la storia (voce 101) li ritrova su un'altra barca |
+| N8 | **Salvataggi e codice dell'amico:** lo stato cresce (mondo di tutte le barche, calendario, offerte aperte). | medio | Formato nuovo una volta sola; i file vecchi andranno rifatti (già detto nella prima forma) |
+| N9 | **Collaudi:** carriere tutte diverse sono più difficili da provare. | medio | Seme della carriera fisso nei collaudi; il simulatore «a numeri» come banco (voce 166) |
+| N10 | **Capire perché arriva un'offerta**, se no sembra un capriccio. | piccolo | Causa scritta e detta dal Coach (C8) |
+| N11 | **La Scuola non cambia**, ma oggi porta dritta a Deriva. | piccolo | Resta così: la Scuola è l'ingresso, la carriera aperta comincia in Deriva |
+
+## 6. Criteri misurabili (attese nostre, scritte prima)
+
+Simulazione «a numeri» riscritta: il giocatore simulato non accetta o rifiuta tutto, ma ha **gusti**, cioè profili:
+- **ambizioso:** cerca le barche costose;
+- **completista:** finisce ciò che comincia;
+- **derivista:** resta in deriva e vince;
+- **curioso:** prova ogni barca e ruolo nuovi;
+- **a caso.**
+
+I tipi restano tre: bravo, medio, scarso. Si usano 200 carriere per combinazione, i semi 1-200 per la scelta e 201-400 per la conferma. Prima di tutto si misura **la carriera di oggi** con lo stesso metro (lezione del 13 dic in `METODO.md`).
+
+| | Criterio | Soglia |
+|---|---|---|
+| C1 | **Carriere diverse:** due carriere dello stesso tipo e profilo, con semi diversi, hanno i primi 3 anni (barca, ruolo, circuito per finestra) diversi | ≥ 90% delle coppie |
+| C2 | **La bravura dà scelta:** offerte all'anno del bravo rispetto allo scarso | almeno il doppio; e il bravo riceve offerte sulle barche costose in almeno l'80% degli anni dal terzo in poi |
+| C3 | **Nessuno resta senza:** anni con almeno un'offerta | ≥ 95% per ogni tipo, scarso compreso |
+| C4 | **Nessuna strategia vince su tutto:** misure titoli vinti, barche e ruoli provati, obiettivi completati (bravo) | il profilo migliore non è lo stesso in tutte e tre |
+| C5 | **Una novità presto:** prima regata su una barca o in un ruolo nuovi | bravo e medio entro 30 regate nell'80% delle carriere; scarso entro 60 nel 50% |
+| C6 | **Le scelte sono vere:** anni con almeno due offerte che si scontrano | ≥ 50% degli anni del bravo |
+| C7 | **Tempo:** regate in un anno per chi accetta tutto quello che il calendario permette | ≤ 32 (circa 5-6 ore) |
+| C8 | **Ogni offerta ha una causa** | 100%, contando almeno 100 offerte |
+| C9 | **Chi non vince resta in basso** (Ale): offerte sul Gennaker per lo scarso | ≤ 10% delle sue offerte |
+
+Sono soglie di gusto, non da una fonte: le fissa Claude e le dichiara; il ritmo vero lo decide Ale giocando. Il «bravo» del modello va confrontato con le stagioni vere di Ale (criticità della prima simulazione).
+
+## 7. Rischi della simulazione
+
+I profili sono nostri: una strategia che nessun profilo prova non viene misurata. Si aggiungono due profili «furbi», «sempre la barca più costosa» e «sempre l'offerta più sicura», apposta per cercare la strategia che vince su tutto (C4).
+
+## 8. Domande per il velista (in aggiunta a D1-D4)
+
+- D5 Come arrivano le chiamate a un giovane: chi chiama e quanto tempo prima della regata?
+- D6 Si corrono due classi diverse nello stesso anno? Le date si scontrano spesso?
+- D7 Una regata andata male su una barca più grande chiude le porte, o conta poco?
+
+## 9. Le decisioni, una per volta
+
+1. ~~L'idea~~: **sì** (Ale, 13 dic), nella forma aperta (Ale, 13 dic sera).
+2. **Il ruolo di prodiere** giocabile. Consiglio: sì.
+3. **Il compagno:** lo scegli tu, o lo danno la squadra o lo sponsor. Consiglio: viene con l'offerta (la squadra ha già il suo); se resti in una squadra e il compagno se ne va, scegli fra due.
+4. **Tattica:** quarta barca o ruolo dentro le barche a tre.
+5. **Quali barche sono costose** (con sponsor). Consiglio: Gennaker e Tattica; il Fiocco con squadre e circoli.
+6. **La carriera finisce?** Consiglio: no, ma a fine di ogni anno c'è il riassunto; un ritiro con l'albo dopo 15 anni, solo se si vuole.
+7. **Obiettivi scelti dal giocatore** (§3.7). Consiglio: sì.
+
+## 10. Ordine dei lavori, se passa
+
+1. **Simulazione riscritta** con i profili (si riusa `sperimentale/carriera-185/simula.js`): C1-C9, prima la carriera di oggi.
+2. **Su Deriva sola**, dentro il gioco: calendario, offerte del circolo e dei trofei, obiettivi scelti, posto conservato un anno. Si gioca già, senza barche nuove.
+3. **Il Fiocco nel gioco**, con offerte da prodiere e da timoniere.
+4. **Gennaker** con fisica, onde (88) e i primi sponsor veri.
+5. Tattica secondo la decisione 4.
+
+## 11. Di chi sono le idee
+
+**Di Ale:** carriera originale a ogni partita; niente «rifiuta tutto»; stabilirsi su una barca accettando qualcosa su altre; la bravura che dà scelta; completare vuol dire rifiutare; chi non vince resta in deriva; sponsor solo sulle barche costose; si torna dove si era; tutto dalla prima forma (§11 lì). **Aggiunte di Claude:** calendario a finestre con gli scontri; offerte da bisogno del mondo per reputazione; reputazione che cala sulla barca grande; posto conservato un anno; obiettivi scelti; rivali che cambiano barca; criteri C1-C9 con i profili e i profili «furbi»; criticità N1-N11.

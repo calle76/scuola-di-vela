@@ -1,6 +1,6 @@
 # Simulazione della carriera «a numeri» (voce 185, §10 passo 1)
 
-**Scritto il 13 dicembre 2026 (Opus) prima di lanciare la simulazione.** Script: `simula.py` (Python, fuori dal gioco). Criteri E1-E6 e soglie: `docs/PROPOSTA-CARRIERA-A-EVENTI.md` §6, **non si cambiano qui**. Qui sotto ci sono il modello, le ipotesi e la griglia da provare.
+**Scritto il 13 dicembre 2026 (Opus) prima di lanciare la simulazione.** Script: `simula.py` (Python, fuori dal gioco). Criteri E1-E6 e soglie: `docs/archivio/PROPOSTA-CARRIERA-A-EVENTI-prima-forma.md` §6, **non si cambiano qui**. Qui sotto ci sono il modello, le ipotesi e la griglia da provare.
 
 ## Il mondo
 

@@ -174,3 +174,6 @@ File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati
 - D2 Si comincia da prodiere e poi si diventa timonieri, o si va subito al timone?
 - D3 Sulle derive da regata a due il fiocco lo regola sempre il prodiere? Il fiocco autovirante si usa su qualche deriva?
 - D4 Il timoniere come comanda il prodiere in virata e in regolazione (parole, segni)?
+- D5 Come arrivano le chiamate a un giovane: chi chiama e quanto tempo prima della regata? (voce 185, carriera aperta, 13 dic sera)
+- D6 Si corrono due classi diverse nello stesso anno? Le date si scontrano spesso?
+- D7 Una regata andata male su una barca più grande chiude le porte, o conta poco?
