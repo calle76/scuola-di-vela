@@ -1,103 +1,89 @@
 # La carriera, in una pagina
 
-**Scritta il 28 novembre 2026 sera, nel brainstorming con Ale (Opus).** Vale per Deriva e per tutti i livelli dopo (Fiocco, Gennaker, Tattica). **Sulla carriera vale questa pagina**; per il resto vale `IL-GIOCO.md`. Le decisioni una per una sono in `DECISIONI.md` (28 nov). Accanto a ogni cosa: **[deciso]** l'ha deciso Ale; **[proposta]** l'ha proposta Claude e aspetta un sì; **[da misurare]** numero nostro, da fissare con le misure.
+**Riscritta il 13 dicembre 2026, notte, con Ale (voce 185, carriera aperta).** Sostituisce la pagina del 28 novembre, che è in `archivio/CARRIERA-28nov.md`. Vale per Deriva, Fiocco e Gennaker (la Tattica sta dentro il Gennaker). **Sulla carriera vale questa pagina**, per il resto `IL-GIOCO.md`. Il perché di ogni scelta è in `PROPOSTA-CARRIERA-APERTA.md` §9-22 e in `DECISIONI.md`; i numeri vengono dalle simulazioni in `sperimentale/carriera-185/` (`corto.js`, `aperta.js`).
 
-## 1. Il principio
+Accanto a ogni cosa:
+- **[deciso]**: l'ha deciso Ale;
+- **[proposta]**: l'ha proposta Claude e aspetta un sì;
+- **[ipotesi]**: è un numero di Claude, da rifare quando le barche ci saranno;
+- **[nel gioco]**: c'è già nel gioco di oggi.
 
-**Un solo meccanismo di carriera, scritto una volta, uguale per tutti i livelli.** Un livello nuovo porta solo la barca, le lezioni, la prova con medaglie e le regole nuove; stagioni, sponsor, trofei, curriculum, rivali e storia non si riscrivono. Il lavoro grosso di ogni livello nuovo è far guidare ai rivali la barca nuova. **[deciso]**
+## 1. Il principio [deciso]
 
-## 2. I pezzi dell'anno
+La carriera è **diversa a ogni partita**. Non c'è un percorso giusto: accetti qualcosa, rifiuti altro, e la carriera si costruisce da sé. Essere bravi dà più scelte; volere completare una cosa vuol dire rinunciare ad altre. Chi non vince resta in Deriva. Salire o scendere, se si è bravi, è questione di gusto e di occasioni. **La carriera non finisce:** a fine anno c'è il riassunto, e dal 10° anno ci si ritira quando si vuole, con il curriculum scritto nell'albo.
+
+## 2. L'anno [deciso]
 
 | Pezzo | Cos'è |
 | --- | --- |
-| **Regata** | una prova, circa 10 minuti |
-| **Tappa** | un torneo di **4 regate con lo scarto** con le stesse barche, la tua batteria: zonale 4 barche, nazionale 6 **[deciso]** (lo zonale a 4: consiglio di Claude, Ale non ha chiesto di cambiarlo) |
-| **Stagione** | 4 tappe; le batterie si rifanno a ogni tappa, così si incontrano quasi tutti; le altre batterie corrono «a numeri». Classifica del circuito = somma dei posti delle tappe |
-| **Circuiti** | in ogni livello, **ogni anno**, uno zonale da 12 (3 batterie da 4) e un nazionale da 12 (2 batterie da 6), come una serie B e una serie A **[deciso]**. Nella realtà il campionato italiano delle classi giovanili è annuale (F117-F118); la semplificazione è che qui si corre un circuito solo a stagione, nella realtà molte più regate |
-| **Trofei** | il torneo singolo in carriera: facoltativi, al massimo uno per tappa, 4 regate con lo scarto, 3 rivali sorteggiati dal livello (a volte uno del circuito sopra). Contano per curriculum, sponsor e storia, **mai per il posto nel circuito**; contano anche quelli andati male; se ti ci manda lo sponsor, mancarlo pesa sul rinnovo **[deciso]** |
-| **Finale** | ci vanno **i primi 6 del nazionale**, te compreso se ci sei; un torneo di 4 regate con lo scarto, tutti in acqua, **subito a fine stagione, prima delle offerte degli sponsor**. Se non ci sei la corrono i rivali «a numeri» e ti arriva il campione. Il titolo conta: vale il gradino 4 della scala dello sponsor, pesa nei Risultati più di una tappa, resta scritto; l'anno dopo sei il campione in carica **[deciso]** |
+| **Stagione** | **una sola all'anno**, su una barca e in un ruolo. Campionato unico da 16 (niente zonale e nazionale), 4 tappe da **2 regate senza scarto**, batterie da 4 rimescolate a ogni tappa |
+| **Finale** | i primi 6 del campionato, **3 regate**, tutti in acqua. Si conquista solo con la classifica |
+| **Regate singole** | una regata sola, di contorno, ognuna con un motivo: **prova** sulla barca sopra, **prestito** («serve un prodiere»), **trofeo**, **rimedio** dopo una tappa andata male, **fortuna**. Usano gli scenari di gara che il gioco ha già. Prenderne una nel giorno di una tappa vuol dire saltare la tappa |
+| **Regate lunghe** | restano quelle del gioco (Ale: «quelle rimangono») |
 
-Tempo: circa 40 minuti a tappa, quasi 3 ore a stagione (Ale lo sa e va bene).
+Il conto (simulazione `corto.js`, [ipotesi]): circa **10 regate all'anno**, 100 in dieci anni. Il bravo arriva alla finale del Fiocco al 3° anno e a quella del Gennaker al 6° (circa 62 regate). Il titolo del Gennaker è raro, ed è voluto: è la cima.
 
-## 3. Chi decide cosa **[deciso]**
+## 3. Le barche e i ruoli [deciso]
 
-- **La classifica della stagione decide il circuito.** I primi 3 dello zonale salgono al nazionale, gli ultimi 3 del nazionale scendono. Uguale per te e per i rivali.
-- **Lo sponsor decide il livello.** Si passa al livello dopo solo se uno sponsor di quel livello ti chiama (ti paga la barca nuova). Si torna al livello sotto se il contratto finisce e nessuno sponsor del livello ti fa un'offerta; lì si riparte dallo zonale, con il curriculum di quel livello rivalutato.
-- Chi arriva in un livello nuovo, tu o un rivale, parte dallo zonale.
-- La carriera non si blocca mai: andando male c'è sempre lo zonale dell'anno dopo.
+- **Deriva:** il circolo ti iscrive sempre ed è la rete sotto. **Fiocco:** circoli, squadre e timonieri che cercano il compagno. **Gennaker:** gli sponsor, la barca costosa.
+- **Prodiere giocabile** (F206): regoli il fiocco, e in poppa spinnaker o gennaker, e sposti il peso; il timoniere guidato dal computer timona e regola la randa. Sul Gennaker il prodiere ha anche la tattica generale e i salti di vento; il timoniere si occupa delle altre barche. Da timoniere comandi il compagno.
+- **Il compagno viene con l'offerta.** Se resti sulla barca e se ne va, scegli fra due.
 
-## 4. Lo sponsor, per tutto il livello **[deciso]**
+## 4. Le offerte e la barca come casa [deciso]
 
-Scala di obiettivi, uguale in ogni livello; lo sponsor chiede **il gradino dopo quello in cui sei**:
+- A inizio anno arrivano le offerte di stagione: il circolo, **la tua barca** (ti richiama nel ruolo dove sei più forte), squadre e sponsor secondo la reputazione, la chiamata al timone della barca sopra dopo un titolo. Ognuna ha **una causa detta**.
+- **Si appartiene a un tipo di barca**, non a una squadra. Con una stagione da squadra, da sponsor o da colpo di fortuna, quella barca diventa tua; il ruolo e la squadra possono cambiare. I prestiti e le prove non bastano.
+- **La barca si perde** con 2 stagioni di fila fra gli ultimi 3, con la sfortuna, oppure lasciandola tu, per salire o per scelta. La reputazione resta: chi aveva la barca per merito di solito la ritrova entro 2 anni.
+- **Il mondo si muove:** i rivali crescono, smettono, salgono di barca, e dalla barca sotto arrivano giovani forti.
+- **Fortuna e sfortuna** (Ale: «non tutto deve essere giusto») stanno nel mondo, mai nelle regate. Una squadra chiude, uno sponsor taglia il budget, un posto va a un altro; oppure un timoniere si ritira e chiamano te. Sono rare, e la causa è sempre detta.
+- **Affidabilità** (Ale: «se molli non se lo dimenticano»): mollare vuol dire saltare a metà stagione una tappa di una barca tua. Costa offerte su **tutte** le barche per circa due anni; lasciare a fine anno o rifiutare un'offerta non è mollare. [ipotesi: −25 a mollata, +10 a ogni anno pulito, sotto 70 niente offerte di posto]
 
-| Gradino | Obiettivo |
-| --- | --- |
-| 1 | salire dallo zonale al nazionale (primi 3) |
-| 2 | restare nel nazionale (non negli ultimi 3) |
-| 3 | entrare in finale (primi 6 del nazionale) |
-| 4 | podio del nazionale o titolo in finale |
+## 5. Il curriculum [deciso a novembre, allargato]
 
-Più **un obiettivo del suo profilo**, preso dal curriculum (per esempio «nessuna penalità nella stagione» per chi cerca la correttezza); il «davanti a un rivale» di oggi può restare come variante. Contratto da 1 o 2 stagioni. A fine contratto: obiettivi raggiunti, rinnovo o offerte migliori; mancati, offerte minori; nessuna offerta del livello, livello sotto. **Lo sponsor del livello dopo** arriva al gradino 4 **e** con un curriculum all'altezza del suo profilo.
-
-## 5. Il curriculum, al posto dei meriti **[deciso]**
-
-Da Deriva in poi **non ci sono più la strada del merito né i meriti per passare**. Al loro posto quattro valori, **per livello** (ripartono al livello nuovo, si ritrovano rivalutati tornando giù), mostrati **a fasce** (scarsa, discreta, buona, ottima), con i numeri solo nel calcolo:
+Cinque valori, mostrati **a fasce** (scarsa, discreta, buona, ottima):
 
 | Valore | Da cosa |
 | --- | --- |
-| **Risultati** | piazzamenti in tappe, trofei e finale (la finale pesa di più, un trofeo meno di una tappa) |
+| **Risultati** | piazzamenti in stagione, finale e regate singole |
 | **Correttezza** | penalità e contatti con colpa, ogni 10 regate |
-| **Costanza** | quanto cambiano i piazzamenti da una regata all'altra |
-| **Preparazione** | lezioni, quiz e medaglie del livello, più le proposte del Coach a fine regata (sotto) |
+| **Costanza** | quanto cambiano i piazzamenti fra una regata e l'altra |
+| **Preparazione** | lezioni, quiz, medaglie, la domanda e la manovra del Coach |
+| **Affidabilità** | le mollate (§4) |
 
-Ogni sponsor ha un profilo (chi cerca il risultato, chi la correttezza, chi l'affidabilità, chi lo studio): le offerte nascono dall'incontro fra valori e profili. Il **contatore dei progressi** è il racconto di questi valori stagione per stagione (base della curva, voce 56).
+Chi ti prende guarda il valore che cerca: c'è chi vuole i risultati, chi la correttezza, chi l'affidabilità, chi lo studio. Così le offerte non dipendono solo da quanto vai forte. [proposta]
 
-**Il Coach a fine regata** (fasi 3 e 4 di `PROPOSTA-COACH-REGISTRATORE.md`, riprese ora): oltre alla mappa e alla moviola, propone **al massimo una domanda e una manovra**, facoltative.
-- *Domanda:* su un contatto della regata, anche fra due rivali, senza spiegarlo subito («perché Rossi è stato punito nel contatto con Bianchi?»). Solo sui tipi di contatto che il banco delle precedenze ha verificato, perché la risposta è la colpa data dalla giuria del gioco.
-- *Manovra da riprovare:* una situazione nuova dello stesso tipo, non una copia. È la parte difficile: viene dopo la domanda.
-- Conta **la quota di riuscita sulle proposte accettate**, non il numero: non deve convenire sbagliare. Chi non usa il Coach ha solo una Preparazione più bassa.
+## 6. Il Coach [proposta, dalla voce 141]
 
-## 6. I rivali **[deciso, numeri da misurare]**
+- **Il Coach lo porta chi ti prende.** Il circolo ha il Maestro; ogni squadra del Fiocco e ogni sponsor del Gennaker ha il suo carattere: l'Esigente, l'Ambizioso, il Metodico, l'Entusiasta (`PROPOSTA-COACH-PERSONALITA.md`). Si cambia barca o squadra, si cambia Coach.
+- **Gli obiettivi dell'anno li dà il Coach, a modo suo:** l'Esigente li decide, l'Entusiasta ti fa scegliere fra tre, il Maestro propone, il Metodico pianifica, l'Ambizioso alza l'asticella. Gli obiettivi devono essere **raggiungibili e misurati su di te**, per esempio «meno penalità dell'anno scorso», mai «una stagione senza penalità». I numeri si fissano quando si potranno misurare in regata.
+- **A fine regata** propone al massimo **una domanda** su un contatto («perché Rossi è stato punito?»), solo sui tipi che il banco delle precedenze ha verificato, e **una manovra da riprovare**: una situazione nuova dello stesso tipo, non una copia. Sono facoltative. Conta la quota di riuscite, non il numero.
 
-- Bravura 0-100 per ogni barca, crescita a fine stagione, stesse regole di circuito per tutti: la voce 82 (`PROPOSTA-RIVALI-CHE-CRESCONO.md`), da riscrivere su questa pagina.
-- **Imparano dai propri errori** (Ale, 2 dic): la bravura è divisa in tre, una per fase (partenza, boe, navigazione); la crescita di fine stagione va soprattutto alla fase in cui il rivale ha sbagliato di più (contatti con colpa sua, partenze anticipate, giri alla boa), con la stessa crescita totale e lo stesso tetto. Solo chi corre in acqua con te; gli altri crescono uguali su tutte le fasi. La logica della guida si corregge nel codice, i margini si imparano (`PROPOSTA-RIVALI-CHE-IMPARANO.md`).
-- **Ricambio:** dopo alcune stagioni un rivale smette e arriva un nome nuovo, con poca bravura. Quante stagioni lo sceglie Claude con la simulazione. Chi smette **lo annuncia il Coach** e resta nell'albo e nella storia.
-- **Nomi da due liste**, circa 40 nomi e 40 cognomi senza persone famose, approvate da Ale una volta; i nomi troppo lunghi si accorciano (niente lavoro sui pixel).
-- **[proposta]** Volti: una ventina di «personaggi» col volto fatto da Ale, gli altri con una figura generica; chi diventa un tuo rivale vero può prendere un volto libero.
+## 7. I rivali [deciso]
 
-## 7. La storia **[proposta, gradita ad Ale]**
+- **Flotte miste su ogni barca**, con più esperti salendo di barca. Il giocatore diventa esperto giocando: l'esperienza non dà vantaggi finti. Quanti esperti su ogni barca lo sceglie Claude, quando le barche ci saranno, e lo dichiara.
+- **Imparano dai propri errori** (2 dic): la crescita va soprattutto alla fase in cui hanno sbagliato di più (`PROPOSTA-RIVALI-CHE-IMPARANO.md`).
+- **Ricambio:** chi smette lo annuncia il Coach e resta nell'albo. Nomi da due liste approvate da Ale. Volti: [proposta].
+- **La storia** [proposta]: una lista fissa di fatti. I 2-3 rivali con la rivalità più alta sono i tuoi rivali veri, ti marcano (voce 101) e il Coach li commenta.
 
-A schema chiuso: una lista fissa di fatti (ti ha battuto o l'hai battuto, contatto con colpa, sorpasso in classifica, marcatura, sale o scende con te, ha smesso). Ogni rivale ha un punteggio di rivalità con te; i 2-3 più alti sono i tuoi rivali veri: **ti marcano loro** (voce 101) e il Coach li commenta con frasi scelte per tipo di fatto. Il Coach annuncia la marcatura quando comincia davvero.
+## 8. Gioco libero [deciso]
 
-## 8. Gioco libero **[deciso]**
+Nel gioco finito: la carriera e, per ogni barca aperta, l'**Allenamento** (regata su misura) e il ripasso di lezioni e prove. Il «tutto aperto» diventa una modalità di prova nascosta per Ale e Lucio.
 
-Nel gioco finito: carriera, e per ogni livello aperto l'**Allenamento** (regata su misura) e il ripasso di lezioni e prove. Il «tutto aperto» diventa una **modalità di prova nascosta** per Ale e Lucio. Fino al gioco finito resta com'è oggi.
+## 9. Cosa cambia rispetto al gioco di oggi
 
-## 9. Cosa cambia rispetto a oggi (1.3.82)
-
-| Oggi | Con questa pagina |
+| Oggi (pagina del 28 novembre, in parte nel gioco) | Con questa pagina |
 | --- | --- |
-| «Deriva superata» con la strada del piazzamento o del merito (25 su 27) | nessuna: si sale con lo sponsor del livello dopo |
-| torneo singolo in carriera con meriti di Competizione | trofei |
-| tappe, torneo e finale di 3 regate senza scarto | 4 regate con lo scarto **[fatto, 1.3.83]** |
-| finale col podio del nazionale, 5 rivali, quando vuoi | primi 6, subito a fine stagione, prima delle offerte **[fatto, 1.3.83]**; conta per gli sponsor (tappa b) |
-| sponsor che decide il circuito, obiettivi per zonale o nazionale | la classifica decide il circuito; sponsor del livello con la scala a 4 gradini |
-| zonale da 11, «dodicesimo» al nazionale | zonale da 12 |
-| meriti di Deriva | curriculum a quattro valori |
+| tappe da 4 regate con lo scarto [nel gioco] | tappe da 2 regate senza scarto |
+| zonale da 12 e nazionale da 12, si sale con la classifica [nel gioco in parte] | un campionato unico da 16 |
+| finale ai primi 6 del nazionale, 4 regate [nel gioco] | primi 6 del campionato, 3 regate |
+| trofei come tornei da 4 regate | trofei come regate singole, insieme a prova, prestito, rimedio |
+| uno sponsor per livello, scala a 4 gradini, lo sponsor decide il livello | sponsor solo sul Gennaker; si appartiene a una barca; offerte di circoli, squadre e sponsor |
+| curriculum a quattro valori | cinque valori, più l'affidabilità |
+| un Coach (l'Esigente) [nel gioco] | il Coach di chi ti prende, con il suo carattere |
 
 ## 10. Ancora da decidere
 
-1. **Posto riservato col contratto (scelta A del 24 nov):** con la classifica che decide il circuito, lo sponsor nazionale non tiene più nel nazionale chi finisce negli ultimi 3. Consiglio di Claude: toglierlo.
-2. Scala della bravura sopra 50, che in acqua quasi non si sente (misure del 24 nov, voce 82).
-3. Le due liste dei nomi; i volti.
-4. [fatto, 1.3.83] La lezione 21 e i testi della finestra del torneo per le 4 regate con lo scarto.
-
-## 11. Ordine dei lavori [deciso, 28 nov sera, con la variante]
-
-0. **[fatto, 1.3.83]** **Prima di tutto, variante di Ale:** carriera tappa (a), 4 regate con lo scarto e finale nuova (primi 6, subito a fine stagione, prima degli sponsor): poco lavoro, non dipende dai rivali.
-1. **Banco delle precedenze** (voce 102): i rivali e la giuria sono ciò su cui si tara tutto il resto; poi le voci 92 e 100.
-2. **Regola 18 data dai rivali** (voce 49 B), cercata e misurata col banco.
-3. **Carriera** in tappe: (a) già fatta al punto 0; (b) circuiti da 12, classifica che decide il circuito, sponsor a scala; (c) trofei; (d) curriculum; (e) rivali che crescono, ricambio e nomi (voce 82).
-4. **Domanda del Coach** a fine regata (dopo il banco).
-5. **Storia e rivalità** (voci 74, 35b, 101).
-6. **Manovra da riprovare.**
+1. Come portare tutto questo nel gioco, e in che ordine. Proposta di Claude: prima la Deriva con l'anno nuovo (stagione corta, regate singole, curriculum, Coach); poi il Fiocco con il prodiere; poi il Gennaker con le onde (voce 88) e gli sponsor. Ogni passo ha la sua proposta e le due fermate.
+2. Le voci del piano del 28 novembre ancora aperte (banco delle precedenze, regola 18 dei rivali, domanda del Coach, storia, manovra da riprovare): restano, nell'ordine di `DA-FARE.md`.
+3. Le richieste degli sponsor del Gennaker, quando il Gennaker entra nel gioco.
+4. Le liste dei nomi e i volti.

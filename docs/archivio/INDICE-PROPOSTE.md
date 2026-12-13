@@ -150,3 +150,4 @@ Proposte di voci chiuse, superate o lasciate ferme senza una voce in `../DA-FARE
 | [`PROPOSTA-VOCE-117.md`](PROPOSTA-VOCE-117.md) | i controlli veloci partono da soli a ogni push | `.github/workflows/controlli.yml` | — |
 | [`PIANO-CHIUSURA-DERIVA.md`](PIANO-CHIUSURA-DERIVA.md) | piano di chiusura di Deriva (14 nov), superato da `CARRIERA.md` | — | — |
 | [`PROPOSTA-CARRIERA-A-EVENTI-prima-forma.md`](PROPOSTA-CARRIERA-A-EVENTI-prima-forma.md) | la carriera a eventi, prima forma (voce 185), superata da `../PROPOSTA-CARRIERA-APERTA.md` | 12. Esito della simulazione «a numeri» (13 dic 2026) | — |
+| [`CARRIERA-28nov.md`](CARRIERA-28nov.md) | la carriera in una pagina del 28 novembre 2026 (sponsor per livello, scala a 4 gradini, zonale e nazionale), superata dalla nuova `../CARRIERA.md` del 13 dicembre | §2, §4, §11 | — |

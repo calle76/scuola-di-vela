@@ -122,7 +122,7 @@ Strumento: `tests/banco_precedenze.py` (generatore, 3 corse per scena: insieme, 
 
 **Da non leggere come problemi:** «chi doveva cedere non ha ceduto pur passando a meno di 6,3 m» in F2 (61 e 52 scene, nessun contatto): la sopravento a 6 m sta già lontana, la misura è troppo larga (si stringe nella tappa 2). Tempo perso da chi cede nell'incrocio, mediana 5,5-5,6 s su 25 s (poggiata di 45-60°): sembra tanto, ma non ho una fonte per dirlo; da cercare nelle fonti prima di farne una voce.
 
-**Tipi di contatto verificati per il Coach (CARRIERA.md §5):** solo **F1, regola 10** (27 contatti nei due gruppi, controlli senza errori, nessuna scena pulita con colpa sbagliata). F1 regola 16 è coerente ma nasce dal difetto 2; F2 regola 11 ha il caso 1250.
+**Tipi di contatto verificati per il Coach (CARRIERA.md §6):** solo **F1, regola 10** (27 contatti nei due gruppi, controlli senza errori, nessuna scena pulita con colpa sbagliata). F1 regola 16 è coerente ma nasce dal difetto 2; F2 regola 11 ha il caso 1250.
 
 ## Tappa 2: criteri scritti prima di misurare (29 novembre 2026, via di Ale)
 

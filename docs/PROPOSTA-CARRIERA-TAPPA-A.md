@@ -1,8 +1,8 @@
 # Proposta: carriera, tappa (a) — 4 regate con lo scarto e finale nuova
 
-**Voce 103, tappa (a) di `CARRIERA.md` §11 (punto 0, variante di Ale del 28 nov 2026). Fermata 1, scritta il 28 novembre 2026 (Opus). Nessuna riga di codice ancora.**
+**Voce 103, tappa (a) di `archivio/CARRIERA-28nov.md` §11 (punto 0, variante di Ale del 28 nov 2026). Fermata 1, scritta il 28 novembre 2026 (Opus). Nessuna riga di codice ancora.**
 
-## 1. Cosa si chiede (`CARRIERA.md` §2)
+## 1. Cosa si chiede (`archivio/CARRIERA-28nov.md` §2)
 
 - **Tappe, trofei e finale: 4 regate con lo scarto** (oggi le regate lunghe sono 3, senza scarto). I trofei non esistono ancora (tappa c): oggi vale per il torneo singolo, che diventerà il trofeo.
 - **Finale nuova:** ci vanno **i primi 6 del nazionale**, te compreso se ci sei; **subito a fine stagione, prima delle offerte degli sponsor**. Se non ci sei la corrono i rivali «a numeri» e ti arriva il campione.
@@ -62,7 +62,7 @@ Nessuna taratura, quindi niente regola dei due gruppi di semi: sono controlli di
 
 ## 6. Rischi
 
-1. **Durata.** Una tappa passa da circa 30 a circa 40 minuti; a fine nazionale, se sei fra i primi 6, altri 40 minuti di finale prima di vedere gli sponsor (si può interrompere fra una regata e l'altra). Ale lo sa (`CARRIERA.md` §2).
+1. **Durata.** Una tappa passa da circa 30 a circa 40 minuti; a fine nazionale, se sei fra i primi 6, altri 40 minuti di finale prima di vedere gli sponsor (si può interrompere fra una regata e l'altra). Ale lo sa (`archivio/CARRIERA-28nov.md` §2).
 2. **Lo scarto rende più leggeri un ritiro o una squalifica** in una regata: è il motivo per cui esiste. Gli obiettivi di sponsor che contano le tappe lasciate non cambiano (si lascia una tappa intera, non una regata).
 3. **Marcatura più rara:** con lo scarto il duello che decide la classifica all'ultima regata può esserci meno spesso. Si conta (A4) e si riporta il numero, senza correggere qui.
 4. **Collaudi lunghi più lenti** (`collaudo_finale --lungo`: 40 regate lunghe invece di 30): vanno su GitHub.

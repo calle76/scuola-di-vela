@@ -22,7 +22,7 @@ Le fonti dicono la stessa cosa: si sale dove c'è un posto, l'esperienza si accu
 ## 3. I pezzi
 
 ### 3.1 Il mondo
-Ogni barca (Deriva, Fiocco, Gennaker, poi Tattica) ha il suo zonale e il suo nazionale con la classifica dell'anno, i trofei e la finale, come oggi (`CARRIERA.md` §2). Il mondo corre **anche senza il giocatore**: i rivali «a numeri» salgono, scendono, crescono e smettono, e **cambiano barca anche loro** (§7, criticità N7).
+Ogni barca (Deriva, Fiocco, Gennaker, poi Tattica) ha il suo zonale e il suo nazionale con la classifica dell'anno, i trofei e la finale, come oggi (`archivio/CARRIERA-28nov.md` §2). Il mondo corre **anche senza il giocatore**: i rivali «a numeri» salgono, scendono, crescono e smettono, e **cambiano barca anche loro** (§7, criticità N7).
 
 ### 3.2 Il calendario
 L'anno è diviso in **finestre** (proposta: 12). Ogni appuntamento occupa una finestra: tappa di un circuito, trofeo, finale, allenamento. Le tappe delle barche diverse cadono in finestre in parte diverse, così due impegni a volte si possono tenere insieme e a volte si scontrano. **Lo scontro è la scelta**: è questo che rende vero «completare vuol dire rifiutare». Quante finestre e come cadono sono ipotesi nostre, da tarare con la simulazione.
@@ -35,7 +35,7 @@ Un'offerta dice: **barca, ruolo, impegno, chi la fa, perché, entro quando**.
 - **Scade:** chi non risponde entro la finestra la perde. Rifiutare non chiude niente e non si paga.
 
 ### 3.4 La reputazione
-È il curriculum di oggi a quattro valori (`CARRIERA.md` §5), **per barca e per ruolo**, più quanto si è visti: risultati recenti, titoli, barche vicine.
+È il curriculum di oggi a quattro valori (`archivio/CARRIERA-28nov.md` §5), **per barca e per ruolo**, più quanto si è visti: risultati recenti, titoli, barche vicine.
 - **Il bravo** riceve più offerte, e su barche più costose.
 - **Lo scarso** riceve sempre qualcosa: il circolo lo iscrive allo zonale delle derive, e qualche bisogno del mondo arriva anche a lui.
 - **Il costo:** andare male su una barca grande abbassa la reputazione lì, e le offerte di quella barca diminuiscono per un po'. Accettare troppo in alto ha un rischio vero.
@@ -55,7 +55,7 @@ Come nella prima forma (§3.3 lì): prodiere e timoniere sulle barche a due; il 
 ## 4. Cosa resta e cosa sparisce
 
 **Resta:** tappe di 4 regate con lo scarto, finale, curriculum a quattro valori, rivali che crescono e il loro ricambio, la storia, il gioco libero, la Scuola con le lezioni.
-**Sparisce:** «i livelli si aprono uno dopo l'altro» (`IL-GIOCO.md` §1); «lo sponsor decide il livello» (`CARRIERA.md` §3); il contratto che scade e rimanda giù di livello (resta solo per gli sponsor); la stagione come cosa unica (diventa il calendario).
+**Sparisce:** «i livelli si aprono uno dopo l'altro» (`IL-GIOCO.md` §1); «lo sponsor decide il livello» (`archivio/CARRIERA-28nov.md` §3); il contratto che scade e rimanda giù di livello (resta solo per gli sponsor); la stagione come cosa unica (diventa il calendario).
 
 ## 5. Le criticità nuove
 

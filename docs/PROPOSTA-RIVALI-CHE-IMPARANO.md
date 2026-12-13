@@ -16,7 +16,7 @@ Etichette: **[deciso]** via di Ale, **[proposta]** consiglio di Claude, **[apert
 
 ## 3. Il modello: tre bravure per fase dentro la voce 82 **[deciso]**
 
-La carriera prevede già (`CARRIERA.md` §3 e §6, `PROPOSTA-RIVALI-CHE-CRESCONO.md`): bravura `c` 0-100 per barca (ogni parametro di guida è la media pesata fra il principiante, 0, e l'esperto, 100), tetto personale, crescita a fine stagione sempre più piano vicino al tetto, ricambio, circuiti (i primi 3 dello zonale salgono, gli ultimi 3 del nazionale scendono).
+La carriera prevede già (`CARRIERA.md` §7 (prima §3 e §6), `PROPOSTA-RIVALI-CHE-CRESCONO.md`): bravura `c` 0-100 per barca (ogni parametro di guida è la media pesata fra il principiante, 0, e l'esperto, 100), tetto personale, crescita a fine stagione sempre più piano vicino al tetto, ricambio, circuiti (i primi 3 dello zonale salgono, gli ultimi 3 del nazionale scendono).
 
 L'apprendimento ci entra senza un sistema nuovo:
 - **Tre `c` invece di una:** partenza, boe, navigazione (le fasi della guida spezzata, voci 114 A e 114).
@@ -72,4 +72,4 @@ I nomi dei parametri si fissano nella 114 A e nella 114: **ogni costante nuova n
 
 ## Rimandi
 
-`CARRIERA.md` §3 e §6 · `PROPOSTA-RIVALI-CHE-CRESCONO.md` · `PROPOSTA-VOCE-114A.md` · `PROPOSTA-STORICO-RIVALI.md` · `PROPOSTA-BANCO-PRECEDENZE.md` · voci 74, 82, 114, 114 A, 139-141 di `DA-FARE.md`.
+`CARRIERA.md` §7 (prima §3 e §6) · `PROPOSTA-RIVALI-CHE-CRESCONO.md` · `PROPOSTA-VOCE-114A.md` · `PROPOSTA-STORICO-RIVALI.md` · `PROPOSTA-BANCO-PRECEDENZE.md` · voci 74, 82, 114, 114 A, 139-141 di `DA-FARE.md`.
