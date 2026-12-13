@@ -18,7 +18,7 @@ La carriera è **diversa a ogni partita**. Non c'è un percorso giusto: accetti 
 | --- | --- |
 | **Stagione** | **una sola all'anno**, su una barca e in un ruolo. Campionato unico da 16 (niente zonale e nazionale), 4 tappe da **2 regate senza scarto**, batterie da 4 rimescolate a ogni tappa |
 | **Finale** | i primi 6 del campionato, **3 regate**, tutti in acqua. Si conquista solo con la classifica |
-| **Regate singole** | una regata sola, di contorno, ognuna con un motivo: **prova** sulla barca sopra, **prestito** («serve un prodiere»), **trofeo**, **rimedio** dopo una tappa andata male, **fortuna**. Usano gli scenari di gara che il gioco ha già. Prenderne una nel giorno di una tappa vuol dire saltare la tappa |
+| **Regate singole** [deciso, 13 dic sera, dopo le partite di carta] | una regata sola da **6 barche**, ognuna con un perché da valutare (`sperimentale/carriera-185/PROPOSTA-SINGOLE.md`). **Porta:** regata di prova sulla barca sopra, sempre nel giorno di una tappa (si osa: salti la tappa, e sulla tua barca molli); fra i primi 3 su 6, l'anno dopo il posto lassù è tuo; al massimo una all'anno; se hai mollato, la promessa può non valere. **Albo:** trofeo sulla barca della stagione, nell'altro ruolo, mai su una tappa; vinto, va nell'albo. **Fortuna:** una regata sola sulla barca sopra (mai una stagione), mai su una tappa, con lo stesso premio della porta. Tolti rimedio, prestito e trofeo sulla barca sotto |
 | **Regate lunghe** | restano quelle del gioco (Ale: «quelle rimangono») |
 
 Il conto (simulazione `corto.js`, [ipotesi]): circa **10 regate all'anno**, 100 in dieci anni. Il bravo arriva alla finale del Fiocco al 3° anno e a quella del Gennaker al 6° (circa 62 regate). Il titolo del Gennaker è raro, ed è voluto: è la cima.
@@ -35,7 +35,7 @@ Il conto (simulazione `corto.js`, [ipotesi]): circa **10 regate all'anno**, 100 
 - **Si appartiene a un tipo di barca**, non a una squadra. Con una stagione da squadra, da sponsor o da colpo di fortuna, quella barca diventa tua; il ruolo e la squadra possono cambiare. I prestiti e le prove non bastano.
 - **La barca si perde** con 2 stagioni di fila fra gli ultimi 3, con la sfortuna, oppure lasciandola tu, per salire o per scelta. La reputazione resta: chi aveva la barca per merito di solito la ritrova entro 2 anni.
 - **Il mondo si muove:** i rivali crescono, smettono, salgono di barca, e dalla barca sotto arrivano giovani forti.
-- **Fortuna e sfortuna** (Ale: «non tutto deve essere giusto») stanno nel mondo, mai nelle regate. Una squadra chiude, uno sponsor taglia il budget, un posto va a un altro; oppure un timoniere si ritira e chiamano te. Sono rare, e la causa è sempre detta.
+- **Fortuna e sfortuna** (Ale: «non tutto deve essere giusto») stanno nel mondo, mai nelle regate. Una squadra chiude, uno sponsor taglia il budget, un posto va a un altro; oppure un timoniere si ritira e chiamano te. Sono rare, e la causa è sempre detta. **La fortuna porta una regata sola, non una stagione** (Ale, 13 dic sera).
 - **Affidabilità** (Ale: «se molli non se lo dimenticano»): mollare vuol dire saltare a metà stagione una tappa di una barca tua. Costa offerte su **tutte** le barche per circa due anni; lasciare a fine anno o rifiutare un'offerta non è mollare. [ipotesi: −25 a mollata, +10 a ogni anno pulito, sotto 70 niente offerte di posto]
 
 ## 5. Il curriculum [deciso a novembre, allargato]
@@ -83,7 +83,7 @@ Nel gioco finito: la carriera e, per ogni barca aperta, l'**Allenamento** (regat
 
 ## 10. Ancora da decidere
 
-0. **Prima di tutto, un prototipo di carta** (Ale, 13 dic notte: «Ok»; **fatto il 13 dic**: `sperimentale/carriera-185/carta.html`, da giocare): una pagina in `sperimentale/` senza regate. Ogni anno le offerte con le cause, la scelta, i risultati dai numeri di `corto.js`; dieci anni in un quarto d'ora, da giocare per Ale (e Lucio). Serve a capire se le scelte sono interessanti prima del codice vero.
+0. **Prima di tutto, un prototipo di carta** (Ale, 13 dic notte: «Ok»; **fatto il 13 dic** e giocato da Ale quattro volte: `sperimentale/carriera-185/carta.html`; da lì calendario della stagione, finale in vista, regate singole con un perché): una pagina in `sperimentale/` senza regate. Ogni anno le offerte con le cause, la scelta, i risultati dai numeri di `corto.js`; dieci anni in un quarto d'ora, da giocare per Ale (e Lucio). Serve a capire se le scelte sono interessanti prima del codice vero.
 1. Come portare tutto questo nel gioco, e in che ordine. Proposta di Claude: prima la Deriva con l'anno nuovo (stagione corta, regate singole, curriculum, Coach); poi il Fiocco con il prodiere; poi il Gennaker con le onde (voce 88) e gli sponsor. Ogni passo ha la sua proposta e le due fermate.
 2. Le voci del piano del 28 novembre ancora aperte (banco delle precedenze, regola 18 dei rivali, domanda del Coach, storia, manovra da riprovare): restano, nell'ordine di `DA-FARE.md`.
 3. Le richieste degli sponsor del Gennaker, quando il Gennaker entra nel gioco.

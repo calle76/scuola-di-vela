@@ -2,7 +2,7 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 13 dicembre 2026, sera (gioco alla **1.4.38**, tag `v1.4.38`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 13 dicembre 2026, notte (gioco alla **1.4.38**, tag `v1.4.38`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
@@ -14,7 +14,7 @@
 
 ## Cosa aspetta Ale
 
-- **Carriera aperta (185):** decisa con Ale il 13 dicembre e riscritta in **`CARRIERA.md`** (la pagina del 28 nov è in archivio). Contiene: carriera diversa a ogni partita e senza fine; anno corto (una stagione da 4 tappe di 2 regate, finale da 3, regate singole); barca come casa; fortuna e sfortuna; affidabilità; prodiere giocabile (F206); sponsor solo sul Gennaker; flotte miste; Coach portato da chi ti prende; curriculum a cinque valori. Simulazioni in `sperimentale/carriera-185/` (`corto.js`: 7 su 10; K2 chiuso da Ale, K7 fuori di poco, K8 falso per costruzione). **Prototipo di carta pronto da giocare:** `sperimentale/carriera-185/carta.html` (doppio clic; Ale da medio, numeri nascosti; P1-P5 passano, `PROPOSTA-CARTA.md`). Dopo tre partite di Ale: calendario della stagione, finale in vista, regate singole con un perché (porte e albo, `PROPOSTA-SINGOLE.md`, S1-S6 su semi mai guardati). Prossimo: Ale gioca di nuovo; poi il conto del codice e la proposta per il gioco. Dubbi e buchi: `PROPOSTA-CARRIERA-APERTA.md` §23.
+- **Carriera aperta (185):** decisa con Ale il 13 dicembre e riscritta in **`CARRIERA.md`** (la pagina del 28 nov è in archivio). Contiene: carriera diversa a ogni partita e senza fine; anno corto (una stagione da 4 tappe di 2 regate, finale da 3, regate singole); barca come casa; fortuna e sfortuna; affidabilità; prodiere giocabile (F206); sponsor solo sul Gennaker; flotte miste; Coach portato da chi ti prende; curriculum a cinque valori. Simulazioni in `sperimentale/carriera-185/` (`corto.js`: 7 su 10; K2 chiuso da Ale, K7 fuori di poco, K8 falso per costruzione). **Prototipo di carta pronto da giocare:** `sperimentale/carriera-185/carta.html` (doppio clic; Ale da medio, numeri nascosti; P1-P5 passano, `PROPOSTA-CARTA.md`). Dopo quattro partite di Ale le dinamiche restano così (Ale, 13 dic sera, «collaudi permettendo»): calendario della stagione, finale in vista, porte, albo, fortuna di una regata (`PROPOSTA-SINGOLE.md`). Prossimo: revisione indipendente di porte e albo, poi il conto del codice e la proposta per portare la carriera nel gioco (`CARRIERA.md` §10 punto 1). Dubbi e buchi: `PROPOSTA-CARRIERA-APERTA.md` §23.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
 - **Da decidere (181):** con la scotta automatica il fruscio della scotta suona anche senza toccare i tasti (la scotta si muove davvero). Va bene così?
 - **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 con la giuria a posteriori. Li facciamo?
