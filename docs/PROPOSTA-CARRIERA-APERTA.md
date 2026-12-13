@@ -190,3 +190,5 @@ Via i tornei e la divisione fra zonale e nazionale. Ogni anno **una stagione sol
 - **Il titolo del Gennaker resta raro:** 7-10% dei bravi che salgono, contro il 25% atteso (K2).
 - **I primi contatti con le barche sopra entro il 2° anno:** 58-60%, contro il 60% atteso (K7).
 - K8 è falso per costruzione, perché lo scarso fa solo Deriva.
+
+**K2 chiuso fuori soglia (Ale: «A»):** il titolo del Gennaker resta raro, è la cima. Restano le decisioni 6 e 7.
