@@ -1,0 +1,138 @@
+diff --git a/index.html b/index.html
+index 2a066c1..bd7d5e4 100644
+--- a/index.html
++++ b/index.html
+@@ -347,7 +347,7 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
+             <select autocomplete="off" id="gustSel"><option value="0">nessuna</option><option value="1" selected>moderate</option><option value="2">forti</option></select></div>
+         </div>
+         <div class="optrow" id="nomeRiga"><span title="Al posto di «Tu» nella classifica del torneo, nel libretto e nelle registrazioni. Vuoto: «Tu».">Il tuo nome</span><input id="setNome" type="text" maxlength="20" autocomplete="off" placeholder="Tu" aria-label="Il tuo nome"></div>
+-        <div class="optrow" id="suoniRiga"><span>Suoni</span><select autocomplete="off" id="suoniSel" title="«stereo»: suoni accesi, ognuno dal suo lato sullo schermo (meglio in cuffia). «mono»: gli stessi suoni, tutti al centro. «spenti»: nessun suono."><option value="acceso">stereo</option><option value="mono">mono</option><option value="spento">spenti</option></select></div>
++        <div class="optrow" id="suoniRiga"><span>Suoni</span><select autocomplete="off" id="suoniSel" title="«accesi»: in stereo, ogni suono dal suo lato sullo schermo (meglio in cuffia). «senza stereo»: gli stessi suoni, tutti al centro."><option value="acceso">accesi</option><option value="mono">accesi, senza stereo</option><option value="spento">spenti</option></select></div>
+         <div class="optrow" id="scarsoRiga"><span title="Di bolina, col vento che gira: di quanti gradi il vento è scarso o buono rispetto al vento medio (lezione 11). Il gioco conosce il vento medio; in mare lo stimi con la bussola. «regate»: non nel torneo; «anche torneo»: anche nel torneo.">Scarso/buono</span><select autocomplete="off" id="scarsoSel"><option value="no">no</option><option value="regate" selected>regate</option><option value="tutte">anche torneo</option></select></div>
+         <div class="optrow" id="layRiga"><span title="Linee dalla boa di bolina da cui si arriva senza virare, nelle regate fuori dalla Scuola. «regate»: non nel torneo; «anche torneo»: anche nel torneo.">Layline</span><select autocomplete="off" id="laySel"><option value="no">no</option><option value="regate" selected>regate</option><option value="tutte">anche torneo</option></select></div></div>
+         <label class="check" title="Vale per la modalità in corso: nelle prove e nelle regate parte spenta."><input autocomplete="off" type="checkbox" id="autoCenter" checked> La barra torna al centro da sola (per la modalità in corso)</label>
+diff --git a/js/avvio.js b/js/avvio.js
+index c57f377..4a5bbed 100644
+--- a/js/avvio.js
++++ b/js/avvio.js
+@@ -38,7 +38,7 @@
+       me.capW = 0; me.info = info; me.me = false; aiControl(me, dt); me.me = true; return ctl.tiller; },
+     suoni: { reg: suoniReg, val: suoniVal, agg: suoniAgg, imposta: suoniImposta, get liv(){ return suoniLiv; }, vol: z => zoomVol(z), get mondo(){ return sMondo ? sMondo.gain.value : null; }, get attivi(){ return suoniAttivi(); }, get fonte(){ return suoniFonte; }, get decodificaMs(){ return sReg ? sReg.ms : null; }, get ambFonte(){ return sAmbFonte; }, get ambMs(){ return sAmbMs; }, muta: suoniMuta, suona, gabbiano: () => sGabbiano(), scricchiolio: h => sScricchiolio(h), reset: seme => { sGabb = sScr = null; if (seme !== undefined) sSeme = seme; sSeme2 = 0x181; sMare = sSerie = sPrua = null; sScotta = 0; sSheetP = null; sAcc181 = 0; sRiv.clear(); sRivR = null; }, v181: on => { SUONI_181 = !!on; }, get nuoFonte(){ return sNuoFonte; }, get nuo(){ return sNuo; }, /* 1.4.35: voce 181, per le misure */ get master(){ return sMaster; }, get actx(){ return actx; } }, // 1.2.5; fonte e decodifica 1.2.7
+     openItem, chiCede, hullWorld, hullOverlap, estraiEsame, meriti, torPunti, torSerie, torChiudi, torEsci, torApri, get tor(){ return tor; }, startSpots, st: { nuova: stNuova, chiudi: stChiudiTappa, classifica: stClassifica, frasi: stFrasi, estrai: stEstrai, forza: stForza, mostra: stMostra, B: ST_B, ordine: stOrdine, codice: stCodice, leggi: stLeggiCodice, file: stFile, carica: stCarica, riprendi: stRiprendi, amico: stAmicoMostra, torNuovo: S => torNuovo(S), dodicesimo: stDodicesimo, nazAperto: stNazAperto, showMenu, fin: { nuova: () => torNuovoFinale(), carica: finCarica, file: finFile, risV: torRisV, ghost: () => finAmicoGhost(), primo: finPrimo, attende: finAttende }, bac: { premi: bacPremi, dettaglio: bacDettaglio, perche: bacPerche, torneo: bacTorneo, stagione: bacStagione, mostra: bacMostra, coppa: bacCoppa } }, /* 1.2.36, collaudo_stagione */ set triL(v){ TRI_L = v; }, lay: m => { LAY_MARG = m; }, ombra: v => { OMBRA = !!v; }, ombraDi, ombraDir, down: e => { DOWN_E = e; }, vmgPoppa, layDir, layVisibile, apriEsercizio, get LESSONS(){ return LESSONS; }, rotLay, rotRiga, get progress(){ return progress; }, nomeSet, nomeGet, rot, rotFili, rotLargo, get riv(){ return riv; }, rotCalcola, rotAssoluta, rotBoa1Da, envTwd: () => env.twd, fromWF, envTwdAdd: d => { env.twd = norm360(env.twd + d); }, setGusts, rotLatiBarca, rotSpiega, rotTesto, rotRaffiche, ventoDa, norm180, ripos: (x, t) => { X_RIPOS = x; if (t !== undefined) T_RIPOS = t; }, gustLevel: () => gustLevel, salti: () => !!shiftSt, boa: (p, q, m, r) => { PASSO_M = p ?? 3; SOPRA_M = q ?? 2; M_DIR = m == null ? 3 : (m < 0 ? null : m); R_DIR = r ?? 15; }, windAt, envTws: () => env.tws, showStep, setShifts, // setShifts(null): i collaudi del timone e del boma misurano senza salti di vento (1.0.28)
+-    completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, get spinta(){ return spinta; }, /* voce 175 */ lato: on => { LATO = !!on; LATO_RIV = !!on; }, lato2: on => { LATO2_RIV = !!on; }, /* voce 184 */ get latoC(){ return campo ? campo.lato : 0; }, /* voce 178 */ kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
++    completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, get spinta(){ return spinta; }, /* voce 175 */ lato: on => { LATO = !!on; LATO_RIV = !!on; }, get latoC(){ return campo ? campo.lato : 0; }, /* voce 178 */ kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
+     ctl, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, cali: (on, x, riv) => { CALI_FORZA = on === null ? null : !!on; if (x !== undefined) CALI_X = x; if (riv !== undefined) CALI_RIV = !!riv; }, /* 1.4.2: voce 137, per le misure */ raffCampo: (on, rho) => { RAFF_CAMPO = !!on; if (rho !== undefined) RAFF_RHO = rho; }, get campo(){ return campo; }, /* 1.4.12: voce 165, per le misure */ v173: on => { V173 = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ v167: a => { V167B1 = !!a; }, /* 1.4.16: voce 167 B1, per le misure */ v183: on => { V183 = !!on; }, v176b: (on, lato) => { CANCELLO = !!on; if (lato) LATO_LA2 = lato; }, /* voce 176 B, per le misure */ /* 1.4.33: voce 183, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, disimpegno: (on, m) => { DISIMPEGNO = !!on; if (m !== undefined) DISIMP_M = m; }, /* voce 176 A, per le misure */ roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
+     run: (dt, n) => { for (let k = 0; k < n; k++){ simulate(dt, curStep()); simTime += dt; sesTick(dt, true); } }, ses,
+     frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
+diff --git a/js/gioco.js b/js/gioco.js
+index 2c78dff..191fe53 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.38"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.35"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/regate.js b/js/regate.js
+index e6df54d..a965f0b 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -420,9 +420,8 @@
+   /* voce 178 (1.4.30; §20-§23 di docs/PROPOSTA-VENTO-SUL-CAMPO.md): al primo bordo di bolina il rivale sceglie il lato piu' ventoso, indovinandolo con probabilita'
+      LATO_VEDE (principianti, esperti); tiene di piu' il bordo che va verso quel lato (LATO_K volte il bordo piu' lungo) o vira presto. LATO_K, LATO_VEDE: ipotesi nostre */
+   let LATO_RIV = true; const LATO_K = 1.5, LATO_VEDE = [0.55, 0.75];
+-  let LATO2_RIV = true; /* voce 184 (docs/PROPOSTA-VOCE-184.md): la stessa scelta al primo bordo del lato 4 (seconda bolina col cancello); false: come la 1.4.37 */
+   function latoScelta(b, ai, twd){
+-    b.latoFatto = b.leg; const l = Math.random() < LATO_VEDE[R && R.liv === "esperti" ? 1 : 0] ? campo.lato : -campo.lato; /* §22: chi guarda l'acqua lo indovina con questa probabilita' (ipotesi nostra) */
++    b.latoFatto = true; const l = Math.random() < LATO_VEDE[R && R.liv === "esperti" ? 1 : 0] ? campo.lato : -campo.lato; /* §22: chi guarda l'acqua lo indovina con questa probabilita' (ipotesi nostra) */
+     const h = (twd - b.side * ai.up) * D2R, [x0] = toWF(b.S.x, b.S.y), [x1] = toWF(b.S.x + Math.sin(h), b.S.y - Math.cos(h)), verso = Math.sign(x1 - x0);
+     if (verso === l) b.boardMax = Math.max(b.boardMax, b.boardT + ai.boardMax * LATO_K); else b.boardMax = Math.min(b.boardMax, b.boardT + 8);
+   }
+@@ -591,7 +590,7 @@
+       } else if (mt !== null){ /* 1.3.50: marca, niente virate a tempo; vira sulle mure del giocatore se la rotta nuova è libera (la stessa prova di cambiaBordoGuarda) */
+         if (mt !== b.side && R.t - b.mDiv >= MARCA_REAZ && b.boardT > 8 && passaggio(b, twd + b.side * ai.up) >= RINVIO_D){ b.side = -b.side; b.boardT = 0; b.mDiv = R.t; }
+       } else if (rg167 === 1){ /* 1.4.16 (voce 167 B1): ha appena virato per uscire dal cono */
+-      } else if (LATO_RIV && campo && campo.lato && (b.leg === 1 || (LATO2_RIV && R.canc && b.leg === 4)) && b.latoFatto !== b.leg){ latoScelta(b, ai, twd); /* voce 137, tappa 3; voce 184: anche al primo bordo della seconda bolina col cancello */
++      } else if (LATO_RIV && campo && campo.lato && b.leg === 1 && !b.latoFatto){ latoScelta(b, ai, twd); /* voce 137, tappa 3 */
+       } else if (b.boardT > b.boardMax || (CALI_RIV && b.leg >= 1 && b.boardT > 8 && caloDavanti(b, twd, ai))) cambiaBordoGuarda(b, ai, twd, ai.up); /* 1.4.2 (voce 137): anche per evitare un calo visto davanti */
+       desired = twd - b.side * (ai.up + (rg167 > 1 ? rg167 : 0)); /* 1.4.16 (voce 167 B1): poggia per uscire dal cono */
+     } else if (Math.abs(rel) > (DOWN_E === null || b.leg < 1 ? ai.down : vmgPoppa(w.tws) - DOWN_E + ai.down - 155)){ // bersaglio in poppa piena: lasco con abbattute (1.2.24: angolo dalla polare)
+diff --git a/js/rotta.js b/js/rotta.js
+index 16061e6..e08d231 100644
+--- a/js/rotta.js
++++ b/js/rotta.js
+@@ -199,16 +199,14 @@
+   }
+ 
+   // ---- layline in acqua (1.2.23, docs/PROPOSTA-LAYLINE.md, pezzo 2) ----
+-  // Aiuto disattivabile (⚙ «Layline»): nelle regate fuori dalla Scuola (R.rotta), non negli esercizi, di bolina fino al giro della boa (col cancello anche nella seconda bolina, 1.4.37).
++  // Aiuto disattivabile (⚙ «Layline»): nelle regate fuori dalla Scuola (R.rotta), non negli esercizi, fino al giro della boa di bolina.
+   // «regate» (di partenza): non nel torneo; «tutte»: anche nel torneo (decisione di Ale: nel torneo parte spenta ma si può accendere).
+   const LAY_LUNGA = 0.5; // 1.2.24 (osservazione 110, Ale: «non è troppo lunga?»): in acqua lunghe metà bolina; nella vista della rotta ottimale restano 1,3 volte
+   const layDir = w => { const a = rotLay(w.tws); return [-1, 1].map(k => norm360(w.twd + 180 + k * a)); }; // direzioni dalla boa verso le due layline
+   function layVisibile(){ if (!R || riv.on) return false; const me = R.boats[0];
+     if (R.es) return !!R.es.def.layline && me.leg <= 1 && me.fin === null; /* 1.3.45 (voce 79): l'esercizio «Vai verso il salto» le disegna sempre */
+     if (!R.rotta) return false;
+-    return (opt.layline === "tutte" || (opt.layline === "regate" && (!R.tor || R.all))) && layBolina(me) && me.fin === null && !me.dnf; }
+-  /* 1.4.37 (Ale, regata del 13 dic): col cancello (voce 176 B) c'e' una seconda bolina, il lato 4, verso la stessa boa R.marks[0]; prima la layline spariva dopo la prima boa */
+-  const layBolina = me => me.leg <= 1 || (!!R.canc && me.leg === 4);
++    return (opt.layline === "tutte" || (opt.layline === "regate" && (!R.tor || R.all))) && me.leg <= 1 && me.fin === null && !me.dnf; }
+   function layDisegna(v){
+     if (!layVisibile()) return;
+     const mk = R.marks[0], L = R.up * LAY_LUNGA, lw = Math.max(0.12, 1.4 / v.ppm);
+diff --git a/js/suoni.js b/js/suoni.js
+index cca7d3e..c2df44e 100644
+--- a/js/suoni.js
++++ b/js/suoni.js
+@@ -18,7 +18,7 @@
+   Object.assign(suoniVal, { ventoVel: 1, ventoFiltro: 0, onde: 0, sartiame: 0, sartiameVel: 1, gorgoglio: 0, tela: 0, telaVel: 1, gabbiani: 0, scricchioli: 0 });
+   /* 1.4.35 (voce 181, docs/PROPOSTA-VOCE-181.md): suoni stereo (vento, rivali vicini, gabbiano che passa, contatto, boa e barca giuria vicine, dal loro lato SULLO SCHERMO:
+      con «nord in alto» conta lo schermo, non la barca) e suoni nuovi (mare che cambia, colpi di prua, scotta, acqua alla boa, barca giuria, rivali vicini).
+-     «mono»: gli stessi suoni, al centro. SUONI_181 false (solo per le misure, __sv.suoni.v181, da chiamare prima del primo tasto: a suoni partiti non li abbassa): tutto come la 1.4.34, nodi compresi.
++     «accesi, senza stereo»: gli stessi suoni, al centro. SUONI_181 false (solo per le misure, __sv.suoni.v181, da chiamare prima del primo tasto: a suoni partiti non li abbassa): tutto come la 1.4.34, nodi compresi.
+      Un generatore a caso suo (sRand2): gabbiani, scricchiolii e colpi del giocatore escono negli stessi istanti di prima. Costanti: ipotesi nostre, da regolare a orecchio. */
+   let SUONI_181 = true;
+   const K_VENTO = 0.35, K_RIV = 0.8, K_EVENTO = 0.5, D_RIV = 40, D_RIV_PIENO = 5, RIV_ACQUA = 0.6, D_BOA = 15, D_GIURIA = 25, D_VICINO = 3, MARE_FADE = 3.5, SERIE_DB = 3;
+@@ -27,7 +27,7 @@
+   let sSeme2 = 0x181;
+   const sRand2 = () => { sSeme2 = sSeme2 + 0x6D2B79F5 | 0; let t = Math.imul(sSeme2 ^ sSeme2 >>> 15, 1 | sSeme2); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+   const sStereo = () => SUONI_181 && suoniLiv === "acceso";
+-  Object.assign(suoniVal, { ventoPan: 0, rivVoci: 0, rivPan: [], mareW: [1, 0, 0], serie: 1, pieno: 0, spruzzi: 0, prua: 0, scotta: 0, boa: 0, boaPan: 0, giuria: 0, giuriaPan: 0, gabbPan: [] });
++  Object.assign(suoniVal, { ventoPan: 0, rivVoci: 0, rivPan: [], rivColpi: 0, rivBoma: 0, mareW: [1, 0, 0], serie: 1, pieno: 0, spruzzi: 0, prua: 0, scotta: 0, boa: 0, boaPan: 0, giuria: 0, giuriaPan: 0, gabbPan: [], eventoPan: 0 });
+   let suoniFonte = "sintetici";                // «registrati» quando acqua e colpi sono decodificati; finché no (o se la decodifica fallisce) restano i sintetici
+   let sReg = null, sProssimo = 0;               // suoni registrati decodificati; tempo al prossimo colpo di vela (s di gioco)
+   let sAmb = null, sAmbFonte = "attesa", sAmbMs = null; // 1.2.9: gli altri suoni registrati, decodificati dopo acqua e colpi; se la decodifica fallisce il vento resta sintetico e gli altri tacciono
+@@ -300,13 +300,13 @@
+   function sLatoTocco(){
+     if (!SUONI_181 || !R || !R.toccoUlt) return 0;
+     const [i, j] = R.toccoUlt.split("-").map(Number), A = R.boats[i], B = R.boats[j]; if (!A || !B) return 0;
+-    const v = K_EVENTO * sLato((A.S.x + B.S.x) / 2, (A.S.y + B.S.y) / 2); return sStereo() ? v : 0;
++    const v = K_EVENTO * sLato((A.S.x + B.S.x) / 2, (A.S.y + B.S.y) / 2); suoniVal.eventoPan = +v.toFixed(3); return sStereo() ? v : 0;
+   }
+   function sLatoBoa(){
+     if (!SUONI_181) return 0;
+     const L = sBoeVicine(); if (!L.length) return 0;
+     const m = L.reduce((a, q) => Math.hypot(q.x - S.x, q.y - S.y) < Math.hypot(a.x - S.x, a.y - S.y) ? q : a);
+-    const v = K_EVENTO * sLato(m.x, m.y); return sStereo() ? v : 0;
++    const v = K_EVENTO * sLato(m.x, m.y); suoniVal.eventoPan = +v.toFixed(3); return sStereo() ? v : 0;
+   }
+   function sColpoRiv(v, pan){ /* un colpo di vela di un rivale: come sColpo, col generatore sRand2 e dal suo lato */
+     const C = SUONI_DATI.colpi, cerca = sRand2() < 0.7 ? 1 : 0, lista = []; C.forti.forEach((f, i) => { if (f === cerca) lista.push(i); });
+@@ -351,11 +351,11 @@
+         const d = Math.hypot(b.S.x - S.x, b.S.y - S.y); if (d >= D_RIV){ m.bs = b.S.boomSide; m.c = null; continue; }
+         if (d < d1){ b2 = b1; d2 = d1; b1 = b; d1 = d; } else if (d < d2){ b2 = b; d2 = d; }
+         const k = Math.pow(clamp((D_RIV - d) / (D_RIV - D_RIV_PIENO), 0, 1), 2), pan = K_RIV * sLato(b.S.x, b.S.y);
+-        if (b.S.boomSide !== m.bs){ m.bs = b.S.boomSide; if (va && k > 0 && !b.S.capsized){ if (suoniAttivi() && sAmb && !suoniMuta.rivali) try { sTaglio2(sAmb.eventi, SUONI_DATI.eventi.boma[Math.floor(sRand2() * SUONI_DATI.eventi.boma.length)], 0.3 * k, 0.04, pan); } catch(e){} } }
++        if (b.S.boomSide !== m.bs){ m.bs = b.S.boomSide; if (va && k > 0 && !b.S.capsized){ V.rivBoma++; if (suoniAttivi() && sAmb && !suoniMuta.rivali) try { sTaglio2(sAmb.eventi, SUONI_DATI.eventi.boma[Math.floor(sRand2() * SUONI_DATI.eventi.boma.length)], 0.3 * k, 0.04, pan); } catch(e){} } }
+         const bi = b.info, sb = !!bi && !b.S.capsized && bi.aws > 1 && (Math.abs(bi.awa) < BOAT.luffA0 + BOAT.luffW * 0.5 || bi.alpha < 6);
+         if (!(va && sb && k > 0)) m.c = null;
+         else { const rit = 1 + 0.35 * bi.aws * KN; if (m.c === null) m.c = (0.6 + sRand2() * 0.8) / rit; m.c -= dt;
+-          if (m.c <= 0){ m.c = Math.max(0, m.c + (0.6 + sRand2() * 0.8) / rit); if (suoniAttivi() && sReg && !suoniMuta.rivali) try { sColpoRiv(COLPI_VOL * Math.min(1, bi.aws / 8) * RIV_ACQUA * k, pan); } catch(e){} } } }
++          if (m.c <= 0){ m.c = Math.max(0, m.c + (0.6 + sRand2() * 0.8) / rit); V.rivColpi++; if (suoniAttivi() && sReg && !suoniMuta.rivali) try { sColpoRiv(COLPI_VOL * Math.min(1, bi.aws / 8) * RIV_ACQUA * k, pan); } catch(e){} } } }
+     }
+     const rv = sRv; rv.length = 0; V.rivPan.length = 0;   /* i due piu' vicini (due canali d'acqua), trovati nel giro sopra */
+     const voce = (b, d) => { if (!b) return;
