@@ -42,7 +42,7 @@ C = C.replace(V, r"""
   }
   window.__m = { tipo, man, salti, fra, scelte, b18c: b18.cattivi, b18i: b18.incroci.size, dis,
     canc: R.canc ? { g: R.canc.g.map(m => [m.x, m.y]) } : null, m1: [R.mark.x, R.mark.y], nm: R.marks.length, up: R.up,
-    fin: R.boats.map(b => b.fin), dnf: R.boats.map(b => !!b.dnf), legs: R.boats.map(b => b.leg), gs: R.boats.map(b => b.gScelta ?? null),
+    fin: R.boats.map(b => b.fin), dnf: R.boats.map(b => !!b.dnf), legs: R.boats.map(b => b.leg), gs: R.boats.map(b => b.gk ?? null),
     cont, bol, giri, scuf, tfin: R.t };
   { const dietro = R.boats.filter(b => !b.me && b.fin === null).length; sv.torChiudi(); Object.assign(window.__m, { dietro, dnfVeri: R.boats.filter(b => !b.me && b.dnf).length, finVera: R.boats.map(b => b.fin), lim: R.torLim ?? null }); }
 """)
