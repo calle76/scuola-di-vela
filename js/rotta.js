@@ -199,14 +199,16 @@
   }
 
   // ---- layline in acqua (1.2.23, docs/PROPOSTA-LAYLINE.md, pezzo 2) ----
-  // Aiuto disattivabile (⚙ «Layline»): nelle regate fuori dalla Scuola (R.rotta), non negli esercizi, fino al giro della boa di bolina.
+  // Aiuto disattivabile (⚙ «Layline»): nelle regate fuori dalla Scuola (R.rotta), non negli esercizi, di bolina fino al giro della boa (col cancello anche nella seconda bolina, 1.4.37).
   // «regate» (di partenza): non nel torneo; «tutte»: anche nel torneo (decisione di Ale: nel torneo parte spenta ma si può accendere).
   const LAY_LUNGA = 0.5; // 1.2.24 (osservazione 110, Ale: «non è troppo lunga?»): in acqua lunghe metà bolina; nella vista della rotta ottimale restano 1,3 volte
   const layDir = w => { const a = rotLay(w.tws); return [-1, 1].map(k => norm360(w.twd + 180 + k * a)); }; // direzioni dalla boa verso le due layline
   function layVisibile(){ if (!R || riv.on) return false; const me = R.boats[0];
     if (R.es) return !!R.es.def.layline && me.leg <= 1 && me.fin === null; /* 1.3.45 (voce 79): l'esercizio «Vai verso il salto» le disegna sempre */
     if (!R.rotta) return false;
-    return (opt.layline === "tutte" || (opt.layline === "regate" && (!R.tor || R.all))) && me.leg <= 1 && me.fin === null && !me.dnf; }
+    return (opt.layline === "tutte" || (opt.layline === "regate" && (!R.tor || R.all))) && layBolina(me) && me.fin === null && !me.dnf; }
+  /* 1.4.37 (Ale, regata del 13 dic): col cancello (voce 176 B) c'e' una seconda bolina, il lato 4, verso la stessa boa R.marks[0]; prima la layline spariva dopo la prima boa */
+  const layBolina = me => me.leg <= 1 || (!!R.canc && me.leg === 4);
   function layDisegna(v){
     if (!layVisibile()) return;
     const mk = R.marks[0], L = R.up * LAY_LUNGA, lw = Math.max(0.12, 1.4 / v.ppm);

@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.37 — La layline anche nella seconda bolina (13 dic)
+
+- **Difetto (Ale, regata del 13 dic alle 8.15, nota in fondo alla registrazione: «nel secondo giro non viene mostrata la layline»):** la layline in acqua si disegnava solo con `me.leg <= 1`, cioè fino alla prima boa di bolina. **Causa:** la condizione è della 1.2.23, quando le regate avevano un giro solo; con il cancello (1.4.34, voce 176 B) c'è una seconda bolina, il lato 4, verso la stessa boa, e la condizione non è stata aggiornata. Ora (`js/rotta.js`, `layBolina`) la layline si vede anche nel lato 4 delle regate col cancello.
+- **Collaudo `collaudo_layline.py`:** nuovi L1 (col cancello layline nei lati 1 e 4, spenta in 2, 3, 5, 6; il controllo fallisce se la regata provata non ha davvero il cancello) e L2 (regata a un giro: lato 2 spenta, come prima). Criteri scritti prima di provare. **Metro corretto dopo il primo lancio:** L1 provava la regata a tema, che il cancello non ce l'ha, e lo ha detto da solo («la regata provata non ha il cancello: il controllo non misura»); ora prova la prima regata del torneo lungo. Esito col freno: Chromium e Firefox OK (P1 12 su 12, L1, L2, P2); **controprova** con la condizione vecchia: L1 fallisce (lato 4 senza layline). Veloci: impronta 25 su 25, `collaudo_versione` e `controllo_commenti` OK.
+- **Lezione:** quando un percorso cambia forma (giri, boe nuove), si cercano nel codice tutte le condizioni sul numero del lato (`leg <=`, `leg ===`), non solo quelle del percorso.
+
 ## 1.4.36 — Correzioni dopo il giro completo della 1.4.35 (13 dic)
 
 - **Finestra delle impostazioni (`index.html`):** a 1360x650 sforava di 27 pixel nel torneo (24 in Firefox): la scelta «accesi, senza stereo» allargava la riga dei suoni e mandava a capo «Layline». Le tre voci ora sono **«stereo», «mono», «spenti»** (stessi valori salvati, il gioco non cambia), con la spiegazione nel suggerimento. Misurato col freno sul PC: 0 pixel di eccesso in torneo, regata del menu e navigazione libera, Chromium e Firefox. Errore mio nella 1.4.35: avevo misurato solo il pannello, non la finestra (`METODO.md`, lezione del 13 dic).

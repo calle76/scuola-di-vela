@@ -46,6 +46,19 @@ async def main():
         dopo = await pg.evaluate("() => { const e = document.getElementById('laySel'); e.value = 'regate'; e.dispatchEvent(new Event('change')); __sv.R.boats[0].leg = 2; return __sv.layVisibile(); }")
         if dopo: no("P1 dopo il giro della boa le layline restano")
         else: ok("P1 dopo il giro della boa spariscono")
+        # L1-L2 (1.4.37, scritti prima): col cancello la layline si vede nei lati 1 e 4 (le due boline), non nei lati 2, 3, 5, 6; nella regata a un giro il lato 2 resta spento
+        # 13 dic: prima con la regata a tema, che il cancello non ce l'ha (L1 lo ha detto: «non misura»); ora la prima regata del torneo lungo, come sperimentale/voce-184/misura_lato2.py
+        lc = await pg.evaluate("""() => { const sv = __sv, e = document.getElementById('laySel'); e.value = 'tutte'; e.dispatchEvent(new Event('change'));
+          sv.lungo = true; window.confirm = () => true; sv.torApri(); if (document.getElementById('torRit')){ document.getElementById('torRit').click(); sv.torApri(); } document.getElementById('torGo').click();
+          sv.openItem(['r', 't']); sv.run(1 / 60, 30); const R = sv.R, me = R.boats[0], out = {};
+          for (const leg of [1, 2, 3, 4, 5, 6]){ me.leg = leg; out[leg] = sv.layVisibile(); }
+          const canc = !!R.canc, quarta = R.marks[3] === R.marks[0]; sv.lungo = false; return { out, canc, quarta }; }""")
+        atteso = {"1": True, "2": False, "3": False, "4": True, "5": False, "6": False}
+        if not lc["canc"] or not lc["quarta"]: no(f"L1 la regata provata non ha il cancello (cancello {lc['canc']}, boa del lato 4 = boa di bolina {lc['quarta']}): il controllo non misura")
+        elif lc["out"] != atteso: no(f"L1 col cancello visibile per lato {lc['out']}, atteso {atteso}")
+        else: ok(f"L1 col cancello: layline nei lati 1 e 4, spenta nei lati 2, 3, 5, 6")
+        if dopo: no("L2 regata a un giro: lato 2 con la layline")
+        else: ok("L2 regata a un giro: lato 2 senza layline (come prima)")
         # P2
         g = await pg.evaluate("""() => { const sv = __sv, out = [];
           for (const tws of [6, 10, 14].map(k => k / 1.9438)) for (const twd of [0, 45, 200, 315]){
