@@ -158,3 +158,28 @@ Superato il punto «Lunghezza» sopra: i lati non si accorciano a 260 m. **Decis
 ### Seconda conferma, con le boline di 480 m (Ale, 13 dic: «B»), soglie scritte prima di vedere i risultati
 
 Semi nuovi 187001-187300 (600 regate a bastone, Chromium; giro 49042022924). Cambia solo **B1:** con 480 m i semi di guardia davano 17,35 minuti a 12 nodi e 18,37 a 10 nodi; la soglia diventa **16,5-19,0 minuti** a 10-12 nodi (circa ±5% attorno a quelle misure). **B8:** le virate per bolina, del pilota e dei rivali, non meno di oggi (oggi 9,6 e 8,0). Tutte le altre soglie restano quelle scritte sopra, B3 compreso.
+
+**Esito della seconda conferma** (13 dic, giro 49042022924; 1.4.33 e patch sugli stessi semi):
+
+| Criterio | Soglia | 1.4.33 | Cancello 480 m | Esito |
+|---|---|---|---|---|
+| B0 cancello saltato | 0 | – | 0 (600 su 600 regate arrivate in ordine) | sì |
+| B1 primo, 12 / 10 nodi | 16,5-19,0 min | 10,05 / 10,63 | 17,30 / 18,37 | sì |
+| B2 senza salto persistente, boa di destra | 35-65% | – | **24%** (1780 passaggi) | **no** |
+| B2 salto persistente, boa più bassa | almeno 60% | – | 100% (620) | sì |
+| B3 contatti per passaggio al cancello / boa 1 | non oltre 1,1 volte | 3 su 2400 | 21 su 2398 (0,0088) contro 8 su 4798 (0,0017): **5,2 volte** | **no** |
+| B4 verdetti 18 fra boe diverse | 0, almeno 20 incroci | – | 0 su 420 | sì |
+| B5 rivali fuori tempo | non oltre 0,5% | 0 su 1800 | 2 su 1800 (0,11%) | sì |
+| B6 disaccordi classifica/distacco | 0 | 0 su 527 226 | **2** su 928 496 | **no** |
+| B8 manovre per regata, pilota / rivali | non meno di oggi | 14,6 / 11,6 | 26,1 / 20,9 | sì |
+| B8 virate per bolina, pilota / rivali | non meno di oggi | 9,48 / 8,08 | **8,30 / 6,94** (−12%, −14%) | **no** |
+
+**Cause guardate dopo i risultati (13 dic):**
+- **B3:** dei 21 contatti al cancello, **9 sono col pilota delle misure scuffiato**: arriva in poppa a circa 3 m/s, orza di colpo per girare la boa e si rovescia (sonda `sonda_pilota.py`, seme 187065: rovesciato da 518,5 a 529,5 s, il rivale lo tocca appena si raddrizza). Il percorso di prima non aveva mai un'orzata da poppa a bolina. Fra soli rivali: 5 al cancello su 2398 passaggi (0,0021) contro 4 alla boa 1 su 4798 (0,0008), **2,5 volte**: pochi casi, ma sempre sopra la soglia.
+- **B2:** quando le due boe sono quasi alla stessa altezza (meno di 4 m), il rivale prende la più vicina, e si arriva dalla boa di disimpegno, cioè da sinistra. La boa di sinistra è anche la più bassa nel 56% dei passaggi (1001 su 1780).
+- **B8:** le boline sono più corte (573 e 480 m contro 620): in proporzione (0,85) le virate per bolina dei rivali sarebbero 6,9, misurate 6,94. Le virate per metro di bolina restano le stesse; per regata le manovre crescono del 79-80%.
+- **B6:** i 2 casi sono tre barche ferme alla stessa strada al cancello (1103 m), una delle quali non l'aveva ancora nella memoria della strada (aggiornata ogni 0,5 s): «quando ci è arrivata» restava sconosciuto e l'ordinamento si rompeva. **Corretto** in `quando()` (chi ha già la strada ma non ancora nella memoria ci è arrivato adesso); i semi 187171 e 187298 rifatti: 0 disaccordi.
+
+### Terza conferma (13 dic), soglie scritte prima di vedere i risultati
+
+Semi nuovi **188001-188300** (600 regate a bastone), **Chromium e Firefox**, patch con la correzione di B6. Soglie **identiche alla seconda conferma** (B1 16,5-19,0 minuti; tutte le altre come sopra, B6 compreso: 0). Solo riportati, non decidono: le scuffie del pilota per lato, i contatti al cancello col pilota fermo e quelli fra soli rivali (nuove righe di `misura_cancello.py`).

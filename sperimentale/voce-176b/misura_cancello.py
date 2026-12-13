@@ -21,12 +21,14 @@ C = C.replace(V, r"""
       const p = gm.g.map(m => (m.x - gm.x) * ux + (m.y - gm.y) * uy); scelte.push({ i: R.boats.indexOf(b), t: +R.t.toFixed(1), gk: r, basso: p[1] > p[0] ? 1 : 0, dp: +(p[1] - p[0]).toFixed(2) }); return r; }; }
   const d0 = debito18; debito18 = (A, B) => { const r = d0(A, B); if (R.canc && A.leg === 3 && B.leg === 3 && mkOf(A) !== mkOf(B)){ const k = R.boats.indexOf(A) + '-' + R.boats.indexOf(B); b18.incroci.add(k); if (r) b18.cattivi++; } return r; };
   const nC = { v: 0 }, cont = [], bol = R.boats.map(() => 0), giri = { m1: 0, g: 0 }, legQ = R.boats.map(b => b.leg);
+  const scuf = [], capP = R.boats.map(b => !!b.S.capsized); /* 13 dic: scuffie per barca e lato (il pilota scuffiava orzando al cancello) */
   let ns = 0; const fra = R.boats.map(() => false), legP = R.boats.map(b => b.leg), wyP = R.boats.map(b => null), salti = [];
   while (R.t < 2400 && R.phase !== 'done'){
     if (R.boats[0].fin === null) sv.pilota(dt); sv.run(dt, 1); ns++;
     if (R.canc) R.boats.forEach((b, i) => { const [wx, wy] = toWF(b.S.x, b.S.y); /* B0, controprova indipendente dal gioco: passata fra le boe del cancello, da sopravento, prima di lasciare il lato 3 */
       if (b.leg === 3 && wyP[i] !== null && wyP[i] < -CANC_G && wy >= -CANC_G && Math.abs(wx) < CANC_W / 2) fra[i] = true;
       if (legP[i] === 3 && b.leg !== 3 && !fra[i]) salti.push(i); legP[i] = b.leg; wyP[i] = wy; });
+    R.boats.forEach((b, i) => { const cp = !!b.S.capsized; if (cp && !capP[i] && R.t >= 0) scuf.push([i, b.leg, +R.t.toFixed(1)]); capP[i] = cp; });
     R.boats.forEach((b, i) => { if (b.S.boomSide !== lato[i]){ if (R.t >= 0 && b.leg >= 1 && b.fin === null){ man[i]++; if (b.leg === 1 || (R.canc && b.leg === 4)) bol[i]++; } lato[i] = b.S.boomSide; }
       if (b.leg !== legQ[i]){ if (legQ[i] === 1 || (R.canc && legQ[i] === 4)) giri.m1++; if (R.canc && legQ[i] === 3) giri.g++; legQ[i] = b.leg; } });
     const CL = R.contLog || []; while (nC.v < CL.length){ const c = CL[nC.v++]; if (c.t < 0) continue; const P = [R.boats[c.i], R.boats[c.j]];
@@ -41,7 +43,7 @@ C = C.replace(V, r"""
   window.__m = { tipo, man, salti, fra, scelte, b18c: b18.cattivi, b18i: b18.incroci.size, dis,
     canc: R.canc ? { g: R.canc.g.map(m => [m.x, m.y]) } : null, m1: [R.mark.x, R.mark.y], nm: R.marks.length, up: R.up,
     fin: R.boats.map(b => b.fin), dnf: R.boats.map(b => !!b.dnf), legs: R.boats.map(b => b.leg), gs: R.boats.map(b => b.gScelta ?? null),
-    cont, bol, giri, tfin: R.t };
+    cont, bol, giri, scuf, tfin: R.t };
   { const dietro = R.boats.filter(b => !b.me && b.fin === null).length; sv.torChiudi(); Object.assign(window.__m, { dietro, dnfVeri: R.boats.filter(b => !b.me && b.dnf).length, finVera: R.boats.map(b => b.fin), lim: R.torLim ?? null }); }
 """)
 C = C.replace("return { fin: R.boats[0].fin };", "return { liv: R.liv, ...window.__m };")
@@ -77,6 +79,10 @@ def leggi(fs):
         c1 = sum(1 for x in X for c in x["cont"] if c["d1"] <= 13.6); cg = sum(1 for x in X for c in x["cont"] if c["dg"] is not None and c["dg"] <= 13.6)
         g1 = sum(x["giri"]["m1"] for x in X); gg = sum(x["giri"]["g"] for x in X)
         out["B3_boa1"] = f"{c1} contatti su {g1} giri ({c1 / max(1, g1):.4f})"; out["B3_cancello"] = f"{cg} contatti su {gg} passaggi ({cg / max(1, gg):.4f})"
+        sc = [c for x in X for c in x.get("scuf", [])]; out["scuffie_pilota_per_lato"] = dict(sorted(collections.Counter(c[1] for c in sc if c[0] == 0).items())); out["scuffie_rivali"] = sum(c[0] != 0 for c in sc)
+        cgf = sum(1 for x in X for c in x["cont"] if c["dg"] is not None and c["dg"] <= 13.6 and 0 in (c["i"], c["j"]) and c["st"][0 if c["i"] == 0 else 1][6] < 0.7)
+        cgr = sum(1 for x in X for c in x["cont"] if c["dg"] is not None and c["dg"] <= 13.6 and 0 not in (c["i"], c["j"])); c1r = sum(1 for x in X for c in x["cont"] if c["d1"] <= 13.6 and 0 not in (c["i"], c["j"]))
+        out["B3_solo_riportato"] = f"cancello: {cgf} col pilota fermo, {cgr} fra soli rivali ({cgr / max(1, gg):.4f}); boa 1 fra soli rivali {c1r} ({c1r / max(1, g1):.4f})"
         out["contatti_dopo_il_via"] = sum(len(x["cont"]) for x in X)
         out["B4_verdetti_18_boe_diverse"] = f'{sum(x["b18c"] for x in X)} su {sum(x["b18i"] for x in X)} incroci'
         out["B5_rivali_fuori_tempo"] = f'{sum(x["dnfVeri"] for x in X)} su {3 * len(X)}'

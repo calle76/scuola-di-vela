@@ -43,7 +43,7 @@ index f23d6aa..0def3a6 100644
    }
    // taglio della linea d'arrivo fra due posizioni consecutive: frazione del passo (0-1) in cui avviene, -1 se non c'è,
 diff --git a/js/regate.js b/js/regate.js
-index ffc50f6..03ea041 100644
+index ffc50f6..06ee566 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -85,7 +85,7 @@
@@ -224,7 +224,7 @@ index ffc50f6..03ea041 100644
      if (b.fin !== null) return (R.tri ? 3 : 2) * R.up + (R.dis ? DISIMP_M : 0);
      if (b.leg === 0 || b.ocs) return null;
      if (R.tri) return stradaTri(b);
-@@ -1975,6 +2009,16 @@
+@@ -1975,12 +2009,25 @@
      if (b.leg === 3) return 2 * L + clamp(L + 2 * wy, 0, L);
      return (b.leg - 1) * L + clamp((wx - lato[0]) * lato[2] + (wy - lato[1]) * lato[3], 0, L);
    }
@@ -241,7 +241,16 @@ index ffc50f6..03ea041 100644
    function quando(b, p){ // primo istante in cui la barca b ha avuto la strada p (interpolato), null se mai
      const h = b.hist || [];
      for (let i = 0; i < h.length; i++) if (h[i][1] >= p){
-@@ -2024,7 +2068,7 @@
+       if (!i) return h[0][0];
+       const [t0, p0] = h[i - 1], [t1, p1] = h[i]; return t0 + (t1 - t0) * (p - p0) / (p1 - p0 || 1);
+     }
++    /* voce 176 B (13 dic): la memoria si aggiorna ogni 0,5 s; chi ha gia' la strada p ma non ancora nella memoria ci e' arrivato adesso.
++       Prima restava null: con tre barche ferme alla stessa strada (al cancello) la classifica usciva in un ordine incoerente col distacco (2 casi su 928 496) */
++    if (V183 && R.t >= 0 && b.fin === null){ const s = strada(b); if (s !== null && s >= p) return R.t; }
+     return null;
+   }
+   function distacco(b){ // secondi della barca b da me: positivi se è davanti, negativi se è dietro; null se non si sa
+@@ -2024,7 +2071,7 @@
      if (b.S.capsized) return "scuffiata!";
      if (b.ocs) return "partenza anticipata";
      if (b.leg >= 1 && b.leg <= R.marks.length && b.rnd < 0) return "boa girata dal lato sbagliato";
@@ -250,7 +259,7 @@ index ffc50f6..03ea041 100644
    }
    function racePanel(){
      if (!R) return;
-@@ -2266,7 +2310,7 @@
+@@ -2266,7 +2313,7 @@
      el.href = u; el.download = "finale-" + a.codice + "-" + a.io + ".json"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
    function torRc(){
      const k = tor.ris.length, g = tor.regate[k];
@@ -259,7 +268,7 @@ index ffc50f6..03ea041 100644
    }
    const torBrief = () => (tor.all ? "Allenamento, una regata come quelle del torneo (" + torFormato(tor, 0) + "). Punti come nel torneo: " : "Torneo, " + torNome(tor.ris.length) + ". Punti: ") + "1 al primo, 2 al secondo e così via; chi non arriva o si ritira ne prende " +
      torDnf() + (torGiri(tor, tor.ris.length) ? ". In questa regata un contatto con colpa costa due giri di penalità e toccare una boa un giro (regola 44.2); chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva"
-@@ -2972,10 +3016,10 @@
+@@ -2972,10 +3019,10 @@
      else { ctx.fillStyle = R.t < 0 ? "#F2C14E" : "#2B5DB8"; ctx.fillRect(0.2, -3.2, 1.2, 0.8); }
      ctx.restore();
      // boa di bolina; sul triangolo due boe, e quella da girare ora ha un anello
@@ -273,7 +282,7 @@ index ffc50f6..03ea041 100644
        drawRoundArrow(mk, 7, "rgba(255,226,122,.9)");
        if (R.r1516 && opt.zona){ ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = Math.max(0.12, 1.2 / v.ppm); ctx.setLineDash([0.8, 0.8]); /* 1.3.49: la zona della regola 18, tre lunghezze */
          ctx.beginPath(); ctx.arc(mk.x, mk.y, ZONA18, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
-@@ -3043,10 +3087,10 @@
+@@ -3043,10 +3090,10 @@
        ctx.fillStyle = "rgba(10,24,36,.6)"; ctx.fillRect(sx - w / 2, p.y, w, h); ctx.fillStyle = b.S.sailorColor; ctx.fillText(et, sx, p.y + h / 2); ctx.globalAlpha = 1; });
      ctx.font = font(700, 13);
      { // 1.2.41: la scritta della boa va dalla parte opposta al centro del campo (linea e boe), così non copre la boa né le tracce che la girano (Ale, 15 nov 2026)
