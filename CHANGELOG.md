@@ -462,6 +462,8 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 Prove che **non sono versioni del gioco**: vivono in `sperimentale/` e non toccano `index.html`. Verificato a ogni passo che, per una barca a una vela sola, polare, virate e raffiche restino identiche a quelle del gioco.
 
+- **Voce 185, la barca come casa (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vbarca`, `MODELLO-APERTA.md`): si appartiene a una barca in qualunque ruolo, la si perde con due stagioni negli ultimi 3 dello zonale, il circuito è scritto nell'offerta (prima volta zonale, poi nazionale sbloccato), profili stabile, prudente e audace. Revisione indipendente, quattro correzioni. Conferme 201-400 e 401-600: 11 su 14; C13 e C14 senza casi, perché la barca non si perde quasi mai.
+
 - **Voce 185, il posto nella carriera aperta (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vposto`, `MODELLO-APERTA.md`): seconda revisione indipendente (a1 solo per chi ha corso l'anno prima, a2 anche nelle finali), conferme sui semi 201-400 e 401-600. Il posto si rinnova con la reputazione ≥ 45: C12 sì, C11 (mediana 2 anni, il bravo sale) e C13 (15% dei posti persi da 58 o più) no.
 
 - **Voce 185, strada a della carriera aperta (misurata, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `va2`, `MODELLO-APERTA.md`): titolo o reputazione 80 aprono il timone della barca sopra, il prodiere conta per la sua parte, sconto fra barche 0,8. Conferma: 8 su 9, C2 rapporto 1,52 e Gennaker al bravo nel 58% degli anni dal terzo. Il bravo sale (timoniere sul Fiocco dal 3°-4° anno); chi sale sempre vince poco.

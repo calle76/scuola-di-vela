@@ -360,3 +360,6 @@ Un revisore indipendente sul codice della simulazione ha trovato i numeri a caso
 
 ## Una frase su un numero si fa col conto prima di scriverla (voce 185, 13 dicembre 2026, notte)
 Nel modello del posto si era scritto «una stagione storta non basta per uscire», ma con una reputazione che si muove del 30% a torneo per 4-5 tornei l'anno una stagione la porta già al 76% della strada (1 − 0,7⁴). C13 l'ha mostrato dopo il lancio. Applicato: ogni frase della specifica che promette un comportamento («non basta», «subito», «raro») si accompagna al conto che la regge, scritto prima di lanciare.
+
+## La frequenza di base si conta, non si stima a mente (voce 185, 13 dicembre 2026, notte)
+Per la quinta prova la stima «chi vale la media finisce negli ultimi 3 una volta su 4» era fatta a mente e sbagliata di dieci volte: nel modello il giocatore migliora e i rivali no. C12, C13 e C14 sono risultati senza casi. Applicato: prima di scrivere la soglia di un criterio su un evento raro, un lancio di 20-30 semi conta quante volte l'evento succede, e il numero si scrive nella specifica accanto alla soglia.

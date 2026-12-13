@@ -238,3 +238,66 @@ C1-C9 come nella terza prova; C2 vale 1,54 e il Gennaker arriva al bravo nel 66%
 **Perché C11 e C13 non passano:**
 - **C11:** dei 947 posti da timoniere del bravo, 542 finiscono perché il giocatore **sale** di barca, 280 arrivano a fine carriera, 87 sono lasciati e solo 38 **perduti** (4%). Il bravo il posto lo tiene, ma lo lascia per salire, perché tutti i profili salgono appena possono: nessuno prova a restare finché vince.
 - **C13:** l'errore è nelle regole scritte da Claude. La reputazione si sposta del 30% a ogni torneo, e in un anno ci sono 4-5 tornei: una sola stagione la porta circa tre quarti della strada verso il nuovo valore. Chi entra a 65 e fa una stagione mediocre nello zonale (prestazione massima 50) esce già dopo un anno. La frase «una stagione storta non basta» era falsa, e lo si poteva calcolare prima: 1 − 0,7⁴ ≈ 0,76.
+
+## Quinta prova: la barca come casa, e il circuito nell'offerta (Ale, 13 dic notte), scritta prima di lanciare
+
+Ale: «appartenere a quel tipo di barca», non a uno sponsor o a una squadra. Poi: «mi interessa il nazionale… no non sono pronto… rifiuto lo zonale… mi merito solo lo zonale»; «se ho già fatto un nazionale è sbloccato, la primissima volta è zonale»; «la finale è sempre la finale». Le regole sostituiscono quelle della quarta prova (`cfg.vbarca`, sopra la terza corretta).
+
+**Regole:**
+- **La barca come casa:** accettando un'offerta di squadra o di sponsor su una barca, in qualunque ruolo, quella diventa una tua barca. Ogni anno ti arriva un'offerta «la tua barca» nel ruolo dove la tua reputazione è più alta, senza sorteggio. Le offerte per l'altro ruolo arrivano come prima, col sorteggio. Cambiare ruolo sulla stessa barca non toglie niente.
+- **Perdere la barca:** solo dopo **due stagioni di fila negli ultimi 3 dello zonale** di quella barca. Chi non la corre per un anno perché ha scelto altro la **lascia**. Le salite e le discese fra zonale e nazionale restano quelle della classifica, uguali per i rivali (CARRIERA.md §3): una stagione negli ultimi 3 del nazionale fa scendere nello zonale della stessa barca, ma la barca resta.
+- **Il circuito nell'offerta:** su ogni barca la prima volta si corre lo zonale. Il nazionale si **sblocca** per quella barca quando ci arrivi con la classifica, e da lì resta sbloccato. Con il nazionale sbloccato, l'offerta «la tua barca» è nel circuito dove sei. Le offerte di squadra e di sponsor sono per il nazionale se visibilità + sorteggio ≥ soglia + `extra_naz`, altrimenti per lo zonale.
+- **La finale è sempre la finale:** si conquista solo con la classifica del nazionale, non si offre e non si rifiuta (tranne quando due finali cadono nella stessa finestra).
+- **Prestiti** (bisogno, trofei) e **rete sotto** (il circolo della Deriva): come prima.
+
+**Profili nuovi:**
+- **stabile:** sale a una barca nuova solo dopo aver vinto un titolo su quella dove è; i prestiti li prende se non si scontrano.
+- **prudente:** con un'offerta per il nazionale la prende solo se la sua bravura supera la media di quel nazionale; altrimenti chiede lo zonale e se lo fa bastare.
+- **audace:** prende sempre il nazionale se c'è; con il nazionale sbloccato **rifiuta lo zonale** di quella barca e intanto resta dove è.
+- Gli altri profili prendono il nazionale se gli viene offerto; il «caso» sceglie a caso.
+
+I profili normali diventano otto: ambizioso, completista, derivista, curioso, caso, stabile, prudente, audace. Per costruzione C1-C9 cambiano un po' anche per questo.
+
+**Criteri** (C1-C9 come sempre; C2 resta fuori per decisione di Ale):
+
+| | Criterio | Soglia |
+|---|---|---|
+| C10 | chi non fa due stagioni di fila negli ultimi 3 dello zonale tiene la barca (lasciate escluse) | 100%, **per costruzione: controlla il codice** |
+| C11 | si resta davvero: bravo, anni di fila sulla stessa barca (Fiocco o Gennaker); la salita chiude il conto | mediana ≥ 3 |
+| C12 | non è a vita: chi fa due stagioni negli ultimi 3 dello zonale perde la barca | 100%, **per costruzione: controlla il codice** |
+| C13 | la sfortuna non butta fuori: barche perse con reputazione ≥ 58 a inizio anno | ≤ 5% delle perse, contandone almeno 30 |
+| C14 | la scelta pesa: (a) il medio audace perde una barca almeno 1,5 volte più spesso del medio prudente (perdite per carriera); (b) il bravo audace vince il primo titolo su Fiocco o Gennaker almeno un anno prima del prudente (mediana, «mai» = 11) | tutte e due |
+
+**Conto prima di lanciare** (lezione di `METODO.md`): la barca si perde solo con due stagioni negli ultimi 3 dello zonale. Un giocatore che in batteria vale la media ci finisce con circa 1 probabilità su 4 all'anno (3 su 12), quindi due di fila circa 1 volta su 16. Per lo scarso, che sta in fondo, molto più spesso. C13 dovrebbe quindi passare largamente; se non passa, è un errore da cercare.
+
+**Griglia sui semi 1-200:** `extra_naz` {5, 10} (consiglio 10), con il resto fermo alla scelta della terza prova. Poi conferme sui semi 201-400 e 401-600, e un revisore indipendente sul codice nuovo prima di fidarsi dei numeri.
+
+### Revisione della quinta prova (13 dic, notte) e correzioni prima del lancio definitivo
+
+Un revisore indipendente non ha trovato errori che falsino C1-C14. Con `vbarca` spento le prove vecchie restano identiche byte per byte. Corretti:
+- un errore di stampa che bloccava i lanci vecchi;
+- **prudente e caso** non trasformano più in zonale l'offerta «la tua barca» nel nazionale conquistato con la classifica;
+- **audace** non rifiuta più la propria barca nello zonale dopo una discesa: prima la lasciava, e così non poteva più perderla (pesava su C14a);
+- **dentro la stessa barca** prima il nazionale, poi il ruolo: prima si scendeva nello zonale per fare il timoniere;
+- **stabile** sale di una barca alla volta e solo dopo un titolo dove è, anche dalla Deriva (prima il Fiocco era sempre permesso, e un titolo in Deriva apriva anche il Gennaker).
+
+Dichiarati: una stagione nel nazionale azzera il conto delle stagioni storte; chi lascia la barca e la riprende riparte da zero; il titolo che fa salire lo stabile vale per tutta la carriera; in C11 circa metà dei periodi finisce per «fine» carriera, e questo abbassa la mediana.
+
+**Stima sbagliata (di Claude), scritta prima del lancio:** «chi vale la media finisce negli ultimi 3 dello zonale una volta su 4». Falso. Il giocatore entra al posto del rivale più debole e cresce con l'esperienza. Su 30 semi negli ultimi 3 dello zonale: bravo 1 anno su 597, medio 17 su 476, scarso 19 su 199. Perciò **C12, C13 e C14(a) non hanno casi da misurare**. Anche **C14(b) non può distinguere niente**: con «mai = 11» e la mediana servirebbe che più di metà dei bravi vinca un titolo su Fiocco o Gennaker, e oggi il bravo fa circa 0,5 titoli in tutta la carriera.
+
+I file `aperta6-barca-…` sono del codice di prima di queste correzioni; si rifanno come `aperta7-barca-…`.
+
+### Esito della quinta prova, codice corretto (`aperta7-barca-…`)
+Griglia 1-200: `extra_naz` 5 e 10 passano gli stessi 11 su 14, resta il consiglio (10). Conferme (201-400; 401-600):
+
+| | Criterio | Misurato | Soglia | |
+|---|---|---|---|---|
+| C10 | chi non va male tiene la barca | 14831 su 14831 (14940 su 14940) | 100% | per costruzione |
+| C11 | anni di fila del bravo sulla stessa barca | mediana **3** (25%: 2, 75%: 4), tutti e due | ≥ 3 | sì, sulla soglia; metà dei periodi finisce per «fine» carriera |
+| C12 | chi va male due anni la perde | 14 su 14 (2 su 2) | 100% | per costruzione, **pochissimi casi** |
+| C13 | la sfortuna non butta fuori | 0 su 14 (0 su 2) | ≤ 5% su almeno 30 | **no: non ci sono abbastanza casi** |
+| C14 | la scelta nazionale/zonale pesa | audace 0,01-0,00 barche perse, prudente 0,00; primo titolo alto: mai per tutti e due | tutte e due | **no: non misura niente** |
+
+C1-C9 come prima (C2 1,52, fuori per decisione di Ale). Profilo stabile primo per obiettivi e per cose provate.
+
+**Lettura:** la barca come casa regge: si resta, si cambia ruolo, si sale. Ma la barca **non si perde quasi mai**, perché il giocatore entra al posto del rivale più debole e migliora con l'esperienza, mentre i rivali restano fermi. Il filtro vero sta all'ingresso: lo scarso ha 0,4-0,6 barche per carriera. Per questo il rischio del nazionale non ha un prezzo (C14), e C13 non si può misurare.
