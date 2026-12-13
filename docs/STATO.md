@@ -19,7 +19,7 @@
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
 - **Da decidere (181):** con la scotta automatica il fruscio della scotta suona anche senza toccare i tasti (la scotta si muove davvero). Va bene così?
 - **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 con la giuria a posteriori. Li facciamo?
-- **Da decidere (88):** il surf a S manca perché le onde spingono solo lungo la prua: aggiungere la velocità dell'acqua nell'onda (passo F, da proporre) o portare le onde nel gioco senza S?
+- **Prossimo (88), deciso da Ale il 13 dic:** proposta del passo F (velocità dell'acqua nell'onda, poi imbardata e vento apparente), solo proposta; partire da `PROPOSTA-ONDE.md` (fine) e `sperimentale/onde-88/REVISIONE-13dic.md`.
 - **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md`. **Dubbio per Opus:** K1 della marcatura (`PROPOSTA-VOCE-170-RESTO.md`).
 - **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti); tasto M sui momenti alla boa. **Lucio:** oss. 135 e lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` da solo, senza altre parole dopo (ultima il 12 dic alle 19.21).
 - **Idea di Ale non in lista (25 nov):** i rivali guardano l'ingaggio prima di virare.
