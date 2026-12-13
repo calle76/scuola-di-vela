@@ -14,7 +14,7 @@
 
 ## Cosa aspetta Ale
 
-- **Da decidere (185, carriera a eventi):** quattro decisioni una per volta in `PROPOSTA-CARRIERA-A-EVENTI.md` §9; la prima: una carriera con più barche e gli eventi al posto dei livelli in fila?
+- **Carriera a eventi (185):** impostata, da rifletterci; aspetta il velista (D1-D4), poi le decisioni di §9 una per volta.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
 - **Da decidere (181):** con la scotta automatica il fruscio della scotta suona anche senza toccare i tasti (la scotta si muove davvero). Va bene così?
 - **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 con la giuria a posteriori. Li facciamo?
