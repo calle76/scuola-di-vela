@@ -96,7 +96,7 @@ function simula(seme, tipo, profilo, cfg) {
 
   for (let anno = 0; anno < ANNI; anno++) {
     annoOra = anno;
-    const A = { offerte: 0, gennaker: 0, scontro: false, regate: 0, saltate: 0, iscritto: 0 };
+    const A = { offerte: 0, gennaker: 0, scontro: false, regate: 0, saltate: 0, iscritto: 0, saltateK: [0, 0, 0] };
     const regInizio = regate;
     const impegni = Array.from({ length: 13 }, () => []);
     const offri = (o) => { o.anno = anno; R.offerte.push(o); A.offerte++; if (o.k === 2) A.gennaker++; return o; };
@@ -113,7 +113,7 @@ function simula(seme, tipo, profilo, cfg) {
       R.posti.push({ k, dal: mioPosto[k].dal, fine: anno - 1, come: 'sfortuna', repInizio: Math.max(rep[k][0], rep[k][1]), perFortuna: mioPosto[k].fortuna, causa: causa + ': non dipende da te' });
       mioPosto[k] = null;
     }
-    for (const k of [1, 2]) if (cfg.vbarca && mioPosto[k]) { /* VARIANTE vbarca: la tua barca, nel ruolo dove la reputazione è più alta */
+    for (const k of [1, 2]) if (cfg.vbarca && mioPosto[k] && !mioPosto[k].nonRinnovato) { /* VARIANTE vbarca: la tua barca, nel ruolo dove la reputazione è più alta */
       const rb = rep[k][0] >= rep[k][1] ? 0 : 1;
       mioPosto[k].repInizio = Math.max(rep[k][0], rep[k][1]);
       const circ = posto[k] && posto[k].assenza <= 1 ? posto[k].circ : 'zon';
@@ -214,10 +214,11 @@ function simula(seme, tipo, profilo, cfg) {
       for (const k of [1, 2]) {
         const mio = mioPosto[k];
         if (mio && !scelte.some((o) => o.k === k)) {
-          R.posti.push({ k, dal: mio.dal, fine: anno - 1, come: scelte.some((o) => o.k > k) ? 'salito' : 'lasciato', repInizio: mio.repInizio });
+          R.posti.push({ k, dal: mio.dal, fine: anno - 1, come: mio.nonRinnovato && !scelte.some((o) => o.k > k) ? 'assenze' : scelte.some((o) => o.k > k) ? 'salito' : 'lasciato', repInizio: mio.repInizio });
           mioPosto[k] = null;
         }
       }
+      for (const k of [1, 2]) if (mioPosto[k] && mioPosto[k].nonRinnovato) { R.presenza = R.presenza || []; R.presenza.push({ k, anno, salvato: true }); mioPosto[k].nonRinnovato = false; } /* VARIANTE vpresenza: un'altra squadra della stessa barca ti ha preso */
       for (const o of scelte) if ((o.tipo === 'squadra' || o.tipo === 'sponsor') && !mioPosto[o.k]) mioPosto[o.k] = { dal: anno, storte: 0, repInizio: Math.max(rep[o.k][0], rep[o.k][1]), fortuna: !!o.fortuna };
     }
     R.fortune = (R.fortune || 0) + scelte.filter((o) => o.fortuna).length;
@@ -315,7 +316,7 @@ function simula(seme, tipo, profilo, cfg) {
               if (e === sost) { contaRegate(k, 1, 4); aggiornaRep(k, 1, perfDa(postiMiei[j], bat.length, c === 'naz')); }
             });
           }
-          if (assente) { somma[k].set(voci[k], somma[k].get(voci[k]) + BATTERIE[c][0] + 1); A.saltate++; if (cfg.ve) rep[k][voci[k].r] -= 10; /* VARIANTE ve: saltare costa reputazione */ }
+          if (assente) { somma[k].set(voci[k], somma[k].get(voci[k]) + BATTERIE[c][0] + 1); A.saltate++; A.saltateK[k]++; if (cfg.ve) rep[k][voci[k].r] -= 10; /* VARIANTE ve: saltare costa reputazione */ }
         }
         if (sost) delete sost.sost;
       }
@@ -348,6 +349,7 @@ function simula(seme, tipo, profilo, cfg) {
         mondo[k].zon[mondo[k].zon.indexOf(su[j])] = giu[j];
         mondo[k].naz[mondo[k].naz.indexOf(giu[j])] = su[j];
       }
+      if (cfg.vpresenza && k === 1 && voci[k] && mioPosto[k] && A.saltateK[k] > cfg.max_saltate) { mioPosto[k].nonRinnovato = true; R.nonRinnovi = (R.nonRinnovi || 0) + 1; } /* VARIANTE vpresenza: sul Fiocco chi salta troppe tappe non viene rinnovato */
       if (cfg.vbarca && voci[k] && mioPosto[k]) { /* VARIANTE vbarca: si perde la barca con due stagioni negli ultimi 3 dello zonale */
         const zonaleStorto = oz.includes(voci[k]) && oz.indexOf(voci[k]) >= 9;
         mioPosto[k].storte = zonaleStorto ? mioPosto[k].storte + 1 : 0;
@@ -518,6 +520,14 @@ function misura(semi, cfg) {
       const [cm, rm] = g16.merito, [cf, rf] = g16.fortuna;
       C.C16 = { passa: cm >= 30 && rm / cm >= 0.7, nota: `barche avute per merito e tolte dalla sfortuna: ${cm}, riprese per merito (stessa barca o sopra, 2 anni) ${pc(rm, cm)}; informazione: barche avute per fortuna ${cf}, riprese ${pc(rf, cf)}; un'offerta qualsiasi sopra la Deriva: merito ${pc(g16.merito[2], cm)}, fortuna ${pc(g16.fortuna[2], cf)}; vecchia forma (tutte insieme) ${pc(rm + rf, cm + cf)}` };
     }
+    if (cfg.vpresenza) {
+      const anniF = carr.reduce((s, c) => s + (c.postiAnni || []).filter((x) => x.k === 1).length, 0);
+      const nr = carr.reduce((s, c) => s + (c.nonRinnovi || 0), 0), salv = carr.reduce((s, c) => s + (c.presenza || []).length, 0);
+      const ass = carr.reduce((s, c) => s + c.posti.filter((x) => x.come === 'assenze').length, 0);
+      const perP = {}; for (const p of normali(cfg)) perP[p] = TIPI.reduce((s, t) => s + D[t + '/' + p].reduce((u, c) => u + (c.nonRinnovi || 0), 0), 0);
+      C.C17 = { passa: nr >= 30 && nr / anniF >= 0.02 && nr / anniF <= 0.2, nota: `non rinnovati per assenze ${nr} su ${anniF} anni sul Fiocco (${(100 * nr / Math.max(1, anniF)).toFixed(1)}%); per profilo ${JSON.stringify(perP)}` };
+      console.log(`C18 INFO    non rinnovati che restano sul Fiocco con un'altra squadra: ${salv} su ${nr} (${(100 * salv / Math.max(1, nr)).toFixed(1)}%); Fiocco perso per assenze ${ass}`);
+    }
     C.C14 = { passa: a && b, nota: `(a) barche perse per carriera, medio: audace ${perd('audace').toFixed(2)}, prudente ${perd('prudente').toFixed(2)} ${a ? 'sì' : 'no'}; (b) primo titolo su Fiocco o Gennaker, bravo (mediana dell'anno, 11 = mai): audace ${tit('audace')}, prudente ${tit('prudente')}; quota di bravi con un titolo alto: audace ${quota('audace').toFixed(1)}%, prudente ${quota('prudente').toFixed(1)}% ${b ? 'sì' : 'no'}; barche perse per carriera: ${TIPI.map((t) => t + ' ' + (norm(t).reduce((s, c) => s + c.posti.filter((x) => x.come === 'perso').length, 0) / norm(t).length).toFixed(2)).join(', ')}` };
   }
   return { C, D };
@@ -529,7 +539,7 @@ const CONSIGLIO = { p_bisogno: 0.15, soglia_squadra: 55, soglia_sponsor: 75 };
 function stampa(C) { for (const [k, v] of Object.entries(C)) console.log(`${k} ${v.passa ? 'PASSA' : 'NO   '} ${v.nota}`); }
 if (process.env.BARCA) {
   const base = { p_bisogno: 0.3, soglia_squadra: 55, soglia_sponsor: 75, tetto: 28, vbcd: 1, va2: 1, vbarca: 1, extra_naz: 10 };
-  const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : process.env.CASO ? [[0.05, 0.15], [0.05, 0.25], [0.1, 0.15], [0.1, 0.25]].map(([a, b]) => ({ ...base, vmondo: 1, delta_arrivi: 10, vcaso: 1, p_sfortuna: a, p_fortuna: b })) : process.env.MONDO ? [10, 15].map((v) => ({ ...base, vmondo: 1, delta_arrivi: v })) : [5, 10].map((v) => ({ ...base, extra_naz: v }));
+  const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : process.env.PRESENZA ? [1, 0].map((m) => ({ ...base, vmondo: 1, delta_arrivi: 10, vcaso: 1, p_sfortuna: 0.05, p_fortuna: 0.15, vpresenza: 1, max_saltate: m })) : process.env.CASO ? [[0.05, 0.15], [0.05, 0.25], [0.1, 0.15], [0.1, 0.25]].map(([a, b]) => ({ ...base, vmondo: 1, delta_arrivi: 10, vcaso: 1, p_sfortuna: a, p_fortuna: b })) : process.env.MONDO ? [10, 15].map((v) => ({ ...base, vmondo: 1, delta_arrivi: v })) : [5, 10].map((v) => ({ ...base, extra_naz: v }));
   const ris = lista.map((cfg) => {
     const { C, D } = misura(semi, cfg);
     const passati = Object.values(C).filter((v) => v.passa).length;

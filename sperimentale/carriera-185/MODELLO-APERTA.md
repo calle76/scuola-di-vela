@@ -374,3 +374,27 @@ Dividendo i casi di C16 (30 semi), le barche avute per merito e tolte dalla sfor
 
 **Cambio dichiarato:** la soglia resta 70%, ma cambia l'insieme dei casi, ed è stato scelto dopo aver visto i numeri. Rifatte griglia e conferme (`aperta11-caso-…`).
 **Esito:** griglia come prima (0,05 e 0,15). Conferme (201-400; 401-600): **14 su 16**. C16 sì: 86,8% su 227 casi (88,8% su 125). Le barche avute per fortuna si riprendono nel 21,6% (24,5%) dei casi. Un'offerta qualsiasi sopra la Deriva arriva al 92% di chi aveva la barca per merito e al 55-73% di chi l'aveva per fortuna. Restano fuori C2 (accettato da Ale) e C14.
+
+## Nona prova: sul Fiocco conta la presenza (Ale, 13 dic notte: «Ok misura»), scritta prima di lanciare
+
+Regole della settima prova (sfortuna 0,05, fortuna 0,15) più `cfg.vpresenza`. Sul Fiocco chi ti ha preso chiede di esserci: se in un anno salti più di `max_saltate` tappe del Fiocco, a fine anno **non ti rinnova**. L'anno dopo non arriva l'offerta «la tua barca». Se però accetti un'offerta di un'altra squadra del Fiocco, resti uno del Fiocco: cambi squadra, non barca. Altrimenti il Fiocco finisce, con la causa «assenze» (o «salito», se sei andato sul Gennaker). Il Gennaker no: lì contano i risultati, e le richieste dello sponsor vengono quando il Gennaker entra nel gioco. I profili non conoscono la regola, cioè non evitano i prestiti per proteggere il Fiocco: è una semplificazione.
+
+**Frequenze di base contate prima** (30 semi, tutti i profili normali):
+- `max_saltate` 1 («più di una», la proposta ad Ale): 2 mancati rinnovi su 1261 anni sul Fiocco (0,2%).
+- `max_saltate` 0 (anche una sola): 63 su 1236 (5,1%). Di questi, 15 restano sul Fiocco con un'altra squadra e 24 lo perdono. Succede ad ambizioso, audace, caso e curioso, mai a completista, prudente e stabile.
+
+**Criteri:**
+
+| | Criterio | Soglia |
+|---|---|---|
+| C17 | la presenza pesa ma non è un muro: anni sul Fiocco senza rinnovo per assenze | tra 2% e 20%, contandone almeno 30 |
+| C18 | cambi squadra, non barca: quota dei non rinnovati che resta sul Fiocco con un'altra squadra | solo informazione: il valore (24%) è già stato visto |
+| C1-C16 | come nella settima prova | non devono scendere sotto 14 su 16 |
+
+**Griglia sui semi 1-200:** `max_saltate` {1, 0}, consiglio 1 (la proposta). Poi conferme sui semi 201-400 e 401-600.
+
+### Esito della nona prova (`aperta12-presenza-…`)
+Con `vpresenza` spento le uscite della settima prova restano identiche (10 semi). Codice di poche righe, non rivisto da un revisore indipendente. Griglia 1-200: con `max_saltate` 1 C17 non passa (0,1%, 12 casi), con 0 passa (4,9%): **la griglia sceglie 0, cioè non il consiglio**. Conferme (201-400; 401-600): **15 su 17**, restano fuori C2 e C14 come prima.
+- C17 sì: 4,9% (4,8%) degli anni sul Fiocco senza rinnovo. Tocca ad ambizioso, audace e caso (circa 120-140 casi ciascuno) e al curioso (35-38), mai a completista, prudente e stabile.
+- C18 (informazione): il 32,4% (40,4%) dei non rinnovati resta sul Fiocco con un'altra squadra; 110 (87) perdono il Fiocco per assenze.
+- C11 resta 3 anni di fila; le altre misure non cambiano.

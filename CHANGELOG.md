@@ -462,6 +462,8 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 Prove che **non sono versioni del gioco**: vivono in `sperimentale/` e non toccano `index.html`. Verificato a ogni passo che, per una barca a una vela sola, polare, virate e raffiche restino identiche a quelle del gioco.
 
+- **Voce 185, la presenza sul Fiocco (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vpresenza`): chi salta tappe del Fiocco non viene rinnovato, ma resta sul Fiocco se un'altra squadra lo vuole. «Più di una tappa» non scatta quasi mai (0,1%); «anche una sola» scatta nel 4,8-4,9% degli anni, 15 su 17.
+
 - **Voce 185, fortuna e sfortuna nella carriera aperta (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vcaso`): la sfortuna toglie una barca (5% all'anno), la fortuna offre la barca sopra (15% degli anni), sempre con una causa detta. Revisione indipendente, due errori corretti. Conferme 201-400 e 401-600: 13 su 16, con C16 no (51-53%). Poi C16 diviso fra barche avute per merito (riprese nell'87-89% dei casi) e per fortuna (22-25%), cambio dichiarato: 14 su 16.
 
 - **Voce 185, il mondo si muove (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vmondo`): chi arriva nello zonale di Fiocco e Gennaker è più forte (+10, ipotesi). Conferme 201-400 e 401-600: 12 su 14; la barca la perde chi va male (C13 sì); C14 no (il rischio del nazionale è la discesa, non la perdita, e l'audace vince meno del prudente).
