@@ -172,3 +172,5 @@ Il caso sta nel mondo, non nelle regate. Ogni colpo ha una causa detta («non di
 Revisione indipendente: due errori corretti, uno dei quali faceva passare C16 per sbaglio. Conferme: **13 su 16**. La sfortuna tocca il 13-20% delle carriere e la fortuna più di metà di quelle del medio. **C16 no:** dopo una sfortuna la strada si riapre per merito entro 2 anni solo nel 51-53% dei casi (atteso 70%), soprattutto per chi perde il Gennaker. Da decidere con Ale.
 
 **Dopo la scelta (a) di Ale (il mondo si ricorda):** nel modello c'era già, perché la reputazione cala solo correndo. C16 non passava perché mescolava due casi. Chi aveva la barca per merito la riprende nell'87-89% dei casi; chi c'era arrivato per fortuna solo nel 22-25%. C16 riscritto sulle sole barche avute per merito, cambio dichiarato: **14 su 16**, restano C2 (accettato) e C14.
+
+**C14 chiuso (Ale, 13 dic notte: «Ok chiudi»):** il nazionale costa una discesa nello zonale della stessa barca, non la barca. C14 resta fuori soglia per scelta, e si riapre se giocando il nazionale non pesa. Chiudere C14 non chiude la carriera: restano le decisioni 2, 3, 5-7 e poi §10 dal punto 2.
