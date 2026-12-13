@@ -1,0 +1,34 @@
+diff --git a/tests/collaudo_virate2.py b/tests/collaudo_virate2.py
+index 5eccb3c..ac7e091 100644
+--- a/tests/collaudo_virate2.py
++++ b/tests/collaudo_virate2.py
+@@ -54,6 +54,8 @@ async def main():
+             print(f"   prua quando la rotazione si ferma, meno bolina: oltre + 15° {fo} ({100 * fo / len(v):.1f}%), mediana {fe[len(fe) // 2]:.1f}°, "
+                   f"95° percentile {fe[int(len(fe) * 0.95)]:.1f}°, massimo {fe[-1]:.1f}°")
+             if nome.startswith("conferma"): esito = oltre <= 0.05 * len(v)
++            if nome.startswith("conferma"):   # 14 dic 2026: tetto del fallimento noto (tests/fallimenti_noti.txt), scelto da Claude sopra la storia (15-17% fino alla 1.1.2; 14,9% Chromium e 10,6% Firefox nel giro 49126210590): prima il noto accettava qualunque numero. La soglia del collaudo resta il 5%
++                print("TETTO DEL NOTO (conferma oltre + 15° al più il 20%): " + ("rispettato" if oltre <= 0.20 * len(v) else "SUPERATO"))
+         misurate = sum(len(v) for v in gruppi.values())
+         print(f"regate con tutte le barche arrivate: {arrivi} su {n}; errori della pagina: {errori[:2]}")
+         ok = esito and misurate > 0 and not errori
+diff --git a/tests/fallimenti_noti.txt b/tests/fallimenti_noti.txt
+index 0b4b6e0..459d1f0 100644
+--- a/tests/fallimenti_noti.txt
++++ b/tests/fallimenti_noti.txt
+@@ -18,10 +18,14 @@ E2 passo di simulazione
+ ~~ collaudo_riquadro_bandiere.py | tutti | Q7: costo del disegno misurato con l'orologio (3,8% sul PC in Firefox, OK su GitHub)
+ Q7 costo del disegno
+ 
+-== collaudo_virate2.py | chromium | avversari oltre la bolina + 15° sopra la soglia del 5%, noto dalla 1.0.31 (quasi tutte manovre volute della guida); numeri della 1.1.2
++== collaudo_virate2.py | chromium | avversari oltre la bolina + 15° sopra la soglia del 5%, noto dalla 1.0.31 (quasi tutte manovre volute della guida); dal 14 dic 2026 con un tetto del 20% nella conferma e tutte le regate arrivate senza errori (prima accettava qualunque numero)
++TETTO DEL NOTO (conferma oltre + 15° al più il 20%): rispettato
++regate con tutte le barche arrivate: 120 su 120; errori della pagina: []
+ ESITO: FALLITO
+ 
+-== collaudo_virate2.py | firefox | avversari oltre la bolina + 15° sopra la soglia del 5%, noto dalla 1.0.31 (quasi tutte manovre volute della guida); numeri della 1.1.2
++== collaudo_virate2.py | firefox | avversari oltre la bolina + 15° sopra la soglia del 5%, noto dalla 1.0.31 (quasi tutte manovre volute della guida); dal 14 dic 2026 con un tetto del 20% nella conferma e tutte le regate arrivate senza errori (prima accettava qualunque numero)
++TETTO DEL NOTO (conferma oltre + 15° al più il 20%): rispettato
++regate con tutte le barche arrivate: 120 su 120; errori della pagina: []
+ ESITO: FALLITO
+ 
+ ~~ collaudo_coach.py (regate lunghe) | tutti | E2: costo del passo misurato con l'orologio (+6,2% su GitHub in Chromium, 21 nov 2026; sul PC entro la soglia)
