@@ -369,3 +369,6 @@ C14(a) voleva il prezzo del nazionale nelle barche perse, ma con le regole a due
 
 ## Un criterio di «ripresa» non conta ciò che il caso stesso ha restituito (voce 185, 13 dicembre 2026, notte)
 C16 contava come ripresa per merito l'offerta «la tua barca», che arrivava perché la fortuna aveva già restituito il Gennaker. Così passava con 68-73%, mentre col conto giusto è al 51-53%. Il revisore l'ha trovato. Applicato: quando un criterio misura un effetto, si escludono dal conteggio gli eventi prodotti dal meccanismo stesso che si sta provando, e lo si scrive nella specifica.
+
+## Prima del commit che tocca STATO.md, il controllo dei testi in locale (13 dicembre 2026, notte)
+Aggiungendo una frase a ogni prova, la riga della carriera ha portato `STATO.md` a 7057 byte, e i controlli di GitHub sono diventati rossi (corretto con il commit dopo). Applicato: chi tocca `STATO.md` lancia `node tests/controllo_testi.js` prima del commit, e la riga di una voce si riscrive invece di allungarsi.
