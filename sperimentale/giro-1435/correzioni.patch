@@ -1,0 +1,59 @@
+diff --git a/index.html b/index.html
+index bd7d5e4..2a066c1 100644
+--- a/index.html
++++ b/index.html
+@@ -347,7 +347,7 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
+             <select autocomplete="off" id="gustSel"><option value="0">nessuna</option><option value="1" selected>moderate</option><option value="2">forti</option></select></div>
+         </div>
+         <div class="optrow" id="nomeRiga"><span title="Al posto di «Tu» nella classifica del torneo, nel libretto e nelle registrazioni. Vuoto: «Tu».">Il tuo nome</span><input id="setNome" type="text" maxlength="20" autocomplete="off" placeholder="Tu" aria-label="Il tuo nome"></div>
+-        <div class="optrow" id="suoniRiga"><span>Suoni</span><select autocomplete="off" id="suoniSel" title="«accesi»: in stereo, ogni suono dal suo lato sullo schermo (meglio in cuffia). «senza stereo»: gli stessi suoni, tutti al centro."><option value="acceso">accesi</option><option value="mono">accesi, senza stereo</option><option value="spento">spenti</option></select></div>
++        <div class="optrow" id="suoniRiga"><span>Suoni</span><select autocomplete="off" id="suoniSel" title="«stereo»: suoni accesi, ognuno dal suo lato sullo schermo (meglio in cuffia). «mono»: gli stessi suoni, tutti al centro. «spenti»: nessun suono."><option value="acceso">stereo</option><option value="mono">mono</option><option value="spento">spenti</option></select></div>
+         <div class="optrow" id="scarsoRiga"><span title="Di bolina, col vento che gira: di quanti gradi il vento è scarso o buono rispetto al vento medio (lezione 11). Il gioco conosce il vento medio; in mare lo stimi con la bussola. «regate»: non nel torneo; «anche torneo»: anche nel torneo.">Scarso/buono</span><select autocomplete="off" id="scarsoSel"><option value="no">no</option><option value="regate" selected>regate</option><option value="tutte">anche torneo</option></select></div>
+         <div class="optrow" id="layRiga"><span title="Linee dalla boa di bolina da cui si arriva senza virare, nelle regate fuori dalla Scuola. «regate»: non nel torneo; «anche torneo»: anche nel torneo.">Layline</span><select autocomplete="off" id="laySel"><option value="no">no</option><option value="regate" selected>regate</option><option value="tutte">anche torneo</option></select></div></div>
+         <label class="check" title="Vale per la modalità in corso: nelle prove e nelle regate parte spenta."><input autocomplete="off" type="checkbox" id="autoCenter" checked> La barra torna al centro da sola (per la modalità in corso)</label>
+diff --git a/js/suoni.js b/js/suoni.js
+index d1566b9..cca7d3e 100644
+--- a/js/suoni.js
++++ b/js/suoni.js
+@@ -18,7 +18,7 @@
+   Object.assign(suoniVal, { ventoVel: 1, ventoFiltro: 0, onde: 0, sartiame: 0, sartiameVel: 1, gorgoglio: 0, tela: 0, telaVel: 1, gabbiani: 0, scricchioli: 0 });
+   /* 1.4.35 (voce 181, docs/PROPOSTA-VOCE-181.md): suoni stereo (vento, rivali vicini, gabbiano che passa, contatto, boa e barca giuria vicine, dal loro lato SULLO SCHERMO:
+      con «nord in alto» conta lo schermo, non la barca) e suoni nuovi (mare che cambia, colpi di prua, scotta, acqua alla boa, barca giuria, rivali vicini).
+-     «accesi, senza stereo»: gli stessi suoni, al centro. SUONI_181 false (solo per le misure, __sv.suoni.v181, da chiamare prima del primo tasto: a suoni partiti non li abbassa): tutto come la 1.4.34, nodi compresi.
++     «mono»: gli stessi suoni, al centro. SUONI_181 false (solo per le misure, __sv.suoni.v181, da chiamare prima del primo tasto: a suoni partiti non li abbassa): tutto come la 1.4.34, nodi compresi.
+      Un generatore a caso suo (sRand2): gabbiani, scricchiolii e colpi del giocatore escono negli stessi istanti di prima. Costanti: ipotesi nostre, da regolare a orecchio. */
+   let SUONI_181 = true;
+   const K_VENTO = 0.35, K_RIV = 0.8, K_EVENTO = 0.5, D_RIV = 40, D_RIV_PIENO = 5, RIV_ACQUA = 0.6, D_BOA = 15, D_GIURIA = 25, D_VICINO = 3, MARE_FADE = 3.5, SERIE_DB = 3;
+diff --git a/tests/collaudo_registrazioni_ricche.py b/tests/collaudo_registrazioni_ricche.py
+index 268303f..1c181b8 100644
+--- a/tests/collaudo_registrazioni_ricche.py
++++ b/tests/collaudo_registrazioni_ricche.py
+@@ -3,7 +3,9 @@
+ #   G2 ogni cambio del semaforo visto dal collaudo (R.sem, R.semB) compare nel file, nello stesso ordine; almeno 20 cambi in tutto
+ #   G3 ogni contatto visto dal collaudo ha la sua riga contatto_barche con «colpa»; almeno 3 contatti in tutto
+ #   G4 dopo il proprio arrivo le righe continuano; ogni rivale arrivato entro 60 s ha avv_arrivo; chiusura «arrivo»
+-#   G5 peso: ogni pezzo al più 1 MB, il file intero al più 2,5 MB
++#   G5 peso: ogni pezzo al più 1 MB, il file intero al più 2,5 MB; dalla 1.4.35 (13 dic) 4 MB, cambiata DOPO aver visto 3,1-3,2 MB:
++#      dalla 1.4.34 le regate lunghe a bastone fanno due giri (17-18 minuti invece di 10, decisione di Ale) e il file cresce con la durata;
++#      il tetto del giro qui sotto passa da 1500 a 2100 s per lo stesso motivo (a 1500 s una regata non era ancora arrivata)
+ # Uso: python tests/collaudo_registrazioni_ricche.py [--prima cartella_con_index.html]   (BROWSER=firefox per Firefox)
+ import asyncio, os, pathlib, sys, json
+ from playwright.async_api import async_playwright
+@@ -15,7 +17,7 @@ CORSA = """async (seme) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.lungo
+   const semina = () => (s => { Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })(seme);
+   semina(); sv.torApri(); if (document.getElementById('torRit')){ document.getElementById('torRit').click(); sv.torApri(); } document.getElementById('torGo').click(); semina(); sv.simTime = 0;
+   const R = sv.R, me = R.boats[0], semi = [], cont = [], vento = {}, rin = []; let lastSem, ct = {}; const pr = R.boats.map(b => [0, 0]);
+-  while (R.t < 1500 && !(R.phase === 'done' && (R.boats.every(b => b.fin !== null || b.dnf) || R.t - R.doneAt > 70))){
++  while (R.t < 2100 && !(R.phase === 'done' && (R.boats.every(b => b.fin !== null || b.dnf) || R.t - R.doneAt > 70))){
+     const t0 = R.t; if (me.fin === null) sv.pilota(dt); sv.run(dt, 1); if (R.t === t0) break; /* regata ferma */
+     const s = (R.sem || 'spento') + (R.sem && R.semB ? ' ' + regNome(R.semB) : ''); if (lastSem !== undefined && s !== lastSem) semi.push([R.t, s]); lastSem = s;
+     vento[R.t.toFixed(2)] = R.boats.map(b => [regNome(b), +(sv.windAt(b.S.x, b.S.y).tws * 1.943844).toFixed(3)]);   /* H3: calcolato qui a ogni passo */
+@@ -60,7 +62,7 @@ async def main():
+         chk(ok2 == len(out) and nsem >= 20, f"G2 semaforo: file uguale al visto in {ok2} regate su {len(out)}, {nsem} cambi in tutto (almeno 20)")
+         chk(ok3 == len(out) and nc >= 3, f"G3 contatti con la colpa: giusti in {ok3} regate su {len(out)}, {nc} contatti in tutto (almeno 3)")
+         chk(ok4 == n4, f"G4 dopo l'arrivo: giusto in {ok4} regate su {n4}")
+-        chk(mx <= 1024 * 1024 and mxi <= 2.5 * 1024 * 1024, f"G5 peso: pezzo più grande {mx / 1024:.0f} KB (al più 1024), file intero più grande {mxi / 1024:.0f} KB (al più 2560)")
++        chk(mx <= 1024 * 1024 and mxi <= 4 * 1024 * 1024, f"G5 peso: pezzo più grande {mx / 1024:.0f} KB (al più 1024), file intero più grande {mxi / 1024:.0f} KB (al più 4096; 2560 fino alla 1.4.34)")
+         # H2-H3 (1.3.57, seconda aggiunta della proposta): rinvii della 4B e vento dei rivali
+         # 11 dic: dalla 1.4.25 i rivali rinviano la partenza meno spesso (RINVIO_D dimezzata): minimo partenze da 10 a 5, su 24 regate invece di 6
+         okD = nV = nP = nZ = 0; sbV = tv = 0; gap = 0.0
