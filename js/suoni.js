@@ -18,7 +18,7 @@
   Object.assign(suoniVal, { ventoVel: 1, ventoFiltro: 0, onde: 0, sartiame: 0, sartiameVel: 1, gorgoglio: 0, tela: 0, telaVel: 1, gabbiani: 0, scricchioli: 0 });
   /* 1.4.35 (voce 181, docs/PROPOSTA-VOCE-181.md): suoni stereo (vento, rivali vicini, gabbiano che passa, contatto, boa e barca giuria vicine, dal loro lato SULLO SCHERMO:
      con «nord in alto» conta lo schermo, non la barca) e suoni nuovi (mare che cambia, colpi di prua, scotta, acqua alla boa, barca giuria, rivali vicini).
-     «accesi, senza stereo»: gli stessi suoni, al centro. SUONI_181 false (solo per le misure, __sv.suoni.v181, da chiamare prima del primo tasto: a suoni partiti non li abbassa): tutto come la 1.4.34, nodi compresi.
+     «mono»: gli stessi suoni, al centro. SUONI_181 false (solo per le misure, __sv.suoni.v181, da chiamare prima del primo tasto: a suoni partiti non li abbassa): tutto come la 1.4.34, nodi compresi.
      Un generatore a caso suo (sRand2): gabbiani, scricchiolii e colpi del giocatore escono negli stessi istanti di prima. Costanti: ipotesi nostre, da regolare a orecchio. */
   let SUONI_181 = true;
   const K_VENTO = 0.35, K_RIV = 0.8, K_EVENTO = 0.5, D_RIV = 40, D_RIV_PIENO = 5, RIV_ACQUA = 0.6, D_BOA = 15, D_GIURIA = 25, D_VICINO = 3, MARE_FADE = 3.5, SERIE_DB = 3;

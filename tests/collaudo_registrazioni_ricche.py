@@ -3,7 +3,9 @@
 #   G2 ogni cambio del semaforo visto dal collaudo (R.sem, R.semB) compare nel file, nello stesso ordine; almeno 20 cambi in tutto
 #   G3 ogni contatto visto dal collaudo ha la sua riga contatto_barche con «colpa»; almeno 3 contatti in tutto
 #   G4 dopo il proprio arrivo le righe continuano; ogni rivale arrivato entro 60 s ha avv_arrivo; chiusura «arrivo»
-#   G5 peso: ogni pezzo al più 1 MB, il file intero al più 2,5 MB
+#   G5 peso: ogni pezzo al più 1 MB, il file intero al più 2,5 MB; dalla 1.4.35 (13 dic) 4 MB, cambiata DOPO aver visto 3,1-3,2 MB:
+#      dalla 1.4.34 le regate lunghe a bastone fanno due giri (17-18 minuti invece di 10, decisione di Ale) e il file cresce con la durata;
+#      il tetto del giro qui sotto passa da 1500 a 2100 s per lo stesso motivo (a 1500 s una regata non era ancora arrivata)
 # Uso: python tests/collaudo_registrazioni_ricche.py [--prima cartella_con_index.html]   (BROWSER=firefox per Firefox)
 import asyncio, os, pathlib, sys, json
 from playwright.async_api import async_playwright
@@ -15,7 +17,7 @@ CORSA = """async (seme) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.lungo 
   const semina = () => (s => { Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })(seme);
   semina(); sv.torApri(); if (document.getElementById('torRit')){ document.getElementById('torRit').click(); sv.torApri(); } document.getElementById('torGo').click(); semina(); sv.simTime = 0;
   const R = sv.R, me = R.boats[0], semi = [], cont = [], vento = {}, rin = []; let lastSem, ct = {}; const pr = R.boats.map(b => [0, 0]);
-  while (R.t < 1500 && !(R.phase === 'done' && (R.boats.every(b => b.fin !== null || b.dnf) || R.t - R.doneAt > 70))){
+  while (R.t < 2100 && !(R.phase === 'done' && (R.boats.every(b => b.fin !== null || b.dnf) || R.t - R.doneAt > 70))){
     const t0 = R.t; if (me.fin === null) sv.pilota(dt); sv.run(dt, 1); if (R.t === t0) break; /* regata ferma */
     const s = (R.sem || 'spento') + (R.sem && R.semB ? ' ' + regNome(R.semB) : ''); if (lastSem !== undefined && s !== lastSem) semi.push([R.t, s]); lastSem = s;
     vento[R.t.toFixed(2)] = R.boats.map(b => [regNome(b), +(sv.windAt(b.S.x, b.S.y).tws * 1.943844).toFixed(3)]);   /* H3: calcolato qui a ogni passo */
@@ -60,7 +62,7 @@ async def main():
         chk(ok2 == len(out) and nsem >= 20, f"G2 semaforo: file uguale al visto in {ok2} regate su {len(out)}, {nsem} cambi in tutto (almeno 20)")
         chk(ok3 == len(out) and nc >= 3, f"G3 contatti con la colpa: giusti in {ok3} regate su {len(out)}, {nc} contatti in tutto (almeno 3)")
         chk(ok4 == n4, f"G4 dopo l'arrivo: giusto in {ok4} regate su {n4}")
-        chk(mx <= 1024 * 1024 and mxi <= 2.5 * 1024 * 1024, f"G5 peso: pezzo più grande {mx / 1024:.0f} KB (al più 1024), file intero più grande {mxi / 1024:.0f} KB (al più 2560)")
+        chk(mx <= 1024 * 1024 and mxi <= 4 * 1024 * 1024, f"G5 peso: pezzo più grande {mx / 1024:.0f} KB (al più 1024), file intero più grande {mxi / 1024:.0f} KB (al più 4096; 2560 fino alla 1.4.34)")
         # H2-H3 (1.3.57, seconda aggiunta della proposta): rinvii della 4B e vento dei rivali
         # 11 dic: dalla 1.4.25 i rivali rinviano la partenza meno spesso (RINVIO_D dimezzata): minimo partenze da 10 a 5, su 24 regate invece di 6
         okD = nV = nP = nZ = 0; sbV = tv = 0; gap = 0.0

@@ -51,35 +51,27 @@ ESITO: FALLITO (2 non partite)
   NO  - 6.2 Assorbire una raffica: guidando non completato 2 volte su 100
   NO  - 6.3 La scuffia: già fatto dopo un colpo lungo 4 volte su 100
 
-== collaudo_sei_barche.py --veloce | chromium | N2: un contatto nei primi 25 s dopo la nascita in 13 regate su 200 dalla 1.4.25 (prima 6): la regola nuova della partenza agisce dagli ultimi 30 s, dopo questi contatti, e nella prima regata di ogni torneo l'elenco e' uguale; nelle altre cambiano i numeri a caso (giro 48801970638); criterio non passato dalla nascita, 1.2.38 chiusa così da Ale (CHANGELOG 1.2.38); elenco stabile dal 9 dic 2026 (pagina nuova per torneo, seme e corsa nello stesso evaluate, PROPOSTA-SEI-BARCHE-N2.md): uguale in due giri su PC e nei giri GitHub 48376003373 e 48375869666, Chromium e Firefox
-  NO  N2 torneo 0 (6 barche) regata 4: 1 contatti nei primi 25 s
+== collaudo_sei_barche.py --veloce | chromium | N2: un contatto nei primi 25 s dopo la nascita in 9 regate su 200 dalla 1.4.34 (cancello: le regate lunghe del torneo sono diverse; 13 dalla 1.4.25, prima 6; elenco nuovo uguale in Chromium e Firefox, giro 49067049262): la regola nuova della partenza agisce dagli ultimi 30 s, dopo questi contatti, e nella prima regata di ogni torneo l'elenco e' uguale; nelle altre cambiano i numeri a caso (giro 48801970638); criterio non passato dalla nascita, 1.2.38 chiusa così da Ale (CHANGELOG 1.2.38); elenco stabile dal 9 dic 2026 (pagina nuova per torneo, seme e corsa nello stesso evaluate, PROPOSTA-SEI-BARCHE-N2.md): uguale in due giri su PC e nei giri GitHub 48376003373 e 48375869666, Chromium e Firefox
   NO  N2 torneo 1 (6 barche) regata 1: 1 contatti nei primi 25 s
-  NO  N2 torneo 10 (6 barche) regata 3: 1 contatti nei primi 25 s
   NO  N2 torneo 11 (4 barche) regata 3: 1 contatti nei primi 25 s
-  NO  N2 torneo 11 (6 barche) regata 2: 1 contatti nei primi 25 s
   NO  N2 torneo 12 (6 barche) regata 1: 1 contatti nei primi 25 s
   NO  N2 torneo 15 (4 barche) regata 4: 1 contatti nei primi 25 s
   NO  N2 torneo 18 (4 barche) regata 2: 1 contatti nei primi 25 s
   NO  N2 torneo 20 (6 barche) regata 3: 1 contatti nei primi 25 s
-  NO  N2 torneo 23 (6 barche) regata 3: 1 contatti nei primi 25 s
   NO  N2 torneo 23 (6 barche) regata 4: 1 contatti nei primi 25 s
   NO  N2 torneo 3 (4 barche) regata 4: 1 contatti nei primi 25 s
-  NO  N2 torneo 7 (6 barche) regata 4: 1 contatti nei primi 25 s
+  NO  N2 torneo 5 (6 barche) regata 2: 1 contatti nei primi 25 s
 
-== collaudo_sei_barche.py --veloce | firefox | N2: un contatto nei primi 25 s dopo la nascita in 13 regate su 200 dalla 1.4.25 (prima 6): la regola nuova della partenza agisce dagli ultimi 30 s, dopo questi contatti, e nella prima regata di ogni torneo l'elenco e' uguale; nelle altre cambiano i numeri a caso (giro 48801970638); criterio non passato dalla nascita, 1.2.38 chiusa così da Ale (CHANGELOG 1.2.38); elenco stabile dal 9 dic 2026 (pagina nuova per torneo, seme e corsa nello stesso evaluate, PROPOSTA-SEI-BARCHE-N2.md): uguale in due giri su PC e nei giri GitHub 48376003373 e 48375869666, Chromium e Firefox
-  NO  N2 torneo 0 (6 barche) regata 4: 1 contatti nei primi 25 s
+== collaudo_sei_barche.py --veloce | firefox | N2: un contatto nei primi 25 s dopo la nascita in 9 regate su 200 dalla 1.4.34 (cancello: le regate lunghe del torneo sono diverse; 13 dalla 1.4.25, prima 6; elenco nuovo uguale in Chromium e Firefox, giro 49067049262): la regola nuova della partenza agisce dagli ultimi 30 s, dopo questi contatti, e nella prima regata di ogni torneo l'elenco e' uguale; nelle altre cambiano i numeri a caso (giro 48801970638); criterio non passato dalla nascita, 1.2.38 chiusa così da Ale (CHANGELOG 1.2.38); elenco stabile dal 9 dic 2026 (pagina nuova per torneo, seme e corsa nello stesso evaluate, PROPOSTA-SEI-BARCHE-N2.md): uguale in due giri su PC e nei giri GitHub 48376003373 e 48375869666, Chromium e Firefox
   NO  N2 torneo 1 (6 barche) regata 1: 1 contatti nei primi 25 s
-  NO  N2 torneo 10 (6 barche) regata 3: 1 contatti nei primi 25 s
   NO  N2 torneo 11 (4 barche) regata 3: 1 contatti nei primi 25 s
-  NO  N2 torneo 11 (6 barche) regata 2: 1 contatti nei primi 25 s
   NO  N2 torneo 12 (6 barche) regata 1: 1 contatti nei primi 25 s
   NO  N2 torneo 15 (4 barche) regata 4: 1 contatti nei primi 25 s
   NO  N2 torneo 18 (4 barche) regata 2: 1 contatti nei primi 25 s
   NO  N2 torneo 20 (6 barche) regata 3: 1 contatti nei primi 25 s
-  NO  N2 torneo 23 (6 barche) regata 3: 1 contatti nei primi 25 s
   NO  N2 torneo 23 (6 barche) regata 4: 1 contatti nei primi 25 s
   NO  N2 torneo 3 (4 barche) regata 4: 1 contatti nei primi 25 s
-  NO  N2 torneo 7 (6 barche) regata 4: 1 contatti nei primi 25 s
+  NO  N2 torneo 5 (6 barche) regata 2: 1 contatti nei primi 25 s
 
 ~~ collaudo_sei_barche.py --veloce | tutti | N4: tempo di calcolo con 6 barche contro 4 misurato con l'orologio (1,84 e 2,08 contro 1,8 nel giro della 1.4.17, su GitHub)
 N4 
