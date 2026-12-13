@@ -462,6 +462,8 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 Prove che **non sono versioni del gioco**: vivono in `sperimentale/` e non toccano `index.html`. Verificato a ogni passo che, per una barca a una vela sola, polare, virate e raffiche restino identiche a quelle del gioco.
 
+- **Voce 185, l'anno corto (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `corto.js` nuovo, `MODELLO-CORTO.md`): una stagione sola all'anno (campionato da 16, 4 tappe da 2 regate), finale da 3, regate singole. Revisione indipendente, due errori corretti (pari merito, prudente). Conferme 201-400 e 401-600: 7 su 10; circa 100 regate in 10 anni, finale del Gennaker al 6° anno, titolo del Gennaker raro.
+
 - **Voce 185, l'affidabilità (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vaffid`, al posto della presenza): mollare a metà stagione una barca tua costa offerte di posto su tutte le barche. Conferme 201-400 e 401-600: 16 su 18; una mollata costa il 37-40% delle offerte nei 2 anni dopo.
 
 - **Voce 185, la presenza sul Fiocco (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vpresenza`): chi salta tappe del Fiocco non viene rinnovato, ma resta sul Fiocco se un'altra squadra lo vuole. «Più di una tappa» non scatta quasi mai (0,1%); «anche una sola» scatta nel 4,8-4,9% degli anni, 15 su 17.

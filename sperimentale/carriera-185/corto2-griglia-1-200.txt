@@ -1,0 +1,79 @@
+{"tau":12,"p_sfortuna":0.05,"p_fortuna":0.15,"vaffid":1,"soglia_affid":70} passa 7/10 [K1+ K2- K3+ K4+ K5+ K6+ K7- K8- K9+ K10+] cambi 0
+K1  PASSA bravi che salgono in finale sul Gennaker 86.4%, regate prima della finale: mediana 62 (25%: 50, 75%: 79), anno 6
+K2  NO    bravi che salgono con un titolo sul Gennaker 13.1%, regate al primo: mediana 96
+K3  PASSA medio: finale sul Fiocco 45.8%, titolo sul Gennaker 0.0%
+K4  PASSA scarso: stagioni sul Gennaker 4.4%
+K5  PASSA prima stagione in Deriva, posizione media su 16: bravo 5.7, medio 10.8, scarso 14.5
+K6  PASSA regate all'anno: mediana 10, 90° percentile 12, massimo 14; regate singole all'anno 1.04
+K7  NO    bravi e medi con una regata su Fiocco o Gennaker entro il 2° anno 55.6%
+K8  NO    coppie di profili con le stesse stagioni nei primi 4 anni 45.8% (informazione: bravo 24.0%, medio 45.4%, scarso 67.9%)
+K9  PASSA stabile bravo, stagioni di fila sul Fiocco: mediana 3 (222 periodi)
+K10 PASSA carriere con 3 o più anni di fila sotto 70 di affidabilità 0.9%; mollate per carriera 0.27
+  bravo: Deriva: finale 92.6% (anno 1, regate 8), titolo 62.1% (anno 2, regate 23) | Fiocco: finale 82.0% (anno 3, regate 31), titolo 38.8% (anno 5, regate 55) | Gennaker: finale 69.9% (anno 6, regate 64), titolo 10.4% (anno 9, regate 96); regate in 10 anni 104; barche finite {"salito":1359,"sfortuna":446,"fine":1322,"mollato":85,"perso":18,"lasciato":454}; fortune 0.20, sfortune 0.28 per carriera
+    ambizioso    titoli 1.16, finali 5.53, regate 102, stagioni Deriva/Fiocco/Gennaker 2.2/3.0/4.8
+    audace       titoli 0.74, finali 4.81, regate 100, stagioni Deriva/Fiocco/Gennaker 1.6/2.3/6.2
+    prudente     titoli 1.35, finali 6.33, regate 105, stagioni Deriva/Fiocco/Gennaker 2.0/3.4/4.6
+    stabile      titoli 2.08, finali 7.22, regate 108, stagioni Deriva/Fiocco/Gennaker 3.0/3.8/3.3
+    completista  titoli 0.93, finali 5.47, regate 102, stagioni Deriva/Fiocco/Gennaker 1.8/2.4/5.8
+    curioso      titoli 0.81, finali 4.97, regate 101, stagioni Deriva/Fiocco/Gennaker 1.6/2.6/5.8
+    caso         titoli 2.43, finali 6.24, regate 100, stagioni Deriva/Fiocco/Gennaker 4.1/4.3/1.6
+    derivista    titoli 6.08, finali 9.45, regate 115, stagioni Deriva/Fiocco/Gennaker 10.0/0.0/0.0
+  medio: Deriva: finale 89.1% (anno 3, regate 26), titolo 36.2% (anno 6, regate 60) | Fiocco: finale 45.8% (anno 7, regate 64), titolo 2.9% (anno 6, regate 64) | Gennaker: finale 7.7% (anno 8, regate 76), titolo 0.0% (anno -, regate -); regate in 10 anni 99; barche finite {"fine":994,"mollato":119,"salito":389,"sfortuna":267,"perso":307,"lasciato":298}; fortune 0.27, sfortune 0.17 per carriera
+    ambizioso    titoli 0.29, finali 2.52, regate 96, stagioni Deriva/Fiocco/Gennaker 4.8/4.0/1.2
+    audace       titoli 0.18, finali 2.06, regate 95, stagioni Deriva/Fiocco/Gennaker 3.2/3.9/2.9
+    prudente     titoli 0.98, finali 5.57, regate 105, stagioni Deriva/Fiocco/Gennaker 8.3/1.7/0.0
+    stabile      titoli 0.70, finali 4.81, regate 103, stagioni Deriva/Fiocco/Gennaker 7.4/2.6/0.1
+    completista  titoli 0.20, finali 2.92, regate 99, stagioni Deriva/Fiocco/Gennaker 3.8/4.7/1.5
+    curioso      titoli 0.15, finali 2.25, regate 96, stagioni Deriva/Fiocco/Gennaker 3.0/4.2/2.8
+    caso         titoli 0.46, finali 3.52, regate 94, stagioni Deriva/Fiocco/Gennaker 6.2/3.4/0.4
+    derivista    titoli 1.27, finali 6.26, regate 107, stagioni Deriva/Fiocco/Gennaker 10.0/0.0/0.0
+  scarso: Deriva: finale 50.7% (anno 6, regate 56), titolo 1.1% (anno 6, regate 60) | Fiocco: finale 3.5% (anno 7, regate 63), titolo 0.0% (anno -, regate -) | Gennaker: finale 0.1% (anno 9, regate 85), titolo 0.0% (anno -, regate -); regate in 10 anni 95; barche finite {"salito":61,"perso":516,"fine":249,"sfortuna":83,"mollato":16,"lasciato":140}; fortune 0.35, sfortune 0.05 per carriera
+    ambizioso    titoli 0.01, finali 0.57, regate 94, stagioni Deriva/Fiocco/Gennaker 8.4/0.9/0.6
+    audace       titoli 0.01, finali 0.44, regate 95, stagioni Deriva/Fiocco/Gennaker 6.1/2.7/1.2
+    prudente     titoli 0.01, finali 0.99, regate 97, stagioni Deriva/Fiocco/Gennaker 10.0/0.0/0.0
+    stabile      titoli 0.01, finali 0.99, regate 97, stagioni Deriva/Fiocco/Gennaker 9.9/0.1/0.0
+    completista  titoli 0.01, finali 0.86, regate 97, stagioni Deriva/Fiocco/Gennaker 8.9/1.1/0.0
+    curioso      titoli 0.01, finali 0.56, regate 96, stagioni Deriva/Fiocco/Gennaker 6.2/2.6/1.3
+    caso         titoli 0.01, finali 0.66, regate 87, stagioni Deriva/Fiocco/Gennaker 8.3/1.2/0.4
+    derivista    titoli 0.01, finali 0.99, regate 97, stagioni Deriva/Fiocco/Gennaker 10.0/0.0/0.0
+{"tau":20,"p_sfortuna":0.05,"p_fortuna":0.15,"vaffid":1,"soglia_affid":70} passa 7/10 [K1+ K2- K3+ K4+ K5+ K6+ K7- K8- K9+ K10+] cambi 1
+K1  PASSA bravi che salgono in finale sul Gennaker 78.0%, regate prima della finale: mediana 72 (25%: 57, 75%: 85), anno 7
+K2  NO    bravi che salgono con un titolo sul Gennaker 10.5%, regate al primo: mediana 96
+K3  PASSA medio: finale sul Fiocco 32.8%, titolo sul Gennaker 0.0%
+K4  PASSA scarso: stagioni sul Gennaker 4.3%
+K5  PASSA prima stagione in Deriva, posizione media su 16: bravo 6.3, medio 11.3, scarso 14.8
+K6  PASSA regate all'anno: mediana 10, 90° percentile 12, massimo 14; regate singole all'anno 1.10
+K7  NO    bravi e medi con una regata su Fiocco o Gennaker entro il 2° anno 52.8%
+K8  NO    coppie di profili con le stesse stagioni nei primi 4 anni 50.0% (informazione: bravo 27.1%, medio 52.9%, scarso 70.1%)
+K9  PASSA stabile bravo, stagioni di fila sul Fiocco: mediana 4 (211 periodi)
+K10 PASSA carriere con 3 o più anni di fila sotto 70 di affidabilità 0.7%; mollate per carriera 0.25
+  bravo: Deriva: finale 92.4% (anno 1, regate 8), titolo 58.2% (anno 3, regate 30) | Fiocco: finale 80.9% (anno 4, regate 37), titolo 36.9% (anno 6, regate 65) | Gennaker: finale 60.9% (anno 7, regate 74), titolo 8.4% (anno 9, regate 96); regate in 10 anni 103; barche finite {"salito":1260,"sfortuna":396,"fine":1322,"mollato":93,"perso":34,"lasciato":417}; fortune 0.22, sfortune 0.25 per carriera
+    ambizioso    titoli 1.04, finali 5.14, regate 101, stagioni Deriva/Fiocco/Gennaker 2.5/3.5/4.0
+    audace       titoli 0.69, finali 4.38, regate 99, stagioni Deriva/Fiocco/Gennaker 1.8/2.6/5.6
+    prudente     titoli 1.64, finali 6.87, regate 107, stagioni Deriva/Fiocco/Gennaker 2.4/5.0/2.6
+    stabile      titoli 1.93, finali 7.05, regate 108, stagioni Deriva/Fiocco/Gennaker 3.5/4.1/2.5
+    completista  titoli 0.76, finali 5.01, regate 102, stagioni Deriva/Fiocco/Gennaker 2.0/2.7/5.3
+    curioso      titoli 0.70, finali 4.47, regate 100, stagioni Deriva/Fiocco/Gennaker 1.8/2.8/5.3
+    caso         titoli 2.15, finali 5.99, regate 100, stagioni Deriva/Fiocco/Gennaker 4.4/4.2/1.4
+    derivista    titoli 5.63, finali 9.29, regate 115, stagioni Deriva/Fiocco/Gennaker 10.0/0.0/0.0
+  medio: Deriva: finale 87.0% (anno 4, regate 34), titolo 32.6% (anno 7, regate 71) | Fiocco: finale 32.8% (anno 7, regate 71), titolo 1.9% (anno 8, regate 85) | Gennaker: finale 4.2% (anno 9, regate 82), titolo 0.0% (anno -, regate -); regate in 10 anni 98; barche finite {"fine":894,"mollato":91,"salito":295,"perso":380,"sfortuna":231,"lasciato":258}; fortune 0.30, sfortune 0.14 per carriera
+    ambizioso    titoli 0.25, finali 2.20, regate 95, stagioni Deriva/Fiocco/Gennaker 5.5/3.5/1.0
+    audace       titoli 0.14, finali 1.61, regate 94, stagioni Deriva/Fiocco/Gennaker 3.6/3.9/2.5
+    prudente     titoli 0.94, finali 5.24, regate 104, stagioni Deriva/Fiocco/Gennaker 9.5/0.5/0.0
+    stabile      titoli 0.62, finali 4.33, regate 102, stagioni Deriva/Fiocco/Gennaker 8.1/1.9/0.0
+    completista  titoli 0.17, finali 2.53, regate 98, stagioni Deriva/Fiocco/Gennaker 4.6/4.6/0.8
+    curioso      titoli 0.14, finali 1.83, regate 96, stagioni Deriva/Fiocco/Gennaker 3.5/4.3/2.3
+    caso         titoli 0.35, finali 2.87, regate 92, stagioni Deriva/Fiocco/Gennaker 6.6/3.0/0.5
+    derivista    titoli 1.03, finali 5.50, regate 105, stagioni Deriva/Fiocco/Gennaker 10.0/0.0/0.0
+  scarso: Deriva: finale 41.3% (anno 7, regate 64), titolo 0.5% (anno 6, regate 63) | Fiocco: finale 2.3% (anno 9, regate 80), titolo 0.0% (anno -, regate -) | Gennaker: finale 0.2% (anno 9, regate 86), titolo 0.0% (anno -, regate -); regate in 10 anni 96; barche finite {"salito":56,"perso":494,"fine":196,"sfortuna":69,"mollato":7,"lasciato":127}; fortune 0.36, sfortune 0.04 per carriera
+    ambizioso    titoli 0.01, finali 0.43, regate 95, stagioni Deriva/Fiocco/Gennaker 8.6/0.8/0.6
+    audace       titoli 0.01, finali 0.36, regate 95, stagioni Deriva/Fiocco/Gennaker 6.6/2.3/1.2
+    prudente     titoli 0.01, finali 0.79, regate 97, stagioni Deriva/Fiocco/Gennaker 10.0/0.0/0.0
+    stabile      titoli 0.01, finali 0.79, regate 97, stagioni Deriva/Fiocco/Gennaker 10.0/0.0/0.0
+    completista  titoli 0.01, finali 0.68, regate 97, stagioni Deriva/Fiocco/Gennaker 9.3/0.7/0.0
+    curioso      titoli 0.01, finali 0.47, regate 96, stagioni Deriva/Fiocco/Gennaker 6.7/2.1/1.2
+    caso         titoli 0.01, finali 0.47, regate 88, stagioni Deriva/Fiocco/Gennaker 8.6/1.0/0.4
+    derivista    titoli 0.01, finali 0.79, regate 97, stagioni Deriva/Fiocco/Gennaker 10.0/0.0/0.0
+
+SCELTA: {"tau":12,"p_sfortuna":0.05,"p_fortuna":0.15,"vaffid":1,"soglia_affid":70} (7, 0 cambi)
+freno: 0 pause, picco 32 °C, uscita 0

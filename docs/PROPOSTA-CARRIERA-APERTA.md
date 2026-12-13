@@ -182,3 +182,11 @@ Chi ti ha preso sul Fiocco non ti rinnova se salti tappe per altri impegni; se u
 ## 21. L'affidabilità: «se molli non se lo dimenticano» (Ale, 13 dic notte)
 
 Sostituisce la regola della presenza. Ale: perdere il posto che lasci per salire è una scelta, non una punizione; il costo vero di mollare è il nome. Saltare a metà stagione una tappa di una barca tua abbassa l'affidabilità (−25), che risale di 10 all'anno. Con l'affidabilità bassa le offerte di posto arrivano più di rado su **tutte** le barche, e sotto 70 non arrivano più. Il Coach lo dice: «si dice in giro che molli». Conferme: **16 su 18**. Una mollata costa il 37-40% delle offerte di posto nei 2 anni dopo; nessuna carriera resta bloccata (0,1-0,2%). Mollano solo i profili che prendono tutto. Regola del gioco, senza fonte.
+
+## 22. L'anno corto (Ale, 13 dic notte: «200 regate sono tante», scelta (a))
+
+Via i tornei e la divisione fra zonale e nazionale. Ogni anno **una stagione sola** su una barca: campionato unico da 16, 4 tappe da 2 regate senza scarto, finale da 3 regate per i primi 6, e regate singole di contorno (prova sulla barca sopra, prestito, trofeo, rimedio dopo una tappa storta). Le regate lunghe del gioco restano. Simulazione nuova `sperimentale/carriera-185/corto.js` (`MODELLO-CORTO.md`), rivista da un revisore indipendente (due errori corretti). Conferme su 201-400 e 401-600: **7 su 10**.
+- **Durata:** circa 10 regate all'anno, 100 in 10 anni. Il bravo arriva alla finale del Fiocco al 3° anno e a quella del Gennaker al 6° (61-62 regate).
+- **Il titolo del Gennaker resta raro:** 7-10% dei bravi che salgono, contro il 25% atteso (K2).
+- **I primi contatti con le barche sopra entro il 2° anno:** 58-60%, contro il 60% atteso (K7).
+- K8 è falso per costruzione, perché lo scarso fa solo Deriva.

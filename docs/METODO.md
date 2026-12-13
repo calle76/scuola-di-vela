@@ -372,3 +372,6 @@ C16 contava come ripresa per merito l'offerta «la tua barca», che arrivava per
 
 ## Prima del commit che tocca STATO.md, il controllo dei testi in locale (13 dicembre 2026, notte)
 Aggiungendo una frase a ogni prova, la riga della carriera ha portato `STATO.md` a 7057 byte, e i controlli di GitHub sono diventati rossi (corretto con il commit dopo). Applicato: chi tocca `STATO.md` lancia `node tests/controllo_testi.js` prima del commit, e la riga di una voce si riscrive invece di allungarsi.
+
+## I pari merito si decidono a sorte, mai con l'ordine di un elenco (voce 185, 13 dicembre 2026, notte)
+In `corto.js` le classifiche con molti pari merito (somme di posti da 1 a 4) si decidevano con l'ordine dell'elenco: la finale del Fiocco per il medio andava dal 36% al 51% a seconda di dove stava il giocatore. Il revisore l'ha trovato. Applicato: ogni ordinamento che decide qualcosa ha uno spareggio esplicito, a sorte con un flusso del mondo oppure con una regola scritta nella specifica.
