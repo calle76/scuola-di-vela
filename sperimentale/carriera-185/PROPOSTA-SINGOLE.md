@@ -106,3 +106,16 @@ Ale, al primo anno, ha preso la fortuna ed è finito una stagione intera sul Fio
 
 ## Una porta all'anno, promessa incerta (Ale, 13 dicembre sera)
 Nella partita di Ale tre porte vinte sparivano in silenzio: per prenderle aveva mollato, e chi molla non riceve offerte. Ale: «se ho la reputazione ai minimi anche vincere una porta potrebbe rivelarsi controproducente. Potrebbe.» Interruttori `una_porta` (al massimo una porta all'anno) e `porta_affid` (con l'affidabilità sotto 70 la promessa vale con probabilità affidabilità/100: ipotesi di Claude). L'invito avvisa prima, il diario dice sempre se la promessa vale o no. Semi 801-1000, mai guardati (`singole-promessa-audace-801-1000.txt`): S1-S6 passano (S2: osa 4, non osa 5); nessun K perso; mollate per carriera 0,62, K10 4,9%. Prototipo: P1 4800/4800, P2-P5 passano.
+
+## Revisione indipendente (14 dicembre 2026, notte; agente che non aveva visto il lavoro, nessun file cambiato)
+
+**Regge:** spento identico al bit (2400 carriere su 2400, semi 401-500, contro la 356e939); i file `singole-promessa-…` e `singole-fortuna-…` si rifanno identici con la `CFG` della carta, quindi la forma confermata è quella del prototipo; P1 4800/4800 sui semi 1-200; regole uguali in `corto.js` e `carta.js`; sulle offerte (semi 801-1000) 0 porte fuori dalle tappe, 0 anni con due porte; promessa incerta che lavora (702 incerte, 346 negate). **S2 con la forma finale non dipende più dal profilo:** audace 4 contro 5, ambizioso 5 contro 6, su 1-200, 201-400 e 801-1000. K «nessuno perso» vero in tutti i file.
+
+**Da decidere o correggere prima del gioco:**
+1. **La fortuna va sopra la barca più alta mai corsa, non sopra la stagione** (`corto.js` e `carta.js`, `top + 1`; scelta di una revisione precedente, quando la fortuna era una stagione). Semi 801-1000: 1416 fortune su 4438 (32%) sono sul Gennaker mentre la stagione è in Deriva; 255 sul podio, 60 carriere passate dalla Deriva al Gennaker. `CARRIERA.md` dice «barca sopra». **Decide Ale** quale delle due.
+2. **L'avviso della promessa incerta non c'è sempre:** compare solo con una barca tua sopra la Deriva, mai nella fortuna; 335 promesse incerte su 702 senza avviso. Al contrario avvisa anche quando una sola mollata lascia la promessa sicura.
+3. **K8 peggiora e non era detto:** coppie di profili con le stesse stagioni nei primi 4 anni 46,0 → 61,5% (semi 801-1000; bravo 25,1 → 34,9, scarso 68,9 → 89,1), soprattutto per `fortuna_singola`. Anche K4 (scarso sul Gennaker 4,6 → 0,8%) e K1 (88,5 → 78,4%). K8 era già «no», ma va contro «diversa a ogni partita».
+
+**Piccoli:** S4 conta «oltre il 2°» ma il premio è il podio (oltre il 3°: 67,1%, passa); due singole nella stessa finestra, se ne corre una (301 su 48 000 anni); porta vinta nell'ultimo anno (425 casi) senza un anno dopo: nel gioco col ritiro libero serve una regola; le sei combinazioni da cui è stata scelta la forma non hanno file d'uscita salvati.
+
+**Misure deboli, esito confermato:** S3 cala da solo se si sale prima; rifatto per anno di Deriva il costo resta (audace 0,106 contro 0,486 finali per anno). S2 confronta «porte sì» con «porte mai»: chi non osa sale circa un anno più tardi di prima (da 4 a 5-6), scelta di disegno da far vedere ad Ale. S1 guarda le singole prese, non le offerte.
