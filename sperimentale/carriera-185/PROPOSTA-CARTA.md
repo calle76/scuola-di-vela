@@ -112,3 +112,8 @@ Cosa non convince:
 - **la regata singola passa da 8 a 6 barche anche in `corto.js`** (`RIVALI_SINGOLA = 5`), come torneo e Allenamento del gioco. Rimisurato (`corto3-conferma-…`): sempre 7 su 10, nessun criterio cambia esito; numeri spostati al più di 0,3 punti (K3 46,8→47,1% e 45,4→45,3%; K7 57,6→57,4%). P1-P5 rilanciati: passano.
 
 **Resta per la proposta del gioco:** inviti che non hanno senso (una barca sotto nel giorno di una tappa, quando si è già in alto) vanno tolti o devono dare qualcosa di vero? Da decidere con Ale.
+
+**Seconda partita (13 dic sera), medio:** Ale ha incollato il diario, senza commenti. Riletto:
+- **Difetto della pagina, corretto:** la classifica dopo ogni tappa si scriveva a metà tappa, prima che corressero le altre batterie. Per questo diceva «16° su 16» dopo l'ultima tappa e poi «Campionato: 12°». Sbagliava in 1760 anni su 3000 (100 semi, i 3 talenti, profilo «caso»); dopo la correzione 0 su 3000. I numeri non c'entravano: P1 è sempre 4800 su 4800.
+- **Regate per farsi notare:** fino a 4 in un anno (anno 9), quasi sempre 5° o 6° su 6 da medio in Deriva al primo anno. È il modello (dopo ogni tappa fra gli ultimi 4, con probabilità 0,5): è il rischio già scritto sopra, da guardare con Ale.
+- Il resto torna: salita al Gennaker al 7° anno (fortuna), sponsor perso per sfortuna all'8°, tappa saltata per il trofeo (dall'8° al 14° posto).

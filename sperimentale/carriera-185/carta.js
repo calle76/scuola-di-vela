@@ -222,6 +222,7 @@
             else scrivi(`Hai saltato la ${ORD[TAPPE.indexOf(w)]} tappa.`);
           }
           const inAcqua = ord.filter((e) => !(salta && e === me));
+          let mia_tappa = null; /* la classifica si scrive dopo tutte le batterie della tappa (prima si scriveva a metà: Ale, seconda partita) */
           for (let nb = 0; nb * 4 < inAcqua.length; nb++) {
             const bat = inAcqua.slice(nb * 4, nb * 4 + 4);
             const seed = [seme, TIPI.indexOf(tipo), 1000, 6, anno, w, nb];
@@ -231,13 +232,14 @@
               const posRep = rr === 1 ? corsa([bravura(ks, 1), ...altri.map((e) => e.b)], nuovoRng(...seed), 2)[0] : posti[0];
               somma.set(me, somma.get(me) + posti[0]); altri.forEach((e, j) => somma.set(e, somma.get(e) + posti[j + 1]));
               conta(ks, rr, 2); aggiorna(ks, rr, 100 - 70 * (posRep - 1) / Math.max(1, bat.length - 1), 0.3);
-              const clT = [...L].sort(perClassifica);
-              scrivi(`${ORD[TAPPE.indexOf(w)]} tappa (2 regate): ${posti[0]}° nella batteria da ${bat.length} (tu e ${bat.length - 1} rivali). In classifica: ${clT.indexOf(me) + 1}° su 16.`);
+              mia_tappa = [posti[0], bat.length];
             } else {
               const posti = corsa(bat.map((e) => e.b), nuovoRng(...seed), 2);
               bat.forEach((e, j) => somma.set(e, somma.get(e) + posti[j]));
             }
           }
+          if (mia_tappa) scrivi(`${ORD[TAPPE.indexOf(w)]} tappa (2 regate): ${mia_tappa[0]}° nella batteria da ${mia_tappa[1]} (tu e ${mia_tappa[1] - 1} rivali). In classifica: ${[...L].sort(perClassifica).indexOf(me) + 1}° su 16.`);
+          else if (salta) scrivi(`In classifica dopo la tappa saltata: ${[...L].sort(perClassifica).indexOf(me) + 1}° su 16.`);
           if (!salta && w < 10) {
             const cl = [...L].sort(perClassifica);
             if (cl.indexOf(me) >= N - 4 && sub(24, anno, w)() < 0.5) sing.push({ k: ks, r: rr, tipo: 'rimedio', w: w + 1 });
