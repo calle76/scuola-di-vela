@@ -51,8 +51,7 @@ Dipendono dal vento. Prima una tornata di ricerca per una misura vera di una der
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 88 | **Onde nel motore: banco 20 su 29** (13 dic: Delft per 160 kg, mare a 30 componenti, onde basse sotto 11 nodi da Bautzen F198, revisione `sperimentale/onde-88/REVISIONE-13dic.md`, soglie O6b/O7b accettate). Resta: andare a S non rende (O5, O5b), O2 a 10 nodi 135°, rampa da controllare su un altro lago; poi proposta per il gioco. **Passo F fatto (13 dic): le S non rendono con 1, 5 e 50 km; decide Ale se le onde (F-a) entrano nel gioco** | `PROPOSTA-ONDE.md`, `PROPOSTA-ONDE-PASSO-F.md` (Esito), `sperimentale/onde-88/BANCO-ONDE.md` | Opus |
-| 87 | **Lezione «andare a S» in poppa:** ferma con la 88 | voce 88 | — |
+| 88 | **Onde: ferme fino al Gennaker** (Ale, 13 dic). Banco pronto in `sperimentale/onde-88/` (freno di Delft, acqua che si muove, passo F: le S non rendono). Al Fiocco si rilancia il banco con la sua barca, se plana solo nella resistenza come oggi il risultato atteso è lo stesso | `PROPOSTA-ONDE.md`, `PROPOSTA-ONDE-PASSO-F.md` (Esito), `sperimentale/onde-88/BANCO-ONDE.md` | Opus |
 
 ## Fase 5 — Rivali completi
 

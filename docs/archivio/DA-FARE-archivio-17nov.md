@@ -135,3 +135,4 @@ Il gioco sta diventando una carriera contro rivali che si conoscono. Il mio cons
 
 - **Voce 176 B (chiusa il 13 dic, 1.4.34):** cancello di poppa nelle regate lunghe a bastone, due giri, boline di 480 m; tre soglie fuori accettate da Ale (`PROPOSTA-VOCE-176.md`, quattro conferme).
 - **Voce 181 (chiusa il 13 dic, 1.4.35):** suoni stereo e suoni nuovi; M3, N1 e S2 fuori e detti, peso del file a 1400 KB (`PROPOSTA-VOCE-181.md`).
+- **87, lezione «andare a S» in poppa** — tolta il 13 dic 2026 (Ale): col banco delle onde (passo F) le S non rendono, la lezione non avrebbe niente da far vedere. `docs/PROPOSTA-ONDE-PASSO-F.md`, Esito.
