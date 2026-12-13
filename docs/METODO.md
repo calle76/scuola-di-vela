@@ -363,3 +363,6 @@ Nel modello del posto si era scritto «una stagione storta non basta per uscire�
 
 ## La frequenza di base si conta, non si stima a mente (voce 185, 13 dicembre 2026, notte)
 Per la quinta prova la stima «chi vale la media finisce negli ultimi 3 una volta su 4» era fatta a mente e sbagliata di dieci volte: nel modello il giocatore migliora e i rivali no. C12, C13 e C14 sono risultati senza casi. Applicato: prima di scrivere la soglia di un criterio su un evento raro, un lancio di 20-30 semi conta quante volte l'evento succede, e il numero si scrive nella specifica accanto alla soglia.
+
+## Il criterio misura la conseguenza che le regole prevedono (voce 185, 13 dicembre 2026, notte)
+C14(a) voleva il prezzo del nazionale nelle barche perse, ma con le regole a due piani una stagione storta nel nazionale fa solo scendere nello zonale. Il criterio non poteva passare. Applicato: per ogni criterio si scrive quale regola del modello produce l'effetto misurato; se nessuna lo produce, il criterio si riscrive prima del lancio.

@@ -48,6 +48,7 @@ function torneo(bravure, rng) {
   return posto;
 }
 const nuovoRivale = (rng, m, s) => ({ b: rng.gauss(m, s), resta: 5 + Math.floor(rng() * 6) });
+const arrivo = (cfg, k) => 35 + 5 * k + (cfg.vmondo && k > 0 ? cfg.delta_arrivi : 0); /* VARIANTE vmondo: chi arriva nello zonale di Fiocco e Gennaker viene dalla barca sotto, ed è più forte */
 
 function simula(seme, tipo, profilo, cfg) {
   const rng = nuovoRng(seme, TIPI.indexOf(tipo));
@@ -360,7 +361,7 @@ function simula(seme, tipo, profilo, cfg) {
         posto[k] = { circ: c, assenza: 0 };
         const L = mondo[k][c];
         const R2 = mondo[k].riserva.sort((a, b) => b.b - a.b);
-        L[L.indexOf(voci[k])] = R2.length ? R2.shift() : nuovoRivale(sub(10, anno, k), 35 + 5 * k, 6);
+        L[L.indexOf(voci[k])] = R2.length ? R2.shift() : nuovoRivale(sub(10, anno, k), arrivo(cfg, k), 6);
       }
     }
     if (A.iscritto > 0 && A.saltate === 0) R.obiettivi.add('anno-pulito');
@@ -368,10 +369,10 @@ function simula(seme, tipo, profilo, cfg) {
     const ry = sub(9, anno);
     for (let k = 0; k < 3; k++) {
       for (const c of ['naz', 'zon']) mondo[k][c].forEach((e, i) => { e.b += 1; e.resta--; if (e.resta <= 0) mondo[k][c][i] = null; });
-      for (let i = 0; i < 12; i++) if (mondo[k].zon[i] === null) mondo[k].zon[i] = nuovoRivale(ry, 35 + 5 * k, 6);
+      for (let i = 0; i < 12; i++) if (mondo[k].zon[i] === null) mondo[k].zon[i] = nuovoRivale(ry, arrivo(cfg, k), 6);
       for (let i = 0; i < 12; i++) if (mondo[k].naz[i] === null) {
         const oz = [...mondo[k].zon].sort((a, b) => b.b - a.b)[0];
-        mondo[k].zon[mondo[k].zon.indexOf(oz)] = nuovoRivale(ry, 35 + 5 * k, 6); mondo[k].naz[i] = oz;
+        mondo[k].zon[mondo[k].zon.indexOf(oz)] = nuovoRivale(ry, arrivo(cfg, k), 6); mondo[k].naz[i] = oz;
       }
     }
     for (let k = 0; k < 2; k++) if (ry() < 0.5) {
@@ -380,7 +381,7 @@ function simula(seme, tipo, profilo, cfg) {
       Z[w] = best; /* il più debole dello zonale della barca dopo smette */
       const oz = [...mondo[k].zon].sort((a, b) => b.b - a.b)[0];
       mondo[k].naz[mondo[k].naz.indexOf(best)] = oz; /* al suo posto sale il migliore dello zonale */
-      mondo[k].zon[mondo[k].zon.indexOf(oz)] = nuovoRivale(ry, 35 + 5 * k, 6);
+      mondo[k].zon[mondo[k].zon.indexOf(oz)] = nuovoRivale(ry, arrivo(cfg, k), 6);
     }
     A.regate = regate - regInizio;
     R.anni.push(A);
@@ -486,8 +487,9 @@ function misura(semi, cfg) {
     C.C13 = { passa: perse.length >= 30 && sf / perse.length <= 0.05, nota: `barche perse ${perse.length}, con reputazione ≥ 58 a inizio anno ${sf} (${(100 * sf / Math.max(1, perse.length)).toFixed(1)}%)` };
     const perd = (p) => D['medio/' + p].reduce((s, c) => s + c.posti.filter((x) => x.come === 'perso').length, 0) / semi.length;
     const tit = (p) => q(D['bravo/' + p].map((c) => c.primoTitoloAlto ?? 11), 0.5);
-    const a = perd('audace') >= 1.5 * perd('prudente') && perd('audace') > 0, b = tit('audace') + 1 <= tit('prudente');
-    C.C14 = { passa: a && b, nota: `(a) barche perse per carriera, medio: audace ${perd('audace').toFixed(2)}, prudente ${perd('prudente').toFixed(2)} ${a ? 'sì' : 'no'}; (b) primo titolo su Fiocco o Gennaker, bravo (mediana dell'anno, 11 = mai): audace ${tit('audace')}, prudente ${tit('prudente')} ${b ? 'sì' : 'no'}` };
+    const quota = (p) => 100 * D['bravo/' + p].filter((c) => c.primoTitoloAlto !== undefined).length / semi.length;
+    const a = perd('audace') >= 1.5 * perd('prudente') && perd('audace') > 0, b = cfg.vmondo ? quota('audace') >= quota('prudente') + 5 : tit('audace') + 1 <= tit('prudente');
+    C.C14 = { passa: a && b, nota: `(a) barche perse per carriera, medio: audace ${perd('audace').toFixed(2)}, prudente ${perd('prudente').toFixed(2)} ${a ? 'sì' : 'no'}; (b) primo titolo su Fiocco o Gennaker, bravo (mediana dell'anno, 11 = mai): audace ${tit('audace')}, prudente ${tit('prudente')}; quota di bravi con un titolo alto: audace ${quota('audace').toFixed(1)}%, prudente ${quota('prudente').toFixed(1)}% ${b ? 'sì' : 'no'}; barche perse per carriera: ${TIPI.map((t) => t + ' ' + (norm(t).reduce((s, c) => s + c.posti.filter((x) => x.come === 'perso').length, 0) / norm(t).length).toFixed(2)).join(', ')}` };
   }
   return { C, D };
 }
@@ -498,7 +500,7 @@ const CONSIGLIO = { p_bisogno: 0.15, soglia_squadra: 55, soglia_sponsor: 75 };
 function stampa(C) { for (const [k, v] of Object.entries(C)) console.log(`${k} ${v.passa ? 'PASSA' : 'NO   '} ${v.nota}`); }
 if (process.env.BARCA) {
   const base = { p_bisogno: 0.3, soglia_squadra: 55, soglia_sponsor: 75, tetto: 28, vbcd: 1, va2: 1, vbarca: 1, extra_naz: 10 };
-  const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : [5, 10].map((v) => ({ ...base, extra_naz: v }));
+  const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : process.env.MONDO ? [10, 15].map((v) => ({ ...base, vmondo: 1, delta_arrivi: v })) : [5, 10].map((v) => ({ ...base, extra_naz: v }));
   const ris = lista.map((cfg) => {
     const { C, D } = misura(semi, cfg);
     const passati = Object.values(C).filter((v) => v.passa).length;

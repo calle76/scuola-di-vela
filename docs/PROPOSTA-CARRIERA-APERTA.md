@@ -158,3 +158,7 @@ Revisione indipendente delle modifiche della strada a: due correzioni (a1 solo p
 ## 17. La barca come casa, e il circuito nell'offerta (Ale, 13 dic notte)
 
 Ale: si appartiene a un tipo di barca, non a una squadra; la prima volta su una barca si fa lo zonale, poi il nazionale resta sbloccato; la finale si conquista solo con la classifica. Tre profili nuovi (stabile, prudente, audace) e i criteri C10-C14. Revisione indipendente, quattro correzioni, conferme su 201-400 e 401-600: **11 su 14**. C11 passa (3 anni di fila sulla stessa barca); lo stabile è il primo per obiettivi e per cose provate. **La barca però non si perde quasi mai** (14 e 2 perdite su 200 carriere per profilo e tipo), quindi C13 e C14 non hanno casi. La stima fatta prima del lancio era sbagliata (Claude). Il giocatore migliora con l'esperienza e i rivali no: il filtro vero è l'ingresso, non l'uscita. Da decidere con Ale.
+
+## 18. Il mondo si muove (Ale, 13 dic notte: «A»)
+
+Chi arriva nello zonale di Fiocco e Gennaker viene dalla barca sotto ed è più forte (+10, ipotesi). Conferme su 201-400 e 401-600: **12 su 14**. La barca ora si perde: 206-226 volte, sempre da chi andava male, mai con buona reputazione (C13 sì), e soprattutto dallo scarso. **C14 no.** Il rischio del nazionale è scendere, non perdere la barca: il criterio misurava la cosa sbagliata (errore di Claude). E il bravo audace vince un titolo alto meno spesso del prudente (12-15% contro 17%).

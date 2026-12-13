@@ -1,0 +1,39 @@
+{"p_bisogno":0.3,"soglia_squadra":55,"soglia_sponsor":75,"tetto":28,"vbcd":1,"va2":1,"vbarca":1,"extra_naz":10,"vmondo":1,"delta_arrivi":10} passa 12/14 [C1+ C2- C3+ C4+ C5+ C6+ C7+ C8+ C9+ C10+ C11+ C12+ C13+ C14-] cambi 0
+C1 PASSA sentieri diversi 100.0% su 2400 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 18.9%)
+C2 NO    offerte all'anno bravo 5.70, medio 4.46, scarso 3.73 (rapporto 1.53); anni del bravo dal 3° con offerta sul Gennaker 58.6%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"derivista","provati":"stabile","obiettivi":"stabile"}
+      titoli: derivista 4.90, furbo-sicuro 3.19, stabile 1.51, caso 1.18, curioso 0.47, completista 0.46, tutto 0.46, prudente 0.46, audace 0.43, ambizioso 0.43, furbo-costoso 0.40
+      provati: stabile 4.32, curioso 4.30, completista 4.02, tutto 4.02, prudente 4.01, ambizioso 4.00, audace 3.98, furbo-costoso 3.78, caso 3.08, derivista 2.87, furbo-sicuro 1.03
+      obiettivi: stabile 3.87, curioso 2.73, completista 2.48, tutto 2.48, prudente 2.48, ambizioso 2.42, audace 2.41, furbo-costoso 2.15, caso 2.04, derivista 2.00, furbo-sicuro 1.98
+C5 PASSA prima novità: bravo entro 30 85.3%, medio entro 30 89.0%, scarso entro 60 97.2% (mediane 8, 8, 12)
+C6 PASSA anni del bravo con uno scontro 87.6%
+C7 PASSA regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 32 (con questo tetto è vero per costruzione: tetto + una finale ≤ 32)
+C8 PASSA 297905 offerte su 297905 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 0.0% delle sue offerte
+C10 PASSA 14494 tenute su 14494 anni-barca senza due stagioni storte (per costruzione: controlla il codice)
+C11 PASSA barche del bravo: 2486, anni di fila mediana 3 (25%: 2, 75%: 5); finite: {"salito":1026,"fine":1259,"lasciato":201}
+C12 PASSA 266 perse su 266 con due stagioni storte (per costruzione: controlla il codice)
+C13 PASSA barche perse 266, con reputazione ≥ 58 a inizio anno 0 (0.0%)
+C14 NO    (a) barche perse per carriera, medio: audace 0.07, prudente 0.06 no; (b) primo titolo su Fiocco o Gennaker, bravo (mediana dell'anno, 11 = mai): audace 11, prudente 11; quota di bravi con un titolo alto: audace 20.5%, prudente 22.5% no; barche perse per carriera: bravo 0.00, medio 0.04, scarso 0.12
+{"p_bisogno":0.3,"soglia_squadra":55,"soglia_sponsor":75,"tetto":28,"vbcd":1,"va2":1,"vbarca":1,"extra_naz":10,"vmondo":1,"delta_arrivi":15} passa 12/14 [C1+ C2- C3+ C4+ C5+ C6+ C7+ C8+ C9+ C10+ C11+ C12+ C13+ C14-] cambi 0
+C1 PASSA sentieri diversi 100.0% su 2400 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 17.8%)
+C2 NO    offerte all'anno bravo 5.58, medio 4.36, scarso 3.73 (rapporto 1.50); anni del bravo dal 3° con offerta sul Gennaker 53.0%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"derivista","provati":"curioso","obiettivi":"stabile"}
+      titoli: derivista 4.87, furbo-sicuro 3.17, stabile 1.26, caso 1.18, curioso 0.39, completista 0.39, tutto 0.39, prudente 0.39, audace 0.38, ambizioso 0.38, furbo-costoso 0.35
+      provati: curioso 4.14, stabile 4.08, ambizioso 4.00, audace 3.98, completista 3.96, tutto 3.96, prudente 3.94, furbo-costoso 3.71, caso 2.94, derivista 2.83, furbo-sicuro 1.00
+      obiettivi: stabile 3.35, curioso 2.48, completista 2.33, tutto 2.33, prudente 2.32, ambizioso 2.29, audace 2.28, derivista 1.99, furbo-costoso 1.99, caso 1.97, furbo-sicuro 1.94
+C5 PASSA prima novità: bravo entro 30 85.3%, medio entro 30 89.0%, scarso entro 60 97.2% (mediane 8, 8, 12)
+C6 PASSA anni del bravo con uno scontro 87.5%
+C7 PASSA regate all'anno, bravo «tutto»: mediana 24, 90° percentile 28, massimo 32 (con questo tetto è vero per costruzione: tetto + una finale ≤ 32)
+C8 PASSA 293119 offerte su 293119 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 0.0% delle sue offerte
+C10 PASSA 14128 tenute su 14128 anni-barca senza due stagioni storte (per costruzione: controlla il codice)
+C11 PASSA barche del bravo: 2221, anni di fila mediana 4 (25%: 2, 75%: 5); finite: {"salito":763,"fine":1265,"perso":12,"lasciato":181}
+C12 PASSA 499 perse su 499 con due stagioni storte (per costruzione: controlla il codice)
+C13 PASSA barche perse 499, con reputazione ≥ 58 a inizio anno 0 (0.0%)
+C14 NO    (a) barche perse per carriera, medio: audace 0.14, prudente 0.18 no; (b) primo titolo su Fiocco o Gennaker, bravo (mediana dell'anno, 11 = mai): audace 11, prudente 11; quota di bravi con un titolo alto: audace 15.0%, prudente 15.0% no; barche perse per carriera: bravo 0.01, medio 0.11, scarso 0.19
+
+SCELTA: {"p_bisogno":0.3,"soglia_squadra":55,"soglia_sponsor":75,"tetto":28,"vbcd":1,"va2":1,"vbarca":1,"extra_naz":10,"vmondo":1,"delta_arrivi":10} (12, 0 cambi)
+freno: 0 pause, picco 50 °C, uscita 0

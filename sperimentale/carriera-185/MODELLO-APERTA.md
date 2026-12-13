@@ -301,3 +301,31 @@ Griglia 1-200: `extra_naz` 5 e 10 passano gli stessi 11 su 14, resta il consigli
 C1-C9 come prima (C2 1,52, fuori per decisione di Ale). Profilo stabile primo per obiettivi e per cose provate.
 
 **Lettura:** la barca come casa regge: si resta, si cambia ruolo, si sale. Ma la barca **non si perde quasi mai**, perché il giocatore entra al posto del rivale più debole e migliora con l'esperienza, mentre i rivali restano fermi. Il filtro vero sta all'ingresso: lo scarso ha 0,4-0,6 barche per carriera. Per questo il rischio del nazionale non ha un prezzo (C14), e C13 non si può misurare.
+
+## Sesta prova: il mondo si muove (Ale, 13 dic notte: «A»), scritta prima di lanciare
+
+Regole della quinta prova più `cfg.vmondo`. Chi arriva nello zonale di Fiocco e Gennaker, a sostituire chi smette, chi sale o il posto lasciato dal giocatore, arriva dalla barca sotto ed è più forte: media 35 + 5k + `delta_arrivi` invece di 35 + 5k (deviazione 6, come prima). La Deriva resta com'era. I rivali continuano a crescere di 1 all'anno. `delta_arrivi` è un'ipotesi di Claude, senza fonte.
+
+**Frequenze di base contate prima** (lezione di `METODO.md`; 30 semi, tutti i profili normali): quota di stagioni negli ultimi 3 dello zonale fra gli anni con una barca, e barche perse.
+
+| delta | bravo | medio | scarso |
+|---|---|---|---|
+| 0 (oggi) | 0,1%, 0 perse | 0,7%, 0 perse | 8,7%, 0 perse |
+| 5 | 0,2%, 0 | 1,2%, 0 | 38,8%, 4 |
+| 10 | 0,7%, 0 | 7,6%, 11 | 61,4%, 29 |
+| 15 | 2,4%, 2 | 21,7%, 29 | 81,6%, 36 |
+
+Sotto 10 le barche perse non bastano per C13 (almeno 30 sui 200 semi). **Griglia sui semi 1-200:** `delta_arrivi` {10, 15}, consiglio 10 (il bravo non deve perdere quasi mai). Poi conferme sui semi 201-400 e 401-600.
+
+**C14(b) cambia, e lo si dichiara:** nella quinta prova la mediana del primo titolo alto valeva «mai» per tutti e due i profili. Il criterio non poteva distinguere niente perché meno di metà dei bravi vince un titolo su Fiocco o Gennaker. Nuovo (b): **quota di carriere del bravo con un titolo su Fiocco o Gennaker: audace almeno 5 punti sopra il prudente**. La vecchia forma si stampa ancora, come informazione. Gli altri criteri restano come nella quinta prova.
+
+Informazione in più, senza soglia: barche perse per carriera per tipo (bravo, medio, scarso).
+
+### Esito della sesta prova (`aperta8-mondo-…`)
+Con `vmondo` spento le uscite della quinta prova restano identiche (20 carriere per profilo e tipo; cambia solo la riga di C14, che stampa due informazioni in più). Griglia 1-200: `delta_arrivi` 10 e 15 passano gli stessi 12 su 14, resta il consiglio (10). Conferme (201-400; 401-600): **12 su 14**, su tutti e due i gruppi.
+- **C13 passa:** 226 (206) barche perse, nessuna con reputazione ≥ 58 a inizio anno. C12: 226 su 226 (206 su 206).
+- **C11 passa:** mediana 3 anni di fila (25%: 2, 75%: 5).
+- **C14 non passa.** (a) Il medio perde pochissime barche: audace 0,01 (0,04) per carriera, prudente 0,01 (0,03). (b) Ha un titolo su Fiocco o Gennaker il 15,5% (12,0%) dei bravi audaci e il 17,0% (17,0%) dei prudenti: l'audace vince **meno**, non di più.
+- Barche perse per carriera: bravo 0,00, medio 0,01-0,02, scarso 0,10-0,13. Gennaker allo scarso: 0,0% delle offerte (C9).
+
+**Perché C14(a) non può passare:** con le regole a due piani una stagione storta nel nazionale fa scendere nello zonale, ma la barca resta. Il rischio del nazionale è la discesa, non la perdita, e C14(a) misurava la perdita: un errore di Claude nello scrivere il criterio. Il motivo per cui l'audace vince meno non è stato cercato.
