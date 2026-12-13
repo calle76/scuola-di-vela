@@ -339,3 +339,12 @@ Il giro completo dopo la 1.4.34 e la 1.4.35 ha dato quattro rossi che i giri mir
 
 ## Una variante che fa passare un criterio va data a un revisore prima di crederci (voce 88, 13 dicembre 2026)
 Oggi una correzione (D3: niente spinta dalle onde più corte della barca) faceva passare O1, ma il revisore indipendente ha visto che la causa vera era il banco (5 onde eterne a cui la barca si agganciava) e che la giustificazione fisica non reggeva. Due regole: prima di cercare la fisica, si controlla che il rosso non venga dallo strumento (componenti poche, regolari, semi che non cambiano niente); e ogni variante scelta guardando il rosso va al revisore prima di entrare nella proposta. Se i semi cambiano le medie di meno di 0,1 punto, la conferma su altri semi è vuota: va detto.
+
+## Il banco calcola col passo del gioco, o dice perché no (voce 88, passo F, 13 dicembre 2026)
+Il controllo F0 (barca ferma nelle onde) era rosso anche nel motore di prima: il banco calcolava a 0,05 s, il gioco a 0,004-0,006 s, e con onde di periodo 0,5 s il passo grosso inventava una spinta all'indietro. Con la barca in moto non pesava (meno dello 0,1%), quindi le misure restano; ma un controllo di strumento va fatto **col passo del gioco** fin dall'inizio. Applicato: `f0_passo.js` col passo fine, e nei banchi nuovi il passo è un argomento (`DT88`).
+
+## Le attese in fila non cercano il proprio nome (13 dicembre 2026)
+Una fila di misure aspettava con `pgrep -f banco88f.js` che finisse il banco: quel testo era nel suo stesso comando, quindi ha aspettato se stessa per un'ora. Applicato: si aspetta il numero del processo (o la notifica del compito), mai un testo che compare nel comando che aspetta.
+
+## Un controllo nuovo dice se il caso c'è davvero (1.4.37, 13 dicembre 2026)
+L1 della layline al primo lancio ha detto «la regata provata non ha il cancello: il controllo non misura»: senza quella riga sarebbe passato a vuoto. Applicato: ogni controllo nuovo verifica prima che la situazione da misurare ci sia, e la controprova (codice vecchio) deve farlo fallire.

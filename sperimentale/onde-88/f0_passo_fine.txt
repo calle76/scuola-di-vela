@@ -1,0 +1,10 @@
+ok  F0 ONDE_F=a DT 0.00125 seme 1 12 nodi: deriva 0.0116 m/s (soglia 0-0.1534), oscillazione 0.089 / acqua 0.084 = 1.05
+ok  F0 ONDE_F=a DT 0.00125 seme 1 15 nodi: deriva 0.0289 m/s (soglia 0-0.2018), oscillazione 0.132 / acqua 0.125 = 1.06
+ok  F0 ONDE_F=a DT 0.00125 seme 11 12 nodi: deriva 0.0127 m/s (soglia 0-0.1458), oscillazione 0.093 / acqua 0.088 = 1.05
+ok  F0 ONDE_F=a DT 0.00125 seme 11 15 nodi: deriva 0.0309 m/s (soglia 0-0.1919), oscillazione 0.134 / acqua 0.127 = 1.05
+freno: 0 pause, picco 58 °C, uscita 0
+ok  F0 ONDE_F=ab DT 0.00125 seme 1 12 nodi: deriva 0.0260 m/s (soglia 0-0.1534), oscillazione 0.087 / acqua 0.081 = 1.07
+ok  F0 ONDE_F=ab DT 0.00125 seme 1 15 nodi: deriva 0.0344 m/s (soglia 0-0.2018), oscillazione 0.123 / acqua 0.114 = 1.08
+ok  F0 ONDE_F=ab DT 0.00125 seme 11 12 nodi: deriva 0.0182 m/s (soglia 0-0.1458), oscillazione 0.076 / acqua 0.071 = 1.07
+ok  F0 ONDE_F=ab DT 0.00125 seme 11 15 nodi: deriva 0.0267 m/s (soglia 0-0.1919), oscillazione 0.093 / acqua 0.086 = 1.08
+freno: 0 pause, picco 59 °C, uscita 0

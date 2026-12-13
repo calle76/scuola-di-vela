@@ -93,3 +93,33 @@ Banco del passo E (`motore88e.js` + `banco88.js`), semi 1-10 per la misura e 11-
 
 1. Il via al passo F sul banco (fase 0 + F-a + F-b + famiglia di piloti), oppure solo F-a.
 2. Niente altro: le costanti sono di fonte o dichiarate, e nessuna si sceglie dopo aver visto i numeri.
+
+## Esito (13 dicembre 2026; via di Ale «f banco intero»; il gioco non cambia)
+
+**Fase 0.** Fonti: Coastal Engineering Manual (F199, pubblico dominio): velocità dell'acqua eq. II-1-22; ventaglio delle direzioni II-1-166/167/168 («da validare con misure»). Scelta scritta prima di misurare: F-b col s_max della II-1-168 (dal vento e dal picco: viene 1,5-2,8, larghissimo) per il verdetto, s_max = 10 (Goda e Suzuki) solo come sensibilità («ab10»).
+
+**Strumenti.** `fa_motore88f.py` scrive `motore88f.js` da `motore88e.js` (interruttore `ONDE_F`: vuoto = passo E, «a», «ab», «ab10»); `banco88f.js` = `banco88.js` + F0, F5, F6, O5c, velocità sul fondo; `f0_passo.js` (F0 col passo di calcolo scelto, aggiunto dopo, sotto); `sonda_f0.js` (diagnosi). Uscite `banco88f*_*.txt`.
+
+**F1 (passo F spento = passo E al bit): passa** (diff di `banco88.js` con `motore88f.js` contro `banco88e2_misura.txt`: cambia solo la riga della temperatura).
+
+**F0 non passa col passo del banco (0,05 s), per il metro e non per la fisica.** La barca senza vento va all'indietro di 0,03-0,14 m/s in tutte le varianti, e anche nel motore del passo E senza velocità dell'acqua (0,06-0,12 m/s): con 0,05 s le onde corte (periodo 0,5-0,7 s) si integrano male. Il rapporto delle oscillazioni invece passa sempre (1,01-1,08; il revisore: togliendo la correzione per il doppio conteggio va a 2,07, quindi il controllo lo vede). **Aggiunto dopo aver visto il rosso, dichiarato:** F0 col passo 0,00125 s (il gioco calcola a circa 0,004-0,006 s), semi 1 e 11, stesse soglie: **8 su 8** (deriva in avanti 0,012-0,034 m/s, 0,2-0,5 volte la deriva di Stokes; rapporto 1,05-1,08). Con la barca in moto il passo cambia le velocità di meno dello 0,1% (5 casi; il revisore: VMG 6,1441 / 6,1443 a 0,05 / 0,00125 s): i numeri del banco restano buoni.
+
+**F4 (O5c, le S rendono almeno +1%): non passa in nessuna variante.** Miglior pilota scelto sui semi 1-10, controllato sugli 11-20, contro la prua ferma:
+
+| Spazio d'acqua | Variante | 10 nodi (F7, solo riportato) | 12 nodi | 15 nodi |
+|---|---|---|---|---|
+| 5 km | F-a | −0,4% | −0,1% | −0,3% |
+| 5 km | F-b (II-1-168) | −0,6% | −0,0% | +0,1% |
+| 5 km | F-b, s_max 10 | +0,1% | −0,8% | −1,5% |
+| 1 km (vento da terra) | F-a / F-b | −0,6% / −1,5% | −0,2% / −1,0% | −0,3% / −0,3% |
+| 50 km (vento dal mare) | F-a / F-b | −0,0% / −0,1% | −0,5% / −0,7% | −0,2% / −1,1% |
+
+Il revisore ha notato che la prua ferma di riferimento si riscegli sui semi 11-20 (sfavorisce il pilota fino a circa 0,5%): nei casi a 5 km l'angolo scelto sui semi 1-10 coincide con quello degli 11-20 (175°), salvo F-b s_max 10 a 12 nodi; il verdetto non cambia. O5c e F5 usano sempre i semi 1-10 e 11-20, quindi i lanci «conferma» li ripetono uguali (detto dal revisore).
+
+**F5 (non oltre +12%) e F6 (punte non oltre +60%): passano ovunque.** **F2 (i 20 verdi del passo E restano verdi), a 5 km:** F-a sì (stessi rossi del passo E); F-b no: O2 15 nodi 135° (−1,2% e −1,9%), nella conferma anche O2 10 nodi 135° e 15 nodi 150°, e O6 10 nodi nella misura (2,5% contro 3%). Con F-b le onde arrivano anche di traverso e controvento (il revisore: con s_max della II-1-168 il 16-20% dell'energia va controvento) e frenano poppa e lasco.
+
+**Spazio d'acqua (aggiunto su richiesta di Ale, solo riportato, soglie come sopra).** Con 1 km le onde (2-2,6 m, 3,3-3,9 nodi) sono più lente della barca in poppa: nessun guadagno (O2 da −1,2% a 0%), punte +2-5% (O4 rosso), bolina quasi senza freno (O6 0,8-4%). Con 50 km (onde di 0,5-1 m, lunghe 25-35 m, 12-14 nodi) le onde passano sotto la barca: in poppa le medie cambiano poco, le punte sì (fino a +28%), la bolina perde il 3-4%.
+
+**Lettura (scritta prima: «F4 non passa con nessuna delle due: nel modello le S in onde corte di lago non rendono per le onde»).** Vale anche con 1 e 50 km. Il guadagno delle S, se c'è, va cercato nella voce 86 (rollio e vento apparente, Schutt) o in quello che il modello non ha (imbardata, pompata, planata). **Decide Ale** se le onde entrano nel gioco come fisica (consiglio di Claude: F-a, che non rompe niente del passo E e mette l'acqua che si muove; spazio d'acqua secondo la giornata da decidere a parte), e cosa fare della voce 87 (lezione delle S): con questa fisica la lezione non avrebbe niente da far vedere.
+
+**Revisione indipendente (fatta prima di riportare):** nessun errore grave nel codice; segni, fasi e nessun doppio conteggio confermati (prova del mutante). Da dichiarare: e^(−kT/2) solo sulla velocità dell'acqua e non sulla spinta (+4,7% di oscillazione); velocità di traverso presa a 4 cm, mentre deriva e timone lavorano più in basso; massa aggiunta esclusa; il salto della velocità rispetto all'acqua quando gira la prua non ha un segno fisso (±1% seme per seme con F-b).

@@ -48,3 +48,22 @@ Codice piccolo (due righe in `js/regate.js` più l'interruttore per le misure). 
 ## Cosa serve da Ale
 
 Il via ad A (misura sul banco, poi nel gioco se i criteri passano).
+
+## Esito (13 dicembre 2026; via di Ale «via alla 184, misura su GitHub»; il gioco non cambia)
+
+Patch `sperimentale/voce-184/lato184.patch` (interruttore `LATO2_RIV`, `__sv.lato2`), strumento `sperimentale/voce-184/misura_lato2.py`. Prova dello strumento su 2 semi (giro 49088637725), poi giri «Misura»: guardia 49089249240 (semi 18401-18700), conferma 49090044198 (18701-19000), N0 49090046866 (18401-18430, `--spento2`), N1 49090049431 (18431-18460, `--nodi 12`). Nessun errore della pagina, tutte le regate col lato e col cancello, nessuna al tetto di 2100 s.
+
+| | Guardia: gioco / patch | Conferma: gioco / patch | Soglia | |
+|---|---|---|---|---|
+| L1 quota nella metà forte, lato 4 | 47,7% / **59,5%** | 51,9% / **64,8%** | almeno +5 punti | ✔ ✔ |
+| L2 lato 4 contro lato 1 (62,6% e 62,2%) | 3,1 punti | 2,6 punti | ±5 | ✔ ✔ |
+| R1 distacco medio rivali − pilota | −52,1 / −50,9 s (2,3%) | −53,9 / −53,5 s (0,7%) | ±10% | ✔ ✔ |
+| C8 vince il rivale che stringe di più | 42,3 / 43,0% | 42,0 / 44,7% | non oltre −10 punti | ✔ ✔ |
+| **W3 contatti dopo il via** | 89 / 87 (−2,2%) | 120 / **127 (+5,8%)** | non oltre +5% | ✔ **✘** |
+| W3 contatti entro 13,6 m da una boa | 13 / 13 | 11 / 9 | (riportato) | |
+| W3 non arrivati | 0 / 0 | 0 / 0 | non oltre +5% | ✔ ✔ |
+| C9 ms per passo (mediana) | 0,057 / 0,055 | 0,056 / 0,060 (+7%) | non oltre +10% | ✔ ✔ |
+| N0 interruttore spento | 30 regate su 30 identiche al bit | | identiche | ✔ |
+| N1 regate a 12 nodi (lato assente) | 30 su 30 identiche al bit | | identiche | ✔ |
+
+**Lettura.** La scelta funziona (L1: +12-13 punti, la seconda bolina ora somiglia alla prima) e non rende i rivali più facili né più difficili (R1, C8). **W3 non passa nella conferma per poco:** +5,8% contro +5%; nella guardia −2,2%; sui 600 semi insieme 209 contro 214 (+2,4%). Con circa 100-120 contatti per gruppo, una differenza di 7 sta dentro la variazione normale fra gruppi di semi (lo scarto tipo di un conteggio così è circa 11), ma la soglia è scritta e si riporta. I contatti vicino alle boe non crescono (24 contro 22). **Regola scritta prima: L1 passa e W3 no, quindi decide Ale.** La patch non è nel gioco.

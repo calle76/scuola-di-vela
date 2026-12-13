@@ -1,0 +1,54 @@
+=== passo F, ONDE_F=«ab» (acqua true, ventaglio true, smax 10 false) ===
+=== banco onde, gruppo «conferma» (semi 11-20), fetch 1 km ===
+onde con 6 nodi: Hs 0.01 m, Tp 0.88 s, lunghezze 1.9/1.8/1.4/1.1/1.0/0.9/0.8/0.7/0.6/0.5/0.5/0.5/0.4/0.4/0.4/0.3/0.3/0.3/0.3/0.2/0.2/0.2/0.2/0.2/0.2/0.2/0.2/0.2/0.1/0.1 m
+onde con 7 nodi: Hs 0.02 m, Tp 0.94 s, lunghezze 2.2/2.0/1.6/1.3/1.1/1.1/0.9/0.8/0.7/0.6/0.6/0.5/0.5/0.4/0.4/0.4/0.4/0.3/0.3/0.3/0.3/0.3/0.2/0.2/0.2/0.2/0.2/0.2/0.2/0.2 m
+onde con 9 nodi: Hs 0.05 m, Tp 1.04 s, lunghezze 2.7/2.5/1.9/1.5/1.3/1.3/1.1/1.0/0.9/0.8/0.7/0.7/0.6/0.6/0.5/0.5/0.4/0.4/0.4/0.3/0.3/0.3/0.3/0.3/0.3/0.2/0.2/0.2/0.2/0.2 m
+onde con 10 nodi: Hs 0.07 m, Tp 1.09 s, lunghezze 2.9/2.7/2.1/1.7/1.5/1.4/1.2/1.0/1.0/0.8/0.8/0.7/0.7/0.6/0.6/0.5/0.5/0.4/0.4/0.4/0.4/0.3/0.3/0.3/0.3/0.3/0.3/0.2/0.2/0.2 m
+onde con 12 nodi: Hs 0.11 m, Tp 1.17 s, lunghezze 3.4/3.2/2.4/2.0/1.7/1.6/1.4/1.2/1.1/1.0/0.9/0.8/0.8/0.7/0.7/0.6/0.5/0.5/0.5/0.4/0.4/0.4/0.4/0.3/0.3/0.3/0.3/0.3/0.3/0.2 m
+onde con 15 nodi: Hs 0.14 m, Tp 1.29 s, lunghezze 4.1/3.8/2.9/2.4/2.1/2.0/1.7/1.5/1.4/1.1/1.1/1.0/0.9/0.8/0.8/0.7/0.7/0.6/0.6/0.5/0.5/0.5/0.4/0.4/0.4/0.4/0.3/0.3/0.3/0.3 m
+ok      F0 12 nodi: deriva media 0.0014 m/s (Stokes 0.0486, soglia 0-0.1458); oscillazione sul fondo 0.021 contro acqua 0.017 m/s (rapporto 1.23, soglia 0,7-1,3)
+ok      F0 15 nodi: deriva media 0.0021 m/s (Stokes 0.0640, soglia 0-0.1919); oscillazione sul fondo 0.032 contro acqua 0.026 m/s (rapporto 1.21, soglia 0,7-1,3)
+ok      O1 6 nodi: 45°: 3.75 → 3.75 (-0.0%); 60°: 4.36 → 4.36 (-0.0%); 90°: 4.43 → 4.43 (-0.1%); 110°: 4.14 → 4.14 (-0.0%); 135°: 3.59 → 3.59 (-0.0%); 150°: 3.10 → 3.10 (-0.0%); 180°: 2.87 → 2.87 (-0.2%)
+ok      O1 7 nodi: 45°: 4.21 → 4.20 (-0.2%); 60°: 4.80 → 4.79 (-0.0%); 90°: 4.85 → 4.86 (+0.0%); 110°: 4.62 → 4.61 (-0.0%); 135°: 4.06 → 4.05 (-0.1%); 150°: 3.55 → 3.54 (-0.0%); 180°: 3.30 → 3.30 (-0.0%)
+        9 nodi 135°: piatta 4.84, onde 4.83 (-0.3%, semi 4.76-4.87), punta mediana 4.93 (+1.8%), scuffie 0
+ok      O3 9 nodi 135°: 4.83 contro Bethwaite/Binns 6.1
+        9 nodi 150°: piatta 4.37, onde 4.36 (-0.3%, semi 4.34-4.37), punta mediana 4.48 (+2.5%), scuffie 0
+        9 nodi 180°: piatta 4.11, onde 4.11 (+0.0%, semi 4.08-4.14), punta mediana 4.23 (+3.0%), scuffie 0
+ok      O3 9 nodi 180°: 4.11 contro Bethwaite/Binns 5.5
+NO      O2 10 nodi 135°: piatta 5.19, onde 5.16 (-0.6%, semi 5.03-5.20), punta mediana 5.31 (+2.2%), scuffie 0
+NO      O2 10 nodi 150°: piatta 4.73, onde 4.71 (-0.3%, semi 4.67-4.73), punta mediana 4.86 (+2.9%), scuffie 0
+NO      O2 10 nodi 180°: piatta 4.47, onde 4.46 (-0.3%, semi 4.41-4.47), punta mediana 4.62 (+3.3%), scuffie 0
+NO      O2 12 nodi 135°: piatta 5.96, onde 5.91 (-0.7%, semi 5.87-5.97), punta mediana 6.15 (+3.3%), scuffie 0
+ok      O3 12 nodi 135°: 5.91 contro Bethwaite/Binns 8
+NO      O2 12 nodi 150°: piatta 5.42, onde 5.40 (-0.4%, semi 5.36-5.42), punta mediana 5.61 (+3.5%), scuffie 0
+NO      O2 12 nodi 180°: piatta 5.12, onde 5.11 (-0.2%, semi 5.08-5.18), punta mediana 5.31 (+3.8%), scuffie 0
+ok      O3 12 nodi 180°: 5.11 contro Bethwaite/Binns 6.7
+NO      O4 12 nodi 180°: punta mediana +3.8% (soglia +20%)
+NO      O2 15 nodi 135°: piatta 7.58, onde 7.49 (-1.2%, semi 7.30-7.80), punta mediana 7.76 (+2.3%), scuffie 0
+NO      O2 15 nodi 150°: piatta 6.62, onde 6.56 (-0.8%, semi 6.51-6.61), punta mediana 6.80 (+2.8%), scuffie 0
+NO      O2 15 nodi 180°: piatta 6.16, onde 6.14 (-0.3%, semi 6.10-6.20), punta mediana 6.48 (+5.1%), scuffie 0
+ok      F6 15 nodi 180°: punta mediana +5.1% (soglia al massimo +60%)
+NO      O4 15 nodi 180°: punta mediana +5.1% (soglia +20%)
+NO      O5 10 nodi: VMG di poppa a prua ferma 4.502 (a 175°, piatta 4.512), pilota sull'onda 4.469 (-0.7%), scuffie 0
+NO      O5b 10 nodi: pilota a S fra 160° e 180°: VMG 4.363 contro 4.502 a prua ferma (-3.1%), scuffie 0
+        O5c 10 nodi, semi 1-10 (orza/poggia/gradi al s): prua ferma 4.519 a 175°; 0/5/15:-1.0% 0/5/30:-1.0% 0/10/15:-1.0% 0/10/30:-1.0% 0/20/15:-1.0% 0/20/30:-1.0% 10/5/15:-1.0% 10/5/30:-0.9% 10/10/15:-1.1% 10/10/30:-1.0% 10/20/15:-2.0% 10/20/30:-2.0% 20/5/15:-4.8% 20/5/30:-5.0% 20/10/15:-4.1% 20/10/30:-4.1% 20/20/15:-3.9% 20/20/30:-3.8%
+        F7 10 nodi: scelto 10/5/30 (semi 1-10 -0.9%); semi 11-20: pilota 4.432 contro prua ferma 4.502 (-1.5%), scuffie 0
+ok      F5 10 nodi: guadagno -1.5% (soglia al massimo +12%)
+NO      O5 12 nodi: VMG di poppa a prua ferma 5.159 (a 175°, piatta 5.171), pilota sull'onda 5.113 (-0.9%), scuffie 0
+NO      O5b 12 nodi: pilota a S fra 160° e 180°: VMG 5.001 contro 5.159 a prua ferma (-3.1%), scuffie 0
+        O5c 12 nodi, semi 1-10 (orza/poggia/gradi al s): prua ferma 5.156 a 175°; 0/5/15:-0.7% 0/5/30:-0.6% 0/10/15:-0.7% 0/10/30:-0.6% 0/20/15:-0.7% 0/20/30:-0.6% 10/5/15:-0.6% 10/5/30:-0.6% 10/10/15:-0.9% 10/10/30:-0.9% 10/20/15:-1.7% 10/20/30:-1.8% 20/5/15:-4.2% 20/5/30:-4.1% 20/10/15:-3.6% 20/10/30:-3.8% 20/20/15:-3.7% 20/20/30:-4.0%
+NO      O5c 12 nodi: scelto 10/5/30 (semi 1-10 -0.6%); semi 11-20: pilota 5.105 contro prua ferma 5.159 (-1.0%), scuffie 0 (soglia almeno +1%)
+ok      F5 12 nodi: guadagno -1.0% (soglia al massimo +12%)
+NO      O5 15 nodi: VMG di poppa a prua ferma 6.238 (a 175°, piatta 6.255), pilota sull'onda 6.164 (-1.2%), scuffie 0
+NO      O5b 15 nodi: pilota a S fra 160° e 180°: VMG 6.059 contro 6.238 a prua ferma (-2.9%), scuffie 0
+        O5c 15 nodi, semi 1-10 (orza/poggia/gradi al s): prua ferma 6.249 a 170°; 0/5/15:-0.1% 0/5/30:-0.1% 0/10/15:-1.5% 0/10/30:-1.6% 0/20/15:-1.5% 0/20/30:-1.6% 10/5/15:-1.8% 10/5/30:-1.8% 10/10/15:-1.6% 10/10/30:-1.6% 10/20/15:-3.1% 10/20/30:-3.4% 20/5/15:-7.3% 20/5/30:-7.3% 20/10/15:-5.9% 20/10/30:-6.1% 20/20/15:-4.9% 20/20/30:-5.3%
+NO      O5c 15 nodi: scelto 0/5/30 (semi 1-10 -0.1%); semi 11-20: pilota 6.217 contro prua ferma 6.238 (-0.3%), scuffie 0 (soglia almeno +1%)
+ok      F5 15 nodi: guadagno -0.3% (soglia al massimo +12%)
+NO      O6 10 nodi: VMG di bolina piatta 3.505 (41°), con le onde 3.465 (42°): perdita 1.2% (soglia 3-15%), scuffie 0
+NO      O6 15 nodi: VMG di bolina piatta 3.696 (44°), con le onde 3.598 (45°): perdita 2.6% (soglia 8-25%), scuffie 0
+NO      O7 15 nodi: VMG di bolina con le onde 3.598 (soglia 3,7)
+ok      O6b 15 nodi: perdita 2.6% (soglia 2,5-10%, scritta dopo)
+ok      O7b 15 nodi: VMG 3.598 (soglia 3,33, scritta dopo)
+ok      O8 6 coppie uguali al bit; semi diversi danno tracce diverse: true
+ESITO: 37 controlli, 15 ok, non passano: O2, O4, O5, O5b, O5c, O6, O7
+freno: 52 pause, picco 67 °C, uscita 0
