@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.38 — I rivali scelgono il lato forte anche nella seconda bolina (voce 184, Ale, 13 dic: «sì entra così la 184, poi vedremo»)
+
+- **Cosa cambia (`js/regate.js`):** nelle regate leggere col lato forte (voce 178) il rivale sceglieva il lato solo al primo bordo della prima bolina (`b.leg === 1`): la scelta è della 1.4.30, il cancello (seconda bolina) della 1.4.34, e la condizione era rimasta indietro (trovata cercando le condizioni sul numero del lato dopo la 1.4.37). Ora la stessa scelta, con le stesse probabilità (55% principianti, 75% esperti), anche al primo bordo del lato 4 col cancello; `latoFatto` ricorda il lato in cui ha scelto. Interruttore `LATO2_RIV` (`__sv.lato2`); nessuna costante nuova.
+- **Misurato prima di entrare** (`docs/PROPOSTA-VOCE-184.md`, Esito; giri «Misura» 49089249240 guardia e 49090044198 conferma, 300 + 300 regate intere leggere col cancello): rivali nella metà forte nella seconda bolina 47,7 → 59,5% e 51,9 → 64,8% (L1, soglia +5 punti); uguale alla prima bolina entro 3 punti (L2); distacco dal pilota e rivale più forte che vince invariati (R1, C8); ms per passo +7% al massimo (C9). **Fuori soglia e accettato da Ale:** contatti dopo il via +5,8% nella conferma (120 → 127; soglia +5%), −2,2% nella guardia. Interruttore spento e regate a 12 nodi identiche al bit (30 su 30 e 30 su 30).
+- Collaudi col freno: `collaudo_percorso_lungo` OK, `collaudo_storico_frase` OK (R1-R7, il PC è arrivato a 73 °C nonostante il freno: 482 pause); veloci (impronta 25 su 25, versione, commenti) OK.
+
 ## 1.4.37 — La layline anche nella seconda bolina (13 dic)
 
 - **Difetto (Ale, regata del 13 dic alle 8.15, nota in fondo alla registrazione: «nel secondo giro non viene mostrata la layline»):** la layline in acqua si disegnava solo con `me.leg <= 1`, cioè fino alla prima boa di bolina. **Causa:** la condizione è della 1.2.23, quando le regate avevano un giro solo; con il cancello (1.4.34, voce 176 B) c'è una seconda bolina, il lato 4, verso la stessa boa, e la condizione non è stata aggiornata. Ora (`js/rotta.js`, `layBolina`) la layline si vede anche nel lato 4 delle regate col cancello.
