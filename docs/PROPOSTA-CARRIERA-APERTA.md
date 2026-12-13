@@ -178,3 +178,7 @@ Revisione indipendente: due errori corretti, uno dei quali faceva passare C16 pe
 ## 20. Sul Fiocco conta la presenza (Ale, 13 dic notte: «Ok misura»)
 
 Chi ti ha preso sul Fiocco non ti rinnova se salti tappe per altri impegni; se un'altra squadra del Fiocco ti vuole, resti uno del Fiocco. Regola di Claude, senza fonte. **Come proposta («più di una tappa») non scatta quasi mai** (0,1% degli anni): i profili rifiutano già da soli gli impegni che si scontrano. **Con «anche una sola»** scatta nel 4,8-4,9% degli anni e passano 15 criteri su 17. Il 32-40% dei non rinnovati resta sul Fiocco con un'altra squadra. Tocca solo a chi prende tutto (ambizioso, audace, caso, curioso). Da decidere con Ale quale delle due.
+
+## 21. L'affidabilità: «se molli non se lo dimenticano» (Ale, 13 dic notte)
+
+Sostituisce la regola della presenza. Ale: perdere il posto che lasci per salire è una scelta, non una punizione; il costo vero di mollare è il nome. Saltare a metà stagione una tappa di una barca tua abbassa l'affidabilità (−25), che risale di 10 all'anno. Con l'affidabilità bassa le offerte di posto arrivano più di rado su **tutte** le barche, e sotto 70 non arrivano più. Il Coach lo dice: «si dice in giro che molli». Conferme: **16 su 18**. Una mollata costa il 37-40% delle offerte di posto nei 2 anni dopo; nessuna carriera resta bloccata (0,1-0,2%). Mollano solo i profili che prendono tutto. Regola del gioco, senza fonte.

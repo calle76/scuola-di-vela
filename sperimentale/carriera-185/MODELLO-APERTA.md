@@ -398,3 +398,28 @@ Con `vpresenza` spento le uscite della settima prova restano identiche (10 semi)
 - C17 sì: 4,9% (4,8%) degli anni sul Fiocco senza rinnovo. Tocca ad ambizioso, audace e caso (circa 120-140 casi ciascuno) e al curioso (35-38), mai a completista, prudente e stabile.
 - C18 (informazione): il 32,4% (40,4%) dei non rinnovati resta sul Fiocco con un'altra squadra; 110 (87) perdono il Fiocco per assenze.
 - C11 resta 3 anni di fila; le altre misure non cambiano.
+
+## Decima prova: l'affidabilità, «se molli non se lo dimenticano» (Ale, 13 dic notte: «Si si»), scritta prima di lanciare
+
+Sostituisce la regola della presenza (`vpresenza` spento). Ale: saltare per impegni migliori ha senso, e perdere quel posto è una scelta, non una punizione. Il costo vero di mollare è il nome che ti fai, su tutte le barche. Regole (`cfg.vaffid`, senza fonte, regola del gioco):
+- **Affidabilità** da 0 a 100, separata dalla reputazione; si parte da 100.
+- **Mollare** = saltare a metà stagione una tappa di una barca che è tua (Fiocco o Gennaker). Non è mollare lasciare a fine anno o rifiutare un'offerta. Saltare la Deriva del circolo non conta: semplificazione.
+- Ogni mollata toglie `colpo`; ogni anno senza mollate ridà `recupero` = 10, fino a 100.
+- **Effetto su tutte le barche:** le offerte di squadra e di sponsor chiedono (100 − affidabilità) × 0,5 punti di visibilità in più. Sotto 70 non arrivano più né «la tua barca» né la chiamata per un titolo vinto; la barca persa così finisce come «mollato». Prestiti, trofei e fortuna non cambiano.
+
+**Frequenze contate prima** (30 semi). Le mollate sono rare: per carriera 0,2 per ambizioso e audace, 0,4 per il caso, 0,1 per il curioso, 0 per gli altri. Calo delle offerte di posto nei 2 anni dopo una mollata, rispetto alla stessa carriera senza affidabilità: −18% con `colpo` 15, −37% con 25, −78% con 40. **Attenzione:** questo è lo stesso numero misurato da C17, ed è stato visto sui semi 1-30 prima di fissare la soglia. Qui la soglia è una scelta di gusto, «la cosa più negativa che può capitare», e la conferma si fa sui semi 201-600 mai visti.
+
+| | Criterio | Soglia |
+|---|---|---|
+| C17 | mollare si sente: calo delle offerte di posto nei 2 anni dopo una mollata, rispetto alla stessa carriera senza affidabilità | tra 25% e 60%, contando almeno 30 mollate |
+| C18 | non è un muro: carriere con 3 o più anni di fila sotto 70 | ≤ 10% |
+| C1-C16 | come nella settima prova | almeno 14 su 16 |
+
+**Griglia sui semi 1-200:** `colpo` {25, 40}, consiglio 25. Poi conferme sui semi 201-400 e 401-600.
+
+### Esito della decima prova (`aperta13-affid-…`)
+Con `vaffid` spento la settima prova resta identica (10 semi). Il confronto di C17 è pulito: la carriera con l'affidabilità e quella senza sono identiche fino alla prima mollata, perché con 100 il costo è zero. Codice di poche righe, non rivisto da un revisore indipendente. Griglia 1-200: `colpo` 25 passa 16 su 18 (calo 34,8%), 40 passa 15 (calo 75,2%, troppo): resta il consiglio, 25. Conferme (201-400; 401-600): **16 su 18**, fuori solo C2 e C14 come prima.
+- C17 sì: dopo una mollata le offerte di posto nei 2 anni dopo calano del **39,9%** (37,2%), su 329 (354) mollate.
+- C18 sì: carriere con 3 o più anni di fila sotto 70: 0,2% (0,1%).
+- Mollano solo ambizioso e audace (0,23-0,24 volte per carriera), il caso (0,29-0,32) e il curioso (0,06-0,07). Barche finite «mollato»: 53 (55) fra quelle del bravo.
+- C11-C16 come nella settima prova.

@@ -84,9 +84,10 @@ function simula(seme, tipo, profilo, cfg) {
   function aggiornaRep(k, r, perf) { rep[k][r] += 0.3 * (perf - rep[k][r]); }
   const perfDa = (pos, n, alto) => (alto ? 40 : 0) + (alto ? 50 : 50) * (1 - (pos - 1) / Math.max(1, n - 1));
 
-  const R = { anni: [], offerte: [], primaNovita: null, titoli: 0, obiettivi: new Set(), sentiero: [], provati3: '', posti: [] };
+  const R = { seme, tipo, profilo, anni: [], offerte: [], primaNovita: null, titoli: 0, obiettivi: new Set(), sentiero: [], provati3: '', posti: [] };
   const mioPosto = [null, null, null];
-  const sblocco = [false, false, false]; /* vbarca: nazionale sbloccato su quella barca */ /* VARIANTE vposto: il posto su una barca, {r, dal, repInizio} */
+  const sblocco = [false, false, false];
+  let affid = 100; /* VARIANTE vaffid: quanto ci si può fidare di te (100 = mai mollato) */ /* vbarca: nazionale sbloccato su quella barca */ /* VARIANTE vposto: il posto su una barca, {r, dal, repInizio} */
   let regate = 0, annoOra = 0;
   const ultimoAnno = [-9, -9, -9], titoloAnno = [-9, -9, -9]; /* anno dell'ultima regata e dell'ultimo titolo su ogni barca */
   const contaRegate = (k, r, n) => {
@@ -96,7 +97,8 @@ function simula(seme, tipo, profilo, cfg) {
 
   for (let anno = 0; anno < ANNI; anno++) {
     annoOra = anno;
-    const A = { offerte: 0, gennaker: 0, scontro: false, regate: 0, saltate: 0, iscritto: 0, saltateK: [0, 0, 0] };
+    const A = { offerte: 0, gennaker: 0, scontro: false, regate: 0, saltate: 0, iscritto: 0, saltateK: [0, 0, 0], mollate: 0 };
+    const extraAffid = cfg.vaffid ? (100 - affid) * cfg.peso_affid : 0;
     const regInizio = regate;
     const impegni = Array.from({ length: 13 }, () => []);
     const offri = (o) => { o.anno = anno; R.offerte.push(o); A.offerte++; if (o.k === 2) A.gennaker++; return o; };
@@ -113,7 +115,7 @@ function simula(seme, tipo, profilo, cfg) {
       R.posti.push({ k, dal: mioPosto[k].dal, fine: anno - 1, come: 'sfortuna', repInizio: Math.max(rep[k][0], rep[k][1]), perFortuna: mioPosto[k].fortuna, causa: causa + ': non dipende da te' });
       mioPosto[k] = null;
     }
-    for (const k of [1, 2]) if (cfg.vbarca && mioPosto[k] && !mioPosto[k].nonRinnovato) { /* VARIANTE vbarca: la tua barca, nel ruolo dove la reputazione è più alta */
+    for (const k of [1, 2]) if (cfg.vbarca && mioPosto[k] && !mioPosto[k].nonRinnovato && !(cfg.vaffid && affid < cfg.soglia_affid)) { /* VARIANTE vbarca: la tua barca, nel ruolo dove la reputazione è più alta */
       const rb = rep[k][0] >= rep[k][1] ? 0 : 1;
       mioPosto[k].repInizio = Math.max(rep[k][0], rep[k][1]);
       const circ = posto[k] && posto[k].assenza <= 1 ? posto[k].circ : 'zon';
@@ -127,8 +129,8 @@ function simula(seme, tipo, profilo, cfg) {
       const soglia = sponsor ? cfg.soglia_sponsor : cfg.soglia_squadra + (r === 0 ? 10 : 0);
       const v = visib(k, r);
       const notato = cfg.va2 && r === 0 && ultimoAnno[k - 1] === anno - 1 && (titoloAnno[k - 1] === anno - 1 || Math.max(rep[k - 1][0], rep[k - 1][1]) >= 80); /* VARIANTE a1, dopo la seconda revisione: solo per chi ha corso su quella barca l'anno prima */
-      if (notato) { off0.push(offri({ k, r, v: Math.max(v, 80), tipo: sponsor ? 'sponsor' : 'squadra', causa: `${titoloAnno[k - 1] === anno - 1 ? 'titolo vinto' : 'reputazione ' + Math.max(rep[k - 1][0], rep[k - 1][1]).toFixed(0)} sul ${BARCHE[k - 1]}: ti chiamano al timone del ${BARCHE[k]}` })); continue; }
-      if (v + sub(1, anno, k, r).gauss(0, 8) >= soglia) off0.push(offri({ k, r, v, tipo: sponsor ? 'sponsor' : 'squadra', causa: `visibilità ${v.toFixed(0)} come ${RUOLI[r]} sul ${BARCHE[k]} (soglia ${soglia})` }));
+      if (notato && !(cfg.vaffid && affid < cfg.soglia_affid)) { off0.push(offri({ k, r, v: Math.max(v, 80), tipo: sponsor ? 'sponsor' : 'squadra', causa: `${titoloAnno[k - 1] === anno - 1 ? 'titolo vinto' : 'reputazione ' + Math.max(rep[k - 1][0], rep[k - 1][1]).toFixed(0)} sul ${BARCHE[k - 1]}: ti chiamano al timone del ${BARCHE[k]}` })); continue; }
+      if (v + sub(1, anno, k, r).gauss(0, 8) >= soglia + extraAffid) off0.push(offri({ k, r, v, tipo: sponsor ? 'sponsor' : 'squadra', causa: `visibilità ${v.toFixed(0)} come ${RUOLI[r]} sul ${BARCHE[k]} (soglia ${soglia})` }));
     }
     if (cfg.vcaso && sub(13, anno)() < cfg.p_fortuna && !mioPosto[Math.min(2, Math.max(0, ...[0, 1, 2].filter((k) => reg[k][0] + reg[k][1] > 0 || mioPosto[k])) + 1)]) { /* revisione: niente fortuna su una barca che è già tua */ /* VARIANTE vcaso: fortuna, un'offerta che non dipende dal merito */
       const top = Math.max(0, ...[0, 1, 2].filter((k) => reg[k][0] + reg[k][1] > 0 || mioPosto[k]));
@@ -214,7 +216,7 @@ function simula(seme, tipo, profilo, cfg) {
       for (const k of [1, 2]) {
         const mio = mioPosto[k];
         if (mio && !scelte.some((o) => o.k === k)) {
-          R.posti.push({ k, dal: mio.dal, fine: anno - 1, come: mio.nonRinnovato && !scelte.some((o) => o.k > k) ? 'assenze' : scelte.some((o) => o.k > k) ? 'salito' : 'lasciato', repInizio: mio.repInizio });
+          R.posti.push({ k, dal: mio.dal, fine: anno - 1, come: cfg.vaffid && affid < cfg.soglia_affid && !scelte.some((o) => o.k > k) ? 'mollato' : mio.nonRinnovato && !scelte.some((o) => o.k > k) ? 'assenze' : scelte.some((o) => o.k > k) ? 'salito' : 'lasciato', repInizio: mio.repInizio });
           mioPosto[k] = null;
         }
       }
@@ -316,7 +318,7 @@ function simula(seme, tipo, profilo, cfg) {
               if (e === sost) { contaRegate(k, 1, 4); aggiornaRep(k, 1, perfDa(postiMiei[j], bat.length, c === 'naz')); }
             });
           }
-          if (assente) { somma[k].set(voci[k], somma[k].get(voci[k]) + BATTERIE[c][0] + 1); A.saltate++; A.saltateK[k]++; if (cfg.ve) rep[k][voci[k].r] -= 10; /* VARIANTE ve: saltare costa reputazione */ }
+          if (assente) { somma[k].set(voci[k], somma[k].get(voci[k]) + BATTERIE[c][0] + 1); A.saltate++; A.saltateK[k]++; if (cfg.vaffid && k > 0 && mioPosto[k]) A.mollate++; if (cfg.ve) rep[k][voci[k].r] -= 10; /* VARIANTE ve: saltare costa reputazione */ }
         }
         if (sost) delete sost.sost;
       }
@@ -398,6 +400,10 @@ function simula(seme, tipo, profilo, cfg) {
       const oz = [...mondo[k].zon].sort((a, b) => b.b - a.b)[0];
       mondo[k].naz[mondo[k].naz.indexOf(best)] = oz; /* al suo posto sale il migliore dello zonale */
       mondo[k].zon[mondo[k].zon.indexOf(oz)] = nuovoRivale(ry, arrivo(cfg, k), 6);
+    }
+    if (cfg.vaffid) { /* VARIANTE vaffid: chi molla a metà stagione se lo ricordano tutti; risale con le stagioni finite */
+      affid = A.mollate > 0 ? Math.max(0, affid - cfg.colpo * A.mollate) : Math.min(100, affid + cfg.recupero);
+      R.affid = R.affid || []; R.affid.push(affid); if (A.mollate) (R.anniMollati = R.anniMollati || []).push(anno); R.mollate = (R.mollate || 0) + A.mollate;
     }
     A.regate = regate - regInizio;
     R.anni.push(A);
@@ -528,6 +534,20 @@ function misura(semi, cfg) {
       C.C17 = { passa: nr >= 30 && nr / anniF >= 0.02 && nr / anniF <= 0.2, nota: `non rinnovati per assenze ${nr} su ${anniF} anni sul Fiocco (${(100 * nr / Math.max(1, anniF)).toFixed(1)}%); per profilo ${JSON.stringify(perP)}` };
       console.log(`C18 INFO    non rinnovati che restano sul Fiocco con un'altra squadra: ${salv} su ${nr} (${(100 * salv / Math.max(1, nr)).toFixed(1)}%); Fiocco perso per assenze ${ass}`);
     }
+    if (cfg.vaffid) {
+      const senza = { ...cfg }; delete senza.vaffid;
+      let ev = 0, o = 0, o0 = 0, muro = 0;
+      const seat = (x, y) => x.offerte.filter((q) => ['squadra', 'sponsor', 'barca'].includes(q.tipo) && q.anno > y && q.anno <= y + 2).length;
+      for (const c of carr) {
+        let run = 0, mx = 0; for (const a of (c.affid || [])) { run = a < cfg.soglia_affid ? run + 1 : 0; mx = Math.max(mx, run); } if (mx >= 3) muro++;
+        if (!c.anniMollati) continue;
+        const c0 = simula(c.seme, c.tipo, c.profilo, senza);
+        for (const y of c.anniMollati) if (y + 2 < ANNI) { ev++; o += seat(c, y); o0 += seat(c0, y); }
+      }
+      const calo = 1 - o / Math.max(1, o0);
+      C.C17 = { passa: ev >= 30 && calo >= 0.25 && calo <= 0.6, nota: `anni con una mollata ${ev}; offerte di posto nei 2 anni dopo ${o} contro ${o0} senza affidabilità (calo ${(100 * calo).toFixed(1)}%); mollate per carriera: ${normali(cfg).map((p) => p + ' ' + (TIPI.reduce((s, t) => s + D[t + '/' + p].reduce((u, c) => u + (c.mollate || 0), 0), 0) / (TIPI.length * semi.length)).toFixed(2)).join(', ')}` };
+      C.C18 = { passa: muro / carr.length <= 0.1, nota: `carriere con 3 o più anni di fila sotto ${cfg.soglia_affid}: ${(100 * muro / carr.length).toFixed(1)}%` };
+    }
     C.C14 = { passa: a && b, nota: `(a) barche perse per carriera, medio: audace ${perd('audace').toFixed(2)}, prudente ${perd('prudente').toFixed(2)} ${a ? 'sì' : 'no'}; (b) primo titolo su Fiocco o Gennaker, bravo (mediana dell'anno, 11 = mai): audace ${tit('audace')}, prudente ${tit('prudente')}; quota di bravi con un titolo alto: audace ${quota('audace').toFixed(1)}%, prudente ${quota('prudente').toFixed(1)}% ${b ? 'sì' : 'no'}; barche perse per carriera: ${TIPI.map((t) => t + ' ' + (norm(t).reduce((s, c) => s + c.posti.filter((x) => x.come === 'perso').length, 0) / norm(t).length).toFixed(2)).join(', ')}` };
   }
   return { C, D };
@@ -539,7 +559,7 @@ const CONSIGLIO = { p_bisogno: 0.15, soglia_squadra: 55, soglia_sponsor: 75 };
 function stampa(C) { for (const [k, v] of Object.entries(C)) console.log(`${k} ${v.passa ? 'PASSA' : 'NO   '} ${v.nota}`); }
 if (process.env.BARCA) {
   const base = { p_bisogno: 0.3, soglia_squadra: 55, soglia_sponsor: 75, tetto: 28, vbcd: 1, va2: 1, vbarca: 1, extra_naz: 10 };
-  const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : process.env.PRESENZA ? [1, 0].map((m) => ({ ...base, vmondo: 1, delta_arrivi: 10, vcaso: 1, p_sfortuna: 0.05, p_fortuna: 0.15, vpresenza: 1, max_saltate: m })) : process.env.CASO ? [[0.05, 0.15], [0.05, 0.25], [0.1, 0.15], [0.1, 0.25]].map(([a, b]) => ({ ...base, vmondo: 1, delta_arrivi: 10, vcaso: 1, p_sfortuna: a, p_fortuna: b })) : process.env.MONDO ? [10, 15].map((v) => ({ ...base, vmondo: 1, delta_arrivi: v })) : [5, 10].map((v) => ({ ...base, extra_naz: v }));
+  const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : process.env.AFFID ? [25, 40].map((v) => ({ ...base, vmondo: 1, delta_arrivi: 10, vcaso: 1, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, colpo: v, recupero: 10, peso_affid: 0.5, soglia_affid: 70 })) : process.env.PRESENZA ? [1, 0].map((m) => ({ ...base, vmondo: 1, delta_arrivi: 10, vcaso: 1, p_sfortuna: 0.05, p_fortuna: 0.15, vpresenza: 1, max_saltate: m })) : process.env.CASO ? [[0.05, 0.15], [0.05, 0.25], [0.1, 0.15], [0.1, 0.25]].map(([a, b]) => ({ ...base, vmondo: 1, delta_arrivi: 10, vcaso: 1, p_sfortuna: a, p_fortuna: b })) : process.env.MONDO ? [10, 15].map((v) => ({ ...base, vmondo: 1, delta_arrivi: v })) : [5, 10].map((v) => ({ ...base, extra_naz: v }));
   const ris = lista.map((cfg) => {
     const { C, D } = misura(semi, cfg);
     const passati = Object.values(C).filter((v) => v.passa).length;
