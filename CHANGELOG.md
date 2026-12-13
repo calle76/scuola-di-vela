@@ -462,6 +462,8 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 Prove che **non sono versioni del gioco**: vivono in `sperimentale/` e non toccano `index.html`. Verificato a ogni passo che, per una barca a una vela sola, polare, virate e raffiche restino identiche a quelle del gioco.
 
+- **Voce 185, simulazione della carriera a eventi «a numeri» (misurata, nessun cambio al gioco)** (13 dicembre 2026; `sperimentale/carriera-185/`, `MODELLO.md` Esito): 32 combinazioni sui semi 1-200, conferma sui 201-400. Passano E2, E3 ed E5; E1 28%, E4 196 regate (soglia 60-80) ed E6 6,5% no. Senza eventi il giocatore bravo del modello impiega già 148 regate, e gli eventi allungano. Varianti esplorative non adottate.
+
 - **Voce 114 A, quarta prova (non entrata)** (5 dicembre 2026; patch `v114e.patch`): nella zona chi cede frena sempre; quasi uguale alla terza (esperti −18%, partite entro 15 s −3,4 punti).
 
 - **Voce 137, tappa 1: i cali (misurati; entrati nell'allenamento con la 1.4.2)** (5 dicembre 2026; `docs/PROPOSTA-VENTO-SUL-CAMPO.md` §13-14; patch `sperimentale/voce-137/t1.patch`, strumento `tests/misura_cali.py`): con i rivali come oggi passano C2, C3, C8, C9, C10, C11 e R1 su guardia (7001-7300) e conferma (7301-7600); C1 passa ma la passa anche il gioco di oggi; manca V (immagini in `sperimentale/voce-137/`). Con la regola dei rivali che evitano i cali R1 non passa in conferma (−20%).

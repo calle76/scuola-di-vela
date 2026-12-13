@@ -1,0 +1,227 @@
+{"g_prova":2,"k_prod":6,"p_inf":0.01,"p_pausa":0.02,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 1
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 23.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.7%, medio 89.2%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 172, 75%: 236; non arrivati in 15 stagioni 5)
+    E5 24143 eventi su 24143 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 6.0%
+{"g_prova":2,"k_prod":6,"p_inf":0.01,"p_pausa":0.02,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 0
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 23.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.7%, medio 88.2%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 200 (25%: 172, 75%: 232; non arrivati in 15 stagioni 7)
+    E5 23757 eventi su 23757 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 6.0%
+{"g_prova":2,"k_prod":6,"p_inf":0.01,"p_pausa":0.04,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 2
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 23.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.3%, medio 90.2%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 200 (25%: 168, 75%: 224; non arrivati in 15 stagioni 4)
+    E5 24931 eventi su 24931 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 6.0%
+{"g_prova":2,"k_prod":6,"p_inf":0.01,"p_pausa":0.04,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 1
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 23.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.2%, medio 89.1%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 200 (25%: 172, 75%: 232; non arrivati in 15 stagioni 4)
+    E5 24319 eventi su 24319 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 6.0%
+{"g_prova":2,"k_prod":6,"p_inf":0.02,"p_pausa":0.02,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 2
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 23.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.6%, medio 89.3%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 168, 75%: 244; non arrivati in 15 stagioni 5)
+    E5 24683 eventi su 24683 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 6.0%
+{"g_prova":2,"k_prod":6,"p_inf":0.02,"p_pausa":0.02,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 1
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 23.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.5%, medio 88.6%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 196 (25%: 168, 75%: 240; non arrivati in 15 stagioni 4)
+    E5 24430 eventi su 24430 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 6.0%
+{"g_prova":2,"k_prod":6,"p_inf":0.02,"p_pausa":0.04,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 3
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 23.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.4%, medio 90.8%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 176, 75%: 232; non arrivati in 15 stagioni 1)
+    E5 25445 eventi su 25445 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 6.0%
+{"g_prova":2,"k_prod":6,"p_inf":0.02,"p_pausa":0.04,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 2
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 23.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.3%, medio 89.7%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 176, 75%: 232; non arrivati in 15 stagioni 1)
+    E5 24913 eventi su 24913 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 6.0%
+{"g_prova":2,"k_prod":12,"p_inf":0.01,"p_pausa":0.02,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 2
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 25.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.7%, medio 89.6%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 168, 75%: 232; non arrivati in 15 stagioni 4)
+    E5 24794 eventi su 24794 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 11.0%
+{"g_prova":2,"k_prod":12,"p_inf":0.01,"p_pausa":0.02,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 1
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 25.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.8%, medio 88.9%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 200 (25%: 168, 75%: 232; non arrivati in 15 stagioni 3)
+    E5 24479 eventi su 24479 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 11.0%
+{"g_prova":2,"k_prod":12,"p_inf":0.01,"p_pausa":0.04,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 3
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 25.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.1%, medio 90.2%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 168, 75%: 232; non arrivati in 15 stagioni 5)
+    E5 25474 eventi su 25474 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 11.0%
+{"g_prova":2,"k_prod":12,"p_inf":0.01,"p_pausa":0.04,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 2
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 25.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.2%, medio 89.4%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 200 (25%: 172, 75%: 232; non arrivati in 15 stagioni 4)
+    E5 25031 eventi su 25031 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 11.0%
+{"g_prova":2,"k_prod":12,"p_inf":0.02,"p_pausa":0.02,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 3
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 25.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.1%, medio 89.4%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 172, 75%: 240; non arrivati in 15 stagioni 8)
+    E5 25659 eventi su 25659 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 15.0%
+{"g_prova":2,"k_prod":12,"p_inf":0.02,"p_pausa":0.02,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 2
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 25.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.9%, medio 88.6%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 200 (25%: 168, 75%: 236; non arrivati in 15 stagioni 7)
+    E5 25354 eventi su 25354 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 15.0%
+{"g_prova":2,"k_prod":12,"p_inf":0.02,"p_pausa":0.04,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 4
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 25.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.2%, medio 90.5%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 208 (25%: 176, 75%: 236; non arrivati in 15 stagioni 2)
+    E5 26250 eventi su 26250 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 15.0%
+{"g_prova":2,"k_prod":12,"p_inf":0.02,"p_pausa":0.04,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 3
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 25.5% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.1%, medio 89.2%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 168, 75%: 228; non arrivati in 15 stagioni 0)
+    E5 25731 eventi su 25731 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 15.0%
+{"g_prova":3,"k_prod":6,"p_inf":0.01,"p_pausa":0.02,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 2
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 13.5% (mediana 44, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.7%, medio 86.5%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 172, 75%: 232; non arrivati in 15 stagioni 5)
+    E5 23305 eventi su 23305 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 1.0%
+{"g_prova":3,"k_prod":6,"p_inf":0.01,"p_pausa":0.02,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 1
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 13.5% (mediana 44, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.6%, medio 85.9%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 200 (25%: 168, 75%: 228; non arrivati in 15 stagioni 5)
+    E5 22806 eventi su 22806 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 1.0%
+{"g_prova":3,"k_prod":6,"p_inf":0.01,"p_pausa":0.04,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 3
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 13.5% (mediana 44, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.9%, medio 88.6%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 172, 75%: 236; non arrivati in 15 stagioni 4)
+    E5 24253 eventi su 24253 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 1.0%
+{"g_prova":3,"k_prod":6,"p_inf":0.01,"p_pausa":0.04,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 2
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 13.5% (mediana 44, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.9%, medio 87.4%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 176, 75%: 236; non arrivati in 15 stagioni 4)
+    E5 23529 eventi su 23529 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 1.0%
+{"g_prova":3,"k_prod":6,"p_inf":0.02,"p_pausa":0.02,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 3
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 13.5% (mediana 44, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.9%, medio 87.4%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 172, 75%: 240; non arrivati in 15 stagioni 2)
+    E5 23828 eventi su 23828 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 1.0%
+{"g_prova":3,"k_prod":6,"p_inf":0.02,"p_pausa":0.02,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 2
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 13.5% (mediana 44, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.0%, medio 86.4%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 200 (25%: 164, 75%: 240; non arrivati in 15 stagioni 2)
+    E5 23378 eventi su 23378 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 1.0%
+{"g_prova":3,"k_prod":6,"p_inf":0.02,"p_pausa":0.04,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 4
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 13.5% (mediana 44, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.0%, medio 89.1%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 208 (25%: 176, 75%: 244; non arrivati in 15 stagioni 4)
+    E5 24646 eventi su 24646 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 1.0%
+{"g_prova":3,"k_prod":6,"p_inf":0.02,"p_pausa":0.04,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 3
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 13.5% (mediana 44, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 98.1%, medio 87.7%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 97.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 212 (25%: 176, 75%: 244; non arrivati in 15 stagioni 5)
+    E5 23943 eventi su 23943 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 1.0%
+{"g_prova":3,"k_prod":12,"p_inf":0.01,"p_pausa":0.02,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 3
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 19.0% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.5%, medio 88.2%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 176, 75%: 236; non arrivati in 15 stagioni 6)
+    E5 24229 eventi su 24229 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 8.5%
+{"g_prova":3,"k_prod":12,"p_inf":0.01,"p_pausa":0.02,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 2
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 19.0% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.4%, medio 87.6%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 200 (25%: 164, 75%: 232; non arrivati in 15 stagioni 4)
+    E5 23790 eventi su 23790 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 8.5%
+{"g_prova":3,"k_prod":12,"p_inf":0.01,"p_pausa":0.04,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 4
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 19.0% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.9%, medio 90.0%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 208 (25%: 176, 75%: 244; non arrivati in 15 stagioni 5)
+    E5 25099 eventi su 25099 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 8.5%
+{"g_prova":3,"k_prod":12,"p_inf":0.01,"p_pausa":0.04,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 3
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 19.0% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.7%, medio 89.0%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 168, 75%: 236; non arrivati in 15 stagioni 2)
+    E5 24343 eventi su 24343 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 8.5%
+{"g_prova":3,"k_prod":12,"p_inf":0.02,"p_pausa":0.02,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 4
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 21.0% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.9%, medio 89.4%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 168, 75%: 236; non arrivati in 15 stagioni 7)
+    E5 25333 eventi su 25333 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 13.5%
+{"g_prova":3,"k_prod":12,"p_inf":0.02,"p_pausa":0.02,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 3
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 21.0% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.8%, medio 89.0%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 204 (25%: 168, 75%: 236; non arrivati in 15 stagioni 4)
+    E5 25011 eventi su 25011 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 13.5%
+{"g_prova":3,"k_prod":12,"p_inf":0.02,"p_pausa":0.04,"g_sost":2} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 5
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 21.0% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.9%, medio 90.7%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 212 (25%: 180, 75%: 240; non arrivati in 15 stagioni 2)
+    E5 25994 eventi su 25994 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 13.5%
+{"g_prova":3,"k_prod":12,"p_inf":0.02,"p_pausa":0.04,"g_sost":3} passa 3/6 [E1- E2+ E3+ E4- E5+ E6-] cambi 4
+    E1 prima chiamata sul Fiocco fra 12 e 25 regate: 21.0% (mediana 40, mai: 0)
+    E2 max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.9%, medio 89.4%
+    E3 bravo 100.0% su 200 carriere con un rifiuto, medio 98.5% su 200
+    E4 mediana regate fino al Gennaker da timoniere: 212 (25%: 176, 75%: 240; non arrivati in 15 stagioni 2)
+    E5 25457 eventi su 25457 con la causa scritta
+    E6 scarso con un evento corso sul Fiocco entro 4 stagioni: 13.5%
+
+SCELTA: {"g_prova":2,"k_prod":6,"p_inf":0.01,"p_pausa":0.02,"g_sost":3} (3/6, 0 parametri cambiati)
+freno: 0 pause, picco 39 °C, uscita 0

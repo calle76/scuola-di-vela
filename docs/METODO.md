@@ -348,3 +348,6 @@ Una fila di misure aspettava con `pgrep -f banco88f.js` che finisse il banco: qu
 
 ## Un controllo nuovo dice se il caso c'è davvero (1.4.37, 13 dicembre 2026)
 L1 della layline al primo lancio ha detto «la regata provata non ha il cancello: il controllo non misura»: senza quella riga sarebbe passato a vuoto. Applicato: ogni controllo nuovo verifica prima che la situazione da misurare ci sia, e la controprova (codice vecchio) deve farlo fallire.
+
+## Una stima scritta in una proposta si controlla prima sul caso di oggi (voce 185, 13 dicembre 2026)
+La proposta 185 prometteva 60-80 regate «contro le circa 110 di oggi», ma il conto di oggi non era stato fatto con lo stesso metro: nella simulazione la carriera di oggi ne richiede già 148. Applicato: in ogni simulazione si misura per prima cosa la situazione di oggi (qui la politica «oggi»), e una promessa di miglioramento si scrive solo rispetto a quel numero.

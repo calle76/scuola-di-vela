@@ -1,0 +1,20 @@
+semi 201-400, config {"g_prova":2,"k_prod":6,"p_inf":0.01,"p_pausa":0.02,"g_sost":3}
+E1 NO    prima chiamata sul Fiocco fra 12 e 25 regate: 28.0% (mediana 28, mai: 0)
+E2 PASSA max 2 eventi a stagione; stagioni con almeno un evento: bravo 97.0%, medio 89.0%
+E3 PASSA bravo 100.0% su 200 carriere con un rifiuto, medio 97.0% su 200
+E4 NO    mediana regate fino al Gennaker da timoniere: 196 (25%: 168, 75%: 228; non arrivati in 15 stagioni 5)
+E5 PASSA 43676 eventi su 43676 con la causa scritta
+E6 NO    scarso con un evento corso sul Fiocco entro 4 stagioni: 6.5%
+bravo/tutto      arrivati al Gennaker 195/200, mediana regate      196, con stagioni sul Fiocco 200, eventi 3178 (accettati 3178) {"invito":1684,"prova":872,"prodiere":319,"sostituzione":224,"compagno":79}
+bravo/niente     arrivati al Gennaker   0/200, mediana regate Infinity, con stagioni sul Fiocco   0, eventi 5767 (accettati 0) {"invito":1375,"prodiere":986,"prova":2465,"sostituzione":941}
+bravo/prudente   arrivati al Gennaker 200/200, mediana regate      160, con stagioni sul Fiocco 200, eventi 2702 (accettati 1963) {"invito":1360,"prova":769,"prodiere":240,"sostituzione":270,"compagno":63}
+bravo/caso       arrivati al Gennaker 184/200, mediana regate      204, con stagioni sul Fiocco 200, eventi 3700 (accettati 1828) {"invito":1567,"prova":1255,"prodiere":436,"compagno":59,"sostituzione":383}
+medio/tutto      arrivati al Gennaker 164/200, mediana regate      264, con stagioni sul Fiocco 200, eventi 3516 (accettati 3516) {"invito":1785,"prova":1095,"prodiere":313,"sostituzione":245,"compagno":78}
+medio/niente     arrivati al Gennaker   0/200, mediana regate Infinity, con stagioni sul Fiocco   0, eventi 4884 (accettati 0) {"invito":1461,"prova":2064,"prodiere":765,"sostituzione":594}
+medio/prudente   arrivati al Gennaker 197/200, mediana regate      236, con stagioni sul Fiocco 200, eventi 3433 (accettati 2384) {"invito":1628,"prova":1116,"prodiere":359,"sostituzione":274,"compagno":56}
+medio/caso       arrivati al Gennaker 124/200, mediana regate      284, con stagioni sul Fiocco 197, eventi 4039 (accettati 2006) {"invito":1727,"prova":1463,"sostituzione":348,"prodiere":449,"compagno":52}
+scarso/tutto     arrivati al Gennaker   4/200, mediana regate Infinity, con stagioni sul Fiocco 163, eventi 2863 (accettati 2863) {"invito":1484,"prova":945,"sostituzione":149,"prodiere":240,"compagno":45}
+scarso/niente    arrivati al Gennaker   0/200, mediana regate Infinity, con stagioni sul Fiocco   0, eventi 3398 (accettati 0) {"invito":1373,"prova":1348,"sostituzione":280,"prodiere":397}
+scarso/prudente  arrivati al Gennaker   5/200, mediana regate Infinity, con stagioni sul Fiocco 194, eventi 3112 (accettati 2178) {"invito":1582,"prova":961,"prodiere":263,"sostituzione":237,"compagno":69}
+scarso/caso      arrivati al Gennaker   3/200, mediana regate Infinity, con stagioni sul Fiocco 145, eventi 3084 (accettati 1514) {"invito":1459,"prova":1104,"sostituzione":207,"prodiere":281,"compagno":33}
+freno: 0 pause, picco 39 °C, uscita 0

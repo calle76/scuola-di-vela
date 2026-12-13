@@ -2,7 +2,7 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 13 dicembre 2026, mattina (gioco alla **1.4.38**, tag `v1.4.38`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 13 dicembre 2026, sera (gioco alla **1.4.38**, tag `v1.4.38`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
@@ -14,7 +14,7 @@
 
 ## Cosa aspetta Ale
 
-- **Carriera a eventi (185):** impostata, da rifletterci; aspetta il velista (D1-D4), poi le decisioni di §9 una per volta.
+- **Carriera a eventi (185):** decisione 1 presa (sì; sponsor veri solo sulle barche costose). Simulazione «a numeri» fatta (`sperimentale/carriera-185/MODELLO.md`, Esito): passano E2, E3, E5; **no E1, E4 (196 regate contro 60-80; già 148 senza eventi), E6**. Da decidere come accorciare (struttura più corta, passaggio che salta lo zonale, traguardo diverso); poi le decisioni 2-4; il velista (D1-D4) resta.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
 - **Da decidere (181):** con la scotta automatica il fruscio della scotta suona anche senza toccare i tasti (la scotta si muove davvero). Va bene così?
 - **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 con la giuria a posteriori. Li facciamo?
