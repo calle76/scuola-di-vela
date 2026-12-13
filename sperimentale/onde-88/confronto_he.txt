@@ -1,0 +1,6 @@
+onde di prua (180 gradi), forza media in N
+8 nodi (Hs 0.15 m, lambda_p/L 1.33, barca 2.0 m/s): Delft 16.4  F138 coda a zero 12.8  F138 coda come Delft 12.8  modello 88 (senza 0,55) 14.5
+10 nodi (Hs 0.19 m, lambda_p/L 1.60, barca 2.15 m/s): Delft 21.6  F138 coda a zero 19.3  F138 coda come Delft 19.3  modello 88 (senza 0,55) 25.2
+12 nodi (Hs 0.24 m, lambda_p/L 1.86, barca 2.25 m/s): Delft 28.3  F138 coda a zero 24.7  F138 coda come Delft 24.5  modello 88 (senza 0,55) 39.4
+15 nodi (Hs 0.32 m, lambda_p/L 2.23, barca 2.35 m/s): Delft 35.7  F138 coda a zero 30.8  F138 coda come Delft 30.2  modello 88 (senza 0,55) 68.3
+18 nodi (Hs 0.40 m, lambda_p/L 2.59, barca 2.4 m/s): Delft 43.9  F138 coda a zero 35.2  F138 coda come Delft 34.9  modello 88 (senza 0,55) 106.9

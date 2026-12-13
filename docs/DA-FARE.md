@@ -51,7 +51,7 @@ Dipendono dal vento. Prima una tornata di ricerca per una misura vera di una der
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 88 | **Onde nel motore: ferma** (il banco non passa); misura cercata il 5 dic: solo F179; **13 dic, seconda ricerca: metodo di Delft (F196, dati CC0) e kayak in vasca (F197)**: per l'ILCA il freno di bolina è quello del modello fino a 10 nodi e la metà a 15 (dove O7 non passava). Consiglio: rifare il banco con la risposta di Delft al posto del Caw fisso, senza tarature nuove; decide Ale | `PROPOSTA-ONDE.md`, `sperimentale/onde-88/BANCO-ONDE.md` | Opus |
+| 88 | **Onde nel motore: banco 18 su 24** (13 dic: Delft per 160 kg, mare JONSWAP a 30 componenti, onde basse sotto 11 nodi da Bautzen F198, revisione indipendente `sperimentale/onde-88/REVISIONE-13dic.md`). Resta: decisione di Ale su O6b/O7b, pilota di O5, O2 a 10 nodi 135°, rampa da controllare su un altro lago; poi proposta per il gioco | `PROPOSTA-ONDE.md`, `sperimentale/onde-88/BANCO-ONDE.md` | Opus |
 | 87 | **Lezione «andare a S» in poppa:** ferma con la 88 | voce 88 | — |
 
 ## Fase 5 — Rivali completi

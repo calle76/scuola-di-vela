@@ -148,10 +148,13 @@ const V88 = { LWL: 3.381, BWL: 1.105, caw: 1.5, f45: 0.55, uCaw: 2, rp: [0.7, 0.
 function onde88crea(tws, twd, fetch, seme){
   const g = 9.81, UA = 0.71 * Math.pow(tws, 1.23), x = g * fetch / (UA * UA);
   const Hs = Math.min(0.0016 * Math.sqrt(x), 0.243) * UA * UA / g, Tp = Math.min(0.286 * Math.cbrt(x), 8.13) * UA / g;
+  /* 13 dic, variante D2 (ONDE_SOGLIA=1): sotto 11 nodi Hs scalata da 0 a 5 nodi a 1 a 11 nodi (IPOTESI tarata a occhio su F198 Bautzen e F143 ORC: col vento debole
+     le onde misurate nei bacini piccoli sono molto piu' basse di SPM/JONSWAP). */
+  const kn88 = tws / 0.5144, sc88 = (typeof process !== 'undefined' && process.env.ONDE_SOGLIA === '1') ? Math.min(1, Math.max(0, (kn88 - 5) / 6)) : 1;
   let r = (seme >>> 0) || 1; const rnd = () => { r = r + 0x6D2B79F5 | 0; let t = Math.imul(r ^ r >>> 15, 1 | r); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const a = Hs / 4 * Math.sqrt(2 / V88.rp.length);
+  const a = Hs * sc88 / 4 * Math.sqrt(2 / V88.rp.length);
   const comps = V88.rp.map(p => { const T = Tp * p, w = 2 * Math.PI / T, k = w * w / g; return { a, k, c: w / k, ph: rnd() * 2 * Math.PI }; });
-  return { dir: norm360(twd + 180), Hs, Tp, comps, t: 0 };
+  return { dir: norm360(twd + 180), Hs: Hs * sc88, Tp, comps, t: 0 };
 }
 /* forza dell'onda lungo la prua (Harris, Thomas, Renilson 1999, F141: Froude-Krylov, peso x pendenza, ridotta da sinc(kL/2)) e resistenza in piu'
    con le onde da prua (F138 Caw per l'ILCA 6, x 0,55 a 45 gradi dalle onde, F143; col coseno fino al traverso e sotto 2 m/s: IPOTESI). Sbandamento,
@@ -165,7 +168,7 @@ function delftRAO(wl, inc, fn){ const T = DELFT, lerp = (xs, x) => { if (x <= xs
 function onde88(S, W){
   const h = S.h * D2R, d = W.dir * D2R, ct = Math.sin(h) * Math.sin(d) + Math.cos(h) * Math.cos(d), sp = S.x * Math.sin(d) - S.y * Math.cos(d);
   const vol = BOAT.mass / BOAT.rhoW, Le = V88.LWL * Math.abs(ct); let F = 0, eta = 0;
-  for (const c of W.comps){ const ph = c.k * (sp - c.c * W.t) + c.ph, z = c.k * Le / 2, sinc = z > 1e-6 ? Math.sin(z) / z : 1;
+  for (const c of W.comps){ const ph = c.k * (sp - c.c * W.t) + c.ph, z = c.k * Le / 2, sinc = z > 1e-6 ? (process.env.ONDE_CORTE === '1' && z > Math.PI ? 0 : Math.sin(z) / z) : 1; /* 13 dic, D3 (ONDE_CORTE=1): onde piu' corte dello scafo nella sua direzione non spingono (lobi del sinc di uno scafo a scatola, IPOTESI: uno scafo affusolato li smorza) */
     F += BOAT.rhoW * 9.81 * vol * c.a * c.k * sinc * Math.sin(ph); eta += c.a * Math.cos(ph); }
   const fr = Math.max(0, V88.f45 * (-ct) / Math.cos(45 * D2R));
   /* 13 dic, variante D: resistenza in piu' dal metodo di Delft (F196) per lo scafo ILCA, componente per componente: Raw = somma RAO(lambda/L, angolo, Fn) * rho g L a^2;

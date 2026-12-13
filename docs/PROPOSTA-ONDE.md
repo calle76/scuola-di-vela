@@ -132,3 +132,25 @@ Compito: trovare una misura di una deriva in onda, la condizione scritta per ria
 | O2, O4, O5 (poppa) | | uguali: la poppa non cambia | |
 
 **Cosa dice.** Con Delft la bolina con 15 nodi perde la metà (VMG da 3,24 a 3,50) ma resta sotto 3,7. E **O6 e O7 non possono passare insieme**: la barca M in acqua piatta fa già 3,70, quindi una perdita di almeno l'8% (O6) la porta per forza sotto 3,40. Il conflitto era nelle nostre soglie di novembre (O6 era una stima nostra a fiducia bassa, O7 viene da regate in mare con onde lunghe), non nel freno. Delft, l'unica fonte con prove in vasca dietro, dice una perdita del 4-5%. Sotto gli 8 nodi le onde frenano ancora del 4% di bolina (O1): con Delft non sparisce.
+
+**Revisione indipendente (13 dic) e passo E, scritto prima di misurarlo.** Il revisore (rapporto in `sperimentale/onde-88/REVISIONE-13dic.md`) ha confermato che il codice di D e D2 è giusto e ha trovato:
+- **(grave)** con 5 onde eterne di uguale altezza, in poppa la barca si aggancia a una di loro (7 nodi 180°: 3,42 = celerità dell'onda da 2 m; 15 nodi 180°: 6,02 = onda da 6,1 m, quindi rallenta). Con 25 componenti O2 e O4 passano: erano rossi per il banco, non per la fisica;
+- **(grave)** il freno di bolina dipende dalla scomposizione, perché il pettine 0,7-1,5 Tp taglia la coda corta dello spettro (17% dell'energia), dove Delft frena di più;
+- **(grave)** la tabella di Delft era per 123 kg (F138), il motore pesa 160;
+- **D3 va ritirata.** Il taglio z > π è da scafo a scatola, non da scafo affusolato, ed è arrivata dopo che D2 non passava O1 a 7 nodi: aggiustata per passare;
+- **D2 ha una base ma la rampa (5-11 nodi) è scelta, non ricavata**, e Bautzen sta sotto la rampa. Sulle soglie fissate dopo aver visto i risultati: la conferma sui semi 11-20 qui non protegge, perché i semi cambiano le medie di meno di 0,1 punto (regola dei semi vuota per questo banco).
+- **O7 non può passare con nessun freno.** La barca M in acqua piatta fa 3,696, già sotto 3,7. La regola scritta prima (riga 67) diceva: se O6 e O7 non passano insieme, si riporta e decide Ale.
+
+**Passo E (criteri e scelte fissati prima del lancio).**
+1. Mare: 30 componenti con le ampiezze di uno spettro JONSWAP (γ 3,3, Hs e Tp come prima), frequenze fra 0,75 e 3 volte quella di picco, una a caso dentro ciascuna delle 30 fasce uguali (dal seme), fasi a caso. Somma delle energie = Hs²/16.
+2. D3 tolta. D2 tenuta com'è (rampa 5-11 nodi), senza ritararla su Bautzen: va controllata su un altro lago mai guardato (Lake George, quando il sito torna su).
+3. Tabella di Delft rifatta per 160 kg (immersione scalata col volume).
+4. Soglie O1-O8 invariate. In più un controllo dello strumento, E1: il freno medio di bolina (10 e 15 nodi, 45°) della somma delle componenti deve stare entro ±15% dell'integrale sullo spettro intero.
+5. O6 e O7 si riportano come escono. In più, **soglie scritte dopo i risultati di oggi** (proposta del revisore): O6b, perdita di VMG a 15 nodi fra il 2,5% e il 10%, cioè la perdita di Delft (circa 5%) ±50%; O7b, VMG ≥ 3,70 × (1 − 0,10) = 3,33.
+
+**Risultati del passo E (13 dic; `motore88e.js`, `banco88e_*.txt`, `e1.txt`).** Semi 1-10 e 11-20: **18 controlli su 24**, gli stessi nei due gruppi (D3 ne passava 15 e 14, novembre 12). Ora i semi danno fasce vere (per esempio 15 nodi 180°: 6,22-6,44 e 6,25-6,59), quindi la conferma conta di nuovo.
+- **Passano:** O1 (sotto 8 nodi, al massimo −0,7%), O3, O4 (punte +26-30%), O8, O2 in 8 casi su 9 (poppa e lasco con 12-15 nodi da +1,3% a +6,7%), O6 a 10 nodi (4,2% e 3,9%).
+- **E1 non passa per poco:** il freno dalla somma delle componenti contro lo spettro intero dà da +2,5% a +15,7%, un caso su sei sopra la soglia del 15% (10 nodi, seme 1). Lo strumento sbaglia per eccesso, quindi è un po' severo con la bolina.
+- **O2 a 10 nodi 135°:** −1,1% e −1,2%, rosso in tutte le varianti. Causa non trovata (ipotesi del revisore: resistenza più che quadratica).
+- **O5 rosso:** il pilota sull'onda non guadagna (da −0,5% a −1,6%). Il pilota parte da 170-175° e può poggiare solo di 5-10°: la regola non distingue «non rende» da «non può». Va rifatto il pilota, con la soglia invariata.
+- **O6 a 15 nodi 6,0% e 5,9%** (soglia 8-25%, rosso) e **O7 3,473 e 3,477** (soglia 3,7, rosso, impossibile). Con le soglie scritte dopo i risultati O6b (2,5-10%) e O7b (≥ 3,33) passerebbero: **decide Ale** (regola della riga 67).
