@@ -375,3 +375,6 @@ Aggiungendo una frase a ogni prova, la riga della carriera ha portato `STATO.md`
 
 ## I pari merito si decidono a sorte, mai con l'ordine di un elenco (voce 185, 13 dicembre 2026, notte)
 In `corto.js` le classifiche con molti pari merito (somme di posti da 1 a 4) si decidevano con l'ordine dell'elenco: la finale del Fiocco per il medio andava dal 36% al 51% a seconda di dove stava il giocatore. Il revisore l'ha trovato. Applicato: ogni ordinamento che decide qualcosa ha uno spareggio esplicito, a sorte con un flusso del mondo oppure con una regola scritta nella specifica.
+
+## Un prototipo che riusa una simulazione si controlla al bit contro di essa, e si guarda in fotografia (voce 185, 13 dicembre 2026)
+Il prototipo di carta riscrive `corto.js` a passi: il confronto di tutte le carriere al bit, con un mutante che deve essere trovato, garantisce che il giocatore veda gli stessi numeri misurati. Il collaudo automatico passava, ma solo le fotografie hanno mostrato il riassunto di fine anno che ripeteva il diario e nascondeva il titolo. Applicato: per ogni pagina nuova da giocare, almeno tre fotografie guardate prima di consegnarla.

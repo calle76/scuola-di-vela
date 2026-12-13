@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Carriera di carta (prototipo)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: #eef2f5; color: #1d2733; display: flex; flex-direction: column; overflow: hidden; }
+  header { background: #1f3b57; color: #fff; padding: 8px 18px; display: flex; align-items: center; gap: 18px; flex: none; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .info { font-size: 13px; opacity: .85; }
+  header label { margin-left: auto; font-size: 13px; cursor: pointer; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 400px; gap: 14px; padding: 14px; min-height: 0; }
+  .pannello { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); padding: 14px 18px; overflow: auto; min-height: 0; }
+  #destra { display: flex; flex-direction: column; gap: 14px; min-height: 0; padding: 0; background: none; box-shadow: none; overflow: hidden; }
+  #destra > .pannello { flex: none; }
+  #destra > #diarioBox { flex: 1; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  h3 { font-size: 14px; margin: 0 0 6px; color: #47596b; text-transform: uppercase; letter-spacing: .04em; }
+  .sotto { color: #5b6b7b; margin: 0 0 12px; }
+  .scelta { display: block; width: 100%; text-align: left; border: 1px solid #c9d4de; background: #f8fafc; border-radius: 6px; padding: 9px 12px; margin: 0 0 8px; font: inherit; color: inherit; cursor: pointer; }
+  .scelta:hover, .scelta:focus { border-color: #2b6cb0; background: #eef5fc; outline: none; }
+  .scelta b { font-size: 15px; }
+  .scelta .tasto { display: inline-block; min-width: 22px; text-align: center; background: #1f3b57; color: #fff; border-radius: 4px; font-size: 12px; margin-right: 8px; padding: 1px 4px; }
+  .scelta .tag { font-size: 12px; color: #5b6b7b; margin-left: 6px; }
+  .scelta .causa { display: block; color: #3c4b5a; font-size: 14px; margin-top: 2px; margin-left: 32px; }
+  .scelta.no { background: #fff; }
+  .avviso { background: #fff4e0; border-left: 4px solid #d98a00; padding: 8px 12px; margin: 0 0 12px; border-radius: 4px; }
+  #diario p { margin: 0 0 5px; font-size: 14px; }
+  #diario p.p1 { font-weight: 600; }
+  #diario p.p2 { font-weight: 600; color: #9b2c2c; }
+  #diario .anno { font-size: 12px; color: #6b7b8b; text-transform: uppercase; margin: 10px 0 4px; letter-spacing: .05em; }
+  table { border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 3px 9px; border-bottom: 1px solid #e3e8ee; text-align: left; }
+  th { color: #47596b; font-weight: 600; }
+  .fasce td:first-child { color: #47596b; }
+  #numeri { display: none; font-size: 13px; }
+  body.numeri #numeri { display: block; }
+  .nota { font-size: 13px; color: #5b6b7b; }
+  input, select { font: inherit; padding: 4px 6px; }
+  .riga { margin: 0 0 12px; }
+  button.prim { font: inherit; background: #1f3b57; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+  button.prim:focus { outline: 3px solid #90cdf4; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Carriera di carta</h1>
+  <span class="info" id="info">prototipo, senza regate: i risultati escono dai numeri della simulazione</span>
+  <label><input type="checkbox" id="vediNumeri"> mostra i numeri (tasto N)</label>
+</header>
+<main>
+  <section class="pannello" id="centro"></section>
+  <aside class="pannello" id="destra">
+    <div class="pannello" id="cvBox">
+      <h3>Curriculum</h3>
+      <div id="cv" class="nota">dopo il primo anno</div>
+      <div id="numeri"></div>
+    </div>
+    <div class="pannello" id="diarioBox">
+      <h3>Diario</h3>
+      <div id="diario"></div>
+    </div>
+  </aside>
+</main>
+<script src="carta.js"></script>
+<script>
+'use strict';
+const C = window.Carta;
+const $ = (id) => document.getElementById(id);
+const md = (s) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const TIPO_OFF = { circolo: 'il circolo', barca: 'la tua barca', squadra: 'squadra', sponsor: 'sponsor' };
+const TIPO_SING = { prova: 'regata di prova', prestito: 'prestito', trofeo: 'trofeo', rimedio: 'per farsi notare' };
+let gen = null, ultimo = null, R = null, seme = 0, talento = 'medio', scelte = [], diarioVisto = 0;
+
+function nomeOff(o) { return `${C.BARCHE[o.k]}, da ${C.RUOLO[o.r]}`; }
+
+function avvio() {
+  gen = null; R = null; diarioVisto = 0;
+  $('diario').innerHTML = ''; $('cv').textContent = 'dopo il primo anno'; $('numeri').innerHTML = '';
+  $('info').textContent = 'prototipo, senza regate: i risultati escono dai numeri della simulazione';
+  const proposto = seme || (1 + Math.floor(Math.random() * 9999));
+  $('centro').innerHTML = `
+    <h2>Dieci anni di carriera, in un quarto d'ora</h2>
+    <p class="sotto">Non si corrono regate: ogni anno scegli fra le offerte, e i piazzamenti escono dai numeri della simulazione della carriera (<code>corto.js</code>). Serve a capire se le scelte sono interessanti, prima di scrivere il gioco vero.</p>
+    <div class="riga">Talento: <select id="talento">
+      <option value="bravo">bravo</option><option value="medio">medio</option><option value="scarso">scarso</option></select>
+      <span class="nota">Ale è «medio», dalle sue regate contro gli esperti.</span></div>
+    <div class="riga">Numero del mondo: <input id="seme" type="number" min="1" max="99999" value="${proposto}" style="width:110px">
+      <span class="nota">Stesso numero e stesso talento = stessi rivali, stesse fortune e sfortune: si può confrontare con Lucio.</span></div>
+    <p class="nota">Non ci sono ancora: le regate vere, i nomi dei rivali, il Coach, e nel curriculum correttezza, costanza e preparazione. Si sceglie col mouse o coi tasti 1-9; Invio va avanti.</p>
+    <button class="prim" id="via">Comincia (Invio)</button>`;
+  $('talento').value = talento;
+  $('via').onclick = () => {
+    talento = $('talento').value; seme = Math.max(1, Math.floor(+$('seme').value || 1));
+    gen = C.carriera(seme, talento);
+    scelte = [];
+    $('info').textContent = `talento ${talento} · mondo n. ${seme}`;
+    passo(undefined);
+  };
+  $('via').focus();
+}
+
+function passo(risposta) {
+  const r = gen.next(risposta);
+  if (r.done) { R = r.value; return fine(); }
+  ultimo = r.value;
+  disegnaDiario();
+  if (ultimo.numeri) disegnaNumeri(ultimo.numeri);
+  ({ stagione, singola, fineanno })[ultimo.cosa](ultimo);
+}
+
+function bottoni(lista) {
+  /* lista: [{testo, tag, causa, valore, no}] */
+  return lista.map((b, i) => `<button class="scelta${b.no ? ' no' : ''}" data-i="${i}"><span class="tasto">${i + 1}</span><b>${b.testo}</b>${b.tag ? `<span class="tag">${b.tag}</span>` : ''}${b.causa ? `<span class="causa">${md(b.causa)}</span>` : ''}</button>`).join('');
+}
+function collega(lista) {
+  scelte = lista.map((b) => b.valore);
+  document.querySelectorAll('#centro .scelta').forEach((el) => { el.onclick = () => passo(scelte[+el.dataset.i]); });
+  const primo = document.querySelector('#centro .scelta'); if (primo) primo.focus();
+}
+
+function stagione(d) {
+  const lista = d.off.map((o, i) => ({ testo: nomeOff(o), tag: o.fortuna ? 'fortuna' : TIPO_OFF[o.tipo], causa: d.cause[i], valore: o }));
+  $('centro').innerHTML = `<h2>Anno ${d.anno + 1}: le offerte per la stagione</h2>
+    <p class="sotto">Una sola stagione all'anno: 4 tappe da 2 regate, poi la finale per i primi 6 su 16.${d.off.length === 1 ? ' Quest\'anno c\'è solo il circolo.' : ''}</p>${bottoni(lista)}`;
+  collega(lista);
+}
+
+function singola(d) {
+  const lista = d.qui.map((s, i) => ({ testo: `${C.BARCHE[s.k]}, da ${C.RUOLO[s.r]}`, tag: TIPO_SING[s.tipo], causa: d.cause[i], valore: s }));
+  lista.push({ testo: 'No, grazie', causa: d.scontro ? 'Corri la tappa.' : 'Resti a terra.', valore: null, no: true });
+  $('centro').innerHTML = `<h2>Anno ${d.anno + 1}: ${d.qui.length > 1 ? 'arrivano due inviti' : 'arriva un invito'}</h2>
+    <p class="sotto">Una regata sola, contro 7 rivali di quella barca. Sei nella stagione ${C.sul(d.ks)}, da ${C.RUOLO[d.rr]}.</p>
+    ${d.avviso ? `<div class="avviso">${md(d.avviso)}</div>` : ''}${bottoni(lista)}`;
+  collega(lista);
+}
+
+function fineanno(d) {
+  const righe = d.diario.filter((x) => x.anno === d.anno && x.peso >= 1).map((x) => `<p>${md(x.testo)}</p>`).join('');
+  const ultimoAnno = d.anno + 1 >= C.ANNI;
+  $('centro').innerHTML = `<h2>Fine dell'anno ${d.anno + 1}</h2>
+    <p class="sotto">Campionato ${C.del(d.ks)}, da ${C.RUOLO[d.rr]}: <b>${d.posF}° su 16</b>.</p>
+    <div>${righe}</div><p class="nota">Le tappe, una per una, sono nel diario a destra.</p>
+    <p class="nota">Barche tue: ${[1, 2].filter((k) => d.mia[k]).map((k) => C.BARCHE[k]).join(', ') || 'nessuna (la Deriva del circolo c\'è sempre)'}.</p>
+    <button class="prim" id="avanti">${ultimoAnno ? 'Vedi la carriera' : `Avanti all'anno ${d.anno + 2}`} (Invio)</button>`;
+  disegnaCv(d.curriculum);
+  $('avanti').onclick = () => passo(undefined);
+  scelte = [];
+  $('avanti').focus();
+}
+
+function fine() {
+  disegnaDiario();
+  const righe = R.pos.map((p) => {
+    const f = R.fin.find((x) => x.anno === p.anno);
+    const a = R.anni[p.anno];
+    return `<tr><td>${p.anno + 1}</td><td>${C.BARCHE[p.k]}</td><td>${C.RUOLO[p.r]}</td><td>${p.pos}°</td><td>${f ? (f.pos === 1 ? '<b>titolo</b>' : f.pos + '° su 6') : '-'}</td><td>${a.singole || '-'}</td><td>${a.regate}</td><td>${R.affid[p.anno]}</td></tr>`;
+  }).join('');
+  $('centro').innerHTML = `<h2>La tua carriera, dieci anni</h2>
+    <p class="sotto">${R.regate} regate · ${R.fin.length} finali · ${R.tit.length} titoli${R.tit.length ? ' (' + R.tit.map((t) => C.BARCHE[t.k] + ' ' + (t.anno + 1) + '° anno').join(', ') + ')' : ''} · regate singole ${R.singole} · mollate ${R.mollate}</p>
+    <table><tr><th>Anno</th><th>Barca</th><th>Ruolo</th><th>Campionato</th><th>Finale</th><th>Singole</th><th>Regate</th><th>Affid.</th></tr>${righe}</table>
+    <p class="nota">Nel gioco vero la carriera non finisce: dal 10° anno ci si ritira quando si vuole. Qui si ferma a dieci.</p>
+    <p class="nota">Domande per dopo (da scrivere in fondo a PROPOSTA-CARTA.md): quanto ci hai messo? quante volte hai esitato davvero? hai sempre capito perché arrivava un'offerta? cosa hai saltato senza leggere? ti va di rigiocare lo stesso mondo con altre scelte? cosa mancava?</p>
+    <button class="prim" id="ancora">Rigioca lo stesso mondo (Invio)</button>
+    <button class="prim" id="nuovo" style="background:#4a5d70">Un mondo nuovo</button>`;
+  $('ancora').onclick = () => { avvio(); $('via').click(); };
+  $('nuovo').onclick = () => { seme = 0; avvio(); };
+  scelte = [];
+  $('ancora').focus();
+}
+
+function disegnaDiario() {
+  const D = R ? R.diario : ultimo ? ultimo.diario : [];
+  let html = '', a = -1;
+  for (const x of D) {
+    if (x.anno !== a) { a = x.anno; html += `<div class="anno">Anno ${a + 1}</div>`; }
+    html += `<p class="p${x.peso}">${md(x.testo)}</p>`;
+  }
+  $('diario').innerHTML = html;
+  const box = $('diarioBox'); box.scrollTop = box.scrollHeight;
+}
+
+function disegnaCv(cv) {
+  $('cv').innerHTML = `<table class="fasce"><tr><td>Risultati</td><td><b>${cv.risultati}</b></td></tr><tr><td>Affidabilità</td><td><b>${cv.affidabilita}</b></td></tr></table>
+    <p class="nota" style="margin:6px 0 0">Mancano ancora correttezza, costanza e preparazione: senza regate vere non si misurano.</p>`;
+}
+function disegnaNumeri(n) {
+  const riga = (k) => `<tr><td>${C.BARCHE[k]}</td><td>${n.rep[k][0]} / ${n.rep[k][1]}</td><td>${n.visib[k][0]} / ${n.visib[k][1]}</td><td>${n.bravura[k][0]} / ${n.bravura[k][1]}</td><td>${n.media[k]}</td></tr>`;
+  $('numeri').innerHTML = `<table style="margin-top:8px"><tr><th></th><th>reput.</th><th>visib.</th><th>bravura</th><th>rivali</th></tr>${[0, 1, 2].map(riga).join('')}</table>
+    <p class="nota" style="margin:4px 0 0">timoniere / prodiere; «rivali» = bravura media del campionato. Affidabilità ${n.affid}, regate ${n.regate}.</p>`;
+}
+
+$('vediNumeri').onchange = (e) => document.body.classList.toggle('numeri', e.target.checked);
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') { if (e.key === 'Enter' && $('via')) $('via').click(); return; }
+  if (e.key === 'n' || e.key === 'N') { const c = $('vediNumeri'); c.checked = !c.checked; c.onchange({ target: c }); return; }
+  const i = parseInt(e.key, 10);
+  if (i >= 1 && i <= scelte.length) { e.preventDefault(); passo(scelte[i - 1]); }
+});
+avvio();
+</script>
+</body>
+</html>
