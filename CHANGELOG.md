@@ -462,6 +462,8 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 Prove che **non sono versioni del gioco**: vivono in `sperimentale/` e non toccano `index.html`. Verificato a ogni passo che, per una barca a una vela sola, polare, virate e raffiche restino identiche a quelle del gioco.
 
+- **Voce 185, fortuna e sfortuna nella carriera aperta (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vcaso`): la sfortuna toglie una barca (5% all'anno), la fortuna offre la barca sopra (15% degli anni), sempre con una causa detta. Revisione indipendente, due errori corretti. Conferme 201-400 e 401-600: 13 su 16; C16 no (dopo la sfortuna la strada si riapre per merito entro 2 anni nel 51-53% dei casi).
+
 - **Voce 185, il mondo si muove (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vmondo`): chi arriva nello zonale di Fiocco e Gennaker è più forte (+10, ipotesi). Conferme 201-400 e 401-600: 12 su 14; la barca la perde chi va male (C13 sì); C14 no (il rischio del nazionale è la discesa, non la perdita, e l'audace vince meno del prudente).
 
 - **Voce 185, la barca come casa (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vbarca`, `MODELLO-APERTA.md`): si appartiene a una barca in qualunque ruolo, la si perde con due stagioni negli ultimi 3 dello zonale, il circuito è scritto nell'offerta (prima volta zonale, poi nazionale sbloccato), profili stabile, prudente e audace. Revisione indipendente, quattro correzioni. Conferme 201-400 e 401-600: 11 su 14; C13 e C14 senza casi, perché la barca non si perde quasi mai.

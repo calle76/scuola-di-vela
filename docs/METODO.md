@@ -366,3 +366,6 @@ Per la quinta prova la stima «chi vale la media finisce negli ultimi 3 una volt
 
 ## Il criterio misura la conseguenza che le regole prevedono (voce 185, 13 dicembre 2026, notte)
 C14(a) voleva il prezzo del nazionale nelle barche perse, ma con le regole a due piani una stagione storta nel nazionale fa solo scendere nello zonale. Il criterio non poteva passare. Applicato: per ogni criterio si scrive quale regola del modello produce l'effetto misurato; se nessuna lo produce, il criterio si riscrive prima del lancio.
+
+## Un criterio di «ripresa» non conta ciò che il caso stesso ha restituito (voce 185, 13 dicembre 2026, notte)
+C16 contava come ripresa per merito l'offerta «la tua barca», che arrivava perché la fortuna aveva già restituito il Gennaker. Così passava con 68-73%, mentre col conto giusto è al 51-53%. Il revisore l'ha trovato. Applicato: quando un criterio misura un effetto, si escludono dal conteggio gli eventi prodotti dal meccanismo stesso che si sta provando, e lo si scrive nella specifica.

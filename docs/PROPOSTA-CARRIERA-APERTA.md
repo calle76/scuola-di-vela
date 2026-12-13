@@ -162,3 +162,11 @@ Ale: si appartiene a un tipo di barca, non a una squadra; la prima volta su una 
 ## 18. Il mondo si muove (Ale, 13 dic notte: «A»)
 
 Chi arriva nello zonale di Fiocco e Gennaker viene dalla barca sotto ed è più forte (+10, ipotesi). Conferme su 201-400 e 401-600: **12 su 14**. La barca ora si perde: 206-226 volte, sempre da chi andava male, mai con buona reputazione (C13 sì), e soprattutto dallo scarso. **C14 no.** Il rischio del nazionale è scendere, non perdere la barca: il criterio misurava la cosa sbagliata (errore di Claude). E il bravo audace vince un titolo alto meno spesso del prudente (12-15% contro 17%).
+
+## 19. Fortuna, sfortuna, ingiustizia (Ale, 13 dic notte: «non tutto deve essere giusto… si amplia il mondo»)
+
+Il caso sta nel mondo, non nelle regate. Ogni colpo ha una causa detta («non dipende da te»).
+- **Sfortuna:** il 5% delle barche all'anno viene tolto (la squadra chiude, lo sponsor taglia, il posto va a un altro).
+- **Fortuna:** il 15% degli anni porta un'offerta sulla barca sopra (timoniere ritirato, prodiere infortunato, sponsor che ti nota).
+
+Revisione indipendente: due errori corretti, uno dei quali faceva passare C16 per sbaglio. Conferme: **13 su 16**. La sfortuna tocca il 13-20% delle carriere e la fortuna più di metà di quelle del medio. **C16 no:** dopo una sfortuna la strada si riapre per merito entro 2 anni solo nel 51-53% dei casi (atteso 70%), soprattutto per chi perde il Gennaker. Da decidere con Ale.

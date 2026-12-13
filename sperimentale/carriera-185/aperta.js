@@ -107,6 +107,12 @@ function simula(seme, tipo, profilo, cfg) {
       off0.push(offri({ k, r: mioPosto[k].r, tipo: 'posto', causa: `il tuo posto da ${RUOLI[mioPosto[k].r]} sul ${BARCHE[k]}: rinnovato con reputazione ${rep[k][mioPosto[k].r].toFixed(0)} (resta da ${cfg.soglia_resta})` }));
     }
     const casa = {};
+    for (const k of [1, 2]) if (cfg.vcaso && mioPosto[k] && sub(12, anno, k)() < cfg.p_sfortuna) { /* VARIANTE vcaso: sfortuna, il mondo ti toglie la barca */
+      const cause = ['la squadra ha chiuso: sono finiti i soldi', 'lo sponsor ha tagliato il budget', 'il posto è andato a uno che conosce le persone giuste'];
+      const causa = cause[Math.floor(sub(14, anno, k)() * 3)];
+      R.posti.push({ k, dal: mioPosto[k].dal, fine: anno - 1, come: 'sfortuna', repInizio: Math.max(rep[k][0], rep[k][1]), causa: causa + ': non dipende da te' });
+      mioPosto[k] = null;
+    }
     for (const k of [1, 2]) if (cfg.vbarca && mioPosto[k]) { /* VARIANTE vbarca: la tua barca, nel ruolo dove la reputazione è più alta */
       const rb = rep[k][0] >= rep[k][1] ? 0 : 1;
       mioPosto[k].repInizio = Math.max(rep[k][0], rep[k][1]);
@@ -123,6 +129,13 @@ function simula(seme, tipo, profilo, cfg) {
       const notato = cfg.va2 && r === 0 && ultimoAnno[k - 1] === anno - 1 && (titoloAnno[k - 1] === anno - 1 || Math.max(rep[k - 1][0], rep[k - 1][1]) >= 80); /* VARIANTE a1, dopo la seconda revisione: solo per chi ha corso su quella barca l'anno prima */
       if (notato) { off0.push(offri({ k, r, v: Math.max(v, 80), tipo: sponsor ? 'sponsor' : 'squadra', causa: `${titoloAnno[k - 1] === anno - 1 ? 'titolo vinto' : 'reputazione ' + Math.max(rep[k - 1][0], rep[k - 1][1]).toFixed(0)} sul ${BARCHE[k - 1]}: ti chiamano al timone del ${BARCHE[k]}` })); continue; }
       if (v + sub(1, anno, k, r).gauss(0, 8) >= soglia) off0.push(offri({ k, r, v, tipo: sponsor ? 'sponsor' : 'squadra', causa: `visibilità ${v.toFixed(0)} come ${RUOLI[r]} sul ${BARCHE[k]} (soglia ${soglia})` }));
+    }
+    if (cfg.vcaso && sub(13, anno)() < cfg.p_fortuna && !mioPosto[Math.min(2, Math.max(0, ...[0, 1, 2].filter((k) => reg[k][0] + reg[k][1] > 0 || mioPosto[k])) + 1)]) { /* revisione: niente fortuna su una barca che è già tua */ /* VARIANTE vcaso: fortuna, un'offerta che non dipende dal merito */
+      const top = Math.max(0, ...[0, 1, 2].filter((k) => reg[k][0] + reg[k][1] > 0 || mioPosto[k]));
+      const k = Math.min(2, top + 1), rf = sub(15, anno)() < 0.5 ? 0 : 1;
+      const tipo = k === 2 && rf === 0 ? 'sponsor' : 'squadra';
+      const causa = tipo === 'sponsor' ? 'uno sponsor ti ha visto in una regata e vuole provarti' : rf === 0 ? 'il loro timoniere si è ritirato a stagione iniziata e cercano subito qualcuno' : 'il loro prodiere si è fatto male e cercano subito qualcuno';
+      off0.push(offri({ k, r: rf, v: visib(k, rf), circ: 'zon', tipo, fortuna: true, causa: `fortuna sul ${BARCHE[k]}: ${causa}` }));
     }
     if (cfg.vbarca) for (const o of off0) if (o.k > 0 && !o.circ) { /* il circuito nell'offerta: la prima volta lo zonale */
       o.circ = sblocco[o.k] && (o.v || 0) + sub(11, anno, o.k, o.r).gauss(0, 8) >= (o.k === 2 && o.r === 0 ? cfg.soglia_sponsor : cfg.soglia_squadra + (o.r === 0 ? 10 : 0)) + cfg.extra_naz ? 'naz' : 'zon';
@@ -207,6 +220,7 @@ function simula(seme, tipo, profilo, cfg) {
       }
       for (const o of scelte) if ((o.tipo === 'squadra' || o.tipo === 'sponsor') && !mioPosto[o.k]) mioPosto[o.k] = { dal: anno, storte: 0, repInizio: Math.max(rep[o.k][0], rep[o.k][1]) };
     }
+    R.fortune = (R.fortune || 0) + scelte.filter((o) => o.fortuna).length;
     let topBarca = Math.max(0, ...scelte.map((o) => o.k));
     // iscrizione nei circuiti
     const voci = {};
@@ -482,13 +496,24 @@ function misura(semi, cfg) {
     C.C11 = { passa: corse.length > 0 && q(durate, 0.5) >= 3, nota: `barche del bravo: ${corse.length}, anni di fila mediana ${q(durate, 0.5)} (25%: ${q(durate, 0.25)}, 75%: ${q(durate, 0.75)}); finite: ${JSON.stringify(perCome)}` };
     const storte2 = pa.filter((x) => x.storte >= 2);
     C.C12 = { passa: storte2.length > 0 && storte2.every((x) => !x.rinnovato), nota: `${storte2.filter((x) => !x.rinnovato).length} perse su ${storte2.length} con due stagioni storte (per costruzione: controlla il codice)` };
-    const perse = carr.flatMap((c) => c.posti).filter((x) => x.come === 'perso');
+    const perse = carr.flatMap((c) => c.posti).filter((x) => x.come === 'perso' || x.come === 'sfortuna');
     const sf = perse.filter((x) => x.repInizio >= 58).length;
-    C.C13 = { passa: perse.length >= 30 && sf / perse.length <= 0.05, nota: `barche perse ${perse.length}, con reputazione ≥ 58 a inizio anno ${sf} (${(100 * sf / Math.max(1, perse.length)).toFixed(1)}%)` };
+    const bm = [...norm('bravo'), ...norm('medio')], colpite = bm.filter((c) => c.posti.some((x) => x.come === 'sfortuna')).length / bm.length;
+    C.C13 = { passa: cfg.vcaso ? colpite >= 0.1 && colpite <= 0.4 : perse.length >= 30 && sf / perse.length <= 0.05, nota: `${cfg.vcaso ? 'carriere di bravi e medi con una barca tolta dalla sfortuna ' + (100 * colpite).toFixed(1) + '%; ' : ''}barche perse ${perse.length}, con reputazione ≥ 58 a inizio anno ${sf} (${(100 * sf / Math.max(1, perse.length)).toFixed(1)}%)` };
     const perd = (p) => D['medio/' + p].reduce((s, c) => s + c.posti.filter((x) => x.come === 'perso').length, 0) / semi.length;
     const tit = (p) => q(D['bravo/' + p].map((c) => c.primoTitoloAlto ?? 11), 0.5);
     const quota = (p) => 100 * D['bravo/' + p].filter((c) => c.primoTitoloAlto !== undefined).length / semi.length;
     const a = perd('audace') >= 1.5 * perd('prudente') && perd('audace') > 0, b = cfg.vmondo ? quota('audace') >= quota('prudente') + 5 : tit('audace') + 1 <= tit('prudente');
+    if (cfg.vcaso) {
+      const mf = norm('medio'); const conF = mf.filter((c) => (c.fortune || 0) > 0).length / mf.length;
+      C.C15 = { passa: conF >= 0.25, nota: `carriere del medio con almeno un colpo di fortuna accettato: ${(100 * conF).toFixed(1)}% (fortune accettate per carriera: ${TIPI.map((t) => t + ' ' + (norm(t).reduce((s, c) => s + (c.fortune || 0), 0) / norm(t).length).toFixed(2)).join(', ')})` };
+      let casi = 0, ripresi = 0;
+      for (const c of [...norm('bravo'), ...norm('medio')]) for (const x of c.posti) if (x.come === 'sfortuna' && x.fine + 1 <= ANNI - 3) {
+        casi++;
+        if (c.offerte.some((o) => o.anno > x.fine + 1 && o.anno <= x.fine + 3 && o.k >= x.k && ['squadra', 'sponsor'].includes(o.tipo) && !o.fortuna /* revisione: la barca riavuta con la fortuna non è merito */)) ripresi++;
+      }
+      C.C16 = { passa: casi >= 30 && ripresi / casi >= 0.7, nota: `barche di bravi e medi tolte dalla sfortuna: ${casi}, con un'offerta per merito sulla stessa barca o sopra nei 2 anni dopo ${(100 * ripresi / Math.max(1, casi)).toFixed(1)}%` };
+    }
     C.C14 = { passa: a && b, nota: `(a) barche perse per carriera, medio: audace ${perd('audace').toFixed(2)}, prudente ${perd('prudente').toFixed(2)} ${a ? 'sì' : 'no'}; (b) primo titolo su Fiocco o Gennaker, bravo (mediana dell'anno, 11 = mai): audace ${tit('audace')}, prudente ${tit('prudente')}; quota di bravi con un titolo alto: audace ${quota('audace').toFixed(1)}%, prudente ${quota('prudente').toFixed(1)}% ${b ? 'sì' : 'no'}; barche perse per carriera: ${TIPI.map((t) => t + ' ' + (norm(t).reduce((s, c) => s + c.posti.filter((x) => x.come === 'perso').length, 0) / norm(t).length).toFixed(2)).join(', ')}` };
   }
   return { C, D };
@@ -500,7 +525,7 @@ const CONSIGLIO = { p_bisogno: 0.15, soglia_squadra: 55, soglia_sponsor: 75 };
 function stampa(C) { for (const [k, v] of Object.entries(C)) console.log(`${k} ${v.passa ? 'PASSA' : 'NO   '} ${v.nota}`); }
 if (process.env.BARCA) {
   const base = { p_bisogno: 0.3, soglia_squadra: 55, soglia_sponsor: 75, tetto: 28, vbcd: 1, va2: 1, vbarca: 1, extra_naz: 10 };
-  const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : process.env.MONDO ? [10, 15].map((v) => ({ ...base, vmondo: 1, delta_arrivi: v })) : [5, 10].map((v) => ({ ...base, extra_naz: v }));
+  const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : process.env.CASO ? [[0.05, 0.15], [0.05, 0.25], [0.1, 0.15], [0.1, 0.25]].map(([a, b]) => ({ ...base, vmondo: 1, delta_arrivi: 10, vcaso: 1, p_sfortuna: a, p_fortuna: b })) : process.env.MONDO ? [10, 15].map((v) => ({ ...base, vmondo: 1, delta_arrivi: v })) : [5, 10].map((v) => ({ ...base, extra_naz: v }));
   const ris = lista.map((cfg) => {
     const { C, D } = misura(semi, cfg);
     const passati = Object.values(C).filter((v) => v.passa).length;

@@ -329,3 +329,38 @@ Con `vmondo` spento le uscite della quinta prova restano identiche (20 carriere 
 - Barche perse per carriera: bravo 0,00, medio 0,01-0,02, scarso 0,10-0,13. Gennaker allo scarso: 0,0% delle offerte (C9).
 
 **Perché C14(a) non può passare:** con le regole a due piani una stagione storta nel nazionale fa scendere nello zonale, ma la barca resta. Il rischio del nazionale è la discesa, non la perdita, e C14(a) misurava la perdita: un errore di Claude nello scrivere il criterio. Il motivo per cui l'audace vince meno non è stato cercato.
+
+## Settima prova: fortuna, sfortuna, ingiustizia (Ale, 13 dic notte: «non tutto deve essere giusto… si amplia il mondo»), scritta prima di lanciare
+
+Regole della sesta prova (`delta_arrivi` 10) più `cfg.vcaso`. Il caso sta nel mondo intorno, non nelle regate.
+- **Sfortuna:** a inizio anno, per ogni barca del giocatore, con probabilità `p_sfortuna` la barca gli viene tolta. La causa è una di tre: la squadra chiude per i soldi, lo sponsor taglia il budget, il posto va a uno che conosce le persone giuste. Viene sempre detta, con «non dipende da te». La reputazione resta, e le offerte per merito su quella barca possono tornare già l'anno stesso.
+- **Fortuna:** a inizio anno, con probabilità `p_fortuna`, arriva un'offerta che non dipende dal merito. È per lo zonale della barca sopra la più alta mai provata (o il Gennaker, se si è già lì), in un ruolo a caso, con la causa detta: un timoniere ritirato a stagione iniziata, un prodiere infortunato, uno sponsor che ti ha visto in una regata. Se la si accetta, la barca diventa tua come le altre.
+- Due flussi di sorteggio separati: le scelte del giocatore non spostano la fortuna.
+
+**Frequenze di base contate prima** (30 semi): con 0,05 e 0,15 la sfortuna colpisce 41 volte i bravi e 69 i medi su 240 carriere ciascuno. Ha almeno un colpo di fortuna circa metà delle carriere.
+
+Le barche perse con reputazione ≥ 58 sono solo 7 su 346, perché lo zonale tiene la reputazione sotto 50: la soglia 58 indica chi va bene solo nel nazionale. Il C13 annunciato ad Ale (5-20% delle barche perse a chi andava bene, con «andava bene» = reputazione ≥ 58) fallirebbe quindi per costruzione. **Cambiato prima del lancio, e dichiarato:**
+
+| | Criterio | Soglia |
+|---|---|---|
+| C13 | la sfortuna esiste ma è rara: carriere di bravi e medi con almeno una barca tolta dalla sfortuna | tra 10% e 40% |
+| C15 | la fortuna esiste: carriere del medio con almeno un colpo di fortuna accettato | ≥ 25% |
+| C16 | un colpo solo non chiude la strada: barche di bravi e medi tolte dalla sfortuna (finite entro 3 anni dalla fine carriera esclusi) con un'offerta per merito sulla stessa barca o sopra nei 2 anni dopo | ≥ 70%, contandone almeno 30 |
+
+C9 (il Gennaker non arriva allo scarso, ≤ 10%) va ricontrollato: la fortuna può portarcelo. C1-C12 e C14 restano come nella sesta prova.
+
+**Griglia sui semi 1-200:** `p_sfortuna` {0,05; 0,10} × `p_fortuna` {0,15; 0,25}, consiglio 0,05 e 0,15 (il più raro). Poi conferme sui semi 201-400 e 401-600.
+
+### Revisione della settima prova e correzioni (13 dic, notte)
+Un revisore indipendente ha trovato due errori (i file `aperta9-caso-…` sono del codice di prima):
+- **C16 era vero grazie alla fortuna:** contava come «offerta per merito» anche l'offerta «la tua barca» arrivata dopo aver riavuto il Gennaker con la fortuna. Ora contano solo le offerte di squadra e di sponsor che non vengono dalla fortuna. Sui semi 1-30 il revisore misura 37%, non 68,5%.
+- **Fortuna su una barca già tua** (5% delle fortune): non dava niente ma contava per C15. Ora quella fortuna non arriva.
+
+Dichiarati: stabile e derivista non accettano mai la fortuna; una barca tolta e ripresa nello stesso anno conta come due periodi in C11; ogni sorteggio di sfortuna vale per tutti gli 8 profili dello stesso seme, quindi le unità indipendenti sono circa 400 per gruppo e C13 varia di ±4 punti fra un gruppo e l'altro. Si rifà tutto come `aperta10-caso-…`.
+
+### Esito della settima prova, codice corretto (`aperta10-caso-…`)
+Griglia 1-200: con `p_sfortuna` 0,05 passano 13 su 16, con 0,10 ne passano 12 (cade anche C11). Resta il consiglio: 0,05 e 0,15. Conferme (201-400; 401-600): **13 su 16**, su tutti e due i gruppi.
+- **C13 sì:** 20,2% (13,0%) delle carriere di bravi e medi perde una barca per sfortuna.
+- **C15 sì:** 56,9% (55,3%) delle carriere del medio ha un colpo di fortuna accettato. Fortune accettate per carriera: bravo 0,5-0,6, medio 0,7-0,8, scarso 0,9.
+- **C16 no:** dopo una barca tolta dalla sfortuna arriva un'offerta per merito sulla stessa barca o sopra nei 2 anni dopo nel **51,4%** (53,2%) dei casi, contro il 70% atteso. Secondo il revisore pesa soprattutto il Gennaker: chi lo perde riceve poche offerte per merito, perché lo zonale tiene la reputazione sotto 50.
+- C9 sì: Gennaker allo scarso 4,9-5,1% delle sue offerte (era 0%, ora c'è la fortuna). C11 sì (mediana 3). C14 no, come nella sesta prova. Lo scarso perde 0,7 barche per carriera: la fortuna gliele dà, e il merito gliele toglie.
