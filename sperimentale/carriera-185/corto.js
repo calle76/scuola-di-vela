@@ -99,7 +99,8 @@ function simula(seme, tipo, profilo, cfg) {
       const sponsor = k === 2 && r === 0;
       const soglia = sponsor ? 75 : r === 0 ? 65 : 55;
       const notato = r === 0 && fid && (titoloAnno[k - 1] === anno - 1 || Math.max(rep[k - 1][0], rep[k - 1][1]) >= (V2 && cfg.notato_rep !== undefined ? cfg.notato_rep : 80)); /* revisione: come la specifica; strada 1: soglia provabile */
-      const aperta = V2 && fid && portaAnno[k][r] === anno - 1; /* singole v2: la porta andata bene apre l'offerta */
+      const promessa = V2 && portaAnno[k][r] === anno - 1; /* singole v2: la porta andata bene apre l'offerta */
+      const aperta = promessa && (fid || (!!cfg.porta_affid && sub(16, anno, k, r)() < affid / 100)); /* Ale: con l'affidabilità bassa la promessa «potrebbe» non valere */
       const corso = V2 && reg[k][r] > 0 ? 5 : 0; /* singole v2: ruolo già corso su quella barca */
       const vOff = V2 && cfg.peso_sotto !== undefined ? Math.max(rep[k][r], 0.8 * rep[k][1 - r], cfg.peso_sotto * Math.max(rep[k - 1][0], rep[k - 1][1])) : visib(k, r); /* strada 1 (Ale): la barca sotto conta meno per le squadre */
       if (notato || aperta || vOff + corso + sub(1, anno, k, r).gauss(0, 8) >= soglia + extra) off.push({ k, r, tipo: sponsor ? 'sponsor' : 'squadra' });
@@ -149,7 +150,7 @@ function simula(seme, tipo, profilo, cfg) {
     if (V2) {
       /* porte: la prova di prima, più il prestito di prima solo verso l'alto; possono cadere su una tappa */
       if (ks < 2 && sub(20, anno)() < (cfg.p_porta !== undefined ? cfg.p_porta : 0.5)) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'porta', w: cfg.porta_tappa ? TAPPE[Math.floor(sub(30, anno, 1)() * 4)] : finestra(1) }); }
-      for (const k of [1, 2]) if (k > ks && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'porta', w: cfg.porta_tappa ? TAPPE[Math.floor(sub(30, anno, 2, k)() * 4)] : finestra(2, k) });
+      for (const k of [1, 2]) if (k > ks && !(cfg.una_porta && sing.some((x) => x.tipo === 'porta')) && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'porta', w: cfg.porta_tappa ? TAPPE[Math.floor(sub(30, anno, 2, k)() * 4)] : finestra(2, k) });
       /* albo: trofeo sulla barca della stagione, nell'altro ruolo dove c'è, mai su una tappa */
       const LIBERE = [1, 3, 5, 6, 8, 10];
       if (sub(23, anno)() < 0.4) { const ra = ks > 0 ? 1 - rr : 0; sing.push({ k: ks, r: ra, tipo: 'albo', w: LIBERE[Math.floor(sub(30, anno, 3)() * LIBERE.length)] }); }

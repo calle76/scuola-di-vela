@@ -31,7 +31,7 @@
   const RIVALI_SINGOLA = 5; /* come corto.js: regata singola da 6 barche */
   const PROFILI = ['ambizioso', 'audace', 'prudente', 'stabile', 'completista', 'curioso', 'caso', 'derivista'];
   const TIPI = ['bravo', 'medio', 'scarso'];
-  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600 */
+  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600 */
 
   function corsa(bravure, rng, nRegate) {
     const tot = bravure.map(() => 0);
@@ -143,7 +143,9 @@
         const soglia = sponsor ? 75 : r === 0 ? 65 : 55;
         const titolo = titoloAnno[k - 1] === anno - 1, famoso = Math.max(rep[k - 1][0], rep[k - 1][1]) >= (V2 && cfg.notato_rep !== undefined ? cfg.notato_rep : 80);
         const notato = r === 0 && fid && (titolo || famoso);
-        const aperta = V2 && fid && portaAnno[k][r] === anno - 1;
+        const promessa = V2 && portaAnno[k][r] === anno - 1;
+        const aperta = promessa && (fid || (!!cfg.porta_affid && sub(16, anno, k, r)() < affid / 100));
+        if (promessa && !fid) scrivi(aperta ? `Hai mollato, ma chi ti ha visto vincere la regata di prova ${sul(k)} si fida lo stesso: la promessa vale.` : `La promessa del posto ${sul(k)} da ${RUOLO[r]} non è mantenuta: hai mollato, e non si fidano.`, aperta ? 1 : 2);
         const corso = V2 && reg[k][r] > 0 ? 5 : 0;
         const vOff = V2 && cfg.peso_sotto !== undefined ? Math.max(rep[k][r], 0.8 * rep[k][1 - r], cfg.peso_sotto * Math.max(rep[k - 1][0], rep[k - 1][1])) : visib(k, r);
         const perche = notato ? (titolo ? `hai vinto il titolo ${del(k - 1)} l'anno scorso` : `sei fra i più conosciuti ${del(k - 1)}`)
@@ -196,7 +198,7 @@
       if (V2) {
         /* porte: la prova di prima, più il prestito di prima solo verso l'alto; possono cadere su una tappa */
         if (ks < 2 && sub(20, anno)() < (cfg.p_porta !== undefined ? cfg.p_porta : 0.5)) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'porta', w: cfg.porta_tappa ? TAPPE[Math.floor(sub(30, anno, 1)() * 4)] : finestra(1) }); }
-        for (const k of [1, 2]) if (k > ks && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'porta', w: cfg.porta_tappa ? TAPPE[Math.floor(sub(30, anno, 2, k)() * 4)] : finestra(2, k) });
+        for (const k of [1, 2]) if (k > ks && !(cfg.una_porta && sing.some((x) => x.tipo === 'porta')) && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'porta', w: cfg.porta_tappa ? TAPPE[Math.floor(sub(30, anno, 2, k)() * 4)] : finestra(2, k) });
         /* albo: trofeo sulla barca della stagione, nell'altro ruolo dove c'è, mai su una tappa */
         const LIBERE = [1, 3, 5, 6, 8, 10];
         if (sub(23, anno)() < 0.4) { const ra = ks > 0 ? 1 - rr : 0; sing.push({ k: ks, r: ra, tipo: 'albo', w: LIBERE[Math.floor(sub(30, anno, 3)() * LIBERE.length)] }); }
@@ -219,7 +221,7 @@
         if (qui.length) {
           const vale = (x) => ` **A cosa serve:** solo alla tua reputazione ${sul(x.k)} da ${RUOLO[x.r]}, che decide le offerte dell'anno dopo; pesa la metà di una tappa, e se va male la abbassa. Non è più facile di una tappa: i rivali sono dello stesso campionato.`;
           const premio = cfg.porta_premio || 2;
-          const causeS = qui.map((x) => x.tipo === 'porta' ? `Porta: una barca ${del(x.k)} ti invita a una regata di prova, da ${RUOLO[x.r]}${reg[x.k][x.r] === 0 ? ' (la prima volta in questo ruolo lassù)' : ''}. **Se arrivi fra i primi ${premio} su 6, l'anno prossimo il posto ${sul(x.k)} da ${RUOLO[x.r]} è tuo.** Contro rivali ${del(x.k)}, più forti di quelli che conosci.`
+          const causeS = qui.map((x) => x.tipo === 'porta' ? `Porta: una barca ${del(x.k)} ti invita a una regata di prova, da ${RUOLO[x.r]}${reg[x.k][x.r] === 0 ? ' (la prima volta in questo ruolo lassù)' : ''}. **Se arrivi fra i primi ${premio} su 6, l'anno prossimo il posto ${sul(x.k)} da ${RUOLO[x.r]} è tuo.** Contro rivali ${del(x.k)}, più forti di quelli che conosci.${ks > 0 && mia[ks] ? ' Se per questa molli la tua barca, chi ti promette il posto potrebbe non fidarsi.' : ''}`
             : x.tipo === 'fortuna' ? `Fortuna: un ${RUOLO[x.r]} ${del(x.k)} si è ritirato all'improvviso e serve qualcuno per una regata: chiamano te. Non è merito tuo, è un colpo di fortuna. **Se arrivi fra i primi ${premio} su 6, l'anno prossimo il posto ${sul(x.k)} da ${RUOLO[x.r]} è tuo.** Non cade nel giorno di una tappa.`
             : x.tipo === 'albo' ? `Albo: il trofeo ${del(x.k)}, da ${RUOLO[x.r]}${x.r !== rr ? `, l'altro ruolo, senza lasciare la stagione${reg[x.k][x.r] === 0 ? ' (la prima volta)' : ''}` : ''}. **Se lo vinci, va nell'albo e nel curriculum.** Non cade mai nel giorno di una tappa.`
             : (x.tipo === 'prova' ? `Una barca ${del(x.k)} ti invita a una regata di prova, da ${RUOLO[x.r]}: ti hanno notato.`
