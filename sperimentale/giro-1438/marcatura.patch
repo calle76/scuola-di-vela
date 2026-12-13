@@ -1,0 +1,42 @@
+diff --git a/tests/collaudo_marcatura.py b/tests/collaudo_marcatura.py
+index 3f42f3a..0a7695f 100644
+--- a/tests/collaudo_marcatura.py
++++ b/tests/collaudo_marcatura.py
+@@ -25,7 +25,7 @@
+ import asyncio, json, os, pathlib, statistics, sys
+ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parents[1]
+-BASE = (ROOT / "index.html").as_uri()
++BASE = pathlib.Path(os.environ.get("GIOCO", ROOT / "index.html")).as_uri()   # GIOCO: un'altra copia del gioco (controprove di K1T)
+ BR = os.environ.get("BROWSER", "chromium")
+ LUNGO = "--lungo" in sys.argv
+ PARTE = sys.argv[1] if len(sys.argv) > 1 else "banco"
+@@ -228,6 +228,28 @@ async def altri():
+         msg = f"K2 regate prima dell'ultima identiche con e senza marcatura {uguali} su {tot}; ultime regate senza marcatore identiche {uguali2} su {tot2}"
+         if BR == "chromium": chk(tot == 15 and uguali == 15 and uguali2 == tot2 and (tot2 >= 20 or tot2 == 0), msg + ("" if tot2 else " (banco non lanciato in questa cartella: la seconda metà si controlla dopo «banco»)"))
+         else: print(f"RIPORTATO ({BR}) " + msg, flush=True)
++        # K1T (14 dic 2026, dubbio della voce 170): K1 sta nel banco di 36 minuti, fuori dai giri. La scelta dipende solo dalla classifica prima dell'ultima regata,
++        # quindi si prova anche «a tavolino»: classifiche inventate (semi fissi; arrivi con pari tempo, non arrivati e penalità), marcaScelta del gioco contro
++        # marcatore() riscritto qui. Soglie scritte prima: 0 scelte diverse; almeno 300 tornei con 2 o più candidati a distanze diverse, 100 con uno solo, 100 senza.
++        # Controprove (sul PC, GIOCO=copia): «il candidato più lontano» e «senza candidati marca la barca 1» devono dare scelte diverse.
++        import random as _rnd
++        rg = _rnd.Random(7101); casi = []
++        for _ in range(1500):
++            nb = rg.choice([4, 6]); ris = []
++            for k in range(3):
++                r = []
++                for i in range(nb):
++                    fin = None if rg.random() < 0.05 else 300 + 10 * rg.randrange(nb + 2)
++                    r.append({"fin": fin, "pp": 1 if rg.random() < 0.1 else 0})
++                ris.append(r)
++            casi.append([nb, ris])
++        ctx, pg, errs = await pagina(b); await apri(pg, 3601)
++        scelte = await pg.evaluate("""(casi) => casi.map(([nb, ris]) => { const T = torNuovo(null, nb - 1); T.n = 4; T.ris = ris; return marcaScelta(T) + 1; })""", casi)
++        await ctx.close()
++        diverse = [k for k, (c, g) in enumerate(zip(casi, scelte)) if marcatore(c[1]) != g]
++        nc = [candidati(c[1]) for c in casi]; due = sum(len(set(x)) >= 2 for x in nc); uno = sum(len(x) == 1 for x in nc); zero = sum(not x for x in nc)
++        chk(not diverse and due >= 300 and uno >= 100 and zero >= 100 and not errs,
++            f"K1T scelta a tavolino: {len(diverse)} diverse su {len(casi)} tornei {diverse[:3]}; candidati a distanze diverse {due}, uno solo {uno}, nessuno {zero}; errori {errs[:1]}")
+         # K7 Coach spento: 5 ultime regate costruite con il marcatore
+         off = 0; righe_ok = 0
+         for sd in range(3401, 3406):
