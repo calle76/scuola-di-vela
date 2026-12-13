@@ -54,6 +54,8 @@ async def main():
             print(f"   prua quando la rotazione si ferma, meno bolina: oltre + 15° {fo} ({100 * fo / len(v):.1f}%), mediana {fe[len(fe) // 2]:.1f}°, "
                   f"95° percentile {fe[int(len(fe) * 0.95)]:.1f}°, massimo {fe[-1]:.1f}°")
             if nome.startswith("conferma"): esito = oltre <= 0.05 * len(v)
+            if nome.startswith("conferma"):   # 14 dic 2026: tetto del fallimento noto (tests/fallimenti_noti.txt), scelto da Claude sopra la storia (15-17% fino alla 1.1.2; 14,9% Chromium e 10,6% Firefox nel giro 49126210590): prima il noto accettava qualunque numero. La soglia del collaudo resta il 5%
+                print("TETTO DEL NOTO (conferma oltre + 15° al più il 20%): " + ("rispettato" if oltre <= 0.20 * len(v) else "SUPERATO"))
         misurate = sum(len(v) for v in gruppi.values())
         print(f"regate con tutte le barche arrivate: {arrivi} su {n}; errori della pagina: {errori[:2]}")
         ok = esito and misurate > 0 and not errori

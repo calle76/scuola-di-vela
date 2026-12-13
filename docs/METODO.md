@@ -381,3 +381,6 @@ Il prototipo di carta riscrive `corto.js` a passi: il confronto di tutte le carr
 
 ## Il giocatore automatico deve poter usare quello che si misura (voce 185, 13 dicembre 2026, sera)
 S2 («osare rende») non passava con nessuna variante: il medio «ambizioso» vuole solo il timone e rifiutava il 70% delle porte vinte (da prodiere), quindi il premio non arrivava mai. Trovato solo seguendo le carriere una per una, dopo tre giri di varianti. Applicato: prima di misurare un premio, si conta su pochi semi quante volte il profilo scelto lo raccoglie davvero; se lo rifiuta per costruzione, si cambia profilo prima di guardare i risultati.
+
+## Il giro automatico della notte si legge anche se non l'abbiamo lanciato noi (14 dicembre 2026, notte)
+Il giro completo partito da solo il 13 dic alle 15.12 (49126210590) era rosso e nessuno l'aveva letto: tre confronti al bit in Firefox (cambio voluto della 1.4.32, dichiarato a mano fino alla 1.4.35 e poi dimenticato) e `suoni_stereo` in Chromium. Applicato: a inizio sessione `gh run list --workflow collaudi.yml -L 3`, e un giro rosso si legge per intero prima di cominciare; un cambio al bit voluto si chiude spostando subito il riferimento del collaudo, non ridichiarandolo a ogni versione. Con `leggi_giro.sh` un nome di cartella già usato mescola i registri di due giri: nome sempre nuovo (giro e data).

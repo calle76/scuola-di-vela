@@ -18,10 +18,14 @@ E2 passo di simulazione
 ~~ collaudo_riquadro_bandiere.py | tutti | Q7: costo del disegno misurato con l'orologio (3,8% sul PC in Firefox, OK su GitHub)
 Q7 costo del disegno
 
-== collaudo_virate2.py | chromium | avversari oltre la bolina + 15° sopra la soglia del 5%, noto dalla 1.0.31 (quasi tutte manovre volute della guida); numeri della 1.1.2
+== collaudo_virate2.py | chromium | avversari oltre la bolina + 15° sopra la soglia del 5%, noto dalla 1.0.31 (quasi tutte manovre volute della guida); dal 14 dic 2026 con un tetto del 20% nella conferma e tutte le regate arrivate senza errori (prima accettava qualunque numero)
+TETTO DEL NOTO (conferma oltre + 15° al più il 20%): rispettato
+regate con tutte le barche arrivate: 120 su 120; errori della pagina: []
 ESITO: FALLITO
 
-== collaudo_virate2.py | firefox | avversari oltre la bolina + 15° sopra la soglia del 5%, noto dalla 1.0.31 (quasi tutte manovre volute della guida); numeri della 1.1.2
+== collaudo_virate2.py | firefox | avversari oltre la bolina + 15° sopra la soglia del 5%, noto dalla 1.0.31 (quasi tutte manovre volute della guida); dal 14 dic 2026 con un tetto del 20% nella conferma e tutte le regate arrivate senza errori (prima accettava qualunque numero)
+TETTO DEL NOTO (conferma oltre + 15° al più il 20%): rispettato
+regate con tutte le barche arrivate: 120 su 120; errori della pagina: []
 ESITO: FALLITO
 
 ~~ collaudo_coach.py (regate lunghe) | tutti | E2: costo del passo misurato con l'orologio (+6,2% su GitHub in Chromium, 21 nov 2026; sul PC entro la soglia)
