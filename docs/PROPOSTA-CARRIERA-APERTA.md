@@ -66,7 +66,7 @@ Come nella prima forma (§3.3 lì): prodiere e timoniere sulle barche a due; il 
 | N3 | **Nessuna strategia deve vincere sempre** (per esempio «accetta sempre la barca più grande»). | grosso | Costi veri (reputazione che cala, calendario, posto perso dopo un anno) e misura con i profili (C4) |
 | N4 | **Senza meta ci si perde.** | medio | Obiettivi scelti (§3.7) e Coach che li propone |
 | N5 | **Il tempo di Ale e Lucio.** Un anno pieno di offerte accettate può durare troppo. | medio | Tetto di finestre a carico del giocatore (C7) |
-| N6 | **La carriera finisce?** Prima il traguardo era il Gennaker da timoniere; ora non c'è. | medio | Decisione di Ale (§9): mai, oppure un ritiro dopo un numero di anni, con il riassunto |
+| N6 | **La carriera finisce? E dopo il Gennaker?** Prima il traguardo era il Gennaker da timoniere; ora non c'è una cima: la carriera continua fra tutte le barche e i ruoli, con obiettivi, titoli e rivali. Una barca nuova (per esempio una a tre, §9 punto 4b) si aggiunge dopo come altre offerte, senza ridisegnare niente | medio | Decisione di Ale (§9): mai, oppure un ritiro dopo un numero di anni, con il riassunto |
 | N7 | **I rivali cambiano barca anche loro**, altrimenti il mondo è finto (il giocatore è l'unico che si muove). La storia deve seguirli. | medio | Stesse regole d'offerta per i rivali «a numeri»; la storia (voce 101) li ritrova su un'altra barca |
 | N8 | **Salvataggi e codice dell'amico:** lo stato cresce (mondo di tutte le barche, calendario, offerte aperte). | medio | Formato nuovo una volta sola; i file vecchi andranno rifatti (già detto nella prima forma) |
 | N9 | **Collaudi:** carriere tutte diverse sono più difficili da provare. | medio | Seme della carriera fisso nei collaudi; il simulatore «a numeri» come banco (voce 166) |
@@ -104,6 +104,8 @@ I profili sono nostri: una strategia che nessun profilo prova non viene misurata
 
 ## 8. Domande per il velista (in aggiunta a D1-D4)
 
+**Ale (13 dic sera): sulla carriera non ci si aspettano risposte dal velista** (non ha una carriera vera e completa). Le domande restano nel questionario, ma la voce non le aspetta: si risponde con le fonti scritte (F200-F205) e con altre ricerche.
+
 - D5 Come arrivano le chiamate a un giovane: chi chiama e quanto tempo prima della regata?
 - D6 Si corrono due classi diverse nello stesso anno? Le date si scontrano spesso?
 - D7 Una regata andata male su una barca più grande chiude le porte, o conta poco?
@@ -113,7 +115,7 @@ I profili sono nostri: una strategia che nessun profilo prova non viene misurata
 1. ~~L'idea~~: **sì** (Ale, 13 dic), nella forma aperta (Ale, 13 dic sera).
 2. **Il ruolo di prodiere** giocabile. Consiglio: sì.
 3. **Il compagno:** lo scegli tu, o lo danno la squadra o lo sponsor. Consiglio: viene con l'offerta (la squadra ha già il suo); se resti in una squadra e il compagno se ne va, scegli fra due.
-4. **Tattica:** quarta barca o ruolo dentro le barche a tre.
+4. **Tattica** (Ale, 13 dic sera: «rientra nel Gennaker?»): **(a) dentro il Gennaker**: sulle barche a due da campionato la tattica la fa di solito il prodiere (F205), quindi il prodiere del Gennaker è anche il tattico (chiama i salti di vento, il lato, le precedenze) e il timoniere timona; nessuna barca nuova, la fisica è quella del Gennaker. **(b) una barca a tre dopo**, col tattico in mezzo (F205), da fare da zero. Consiglio: (a), perché usa quello che il gioco ha già (vento sul campo, giuria, rivali che marcano) e non chiede un'altra barca; la (b) resta possibile come barca in più.
 5. **Quali barche sono costose** (con sponsor). Consiglio: Gennaker e Tattica; il Fiocco con squadre e circoli.
 6. **La carriera finisce?** Consiglio: no, ma a fine di ogni anno c'è il riassunto; un ritiro con l'albo dopo 15 anni, solo se si vuole.
 7. **Obiettivi scelti dal giocatore** (§3.7). Consiglio: sì.
