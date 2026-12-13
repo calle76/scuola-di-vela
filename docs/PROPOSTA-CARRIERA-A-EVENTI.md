@@ -43,6 +43,13 @@ Sulle barche a due, prima **prodiere**, poi **timoniere**:
 - Lo sponsor continua a decidere: **la barca principale cambia quando uno sponsor della barca dopo ti prende da timoniere** (oggi «lo sponsor decide il livello», §3; cambia il nome, non la sostanza). Le prove e le sostituzioni servono ad arrivarci preparati e a farti notare.
 - La barca di prima non sparisce: resta aperta per trofei e allenamenti.
 
+### 3.4b Dove si va dopo un evento (Ale, 13 dic: «poi dove vado? torno da dove ero partito?»)
+1. **Rifiuti tutto:** è la carriera di oggi; il Fiocco arriva con lo sponsor al gradino 4. Gli eventi non sono mai obbligatori.
+2. **Prova, prodiere, tappa sulla barca più grande: è un prestito.** Finito l'evento torni alla tua barca e al tuo posto nel circuito; il solo costo è la tappa saltata, se era nella stessa settimana. Guadagni righe nel curriculum di quella barca e ti fai notare: dopo una prova buona lo sponsor della barca dopo può chiamarti già dal **gradino 3** invece del 4 (numero da misurare con E1).
+3. **Sostituzione di una stagione:** la tua barca resta ferma. A fine stagione, se arriva un contratto sulla barca nuova scegli tu se restare; se no torni **nel circuito in cui eri** (non hai perso il posto giocando male).
+4. **Il passaggio vero** è solo il contratto da timoniere sulla barca nuova: si riparte dal suo zonale, come oggi; la barca di prima resta aperta per trofei e allenamenti; a contratto finito senza offerte si torna giù (`CARRIERA.md` §3, resta).
+5. **Il contratto si può rifiutare** per restare (per esempio per vincere la finale prima di salire); l'offerta non resta: la stagione dopo serve di nuovo il gradino.
+
 ### 3.5 Un mare solo
 Se le barche convivono nella stessa stagione, il mare è uno solo: stesse giornate di vento e, quando arrivano, stesse onde su tutte le barche. Le onde (88) entrano **quando entra la prima barca che plana** (il Gennaker), e allora su tutte insieme; prima non servono (`PROPOSTA-ONDE-PASSO-F.md`, Esito: su Deriva bolina −1/−4%, poppa quasi uguale). Se il Fiocco nel gioco planasse davvero (oggi no), si ripete il banco con la sua barca.
 
@@ -104,4 +111,4 @@ Il resto della fase 7 (tappe b-e della carriera, storia, domanda del Coach) non 
 
 ## 11. Di chi sono le idee
 
-**Di Ale:** la chiamata dello sponsor sul Fiocco; infortunio, ritiro, squadra da allargare; lasciare il torneo o accettare; l'allenamento se non ci si sente pronti; timoniere al Gennaker; il compagno scelto o assegnato da Coach o sponsor; un mare con le onde per tutti. **Aggiunte di Claude:** prodiere prima di timoniere come gradino; eventi nati da fatti contati e spiegati; il tetto agli eventi e il costo di saltare una tappa; rifiutare non chiude; curriculum per barca e ruolo; la barca di prima resta aperta; l'evento «il compagno cambia»; Tattica come barca o come ruolo; la simulazione «a numeri» con E1-E6; il conto del costo di cambiare adesso.
+**Di Ale:** la chiamata dello sponsor sul Fiocco; infortunio, ritiro, squadra da allargare; lasciare il torneo o accettare; l'allenamento se non ci si sente pronti; timoniere al Gennaker; il compagno scelto o assegnato da Coach o sponsor; un mare con le onde per tutti. **Aggiunte di Claude:** le regole del ritorno (§3.4b: prestito, sostituzione, chiamata anticipata al gradino 3, contratto rifiutabile); prodiere prima di timoniere come gradino; eventi nati da fatti contati e spiegati; il tetto agli eventi e il costo di saltare una tappa; rifiutare non chiude; curriculum per barca e ruolo; la barca di prima resta aperta; l'evento «il compagno cambia»; Tattica come barca o come ruolo; la simulazione «a numeri» con E1-E6; il conto del costo di cambiare adesso.
