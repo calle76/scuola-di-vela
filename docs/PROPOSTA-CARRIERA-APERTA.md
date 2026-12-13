@@ -113,7 +113,7 @@ I profili sono nostri: una strategia che nessun profilo prova non viene misurata
 ## 9. Le decisioni, una per volta
 
 1. ~~L'idea~~: **sì** (Ale, 13 dic), nella forma aperta (Ale, 13 dic sera).
-2. **Il ruolo di prodiere** giocabile. Consiglio: sì.
+2. **Il ruolo di prodiere — deciso (Ale, 13 dic notte: «A»): giocabile.** Da prodiere regoli il fiocco in bolina e lo spinnaker o il gennaker in poppa, e sposti il peso; il timoniere-computer timona e regola la randa (F206). Sul Gennaker il prodiere ha la tattica generale e i salti di vento, il timoniere-computer quella barca contro barca (F206 corregge in parte F205: dipende dall'equipaggio).
 3. **Il compagno:** lo scegli tu, o lo danno la squadra o lo sponsor. Consiglio: viene con l'offerta (la squadra ha già il suo); se resti in una squadra e il compagno se ne va, scegli fra due.
 4. **Tattica — decisa (Ale, 13 dic sera: «Si ok»): (a), dentro il Gennaker.** (Ale: «rientra nel Gennaker?»): **(a) dentro il Gennaker**: sulle barche a due da campionato la tattica la fa di solito il prodiere (F205), quindi il prodiere del Gennaker è anche il tattico (chiama i salti di vento, il lato, le precedenze) e il timoniere timona; nessuna barca nuova, la fisica è quella del Gennaker. **(b) una barca a tre dopo**, col tattico in mezzo (F205), da fare da zero. Consiglio: (a), perché usa quello che il gioco ha già (vento sul campo, giuria, rivali che marcano) e non chiede un'altra barca; la (b) resta possibile come barca in più.
 5. **Quali barche sono costose** (con sponsor). Consiglio: Gennaker e Tattica; il Fiocco con squadre e circoli.
