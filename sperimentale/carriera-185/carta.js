@@ -160,7 +160,7 @@
         if (top < 2 && !mia[kf]) {
           const rf = sub(15, anno)() < 0.5 ? 0 : 1;
           off.push({ k: kf, r: rf, tipo: kf === 2 && rf === 0 ? 'sponsor' : 'squadra', fortuna: true });
-          cause.push(`Fortuna: un ${RUOLO[rf]} ${del(kf)} si è ritirato all'improvviso e chiamano te. Non è merito tuo: la barca è sopra quelle che hai provato.`);
+          cause.push(`Fortuna: un ${RUOLO[rf]} ${del(kf)} si è ritirato all'improvviso e chiamano te. Non è merito tuo, è un colpo di fortuna: i rivali lassù sono più forti di quelli che conosci.`);
         }
       }
       off.forEach((o) => R.offerte.push({ ...o, anno }));
