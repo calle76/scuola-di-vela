@@ -36,7 +36,7 @@ Ogni evento si può **accettare, rifiutare** o accettare dopo **un allenamento**
 Sulle barche a due, prima **prodiere**, poi **timoniere**:
 - **Da prodiere** regoli il fiocco (e dopo il gennaker), il timone lo tiene un compagno guidato dal computer. È il modo di insegnare il fiocco senza dare tutto insieme, e si può sbagliare senza perdere la barca.
 - **Da timoniere** tieni timone e randa e **comandi** il compagno: tasti per «cazza», «lasca», «pronti a virare». Il compagno ha un carattere e una bravura come i rivali (voce 82), e la sincronia conta (un comando dato tardi costa).
-- Il **fiocco automatico** resta come aiuto da togliere, come gli altri aiuti del gioco (principio 3). Da verificare con una fonte: il fiocco autovirante esiste, soprattutto sulle barche a chiglia; sulle derive da regata a due lo regola il prodiere.
+- **Un solo modello, non due versioni** (Ale, 13 dic: «se si accetta il fiocco automatico si esclude il team»): il fiocco lo regola **sempre il compagno**. Il «fiocco automatico» diventa l'aiuto **«compagno che fa da solo»** (principio 3): acceso, il compagno regola bene senza comandi; spento, regola solo quando glielo dici, e un comando tardi costa. Da prodiere il contrario: il fiocco è tuo, il timone del compagno. Da verificare con una fonte: il fiocco autovirante esiste, soprattutto sulle barche a chiglia; sulle derive da regata a due lo regola il prodiere.
 
 ### 3.4 Il curriculum, lo sponsor, il passaggio
 - Il curriculum resta a quattro valori (`CARRIERA.md` §5), **uno per barca e per ruolo**: prodiere sul Fiocco e timoniere sul Fiocco sono due righe.
@@ -86,7 +86,7 @@ Le soglie sono stime di gusto, non da una fonte: le fissa Claude e le dichiara; 
 ## 9. Le decisioni, una per volta
 
 1. **L'idea**: una carriera con più barche e gli eventi al posto dei livelli in fila. Sì o no.
-2. **Il ruolo di prodiere** giocabile (consiglio: sì, è la parte più nuova) o solo il timoniere col compagno.
+2. **Il ruolo di prodiere** (idea di Claude, non di Ale) giocabile (consiglio: sì, è la parte più nuova) o solo il timoniere col compagno.
 3. **Il compagno**: lo scegli tu, o lo danno il Coach o lo sponsor (consiglio: lo dà lo sponsor, e quando cambia scegli fra due).
 4. **Tattica**: resta come quarta barca o diventa un ruolo (il tattico) dentro le barche a tre.
 
@@ -101,3 +101,7 @@ Decisioni di oggi che cambierebbero (`DECISIONI.md`): «i livelli si aprono uno 
 5. Tattica secondo la decisione 4.
 
 Il resto della fase 7 (tappe b-e della carriera, storia, domanda del Coach) non cambia ordine: gli eventi ci si appoggiano.
+
+## 11. Di chi sono le idee
+
+**Di Ale:** la chiamata dello sponsor sul Fiocco; infortunio, ritiro, squadra da allargare; lasciare il torneo o accettare; l'allenamento se non ci si sente pronti; timoniere al Gennaker; il compagno scelto o assegnato da Coach o sponsor; un mare con le onde per tutti. **Aggiunte di Claude:** prodiere prima di timoniere come gradino; eventi nati da fatti contati e spiegati; il tetto agli eventi e il costo di saltare una tappa; rifiutare non chiude; curriculum per barca e ruolo; la barca di prima resta aperta; l'evento «il compagno cambia»; Tattica come barca o come ruolo; la simulazione «a numeri» con E1-E6; il conto del costo di cambiare adesso.
