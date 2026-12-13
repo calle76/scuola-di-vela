@@ -188,3 +188,53 @@ Criteri e soglie restano gli stessi. La griglia sui semi 1-200 è quella della s
 - **Ora il bravo sale davvero:** timoniere sul Fiocco dal terzo-quarto anno, offerte sul Gennaker quasi ogni anno dal sesto. La seconda metà di C2 manca solo perché la soglia parte dal terzo anno, e il Gennaker arriva dal quinto.
 - **Chi sale sempre vince poco:** 0,7 titoli in 10 anni contro i 4,6 del derivista. Ogni barca nuova riparte dallo zonale, e salire appena si può non lascia il tempo di vincere. Il gioco ha la scelta che voleva Ale («completare vuol dire rifiutare»), ma nessun profilo prova la strada intermedia: salire, fermarsi a vincere, poi salire ancora.
 - **La prima metà di C2** (offerte, rapporto 2) va contro C5: circolo, bisogno sul Fiocco e trofei arrivano anche allo scarso (3,7 offerte all'anno).
+
+### Seconda revisione (13 dic, notte) e correzioni
+
+Un revisore indipendente ha controllato le modifiche della terza prova. Ha trovato a posto a1, a2, a3, i numeri a caso e i conteggi di C2 e C5. Ha segnalato due cose, corrette prima di rifare griglia e conferme:
+- **a1 durava per sempre:** un titolo o una reputazione di 80 portavano l'offerta da timoniere ogni anno, anche anni dopo aver lasciato la barca (16% delle offerte a1 sui semi 1-20). Ora contano solo per chi su quella barca **ha corso l'anno prima**, e il titolo deve essere **dell'anno prima**.
+- **a2 mancava nelle finali:** ora anche in finale la reputazione del prodiere segue la regata rifatta con la sua bravura. Il titolo resta quello della regata vera. Prima in finale la reputazione di 100 arrivava a chiunque vincesse il titolo; ora a un prodiere arriva se ha vinto la regata rifatta.
+
+Le prove precedenti con a1 e a2 (`aperta3-a-…`, compresa quella sui semi 401-600) sono del codice di prima. Si rifanno la griglia sui semi 1-200, la conferma sui 201-400 e una seconda conferma sui 401-600.
+
+## Quarta prova: il posto (Ale, 13 dic notte: «appartengo a quel tipo di barca finché me lo merito»; «Si si certo»), scritta prima di lanciare
+
+**Perché.** Senza il posto, per restare sul Fiocco l'offerta deve arrivare di nuovo ogni anno, con un sorteggio. Misura (copia del programma, terza prova): dopo un anno da timoniere sul Fiocco il bravo resta senza posto sopra la Deriva nel 15% dei casi, il medio nel 37%. Un quarto di quei bravi aveva una reputazione di 58 o più: l'hanno perso per sfortuna.
+
+**Le regole nuove (`cfg.vposto`, sopra la terza prova corretta):**
+- **Il posto:** quando il giocatore accetta un'offerta di squadra o di sponsor (anche quella di a1), quella barca e quel ruolo diventano **il suo posto**. Al massimo un posto per barca.
+- **Si entra conosciuti:** chi prende un posto parte, su quella barca e in quel ruolo, con la reputazione pari alla visibilità che gli ha portato l'offerta (prima partiva da zero).
+- **Rinnovo:** a fine anno il posto resta se la reputazione su quella barca e in quel ruolo è **almeno 45** (`soglia_resta`). Si entra da 55-65 e si esce sotto 45: una stagione storta non basta per uscire, perché la reputazione si muove del 30% a torneo.
+- **L'anno dopo** chi ha il posto riceve a inizio anno l'offerta «posto» (causa: rinnovo e reputazione), senza sorteggio. Se il profilo non la sceglie, il posto si perde («lasciato»). Le offerte di squadra per quella barca e quel ruolo non servono più, ma possono arrivare quelle per l'altro ruolo o per le altre barche.
+- **I prestiti:** bisogno, trofei e prove non toccano il posto. Saltare una tappa della propria barca costa come prima (iscritti + 1).
+- **La rete sotto:** il circolo della Deriva resta per tutti, ogni anno.
+
+**Criteri nuovi** (soglie scritte prima; C1-C9 si riportano come sempre, e C2 resta fuori soglia per decisione di Ale):
+
+| | Criterio | Soglia |
+|---|---|---|
+| C10 | **Chi merita resta:** posti con reputazione ≥ 45 a fine anno rinnovati, tolti quelli lasciati per scelta | 100%. **Per costruzione: controlla solo il codice** |
+| C11 | **Si resta davvero:** bravo, con un posto da timoniere su Fiocco o Gennaker, anni di fila su quella barca e in quel ruolo; una salita di barca chiude il conto senza essere una perdita | mediana ≥ 3 anni |
+| C12 | **Non è un posto a vita:** posti di chi finisce negli ultimi 3 del suo circuito per 2 anni di fila, perduti entro la fine del secondo anno | ≥ 80%, contando almeno 30 casi |
+| C13 | **La sfortuna non butta fuori:** posti perduti con una reputazione ≥ 58 all'inizio dell'anno della perdita (il valore che senza il posto faceva perdere un quarto dei bravi) | ≤ 5% dei posti perduti |
+
+Griglia sui semi 1-200: la scelta della terza prova corretta, con `soglia_resta` 40 o 45 (consiglio 45). Conferme sui semi 201-400 e 401-600.
+
+### Esito delle correzioni della seconda revisione (`aperta4-…`)
+La scelta resta la stessa (8 su 9). Nelle conferme C2 vale 1,51 su tutti e due i gruppi (Gennaker al bravo 58,0% e 56,8%); gli altri criteri restano come prima.
+
+### Esito della quarta prova, il posto (`aperta5-posto-…`)
+Griglia sui semi 1-200: `soglia_resta` 40 e 45 passano gli stessi 10 criteri su 13, quindi resta il consiglio, 45. Conferme sui semi 201-400 e 401-600 (i numeri tra parentesi sono del secondo gruppo):
+
+| | Criterio | Misurato | Soglia | |
+|---|---|---|---|---|
+| C10 | chi merita resta | 6600 su 6600 (6741 su 6741) | 100% | per costruzione |
+| C11 | anni di fila del bravo al timone | mediana **2** (25%: 1, 75%: 3) | ≥ 3 | **no** |
+| C12 | non è un posto a vita | 99,3% su 149 casi (100% su 132) | ≥ 80% | sì |
+| C13 | la sfortuna non butta fuori | **15,0%** dei posti perduti (16,3%) partivano da 58 o più | ≤ 5% | **no** |
+
+C1-C9 come nella terza prova; C2 vale 1,54 e il Gennaker arriva al bravo nel 66% degli anni (era il 58%).
+
+**Perché C11 e C13 non passano:**
+- **C11:** dei 947 posti da timoniere del bravo, 542 finiscono perché il giocatore **sale** di barca, 280 arrivano a fine carriera, 87 sono lasciati e solo 38 **perduti** (4%). Il bravo il posto lo tiene, ma lo lascia per salire, perché tutti i profili salgono appena possono: nessuno prova a restare finché vince.
+- **C13:** l'errore è nelle regole scritte da Claude. La reputazione si sposta del 30% a ogni torneo, e in un anno ci sono 4-5 tornei: una sola stagione la porta circa tre quarti della strada verso il nuovo valore. Chi entra a 65 e fa una stagione mediocre nello zonale (prestazione massima 50) esce già dopo un anno. La frase «una stagione storta non basta» era falsa, e lo si poteva calcolare prima: 1 − 0,7⁴ ≈ 0,76.

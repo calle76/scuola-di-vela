@@ -357,3 +357,6 @@ Nella simulazione della carriera aperta la regola dell'allenamento, che sembrava
 
 ## Il revisore prima di fidarsi dei numeri (voce 185, 13 dicembre 2026, notte)
 Un revisore indipendente sul codice della simulazione ha trovato i numeri a caso del mondo legati alle scelte del giocatore (i profili non correvano nello stesso mondo) e un criterio diventato vero per costruzione con la regola nuova (C7 col tetto 28). La griglia già lanciata è stata fermata e rifatta. Applicato: in una simulazione che confronta strategie, ogni sorteggio del mondo ha il suo flusso (anno, finestra, barca); a ogni regola nuova si ricontrolla quali criteri diventano veri per costruzione, e lo strumento lo stampa accanto al numero.
+
+## Una frase su un numero si fa col conto prima di scriverla (voce 185, 13 dicembre 2026, notte)
+Nel modello del posto si era scritto «una stagione storta non basta per uscire», ma con una reputazione che si muove del 30% a torneo per 4-5 tornei l'anno una stagione la porta già al 76% della strada (1 − 0,7⁴). C13 l'ha mostrato dopo il lancio. Applicato: ogni frase della specifica che promette un comportamento («non basta», «subito», «raro») si accompagna al conto che la regge, scritto prima di lanciare.

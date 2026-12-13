@@ -80,27 +80,35 @@ function simula(seme, tipo, profilo, cfg) {
   function aggiornaRep(k, r, perf) { rep[k][r] += 0.3 * (perf - rep[k][r]); }
   const perfDa = (pos, n, alto) => (alto ? 40 : 0) + (alto ? 50 : 50) * (1 - (pos - 1) / Math.max(1, n - 1));
 
-  const R = { anni: [], offerte: [], primaNovita: null, titoli: 0, obiettivi: new Set(), sentiero: [], provati3: '' };
-  let regate = 0;
+  const R = { anni: [], offerte: [], primaNovita: null, titoli: 0, obiettivi: new Set(), sentiero: [], provati3: '', posti: [] };
+  const mioPosto = [null, null, null]; /* VARIANTE vposto: il posto su una barca, {r, dal, repInizio} */
+  let regate = 0, annoOra = 0;
+  const ultimoAnno = [-9, -9, -9], titoloAnno = [-9, -9, -9]; /* anno dell'ultima regata e dell'ultimo titolo su ogni barca */
   const contaRegate = (k, r, n) => {
-    reg[k][r] += n; regate += n;
+    reg[k][r] += n; regate += n; ultimoAnno[k] = annoOra;
     if (R.primaNovita === null && !(k === 0 && r === 0)) R.primaNovita = regate - n;
   };
 
   for (let anno = 0; anno < ANNI; anno++) {
+    annoOra = anno;
     const A = { offerte: 0, gennaker: 0, scontro: false, regate: 0, saltate: 0, iscritto: 0 };
     const regInizio = regate;
     const impegni = Array.from({ length: 13 }, () => []);
     const offri = (o) => { o.anno = anno; R.offerte.push(o); A.offerte++; if (o.k === 2) A.gennaker++; return o; };
     // ---- finestra 0: iscrizioni ----
     const off0 = [offri({ k: 0, r: 0, tipo: 'circolo', causa: 'il circolo iscrive i suoi ragazzi' })];
+    for (const k of [1, 2]) if (cfg.vposto && mioPosto[k]) {
+      mioPosto[k].repInizio = rep[k][mioPosto[k].r];
+      off0.push(offri({ k, r: mioPosto[k].r, tipo: 'posto', causa: `il tuo posto da ${RUOLI[mioPosto[k].r]} sul ${BARCHE[k]}: rinnovato con reputazione ${rep[k][mioPosto[k].r].toFixed(0)} (resta da ${cfg.soglia_resta})` }));
+    }
     for (const k of [1, 2]) for (const r of [0, 1]) {
+      if (cfg.vposto && mioPosto[k] && mioPosto[k].r === r) continue;
       const sponsor = k === 2 && r === 0;
       const soglia = sponsor ? cfg.soglia_sponsor : cfg.soglia_squadra + (r === 0 ? 10 : 0);
       const v = visib(k, r);
-      const notato = cfg.va2 && r === 0 && (R.obiettivi.has('titolo-' + (k - 1)) || Math.max(rep[k - 1][0], rep[k - 1][1]) >= 80); /* VARIANTE a1 */
-      if (notato) { off0.push(offri({ k, r, tipo: sponsor ? 'sponsor' : 'squadra', causa: `${R.obiettivi.has('titolo-' + (k - 1)) ? 'titolo vinto' : 'reputazione ' + Math.max(rep[k - 1][0], rep[k - 1][1]).toFixed(0)} sul ${BARCHE[k - 1]}: ti chiamano al timone del ${BARCHE[k]}` })); continue; }
-      if (v + sub(1, anno, k, r).gauss(0, 8) >= soglia) off0.push(offri({ k, r, tipo: sponsor ? 'sponsor' : 'squadra', causa: `visibilità ${v.toFixed(0)} come ${RUOLI[r]} sul ${BARCHE[k]} (soglia ${soglia})` }));
+      const notato = cfg.va2 && r === 0 && ultimoAnno[k - 1] === anno - 1 && (titoloAnno[k - 1] === anno - 1 || Math.max(rep[k - 1][0], rep[k - 1][1]) >= 80); /* VARIANTE a1, dopo la seconda revisione: solo per chi ha corso su quella barca l'anno prima */
+      if (notato) { off0.push(offri({ k, r, v: Math.max(v, 80), tipo: sponsor ? 'sponsor' : 'squadra', causa: `${titoloAnno[k - 1] === anno - 1 ? 'titolo vinto' : 'reputazione ' + Math.max(rep[k - 1][0], rep[k - 1][1]).toFixed(0)} sul ${BARCHE[k - 1]}: ti chiamano al timone del ${BARCHE[k]}` })); continue; }
+      if (v + sub(1, anno, k, r).gauss(0, 8) >= soglia) off0.push(offri({ k, r, v, tipo: sponsor ? 'sponsor' : 'squadra', causa: `visibilità ${v.toFixed(0)} come ${RUOLI[r]} sul ${BARCHE[k]} (soglia ${soglia})` }));
     }
     const finestre = (k) => [...TAPPE[k], FINALE[k]];
     const siScontrano = (a, b) => a.k !== b.k && finestre(a.k).some((w) => finestre(b.k).includes(w));
@@ -143,6 +151,21 @@ function simula(seme, tipo, profilo, cfg) {
     }
     let impegnate = scelte.length * 16;
     scelte.forEach((o) => { o.accettata = true; });
+    if (cfg.vposto) {
+      for (const k of [1, 2]) {
+        const mio = mioPosto[k];
+        if (mio && !scelte.some((o) => o.k === k && o.r === mio.r)) {
+          const sale = scelte.some((o) => o.k > k || (o.k === k && o.r < mio.r));
+          R.posti.push({ k, r: mio.r, dal: mio.dal, fine: anno - 1, come: sale ? 'salito' : 'lasciato', repInizio: mio.repInizio });
+          mioPosto[k] = null;
+        }
+      }
+      for (const o of scelte) if ((o.tipo === 'squadra' || o.tipo === 'sponsor') && !mioPosto[o.k]) {
+        mioPosto[o.k] = { r: o.r, dal: anno, storia: [] };
+        rep[o.k][o.r] = Math.max(rep[o.k][o.r], o.v || 0); /* si entra conosciuti */
+        mioPosto[o.k].repInizio = rep[o.k][o.r];
+      }
+    }
     let topBarca = Math.max(0, ...scelte.map((o) => o.k));
     // iscrizione nei circuiti
     const voci = {};
@@ -253,7 +276,10 @@ function simula(seme, tipo, profilo, cfg) {
         if (f === va) {
           const pos = posti[f.finalisti.indexOf(voci[f.k])];
           contaRegate(f.k, f.r, 4);
-          if (pos === 1) { R.titoli++; R.obiettivi.add('titolo-' + f.k); aggiornaRep(f.k, f.r, 100); } else aggiornaRep(f.k, f.r, perfDa(pos, 6, true));
+          /* a2 anche nelle finali (seconda revisione): il titolo viene dalla regata vera, la reputazione del prodiere dalla regata rifatta */
+          const posRep = cfg.va2 && f.r === 1 ? torneo(f.finalisti.map((e) => (e === voci[f.k] ? bravura(f.k, 1) : bravuraVoce(e, f.k))), sub(8, anno, f.k))[f.finalisti.indexOf(voci[f.k])] : pos;
+          if (pos === 1) { R.titoli++; R.obiettivi.add('titolo-' + f.k); titoloAnno[f.k] = anno; }
+          aggiornaRep(f.k, f.r, posRep === 1 ? 100 : perfDa(posRep, 6, true));
         }
       }
       if (anno < 3) R.sentiero.push(va ? `${va.k}${va.r}${{ tappa: 'T', trofeo: 'R', bisogno: 'B', finale: 'F' }[va.tipo]}${va.tipo === 'tappa' && voci[va.k] ? (mondo[va.k].naz.includes(voci[va.k]) ? 'n' : 'z') : ''}` : '-');
@@ -266,6 +292,18 @@ function simula(seme, tipo, profilo, cfg) {
       for (let j = 0; j < 3; j++) {
         mondo[k].zon[mondo[k].zon.indexOf(su[j])] = giu[j];
         mondo[k].naz[mondo[k].naz.indexOf(giu[j])] = su[j];
+      }
+      if (cfg.vposto && voci[k] && mioPosto[k] && voci[k].r === mioPosto[k].r) {
+        const circPrima = on.includes(voci[k]) ? on : oz; /* classifica di prima delle salite e discese */
+        const ultimi3 = circPrima.indexOf(voci[k]) >= 9;
+        const repFine = rep[k][mioPosto[k].r];
+        mioPosto[k].storia.push({ anno, ultimi3, repFine });
+        R.postiAnni = R.postiAnni || [];
+        R.postiAnni.push({ k, r: mioPosto[k].r, anno, ultimi3, repFine, repInizio: mioPosto[k].repInizio, rinnovato: repFine >= cfg.soglia_resta });
+        if (repFine < cfg.soglia_resta) {
+          R.posti.push({ k, r: mioPosto[k].r, dal: mioPosto[k].dal, fine: anno, come: 'perso', repInizio: mioPosto[k].repInizio });
+          mioPosto[k] = null;
+        }
       }
       if (voci[k]) {
         const c = mondo[k].naz.includes(voci[k]) ? 'naz' : 'zon';
@@ -299,6 +337,7 @@ function simula(seme, tipo, profilo, cfg) {
     R.anni.push(A);
     if (anno === 2) R.provati3 = [0, 1, 2].flatMap((k) => [0, 1].filter((r) => reg[k][r] > 0).map((r) => `${k}${r}`)).join(',');
   }
+  for (const k of [1, 2]) if (mioPosto[k]) R.posti.push({ k, r: mioPosto[k].r, dal: mioPosto[k].dal, fine: ANNI - 1, come: 'fine', repInizio: mioPosto[k].repInizio });
   R.provati = [0, 1, 2].flatMap((k) => [0, 1].filter((r) => reg[k][r] >= 4)).length;
   return R;
 }
@@ -354,6 +393,34 @@ function misura(semi, cfg) {
   const os = norm('scarso').flatMap((c) => c.offerte);
   const c9 = os.filter((o) => o.k === 2).length / os.length;
   C.C9 = { passa: c9 <= 0.1, nota: `offerte sul Gennaker allo scarso ${(100 * c9).toFixed(1)}% delle sue offerte` };
+  if (cfg.vposto) {
+    const carr = TIPI.flatMap((t) => norm(t));
+    // C10
+    const pa = carr.flatMap((c) => c.postiAnni || []);
+    const merit = pa.filter((x) => x.repFine >= cfg.soglia_resta);
+    C.C10 = { passa: merit.length > 0 && merit.every((x) => x.rinnovato), nota: `${merit.filter((x) => x.rinnovato).length} rinnovati su ${merit.length} posti-anno con reputazione ≥ ${cfg.soglia_resta} (per costruzione: controlla solo il codice)` };
+    // C11
+    const corse = norm('bravo').flatMap((c) => c.posti).filter((x) => x.r === 0);
+    const durate = corse.map((x) => x.fine - x.dal + 1);
+    const perCome = {}; corse.forEach((x) => { perCome[x.come] = (perCome[x.come] || 0) + 1; });
+    C.C11 = { passa: corse.length > 0 && q(durate, 0.5) >= 3, nota: `posti da timoniere del bravo: ${corse.length}, durata mediana ${q(durate, 0.5)} anni (25%: ${q(durate, 0.25)}, 75%: ${q(durate, 0.75)}); finiti: ${JSON.stringify(perCome)}` };
+    // C12
+    let casi = 0, persi = 0;
+    for (const c of carr) {
+      const A = c.postiAnni || [];
+      for (const x of A) {
+        if (!x.ultimi3) continue;
+        const dopo = A.find((y) => y.k === x.k && y.r === x.r && y.anno === x.anno + 1);
+        if (!x.rinnovato) { casi++; persi++; }
+        else if (dopo && dopo.ultimi3) { casi++; if (!dopo.rinnovato) persi++; }
+      }
+    }
+    C.C12 = { passa: casi >= 30 && persi / casi >= 0.8, nota: `posti con 2 anni negli ultimi 3 (o persi al primo): ${casi}, perduti ${(100 * persi / Math.max(1, casi)).toFixed(1)}%` };
+    // C13
+    const pers = carr.flatMap((c) => c.posti).filter((x) => x.come === 'perso');
+    const sfort = pers.filter((x) => x.repInizio >= 58).length;
+    C.C13 = { passa: pers.length > 0 && sfort / pers.length <= 0.05, nota: `posti perduti ${pers.length}, con reputazione ≥ 58 a inizio anno ${sfort} (${(100 * sfort / Math.max(1, pers.length)).toFixed(1)}%)` };
+  }
   return { C, D };
 }
 
@@ -361,7 +428,24 @@ const primo = +(process.argv[2] || 1), ultimo = +(process.argv[3] || 200);
 const semi = Array.from({ length: ultimo - primo + 1 }, (_, i) => primo + i);
 const CONSIGLIO = { p_bisogno: 0.15, soglia_squadra: 55, soglia_sponsor: 75 };
 function stampa(C) { for (const [k, v] of Object.entries(C)) console.log(`${k} ${v.passa ? 'PASSA' : 'NO   '} ${v.nota}`); }
-if (process.env.BCD) {
+if (process.env.POSTO) {
+  const base = { p_bisogno: 0.3, soglia_squadra: 55, soglia_sponsor: 75, tetto: 28, vbcd: 1, va2: 1, vposto: 1, soglia_resta: 45 };
+  const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : [40, 45].map((v) => ({ ...base, soglia_resta: v }));
+  const ris = lista.map((cfg) => {
+    const { C, D } = misura(semi, cfg);
+    const passati = Object.entries(C).filter(([k, v]) => v.passa).length;
+    const cambi = Object.keys(base).filter((k) => base[k] !== cfg[k]).length;
+    console.log(`${JSON.stringify(cfg)} passa ${passati}/${Object.keys(C).length} [${Object.entries(C).map(([k, v]) => k + (v.passa ? '+' : '-')).join(' ')}] cambi ${cambi}`);
+    stampa(C);
+    if (lista.length === 1) for (const t of TIPI) for (const p of PROFILI_NORMALI) {
+      const L = D[t + '/' + p]; const m = (f) => (L.reduce((s, c) => s + f(c), 0) / L.length).toFixed(2);
+      console.log(`  ${(t + '/' + p).padEnd(22)} regate/anno ${m((c) => c.anni.reduce((s, a) => s + a.regate, 0) / ANNI)}, titoli ${m((c) => c.titoli)}, provati ${m((c) => c.provati)}, obiettivi ${m((c) => c.obiettivi.size)}, posti ${m((c) => c.posti.length)}, anni con un posto ${m((c) => (c.postiAnni || []).length)}`);
+    }
+    return { cfg, passati, cambi };
+  });
+  ris.sort((a, b) => b.passati - a.passati || a.cambi - b.cambi);
+  console.log('\nSCELTA: ' + JSON.stringify(ris[0].cfg) + ` (${ris[0].passati}, ${ris[0].cambi} cambi)`);
+} else if (process.env.BCD) {
   const A2 = process.env.A2 ? { va2: 1 } : {};
   const base = process.env.A2 ? { p_bisogno: 0.3, soglia_squadra: 55, soglia_sponsor: 75, tetto: 28, vbcd: 1, va2: 1 } : { ...CONSIGLIO, tetto: 28, vbcd: 1 };
   const griglia = [];

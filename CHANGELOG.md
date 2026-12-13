@@ -462,6 +462,8 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 Prove che **non sono versioni del gioco**: vivono in `sperimentale/` e non toccano `index.html`. Verificato a ogni passo che, per una barca a una vela sola, polare, virate e raffiche restino identiche a quelle del gioco.
 
+- **Voce 185, il posto nella carriera aperta (misurato, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `vposto`, `MODELLO-APERTA.md`): seconda revisione indipendente (a1 solo per chi ha corso l'anno prima, a2 anche nelle finali), conferme sui semi 201-400 e 401-600. Il posto si rinnova con la reputazione ≥ 45: C12 sì, C11 (mediana 2 anni, il bravo sale) e C13 (15% dei posti persi da 58 o più) no.
+
 - **Voce 185, strada a della carriera aperta (misurata, nessun cambio al gioco)** (13 dicembre 2026, notte; `aperta.js` con `va2`, `MODELLO-APERTA.md`): titolo o reputazione 80 aprono il timone della barca sopra, il prodiere conta per la sua parte, sconto fra barche 0,8. Conferma: 8 su 9, C2 rapporto 1,52 e Gennaker al bravo nel 58% degli anni dal terzo. Il bravo sale (timoniere sul Fiocco dal 3°-4° anno); chi sale sempre vince poco.
 
 - **Voce 185, strade b + c + d della carriera aperta (misurate, nessun cambio al gioco)** (13 dicembre 2026, notte; `sperimentale/carriera-185/aperta.js`, `MODELLO-APERTA.md`): revisione indipendente del codice (numeri a caso separati per sorteggio, finali in calendario prima delle offerte, 6 obiettivi, circuito nel sentiero); prima prova rilanciata (quadro uguale). Bisogno sul Fiocco aperto, allenamento libero, tetto di 28 regate: 8 criteri su 9 nella conferma, resta C2 (rapporto 1,29); C7 per costruzione.

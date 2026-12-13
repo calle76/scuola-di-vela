@@ -1,0 +1,35 @@
+{"p_bisogno":0.3,"soglia_squadra":55,"soglia_sponsor":75,"tetto":28,"vbcd":1,"va2":1,"vposto":1,"soglia_resta":45} passa 10/13 [C1+ C2- C3+ C4+ C5+ C6+ C7+ C8+ C9+ C10+ C11- C12+ C13-] cambi 0
+C1 PASSA sentieri diversi 99.7% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 24.0%)
+C2 NO    offerte all'anno bravo 5.84, medio 4.84, scarso 3.78 (rapporto 1.54); anni del bravo dal 3° con offerta sul Gennaker 66.3%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"derivista","provati":"curioso","obiettivi":"curioso"}
+      titoli: derivista 4.64, furbo-sicuro 2.59, caso 1.00, curioso 0.62, completista 0.57, tutto 0.57, furbo-costoso 0.55, ambizioso 0.53
+      provati: curioso 4.38, ambizioso 4.18, completista 4.16, tutto 4.16, furbo-costoso 4.07, caso 3.30, derivista 2.96, furbo-sicuro 2.23
+      obiettivi: curioso 2.98, completista 2.73, tutto 2.73, ambizioso 2.70, furbo-costoso 2.62, furbo-sicuro 2.50, caso 2.06, derivista 2.00
+C5 PASSA prima novità: bravo entro 30 83.3%, medio entro 30 84.6%, scarso entro 60 98.9% (mediane 8, 12, 12)
+C6 PASSA anni del bravo con uno scontro 85.6%
+C7 PASSA regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 32 (con questo tetto è vero per costruzione: tetto + una finale ≤ 32)
+C8 PASSA 224349 offerte su 224349 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 1.6% delle sue offerte
+C10 PASSA 6600 rinnovati su 6600 posti-anno con reputazione ≥ 45 (per costruzione: controlla solo il codice)
+C11 NO    posti da timoniere del bravo: 947, durata mediana 2 anni (25%: 1, 75%: 3); finiti: {"salito":542,"fine":280,"perso":38,"lasciato":87}
+C12 PASSA posti con 2 anni negli ultimi 3 (o persi al primo): 149, perduti 99.3%
+C13 NO    posti perduti 1101, con reputazione ≥ 58 a inizio anno 165 (15.0%)
+  bravo/ambizioso        regate/anno 24.98, titoli 0.53, provati 4.18, obiettivi 2.70, posti 2.77, anni con un posto 6.87
+  bravo/completista      regate/anno 25.46, titoli 0.57, provati 4.16, obiettivi 2.73, posti 2.71, anni con un posto 7.12
+  bravo/derivista        regate/anno 28.09, titoli 4.64, provati 2.96, obiettivi 2.00, posti 0.00, anni con un posto 0.00
+  bravo/curioso          regate/anno 25.33, titoli 0.62, provati 4.38, obiettivi 2.98, posti 3.02, anni con un posto 7.06
+  bravo/caso             regate/anno 16.08, titoli 1.00, provati 3.30, obiettivi 2.06, posti 1.58, anni con un posto 1.94
+  medio/ambizioso        regate/anno 24.43, titoli 0.20, provati 3.68, obiettivi 1.82, posti 2.28, anni con un posto 4.02
+  medio/completista      regate/anno 24.82, titoli 0.23, provati 3.72, obiettivi 1.94, posti 2.43, anni con un posto 4.27
+  medio/derivista        regate/anno 26.42, titoli 1.52, provati 2.73, obiettivi 1.78, posti 0.00, anni con un posto 0.00
+  medio/curioso          regate/anno 24.79, titoli 0.23, provati 3.77, obiettivi 1.98, posti 2.40, anni con un posto 4.22
+  medio/caso             regate/anno 14.23, titoli 0.33, provati 2.59, obiettivi 1.41, posti 0.72, anni con un posto 0.86
+  scarso/ambizioso       regate/anno 23.09, titoli 0.05, provati 2.44, obiettivi 1.08, posti 0.57, anni con un posto 0.63
+  scarso/completista     regate/anno 23.41, titoli 0.07, provati 2.46, obiettivi 1.12, posti 0.66, anni con un posto 0.70
+  scarso/derivista       regate/anno 23.62, titoli 0.09, provati 2.06, obiettivi 1.08, posti 0.00, anni con un posto 0.00
+  scarso/curioso         regate/anno 23.39, titoli 0.07, provati 2.50, obiettivi 1.11, posti 0.67, anni con un posto 0.71
+  scarso/caso            regate/anno 12.18, titoli 0.01, provati 2.03, obiettivi 1.01, posti 0.10, anni con un posto 0.10
+
+SCELTA: {"p_bisogno":0.3,"soglia_squadra":55,"soglia_sponsor":75,"tetto":28,"vbcd":1,"va2":1,"vposto":1,"soglia_resta":45} (10, 0 cambi)
+freno: 0 pause, picco 50 °C, uscita 0
