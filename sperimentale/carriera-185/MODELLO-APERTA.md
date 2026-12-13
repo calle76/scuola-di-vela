@@ -364,3 +364,13 @@ Griglia 1-200: con `p_sfortuna` 0,05 passano 13 su 16, con 0,10 ne passano 12 (c
 - **C15 sì:** 56,9% (55,3%) delle carriere del medio ha un colpo di fortuna accettato. Fortune accettate per carriera: bravo 0,5-0,6, medio 0,7-0,8, scarso 0,9.
 - **C16 no:** dopo una barca tolta dalla sfortuna arriva un'offerta per merito sulla stessa barca o sopra nei 2 anni dopo nel **51,4%** (53,2%) dei casi, contro il 70% atteso. Secondo il revisore pesa soprattutto il Gennaker: chi lo perde riceve poche offerte per merito, perché lo zonale tiene la reputazione sotto 50.
 - C9 sì: Gennaker allo scarso 4,9-5,1% delle sue offerte (era 0%, ora c'è la fortuna). C11 sì (mediana 3). C14 no, come nella sesta prova. Lo scarso perde 0,7 barche per carriera: la fortuna gliele dà, e il merito gliele toglie.
+
+### Ottava misura: C16 diviso fra merito e fortuna (Ale, 13 dic notte: «A»), cambio dichiarato dopo aver visto i numeri
+Ale ha scelto (a): dopo la sfortuna, il mondo si ricorda di te. Nel modello questo **c'è già**: la reputazione cambia solo correndo, quindi non cala negli anni in cui non si corre su quella barca. Codice nuovo: nessuno, solo il conteggio.
+
+Dividendo i casi di C16 (30 semi), le barche avute per merito e tolte dalla sfortuna sono state riprese in 9 casi su 9. Le barche del Gennaker avute per fortuna invece: bravo 44%, medio 0%, con reputazione mediana 19-41. Quindi C16 non passava perché mescolava chi sul Gennaker c'era arrivato senza il livello.
+
+**C16 diventa:** barche avute **per merito** e tolte dalla sfortuna, offerta per merito sulla stessa barca o sopra nei 2 anni dopo ≥ 70%, contandone almeno 30. Stampati come informazione: le barche avute per fortuna, «un'offerta qualsiasi sopra la Deriva» (domanda di Ale: dopo il Gennaker «potrebbe essere di tutto») e la vecchia forma.
+
+**Cambio dichiarato:** la soglia resta 70%, ma cambia l'insieme dei casi, ed è stato scelto dopo aver visto i numeri. Rifatte griglia e conferme (`aperta11-caso-…`).
+**Esito:** griglia come prima (0,05 e 0,15). Conferme (201-400; 401-600): **14 su 16**. C16 sì: 86,8% su 227 casi (88,8% su 125). Le barche avute per fortuna si riprendono nel 21,6% (24,5%) dei casi. Un'offerta qualsiasi sopra la Deriva arriva al 92% di chi aveva la barca per merito e al 55-73% di chi l'aveva per fortuna. Restano fuori C2 (accettato da Ale) e C14.

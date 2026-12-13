@@ -110,7 +110,7 @@ function simula(seme, tipo, profilo, cfg) {
     for (const k of [1, 2]) if (cfg.vcaso && mioPosto[k] && sub(12, anno, k)() < cfg.p_sfortuna) { /* VARIANTE vcaso: sfortuna, il mondo ti toglie la barca */
       const cause = ['la squadra ha chiuso: sono finiti i soldi', 'lo sponsor ha tagliato il budget', 'il posto è andato a uno che conosce le persone giuste'];
       const causa = cause[Math.floor(sub(14, anno, k)() * 3)];
-      R.posti.push({ k, dal: mioPosto[k].dal, fine: anno - 1, come: 'sfortuna', repInizio: Math.max(rep[k][0], rep[k][1]), causa: causa + ': non dipende da te' });
+      R.posti.push({ k, dal: mioPosto[k].dal, fine: anno - 1, come: 'sfortuna', repInizio: Math.max(rep[k][0], rep[k][1]), perFortuna: mioPosto[k].fortuna, causa: causa + ': non dipende da te' });
       mioPosto[k] = null;
     }
     for (const k of [1, 2]) if (cfg.vbarca && mioPosto[k]) { /* VARIANTE vbarca: la tua barca, nel ruolo dove la reputazione è più alta */
@@ -218,7 +218,7 @@ function simula(seme, tipo, profilo, cfg) {
           mioPosto[k] = null;
         }
       }
-      for (const o of scelte) if ((o.tipo === 'squadra' || o.tipo === 'sponsor') && !mioPosto[o.k]) mioPosto[o.k] = { dal: anno, storte: 0, repInizio: Math.max(rep[o.k][0], rep[o.k][1]) };
+      for (const o of scelte) if ((o.tipo === 'squadra' || o.tipo === 'sponsor') && !mioPosto[o.k]) mioPosto[o.k] = { dal: anno, storte: 0, repInizio: Math.max(rep[o.k][0], rep[o.k][1]), fortuna: !!o.fortuna };
     }
     R.fortune = (R.fortune || 0) + scelte.filter((o) => o.fortuna).length;
     let topBarca = Math.max(0, ...scelte.map((o) => o.k));
@@ -507,12 +507,16 @@ function misura(semi, cfg) {
     if (cfg.vcaso) {
       const mf = norm('medio'); const conF = mf.filter((c) => (c.fortune || 0) > 0).length / mf.length;
       C.C15 = { passa: conF >= 0.25, nota: `carriere del medio con almeno un colpo di fortuna accettato: ${(100 * conF).toFixed(1)}% (fortune accettate per carriera: ${TIPI.map((t) => t + ' ' + (norm(t).reduce((s, c) => s + (c.fortune || 0), 0) / norm(t).length).toFixed(2)).join(', ')})` };
-      let casi = 0, ripresi = 0;
+      const g16 = { merito: [0, 0, 0], fortuna: [0, 0, 0] }; /* casi, stessa barca o sopra, qualsiasi barca sopra la Deriva */
       for (const c of [...norm('bravo'), ...norm('medio')]) for (const x of c.posti) if (x.come === 'sfortuna' && x.fine + 1 <= ANNI - 3) {
-        casi++;
-        if (c.offerte.some((o) => o.anno > x.fine + 1 && o.anno <= x.fine + 3 && o.k >= x.k && ['squadra', 'sponsor'].includes(o.tipo) && !o.fortuna /* revisione: la barca riavuta con la fortuna non è merito */)) ripresi++;
+        const G = g16[x.perFortuna ? 'fortuna' : 'merito']; G[0]++;
+        const off = c.offerte.filter((o) => o.anno > x.fine + 1 && o.anno <= x.fine + 3 && ['squadra', 'sponsor'].includes(o.tipo) && !o.fortuna); /* revisione: la barca riavuta con la fortuna non è merito */
+        if (off.some((o) => o.k >= x.k)) G[1]++;
+        if (off.some((o) => o.k >= 1)) G[2]++;
       }
-      C.C16 = { passa: casi >= 30 && ripresi / casi >= 0.7, nota: `barche di bravi e medi tolte dalla sfortuna: ${casi}, con un'offerta per merito sulla stessa barca o sopra nei 2 anni dopo ${(100 * ripresi / Math.max(1, casi)).toFixed(1)}%` };
+      const pc = (a, b) => (100 * a / Math.max(1, b)).toFixed(1) + '%';
+      const [cm, rm] = g16.merito, [cf, rf] = g16.fortuna;
+      C.C16 = { passa: cm >= 30 && rm / cm >= 0.7, nota: `barche avute per merito e tolte dalla sfortuna: ${cm}, riprese per merito (stessa barca o sopra, 2 anni) ${pc(rm, cm)}; informazione: barche avute per fortuna ${cf}, riprese ${pc(rf, cf)}; un'offerta qualsiasi sopra la Deriva: merito ${pc(g16.merito[2], cm)}, fortuna ${pc(g16.fortuna[2], cf)}; vecchia forma (tutte insieme) ${pc(rm + rf, cm + cf)}` };
     }
     C.C14 = { passa: a && b, nota: `(a) barche perse per carriera, medio: audace ${perd('audace').toFixed(2)}, prudente ${perd('prudente').toFixed(2)} ${a ? 'sì' : 'no'}; (b) primo titolo su Fiocco o Gennaker, bravo (mediana dell'anno, 11 = mai): audace ${tit('audace')}, prudente ${tit('prudente')}; quota di bravi con un titolo alto: audace ${quota('audace').toFixed(1)}%, prudente ${quota('prudente').toFixed(1)}% ${b ? 'sì' : 'no'}; barche perse per carriera: ${TIPI.map((t) => t + ' ' + (norm(t).reduce((s, c) => s + c.posti.filter((x) => x.come === 'perso').length, 0) / norm(t).length).toFixed(2)).join(', ')}` };
   }
