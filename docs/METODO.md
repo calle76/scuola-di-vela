@@ -354,3 +354,6 @@ La proposta 185 prometteva 60-80 regate «contro le circa 110 di oggi», ma il c
 
 ## Contare quante volte ogni regola blocca (voce 185, 13 dicembre 2026, sera)
 Nella simulazione della carriera aperta la regola dell'allenamento, che sembrava un dettaglio, bloccava da sola 9651 offerte ed era una delle due cause di C5. Si è visto solo dopo, cercando il perché di un rifiuto nell'esempio. Applicato: in ogni simulazione con regole che filtrano (soglie, condizioni, calendario), ogni filtro conta quante volte ha bloccato e il numero si stampa insieme ai criteri. Un criterio vero per costruzione (qui C3) si segnala nel rapporto come «non misura».
+
+## Il revisore prima di fidarsi dei numeri (voce 185, 13 dicembre 2026, notte)
+Un revisore indipendente sul codice della simulazione ha trovato i numeri a caso del mondo legati alle scelte del giocatore (i profili non correvano nello stesso mondo) e un criterio diventato vero per costruzione con la regola nuova (C7 col tetto 28). La griglia già lanciata è stata fermata e rifatta. Applicato: in una simulazione che confronta strategie, ogni sorteggio del mondo ha il suo flusso (anno, finestra, barca); a ogni regola nuova si ricontrolla quali criteri diventano veri per costruzione, e lo strumento lo stampa accanto al numero.

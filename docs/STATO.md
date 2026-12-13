@@ -14,7 +14,7 @@
 
 ## Cosa aspetta Ale
 
-- **Carriera aperta (185):** decisioni 1 (sì) e 4 (Tattica dentro il Gennaker: il prodiere fa il tattico, F205). Simulazione della forma aperta fatta (`sperimentale/carriera-185/MODELLO-APERTA.md`): no C1, C2 e soprattutto **C5 (prima novità: mediana 84 regate il bravo, 148 il medio)**. **Criticità:** «novità presto», «la bravura dà scelta» e «lo scarso resta in basso» tirano in direzioni opposte; strade in `PROPOSTA-CARRIERA-APERTA.md` §13, da scegliere con Ale. Il velista sulla carriera non è atteso.
+- **Carriera aperta (185):** decisioni 1 (sì) e 4 (Tattica dentro il Gennaker, F205). Simulazione coi profili, dopo una revisione indipendente del codice (`sperimentale/carriera-185/MODELLO-APERTA.md`): con le strade b + c + d (bisogno sul Fiocco aperto, allenamento libero, tetto di 28 regate) passano 8 criteri su 9; **resta C2: la bravura dà poca scelta in più** (rapporto 1,29, Gennaker al bravo un anno su tre). Da decidere con Ale; poi le decisioni 2, 3, 5-7.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
 - **Da decidere (181):** con la scotta automatica il fruscio della scotta suona anche senza toccare i tasti (la scotta si muove davvero). Va bene così?
 - **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 con la giuria a posteriori. Li facciamo?

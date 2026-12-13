@@ -142,3 +142,7 @@ I profili sono nostri: una strategia che nessun profilo prova non viene misurata
 2. **Il bisogno aperto solo sul Fiocco** (la barca economica), non sul Gennaker: novità presto per tutti, mentre il Gennaker resta di chi è bravo (C9).
 3. **L'allenamento fra una regata e l'altra:** le lezioni si fanno quando si vuole e non occupano una finestra di regata. Toglie il blocco delle 9651 offerte.
 4. **Correre di più non deve bastare per vincere tutto** (C4): un tetto di impegni all'anno, oppure stanchezza. Da misurare.
+
+## 14. Esito delle strade b + c + d (13 dic, notte; dopo una revisione indipendente del codice)
+
+`sperimentale/carriera-185/MODELLO-APERTA.md`, ultime sezioni. Bisogno sul Fiocco aperto a tutti, allenamento che non occupa una finestra, tetto di 28 regate impegnate all'anno: **passano 8 criteri su 9 nella conferma; resta fuori C2** (la bravura dà scelta: rapporto 1,29 contro 2; Gennaker al bravo nel 33% degli anni contro 80%). C7 col tetto 28 passa per costruzione, e C1 passa per i sorteggi più che per strade diverse. Il tetto toglie il vantaggio di chi corre di più: i titoli li vince chi resta dove è forte.

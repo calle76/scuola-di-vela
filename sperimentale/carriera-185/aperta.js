@@ -49,6 +49,7 @@ const nuovoRivale = (rng, m, s) => ({ b: rng.gauss(m, s), resta: 5 + Math.floor(
 function simula(seme, tipo, profilo, cfg) {
   const rng = nuovoRng(seme, TIPI.indexOf(tipo));
   const rs = nuovoRng(seme, 77, TIPI.indexOf(tipo), PROFILI.indexOf(profilo));
+  const sub = (...p) => nuovoRng(seme, TIPI.indexOf(tipo), 1000, ...p); /* un flusso per ogni sorteggio del mondo: le scelte del giocatore non spostano gli altri */
   const mondo = BARCHE.map((_, k) => ({
     naz: Array.from({ length: 12 }, () => { const r = nuovoRivale(rng, 55 + 5 * k, 7); r.resta = 1 + Math.floor(rng() * 10); return r; }),
     zon: Array.from({ length: 12 }, () => { const r = nuovoRivale(rng, 40 + 5 * k, 7); r.resta = 1 + Math.floor(rng() * 10); return r; }),
@@ -97,7 +98,7 @@ function simula(seme, tipo, profilo, cfg) {
       const sponsor = k === 2 && r === 0;
       const soglia = sponsor ? cfg.soglia_sponsor : cfg.soglia_squadra + (r === 0 ? 10 : 0);
       const v = visib(k, r);
-      if (v + rng.gauss(0, 8) >= soglia) off0.push(offri({ k, r, tipo: sponsor ? 'sponsor' : 'squadra', causa: `visibilità ${v.toFixed(0)} come ${RUOLI[r]} sul ${BARCHE[k]} (soglia ${soglia})` }));
+      if (v + sub(1, anno, k, r).gauss(0, 8) >= soglia) off0.push(offri({ k, r, tipo: sponsor ? 'sponsor' : 'squadra', causa: `visibilità ${v.toFixed(0)} come ${RUOLI[r]} sul ${BARCHE[k]} (soglia ${soglia})` }));
     }
     const finestre = (k) => [...TAPPE[k], FINALE[k]];
     const siScontrano = (a, b) => a.k !== b.k && finestre(a.k).some((w) => finestre(b.k).includes(w));
@@ -132,6 +133,13 @@ function simula(seme, tipo, profilo, cfg) {
         if (margine(o.k, o.r, posto[o.k]?.circ) >= 5 && libero(o, scelte)) scelte.push(o);
       }
     }
+    if (cfg.vbcd) { /* VARIANTE d: tetto di regate impegnate */
+      scelte.forEach((o) => { o.sorteggio = rs(); });
+      const pregio = (o) => (profilo === 'curioso' ? (provato(o.k, o.r) ? 0 : 1000) : 0) + (profilo === 'caso' ? o.sorteggio * 100 : valore(o)) + (profilo === 'derivista' && o.k === 0 ? 2000 : 0);
+      scelte.sort((a, b) => pregio(b) - pregio(a));
+      while (scelte.length * 16 > cfg.tetto) { scelte.pop(); R.bloccateTetto = (R.bloccateTetto || 0) + 1; }
+    }
+    let impegnate = scelte.length * 16;
     scelte.forEach((o) => { o.accettata = true; });
     let topBarca = Math.max(0, ...scelte.map((o) => o.k));
     // iscrizione nei circuiti
@@ -151,18 +159,26 @@ function simula(seme, tipo, profilo, cfg) {
     const somma = BARCHE.map((_, k) => new Map([...mondo[k].zon, ...mondo[k].naz].map((e) => [e, 0])));
 
     // ---- finestre 1-12 ----
+    const finaliMesse = new Set();
     for (let w = 1; w <= 12; w++) {
+      // finali: si sanno dopo l'ultima tappa e vanno in calendario prima delle offerte per quella finestra (revisione, punto 6)
+      for (let k = 0; k < 3; k++) {
+        if (finaliMesse.has(k) || !voci[k] || (FINALE[k] !== w && FINALE[k] !== w + 1) || Math.max(...TAPPE[k]) >= w) continue;
+        finaliMesse.add(k);
+        const ord = [...mondo[k].naz].sort((a, b) => somma[k].get(a) - somma[k].get(b));
+        if (ord.slice(0, 6).includes(voci[k])) impegni[FINALE[k]].push({ tipo: 'finale', k, r: voci[k].r, valore: valore(voci[k]) + 100, finalisti: ord.slice(0, 6) });
+      }
       // offerte per la finestra dopo
       if (w < 12) {
         const nuove = [];
         for (const k of [1, 2]) {
           if (!TAPPE[k].includes(w + 1) || voci[k]) continue;
-          if (rng() < cfg.p_bisogno) {
+          if (sub(2, anno, w, k)() < cfg.p_bisogno) {
             const v = visib(k, 1);
-            if (v >= (cfg.va ? 0 : cfg.soglia_squadra - 25)) nuove.push /* VARIANTE va: il bisogno è aperto a tutti */(offri({ k, r: 1, tipo: 'bisogno', w: w + 1, causa: `una squadra del ${BARCHE[k]} è senza prodiere per la tappa; visibilità ${v.toFixed(0)}` }));
+            if (v >= (cfg.va || (cfg.vbcd && k === 1) ? 0 : cfg.soglia_squadra - 25)) nuove.push /* VARIANTE va: il bisogno è aperto a tutti; vbcd: solo sul Fiocco */(offri({ k, r: 1, tipo: 'bisogno', w: w + 1, causa: `una squadra del ${BARCHE[k]} è senza prodiere per la tappa; visibilità ${v.toFixed(0)}` }));
           }
         }
-        if (rng() < P_TROFEO) {
+        if (sub(3, anno, w)() < P_TROFEO) {
           let bk = 0, br = 0;
           for (let k = 0; k < 3; k++) for (let r = 0; r < 2; r++) if (rep[k][r] > rep[bk][br]) { bk = k; br = r; }
           if (rep[bk][br] >= 25) nuove.push(offri({ k: bk, r: br, tipo: 'trofeo', w: w + 1, causa: `reputazione ${rep[bk][br].toFixed(0)} come ${RUOLI[br]} sul ${BARCHE[bk]}` }));
@@ -171,7 +187,7 @@ function simula(seme, tipo, profilo, cfg) {
         for (const o of nuove) {
           const occupato = impegni[w + 1].length > 0;
           if (occupato) A.scontro = true;
-          if (!cfg.vb && nuovaBarca(o.k) && impegni[w].length > 0) { R.bloccateAllenamento = (R.bloccateAllenamento || 0) + 1; continue; } /* niente finestra per l'allenamento; VARIANTE vb: l'allenamento non occupa una finestra */
+          if (!cfg.vb && !cfg.vbcd && nuovaBarca(o.k) && impegni[w].length > 0) { R.bloccateAllenamento = (R.bloccateAllenamento || 0) + 1; continue; } /* niente finestra per l'allenamento; VARIANTE vb: l'allenamento non occupa una finestra */
           const maxV = Math.max(0, ...impegni[w + 1].map((x) => x.valore));
           let si = false;
           if (['tutto', 'completista', 'derivista'].includes(profilo)) si = !occupato;
@@ -180,15 +196,8 @@ function simula(seme, tipo, profilo, cfg) {
           else if (profilo === 'caso') si = rs() < 0.5;
           else if (profilo === 'furbo-costoso') si = o.k >= topBarca && (!occupato || valore(o) > maxV);
           else if (profilo === 'furbo-sicuro') si = !occupato && margine(o.k, o.r, 'naz') >= 5;
-          if (si) { o.accettata = true; impegni[w + 1].push({ tipo: o.tipo, k: o.k, r: o.r, valore: valore(o), nuovo: !provato(o.k, o.r) }); }
-        }
-      }
-      // finali: si sanno dopo l'ultima tappa
-      if (w === 11 || w === 12) {
-        for (let k = 0; k < 3; k++) {
-          if (FINALE[k] !== w || !voci[k]) continue;
-          const ord = [...mondo[k].naz].sort((a, b) => somma[k].get(a) - somma[k].get(b));
-          if (ord.slice(0, 6).includes(voci[k])) impegni[w].push({ tipo: 'finale', k, r: voci[k].r, valore: valore(voci[k]) + 100, finalisti: ord.slice(0, 6) });
+          if (si && cfg.vbcd && impegnate + 4 > cfg.tetto) { si = false; R.bloccateTetto = (R.bloccateTetto || 0) + 1; }
+          if (si) { impegnate += 4; o.accettata = true; impegni[w + 1].push({ tipo: o.tipo, k: o.k, r: o.r, valore: valore(o), nuovo: !provato(o.k, o.r) }); }
         }
       }
       // dove va il giocatore in questa finestra
@@ -206,15 +215,17 @@ function simula(seme, tipo, profilo, cfg) {
         let sost = null;
         if (va && va.tipo === 'bisogno' && va.k === k) {
           const c = posto[k] && posto[k].assenza <= 1 ? posto[k].circ : 'zon';
-          sost = mondo[k][c][Math.floor(rng() * 12)]; sost.sost = true;
+          sost = mondo[k][c][Math.floor(sub(4, anno, w, k)() * 12)]; sost.sost = true;
         }
         for (const c of ['zon', 'naz']) {
           const assente = voci[k] && mondo[k][c].includes(voci[k]) && !(va && va.tipo === 'tappa' && va.k === k);
-          const iscr = rng.shuffle(mondo[k][c].filter((e) => !(e === voci[k] && assente)));
+          const iscr = sub(5, anno, w, k, c === 'naz' ? 1 : 0).shuffle([...mondo[k][c]]).filter((e) => !(e === voci[k] && assente));
           let p = 0;
-          for (const dim of BATTERIE[c]) {
+          let nb = 0;
+          for (const dim0 of BATTERIE[c]) {
+            const dim = assente && p + dim0 > iscr.length ? iscr.length - p : dim0;
             const bat = iscr.slice(p, p + dim); p += dim;
-            const posti = torneo(bat.map((e) => bravuraVoce(e, k)), rng);
+            const posti = torneo(bat.map((e) => bravuraVoce(e, k)), sub(6, anno, w, k, c === 'naz' ? 1 : 0, nb++));
             bat.forEach((e, j) => {
               somma[k].set(e, somma[k].get(e) + posti[j]);
               if (e.g) { contaRegate(k, e.r, 4); aggiornaRep(k, e.r, perfDa(posti[j], bat.length, c === 'naz')); }
@@ -227,20 +238,20 @@ function simula(seme, tipo, profilo, cfg) {
       }
       // trofeo o finale
       if (va && va.tipo === 'trofeo') {
-        const avv = rng.shuffle(mondo[va.k].naz.filter((e) => !e.g)).slice(0, 3);
+        const rt = sub(7, anno, w); const avv = rt.shuffle(mondo[va.k].naz.filter((e) => !e.g)).slice(0, 3);
         const mio = va.r === 0 ? bravura(va.k, 0) : (media(mondo[va.k].naz) + bravura(va.k, 1)) / 2;
-        const posti = torneo([mio, ...avv.map((e) => e.b)], rng);
+        const posti = torneo([mio, ...avv.map((e) => e.b)], rt);
         contaRegate(va.k, va.r, 4); aggiornaRep(va.k, va.r, perfDa(posti[0], 4, true));
       }
       for (const f of I.filter((x) => x.tipo === 'finale')) {
-        const posti = torneo(f.finalisti.map((e) => bravuraVoce(e, f.k)), rng);
+        const posti = torneo(f.finalisti.map((e) => bravuraVoce(e, f.k)), sub(8, anno, f.k));
         if (f === va) {
           const pos = posti[f.finalisti.indexOf(voci[f.k])];
           contaRegate(f.k, f.r, 4);
           if (pos === 1) { R.titoli++; R.obiettivi.add('titolo-' + f.k); aggiornaRep(f.k, f.r, 100); } else aggiornaRep(f.k, f.r, perfDa(pos, 6, true));
         }
       }
-      if (anno < 3) R.sentiero.push(va ? `${va.k}${va.r}${{ tappa: 'T', trofeo: 'R', bisogno: 'B', finale: 'F' }[va.tipo]}` : '-');
+      if (anno < 3) R.sentiero.push(va ? `${va.k}${va.r}${{ tappa: 'T', trofeo: 'R', bisogno: 'B', finale: 'F' }[va.tipo]}${va.tipo === 'tappa' && voci[va.k] ? (mondo[va.k].naz.includes(voci[va.k]) ? 'n' : 'z') : ''}` : '-');
     }
     // ---- fine anno ----
     for (let k = 0; k < 3; k++) {
@@ -253,30 +264,31 @@ function simula(seme, tipo, profilo, cfg) {
       }
       if (voci[k]) {
         const c = mondo[k].naz.includes(voci[k]) ? 'naz' : 'zon';
-        if (c === 'naz' && voci[k].r === 0) R.obiettivi.add('naz-tim-' + k);
+        if (k > 0 && c === 'naz' && voci[k].r === 0) R.obiettivi.add('naz-tim-' + k);
         posto[k] = { circ: c, assenza: 0 };
         const L = mondo[k][c];
         const R2 = mondo[k].riserva.sort((a, b) => b.b - a.b);
-        L[L.indexOf(voci[k])] = R2.length ? R2.shift() : nuovoRivale(rng, 35 + 5 * k, 6);
+        L[L.indexOf(voci[k])] = R2.length ? R2.shift() : nuovoRivale(sub(10, anno, k), 35 + 5 * k, 6);
       }
     }
     if (A.iscritto > 0 && A.saltate === 0) R.obiettivi.add('anno-pulito');
     // rivali: crescono, smettono, salgono di barca
+    const ry = sub(9, anno);
     for (let k = 0; k < 3; k++) {
       for (const c of ['naz', 'zon']) mondo[k][c].forEach((e, i) => { e.b += 1; e.resta--; if (e.resta <= 0) mondo[k][c][i] = null; });
-      for (let i = 0; i < 12; i++) if (mondo[k].zon[i] === null) mondo[k].zon[i] = nuovoRivale(rng, 35 + 5 * k, 6);
+      for (let i = 0; i < 12; i++) if (mondo[k].zon[i] === null) mondo[k].zon[i] = nuovoRivale(ry, 35 + 5 * k, 6);
       for (let i = 0; i < 12; i++) if (mondo[k].naz[i] === null) {
         const oz = [...mondo[k].zon].sort((a, b) => b.b - a.b)[0];
-        mondo[k].zon[mondo[k].zon.indexOf(oz)] = nuovoRivale(rng, 35 + 5 * k, 6); mondo[k].naz[i] = oz;
+        mondo[k].zon[mondo[k].zon.indexOf(oz)] = nuovoRivale(ry, 35 + 5 * k, 6); mondo[k].naz[i] = oz;
       }
     }
-    for (let k = 0; k < 2; k++) if (rng() < 0.5) {
+    for (let k = 0; k < 2; k++) if (ry() < 0.5) {
       const best = [...mondo[k].naz].sort((a, b) => b.b - a.b)[0];
       const Z = mondo[k + 1].zon; let w = 0; Z.forEach((e, i) => { if (e.b < Z[w].b) w = i; });
       Z[w] = best; /* il più debole dello zonale della barca dopo smette */
       const oz = [...mondo[k].zon].sort((a, b) => b.b - a.b)[0];
       mondo[k].naz[mondo[k].naz.indexOf(best)] = oz; /* al suo posto sale il migliore dello zonale */
-      mondo[k].zon[mondo[k].zon.indexOf(oz)] = nuovoRivale(rng, 35 + 5 * k, 6);
+      mondo[k].zon[mondo[k].zon.indexOf(oz)] = nuovoRivale(ry, 35 + 5 * k, 6);
     }
     A.regate = regate - regInizio;
     R.anni.push(A);
@@ -328,11 +340,11 @@ function misura(semi, cfg) {
   C.C6 = { passa: c6 >= 0.5, nota: `anni del bravo con uno scontro ${(100 * c6).toFixed(1)}%` };
   // C7
   const rt = D['bravo/tutto'].flatMap((c) => c.anni.map((a) => a.regate));
-  C.C7 = { passa: q(rt, 0.9) <= 32, nota: `regate all'anno, bravo «tutto»: mediana ${q(rt, 0.5)}, 90° percentile ${q(rt, 0.9)}, massimo ${Math.max(...rt)}` };
+  C.C7 = { passa: q(rt, 0.9) <= 32, nota: `regate all'anno, bravo «tutto»: mediana ${q(rt, 0.5)}, 90° percentile ${q(rt, 0.9)}, massimo ${Math.max(...rt)}${cfg.vbcd && cfg.tetto + 4 <= 32 ? ' (con questo tetto è vero per costruzione: tetto + una finale ≤ 32)' : ''}` };
   // C8
   const tutte = Object.values(D).flat().flatMap((c) => c.offerte);
   const conCausa = tutte.filter((o) => typeof o.causa === 'string' && o.causa.length > 0).length;
-  C.C8 = { passa: tutte.length >= 100 && conCausa === tutte.length, nota: `${conCausa} offerte su ${tutte.length} con la causa` };
+  C.C8 = { passa: tutte.length >= 100 && conCausa === tutte.length, nota: `${conCausa} offerte su ${tutte.length} con la causa (controlla solo il codice: ogni offerta nasce con la causa)` };
   // C9
   const os = norm('scarso').flatMap((c) => c.offerte);
   const c9 = os.filter((o) => o.k === 2).length / os.length;
@@ -344,7 +356,28 @@ const primo = +(process.argv[2] || 1), ultimo = +(process.argv[3] || 200);
 const semi = Array.from({ length: ultimo - primo + 1 }, (_, i) => primo + i);
 const CONSIGLIO = { p_bisogno: 0.15, soglia_squadra: 55, soglia_sponsor: 75 };
 function stampa(C) { for (const [k, v] of Object.entries(C)) console.log(`${k} ${v.passa ? 'PASSA' : 'NO   '} ${v.nota}`); }
-if (process.env.VARIANTI) {
+if (process.env.BCD) {
+  const base = { ...CONSIGLIO, tetto: 28, vbcd: 1 };
+  const griglia = [];
+  for (const p_bisogno of [0.15, 0.3]) for (const soglia_squadra of [40, 55]) for (const soglia_sponsor of [60, 75]) for (const tetto of [28, 36]) griglia.push({ p_bisogno, soglia_squadra, soglia_sponsor, tetto, vbcd: 1 });
+  const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : griglia;
+  const ris = lista.map((cfg) => {
+    const { C, D } = misura(semi, cfg);
+    const passati = Object.values(C).filter((v) => v.passa).length;
+    const cambi = Object.keys(base).filter((k) => base[k] !== cfg[k]).length;
+    const bt = Object.values(D).flat().reduce((s, c) => s + (c.bloccateTetto || 0), 0);
+    const ba = Object.values(D).flat().reduce((s, c) => s + (c.bloccateAllenamento || 0), 0);
+    console.log(`${JSON.stringify(cfg)} passa ${passati}/9 [${Object.entries(C).map(([k, v]) => k + (v.passa ? '+' : '-')).join(' ')}] cambi ${cambi}; bloccate dal tetto ${bt}, dall'allenamento ${ba}`);
+    stampa(C);
+    if (lista.length === 1) for (const t of TIPI) for (const p of PROFILI) {
+      const L = D[t + '/' + p]; const m = (f) => (L.reduce((s, c) => s + f(c), 0) / L.length).toFixed(2);
+      console.log(`  ${(t + '/' + p).padEnd(22)} regate/anno ${m((c) => c.anni.reduce((s, a) => s + a.regate, 0) / ANNI)}, offerte/anno ${m((c) => c.anni.reduce((s, a) => s + a.offerte, 0) / ANNI)}, titoli ${m((c) => c.titoli)}, provati ${m((c) => c.provati)}, obiettivi ${m((c) => c.obiettivi.size)}`);
+    }
+    return { cfg, passati, cambi };
+  });
+  ris.sort((a, b) => b.passati - a.passati || a.cambi - b.cambi);
+  console.log('\nSCELTA: ' + JSON.stringify(ris[0].cfg) + ` (${ris[0].passati}/9, ${ris[0].cambi} cambi)`);
+} else if (process.env.VARIANTI) {
   for (const [nome, extra] of Object.entries({ consiglio: {}, va: { va: 1 }, vb: { vb: 1 }, ve: { ve: 1 }, 'va+vb+ve': { va: 1, vb: 1, ve: 1 } })) {
     const { C, D } = misura(semi, { ...CONSIGLIO, ...extra });
     const blocc = Object.values(D).flat().reduce((s, c) => s + (c.bloccateAllenamento || 0), 0);

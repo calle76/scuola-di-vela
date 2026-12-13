@@ -115,3 +115,48 @@ Su 1-200 si sceglie la combinazione con più criteri passati; a parità, quella 
 | va + vb + ve | C5 passa (84%, 86%, 98%), C1 100%; **C2, C7 (36 regate) e C9 cadono** |
 
 **La criticità vera:** tre principi di Ale tirano in direzioni opposte. Il primo è «una novità presto per tutti» (C5). Il secondo è «la bravura dà scelta» (C2). Il terzo è «chi non vince resta in deriva» (C9). Aprire le offerte per dare novità presto toglie peso alla bravura e porta lo scarso in alto; chiuderle lascia tutti in Deriva per anni.
+
+## Seconda prova: strade b + c + d (Ale, 13 dic sera: «Si»), scritta prima di lanciare
+
+Criteri e soglie C1-C9 invariati. Cambiano tre regole del modello:
+- **b:** «serve un prodiere» sul **Fiocco** è aperto a tutti (visibilità ≥ 0); sul Gennaker resta `soglia_squadra` − 25.
+- **c:** l'allenamento sulla barca nuova non occupa una finestra: le offerte non sono più bloccate per l'allenamento.
+- **d:** c'è un **tetto di regate impegnate nell'anno**, `tetto`. Un circuito conta 16 regate, un trofeo o un «bisogno» 4; le finali non contano, perché sono un merito. A inizio anno, se le iscrizioni scelte superano il tetto, si tolgono le meno preziose secondo il profilo (valore; per il curioso prima le già provate; per il caso a caso). Un evento che sfora il tetto non si può accettare.
+
+Ogni regola che filtra conta quante volte blocca (lezione di `METODO.md`). La griglia sui semi 1-200 è `p_bisogno` {0,15, 0,30} × `soglia_squadra` {40, 55} × `soglia_sponsor` {60, 75} × `tetto` {28, 36}. Con 28 si fa un solo circuito più al massimo 3 eventi; con 36 due circuiti più un evento. La regola di scelta è la stessa, con il consiglio a `tetto` 28; la conferma va sui semi 201-400.
+
+### Correzioni dopo la revisione indipendente (13 dic sera, prima dei risultati della seconda prova)
+
+Un revisore (un agente a parte, che ha letto solo codice e specifica) non ha trovato errori grossi di calcolo. Corretti:
+- **I numeri a caso del mondo** ora hanno un flusso proprio per ogni sorteggio (anno, finestra, barca, batteria). Prima le scelte del giocatore spostavano i sorteggi dei rivali, e i profili non correvano nello stesso mondo (rumore su C4).
+- **Le finali** entrano nel calendario prima che si decidano le offerte per la loro finestra. Prima a w = 11 si poteva accettare un trofeo per la 12 che poi cedeva alla finale.
+- **Gli obiettivi** sono 6 come da specifica: il nazionale della Deriva da timoniere contava come settimo.
+- **Il sentiero di C1** scrive anche il circuito (z/n).
+- **Il taglio per il tetto del profilo «caso»** è un sorteggio vero.
+
+Dichiarati: **C7 con tetto 28 è vero per costruzione** (tetto + una finale = 32), e **C8 controlla solo il codice** (ogni offerta nasce con la causa). C3 era già dichiarato. La prima prova (senza b, c, d) si rilancia con il codice corretto. Gli esiti sopra restano come storia: i file `aperta-griglia-1-200.txt`, `aperta-conferma-201-400.txt` e `aperta-varianti-1-200.txt` sono del codice di prima.
+
+### Esito col codice corretto (13 dic, notte)
+
+**Prima prova, rilanciata** (`aperta2-griglia-1-200.txt`, `aperta2-conferma-201-400.txt`): la scelta è ancora il consiglio. Nella conferma passano C3 (per costruzione), C4, C6, C7, C8 (codice) e C9; non passano C1 (86,9%), C2 (rapporto 1,47) e C5 (mediane 80, 144, mai). I numeri sono quasi uguali a prima: le correzioni non cambiano il quadro.
+
+**Seconda prova, b + c + d** (`aperta2-bcd-griglia-1-200.txt`, `aperta2-bcd-conferma-201-400.txt`). Sui semi 1-200 viene scelto `p_bisogno` 0,30 con `soglia_squadra` 55, `soglia_sponsor` 75 e tetto 28 (8 su 9, un cambio). Conferma sui semi 201-400:
+
+| | Criterio | Misurato | Soglia | |
+|---|---|---|---|---|
+| C1 | sentieri diversi | 99,7% (ma barche e ruoli diversi entro il 3° anno: solo 13,7%) | ≥ 90% | sì, **ma la differenza viene quasi tutta dai sorteggi delle offerte, non da strade diverse** |
+| C2 | la bravura dà scelta | rapporto 1,29; Gennaker al bravo nel 32,7% degli anni | ≥ 2; ≥ 80% | **no** |
+| C3 | nessuno senza offerte | 100% | ≥ 95% | per costruzione |
+| C4 | nessuna strategia vince su tutto | titoli: derivista; barche provate e obiettivi: curioso | non lo stesso | sì |
+| C5 | una novità presto | 83,3%, 84,6%, 98,9% (mediane 8, 12, 12 regate) | 80%, 80%, 50% | sì |
+| C6 | le scelte sono vere | 80,4% | ≥ 50% | sì |
+| C7 | tempo | 90° percentile 32, massimo 32 | ≤ 32 | **per costruzione** (tetto 28) |
+| C8 | causa scritta | 199 519 su 199 519 | 100% | controlla solo il codice |
+| C9 | lo scarso resta in basso | 0,2% di offerte sul Gennaker | ≤ 10% | sì |
+
+**Cosa si vede:**
+- **Il tetto toglie il vantaggio di chi corre di più.** L'ambizioso scende da 5,2 a 1,3 titoli, e a vincere i titoli è il derivista (4,6), che resta dove è forte. Le altre strade si equivalgono (1,3-1,4 titoli, 3,4 barche provate).
+- **La novità arriva subito**, già nel primo anno, anche per lo scarso (il bisogno sul Fiocco è aperto a tutti). Il Gennaker resta lontano dallo scarso.
+- **C2 resta lontano:** il circolo e il bisogno arrivano a tutti, quindi la bravura sposta poco il numero di offerte. Al bravo il Gennaker viene offerto solo un anno su tre.
+- **Obiettivi completati:** 2-2,5 su 6 per tutti i profili in 10 anni. Il titolo sul Gennaker non lo prende quasi nessuno.
+- **Blocchi delle regole:** il tetto blocca 9516 offerte, l'allenamento nessuna.

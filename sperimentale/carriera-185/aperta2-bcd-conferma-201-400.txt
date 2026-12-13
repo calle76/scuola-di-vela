@@ -1,0 +1,40 @@
+{"p_bisogno":0.3,"soglia_squadra":55,"soglia_sponsor":75,"tetto":28,"vbcd":1} passa 8/9 [C1+ C2- C3+ C4+ C5+ C6+ C7+ C8+ C9+] cambi 1; bloccate dal tetto 9516, dall'allenamento 0
+C1 PASSA sentieri diversi 99.7% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 13.7%)
+C2 NO    offerte all'anno bravo 4.78, medio 4.27, scarso 3.72 (rapporto 1.29); anni del bravo dal 3° con offerta sul Gennaker 32.7%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"derivista","provati":"curioso","obiettivi":"curioso"}
+      titoli: derivista 4.64, furbo-sicuro 3.06, curioso 1.37, completista 1.32, tutto 1.32, furbo-costoso 1.31, ambizioso 1.26, caso 1.06
+      provati: curioso 3.47, completista 3.38, tutto 3.38, ambizioso 3.38, furbo-costoso 3.34, derivista 2.38, caso 2.36, furbo-sicuro 1.67
+      obiettivi: curioso 2.50, completista 2.39, tutto 2.39, ambizioso 2.35, furbo-costoso 2.34, furbo-sicuro 2.03, derivista 2.00, caso 1.65
+C5 PASSA prima novità: bravo entro 30 83.3%, medio entro 30 84.6%, scarso entro 60 98.9% (mediane 8, 12, 12)
+C6 PASSA anni del bravo con uno scontro 80.4%
+C7 PASSA regate all'anno, bravo «tutto»: mediana 28, 90° percentile 32, massimo 32 (con questo tetto è vero per costruzione: tetto + una finale ≤ 32)
+C8 PASSA 199519 offerte su 199519 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 0.2% delle sue offerte
+  bravo/ambizioso        regate/anno 25.28, offerte/anno 4.86, titoli 1.26, provati 3.38, obiettivi 2.35
+  bravo/completista      regate/anno 25.68, offerte/anno 4.86, titoli 1.32, provati 3.38, obiettivi 2.39
+  bravo/derivista        regate/anno 27.32, offerte/anno 4.95, titoli 4.64, provati 2.38, obiettivi 2.00
+  bravo/curioso          regate/anno 25.62, offerte/anno 4.86, titoli 1.37, provati 3.47, obiettivi 2.50
+  bravo/caso             regate/anno 14.87, offerte/anno 4.38, titoli 1.06, provati 2.36, obiettivi 1.65
+  bravo/tutto            regate/anno 25.68, offerte/anno 4.86, titoli 1.32, provati 3.38, obiettivi 2.39
+  bravo/furbo-costoso    regate/anno 23.07, offerte/anno 4.86, titoli 1.31, provati 3.34, obiettivi 2.34
+  bravo/furbo-sicuro     regate/anno 15.35, offerte/anno 4.55, titoli 3.06, provati 1.67, obiettivi 2.03
+  medio/ambizioso        regate/anno 24.75, offerte/anno 4.31, titoli 0.67, provati 2.60, obiettivi 1.62
+  medio/completista      regate/anno 25.07, offerte/anno 4.32, titoli 0.70, provati 2.60, obiettivi 1.63
+  medio/derivista        regate/anno 25.94, offerte/anno 4.42, titoli 1.52, provati 2.08, obiettivi 1.78
+  medio/curioso          regate/anno 25.05, offerte/anno 4.32, titoli 0.69, provati 2.62, obiettivi 1.61
+  medio/caso             regate/anno 13.85, offerte/anno 3.98, titoli 0.41, provati 2.06, obiettivi 1.29
+  medio/tutto            regate/anno 25.07, offerte/anno 4.32, titoli 0.70, provati 2.60, obiettivi 1.63
+  medio/furbo-costoso    regate/anno 23.90, offerte/anno 4.31, titoli 0.67, provati 2.59, obiettivi 1.63
+  medio/furbo-sicuro     regate/anno 2.51, offerte/anno 3.19, titoli 0.10, provati 0.95, obiettivi 1.02
+  scarso/ambizioso       regate/anno 23.18, offerte/anno 3.80, titoli 0.09, provati 2.04, obiettivi 1.09
+  scarso/completista     regate/anno 23.51, offerte/anno 3.81, titoli 0.08, provati 2.04, obiettivi 1.08
+  scarso/derivista       regate/anno 23.62, offerte/anno 3.84, titoli 0.09, provati 2.02, obiettivi 1.08
+  scarso/curioso         regate/anno 23.49, offerte/anno 3.80, titoli 0.08, provati 2.03, obiettivi 1.08
+  scarso/caso            regate/anno 12.17, offerte/anno 3.35, titoli 0.01, provati 2.02, obiettivi 1.01
+  scarso/tutto           regate/anno 23.51, offerte/anno 3.81, titoli 0.08, provati 2.04, obiettivi 1.08
+  scarso/furbo-costoso   regate/anno 23.07, offerte/anno 3.80, titoli 0.09, provati 2.04, obiettivi 1.09
+  scarso/furbo-sicuro    regate/anno 0.00, offerte/anno 2.19, titoli 0.00, provati 0.00, obiettivi 0.00
+
+SCELTA: {"p_bisogno":0.3,"soglia_squadra":55,"soglia_sponsor":75,"tetto":28,"vbcd":1} (8/9, 1 cambi)
+freno: 0 pause, picco 54 °C, uscita 0

@@ -1,0 +1,40 @@
+semi 201-400, config {"p_bisogno":0.15,"soglia_squadra":55,"soglia_sponsor":75}
+C1 NO    sentieri diversi 86.9% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 15.1%)
+C2 NO    offerte all'anno bravo 4.05, medio 3.52, scarso 2.75 (rapporto 1.47); anni del bravo dal 3° con offerta sul Gennaker 19.2%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+      titoli: ambizioso 5.18, derivista 4.63, furbo-sicuro 3.06, completista 1.59, tutto 1.59, curioso 1.55, furbo-costoso 1.37, caso 1.28
+      provati: curioso 3.15, ambizioso 3.10, furbo-costoso 3.00, completista 2.85, tutto 2.85, caso 1.99, furbo-sicuro 1.16, derivista 1.00
+      obiettivi: ambizioso 2.98, curioso 2.49, completista 2.40, tutto 2.40, furbo-costoso 2.38, furbo-sicuro 2.03, derivista 2.00, caso 1.78
+C5 NO    prima novità: bravo entro 30 2.9%, medio entro 30 0.2%, scarso entro 60 0.4% (mediane 80, 144, 9999)
+C6 PASSA anni del bravo con uno scontro 74.4%
+C7 PASSA regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 48
+C8 PASSA 159439 offerte su 159439 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 0.0% delle sue offerte
+
+Per profilo (medie sui semi):
+  bravo/ambizioso        regate/anno 32.05, offerte/anno 4.21, titoli 5.18, provati 3.10, obiettivi 2.98, tappe saltate/anno 0.68
+  bravo/completista      regate/anno 24.69, offerte/anno 4.18, titoli 1.59, provati 2.85, obiettivi 2.40, tappe saltate/anno 0.00
+  bravo/derivista        regate/anno 24.72, offerte/anno 4.16, titoli 4.63, provati 1.00, obiettivi 2.00, tappe saltate/anno 0.00
+  bravo/curioso          regate/anno 24.70, offerte/anno 4.19, titoli 1.55, provati 3.15, obiettivi 2.49, tappe saltate/anno 0.07
+  bravo/caso             regate/anno 14.24, offerte/anno 3.53, titoli 1.28, provati 1.99, obiettivi 1.78, tappe saltate/anno 0.16
+  bravo/tutto            regate/anno 24.69, offerte/anno 4.18, titoli 1.59, provati 2.85, obiettivi 2.40, tappe saltate/anno 0.00
+  bravo/furbo-costoso    regate/anno 21.29, offerte/anno 4.17, titoli 1.37, provati 3.00, obiettivi 2.38, tappe saltate/anno 0.10
+  bravo/furbo-sicuro     regate/anno 15.19, offerte/anno 3.68, titoli 3.06, provati 1.16, obiettivi 2.03, tappe saltate/anno 0.00
+  medio/ambizioso        regate/anno 25.88, offerte/anno 3.61, titoli 1.39, provati 2.10, obiettivi 1.87, tappe saltate/anno 0.29
+  medio/completista      regate/anno 23.15, offerte/anno 3.61, titoli 0.71, provati 2.00, obiettivi 1.63, tappe saltate/anno 0.00
+  medio/derivista        regate/anno 23.57, offerte/anno 3.66, titoli 1.53, provati 1.00, obiettivi 1.76, tappe saltate/anno 0.00
+  medio/curioso          regate/anno 23.25, offerte/anno 3.62, titoli 0.68, provati 2.15, obiettivi 1.61, tappe saltate/anno 0.05
+  medio/caso             regate/anno 12.57, offerte/anno 3.12, titoli 0.39, provati 1.75, obiettivi 1.31, tappe saltate/anno 0.12
+  medio/tutto            regate/anno 23.15, offerte/anno 3.61, titoli 0.71, provati 2.00, obiettivi 1.63, tappe saltate/anno 0.00
+  medio/furbo-costoso    regate/anno 22.12, offerte/anno 3.60, titoli 0.69, provati 2.13, obiettivi 1.61, tappe saltate/anno 0.09
+  medio/furbo-sicuro     regate/anno 2.51, offerte/anno 2.03, titoli 0.10, provati 0.95, obiettivi 1.02, tappe saltate/anno 0.00
+  scarso/ambizioso       regate/anno 21.41, offerte/anno 2.89, titoli 0.10, provati 1.58, obiettivi 1.10, tappe saltate/anno 0.08
+  scarso/completista     regate/anno 21.09, offerte/anno 2.89, titoli 0.08, provati 1.19, obiettivi 1.08, tappe saltate/anno 0.00
+  scarso/derivista       regate/anno 21.14, offerte/anno 2.91, titoli 0.09, provati 1.00, obiettivi 1.09, tappe saltate/anno 0.00
+  scarso/curioso         regate/anno 21.19, offerte/anno 2.89, titoli 0.10, provati 1.58, obiettivi 1.10, tappe saltate/anno 0.05
+  scarso/caso            regate/anno 9.94, offerte/anno 2.17, titoli 0.01, provati 1.24, obiettivi 1.01, tappe saltate/anno 0.04
+  scarso/tutto           regate/anno 21.09, offerte/anno 2.89, titoli 0.08, provati 1.19, obiettivi 1.08, tappe saltate/anno 0.00
+  scarso/furbo-costoso   regate/anno 21.04, offerte/anno 2.89, titoli 0.10, provati 1.58, obiettivi 1.10, tappe saltate/anno 0.06
+  scarso/furbo-sicuro    regate/anno 0.00, offerte/anno 1.00, titoli 0.00, provati 0.00, obiettivi 0.00, tappe saltate/anno 0.00
+freno: 0 pause, picco 54 °C, uscita 0

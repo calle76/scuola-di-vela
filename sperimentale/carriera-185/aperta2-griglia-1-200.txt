@@ -1,0 +1,107 @@
+{"p_bisogno":0.15,"soglia_squadra":40,"soglia_sponsor":60} passa 4/9 [C1- C2- C3+ C4- C5- C6+ C7- C8+ C9+] cambi 2
+C1 NO    sentieri diversi 88.2% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 27.1%)
+C2 NO    offerte all'anno bravo 4.95, medio 4.04, scarso 3.07 (rapporto 1.62); anni del bravo dal 3° con offerta sul Gennaker 48.2%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 NO    migliori: {"titoli":"ambizioso","provati":"ambizioso","obiettivi":"ambizioso"}
+      titoli: ambizioso 4.97, derivista 4.81, furbo-sicuro 2.75, completista 2.54, tutto 2.54, curioso 2.15, caso 1.54, furbo-costoso 0.38
+      provati: ambizioso 4.24, curioso 4.14, completista 3.84, tutto 3.84, furbo-costoso 3.67, caso 2.89, furbo-sicuro 1.84, derivista 1.00
+      obiettivi: ambizioso 3.72, curioso 3.17, completista 2.95, tutto 2.95, furbo-sicuro 2.45, caso 2.23, furbo-costoso 2.06, derivista 2.00
+C5 NO    prima novità: bravo entro 30 19.4%, medio entro 30 7.2%, scarso entro 60 11.0% (mediane 48, 76, 132)
+C6 PASSA anni del bravo con uno scontro 85.1%
+C7 NO    regate all'anno, bravo «tutto»: mediana 28, 90° percentile 44, massimo 48
+C8 PASSA 185426 offerte su 185426 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 2.0% delle sue offerte
+{"p_bisogno":0.15,"soglia_squadra":40,"soglia_sponsor":75} passa 5/9 [C1- C2- C3+ C4+ C5- C6+ C7- C8+ C9+] cambi 1
+C1 NO    sentieri diversi 88.2% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 27.1%)
+C2 NO    offerte all'anno bravo 4.94, medio 4.04, scarso 3.07 (rapporto 1.61); anni del bravo dal 3° con offerta sul Gennaker 48.2%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+      titoli: ambizioso 4.97, derivista 4.81, furbo-sicuro 2.75, completista 2.52, tutto 2.52, curioso 2.13, caso 1.54, furbo-costoso 0.38
+      provati: curioso 4.00, ambizioso 3.96, completista 3.67, tutto 3.67, furbo-costoso 3.60, caso 2.89, furbo-sicuro 1.84, derivista 1.00
+      obiettivi: ambizioso 3.43, curioso 3.02, completista 2.75, tutto 2.75, furbo-sicuro 2.45, caso 2.23, derivista 2.00, furbo-costoso 1.98
+C5 NO    prima novità: bravo entro 30 19.4%, medio entro 30 7.2%, scarso entro 60 11.0% (mediane 48, 76, 132)
+C6 PASSA anni del bravo con uno scontro 85.1%
+C7 NO    regate all'anno, bravo «tutto»: mediana 28, 90° percentile 44, massimo 48
+C8 PASSA 185225 offerte su 185225 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 2.0% delle sue offerte
+{"p_bisogno":0.15,"soglia_squadra":55,"soglia_sponsor":60} passa 6/9 [C1- C2- C3+ C4+ C5- C6+ C7+ C8+ C9+] cambi 1
+C1 NO    sentieri diversi 87.5% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 16.8%)
+C2 NO    offerte all'anno bravo 4.07, medio 3.43, scarso 2.76 (rapporto 1.48); anni del bravo dal 3° con offerta sul Gennaker 17.9%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+      titoli: ambizioso 5.27, derivista 4.81, furbo-sicuro 3.04, completista 1.73, tutto 1.73, curioso 1.64, caso 1.50, furbo-costoso 1.50
+      provati: curioso 3.14, ambizioso 3.10, furbo-costoso 2.96, completista 2.82, tutto 2.82, caso 2.04, furbo-sicuro 1.16, derivista 1.00
+      obiettivi: ambizioso 3.04, curioso 2.65, completista 2.52, tutto 2.52, furbo-costoso 2.48, furbo-sicuro 2.06, derivista 2.00, caso 1.79
+C5 NO    prima novità: bravo entro 30 2.7%, medio entro 30 0.5%, scarso entro 60 1.5% (mediane 84, 148, 9999)
+C6 PASSA anni del bravo con uno scontro 73.5%
+C7 PASSA regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 48
+C8 PASSA 157987 offerte su 157987 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 0.0% delle sue offerte
+{"p_bisogno":0.15,"soglia_squadra":55,"soglia_sponsor":75} passa 6/9 [C1- C2- C3+ C4+ C5- C6+ C7+ C8+ C9+] cambi 0
+C1 NO    sentieri diversi 87.5% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 16.8%)
+C2 NO    offerte all'anno bravo 4.07, medio 3.43, scarso 2.76 (rapporto 1.48); anni del bravo dal 3° con offerta sul Gennaker 17.8%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+      titoli: ambizioso 5.28, derivista 4.81, furbo-sicuro 3.04, completista 1.72, tutto 1.72, curioso 1.64, caso 1.50, furbo-costoso 1.50
+      provati: curioso 3.06, ambizioso 3.02, furbo-costoso 2.90, completista 2.77, tutto 2.77, caso 2.04, furbo-sicuro 1.16, derivista 1.00
+      obiettivi: ambizioso 2.96, curioso 2.56, completista 2.46, tutto 2.46, furbo-costoso 2.42, furbo-sicuro 2.06, derivista 2.00, caso 1.79
+C5 NO    prima novità: bravo entro 30 2.7%, medio entro 30 0.5%, scarso entro 60 1.5% (mediane 84, 148, 9999)
+C6 PASSA anni del bravo con uno scontro 73.5%
+C7 PASSA regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 48
+C8 PASSA 157944 offerte su 157944 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 0.0% delle sue offerte
+{"p_bisogno":0.3,"soglia_squadra":40,"soglia_sponsor":60} passa 4/9 [C1- C2- C3+ C4- C5- C6+ C7- C8+ C9+] cambi 3
+C1 NO    sentieri diversi 89.5% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 30.7%)
+C2 NO    offerte all'anno bravo 5.44, medio 4.61, scarso 3.48 (rapporto 1.57); anni del bravo dal 3° con offerta sul Gennaker 58.8%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 NO    migliori: {"titoli":"ambizioso","provati":"ambizioso","obiettivi":"ambizioso"}
+      titoli: ambizioso 4.92, derivista 4.81, furbo-sicuro 2.75, completista 2.54, tutto 2.54, curioso 2.21, caso 1.55, furbo-costoso 0.35
+      provati: ambizioso 4.26, curioso 4.14, completista 3.83, tutto 3.83, furbo-costoso 3.71, caso 3.04, furbo-sicuro 1.92, derivista 1.00
+      obiettivi: ambizioso 3.71, curioso 3.19, completista 2.92, tutto 2.92, furbo-sicuro 2.45, caso 2.15, furbo-costoso 2.06, derivista 2.00
+C5 NO    prima novità: bravo entro 30 24.9%, medio entro 30 12.5%, scarso entro 60 20.0% (mediane 44, 68, 112)
+C6 PASSA anni del bravo con uno scontro 87.7%
+C7 NO    regate all'anno, bravo «tutto»: mediana 28, 90° percentile 44, massimo 48
+C8 PASSA 207990 offerte su 207990 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 4.3% delle sue offerte
+{"p_bisogno":0.3,"soglia_squadra":40,"soglia_sponsor":75} passa 5/9 [C1- C2- C3+ C4+ C5- C6+ C7- C8+ C9+] cambi 2
+C1 NO    sentieri diversi 89.5% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 30.7%)
+C2 NO    offerte all'anno bravo 5.43, medio 4.61, scarso 3.48 (rapporto 1.56); anni del bravo dal 3° con offerta sul Gennaker 58.8%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+      titoli: ambizioso 4.91, derivista 4.81, furbo-sicuro 2.75, completista 2.52, tutto 2.52, curioso 2.19, caso 1.55, furbo-costoso 0.34
+      provati: curioso 3.99, ambizioso 3.98, completista 3.67, tutto 3.67, furbo-costoso 3.61, caso 3.04, furbo-sicuro 1.92, derivista 1.00
+      obiettivi: ambizioso 3.40, curioso 3.02, completista 2.73, tutto 2.73, furbo-sicuro 2.45, caso 2.14, derivista 2.00, furbo-costoso 1.95
+C5 NO    prima novità: bravo entro 30 24.9%, medio entro 30 12.5%, scarso entro 60 20.0% (mediane 44, 68, 112)
+C6 PASSA anni del bravo con uno scontro 87.7%
+C7 NO    regate all'anno, bravo «tutto»: mediana 28, 90° percentile 44, massimo 48
+C8 PASSA 207783 offerte su 207783 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 4.3% delle sue offerte
+{"p_bisogno":0.3,"soglia_squadra":55,"soglia_sponsor":60} passa 6/9 [C1- C2- C3+ C4+ C5- C6+ C7+ C8+ C9+] cambi 2
+C1 NO    sentieri diversi 87.5% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 21.1%)
+C2 NO    offerte all'anno bravo 4.56, medio 3.86, scarso 3.00 (rapporto 1.52); anni del bravo dal 3° con offerta sul Gennaker 27.4%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+      titoli: ambizioso 5.21, derivista 4.81, furbo-sicuro 3.04, completista 1.75, tutto 1.75, curioso 1.68, caso 1.34, furbo-costoso 1.33
+      provati: curioso 3.37, furbo-costoso 3.21, ambizioso 3.15, completista 2.90, tutto 2.90, caso 2.13, furbo-sicuro 1.18, derivista 1.00
+      obiettivi: ambizioso 3.02, curioso 2.67, completista 2.52, tutto 2.52, furbo-costoso 2.35, furbo-sicuro 2.06, derivista 2.00, caso 1.72
+C5 NO    prima novità: bravo entro 30 5.9%, medio entro 30 0.8%, scarso entro 60 2.2% (mediane 72, 124, 9999)
+C6 PASSA anni del bravo con uno scontro 76.7%
+C7 PASSA regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 48
+C8 PASSA 174947 offerte su 174947 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 0.0% delle sue offerte
+{"p_bisogno":0.3,"soglia_squadra":55,"soglia_sponsor":75} passa 6/9 [C1- C2- C3+ C4+ C5- C6+ C7+ C8+ C9+] cambi 1
+C1 NO    sentieri diversi 87.5% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 21.1%)
+C2 NO    offerte all'anno bravo 4.56, medio 3.86, scarso 3.00 (rapporto 1.52); anni del bravo dal 3° con offerta sul Gennaker 27.3%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+      titoli: ambizioso 5.21, derivista 4.81, furbo-sicuro 3.04, completista 1.74, tutto 1.74, curioso 1.67, caso 1.34, furbo-costoso 1.33
+      provati: curioso 3.29, furbo-costoso 3.16, ambizioso 3.08, completista 2.85, tutto 2.85, caso 2.13, furbo-sicuro 1.18, derivista 1.00
+      obiettivi: ambizioso 2.94, curioso 2.60, completista 2.46, tutto 2.46, furbo-costoso 2.30, furbo-sicuro 2.06, derivista 2.00, caso 1.72
+C5 NO    prima novità: bravo entro 30 5.9%, medio entro 30 0.8%, scarso entro 60 2.2% (mediane 72, 124, 9999)
+C6 PASSA anni del bravo con uno scontro 76.7%
+C7 PASSA regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 48
+C8 PASSA 174900 offerte su 174900 con la causa (controlla solo il codice: ogni offerta nasce con la causa)
+C9 PASSA offerte sul Gennaker allo scarso 0.0% delle sue offerte
+
+SCELTA: {"p_bisogno":0.15,"soglia_squadra":55,"soglia_sponsor":75} (6/9, 0 cambi)
+freno: 0 pause, picco 46 °C, uscita 0
