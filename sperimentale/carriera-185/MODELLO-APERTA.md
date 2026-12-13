@@ -160,3 +160,31 @@ Dichiarati: **C7 con tetto 28 è vero per costruzione** (tetto + una finale = 32
 - **C2 resta lontano:** il circolo e il bisogno arrivano a tutti, quindi la bravura sposta poco il numero di offerte. Al bravo il Gennaker viene offerto solo un anno su tre.
 - **Obiettivi completati:** 2-2,5 su 6 per tutti i profili in 10 anni. Il titolo sul Gennaker non lo prende quasi nessuno.
 - **Blocchi delle regole:** il tetto blocca 9516 offerte, l'allenamento nessuna.
+
+## Terza prova: strada a, «il bravo si fa notare» (Ale, 13 dic notte: «Si si»), scritta prima di lanciare
+
+La diagnosi (mille carriere del bravo seguite anno per anno, su una copia del programma) ha trovato tre cause. Con la Deriva a 90 il posto da timoniere sul Fiocco non arriva mai (servirebbe 108 su 100). Da prodiere la reputazione sale piano, perché il risultato è la media con un timoniere qualunque. E lo sponsor del Gennaker non arriva mai (0% degli anni). Si cambiano tre regole, sopra la seconda prova (b + c + d restano):
+- **a1:** un titolo vinto sulla barca k − 1, o una reputazione ≥ 80 lì (miglior ruolo), fa arrivare a inizio anno l'offerta da **timoniere** sulla barca k. Sul Gennaker la porta lo sponsor; sul Fiocco una squadra.
+- **a2:** da prodiere, la reputazione si aggiorna sul posto che la barca avrebbe preso **con la bravura del giocatore** al posto della media. È la stessa regata, con gli stessi numeri a caso: cambia solo chi la porta.
+- **a3:** lo sconto della visibilità fra una barca e quella sopra passa da 0,6 (timoniere) e 0,7 (prodiere) a **0,8 per tutti e due**.
+
+Criteri e soglie restano gli stessi. La griglia sui semi 1-200 è quella della seconda prova (16 combinazioni) con a1-a3 accese; il riferimento per i «cambi» è la scelta della seconda prova (`p_bisogno` 0,30, 55, 75, tetto 28). La conferma va sui semi 201-400. Si riportano anche le offerte al bravo e il Gennaker al bravo, anno per anno.
+
+### Esito della terza prova (13 dic, notte)
+
+**Griglia sui semi 1-200** (`aperta3-a-griglia-1-200.txt`): viene scelta la stessa combinazione della seconda prova (8 su 9, nessun cambio). **Conferma sui semi 201-400** (`aperta3-a-conferma-201-400.txt`): 8 su 9, **resta fuori C2**. Il rapporto fra le offerte del bravo e quelle dello scarso è 1,52 (era 1,29); il bravo ha un'offerta sul Gennaker nel 58,1% degli anni dal terzo in poi (era 32,7%). Gli altri criteri sono come nella seconda prova; C9 è allo 0,6%.
+
+**Il bravo anno per anno** (diagnosi su una copia del programma: profili ambizioso, completista e curioso, semi 1-200):
+
+| Anno | In Deriva | Fiocco timoniere | Gennaker (timoniere / prodiere) | Nel nazionale | Offerta sul Gennaker |
+|---|---|---|---|---|---|
+| 2 | 99% | 0% | 0% / 0% | 77% | 1% |
+| 3 | 57% | 17% | 0% / 0% | 51% | 11% |
+| 5 | 14% | 54% | 1% / 5% | 63% | 66% |
+| 8 | 3% | 37% | 18% / 36% | 64% | 89% |
+| 10 | 0% | 17% | 40% / 40% | 80% | 96% |
+
+**Cosa si vede:**
+- **Ora il bravo sale davvero:** timoniere sul Fiocco dal terzo-quarto anno, offerte sul Gennaker quasi ogni anno dal sesto. La seconda metà di C2 manca solo perché la soglia parte dal terzo anno, e il Gennaker arriva dal quinto.
+- **Chi sale sempre vince poco:** 0,7 titoli in 10 anni contro i 4,6 del derivista. Ogni barca nuova riparte dallo zonale, e salire appena si può non lascia il tempo di vincere. Il gioco ha la scelta che voleva Ale («completare vuol dire rifiutare»), ma nessun profilo prova la strada intermedia: salire, fermarsi a vincere, poi salire ancora.
+- **La prima metà di C2** (offerte, rapporto 2) va contro C5: circolo, bisogno sul Fiocco e trofei arrivano anche allo scarso (3,7 offerte all'anno).

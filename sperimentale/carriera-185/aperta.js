@@ -65,7 +65,7 @@ function simula(seme, tipo, profilo, cfg) {
   };
   const visib = (k, r) => {
     let v = Math.max(rep[k][r], 0.8 * rep[k][1 - r]);
-    if (k > 0) v = Math.max(v, (r === 0 ? 0.6 : 0.7) * Math.max(rep[k - 1][0], rep[k - 1][1]));
+    if (k > 0) v = Math.max(v, (cfg.va2 ? 0.8 : r === 0 ? 0.6 : 0.7) * Math.max(rep[k - 1][0], rep[k - 1][1])); /* VARIANTE a3 */
     return v;
   };
   const media = (L) => L.filter((e) => !e.g).reduce((a, e) => a + e.b, 0) / L.filter((e) => !e.g).length;
@@ -98,6 +98,8 @@ function simula(seme, tipo, profilo, cfg) {
       const sponsor = k === 2 && r === 0;
       const soglia = sponsor ? cfg.soglia_sponsor : cfg.soglia_squadra + (r === 0 ? 10 : 0);
       const v = visib(k, r);
+      const notato = cfg.va2 && r === 0 && (R.obiettivi.has('titolo-' + (k - 1)) || Math.max(rep[k - 1][0], rep[k - 1][1]) >= 80); /* VARIANTE a1 */
+      if (notato) { off0.push(offri({ k, r, tipo: sponsor ? 'sponsor' : 'squadra', causa: `${R.obiettivi.has('titolo-' + (k - 1)) ? 'titolo vinto' : 'reputazione ' + Math.max(rep[k - 1][0], rep[k - 1][1]).toFixed(0)} sul ${BARCHE[k - 1]}: ti chiamano al timone del ${BARCHE[k]}` })); continue; }
       if (v + sub(1, anno, k, r).gauss(0, 8) >= soglia) off0.push(offri({ k, r, tipo: sponsor ? 'sponsor' : 'squadra', causa: `visibilità ${v.toFixed(0)} come ${RUOLI[r]} sul ${BARCHE[k]} (soglia ${soglia})` }));
     }
     const finestre = (k) => [...TAPPE[k], FINALE[k]];
@@ -225,11 +227,14 @@ function simula(seme, tipo, profilo, cfg) {
           for (const dim0 of BATTERIE[c]) {
             const dim = assente && p + dim0 > iscr.length ? iscr.length - p : dim0;
             const bat = iscr.slice(p, p + dim); p += dim;
-            const posti = torneo(bat.map((e) => bravuraVoce(e, k)), sub(6, anno, w, k, c === 'naz' ? 1 : 0, nb++));
+            const semeBat = [anno, w, k, c === 'naz' ? 1 : 0, nb++];
+            const posti = torneo(bat.map((e) => bravuraVoce(e, k)), sub(6, ...semeBat));
+            /* VARIANTE a2: da prodiere la reputazione segue la regata rifatta con la bravura del giocatore, stessi numeri a caso */
+            const postiMiei = cfg.va2 && bat.some((e) => (e.g && e.r === 1) || e === sost) ? torneo(bat.map((e) => ((e.g && e.r === 1) || e === sost ? bravura(k, 1) : bravuraVoce(e, k))), sub(6, ...semeBat)) : posti;
             bat.forEach((e, j) => {
               somma[k].set(e, somma[k].get(e) + posti[j]);
-              if (e.g) { contaRegate(k, e.r, 4); aggiornaRep(k, e.r, perfDa(posti[j], bat.length, c === 'naz')); }
-              if (e === sost) { contaRegate(k, 1, 4); aggiornaRep(k, 1, perfDa(posti[j], bat.length, c === 'naz')); }
+              if (e.g) { contaRegate(k, e.r, 4); aggiornaRep(k, e.r, perfDa(e.r === 1 ? postiMiei[j] : posti[j], bat.length, c === 'naz')); }
+              if (e === sost) { contaRegate(k, 1, 4); aggiornaRep(k, 1, perfDa(postiMiei[j], bat.length, c === 'naz')); }
             });
           }
           if (assente) { somma[k].set(voci[k], somma[k].get(voci[k]) + BATTERIE[c][0] + 1); A.saltate++; if (cfg.ve) rep[k][voci[k].r] -= 10; /* VARIANTE ve: saltare costa reputazione */ }
@@ -240,7 +245,7 @@ function simula(seme, tipo, profilo, cfg) {
       if (va && va.tipo === 'trofeo') {
         const rt = sub(7, anno, w); const avv = rt.shuffle(mondo[va.k].naz.filter((e) => !e.g)).slice(0, 3);
         const mio = va.r === 0 ? bravura(va.k, 0) : (media(mondo[va.k].naz) + bravura(va.k, 1)) / 2;
-        const posti = torneo([mio, ...avv.map((e) => e.b)], rt);
+        const posti = torneo([cfg.va2 && va.r === 1 ? bravura(va.k, 1) : mio, ...avv.map((e) => e.b)], rt); /* a2 anche nei trofei */
         contaRegate(va.k, va.r, 4); aggiornaRep(va.k, va.r, perfDa(posti[0], 4, true));
       }
       for (const f of I.filter((x) => x.tipo === 'finale')) {
@@ -357,9 +362,10 @@ const semi = Array.from({ length: ultimo - primo + 1 }, (_, i) => primo + i);
 const CONSIGLIO = { p_bisogno: 0.15, soglia_squadra: 55, soglia_sponsor: 75 };
 function stampa(C) { for (const [k, v] of Object.entries(C)) console.log(`${k} ${v.passa ? 'PASSA' : 'NO   '} ${v.nota}`); }
 if (process.env.BCD) {
-  const base = { ...CONSIGLIO, tetto: 28, vbcd: 1 };
+  const A2 = process.env.A2 ? { va2: 1 } : {};
+  const base = process.env.A2 ? { p_bisogno: 0.3, soglia_squadra: 55, soglia_sponsor: 75, tetto: 28, vbcd: 1, va2: 1 } : { ...CONSIGLIO, tetto: 28, vbcd: 1 };
   const griglia = [];
-  for (const p_bisogno of [0.15, 0.3]) for (const soglia_squadra of [40, 55]) for (const soglia_sponsor of [60, 75]) for (const tetto of [28, 36]) griglia.push({ p_bisogno, soglia_squadra, soglia_sponsor, tetto, vbcd: 1 });
+  for (const p_bisogno of [0.15, 0.3]) for (const soglia_squadra of [40, 55]) for (const soglia_sponsor of [60, 75]) for (const tetto of [28, 36]) griglia.push({ p_bisogno, soglia_squadra, soglia_sponsor, tetto, vbcd: 1, ...A2 });
   const lista = process.argv[4] ? [JSON.parse(process.argv[4])] : griglia;
   const ris = lista.map((cfg) => {
     const { C, D } = misura(semi, cfg);

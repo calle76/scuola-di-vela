@@ -146,3 +146,7 @@ I profili sono nostri: una strategia che nessun profilo prova non viene misurata
 ## 14. Esito delle strade b + c + d (13 dic, notte; dopo una revisione indipendente del codice)
 
 `sperimentale/carriera-185/MODELLO-APERTA.md`, ultime sezioni. Bisogno sul Fiocco aperto a tutti, allenamento che non occupa una finestra, tetto di 28 regate impegnate all'anno: **passano 8 criteri su 9 nella conferma; resta fuori C2** (la bravura dà scelta: rapporto 1,29 contro 2; Gennaker al bravo nel 33% degli anni contro 80%). C7 col tetto 28 passa per costruzione, e C1 passa per i sorteggi più che per strade diverse. Il tetto toglie il vantaggio di chi corre di più: i titoli li vince chi resta dove è forte.
+
+## 15. Esito della strada a, «il bravo si fa notare» (13 dic, notte)
+
+Titolo o reputazione ≥ 80 sulla barca sotto aprono il posto da timoniere; da prodiere conta la propria parte; sconto fra barche a 0,8. **8 criteri su 9, resta C2** (rapporto 1,52; Gennaker al bravo nel 58% degli anni dal terzo). Ora il bravo sale: timoniere sul Fiocco dal 3°-4° anno, offerte sul Gennaker quasi ogni anno dal 6°. **Criticità nuova:** chi sale appena può vince poco (0,7 titoli in 10 anni, il derivista 4,6): è la scelta voluta, ma va mostrata al giocatore (il Coach può dirlo). C2 non passa per due ragioni. La prima è la soglia «dal terzo anno», mentre il Gennaker arriva dal quinto. La seconda è che le offerte arrivano anche allo scarso, e questo va contro C5.
