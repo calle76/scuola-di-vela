@@ -205,7 +205,7 @@ async def main():
         chk("R6", not errs, f"R2 errori della pagina {errs[:1]}"); await ctx.close()
         # R3-R4: la decodifica, nella pagina con e senza #collaudo; e col decodificatore che fallisce apposta (devono restare i suoni sintetici, senza errori)
         peso = (ROOT / "js" / "suoni-dati.js").stat().st_size
-        chk("R4", peso <= 900 * 1024, f"H6 js/suoni-dati.js: {peso / 1024:.0f} KB (al massimo 900, dalla 1.2.10)")
+        chk("R4", peso <= 1400 * 1024, f"H6 js/suoni-dati.js: {peso / 1024:.0f} KB (al massimo 1400 dalla 1.4.35, voce 181: sette suoni nuovi; prima 900, dalla 1.2.10)")
         dati = (ROOT / "js" / "suoni-dati.js").read_text(encoding="utf-8")   # G5: il testo di acqua e colpi come nella 1.2.8
         for nome, h in (("acqua", "8238e8312bfd97143abd2bdb58c052e6bc372b5929dea138a24d0132dac8b353"), ("colpi", "4e26ce6139136616082d5873aa89f717fa2f9373ff1589c4363c1dd228547c04"), ("vento", "3d5cb9d5e2935a0e1139e7e272641b7efb3598ed79d397a6bdb7eafdbeff6630"), ("onde", "fc2d05615348a186f9d16df6093859bed624ca60a9d55ee5b14217c5b908042d"), ("sartiame", "300933ff11b0a88b408b2b86043efebbd146436ab14102052a62119e3385d88d"), ("gorgoglio", "cfa2932686ebf71f21b01081f7e132891b20fcd1009708200b38e39fa26ea30f"), ("gabbiani", "590474bf32920b8b3956da669e8d388ac8741038b1385dffe792bfbecc12dd6f"), ("scricchioli", "e8c3e4b8689efea0c4d4b151fa83edba4e25d553ead62a818b4f6d5d3be06983")):   # H1: dalla 1.2.10 anche i sei della 1.2.9
             chk("G5", hashlib.sha256(re.search(nome + r': "([^"]+)"', dati).group(1).encode()).hexdigest() == h, f"G5/H1 {nome}: identico alla versione di prima")

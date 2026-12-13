@@ -945,7 +945,7 @@
       if (prev < -CANC_G && wy >= -CANC_G && Math.abs(wx) < CANC_W / 2){ b.gPass = true; b.gr = [{}, {}]; }
       else if (b.me && !b.gPass && prev < -CANC_G && wy >= -CANC_G) toast("Sei passato fuori dal cancello: torna sopra e passa fra le due boe"); /* 13 dic (revisore): prima nessun avviso */
       if (b.gPass) for (let i = 0; i < 2; i++){ const m = gm.g[i], r = b.gr[i]; roundCheck(r, s.x, s.y, m);
-        if ((m.sb ? -r.rnd : r.rnd) >= 1){ b.gk = i; b.gScelta = i; if (b.me) toast("Cancello passato: ora la boa di bolina, secondo giro");
+        if ((m.sb ? -r.rnd : r.rnd) >= 1){ b.gk = i; if (b.me) toast("Cancello passato: ora la boa di bolina, secondo giro");
           b.leg++; b.rnd = 0; b.rndA = undefined; b.rp = 0; b.p2 = false; b.gPass = false; b.gr = null; break; } }
     } else if (b.leg <= R.marks.length){ // 1.0.55: una boa (bastone) o due (triangolo); al cambio di lato il giro riparte da zero, come nelle prove (gioco.js)
       const k = roundCheck(b, s.x, s.y, R.marks[b.leg - 1]), ultima = b.leg === R.marks.length;
@@ -1666,7 +1666,7 @@
      lo stesso contatto. Tocco nuovo = scafi che si toccano dopo almeno T_SEP_SUONO s senza toccarsi (ipotesi nostra: sotto, lo strisciare di due scafi
      spinti fuori a ogni passo farebbe un suono a ogni fotogramma). Solo un contatore (R.nTocchi) che legge suoni.js: la simulazione non cambia */
   const T_SEP_SUONO = 0.5;
-  function toccoSuono(key){ const T = R.toccoT || (R.toccoT = {}); if (!(R.t - (T[key] ?? -1e9) <= T_SEP_SUONO)) R.nTocchi = (R.nTocchi || 0) + 1; T[key] = R.t; }
+  function toccoSuono(key){ const T = R.toccoT || (R.toccoT = {}); if (!(R.t - (T[key] ?? -1e9) <= T_SEP_SUONO)) R.nTocchi = (R.nTocchi || 0) + 1; T[key] = R.t; R.toccoUlt = key; } /* 1.4.35 (voce 181): l'ultima coppia, per il lato del suono */
   function contInfo(key){ const I = R.contInfo || (R.contInfo = {}); return I[key] || (I[key] = { t: R.t, sep: 0 }); } /* voce 122: quando e' nato il contatto e quanto si sono staccati */
   function nuovoIncidente(key, A, B, d){ /* voce 122: il tocco di adesso e' un incidente nuovo? Allora il contatto vecchio si chiude e il giro lo conta come nuovo */
     if (!V122 || !R.contacts[key] || d > 4.4) return false; const ci = contInfo(key);

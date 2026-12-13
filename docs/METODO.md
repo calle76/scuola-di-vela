@@ -330,3 +330,6 @@ Il C2 della 183 («zero disaccordi fra classifica e distacco») doveva valere pe
 
 ## I collaudi cambiati per una patch stanno con la patch (voce 176 B, 13 dicembre 2026)
 Ho messo in `tests/` due collaudi già adattati al cancello mentre il cancello era solo una patch: sul gioco di `main` sarebbero falliti. **Cambio:** finché la versione non si chiude, i collaudi adattati stanno in `sperimentale/voce-NNN/` accanto alla patch; in `tests/` entrano col commit della versione.
+
+## Prima di scrivere le soglie, misurare il «prima» col metro nuovo (voce 181, 13 dicembre 2026)
+Tre criteri della 181 sono caduti su cose che il metro avrebbe mostrato subito sul gioco di prima: M3 (il mare di prima, da solo, varia già di 8,0 dB contro una fascia 3-8), S2 (il metro balla di ±1,5 dB fra un giro e l'altro senza nessun cambio) e H6 (il limite del peso, che sale a ogni aggiunta di suoni, dimenticato nella proposta). **Cambio applicato:** quando si scrive un criterio nuovo, il collaudo si lancia prima sul gioco di prima (due volte, per vedere quanto balla) e la soglia si scrive dopo quel numero; i limiti di costo dei collaudi esistenti (peso, tempo di decodifica) si rileggono con `grep` e si mettono nella proposta.

@@ -5,7 +5,7 @@
 #   V4 gli altri calano (come V3): un gabbiano (audio vero) a zoom 0,1 sta 6-10 dB sotto lo stesso gabbiano a zoom 1; le onde si leggono sul guadagno del loro nodo (stesso rapporto)
 #   V5 il picco: strambata, contatto e gabbiano insieme a zoom 1 e a zoom 3 hanno il picco al più -0,5 dB
 #   V6 dolcezza: 20 pressioni del tasto 2 e poi 20 del tasto 1: il guadagno dell'ambiente non salta più di 1 dB in 50 ms
-#   V7 il menu: nessun elenco di livelli (acceso/spento), un valore vecchio salvato («alto») non fa niente, «spento» resta dopo il ricaricamento
+#   V7 il menu: nessun elenco di livelli (acceso/mono/spento; «mono», senza stereo, dalla 1.4.35), un valore vecchio salvato («alto») non fa niente, «spento» resta dopo il ricaricamento
 #   V8 la regata non cambia: arrivi uguali al bit con suoni accesi a zoom 1, accesi a zoom 0,1 e spenti
 #   V9 come un giocatore: pagina senza #collaudo, tasti 1 e 2 premuti, 0 errori
 # Dichiarato il 21 nov 2026 dopo averlo visto: l'energia registrata in tempo reale oscilla di ±1 dB da una prova all'altra anche a zero pause del freno e con il confronto nella stessa registrazione
@@ -93,7 +93,7 @@ async def main():
         v1 = await pg.evaluate("() => [suoniLiv, document.getElementById('suoniSel').value, [...document.getElementById('suoniSel').options].map(o => o.value)]")
         await pg.evaluate("() => { const e = document.getElementById('suoniSel'); e.value = 'spento'; e.dispatchEvent(new Event('change')); }"); await pg.reload(); await pg.wait_for_timeout(400)
         v2 = await pg.evaluate("() => [suoniLiv, document.getElementById('suoniSel').value]")
-        chk(v1 == ["acceso", "acceso", ["acceso", "spento"]] and v2 == ["spento", "spento"], f"V7 menu: con «alto» salvato dai tempi vecchi {v1[:2]}, opzioni {v1[2]}; dopo «spento» e ricarica {v2}")
+        chk(v1 == ["acceso", "acceso", ["acceso", "mono", "spento"]] and v2 == ["spento", "spento"], f"V7 menu: con «alto» salvato dai tempi vecchi {v1[:2]}, opzioni {v1[2]}; dopo «spento» e ricarica {v2}")
         chk(not errs, f"V7 errori della pagina {errs[:1]}"); await ctx.close()
         # ---- V8 ----
         fin = []

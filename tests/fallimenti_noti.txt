@@ -86,3 +86,7 @@ N4
 
 ~~ collaudo_contatori.py | tutti | C1 zig-zag: il gioco conta i cambi a ogni passo di 1/60 s, il file a una riga al secondo per barca; contatti e partenze anticipate uguali, zig-zag uguali nel totale ma 1-2 di scarto su qualche rivale (1.4.1, accettato da Ale il 9 dic 2026; il collaudo non è in nessun giro)
 C1: NO
+
+~~ collaudo_suoni_stereo.py (suoni stereo e nuovi, voce 181) | tutti | N1: costo del passo con l'orologio (+6% sul PC, +7% Chromium e +17% Firefox su GitHub, dove l'orologio va a scatti di 0,017 ms); M3: serie di onde 8,8-9,7 dB contro la fascia 3-8, ma il mare di prima da solo misura già 8,0-8,5 (1.4.35, PROPOSTA-VOCE-181.md, detto nel CHANGELOG)
+N1 passo mediano
+M3 serie di onde

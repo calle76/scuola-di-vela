@@ -15,6 +15,9 @@
 #   574/574866_97550-hq.mp3  496/496203_8923841-hq.mp3  510/510917_11157357-hq.mp3  145/145721_981371-hq.mp3
 #   870/870603_18412227-hq.mp3  630/630432_13875907-hq.mp3  799/799644_7316601-hq.mp3  637/637207_612689-hq.mp3  538/538009_11519060-hq.mp3
 #   469/469608_3248005-hq.mp3  442/442773_71257-hq.mp3  110/110593_1848499-hq.mp3  131/131930_1542102-hq.mp3
+#   1.4.35 (voce 181, docs/PROPOSTA-VOCE-181.md): 851/851577_18387771-hq.mp3  460/460061_9319459-hq.mp3  551/551436_3879577-hq.mp3  170/170614_2771755-hq.mp3
+#   110/110594_1848499-hq.mp3  476/476936_1661766-hq.mp3   (mare1 e mare2 851577 myLoop; pieno 460061 canoeCG; spruzzi e prua 551436 tiennotg;
+#   scotta 170614 Sassaby; acqua alla boa 110594 korbel; barca giuria 476936 felix.blume). I suoni nuovi vanno IN CODA: quelli di prima restano identici al byte.
 # Uso: python3 prepara_suoni.py cartella_con_i_mp3   (servono ffmpeg con libopus; scrive ../js/suoni-dati.js)
 import sys, subprocess, array, math, base64, pathlib, tempfile, json
 
@@ -107,16 +110,33 @@ ev, ind_ev = [], {}
 for nome, lista in RITAGLI.items():
     x, idx = pezzi(lista); ind_ev[nome] = [[round(a + len(ev) / SR, 3), b] for a, b in idx]; ev += x
 altri["eventi"] = (ev, 32)
+# ---- 1.4.35 (voce 181): mare che cambia, prua, scotta, acqua alla boa, barca giuria. Tagli scelti leggendo l'inviluppo (finestre di 0,5 s), non a orecchio ----
+MARE, PIENO, SPR, SCOTTA, BOJE, GIURIA = (C / x for x in ("851577_18387771-hq.mp3", "460061_9319459-hq.mp3", "551436_3879577-hq.mp3", "170614_2771755-hq.mp3", "110594_1848499-hq.mp3", "476936_1661766-hq.mp3"))
+altri["mare1"] = (giro(MARE, "highpass=f=80", 20, 20.0), 32)      # sciabordio sullo scafo, stesso lago e autore dell'acqua (F43)
+altri["mare2"] = (giro(MARE, "highpass=f=80", 84, 20.0), 32)
+altri["pieno"] = (giro(PIENO, "highpass=f=150", 54, 20.0), 32)    # barca in navigazione, il tratto piu' pieno (54-75 s)
+altri["spruzzi"] = (giro(SPR, "highpass=f=400", 0.5, 19.0), 32)   # onde corte contro una prua
+altri["boaacqua"] = (giro(BOJE, "highpass=f=150", 0.3, 6.5), 32)
+altri["giuria"] = (giro(GIURIA, "highpass=f=200", 93, 20.0), 32)  # bandiera e drizza che batte su un palo
+RITAGLI2 = {
+    "prua":   [(SPR, "highpass=f=300", 9.9, 0.5), (SPR, "highpass=f=300", 14.4, 0.5), (SPR, "highpass=f=300", 15.9, 0.5), (SPR, "highpass=f=300", 19.4, 0.5)],
+    "scotta": [(SCOTTA, "highpass=f=300", 3.3, 0.6), (SCOTTA, "highpass=f=300", 8.3, 0.8), (SCOTTA, "highpass=f=300", 16.9, 0.9), (SCOTTA, "highpass=f=300", 29.9, 0.9), (SCOTTA, "highpass=f=300", 31.9, 0.7)],
+}
+ev2, ind_ev2 = [], {}
+for nome, lista in RITAGLI2.items():
+    x, idx = pezzi(lista); ind_ev2[nome] = [[round(a + len(ev2) / SR, 3), b] for a, b in idx]; ev2 += x
+altri["eventi2"] = (ev2, 32)
 ogg = {k: opus(x, kb) for k, (x, kb) in altri.items()}
 
 testo = (f"// Scuola di vela, suoni-dati.js — Suoni registrati (dalla 1.2.7, docs/PROPOSTA-SUONI-REGISTRATI.md; dalla 1.2.9 docs/PROPOSTA-SUONI-FINE.md): Ogg Opus in base64. Fatto da tests/prepara_suoni.py, non si scrive a mano.\n"
-         f"// Fonti CC0 (FONTI-PUBBLICHE.md F42-F59): vela 377492, acqua 852108, vento 659004, sciabordio 637206, sartiame 463373, gorgoglio 574866, gabbiani 496203 e 510917, scricchiolii 145721, tela 870603, boma 630432, colpo 799644, scafo 637207, boa 538009, tuffo 469608 e 442773, scolo 110593, tromba 131930 (numeri di Freesound).\n"
+         f"// Fonti CC0 (FONTI-PUBBLICHE.md F42-F59): vela 377492, acqua 852108, vento 659004, sciabordio 637206, sartiame 463373, gorgoglio 574866, gabbiani 496203 e 510917, scricchiolii 145721, tela 870603, boma 630432, colpo 799644, scafo 637207, boa 538009, tuffo 469608 e 442773, scolo 110593, tromba 131930; dalla 1.4.35 (F190-F195) mare 851577, pieno 460061, spruzzi e prua 551436, scotta 170614, acqua alla boa 110594, barca giuria 476936 (numeri di Freesound).\n"
          f"  const SUONI_DATI = {{\n"
          f"    colpi: {{ n: {len(forti)}, spazio: {SLOT}, lungo: {LUNGO}, forti: {forti} }},   // {len(forti)} colpi, uno ogni {SLOT} s del file; forti: 1 = colpo forte, 0 = rimbalzo debole\n"
          f"    acqua: {{ giro: {L} }},\n"
          f"    gabbiani: {json.dumps(ind_g)},   // [inizio, durata] di ogni verso, in s\n"
          f"    scricchioli: {json.dumps(ind_s)},   // [inizio, durata] di ogni gruppo, in s\n"
          f"    eventi: {json.dumps(ind_ev)},   // 1.2.10: i ritagli di ogni suono breve, [inizio, durata] in s\n"
+         f"    eventi2: {json.dumps(ind_ev2)},   // 1.4.35 (voce 181): colpi di prua e scotta, [inizio, durata] in s\n"
          f"    ogg: {{\n      acqua: \"{ba}\",\n      colpi: \"{bc}\",\n"
          + "".join(f"      {k}: \"{ogg[k][0]}\",\n" for k in altri) +
          f"    }}\n  }};\n")
