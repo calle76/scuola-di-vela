@@ -1,0 +1,78 @@
+# Regate singole con un perché (voce 185, dopo le partite di carta)
+
+Proposta del 13 dicembre 2026, sera (fermata 1), **riscritta dopo due risposte di Ale**. Cambia `corto.js` e quindi il prototipo; niente codice prima del via.
+
+## Cosa ha detto Ale
+
+1. «Se si trova il loro senso vanno bene. Sono un evento che mostra il livello successivo, che accelera l'entrata al livello successivo, che può produrre un errore in più abbandonando quello che stai facendo… se voglio passare prima al Fiocco devo osare… deve avere il suo perché e devo valutare. Non sono interessato, se sono nella stagione del Fiocco, a una proposta per una regata nel Fiocco… ma può inserirsi senza disturbare e farmi fare esperienza nell'altro ruolo.»
+2. Sulla prima stesura (prova, prestito, esperienza nell'altro ruolo): «alla fine hanno tutte la valenza della 4» (il rimedio). **Vero:** nei numeri finivano tutte nella reputazione.
+3. Sulla seconda (porta, albo, pratica): «non pratica, ma le altre proposte anche con ruolo annesso: non solo porta o albo, ma "finalmente faccio l'altro ruolo… ok, ce l'avrò nel curriculum"».
+
+## Cosa c'è oggi in `corto.js`
+
+| Tipo | Oggi | Il suo perché |
+|---|---|---|
+| prova | barca sopra, ruolo a caso, anche su una tappa | debole: anche arrivando primo cambia solo un po' la reputazione |
+| prestito | da prodiere su qualunque barca diversa, anche quella sotto | nessuno verso il basso |
+| trofeo | dove la reputazione è più alta | nessuno chiaro: non dà titoli |
+| rimedio | stessa barca e stesso ruolo della stagione, fino a 4 all'anno | nessuno: è la stagione stessa |
+
+## La proposta: due inviti, ognuno con un ruolo
+
+Ogni invito ha **una barca e un ruolo**, e tre conseguenze dette prima di scegliere:
+
+| Invito | Cosa apre | Il ruolo | Il rischio |
+|---|---|---|---|
+| **Porta:** prova sulla barca sopra | fra i primi 2 su 6 → l'anno dopo l'offerta su quella barca, **in quel ruolo**, arriva di sicuro | timoniere o prodiere; se non l'hai mai fatto, è la prima volta | può cadere nel giorno di una tappa: perdi posti, e sulla barca tua molli |
+| **Albo:** trofeo sulla barca della stagione, **nell'altro ruolo** quando c'è (Fiocco e Gennaker; in Deriva da timoniere) | vincerlo va nell'albo e nel curriculum | l'altro ruolo, senza lasciare la stagione | nessuno: mai nel giorno di una tappa |
+
+Spariscono: rimedio, prestito verso il basso, trofeo sulla barca sotto. Il prestito verso l'alto diventa una «porta» da prodiere.
+
+**Il ruolo nel curriculum («ce l'avrò nel curriculum»):** una riga nuova, **Esperienza**, con le barche e i ruoli corsi almeno una volta, e i trofei vinti («Fiocco: timoniere 3 stagioni, prodiere 1 regata; trofei: 1»). Conseguenza nei numeri: chi ti cerca in un ruolo **che hai già corso** almeno una volta su quella barca ti considera di più.
+
+## Costanti nuove (ipotesi di Claude)
+
+| Costante | Valore | Perché |
+|---|---|---|
+| porta: fra i primi 2 → offerta sicura l'anno dopo | sì, stessa barca e ruolo | è il premio dell'osare, come «notato» dopo un titolo |
+| porta: frequenza | come la prova di oggi (0,5 all'anno, con visibilità ≥ 30) più il prestito verso l'alto di oggi (0,3) | non cambia quante porte si aprono, cambia cosa danno |
+| albo: frequenza | 0,4 all'anno, come il trofeo di oggi, in una finestra senza tappa (1, 3, 5, 6, 8, 10) | |
+| ruolo già corso su quella barca | +5 alla visibilità per le offerte in quel ruolo | piccolo: deve contare, non decidere. S6 controlla che non sposti troppo |
+
+## Criteri (soglie scritte prima; semi 1-200, conferma 201-400 e 401-600)
+
+| | Criterio | Soglia |
+|---|---|---|
+| S1 | nessuna singola sulla barca della stagione nello stesso ruolo; nessuna sulla barca sotto; nessun albo nel giorno di una tappa | 0, e il controllo conta le singole guardate (più di 0 per tipo) |
+| S2 | **osare rende:** medio che prende le porte anche sulle tappe contro medio che le prende solo senza tappe (stessi semi); anno della prima stagione sul Fiocco, mediana | chi osa arriva almeno 1 anno prima |
+| S3 | **osare costa:** stessi profili, finali sulla Deriva prima di salire | chi osa ne ha meno (media) |
+| S4 | **osare non è sempre giusto:** porte nel giorno di una tappa finite oltre il 2° posto | almeno il 40% |
+| S5 | **l'altro ruolo arriva:** carriere di bravi e medi con almeno una regata nell'altro ruolo su Fiocco o Gennaker | almeno il 50% |
+| S6 | l'anno resta corto e la carriera regge: singole all'anno fra 0,5 e 1,5; dei K1-K10 di `MODELLO-CORTO.md` nessuno di quelli che passano oggi smette di passare | come detto; i numeri cambiati si riportano |
+
+## Rischi
+
+- Togliere il rimedio (circa 5 per carriera) cambia tutti i numeri: per questo S6.
+- L'offerta sicura dopo una porta può far salire troppo il medio (K3b: titolo sul Gennaker ≤ 10%).
+- S2-S4 confrontano profili robot: dicono se il premio e il rischio esistono, non se la scelta è interessante. Quello lo dice Ale giocando di nuovo.
+- Nel prototipo, il «+5 per il ruolo già corso» non si vede: si vede solo la riga Esperienza. Se Ale vuole sentirlo, l'invito potrà dire «ti cercano anche perché hai già fatto il prodiere».
+
+## Esito (13 dicembre 2026, sera, dopo il via di Ale: «si»)
+
+In `corto.js` dietro l'interruttore `singole: 2` (spento: uscita identica al bit a prima, controllata sui semi 201-400). Misura: `singole.js` (`singole-griglia-1-200.txt`, `singole-conferma-201-400.txt`). Il prototipo di carta **non** è ancora cambiato.
+
+| | Semi 1-200 | Semi 201-400 | |
+|---|---|---|---|
+| S1 senza perché | 0 (porte 15 567, albo 16 852) | 0 | passa |
+| S2 osare rende (anno della prima stagione sopra la Deriva, mediana, medio ambizioso) | osa 5, non osa 4 | 4 e 4 | **no** |
+| S3 osare costa (finali in Deriva prima di salire) | 1,13 contro 1,61 | 1,03 contro 1,43 | passa |
+| S4 osare non sempre giusto (porte sulle tappe finite oltre il 2°) | 83,7% | 81,2% | passa |
+| S5 l'altro ruolo arriva | 93,5% | 93,7% | passa |
+| S6 anno corto e K | 0,68 singole all'anno; nessun K perso | uguale | passa |
+
+**S2 non passa, su tutti e due i gruppi.** Perché (guardato dopo, informazione):
+- il medio sale comunque intorno al 4° anno con le offerte delle squadre; le porte sulle tappe si aggiungono a quelle che arrivano nei giorni liberi (6 finestre su 10), che anche chi non osa prende. Osare raddoppia le porte andate bene (1,01 contro 0,53 per carriera) ma anticipa la salita di 0,1 anni in media;
+- **difetto della misura, dichiarato dopo aver visto i numeri:** l'ambizioso vuole prima il timone, e rifiuta 167 porte aperte su 202 quando sono da prodiere. Con l'audace (qualunque ruolo) le porte aperte si usano 82 volte su 123, ma osare anticipa sempre di poco (mediana 3 contro 3; media 3,04 contro 3,09). La soglia e il profilo ufficiale non cambiano: S2 resta «no».
+- Vincere una porta è difficile per un medio (83% delle volte va male): il rischio c'è, il premio quasi no.
+
+Il premio dell'osare oggi non c'è nei numeri: c'è il costo (S3), il rischio (S4), non il guadagno. Strade in fondo al rapporto in chat; decide Ale.

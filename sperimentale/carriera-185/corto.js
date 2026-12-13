@@ -54,7 +54,9 @@ function simula(seme, tipo, profilo, cfg) {
   const mia = [null, null, null];
   const titoloAnno = [-9, -9, -9], ultimo = [-9, -9, -9];
   const titoli = new Set(), finali = new Set();
-  const R = { seme, tipo, profilo, anni: [], stagioni: [], offerte: [], posti: [], fin: [], tit: [], pos: [], contattoAlto: null, singole: 0, notato: 0, mollate: 0, affid: [], fortune: 0, sfortune: 0 };
+  const portaAnno = [[-9, -9], [-9, -9], [-9, -9]]; /* singole v2: anno in cui una porta è andata bene (fra i primi 2) */
+  const V2 = cfg.singole === 2; /* PROPOSTA-SINGOLE.md: porte e albo al posto di prova, prestito, trofeo e rimedio */
+  const R = { seme, tipo, profilo, anni: [], stagioni: [], offerte: [], posti: [], fin: [], tit: [], pos: [], contattoAlto: null, sing: [], trofei: 0, singole: 0, notato: 0, mollate: 0, affid: [], fortune: 0, sfortune: 0 };
 
   const bravura = (k, r) => {
     let E = reg[k][r] + 0.5 * reg[k][1 - r];
@@ -97,7 +99,9 @@ function simula(seme, tipo, profilo, cfg) {
       const sponsor = k === 2 && r === 0;
       const soglia = sponsor ? 75 : r === 0 ? 65 : 55;
       const notato = r === 0 && fid && (titoloAnno[k - 1] === anno - 1 || Math.max(rep[k - 1][0], rep[k - 1][1]) >= 80); /* revisione: come la specifica */
-      if (notato || visib(k, r) + sub(1, anno, k, r).gauss(0, 8) >= soglia + extra) off.push({ k, r, tipo: sponsor ? 'sponsor' : 'squadra' });
+      const aperta = V2 && fid && portaAnno[k][r] === anno - 1; /* singole v2: la porta andata bene apre l'offerta */
+      const corso = V2 && reg[k][r] > 0 ? 5 : 0; /* singole v2: ruolo già corso su quella barca */
+      if (notato || aperta || visib(k, r) + corso + sub(1, anno, k, r).gauss(0, 8) >= soglia + extra) off.push({ k, r, tipo: sponsor ? 'sponsor' : 'squadra' });
     }
     if (sub(13, anno)() < cfg.p_fortuna) {
       const top = Math.max(0, ...[0, 1, 2].filter((k) => reg[k][0] + reg[k][1] > 0 || mia[k]));
@@ -139,9 +143,16 @@ function simula(seme, tipo, profilo, cfg) {
     // ---- regate singole dell'anno ----
     const sing = [];
     const finestra = (...p) => 1 + Math.floor(sub(30, anno, ...p)() * 10);
-    if (ks < 2 && sub(20, anno)() < 0.5) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'prova', w: finestra(1) }); }
-    for (const k of [1, 2]) if (k !== ks && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'prestito', w: finestra(2, k) });
-    if (sub(23, anno)() < 0.4) {
+    if (V2) {
+      /* porte: la prova di prima, più il prestito di prima solo verso l'alto; possono cadere su una tappa */
+      if (ks < 2 && sub(20, anno)() < 0.5) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'porta', w: finestra(1) }); }
+      for (const k of [1, 2]) if (k > ks && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'porta', w: finestra(2, k) });
+      /* albo: trofeo sulla barca della stagione, nell'altro ruolo dove c'è, mai su una tappa */
+      const LIBERE = [1, 3, 5, 6, 8, 10];
+      if (sub(23, anno)() < 0.4) { const ra = ks > 0 ? 1 - rr : 0; sing.push({ k: ks, r: ra, tipo: 'albo', w: LIBERE[Math.floor(sub(30, anno, 3)() * LIBERE.length)] }); }
+    } else if (ks < 2 && sub(20, anno)() < 0.5) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'prova', w: finestra(1) }); }
+    if (!V2) for (const k of [1, 2]) if (k !== ks && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'prestito', w: finestra(2, k) });
+    if (!V2 && sub(23, anno)() < 0.4) {
       let bk = 0, br = 0;
       for (let k = 0; k < 3; k++) for (let r = 0; r < 2; r++) if (rep[k][r] > rep[bk][br]) { bk = k; br = r; }
       if (rep[bk][br] >= 25) sing.push({ k: bk, r: br, tipo: 'trofeo', w: finestra(3) });
@@ -154,6 +165,7 @@ function simula(seme, tipo, profilo, cfg) {
       const qui = sing.filter((s) => s.w === w);
       qui.forEach((s) => R.offerte.push({ ...s, anno, singola: true }));
       const prese = qui.filter((s) => {
+        if (cfg.osa !== undefined && scontro && s.tipo === 'porta') return !!cfg.osa; /* solo per la misura S2-S4 */
         if (['completista', 'stabile', 'prudente', 'derivista'].includes(profilo)) return !scontro;
         if (profilo === 'ambizioso' || profilo === 'audace') return !scontro || s.k > ks;
         if (profilo === 'curioso') return !scontro || reg[s.k][s.r] === 0;
@@ -165,6 +177,9 @@ function simula(seme, tipo, profilo, cfg) {
         const [pos, posRep] = regataMia(altri, s.k, s.r, [seme, TIPI.indexOf(tipo), 1000, 32, anno, w], 1);
         conta(s.k, s.r, 1); aggiorna(s.k, s.r, 100 - 70 * (posRep - 1) / RIVALI_SINGOLA, 0.15);
         R.singole++; A.singole++; if (pos <= 2) R.notato++;
+        R.sing.push({ tipo: s.tipo, k: s.k, r: s.r, anno, w, scontro, pos, ks, rr });
+        if (V2 && s.tipo === 'porta' && pos <= 2) portaAnno[s.k][s.r] = anno;
+        if (V2 && s.tipo === 'albo' && pos === 1) R.trofei++;
         if (scontro) salta = true;
       }
       if (scontro) {
@@ -185,7 +200,7 @@ function simula(seme, tipo, profilo, cfg) {
             bat.forEach((e, j) => somma.set(e, somma.get(e) + posti[j]));
           }
         }
-        if (!salta && w < 10) { /* rimedio: dopo una tappa fra gli ultimi 4 */
+        if (!V2 && !salta && w < 10) { /* rimedio: dopo una tappa fra gli ultimi 4 */
           const cl = [...L].sort(perClassifica);
           if (cl.indexOf(me) >= N - 4 && sub(24, anno, w)() < 0.5) sing.push({ k: ks, r: rr, tipo: 'rimedio', w: w + 1 });
         }
@@ -227,6 +242,7 @@ function simula(seme, tipo, profilo, cfg) {
   }
   for (const k of [1, 2]) if (mia[k]) R.posti.push({ k, dal: mia[k].dal, fine: ANNI - 1, come: 'fine', perFortuna: mia[k].fortuna });
   R.regate = regate;
+  R.reg = reg.map((x) => [...x]);
   return R;
 }
 

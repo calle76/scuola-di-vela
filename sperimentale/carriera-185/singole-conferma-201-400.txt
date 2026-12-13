@@ -1,0 +1,6 @@
+S1  PASSA singole guardate: porte 15422, albo 17253; senza perché 0 {} (l'albo in Deriva è da timoniere come la stagione: lo vuole la proposta, non conta)
+S2  NO    medio ambizioso, anno della prima stagione sopra la Deriva (mediana; 11 = mai): osa 4, non osa 4; salgono entro 10 anni 100.0% contro 99.0%
+S3  PASSA finali sulla Deriva prima di salire, media: osa 1.03, non osa 1.43
+S4  PASSA porte prese nel giorno di una tappa: 467, finite oltre il 2° posto 81.2%
+S5  PASSA bravi e medi con regate da timoniere e da prodiere sulla stessa barca (Fiocco o Gennaker): 93.7%; trofei vinti per carriera 0.78
+S6  PASSA singole all'anno 0.68; K che passavano e non passano più: nessuno
