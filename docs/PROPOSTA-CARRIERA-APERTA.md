@@ -194,3 +194,16 @@ Via i tornei e la divisione fra zonale e nazionale. Ogni anno **una stagione sol
 **K2 chiuso fuori soglia (Ale: «A»):** il titolo del Gennaker resta raro, è la cima. Restano le decisioni 6 e 7.
 
 **I rivali (Ale: «Ok»):** flotte miste su ogni barca, più esperti salendo; il giocatore cresce giocando, senza vantaggi finti; la simulazione a numeri misura le regole della carriera, non la difficoltà delle regate.
+
+## 23. Riflessioni di fine sessione (Claude, 13 dic notte, chieste da Ale)
+
+- **Convince:** il disegno è più semplice di quello di novembre; ogni colpo ha una causa detta; il revisore ha trovato errori veri a ogni giro (5 su 5).
+- **Non convince:**
+  1. la simulazione misura le regole, non il divertimento: i profili sono robot che non imparano;
+  2. molti numeri sono di Claude, senza fonte;
+  3. 4 criteri cambiati dopo aver visto i numeri (dichiarati, ma è uno schema);
+  4. il costo di disfare tappe da 4 regate, zonale e nazionale, già nel gioco, non è ancora contato;
+  5. troppe cose da mostrare al giocatore.
+- **Buchi:** le schermate (offerte, riassunto dell'anno, curriculum); il prodiere da giocare; cosa fa il tattico sul Gennaker; le richieste degli sponsor; il salvataggio delle carriere lunghe.
+- **Da togliere o ridurre:** archiviare `aperta.js` (il riferimento è `corto.js`); meno regate di rimedio (circa 5 per carriera); all'inizio 2-3 caratteri del Coach e 2-3 valori del curriculum a schermo; K8 da riscrivere sul solo bravo o da togliere.
+- **Proposta accettata (Ale: «Ok»):** prima il prototipo di carta (`CARRIERA.md` §10 punto 0), poi la proposta per il gioco.

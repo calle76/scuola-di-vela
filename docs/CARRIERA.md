@@ -83,6 +83,7 @@ Nel gioco finito: la carriera e, per ogni barca aperta, l'**Allenamento** (regat
 
 ## 10. Ancora da decidere
 
+0. **Prima di tutto, un prototipo di carta** (Ale, 13 dic notte: «Ok»): una pagina in `sperimentale/` senza regate. Ogni anno le offerte con le cause, la scelta, i risultati dai numeri di `corto.js`; dieci anni in un quarto d'ora, da giocare per Ale (e Lucio). Serve a capire se le scelte sono interessanti prima del codice vero.
 1. Come portare tutto questo nel gioco, e in che ordine. Proposta di Claude: prima la Deriva con l'anno nuovo (stagione corta, regate singole, curriculum, Coach); poi il Fiocco con il prodiere; poi il Gennaker con le onde (voce 88) e gli sponsor. Ogni passo ha la sua proposta e le due fermate.
 2. Le voci del piano del 28 novembre ancora aperte (banco delle precedenze, regola 18 dei rivali, domanda del Coach, storia, manovra da riprovare): restano, nell'ordine di `DA-FARE.md`.
 3. Le richieste degli sponsor del Gennaker, quando il Gennaker entra nel gioco.
