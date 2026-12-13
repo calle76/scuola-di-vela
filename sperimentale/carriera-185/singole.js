@@ -4,7 +4,7 @@ const { simula, misura } = require('./corto.js');
 const primo = +(process.argv[2] || 1), ultimo = +(process.argv[3] || 200);
 const semi = Array.from({ length: ultimo - primo + 1 }, (_, i) => primo + i);
 const base = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70 };
-const v2 = { ...base, singole: 2 };
+const v2 = { ...base, singole: 2, ...(process.argv[4] ? JSON.parse(process.argv[4]) : {}) };
 const PROFILI = ['ambizioso', 'audace', 'prudente', 'stabile', 'completista', 'curioso', 'caso', 'derivista'];
 const pc = (x) => (100 * x).toFixed(1) + '%';
 const med = (a) => { const b = [...a].sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };

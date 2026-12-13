@@ -76,3 +76,16 @@ In `corto.js` dietro l'interruttore `singole: 2` (spento: uscita identica al bit
 - Vincere una porta è difficile per un medio (83% delle volte va male): il rischio c'è, il premio quasi no.
 
 Il premio dell'osare oggi non c'è nei numeri: c'è il costo (S3), il rischio (S4), non il guadagno. Strade in fondo al rapporto in chat; decide Ale.
+
+## Strada 1 (Ale: «scelgo la 1»), misurata il 13 dicembre sera
+
+Interruttori nuovi in `corto.js`, spenti di base (uscita identica al bit, controllata): `peso_sotto` (quanto contano i risultati sulla barca sotto per le squadre della barca sopra; oggi 0,8) e `notato_rep` (la reputazione sulla barca sotto che fa chiamare al timone; oggi 80). Semi 1-200 (`singole-ps0.6-…`, `singole-ps0.5-…`).
+
+| Prova | Medio ambizioso, prima stagione sopra la Deriva (mediana) osa / non osa | Esito S2 |
+|---|---|---|
+| peso 0,6 | 5 / 5 | no |
+| peso 0,5 | 5 / 5 | no |
+| peso 0,6 e notato solo col titolo (informazione) | 6 / 5 | no |
+| audace e curioso (informazione), peso 0,6 | 4 / 4 (media 3,88 / 3,96) | no |
+
+S1 e S3-S6 passano in tutte e due. **Perché la strada 1 non basta:** rallenta la salita di tutti allo stesso modo. Chi osa guadagna solo dalle porte nel giorno di una tappa: circa **2 in tutta la carriera** (368 su 200 carriere col peso 0,6), e un medio ne vince **1 su 6** (62 su 368). In media un terzo di porta riuscita per carriera: non può anticipare di un anno la mediana. Il conto è aritmetico, non un difetto del codice.

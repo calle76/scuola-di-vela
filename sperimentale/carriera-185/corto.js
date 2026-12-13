@@ -98,10 +98,11 @@ function simula(seme, tipo, profilo, cfg) {
       if (off.some((o) => o.tipo === 'barca' && o.k === k && o.r === r)) continue;
       const sponsor = k === 2 && r === 0;
       const soglia = sponsor ? 75 : r === 0 ? 65 : 55;
-      const notato = r === 0 && fid && (titoloAnno[k - 1] === anno - 1 || Math.max(rep[k - 1][0], rep[k - 1][1]) >= 80); /* revisione: come la specifica */
+      const notato = r === 0 && fid && (titoloAnno[k - 1] === anno - 1 || Math.max(rep[k - 1][0], rep[k - 1][1]) >= (V2 && cfg.notato_rep !== undefined ? cfg.notato_rep : 80)); /* revisione: come la specifica; strada 1: soglia provabile */
       const aperta = V2 && fid && portaAnno[k][r] === anno - 1; /* singole v2: la porta andata bene apre l'offerta */
       const corso = V2 && reg[k][r] > 0 ? 5 : 0; /* singole v2: ruolo già corso su quella barca */
-      if (notato || aperta || visib(k, r) + corso + sub(1, anno, k, r).gauss(0, 8) >= soglia + extra) off.push({ k, r, tipo: sponsor ? 'sponsor' : 'squadra' });
+      const vOff = V2 && cfg.peso_sotto !== undefined ? Math.max(rep[k][r], 0.8 * rep[k][1 - r], cfg.peso_sotto * Math.max(rep[k - 1][0], rep[k - 1][1])) : visib(k, r); /* strada 1 (Ale): la barca sotto conta meno per le squadre */
+      if (notato || aperta || vOff + corso + sub(1, anno, k, r).gauss(0, 8) >= soglia + extra) off.push({ k, r, tipo: sponsor ? 'sponsor' : 'squadra' });
     }
     if (sub(13, anno)() < cfg.p_fortuna) {
       const top = Math.max(0, ...[0, 1, 2].filter((k) => reg[k][0] + reg[k][1] > 0 || mia[k]));
