@@ -85,6 +85,7 @@ Circuiti, sponsor, curriculum, rivali che crescono, Coach con carattere.
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
+| 185 | **Carriera a eventi** (Ale, 13 dic): una carriera con più barche, chiamate da eventi (prova sullo sponsor, serve un prodiere, sostituzione), ruolo di prodiere prima del timoniere; obiettivo 60-80 regate fino al Gennaker invece di ~110. **Proposta scritta, aspetta le decisioni 1-4** | `PROPOSTA-CARRIERA-A-EVENTI.md` | Opus |
 | 103 | **Carriera per tutti i livelli** (forma e ordine decisi il 28 nov): **tappa (a) fatta (1.3.83)**; prossimo il banco (102) e il resto nell'ordine di `CARRIERA.md` §11; ogni tappa con le due fermate | `PROPOSTA-CARRIERA-TAPPA-A.md`, `CARRIERA.md` §10-11 | Opus |
 | 82 | **Rivali che crescono e imparano dai propri errori:** ricambio e nomi da due liste decisi (28 nov); **via di Ale (2 dic): tre bravure per fase (partenza, boe, navigazione), la crescita della stagione va soprattutto dove il rivale ha sbagliato** (stessa crescita totale, stesso tetto); dopo la giuria e la 114 A. La proposta va riscritta su `CARRIERA.md`; restano la scala sopra 50 e le liste dei nomi | `PROPOSTA-RIVALI-CHE-CRESCONO.md`, `PROPOSTA-RIVALI-CHE-IMPARANO.md`, `CARRIERA.md` §6 | Opus |
 | 74 | **Storico dei rivali:** fatti passo 1, frase del Coach, marcatura; resta (consigliata) la riga a fine torneo | `PROPOSTA-STORICO-RIVALI.md`, `PROPOSTA-MARCATURA.md` | Opus |

@@ -168,3 +168,9 @@ File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati
 - C2 Il cancello di poppa quanto è largo, più o meno? Come sceglie quale boa girare (quella più sottovento, il lato dove vuole andare in bolina, quella con meno barche)?
 - C4 (voce 176 B) Quanti giri fate di solito nelle regate di derive (2, 3?), quanto dura una prova e quanto è lunga più o meno una bolina? Il comitato accorcia il percorso col vento leggero?
 - C3 (voce 175) In poppa, come si accorge che è arrivata una raffica: la barca accelera, la scotta tira di più, il rumore, l'acqua? Cosa sente per primo?
+
+**Domande nuove (13 dic 2026, voce 185, carriera a eventi; da mettere nella prossima pagina per il velista):**
+- D1 Un ragazzo che va bene in singolo viene chiamato a fare il prodiere su una barca a due? Succede spesso, e chi lo chiama (circolo, allenatore, una squadra)?
+- D2 Si comincia da prodiere e poi si diventa timonieri, o si va subito al timone?
+- D3 Sulle derive da regata a due il fiocco lo regola sempre il prodiere? Il fiocco autovirante si usa su qualche deriva?
+- D4 Il timoniere come comanda il prodiere in virata e in regolazione (parole, segni)?
