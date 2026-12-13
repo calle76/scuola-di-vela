@@ -115,7 +115,7 @@ I profili sono nostri: una strategia che nessun profilo prova non viene misurata
 1. ~~L'idea~~: **sì** (Ale, 13 dic), nella forma aperta (Ale, 13 dic sera).
 2. **Il ruolo di prodiere** giocabile. Consiglio: sì.
 3. **Il compagno:** lo scegli tu, o lo danno la squadra o lo sponsor. Consiglio: viene con l'offerta (la squadra ha già il suo); se resti in una squadra e il compagno se ne va, scegli fra due.
-4. **Tattica** (Ale, 13 dic sera: «rientra nel Gennaker?»): **(a) dentro il Gennaker**: sulle barche a due da campionato la tattica la fa di solito il prodiere (F205), quindi il prodiere del Gennaker è anche il tattico (chiama i salti di vento, il lato, le precedenze) e il timoniere timona; nessuna barca nuova, la fisica è quella del Gennaker. **(b) una barca a tre dopo**, col tattico in mezzo (F205), da fare da zero. Consiglio: (a), perché usa quello che il gioco ha già (vento sul campo, giuria, rivali che marcano) e non chiede un'altra barca; la (b) resta possibile come barca in più.
+4. **Tattica — decisa (Ale, 13 dic sera: «Si ok»): (a), dentro il Gennaker.** (Ale: «rientra nel Gennaker?»): **(a) dentro il Gennaker**: sulle barche a due da campionato la tattica la fa di solito il prodiere (F205), quindi il prodiere del Gennaker è anche il tattico (chiama i salti di vento, il lato, le precedenze) e il timoniere timona; nessuna barca nuova, la fisica è quella del Gennaker. **(b) una barca a tre dopo**, col tattico in mezzo (F205), da fare da zero. Consiglio: (a), perché usa quello che il gioco ha già (vento sul campo, giuria, rivali che marcano) e non chiede un'altra barca; la (b) resta possibile come barca in più.
 5. **Quali barche sono costose** (con sponsor). Consiglio: Gennaker e Tattica; il Fiocco con squadre e circoli.
 6. **La carriera finisce?** Consiglio: no, ma a fine di ogni anno c'è il riassunto; un ritiro con l'albo dopo 15 anni, solo se si vuole.
 7. **Obiettivi scelti dal giocatore** (§3.7). Consiglio: sì.
@@ -131,3 +131,14 @@ I profili sono nostri: una strategia che nessun profilo prova non viene misurata
 ## 11. Di chi sono le idee
 
 **Di Ale:** carriera originale a ogni partita; niente «rifiuta tutto»; stabilirsi su una barca accettando qualcosa su altre; la bravura che dà scelta; completare vuol dire rifiutare; chi non vince resta in deriva; sponsor solo sulle barche costose; si torna dove si era; tutto dalla prima forma (§11 lì). **Aggiunte di Claude:** calendario a finestre con gli scontri; offerte da bisogno del mondo per reputazione; reputazione che cala sulla barca grande; posto conservato un anno; obiettivi scelti; rivali che cambiano barca; criteri C1-C9 con i profili e i profili «furbi»; criticità N1-N11.
+
+## 12. Esito della simulazione (13 dic 2026, sera)
+
+`sperimentale/carriera-185/MODELLO-APERTA.md` (Esito). Con i consigli di §9 come scelte provvisorie, conferma sui semi 201-400: **passano C3 (vero per costruzione), C4 (per poco), C6, C7 (al limite), C8, C9; non passano C1 (86,9%), C2 (rapporto 1,52) e soprattutto C5** (prima novità: mediana 84 regate per il bravo, 148 per il medio). La regola dell'allenamento blocca da sola 9651 offerte. **Criticità nuova:** C5 (novità presto per tutti), C2 (la bravura dà scelta) e C9 (lo scarso resta in basso) tirano in direzioni opposte: le varianti che fanno passare C5 fanno cadere C2 e C9. Serve una scelta di Ale su quale principio cede, o un modo di dare novità presto che non sia un'offerta di carriera (§13).
+
+## 13. Strade possibili (Claude, da decidere)
+
+1. **La novità presto viene dalla Scuola e dagli allenamenti, non dalle offerte:** provare il Fiocco in allenamento libero quando si vuole (gioco libero, principio 2) e lasciare alle offerte di carriera la regola «la bravura dà scelta». C5 si misurerebbe allora sulla prima offerta, con una soglia più tarda.
+2. **Il bisogno aperto solo sul Fiocco** (la barca economica), non sul Gennaker: novità presto per tutti, mentre il Gennaker resta di chi è bravo (C9).
+3. **L'allenamento fra una regata e l'altra:** le lezioni si fanno quando si vuole e non occupano una finestra di regata. Toglie il blocco delle 9651 offerte.
+4. **Correre di più non deve bastare per vincere tutto** (C4): un tetto di impegni all'anno, oppure stanchezza. Da misurare.

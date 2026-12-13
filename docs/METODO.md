@@ -351,3 +351,6 @@ L1 della layline al primo lancio ha detto «la regata provata non ha il cancello
 
 ## Una stima scritta in una proposta si controlla prima sul caso di oggi (voce 185, 13 dicembre 2026)
 La proposta 185 prometteva 60-80 regate «contro le circa 110 di oggi», ma il conto di oggi non era stato fatto con lo stesso metro: nella simulazione la carriera di oggi ne richiede già 148. Applicato: in ogni simulazione si misura per prima cosa la situazione di oggi (qui la politica «oggi»), e una promessa di miglioramento si scrive solo rispetto a quel numero.
+
+## Contare quante volte ogni regola blocca (voce 185, 13 dicembre 2026, sera)
+Nella simulazione della carriera aperta la regola dell'allenamento, che sembrava un dettaglio, bloccava da sola 9651 offerte ed era una delle due cause di C5. Si è visto solo dopo, cercando il perché di un rifiuto nell'esempio. Applicato: in ogni simulazione con regole che filtrano (soglie, condizioni, calendario), ogni filtro conta quante volte ha bloccato e il numero si stampa insieme ai criteri. Un criterio vero per costruzione (qui C3) si segnala nel rapporto come «non misura».

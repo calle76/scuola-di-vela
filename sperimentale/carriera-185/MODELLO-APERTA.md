@@ -1,0 +1,117 @@
+# Simulazione della carriera aperta (voce 185, seconda forma)
+
+**Scritto il 13 dicembre 2026, sera (Opus), prima di lanciare.** Script: `aperta.js`. Criteri C1-C9 e soglie: `docs/PROPOSTA-CARRIERA-APERTA.md` §6, **non si cambiano qui**; qui si precisa solo come si contano. Per le decisioni ancora aperte valgono i consigli di §9 come scelte provvisorie (Ale, 13 dic: «rifai le simulazioni»):
+- prodiere giocabile;
+- compagno che viene con l'offerta;
+- costosa solo il Gennaker (lo sponsor ci sta sopra);
+- carriera senza fine (se ne simulano 10 anni);
+- obiettivi scelti dal giocatore.
+
+Tattica sta dentro il Gennaker (decisione 4).
+
+## Il mondo
+
+- Le barche sono tre: 0 Deriva (solo timoniere), 1 Fiocco e 2 Gennaker (prodiere o timoniere). Ognuna ha uno zonale da 12 (batterie 4-4-4) e un nazionale da 12 (6-6), con tappe di 4 regate con lo scarto e la finale fra i primi 6 del nazionale. Rivali come nella prima simulazione: bravura iniziale N(55 + 5k, 7) nel nazionale e N(40 + 5k, 7) nello zonale, +1 all'anno, smettono dopo 5-10 anni, i nuovi entrano con N(35 + 5k, 6). Il rumore di una regata è N(0, 8).
+- **I rivali cambiano barca (N7):** a fine anno il primo del nazionale della barca k passa allo zonale della k+1 con probabilità 0,5. Lì prende il posto del più debole dello zonale, che smette.
+- **Calendario a 12 finestre** (ipotesi):
+
+| Barca | Tappe | Finale |
+|---|---|---|
+| Deriva | 1, 3, 6, 9 | 11 |
+| Fiocco | 2, 4, 7, 9 | 12 |
+| Gennaker | 2, 5, 8, 10 | 12 |
+
+Si scontrano la 2 (Fiocco e Gennaker), la 9 (Deriva e Fiocco) e la 12 (le due finali). La finestra 0, prima della stagione, serve per iscriversi e allenarsi.
+
+## Il giocatore
+
+- **Bravura** su (barca, ruolo) = talento + 15·(1 − e^(−E/40)). E conta le regate in quel ruolo su quella barca, più 0,5 per quelle nell'altro ruolo sulla stessa barca, più 0,5 per quelle sulle altre barche. Talento: bravo 50, medio 40, scarso 30.
+- **Da prodiere** la barca vale la media fra la bravura del timoniere (un rivale) e quella del giocatore come prodiere.
+- **Reputazione** per (barca, ruolo), da 0 a 100, che parte da 0. Dopo ogni torneo si aggiorna così: rep += 0,3·(prestazione − rep). La prestazione vale da 0 a 50 nello zonale (dal posto in batteria), da 40 a 90 nel nazionale e nei trofei, 100 per il titolo in finale. Così andare male su una barca grande abbassa la reputazione lì.
+- **Visibilità** per un'offerta su (k, r): il massimo fra la reputazione su (k, r), 0,8 × quella sull'altro ruolo della stessa barca e 0,7 × la migliore sulla barca sotto (0,6 se l'offerta è da timoniere).
+- **Allenamento (N2):** prima della prima regata su una barca nuova serve una finestra libera. La finestra 0 lo è sempre; per un'offerta a stagione in corso, la finestra in cui arriva deve essere libera, altrimenti l'offerta non si può accettare.
+- **Il posto nel circuito** si conserva per un anno di assenza, poi si riparte dallo zonale.
+
+## Le offerte (tutte con la causa scritta)
+
+| Offerta | Quando | Condizione | Cosa dà |
+|---|---|---|---|
+| **Circolo** | finestra 0 | sempre | iscrizione al circuito della Deriva da timoniere |
+| **Squadra** (Fiocco o Gennaker) | finestra 0 | visibilità + N(0, 8) ≥ `soglia_squadra` (prodiere) o `soglia_squadra` + 10 (timoniere) | iscrizione al circuito per un anno |
+| **Sponsor** (solo Gennaker, timoniere) | finestra 0 | visibilità + N(0, 8) ≥ `soglia_sponsor` | iscrizione per un anno |
+| **Bisogno** | ogni finestra prima di una tappa di Fiocco o Gennaker | con probabilità `p_bisogno` una squadra resta senza prodiere; visibilità come prodiere ≥ `soglia_squadra` − 25 | quella tappa da prodiere |
+| **Trofeo** | ogni finestra | probabilità 0,2, sulla barca dove la reputazione è più alta (almeno 25) | 4 regate contro 3 rivali del nazionale |
+
+Un'offerta che si scontra con un impegno già preso o con un'altra offerta della stessa finestra è uno **scontro** (C6).
+
+## I profili (come scelgono)
+
+| Profilo | Come sceglie |
+|---|---|
+| **ambizioso** | tiene tutto, ma negli scontri vince la barca più costosa; il timoniere vale più del prodiere |
+| **completista** | accetta solo ciò che non si scontra con gli impegni presi; non salta mai una tappa; a inizio anno sceglie dalla barca più alta |
+| **derivista** | la Deriva sempre; il resto solo se non si scontra con la Deriva |
+| **curioso** | accetta per prima cosa una barca o un ruolo mai provati, anche saltando un impegno; il resto come il completista |
+| **caso** | accetta al 50%; negli scontri sceglie a caso |
+| **tutto** | accetta ogni offerta che il calendario permette, senza mai saltare niente (serve per C7) |
+| **furbo-costoso** | sempre la barca più costosa: appena ha il Gennaker o il Fiocco molla le barche sotto |
+| **furbo-sicuro** | accetta solo dove la sua bravura supera di almeno 5 la media del circuito |
+
+## Come si contano i criteri
+
+- **Profili normali:** ambizioso, completista, derivista, curioso e caso. Dove non è detto altro, i criteri si contano su questi cinque insieme. **C4** usa tutti gli otto profili. **C7** usa «tutto».
+- **C1:** si confrontano le coppie di semi (s, s+1) per tipo e profilo. Il sentiero è la sequenza, finestra per finestra nei primi 3 anni, di (barca, ruolo, circuito) corsi. Si riporta anche, solo come informazione, la quota di coppie con un insieme diverso di (barca, ruolo) provati entro il terzo anno: è una misura più severa, perché il sentiero cambia anche solo per i sorteggi.
+- **C2:** offerte all'anno del bravo diviso quelle dello scarso, con soglia 2. Poi la quota di anni, dal terzo in poi, in cui il bravo riceve almeno un'offerta sul Gennaker, con soglia 80%.
+- **C4:** per il bravo si guardano tre misure: titoli vinti, (barca, ruolo) provati con almeno 4 regate, e obiettivi completati su 6 (titolo in Deriva, titolo sul Fiocco, titolo sul Gennaker, nazionale del Fiocco da timoniere, nazionale del Gennaker da timoniere, un anno intero senza tappe saltate). Passa se il profilo con la media più alta non è lo stesso in tutte e tre.
+- **C5:** la prima regata su una (barca, ruolo) diversa dalla Deriva da timoniere, contata in regate dall'inizio. Le carriere che non ci arrivano contano come «mai».
+- **C7:** il 90° percentile delle regate all'anno, con profilo «tutto» e giocatore bravo.
+- **C9:** offerte sul Gennaker diviso tutte le offerte dello scarso.
+- **La carriera di oggi** (lezione del 13 dic in `METODO.md`), con i numeri della prima simulazione: anni di 16-20 regate; per il bravo prima regata sul Fiocco dopo il contratto, cioè non prima della 52ª regata in mediana con «oggi»; nessuna offerta e nessuno scontro.
+
+## La griglia (scelta sui semi 1-200, conferma sui 201-400)
+
+| Parametro | Valori | Consiglio |
+|---|---|---|
+| `p_bisogno` | 0,15, 0,30 | 0,15 |
+| `soglia_squadra` | 40, 55 | 55 |
+| `soglia_sponsor` | 60, 75 | 75 |
+
+Su 1-200 si sceglie la combinazione con più criteri passati; a parità, quella con meno cambi rispetto ai consigli, poi l'ordine della griglia. Sui 201-400 si conferma senza cambiare niente.
+
+## Esito (13 dicembre 2026, sera)
+
+**Correzioni prima della griglia**, che non cambiano nessuna regola del modello:
+- una riga sbagliata nel passaggio dei rivali da una barca all'altra;
+- nel sentiero di C1 «tappa» e «trofeo» avevano la stessa lettera.
+
+**Griglia sui semi 1-200** (`aperta-griglia-1-200.txt`): la scelta cade sui valori del consiglio (6 criteri su 9, nessun cambio). Con `soglia_squadra` 40, C1 e C2 migliorano un po', ma C7 cade (90° percentile 44 regate).
+
+**Conferma sui semi 201-400** (`aperta-conferma-201-400.txt`):
+
+| | Criterio | Misurato | Soglia | |
+|---|---|---|---|---|
+| C1 | sentieri diversi | 86,9% (barche e ruoli diversi entro il 3° anno: solo 16,3%) | ≥ 90% | **no** |
+| C2 | la bravura dà scelta | rapporto 1,52; Gennaker al bravo nel 19,1% degli anni | ≥ 2; ≥ 80% | **no** |
+| C3 | nessuno senza offerte | 100% | ≥ 95% | sì, **ma è vero per costruzione** (il circolo offre sempre la Deriva): non misura niente |
+| C4 | nessuna strategia vince su tutto | migliori: ambizioso (titoli, obiettivi), curioso (barche provate) | non lo stesso in tutte e tre | sì, **per poco** (l'ambizioso è terzo nelle barche provate, a 0,2) |
+| C5 | una novità presto | bravo 4,8%, medio 0,2%, scarso 1,0% (mediane 84, 148, mai) | 80%, 80%, 50% | **no, molto lontano** |
+| C6 | le scelte sono vere | 72,3% | ≥ 50% | sì |
+| C7 | tempo | 90° percentile 32 regate | ≤ 32 | sì, al limite |
+| C8 | causa scritta | 158 273 su 158 273 | 100% | sì |
+| C9 | lo scarso resta in basso | 0,0% di offerte sul Gennaker | ≤ 10% | sì |
+
+**Cause (diagnosi dopo la conferma, sui semi 1-200):**
+- **C5:** due cause insieme. La reputazione parte da zero, e per la prima offerta sul Fiocco servono 3-6 anni di Deriva. In più la regola dell'allenamento (una finestra libera prima della prima regata su una barca nuova) **blocca 9651 offerte**: nel calendario le tappe della Deriva cadono proprio nelle finestre prima di quelle del Fiocco.
+- **C2:** le offerte che arrivano a tutti (circolo ogni anno, trofei) pesano più di quelle legate alla bravura.
+- **C4:** l'ambizioso vince perché corre di più (32 regate all'anno contro 25): più regate, più esperienza, più titoli. Far costare reputazione alle tappe saltate (variante ve) non cambia quasi niente.
+
+**Varianti esplorative** (`aperta-varianti-1-200.txt`, **non adottate**):
+
+| Variante | Effetto |
+|---|---|
+| va: bisogno aperto a tutti | C5 sale (mediane 32, 28, 28) e C1 pure (barche diverse 64%), ma **C2 scende a 1,24 e C9 cade** (anche lo scarso riceve offerte sul Gennaker) |
+| vb: l'allenamento non occupa una finestra | C5 bravo 16%, medio sempre quasi 0; **C4 cade**: l'ambizioso vince tutte e tre le misure |
+| ve: saltare una tappa costa 10 di reputazione | effetto quasi nullo |
+| va + vb + ve | C5 passa (84%, 86%, 98%), C1 100%; **C2, C7 (36 regate) e C9 cadono** |
+
+**La criticità vera:** tre principi di Ale tirano in direzioni opposte. Il primo è «una novità presto per tutti» (C5). Il secondo è «la bravura dà scelta» (C2). Il terzo è «chi non vince resta in deriva» (C9). Aprire le offerte per dare novità presto toglie peso alla bravura e porta lo scarso in alto; chiuderle lascia tutti in Deriva per anni.

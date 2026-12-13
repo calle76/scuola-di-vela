@@ -1,0 +1,69 @@
+semi 201-400, config {"p_bisogno":0.15,"soglia_squadra":55,"soglia_sponsor":75}
+C1 NO    sentieri diversi 86.9% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 16.3%)
+C2 NO    offerte all'anno bravo 4.09, medio 3.48, scarso 2.68 (rapporto 1.52); anni del bravo dal 3° con offerta sul Gennaker 19.1%
+C3 PASSA anni con almeno un'offerta: bravo 100.0%, medio 100.0%, scarso 100.0% (la Deriva del circolo c'è sempre: il criterio è vero per costruzione)
+C4 PASSA migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+      titoli: ambizioso 5.36, derivista 4.76, furbo-sicuro 3.08, completista 1.54, tutto 1.54, curioso 1.50, furbo-costoso 1.47, caso 1.35
+      provati: curioso 3.16, furbo-costoso 2.98, ambizioso 2.93, completista 2.89, tutto 2.89, caso 2.09, furbo-sicuro 1.15, derivista 1.00
+      obiettivi: ambizioso 3.93, curioso 3.47, completista 3.44, tutto 3.44, furbo-costoso 3.39, furbo-sicuro 3.05, derivista 3.00, caso 2.74
+C5 NO    prima novità: bravo entro 30 4.8%, medio entro 30 0.2%, scarso entro 60 1.0% (mediane 84, 148, 9999)
+C6 PASSA anni del bravo con uno scontro 72.3%
+C7 PASSA regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 48
+C8 PASSA 158273 offerte su 158273 con la causa
+C9 PASSA offerte sul Gennaker allo scarso 0.0% delle sue offerte
+
+Per profilo (medie sui semi):
+  bravo/ambizioso        regate/anno 31.65, offerte/anno 4.22, titoli 5.36, provati 2.93, obiettivi 3.93, tappe saltate/anno 0.64
+  bravo/completista      regate/anno 24.82, offerte/anno 4.25, titoli 1.54, provati 2.89, obiettivi 3.44, tappe saltate/anno 0.00
+  bravo/derivista        regate/anno 24.76, offerte/anno 4.17, titoli 4.76, provati 1.00, obiettivi 3.00, tappe saltate/anno 0.00
+  bravo/curioso          regate/anno 24.81, offerte/anno 4.25, titoli 1.50, provati 3.16, obiettivi 3.47, tappe saltate/anno 0.06
+  bravo/caso             regate/anno 14.53, offerte/anno 3.57, titoli 1.35, provati 2.09, obiettivi 2.74, tappe saltate/anno 0.19
+  bravo/tutto            regate/anno 24.82, offerte/anno 4.25, titoli 1.54, provati 2.89, obiettivi 3.44, tappe saltate/anno 0.00
+  bravo/furbo-costoso    regate/anno 21.51, offerte/anno 4.21, titoli 1.47, provati 2.98, obiettivi 3.39, tappe saltate/anno 0.09
+  bravo/furbo-sicuro     regate/anno 15.12, offerte/anno 3.67, titoli 3.08, provati 1.15, obiettivi 3.05, tappe saltate/anno 0.00
+  medio/ambizioso        regate/anno 25.85, offerte/anno 3.58, titoli 1.43, provati 2.08, obiettivi 2.84, tappe saltate/anno 0.28
+  medio/completista      regate/anno 23.05, offerte/anno 3.54, titoli 0.70, provati 2.08, obiettivi 2.68, tappe saltate/anno 0.00
+  medio/derivista        regate/anno 23.50, offerte/anno 3.64, titoli 1.53, provati 1.00, obiettivi 2.80, tappe saltate/anno 0.00
+  medio/curioso          regate/anno 23.12, offerte/anno 3.55, titoli 0.69, provati 2.19, obiettivi 2.68, tappe saltate/anno 0.04
+  medio/caso             regate/anno 12.65, offerte/anno 3.10, titoli 0.38, provati 1.79, obiettivi 2.31, tappe saltate/anno 0.11
+  medio/tutto            regate/anno 23.05, offerte/anno 3.54, titoli 0.70, provati 2.08, obiettivi 2.68, tappe saltate/anno 0.00
+  medio/furbo-costoso    regate/anno 21.95, offerte/anno 3.58, titoli 0.64, provati 2.13, obiettivi 2.60, tappe saltate/anno 0.08
+  medio/furbo-sicuro     regate/anno 2.51, offerte/anno 1.96, titoli 0.11, provati 0.94, obiettivi 1.94, tappe saltate/anno 0.00
+  scarso/ambizioso       regate/anno 21.26, offerte/anno 2.82, titoli 0.07, provati 1.51, obiettivi 2.08, tappe saltate/anno 0.08
+  scarso/completista     regate/anno 20.91, offerte/anno 2.82, titoli 0.07, provati 1.23, obiettivi 2.07, tappe saltate/anno 0.00
+  scarso/derivista       regate/anno 20.99, offerte/anno 2.84, titoli 0.07, provati 1.00, obiettivi 2.07, tappe saltate/anno 0.00
+  scarso/curioso         regate/anno 20.96, offerte/anno 2.82, titoli 0.09, provati 1.51, obiettivi 2.08, tappe saltate/anno 0.03
+  scarso/caso            regate/anno 9.88, offerte/anno 2.11, titoli 0.01, provati 1.32, obiettivi 1.87, tappe saltate/anno 0.04
+  scarso/tutto           regate/anno 20.91, offerte/anno 2.82, titoli 0.07, provati 1.23, obiettivi 2.07, tappe saltate/anno 0.00
+  scarso/furbo-costoso   regate/anno 20.81, offerte/anno 2.83, titoli 0.05, provati 1.51, obiettivi 2.05, tappe saltate/anno 0.05
+  scarso/furbo-sicuro    regate/anno 0.00, offerte/anno 1.00, titoli 0.00, provati 0.00, obiettivi 0.00, tappe saltate/anno 0.00
+
+Esempio medio/curioso, seme 201: sentiero dei primi 3 anni (barca, ruolo, tipo; - = libero)
+  anno 1: 00T - 00T - - 00T - - 00T - - 00R
+  anno 2: 00T - 00T - 00R 00T - - 00T - - -
+  anno 3: 00T - 00T - - 00T - - 00T - - -
+  anno 1 circolo Deriva timoniere (il circolo iscrive i suoi ragazzi) accettata
+  anno 1 trofeo Deriva timoniere (reputazione 27 come timoniere sul Deriva) accettata
+  anno 2 circolo Deriva timoniere (il circolo iscrive i suoi ragazzi) accettata
+  anno 2 trofeo Deriva timoniere (reputazione 36 come timoniere sul Deriva) accettata
+  anno 2 trofeo Deriva timoniere (reputazione 44 come timoniere sul Deriva) no
+  anno 3 circolo Deriva timoniere (il circolo iscrive i suoi ragazzi) accettata
+  anno 4 circolo Deriva timoniere (il circolo iscrive i suoi ragazzi) accettata
+  anno 4 bisogno Fiocco prodiere (una squadra del Fiocco è senza prodiere per la tappa; visibilità 34) no
+  anno 5 circolo Deriva timoniere (il circolo iscrive i suoi ragazzi) accettata
+  anno 5 trofeo Deriva timoniere (reputazione 49 come timoniere sul Deriva) accettata
+  anno 6 circolo Deriva timoniere (il circolo iscrive i suoi ragazzi) accettata
+  anno 6 bisogno Fiocco prodiere (una squadra del Fiocco è senza prodiere per la tappa; visibilità 41) no
+  anno 6 bisogno Fiocco prodiere (una squadra del Fiocco è senza prodiere per la tappa; visibilità 49) no
+  anno 6 bisogno Fiocco prodiere (una squadra del Fiocco è senza prodiere per la tappa; visibilità 49) accettata
+  anno 6 trofeo Deriva timoniere (reputazione 70 come timoniere sul Deriva) accettata
+  anno 7 circolo Deriva timoniere (il circolo iscrive i suoi ragazzi) accettata
+  anno 7 trofeo Deriva timoniere (reputazione 66 come timoniere sul Deriva) no
+  anno 8 circolo Deriva timoniere (il circolo iscrive i suoi ragazzi) no
+  anno 8 squadra Fiocco prodiere (visibilità 50 come prodiere sul Fiocco (soglia 55)) accettata
+  anno 9 circolo Deriva timoniere (il circolo iscrive i suoi ragazzi) accettata
+  anno 10 circolo Deriva timoniere (il circolo iscrive i suoi ragazzi) accettata
+  anno 10 bisogno Fiocco prodiere (una squadra del Fiocco è senza prodiere per la tappa; visibilità 39) accettata
+  anno 10 trofeo Deriva timoniere (reputazione 54 come timoniere sul Deriva) accettata
+  anno 10 trofeo Deriva timoniere (reputazione 57 come timoniere sul Deriva) no
+freno: 0 pause, picco 43 °C, uscita 0

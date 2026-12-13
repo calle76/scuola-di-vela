@@ -1,0 +1,31 @@
+consiglio: C1- C2- C3+ C4+ C5- C6+ C7+ C8+ C9+  (offerte bloccate dall'allenamento: 9651)
+   C1 sentieri diversi 89.8% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 16.1%)
+   C2 offerte all'anno bravo 4.08, medio 3.46, scarso 2.77 (rapporto 1.47); anni del bravo dal 3° con offerta sul Gennaker 19.2%
+   C4 migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+   C5 prima novità: bravo entro 30 3.6%, medio entro 30 0.2%, scarso entro 60 1.4% (mediane 80, 148, 9999)
+   C7 regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 48
+va: C1+ C2- C3+ C4+ C5- C6+ C7+ C8+ C9-  (offerte bloccate dall'allenamento: 18366)
+   C1 sentieri diversi 98.6% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 64.1%)
+   C2 offerte all'anno bravo 4.63, medio 4.24, scarso 3.73 (rapporto 1.24); anni del bravo dal 3° con offerta sul Gennaker 50.1%
+   C4 migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+   C5 prima novità: bravo entro 30 45.6%, medio entro 30 50.1%, scarso entro 60 73.3% (mediane 32, 28, 28)
+   C7 regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 48
+vb: C1- C2- C3+ C4- C5- C6+ C7+ C8+ C9+  (offerte bloccate dall'allenamento: 0)
+   C1 sentieri diversi 89.8% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 30.4%)
+   C2 offerte all'anno bravo 4.06, medio 3.48, scarso 2.78 (rapporto 1.46); anni del bravo dal 3° con offerta sul Gennaker 19.6%
+   C4 migliori: {"titoli":"ambizioso","provati":"ambizioso","obiettivi":"ambizioso"}
+   C5 prima novità: bravo entro 30 16.2%, medio entro 30 0.8%, scarso entro 60 3.6% (mediane 48, 72, 124)
+   C7 regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 48
+ve: C1- C2- C3+ C4+ C5- C6+ C7+ C8+ C9+  (offerte bloccate dall'allenamento: 9580)
+   C1 sentieri diversi 89.8% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 16.1%)
+   C2 offerte all'anno bravo 4.06, medio 3.45, scarso 2.77 (rapporto 1.47); anni del bravo dal 3° con offerta sul Gennaker 18.2%
+   C4 migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+   C5 prima novità: bravo entro 30 3.5%, medio entro 30 0.2%, scarso entro 60 1.4% (mediane 80, 148, 9999)
+   C7 regate all'anno, bravo «tutto»: mediana 24, 90° percentile 32, massimo 48
+va+vb+ve: C1+ C2- C3+ C4+ C5+ C6+ C7- C8+ C9-  (offerte bloccate dall'allenamento: 0)
+   C1 sentieri diversi 100.0% su 1500 coppie (informazione: barche e ruoli provati entro il 3° anno diversi 54.2%)
+   C2 offerte all'anno bravo 4.57, medio 4.20, scarso 3.68 (rapporto 1.24); anni del bravo dal 3° con offerta sul Gennaker 51.0%
+   C4 migliori: {"titoli":"ambizioso","provati":"curioso","obiettivi":"ambizioso"}
+   C5 prima novità: bravo entro 30 84.2%, medio entro 30 85.7%, scarso entro 60 98.4% (mediane 12, 12, 12)
+   C7 regate all'anno, bravo «tutto»: mediana 28, 90° percentile 36, massimo 48
+freno: 0 pause, picco 49 °C, uscita 0
