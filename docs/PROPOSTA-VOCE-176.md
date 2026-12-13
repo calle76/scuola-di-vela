@@ -183,3 +183,27 @@ Semi nuovi 187001-187300 (600 regate a bastone, Chromium; giro 49042022924). Cam
 ### Terza conferma (13 dic), soglie scritte prima di vedere i risultati
 
 Semi nuovi **188001-188300** (600 regate a bastone), **Chromium e Firefox**, patch con la correzione di B6. Soglie **identiche alla seconda conferma** (B1 16,5-19,0 minuti; tutte le altre come sopra, B6 compreso: 0). Solo riportati, non decidono: le scuffie del pilota per lato, i contatti al cancello col pilota fermo e quelli fra soli rivali (nuove righe di `misura_cancello.py`).
+
+**Esito della terza conferma** (13 dic, semi 188001-188300, 600 regate a bastone; Chromium giro 49044025246, Firefox giro 49044027669):
+
+| Criterio | Soglia | Chromium: 1.4.33 / cancello | Firefox: 1.4.33 / cancello | Esito |
+|---|---|---|---|---|
+| B0 cancello saltato | 0 | – / 0 | – / 0 | sì |
+| B1 primo, 12 / 10 nodi | 16,5-19,0 min | 10,02-10,69 / 17,37-18,46 | 10,02-10,66 / 17,36-18,37 | sì |
+| B2 boa di destra senza salto | 35-65% | 21% (1844) | 20% (1844) | no, accettata (Ale, 13 dic) |
+| B2 boa più bassa col salto | almeno 60% | 100% (555) | 100% (556) | sì |
+| B3 contatti cancello / boa 1 | non oltre 1,1 volte | 0,0067 / 0,0017 = 3,9 volte | 0,0067 / 0,0023 = 2,9 volte | no, accettata |
+| B3 solo riportato: col pilota fermo; fra soli rivali | – | 3; 0,0025 contro 0,0013 (1,9 volte) | 5; 0,0021 contro 0,0010 (2,1 volte) | – |
+| B4 verdetti 18 fra boe diverse | 0, almeno 20 incroci | 0 su 413 | 0 su 359 | sì |
+| B5 rivali fuori tempo | non oltre 0,5% | 0 / 2 su 1800 | 0 / 0 su 1800 | sì |
+| B6 disaccordi | 0 | 0 / **0 su 931 170** | 0 / **0 su 931 644** | sì (con la correzione) |
+| B8 manovre per regata, pilota / rivali | non meno di oggi | 14,6-11,4 / 26,5-21,1 | 14,5-11,3 / 26,5-21,1 | sì |
+| B8 virate per bolina, pilota / rivali | non meno di oggi | 9,48-7,95 / 8,35-7,02 | 9,44-7,95 / 8,38-7,03 | no, accettata |
+
+**Scuffie del pilota delle misure** (solo riportate): nella 1.4.33 già 71 (Chromium) e 81 (Firefox) in poppa su 600 regate; col cancello 168 e 200 sul lato verso il cancello. Il pilota è la guida dei rivali sulla fisica del giocatore e non cazza la scotta orzando: è un limite dello strumento. Per chi gioca resta un rischio da provare giocando (girare il cancello orzando con la scotta lascata).
+
+**Revisore (13 dic, un agente indipendente sulla patch):** verso di giro delle due boe, passaggio fra le boe, scelta della boa, testi a schermo e regate senza cancello: giusti. Trovati e corretti: (1) **medio**, la guida dei rivali al cancello: chi era più di 4 m fuori dalla boa senza esserci passato in mezzo veniva rimandato sopra (punto P2, 10 m fuori), ma da P2 la stessa condizione scattava di nuovo e il bersaglio rimbalzava fra P0 e P2; ora vale solo sotto la linea del cancello; (2) piccolo, nessun avviso al giocatore che passa fuori dal cancello: ora «Sei passato fuori dal cancello: torna sopra e passa fra le due boe»; (3) piccolo, sul lato 6 la strada scendeva di qualche metro girando il disimpegno: ora non scende. Riportato e lasciato così: la correzione di `quando()` vale in tutte le regate (non solo col cancello): la guida e le tracce non cambiano, ma in rari casi alla pari cambiano classifica mostrata, posto salvato per la moviola e frasi del Coach, cioè quello che era sbagliato.
+
+### Quarta conferma (13 dic), soglie scritte prima
+
+La correzione (1) cambia la guida dei rivali al cancello: semi nuovi **189001-189300**, Chromium e Firefox, soglie identiche alla terza conferma (quelle già fuori restano accettate da Ale se non peggiorano oltre la terza).
