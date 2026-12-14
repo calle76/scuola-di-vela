@@ -56,4 +56,4 @@ Un criterio che non passa si riporta com'è; le soglie non si cambiano dopo.
 - **Le regate all'anno sono al massimo 9, non 10:** la regata extra prende il posto di una regata di tappa. Senza finale: 6; con la finale: 9.
 - **Il medio vince di più in Deriva:** titolo almeno una volta in 6 anni nel 30% delle carriere (prima della taratura 13%); sul Fiocco 9%, sul Gennaker 0,6%. È l'effetto dei rivali più deboli; il controllo di prima (K3: medio in finale sul Fiocco ≥ 20%, titolo sul Gennaker ≤ 10%) resta rispettato (42% e 0,6%).
 - **Gli scontri diretti non servono mai** come spareggio: A8.2 separa sempre prima. Si possono togliere senza danno; il sorteggio resta come ultima rete.
-- **La pagina giocabile (`carta.js`, `carta.html`) non è ancora allineata:** usa le regole di prima. Allinearla vuol dire ricopiare i cambi in circa 45 punti del codice e nei testi della pagina, poi il controllo al bit (P1).
+- **La pagina giocabile (`carta.js`, `carta.html`) resta con le regole di prima** (Ale, 14 dic sera: «giocare così non dà il senso del gioco vero»).

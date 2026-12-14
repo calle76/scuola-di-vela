@@ -7,13 +7,13 @@
 ## Dove siamo
 
 - **14 dic:** 1.4.39 versione di prova `?prova` (la carriera nuova si sviluppa lì); 1.4.40-1.4.41 vento e giornata nell'allenamento; **1.4.42** rivali misti nell'allenamento (voce 186). Carta: ogni barca giocabile come la Deriva (`carriera-185/PROPOSTA-SINGOLE.md`).
-- **14 dic sera:** il gioco momento per momento deciso con Ale: **sempre 6 barche**, campionato da 18, 3 tappe da 2 regate con uno scarto, regata extra che costa una regata, finale ai primi 6, quattro Coach coi loro volti, curriculum di 4 voci con pesi, carriera di 5-6 anni con obiettivo e saluto (`DECISIONI.md`, `CARRIERA.md`; voci 189 e 190). Sette voci ferme in `archivio/DA-FARE-tolte-14dic.md`. Simulazione rifatta: passa tutto coi rivali 3 punti più deboli, 6-9 regate all'anno, un bravo arriva al Gennaker nell'89% dei casi (`carriera-185/PROPOSTA-SEMPRE-SEI.md`). Prossimo: allineare la pagina della carta.
+- **14 dic sera:** il gioco momento per momento deciso con Ale: **sempre 6 barche**, campionato da 18, 3 tappe da 2 regate con uno scarto, regata extra che costa una regata, finale ai primi 6, quattro Coach coi loro volti, curriculum di 4 voci con pesi, carriera di 5-6 anni con obiettivo e saluto (`DECISIONI.md`, `CARRIERA.md`; voci 189 e 190). Sette voci ferme in `archivio/DA-FARE-tolte-14dic.md`. Simulazione rifatta: passa tutto coi rivali 3 punti più deboli, 6-9 regate all'anno, un bravo arriva al Gennaker nell'89% dei casi (`carriera-185/PROPOSTA-SEMPRE-SEI.md`). La pagina della carta resta com'era (Ale); prossimo: la 189 nel gioco di prova.
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera, cancello, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
 - **Fermi o lasciati così (Ale):** oss. 147 e 150; onde (88) ferme fino al Gennaker, lezione delle S (87) tolta; 168 non entrata.
 
 ## Cosa aspetta Ale
 
-- **Da giocare:** l'allenamento coi rivali misti (1.4.42) e la carta (`sperimentale/carriera-185/carta.html`, da «bravo»): ora c'è anche «ti chiamano sul Fiocco a metà stagione». La versione di prova resta un cantiere (Ale, 14 dic).
+- **Da giocare:** l'allenamento coi rivali misti (1.4.42) (la carta non serve più: non dà il senso del gioco vero). La versione di prova resta un cantiere (Ale, 14 dic).
 - **Da fare:** 12 volti dei quattro Coach (contento, serio, arrabbiato), quando vuoi.
 - **Da decidere:** carta, R3 al limite (l'albo al 36,0%, soglia 35%): si tiene così? (K10, taratura, finale da 3, Deriva superata, 181 e 187: decisi il 14 dic, `DECISIONI.md`; i percorsi per barca stanno nella voce 188.)
 - **Decise il 14 dic:** 105 A2 aspetta la 114; la 95 resta aperta (i rivali possono fare le manovre del giocatore).
