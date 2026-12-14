@@ -2,26 +2,25 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 14 dicembre 2026, notte (gioco alla **1.4.41**, tag `v1.4.41`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 14 dicembre 2026, notte fonda (gioco alla **1.4.41**, tag `v1.4.41`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **1.4.34-1.4.36 (13 dic):** cancello nelle regate lunghe (176 B); suoni stereo e nuovi (181); correzioni dopo il giro completo.
 - **1.4.37 (13 dic):** la layline si vede anche nella seconda bolina delle regate col cancello (regata di Ale delle 8.15). **1.4.38 (voce 184, Ale «entra così»):** i rivali scelgono il lato forte anche nella seconda bolina; contatti +5,8% nella conferma (soglia +5%), accettato.
 - **Onde (88), passo F (13 dic):** le S non rendono in nessun caso (da −1,5% a +0,1%, soglia +1%); onde ferme fino al Gennaker (`PROPOSTA-ONDE-PASSO-F.md`).
-- **Notte del 14 dic (gioco non toccato):** revisione indipendente delle singole: regge, 3 punti medi (`sperimentale/carriera-185/PROPOSTA-SINGOLE.md`, fine). Proposta per la carriera nel gioco, fermata 1: `PROPOSTA-CARRIERA-NEL-GIOCO.md`. Giro automatico del 13 dic rosso e mai letto: riferimenti al bit alla 1.4.38, tetto al noto di `virate2`, K1 della marcatura a tavolino nel giro (verdi). `suoni_stereo` rosso in Chromium: **oscilla la misura, non il gioco** (S2 sullo stesso codice +1,06, +1,61, −1,69, +1,23 dB, una volta dentro ±1).
+- **Notte del 14 dic:** revisione delle singole (regge, 3 punti medi, `carriera-185/PROPOSTA-SINGOLE.md`); proposta carriera nel gioco (`PROPOSTA-CARRIERA-NEL-GIOCO.md`). **1.4.39:** versione di prova `?prova` (o `prova/`), salvataggi a parte; la carriera nuova si sviluppa lì e diventa pubblica coi tre livelli. **1.4.40-1.4.41:** nell'allenamento si scelgono vento e giornata («oscilla», non «oggi»); leggero + mare spento. `suoni_stereo` S2 rifatto (oscillava per il vento simulato, non per l'audio).
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera, cancello, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
 - **Fermi o lasciati così (Ale):** oss. 147 e 150; onde (88) ferme fino al Gennaker, lezione delle S (87) tolta; 168 non entrata.
 
 ## Cosa aspetta Ale
 
-- **Da decidere (185, notte del 14 dic):** fortuna: decisa il 14 dic, resta sopra la più alta mai corsa (`DECISIONI.md`). Sviluppo in parallelo deciso (14 dic): versione di prova `?prova` dalla 1.4.39, salvataggi a parte, pubblica solo con i tre livelli giocabili. Restano le domande di `PROPOSTA-CARRIERA-NEL-GIOCO.md` §5: cosa vuol dire «Deriva superata» senza il Fiocco; singola in Deriva sì o no; D1 per primo. Da sapere: con la sola Deriva la carriera nel gioco è più ordinata ma non ancora «aperta», le scelte della carta arrivano col Fiocco.
+- **Da decidere (185):** «Deriva superata» senza il Fiocco (proposta: primi 3 della finale = offerta del Fiocco segnata); tappe del campionato da 4 o da 6 barche (rivali misti, deciso). Decisi il 14 dic: fortuna sul Gennaker solo con meriti sul Fiocco, singole anche in Deriva e verso il basso con un perché (`DECISIONI.md`): da scrivere e misurare nella carta.
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; simulazioni e prototipo di carta (`carta.html`) in `sperimentale/carriera-185/`; dubbi in `PROPOSTA-CARRIERA-APERTA.md` §23.
-- **Da decidere (181):** più ripetizioni nella misura S2 di `suoni_stereo` (la soglia resta)?
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
 - **Da decidere (181):** con la scotta automatica il fruscio della scotta suona anche senza toccare i tasti (la scotta si muove davvero). Va bene così?
 - **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 con la giuria a posteriori. Li facciamo?
-- **Velista:** domande C1-C3 in `DOMANDE-AL-VELISTA.md`.
+- **Velista:** domande C1-C5 in `DOMANDE-AL-VELISTA.md` (C5: raffiche da terra col vento leggero).
 - **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti); tasto M sui momenti alla boa. **Lucio:** oss. 135 e lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` da solo, senza altre parole dopo (ultima il 12 dic alle 19.21).
 - **Idea di Ale non in lista (25 nov):** i rivali guardano l'ingaggio prima di virare.
 
