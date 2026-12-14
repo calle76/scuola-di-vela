@@ -2,7 +2,7 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 14 dicembre 2026, pomeriggio (gioco alla **1.4.41**, tag `v1.4.41`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 14 dicembre 2026, fine sessione del pomeriggio (gioco alla **1.4.41**, tag `v1.4.41`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
@@ -15,7 +15,7 @@
 
 - **Da giocare:** l'allenamento coi rivali misti (1.4.42) e la carta (`sperimentale/carriera-185/carta.html`, da «bravo»): ora c'è anche «ti chiamano sul Fiocco a metà stagione». La versione di prova resta un cantiere (Ale, 14 dic).
 - **Da decidere:** carta, R3 al limite (l'albo al 36,0%, soglia 35%): si tiene così? (K10, taratura, finale da 3, Deriva superata, 181 e 187: decisi il 14 dic, `DECISIONI.md`; i percorsi per barca stanno nella voce 188.)
-- **Da decidere (altre voci):** 105 A2 (via o «aspetta la 114»). La 95 resta aperta (Ale: i rivali possono fare le manovre del giocatore).
+- **Decise il 14 dic:** 105 A2 aspetta la 114; la 95 resta aperta (i rivali possono fare le manovre del giocatore).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; simulazioni e prototipo di carta (`carta.html`) in `sperimentale/carriera-185/`; dubbi in `PROPOSTA-CARRIERA-APERTA.md` §23.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
 - **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 con la giuria a posteriori. Li facciamo?
