@@ -9,7 +9,8 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 ## 1.4.40 — Nell'allenamento si scelgono il vento e la giornata (Ale, 14 dic: «Si», «Ok»)
 
 - **Cosa cambia (`js/regate.js`):** due righe nuove nel riquadro dell'allenamento. «Vento»: a caso (come prima), leggero (6-8 nodi, pescati solo quando lo si sceglie), 10 nodi, 12 nodi. «Giornata»: a caso, oggi, gira, mare, terra (`rc.giorn`, letto da `giornataPesca`). Col vento leggero la giornata «mare» diventa «leggero», come nel sorteggio, e il riquadro lo dice. Il lato forte resta solo a 8,5 nodi o meno. Con vento o giornata scelti il tempo non vale per il record; con tutto «a caso» nessun numero a caso in più.
-- **Misurato:** `collaudo_allenamento_vento.py` nuovo: 20 combinazioni su 20 in Chromium e Firefox, riquadro senza eccesso, record solo con tutto «a caso»; su una copia che ignora la giornata FALLITO 10. Giri mirati 49196867959 (allenamento, A1 al bit compreso), 49196871609 (torneo), 49196875170 (regole, confronti al bit) verdi in tutti e due i browser.
+- **Misurato:** `collaudo_allenamento_vento.py` nuovo: 20 combinazioni su 20 in Chromium e Firefox, riquadro senza eccesso, record solo con tutto «a caso»;; su una copia che ignora la giornata FALLITO 10. Giri mirati 49196867959 (allenamento, A1 al bit compreso), 49196871609 (torneo), 49196875170 (regole, confronti al bit) verdi in tutti e due i browser.
+- **Corretto dopo il tag:** `controllo_nomi` rosso dopo il push (controlli 49199607556): `b.dataset.all2` letto e mai scritto in JavaScript; ora `getAttribute("data-all2")`, stesso comportamento (`collaudo_allenamento_vento.py` di nuovo OK). Il tag `v1.4.40` resta sul commit di prima.
 
 ## 1.4.39 — Versione di prova separata dal sito pubblico (Ale, 14 dic: «Mettila separata»)
 

@@ -2480,7 +2480,7 @@
       <div class="row"><button class="primary" id="allGo">Corri la regata</button><button id="allScegli">Scegli i rivali</button><button id="torRivali">I rivali</button><button id="allMenu">Chiudi</button></div>`;
     $("torBody").querySelectorAll("[data-all]").forEach(b => b.onclick = () => { const k = b.dataset.all, v = b.dataset.v === "1"; if (allSel[k] === v) return;
       allSel[k] = v; if (k === "sei" || k === "esp") allen = allNuovo(); allMostra(); $("torBody").querySelector(`[data-all="${k}"][data-v="${+v}"]`).focus(); });
-    $("torBody").querySelectorAll("[data-all2]").forEach(b => b.onclick = () => { const k = b.dataset.all2, v = b.dataset.v; if (allSel[k] === v) return;
+    $("torBody").querySelectorAll("[data-all2]").forEach(b => b.onclick = () => { const k = b.getAttribute("data-all2"), v = b.dataset.v; if (allSel[k] === v) return;
       allSel[k] = v; allMostra(); $("torBody").querySelector(`[data-all2="${k}"][data-v="${v}"]`).focus(); });
     $("allScegli").onclick = () => allScegliMostra();
     $("torRivali").onclick = () => torSchedeMostra(allen, "");
