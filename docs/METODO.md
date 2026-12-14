@@ -395,3 +395,6 @@ La sessione del 14 dic si è interrotta a metà della batteria di conferma, e lo
 
 ## Prima il gioco momento per momento, poi i documenti (carriera, 14 dicembre 2026, sera)
 Idea di Ale: prima di scrivere le regole nuove della carriera, raccontare il gioco come lo vive il giocatore, un momento dopo l'altro, e decidere un punto per volta. Il racconto ha fatto venire fuori cose dimenticate (la manovra del Coach fra le regate, il compagno, gli amici) e regole in conflitto (la porta che faceva saltare una tappa intera senza scarto). **Applicato:** per ogni cambio grosso di forma (carriera, livello nuovo) si fa prima il racconto in chat, con i punti segnati [c'è], [deciso], [nuovo], [?]; i documenti si scrivono solo dopo il riassunto approvato.
+
+## I conti fatti a voce si rifanno con la simulazione (voce 189, 14 dicembre 2026, sera)
+Nel racconto della carriera avevamo detto «10 regate all'anno contando la regata extra»; dopo aver deciso che la regata extra fa saltare una regata di tappa, il massimo è 9. La simulazione l'ha mostrato subito (E2). **Applicato:** a ogni regola cambiata a voce, prima di scriverla nei documenti come numero, si rifà il conto con la simulazione, e il documento riporta il numero misurato.

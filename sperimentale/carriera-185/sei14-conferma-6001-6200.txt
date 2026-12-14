@@ -1,0 +1,13 @@
+semi 6001-6200, config {"tau":12,"p_sfortuna":0.05,"p_fortuna":0.15,"vaffid":1,"soglia_affid":70,"singole":2,"porta_tappa":1,"peso_sotto":0.6,"p_porta":1,"porta_premio":2,"fortuna_singola":1,"una_porta":1,"porta_affid":1,"fortuna_meriti":55,"giu":0.3,"fortuna_stagione":1,"sostituzione":0.15,"eventi":1,"campione":0.2,"assente":0.1,"ritmo":0.7,"sost_min":1,"consigli":1,"passo":0,"pari":1,"sei":1}
+E2  PASSA regate all'anno: mediana 6, 90° 9, massimo 9 (28800 anni)
+E3  PASSA bravi che salgono: una stagione sul Gennaker 73.6% (primo anno lassù, mediana 5), una finale sul Gennaker 63.7%, un titolo sul Gennaker 13.1% (1000 carriere)
+E4  NO    bravo col titolo nelle prime 3 stagioni su quella barca: Deriva 48%, Fiocco 42%, Gennaker 30% (carriere con 3 stagioni: 952/364/145; sotto 100 non si giudica)
+E5  INFO  medio col titolo sul Gennaker nelle prime 3 stagioni lassù - (carriere: 0); Deriva 1%, Fiocco 4%
+E6  PASSA 6° posto deciso a sorte 0.0% delle stagioni; 6° e 7° a pari punti 33.3%: sciolto da A8.1 7873, A8.2 1705, scontri diretti 0, sorteggio 1 su 28800; col giocatore 6° o 7° a pari punti 1031 volte
+E7  PASSA regate extra all'anno: massimo 1; anni con una 61.3%; porte corse 2934, andate bene (1°-2°) 28.1%; per tipo {"campione":2952,"albo":7785,"richiesta":960,"porta":2934,"consiglio":985,"coach":396,"fortuna":1631}
+E8  INFO  scarto del giocatore = una regata non corsa (7 punti) in 61.0% delle stagioni (28800); regate saltate per una regata extra 17622
+E9  PASSA carriere con 3 o più anni di fila sotto 70 di affidabilità 0.0%; mollate per carriera 0.12
+E10 PASSA scarso: stagioni sul Gennaker 0.3%
+  bravo: Deriva: finale 94.1%, titolo 63.7% | Fiocco: finale 81.8%, titolo 48.8% | Gennaker: finale 48.7%, titolo 9.9%; regate in 6 anni 51
+  medio: Deriva: finale 69.7%, titolo 14.1% | Fiocco: finale 20.8%, titolo 2.0% | Gennaker: finale 1.1%, titolo 0.0%; regate in 6 anni 39
+  scarso: Deriva: finale 3.4%, titolo 0.0% | Fiocco: finale 0.4%, titolo 0.0% | Gennaker: finale 0.0%, titolo 0.0%; regate in 6 anni 36

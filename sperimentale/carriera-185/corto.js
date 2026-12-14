@@ -47,7 +47,9 @@ function simula(seme, tipo, profilo, cfg) {
   const rs = nuovoRng(seme, 77, TIPI.indexOf(tipo), PROFILI.indexOf(profilo));
   const sub = (...p) => nuovoRng(seme, TIPI.indexOf(tipo), 1000, ...p); /* un flusso per ogni sorteggio del mondo */
   const r0 = sub(0);
-  const mondo = [0, 1, 2].map((k) => Array.from({ length: N }, () => ({ b: r0.gauss(47 + (cfg.passo === undefined ? 5 : cfg.passo) * k, 9), resta: 1 + Math.floor(r0() * 10) })));
+  const SEI = !!cfg.sei, NN = SEI ? 18 : N, TP = SEI ? [3, 6, 9] : TAPPE, NA = SEI ? 6 : ANNI; /* 14 dic sera (PROPOSTA-SEMPRE-SEI.md): 18 per barca, gruppi da 6, 3 tappe, scarto, 6 anni */
+  const gara = (brav, rng) => { const p = new Array(brav.length); brav.map((b, i) => [b + rng.gauss(0, 8), i]).sort((a, b) => b[0] - a[0]).forEach(([, i], k) => { p[i] = k + 1; }); return p; }; /* una regata: posto di ognuno */
+  const mondo = [0, 1, 2].map((k) => Array.from({ length: NN }, () => ({ b: r0.gauss(47 + (cfg.dm || 0) + (cfg.passo === undefined ? 5 : cfg.passo) * k, 9), resta: 1 + Math.floor(r0() * 10) })));
   const reg = [[0, 0], [0, 0], [0, 0]];
   const rep = [[0, 0], [0, 0], [0, 0]];
   let affid = 100, regate = 0, anno = 0;
@@ -83,7 +85,7 @@ function simula(seme, tipo, profilo, cfg) {
     return [pos, posRep];
   };
 
-  for (anno = 0; anno < ANNI; anno++) {
+  for (anno = 0; anno < NA; anno++) {
     const A = { regate: 0, singole: 0, mollate: 0 };
     const reg0 = regate;
     const fid = !cfg.vaffid || affid >= cfg.soglia_affid;
@@ -156,7 +158,35 @@ function simula(seme, tipo, profilo, cfg) {
     let tolto = L[w0]; const me = { g: true }; L[w0] = me;
     let somma = new Map(L.map((e) => [e, 0]));
     const rk = sub(40, anno); let spareggio = new Map(L.map((e) => [e, rk()])); /* revisione: i pari merito si decidono a sorte, non con l'ordine dell'elenco */
-    const perClassifica = (a, b) => somma.get(a) - somma.get(b) || spareggio.get(a) - spareggio.get(b);
+    let pt = new Map(L.map((e) => [e, []])), vinte = new Map(); /* SEI: punti di ogni regata (7 = non corsa) e scontri diretti */
+    const netto = (e) => { const a = pt.get(e); return a.reduce((t, x) => t + x, 0) - (a.length ? Math.max(...a) : 0); }; /* F15 A2.1: uno scarto */
+    const dir = (a, b) => (vinte.get(a) && vinte.get(a).get(b)) || 0;
+    const passoPari = (a, b) => { /* il primo passo che separa due barche a pari punti: F15 A8.1, A8.2, scontri diretti, sorteggio */
+      const sa = [...pt.get(a)].sort((x, y) => x - y).slice(0, -1), sb = [...pt.get(b)].sort((x, y) => x - y).slice(0, -1);
+      for (let i = 0; i < sa.length; i++) if (sa[i] !== sb[i]) return ['A8.1', sa[i] - sb[i]];
+      const ra = pt.get(a), rb = pt.get(b);
+      for (let i = ra.length - 1; i >= 0; i--) if (ra[i] !== rb[i]) return ['A8.2', ra[i] - rb[i]];
+      const h = dir(a, b) - dir(b, a); if (h) return ['diretti', -h];
+      return ['sorteggio', spareggio.get(a) - spareggio.get(b)];
+    };
+    const perClassifica = (a, b) => SEI ? (netto(a) - netto(b) || passoPari(a, b)[1]) : somma.get(a) - somma.get(b) || spareggio.get(a) - spareggio.get(b);
+    const tappaSei = (Lc, wt, tag, gioco, comp) => { /* una tappa: gruppi da 6, 2 regate; gioco = regate corse dal giocatore (0, 1, 2) se è in Lc */
+      const ord = sub(5, anno, wt, 70 + tag).shuffle([...Lc]); const mie = [], mieRep = [];
+      for (let nb = 0; nb * 6 < ord.length; nb++) {
+        const grp = ord.slice(nb * 6, nb * 6 + 6);
+        for (let g = 0; g < 2; g++) {
+          const inA = grp.filter((e) => e !== me || gioco > g);
+          const seed = [seme, TIPI.indexOf(tipo), 1000, 71, anno, wt, tag, nb, g];
+          const posti = gara(inA.map((e) => (e === me ? forza(ks, rr, comp) : e.b)), nuovoRng(...seed));
+          inA.forEach((e, i) => pt.get(e).push(posti[i]));
+          if (grp.includes(me) && !inA.includes(me)) pt.get(me).push(7); /* F15 A5.2 contato sul gruppo: semplificazione nostra */
+          inA.forEach((e, i) => inA.forEach((f, j) => { if (posti[i] < posti[j]) { if (!vinte.has(e)) vinte.set(e, new Map()); vinte.get(e).set(f, (vinte.get(e).get(f) || 0) + 1); } }));
+          const im = inA.indexOf(me);
+          if (im >= 0) { mie.push(posti[im]); mieRep.push(rr === 1 ? gara(inA.map((e) => (e === me ? bravura(ks, 1) : e.b)), nuovoRng(...seed))[im] : posti[im]); }
+        }
+      }
+      return { mie, rep: mieRep.length ? mieRep.reduce((t, x) => t + x, 0) / mieRep.length : null };
+    };
 
     // ---- regate singole dell'anno ----
     const sing = [];
@@ -164,8 +194,8 @@ function simula(seme, tipo, profilo, cfg) {
     const finestra = (...p) => 1 + Math.floor(sub(30, anno, ...p)() * 10);
     if (V2) {
       /* porte: la prova di prima, più il prestito di prima solo verso l'alto; possono cadere su una tappa */
-      if (ks < 2 && sub(20, anno)() < (cfg.p_porta !== undefined ? cfg.p_porta : 0.5)) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'porta', w: cfg.porta_tappa ? TAPPE[Math.floor(sub(30, anno, 1)() * 4)] : finestra(1) }); }
-      for (const k of [1, 2]) if (k > ks && !(cfg.una_porta && sing.some((x) => x.tipo === 'porta')) && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'porta', w: cfg.porta_tappa ? TAPPE[Math.floor(sub(30, anno, 2, k)() * 4)] : finestra(2, k) });
+      if (ks < 2 && sub(20, anno)() < (cfg.p_porta !== undefined ? cfg.p_porta : 0.5)) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'porta', w: cfg.porta_tappa ? TP[Math.floor(sub(30, anno, 1)() * TP.length)] : finestra(1) }); }
+      for (const k of [1, 2]) if (k > ks && !(cfg.una_porta && sing.some((x) => x.tipo === 'porta')) && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'porta', w: cfg.porta_tappa ? TP[Math.floor(sub(30, anno, 2, k)() * TP.length)] : finestra(2, k) });
       /* albo: trofeo sulla barca della stagione, nell'altro ruolo dove c'è, mai su una tappa */
       const LIBERE = [1, 3, 5, 6, 8, 10];
       if (sub(23, anno)() < 0.4) { const ra = ks > 0 ? 1 - rr : 0; sing.push({ k: ks, r: ra, tipo: 'albo', w: LIBERE[Math.floor(sub(30, anno, 3)() * LIBERE.length)] }); }
@@ -195,7 +225,7 @@ function simula(seme, tipo, profilo, cfg) {
       const lib = [1, 3, 5, 6, 8, 10].filter((w) => !sing.some((x) => x.w === w));
       if (lib.length) sing.push({ k: ks + 1, r: 1, tipo: 'campione', w: lib[Math.floor(sub(30, anno, 6)() * lib.length)] });
     }
-    if (V2 && cfg.assente && ks > 0 && sub(51, anno)() < cfg.assente) sing.push({ k: ks, r: rr, tipo: 'assente', w: TAPPE[Math.floor(sub(30, anno, 7)() * 4)] }); /* 14 dic: il compagno non c'è per una tappa */
+    if (V2 && cfg.assente && ks > 0 && sub(51, anno)() < cfg.assente) sing.push({ k: ks, r: rr, tipo: 'assente', w: TP[Math.floor(sub(30, anno, 7)() * TP.length)] }); /* 14 dic: il compagno non c'è per una tappa */
     if (V2 && cfg.ritmo && ks < 2) { /* 14 dic, Ale: chi tarda con buoni risultati: il Coach consiglia una regata di prova sopra */
       const prima = R.pos.filter((x) => x.k === ks), buoni = finali.has(ks) || (prima.length && prima[prima.length - 1].pos <= 6 && R.pos[R.pos.length - 1].k === ks);
       if (prima.length >= (ks === 0 ? 3 : 2) && buoni && reg[ks + 1][0] + reg[ks + 1][1] === 0) {
@@ -209,8 +239,10 @@ function simula(seme, tipo, profilo, cfg) {
       if (req && sub(27, anno)() < cfg.sostituzione) sing.push({ k: ka, r: sub(28, anno)() < 0.5 ? 0 : 1, tipo: 'sostituzione', w: 5 });
     }
     if (V2 && cfg.eventi) { /* 14 dic, Ale: uno o due eventi all'anno, ogni anno un'occasione diversa */
-      const max = anno === 0 ? 1 : 2;
-      if (!sing.length) sing.push({ k: ks, r: ks > 0 ? 1 - rr : 0, tipo: 'albo', w: [1, 3, 5, 6, 8, 10][Math.floor(sub(30, anno, 8)() * 6)], riserva: true });
+      const fuori = SEI ? sing.filter((x) => x.tipo === 'assente' || x.tipo === 'sostituzione') : []; /* SEI: non sono regate extra */
+      if (SEI) for (let i = sing.length - 1; i >= 0; i--) if (fuori.includes(sing[i])) sing.splice(i, 1);
+      const max = SEI ? 1 : anno === 0 ? 1 : 2; /* SEI: al massimo una regata extra, nessuna d'obbligo */
+      if (!sing.length && !SEI) sing.push({ k: ks, r: ks > 0 ? 1 - rr : 0, tipo: 'albo', w: [1, 3, 5, 6, 8, 10][Math.floor(sub(30, anno, 8)() * 6)], riserva: true });
       if (sing.length > max) {
         const rk = sub(53, anno), ord = sing.map((x) => [x, (evPrima.has(x.tipo) ? 1 : 0) + (x.tipo === 'porta' || x.tipo === 'albo' ? 0.5 : 0) + rk() /* porte e albo, i piu' frequenti, cedono il posto agli eventi rari (dichiarato dopo la seconda misura) */]).sort((a, b) => a[1] - b[1]).map((a) => a[0]);
         const tieni = ord.slice(0, max); for (let i = sing.length - 1; i >= 0; i--) if (!tieni.includes(sing[i])) sing.splice(i, 1);
@@ -220,18 +252,19 @@ function simula(seme, tipo, profilo, cfg) {
         const lib = [1, 3, 5, 6, 8, 10].filter((w) => !sing.some((x) => x.w === w)), wl = lib.length ? lib[Math.floor(sub(30, anno, 9)() * lib.length)] : 6;
         const alt = [];
         if (!evPrima.has('albo')) alt.push({ k: ks, r: ks > 0 ? 1 - rr : 0, tipo: 'albo', w: wl, riserva: true });
-        if (ks < 2 && !evPrima.has('porta') && visib(ks + 1, 1) >= 20) alt.push({ k: ks + 1, r: 1, tipo: 'porta', w: TAPPE[Math.floor(sub(30, anno, 10)() * 4)], riserva: true });
+        if (ks < 2 && !evPrima.has('porta') && visib(ks + 1, 1) >= 20) alt.push({ k: ks + 1, r: 1, tipo: 'porta', w: TP[Math.floor(sub(30, anno, 10)() * TP.length)], riserva: true });
         if (ks > 0 && !evPrima.has('richiesta') && !evPrima.has('consiglio')) { const kg = ks - 1; alt.push({ k: kg, r: kg > 0 && rep[kg][1] > rep[kg][0] ? 1 : 0, tipo: mia[ks] && sub(26, anno)() < 0.5 ? 'richiesta' : 'consiglio', tua: !!mia[ks], w: wl, riserva: true }); }
         if (alt.length) { const rk2 = sub(54, anno); const nuovo = alt[Math.floor(rk2() * alt.length)]; sing.splice(Math.floor(rk2() * sing.length), 1, nuovo); }
       }
       evPrima = new Set(sing.map((x) => x.tipo)); (R.ev = R.ev || []).push({ anno, ks, tipi: sing.map((x) => x.tipo) });
+      if (SEI) { sing.forEach((x, i) => { x.w = TP[Math.floor(sub(30, anno, 60, i)() * TP.length)]; }); sing.push(...fuori); } /* SEI: la regata extra cade nel giorno di una tappa */
     }
 
     let posMeta = null;
     let consAnno = false;
     // ---- le finestre dell'anno ----
     for (let w = 1; w <= 12; w++) {
-      const scontro = TAPPE.includes(w);
+      const scontro = TP.includes(w);
       let salta = false;
       if (cfg.ritmo && w === 5) posMeta = [...L].sort(perClassifica).indexOf(me) + 1;
       const ass = sing.find((s) => s.w === w && s.tipo === 'assente');
@@ -249,6 +282,12 @@ function simula(seme, tipo, profilo, cfg) {
       }
       const prese = qui.filter((s) => {
         if (cfg.osa !== undefined && scontro && s.tipo === 'porta') return !!cfg.osa; /* solo per la misura S2-S4 */
+        if (SEI) { /* ogni regata extra costa una regata: i prudenti lasciano solo la porta (ipotesi, PROPOSTA-SEMPRE-SEI.md) */
+          if (['completista', 'stabile', 'prudente', 'derivista'].includes(profilo)) return s.tipo !== 'porta';
+          if (profilo === 'ambizioso' || profilo === 'audace') return true;
+          if (profilo === 'curioso') return reg[s.k][s.r] === 0 || s.tipo !== 'porta';
+          return rs() < 0.5;
+        }
         if (['completista', 'stabile', 'prudente', 'derivista'].includes(profilo)) return !scontro;
         if (profilo === 'ambizioso' || profilo === 'audace') return !scontro || s.k > ks;
         if (profilo === 'curioso') return !scontro || reg[s.k][s.r] === 0;
@@ -267,7 +306,7 @@ function simula(seme, tipo, profilo, cfg) {
       if (V2 && (s.tipo === 'porta' || s.tipo === 'fortuna') && pos <= (cfg.porta_premio || 2)) portaAnno[s.k][s.r] = anno;
         if (V2 && (s.tipo === 'albo' || s.tipo === 'consiglio') && pos === 1) R.trofei++;
         if (s.tipo === 'richiesta') rinnovo = true;
-        if (scontro) salta = true;
+        if (scontro) salta = SEI ? 'una' : true; /* SEI: si salta una regata, non la tappa, e non è mollare */
       }
       if (cfg.sostituzione && w === 5 && ks < 2 && (!cfg.eventi || sx)) { /* 14 dic, Ale: «un marinaio si ritira a metà stagione, vuoi sostituirlo?» (PROPOSTA-SINGOLE.md, fine) */
         const ka = ks + 1, req = !mia[ka] && R.stagioni.filter((x) => +x[0] === ks).length - 1 >= (ks === 0 ? 2 : 1) && (titoli.has(ks) || reg[ka][0] + reg[ka][1] > 0);
@@ -278,33 +317,42 @@ function simula(seme, tipo, profilo, cfg) {
           const S0 = { anno, w, da: ks, a: ka, r: rn, accetta: !!accetta };
           (R.sost = R.sost || []).push(S0);
           if (accetta) {
-            for (const wt of TAPPE.filter((x) => x > w)) { /* la stagione lasciata finisce senza di te: ogni tappa che manca vale come saltata */
+            for (const wt of TP.filter((x) => x > w)) { /* la stagione lasciata finisce senza di te: ogni tappa che manca vale come saltata */
+              if (SEI) { pt.get(me).push(7, 7); tappaSei(L.filter((e) => e !== me), wt, 2, 0); continue; }
               somma.set(me, somma.get(me) + 5);
               const inAcqua = sub(5, anno, wt, 2).shuffle(L.filter((e) => e !== me));
               for (let nb = 0; nb * 4 < inAcqua.length; nb++) { const bat = inAcqua.slice(nb * 4, nb * 4 + 4); const posti = corsa(bat.map((e) => e.b), nuovoRng(seme, TIPI.indexOf(tipo), 1000, 61, anno, wt, nb), 2); bat.forEach((e, j) => somma.set(e, somma.get(e) + posti[j])); }
             }
             S0.posLasciata = [...L].sort(perClassifica).indexOf(me) + 1;
+            if (SEI) pt = new Map(mondo[ka].map((e) => [e, []])), vinte = new Map();
             L[L.indexOf(me)] = tolto;
             A.mollate++; R.mollate++; /* lasciare a metà è mollare, anche la barca del circolo */
             if (ks > 0 && mia[ks]) { R.posti.push({ k: ks, dal: mia[ks].dal, fine: anno, come: 'mollato', perFortuna: mia[ks].fortuna }); mia[ks] = null; }
             L = mondo[ka]; somma = new Map(L.map((e) => [e, 0])); const rk2 = sub(41, anno); spareggio = new Map(L.map((e) => [e, rk2()]));
-            for (const wt of TAPPE.filter((x) => x < w)) { /* le tappe già corse lassù, a numeri */
+            for (const wt of TP.filter((x) => x < w)) { /* le tappe già corse lassù, a numeri */
+              if (SEI) { tappaSei([...L], wt, 3, 0); continue; }
               const inAcqua = sub(5, anno, wt, 3).shuffle([...L]);
               for (let nb = 0; nb * 4 < inAcqua.length; nb++) { const bat = inAcqua.slice(nb * 4, nb * 4 + 4); const posti = corsa(bat.map((e) => e.b), nuovoRng(seme, TIPI.indexOf(tipo), 1000, 62, anno, wt, nb), 2); bat.forEach((e, j) => somma.set(e, somma.get(e) + posti[j])); }
             }
-            const iv = Math.floor(sub(29, anno)() * N); tolto = L[iv]; somma.set(me, somma.get(tolto)); spareggio.set(me, spareggio.get(tolto)); L[iv] = me; /* prendi il posto e i punti di chi si ritira: la barca resta in classifica */
-            S0.punti = somma.get(me); S0.posArrivo = [...L].sort(perClassifica).indexOf(me) + 1;
+            const iv = Math.floor(sub(29, anno)() * NN); tolto = L[iv]; somma.set(me, somma.get(tolto)); if (SEI) { pt.set(me, [...pt.get(tolto)]); if (vinte.has(tolto)) vinte.set(me, vinte.get(tolto)); } spareggio.set(me, spareggio.get(tolto)); L[iv] = me; /* prendi il posto e i punti di chi si ritira: la barca resta in classifica */
+            S0.punti = SEI ? netto(me) : somma.get(me); S0.posArrivo = [...L].sort(perClassifica).indexOf(me) + 1;
             ks = ka; rr = rn; mia[ka] = { dal: anno, storte: 0, fortuna: true }; S0.tolte = sing.filter((x) => x.w > w).length; for (let i = sing.length - 1; i >= 0; i--) if (sing[i].w > w) sing.splice(i, 1); /* gli inviti gia' in calendario per il resto dell'anno erano pensati per la barca lasciata: saltano */
               }
         }
       }
       let compT;
       if (scontro && ass && ks > 0) { /* 14 dic: il compagno non c'è: sostituto (25° percentile) o tappa saltata, senza colpa */
-        const sost = salta ? null : profilo === 'prudente' ? false : profilo === 'caso' ? rs() < 0.5 : true; /* con la tappa gia' saltata per una singola la scelta non si chiede (come la carta) */
+        const sost = salta && !SEI ? null : profilo === 'prudente' ? false : profilo === 'caso' ? rs() < 0.5 : true; /* con la tappa gia' saltata per una singola la scelta non si chiede (come la carta) */
         (R.ass = R.ass || []).push({ anno, w, ks, sost });
-        if (sost && !salta) { const bb = bravi(ks); compT = cfg.sost_min ? bb[0] : bb[Math.floor(bb.length / 4)]; /* 14 dic: col sostituto piu' debole del campionato (sost_min) */ } else if (!salta) salta = 'assente';
+        if (sost && (!salta || SEI)) { const bb = bravi(ks); compT = cfg.sost_min ? bb[0] : bb[Math.floor(bb.length / 4)]; /* 14 dic: col sostituto piu' debole del campionato (sost_min) */ } else if (!salta || SEI) salta = 'assente';
       }
-      if (scontro) {
+      if (scontro && SEI) {
+        const gioco = salta === 'una' ? 1 : salta ? 0 : 2;
+        if (salta === 'una') R.saltaUna = (R.saltaUna || 0) + 1;
+        const mio = tappaSei(L, w, 0, gioco, compT);
+        if (compT !== undefined) R.ass[R.ass.length - 1].posti = mio.mie;
+        if (mio.mie.length) { conta(ks, rr, mio.mie.length); aggiorna(ks, rr, 100 - 70 * (mio.rep - 1) / 5, 0.3); }
+      } else if (scontro) {
         const ord = sub(5, anno, w).shuffle([...L]);
         if (salta) { somma.set(me, somma.get(me) + 5); if (ks > 0 && mia[ks] && salta !== 'assente') { A.mollate++; R.mollate++; } }
         const inAcqua = ord.filter((e) => !(salta && e === me));
@@ -325,12 +373,13 @@ function simula(seme, tipo, profilo, cfg) {
         }
         if (!V2 && !salta && w < 10) { /* rimedio: dopo una tappa fra gli ultimi 4 */
           const cl = [...L].sort(perClassifica);
-          if (cl.indexOf(me) >= N - 4 && sub(24, anno, w)() < 0.5) sing.push({ k: ks, r: rr, tipo: 'rimedio', w: w + 1 });
+          if (cl.indexOf(me) >= NN - 4 && sub(24, anno, w)() < 0.5) sing.push({ k: ks, r: rr, tipo: 'rimedio', w: w + 1 });
         }
       }
       if (w === FINALE) {
         const cl = [...L].sort(perClassifica);
         const fin6 = cl.slice(0, 6);
+        if (SEI) { const pari = netto(cl[5]) === netto(cl[6]); (R.pari6 = R.pari6 || []).push(pari ? passoPari(cl[5], cl[6])[0] : 'no'); if (pari && (cl[5] === me || cl[6] === me)) R.pariMe = (R.pariMe || 0) + 1; if (SEI) (R.scarto = R.scarto || []).push(pt.get(me).length ? Math.max(...pt.get(me)) : null); }
         if (fin6.includes(me)) {
           const altri = fin6.filter((e) => e !== me).map((e) => e.b);
           const [pos, posRep] = regataMia(altri, ks, rr, [seme, TIPI.indexOf(tipo), 1000, 8, anno], 3);
@@ -348,8 +397,8 @@ function simula(seme, tipo, profilo, cfg) {
       ritGiu = { k: ks - 1, anno, da: ks, posMeta, posF }; (R.rit = R.rit || []).push(ritGiu);
     }
     if (mia[ks]) {
-      if (rinnovo && posF > N - 3) R.salvati = (R.salvati || 0) + 1;
-      mia[ks].storte = posF > N - 3 ? (rinnovo ? mia[ks].storte : mia[ks].storte + 1) : 0;
+      if (rinnovo && posF > NN - 3) R.salvati = (R.salvati || 0) + 1;
+      mia[ks].storte = posF > NN - 3 ? (rinnovo ? mia[ks].storte : mia[ks].storte + 1) : 0;
       if (mia[ks].storte >= 2) { R.posti.push({ k: ks, dal: mia[ks].dal, fine: anno, come: 'perso', perFortuna: mia[ks].fortuna }); mia[ks] = null; }
     }
     L[L.indexOf(me)] = tolto;
@@ -357,17 +406,17 @@ function simula(seme, tipo, profilo, cfg) {
     R.affid.push(affid);
     // ---- il mondo si muove ----
     const ry = sub(9, anno);
-    for (let k = 0; k < 3; k++) mondo[k].forEach((e, i) => { e.b += 1; e.resta--; if (e.resta <= 0) mondo[k][i] = { b: ry.gauss(45 + (cfg.passo === undefined ? 5 : cfg.passo) * k, 6), resta: 5 + Math.floor(ry() * 6) }; });
+    for (let k = 0; k < 3; k++) mondo[k].forEach((e, i) => { e.b += 1; e.resta--; if (e.resta <= 0) mondo[k][i] = { b: ry.gauss(45 + (cfg.dm || 0) + (cfg.passo === undefined ? 5 : cfg.passo) * k, 6), resta: 5 + Math.floor(ry() * 6) }; });
     for (let k = 0; k < 2; k++) if (ry() < 0.5) {
       let bi = 0; mondo[k].forEach((e, i) => { if (e.b > mondo[k][bi].b) bi = i; });
       let wi = 0; mondo[k + 1].forEach((e, i) => { if (e.b < mondo[k + 1][wi].b) wi = i; });
       mondo[k + 1][wi] = mondo[k][bi];
-      mondo[k][bi] = { b: ry.gauss(45 + (cfg.passo === undefined ? 5 : cfg.passo) * k, 6), resta: 5 + Math.floor(ry() * 6) };
+      mondo[k][bi] = { b: ry.gauss(45 + (cfg.dm || 0) + (cfg.passo === undefined ? 5 : cfg.passo) * k, 6), resta: 5 + Math.floor(ry() * 6) };
     }
     A.regate = regate - reg0;
     R.anni.push(A);
   }
-  for (const k of [1, 2]) if (mia[k]) R.posti.push({ k, dal: mia[k].dal, fine: ANNI - 1, come: 'fine', perFortuna: mia[k].fortuna });
+  for (const k of [1, 2]) if (mia[k]) R.posti.push({ k, dal: mia[k].dal, fine: NA - 1, come: 'fine', perFortuna: mia[k].fortuna });
   R.regate = regate;
   R.reg = reg.map((x) => [...x]);
   return R;
@@ -395,7 +444,7 @@ function misura(semi, cfg) {
   C.K5 = { passa: pos0('medio') - pos0('bravo') >= 3 && pos0('scarso') - pos0('medio') >= 2, nota: `prima stagione in Deriva, posizione media su 16: bravo ${pos0('bravo').toFixed(1)}, medio ${pos0('medio').toFixed(1)}, scarso ${pos0('scarso').toFixed(1)}` };
   const tutti = TIPI.flatMap((t) => di(t, PROFILI));
   const ra = tutti.flatMap((c) => c.anni.map((a) => a.regate));
-  C.K6 = { passa: q(ra, 0.5) >= 8 && q(ra, 0.5) <= 14 && q(ra, 0.9) <= 17, nota: `regate all'anno: mediana ${q(ra, 0.5)}, 90° percentile ${q(ra, 0.9)}, massimo ${Math.max(...ra)}; regate singole all'anno ${(tutti.reduce((s, c) => s + c.singole, 0) / tutti.length / ANNI).toFixed(2)}` };
+  C.K6 = { passa: q(ra, 0.5) >= 8 && q(ra, 0.5) <= 14 && q(ra, 0.9) <= 17, nota: `regate all'anno: mediana ${q(ra, 0.5)}, 90° percentile ${q(ra, 0.9)}, massimo ${Math.max(...ra)}; regate singole all'anno ${(tutti.reduce((s, c) => s + c.singole / c.anni.length, 0) / tutti.length).toFixed(2)}` };
   const bm = [...di('bravo', PROFILI), ...med];
   const k7 = bm.filter((c) => c.contattoAlto !== null && c.contattoAlto <= 1).length / bm.length;
   C.K7 = { passa: k7 >= 0.6, nota: `bravi e medi con una regata su Fiocco o Gennaker entro il 2° anno ${pc(k7)}` };
