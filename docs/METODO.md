@@ -398,3 +398,6 @@ Idea di Ale: prima di scrivere le regole nuove della carriera, raccontare il gio
 
 ## I conti fatti a voce si rifanno con la simulazione (voce 189, 14 dicembre 2026, sera)
 Nel racconto della carriera avevamo detto «10 regate all'anno contando la regata extra»; dopo aver deciso che la regata extra fa saltare una regata di tappa, il massimo è 9. La simulazione l'ha mostrato subito (E2). **Applicato:** a ogni regola cambiata a voce, prima di scriverla nei documenti come numero, si rifà il conto con la simulazione, e il documento riporta il numero misurato.
+
+## Prima di ogni push che tocca STATO.md, `node tests/controllo_testi.js` (14 dicembre 2026, sera)
+Due commit di fila sono andati su GitHub con `STATO.md` a 7142 byte (limite 7000) e i controlli sono diventati rossi. **Applicato:** chi allunga «Dove siamo» lancia il controllo in locale prima del commit (un secondo), e accorcia le righe vecchie invece di aggiungere.
