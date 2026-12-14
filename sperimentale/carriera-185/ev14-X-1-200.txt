@@ -1,0 +1,4 @@
+X1  PASSA offerte 2921 (dalla Deriva 2470, dal Fiocco 451), accettate 1104; senza requisiti o fuori finestra 0
+X2  PASSA accettate con mollata, posto finale sulla barca lasciata e punti presi: 1104 su 1104; posto medio sulla barca lasciata 15.1, all'arrivo lassù 8.2
+X3  PASSA stagione finita sulla barca nuova: 1104 su 1104; finali corse lassù 276
+X4  PASSA anni coi requisiti 20575, con l'offerta 14.2% (soglia 25%)

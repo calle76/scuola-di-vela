@@ -38,7 +38,7 @@ esito('P1', p1.n > 0 && p1.uguali === p1.n && p1m.uguali < p1m.n,
 const TIPI_CAUSA = {
   circolo: /circolo ti iscrive/, barca: /è tua: ti richiamano/, squadra: /Una squadra .* ti cerca/, sponsor: /Uno sponsor ti offre/,
   notato: /hai vinto il titolo .* l'anno scorso|sei fra i più conosciuti/, fortuna: /^Fortuna:/,
-  porta: /^Porta:/, albo: /^Albo:/, richiesta: /^Richiesta:/, consiglio: /^Consiglio del Coach:/, salvato: /questa stagione non conta per il posto/, sostituzione: /si ritira a metà stagione/, lasciata: /Lasci a metà la stagione/, aperta: /ti avevano promesso il posto/, portaAperta: /La porta è aperta/, vinto: /Trofeo vinto/,
+  porta: /^Porta:/, albo: /^Albo:/, richiesta: /^Richiesta:/, consiglio: /^Consiglio del Coach:/, salvato: /questa stagione non conta per il posto/, sostituzione: /si ritira a metà stagione/, campione: /Un campione ti vuole a bordo/, coach: /È ora di provare/, assente: /non c'è per la/, ritmo: /Il Coach te la consiglia/, dopoCampione: /hai corso col campione/, lasciata: /Lasci a metà la stagione/, aperta: /ti avevano promesso il posto/, portaAperta: /La porta è aperta/, vinto: /Trofeo vinto/,
   sfortuna: /^Sfortuna:/, mollata: /hai mollato la tua barca/, persa: /perdi la barca/, mondo: /^Il mondo:/,
 };
 const contaCause = Object.fromEntries(Object.keys(TIPI_CAUSA).map((k) => [k, 0]));
@@ -63,6 +63,7 @@ for (const s of semi) for (const t of TIPI) for (const p of PROFILI) {
       vera = d.off.length >= 2;
     }
     if (d.cosa === 'sostituzione') { guarda(d.causa); vera = true; }
+    if (d.cosa === 'assente') { guarda(d.causa); vera = true; }
     if (d.cosa === 'singola') {
       if (d.cause.length !== d.qui.length) causeVuote++;
       d.cause.forEach(guarda);

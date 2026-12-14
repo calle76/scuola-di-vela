@@ -79,7 +79,7 @@ const C = window.Carta;
 const $ = (id) => document.getElementById(id);
 const md = (s) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const TIPO_OFF = { circolo: 'il circolo', barca: 'la tua barca', squadra: 'squadra', sponsor: 'sponsor' };
-const TIPO_SING = { richiesta: 'richiesta della squadra', consiglio: 'consiglio del Coach: trofeo', fortuna: 'fortuna: una regata', porta: 'porta: regata di prova', albo: 'albo: trofeo', prova: 'regata di prova', prestito: 'prestito', trofeo: 'trofeo', rimedio: 'per farsi notare' };
+const TIPO_SING = { campione: 'un campione ti chiama', coach: 'consiglio del Coach: prova', richiesta: 'richiesta della squadra', consiglio: 'consiglio del Coach: trofeo', fortuna: 'fortuna: una regata', porta: 'porta: regata di prova', albo: 'albo: trofeo', prova: 'regata di prova', prestito: 'prestito', trofeo: 'trofeo', rimedio: 'per farsi notare' };
 let gen = null, ultimo = null, R = null, seme = 0, talento = 'bravo', scelte = [], diarioVisto = 0;
 
 function nomeOff(o) { return `${C.BARCHE[o.k]}, da ${C.RUOLO[o.r]}`; }
@@ -116,7 +116,7 @@ function passo(risposta) {
   ultimo = r.value;
   disegnaDiario();
   if (ultimo.numeri) disegnaNumeri(ultimo.numeri);
-  ({ stagione, singola, finale, fineanno, sostituzione })[ultimo.cosa](ultimo);
+  ({ stagione, singola, finale, fineanno, sostituzione, assente })[ultimo.cosa](ultimo);
 }
 
 function bottoni(lista) {
@@ -163,7 +163,7 @@ function finale(d) {
 }
 
 function stagione(d) {
-  const lista = d.off.map((o, i) => ({ testo: nomeOff(o), tag: o.fortuna ? 'fortuna' : TIPO_OFF[o.tipo], causa: d.cause[i], valore: o }));
+  const lista = d.off.map((o, i) => ({ testo: nomeOff(o), tag: o.fortuna ? 'fortuna' : o.campione ? 'dopo il campione' : o.coach ? TIPO_OFF[o.tipo] + ' · consigliata dal Coach' : TIPO_OFF[o.tipo], causa: d.cause[i], valore: o }));
   $('centro').innerHTML = `<h2>Anno ${d.anno + 1}: le offerte per la stagione</h2>
     <p class="sotto">Una sola stagione all'anno: campionato da 16 barche, 4 tappe da 2 regate in batterie da 4 (tu e 3 rivali), poi la finale per i primi 6.${d.off.length === 1 ? ' Quest\'anno c\'è solo il circolo.' : ''}</p>${bottoni(lista)}`;
   collega(lista);
@@ -176,6 +176,15 @@ function singola(d) {
   $('centro').innerHTML = `${calendario(d.cal, prossima < 0 ? 4 : prossima)}<h2>Anno ${d.anno + 1}, ${momento(d.w, d.scontro)}: ${d.qui.length > 1 ? 'arrivano due inviti' : 'arriva un invito'}</h2>
     <p class="sotto">Una regata sola, <b>6 barche</b>, come nel torneo del gioco: tu e 5 rivali presi a caso dal campionato di quella barca. Non fa parte del campionato. La tua stagione è ${C.sul(d.ks)}, da ${C.RUOLO[d.rr]}.</p>
     ${d.avviso ? `<div class="avviso">${md(d.avviso)}</div>` : ''}${bottoni(lista)}`;
+  collega(lista);
+}
+
+function assente(d) {
+  /* 14 dic: il compagno non c'è per una tappa */
+  const lista = [{ testo: 'Corro con un sostituto', tag: 'compagno assente', causa: d.causa, valore: true },
+    { testo: 'Salto la tappa', causa: 'Conta come un 5° posto; non è una mollata.', valore: false, no: true }];
+  $('centro').innerHTML = `${calendario(d.cal, d.cal.tappe.findIndex((t) => !t))}<h2>Anno ${d.anno + 1}: il tuo compagno non c'è</h2>
+    <p class="sotto">La tua stagione è ${C.sul(d.ks)}, da ${C.RUOLO[d.rr]}.</p>${bottoni(lista)}`;
   collega(lista);
 }
 

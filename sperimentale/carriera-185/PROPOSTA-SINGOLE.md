@@ -261,3 +261,47 @@ Semi: scelta su 1-200, conferma su 1601-1800 (mai guardati). Spento tutto: ident
 **Rischi:** con meno eventi le porte calano e si sale più tardi (S2 potrebbe cadere: «chi osa sale prima»). Il campione può diventare la strada più comoda per salire: lo dice C1 con le offerte contate. Il compagno che pesa un quarto anche da timoniere cambia una formula che c'è dalla prima carta: acceso solo con l'interruttore.
 
 **Lasciati per dopo** (proposti il 14 dic, non scelti): la regata del club, la regata vetrina dello sponsor, aiutare un principiante, il percorso diverso nella regata dell'evento.
+
+### Il Coach guarda il ritmo (Ale, 14 dic; scritto prima del codice)
+
+Ale: «se uno tarda e fa il completista, dopo tre anni in Deriva con buoni risultati potrebbe arrivare il Coach a consigliare regate di prova sul Fiocco, e naturalmente le offerte che già arriveranno visti i risultati. Se uno va troppo veloce, il Coach potrebbe consigliare di rimanere dove si è, per avere risultati, esperienza e curriculum più utili».
+
+**Regola (interruttore `ritmo: 0.7`, scelte di Claude):**
+- **Chi tarda.** Dal 4° anno in Deriva (3 stagioni finite lì) o dal 3° sul Fiocco (2 stagioni), con buoni risultati sulla barca (almeno una finale, o un posto fra i primi 6 l'anno prima), e senza regate mai corse sulla barca sopra: con probabilità 0,7 il Coach consiglia **una regata di prova sopra** (`coach`), in una finestra libera, mai su una tappa. È un evento dell'anno e conta nell'uno o due. Le offerte di stagione restano quelle di oggi: vengono dai risultati.
+- **Chi va veloce.** Nella prima stagione su una barca, se ci sei arrivato presto (meno di 2 stagioni in Deriva prima del Fiocco, nessuna sul Fiocco prima del Gennaker) e dopo la 2ª tappa sei oltre il 10° posto, a fine anno il Coach consiglia **di tornare un anno sulla barca sotto**. Non è un evento, è un consiglio: l'anno dopo l'offerta della barca sotto porta il segno «consigliata dal Coach». Robot: prudente, completista e stabile la seguono; gli altri no.
+
+| | Criterio | Soglia |
+|---|---|---|
+| K11 | consiglio di prova solo con i requisiti; contati (più di 0) | 0 fuori |
+| K12 | completista bravo: prima regata sopra la Deriva, anno mediano, almeno un anno prima che senza il Coach | 1 anno |
+| K13 | consiglio di restare solo a chi è arrivato presto e va male; contati (più di 0) | 0 fuori |
+| K14 | chi lo segue va meglio l'anno dopo (posto medio sulla barca sotto contro quello dell'anno del consiglio) | migliore |
+| K15 | il resto regge come C4 | come detto |
+
+### Esito degli eventi, del campione, del compagno e del ritmo (14 dicembre)
+
+Tutto acceso (`eventi`, `campione: 0.2`, `assente: 0.1`, `ritmo: 0.7`), semi 1-200 (scelta) e 1601-1800 (conferma, mai guardati). Spento tutto: identico al bit (9600 su 9600).
+
+- **Due correzioni della regola dopo le prime misure (dichiarate):**
+  - Con lo stesso insieme di tipi dell'anno prima, un evento si cambia con un tipo nuovo possibile su quella barca. Prima della correzione R2 era al 19,8%: in Deriva c'erano solo porte e albo, sul Gennaker solo l'albo.
+  - Quando gli eventi sono troppi, porte e albo cedono il posto agli eventi rari. Prima della correzione R3 era al 35,7%.
+  - Soglie invariate.
+- **R1 passa:** 48000 anni, sempre uno o due eventi (uno nel 1° anno).
+- **R2 passa:** 3,6% e 3,8% (soglia 10%).
+- **R3: passa sulla scelta, non sulla conferma.** Porte al 34,6% e al **35,0%**, contro una soglia del 35% (albo al 34,3-34,6%). Riportato così.
+- **C1 passa:** il campione chiama 5260-5999 volte. Promesse 1898-2321, offerte di stagione arrivate 1222-1535; senza un buon risultato 0, prima del 3° anno 0.
+- **C2 passa:** col campione posto medio 3,0, nelle porte 4,05 (un posto meglio).
+- **C3 passa:** il compagno assente compare 1670-1735 volte, mai su una barca a un posto. Col sostituto la tappa costa in media 0,14 punti in più rispetto alla stessa batteria col compagno medio: pochi.
+- **K11 passa:** 771-833 prove consigliate dal Coach, tutte coi requisiti.
+- **K12 NON passa.** Il completista bravo corre sopra la Deriva già nel 1° anno (mediana), col Coach e senza, perché le porte lo portano lassù subito. Il criterio era sbagliato in partenza: chi tarda davvero è raro fra i bravi.
+- **K13 e K14 passano:** il consiglio di restare arriva 62-105 volte, sempre a chi è arrivato presto e va male. Chi lo segue (23-34) l'anno dopo guadagna 8 posti in media, ma su una barca più facile.
+- **Il resto (C4) passa:**
+  - S1-S6, M1, B1, B2, X1-X4, F1, F2;
+  - carta P1-P4 (4800 su 4800), A1, e P5 in Chromium e Firefox (16 sostituzioni e 8 compagni assenti visti);
+  - regate all'anno: mediana 9, come prima;
+  - K10 scende al 6,8% (era 10,5%): meno porte, meno mollate.
+- **Metri adattati (dichiarati):**
+  - S1 conosce i tipi «campione» e «coach»;
+  - P2 cerca i testi nuovi;
+  - per la carta, «consiglio seguito» vuol dire che l'offerta consigliata è stata scelta.
+- **Da decidere (Ale):** R3 al limite (si tiene così, o porte e albo calano ancora); il compagno assente costa poco (0,14 punti): rendere il sostituto più debole?
