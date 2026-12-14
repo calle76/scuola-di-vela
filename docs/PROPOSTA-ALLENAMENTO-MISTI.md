@@ -1,0 +1,38 @@
+# Rivali misti nell'allenamento (proposta, 14 dicembre 2026; fermata 1, nessun codice)
+
+**Ale (14 dic):** «nell'allenamento puoi inserire il fatto che ci siano avversari misti come sarà realmente nel gioco? non una opzione ma che sia così e basta. così mandiamo registrazioni su regate utili»; «se la stagione li mescola e può finire con percentuali diverse, fa' in modo che vengano scelti a caso». Solo l'allenamento della versione di oggi; torneo, stagioni, finale, regate con un amico e Scuola non cambiano.
+
+## Cosa c'è oggi (letto nel codice)
+
+- Nell'allenamento si sceglie «Rivali: principianti / esperti» (`ALL_SCELTE`, `js/regate.js`); il livello vale per tutta la regata (`T.liv`, poi `R.liv`).
+- Il livello entra in due modi: **(1)** nei numeri di guida di ogni rivale (`aiTratti`: angoli, reazioni, partenza), già uno per rivale; **(2)** in cinque punti che leggono il livello della regata (`R.liv`): chi vede i cali di vento (`CALI_VISTA`), chi indovina il lato più ventoso (`LATO_VEDE`), quanto si sopporta la copertura (`T_COP`), la partenza a stati (`k114`) e quanto si tiene una manovra di precedenza (`T_MIN_CEDO`).
+
+## Proposta
+
+1. **Il livello diventa di ogni rivale**, sorteggiato a ogni allenamento nuovo: esperto con probabilità 1/2, ognuno per conto suo (con 3 rivali tutti uguali una volta su 4; con 5, una su 16). Ipotesi di Claude: metà e metà finché il campionato vero non dirà le sue quote.
+2. **Il pulsante «principianti / esperti» sparisce.** Nella riga degli avversari e nelle schede «I rivali» si legge chi è esperto e chi no (serve a chi rilegge una registrazione); «Scegli i rivali» sceglie le persone, il livello resta a sorte.
+3. **I cinque punti di (2) leggono il livello della barca** invece di quello della regata. Dove manca (torneo, stagioni, finale, Scuola) vale quello della regata, come oggi: lì non cambia niente.
+4. **Il file della regata** scrive il livello accanto a ogni barca (riga «barche: … (normale, esperto)») e nell'intestazione «avversari=misti».
+5. Il record del tempo resta per percorso e barche, come oggi (già non distingueva il livello).
+
+È anche il primo pezzo della flotta mista decisa per il campionato nuovo (`PROPOSTA-CARRIERA-NEL-GIOCO.md`, «Rivali misti»): lo stesso cambio servirà lì.
+
+## Criteri (soglie nostre, scritte prima)
+
+| | Criterio | Soglia |
+| --- | --- | --- |
+| M1 | **niente cambia fuori dall'allenamento:** torneo, regate lunghe, finale, stagione con un amico, Scuola | `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` al bit; confronti al bit dei collaudi del torneo e dei rivali verdi |
+| M2 | **il cambio da regata a barca è giusto:** con tutti i rivali forzati esperti (o principianti), solo per la misura, l'allenamento è identico al bit a quello della 1.4.41 con lo stesso seme | 20 regate su 20 per livello |
+| M3 | **il sorteggio è a caso davvero:** 1000 allenamenti nuovi | esperti fra il 47 e il 53%; con 3 rivali visti tutti i casi da 0 a 3 esperti, con 5 da 0 a 5 |
+| M4 | **la regata si legge:** registrazione di 20 allenamenti | livello di ogni barca scritto e uguale a quello in acqua, 20 su 20 |
+| M5 | **la pagina regge:** 20 allenamenti col pilota, Chromium e Firefox; finestra dell'allenamento a 1360x650 | 0 errori, 0 pixel fuori |
+
+Collaudi da adattare dicendolo: `collaudo_allenamento.py` e `collaudo_allenamento_vento.py` (se provano il pulsante del livello).
+
+## Rischi
+
+- I numeri a caso consumati in più cambiano vento e rivali di un allenamento a parità di seme: chi confronta un allenamento di prima con uno dopo vede regate diverse (non succede nel torneo).
+- Esperti e principianti insieme non sono mai corsi nella stessa regata: possono uscire contatti o scene nuove. È proprio quello che le registrazioni devono far vedere; se escono errori della pagina, il file dell'errore li raccoglie.
+- Un principiante in mezzo agli esperti segue la sua guida da principiante anche alla boa: niente regole nuove fra livelli diversi.
+
+**Versione:** 1.4.42. Sonnet basta per il codice, Opus per il controllo M2. Lavoro: mezza sessione.
