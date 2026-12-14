@@ -1,0 +1,278 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index c5f3df9..96b0bae 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.39 — Versione di prova separata dal sito pubblico (Ale, 14 dic: «Mettila separata»)
++
++- **Cosa cambia (`js/base.js`, `prova/index.html`):** con `?prova` nell'indirizzo (o aprendo la pagina `prova/`) il gioco è lo stesso ma salva tutto con il prefisso `prova.`: costante `PROVA` e oggetto `MEMORIA` al posto di `localStorage` in `gioco.js`, `regate.js`, `registratore.js`, `suoni.js` (16 punti, sostituzione meccanica). Alla prima apertura la prova copia i salvataggi pubblici (brevetto, lezioni, carriera); da lì in poi le due strade non si toccano. Nella prova il menu dice «V. 1.4.39 · prova», il titolo della scheda «(prova)» e le registrazioni «# gioco 1.4.39 prova».
++- **Perché:** la carriera nuova (voce 185) si sviluppa nella prova e va a Lucio e Massimo quando è giocabile nei tre livelli; le cose in comune (coach, schermate come la festa della finale) entrano in tutte e due. Senza `?prova` niente cambia: stesse chiavi, stesso gioco.
++- **Misurato:** vedi sotto.
++
+ ## 1.4.38 — I rivali scelgono il lato forte anche nella seconda bolina (voce 184, Ale, 13 dic: «sì entra così la 184, poi vedremo»)
+ 
+ - **Cosa cambia (`js/regate.js`):** nelle regate leggere col lato forte (voce 178) il rivale sceglieva il lato solo al primo bordo della prima bolina (`b.leg === 1`): la scelta è della 1.4.30, il cancello (seconda bolina) della 1.4.34, e la condizione era rimasta indietro (trovata cercando le condizioni sul numero del lato dopo la 1.4.37). Ora la stessa scelta, con le stesse probabilità (55% principianti, 75% esperti), anche al primo bordo del lato 4 col cancello; `latoFatto` ricorda il lato in cui ha scelto. Interruttore `LATO2_RIV` (`__sv.lato2`); nessuna costante nuova.
+diff --git a/js/base.js b/js/base.js
+index 4ab7c39..b4476e7 100644
+--- a/js/base.js
++++ b/js/base.js
+@@ -2,6 +2,13 @@
+ // Dalla 1.0.3 il gioco è diviso in file caricati in ordine da index.html (script classici, variabili condivise): vedi docs/archivio/PROPOSTA-DIVISIONE-CODICE.md.
+   const $ = id => document.getElementById(id);
+   const LAB = location.hash === "#lab" || location.hash === "#collaudo-lab"; // 1.0.4: laboratorio della barca (laboratorio.js); con LAB il gioco non salva niente
++  /* 14 dic 2026 (Ale: «mettila separata»): versione di prova, aperta con ?prova nell'indirizzo (o dalla pagina prova/). Stesso codice, salvataggi a parte con
++     il prefisso «prova.»: il sito pubblico non vede niente di quello che si fa nella prova. Alla prima apertura la prova copia i salvataggi pubblici (brevetto, lezioni). */
++  const PROVA = /[?&]prova(&|=|$)/.test(location.search);
++  const PROVA_K = k => PROVA ? "prova." + k : k;
++  const MEMORIA = { getItem: k => localStorage.getItem(PROVA_K(k)), setItem: (k, v) => localStorage.setItem(PROVA_K(k), v), removeItem: k => localStorage.removeItem(PROVA_K(k)) };
++  if (PROVA && !LAB) try { if (localStorage.getItem("prova.scuolaVelaProva") === null) { for (const k of Object.keys(localStorage)) if (k.startsWith("scuolaVela")) localStorage.setItem("prova." + k, localStorage.getItem(k)); localStorage.setItem("prova.scuolaVelaProva", "1"); } } catch(e){}
++  if (PROVA) document.title = "Scuola di vela (prova)";
+   const KN = 1.943844;
+   const canvas = $("c"), ctx = canvas.getContext("2d");
+   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+diff --git a/js/gioco.js b/js/gioco.js
+index 2c78dff..fc3143f 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.38"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.39"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -179,13 +179,13 @@
+   const MODO = "scuolaVelaModo";
+   const KEYS = m => m === "carriera" ? ["scuolaVelaCarriera.v1", "scuolaVelaGhostCarriera.v1"] : ["scuolaVelaSim.v1", "scuolaVelaGhost.v1"];
+   let modo = "libero";
+-  try { if (localStorage.getItem(MODO) === "carriera") modo = "carriera"; } catch(e){}
++  try { if (MEMORIA.getItem(MODO) === "carriera") modo = "carriera"; } catch(e){}
+   let [STORE, GHOST_STORE] = KEYS(modo);
+   // 1.3.0 (docs/PROPOSTA-DERIVA-CIRCUITI.md): due livelli nel menu, «La scuola» e «Deriva»; la scelta resta nel browser. In carriera Deriva è ancora
+   // nascosta (decisione 4 del piano) fino alla 1.3.5, la versione dei punti di Deriva: da lì DERIVA_IN_CARRIERA e in carriera Deriva si apre con l'attestato
+   const LIV_KEY = "scuolaVelaLivello", DERIVA_IN_CARRIERA = true;
+   let livello = "scuola";
+-  try { if (localStorage.getItem(LIV_KEY) === "deriva") livello = "deriva"; } catch(e){}
++  try { if (MEMORIA.getItem(LIV_KEY) === "deriva") livello = "deriva"; } catch(e){}
+   const livMenu = () => modo === "carriera" && !DERIVA_IN_CARRIERA ? null : modo === "carriera" && !progress.brevetto ? "scuola" : livello; // null = menu della carriera di prima, senza i due livelli
+   // record e fantasmi dei percorsi cambiati usano chiavi nuove; i completamenti restano.
+   // 0.14: giro di boa dal lato giusto (prove 4 e 5, regate). 0.19: linea d'arrivo in tutte le prove.
+@@ -194,7 +194,7 @@
+   let wipeNote = false;
+   const recK = k => KEYV[k] || k;
+   let progress;
+-  const loadProgress = () => { progress = { done: {}, best: {}, clean: {} }; try { const raw = localStorage.getItem(STORE); if (raw) progress = Object.assign(progress, JSON.parse(raw)); } catch(e){} };
++  const loadProgress = () => { progress = { done: {}, best: {}, clean: {} }; try { const raw = MEMORIA.getItem(STORE); if (raw) progress = Object.assign(progress, JSON.parse(raw)); } catch(e){} };
+   const STAR = '<span class="star" title="Completata almeno una volta senza errori">★</span>';
+   // fasce di tempo delle prove: bands = [oro, argento, bronzo] in secondi (tempo massimo per ciascuna)
+   const MEDALS = ["oro", "argento", "bronzo"];
+@@ -318,7 +318,7 @@
+     const pt = {}; for (const [k, , max] of MERITI) pt[k] = Math.max(0, Math.min(max, +f.meriti[k] || 0));
+     progress = { done: {}, best: {}, clean: {}, exam: { superato: true, voto: +f.voto || 0, n: +f.n || 20, data: f.data }, brevetto: { data: f.data, nome: String(f.nome || "").slice(0, 60), file: { meriti: pt } } };
+     ghosts = {}; if (f.nome) nomeSet(f.nome);
+-    livello = "deriva"; try { localStorage.setItem(LIV_KEY, livello); } catch(e){}
++    livello = "deriva"; try { MEMORIA.setItem(LIV_KEY, livello); } catch(e){}
+     saveProgress(); saveGhosts(); showMenu(); return "";
+   }
+   let benvSkip = location.hash === "#collaudo" || location.hash === "#collaudo-lab"; // come le istruzioni (briefSkip): nei collaudi la finestra bloccherebbe i clic; __sv.benvenuto = true la riaccende
+@@ -340,9 +340,9 @@
+   loadProgress();
+   // 1.2.33 (PROPOSTA-RIVALI-E-SPONSOR §13-14): il nome del giocatore, uguale in carriera e nel gioco libero (i progressi sono separati); «Azzera i progressi» lo cancella
+   const NOME_KEY = "scuolaVelaSim.nome";
+-  const nomeGet = () => { try { return (localStorage.getItem(NOME_KEY) || "").slice(0, 20); } catch(e){ return ""; } };
+-  const nomeSet = v => { try { const t = String(v).slice(0, 20); if (t.trim()) localStorage.setItem(NOME_KEY, t); else localStorage.removeItem(NOME_KEY); } catch(e){} };
+-  const saveProgress = () => { if (LAB) return; try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch(e){} };
++  const nomeGet = () => { try { return (MEMORIA.getItem(NOME_KEY) || "").slice(0, 20); } catch(e){ return ""; } };
++  const nomeSet = v => { try { const t = String(v).slice(0, 20); if (t.trim()) MEMORIA.setItem(NOME_KEY, t); else MEMORIA.removeItem(NOME_KEY); } catch(e){} };
++  const saveProgress = () => { if (LAB) return; try { MEMORIA.setItem(STORE, JSON.stringify(progress)); } catch(e){} };
+   // ---- menu principale e attestato ----
+   const itemName = ([t, i]) => t === "l" ? LESSONS[i].name : "Prova " + (i + 1);
+   const seqDi = () => (mode === "lesson" && LESSONS[lessonIdx]?.livello === "deriva") || (mode === "mission" && MISSIONS[missionIdx]?.livello === "deriva") ? DSEQ : SEQ; // 1.3.1: «Prosegui» resta nel livello della voce aperta
+@@ -455,14 +455,14 @@
+         </section>
+       </div>`;
+     $("menu").innerHTML = `<div class="menu-inner">
+-      <header class="menu-head"><div><h1>Scuola di vela <span class="ver">V. ${VERSIONE}</span></h1><p>${sotto}</p></div>
++      <header class="menu-head"><div><h1>Scuola di vela <span class="ver">V. ${VERSIONE}${PROVA ? " · prova" : ""}</span></h1><p>${sotto}</p></div>
+         <div class="head-r">${livSel}<div class="seg" id="modoSel"><button data-v="libero" aria-pressed="${modo === "libero"}">Gioco libero</button><button data-v="carriera" aria-pressed="${modo === "carriera"}">Carriera</button></div>
+         <button class="pill" id="menuGloss">Glossario</button></div></header>
+       ${tiles}
+       <footer class="menu-foot"><span>${wipeNote ? "<b>La barca o le prove sono cambiate: i tempi salvati sono stati azzerati.</b> " : ""}I progressi restano salvati in questo browser. ★ prova o regata completata almeno una volta senza errori. Il pallino oro, argento o bronzo è la medaglia del tuo tempo migliore.</span><span><button class="linkish" id="regOpen">Regate registrate</button> <button class="linkish" id="resetProg">Azzera i progressi</button>${modo === "carriera" ? ` <button class="linkish" id="carSalva">Salva la carriera</button> <button class="linkish" id="carCarica">Carica una carriera</button> <button class="linkish" id="carAtt">Riparti da un attestato</button><input type="file" id="carIn" accept=".json,application/json" hidden>` : ""}</span></footer></div>`;
+     $("menu").querySelectorAll("button.item[data-k]").forEach(b => b.onclick = () => openItem(VSEQ[+b.dataset.k]));
+     $("menu").querySelectorAll("button.item[data-d]").forEach(b => b.onclick = () => openItem([b.dataset.d[0], +b.dataset.d.slice(1)])); // 1.3.1: le voci di Deriva
+-    if ($("livSel")) $("livSel").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.v !== livello){ livello = b.dataset.v; try { localStorage.setItem(LIV_KEY, livello); } catch(e){} showMenu(); } };
++    if ($("livSel")) $("livSel").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.v !== livello){ livello = b.dataset.v; try { MEMORIA.setItem(LIV_KEY, livello); } catch(e){} showMenu(); } };
+     if ($("schede")) $("schede").onclick = e => { const b = e.target.closest("button[data-g]"); if (b && +b.dataset.g !== menuGr){ menuGr = +b.dataset.g; showMenu(); } };
+     if ($("goFree")) $("goFree").onclick = () => openItem("free");
+     if ($("goTor")) $("goTor").onclick = torApri;
+@@ -486,7 +486,7 @@
+   $("toMenu").onclick = () => { if (torEsciOk()) showMenu(); };
+   function setModo(m){
+     modo = m; [STORE, GHOST_STORE] = KEYS(m); loadProgress(); loadGhosts();
+-    try { localStorage.setItem(MODO, m); } catch(e){}
++    try { MEMORIA.setItem(MODO, m); } catch(e){}
+     showMenu();
+   }
+ 
+diff --git a/js/regate.js b/js/regate.js
+index e6df54d..59dba3c 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -5,9 +5,9 @@
+   // ======================================================================
+   // ---- fantasma ----
+   let ghosts;
+-  const loadGhosts = () => { try { ghosts = JSON.parse(localStorage.getItem(GHOST_STORE) || "{}"); } catch(e){ ghosts = {}; } };
++  const loadGhosts = () => { try { ghosts = JSON.parse(MEMORIA.getItem(GHOST_STORE) || "{}"); } catch(e){ ghosts = {}; } };
+   loadGhosts();
+-  const saveGhosts = () => { if (LAB) return; try { localStorage.setItem(GHOST_STORE, JSON.stringify(ghosts)); } catch(e){} };
++  const saveGhosts = () => { if (LAB) return; try { MEMORIA.setItem(GHOST_STORE, JSON.stringify(ghosts)); } catch(e){} };
+   if (OLD_M.some(k => progress.best[k] || progress.clean[k] || ghosts[k])){ OLD_M.forEach(k => { delete progress.best[k]; delete progress.clean[k]; delete ghosts[k]; }); saveProgress(); saveGhosts(); wipeNote = true; } // 0.19, nessuna migrazione
+   // coordinate "del vento": il vento arriva sempre da -y; così il fantasma vale con qualsiasi direzione del vento
+   const toWF = (x, y) => { const th = -env.twd * D2R; return [x * Math.cos(th) - y * Math.sin(th), x * Math.sin(th) + y * Math.cos(th)]; };
+diff --git a/js/registratore.js b/js/registratore.js
+index 94f1512..cb10782 100644
+--- a/js/registratore.js
++++ b/js/registratore.js
+@@ -228,7 +228,7 @@
+     const msgs = Object.keys(ses.msgT).sort((a, b) => ses.msgT[b] - ses.msgT[a]).map(m => "#   «" + m + "» " + (ses.msgN[m] || 0) + "× · " + Math.round(ses.msgT[m]) + " s");
+     return [
+       "# SCUOLA DI VELA - registrazione di sessione, formato 2",
+-      "# gioco " + VERSIONE + " · inizio " + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()) +
++      "# gioco " + VERSIONE + (PROVA ? " prova" : "") + " · inizio " + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()) +
+         " · durata " + fmtClock(ses.t) + " (in simulazione " + fmtClock(ses.sim) + ")",
+       "# impostazioni all'inizio: " + ses.set0,
+       "# nota: " + (note || "(nessuna)"),
+@@ -316,7 +316,7 @@
+   function regSigilla(fine){ // chiude il pezzo in corso: testo con intestazione, salvato
+     const d = ses.start, file = d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes());
+     const testo = ["# SCUOLA DI VELA - registrazione di regata, formato 3",
+-      "# gioco " + VERSIONE + " · " + ses.nome + " · inizio " + ses.quando + " · pezzo " + ses.pz + (fine ? " (" + fine + ")" : "") + " · da t=" + ses.p0.toFixed(1) + " a t=" + ses.ult.toFixed(1) + " (secondi di regata)",
++      "# gioco " + VERSIONE + (PROVA ? " prova" : "") + " · " + ses.nome + " · inizio " + ses.quando + " · pezzo " + ses.pz + (fine ? " (" + fine + ")" : "") + " · da t=" + ses.p0.toFixed(1) + " a t=" + ses.ult.toFixed(1) + " (secondi di regata)",
+       ...(nomeGet().trim() ? ["# giocatore: " + nomeGet().trim()] : []), // 1.2.33
+       "# impostazioni all'inizio: " + ses.set0, "# " + ses.sit, ...(ses.marc ? ["# " + ses.marc] : []), ...(ses.torn ? ["# " + ses.torn] : []),
+       "# marcatori fin qui: " + (ses.marks.map(m => "M" + m.n + " a " + regClock(m.t)).join(" · ") || "nessuno"),
+@@ -388,7 +388,7 @@
+   // in localStorage (con #lab no, come il resto). Solo lettura: non tocca il motore né Math.random; ogni campo che dà errore si scrive «?».
+   const ERR_KEY = "scuolaVelaSim.errori", ERR_MAX = 3, ERR_RIGHE = 300; /* ipotesi nostre: file tenuti; righe della registrazione, 30 s di regata a 10 al secondo */
+   let errFiles = [];
+-  try { errFiles = JSON.parse(localStorage.getItem(ERR_KEY) || "[]"); if (!Array.isArray(errFiles)) errFiles = []; } catch (e) { errFiles = []; }
++  try { errFiles = JSON.parse(MEMORIA.getItem(ERR_KEY) || "[]"); if (!Array.isArray(errFiles)) errFiles = []; } catch (e) { errFiles = []; }
+   function errValori(o, prof){ // numeri, testi brevi, sì/no, liste corte di numeri; gli oggetti dentro fino a prof livelli; niente funzioni né elementi della pagina
+     const out = {};
+     let chiavi = []; try { chiavi = Object.keys(o); } catch (e) { return "?"; }
+@@ -419,7 +419,7 @@
+       parte("registrazione", () => ses.on && ses.lines.length ? ["# ultime righe della registrazione in corso:", ...ses.lines.slice(-ERR_RIGHE)] : ["# nessuna registrazione in corso"]);
+       const rec = { quando: p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()), file: d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()), testo: righe.join("\n") + "\n" };
+       errFiles.unshift(rec); errFiles.length = Math.min(errFiles.length, ERR_MAX);
+-      if (!LAB) try { localStorage.setItem(ERR_KEY, JSON.stringify(errFiles)); } catch (e) {}
++      if (!LAB) try { MEMORIA.setItem(ERR_KEY, JSON.stringify(errFiles)); } catch (e) {}
+       errUi();
+     } catch (e) {}
+   }
+diff --git a/js/suoni.js b/js/suoni.js
+index cca7d3e..b310f37 100644
+--- a/js/suoni.js
++++ b/js/suoni.js
+@@ -9,7 +9,7 @@
+   // 1.3.34 (Ale, 21 novembre): cala tutto, tranne i segnali (tromba, contatto, boa, arrivo) e il campanello del Coach, che restano pieni. SUONI_MIN 0,35 (−9 dB): ipotesi nostra, da regolare a orecchio.
+   const SUONI_KEY = "scuolaVelaSuoni", SUONI_LIV = { spento: 0, acceso: 0.6, mono: 0.6 }, SUONI_MIN = 0.35; /* 1.4.35: «mono» = accesi, senza stereo */
+   let suoniLiv = "acceso";
+-  try { const v = localStorage.getItem(SUONI_KEY); if (v && v in SUONI_LIV) suoniLiv = v; } catch(e){}
++  try { const v = MEMORIA.getItem(SUONI_KEY); if (v && v in SUONI_LIV) suoniLiv = v; } catch(e){}
+   let actx = null, sMaster = null, sMondo = null, sCh = null; // contesto audio, volume generale, catene dei suoni continui
+   const suoniReg = [];                         // registro degli eventi suonati, [istante di simulazione, nome, tempo di regata]: lo leggono i collaudi
+   const suoniVal = { vento: 0, acqua: 0, vela: 0, acquaVel: 1, acquaFiltro: 0, ritmo: 0, colpi: 0 }; // suoni continui all'ultimo fotogramma (anche senza audio): per i collaudi
+@@ -166,7 +166,7 @@
+   const zoomVol = z => z >= 1 ? 1 : SUONI_MIN + (1 - SUONI_MIN) * Math.min(1, Math.max(0, Math.log(z / ZMIN) / Math.log(1 / ZMIN)));
+   function suoniImposta(v){
+     if (!(v in SUONI_LIV)) return;
+-    suoniLiv = v; try { localStorage.setItem(SUONI_KEY, v); } catch(e){}
++    suoniLiv = v; try { MEMORIA.setItem(SUONI_KEY, v); } catch(e){}
+     if (sMaster) sMaster.gain.setTargetAtTime(SUONI_LIV[v], actx.currentTime, 0.05);
+     if (SUONI_LIV[v]) suoniAvvia(); else if (actx) actx.suspend().catch(() => {});
+   }
+diff --git a/prova/index.html b/prova/index.html
+new file mode 100644
+index 0000000..15cddc2
+--- /dev/null
++++ b/prova/index.html
+@@ -0,0 +1,11 @@
++<!DOCTYPE html>
++<html lang="it">
++<head>
++<meta charset="utf-8">
++<meta name="robots" content="noindex">
++<title>Scuola di vela (prova)</title>
++<!-- 14 dic 2026: porta alla versione di prova (salvataggi a parte, vedi js/base.js, PROVA) -->
++<script>location.replace("../index.html?prova" + location.hash);</script>
++</head>
++<body><p><a href="../index.html?prova">Versione di prova della Scuola di vela</a></p></body>
++</html>
+diff --git a/tests/collaudo_prova.py b/tests/collaudo_prova.py
+new file mode 100644
+index 0000000..49877a3
+--- /dev/null
++++ b/tests/collaudo_prova.py
+@@ -0,0 +1,44 @@
++# Versione di prova separata dal sito pubblico (1.4.39, Ale 14 dic 2026: «Mettila separata»). Con ?prova nell'indirizzo il gioco salva col prefisso «prova.».
++#   P1 la pagina prova/index.html porta a index.html?prova; menu «· prova», titolo «(prova)»; senza ?prova il menu non lo dice
++#   P2 alla prima apertura la prova copia i salvataggi pubblici (nome e progressi messi prima dalla pagina pubblica: almeno 2 chiavi copiate)
++#   P3 separazione: il nome cambiato nella prova non cambia quello pubblico e viceversa; nessuna seconda copia dopo la prima
++#   P4 0 errori della pagina, in tutte e due le pagine
++# Uso: python tests/collaudo_prova.py   (BROWSER=firefox per Firefox; GIOCO_DIR=cartella per provare una copia del gioco)
++import os, pathlib, sys
++from playwright.sync_api import sync_playwright
++ROOT = pathlib.Path(os.environ.get("GIOCO_DIR", pathlib.Path(__file__).resolve().parents[1]))
++BR = os.environ.get("BROWSER", "chromium")
++PUB = (ROOT / "index.html").as_uri() + "#collaudo"
++PRO = (ROOT / "prova" / "index.html").as_uri() + "#collaudo"
++bad = []
++def chk(ok, m):
++    print(("OK   " if ok else "FALLITO ") + m, flush=True)
++    if not ok: bad.append(m)
++with sync_playwright() as p:
++    b = getattr(p, BR).launch(); ctx = b.new_context(viewport={"width": 1360, "height": 650}); err = []
++    pg = ctx.new_page(); pg.on("pageerror", lambda e: err.append(str(e)))
++    pg.goto(PUB); pg.wait_for_timeout(800)
++    pg.evaluate("() => { localStorage.setItem('scuolaVelaSim.nome', 'Pubblico'); localStorage.setItem('scuolaVelaSim.v1', JSON.stringify({ done: { m0: 1 }, best: {}, clean: {} })); }")
++    pg.reload(); pg.wait_for_timeout(800)
++    h1 = pg.inner_text("h1")
++    chk("prova" not in h1, "P1 pubblico senza «prova» nel menu: " + h1)
++    pg2 = ctx.new_page(); pg2.on("pageerror", lambda e: err.append(str(e)))
++    pg2.goto(PRO); pg2.wait_for_timeout(1500)
++    chk("index.html?prova" in pg2.url, "P1 prova/ porta a ?prova: " + pg2.url)
++    h1 = pg2.inner_text("h1")
++    chk(h1.endswith("· prova"), "P1 menu della prova: " + h1)
++    chk(pg2.title() == "Scuola di vela (prova)", "P1 titolo della scheda: " + pg2.title())
++    ks = pg2.evaluate("() => Object.keys(localStorage).filter(k => k.startsWith('prova.scuolaVela') && k !== 'prova.scuolaVelaProva')")
++    chk(len(ks) >= 2 and "prova.scuolaVelaSim.v1" in ks, "P2 salvataggi pubblici copiati nella prova: " + str(sorted(ks)))
++    chk(pg2.evaluate("() => nomeGet()") == "Pubblico", "P2 la prova parte col nome pubblico")
++    pg2.evaluate("() => nomeSet('Prova')")
++    pg.reload(); pg.wait_for_timeout(800)
++    chk(pg.evaluate("() => nomeGet()") == "Pubblico", "P3 il nome pubblico non cambia dalla prova")
++    pg.evaluate("() => nomeSet('Pubblico2')")
++    pg2.reload(); pg2.wait_for_timeout(800)
++    chk(pg2.evaluate("() => nomeGet()") == "Prova", "P3 il nome della prova non cambia dal pubblico, niente seconda copia")
++    chk(pg.evaluate("() => localStorage.getItem('scuolaVelaSim.nome')") == "Pubblico2", "P3 chiavi pubbliche senza prefisso")
++    chk(not err, "P4 errori della pagina: " + str(err))
++    b.close()
++print("ESITO: " + ("OK" if not bad else "FALLITO (" + str(len(bad)) + ")"))
++sys.exit(1 if bad else 0)
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 1cefd06..3ad96b9 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -196,6 +196,7 @@ TESTS=(
+     "collaudo_suoni_stereo.py (suoni stereo e nuovi, voce 181)|py|chiaro|0|audio|collaudo_suoni_stereo.py"
+     "collaudo_segnali_deriva.py (bandiere del via in Deriva, voce 67)|py|chiaro|0||collaudo_segnali_deriva.py"
+     "collaudo_freccia.py (freccia dell'obiettivo, voce 72)|py|chiaro|0||collaudo_freccia.py"
++    "collaudo_prova.py (versione di prova, salvataggi separati, 1.4.39)|py|chiaro|0||collaudo_prova.py"
+     "collaudo_storico_rivali.py (storico dei rivali, voce 74)|py|chiaro|0||collaudo_storico_rivali.py"
+     "collaudo_invarianti.py (invarianti, voce 116)|py|chiaro|0||collaudo_invarianti.py"
+     "collaudo_431a.py (regola 43.1(a), voce 124)|py|chiaro|0||collaudo_431a.py"
