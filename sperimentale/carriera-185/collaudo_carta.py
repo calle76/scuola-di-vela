@@ -17,6 +17,7 @@ async def main():
         await pg.goto(PAGINA.as_uri())
         finite, fermate_tot, fuori, centro_scorre, max_fermate = 0, 0, [], 0, 0
         anni_visti = 0
+        sost_viste = 0
         finali_viste = 0
         for i in range(20):
             rng = random.Random(1000 + i)
@@ -47,6 +48,8 @@ async def main():
                     finite += 1; break
                 if m["titolo"].startswith("Fine dell"):
                     anni_visti += 1
+                if "ti chiamano" in m["titolo"]:
+                    sost_viste += 1  # 14 dic: fermata della sostituzione a metà stagione
                 if "sei in finale" in m["titolo"]:
                     finali_viste += 1
                 if m["scelte"]:
@@ -66,7 +69,7 @@ async def main():
                 await pg.keyboard.press("n")
             await pg.click("#nuovo")
         await b.close()
-    print(f"{BR}: carriere finite {finite}/20, anni visti {anni_visti} (attesi 200), fermate per carriera in media {fermate_tot / 20:.1f} (massimo {max_fermate})")
+    print(f"{BR}: carriere finite {finite}/20, anni visti {anni_visti} (attesi 200), fermate per carriera in media {fermate_tot / 20:.1f} (massimo {max_fermate}); sostituzioni viste {sost_viste}")
     print(f"schermate «sei in finale»: {finali_viste} (devono essere più di 0)")
     print(f"pagina fuori da 1360x650: {len(fuori)} schermate {fuori[:3]}")
     print(f"schermate in cui il riquadro centrale scorre: {centro_scorre} (informazione)")

@@ -13,5 +13,6 @@ const V = [
   ['+ fortuna coi meriti', { ...forma, fortuna_meriti: 55 }],
   ['+ singole verso il basso (forma del 14 dic)', { ...forma, fortuna_meriti: 55, giu: 0.3 }],
   ['+ fortuna di stagione coi requisiti (14 dic, pomeriggio)', { ...forma, fortuna_meriti: 55, giu: 0.3, fortuna_stagione: 1 }],
+  ['+ sostituzione a metà stagione (14 dic)', { ...forma, fortuna_meriti: 55, giu: 0.3, fortuna_stagione: 1, sostituzione: 0.15 }],
 ];
 for (const [nome, cfg] of V) console.log(`${nome.padEnd(66)} ${misura(semi, cfg).C.K8.nota}`);

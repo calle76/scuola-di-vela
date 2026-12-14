@@ -1,0 +1,6 @@
+M1  PASSA fortune guardate 3020; sul Gennaker stando in Deriva 27, tutte con merito sul Fiocco: 27, senza 0; informazione: fortune guardate senza merito sulla barca in mezzo 1545
+B1  PASSA corse: richieste 2460, consigli 2409; fuori regola (barca, tappa, finale) 0; richieste senza la barca tua 0
+B2  PASSA consigli vinti da bravi e medi 923 su 2081 (44.4%, soglia 25%); posti salvati dalla richiesta 453
+    bravo: trofei per carriera 1.49, singole all'anno 0.73, posti salvati per carriera 0.034
+    medio: trofei per carriera 0.81, singole all'anno 0.77, posti salvati per carriera 0.138
+    scarso: trofei per carriera 0.22, singole all'anno 0.67, posti salvati per carriera 0.111

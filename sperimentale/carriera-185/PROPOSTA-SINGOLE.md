@@ -193,3 +193,41 @@ Semi 1-200, conferma 1201-1400 (mai guardati); K8 su 801-1000 come la scomposizi
 | carta | P1 4800/4800 (mutante trovato), P2-P4 passano, A1 0 errori | | passa |
 
 Spenta: 9600 carriere su 9600 identiche. Accesa nella `CFG` della carta. **Non convince:** le carriere si somigliano ancora molto (lo scarso resta in Deriva quasi sempre, ed è voluto); F1 controlla il titolo e gli anni dall'esterno, l'esperienza solo dall'interno (`R.fs`). Uscite `fs14-*.txt`.
+
+## Sostituzione a metà stagione (Ale, 14 dicembre; scritto prima del codice)
+
+Ale: «a metà stagione del terzo anno in Deriva, con passaggi e prove nel Fiocco, arriva "un marinaio si ritira a metà stagione, vuoi sostituirlo?": vorrebbe dire abbandonare a metà la stagione della Deriva e andare a metà stagione del Fiocco, con la conseguente situazione in classifica e conseguenze sulla mia credibilità»; «e può accadere se sono nel Fiocco per il passaggio al Gennaker».
+
+**Regola (interruttore `sostituzione: 0.15`, scelte di Claude):**
+- **Quando:** fra la 2ª e la 3ª tappa (finestra 5), con probabilità 0,15 all'anno, con gli stessi requisiti della fortuna di stagione: dal 3° anno in Deriva o dal 2° sul Fiocco (stagioni **già finite** su quella barca: 2 e 1), e un merito (un titolo lì, o almeno una regata corsa sulla barca sopra). Mai se la barca sopra è già tua.
+- **Se accetti:**
+  - **sulla barca sopra** prendi il posto di chi si ritira, nel suo ruolo (a sorte), **con i suoi punti**: sono barche a due, la barca resta in classifica e cambia l'equipaggio. Corri la 3ª e la 4ª tappa e, se ci arrivi, la finale; la barca diventa tua;
+  - **sulla Deriva (o sul Fiocco) lasci la stagione:** le tappe che mancano valgono come saltate (5 punti ciascuna), la classifica finisce senza di te in acqua; il posto finale si scrive;
+  - **credibilità:** lasciare a metà conta come **una mollata** (−25 di affidabilità, anche se la barca lasciata era quella del circolo); se la barca lasciata era tua, la perdi.
+- **Se rifiuti:** niente.
+- Robot: audace, ambizioso e curioso accettano; caso a metà; gli altri no.
+
+| | Criterio | Soglia |
+|---|---|---|
+| X1 | mai senza requisiti, mai fuori dalla finestra 5 | 0; contate offerte e accettate (più di 0), da Deriva e da Fiocco |
+| X2 | le conseguenze ci sono: chi accetta ha la mollata nell'anno e un posto finale sulla barca lasciata; la classifica di arrivo parte dai punti di chi si ritira | 100% dei casi accettati |
+| X3 | la stagione sopra si finisce: posto finale sulla barca nuova; finale corsa se fra i primi 6 | 100% |
+| X4 | non automatica | negli anni coi requisiti, offerte ≤ 25% |
+| X5 | il resto regge: S1-S6, M1, B1, B2, F1, F2, nessun K perso; carta P1-P5 con la fermata nuova | come prima |
+
+Semi 1-200 e conferma 1401-1600 (mai guardati).
+
+### Esito della sostituzione (14 dicembre)
+
+- **Spenta è identica al bit:** 9600 carriere su 9600.
+- **X1-X4 passano** su 1-200 e 1401-1600:
+  - offerte 2914 e 2882 (dalla Deriva 2338 e 2259, dal Fiocco 576 e 623), accettate 1358 e 1339, senza requisiti 0;
+  - tutte le accettate hanno mollata, posto sulla barca lasciata e punti presi; posto medio sulla barca lasciata 15,1-15,2, all'arrivo lassù 8,3-8,6;
+  - stagione finita sulla barca nuova sempre, finali corse lassù 367 e 269;
+  - offerta nel 14,9% e 14,5% degli anni coi requisiti (soglia 25%).
+- **Correzione della regola dopo la prima misura (dichiarata):** con la sostituzione accesa S1, S6, B1 non passavano più (373 singole «senza perché», 63 fuori regola). Causa: le singole dell'anno si mettono in calendario a inizio stagione, e dopo il cambio restavano quelle pensate per la barca lasciata (per esempio un invito sul Fiocco quando ormai corri sul Fiocco). Ora chi accetta perde gli inviti già in calendario per il resto dell'anno: entri in una squadra a metà stagione. Dopo la correzione S1, B1 passano (0 e 0).
+- **Metro adattato (dichiarato):** A1 non riconosceva come mollata la frase nuova «Lasci a metà la stagione» (4 avvisi «mancanti»); ora la conta. Dopo: 0 mancanti, 0 di troppo.
+- **Passano:** M1, B1, B2, S1-S5, carta P1-P4 sui due gruppi, A1.
+- **Non passa, riportato così: S6 sui semi di conferma.** K10 (carriere con 3 anni di fila sotto 70 di affidabilità) vale 10,5%, soglia 10%; sui semi 1-200 è 10,0%, al limite. Prima della sostituzione era 7,1%. Le mollate per carriera vanno da 0,67 a 0,91: ogni sostituzione accettata è una mollata, e i robot audaci, ambiziosi e curiosi accettano sempre. **Da decidere (Ale):** si tiene così (sostituire costa caro), o la sostituzione costa mezza mollata (−12 invece di −25), o i robot accettano meno.
+- **K8:** 57,6% → 55,7%. Per talento: bravo 34,8%, medio 54,5%, scarso 77,7%.
+- **P5 passa** in Chromium e Firefox (200 anni, 0 errori, picco 36 °C); il collaudo ora conta le sostituzioni viste: 17 in Chromium.

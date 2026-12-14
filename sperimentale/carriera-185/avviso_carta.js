@@ -15,11 +15,11 @@ for (let seme = primo; seme <= ultimo; seme++) for (const t of carta.TIPI) {
     const risposta = scegli(d);
     if (d.cosa === 'singola' && risposta && (risposta.tipo === 'porta' || risposta.tipo === 'fortuna')) {
       const i = d.qui.indexOf(risposta);
-      const prima = d.diario.filter((x) => x.anno === d.anno && /hai mollato la tua barca/.test(x.testo)).length;
+      const prima = d.diario.filter((x) => x.anno === d.anno && /hai mollato la tua barca|Lasci a metà la stagione/.test(x.testo) /* 14 dic: anche lasciare a metà per una sostituzione è una mollata */).length;
       attese.push({ anno: d.anno, avviso: /\*\*Attenzione:\*\*/.test(d.cause[i]), prima });
     }
     if (d.cosa === 'fineanno') {
-      const fin = d.diario.filter((x) => x.anno === d.anno && /hai mollato la tua barca/.test(x.testo)).length;
+      const fin = d.diario.filter((x) => x.anno === d.anno && /hai mollato la tua barca|Lasci a metà la stagione/.test(x.testo) /* 14 dic: anche lasciare a metà per una sostituzione è una mollata */).length;
       for (const a of attese.filter((x) => x.anno === d.anno)) {
         const incerta = d.numeri.affid < cfg.soglia_affid;
         if (a.avviso) conAvviso++; else senza++;

@@ -31,7 +31,7 @@
   const RIVALI_SINGOLA = 5; /* come corto.js: regata singola da 6 barche */
   const PROFILI = ['ambizioso', 'audace', 'prudente', 'stabile', 'completista', 'curioso', 'caso', 'derivista'];
   const TIPI = ['bravo', 'medio', 'scarso'];
-  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1, fortuna_meriti: 55, giu: 0.3, fortuna_stagione: 1 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600; fortuna coi meriti e singole verso il basso dal 14 dic */
+  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1, fortuna_meriti: 55, giu: 0.3, fortuna_stagione: 1, sostituzione: 0.15 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600; fortuna coi meriti e singole verso il basso dal 14 dic */
 
   function corsa(bravure, rng, nRegate) {
     const tot = bravure.map(() => 0);
@@ -178,7 +178,7 @@
 
       // ---- scelta della stagione (da fuori) ----
       const scelta = yield { cosa: 'stagione', anno, off, cause, cx, numeri: numeri(), curriculum: curriculum(), mia: mia.map((x) => !!x), diario };
-      const ks = scelta.k, rr = scelta.r;
+      let ks = scelta.k, rr = scelta.r;
       for (const k of [1, 2]) if (mia[k] && ks !== k) {
         const come = ks > k ? 'salito' : fid ? 'lasciato' : 'mollato';
         R.posti.push({ k, dal: mia[k].dal, fine: anno - 1, come, perFortuna: mia[k].fortuna });
@@ -191,11 +191,11 @@
       scrivi(`Stagione ${sul(ks)}, da ${RUOLO[rr]}.`, 1);
 
       // ---- il campionato ----
-      const L = mondo[ks];
+      let L = mondo[ks];
       let w0 = 0; L.forEach((e, i) => { if (e.b < L[w0].b) w0 = i; });
-      const tolto = L[w0]; const me = { g: true }; L[w0] = me;
-      const somma = new Map(L.map((e) => [e, 0]));
-      const rk = sub(40, anno); const spareggio = new Map(L.map((e) => [e, rk()]));
+      let tolto = L[w0]; const me = { g: true }; L[w0] = me;
+      let somma = new Map(L.map((e) => [e, 0]));
+      const rk = sub(40, anno); let spareggio = new Map(L.map((e) => [e, rk()]));
       const perClassifica = (a, b) => somma.get(a) - somma.get(b) || spareggio.get(a) - spareggio.get(b);
 
       // ---- regate singole dell'anno ----
@@ -274,6 +274,38 @@
             : s.tipo === 'albo' || s.tipo === 'consiglio' ? (pos === 1 ? ' **Trofeo vinto: va nell\'albo.**' : '') : (pos <= 2 ? ' Ti hanno notato.' : '');
           scrivi(`${nomeS} ${sul(s.k)} da ${RUOLO[s.r]}: ${pos}° su 6 barche.` + esito, pos <= 2 || ((s.tipo === 'porta' || s.tipo === 'fortuna') && pos <= (cfg.porta_premio || 2)) ? 1 : 0);
           if (scontro) salta = true;
+        }
+        if (cfg.sostituzione && w === 5 && ks < 2) { /* 14 dic, Ale: «un marinaio si ritira a metà stagione, vuoi sostituirlo?» (PROPOSTA-SINGOLE.md, fine) */
+          const ka = ks + 1, req = !mia[ka] && R.stagioni.filter((x) => +x[0] === ks).length - 1 >= (ks === 0 ? 2 : 1) && (titoli.has(ks) || reg[ka][0] + reg[ka][1] > 0);
+          if (req) R.sxEleg = (R.sxEleg || 0) + 1; /* solo per la misura X4 */
+          if (req && sub(27, anno)() < cfg.sostituzione) {
+            const rn = sub(28, anno)() < 0.5 ? 0 : 1;
+            const accetta = yield { cosa: 'sostituzione', anno, w, ks, rr, ka, rn, cx, numeri: numeri(), diario, cal: JSON.parse(JSON.stringify(cal)),
+          causa: `Un ${RUOLO[rn]} ${del(ka)} si ritira a metà stagione e la sua barca cerca qualcuno per finire l'anno: chiamano te, ${titoli.has(ks) ? `perché hai vinto il titolo ${del(ks)}` : `perché hai già corso ${sul(ka)}`}. **Se accetti:** prendi il suo posto e i suoi punti (la barca resta in classifica, a metà campionato), corri la 3ª e la 4ª tappa ${sul(ka)} e, se ci arrivi, la finale; la barca diventa tua. **Ma lasci a metà la stagione ${sul(ks)}:** le tappe che mancano valgono come saltate, e lasciare a metà **è mollare** (affidabilità −25: per un po' le squadre si fidano meno).` };
+            const S0 = { anno, w, da: ks, a: ka, r: rn, accetta: !!accetta };
+            (R.sost = R.sost || []).push(S0);
+            if (accetta) {
+              for (const wt of TAPPE.filter((x) => x > w)) { /* la stagione lasciata finisce senza di te: ogni tappa che manca vale come saltata */
+                somma.set(me, somma.get(me) + 5);
+                const inAcqua = sub(5, anno, wt, 2).shuffle(L.filter((e) => e !== me));
+                for (let nb = 0; nb * 4 < inAcqua.length; nb++) { const bat = inAcqua.slice(nb * 4, nb * 4 + 4); const posti = corsa(bat.map((e) => e.b), nuovoRng(seme, TIPI.indexOf(tipo), 1000, 61, anno, wt, nb), 2); bat.forEach((e, j) => somma.set(e, somma.get(e) + posti[j])); }
+              }
+              S0.posLasciata = [...L].sort(perClassifica).indexOf(me) + 1;
+              L[L.indexOf(me)] = tolto;
+              A.mollate++; R.mollate++; /* lasciare a metà è mollare, anche la barca del circolo */
+              if (ks > 0 && mia[ks]) { R.posti.push({ k: ks, dal: mia[ks].dal, fine: anno, come: 'mollato', perFortuna: mia[ks].fortuna }); mia[ks] = null; }
+              L = mondo[ka]; somma = new Map(L.map((e) => [e, 0])); const rk2 = sub(41, anno); spareggio = new Map(L.map((e) => [e, rk2()]));
+              for (const wt of TAPPE.filter((x) => x < w)) { /* le tappe già corse lassù, a numeri */
+                const inAcqua = sub(5, anno, wt, 3).shuffle([...L]);
+                for (let nb = 0; nb * 4 < inAcqua.length; nb++) { const bat = inAcqua.slice(nb * 4, nb * 4 + 4); const posti = corsa(bat.map((e) => e.b), nuovoRng(seme, TIPI.indexOf(tipo), 1000, 62, anno, wt, nb), 2); bat.forEach((e, j) => somma.set(e, somma.get(e) + posti[j])); }
+              }
+              const iv = Math.floor(sub(29, anno)() * N); tolto = L[iv]; somma.set(me, somma.get(tolto)); spareggio.set(me, spareggio.get(tolto)); L[iv] = me; /* prendi il posto e i punti di chi si ritira: la barca resta in classifica */
+              S0.punti = somma.get(me); S0.posArrivo = [...L].sort(perClassifica).indexOf(me) + 1;
+              ks = ka; rr = rn; mia[ka] = { dal: anno, storte: 0, fortuna: true }; S0.tolte = sing.filter((x) => x.w > w).length; for (let i = sing.length - 1; i >= 0; i--) if (sing[i].w > w) sing.splice(i, 1); /* gli inviti gia' in calendario per il resto dell'anno erano pensati per la barca lasciata: saltano */
+              cal.cambio = { da: S0.da, a: ka, posLasciata: S0.posLasciata, posArrivo: S0.posArrivo }; cal.ks = ka; cal.rr = rn; cal.classifica = S0.posArrivo;
+              scrivi(`Lasci a metà la stagione ${sul(S0.da)} (finisce ${S0.posLasciata}° su 16, con le tappe che mancano saltate) e prendi il posto di chi si è ritirato ${sul(ka)}, da ${RUOLO[rn]}: con i suoi punti sei ${S0.posArrivo}° su 16. Hai mollato: se ne ricordano.`, 2);
+            }
+          }
         }
         if (scontro) {
           const ord = sub(5, anno, w).shuffle([...L]);
@@ -386,6 +418,7 @@
         if (profilo === 'caso') return off[Math.floor(rs() * off.length)];
         return off[0];
       }
+      if (d.cosa === 'sostituzione') return ['audace', 'ambizioso', 'curioso'].includes(profilo) || (profilo === 'caso' && rs() < 0.5); /* come corto.js */
       if (d.cosa === 'singola') {
         const prese = d.qui.filter((s) => {
           if (['completista', 'stabile', 'prudente', 'derivista'].includes(profilo)) return !d.scontro;

@@ -116,7 +116,7 @@ function passo(risposta) {
   ultimo = r.value;
   disegnaDiario();
   if (ultimo.numeri) disegnaNumeri(ultimo.numeri);
-  ({ stagione, singola, finale, fineanno })[ultimo.cosa](ultimo);
+  ({ stagione, singola, finale, fineanno, sostituzione })[ultimo.cosa](ultimo);
 }
 
 function bottoni(lista) {
@@ -142,7 +142,7 @@ function calendario(cal, ora) {
   caselle.push(`<div class="fin ${f === 'dentro' ? 'dentro' : f ? 'fatta' : ora === 4 ? 'ora' : ''}"><b>Finale</b>${tf}</div>`);
   const cl = cal.classifica;
   const nota = cl == null ? 'Il campionato non è ancora cominciato.' : `Classifica: <b>${cl}° su 16</b> · in finale vanno i primi 6${f ? '' : cl <= 6 ? ' (per ora ci sei)' : ` (ti ${cl - 6 === 1 ? 'manca 1 posto' : `mancano ${cl - 6} posti`})`}.`;
-  return `<div class="cal">${caselle.join('')}</div><p class="calnota">Stagione ${C.sul(cal.ks)}, da ${C.RUOLO[cal.rr]}. ${nota}</p>`;
+  return `<div class="cal">${caselle.join('')}</div><p class="calnota">Stagione ${C.sul(cal.ks)}, da ${C.RUOLO[cal.rr]}${cal.cambio ? ` (dalla 3ª tappa; le prime due ${C.sul(cal.cambio.da)}, lasciata ${cal.cambio.posLasciata}°)` : ''}. ${nota}</p>`;
 }
 function momento(w, scontro) {
   const fatte = TAPPE_W.filter((x) => x < w).length;
@@ -176,6 +176,15 @@ function singola(d) {
   $('centro').innerHTML = `${calendario(d.cal, prossima < 0 ? 4 : prossima)}<h2>Anno ${d.anno + 1}, ${momento(d.w, d.scontro)}: ${d.qui.length > 1 ? 'arrivano due inviti' : 'arriva un invito'}</h2>
     <p class="sotto">Una regata sola, <b>6 barche</b>, come nel torneo del gioco: tu e 5 rivali presi a caso dal campionato di quella barca. Non fa parte del campionato. La tua stagione è ${C.sul(d.ks)}, da ${C.RUOLO[d.rr]}.</p>
     ${d.avviso ? `<div class="avviso">${md(d.avviso)}</div>` : ''}${bottoni(lista)}`;
+  collega(lista);
+}
+
+function sostituzione(d) {
+  /* 14 dic, Ale: «un marinaio si ritira a metà stagione, vuoi sostituirlo?» */
+  const lista = [{ testo: `Sì: vado ${C.sul(d.ka)}, da ${C.RUOLO[d.rn]}`, tag: 'sostituzione', causa: d.causa, valore: true },
+    { testo: 'No, grazie', causa: `Resti ${C.sul(d.ks)} e finisci la stagione.`, valore: false, no: true }];
+  $('centro').innerHTML = `${calendario(d.cal, 2)}<h2>Anno ${d.anno + 1}, a metà stagione: ti chiamano ${C.sul(d.ka)}</h2>
+    <p class="sotto">Non è un invito per una regata: è il resto della stagione. La tua stagione adesso è ${C.sul(d.ks)}, da ${C.RUOLO[d.rr]}.</p>${bottoni(lista)}`;
   collega(lista);
 }
 

@@ -133,7 +133,7 @@ function simula(seme, tipo, profilo, cfg) {
     } else if (profilo === 'curioso') scelta = massimo(off.filter((o) => reg[o.k][o.r] === 0)) || massimo(off);
     else if (profilo === 'caso') scelta = off[Math.floor(rs() * off.length)];
     else scelta = off[0];
-    const ks = scelta.k, rr = scelta.r;
+    let ks = scelta.k, rr = scelta.r;
     for (const k of [1, 2]) if (mia[k] && ks !== k) {
       R.posti.push({ k, dal: mia[k].dal, fine: anno - 1, come: ks > k ? 'salito' : fid ? 'lasciato' : 'mollato', perFortuna: mia[k].fortuna });
       mia[k] = null;
@@ -143,11 +143,11 @@ function simula(seme, tipo, profilo, cfg) {
     R.stagioni.push(`${ks}${rr}`);
 
     // ---- il campionato: il giocatore prende il posto del più debole ----
-    const L = mondo[ks];
+    let L = mondo[ks];
     let w0 = 0; L.forEach((e, i) => { if (e.b < L[w0].b) w0 = i; });
-    const tolto = L[w0]; const me = { g: true }; L[w0] = me;
-    const somma = new Map(L.map((e) => [e, 0]));
-    const rk = sub(40, anno); const spareggio = new Map(L.map((e) => [e, rk()])); /* revisione: i pari merito si decidono a sorte, non con l'ordine dell'elenco */
+    let tolto = L[w0]; const me = { g: true }; L[w0] = me;
+    let somma = new Map(L.map((e) => [e, 0]));
+    const rk = sub(40, anno); let spareggio = new Map(L.map((e) => [e, rk()])); /* revisione: i pari merito si decidono a sorte, non con l'ordine dell'elenco */
     const perClassifica = (a, b) => somma.get(a) - somma.get(b) || spareggio.get(a) - spareggio.get(b);
 
     // ---- regate singole dell'anno ----
@@ -208,6 +208,35 @@ function simula(seme, tipo, profilo, cfg) {
         if (V2 && (s.tipo === 'albo' || s.tipo === 'consiglio') && pos === 1) R.trofei++;
         if (s.tipo === 'richiesta') rinnovo = true;
         if (scontro) salta = true;
+      }
+      if (cfg.sostituzione && w === 5 && ks < 2) { /* 14 dic, Ale: «un marinaio si ritira a metà stagione, vuoi sostituirlo?» (PROPOSTA-SINGOLE.md, fine) */
+        const ka = ks + 1, req = !mia[ka] && R.stagioni.filter((x) => +x[0] === ks).length - 1 >= (ks === 0 ? 2 : 1) && (titoli.has(ks) || reg[ka][0] + reg[ka][1] > 0);
+        if (req) R.sxEleg = (R.sxEleg || 0) + 1; /* solo per la misura X4 */
+        if (req && sub(27, anno)() < cfg.sostituzione) {
+          const rn = sub(28, anno)() < 0.5 ? 0 : 1;
+          const accetta = ['audace', 'ambizioso', 'curioso'].includes(profilo) || (profilo === 'caso' && rs() < 0.5);
+          const S0 = { anno, w, da: ks, a: ka, r: rn, accetta: !!accetta };
+          (R.sost = R.sost || []).push(S0);
+          if (accetta) {
+            for (const wt of TAPPE.filter((x) => x > w)) { /* la stagione lasciata finisce senza di te: ogni tappa che manca vale come saltata */
+              somma.set(me, somma.get(me) + 5);
+              const inAcqua = sub(5, anno, wt, 2).shuffle(L.filter((e) => e !== me));
+              for (let nb = 0; nb * 4 < inAcqua.length; nb++) { const bat = inAcqua.slice(nb * 4, nb * 4 + 4); const posti = corsa(bat.map((e) => e.b), nuovoRng(seme, TIPI.indexOf(tipo), 1000, 61, anno, wt, nb), 2); bat.forEach((e, j) => somma.set(e, somma.get(e) + posti[j])); }
+            }
+            S0.posLasciata = [...L].sort(perClassifica).indexOf(me) + 1;
+            L[L.indexOf(me)] = tolto;
+            A.mollate++; R.mollate++; /* lasciare a metà è mollare, anche la barca del circolo */
+            if (ks > 0 && mia[ks]) { R.posti.push({ k: ks, dal: mia[ks].dal, fine: anno, come: 'mollato', perFortuna: mia[ks].fortuna }); mia[ks] = null; }
+            L = mondo[ka]; somma = new Map(L.map((e) => [e, 0])); const rk2 = sub(41, anno); spareggio = new Map(L.map((e) => [e, rk2()]));
+            for (const wt of TAPPE.filter((x) => x < w)) { /* le tappe già corse lassù, a numeri */
+              const inAcqua = sub(5, anno, wt, 3).shuffle([...L]);
+              for (let nb = 0; nb * 4 < inAcqua.length; nb++) { const bat = inAcqua.slice(nb * 4, nb * 4 + 4); const posti = corsa(bat.map((e) => e.b), nuovoRng(seme, TIPI.indexOf(tipo), 1000, 62, anno, wt, nb), 2); bat.forEach((e, j) => somma.set(e, somma.get(e) + posti[j])); }
+            }
+            const iv = Math.floor(sub(29, anno)() * N); tolto = L[iv]; somma.set(me, somma.get(tolto)); spareggio.set(me, spareggio.get(tolto)); L[iv] = me; /* prendi il posto e i punti di chi si ritira: la barca resta in classifica */
+            S0.punti = somma.get(me); S0.posArrivo = [...L].sort(perClassifica).indexOf(me) + 1;
+            ks = ka; rr = rn; mia[ka] = { dal: anno, storte: 0, fortuna: true }; S0.tolte = sing.filter((x) => x.w > w).length; for (let i = sing.length - 1; i >= 0; i--) if (sing[i].w > w) sing.splice(i, 1); /* gli inviti gia' in calendario per il resto dell'anno erano pensati per la barca lasciata: saltano */
+              }
+        }
       }
       if (scontro) {
         const ord = sub(5, anno, w).shuffle([...L]);
