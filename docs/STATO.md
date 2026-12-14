@@ -15,7 +15,7 @@
 
 ## Cosa aspetta Ale
 
-- **Da decidere (185), bloccano D1:** «Deriva superata» senza il Fiocco (proposta: primi 3 della finale = offerta del Fiocco segnata); tappe del campionato da 4 o da 6 barche. **Da giocare:** la carta (`sperimentale/carriera-185/carta.html`, parte da bravo) con le regole nuove.
+- **Voce 186, rivali misti nell'allenamento:** proposta scritta (`PROPOSTA-ALLENAMENTO-MISTI.md`), aspetta il via. La versione di prova resta un cantiere (Ale, 14 dic): «Deriva superata» e tappe da 4 o 6 non ora. **Da giocare:** la carta (`sperimentale/carriera-185/carta.html`, parte da bravo) con le regole nuove.
 - **Da decidere (altre voci):** 105 A2 (via o «aspetta la 114»); 95 (chiuderla?).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; simulazioni e prototipo di carta (`carta.html`) in `sperimentale/carriera-185/`; dubbi in `PROPOSTA-CARRIERA-APERTA.md` §23.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
