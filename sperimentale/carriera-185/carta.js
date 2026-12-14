@@ -31,7 +31,7 @@
   const RIVALI_SINGOLA = 5; /* come corto.js: regata singola da 6 barche */
   const PROFILI = ['ambizioso', 'audace', 'prudente', 'stabile', 'completista', 'curioso', 'caso', 'derivista'];
   const TIPI = ['bravo', 'medio', 'scarso'];
-  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1, fortuna_meriti: 55, giu: 0.3 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600; fortuna coi meriti e singole verso il basso dal 14 dic */
+  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1, fortuna_meriti: 55, giu: 0.3, fortuna_stagione: 1 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600; fortuna coi meriti e singole verso il basso dal 14 dic */
 
   function corsa(bravure, rng, nRegate) {
     const tot = bravure.map(() => 0);
@@ -157,10 +157,17 @@
         }
       }
       let fortunaS = null; /* Ale, 13 dic: la fortuna porta una regata sola sulla barca sopra, non una stagione */
+      if (cfg.fortuna_stagione) { const kl = anno > 0 ? +R.stagioni[anno - 1][0] : 0, ka = kl + 1; if (ka <= 2 && !mia[ka] && R.stagioni.filter((x) => +x[0] === kl).length >= (ka === 1 ? 2 : 1) && (titoli.has(kl) || reg[ka][0] + reg[ka][1] > 0)) R.fsEleg = (R.fsEleg || 0) + 1; } /* solo per la misura F2 */
       if (sub(13, anno)() < cfg.p_fortuna) {
         const top = Math.max(0, ...[0, 1, 2].filter((k) => reg[k][0] + reg[k][1] > 0 || mia[k]));
         const kf = Math.min(2, top + 1);
-        if (V2 && cfg.fortuna_singola) { if (top < 2 && !mia[kf]) fortunaS = { k: kf, r: sub(15, anno)() < 0.5 ? 0 : 1, tipo: 'fortuna' }; } else
+        if (V2 && cfg.fortuna_singola) {
+        const kl = anno > 0 ? +R.stagioni[anno - 1][0] : 0, ka = kl + 1; /* 14 dic, Ale: la stagione di fortuna dal 3° anno in Deriva o dal 2° sul Fiocco, con un titolo o con esperienza lassù */
+        const req = cfg.fortuna_stagione && ka <= 2 && !mia[ka] && R.stagioni.filter((x) => +x[0] === kl).length >= (ka === 1 ? 2 : 1) && (titoli.has(kl) || reg[ka][0] + reg[ka][1] > 0);
+        if (req) { const rf = sub(15, anno)() < 0.5 ? 0 : 1; off.push({ k: ka, r: rf, tipo: ka === 2 && rf === 0 ? 'sponsor' : 'squadra', fortuna: true }); (R.fs = R.fs || []).push({ anno, kl, via: titoli.has(kl) ? 'titolo' : 'esperienza' });
+            cause.push(`Fortuna: un ${RUOLO[rf]} ${del(ka)} si è ritirato prima della stagione e la squadra cerca qualcuno per tutto l'anno: chiamano te, ${R.fs[R.fs.length - 1].via === 'titolo' ? `perché hai vinto il titolo ${del(kl)}` : `perché hai già corso ${sul(ka)}`}. Non succede a tutti: è un colpo di fortuna, e i rivali lassù sono più forti di quelli che conosci.`); }
+        else if (top < 2 && !mia[kf]) fortunaS = { k: kf, r: sub(15, anno)() < 0.5 ? 0 : 1, tipo: 'fortuna' };
+      } else
         if (top < 2 && !mia[kf]) {
           const rf = sub(15, anno)() < 0.5 ? 0 : 1;
           off.push({ k: kf, r: rf, tipo: kf === 2 && rf === 0 ? 'sponsor' : 'squadra', fortuna: true });

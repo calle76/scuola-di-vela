@@ -106,10 +106,16 @@ function simula(seme, tipo, profilo, cfg) {
       if (notato || aperta || vOff + corso + sub(1, anno, k, r).gauss(0, 8) >= soglia + extra) off.push({ k, r, tipo: sponsor ? 'sponsor' : 'squadra' });
     }
     let fortunaS = null; /* Ale, 13 dic: la fortuna porta una regata sola sulla barca sopra, non una stagione */
-    if (sub(13, anno)() < cfg.p_fortuna) {
+    if (cfg.fortuna_stagione) { const kl = anno > 0 ? +R.stagioni[anno - 1][0] : 0, ka = kl + 1; if (ka <= 2 && !mia[ka] && R.stagioni.filter((x) => +x[0] === kl).length >= (ka === 1 ? 2 : 1) && (titoli.has(kl) || reg[ka][0] + reg[ka][1] > 0)) R.fsEleg = (R.fsEleg || 0) + 1; } /* solo per la misura F2 */
+      if (sub(13, anno)() < cfg.p_fortuna) {
       const top = Math.max(0, ...[0, 1, 2].filter((k) => reg[k][0] + reg[k][1] > 0 || mia[k]));
       const kf = Math.min(2, top + 1);
-      if (V2 && cfg.fortuna_singola) { if (top < 2 && !mia[kf]) fortunaS = { k: kf, r: sub(15, anno)() < 0.5 ? 0 : 1, tipo: 'fortuna' }; } else
+      if (V2 && cfg.fortuna_singola) {
+        const kl = anno > 0 ? +R.stagioni[anno - 1][0] : 0, ka = kl + 1; /* 14 dic, Ale: la stagione di fortuna dal 3° anno in Deriva o dal 2° sul Fiocco, con un titolo o con esperienza lassù */
+        const req = cfg.fortuna_stagione && ka <= 2 && !mia[ka] && R.stagioni.filter((x) => +x[0] === kl).length >= (ka === 1 ? 2 : 1) && (titoli.has(kl) || reg[ka][0] + reg[ka][1] > 0);
+        if (req) { const rf = sub(15, anno)() < 0.5 ? 0 : 1; off.push({ k: ka, r: rf, tipo: ka === 2 && rf === 0 ? 'sponsor' : 'squadra', fortuna: true }); (R.fs = R.fs || []).push({ anno, kl, via: titoli.has(kl) ? 'titolo' : 'esperienza' }); }
+        else if (top < 2 && !mia[kf]) fortunaS = { k: kf, r: sub(15, anno)() < 0.5 ? 0 : 1, tipo: 'fortuna' };
+      } else
       if (top < 2 && !mia[kf]) { /* revisione: la fortuna porta sopra la più alta mai provata */ const rf = sub(15, anno)() < 0.5 ? 0 : 1; off.push({ k: kf, r: rf, tipo: kf === 2 && rf === 0 ? 'sponsor' : 'squadra', fortuna: true }); }
     }
     off.forEach((o) => R.offerte.push({ ...o, anno }));

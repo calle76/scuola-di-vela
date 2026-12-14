@@ -168,3 +168,28 @@ Effetti (semi 1001-1200, forma del 13 dic → oggi): fortune sul Gennaker stando
 - il consiglio si vince spesso (42-45%): la barca sotto è davvero più facile, ma per un bravo diventa un trofeo quasi sicuro ogni tre anni. Va bene come «perché»; se giocando sembra regalato, si abbassa la frequenza;
 - i posti salvati dalla richiesta sono pochi (0,02-0,14 per carriera): il perché esiste, ma si sente di rado;
 - A1 conta le mollate venute dopo l'invito a parte: con una porta all'anno e le altre singole fuori dalle tappe non ce ne sono (0), quindi il caso non è provato.
+
+## Fortuna di stagione coi requisiti (Ale, 14 dicembre; scritto prima di misurare)
+
+**Regola (interruttore `fortuna_stagione`).** Quando arriva la fortuna (come oggi, 0,15 all'anno), se la barca della stagione scorsa è la Deriva da almeno 2 stagioni (quindi dal 3° anno), o il Fiocco da almeno 1 (dal 2° anno lassù), **e** c'è un merito, la fortuna è **un'offerta di stagione** sulla barca subito sopra. Il merito: un titolo vinto sulla barca dove sei, **oppure esperienza sulla barca sopra** (almeno una regata corsa lassù: porta, fortuna di una regata, prestito). Senza requisiti, la fortuna resta una regata sola, come oggi. Non è automatica: la probabilità resta 0,15. Scelte di Claude: «esperienza» = almeno una regata; il titolo vale, la finale da sola no.
+
+| | Criterio | Soglia |
+|---|---|---|
+| F1 | nessuna fortuna di stagione senza requisiti (prima del 3° anno in Deriva, prima del 2° sul Fiocco, senza merito) | 0, e contate quelle date (più di 0), sia per titolo sia per esperienza |
+| F2 | non automatica: negli anni con i requisiti, quota con l'offerta | al più il 25% |
+| F3 | le carriere si somigliano meno: K8 | sotto il 61,3% di oggi (semi 801-1000) |
+| F4 | il resto regge: M1, B1, B2, S1-S6, nessun K perso, P1-P5 | come prima |
+
+Semi 1-200, conferma 1201-1400 (mai guardati); K8 su 801-1000 come la scomposizione.
+
+### Esito (14 dicembre, mattina)
+
+| | Semi 1-200 | 1201-1400 (mai guardati) | |
+|---|---|---|---|
+| F1 senza requisiti | 0 su 2942 (per titolo 710, per esperienza 2232; prese 1306) | 0 su 3141 (683, 2458; 1353) | passa |
+| F2 negli anni coi requisiti | 13,6% | 14,6% | passa |
+| F3 K8 (semi 801-1000) | 61,3% → **57,6%** (bravo 34,8, medio 56,0, scarso 82,0) | | passa, di poco |
+| F4 S1-S6, M1, B1, B2, K | tutti passano, nessun K perso; K4 scarso sul Gennaker 0,6 → 1,5% | uguale | passa |
+| carta | P1 4800/4800 (mutante trovato), P2-P4 passano, A1 0 errori | | passa |
+
+Spenta: 9600 carriere su 9600 identiche. Accesa nella `CFG` della carta. **Non convince:** le carriere si somigliano ancora molto (lo scarso resta in Deriva quasi sempre, ed è voluto); F1 controlla il titolo e gli anni dall'esterno, l'esperienza solo dall'interno (`R.fs`). Uscite `fs14-*.txt`.
