@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.39 — Versione di prova separata dal sito pubblico (Ale, 14 dic: «Mettila separata»)
+
+- **Cosa cambia (`js/base.js`, `prova/index.html`):** con `?prova` nell'indirizzo (o aprendo la pagina `prova/`) il gioco è lo stesso ma salva tutto con il prefisso `prova.`: costante `PROVA` e oggetto `MEMORIA` al posto di `localStorage` in `gioco.js`, `regate.js`, `registratore.js`, `suoni.js` (16 punti, sostituzione meccanica). Alla prima apertura la prova copia i salvataggi pubblici (brevetto, lezioni, carriera); da lì in poi le due strade non si toccano. Nella prova il menu dice «V. 1.4.39 · prova», il titolo della scheda «(prova)» e le registrazioni «# gioco 1.4.39 prova».
+- **Perché:** la carriera nuova (voce 185) si sviluppa nella prova e va a Lucio e Massimo quando è giocabile nei tre livelli; le cose in comune (coach, schermate come la festa della finale) entrano in tutte e due. Senza `?prova` niente cambia: stesse chiavi, stesso gioco.
+- **Misurato:** fisica uguale al bit (`polare.js`, `raffiche_e_virate.js`, `impronta1b.js`); `collaudo_prova.py` nuovo OK in Chromium e Firefox (PC e GitHub), su una copia senza prefisso FALLITO 2 come deve; giri mirati 49192956609 (prova), 49192960243 (regole, confronti al bit), 49192963253 (storico dei rivali), 49192966075 (registrazioni) verdi in tutti e due i browser.
+
 ## 1.4.38 — I rivali scelgono il lato forte anche nella seconda bolina (voce 184, Ale, 13 dic: «sì entra così la 184, poi vedremo»)
 
 - **Cosa cambia (`js/regate.js`):** nelle regate leggere col lato forte (voce 178) il rivale sceglieva il lato solo al primo bordo della prima bolina (`b.leg === 1`): la scelta è della 1.4.30, il cancello (seconda bolina) della 1.4.34, e la condizione era rimasta indietro (trovata cercando le condizioni sul numero del lato dopo la 1.4.37). Ora la stessa scelta, con le stesse probabilità (55% principianti, 75% esperti), anche al primo bordo del lato 4 col cancello; `latoFatto` ricorda il lato in cui ha scelto. Interruttore `LATO2_RIV` (`__sv.lato2`); nessuna costante nuova.

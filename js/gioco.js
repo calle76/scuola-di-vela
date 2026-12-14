@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.38"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.39"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -179,13 +179,13 @@
   const MODO = "scuolaVelaModo";
   const KEYS = m => m === "carriera" ? ["scuolaVelaCarriera.v1", "scuolaVelaGhostCarriera.v1"] : ["scuolaVelaSim.v1", "scuolaVelaGhost.v1"];
   let modo = "libero";
-  try { if (localStorage.getItem(MODO) === "carriera") modo = "carriera"; } catch(e){}
+  try { if (MEMORIA.getItem(MODO) === "carriera") modo = "carriera"; } catch(e){}
   let [STORE, GHOST_STORE] = KEYS(modo);
   // 1.3.0 (docs/PROPOSTA-DERIVA-CIRCUITI.md): due livelli nel menu, «La scuola» e «Deriva»; la scelta resta nel browser. In carriera Deriva è ancora
   // nascosta (decisione 4 del piano) fino alla 1.3.5, la versione dei punti di Deriva: da lì DERIVA_IN_CARRIERA e in carriera Deriva si apre con l'attestato
   const LIV_KEY = "scuolaVelaLivello", DERIVA_IN_CARRIERA = true;
   let livello = "scuola";
-  try { if (localStorage.getItem(LIV_KEY) === "deriva") livello = "deriva"; } catch(e){}
+  try { if (MEMORIA.getItem(LIV_KEY) === "deriva") livello = "deriva"; } catch(e){}
   const livMenu = () => modo === "carriera" && !DERIVA_IN_CARRIERA ? null : modo === "carriera" && !progress.brevetto ? "scuola" : livello; // null = menu della carriera di prima, senza i due livelli
   // record e fantasmi dei percorsi cambiati usano chiavi nuove; i completamenti restano.
   // 0.14: giro di boa dal lato giusto (prove 4 e 5, regate). 0.19: linea d'arrivo in tutte le prove.
@@ -194,7 +194,7 @@
   let wipeNote = false;
   const recK = k => KEYV[k] || k;
   let progress;
-  const loadProgress = () => { progress = { done: {}, best: {}, clean: {} }; try { const raw = localStorage.getItem(STORE); if (raw) progress = Object.assign(progress, JSON.parse(raw)); } catch(e){} };
+  const loadProgress = () => { progress = { done: {}, best: {}, clean: {} }; try { const raw = MEMORIA.getItem(STORE); if (raw) progress = Object.assign(progress, JSON.parse(raw)); } catch(e){} };
   const STAR = '<span class="star" title="Completata almeno una volta senza errori">★</span>';
   // fasce di tempo delle prove: bands = [oro, argento, bronzo] in secondi (tempo massimo per ciascuna)
   const MEDALS = ["oro", "argento", "bronzo"];
@@ -318,7 +318,7 @@
     const pt = {}; for (const [k, , max] of MERITI) pt[k] = Math.max(0, Math.min(max, +f.meriti[k] || 0));
     progress = { done: {}, best: {}, clean: {}, exam: { superato: true, voto: +f.voto || 0, n: +f.n || 20, data: f.data }, brevetto: { data: f.data, nome: String(f.nome || "").slice(0, 60), file: { meriti: pt } } };
     ghosts = {}; if (f.nome) nomeSet(f.nome);
-    livello = "deriva"; try { localStorage.setItem(LIV_KEY, livello); } catch(e){}
+    livello = "deriva"; try { MEMORIA.setItem(LIV_KEY, livello); } catch(e){}
     saveProgress(); saveGhosts(); showMenu(); return "";
   }
   let benvSkip = location.hash === "#collaudo" || location.hash === "#collaudo-lab"; // come le istruzioni (briefSkip): nei collaudi la finestra bloccherebbe i clic; __sv.benvenuto = true la riaccende
@@ -340,9 +340,9 @@
   loadProgress();
   // 1.2.33 (PROPOSTA-RIVALI-E-SPONSOR §13-14): il nome del giocatore, uguale in carriera e nel gioco libero (i progressi sono separati); «Azzera i progressi» lo cancella
   const NOME_KEY = "scuolaVelaSim.nome";
-  const nomeGet = () => { try { return (localStorage.getItem(NOME_KEY) || "").slice(0, 20); } catch(e){ return ""; } };
-  const nomeSet = v => { try { const t = String(v).slice(0, 20); if (t.trim()) localStorage.setItem(NOME_KEY, t); else localStorage.removeItem(NOME_KEY); } catch(e){} };
-  const saveProgress = () => { if (LAB) return; try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch(e){} };
+  const nomeGet = () => { try { return (MEMORIA.getItem(NOME_KEY) || "").slice(0, 20); } catch(e){ return ""; } };
+  const nomeSet = v => { try { const t = String(v).slice(0, 20); if (t.trim()) MEMORIA.setItem(NOME_KEY, t); else MEMORIA.removeItem(NOME_KEY); } catch(e){} };
+  const saveProgress = () => { if (LAB) return; try { MEMORIA.setItem(STORE, JSON.stringify(progress)); } catch(e){} };
   // ---- menu principale e attestato ----
   const itemName = ([t, i]) => t === "l" ? LESSONS[i].name : "Prova " + (i + 1);
   const seqDi = () => (mode === "lesson" && LESSONS[lessonIdx]?.livello === "deriva") || (mode === "mission" && MISSIONS[missionIdx]?.livello === "deriva") ? DSEQ : SEQ; // 1.3.1: «Prosegui» resta nel livello della voce aperta
@@ -455,14 +455,14 @@
         </section>
       </div>`;
     $("menu").innerHTML = `<div class="menu-inner">
-      <header class="menu-head"><div><h1>Scuola di vela <span class="ver">V. ${VERSIONE}</span></h1><p>${sotto}</p></div>
+      <header class="menu-head"><div><h1>Scuola di vela <span class="ver">V. ${VERSIONE}${PROVA ? " · prova" : ""}</span></h1><p>${sotto}</p></div>
         <div class="head-r">${livSel}<div class="seg" id="modoSel"><button data-v="libero" aria-pressed="${modo === "libero"}">Gioco libero</button><button data-v="carriera" aria-pressed="${modo === "carriera"}">Carriera</button></div>
         <button class="pill" id="menuGloss">Glossario</button></div></header>
       ${tiles}
       <footer class="menu-foot"><span>${wipeNote ? "<b>La barca o le prove sono cambiate: i tempi salvati sono stati azzerati.</b> " : ""}I progressi restano salvati in questo browser. ★ prova o regata completata almeno una volta senza errori. Il pallino oro, argento o bronzo è la medaglia del tuo tempo migliore.</span><span><button class="linkish" id="regOpen">Regate registrate</button> <button class="linkish" id="resetProg">Azzera i progressi</button>${modo === "carriera" ? ` <button class="linkish" id="carSalva">Salva la carriera</button> <button class="linkish" id="carCarica">Carica una carriera</button> <button class="linkish" id="carAtt">Riparti da un attestato</button><input type="file" id="carIn" accept=".json,application/json" hidden>` : ""}</span></footer></div>`;
     $("menu").querySelectorAll("button.item[data-k]").forEach(b => b.onclick = () => openItem(VSEQ[+b.dataset.k]));
     $("menu").querySelectorAll("button.item[data-d]").forEach(b => b.onclick = () => openItem([b.dataset.d[0], +b.dataset.d.slice(1)])); // 1.3.1: le voci di Deriva
-    if ($("livSel")) $("livSel").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.v !== livello){ livello = b.dataset.v; try { localStorage.setItem(LIV_KEY, livello); } catch(e){} showMenu(); } };
+    if ($("livSel")) $("livSel").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.v !== livello){ livello = b.dataset.v; try { MEMORIA.setItem(LIV_KEY, livello); } catch(e){} showMenu(); } };
     if ($("schede")) $("schede").onclick = e => { const b = e.target.closest("button[data-g]"); if (b && +b.dataset.g !== menuGr){ menuGr = +b.dataset.g; showMenu(); } };
     if ($("goFree")) $("goFree").onclick = () => openItem("free");
     if ($("goTor")) $("goTor").onclick = torApri;
@@ -486,7 +486,7 @@
   $("toMenu").onclick = () => { if (torEsciOk()) showMenu(); };
   function setModo(m){
     modo = m; [STORE, GHOST_STORE] = KEYS(m); loadProgress(); loadGhosts();
-    try { localStorage.setItem(MODO, m); } catch(e){}
+    try { MEMORIA.setItem(MODO, m); } catch(e){}
     showMenu();
   }
 

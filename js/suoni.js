@@ -9,7 +9,7 @@
   // 1.3.34 (Ale, 21 novembre): cala tutto, tranne i segnali (tromba, contatto, boa, arrivo) e il campanello del Coach, che restano pieni. SUONI_MIN 0,35 (−9 dB): ipotesi nostra, da regolare a orecchio.
   const SUONI_KEY = "scuolaVelaSuoni", SUONI_LIV = { spento: 0, acceso: 0.6, mono: 0.6 }, SUONI_MIN = 0.35; /* 1.4.35: «mono» = accesi, senza stereo */
   let suoniLiv = "acceso";
-  try { const v = localStorage.getItem(SUONI_KEY); if (v && v in SUONI_LIV) suoniLiv = v; } catch(e){}
+  try { const v = MEMORIA.getItem(SUONI_KEY); if (v && v in SUONI_LIV) suoniLiv = v; } catch(e){}
   let actx = null, sMaster = null, sMondo = null, sCh = null; // contesto audio, volume generale, catene dei suoni continui
   const suoniReg = [];                         // registro degli eventi suonati, [istante di simulazione, nome, tempo di regata]: lo leggono i collaudi
   const suoniVal = { vento: 0, acqua: 0, vela: 0, acquaVel: 1, acquaFiltro: 0, ritmo: 0, colpi: 0 }; // suoni continui all'ultimo fotogramma (anche senza audio): per i collaudi
@@ -166,7 +166,7 @@
   const zoomVol = z => z >= 1 ? 1 : SUONI_MIN + (1 - SUONI_MIN) * Math.min(1, Math.max(0, Math.log(z / ZMIN) / Math.log(1 / ZMIN)));
   function suoniImposta(v){
     if (!(v in SUONI_LIV)) return;
-    suoniLiv = v; try { localStorage.setItem(SUONI_KEY, v); } catch(e){}
+    suoniLiv = v; try { MEMORIA.setItem(SUONI_KEY, v); } catch(e){}
     if (sMaster) sMaster.gain.setTargetAtTime(SUONI_LIV[v], actx.currentTime, 0.05);
     if (SUONI_LIV[v]) suoniAvvia(); else if (actx) actx.suspend().catch(() => {});
   }

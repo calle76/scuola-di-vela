@@ -196,6 +196,7 @@ TESTS=(
     "collaudo_suoni_stereo.py (suoni stereo e nuovi, voce 181)|py|chiaro|0|audio|collaudo_suoni_stereo.py"
     "collaudo_segnali_deriva.py (bandiere del via in Deriva, voce 67)|py|chiaro|0||collaudo_segnali_deriva.py"
     "collaudo_freccia.py (freccia dell'obiettivo, voce 72)|py|chiaro|0||collaudo_freccia.py"
+    "collaudo_prova.py (versione di prova, salvataggi separati, 1.4.39)|py|chiaro|0||collaudo_prova.py"
     "collaudo_storico_rivali.py (storico dei rivali, voce 74)|py|chiaro|0||collaudo_storico_rivali.py"
     "collaudo_invarianti.py (invarianti, voce 116)|py|chiaro|0||collaudo_invarianti.py"
     "collaudo_431a.py (regola 43.1(a), voce 124)|py|chiaro|0||collaudo_431a.py"

@@ -64,3 +64,7 @@ Le carriere salvate hanno stagioni zonali o nazionali a metà, contratti, finali
 - **Costanti nuove senza fonte:** dimensione del campionato e tappe sono decise da Ale; `ST_B` si ritara; tutto il resto (affidabilità, porte) non entra in D1.
 - **Ordine rispetto al piano:** `DA-FARE.md` mette la carriera (Fase 7) dopo i rivali (Fase 5). D1 tocca solo calendario e classifiche, non la guida, quindi si può fare prima; il mondo che si muove (82) invece aspetta la Fase 5.
 - **Lavoro buttato:** zonale, nazionale e sponsor (circa 370 righe e 3 collaudi, fatti a metà novembre) escono dalla carriera. È il costo già indicato nella riflessione 23.4 della proposta della carriera aperta.
+
+## Aggiornamento del 14 dicembre 2026 (decisione di Ale)
+
+La carriera nuova si sviluppa in parallelo nella versione di prova (`?prova`, dalla 1.4.39, salvataggi a parte) e diventa pubblica solo quando i tre livelli sono giocabili; poi la si dà a Lucio e Massimo. Cambia la domanda 3: partire dalla stagione nuova non tocca più chi gioca la versione pubblica, e i salvataggi della prova si possono ricominciare senza danni. Nel codice: le parti della carriera nuova sono dietro `PROVA`; le cose in comune (coach, schermate) per tutti.

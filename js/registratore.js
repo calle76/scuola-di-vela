@@ -228,7 +228,7 @@
     const msgs = Object.keys(ses.msgT).sort((a, b) => ses.msgT[b] - ses.msgT[a]).map(m => "#   «" + m + "» " + (ses.msgN[m] || 0) + "× · " + Math.round(ses.msgT[m]) + " s");
     return [
       "# SCUOLA DI VELA - registrazione di sessione, formato 2",
-      "# gioco " + VERSIONE + " · inizio " + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()) +
+      "# gioco " + VERSIONE + (PROVA ? " prova" : "") + " · inizio " + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()) +
         " · durata " + fmtClock(ses.t) + " (in simulazione " + fmtClock(ses.sim) + ")",
       "# impostazioni all'inizio: " + ses.set0,
       "# nota: " + (note || "(nessuna)"),
@@ -316,7 +316,7 @@
   function regSigilla(fine){ // chiude il pezzo in corso: testo con intestazione, salvato
     const d = ses.start, file = d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes());
     const testo = ["# SCUOLA DI VELA - registrazione di regata, formato 3",
-      "# gioco " + VERSIONE + " · " + ses.nome + " · inizio " + ses.quando + " · pezzo " + ses.pz + (fine ? " (" + fine + ")" : "") + " · da t=" + ses.p0.toFixed(1) + " a t=" + ses.ult.toFixed(1) + " (secondi di regata)",
+      "# gioco " + VERSIONE + (PROVA ? " prova" : "") + " · " + ses.nome + " · inizio " + ses.quando + " · pezzo " + ses.pz + (fine ? " (" + fine + ")" : "") + " · da t=" + ses.p0.toFixed(1) + " a t=" + ses.ult.toFixed(1) + " (secondi di regata)",
       ...(nomeGet().trim() ? ["# giocatore: " + nomeGet().trim()] : []), // 1.2.33
       "# impostazioni all'inizio: " + ses.set0, "# " + ses.sit, ...(ses.marc ? ["# " + ses.marc] : []), ...(ses.torn ? ["# " + ses.torn] : []),
       "# marcatori fin qui: " + (ses.marks.map(m => "M" + m.n + " a " + regClock(m.t)).join(" · ") || "nessuno"),
@@ -388,7 +388,7 @@
   // in localStorage (con #lab no, come il resto). Solo lettura: non tocca il motore né Math.random; ogni campo che dà errore si scrive «?».
   const ERR_KEY = "scuolaVelaSim.errori", ERR_MAX = 3, ERR_RIGHE = 300; /* ipotesi nostre: file tenuti; righe della registrazione, 30 s di regata a 10 al secondo */
   let errFiles = [];
-  try { errFiles = JSON.parse(localStorage.getItem(ERR_KEY) || "[]"); if (!Array.isArray(errFiles)) errFiles = []; } catch (e) { errFiles = []; }
+  try { errFiles = JSON.parse(MEMORIA.getItem(ERR_KEY) || "[]"); if (!Array.isArray(errFiles)) errFiles = []; } catch (e) { errFiles = []; }
   function errValori(o, prof){ // numeri, testi brevi, sì/no, liste corte di numeri; gli oggetti dentro fino a prof livelli; niente funzioni né elementi della pagina
     const out = {};
     let chiavi = []; try { chiavi = Object.keys(o); } catch (e) { return "?"; }
@@ -419,7 +419,7 @@
       parte("registrazione", () => ses.on && ses.lines.length ? ["# ultime righe della registrazione in corso:", ...ses.lines.slice(-ERR_RIGHE)] : ["# nessuna registrazione in corso"]);
       const rec = { quando: p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()), file: d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()), testo: righe.join("\n") + "\n" };
       errFiles.unshift(rec); errFiles.length = Math.min(errFiles.length, ERR_MAX);
-      if (!LAB) try { localStorage.setItem(ERR_KEY, JSON.stringify(errFiles)); } catch (e) {}
+      if (!LAB) try { MEMORIA.setItem(ERR_KEY, JSON.stringify(errFiles)); } catch (e) {}
       errUi();
     } catch (e) {}
   }
