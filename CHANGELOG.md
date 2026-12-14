@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.41 — Allenamento: «oggi» si chiama «oscilla», e leggero + mare non si sceglie (Ale, 14 dic: «Cosa significa giornata "oggi"?», «se clicco una cosa non deve essere selezionabile un'altra voce da accoppiare»)
+
+- **Cosa cambia (`js/regate.js`, `index.html`):** la scritta del pulsante «oggi» diventa «oscilla» (il valore interno resta `oggi`: era il nostro nome per il vento di prima delle giornate). Le combinazioni che il gioco non ha non si scelgono: col vento leggero il pulsante «mare» è spento, con «mare» lo è «leggero» (col vento leggero la giornata di mare diventa la giornata leggera); passandoci sopra, il perché. Con vento a caso e «mare», se il sorteggio aveva dato 6-8 nodi esce 10 o 12. Tolta la nota della 1.4.40.
+- **Collaudi:** `collaudo_allenamento_vento.py` con V5 (pulsante spento in tutti e due gli ordini; vento a caso + mare, 10 semi: mai 6-8 nodi). `collaudo_suoni_stereo.py` S2 rifatto: il volume all'uscita oscillava fra pagine (da -1,69 a +1,84 dB, anche con la mediana di 5 coppie) perché **il vento calcolato è diverso in ogni pagina** (raffiche col tempo vero: a awa 120 0,18 in una e 0,29 nell'altra); ora S2 confronta, nello stesso istante, la potenza che arriva all'audio divisa per il vento calcolato. Soglia invariata (±1 dB). L'uscita misurata resta riportata.
+- **Misurato:** S2 sul gioco -0,01 e +0,02 dB; su una copia col vento +2 dB +2,02 e +1,98 (FALLITO, come deve). `collaudo_allenamento_vento.py` OK in Chromium e Firefox; `controllo_nomi.js` e `controllo_commenti.py` OK.
+
 ## 1.4.40 — Nell'allenamento si scelgono il vento e la giornata (Ale, 14 dic: «Si», «Ok»)
 
 - **Cosa cambia (`js/regate.js`):** due righe nuove nel riquadro dell'allenamento. «Vento»: a caso (come prima), leggero (6-8 nodi, pescati solo quando lo si sceglie), 10 nodi, 12 nodi. «Giornata»: a caso, oggi, gira, mare, terra (`rc.giorn`, letto da `giornataPesca`). Col vento leggero la giornata «mare» diventa «leggero», come nel sorteggio, e il riquadro lo dice. Il lato forte resta solo a 8,5 nodi o meno. Con vento o giornata scelti il tempo non vale per il record; con tutto «a caso» nessun numero a caso in più.

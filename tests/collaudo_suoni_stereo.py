@@ -18,7 +18,7 @@
 import asyncio, array, base64, math, os, pathlib, shutil, statistics, subprocess, sys, tempfile, wave
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BASE = (ROOT / "index.html").as_uri()
+BASE = pathlib.Path(os.environ.get("GIOCO", ROOT / "index.html")).as_uri()
 BROWSER = os.environ.get("BROWSER", "chromium")
 VECCHIA = "v1.4.34"   # N0: la versione di prima dei suoni nuovi
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
@@ -171,15 +171,30 @@ async def main():
                         r = await M(10, (-awa) % 360, 0, 2, senza("vento")); l, rr, _t = lati(r, 200, 8000); dd.append(rr - l)
                     res[awa] = statistics.median(dd)
                 chk(res[60] >= 3 and res[-60] <= -3 and abs(res[0]) < 1 and abs(res[180]) < 1, "S1 vento, destra meno sinistra (dB): " + ", ".join(f"awa {a}: {v:+.1f}" for a, v in res.items()))
-            # S2: totale contro v181(false), pagina nuova
+            # S2: totale contro v181(false). 14 dic 2026: misurato all'uscita oscilla da una coppia di pagine all'altra fino a quasi 2 dB (giri 49193636342-49193643067:
+            # da -1,16 a +1,84; mediana di 5 coppie una volta su 3 fuori, 31 minuti). Ora S2 confronta il volume calcolato dal gioco (guadagno del vento, pannello stereo con
+            # la formula della norma Web Audio per un ingresso mono: sinistra cos, destra sin di (pan+1)*pi/4); la soglia resta +-1 dB. L'uscita misurata resta riportata.
+            # Campioni durante la scena (non dopo: a scena finita il suono si spegne): valore calcolato suoniVal.vento e, nello stesso istante, cio' che arriva
+            # al grafo audio. Il vento calcolato cambia da pagina a pagina (raffiche col tempo vero: a awa 120 0,18 in una e 0,29 nell'altra, 14 dic): era la causa
+            # delle oscillazioni dell'uscita misurata. S2 confronta il rapporto potenza / (2 * vento^2), dove la potenza e' (guadagno del vento * pannello)^2; il pannello con un ingresso mono: sinistra cos, destra sin di (pan+1)*pi/4.
+            VOL = """() => { const g = sAmb.vento.g.gain.value, p = sAmb.pV; let pot = 2 * g * g; if (p){ const x = (p.p.pan.value + 1) * Math.PI / 4, k = g * p.ing.gain.value; pot = (k * Math.cos(x)) ** 2 + (k * Math.sin(x)) ** 2; } return [suoniVal.vento, g, pot]; }"""
+            async def campiona(q, sc):
+                t = asyncio.ensure_future(q.evaluate(SCENA, sc)); await asyncio.sleep(4); cc = []
+                while not t.done() and len(cc) < 30: cc.append(await q.evaluate(VOL)); await asyncio.sleep(0.5)
+                return await t, cc
             c0, q0, _ = await pagina(b, BASE, v181=False)
-            dd = []
+            dd, du, vv = [], [], []
             for awa in (60, 120):
-                a1 = statistics.median([lati(await M(10, (-awa) % 360, 0, 20, senza("vento")), 200, 8000)[2] for _ in range(3)])   # 20 s: il giro intero del vento (in 2 s il livello cambia col punto del giro)
-                a0 = statistics.median([lati(await q0.evaluate(SCENA, [10, (-awa) % 360, 0, 20, senza("vento"), "", "", None, None]), 200, 8000)[2] for _ in range(3)])
-                dd.append(a1 - a0)
+                sc = [10, (-awa) % 360, 0, 20, senza("vento"), "", "", None, None]   # 20 s: il giro intero del vento (in 2 s il livello cambia col punto del giro)
+                r1, c1 = await campiona(pg, sc); r0, c0_ = await campiona(q0, sc)
+                # rapporto fra cio' che arriva all'audio e il vento calcolato, nello stesso istante: le raffiche (diverse in ogni pagina) si tolgono
+                p1 = statistics.mean(x[2] / (2 * x[0] ** 2) for x in c1 if x[0] > 0.01); p0 = statistics.mean(x[2] / (2 * x[0] ** 2) for x in c0_ if x[0] > 0.01)
+                dd.append(10 * math.log10(p1 / max(1e-12, p0))); du.append(lati(r1, 200, 8000)[2] - lati(r0, 200, 8000)[2])
+                vv.append((len(c1), len(c0_), statistics.mean(x[0] for x in c1), statistics.mean(x[0] for x in c0_), statistics.pstdev(x[0] for x in c1)))
             await c0.close()
-            chk(all(abs(x) <= 1 for x in dd), f"S2 livello totale del vento, acceso meno v181(false): awa 60 {dd[0]:+.2f} dB, awa 120 {dd[1]:+.2f} dB (entro +-1)")
+            print("S2 campioni (acceso, v181(false)), suoniVal.vento medio acceso e spento, sua deviazione: " + "; ".join(f"awa {a}: {v[0]}, {v[1]}, {v[2]:.4f}, {v[3]:.4f}, {v[4]:.4f}" for a, v in zip((60, 120), vv)), flush=True)
+            print(f"S2 (solo riportato) uscita misurata, una coppia di pagine: awa 60 {du[0]:+.2f} dB, awa 120 {du[1]:+.2f} dB", flush=True)
+            chk(all(abs(x) <= 1 for x in dd) and all(v[0] >= 20 and v[1] >= 20 for v in vv), f"S2 livello totale del vento calcolato, acceso meno v181(false): awa 60 {dd[0]:+.2f} dB, awa 120 {dd[1]:+.2f} dB (entro +-1)")
             await ctx.close()
             # S3, S5, B1: in regata
             ctx, pg, errs4 = await pagina(b, BASE, regata=True)

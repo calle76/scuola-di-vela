@@ -178,3 +178,6 @@ File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati
 - D5 Come arrivano le chiamate a un giovane: chi chiama e quanto tempo prima della regata? (voce 185, carriera aperta, 13 dic sera)
 - D6 Si corrono due classi diverse nello stesso anno? Le date si scontrano spesso?
 - D7 Una regata andata male su una barca più grande chiude le porte, o conta poco?
+
+**Domanda nuova (14 dic 2026, allenamento col vento scelto; da mettere nella prossima pagina per il velista):**
+- C5 Col vento da terra leggero (6-8 nodi) le raffiche sono forti come col vento da terra medio, o con poco vento le raffiche da terra sono deboli anche loro? (Nel gioco «terra» ha raffiche più forti del 20% a ogni forza: ipotesi nostra.)
