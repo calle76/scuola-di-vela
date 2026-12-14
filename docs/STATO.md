@@ -2,18 +2,20 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 14 dicembre 2026, fine sessione del pomeriggio (gioco alla **1.4.41**, tag `v1.4.41`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 14 dicembre 2026, sera (gioco alla **1.4.42**, tag `v1.4.42`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **13 dic:** 1.4.34-1.4.38 (cancello nelle regate lunghe, suoni stereo, layline nella seconda bolina, rivali sul lato forte). Onde (88): le S non rendono, ferme fino al Gennaker.
 - **14 dic:** 1.4.39 versione di prova `?prova` (la carriera nuova si sviluppa lì); 1.4.40-1.4.41 vento e giornata nell'allenamento; **1.4.42** rivali misti nell'allenamento (voce 186). Carta della carriera: fortuna coi meriti, singole verso il basso, sostituzione a metà stagione (K10 10,5%, accettato); **ogni barca giocabile come la Deriva** (decisa da Ale): bravo col titolo entro 3 stagioni Deriva 59%, Fiocco 59-61%, Gennaker 46-47% (era 6%); R3 al limite (albo 36,0%) (`carriera-185/PROPOSTA-SINGOLE.md`).
+- **14 dic sera (solo documenti, crediti al 10%):** il gioco momento per momento deciso con Ale: **sempre 6 barche**, campionato da 18, 3 tappe da 2 regate con uno scarto, regata extra che costa una regata, finale ai primi 6, quattro Coach coi loro volti, curriculum di 4 voci con pesi, carriera di 5-6 anni con obiettivo e saluto (`DECISIONI.md`, `CARRIERA.md`; voci 189 e 190). Lista riordinata: 97, 121, 177 d, 144, 2, 7, 188 in `archivio/DA-FARE-tolte-14dic.md`. Prossimo: la carta rifatta con le regole nuove.
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera, cancello, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
 - **Fermi o lasciati così (Ale):** oss. 147 e 150; onde (88) ferme fino al Gennaker, lezione delle S (87) tolta; 168 non entrata.
 
 ## Cosa aspetta Ale
 
 - **Da giocare:** l'allenamento coi rivali misti (1.4.42) e la carta (`sperimentale/carriera-185/carta.html`, da «bravo»): ora c'è anche «ti chiamano sul Fiocco a metà stagione». La versione di prova resta un cantiere (Ale, 14 dic).
+- **Da fare:** 12 volti dei quattro Coach (contento, serio, arrabbiato), quando vuoi.
 - **Da decidere:** carta, R3 al limite (l'albo al 36,0%, soglia 35%): si tiene così? (K10, taratura, finale da 3, Deriva superata, 181 e 187: decisi il 14 dic, `DECISIONI.md`; i percorsi per barca stanno nella voce 188.)
 - **Decise il 14 dic:** 105 A2 aspetta la 114; la 95 resta aperta (i rivali possono fare le manovre del giocatore).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; simulazioni e prototipo di carta (`carta.html`) in `sperimentale/carriera-185/`; dubbi in `PROPOSTA-CARRIERA-APERTA.md` §23.
