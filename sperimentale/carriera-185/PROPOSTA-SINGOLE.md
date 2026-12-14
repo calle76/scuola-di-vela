@@ -305,3 +305,34 @@ Tutto acceso (`eventi`, `campione: 0.2`, `assente: 0.1`, `ritmo: 0.7`), semi 1-2
   - P2 cerca i testi nuovi;
   - per la carta, «consiglio seguito» vuol dire che l'offerta consigliata è stata scelta.
 - **Da decidere (Ale):** R3 al limite (si tiene così, o porte e albo calano ancora); il compagno assente costa poco (0,14 punti): rendere il sostituto più debole?
+
+## Proposte e consigli (Ale, 14 dic; via «fai tutto»; scritto prima del codice)
+
+Ale: «le proposte mi fanno fare regate perché seguo il mio modo di giocare; i consigli vanno a vedere cosa si trascura o cercano di dare varietà: a volte spingono al completismo e a cercare trofei, a volte a provare cose nuove, a osare. A volte un consiglio ti dice cosa accettare nelle proposte: accetta se vuoi entrare nelle grazie di un club o sponsor, oppure hai un'opportunità ma hai già abbandonato troppe gare. Servono a poco ma danno narrazione».
+
+**Regola (interruttore `consigli: 1`; solo parole, le carriere non cambiano).** Quando arriva un evento, il Coach può aggiungere una frase alla proposta, se nella carriera c'è un motivo vero:
+- **trofeo** (su albo o trofeo consigliato): dal 3° anno, nessun trofeo vinto finora → «non hai ancora un trofeo: questo è il momento»;
+- **osa** (su porta, campione, prova del Coach, fortuna, verso la barca sopra): dal 3° anno, mai una regata su quella barca → «non ci hai mai corso: provaci»;
+- **grazie** (sulla richiesta della squadra): l'anno scorso la stagione è finita fra gli ultimi 3 → «accettala se vuoi tenerti la squadra»;
+- **mollate** (su una proposta che cade nel giorno di una tappa, con la tua barca): hai già mollato 2 volte o più → «hai già mollato N volte: pensaci».
+Al massimo **un consiglio per evento e uno per anno** (se più di uno, vale l'ordine mollate, grazie, osa, trofeo).
+
+**Il sostituto più debole** (Ale, «fai tutto»): il compagno sostituto diventa il più debole del campionato (era il 25° percentile), perché col 25° costava solo 0,14 punti a tappa.
+
+| | Criterio | Soglia |
+|---|---|---|
+| G1 | con i consigli accesi le carriere sono identiche a quelle senza (tolto l'elenco dei consigli) | 100% |
+| G2 | ogni consiglio ha il suo motivo, ricontrollato dalla storia della carriera (trofei, regate corse, mollate, posto dell'anno prima) | 0 senza motivo; consigli contati per tipo, tutti più di 0 |
+| G3 | non a ogni evento: eventi con un consiglio fra il 10% e il 40%; mai più di uno all'anno | come detto |
+| G4 | il sostituto costa: punti in più nella tappa rispetto al compagno medio, stessa batteria | ≥ 0,3 |
+| G5 | carta P1-P5, A1 come prima; il resto (R1-R2, C1-C3, S, B, X, F) non cambia oltre il sostituto | come prima |
+
+### Esito di proposte e consigli (14 dicembre)
+
+Semi 1-200 e 1601-1800, tutto acceso.
+- **G1 passa:** carriere identiche coi consigli accesi, 4800 su 4800 sui due gruppi.
+- **G2 passa:** circa 16500-16800 consigli, nessuno senza motivo nella storia della carriera. Per tipo: trofeo circa 10400, osa 5300-5600, grazie circa 370, mollate circa 460.
+- **G3 passa:** il 25,6-26,4% degli eventi ha un consiglio; mai due nello stesso anno.
+- **G4 NON passa:** il sostituto più debole costa 0,27 e 0,25 punti a tappa, contro una soglia di 0,3 (col 25° percentile costava 0,14). Riportato così: nel modello il compagno pesa metà da prodiere e un quarto da timoniere.
+- **Carta:** P1-P4 e A1 passano sui due gruppi; P5 passa in Chromium e Firefox (0 errori; una pausa del freno per gruppo, picco 67 °C).
+- **Da guardare:** il consiglio «trofeo» è i due terzi del totale e può stancare. Se succede, si mostra solo una volta ogni due anni.

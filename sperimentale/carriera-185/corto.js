@@ -228,6 +228,7 @@ function simula(seme, tipo, profilo, cfg) {
     }
 
     let posMeta = null;
+    let consAnno = false;
     // ---- le finestre dell'anno ----
     for (let w = 1; w <= 12; w++) {
       const scontro = TAPPE.includes(w);
@@ -237,6 +238,15 @@ function simula(seme, tipo, profilo, cfg) {
       const sx = sing.find((s) => s.w === w && s.tipo === 'sostituzione');
       const qui = sing.filter((s) => s.w === w && s.tipo !== 'assente' && s.tipo !== 'sostituzione');
       qui.forEach((s) => R.offerte.push({ ...s, anno, singola: true }));
+      let consX = null;
+      if (cfg.consigli && !consAnno) for (const x of qui) { /* 14 dic, Ale: proposte e consigli; solo parole, nessun numero cambia */
+        let t = null;
+        if (scontro && ks > 0 && mia[ks] && R.mollate >= 2) t = 'mollate';
+        else if (x.tipo === 'richiesta' && mia[ks] && mia[ks].storte >= 1) t = 'grazie';
+        else if (['porta', 'campione', 'coach', 'fortuna'].includes(x.tipo) && x.k > ks && anno >= 2 && reg[x.k][0] + reg[x.k][1] === 0) t = 'osa';
+        else if ((x.tipo === 'albo' || x.tipo === 'consiglio') && anno >= 2 && R.trofei === 0 && R.tit.length === 0) t = 'trofeo';
+        if (t) { consAnno = true; consX = { x, t, n: R.mollate }; (R.cons = R.cons || []).push({ anno, w, tipo: t, ev: x.tipo, k: x.k, ks, n: R.mollate }); break; }
+      }
       const prese = qui.filter((s) => {
         if (cfg.osa !== undefined && scontro && s.tipo === 'porta') return !!cfg.osa; /* solo per la misura S2-S4 */
         if (['completista', 'stabile', 'prudente', 'derivista'].includes(profilo)) return !scontro;
@@ -292,7 +302,7 @@ function simula(seme, tipo, profilo, cfg) {
       if (scontro && ass && ks > 0) { /* 14 dic: il compagno non c'è: sostituto (25° percentile) o tappa saltata, senza colpa */
         const sost = salta ? null : profilo === 'prudente' ? false : profilo === 'caso' ? rs() < 0.5 : true; /* con la tappa gia' saltata per una singola la scelta non si chiede (come la carta) */
         (R.ass = R.ass || []).push({ anno, w, ks, sost });
-        if (sost && !salta) { const bb = bravi(ks); compT = bb[Math.floor(bb.length / 4)]; } else if (!salta) salta = 'assente';
+        if (sost && !salta) { const bb = bravi(ks); compT = cfg.sost_min ? bb[0] : bb[Math.floor(bb.length / 4)]; /* 14 dic: col sostituto piu' debole del campionato (sost_min) */ } else if (!salta) salta = 'assente';
       }
       if (scontro) {
         const ord = sub(5, anno, w).shuffle([...L]);
