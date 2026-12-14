@@ -1,0 +1,195 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index cc1f9b5..2423ca7 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,11 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.40 — Nell'allenamento si scelgono il vento e la giornata (Ale, 14 dic: «Si», «Ok»)
++
++- **Cosa cambia (`js/regate.js`):** due righe nuove nel riquadro dell'allenamento. «Vento»: a caso (come prima), leggero (6-8 nodi, pescati solo quando lo si sceglie), 10 nodi, 12 nodi. «Giornata»: a caso, oggi, gira, mare, terra (`rc.giorn`, letto da `giornataPesca`). Col vento leggero la giornata «mare» diventa «leggero», come nel sorteggio, e il riquadro lo dice. Il lato forte resta solo a 8,5 nodi o meno. Con vento o giornata scelti il tempo non vale per il record; con tutto «a caso» nessun numero a caso in più.
++- **Misurato:** vedi sotto.
++
+ ## 1.4.39 — Versione di prova separata dal sito pubblico (Ale, 14 dic: «Mettila separata»)
+ 
+ - **Cosa cambia (`js/base.js`, `prova/index.html`):** con `?prova` nell'indirizzo (o aprendo la pagina `prova/`) il gioco è lo stesso ma salva tutto con il prefisso `prova.`: costante `PROVA` e oggetto `MEMORIA` al posto di `localStorage` in `gioco.js`, `regate.js`, `registratore.js`, `suoni.js` (16 punti, sostituzione meccanica). Alla prima apertura la prova copia i salvataggi pubblici (brevetto, lezioni, carriera); da lì in poi le due strade non si toccano. Nella prova il menu dice «V. 1.4.39 · prova», il titolo della scheda «(prova)» e le registrazioni «# gioco 1.4.39 prova».
+diff --git a/js/gioco.js b/js/gioco.js
+index fc3143f..9b65a9a 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.39"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.40"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/regate.js b/js/regate.js
+index 59dba3c..ff4fb4c 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -391,7 +391,7 @@
+   const GIORNATA_D = { mare: { A: [4, 7], H: [150, 250], raff: 0.7 }, terra: { A: [7, 12], H: [90, 130], raff: 1.2 }, leggero: { A: [10, 15], H: [60, 100], raff: 1, calo: 1.5 }, oggi: null, gira: null };
+   function giornataPesca(rc){
+     giornata = null; RAFF_X = 1; CALO_VITA = 1; if (!(GIORNATE && rc.shifts && rc.lungo)) return;
+-    const u = Math.random(); giornata = GIORNATA_FORZA || (u < 0.25 ? "gira" : u < 0.55 ? (rc.tws <= 8 ? "leggero" : "mare") : u < 0.85 ? "terra" : "oggi");
++    const u = Math.random(); giornata = GIORNATA_FORZA || (rc.giorn ? (rc.giorn === "mare" && rc.tws <= 8 ? "leggero" : rc.giorn) : null) || (u < 0.25 ? "gira" : u < 0.55 ? (rc.tws <= 8 ? "leggero" : "mare") : u < 0.85 ? "terra" : "oggi");
+     const D = GIORNATA_D[giornata]; if (D){ RAFF_X = D.raff; CALO_VITA = D.calo || 1; }
+   }
+   function giornataSalti(){
+@@ -2315,7 +2315,7 @@
+     el.href = u; el.download = "finale-" + a.codice + "-" + a.io + ".json"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+   function torRc(){
+     const k = tor.ris.length, g = tor.regate[k];
+-    return { title: tor.all ? "Allenamento: " + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + LATO_LA2 : LATO_BAS) : undefined, lungo: !!tor.lungo };
++    return { title: tor.all ? "Allenamento: " + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), giorn: g.giorn, up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + LATO_LA2 : LATO_BAS) : undefined, lungo: !!tor.lungo };
+   }
+   const torBrief = () => (tor.all ? "Allenamento, una regata come quelle del torneo (" + torFormato(tor, 0) + "). Punti come nel torneo: " : "Torneo, " + torNome(tor.ris.length) + ". Punti: ") + "1 al primo, 2 al secondo e così via; chi non arriva o si ritira ne prende " +
+     torDnf() + (torGiri(tor, tor.ris.length) ? ". In questa regata un contatto con colpa costa due giri di penalità e toccare una boa un giro (regola 44.2); chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva"
+@@ -2446,13 +2446,17 @@
+      percorso e barche (4 chiavi ra.…) e progress.done.ra: niente storico dei rivali, meriti, stagione o punti di Deriva. Le scelte restano finché la pagina è aperta.
+      1.3.55 (voce 83): allSel.chi = i nomi scelti dal giocatore; i posti che restano vanno ai sorteggiati (allen.sorte) */
+   let allen = null;
+-  const allSel = { tri: false, giri: false, sei: false, esp: false, chi: [] };
++  const allSel = { tri: false, giri: false, sei: false, esp: false, chi: [], vento: "caso", giorn: "caso" };
++  /* 1.4.40 (Ale, 14 dic 2026): nell'allenamento si scelgono la forza del vento e la giornata. «a caso» = come prima, nessun numero a caso in piu'; il vento leggero
++     pesca 6-8 nodi solo quando lo si sceglie. Con una scelta diversa da «a caso» il tempo non vale per il record. Col vento leggero la giornata «mare» diventa «leggero» (giornataPesca) */
++  const ALL_SCELTE2 = [["vento", "Vento", [["caso", "a caso"], ["leggero", "leggero"], ["10", "10 nodi"], ["12", "12 nodi"]]], ["giorn", "Giornata", [["caso", "a caso"], ["oggi", "oggi"], ["gira", "gira"], ["mare", "mare"], ["terra", "terra"]]]];
++  const allScelto = () => allSel.vento !== "caso" || allSel.giorn !== "caso";
+   const ALL_SCELTE = [["tri", "Percorso", "bastone", "triangolo"], ["giri", "Penalità", "sul punteggio", "giri"], ["sei", "Barche in acqua", "4", "6"], ["esp", "Rivali", "principianti", "esperti"]];
+   const allKey = (tri, nBarche) => "ra." + (tri ? "t" : "b") + nBarche;
+   const allRecord = () => [[false, 4], [false, 6], [true, 4], [true, 6]].filter(([t, n]) => progress.best[allKey(t, n)]).length;
+   function allNuovo(){ // nuovi rivali e nuovo vento; percorso e penalità si cambiano senza risorteggiare
+     const T = torNuovo(null, allSel.sei ? 5 : AV_N, allSel.esp ? "esperti" : "principianti");
+-    T.all = true; T.n = 1; T.regate = [T.regate[0]]; T.sorte = T.av; return allScelti(T);
++    T.all = true; T.n = 1; T.regate = [T.regate[0]]; T.tws0 = T.regate[0].tws; T.sorte = T.av; return allScelti(T);
+   }
+   function allScelti(T){ // mette in acqua i rivali scelti, senza toccare il vento: chi c'era già resta com'è (1.4.15: il carattere è della persona); senza scelte nessun numero a caso
+     const n = T.sorte.length, v = [...T.av, ...T.sorte];
+@@ -2463,16 +2467,21 @@
+   }
+   function allApri(){ allen = allNuovo(); allMostra(); }
+   function allMostra(){
+-    Object.assign(allen.regate[0], { tri: allSel.tri, giri: allSel.giri });
++    if (allSel.vento === "leggero" && !allen.twsL) allen.twsL = 6 + Math.floor(Math.random() * 3);
++    Object.assign(allen.regate[0], { tri: allSel.tri, giri: allSel.giri, tws: allSel.vento === "caso" ? allen.tws0 : allSel.vento === "leggero" ? allen.twsL : +allSel.vento, giorn: allSel.giorn === "caso" ? undefined : allSel.giorn, scelto: allScelto() });
+     const best = progress.best[allKey(allSel.tri, allen.av.length + 1)], chiudi = () => $("torDlg").close();
+-    const righe = ALL_SCELTE.map(([k, nome, a, b]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${[a, b].map((t, j) => `<button data-all="${k}" data-v="${j}" aria-pressed="${allSel[k] === !!j}">${t}</button>`).join("")}</div></div>`).join("");
++    const righe = ALL_SCELTE.map(([k, nome, a, b]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${[a, b].map((t, j) => `<button data-all="${k}" data-v="${j}" aria-pressed="${allSel[k] === !!j}">${t}</button>`).join("")}</div></div>`).join("")
++      + ALL_SCELTE2.map(([k, nome, L]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${L.map(([v, t]) => `<button data-all2="${k}" data-v="${v}" aria-pressed="${allSel[k] === v}">${t}</button>`).join("")}</div></div>`).join("");
++    const g0 = allen.regate[0], nota = g0.giorn === "mare" && g0.tws <= 8 ? " Col vento leggero la giornata di mare diventa una giornata leggera." : "";
+     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Allenamento</h2><span></span></div>
+       <p>Una regata sola, come quelle del torneo: stesso vento con raffiche e salti, vele che si tolgono il vento, stesse regole. Non entra in nessuna classifica.</p>${righe}
+-      <p>Vento di ${allen.regate[0].tws} nodi. Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.map((a, i) => avNomeBarca(allen, i)).join(", ")}.</p>
+-      <p class="tor-leg" id="allRec">${best ? "Il tuo record con questo percorso e queste barche: " + fmtTime(best) + "." : "Nessun record ancora con questo percorso e queste barche."} Un tempo con penalità sul punteggio non vale per il record.</p>
++      <p>Vento di ${allen.regate[0].tws} nodi${allSel.vento === "caso" ? ", sorteggiato" : ""}.${nota} Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.map((a, i) => avNomeBarca(allen, i)).join(", ")}.</p>
++      <p class="tor-leg" id="allRec">${best ? "Il tuo record con questo percorso e queste barche: " + fmtTime(best) + "." : "Nessun record ancora con questo percorso e queste barche."} Un tempo con penalità sul punteggio${allScelto() ? ", o con vento o giornata scelti," : ""} non vale per il record.</p>
+       <div class="row"><button class="primary" id="allGo">Corri la regata</button><button id="allScegli">Scegli i rivali</button><button id="torRivali">I rivali</button><button id="allMenu">Chiudi</button></div>`;
+     $("torBody").querySelectorAll("[data-all]").forEach(b => b.onclick = () => { const k = b.dataset.all, v = b.dataset.v === "1"; if (allSel[k] === v) return;
+       allSel[k] = v; if (k === "sei" || k === "esp") allen = allNuovo(); allMostra(); $("torBody").querySelector(`[data-all="${k}"][data-v="${+v}"]`).focus(); });
++    $("torBody").querySelectorAll("[data-all2]").forEach(b => b.onclick = () => { const k = b.dataset.all2, v = b.dataset.v; if (allSel[k] === v) return;
++      allSel[k] = v; allMostra(); $("torBody").querySelector(`[data-all2="${k}"][data-v="${v}"]`).focus(); });
+     $("allScegli").onclick = () => allScegliMostra();
+     $("torRivali").onclick = () => torSchedeMostra(allen, "");
+     $("allMenu").onclick = chiudi;
+@@ -2496,14 +2505,14 @@
+   function allArrivo(){ // il giocatore ha finito: risultato come nel torneo, e il record del tempo
+     const me = R.boats[0], n = R.boats.length, bk = allKey(R.tri, n), prev = progress.best[bk], tot = me.fin !== null ? Math.round(me.fin) : 0;
+     const p = torPunti(R.boats.map(b => ({ fin: b.fin !== null && !b.dsq ? b.fin : null, pp: b.pp || 0 })))[0], pt = " In un torneo: " + fmtPt(p) + (p === 1 ? " punto." : " punti.");
+-    const vale = me.fin !== null && !me.dsq && !me.pp, nuovo = vale && (!prev || tot < prev);
++    const scelto = !!(tor && tor.regate[0] && tor.regate[0].scelto), vale = me.fin !== null && !me.dsq && !me.pp && !scelto, nuovo = vale && (!prev || tot < prev);
+     if (nuovo) progress.best[bk] = tot;
+     R.recNuovo = nuovo && !!prev; progress.done.ra = true; saveProgress();
+     $("rDone").hidden = false; $("hint").hidden = true;
+     $("rDoneText").textContent = me.dsq ? "Squalificato: non hai fatto i giri di penalità (regole 44.2 e 60.5)." + pt + " Il tempo non vale per il record."
+       : me.fin === null ? "Non sei arrivato entro la finestra d'arrivo." + pt
+       : (1 + R.boats.filter(b => !b.me && b.fin !== null && !b.dsq && b.fin < me.fin).length) + "° su " + n + " in " + fmtTime(tot) + "." + (me.pp ? " Penalità sul punteggio: +" + fmtPt(me.pp) + "." : R.need ? " Giri di penalità fatti: " + R.need + "." : "") + pt
+-        + (me.pp ? " Con una penalità sul punteggio il tempo non vale per il record." : nuovo && prev ? " Nuovo record!" : prev ? " Record: " + fmtTime(prev) + "." : "");
++        + (me.pp ? " Con una penalità sul punteggio il tempo non vale per il record." : scelto ? " Con vento o giornata scelti il tempo non vale per il record." : nuovo && prev ? " Nuovo record!" : prev ? " Record: " + fmtTime(prev) + "." : "");
+   }
+ 
+   // ---- schede dei rivali (1.2.30, docs/PROPOSTA-SCHEDA-RIVALI.md): solo fatti dei risultati del torneo, memoria solo mostrata ----
+diff --git a/tests/collaudo_allenamento_vento.py b/tests/collaudo_allenamento_vento.py
+new file mode 100644
+index 0000000..3af1098
+--- /dev/null
++++ b/tests/collaudo_allenamento_vento.py
+@@ -0,0 +1,63 @@
++# Vento e giornata scelti nell'allenamento (1.4.40, Ale 14 dic 2026). Soglie scritte prima di provarlo.
++#   V1 le 20 combinazioni (vento: a caso, leggero, 10, 12 x giornata: a caso, oggi, gira, mare, terra) cliccate nel riquadro: forza del vento e giornata della regata
++#      sono quelle scelte (leggero: 6-8 nodi; leggero + mare: giornata «leggero»; a caso: 10 o 12 o 6-8, giornata qualunque); lato forte solo a 8 nodi o meno; 20 su 20
++#   V2 il riquadro a 1360x650 senza eccesso in tutte le 20 combinazioni, la nota «mare diventa leggera» compresa
++#   V3 record: con vento o giornata scelti un arrivo valido non cambia il record e il testo lo dice; con tutto «a caso» il record cambia come prima
++#   V4 0 errori della pagina
++# «A caso» identico a prima: lo controllano A1 di collaudo_allenamento.py (allenamento contro torneo, al bit) e i confronti al bit dei tornei.
++# Uso: python tests/collaudo_allenamento_vento.py   (BROWSER=firefox per Firefox; GIOCO=file per provare una copia del gioco)
++import asyncio, os, pathlib, sys
++from playwright.async_api import async_playwright
++ROOT = pathlib.Path(__file__).resolve().parents[1]
++BASE = pathlib.Path(os.environ.get("GIOCO", ROOT / "index.html")).as_uri()
++BR = os.environ.get("BROWSER", "chromium")
++bad, casi = [], {}
++def chk(parte, ok, m):
++    casi[parte] = casi.get(parte, 0) + 1
++    print(("OK   " if ok else "FALLITO ") + m, flush=True)
++    if not ok: bad.append(m)
++VENTI = ["caso", "leggero", "10", "12"]; GIORNI = ["caso", "oggi", "gira", "mare", "terra"]
++DLG = "() => { const d = document.getElementById('torDlg'), q = d.getBoundingClientRect(); return Math.max(d.scrollHeight - d.clientHeight, d.scrollWidth - d.clientWidth, q.bottom - innerHeight, -q.top, document.documentElement.scrollHeight - innerHeight); }"
++async def pagina(b):
++    ctx = await b.new_context(viewport={"width": 1360, "height": 650}); pg = await ctx.new_page(); errs = []
++    pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
++    await pg.goto(BASE + "#collaudo"); await pg.wait_for_timeout(400)
++    await pg.evaluate("() => { localStorage.clear(); localStorage.setItem('scuolaVelaLivello', 'deriva'); }"); await pg.reload(); await pg.wait_for_timeout(400)
++    await pg.evaluate("() => { __sv.lungo = true; }")   # con #collaudo le regate lunghe sono spente: la giornata e il lato forte ci sono solo li'
++    return ctx, pg, errs
++async def main():
++    async with async_playwright() as p:
++        b = await getattr(p, BR).launch(); errs_tot = []
++        for v in VENTI:
++            for g in GIORNI:
++                ctx, pg, errs = await pagina(b)
++                await pg.click("#goAll"); await pg.wait_for_timeout(200)
++                await pg.click(f"[data-all2='vento'][data-v='{v}']"); await pg.click(f"[data-all2='giorn'][data-v='{g}']"); await pg.wait_for_timeout(150)
++                ecc = await pg.evaluate(DLG); testo = await pg.inner_text("#torBody")
++                await pg.click("#allGo"); await pg.wait_for_timeout(600)
++                r = await pg.evaluate("() => ({ tws: Math.round(env.tws * KN * 10) / 10, giornata, lato: campo ? campo.lato : null })")
++                tws, gi = r["tws"], r["giornata"]
++                ok_t = (tws in (6, 7, 8, 10, 12)) if v == "caso" else (6 <= tws <= 8) if v == "leggero" else tws == int(v)
++                atteso = None if g == "caso" else ("leggero" if g == "mare" and tws <= 8 else g)
++                ok_g = (gi in ("gira", "mare", "terra", "oggi", "leggero")) if atteso is None else gi == atteso
++                ok_l = (r["lato"] != 0) == (tws <= 8.5)
++                nota = "diventa una giornata leggera" in testo
++                ok_n = nota == (g == "mare" and v == "leggero")
++                chk("V1", ok_t and ok_g and ok_l and ok_n, f"V1 vento {v}, giornata {g}: {tws} nodi, giornata «{gi}», lato {r['lato']}, nota {nota}")
++                chk("V2", ecc <= 0, f"V2 vento {v}, giornata {g}: eccesso del riquadro {ecc} px")
++                errs_tot += errs; await ctx.close()
++        # V3 record
++        for v, g, cambia in (("10", "caso", False), ("caso", "terra", False), ("caso", "caso", True)):
++            ctx, pg, errs = await pagina(b)
++            await pg.click("#goAll"); await pg.wait_for_timeout(200)
++            await pg.click(f"[data-all2='vento'][data-v='{v}']"); await pg.click(f"[data-all2='giorn'][data-v='{g}']"); await pg.wait_for_timeout(100)
++            await pg.click("#allGo"); await pg.wait_for_timeout(500)
++            r = await pg.evaluate("() => { const me = R.boats[0]; me.fin = 300; me.dsq = false; me.pp = 0; const prima = JSON.stringify(progress.best); allArrivo(); return [prima, JSON.stringify(progress.best), document.getElementById('rDoneText').textContent]; }")
++            ok = (r[0] != r[1]) == cambia and (("non vale per il record" in r[2]) != cambia)
++            chk("V3", ok, f"V3 vento {v}, giornata {g}: record prima {r[0]}, dopo {r[1]}; «{r[2]}»")
++            errs_tot += errs; await ctx.close()
++        chk("V4", not errs_tot, f"V4 errori della pagina: {errs_tot[:2]}")
++        await b.close()
++    if any(casi.get(k, 0) == 0 for k in ("V1", "V2", "V3", "V4")): print("ESITO: NON VALIDA (una parte senza casi)"); sys.exit(1)
++    print("ESITO: " + ("OK" if not bad else f"FALLITO ({len(bad)})")); sys.exit(1 if bad else 0)
++asyncio.run(main())
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 3ad96b9..bad5dde 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -212,6 +212,7 @@ TESTS=(
+     "collaudo_registrazioni_ricche.py (registrazioni più ricche, voce 55)|py|chiaro|1||collaudo_registrazioni_ricche.py"
+     "collaudo_ritiro_provvisorio.py (ritiro provvisorio, voci 41 e 6)|py|chiaro|1||collaudo_ritiro_provvisorio.py"
+     "collaudo_allenamento.py (allenamento, voce 36)|py|chiaro|1||collaudo_allenamento.py"
++    "collaudo_allenamento_vento.py (vento e giornata scelti nell'allenamento, 1.4.40)|py|chiaro|0||collaudo_allenamento_vento.py"
+     "collaudo_layline.py (torneo lungo, voce 66c)|py|chiaro|1||collaudo_layline.py --lungo"
+     "collaudo_pannello.py (1360x768)|py|chiaro|0||collaudo_pannello.py 1360 768"
+     "collaudo_fasce.py|py|chiaro|0||collaudo_fasce.py"
