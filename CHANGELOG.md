@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.42 — Rivali misti nell'allenamento (voce 186, 14 dicembre 2026)
+
+- **Perché:** Ale, 14 dic: «nell'allenamento puoi inserire avversari misti come sarà realmente nel gioco? non una opzione ma che sia così e basta. così mandiamo registrazioni su regate utili»; «fa' in modo che vengano scelti a caso». Proposta: `docs/PROPOSTA-ALLENAMENTO-MISTI.md`.
+- **Cosa cambia:** nell'allenamento ogni rivale è esperto o principiante a sorte, metà e metà, ognuno per conto suo (ipotesi nostra); il pulsante «Rivali: principianti / esperti» non c'è più; la riga degli avversari dice chi è esperto; il file della regata scrive il livello accanto a ogni barca e «avversari=misti». Il livello di chi è in acqua resta suo cambiando percorso o barche scelte.
+- **Nel codice:** i cinque punti che leggevano il livello della regata (`CALI_VISTA`, `LATO_VEDE`, `T_COP`, `k114`, `T_MIN_CEDO`) leggono quello della barca (`espB`), che c'è solo nell'allenamento; torneo, stagioni, finale, Scuola usano quello della regata come prima. `__sv.misti` (solo `#collaudo`): `"esperti"`/`"principianti"` forza un livello per tutti con la strada nuova, `false` torna com'era.
+- **Collaudi:** `collaudo_allenamento.py` A1, A2, A6, A7 forzano il livello con `__sv.misti` (prima col pulsante); A5 non clicca più il pulsante; parte nuova A8 (M3, M4 della proposta).
+
 ## 1.4.41 — Allenamento: «oggi» si chiama «oscilla», e leggero + mare non si sceglie (Ale, 14 dic: «Cosa significa giornata "oggi"?», «se clicco una cosa non deve essere selezionabile un'altra voce da accoppiare»)
 
 - **Cosa cambia (`js/regate.js`, `index.html`):** la scritta del pulsante «oggi» diventa «oscilla» (il valore interno resta `oggi`: era il nostro nome per il vento di prima delle giornate). Le combinazioni che il gioco non ha non si scelgono: col vento leggero il pulsante «mare» è spento, con «mare» lo è «leggero» (col vento leggero la giornata di mare diventa la giornata leggera); passandoci sopra, il perché. Con vento a caso e «mare», se il sorteggio aveva dato 6-8 nodi esce 10 o 12. Tolta la nota della 1.4.40.

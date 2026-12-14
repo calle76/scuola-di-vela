@@ -50,7 +50,7 @@ Senza finire il torneo non si passa mai. Ripetere una cosa senza migliorare non 
 
 **Rivali (1.3.56) [fatto]:** in Deriva guardano prima di virare e di partire: con una barca sulla strada aspettano, al massimo 4 s per la virata e mai oltre lo sparo.
 
-**L'allenamento (1.3.51) [fatto]:** in Deriva, al posto delle regate dei salti e dei giri (che restano nel codice per gli esercizi delle lezioni), una regata singola come quelle del torneo, con scelta di percorso, penalità, barche (4 o 6) e livello dei rivali; dalla 1.3.55 i rivali si possono scegliere dalla lista dei 20 (i posti liberi si sorteggiano); salva solo il record del tempo per percorso e numero di barche. `PROPOSTA-ALLENAMENTO.md`.
+**L'allenamento (1.3.51) [fatto]:** in Deriva, al posto delle regate dei salti e dei giri (che restano nel codice per gli esercizi delle lezioni), una regata singola come quelle del torneo, con scelta di percorso, penalità, barche (4 o 6) e livello dei rivali; dalla 1.3.55 i rivali si possono scegliere dalla lista dei 20 (i posti liberi si sorteggiano); salva solo il record del tempo per percorso e numero di barche. `PROPOSTA-ALLENAMENTO.md`. Dalla 1.4.42 (voce 186) i rivali sono **misti**: ogni rivale è esperto o principiante a sorte, metà e metà, e non si sceglie più.
 
 **I cali di vento (1.4.2 allenamento, 1.4.7 torneo) [fatto]:** nelle regate lunghe, oltre alle raffiche, ci sono zone di vento più debole (chiazze chiare, dal 10 al 20% in meno nel mezzo, stima nostra). Dalla 1.4.7 anche nel torneo: i rivali li attraversano senza regole per evitarli, perché nessuna regola provata li faceva andare più forte (voce 137, `PROPOSTA-VENTO-SUL-CAMPO.md` §17).
 

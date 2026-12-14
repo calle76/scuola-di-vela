@@ -8,6 +8,9 @@
 #     con una penalità sul punteggio o la squalifica il record non cambia; lasciato a metà non cambia niente
 #  A5 riquadro e menu di Deriva a 1360x650 e 1360x768 senza eccesso, pagina senza #collaudo, 0 errori; nel menu niente regate dei salti e dei giri; Ricomincia e Cambia vento ci sono
 #  A6 (1.3.54) la registrazione scrive il livello vero: avversari= della regata in corso, non quello del menu: allenamento, torneo e regata della Scuola x i due livelli (nella Scuola è quello del menu), coi due livelli del menu
+#  A8 (1.4.42, voce 186, docs/PROPOSTA-ALLENAMENTO-MISTI.md) rivali misti, come gioca chi gioca (nessun livello forzato): M3 1000 allenamenti nuovi, esperti fra il 47 e il 53%,
+#     con 3 e 5 rivali visti tutti i casi da 0 a n esperti; M4 20 regate aperte: livello di ogni barca uguale a quello del rivale, scritto nella registrazione, «avversari=misti»;
+#     il pulsante del livello non c'è e la riga degli avversari dice chi è esperto. Dalla 1.4.42 A1, A2, A6, A7 forzano un livello uguale per tutti con __sv.misti
 #  A7 (1.3.55, voce 83) scegliere i rivali: S1 40 scelte a caso in acqua (nomi, numero, tratti), S3 16 regate col pilota, S4 cosa si salva, S5 riquadri a 1360x650 e 768 con mouse e tastiera, S6 vento e passaggio da 6 a 4
 # Uso: python tests/collaudo_allenamento.py   (BROWSER=firefox per Firefox; --lungo: A2 con le regate lunghe, come chi gioca; A1 A2 A4 A5 A6 A7: solo quelle parti)
 import asyncio, json, os, pathlib, sys
@@ -16,7 +19,7 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = (ROOT / "index.html").as_uri()
 BR = os.environ.get("BROWSER", "chromium")
-SOLO = [a for a in sys.argv[1:] if a in ("A1", "A2", "A4", "A5", "A6", "A7")]   # solo queste parti
+SOLO = [a for a in sys.argv[1:] if a in ("A1", "A2", "A4", "A5", "A6", "A7", "A8")]   # solo queste parti
 LUNGO = "--lungo" in sys.argv
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
@@ -30,7 +33,7 @@ async def pagina(b, url=BASE + "#collaudo", h=650):
     pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
     await pg.goto(url); await pg.wait_for_timeout(300); return ctx, pg, errs
 # una regata intera col pilota, anche dopo il mio arrivo finché ci sono barche in acqua; stessa apertura (stesso seme subito prima di startRace) per allenamento e torneo
-CORRI = """([tri, giri, sei, seme, come]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.store = 'scuolaVelaSim.v1'; __seed(seme); allSel.tri = tri; allSel.giri = giri; allSel.sei = sei; allSel.esp = seme % 2 === 0;
+CORRI = """([tri, giri, sei, seme, come]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.store = 'scuolaVelaSim.v1'; __seed(seme); allSel.tri = tri; allSel.giri = giri; allSel.sei = sei; allSel.esp = seme % 2 === 0; sv.misti = allSel.esp ? 'esperti' : 'principianti'; /* 1.4.42 (voce 186): il livello uguale per tutti si forza da qui */
   const T = allNuovo(); Object.assign(T.regate[0], { tri, giri });
   if (come === "torneo"){ const g = T.regate[0], k = (tri ? 1 : 0) + (giri ? 2 : 0), n = T.av.length + 1;
     delete T.all; T.n = 5; T.regate = [0, 1, 2, 3, 4].map(() => ({ wind: g.wind, tws: g.tws })); T.ris = Array.from({ length: k }, () => Array.from({ length: n }, (_, i) => ({ fin: 200 + i, pp: 0 })));
@@ -46,7 +49,7 @@ CORRI = """([tri, giri, sei, seme, come]) => { const sv = __sv, dt = 1 / 60; sv.
 async def corsa(b, *a):
     ctx, pg, errs = await pagina(b); r = await pg.evaluate(CORRI, list(a)); await ctx.close(); return r, errs
 # scelte a caso dal riquadro, coi clic; naz: solo nazionali
-SCEGLI = """([seme, sei, esp, quanti, naz]) => { __seed(seme); Object.assign(allSel, { tri: seme % 2 === 0, giri: seme % 3 === 0, sei, esp, chi: [] }); allApri(); const vento0 = JSON.stringify(allen.regate), sorte = allen.av.map(a => a.nome);
+SCEGLI = """([seme, sei, esp, quanti, naz]) => { __seed(seme); Object.assign(allSel, { tri: seme % 2 === 0, giri: seme % 3 === 0, sei, esp, chi: [] }); __sv.misti = esp ? 'esperti' : 'principianti'; allApri(); const vento0 = JSON.stringify(allen.regate), sorte = allen.av.map(a => a.nome);
   document.getElementById("allScegli").click(); const pool = (naz ? RIVALI_NAZIONALE : [...RIVALI_ZONALE, ...RIVALI_NAZIONALE]).map(x => x[0]), chi = [];
   while (chi.length < quanti){ const x = pool.splice(Math.floor(Math.random() * pool.length), 1)[0]; chi.push(x); document.querySelector(`[data-chi="${x}"]`).click(); }
   const bloccati = document.querySelectorAll("[data-chi]:disabled").length; document.getElementById("allFatto").click();
@@ -140,9 +143,9 @@ async def main():
         for c in range(16) if not SOLO or "A2" in SOLO else ():
             tri, giri, sei, esp = [bool(c >> j & 1) for j in range(4)]
             ctx, pg, errs = await pagina(b)
-            await pg.evaluate("([s, l]) => { __sv.fast(0); __sv.store = 'scuolaVelaSim.v1'; __sv.lungo = l; __sv.skipBrief = true; livello = 'deriva'; showMenu(); __seed(s); }", [5201 + c, LUNGO])
+            await pg.evaluate("([s, l, e]) => { __sv.fast(0); __sv.store = 'scuolaVelaSim.v1'; __sv.lungo = l; __sv.skipBrief = true; livello = 'deriva'; showMenu(); __seed(s); __sv.misti = e ? 'esperti' : 'principianti'; }", [5201 + c, LUNGO, esp])
             await pg.evaluate("document.getElementById('goAll').click()")
-            for k, v in (("tri", tri), ("giri", giri), ("sei", sei), ("esp", esp)): await pg.evaluate("([k, v]) => document.querySelector(`[data-all=\"${k}\"][data-v=\"${v}\"]`).click()", [k, int(v)])
+            for k, v in (("tri", tri), ("giri", giri), ("sei", sei)): await pg.evaluate("([k, v]) => document.querySelector(`[data-all=\"${k}\"][data-v=\"${v}\"]`).click()", [k, int(v)])
             liv = await pg.evaluate("() => allen.liv")
             # apertura e corsa in un solo evaluate
             r = await pg.evaluate("""() => { document.getElementById("allGo").click(); const sv = __sv, R = sv.R, me = R.boats[0], dt = 1 / 60; let n = 0;
@@ -160,7 +163,7 @@ async def main():
         ctx, pg, errs = await pagina(b)
         r6 = await pg.evaluate("""() => { const sv = __sv, out = []; sv.fast(0); sv.skipBrief = true; const L = ["principianti", "esperti"], leggi = () => /avversari=(\\w+)/.exec(sesSet())[1];
           for (const menu of L) for (const vero of L){ opt.aiLevel = menu;
-            allSel.esp = vero === "esperti"; allen = allNuovo(); openItem(["r", "a"]); out.push(["allenamento", menu, vero, leggi()]); showMenu();
+            allSel.esp = vero === "esperti"; sv.misti = vero; allen = allNuovo(); openItem(["r", "a"]); out.push(["allenamento", menu, vero, leggi()]); showMenu();
             tor = progress.torneo = torNuovo(null, 3, vero); openItem(["r", "t"]); out.push(["torneo", menu, vero, leggi()]); R.torOk = true; delete progress.torneo; tor = null; showMenu();
             openItem(["r", 0]); out.push(["scuola", menu, menu, leggi()]); showMenu(); }
           opt.aiLevel = "esperti"; out.push(["menu", "esperti", "esperti", leggi()]); return out; }""")
@@ -168,6 +171,21 @@ async def main():
         await ctx.close()
         # ---- A7 ----
         if not SOLO or "A7" in SOLO: await a7(b)
+        # ---- A8 ----
+        if not SOLO or "A8" in SOLO:
+            ctx, pg, errs = await pagina(b)
+            r8 = await pg.evaluate("""() => { const sv = __sv; sv.fast(0); sv.skipBrief = true; sv.store = 'scuolaVelaSim.v1'; __seed(8601); sv.misti = null; let esp = 0, tot = 0; const casi = { 3: new Set(), 5: new Set() };
+              for (let k = 0; k < 1000; k++){ allSel.sei = k % 2 === 1; allSel.chi = []; const T = allNuovo(), e = T.av.filter(a => a.liv === "esperti").length; esp += e; tot += T.av.length; casi[T.av.length].add(e);
+                if (!T.av.every(a => a.liv === "esperti" || a.liv === "principianti")) return { rotto: k }; }
+              const reg = []; for (let k = 0; k < 20; k++){ allSel.sei = k % 2 === 1; __seed(8700 + k); allApri(); const pul = document.querySelectorAll('[data-all="esp"]').length, riga = document.getElementById("torBody").textContent;
+                document.getElementById("allGo").click(); sv.run(1 / 60, 1); /* la registrazione si apre al primo passo */ const B = sv.R.boats.slice(1), sit = (typeof ses !== "undefined" && ses.sit) || "", set = sesSet();
+                reg.push({ pul, uguali: B.every((b, i) => b.liv && b.liv === allen.av[i].liv), scritto: B.every(b => sit.includes(b.liv === "esperti" ? "esperto" : "principiante")), misti: /avversari=misti/.test(set), riga: /esperto|principiante/.test(riga) && /a sorte/.test(riga) }); showMenu(); }
+              return { esp, tot, c3: [...casi[3]].sort(), c5: [...casi[5]].sort(), reg }; }""")
+            q8 = r8["esp"] / r8["tot"]
+            chk("A8", 0.47 <= q8 <= 0.53 and r8["c3"] == [0, 1, 2, 3] and r8["c5"] == [0, 1, 2, 3, 4, 5] and not errs, f"A8 M3 esperti {r8['esp']} su {r8['tot']} ({q8:.3f}, soglia 0,47-0,53); con 3 rivali {r8['c3']}, con 5 {r8['c5']}; errori {errs[:1]}")
+            g = r8["reg"]
+            chk("A8", len(g) == 20 and all(x["uguali"] and x["scritto"] and x["misti"] and x["riga"] and x["pul"] == 0 for x in g) and not errs, f"A8 M4 regate con livello in acqua, nella registrazione e nella riga, senza pulsante: {sum(x['uguali'] and x['scritto'] and x['misti'] and x['riga'] and x['pul'] == 0 for x in g)} su {len(g)}; primo {g[0] if g else None}; errori {errs[:1]}")
+            await ctx.close()
         # ---- A4 ----
         ctx, pg, errs = await pagina(b)
         r = await pg.evaluate("""() => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.store = 'scuolaVelaSim.v1'; sv.skipBrief = true; __seed(77);
@@ -202,7 +220,7 @@ async def main():
                 DLG = "() => { const d = document.getElementById('torDlg'), q = d.getBoundingClientRect(); return [d.scrollHeight - d.clientHeight, d.scrollWidth - d.clientWidth, Math.max(0, q.bottom - innerHeight), Math.max(0, -q.top)]; }"
                 e1 = await pg.evaluate(ECC); voci = await pg.evaluate("() => [...document.querySelectorAll('#menu [data-r]')].length"); st = await pg.inner_text("#goAll .state")
                 await pg.click("#goAll"); await pg.wait_for_timeout(200); peggio = await pg.evaluate(DLG)
-                await pg.click("[data-all='tri'][data-v='1']"); await pg.click("[data-all='giri'][data-v='1']"); await pg.click("[data-all='sei'][data-v='1']"); await pg.click("[data-all='esp'][data-v='1']"); await pg.wait_for_timeout(150)
+                await pg.click("[data-all='tri'][data-v='1']"); await pg.click("[data-all='giri'][data-v='1']"); await pg.click("[data-all='sei'][data-v='1']"); await pg.wait_for_timeout(150)   # 1.4.42 (voce 186): il pulsante del livello non c'è più
                 d2 = await pg.evaluate(DLG); rec = await pg.inner_text("#allRec")
                 nomi = await pg.evaluate("() => allen.av.map(a => a.nome).join()")
                 await pg.click("#torRivali"); await pg.wait_for_timeout(150); sch = await pg.locator(".tor-sch").count(); await pg.click("#torIndietro"); await pg.wait_for_timeout(150)
@@ -220,6 +238,6 @@ async def main():
         await b.close()
     print("casi per parte:", casi)
     if fail: print(f"ESITO: FALLITO ({len(fail)})"); sys.exit(1)
-    if any(casi.get(k, 0) == 0 for k in (SOLO or ("A1", "A2", "A4", "A5", "A6", "A7"))): print("ESITO: NON VALIDA (una parte senza casi)"); sys.exit(1)
+    if any(casi.get(k, 0) == 0 for k in (SOLO or ("A1", "A2", "A4", "A5", "A6", "A7", "A8"))): print("ESITO: NON VALIDA (una parte senza casi)"); sys.exit(1)
     print("ESITO: OK"); sys.exit(0)
 asyncio.run(main())

@@ -36,3 +36,12 @@ Collaudi da adattare dicendolo: `collaudo_allenamento.py` e `collaudo_allenament
 - Un principiante in mezzo agli esperti segue la sua guida da principiante anche alla boa: niente regole nuove fra livelli diversi.
 
 **Versione:** 1.4.42. Sonnet basta per il codice, Opus per il controllo M2. Lavoro: mezza sessione.
+
+## Esito (14 dicembre 2026, 1.4.42)
+
+- **M1 passa:** polare e raffiche identici carattere per carattere, `impronta1b.js` 25 corse identiche; giro mirato su GitHub con la patch (Chromium e Firefox): torneo (4 modi), storico dei rivali, Coach, freccia, avversari di Deriva, partenze, allenamento, vento dell'allenamento, versione del torneo: 18 esiti OK. Nel collaudo delle partenze la riga informativa «criteri della partenza» è FALLITO in Chromium (esperti 1,7% di richiami contro 0%): **uguale col gioco senza patch** (giro del 14 dic, solo partenze), quindi c'era già.
+- **M2 passa:** con `__sv.misti` forzato, allenamento identico alla 1.4.41 (tag, livello col pulsante) 40 regate su 40 (semi 9101-9120, due livelli).
+- **M3 passa:** 1000 allenamenti, esperti 2058 su 4000 (51,4%, soglia 47-53%); con 3 rivali visti 0-3 esperti, con 5 visti 0-5.
+- **M4 passa:** 20 regate su 20 col livello in acqua uguale al rivale, scritto nella registrazione e nella riga degli avversari, senza pulsante, «avversari=misti».
+- **M5 passa:** pannello e riquadro a 1360x650 e 768 senza eccessi (A5), in Chromium e Firefox.
+- **Errore del metro, corretto:** la prima M4 dava 0 su 20 perché leggeva la registrazione prima del primo passo (si apre lì): ora fa un passo prima di leggere.

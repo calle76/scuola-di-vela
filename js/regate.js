@@ -142,6 +142,12 @@
     return Array.from({ length: n }, (_, k) => ({ x: -30 + k * (60 / Math.max(1, n - 1)), y: yMin + (k % 2) * Math.min(14, yMax - yMin), s: k % 2 ? 1 : -1 }));
   }
   // una sola aggressiva, e solo con gli esperti: quale barca (indice nella flotta), o -1; le altre prudenti o normali
+  /* 1.4.42 (voce 186, docs/PROPOSTA-ALLENAMENTO-MISTI.md): il livello e' della barca (b.liv) dove c'e' (allenamento coi rivali misti); altrove quello della regata, come prima */
+  const espB = b => ((b && b.liv) || (R && R.liv)) === "esperti" ? 1 : 0;
+  /* voce 186: nell'allenamento ogni rivale e' esperto o principiante a sorte, meta' e meta' (ipotesi nostra). MISTI: null = a sorte; "esperti" o "principianti" = tutti
+     cosi' ma con la strada nuova (solo per la misura M2); false = com'era fino alla 1.4.41, col pulsante */
+  let MISTI = null;
+  const livMisto = () => MISTI ? MISTI : Math.random() < 0.5 ? "esperti" : "principianti";
   const sorteggiaAggressiva = (liv, n = AV_N) => liv === "esperti" ? Math.floor(Math.random() * n) : -1;
   const carattere = (k, aggro) => k === aggro ? "aggressiva" : (Math.random() < 0.5 ? "prudente" : "normale");
   const CHAR_TEXT = { prudente: "prudente in partenza", normale: "normale", aggressiva: "aggressiva in partenza" }; // 1.2.35: «sta alla larga» prometteva più del codice (solo 1 s di margine in più, riga di goStart)
@@ -270,7 +276,7 @@
       const b = { me: false, name: look.name, sigla: look.name, S: bs, ctl: { sheet: 0.4, tiller: 0 }, info: null, wake: [], wakeT: 0, leg: 0, ocs: false, pen: 0, fin: null,
                   prevWY: spot.y, rOff: Math.random() * 6, ai: aiParams(liv), side: 1, boardT: 0, boardMax: 40, startX: slots[k] + (Math.random() - 0.5) * 6,
                   char: carattere(k, aggro) };
-      if (rc.tor) Object.assign(b, { ai: { ...tor.av[k].ai }, char: tor.av[k].char, name: avNome(tor, k), etich: tor.av[k].nome ? cognome(tor.av[k].nome) : look.name }); // nel torneo la flotta resta la stessa per tutta la serie; 1.2.33: col nome, in acqua il cognome
+      if (rc.tor) Object.assign(b, { ai: { ...tor.av[k].ai }, char: tor.av[k].char, ...(tor.av[k].liv ? { liv: tor.av[k].liv } : {}), /* 1.4.42 (voce 186) */ name: avNome(tor, k), etich: tor.av[k].nome ? cognome(tor.av[k].nome) : look.name }); // nel torneo la flotta resta la stessa per tutta la serie; 1.2.33: col nome, in acqua il cognome
       b.info = step(bs, b.ctl, env, 0); bs.dispBoom = bs.boomSide * bs.boom;
       R.boats.push(b);
     });
@@ -414,7 +420,7 @@
       return av > 0 && av < vista && lat < g.r * 0.7; });
   }
   function caloDavanti(b, twd, ai){
-    const v = CALI_VISTA[R && R.liv === "esperti" ? 1 : 0];
+    const v = CALI_VISTA[espB(b)];
     return caloSu(b.S, twd - b.side * ai.up, v) && !caloSu(b.S, twd + b.side * ai.up, v);
   }
   /* voce 178 (1.4.30; §20-§23 di docs/PROPOSTA-VENTO-SUL-CAMPO.md): al primo bordo di bolina il rivale sceglie il lato piu' ventoso, indovinandolo con probabilita'
@@ -422,7 +428,7 @@
   let LATO_RIV = true; const LATO_K = 1.5, LATO_VEDE = [0.55, 0.75];
   let LATO2_RIV = true; /* voce 184 (docs/PROPOSTA-VOCE-184.md): la stessa scelta al primo bordo del lato 4 (seconda bolina col cancello); false: come la 1.4.37 */
   function latoScelta(b, ai, twd){
-    b.latoFatto = b.leg; const l = Math.random() < LATO_VEDE[R && R.liv === "esperti" ? 1 : 0] ? campo.lato : -campo.lato; /* §22: chi guarda l'acqua lo indovina con questa probabilita' (ipotesi nostra) */
+    b.latoFatto = b.leg; const l = Math.random() < LATO_VEDE[espB(b)] ? campo.lato : -campo.lato; /* §22: chi guarda l'acqua lo indovina con questa probabilita' (ipotesi nostra) */
     const h = (twd - b.side * ai.up) * D2R, [x0] = toWF(b.S.x, b.S.y), [x1] = toWF(b.S.x + Math.sin(h), b.S.y - Math.cos(h)), verso = Math.sign(x1 - x0);
     if (verso === l) b.boardMax = Math.max(b.boardMax, b.boardT + ai.boardMax * LATO_K); else b.boardMax = Math.min(b.boardMax, b.boardT + 8);
   }
@@ -478,7 +484,7 @@
     const k = b.cop || 0;
     if (k > COP_SOGLIA){ b.cT167 = (b.cT167 || 0) + dt; b.cF167 = 0; } else { b.cF167 = (b.cF167 || 0) + dt; if (b.cF167 > 1){ b.cT167 = 0; b.pog167 = null; } }
     if (b.pog167 !== undefined && b.pog167 !== null){ if (R.t > b.pog167 || k <= COP_SOGLIA){ b.pog167 = null; b.cT167 = 0; return 0; } return POGGIA_COP; }
-    const tr = T_COP[R.liv === "esperti" ? 1 : 0] - (b.char === "prudente" ? 1 : 0);
+    const tr = T_COP[espB(b)] - (b.char === "prudente" ? 1 : 0);
     if ((b.cT167 || 0) < tr || b.boardT <= 4) return 0;
     if (passaggio(b, twd + b.side * ai.up) >= RINVIO_D){ cambiaBordo167(b); b.cT167 = 0; return 1; }
     if (b.cT167 >= tr + 4){ b.pog167 = R.t + 15; return POGGIA_COP; }
@@ -492,25 +498,25 @@
      V114S false: come la 1.4.12 */
   let V114S = true, ZONA_ESP = [4, 9];
   const K114 = { T_AVV: [45, 45], CORSIA: [2, 2], CORSIA_MAX: [4, 4], V_ATT: [3.5, 2.5], T_ISTERESI: [1.5, 3], R_MAN: [1.5, 3], D_GIRA: [1, 1] };
-  const k114 = nome => { const c = R && R.liv === "esperti" ? 1 : 0; if (nome === "PROF_MIN") return c ? ZONA_ESP[0] : 4; if (nome === "PROF_MAX") return c ? ZONA_ESP[1] : 9; const [a, z] = K114[nome]; return a + (z - a) * c; };
+  const k114 = (nome, b) => { const c = espB(b); if (nome === "PROF_MIN") return c ? ZONA_ESP[0] : 4; if (nome === "PROF_MAX") return c ? ZONA_ESP[1] : 9; const [a, z] = K114[nome]; return a + (z - a) * c; };
   function att114(b, w, twd){ /* da v114e: la zona e' un rettangolo davanti al proprio posto; ci si entra dall'angolo dietro a destra (guardando il vento) e si risale piano a dritta;
      nella meta' sinistra o vicino al bordo verso la linea si orza fino a fermarsi. Si rifa' l'entrata solo se spinta oltre 4 lunghezze. Ritorna { dest } o { h, ferma } */
     const s = b.S, L = BOAT.length, [bx, by] = toWF(s.x, s.y), nAv = R.boats.length - 1, passo = nAv > 3 ? 14 : 24, lat = Math.tan((b.ai.up + 4) * D2R);
-    const mezza = Math.min(k114("CORSIA") * passo, k114("CORSIA_MAX") * L) / 2, y0 = k114("PROF_MIN") * L, y1 = k114("PROF_MAX") * L;
+    const mezza = Math.min(k114("CORSIA", b) * passo, k114("CORSIA_MAX", b) * L) / 2, y0 = k114("PROF_MIN", b) * L, y1 = k114("PROF_MAX", b) * L;
     const cx = b.waitX + lat * ((y0 + y1) / 2 - 1.5 * L);
     const dentro = bx >= cx - mezza && bx <= cx + mezza && by >= y0 && by <= y1, lontana = bx < cx - mezza - 4 * L || bx > cx + mezza + 4 * L || by < y0 - 4 * L || by > y1 + 4 * L;
     if (dentro && !b.z114){ b.z114 = true; b.z114n = (b.z114n || 0) + 1; }
     if (lontana) b.z114 = false;
     if (!b.z114){ const [x, y] = fromWF(cx + mezza / 2, y1 - 1); return { dest: { x, y } }; }
-    const ferma = bx < cx || by < y0 + L || s.u * 1.944 > k114("V_ATT");
+    const ferma = bx < cx || by < y0 + L || s.u * 1.944 > k114("V_ATT", b);
     return { h: twd + HOLD_S * (ferma ? 35 : 55), ferma };
   }
   function frena114(b, twd, side){ /* da v114e: chi deve cedere nella zona rallenta invece di girare; la prua per rallentare, o null (si gira come sempre) */
     const o = b.cedeA, s = b.S, L = BOAT.length; b.poggia114 = false; if (!o){ b.fr114 = null; return null; }
     const d = Math.hypot(o.S.x - s.x, o.S.y - s.y);
-    if (d < k114("D_GIRA") * L){ b.fr114 = null; return null; }
+    if (d < k114("D_GIRA", b) * L){ b.fr114 = null; return null; }
     const f = b.fr114;
-    if (!f || f.o !== o) b.fr114 = { o, fino: R.t + k114("T_ISTERESI"), d };
+    if (!f || f.o !== o) b.fr114 = { o, fino: R.t + k114("T_ISTERESI", b), d };
     else { if (R.t > f.fino && d > f.d + 0.2){ b.fr114 = null; return null; } f.d = Math.max(f.d, d); }
     b.poggia114 = Math.abs(s.u) * 1.944 < 0.6; if (b.poggia114) return twd + HOLD_S * 80;
     return twd - side * 45;
@@ -665,7 +671,7 @@
     let sheet = sheetFor(b.info, ai);
     if ((hold && !abbrivio) || irons) sheet = 1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): per prendere abbrivio la vela si regola; con la vela che sbatte la barca dell'1b
                                                   // non supera 2 nodi (sotto 1,1 m/s), non vira mai e scivolava al traverso per minuti, lontano dalla linea
-    if (V114S && ((b.ferma114 && !b.poggia114) || (b.att114 && s.u * 1.944 > k114("V_ATT")))) sheet = 1; /* voce 114 passo 2: in ARRIVO e ATTESA piano, e chi cede frena */
+    if (V114S && ((b.ferma114 && !b.poggia114) || (b.att114 && s.u * 1.944 > k114("V_ATT", b)))) sheet = 1; /* voce 114 passo 2: in ARRIVO e ATTESA piano, e chi cede frena */
     if (b.stacca && b.stacca.piano) sheet = 1; /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
     if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata
     if (s.heel > 22) sheet = Math.min(1, sheet + 0.2);
@@ -723,7 +729,7 @@
   function esceHp(b, desired){
     const c = b.hp114, o = c.o, s = b.S, L = BOAT.length;
     if (o.fin !== null || o.dnf || o.S.capsized || R.t - c.da > SCARTO_MAX || Math.hypot(o.S.x - s.x, o.S.y - s.y) > D_CEDE) return true;
-    if (R.t - c.da < T_MIN_CEDO[R.liv === "esperti" ? 1 : 0]) return false;
+    if (R.t - c.da < T_MIN_CEDO[espB(b)]) return false;
     return (R.t >= 0 && tackOf(b) !== tackOf(o) ? passaggioScafi(b, desired, o) : passaggio(b, desired, o)) >= 2 * L;
   }
   /* 1.4.11 (voce 114, proposta M di docs/PROPOSTA-VOCE-114.md; F181 COLREG 8(b) e 8(d)): anche chi deve cedere ricorda la manovra (b.cm: con chi e da quando).
@@ -737,7 +743,7 @@
     if (o.fin !== null || o.dnf || o.S.capsized) return esci("arrivata");
     if (Math.hypot(rx, ry) > D_CEDE) return esci("lontana");
     if (R.t - c.da > SCARTO_MAX) return esci("tempo massimo");
-    if (R.t - c.da < T_MIN_CEDO[R.liv === "esperti" ? 1 : 0]) return false;
+    if (R.t - c.da < T_MIN_CEDO[espB(b)]) return false;
     const wx = Math.sin(o.S.h * D2R) * o.S.u - Math.sin(s.h * D2R) * s.u, wy = -Math.cos(o.S.h * D2R) * o.S.u + Math.cos(s.h * D2R) * s.u;
     if (rx * wx + ry * wy < 0) return false; /* ancora si avvicinano */
     return (R.t >= 0 && tackOf(b) !== tackOf(o) ? passaggioScafi(b, desired, o) : passaggio(b, desired, o)) >= 2 * L ? esci("passata") : false;
@@ -2137,9 +2143,9 @@
     const tp = S ? stTappa(S) : null, M = Math.random;
     if (tp && S.codice) Math.random = stRnd(S.seme, 200 + S.tappe.indexOf(tp)); // 1.2.37: con un amico venti, carattere e numeri di guida escono dal codice
     try {
-      const liv = S ? S.liv : livS ? livS : opt.aiLevel === "nessuno" ? "principianti" : opt.aiLevel, aggro = sorteggiaAggressiva(liv, tp ? tp.bat[0].length - 1 : nAv); // 1.2.39: al nazionale 5
-      const T = { ver: VERSIONE, liv, n: LUNGO ? TOR_N_LUNGO : TOR_N, lungo: LUNGO, regate: [0, 1, 2, 3].slice(0, LUNGO ? TOR_N_LUNGO : TOR_N).map(() => ({ wind: Math.floor(Math.random() * 8) * 45, tws: tp ? tp.tws : Math.random() < 0.5 ? 10 : 12 })), // 1.2.21: forza del vento sorteggiata
-               av: (tp ? tp.bat[0].slice(1) : torScegli(nAv)).map((nome, k) => ({ nome, ai: aiTratti(liv, S && S.gruppo ? S.gruppo[nome] : rivaleTr(nome)), char: (carattere(k, aggro), carDi(nome, S)) })), ris: [] }; /* 1.4.15 (voce 167 A): il carattere è della persona; il sorteggio di prima si fa ancora, perché i numeri a caso dopo restino gli stessi */
+      const liv = S ? S.liv : livS ? livS : opt.aiLevel === "nessuno" ? "principianti" : opt.aiLevel, aggro = sorteggiaAggressiva(liv === "misti" && MISTI ? MISTI : liv, tp ? tp.bat[0].length - 1 : nAv); // 1.2.39: al nazionale 5
+      const T = { ver: VERSIONE, liv: liv === "misti" && MISTI ? MISTI : liv, n: LUNGO ? TOR_N_LUNGO : TOR_N, lungo: LUNGO, regate: [0, 1, 2, 3].slice(0, LUNGO ? TOR_N_LUNGO : TOR_N).map(() => ({ wind: Math.floor(Math.random() * 8) * 45, tws: tp ? tp.tws : Math.random() < 0.5 ? 10 : 12 })), // 1.2.21: forza del vento sorteggiata
+               av: (tp ? tp.bat[0].slice(1) : torScegli(nAv)).map((nome, k) => { const lv = liv === "misti" ? livMisto() : null; return { nome, ai: aiTratti(lv || liv, S && S.gruppo ? S.gruppo[nome] : rivaleTr(nome)), char: (carattere(k, aggro), carDi(nome, S)), ...(lv ? { liv: lv } : {}) }; }), ris: [] }; /* 1.4.42 (voce 186): con "misti" il livello e' di ogni rivale */ /* 1.4.15 (voce 167 A): il carattere è della persona; il sorteggio di prima si fa ancora, perché i numeri a caso dopo restino gli stessi */
       if (tp) T.st = S.tappe.indexOf(tp);
       if (LEGGERA && T.lungo){ const k = Math.floor(Math.random() * T.n), n = 6 + Math.floor(Math.random() * 3); T.regate[k].tws = n; } /* voce 179 */
       return T;
@@ -2453,18 +2459,20 @@
   const ALL_NO = "Col vento leggero la giornata di mare non c'è: il vento leggero ha la sua giornata, che cambia direzione spesso";
   const allNo = (k, v) => (k === "giorn" && v === "mare" && allSel.vento === "leggero") || (k === "vento" && v === "leggero" && allSel.giorn === "mare"); /* 1.4.41 (Ale, 14 dic): le combinazioni che non esistono non si scelgono */
   const allScelto = () => allSel.vento !== "caso" || allSel.giorn !== "caso";
-  const ALL_SCELTE = [["tri", "Percorso", "bastone", "triangolo"], ["giri", "Penalità", "sul punteggio", "giri"], ["sei", "Barche in acqua", "4", "6"], ["esp", "Rivali", "principianti", "esperti"]];
+  const ALL_SCELTE_TUTTE = [["tri", "Percorso", "bastone", "triangolo"], ["giri", "Penalità", "sul punteggio", "giri"], ["sei", "Barche in acqua", "4", "6"], ["esp", "Rivali", "principianti", "esperti"]];
+  const allScelte = () => MISTI === false ? ALL_SCELTE_TUTTE : ALL_SCELTE_TUTTE.slice(0, 3); /* 1.4.42 (voce 186): il livello non si sceglie più */
   const allKey = (tri, nBarche) => "ra." + (tri ? "t" : "b") + nBarche;
   const allRecord = () => [[false, 4], [false, 6], [true, 4], [true, 6]].filter(([t, n]) => progress.best[allKey(t, n)]).length;
   function allNuovo(){ // nuovi rivali e nuovo vento; percorso e penalità si cambiano senza risorteggiare
-    const T = torNuovo(null, allSel.sei ? 5 : AV_N, allSel.esp ? "esperti" : "principianti");
+    const T = torNuovo(null, allSel.sei ? 5 : AV_N, MISTI === false ? (allSel.esp ? "esperti" : "principianti") : "misti"); /* 1.4.42 (voce 186, Ale: «non una opzione, che sia così e basta») */
     T.all = true; T.n = 1; T.regate = [T.regate[0]]; T.tws0 = T.regate[0].tws; T.sorte = T.av; return allScelti(T);
   }
   function allScelti(T){ // mette in acqua i rivali scelti, senza toccare il vento: chi c'era già resta com'è (1.4.15: il carattere è della persona); senza scelte nessun numero a caso
     const n = T.sorte.length, v = [...T.av, ...T.sorte];
     allSel.chi = allSel.chi.slice(0, n); // da 6 a 4 barche restano i primi tre
     T.av = [...allSel.chi, ...T.sorte.map(a => a.nome).filter(x => !allSel.chi.includes(x))].slice(0, n).map((nome, k) =>
-      ({ nome, ai: (v.find(a => a.nome === nome) || { ai: aiTratti(T.liv, rivaleTr(nome)) }).ai, char: rivaleCar(nome) })); /* 1.4.15 (voce 167 A): il carattere è della persona, non del posto */
+      { const c = v.find(a => a.nome === nome), lv = c ? c.liv : T.liv === "misti" ? livMisto() : MISTI && T.liv === MISTI && T.av.some(a => a.liv) ? MISTI : null;
+        return { nome, ai: c ? c.ai : aiTratti(lv || T.liv, rivaleTr(nome)), char: rivaleCar(nome), ...(lv ? { liv: lv } : {}) }; }); /* 1.4.15 (voce 167 A): il carattere è della persona, non del posto; 1.4.42: il livello del rivale resta suo finché resta in acqua */
     return T;
   }
   function allApri(){ allen = allNuovo(); allMostra(); }
@@ -2473,11 +2481,11 @@
     if (allSel.vento === "caso" && allSel.giorn === "mare" && allen.tws0 <= 8 && !allen.twsM) allen.twsM = Math.random() < 0.5 ? 10 : 12; /* 1.4.41 (Ale): «mare» col vento leggero non esiste, il sorteggio lo evita */
     Object.assign(allen.regate[0], { tri: allSel.tri, giri: allSel.giri, tws: allSel.vento === "caso" ? (allSel.giorn === "mare" && allen.tws0 <= 8 ? allen.twsM : allen.tws0) : allSel.vento === "leggero" ? allen.twsL : +allSel.vento, giorn: allSel.giorn === "caso" ? undefined : allSel.giorn, scelto: allScelto() });
     const best = progress.best[allKey(allSel.tri, allen.av.length + 1)], chiudi = () => $("torDlg").close();
-    const righe = ALL_SCELTE.map(([k, nome, a, b]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${[a, b].map((t, j) => `<button data-all="${k}" data-v="${j}" aria-pressed="${allSel[k] === !!j}">${t}</button>`).join("")}</div></div>`).join("")
+    const righe = allScelte().map(([k, nome, a, b]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${[a, b].map((t, j) => `<button data-all="${k}" data-v="${j}" aria-pressed="${allSel[k] === !!j}">${t}</button>`).join("")}</div></div>`).join("")
       + ALL_SCELTE2.map(([k, nome, L]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${L.map(([v, t]) => `<button data-all2="${k}" data-v="${v}" aria-pressed="${allSel[k] === v}"${allNo(k, v) ? ` disabled title="${ALL_NO}"` : ""}>${t}</button>`).join("")}</div></div>`).join("");
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Allenamento</h2><span></span></div>
       <p>Una regata sola, come quelle del torneo: stesso vento con raffiche e salti, vele che si tolgono il vento, stesse regole. Non entra in nessuna classifica.</p>${righe}
-      <p>Vento di ${allen.regate[0].tws} nodi${allSel.vento === "caso" ? ", sorteggiato" : ""}. Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.map((a, i) => avNomeBarca(allen, i)).join(", ")}.</p>
+      <p>Vento di ${allen.regate[0].tws} nodi${allSel.vento === "caso" ? ", sorteggiato" : ""}. Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.map((a, i) => avNomeBarca(allen, i) + (a.liv ? " (" + (a.liv === "esperti" ? "esperto" : "principiante") + ")" : "")).join(", ")}.${allen.av.some(a => a.liv) ? " Esperti e principianti escono a sorte, come in una flotta vera." : ""}</p>
       <p class="tor-leg" id="allRec">${best ? "Il tuo record con questo percorso e queste barche: " + fmtTime(best) + "." : "Nessun record ancora con questo percorso e queste barche."} Un tempo con penalità sul punteggio${allScelto() ? ", o con vento o giornata scelti," : ""} non vale per il record.</p>
       <div class="row"><button class="primary" id="allGo">Corri la regata</button><button id="allScegli">Scegli i rivali</button><button id="torRivali">I rivali</button><button id="allMenu">Chiudi</button></div>`;
     $("torBody").querySelectorAll("[data-all]").forEach(b => b.onclick = () => { const k = b.dataset.all, v = b.dataset.v === "1"; if (allSel[k] === v) return;
@@ -2495,7 +2503,7 @@
     const gruppo = (tit, lista) => `<div><h3>${tit}</h3>${lista.map(([nome, storia]) => { const j = allSel.chi.indexOf(nome);
       return `<button data-chi="${nome}" title="${storia}" aria-pressed="${j >= 0}"${pieno && j < 0 ? " disabled" : ""}>${nome}${j >= 0 ? " (" + COLORI_BARCA[j] + ")" : ""}</button>`; }).join("")}</div>`;
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Scegli i rivali</h2><span id="allConta">${allSel.chi.length} di ${n}</span></div>
-      <p class="tor-leg">Tocca i nomi, fino a ${n === 5 ? "cinque" : "tre"}. I posti che lasci liberi si sorteggiano. I nazionali sono in media più forti; principianti o esperti vale per tutti.</p>
+      <p class="tor-leg">Tocca i nomi, fino a ${n === 5 ? "cinque" : "tre"}. I posti che lasci liberi si sorteggiano. I nazionali sono in media più forti; ${MISTI === false ? "principianti o esperti vale per tutti" : "esperto o principiante esce a sorte per ognuno"}.</p>
       <div class="all-chi">${gruppo("Zonale", RIVALI_ZONALE)}${gruppo("Nazionale", RIVALI_NAZIONALE)}</div>
       <div class="row"><button class="primary" id="allFatto">Fatto</button><button id="allSorte"${allSel.chi.length ? "" : " disabled"}>Tutti a sorte</button></div>`;
     $("torBody").querySelectorAll("[data-chi]").forEach(b => b.onclick = () => { const c = b.dataset.chi;
