@@ -401,3 +401,6 @@ Nel racconto della carriera avevamo detto «10 regate all'anno contando la regat
 
 ## Prima di ogni push che tocca STATO.md, `node tests/controllo_testi.js` (14 dicembre 2026, sera)
 Due commit di fila sono andati su GitHub con `STATO.md` a 7142 byte (limite 7000) e i controlli sono diventati rossi. **Applicato:** chi allunga «Dove siamo» lancia il controllo in locale prima del commit (un secondo), e accorcia le righe vecchie invece di aggiungere.
+
+## Uno strumento che riassume deve controllare che le parti facciano il totale (14 dicembre 2026, sera)
+Il revisore ha trovato che `tests/rivedi_regate.py` perdeva 59 contatti su 227 (regate prima della 1.3.46, «senza verdetto») e li scriveva come «0 diversi»: un riassunto che sembrava un controllo fatto. **Applicato:** lo strumento ora si ferma se contatti ≠ con verdetto + senza verdetto + non rigiudicabili, o se i diversi elencati non sono quelli contati; e la tabella separa «colpevole diverso» da «solo regola diversa» e riporta la versione del gioco, perché un confronto fra versioni diverse non è un tasso d'errore.
