@@ -6,6 +6,11 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.40 — Nell'allenamento si scelgono il vento e la giornata (Ale, 14 dic: «Si», «Ok»)
+
+- **Cosa cambia (`js/regate.js`):** due righe nuove nel riquadro dell'allenamento. «Vento»: a caso (come prima), leggero (6-8 nodi, pescati solo quando lo si sceglie), 10 nodi, 12 nodi. «Giornata»: a caso, oggi, gira, mare, terra (`rc.giorn`, letto da `giornataPesca`). Col vento leggero la giornata «mare» diventa «leggero», come nel sorteggio, e il riquadro lo dice. Il lato forte resta solo a 8,5 nodi o meno. Con vento o giornata scelti il tempo non vale per il record; con tutto «a caso» nessun numero a caso in più.
+- **Misurato:** `collaudo_allenamento_vento.py` nuovo: 20 combinazioni su 20 in Chromium e Firefox, riquadro senza eccesso, record solo con tutto «a caso»; su una copia che ignora la giornata FALLITO 10. Giri mirati 49196867959 (allenamento, A1 al bit compreso), 49196871609 (torneo), 49196875170 (regole, confronti al bit) verdi in tutti e due i browser.
+
 ## 1.4.39 — Versione di prova separata dal sito pubblico (Ale, 14 dic: «Mettila separata»)
 
 - **Cosa cambia (`js/base.js`, `prova/index.html`):** con `?prova` nell'indirizzo (o aprendo la pagina `prova/`) il gioco è lo stesso ma salva tutto con il prefisso `prova.`: costante `PROVA` e oggetto `MEMORIA` al posto di `localStorage` in `gioco.js`, `regate.js`, `registratore.js`, `suoni.js` (16 punti, sostituzione meccanica). Alla prima apertura la prova copia i salvataggi pubblici (brevetto, lezioni, carriera); da lì in poi le due strade non si toccano. Nella prova il menu dice «V. 1.4.39 · prova», il titolo della scheda «(prova)» e le registrazioni «# gioco 1.4.39 prova».

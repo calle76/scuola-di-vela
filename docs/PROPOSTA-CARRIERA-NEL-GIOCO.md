@@ -68,3 +68,5 @@ Le carriere salvate hanno stagioni zonali o nazionali a metà, contratti, finali
 ## Aggiornamento del 14 dicembre 2026 (decisione di Ale)
 
 La carriera nuova si sviluppa in parallelo nella versione di prova (`?prova`, dalla 1.4.39, salvataggi a parte) e diventa pubblica solo quando i tre livelli sono giocabili; poi la si dà a Lucio e Massimo. Cambia la domanda 3: partire dalla stagione nuova non tocca più chi gioca la versione pubblica, e i salvataggi della prova si possono ricominciare senza danni. Nel codice: le parti della carriera nuova sono dietro `PROVA`; le cose in comune (coach, schermate) per tutti.
+
+**Rivali misti (Ale, 14 dic):** nel campionato esperti e principianti corrono insieme. Oggi il livello è uno per regata (`T.liv`, `R.liv`: guida dei rivali, lato forte visto o no); con la flotta mista diventa di ciascun rivale. Da misurare in D1 che con un solo livello la regata resti identica al bit. Da decidere: tappe da 4 barche (16 in 4 batterie) o da 6 (18 in 3 batterie).

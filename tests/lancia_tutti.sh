@@ -212,6 +212,7 @@ TESTS=(
     "collaudo_registrazioni_ricche.py (registrazioni più ricche, voce 55)|py|chiaro|1||collaudo_registrazioni_ricche.py"
     "collaudo_ritiro_provvisorio.py (ritiro provvisorio, voci 41 e 6)|py|chiaro|1||collaudo_ritiro_provvisorio.py"
     "collaudo_allenamento.py (allenamento, voce 36)|py|chiaro|1||collaudo_allenamento.py"
+    "collaudo_allenamento_vento.py (vento e giornata scelti nell'allenamento, 1.4.40)|py|chiaro|0||collaudo_allenamento_vento.py"
     "collaudo_layline.py (torneo lungo, voce 66c)|py|chiaro|1||collaudo_layline.py --lungo"
     "collaudo_pannello.py (1360x768)|py|chiaro|0||collaudo_pannello.py 1360 768"
     "collaudo_fasce.py|py|chiaro|0||collaudo_fasce.py"

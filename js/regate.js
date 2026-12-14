@@ -391,7 +391,7 @@
   const GIORNATA_D = { mare: { A: [4, 7], H: [150, 250], raff: 0.7 }, terra: { A: [7, 12], H: [90, 130], raff: 1.2 }, leggero: { A: [10, 15], H: [60, 100], raff: 1, calo: 1.5 }, oggi: null, gira: null };
   function giornataPesca(rc){
     giornata = null; RAFF_X = 1; CALO_VITA = 1; if (!(GIORNATE && rc.shifts && rc.lungo)) return;
-    const u = Math.random(); giornata = GIORNATA_FORZA || (u < 0.25 ? "gira" : u < 0.55 ? (rc.tws <= 8 ? "leggero" : "mare") : u < 0.85 ? "terra" : "oggi");
+    const u = Math.random(); giornata = GIORNATA_FORZA || (rc.giorn ? (rc.giorn === "mare" && rc.tws <= 8 ? "leggero" : rc.giorn) : null) || (u < 0.25 ? "gira" : u < 0.55 ? (rc.tws <= 8 ? "leggero" : "mare") : u < 0.85 ? "terra" : "oggi");
     const D = GIORNATA_D[giornata]; if (D){ RAFF_X = D.raff; CALO_VITA = D.calo || 1; }
   }
   function giornataSalti(){
@@ -2315,7 +2315,7 @@
     el.href = u; el.download = "finale-" + a.codice + "-" + a.io + ".json"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
   function torRc(){
     const k = tor.ris.length, g = tor.regate[k];
-    return { title: tor.all ? "Allenamento: " + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + LATO_LA2 : LATO_BAS) : undefined, lungo: !!tor.lungo };
+    return { title: tor.all ? "Allenamento: " + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), giorn: g.giorn, up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + LATO_LA2 : LATO_BAS) : undefined, lungo: !!tor.lungo };
   }
   const torBrief = () => (tor.all ? "Allenamento, una regata come quelle del torneo (" + torFormato(tor, 0) + "). Punti come nel torneo: " : "Torneo, " + torNome(tor.ris.length) + ". Punti: ") + "1 al primo, 2 al secondo e così via; chi non arriva o si ritira ne prende " +
     torDnf() + (torGiri(tor, tor.ris.length) ? ". In questa regata un contatto con colpa costa due giri di penalità e toccare una boa un giro (regola 44.2); chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva"
@@ -2446,13 +2446,17 @@
      percorso e barche (4 chiavi ra.…) e progress.done.ra: niente storico dei rivali, meriti, stagione o punti di Deriva. Le scelte restano finché la pagina è aperta.
      1.3.55 (voce 83): allSel.chi = i nomi scelti dal giocatore; i posti che restano vanno ai sorteggiati (allen.sorte) */
   let allen = null;
-  const allSel = { tri: false, giri: false, sei: false, esp: false, chi: [] };
+  const allSel = { tri: false, giri: false, sei: false, esp: false, chi: [], vento: "caso", giorn: "caso" };
+  /* 1.4.40 (Ale, 14 dic 2026): nell'allenamento si scelgono la forza del vento e la giornata. «a caso» = come prima, nessun numero a caso in piu'; il vento leggero
+     pesca 6-8 nodi solo quando lo si sceglie. Con una scelta diversa da «a caso» il tempo non vale per il record. Col vento leggero la giornata «mare» diventa «leggero» (giornataPesca) */
+  const ALL_SCELTE2 = [["vento", "Vento", [["caso", "a caso"], ["leggero", "leggero"], ["10", "10 nodi"], ["12", "12 nodi"]]], ["giorn", "Giornata", [["caso", "a caso"], ["oggi", "oggi"], ["gira", "gira"], ["mare", "mare"], ["terra", "terra"]]]];
+  const allScelto = () => allSel.vento !== "caso" || allSel.giorn !== "caso";
   const ALL_SCELTE = [["tri", "Percorso", "bastone", "triangolo"], ["giri", "Penalità", "sul punteggio", "giri"], ["sei", "Barche in acqua", "4", "6"], ["esp", "Rivali", "principianti", "esperti"]];
   const allKey = (tri, nBarche) => "ra." + (tri ? "t" : "b") + nBarche;
   const allRecord = () => [[false, 4], [false, 6], [true, 4], [true, 6]].filter(([t, n]) => progress.best[allKey(t, n)]).length;
   function allNuovo(){ // nuovi rivali e nuovo vento; percorso e penalità si cambiano senza risorteggiare
     const T = torNuovo(null, allSel.sei ? 5 : AV_N, allSel.esp ? "esperti" : "principianti");
-    T.all = true; T.n = 1; T.regate = [T.regate[0]]; T.sorte = T.av; return allScelti(T);
+    T.all = true; T.n = 1; T.regate = [T.regate[0]]; T.tws0 = T.regate[0].tws; T.sorte = T.av; return allScelti(T);
   }
   function allScelti(T){ // mette in acqua i rivali scelti, senza toccare il vento: chi c'era già resta com'è (1.4.15: il carattere è della persona); senza scelte nessun numero a caso
     const n = T.sorte.length, v = [...T.av, ...T.sorte];
@@ -2463,16 +2467,21 @@
   }
   function allApri(){ allen = allNuovo(); allMostra(); }
   function allMostra(){
-    Object.assign(allen.regate[0], { tri: allSel.tri, giri: allSel.giri });
+    if (allSel.vento === "leggero" && !allen.twsL) allen.twsL = 6 + Math.floor(Math.random() * 3);
+    Object.assign(allen.regate[0], { tri: allSel.tri, giri: allSel.giri, tws: allSel.vento === "caso" ? allen.tws0 : allSel.vento === "leggero" ? allen.twsL : +allSel.vento, giorn: allSel.giorn === "caso" ? undefined : allSel.giorn, scelto: allScelto() });
     const best = progress.best[allKey(allSel.tri, allen.av.length + 1)], chiudi = () => $("torDlg").close();
-    const righe = ALL_SCELTE.map(([k, nome, a, b]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${[a, b].map((t, j) => `<button data-all="${k}" data-v="${j}" aria-pressed="${allSel[k] === !!j}">${t}</button>`).join("")}</div></div>`).join("");
+    const righe = ALL_SCELTE.map(([k, nome, a, b]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${[a, b].map((t, j) => `<button data-all="${k}" data-v="${j}" aria-pressed="${allSel[k] === !!j}">${t}</button>`).join("")}</div></div>`).join("")
+      + ALL_SCELTE2.map(([k, nome, L]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${L.map(([v, t]) => `<button data-all2="${k}" data-v="${v}" aria-pressed="${allSel[k] === v}">${t}</button>`).join("")}</div></div>`).join("");
+    const g0 = allen.regate[0], nota = g0.giorn === "mare" && g0.tws <= 8 ? " Col vento leggero la giornata di mare diventa una giornata leggera." : "";
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Allenamento</h2><span></span></div>
       <p>Una regata sola, come quelle del torneo: stesso vento con raffiche e salti, vele che si tolgono il vento, stesse regole. Non entra in nessuna classifica.</p>${righe}
-      <p>Vento di ${allen.regate[0].tws} nodi. Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.map((a, i) => avNomeBarca(allen, i)).join(", ")}.</p>
-      <p class="tor-leg" id="allRec">${best ? "Il tuo record con questo percorso e queste barche: " + fmtTime(best) + "." : "Nessun record ancora con questo percorso e queste barche."} Un tempo con penalità sul punteggio non vale per il record.</p>
+      <p>Vento di ${allen.regate[0].tws} nodi${allSel.vento === "caso" ? ", sorteggiato" : ""}.${nota} Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.map((a, i) => avNomeBarca(allen, i)).join(", ")}.</p>
+      <p class="tor-leg" id="allRec">${best ? "Il tuo record con questo percorso e queste barche: " + fmtTime(best) + "." : "Nessun record ancora con questo percorso e queste barche."} Un tempo con penalità sul punteggio${allScelto() ? ", o con vento o giornata scelti," : ""} non vale per il record.</p>
       <div class="row"><button class="primary" id="allGo">Corri la regata</button><button id="allScegli">Scegli i rivali</button><button id="torRivali">I rivali</button><button id="allMenu">Chiudi</button></div>`;
     $("torBody").querySelectorAll("[data-all]").forEach(b => b.onclick = () => { const k = b.dataset.all, v = b.dataset.v === "1"; if (allSel[k] === v) return;
       allSel[k] = v; if (k === "sei" || k === "esp") allen = allNuovo(); allMostra(); $("torBody").querySelector(`[data-all="${k}"][data-v="${+v}"]`).focus(); });
+    $("torBody").querySelectorAll("[data-all2]").forEach(b => b.onclick = () => { const k = b.dataset.all2, v = b.dataset.v; if (allSel[k] === v) return;
+      allSel[k] = v; allMostra(); $("torBody").querySelector(`[data-all2="${k}"][data-v="${v}"]`).focus(); });
     $("allScegli").onclick = () => allScegliMostra();
     $("torRivali").onclick = () => torSchedeMostra(allen, "");
     $("allMenu").onclick = chiudi;
@@ -2496,14 +2505,14 @@
   function allArrivo(){ // il giocatore ha finito: risultato come nel torneo, e il record del tempo
     const me = R.boats[0], n = R.boats.length, bk = allKey(R.tri, n), prev = progress.best[bk], tot = me.fin !== null ? Math.round(me.fin) : 0;
     const p = torPunti(R.boats.map(b => ({ fin: b.fin !== null && !b.dsq ? b.fin : null, pp: b.pp || 0 })))[0], pt = " In un torneo: " + fmtPt(p) + (p === 1 ? " punto." : " punti.");
-    const vale = me.fin !== null && !me.dsq && !me.pp, nuovo = vale && (!prev || tot < prev);
+    const scelto = !!(tor && tor.regate[0] && tor.regate[0].scelto), vale = me.fin !== null && !me.dsq && !me.pp && !scelto, nuovo = vale && (!prev || tot < prev);
     if (nuovo) progress.best[bk] = tot;
     R.recNuovo = nuovo && !!prev; progress.done.ra = true; saveProgress();
     $("rDone").hidden = false; $("hint").hidden = true;
     $("rDoneText").textContent = me.dsq ? "Squalificato: non hai fatto i giri di penalità (regole 44.2 e 60.5)." + pt + " Il tempo non vale per il record."
       : me.fin === null ? "Non sei arrivato entro la finestra d'arrivo." + pt
       : (1 + R.boats.filter(b => !b.me && b.fin !== null && !b.dsq && b.fin < me.fin).length) + "° su " + n + " in " + fmtTime(tot) + "." + (me.pp ? " Penalità sul punteggio: +" + fmtPt(me.pp) + "." : R.need ? " Giri di penalità fatti: " + R.need + "." : "") + pt
-        + (me.pp ? " Con una penalità sul punteggio il tempo non vale per il record." : nuovo && prev ? " Nuovo record!" : prev ? " Record: " + fmtTime(prev) + "." : "");
+        + (me.pp ? " Con una penalità sul punteggio il tempo non vale per il record." : scelto ? " Con vento o giornata scelti il tempo non vale per il record." : nuovo && prev ? " Nuovo record!" : prev ? " Record: " + fmtTime(prev) + "." : "");
   }
 
   // ---- schede dei rivali (1.2.30, docs/PROPOSTA-SCHEDA-RIVALI.md): solo fatti dei risultati del torneo, memoria solo mostrata ----
