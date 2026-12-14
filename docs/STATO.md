@@ -16,7 +16,7 @@
 ## Cosa aspetta Ale
 
 - **Da giocare:** l'allenamento coi rivali misti (1.4.42) e la carta (`sperimentale/carriera-185/carta.html`, da «bravo»): ora c'è anche «ti chiamano sul Fiocco a metà stagione». La versione di prova resta un cantiere (Ale, 14 dic).
-- **Da decidere:** K10 con la sostituzione (10,5%): si tiene così, o la sostituzione costa mezza mollata, o i robot accettano meno? Carta: la taratura «ogni barca come la Deriva» si tiene? R3 al limite (ora l'albo, 36,0%), G4 (sostituto 0,25-0,27, soglia 0,3). **Percorsi (domanda del 14 dic):** proposta di percorsi per barca (vedi rapporto), da mettere in lista?
+- **Da decidere:** K10 con la sostituzione (10,5%): si tiene così, o la sostituzione costa mezza mollata, o i robot accettano meno? Carta: R3 al limite (ora l'albo, 36,0%; la taratura «ogni barca come la Deriva» decisa da Ale), G4 (sostituto 0,25-0,27, soglia 0,3). **Percorsi (domanda del 14 dic):** proposta di percorsi per barca (vedi rapporto), da mettere in lista?
 - **Da decidere (altre voci):** 105 A2 (via o «aspetta la 114»); 95 (chiuderla?).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; simulazioni e prototipo di carta (`carta.html`) in `sperimentale/carriera-185/`; dubbi in `PROPOSTA-CARRIERA-APERTA.md` §23.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.

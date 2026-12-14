@@ -382,4 +382,4 @@ Su 1-200 passo 1 con trasf 0,9 passava, ma non sui semi 2001-2200 (Gennaker 39%)
 
 La prima prova (`ta14-*.txt`, trasf 0,9, semi 1-200 e 3001-3200) resta come traccia della variante scartata.
 
-**Da decidere (Ale):** si tiene questa taratura (ogni barca con la stessa difficoltà della Deriva)? R3 resta al limite.
+**Decisa da Ale (14 dic): si tiene.** «Non posso migliorare oltre il livello di Deriva: il livello è quello, ma con una barca nuova da imparare.» R3 resta al limite.
