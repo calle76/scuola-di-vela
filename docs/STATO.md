@@ -2,12 +2,12 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 14 dicembre 2026, mattina (gioco alla **1.4.41**, tag `v1.4.41`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 14 dicembre 2026, pomeriggio (gioco alla **1.4.41**, tag `v1.4.41`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **1.4.34-1.4.38 (13 dic):** cancello nelle regate lunghe, suoni stereo, layline nella seconda bolina, rivali sul lato forte anche lì (contatti +5,8%, accettato).
-- **14 dic (giorno):** **1.4.42** rivali misti nell'allenamento (voce 186: ognuno esperto o principiante a sorte, metà e metà, senza pulsante; M1-M5 passano). Carta della carriera: fortuna coi meriti, singole verso il basso, fortuna di stagione coi requisiti, **sostituzione a metà stagione** (Deriva→Fiocco e Fiocco→Gennaker): X1-X4 passano, K10 10,5% sui semi di conferma (soglia 10%), riportato (`carriera-185/PROPOSTA-SINGOLE.md`).
+- **14 dic (giorno):** **1.4.42** rivali misti nell'allenamento (voce 186: ognuno esperto o principiante a sorte, metà e metà, senza pulsante; M1-M5 passano). Carta della carriera: fortuna coi meriti, singole verso il basso, fortuna di stagione coi requisiti, **sostituzione a metà stagione** (Deriva→Fiocco e Fiocco→Gennaker): X1-X4 passano, K10 10,5% sui semi di conferma (soglia 10%), riportato (`carriera-185/PROPOSTA-SINGOLE.md`). **Pomeriggio:** carta ritarata, ogni barca giocabile come la Deriva (rivali della stessa forza su tutte le barche, compagno del tuo livello): bravo col titolo entro 3 stagioni Deriva 59%, Fiocco 59-61%, Gennaker 46-47% (era 6%); medio sul Gennaker 2-4%; confermata su semi mai guardati; R3 resta al limite (albo 36,0%).
 - **Onde (88), passo F (13 dic):** le S non rendono; onde ferme fino al Gennaker.
 - **Notte del 14 dic:** revisione delle singole e proposta carriera nel gioco. **1.4.39:** versione di prova `?prova` (o `prova/`), salvataggi a parte; la carriera nuova si sviluppa lì e diventa pubblica coi tre livelli. **1.4.40-1.4.41:** nell'allenamento si scelgono vento e giornata («oscilla», non «oggi»); leggero + mare spento. `suoni_stereo` S2 rifatto (oscillava per il vento simulato, non per l'audio).
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera, cancello, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
@@ -16,7 +16,7 @@
 ## Cosa aspetta Ale
 
 - **Da giocare:** l'allenamento coi rivali misti (1.4.42) e la carta (`sperimentale/carriera-185/carta.html`, da «bravo»): ora c'è anche «ti chiamano sul Fiocco a metà stagione». La versione di prova resta un cantiere (Ale, 14 dic).
-- **Da decidere:** K10 con la sostituzione (10,5%): si tiene così, o la sostituzione costa mezza mollata, o i robot accettano meno? Carta: R3 al limite (porte 35,0%), G4 (sostituto 0,25-0,27, soglia 0,3). **Percorsi (domanda del 14 dic):** proposta di percorsi per barca (vedi rapporto), da mettere in lista?
+- **Da decidere:** K10 con la sostituzione (10,5%): si tiene così, o la sostituzione costa mezza mollata, o i robot accettano meno? Carta: la taratura «ogni barca come la Deriva» si tiene? R3 al limite (ora l'albo, 36,0%), G4 (sostituto 0,25-0,27, soglia 0,3). **Percorsi (domanda del 14 dic):** proposta di percorsi per barca (vedi rapporto), da mettere in lista?
 - **Da decidere (altre voci):** 105 A2 (via o «aspetta la 114»); 95 (chiuderla?).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; simulazioni e prototipo di carta (`carta.html`) in `sperimentale/carriera-185/`; dubbi in `PROPOSTA-CARRIERA-APERTA.md` §23.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.

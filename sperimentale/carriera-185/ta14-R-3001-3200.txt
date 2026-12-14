@@ -1,0 +1,6 @@
+R1  PASSA anni guardati 48000; fuori da uno-due eventi dal 2° anno 0, 1° anno diverso da uno 0
+R2  PASSA anni con gli stessi tipi dell'anno prima 1281 su 43200 (3.0%, soglia 10%)
+R3  NO    tipi: albo 36.2%, porta 31.5%, campione 7.8%, consiglio 6.8%, richiesta 6.6%, sostituzione 3.9%, fortuna 3.1%, assente 2.8%, coach 1.2% (soglia 35%)
+C1  PASSA chiamate del campione 4848, promesse 2205, offerte di stagione arrivate 1414; senza buon risultato 0, prima del 3° anno 0
+C2  PASSA posto medio col campione 2.53, nelle porte 3.44 (meglio di 0.91, soglia 0,5)
+C3  PASSA compagno assente 1875 volte (su barche a un posto 0), col sostituto 1531; punti in più nella tappa col sostituto rispetto al compagno medio, stessa batteria: 0.35 (soglia più di 0)

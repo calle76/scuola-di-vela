@@ -1,0 +1,26 @@
+S1  PASSA singole guardate: porte 6467, albo 22901; senza perché 0 {} (l'albo in Deriva è da timoniere come la stagione: lo vuole la proposta, non conta)
+S2  PASSA medio audace, anno della prima stagione sopra la Deriva (mediana; 11 = mai): osa 3, non osa 4; salgono entro 10 anni 100.0% contro 99.0%
+S3  PASSA finali sulla Deriva prima di salire, media: osa 0.27, non osa 1.40
+S4  PASSA porte prese nel giorno di una tappa: 541, finite oltre il 2° posto 61.4% (informazione: senza il premio, oltre il 3° posto, 39.6%)
+S5  PASSA bravi e medi con regate da timoniere e da prodiere sulla stessa barca (Fiocco o Gennaker): 87.9%; trofei vinti per carriera 2.15
+S6  NO    singole all'anno 0.95; K che passavano e non passano più: K9
+    K1  prima + bravi che salgono in finale sul Gennaker 86.4%, regate prima della finale: mediana 62 (25%: 50, 75%: 79), anno 6
+        dopo  + bravi che salgono in finale sul Gennaker 98.1%, regate prima della finale: mediana 46 (25%: 41, 75%: 56), anno 5
+    K2  prima - bravi che salgono con un titolo sul Gennaker 13.1%, regate al primo: mediana 96
+        dopo  + bravi che salgono con un titolo sul Gennaker 73.6%, regate al primo: mediana 70
+    K3  prima + medio: finale sul Fiocco 45.8%, titolo sul Gennaker 0.0%
+        dopo  + medio: finale sul Fiocco 65.9%, titolo sul Gennaker 3.1%
+    K4  prima + scarso: stagioni sul Gennaker 4.4%
+        dopo  + scarso: stagioni sul Gennaker 5.4%
+    K5  prima + prima stagione in Deriva, posizione media su 16: bravo 5.7, medio 10.8, scarso 14.5
+        dopo  + prima stagione in Deriva, posizione media su 16: bravo 5.7, medio 10.6, scarso 14.4
+    K6  prima + regate all'anno: mediana 10, 90° percentile 12, massimo 14; regate singole all'anno 1.04
+        dopo  + regate all'anno: mediana 9, 90° percentile 12, massimo 13; regate singole all'anno 0.95
+    K7  prima - bravi e medi con una regata su Fiocco o Gennaker entro il 2° anno 55.3%
+        dopo  + bravi e medi con una regata su Fiocco o Gennaker entro il 2° anno 68.4%
+    K8  prima - coppie di profili con le stesse stagioni nei primi 4 anni 45.7% (informazione: bravo 24.0%, medio 45.5%, scarso 67.7%)
+        dopo  - coppie di profili con le stesse stagioni nei primi 4 anni 48.3% (informazione: bravo 32.9%, medio 43.6%, scarso 68.4%)
+    K9  prima + stabile bravo, stagioni di fila sul Fiocco: mediana 3 (222 periodi)
+        dopo  - stabile bravo, stagioni di fila sul Fiocco: mediana 1 (236 periodi)
+    K10 prima + carriere con 3 o più anni di fila sotto 70 di affidabilità 0.9%; mollate per carriera 0.27
+        dopo  + carriere con 3 o più anni di fila sotto 70 di affidabilità 3.9%; mollate per carriera 0.60

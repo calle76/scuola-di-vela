@@ -31,7 +31,7 @@
   const RIVALI_SINGOLA = 5; /* come corto.js: regata singola da 6 barche */
   const PROFILI = ['ambizioso', 'audace', 'prudente', 'stabile', 'completista', 'curioso', 'caso', 'derivista'];
   const TIPI = ['bravo', 'medio', 'scarso'];
-  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1, fortuna_meriti: 55, giu: 0.3, fortuna_stagione: 1, sostituzione: 0.15, eventi: 1, campione: 0.2, assente: 0.1, ritmo: 0.7, sost_min: 1, consigli: 1 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600; fortuna coi meriti e singole verso il basso dal 14 dic */
+  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1, fortuna_meriti: 55, giu: 0.3, fortuna_stagione: 1, sostituzione: 0.15, eventi: 1, campione: 0.2, assente: 0.1, ritmo: 0.7, sost_min: 1, consigli: 1, passo: 0, pari: 1 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600; fortuna coi meriti e singole verso il basso dal 14 dic */
 
   function corsa(bravure, rng, nRegate) {
     const tot = bravure.map(() => 0);
@@ -62,7 +62,7 @@
     const r0 = sub(0);
     let nRiv = 0; /* solo per i testi: un numero a ogni rivale, non tocca i numeri a caso */
     const nuovo = (b, resta) => ({ b, resta, n: ++nRiv });
-    const mondo = [0, 1, 2].map((k) => Array.from({ length: N }, () => nuovo(r0.gauss(47 + 5 * k, 9), 1 + Math.floor(r0() * 10))));
+    const mondo = [0, 1, 2].map((k) => Array.from({ length: N }, () => nuovo(r0.gauss(47 + (cfg.passo === undefined ? 5 : cfg.passo) * k, 9), 1 + Math.floor(r0() * 10))));
     const reg = [[0, 0], [0, 0], [0, 0]];
     const rep = [[0, 0], [0, 0], [0, 0]];
     let affid = 100, regate = 0, anno = 0;
@@ -79,11 +79,11 @@
 
     const bravura = (k, r) => {
       let E = reg[k][r] + 0.5 * reg[k][1 - r];
-      for (let j = 0; j < 3; j++) if (j !== k) E += 0.5 * (reg[j][0] + reg[j][1]);
+      for (let j = 0; j < 3; j++) if (j !== k) E += (cfg.trasf === undefined ? 0.5 : cfg.trasf) * (reg[j][0] + reg[j][1]); /* 14 dic: trasf, passo: ogni barca giocabile come la Deriva */
       return TALENTO[tipo] + 15 * (1 - Math.exp(-E / cfg.tau));
     };
     const media = (k) => mondo[k].filter((e) => !e.g).reduce((s, e) => s + e.b, 0) / mondo[k].filter((e) => !e.g).length;
-    const forza = (k, r, comp) => (comp === undefined ? (r === 0 ? bravura(k, 0) : (media(k) + bravura(k, 1)) / 2) : r === 0 ? bravura(k, 0) + 0.25 * (comp - media(k)) : (comp + bravura(k, 1)) / 2); /* comp: un compagno diverso dalla media (14 dic, campione e sostituto; da timoniere pesa un quarto, ipotesi) */
+    const forza = (k, r, comp) => (comp === undefined ? (r === 0 ? bravura(k, 0) : cfg.pari ? bravura(k, 1) : (media(k) + bravura(k, 1)) / 2) : r === 0 ? bravura(k, 0) + 0.25 * (comp - (cfg.pari ? bravura(k, 0) : media(k))) : (comp + bravura(k, 1)) / 2) /* pari (14 dic): il compagno e' del tuo livello */; /* comp: un compagno diverso dalla media (14 dic, campione e sostituto; da timoniere pesa un quarto, ipotesi) */
     const bravi = (k) => mondo[k].filter((e) => !e.g).map((e) => e.b).sort((a, b) => a - b);
     const visib = (k, r) => {
       let v = Math.max(rep[k][r], 0.8 * rep[k][1 - r]);
@@ -454,12 +454,12 @@
       // ---- il mondo si muove ----
       const ry = sub(9, anno);
       const smessi = [0, 0, 0], saliti = [];
-      for (let k = 0; k < 3; k++) mondo[k].forEach((e, i) => { e.b += 1; e.resta--; if (e.resta <= 0) { smessi[k]++; mondo[k][i] = nuovo(ry.gauss(45 + 5 * k, 6), 5 + Math.floor(ry() * 6)); } });
+      for (let k = 0; k < 3; k++) mondo[k].forEach((e, i) => { e.b += 1; e.resta--; if (e.resta <= 0) { smessi[k]++; mondo[k][i] = nuovo(ry.gauss(45 + (cfg.passo === undefined ? 5 : cfg.passo) * k, 6), 5 + Math.floor(ry() * 6)); } });
       for (let k = 0; k < 2; k++) if (ry() < 0.5) {
         let bi = 0; mondo[k].forEach((e, i) => { if (e.b > mondo[k][bi].b) bi = i; });
         let wi = 0; mondo[k + 1].forEach((e, i) => { if (e.b < mondo[k + 1][wi].b) wi = i; });
         mondo[k + 1][wi] = mondo[k][bi];
-        mondo[k][bi] = nuovo(ry.gauss(45 + 5 * k, 6), 5 + Math.floor(ry() * 6));
+        mondo[k][bi] = nuovo(ry.gauss(45 + (cfg.passo === undefined ? 5 : cfg.passo) * k, 6), 5 + Math.floor(ry() * 6));
         saliti.push(k);
       }
       const voci = [0, 1, 2].filter((k) => smessi[k]).map((k) => `${smessi[k]} ${smessi[k] === 1 ? 'ha smesso' : 'hanno smesso'} ${sul(k)}`);

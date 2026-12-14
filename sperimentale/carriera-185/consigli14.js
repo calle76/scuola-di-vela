@@ -2,7 +2,7 @@
 'use strict';
 const { simula } = require('./corto.js');
 const primo = +(process.argv[2] || 1), ultimo = +(process.argv[3] || 200);
-const BASE = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1, fortuna_meriti: 55, giu: 0.3, fortuna_stagione: 1, sostituzione: 0.15, eventi: 1, campione: 0.2, assente: 0.1, ritmo: 0.7, sost_min: 1 };
+const BASE = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1, fortuna_meriti: 55, giu: 0.3, fortuna_stagione: 1, sostituzione: 0.15, eventi: 1, campione: 0.2, assente: 0.1, ritmo: 0.7, sost_min: 1, ...JSON.parse(process.argv[4] || '{}') };
 const CFG = { ...BASE, consigli: 1 };
 const PROFILI = ['ambizioso', 'audace', 'prudente', 'stabile', 'completista', 'curioso', 'caso', 'derivista'];
 const prima = (x, a, w) => x.anno < a || (x.anno === a && x.w < w);

@@ -336,3 +336,50 @@ Semi 1-200 e 1601-1800, tutto acceso.
 - **G4 NON passa:** il sostituto più debole costa 0,27 e 0,25 punti a tappa, contro una soglia di 0,3 (col 25° percentile costava 0,14). Riportato così: nel modello il compagno pesa metà da prodiere e un quarto da timoniere.
 - **Carta:** P1-P4 e A1 passano sui due gruppi; P5 passa in Chromium e Firefox (0 errori; una pausa del freno per gruppo, picco 67 °C).
 - **Da guardare:** il consiglio «trofeo» è i due terzi del totale e può stancare. Se succede, si mostra solo una volta ogni due anni.
+
+## Ogni barca giocabile come la Deriva (Ale, 14 dic; scritto prima del codice)
+
+Ale: «se in tre anni non si vince col Gennaker, entro i 6 che ci siamo dati, è un problema di giocabilità: sarà tarato su un livello come la Deriva».
+
+**Oggi** (bravo, tutto acceso, semi 1-200): titolo entro le prime 3 stagioni su quella barca: Deriva 59%, Fiocco 28%, Gennaker 6%; medio 9%, 2%, 0%. Rivali: bravura media 47 + 5 per ogni barca sopra (scarto 9); il giocatore 50 (bravo) + fino a 15 con l'esperienza, e quella fatta su un'altra barca vale la metà.
+
+**Due leve (interruttori, ipotesi senza fonte):**
+- `passo`: quanto sono più forti i rivali della barca sopra (oggi 5);
+- `trasf`: quanto vale sulla barca nuova l'esperienza fatta sulle altre (oggi 0,5). Saper portare una barca aiuta a portarne un'altra: più alto di 0,5 è plausibile, ma va dichiarato.
+Si provano insieme su una griglia (passo 1-5, trasf 0,5-0,9) e si sceglie la combinazione più vicina ai criteri, che toccano meno numeri possibile.
+
+| | Criterio | Soglia |
+|---|---|---|
+| T1 | bravo: titolo entro le prime 3 stagioni sul Fiocco e sul Gennaker | ognuno fra il 40% e il 75% (Deriva oggi 59%) |
+| T2 | la Deriva non cambia molto per il bravo | titolo entro 3 stagioni fra il 50% e il 70% |
+| T3 | il medio non diventa un campione | titolo entro 3 stagioni sul Gennaker ≤ 25% |
+| T4 | la salita non accelera troppo | bravo: anno mediano del primo Gennaker non prima del 4° |
+| T5 | il resto regge: S1-S5, R1-R2, C1-C3, X1-X4, F1, G1-G3, carta P1-P5 | come prima |
+
+Scelta su 1-200, conferma su 2001-2200 (mai guardati).
+
+### Esito (14 dic)
+
+**Griglia sui semi 1-200** (bravo, titolo entro 3 stagioni; con `pari`: il compagno è del tuo livello invece che della media dei rivali, ipotesi di Claude aggiunta durante la prova e dichiarata qui):
+
+| passo | trasf | Deriva | Fiocco | Gennaker | medio Gennaker | T1-T4 |
+|---|---|---|---|---|---|---|
+| 5 | 0,5 | 59 | 31 | 7 | 0 | T1 no |
+| 3 | 0,9 | 58 | 49 | 20 | 0 | T1 no |
+| 2 | 0,9 | 59 | 58 | 31 | 1 | T1 no |
+| 1 | 0,9 | 59 | 63 | 41 | 4 | tutti sì |
+| 0 | 0,9 | 59 | 68 | 52 | 5 | tutti sì |
+| **0** | **0,5** | **59** | **61** | **47** | **4** | **tutti sì** |
+
+Su 1-200 passo 1 con trasf 0,9 passava, ma non sui semi 2001-2200 (Gennaker 39%). **Scelta: `passo` 0, `trasf` 0,5 (come prima), `pari` acceso** (rivali della stessa bravura media su tutte le barche: ogni barca si gioca come la Deriva, come chiesto da Ale). La variante con trasf 0,9 è stata scartata perché faceva cadere K9 (stabile bravo sul Fiocco: mediana 1 stagione di fila).
+
+**Conferma su 4001-4200 (mai guardati):** Deriva 59%, Fiocco 59%, Gennaker 46%, medio sul Gennaker 2%; primo Gennaker del bravo all'anno 5. T1-T4 passano.
+
+**T5, batteria intera** (`tb14-*.txt`, semi 1-200 e 4001-4200): passano tutti tranne
+- **K12** (già noto, come prima);
+- **R3**: ora sfora l'albo, 35,7% e 36,0% (soglia 35%), porte al 32,2-32,3%. Prima sforavano le porte (35,0%): resta al limite, cambia solo chi sfora.
+- Da notare, passano ma si muovono: K2 bravi che salgono con un titolo sul Gennaker 13% → 70%; K3 medio con titolo sul Gennaker 0% → 2-3%; K10 carriere con 3 anni sotto 70 di affidabilità 0,9% → 4,3-4,5% (soglia passata); K9 mediana 3 → 2.
+
+La prima prova (`ta14-*.txt`, trasf 0,9, semi 1-200 e 3001-3200) resta come traccia della variante scartata.
+
+**Da decidere (Ale):** si tiene questa taratura (ogni barca con la stessa difficoltà della Deriva)? R3 resta al limite.

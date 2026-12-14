@@ -1,0 +1,6 @@
+P1   PASSA carriere uguali a corto.js 4800/4800; controprova (mutante) uguali 4604/4800, deve essere meno di 4800
+P2   PASSA testi letti 632789, vuoti o rotti 0; per tipo {"circolo":48000,"barca":15991,"squadra":36694,"sponsor":3159,"notato":12190,"fortuna":5285,"porta":21763,"albo":24234,"richiesta":4290,"consiglio":4974,"salvato":314,"sostituzione":2632,"campione":5835,"coach":740,"assente":1912,"ritmo":36,"cTrofeo":9849,"cOsa":5042,"cGrazie":176,"cMollate":316,"dopoCampione":1573,"lasciata":893,"aperta":3028,"portaAperta":4111,"vinto":6978,"sfortuna":812,"mollata":2158,"persa":2749,"mondo":47904}
+P3   PASSA clic per anno (profilo caso, 6000 anni): mediana 4, 90° percentile 5, massimo 5
+P4   PASSA anni con una scelta vera: bravo 89.5%, medio 84.8%, scarso 75.1% (informazione) su 16000 anni per tipo
+TUTTO PASSA
+A1  PASSA porte e fortune scelte: con avviso 156, senza 1656; avviso mancante 0, di troppo 0; informazione: mancante perché la mollata è venuta dopo l'invito 3

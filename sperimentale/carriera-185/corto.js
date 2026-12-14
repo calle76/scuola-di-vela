@@ -47,7 +47,7 @@ function simula(seme, tipo, profilo, cfg) {
   const rs = nuovoRng(seme, 77, TIPI.indexOf(tipo), PROFILI.indexOf(profilo));
   const sub = (...p) => nuovoRng(seme, TIPI.indexOf(tipo), 1000, ...p); /* un flusso per ogni sorteggio del mondo */
   const r0 = sub(0);
-  const mondo = [0, 1, 2].map((k) => Array.from({ length: N }, () => ({ b: r0.gauss(47 + 5 * k, 9), resta: 1 + Math.floor(r0() * 10) })));
+  const mondo = [0, 1, 2].map((k) => Array.from({ length: N }, () => ({ b: r0.gauss(47 + (cfg.passo === undefined ? 5 : cfg.passo) * k, 9), resta: 1 + Math.floor(r0() * 10) })));
   const reg = [[0, 0], [0, 0], [0, 0]];
   const rep = [[0, 0], [0, 0], [0, 0]];
   let affid = 100, regate = 0, anno = 0;
@@ -62,11 +62,11 @@ function simula(seme, tipo, profilo, cfg) {
 
   const bravura = (k, r) => {
     let E = reg[k][r] + 0.5 * reg[k][1 - r];
-    for (let j = 0; j < 3; j++) if (j !== k) E += 0.5 * (reg[j][0] + reg[j][1]);
+    for (let j = 0; j < 3; j++) if (j !== k) E += (cfg.trasf === undefined ? 0.5 : cfg.trasf) * (reg[j][0] + reg[j][1]); /* 14 dic: trasf, passo: ogni barca giocabile come la Deriva */
     return TALENTO[tipo] + 15 * (1 - Math.exp(-E / cfg.tau));
   };
   const media = (k) => mondo[k].filter((e) => !e.g).reduce((s, e) => s + e.b, 0) / mondo[k].filter((e) => !e.g).length;
-  const forza = (k, r, comp) => (comp === undefined ? (r === 0 ? bravura(k, 0) : (media(k) + bravura(k, 1)) / 2) : r === 0 ? bravura(k, 0) + 0.25 * (comp - media(k)) : (comp + bravura(k, 1)) / 2); /* comp: un compagno diverso dalla media (14 dic, campione e sostituto; da timoniere pesa un quarto, ipotesi) */
+  const forza = (k, r, comp) => (comp === undefined ? (r === 0 ? bravura(k, 0) : cfg.pari ? bravura(k, 1) : (media(k) + bravura(k, 1)) / 2) : r === 0 ? bravura(k, 0) + 0.25 * (comp - (cfg.pari ? bravura(k, 0) : media(k))) : (comp + bravura(k, 1)) / 2) /* pari (14 dic): il compagno e' del tuo livello */; /* comp: un compagno diverso dalla media (14 dic, campione e sostituto; da timoniere pesa un quarto, ipotesi) */
   const bravi = (k) => mondo[k].filter((e) => !e.g).map((e) => e.b).sort((a, b) => a - b);
   const visib = (k, r) => {
     let v = Math.max(rep[k][r], 0.8 * rep[k][1 - r]);
@@ -357,12 +357,12 @@ function simula(seme, tipo, profilo, cfg) {
     R.affid.push(affid);
     // ---- il mondo si muove ----
     const ry = sub(9, anno);
-    for (let k = 0; k < 3; k++) mondo[k].forEach((e, i) => { e.b += 1; e.resta--; if (e.resta <= 0) mondo[k][i] = { b: ry.gauss(45 + 5 * k, 6), resta: 5 + Math.floor(ry() * 6) }; });
+    for (let k = 0; k < 3; k++) mondo[k].forEach((e, i) => { e.b += 1; e.resta--; if (e.resta <= 0) mondo[k][i] = { b: ry.gauss(45 + (cfg.passo === undefined ? 5 : cfg.passo) * k, 6), resta: 5 + Math.floor(ry() * 6) }; });
     for (let k = 0; k < 2; k++) if (ry() < 0.5) {
       let bi = 0; mondo[k].forEach((e, i) => { if (e.b > mondo[k][bi].b) bi = i; });
       let wi = 0; mondo[k + 1].forEach((e, i) => { if (e.b < mondo[k + 1][wi].b) wi = i; });
       mondo[k + 1][wi] = mondo[k][bi];
-      mondo[k][bi] = { b: ry.gauss(45 + 5 * k, 6), resta: 5 + Math.floor(ry() * 6) };
+      mondo[k][bi] = { b: ry.gauss(45 + (cfg.passo === undefined ? 5 : cfg.passo) * k, 6), resta: 5 + Math.floor(ry() * 6) };
     }
     A.regate = regate - reg0;
     R.anni.push(A);

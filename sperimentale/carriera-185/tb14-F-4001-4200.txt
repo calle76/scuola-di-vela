@@ -1,0 +1,2 @@
+F1  PASSA fortune di stagione date 3426 (per titolo 721, per esperienza 2705); senza requisiti 0; prese 1262
+F2  PASSA anni coi requisiti 22232, con l'offerta 15.4% (soglia 25%)

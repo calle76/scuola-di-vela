@@ -1,0 +1,4 @@
+G1  PASSA carriere identiche coi consigli accesi (tolto l'elenco): 4800 su 4800
+G2  PASSA consigli 15053 {"trofeo":9718,"osa":4884,"grazie":160,"mollate":291}; senza motivo nella storia 0
+G3  PASSA eventi con un consiglio 23.9% (soglia 10-40%) su 62885; anni con più di un consiglio 0
+G4  PASSA sostituto più debole: punti in più nella tappa rispetto al compagno medio, stessa batteria 0.30 su 1646 tappe (soglia 0,3)
