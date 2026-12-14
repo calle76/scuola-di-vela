@@ -8,7 +8,7 @@
 
 - **1.4.34-1.4.38 (13 dic):** cancello nelle regate lunghe, suoni stereo, layline nella seconda bolina, rivali sul lato forte anche lì (contatti +5,8%, accettato).
 - **14 dic (giorno):** **1.4.42** rivali misti nell'allenamento (voce 186: ognuno esperto o principiante a sorte, metà e metà, senza pulsante; M1-M5 passano). Carta della carriera: fortuna coi meriti, singole verso il basso, fortuna di stagione coi requisiti, **sostituzione a metà stagione** (Deriva→Fiocco e Fiocco→Gennaker): X1-X4 passano, K10 10,5% sui semi di conferma (soglia 10%), riportato (`carriera-185/PROPOSTA-SINGOLE.md`).
-- **Onde (88), passo F (13 dic):** le S non rendono in nessun caso (da −1,5% a +0,1%, soglia +1%); onde ferme fino al Gennaker (`PROPOSTA-ONDE-PASSO-F.md`).
+- **Onde (88), passo F (13 dic):** le S non rendono; onde ferme fino al Gennaker.
 - **Notte del 14 dic:** revisione delle singole e proposta carriera nel gioco. **1.4.39:** versione di prova `?prova` (o `prova/`), salvataggi a parte; la carriera nuova si sviluppa lì e diventa pubblica coi tre livelli. **1.4.40-1.4.41:** nell'allenamento si scelgono vento e giornata («oscilla», non «oggi»); leggero + mare spento. `suoni_stereo` S2 rifatto (oscillava per il vento simulato, non per l'audio).
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera, cancello, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
 - **Fermi o lasciati così (Ale):** oss. 147 e 150; onde (88) ferme fino al Gennaker, lezione delle S (87) tolta; 168 non entrata.
