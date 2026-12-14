@@ -14,11 +14,10 @@
 ## Cosa aspetta Ale
 
 - **Da giocare:** l'allenamento coi rivali misti (1.4.42) e la carta (`sperimentale/carriera-185/carta.html`, da «bravo»): ora c'è anche «ti chiamano sul Fiocco a metà stagione». La versione di prova resta un cantiere (Ale, 14 dic).
-- **Da decidere:** K10 con la sostituzione (10,5%): si tiene così, o la sostituzione costa mezza mollata, o i robot accettano meno? Carta: R3 al limite (ora l'albo, 36,0%; la taratura «ogni barca come la Deriva» decisa da Ale), G4 (sostituto 0,25-0,27, soglia 0,3). **Percorsi (domanda del 14 dic):** proposta di percorsi per barca (vedi rapporto), da mettere in lista?
+- **Da decidere:** carta, R3 al limite (l'albo al 36,0%, soglia 35%): si tiene così? (K10, taratura, finale da 3, Deriva superata, 181 e 187: decisi il 14 dic, `DECISIONI.md`; i percorsi per barca stanno nella voce 188.)
 - **Da decidere (altre voci):** 105 A2 (via o «aspetta la 114»); 95 (chiuderla?).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; simulazioni e prototipo di carta (`carta.html`) in `sperimentale/carriera-185/`; dubbi in `PROPOSTA-CARRIERA-APERTA.md` §23.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
-- **Da decidere (181):** con la scotta automatica il fruscio della scotta suona anche senza toccare i tasti (la scotta si muove davvero). Va bene così?
 - **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 con la giuria a posteriori. Li facciamo?
 - **Velista:** domande C1-C5 in `DOMANDE-AL-VELISTA.md` (C5: raffiche da terra col vento leggero).
 - **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti); tasto M sui momenti alla boa. **Lucio:** oss. 135 e lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` da solo, senza altre parole dopo (ultima il 12 dic alle 19.21).
