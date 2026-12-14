@@ -231,3 +231,33 @@ Semi 1-200 e conferma 1401-1600 (mai guardati).
 - **Non passa, riportato così: S6 sui semi di conferma.** K10 (carriere con 3 anni di fila sotto 70 di affidabilità) vale 10,5%, soglia 10%; sui semi 1-200 è 10,0%, al limite. Prima della sostituzione era 7,1%. Le mollate per carriera vanno da 0,67 a 0,91: ogni sostituzione accettata è una mollata, e i robot audaci, ambiziosi e curiosi accettano sempre. **Da decidere (Ale):** si tiene così (sostituire costa caro), o la sostituzione costa mezza mollata (−12 invece di −25), o i robot accettano meno.
 - **K8:** 57,6% → 55,7%. Per talento: bravo 34,8%, medio 54,5%, scarso 77,7%.
 - **P5 passa** in Chromium e Firefox (200 anni, 0 errori, picco 36 °C); il collaudo ora conta le sostituzioni viste: 17 in Chromium.
+
+## Eventi dell'anno: uno o due, ogni anno diversi; il compagno (fermata 1, 14 dicembre)
+
+Ale, 14 dic: «un evento o due all'anno bastano: dà più varietà e meno regate da fare. Ogni anno hai un'occasione diversa: può aprire una porta, dare qualcosa al curriculum o accontentare sponsor o club per farti riconfermare»; «ci sta anche di correre con uno più bravo in barca: accumuli esperienza e il circolo vuole proporti al Fiocco, o uno sponsor per il Gennaker».
+
+**Com'è oggi** (200 carriere a scelte casuali per talento, `corto.js` con tutto acceso): anni con 0/1/2/3 eventi 11-15% / 45-49% / 32-34% / 4-7%; quasi metà degli eventi sono porte, un quarto albo; un anno su quattro ha gli stessi tipi dell'anno prima (21-31%).
+
+**Tre regole nuove (interruttori, scelte di Claude dove non c'è fonte):**
+
+1. **Uno o due all'anno, diversi** (`eventi: 1`). Si preparano i candidati come oggi (porte, albo, fortuna, richiesta, consiglio, sostituzione, più i due nuovi qui sotto), poi: se non ce n'è nessuno se ne aggiunge uno di riserva (l'albo sulla barca della stagione, che c'è sempre); se ce ne sono più di due se ne tengono due a sorte, **preferendo i tipi che l'anno prima non c'erano**. Il «rimedio» (a metà stagione, se vai male) resta fuori dal conto: è una risposta a come va la stagione, non un'occasione.
+2. **Un campione ti vuole a bordo** (`campione: 0.2`, idea di Ale). Un timoniere fra i migliori della barca sopra (Fiocco se sei in Deriva, Gennaker se sei sul Fiocco) ti chiama per una regata singola, da prodiere. Requisiti: almeno una stagione finita sulla barca della stagione. In barca il compagno è **il più bravo di quel campionato** (oggi il compagno è la media). Conta come esperienza sulla barca sopra. **Se finisci nei primi 3 su 6**, l'anno dopo con probabilità 0,6 arriva l'offerta di una stagione lassù: dal circolo per il Fiocco, da uno sponsor per il Gennaker. Non è automatica, e rispetta i tempi decisi: chiamata dal 2° anno in Deriva, offerta dal 3°.
+3. **Il compagno non c'è** (`assente: 0.1`, solo nelle stagioni su barche a due). Prima di una tappa il compagno è malato o impegnato: corri con un sostituto (il 25° percentile del campionato invece della media) o salti la tappa (5 punti). Da timoniere il compagno pesa un quarto (ipotesi: oggi da timoniere il modello non lo guarda).
+
+**Criteri (soglie nostre, scritte prima di misurare):**
+
+| | Criterio | Soglia |
+|---|---|---|
+| R1 | anni con uno o due eventi | 100% dal 2° anno, contati gli anni guardati (più di 0); nel 1° anno al massimo uno |
+| R2 | anni con gli stessi tipi dell'anno prima (fra anni con eventi) | ≤ 10% (oggi 21-31%) |
+| R3 | nessun tipo oltre il 35% di tutti gli eventi | oggi porta circa 50% |
+| C1 | campione: chiamate e offerte dopo contate (più di 0); offerta di stagione senza un buon risultato, o prima dei tempi, 0 | 0 |
+| C2 | col campione si va meglio: posto medio nelle sue regate almeno mezzo posto migliore delle porte | 0,5 posti |
+| C3 | compagno assente solo su barche a due; col sostituto la tappa va peggio in media | 0 casi fuori; peggio di più di 0 |
+| C4 | il resto regge: S1-S5, M1, B1-B2, X1-X4, F1, A1, carta P1-P5; regate all'anno non più di oggi (mediana 9); K10 ≤ 11% (accettato 10,5% da Ale) | come detto |
+
+Semi: scelta su 1-200, conferma su 1601-1800 (mai guardati). Spento tutto: identico al bit.
+
+**Rischi:** con meno eventi le porte calano e si sale più tardi (S2 potrebbe cadere: «chi osa sale prima»). Il campione può diventare la strada più comoda per salire: lo dice C1 con le offerte contate. Il compagno che pesa un quarto anche da timoniere cambia una formula che c'è dalla prima carta: acceso solo con l'interruttore.
+
+**Lasciati per dopo** (proposti il 14 dic, non scelti): la regata del club, la regata vetrina dello sponsor, aiutare un principiante, il percorso diverso nella regata dell'evento.
