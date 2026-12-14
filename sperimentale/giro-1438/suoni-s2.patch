@@ -1,0 +1,35 @@
+diff --git a/tests/collaudo_suoni_stereo.py b/tests/collaudo_suoni_stereo.py
+index f783d98..386f4d4 100644
+--- a/tests/collaudo_suoni_stereo.py
++++ b/tests/collaudo_suoni_stereo.py
+@@ -171,15 +171,21 @@ async def main():
+                         r = await M(10, (-awa) % 360, 0, 2, senza("vento")); l, rr, _t = lati(r, 200, 8000); dd.append(rr - l)
+                     res[awa] = statistics.median(dd)
+                 chk(res[60] >= 3 and res[-60] <= -3 and abs(res[0]) < 1 and abs(res[180]) < 1, "S1 vento, destra meno sinistra (dB): " + ", ".join(f"awa {a}: {v:+.1f}" for a, v in res.items()))
+-            # S2: totale contro v181(false), pagina nuova
+-            c0, q0, _ = await pagina(b, BASE, v181=False)
+-            dd = []
+-            for awa in (60, 120):
+-                a1 = statistics.median([lati(await M(10, (-awa) % 360, 0, 20, senza("vento")), 200, 8000)[2] for _ in range(3)])   # 20 s: il giro intero del vento (in 2 s il livello cambia col punto del giro)
+-                a0 = statistics.median([lati(await q0.evaluate(SCENA, [10, (-awa) % 360, 0, 20, senza("vento"), "", "", None, None]), 200, 8000)[2] for _ in range(3)])
+-                dd.append(a1 - a0)
+-            await c0.close()
+-            chk(all(abs(x) <= 1 for x in dd), f"S2 livello totale del vento, acceso meno v181(false): awa 60 {dd[0]:+.2f} dB, awa 120 {dd[1]:+.2f} dB (entro +-1)")
++            # S2: totale contro v181(false). 14 dic 2026 (Ale: «fai le tue medie»): sullo stesso codice una coppia di pagine dava +1,06, +1,61, -1,69, +1,23 dB
++            # (giri 49169531063, 49173011280-49173018380): ora S2_COPPIE coppie di pagine nuove, mediana delle differenze per awa. La soglia resta +-1 dB.
++            S2_COPPIE = int(os.environ.get("S2_COPPIE", "5"))
++            dd_c = {60: [], 120: []}
++            for _c in range(S2_COPPIE):
++                c1, q1, _ = await pagina(b, BASE); c0, q0, _ = await pagina(b, BASE, v181=False)
++                for awa in (60, 120):
++                    sc = [10, (-awa) % 360, 0, 20, senza("vento"), "", "", None, None]   # 20 s: il giro intero del vento (in 2 s il livello cambia col punto del giro)
++                    a1 = statistics.median([lati(await q1.evaluate(SCENA, sc), 200, 8000)[2] for _ in range(3)])
++                    a0 = statistics.median([lati(await q0.evaluate(SCENA, sc), 200, 8000)[2] for _ in range(3)])
++                    dd_c[awa].append(a1 - a0)
++                await c1.close(); await c0.close()
++            dd = [statistics.median(dd_c[60]), statistics.median(dd_c[120])]
++            print("S2 differenze per coppia di pagine (dB): awa 60 " + ", ".join(f"{x:+.2f}" for x in dd_c[60]) + "; awa 120 " + ", ".join(f"{x:+.2f}" for x in dd_c[120]), flush=True)
++            chk(all(abs(x) <= 1 for x in dd), f"S2 livello totale del vento, acceso meno v181(false), mediana di {S2_COPPIE} coppie di pagine: awa 60 {dd[0]:+.2f} dB, awa 120 {dd[1]:+.2f} dB (entro +-1)")
+             await ctx.close()
+             # S3, S5, B1: in regata
+             ctx, pg, errs4 = await pagina(b, BASE, regata=True)
