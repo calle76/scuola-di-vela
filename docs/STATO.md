@@ -15,14 +15,12 @@
 
 - **Da giocare:** l'allenamento coi rivali misti (1.4.42) (la carta non serve più: non dà il senso del gioco vero). La versione di prova resta un cantiere (Ale, 14 dic).
 - **Da fare:** 12 volti dei quattro Coach (contento, serio, arrabbiato), quando vuoi.
-- **Da decidere:** carta, R3 al limite (l'albo al 36,0%, soglia 35%): si tiene così? (K10, taratura, finale da 3, Deriva superata, 181 e 187: decisi il 14 dic, `DECISIONI.md`; i percorsi per barca stanno nella voce 188.)
 - **Decise il 14 dic:** 105 A2 aspetta la 114; la 95 resta aperta (i rivali possono fare le manovre del giocatore).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; simulazioni e prototipo di carta (`carta.html`) in `sperimentale/carriera-185/`; dubbi in `PROPOSTA-CARRIERA-APERTA.md` §23.
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
-- **180, controlli facoltativi sulla giuria:** contatti veri nella zona 0,5-2 m della 138 e colpe cambiate dalla 140 con la giuria a posteriori. Li facciamo?
+- **Regate registrate (Ale, 14 dic):** a ogni regata nuova Claude rilegge giuria e rivali e aggiorna `STATISTICHE-REGATE.md` (`tests/rivedi_regate.py`); i verdetti diversi si guardano a mano.
 - **Velista:** domande C1-C5 in `DOMANDE-AL-VELISTA.md` (C5: raffiche da terra col vento leggero).
 - **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti); tasto M sui momenti alla boa. **Lucio:** oss. 135 e lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` da solo, senza altre parole dopo (ultima il 12 dic alle 19.21).
-- **Idea di Ale non in lista (25 nov):** i rivali guardano l'ingaggio prima di virare.
 
 **Mappa del gioco** (pagina per Ale, stesso link, si aggiorna a ogni fine blocco insieme a questa pagina): https://claude.ai/artifact/FUqqri6oT1ZyJmGSst3HS4
 
@@ -30,7 +28,7 @@
 
 1. Leggere questa pagina e `DA-FARE.md`; `git status --short` (i file non tracciati dell'ambiente si lasciano fuori). **E `gh run list --workflow collaudi.yml -L 3`: un giro rosso si legge per intero prima di cominciare** (`METODO.md`, 14 dic).
 2. **Chiedere ad Ale se i crediti sono tornati:** da quello dipende se si parte da una voce grossa o da lavori leggeri.
-3. Se ci sono regate nuove, o è passato tempo: ricordargli il disco esterno.
+3. Se ci sono regate nuove: `tests/freno.py 64 55 .venv-collaudi/bin/python tests/rivedi_regate.py` (giuria e rivali in `STATISTICHE-REGATE.md`) e ricordargli il disco esterno.
 4. «Via già dato» = si esegue quando i crediti ci sono; senza il via si scrive solo la proposta.
 
 ## Come si lavora qui

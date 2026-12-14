@@ -161,12 +161,11 @@ function simula(seme, tipo, profilo, cfg) {
     let pt = new Map(L.map((e) => [e, []])), vinte = new Map(); /* SEI: punti di ogni regata (7 = non corsa) e scontri diretti */
     const netto = (e) => { const a = pt.get(e); return a.reduce((t, x) => t + x, 0) - (a.length ? Math.max(...a) : 0); }; /* F15 A2.1: uno scarto */
     const dir = (a, b) => (vinte.get(a) && vinte.get(a).get(b)) || 0;
-    const passoPari = (a, b) => { /* il primo passo che separa due barche a pari punti: F15 A8.1, A8.2, scontri diretti, sorteggio */
+    const passoPari = (a, b) => { /* il primo passo che separa due barche a pari punti: F15 A8.1, A8.2, sorteggio (gli scontri diretti tolti il 14 dic sera: mai serviti in 28 800 stagioni) */
       const sa = [...pt.get(a)].sort((x, y) => x - y).slice(0, -1), sb = [...pt.get(b)].sort((x, y) => x - y).slice(0, -1);
       for (let i = 0; i < sa.length; i++) if (sa[i] !== sb[i]) return ['A8.1', sa[i] - sb[i]];
       const ra = pt.get(a), rb = pt.get(b);
       for (let i = ra.length - 1; i >= 0; i--) if (ra[i] !== rb[i]) return ['A8.2', ra[i] - rb[i]];
-      const h = dir(a, b) - dir(b, a); if (h) return ['diretti', -h];
       return ['sorteggio', spareggio.get(a) - spareggio.get(b)];
     };
     const perClassifica = (a, b) => SEI ? (netto(a) - netto(b) || passoPari(a, b)[1]) : somma.get(a) - somma.get(b) || spareggio.get(a) - spareggio.get(b);
