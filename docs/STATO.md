@@ -15,7 +15,7 @@
 
 ## Cosa aspetta Ale
 
-- **Da decidere (185, notte del 14 dic):** (1) la fortuna va una barca sopra la stagione o sopra la più alta mai corsa (oggi la seconda: 32% delle fortune sul Gennaker mentre sei in Deriva)? (2) Le tre domande di `PROPOSTA-CARRIERA-NEL-GIOCO.md` §5: cosa vuol dire «Deriva superata» senza il Fiocco; singola in Deriva sì o no; D1 per primo. Da sapere: con la sola Deriva la carriera nel gioco è più ordinata ma non ancora «aperta», le scelte della carta arrivano col Fiocco.
+- **Da decidere (185, notte del 14 dic):** fortuna: decisa il 14 dic, resta sopra la più alta mai corsa (`DECISIONI.md`). Restano le tre domande di `PROPOSTA-CARRIERA-NEL-GIOCO.md` §5: cosa vuol dire «Deriva superata» senza il Fiocco; singola in Deriva sì o no; D1 per primo. Da sapere: con la sola Deriva la carriera nel gioco è più ordinata ma non ancora «aperta», le scelte della carta arrivano col Fiocco.
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; simulazioni e prototipo di carta (`carta.html`) in `sperimentale/carriera-185/`; dubbi in `PROPOSTA-CARRIERA-APERTA.md` §23.
 - **Da decidere (181):** più ripetizioni nella misura S2 di `suoni_stereo` (la soglia resta)?
 - **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
