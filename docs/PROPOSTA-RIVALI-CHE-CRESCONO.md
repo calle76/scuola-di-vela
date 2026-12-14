@@ -1,6 +1,6 @@
 # Proposta: rivali che crescono, circuiti che si rifanno ogni anno (voce 82)
 
-> **Superato dal 28 nov 2026 sera: vale `CARRIERA.md`** per circuiti, sponsor e rivali: ricambio dei rivali e nomi da due liste decisi; il «dodicesimo» e i 3 nomi nuovi superati dal generatore; il posto riservato col contratto (scelta A) è da ridecidere (`CARRIERA.md` §10). Questa proposta va riscritta sulla pagina nuova; le misure restano valide.
+> **14 dic 2026: riscritta sulla carriera aperta, in fondo («Riscritta sulla carriera aperta»). Il resto è storia.** Superato dal 28 nov 2026 sera: vale `CARRIERA.md` per circuiti, sponsor e rivali: ricambio dei rivali e nomi da due liste decisi; il «dodicesimo» e i 3 nomi nuovi superati dal generatore; il posto riservato col contratto (scelta A) è da ridecidere (`CARRIERA.md` §10). Questa proposta va riscritta sulla pagina nuova; le misure restano valide.
 
 *Seconda stesura, notte del 24 novembre 2026, dopo le domande di Ale («vorrei che fosse una dinamica chiara, che valesse ora per tutti i livelli»; «ma come sono le regole nella realtà?»; «vai, A»). La prima (bravura in Deriva e scambi fra circuiti) è superata da questa. **Fermata 1: nessun codice nel gioco finché Ale non dà il via alle tappe.** Già fatta: la tappa 2 della prima stesura (albo d'oro, 1.3.54; esito in fondo).*
 
@@ -123,3 +123,42 @@ Fatta come scritta. G7 passa (`collaudo_finale.py` F6): 20 finali su 20 con vinc
 - **Tre varianti dichiarate, seme 12, soglie ferme:** crescita a metà (zonale alla 30: 48, +5 sotto il nazionale, S5 47%); tetti zonali 40-80 (49, +7, 47%); tetti zonali 40-90 e ruggine 5 (52, +7, 47%). Tutte passano S6, **nessuna S4 alla 30 né S5** (S4 alla 10: +10, +9, +9). Non cercate altre: servirebbe una regola in più (il ricambio: chi è da molti anni smette e arriva un nome nuovo), che è di Ale.
 - S5 complessivo dipende dai nati nel Fiocco, che arrivano in Deriva con poca bravura. Regola non scritta sopra e usata nel simulatore: **nati nel Fiocco che scendono: 40% della bravura di Fiocco, almeno 10.**
 - **Che cosa il simulatore non prova:** la scelta A (posto riservato), la rinuncia al posto, il giocatore che va al Fiocco, la sua bravura che cresce (qui è fissa), quanto la sorte conta davvero in una stagione lunga (F misurato su 80 regate in tutto). S1 vale per le regole del simulatore, non per il gioco (per quello G4).
+
+
+## Riscritta sulla carriera aperta (14 dicembre 2026, fermata 1; nessun codice nel gioco)
+
+Vale `CARRIERA.md` (§4 «il mondo si muove», §7 rivali) con `PROPOSTA-RIVALI-CHE-IMPARANO.md` (tre bravure per fase, deciso il 2 dic). Cosa cambia rispetto alla stesura del 24 nov:
+
+| 24 nov | Ora |
+| --- | --- |
+| zonale e nazionale da 12, i primi 3 salgono e gli ultimi 3 scendono, scelta A del contratto | **un campionato da 16 per barca** (tappe da 4 o da 6 barche: decide Ale), nessuna qualificazione: chi è nel mondo di quella barca corre |
+| nessuno invecchia, nessuno arriva da fuori (per questo lo zonale raggiungeva il nazionale: S4 e S5 non passavano) | **il mondo si muove** come in `corto.js`: +1 di bravura all'anno, si smette dopo 5-10 anni, arriva un giovane; il più forte di ogni barca sale con probabilità 0,5 al posto del più debole sopra |
+| una bravura `c` per barca | **tre `c` per barca** (partenza, boe, navigazione); la crescita dell'anno è una sola, divisa fra le fasi |
+| un livello per regata (principianti o esperti) | **flotte miste** (Ale, 14 dic): ogni rivale ha le sue `c` |
+
+**Il modello (A, B, C):**
+- **A. Bravura del mondo → bravura di guida.** Ogni rivale ha la bravura del mondo `b` (la scala di `corto.js`, quella delle simulazioni della carriera). Le tre `c` della guida si ricavano da `b`: `c = 100·(b − b0)/(b1 − b0)`, limitata fra 0 e 100, con `b0` e `b1` per barca scelti in modo che il più debole del mondo all'inizio sia vicino al principiante di oggi e il più forte all'esperto. Più la parte imparata (C).
+- **B. La scala sopra 50 (restava aperta).** Le misure del 24 nov dicono che il guadagno è quasi tutto fra 0 e 50 (a 25 il 44% del guadagno, a 50 l'83%, a 75 l'88%). **Scelta tecnica di Claude:** la scala si stira, cioè ogni parametro della guida usa il peso `w(c)` che rende il guadagno proporzionale a `c` (`w` è l'inversa della curva misurata: `c` 44 → `w` 25, 83 → 50, 88 → 75). La curva va **rimisurata con i parametri delle tre fasi** prima del codice (G2 della stesura del 24 nov, semi nuovi): quella del 24 nov era sulla sola velocità.
+- **C. Imparare dagli errori** (come deciso il 2 dic): ogni anno la crescita di `b` (+1) si traduce in `c` per tutte e tre le fasi; in più, una quota fissa (ipotesi: metà) va alla fase con più errori propri nelle regate corse in acqua. Chi non ha corso col giocatore cresce uguale su tutte.
+
+**Misura fatta oggi, gioco invariato** (`sperimentale/rivali-82/mondo.js`, il mondo di `corto.js` senza giocatore, 30 stagioni, soglie adattate dalle S della stesura del 24 nov e scritte prima):
+
+| | Semi 1-300 | 301-600 | |
+| --- | --- | --- | --- |
+| S2 titoli al più vincente (≤ 40%) | Deriva 11,4%, Fiocco 11,0%, Gennaker 17,3% | 11,3%, 11,0%, 17,2% | passa |
+| S3 stessi rivali dopo 3 stagioni (30-80%) | 55,8% | 55,8% | passa |
+| S4 barca sopra più forte di almeno 4 (all'inizio 5), stagioni 5, 10, 30 | da 6,1 a 7,2 | da 6,2 a 7,2 | passa |
+| S4b distanza fra il più forte e il più debole ≥ 25 alla stagione 30 | 19,0; 16,9; 19,4 | 19,0; 16,7; 19,9 | **no** |
+
+Il difetto del 24 nov (lo zonale che raggiungeva il nazionale) con il ricambio non c'è più: le barche restano distanziate per 30 stagioni. **S4b non passa, ma la soglia era sbagliata per questa scala:** 25 era sulla scala 0-100 della guida, mentre `b` va circa da 30 a 70; la soglia resta e il numero si riporta. Con la mappa A, una distanza di 17-20 su `b` diventa quasi tutta la scala `c`, se `b1 − b0` è intorno a 20: è proprio la scelta di `b0` e `b1`.
+
+**S5 e S6 di allora** (chi torna giù, lo zonale come muro) non servono più: non ci sono circuiti dentro una barca.
+
+**Criteri per il codice (dopo il via, soglie nostre):**
+- **G1** con le tre `c` a 0 e a 100 la guida è quella di principianti ed esperti di oggi, al bit (40 regate su 40);
+- **G2** rimisura della curva con le tre fasi (semi nuovi, conferma su altri): da 0 a 100 almeno il 2% del tempo d'arrivo; con la scala stirata, a 50 fra il 35% e il 65% del guadagno;
+- **G3** una flotta mista (Ale, 14 dic) con un solo livello dentro è identica al bit alla regata di oggi (è anche il controllo di D1, `PROPOSTA-CARRIERA-NEL-GIOCO.md`);
+- **K1-K5** di `PROPOSTA-RIVALI-CHE-IMPARANO.md` §5 (errori che calano, nessuna oscillazione, nessun imbattibile, impronta uguale, scena rifatta);
+- non-regressione come al solito (`polare`, `raffiche_e_virate`, `impronta1b`; Scuola e gioco libero invariati).
+
+**Quando:** dopo la Fase 5 (guida dei rivali) e dopo D1 della carriera nella prova (`?prova`), come dice `PROPOSTA-CARRIERA-NEL-GIOCO.md` §3 punto 6. **Restano ad Ale:** le due liste dei nomi. Costanti nuove: `b0`, `b1` per barca e la quota di crescita che va alla fase sbagliata (ipotesi di Claude, si dichiarano quando si fissano).

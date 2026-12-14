@@ -1,0 +1,4 @@
+S2  PASSA titoli al più vincente su 30 stagioni: Deriva 11.4%, Fiocco 11.0%, Gennaker 17.3% (soglia 40%)
+S3  PASSA stessi rivali dopo 3 stagioni 55.8% (soglia 30-80%)
+S4  PASSA Fiocco − Deriva e Gennaker − Fiocco alle stagioni 5, 10, 30: 7.2 e 6.7; 7.1 e 6.3; 6.9 e 6.1 (soglia 4)
+S4b NO    distanza fra il più forte e il più debole alla stagione 30: 19.0, 16.9, 19.4 (soglia 25)

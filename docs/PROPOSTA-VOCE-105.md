@@ -109,3 +109,19 @@ Misure e giri in `sperimentale/voce-105/LEGGIMI.md`. Margine scelto sulla guardi
 | K8 regate intere: contatti | +2,0% | +4,8% | +3,1% e −2,1% |
 
 K2 non passa nella conferma: come scritto qui sopra, (B) da sola e (A) torna in proposta. Con la sola (B) restano fuori K3 di un contatto, c4 (2 su 184 contro 1 su 183 del gioco di prima) e `collaudo_giri` K1 (4 su 30, soglia 3, tutti giri veri): Ale li ha accettati («si», 29 nov). Gli altri collaudi legati: verdi.
+
+## Riproposta della (A) (14 dicembre 2026, fermata 1; nessun codice nel gioco)
+
+**Da dove si riparte.** Nella conferma del 29 nov i 9 contatti con la 16 rimasti erano tutti scene in cui chi ha la precedenza scansa (giusto: l'altra cede tardi) ma **dalla parte sbagliata**, verso la rotta dell'altra (seme 3271). Riletto oggi `cedeAvv1b` (`js/regate.js`, righe 745-800 circa): per chi ha la precedenza
+- il verso preferito è «via da dove l'altra è adesso» (`relB`, il rilevamento), non «via da dove sta andando»;
+- lo scarto si giudica con `passaggio()`: distanza fra i **centri**, come se la rotta nuova fosse già presa. È lo stesso difetto che la 1.3.71 ha tolto a chi cede (caso 81: «a 2 s dall'incontro orzare e poggiare sembravano uguali»), ma solo per chi cede.
+
+**Modello più semplice (A2).** Chi ha la precedenza e scansa all'ultimo, dopo lo sparo e lontano da boa e linea (`lontano98`, come la (A) di prima), giudica gli scarti con `passaggioScafi()` (accostata vera, distanza fra gli scafi), come chi cede con le mure diverse, e prova i due versi in ordine di distanza fra gli scafi invece che dal rilevamento. Più la (A) di prima: all'ultimo tiene la rotta se l'altra si tiene lontana (`MARGINE_14` 1 m, già nel gioco). Interruttore `V105A2`, spento = 1.4.41 al bit. **Nessuna costante nuova.**
+
+**Criteri:** gli stessi K1-K8 della proposta (sopra), soglie invariate, sul banco con semi mai usati: guardia tappa 1 semi 4001-5000 e tappa 2 14801-16000, conferma tappa 1 5001-6000 e tappa 2 16001-17200; K8 sulle regate intere del giro «Misura» (450 regate per gruppo, semi 6001-6150 e 6151-6300). In più:
+- **K9 zig-zag** (famiglia F2, misura della 114): non più del 20% peggio che a spenti (lo scarto nuovo non deve riaprire la 104);
+- **K10** confronti al bit dei collaudi: cambiano solo quelli che passano da `cedeAvv1b` dopo lo sparo; si riportano uno per uno.
+
+**Rischi.** (1) `passaggioScafi` costa di più: ogni passo di chi ha la precedenza vicino a un'altra barca fa fino a 6 prove con l'accostata (oggi 6 senza): da guardare sui PC di Ale e Lucio. (2) La 114 (macchina a stati) dovrebbe togliere questi difetti alla radice: se la 114 riparte, la A2 si butta. È piccola apposta. (3) Con le mure uguali la 1.3.71 aveva visto le coppie salire (28 → 47) usando `passaggioScafi`: la A2 la usa solo per chi ha la precedenza, ma K8 lo controlla.
+
+**Cosa serve da Ale:** il via, oppure «aspetta la 114». Opus, circa 6 giri mirati su GitHub.
