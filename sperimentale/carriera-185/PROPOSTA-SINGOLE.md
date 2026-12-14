@@ -119,3 +119,52 @@ Nella partita di Ale tre porte vinte sparivano in silenzio: per prenderle aveva 
 **Piccoli:** S4 conta «oltre il 2°» ma il premio è il podio (oltre il 3°: 67,1%, passa); due singole nella stessa finestra, se ne corre una (301 su 48 000 anni); porta vinta nell'ultimo anno (425 casi) senza un anno dopo: nel gioco col ritiro libero serve una regola; le sei combinazioni da cui è stata scelta la forma non hanno file d'uscita salvati.
 
 **Misure deboli, esito confermato:** S3 cala da solo se si sale prima; rifatto per anno di Deriva il costo resta (audace 0,106 contro 0,486 finali per anno). S2 confronta «porte sì» con «porte mai»: chi non osa sale circa un anno più tardi di prima (da 4 a 5-6), scelta di disegno da far vedere ad Ale. S1 guarda le singole prese, non le offerte.
+
+## Le decisioni del 14 dicembre nella carta (scritto prima di misurare, 14 dic)
+
+Tre regole nuove, tutte dietro interruttori spenti di base (spenti: uscita identica al bit a oggi).
+
+1. **Fortuna coi meriti** (`fortuna_meriti: 55`). La fortuna resta sopra la barca più alta mai corsa; ma se quella è **due barche sopra la stagione** (Gennaker stando in Deriva) serve un merito sulla barca in mezzo (il Fiocco): una finale corsa lì, oppure la reputazione migliore lì almeno 55 (la fascia «buona» del curriculum della carta). Senza merito la fortuna è sulla barca subito sopra la stagione. 55 è un'ipotesi di Claude, scelta prima di misurare.
+2. **Singole verso il basso con un perché** (`giu: 0.3`). A chi corre la stagione sul Fiocco o sul Gennaker, con probabilità 0,3 all'anno (ipotesi, come il prestito di prima), arriva un invito sulla barca subito sotto, in un giorno libero (mai una tappa né la finale, mai nella finestra di un'altra singola). Due perché, mai tutti e due:
+   - **richiesta** della tua squadra o sponsor, se la barca della stagione è tua: se la corri, quest'anno una stagione fra gli ultimi 3 non conta per perdere il posto («conta per il rinnovo»);
+   - **consiglio** del Coach, se la barca non è tua: è un trofeo; vincerlo va nell'albo e nel curriculum (dove sei più forte dei rivali, si vince più spesso).
+3. **Avviso della promessa giusto** (punto 2 della revisione, solo testi della carta): su ogni porta e ogni fortuna l'avviso «la promessa potrebbe non valere» compare **se e solo se** l'affidabilità prevista a inizio anno dopo, contando anche la mollata di questa scelta, è sotto 70. Due testi: «già adesso» (affidabilità bassa comunque) e «se molli per questa».
+
+Il punto 3 della revisione (K8 peggiorato) non si corregge qui: si misura quanto viene da ogni interruttore e si riporta ad Ale.
+
+### Criteri (soglie scritte prima; semi 1-200, conferma 201-400 e 1001-1200 mai guardati)
+
+| | Criterio | Soglia |
+|---|---|---|
+| M1 | nessuna fortuna sul Gennaker con la stagione in Deriva senza merito sul Fiocco | 0, e contate quelle con merito (più di 0) |
+| B1 | singole verso il basso: mai su una tappa o sulla finale, sempre sulla barca subito sotto, richiesta solo con la barca tua, consiglio solo senza | 0 sbagliate, più di 0 per tipo |
+| B2 | il perché esiste: consiglio vinto (1° su 6) da bravi e medi; richiesta che salva il posto | consiglio ≥ 25% (a caso sarebbe 16,7%); posti salvati più di 0 |
+| B3 | l'anno resta corto e la carriera regge: singole all'anno fra 0,5 e 1,5; S1-S6 passano ancora (S1 accetta i due tipi nuovi); nessun K che passa oggi smette | come detto |
+| A1 | avviso della promessa nella carta (profilo «caso», 3 talenti) | 0 avvisi sbagliati (mancanti o di troppo), più di 0 sia con avviso sia senza |
+| P | carta: P1 4800/4800 con la `CFG` nuova; P2 testi dei tipi nuovi non vuoti e visti; P5 Chromium e Firefox | come in `PROPOSTA-CARTA.md` |
+
+**Cambio dichiarato prima della misura vera (14 dic):** su un controllo di 20 semi la regola scritta sopra non dava **nessun consiglio** (0 su 452 inviti): nel modello chi corre sul Fiocco o sul Gennaker ha quasi sempre la barca «sua». Nuova regola: con la barca tua, metà degli inviti sono richieste e metà consigli (ipotesi di Claude); senza barca tua, solo consigli. Soglie invariate.
+
+### Esito (14 dicembre 2026, mattina)
+
+Interruttori `fortuna_meriti: 55` e `giu: 0.3` in `corto.js` e `carta.js` (spenti: 9600 carriere su 9600 identiche al bit a prima, semi 201-400, forma del 13 dic e base); accesi nella `CFG` della carta. Misure: `decisioni14.js`, `singole.js`, `avviso_carta.js`, `k8.js`; uscite `dec14-*.txt`.
+
+| | Semi 1-200 | 201-400 | 1001-1200 (mai guardati) | |
+|---|---|---|---|---|
+| M1 fortuna sul Gennaker dalla Deriva senza merito | 0 (35 con merito) | 0 (23) | 0 (37) | passa |
+| B1 verso il basso fuori regola | 0 (richieste 2451, consigli 2361) | 0 | 0 | passa |
+| B2 consigli vinti da bravi e medi; posti salvati | 44,7%; 403 | 45,0%; 372 | 41,6%; 356 | passa |
+| B3 S1-S6, singole all'anno, K persi | tutti passano; 0,77; nessuno | 0,79; nessuno | 0,78; nessuno | passa |
+| A1 avvisi sbagliati (profilo caso) | 0 su 2526 (prima: 26 mancanti, 363 di troppo) | 0 su 2571 | 0 su 2545 | passa |
+| P1-P4 carta | P1 4800/4800, mutante trovato; P2 tipi nuovi letti (richiesta 2583, consiglio 2482, posto salvato 403); P3 mediana 4; P4 bravo 90,0% | | | passa |
+| P5 pagina | Chromium e Firefox: 200 anni su 200, 0 errori, 0 pixel fuori (picco 39 °C) | | | passa |
+
+Effetti (semi 1001-1200, forma del 13 dic → oggi): fortune sul Gennaker stando in Deriva da circa 1 su 3 a 37 su 5613; trofei per carriera dei bravi e medi 0,93 → 1,18; singole all'anno 0,67 → 0,78; S5 (l'altro ruolo) 79,2 → 84,9%; K1 78,1 → 77,5%; K10 5,4 → 5,6%. Bravi: 1,55 trofei per carriera.
+
+**Punto 3 della revisione (K8), scomposto** (`dec14-k8-801-1000.txt`): prima delle singole 46,0%; con porte e podio 48,0%; **con la fortuna come regata 59,9%**; una porta e promessa incerta 61,5%; fortuna coi meriti 61,5%; verso il basso 61,3%. Il peggioramento viene quasi tutto dalla decisione «la fortuna è una regata, non una stagione» (Ale, 13 dic): prima la fortuna cambiava la stagione, ora la cambia solo l'anno dopo e solo se va bene. Non si corregge qui: è il prezzo di quella scelta, da far vedere ad Ale.
+
+**Cosa non convince:**
+- la regola del perché è stata cambiata dopo un controllo di 20 semi (scritto sopra, prima della misura vera);
+- il consiglio si vince spesso (42-45%): la barca sotto è davvero più facile, ma per un bravo diventa un trofeo quasi sicuro ogni tre anni. Va bene come «perché»; se giocando sembra regalato, si abbassa la frequenza;
+- i posti salvati dalla richiesta sono pochi (0,02-0,14 per carriera): il perché esiste, ma si sente di rado;
+- A1 conta le mollate venute dopo l'invito a parte: con una porta all'anno e le altre singole fuori dalle tappe non ce ne sono (0), quindi il caso non è provato.

@@ -31,7 +31,7 @@
   const RIVALI_SINGOLA = 5; /* come corto.js: regata singola da 6 barche */
   const PROFILI = ['ambizioso', 'audace', 'prudente', 'stabile', 'completista', 'curioso', 'caso', 'derivista'];
   const TIPI = ['bravo', 'medio', 'scarso'];
-  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600 */
+  const CFG = { tau: 12, p_sfortuna: 0.05, p_fortuna: 0.15, vaffid: 1, soglia_affid: 70, singole: 2, porta_tappa: 1, peso_sotto: 0.6, p_porta: 1, porta_premio: 3, fortuna_singola: 1, una_porta: 1, porta_affid: 1, fortuna_meriti: 55, giu: 0.3 }; /* PROPOSTA-SINGOLE.md, forma confermata sui semi 401-600; fortuna coi meriti e singole verso il basso dal 14 dic */
 
   function corsa(bravure, rng, nRegate) {
     const tot = bravure.map(() => 0);
@@ -193,6 +193,7 @@
 
       // ---- regate singole dell'anno ----
       const sing = [];
+      let rinnovo = false; /* richiesta della squadra corsa: quest'anno la stagione storta non conta */
       const cal = { ks, rr, tappe: [null, null, null, null], finale: null, classifica: null }; /* il calendario della stagione, solo per la pagina (Ale: «non ho la percezione che sto facendo una stagione») */
       const finestra = (...p) => 1 + Math.floor(sub(30, anno, ...p)() * 10);
       if (V2) {
@@ -202,7 +203,20 @@
         /* albo: trofeo sulla barca della stagione, nell'altro ruolo dove c'è, mai su una tappa */
         const LIBERE = [1, 3, 5, 6, 8, 10];
         if (sub(23, anno)() < 0.4) { const ra = ks > 0 ? 1 - rr : 0; sing.push({ k: ks, r: ra, tipo: 'albo', w: LIBERE[Math.floor(sub(30, anno, 3)() * LIBERE.length)] }); }
-        if (fortunaS && fortunaS.k > ks) sing.push({ ...fortunaS, w: LIBERE[Math.floor(sub(30, anno, 4)() * LIBERE.length)] });
+        if (fortunaS && fortunaS.k > ks) {
+          let fs = fortunaS;
+          if (cfg.fortuna_meriti) { /* 14 dic, Ale: due barche sopra la stagione solo con un merito sulla barca in mezzo */
+            const merito = finali.has(fs.k - 1) || Math.max(rep[fs.k - 1][0], rep[fs.k - 1][1]) >= cfg.fortuna_meriti;
+            if (fs.k > ks + 1 && !merito) fs = { ...fs, k: ks + 1 };
+            (R.fm = R.fm || []).push({ anno, ks, k: fs.k, merito });
+          }
+          sing.push({ ...fs, w: LIBERE[Math.floor(sub(30, anno, 4)() * LIBERE.length)] });
+        }
+        if (cfg.giu && ks > 0 && sub(25, anno)() < cfg.giu) { /* 14 dic, Ale: singole verso il basso, con un perché */
+          const lib = LIBERE.filter((w) => !sing.some((x) => x.w === w));
+          const kg = ks - 1, rg = kg > 0 && rep[kg][1] > rep[kg][0] ? 1 : 0;
+          if (lib.length) sing.push({ k: kg, r: rg, tipo: mia[ks] && sub(26, anno)() < 0.5 ? 'richiesta' : 'consiglio', tua: !!mia[ks], w: lib[Math.floor(sub(30, anno, 5)() * lib.length)] });
+        }
       } else if (ks < 2 && sub(20, anno)() < 0.5) { const kp = ks + 1, rp = sub(21, anno)() < 0.5 ? 0 : 1; if (visib(kp, rp) >= 30) sing.push({ k: kp, r: rp, tipo: 'prova', w: finestra(1) }); }
       if (!V2) for (const k of [1, 2]) if (k !== ks && sub(22, anno, k)() < 0.3 && visib(k, 1) >= 20) sing.push({ k, r: 1, tipo: 'prestito', w: finestra(2, k) });
       if (!V2 && sub(23, anno)() < 0.4) {
@@ -221,8 +235,14 @@
         if (qui.length) {
           const vale = (x) => ` **A cosa serve:** solo alla tua reputazione ${sul(x.k)} da ${RUOLO[x.r]}, che decide le offerte dell'anno dopo; pesa la metà di una tappa, e se va male la abbassa. Non è più facile di una tappa: i rivali sono dello stesso campionato.`;
           const premio = cfg.porta_premio || 2;
-          const causeS = qui.map((x) => x.tipo === 'porta' ? `Porta: una barca ${del(x.k)} ti invita a una regata di prova, da ${RUOLO[x.r]}${reg[x.k][x.r] === 0 ? ' (la prima volta in questo ruolo lassù)' : ''}. **Se arrivi fra i primi ${premio} su 6, l'anno prossimo il posto ${sul(x.k)} da ${RUOLO[x.r]} è tuo.** Contro rivali ${del(x.k)}, più forti di quelli che conosci.${ks > 0 && mia[ks] ? ' Se per questa molli la tua barca, chi ti promette il posto potrebbe non fidarsi.' : ''}`
-            : x.tipo === 'fortuna' ? `Fortuna: un ${RUOLO[x.r]} ${del(x.k)} si è ritirato all'improvviso e serve qualcuno per una regata: chiamano te. Non è merito tuo, è un colpo di fortuna. **Se arrivi fra i primi ${premio} su 6, l'anno prossimo il posto ${sul(x.k)} da ${RUOLO[x.r]} è tuo.** Non cade nel giorno di una tappa.`
+          const affDopo = (m) => (!cfg.vaffid ? 100 : A.mollate + m > 0 ? Math.max(0, affid - 25 * (A.mollate + m)) : Math.min(100, affid + 10));
+          const molla = scontro && ks > 0 && mia[ks] ? 1 : 0;
+          const promessaDubbia = () => (!cfg.porta_affid || !cfg.vaffid ? '' : affDopo(0) < cfg.soglia_affid ? ' **Attenzione:** hai mollato da poco; anche se arrivi fra i primi, chi ti promette il posto potrebbe non fidarsi.'
+            : affDopo(molla) < cfg.soglia_affid ? ' **Attenzione:** se per questa molli la tua barca, chi ti promette il posto potrebbe non fidarsi.' : '');
+          const causeS = qui.map((x) => x.tipo === 'porta' ? `Porta: una barca ${del(x.k)} ti invita a una regata di prova, da ${RUOLO[x.r]}${reg[x.k][x.r] === 0 ? ' (la prima volta in questo ruolo lassù)' : ''}. **Se arrivi fra i primi ${premio} su 6, l'anno prossimo il posto ${sul(x.k)} da ${RUOLO[x.r]} è tuo.** Contro rivali ${del(x.k)}, più forti di quelli che conosci.${promessaDubbia()}`
+            : x.tipo === 'fortuna' ? `Fortuna: un ${RUOLO[x.r]} ${del(x.k)} si è ritirato all'improvviso e serve qualcuno per una regata: chiamano te. Non è merito tuo, è un colpo di fortuna. **Se arrivi fra i primi ${premio} su 6, l'anno prossimo il posto ${sul(x.k)} da ${RUOLO[x.r]} è tuo.** Non cade nel giorno di una tappa.${promessaDubbia()}`
+            : x.tipo === 'richiesta' ? `Richiesta: la tua ${ks === 2 ? 'squadra (o lo sponsor)' : 'squadra'} ${del(ks)} ti chiede di correre una regata ${sul(x.k)}, da ${RUOLO[x.r]}, per farsi vedere. **Se la corri, conta per il rinnovo: quest'anno una stagione fra gli ultimi 3 non ti costa il posto.** Non cade mai nel giorno di una tappa.`
+            : x.tipo === 'consiglio' ? `Consiglio del Coach: c'è il trofeo ${del(x.k)}, da ${RUOLO[x.r]}. Lì i rivali sono meno forti di quelli che trovi ${sul(ks)}: **se lo vinci, va nell'albo e nel curriculum.** Non cade mai nel giorno di una tappa.`
             : x.tipo === 'albo' ? `Albo: il trofeo ${del(x.k)}, da ${RUOLO[x.r]}${x.r !== rr ? `, l'altro ruolo, senza lasciare la stagione${reg[x.k][x.r] === 0 ? ' (la prima volta)' : ''}` : ''}. **Se lo vinci, va nell'albo e nel curriculum.** Non cade mai nel giorno di una tappa.`
             : (x.tipo === 'prova' ? `Una barca ${del(x.k)} ti invita a una regata di prova, da ${RUOLO[x.r]}: ti hanno notato.`
             : x.tipo === 'prestito' ? `Serve un prodiere ${sul(x.k)} per una regata: ti chiamano in prestito.`
@@ -236,13 +256,15 @@
           const [pos, posRep] = regataMia(altri, s.k, s.r, [seme, TIPI.indexOf(tipo), 1000, 32, anno, w], 1);
           conta(s.k, s.r, 1); aggiorna(s.k, s.r, 100 - 70 * (posRep - 1) / RIVALI_SINGOLA, 0.15);
           R.singole++; A.singole++; if (pos <= 2) R.notato++;
-          R.sing.push({ tipo: s.tipo, k: s.k, r: s.r, anno, w, scontro, pos, ks, rr });
+          R.sing.push({ tipo: s.tipo, k: s.k, r: s.r, anno, w, scontro, pos, ks, rr, ...(s.tua !== undefined ? { tua: s.tua } : {}) });
           if (V2 && s.tipo === 'fortuna') R.fortune++;
         if (V2 && (s.tipo === 'porta' || s.tipo === 'fortuna') && pos <= (cfg.porta_premio || 2)) portaAnno[s.k][s.r] = anno;
-          if (V2 && s.tipo === 'albo' && pos === 1) R.trofei++;
-          const nomeS = { fortuna: 'Regata di fortuna', porta: 'Regata di prova (porta)', albo: 'Trofeo (albo)', prova: 'Regata di prova', prestito: 'Regata in prestito', trofeo: 'Trofeo', rimedio: 'Regata per farsi notare' }[s.tipo];
+          if (V2 && (s.tipo === 'albo' || s.tipo === 'consiglio') && pos === 1) R.trofei++;
+          if (s.tipo === 'richiesta') rinnovo = true;
+          const nomeS = { richiesta: 'Regata chiesta dalla squadra', consiglio: 'Trofeo consigliato dal Coach (albo)', fortuna: 'Regata di fortuna', porta: 'Regata di prova (porta)', albo: 'Trofeo (albo)', prova: 'Regata di prova', prestito: 'Regata in prestito', trofeo: 'Trofeo', rimedio: 'Regata per farsi notare' }[s.tipo];
           const esito = s.tipo === 'porta' || s.tipo === 'fortuna' ? (pos <= (cfg.porta_premio || 2) ? ` **La porta è aperta:** l'anno prossimo il posto ${sul(s.k)} da ${RUOLO[s.r]} è tuo.` : ' La porta resta chiusa.')
-            : s.tipo === 'albo' ? (pos === 1 ? ' **Trofeo vinto: va nell\'albo.**' : '') : (pos <= 2 ? ' Ti hanno notato.' : '');
+            : s.tipo === 'richiesta' ? ' La squadra è contenta: conta per il rinnovo.'
+            : s.tipo === 'albo' || s.tipo === 'consiglio' ? (pos === 1 ? ' **Trofeo vinto: va nell\'albo.**' : '') : (pos <= 2 ? ' Ti hanno notato.' : '');
           scrivi(`${nomeS} ${sul(s.k)} da ${RUOLO[s.r]}: ${pos}° su 6 barche.` + esito, pos <= 2 || ((s.tipo === 'porta' || s.tipo === 'fortuna') && pos <= (cfg.porta_premio || 2)) ? 1 : 0);
           if (scontro) salta = true;
         }
@@ -304,9 +326,10 @@
       R.pos.push({ k: ks, r: rr, anno, pos: posF });
       scrivi(`Classifica delle 4 tappe ${del(ks)}: ${posF}° su 16.`, 1);
       if (mia[ks]) {
-        mia[ks].storte = posF > N - 3 ? mia[ks].storte + 1 : 0;
+        if (rinnovo && posF > N - 3) { R.salvati = (R.salvati || 0) + 1; scrivi(`Fra gli ultimi 3, ma hai corso la regata che ti aveva chiesto la squadra: questa stagione non conta per il posto.`, 1); }
+        mia[ks].storte = posF > N - 3 ? (rinnovo ? mia[ks].storte : mia[ks].storte + 1) : 0;
         if (mia[ks].storte >= 2) { R.posti.push({ k: ks, dal: mia[ks].dal, fine: anno, come: 'perso', perFortuna: mia[ks].fortuna }); mia[ks] = null; scrivi(`Due stagioni di fila fra gli ultimi 3: perdi la barca ${del(ks)}.`, 2); }
-        else if (mia[ks].storte === 1) scrivi(`Fra gli ultimi 3: un'altra stagione così e perdi la barca ${del(ks)}.`, 1);
+        else if (mia[ks].storte === 1 && !rinnovo) scrivi(`Fra gli ultimi 3: un'altra stagione così e perdi la barca ${del(ks)}.`, 1);
       }
       L[L.indexOf(me)] = tolto;
       const affPrima = affid;

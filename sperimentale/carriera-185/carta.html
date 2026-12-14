@@ -79,8 +79,8 @@ const C = window.Carta;
 const $ = (id) => document.getElementById(id);
 const md = (s) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const TIPO_OFF = { circolo: 'il circolo', barca: 'la tua barca', squadra: 'squadra', sponsor: 'sponsor' };
-const TIPO_SING = { fortuna: 'fortuna: una regata', porta: 'porta: regata di prova', albo: 'albo: trofeo', prova: 'regata di prova', prestito: 'prestito', trofeo: 'trofeo', rimedio: 'per farsi notare' };
-let gen = null, ultimo = null, R = null, seme = 0, talento = 'medio', scelte = [], diarioVisto = 0;
+const TIPO_SING = { richiesta: 'richiesta della squadra', consiglio: 'consiglio del Coach: trofeo', fortuna: 'fortuna: una regata', porta: 'porta: regata di prova', albo: 'albo: trofeo', prova: 'regata di prova', prestito: 'prestito', trofeo: 'trofeo', rimedio: 'per farsi notare' };
+let gen = null, ultimo = null, R = null, seme = 0, talento = 'bravo', scelte = [], diarioVisto = 0;
 
 function nomeOff(o) { return `${C.BARCHE[o.k]}, da ${C.RUOLO[o.r]}`; }
 
@@ -94,7 +94,7 @@ function avvio() {
     <p class="sotto">Non si corrono regate: ogni anno scegli fra le offerte, e i piazzamenti escono dai numeri della simulazione della carriera (<code>corto.js</code>). Serve a capire se le scelte sono interessanti, prima di scrivere il gioco vero.</p>
     <div class="riga">Talento: <select id="talento">
       <option value="bravo">bravo</option><option value="medio">medio</option><option value="scarso">scarso</option></select>
-      <span class="nota">Ale è «medio», dalle sue regate contro gli esperti.</span></div>
+      <span class="nota">Ale gioca da «bravo» (14 dic: nel campionato gli esperti non sono difficilissimi, i principianti ormai facili).</span></div>
     <div class="riga">Numero del mondo: <input id="seme" type="number" min="1" max="99999" value="${proposto}" style="width:110px">
       <span class="nota">Stesso numero e stesso talento = stessi rivali, stesse fortune e sfortune: si può confrontare con Lucio.</span></div>
     <p class="nota">Non ci sono ancora: le regate vere, i nomi dei rivali, il Coach, e nel curriculum correttezza, costanza e preparazione. Si sceglie col mouse o coi tasti 1-9; Invio va avanti.</p>

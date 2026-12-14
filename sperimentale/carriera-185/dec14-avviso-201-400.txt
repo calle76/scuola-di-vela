@@ -1,0 +1,2 @@
+A1  PASSA porte e fortune scelte: con avviso 206, senza 2365; avviso mancante 0, di troppo 0; informazione: mancante perché la mollata è venuta dopo l'invito 0
+A1  PASSA porte e fortune scelte: con avviso 187, senza 2358; avviso mancante 0, di troppo 0; informazione: mancante perché la mollata è venuta dopo l'invito 0
