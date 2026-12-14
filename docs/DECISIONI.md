@@ -395,3 +395,4 @@ Da prendere **prima** di cominciare il livello a cui servono.
   - **Con gli amici (in tre):** regata alla cieca con lo stesso codice, poi moviola a tre, e coppa che passa di mano; **ultimo lavoro della lista**. Lo stesso mondo in carriera: forse dopo.
   - **Festa vera** se si vince una finale (Ale: «una bella festa ci sta»), dentro la voce 128.
   - Costo di cambiarle: basso finché sono nella carta e nei documenti; la carta si rifà con le regole nuove.
+- **14 dicembre 2026, sera (voce 189, sostituzione a metà stagione):** con 3 tappe la chiamata a sostituire chi si ritira sulla barca sopra arriva **dopo la 1ª tappa** (Ale: «ok»): lassù restano 2 tappe; resta una mollata intera, non conta come regata extra. Misura (semi 6001-6200, bravi e medi): proposta nel 3,7% degli anni, accettata 267 volte su 716; si lascia in media 17° su 18, lassù si arriva in media 10°.
