@@ -1,0 +1,43 @@
+diff --git a/js/regate.js b/js/regate.js
+index d82561c..26e9e5f 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1062,6 +1062,16 @@
+   // spostamento laterale di B rispetto alla prua di A (positivo a dritta della prua di A); la barca più sopravento è quella con y minore
+   const latDi = (A, B) => { const h = A.S.h * D2R; return (B.S.x - A.S.x) * Math.cos(h) + (B.S.y - A.S.y) * Math.sin(h); };
+   const piuSopravento = (A, B) => toWF(A.S.x, A.S.y)[1] < toWF(B.S.x, B.S.y)[1] ? A : B;
++  /* voce 192 A (docs/PROPOSTA-VOCE-192.md): con prue molto diverse B puo' essere sopravento vista da A e A sopravento vista da B (o tutte e due sottovento): la
++     definizione (F15) non sceglie e la risposta dipendeva dal numero della barca. Se le due viste non concordano si guarda il lato di B rispetto alla media
++     delle due prue (ipotesi nostra), uguale scambiando le barche. V192A false: solo dalla prua di A, come fino alla 1.4.42 */
++  let V192A = false;
++  function lato11(A, B, tA){
++    const a = latDi(A, B), b = latDi(B, A);
++    if ((a * tA > 0) !== (b * tA > 0)) return a;
++    const h = (A.S.h + norm180(B.S.h - A.S.h) / 2) * D2R;
++    return (B.S.x - A.S.x) * Math.cos(h) + (B.S.y - A.S.y) * Math.sin(h);
++  }
+   // 21.2: sta scontando (solo il giocatore, giriPenalita); 21.1: dopo lo sparo è ancora oltre la linea e deve tornare (b.ocs). 0 se nessuna delle due
+   const subordinata = b => b.sconta ? 21.2 : (R.t >= 0 && b.ocs && b.fin === null && !b.dnf) ? 21.1 : 0;
+   // ritorna { cede: la barca che deve cedere, regola: 10-13, 21.1 o 21.2 }
+@@ -1076,7 +1086,7 @@
+     if (tA !== tB) return { cede: tA < 0 ? A : B, regola: 10 };
+     if (dietroA(A.S, B.S)) return { cede: A, regola: 12 };                                       // 12: stesse mure, non affiancate, cede quella dietro
+     if (dietroA(B.S, A.S)) return { cede: B, regola: 12 };
+-    const lat = latDi(A, B);                                                                         // 11: affiancate, cede la sopravento
++    const lat = V192A ? lato11(A, B, tA) : latDi(A, B);                                              // 11: affiancate, cede la sopravento
+     if (lat === 0) return { cede: piuSopravento(A, B), regola: 11 };
+     return { cede: lat * tA > 0 ? B : A, regola: 11 };                                             // B sta dal lato delle mure di A: B è sopravento
+   }
+@@ -1118,8 +1128,12 @@
+   /* 1.3.84 (voce 105, F15 43.1(a)): la 16 non vale se, nel primo campione degli ultimi T15 s (quando chi ha la precedenza aveva la prua h0 con cui si giudica
+      la 16), l'altra non si teneva lontana: ha cambiato rotta perche' l'altra non cedeva (regola 14) e la colpa resta a chi doveva cedere. Con l'ultimo campione
+      entro G16/2 da h0 si prendeva un istante gia' dentro l'orzata (collaudo_regole_15_16, 16b) */
++  let V192B = true; /* false: come fino alla 1.4.42 */
+   function esonero431a(p){
+     if (!V105B || !p || !p.m14) return false;
++    if (V192B && p.ha.storiaS){ /* voce 192 B: lo stesso controllo quando chi ha la precedenza ha davvero cominciato ad accostare (inizioVirata), non T15 s prima */
++      const c = inizioVirata(p.ha.storiaS.filter(q => R.t - q[0] <= T15 + 1e-9), p.ha.S.h);
++      if (c){ let m = null; for (const z of p.m14){ if (z[0] <= c[0] + 1e-6) m = z; else break; } if (m) return !m[2]; } }
+     for (const [t, h, lon] of p.m14) if (R.t - t <= T15 + 1e-9) return !lon;
+     return false;
+   }
