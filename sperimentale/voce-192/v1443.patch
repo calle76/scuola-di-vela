@@ -1,0 +1,91 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index f0f96db..5941be9 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,14 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.43 — Giuria: chi è sopravento non dipende più da quale barca si guarda, e l'esonero di chi scansa guarda il momento giusto (voce 192, via di Ale, 15 dicembre 2026)
++
++- **Difetto A:** la regola 11 decideva chi è sopravento guardando solo dalla prua della barca col numero più basso. Con prue molto diverse le due viste si contraddicono. **Causa:** la definizione (F15) non dice da quale barca guardare, e il codice ne sceglieva una per l'ordine dell'elenco. Ora, se le viste non concordano, conta il lato rispetto alla media delle due prue (`lato11`, ipotesi nostra). Solo da Deriva in poi: la Scuola resta identica.
++- **Difetto B:** chi ha la precedenza e gira verso l'altra è esonerata se l'altra non si teneva lontana (43.1(a)); il gioco lo controllava 5,2 s prima del contatto, non quando la barca cominciava ad accostare. Ora all'inizio vero dell'accostata (`inizioVirata`, 1.4.21).
++- **Misurato (`docs/PROPOSTA-VOCE-192.md`, «Esito»):** sui contatti registrati la regola 11 cambiava risposta scambiando le barche in 23 casi su 81, ora in 0; colpevole diverso in 14 contatti su 224. In 450 regate lunghe (giro 49506070757) contatti 343 → 337; verdetti di regola 16 da 30 a 15. Casi ufficiali: nessuna scena che concordava ha smesso; `c147c`, già instabile, passa da 9 a 7 prove giuste su 16 (riferimento rifatto).
++- **Strumento corretto:** `tests/rigiudica_registrazioni.py` chiamava «giuria di oggi» quella della 1.4.20 (senza la voce 173).
++- cambia al bit rispetto alla RIFERIMENTI
++
+ ## 1.4.42 — Rivali misti nell'allenamento (voce 186, 14 dicembre 2026)
+ 
+ - **Perché:** Ale, 14 dic: «nell'allenamento puoi inserire avversari misti come sarà realmente nel gioco? non una opzione ma che sia così e basta. così mandiamo registrazioni su regate utili»; «fa' in modo che vengano scelti a caso». Proposta: `docs/PROPOSTA-ALLENAMENTO-MISTI.md`.
+diff --git a/js/gioco.js b/js/gioco.js
+index ba2b181..34f102e 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.42"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.43"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/regate.js b/js/regate.js
+index d82561c..21eb706 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1062,6 +1062,16 @@
+   // spostamento laterale di B rispetto alla prua di A (positivo a dritta della prua di A); la barca più sopravento è quella con y minore
+   const latDi = (A, B) => { const h = A.S.h * D2R; return (B.S.x - A.S.x) * Math.cos(h) + (B.S.y - A.S.y) * Math.sin(h); };
+   const piuSopravento = (A, B) => toWF(A.S.x, A.S.y)[1] < toWF(B.S.x, B.S.y)[1] ? A : B;
++  /* voce 192 A (docs/PROPOSTA-VOCE-192.md): con prue molto diverse B puo' essere sopravento vista da A e A sopravento vista da B (o tutte e due sottovento): la
++     definizione (F15) non sceglie e la risposta dipendeva dal numero della barca. Se le due viste non concordano si guarda il lato di B rispetto alla media
++     delle due prue (ipotesi nostra), uguale scambiando le barche. Solo nelle regate di Deriva (R.r1516): la Scuola resta com'era. V192A false: come fino alla 1.4.42 */
++  let V192A = true;
++  function lato11(A, B, tA){
++    const a = latDi(A, B), b = latDi(B, A);
++    if ((a * tA > 0) !== (b * tA > 0)) return a;
++    const h = (A.S.h + norm180(B.S.h - A.S.h) / 2) * D2R;
++    return (B.S.x - A.S.x) * Math.cos(h) + (B.S.y - A.S.y) * Math.sin(h);
++  }
+   // 21.2: sta scontando (solo il giocatore, giriPenalita); 21.1: dopo lo sparo è ancora oltre la linea e deve tornare (b.ocs). 0 se nessuna delle due
+   const subordinata = b => b.sconta ? 21.2 : (R.t >= 0 && b.ocs && b.fin === null && !b.dnf) ? 21.1 : 0;
+   // ritorna { cede: la barca che deve cedere, regola: 10-13, 21.1 o 21.2 }
+@@ -1076,7 +1086,7 @@
+     if (tA !== tB) return { cede: tA < 0 ? A : B, regola: 10 };
+     if (dietroA(A.S, B.S)) return { cede: A, regola: 12 };                                       // 12: stesse mure, non affiancate, cede quella dietro
+     if (dietroA(B.S, A.S)) return { cede: B, regola: 12 };
+-    const lat = latDi(A, B);                                                                         // 11: affiancate, cede la sopravento
++    const lat = V192A && R.r1516 ? lato11(A, B, tA) : latDi(A, B);                                              // 11: affiancate, cede la sopravento
+     if (lat === 0) return { cede: piuSopravento(A, B), regola: 11 };
+     return { cede: lat * tA > 0 ? B : A, regola: 11 };                                             // B sta dal lato delle mure di A: B è sopravento
+   }
+@@ -1118,8 +1128,12 @@
+   /* 1.3.84 (voce 105, F15 43.1(a)): la 16 non vale se, nel primo campione degli ultimi T15 s (quando chi ha la precedenza aveva la prua h0 con cui si giudica
+      la 16), l'altra non si teneva lontana: ha cambiato rotta perche' l'altra non cedeva (regola 14) e la colpa resta a chi doveva cedere. Con l'ultimo campione
+      entro G16/2 da h0 si prendeva un istante gia' dentro l'orzata (collaudo_regole_15_16, 16b) */
++  let V192B = true; /* false: come fino alla 1.4.42 */
+   function esonero431a(p){
+     if (!V105B || !p || !p.m14) return false;
++    if (V192B && p.ha.storiaS){ /* voce 192 B: lo stesso controllo quando chi ha la precedenza ha davvero cominciato ad accostare (inizioVirata), non T15 s prima */
++      const c = inizioVirata(p.ha.storiaS.filter(q => R.t - q[0] <= T15 + 1e-9), p.ha.S.h);
++      if (c){ let m = null; for (const z of p.m14){ if (z[0] <= c[0] + 1e-6) m = z; else break; } if (m) return !m[2]; } }
+     for (const [t, h, lon] of p.m14) if (R.t - t <= T15 + 1e-9) return !lon;
+     return false;
+   }
+diff --git a/tests/rigiudica_registrazioni.py b/tests/rigiudica_registrazioni.py
+index ccac89b..d9f0d01 100644
+--- a/tests/rigiudica_registrazioni.py
++++ b/tests/rigiudica_registrazioni.py
+@@ -122,9 +122,9 @@ async def main():
+                     righe.append(f"{nome[7:20]} v{ver} t={t:7.2f} {n1}-{n2}: (non registrato) | base {base[0]} {base[1]} | 1.3.97 {v96[0]} {v96[1]}{' (43.1a)' if v96[2] else ''}{' (16.1 spazio)' if v96[3] else ''} | 1.3.98 {v97[0]} {v97[1]}{' (43.1a)' if v97[2] else ''}{' (16.1 spazio)' if v97[3] else ''}" + geom(S, tw, n1, n2))
+                 continue
+             ok_metro = base[0] == colpa and base[1] == int(reg)
+-            ok_oggi = v97[0] == colpa and v97[1] == int(reg)   # 9 dic 2026: la giuria di oggi (colonna 1.3.98) contro il verdetto registrato dal gioco
++            vo = ((n1, n2)[r3["g"]], r3["r"]); ok_oggi = vo[0] == colpa and vo[1] == int(reg)   # 15 dic 2026: la giuria di oggi è la colonna con tutto acceso (conf 3); fino ad allora era quella della 1.4.20, senza la voce 173
+             cont["giuria di oggi = registrato"] += ok_oggi
+-            if not ok_oggi and (det or "--elenco" in sys.argv): righe.append(f"  OGGI DIVERSO {nome[7:20]} v{ver} t={t:7.2f} {n1}-{n2}: registrato {colpa} {reg:g} | oggi {v97[0]} {v97[1]}")
++            if not ok_oggi and (det or "--elenco" in sys.argv): righe.append(f"  OGGI DIVERSO {nome[7:20]} v{ver} t={t:7.2f} {n1}-{n2}: registrato {colpa} {reg:g} | oggi {vo[0]} {vo[1]}")
+             cont["rigiudicati"] += 1; cont["base = registrato" if ok_metro else "base diverso dal registrato"] += 1
+             cambia = (base[0], base[1]) != (v97[0], v97[1]) or (v96[0], v96[1]) != (v97[0], v97[1])
+             if ok_metro and v96[0] != v97[0]: cont["colpevole diverso fra 1.3.97 e 1.3.98 (metro buono)"] += 1
