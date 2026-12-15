@@ -407,3 +407,9 @@ Il revisore ha trovato che `tests/rivedi_regate.py` perdeva 59 contatti su 227 (
 
 ## Un verdetto diverso si spiega rifacendo il caso con l'ingrediente che manca (15 dicembre 2026)
 Dei 5 verdetti diversi tre erano limiti dello strumento, ma solo guardandoli a mano sono usciti i due dubbi veri sulla giuria. **Applicato:** prima di dire «limite dello strumento» si rimette l'ingrediente mancante e si controlla che il verdetto torni; e un sospetto nato da un caso si conta subito su tutte le registrazioni.
+
+## Di un giro rosso si legge l'uscita completa, non la coda (15 dicembre 2026)
+Il registro di GitHub mostra solo le ultime 15 righe di un collaudo fallito: con la 192 A ho creduto che cadesse solo il confronto al bit, e invece cadevano anche due scene. **Applicato:** il numero scritto in «ESITO: FALLITO (n)» deve coincidere con le righe FALLITO lette; se no si scarica l'uscita intera (artefatto del giro). E uno strumento che salva un riferimento si rifiuta se il giro è incompleto (`collaudo_casi.py --salva` l'aveva riscritto con 3 scene su 39).
+
+## Una modifica alla giuria si prova anche sul semaforo, prima di scrivere i criteri (15 dicembre 2026)
+La 192 B passava tutti i suoi criteri ed era già scritta come versione pronta; cadeva solo `collaudo_semaforo.py`, che i criteri non nominavano. **Applicato:** i criteri di ogni voce sulla giuria comprendono `collaudo_semaforo.py` nei due browser (il verdetto non cambia da un istante all'altro), e i documenti dicono «entrata» solo dopo l'ultimo giro verde.

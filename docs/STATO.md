@@ -2,18 +2,20 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 15 dicembre 2026 (gioco alla **1.4.42**, tag `v1.4.42`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 15 dicembre 2026 (gioco pubblicato alla **1.4.42**, tag `v1.4.42`; la 1.4.43 è scritta, non pubblicata; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **15 dic (gioco non toccato):** `DA-FARE.md` accorciata, una riga per voce (copia lunga: `archivio/DA-FARE-lunga-15dic.md`). Guardati a mano i 5 verdetti diversi: 3 limiti dello strumento, 2 dubbi veri sulla giuria → **voce 192**. Ricerca sui percorsi fatta → **voce 191**. La 189 nel gioco: non ora (Ale).
+- **DA FARE PER PRIMA COSA: finire la 1.4.43** (il velista passa da un lato all'altro, 194 pezzo 1). È nei file di lavoro e in `sperimentale/voce-194/v1443.patch`. Leggere il giro GitHub `collaudo_velista` con la patch; se è verde, completare «Misurato» nel CHANGELOG, commit, tag, push. Poi `rivedi_regate.py` sulla regata del 15/12 10:38 e la mappa del gioco.
+- **15 dic:** La 192 (giuria) non è entrata: rovesciava il verdetto a metà accostata → voce 195. **Fiocco (193):** trovati i numeri veri di una deriva a due (`RICERCA-FIOCCO-193.md`). `DA-FARE.md` accorciata. Regata di Ale letta (oss. 165-166): scontri al via evitabili (→ 114), cinque rivali tutti principianti (→ 196).
 - **14 dic:** 1.4.39 versione di prova `?prova` (cantiere della carriera nuova); 1.4.40-1.4.41 vento e giornata nell'allenamento; **1.4.42** rivali misti nell'allenamento (voce 186). Carriera decisa momento per momento: sempre 6 barche, campionato da 18, 3 tappe da 2, finale ai primi 6, quattro Coach, 5-6 anni (`CARRIERA.md`, `DECISIONI.md`); simulata, passa coi rivali 3 punti più deboli (`carriera-185/PROPOSTA-SEMPRE-SEI.md`). 129 regate riviste (`STATISTICHE-REGATE.md`).
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera, cancello, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
 - **Fermi o lasciati così (Ale):** oss. 147 e 150; onde (88) ferme fino al Gennaker, lezione delle S (87) tolta; 168 non entrata.
 
 ## Cosa aspetta Ale
 
-- **Due via da dare, uno per volta:** 192 (giuria: chi è sopravento, e l'esonero di chi scansa), poi 191 P1 (lati più corti col vento leggero).
+- **Da guardare:** una virata e una strambata nella 1.4.43, quando esce: il movimento del velista piace? Poi i pezzi 2-3 della 194.
+- **Via da dare, uno per volta:** 196 (rivali misti mai tutti uguali), 191 P1 (lati più corti col vento leggero), 193 (modello a due vele).
 - **Da giocare:** l'allenamento coi rivali misti (1.4.42) (la carta non serve più: non dà il senso del gioco vero). La versione di prova resta un cantiere (Ale, 14 dic).
 - **Da fare:** 12 volti dei quattro Coach (contento, serio, arrabbiato), quando vuoi.
 - **Decise il 14 dic:** 105 A2 aspetta la 114; la 95 resta aperta (i rivali possono fare le manovre del giocatore).
@@ -37,7 +39,7 @@
 - Due fermate per ogni compito (`METODO.md`, `CLAUDE.md`), soglie scritte prima. Commit e push li faccio io (file uno per uno, mai `git add -A` né `--force`). Le scelte tecniche le fa Claude e le dichiara. **Si fa il giro di tutta `DA-FARE.md`, poi si guarda cosa resta.**
 - **Collaudo:** `.venv-collaudi/bin/python tests/freno.py 64 55 .venv-collaudi/bin/python tests/collaudo_nome.py` (Firefox: `BROWSER=firefox` davanti). Veloci: `node tests/fisica/polare.js`, `raffiche_e_virate.js`, `impronta1b.js`, `tests/collaudo_versione.py`, `tests/controllo_commenti.py`. In background con `run_in_background`, un comando per volta.
 - Con `#collaudo` le regate restano corte (serve `--lungo`); apertura e corsa in un solo `evaluate`, pagina nuova per regata. Solo alcuni script accettano `RADICE=cartella` (copia del gioco); gli altri leggono `index.html` del repo.
-- A ogni cambio della guida dei rivali i confronti al bit dei collaudi passano alla versione nuova (ora `v1.4.16` per coach, storico_rivali, regole_15_16, regola18, freccia).
+- A ogni cambio della guida dei rivali i confronti al bit dei collaudi passano alla versione nuova (quale: `RIF` in ogni file).
 - **GitHub:** lettura di un giro intero: `bash tests/leggi_giro.sh ID NOME [--dettaglio]`; `gh workflow run collaudi.yml` (`allowed_domains` github.com e api.github.com); registri di un pezzo: `gh api --allow-escape-sequences repos/calle76/scuola-di-vela/actions/jobs/ID/logs`. Online: https://calle76.github.io/scuola-di-vela/
 - Scrivere fuori dal repo solo con percorsi esatti e l'ok di Ale. Mai `//` a metà riga in `js/`.
 
@@ -48,6 +50,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 159), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F210), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 166), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F219), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.

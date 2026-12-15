@@ -21,6 +21,8 @@ for k, c in C.items():
     e = BL.esito(c); oggi[k] = {"esito": e["esito"], "ok": e.get("ok"), "val": e["val"], "colpe": dict(sorted(e.get("colpe", {}).items()))}
     print(f"  {k:6} caso {str(c['caso'] or '-'):>3}: {e['esito']}, colpa giusta {e.get('ok')}/{e['val']}, il gioco dà {oggi[k]['colpe']}")
 if "--salva" in sys.argv:
+    from banco_casi_scene import SCENE   # 15 dic 2026: un banco interrotto dopo 3 scene aveva riscritto il riferimento con 3 casi soli
+    if p.returncode != 0 or len(C) != len(SCENE): print(f"NON salvato: banco incompleto ({len(C)} scene su {len(SCENE)}, uscita {p.returncode}) {p.stderr[-300:]}"); sys.exit(1)
     RIF.write_text(json.dumps(oggi, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print("riferimento salvato in", RIF); sys.exit(0)
 falli = []
 if p.returncode != 0 or not C: falli.append("banco uscito con errore: " + str((p.stdout.splitlines()[-1:] + p.stderr.splitlines()[-3:])))

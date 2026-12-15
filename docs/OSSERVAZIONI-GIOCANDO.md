@@ -394,3 +394,12 @@ Sistemazione della cartella: le registrazioni sono state spostate in `registrazi
 
 - Misura nelle registrazioni dalla 1.4.11 in poi: 24 contatti dopo il via; in 12 una delle due risultava «cede» all'altra, in 7 girava verso di lei (non tutti errori: alcuni passavano di poppa).
 - Sospetto: la memoria `b.cm` (1.4.11) tiene una barca a cedere anche quando ormai tocca all'altra. **È vero per il 29% del tempo in cui la memoria è accesa, ma non è la causa degli scontri:** in 60 regate simulate (salti, 30 semi, due livelli) i contatti dopo il via in quel caso sono 2 su 27; togliendo la memoria quando tocca all'altra i contatti dopo il via restano 27 e quelli in tutto salgono da 71 a 79. **Non si cambia.** Limite: provata la regata dei salti, non il torneo; la scena delle 18:47 non è stata rifatta.
+
+## 15 dicembre 2026, mattina: allenamento di Ale (gioco 1.4.42, bastone, 10 nodi; `registrazioni/regata-20261215-1038-intera.txt`): letta, nessun codice cambiato
+
+Ale 1° in 1057,5 s, Viola 2ª a 44 s; gli altri quattro non ancora arrivati un minuto dopo Ale.
+
+| # | Osservazione | Cosa dicono i dati |
+| --- | --- | --- |
+| 165 | **«Troppi scontri in partenza non giustificati, è solo caos»** (Ale) | Ha ragione: tre contatti, tutti evitabili. A −80,6 e −57,6 s la Rossa è ferma ad aspettare il via (0 nodi); prima la Blu e poi la Verde le arrivano addosso mure a sinistra a 3,5 nodi. La Blu risultava «cede a Rossa» da più di 7 s, la Verde da 3,5, e non hanno scansato. A 6,4 s la Grigia, 2 s dopo il via, vira davanti ad Ale che è a 12 m mure a dritta. Colpa giusta in tutti e tre. Nelle registrazioni dalla 1.4.15 in poi: con 6 barche 1,2 contatti prima del via a regata (8 regate), con 4 barche 0,4 (14 regate). → voce 114 (chi aspetta fermo, chi cede senza scansare, ingaggio prima di virare) |
+| 166 | **«Distacchi molto alti? gioco diventato troppo facile?»** (Ale) | Il sorteggio dei rivali misti (1.4.42, metà e metà, ognuno per conto suo) ha dato **cinque principianti su cinque**: capita 1 volta su 32. Il distacco fra primo e secondo, 44 s, è il più alto delle regate di dicembre (prima: al più 37). La guida dei rivali non è cambiata. → voce 196 |

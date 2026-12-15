@@ -42,3 +42,21 @@ Se chi ha la precedenza gira verso l'altra, la colpa è sua (16), salvo che l'al
 | N6 | Interruttori spenti | regate identiche al bit alla 1.4.42 |
 
 A e B si provano **separate**. N5 va su GitHub. Rischio principale: A cambia anche la guida dei rivali; se N5 non passa, si prova solo nella giuria al contatto, e lo si dice.
+
+## Esito (15 dicembre 2026): non entra nessuna delle due
+
+**B tolta all'ultimo controllo.** I criteri N1-N6 scritti qui sotto li passava, ma `collaudo_semaforo.py` (che N3 non nominava) è caduto in Chromium: seme 5 esperti, contatto Tu-Verde a −30,8 s, semaforo giallo (colpa tua) e un sessantesimo di secondo dopo colpa alla Verde. Con B spenta è verde. **Causa:** l'inizio vero dell'accostata si trova solo quando la barca ha già girato abbastanza; prima di allora vale il controllo vecchio, e in mezzo il verdetto si rovescia. Serve una B che dia lo stesso verdetto per tutta l'accostata. Patch: `sperimentale/voce-192/v1443.patch`. Torna in lista con A come voce 195.
+
+| # | A (chi è sopravento) | B (esonero di chi scansa) |
+| --- | --- | --- |
+| N1 | passa: casi che cambiano scambiando le barche 23 → 0, su 81 di base 11 | – |
+| N2 | passa (`c53c` resta concorde, cambia la regola in 4 prove su 16) | passa (`c147c`, già instabile, da 9 a 7 prove giuste su 16) |
+| N3 | **non passa:** cadono 15g (la colpa passa all'altra barca) e 15h (stessa barca, regola 11 invece di 15) | verde, Chromium e Firefox |
+| N4 | – | passa: la colpa va alla Rossa |
+| N5 | 343 → 340 contatti | 343 → 342 contatti |
+| N6 | passa, 450 su 450 | passa, 450 su 450 |
+
+- **Perché A non entra:** il criterio chiedeva verde. In 15g le due viste si contraddicono e la media delle prue decide per 2 cm: quasi a testa o croce. Serve un'altra convenzione, che dia lo stesso verdetto scambiando le barche **e** rispetti 15g e 15h. Anche la Scuola cambiava (5 e 8 regate su 12 identiche). Torna in lista come voce 195.
+- **Un errore mio, trovato prima di pubblicare:** la mattina avevo letto solo le ultime 15 righe dell'uscita di N3 e creduto che con A cadesse solo il confronto al bit. Le due scene cadevano già allora.
+- **B, da sapere:** i verdetti di regola 16 scendono da 30 a 10 in 450 regate, perché quasi sempre il contatto ci sarebbe stato comunque (9 esoneri su 10 guardati a mano: rotte dritte a contatto entro 3 s). Nel decimo (seme 192072) il verdetto nuovo è discutibile: colpa a chi ha accostato, mentre a rotte dritte si arrivava a 1 m.
+- **Sul contatto del 10/12 18:47**, citato sopra: la giuria dalla 1.4.21 dà già la colpa alla Blu, non a chi giocava; la 192 non lo cambia.

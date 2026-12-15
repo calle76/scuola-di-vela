@@ -122,9 +122,9 @@ async def main():
                     righe.append(f"{nome[7:20]} v{ver} t={t:7.2f} {n1}-{n2}: (non registrato) | base {base[0]} {base[1]} | 1.3.97 {v96[0]} {v96[1]}{' (43.1a)' if v96[2] else ''}{' (16.1 spazio)' if v96[3] else ''} | 1.3.98 {v97[0]} {v97[1]}{' (43.1a)' if v97[2] else ''}{' (16.1 spazio)' if v97[3] else ''}" + geom(S, tw, n1, n2))
                 continue
             ok_metro = base[0] == colpa and base[1] == int(reg)
-            ok_oggi = v97[0] == colpa and v97[1] == int(reg)   # 9 dic 2026: la giuria di oggi (colonna 1.3.98) contro il verdetto registrato dal gioco
+            vo = ((n1, n2)[r3["g"]], r3["r"]); ok_oggi = vo[0] == colpa and vo[1] == int(reg)   # 15 dic 2026: la giuria di oggi è la colonna con tutto acceso (conf 3); fino ad allora era quella della 1.4.20, senza la voce 173
             cont["giuria di oggi = registrato"] += ok_oggi
-            if not ok_oggi and (det or "--elenco" in sys.argv): righe.append(f"  OGGI DIVERSO {nome[7:20]} v{ver} t={t:7.2f} {n1}-{n2}: registrato {colpa} {reg:g} | oggi {v97[0]} {v97[1]}")
+            if not ok_oggi and (det or "--elenco" in sys.argv): righe.append(f"  OGGI DIVERSO {nome[7:20]} v{ver} t={t:7.2f} {n1}-{n2}: registrato {colpa} {reg:g} | oggi {vo[0]} {vo[1]}")
             cont["rigiudicati"] += 1; cont["base = registrato" if ok_metro else "base diverso dal registrato"] += 1
             cambia = (base[0], base[1]) != (v97[0], v97[1]) or (v96[0], v96[1]) != (v97[0], v97[1])
             if ok_metro and v96[0] != v97[0]: cont["colpevole diverso fra 1.3.97 e 1.3.98 (metro buono)"] += 1

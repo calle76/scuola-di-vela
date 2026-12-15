@@ -11,7 +11,14 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 192 | **Due dubbi della giuria:** (A) con prue molto diverse chi è sopravento dipende da quale barca si guarda (27 contatti su 232 registrati); (B) l'esonero di chi scansa guarda 5,2 s prima invece che all'inizio dell'accostata. Proposta scritta, **aspetta il via** | `PROPOSTA-VOCE-192.md` | Opus |
+| 195 | **Quello che resta della 192, con proposta nuova.** (A) Chi è sopravento con prue molto diverse dipende dal numero della barca (23 contatti registrati su 81 di regola 11); la media delle prue fa cadere le scene 15g e 15h. (B) L'esonero di chi scansa guardato all'inizio vero dell'accostata: giusto, ma il verdetto si rovescia a metà accostata (semaforo, seme 5 esperti) | `PROPOSTA-VOCE-192.md`, «Esito» | Opus |
+
+**In corso (Ale, 15 dic):**
+
+| # | Cosa | Dove | Mod. |
+| --- | --- | --- | --- |
+| 193 | **Fisica delle prossime barche, dal fiocco:** prima tornata di ricerca fatta (15 dic), trovati i numeri veri di una deriva a due. Ora: proposta del modello a due vele, con criteri su forze, velocità e virata misurate | `RICERCA-FIOCCO-193.md` | Opus |
+| 194 | **Il velista si muove come a bordo:** solo disegno, la fisica non cambia. Pezzo 1 scritto (1.4.43, passa da un lato all'altro in virata e strambata), **da pubblicare dopo il giro GitHub**. Restano il 2 e il 3: **prima Ale guarda il pezzo 1, poi il via** | `PROPOSTA-VOCE-194.md` | Opus |
 
 ## Fase 4 — Onde
 
@@ -23,7 +30,8 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 114 | **Guida dei rivali come macchina a stati.** Entrati: stato della guida (1.4.9), memorie (1.4.10-11), partenza passo 2 (1.4.13), sblocco fra rivali (1.4.25). Boe ferme dall'8 dic. Dentro anche: attesa prima del via (114 A, patch `v114e`), zig-zag (104), ingaggio prima di virare (Ale, 25 nov), pulizia degli interruttori V106, V122, V108 (112). **Criteri già fissati:** alle boe prima F5 sotto 46 contatti; tornano verdi `avversari_deriva` caso 83 e `avversari1b` scenario 5 in Firefox | `PROPOSTA-VOCE-114.md`, `PROPOSTA-VOCE-114-PARTENZA.md`, `PROPOSTA-VOCE-114-BOE.md`, `PROPOSTA-VOCE-114A.md` | Opus |
+| 114 | **Guida dei rivali come macchina a stati.** Entrati: stato della guida (1.4.9), memorie (1.4.10-11), partenza passo 2 (1.4.13), sblocco fra rivali (1.4.25). Boe ferme dall'8 dic. Dentro anche: attesa prima del via (114 A, patch `v114e`), zig-zag (104), ingaggio prima di virare (Ale, 25 nov), pulizia degli interruttori V106, V122, V108 (112). **Casi veri da usare (oss. 165, 15 dic):** due rivali addosso a una barca ferma in attesa del via, uno che vira davanti ad Ale 2 s dopo il via. **Criteri già fissati:** alle boe prima F5 sotto 46 contatti; tornano verdi `avversari_deriva` caso 83 e `avversari1b` scenario 5 in Firefox | `PROPOSTA-VOCE-114.md`, `PROPOSTA-VOCE-114-PARTENZA.md`, `PROPOSTA-VOCE-114-BOE.md`, `PROPOSTA-VOCE-114A.md` | Opus |
+| 196 | **Rivali misti, mai tutti uguali** (oss. 166): il sorteggio può dare cinque principianti (1 volta su 32). Consiglio: sempre 2 o 3 esperti su 5, a sorte quali e quanti. Piccola, **aspetta il via** | `PROPOSTA-ALLENAMENTO-MISTI.md` | Sonnet |
 | 167 | **Carattere del rivale fisso per persona:** A e B1 entrate (1.4.15, 1.4.16); B2 (l'aggressivo copre) ferma dopo tre varianti, B3 e B4 con lei | `PROPOSTA-VOCE-167.md` §10 | Opus |
 | 105 | **Chi ha la precedenza scansa all'ultimo:** giuria fatta (1.3.84); la guida (A2) **aspetta la 114** (Ale, 14 dic) | `PROPOSTA-VOCE-105.md` | Opus |
 | 95 | **Rivali by the lee:** non fa guadagnare velocità, risparmia una strambata vicino a layline o boa. Aperta (Ale, 14 dic); prossimo: proposta | `PROPOSTA-STRAPOGGIO-86.md` | Sonnet |

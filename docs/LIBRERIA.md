@@ -49,3 +49,10 @@
 | RYA, «Performance Pathway Handbook» (2022), https://www.rya.org.uk/-/media/dam/website-documents/racing/youthjunior/web-documents/rya-performance-pathway-handbook-a5-feb-2022-single-pages-march22-low-res.pdf | rete (trovato il 13 dic 2026, non letto) | Il percorso dei giovani britannici dalle derive alle squadre | voce 185 |
 | World Sailing, «Race Management Manual» (2018; edizione 2024 citata), https://www.sailing.org/tools/documents/RMManual08August2018-[24186].pdf | rete (trovato il 14 dic 2026; la sezione J sui percorsi letta il 14 dic sera nell'edizione 2019, F163, copia in `fonti-pdf/vento-137/`) | Sigle e disegni dei percorsi: bastone (L, W), con boa di disimpegno (A), trapezi olimpici (I, O), triangolo (TL, TW), arrivo al lasco (R); lunghezze dei lati | domanda di Ale sui percorsi (14 dic) |
 | Paris 2024, «Sailing Instructions», https://nacra17.org/wp-content/uploads/2020/02/Paris-2024-Sailing-Instructions.pdf | **letto il 15 dic 2026** (percorsi e tempi: F207) | Percorsi veri delle regate olimpiche 2024 (medal race, arrivi) | domanda di Ale sui percorsi (14 dic) |
+
+## Fiocco e barche a due (voce 193)
+
+| Testo | Stato | Cosa ci risponderebbe | Chi lo cita |
+| --- | --- | --- | --- |
+| Masuyama e altri, *帆走工学* (Kaibundo), cap. 4.6 «Le vele del 470» | libro (giapponese) | Galleria del vento del 470 più recente, randa e fiocco | ricerca del 15 dic |
+| Y. Tahara, Y. Masuyama e altri, «Sail Performance Analysis of Sailing Yachts by Numerical Calculations and Experiments» (2012) | rete (IntechOpen, libero): da leggere | Forze e forma delle vele misurate in mare e calcolate | F4, ricerca del 15 dic |
