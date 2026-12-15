@@ -404,3 +404,6 @@ Due commit di fila sono andati su GitHub con `STATO.md` a 7142 byte (limite 7000
 
 ## Uno strumento che riassume deve controllare che le parti facciano il totale (14 dicembre 2026, sera)
 Il revisore ha trovato che `tests/rivedi_regate.py` perdeva 59 contatti su 227 (regate prima della 1.3.46, «senza verdetto») e li scriveva come «0 diversi»: un riassunto che sembrava un controllo fatto. **Applicato:** lo strumento ora si ferma se contatti ≠ con verdetto + senza verdetto + non rigiudicabili, o se i diversi elencati non sono quelli contati; e la tabella separa «colpevole diverso» da «solo regola diversa» e riporta la versione del gioco, perché un confronto fra versioni diverse non è un tasso d'errore.
+
+## Un verdetto diverso si spiega rifacendo il caso con l'ingrediente che manca (15 dicembre 2026)
+Dei 5 verdetti diversi tre erano limiti dello strumento, ma solo guardandoli a mano sono usciti i due dubbi veri sulla giuria. **Applicato:** prima di dire «limite dello strumento» si rimette l'ingrediente mancante e si controlla che il verdetto torni; e un sospetto nato da un caso si conta subito su tutte le registrazioni.

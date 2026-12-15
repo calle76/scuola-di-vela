@@ -137,6 +137,7 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20261214-1929 | 1.4.42 | Massimo | 4 | 3 | 3 | 0 | 0 | 0 | 1 | 7 | 1 | 15 | 11 | 3 | 1 | 1 | 1 |
 
 ## Verdetti diversi da guardare
+- **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
 - 20261126-2254: OGGI DIVERSO 20261126-2254 v1.3.61 t= -44.69 Verde-Blu: registrato Blu 16 | oggi Verde 11
 - 20261126-2254: OGGI DIVERSO 20261126-2254 v1.3.61 t= 481.90 Tu-Verde: registrato Verde 16 | oggi Tu 10
 - 20261127-1030: OGGI DIVERSO 20261127-1030 v1.3.69 t= 424.98 Rossa-Blu: registrato Blu 16 | oggi Rossa 10

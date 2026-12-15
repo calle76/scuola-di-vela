@@ -2,17 +2,18 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 14 dicembre 2026, sera (gioco alla **1.4.42**, tag `v1.4.42`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 15 dicembre 2026 (gioco alla **1.4.42**, tag `v1.4.42`; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **14 dic:** 1.4.39 versione di prova `?prova` (la carriera nuova si sviluppa lì); 1.4.40-1.4.41 vento e giornata nell'allenamento; **1.4.42** rivali misti nell'allenamento (voce 186). Carta: ogni barca giocabile come la Deriva (`carriera-185/PROPOSTA-SINGOLE.md`).
-- **14 dic sera:** il gioco momento per momento deciso con Ale: **sempre 6 barche**, campionato da 18, 3 tappe da 2 regate con uno scarto, regata extra che costa una regata, finale ai primi 6, quattro Coach coi loro volti, curriculum di 4 voci con pesi, carriera di 5-6 anni con obiettivo e saluto (`DECISIONI.md`, `CARRIERA.md`; voci 189 e 190). Sette voci ferme in `archivio/DA-FARE-tolte-14dic.md`. Simulazione rifatta: passa tutto coi rivali 3 punti più deboli, 6-9 regate all'anno, un bravo arriva al Gennaker nell'89% dei casi (`carriera-185/PROPOSTA-SEMPRE-SEI.md`). La pagina della carta resta com'era (Ale); prossimo: la 189 nel gioco di prova. Regate riviste (129, `STATISTICHE-REGATE.md`): **5 colpevoli diversi dalla 1.4.0 da guardare a mano** (5/12, 7/12, 8/12, 9/12 ×2, tutti fra rivali). Revisione indipendente fatta: nessun errore grave, correzioni fatte.
+- **15 dic (gioco non toccato):** `DA-FARE.md` accorciata, una riga per voce (copia lunga: `archivio/DA-FARE-lunga-15dic.md`). Guardati a mano i 5 verdetti diversi: 3 limiti dello strumento, 2 dubbi veri sulla giuria → **voce 192**. Ricerca sui percorsi fatta → **voce 191**. La 189 nel gioco: non ora (Ale).
+- **14 dic:** 1.4.39 versione di prova `?prova` (cantiere della carriera nuova); 1.4.40-1.4.41 vento e giornata nell'allenamento; **1.4.42** rivali misti nell'allenamento (voce 186). Carriera decisa momento per momento: sempre 6 barche, campionato da 18, 3 tappe da 2, finale ai primi 6, quattro Coach, 5-6 anni (`CARRIERA.md`, `DECISIONI.md`); simulata, passa coi rivali 3 punti più deboli (`carriera-185/PROPOSTA-SEMPRE-SEI.md`). 129 regate riviste (`STATISTICHE-REGATE.md`).
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera, cancello, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
 - **Fermi o lasciati così (Ale):** oss. 147 e 150; onde (88) ferme fino al Gennaker, lezione delle S (87) tolta; 168 non entrata.
 
 ## Cosa aspetta Ale
 
+- **Due via da dare, uno per volta:** 192 (giuria: chi è sopravento, e l'esonero di chi scansa), poi 191 P1 (lati più corti col vento leggero).
 - **Da giocare:** l'allenamento coi rivali misti (1.4.42) (la carta non serve più: non dà il senso del gioco vero). La versione di prova resta un cantiere (Ale, 14 dic).
 - **Da fare:** 12 volti dei quattro Coach (contento, serio, arrabbiato), quando vuoi.
 - **Decise il 14 dic:** 105 A2 aspetta la 114; la 95 resta aperta (i rivali possono fare le manovre del giocatore).
@@ -47,6 +48,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 159), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F199), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 159), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F210), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.
