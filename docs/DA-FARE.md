@@ -58,6 +58,7 @@
 | 101 | **Marcatura:** marcano i 2-3 rivali veri della storia, anche fra loro; il Coach lo dice e consiglia quando marcare. Con la 103, tappa 5 | `CARRIERA.md` §7, `PROPOSTA-MARCATURA.md` | Opus |
 | 59 | **Coach: domanda e manovra a fine regata** (decise il 14 dic), dentro la 103 | `CARRIERA.md` §6, `PROPOSTA-COACH-REGISTRATORE.md` | Opus |
 | 141 | **Quattro Coach** (Maestro, Esigente, Ambizioso, Entusiasta): cambiano con chi ti prende e si ricordano di te. Volti: 12 immagini di Ale | `PROPOSTA-COACH-PERSONALITA.md` | Sonnet |
+| 197 | **Coach più umani, con la 141** (Ale, 16 dic): prima le frasi a pezzi per ogni Coach, combinate dai fatti della regata (nessuna AI, non inventano); poi, solo se Ale vuole, prova in `sperimentale/` di un modello AI piccolo e gratuito sul computer di chi gioca, ancorato alle fonti del gioco. Niente a pagamento; giuria e rivali senza modello di linguaggio | `PROPOSTA-VOCE-197.md` | Sonnet |
 | 69 | **Più espressioni del Coach** (immagini di Ale) | `PROPOSTA-COACH-ESPRESSIONI.md` | Sonnet |
 
 ## Fase 8 — Abbellimenti (Ale: alla fine, se non sconvolgono il codice)
