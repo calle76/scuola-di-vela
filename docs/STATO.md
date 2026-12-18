@@ -2,20 +2,20 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 18 dicembre 2026 (gioco pubblicato alla **1.4.43**, tag `v1.4.43`; 1.4.44 e pezzo 2 del velista in collaudo; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 18 dicembre 2026 (gioco pubblicato alla **1.4.45**, tag `v1.4.45`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **18 dic, via di Ale a tutto** («vai con tutti i numeri»; `DECISIONI.md`). **1.4.43** pubblicata (velista che passa da un lato all'altro; verde in Chromium e Firefox). **1.4.44** (196, rivali misti sempre 2-3 esperti su 5): verde sul PC, patch `sperimentale/voce-196/v1444.patch` sul giro GitHub. **194 pezzo 2** (dove sta seduto: avanti in poppa, busto dentro col vento leggero) scritto, in collaudo; pezzo 3 (scuffia, F220) con criteri.
-- **191 P1:** taratura dei lati col vento leggero fatta su GitHub (giro 50231531134), **non letta**: i registri e gli allegati di GitHub stanno su un dominio che la modalità automatica blocca. Serve il permesso di Ale.
+- **18 dic, via di Ale a tutto** («vai con tutti i numeri»; `DECISIONI.md`). Pubblicate: **1.4.43** (velista che passa da un lato all'altro), **1.4.44** (196: rivali misti sempre 2-3 esperti su 5), **1.4.45** (194 pezzi 2-3: velista avanti in poppa, scuffia disegnata). Tutte verdi in Chromium e Firefox. Non entrato il «busto dentro col vento leggero»: la fisica a 6 nodi tiene il velista sporto a metà (domanda sulla fisica, voce nuova).
+- **191 P1:** taratura dei lati col vento leggero fatta su GitHub (giro 50231531134), **non letta**: registri e allegati di GitHub stanno su un dominio che la modalità automatica blocca. Serve il permesso di Ale.
 - **193:** banchi a regime (`sperimentale/voce-193/`): P1 e P2 passano, P3 no a 8-10 m/s (troppo lenta, troppo stretta); diagnosi: aprire le vele invece di un fattore. Prossimo: `motore2.js` in movimento.
-- **Regate fino al 16/12 riviste:** oss. 167-168. **Prossimo sui rivali:** proposta sulle boe (114).
+- **195:** proposta nuova scritta, aspetta il via. **114 boe:** ferme dall'8 dic, proposta nuova da scrivere.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
 
 - **Permesso:** leggere registri e allegati dei giri GitHub (dominio `productionresultssa4.blob.core.windows.net`): senza, i giri si leggono solo come verde o rosso.
-- **Da guardare:** il velista col pezzo 2 quando esce. **Da giocare:** allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
+- **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C5 (`DOMANDE-AL-VELISTA.md`).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.
 - **Regate di Ale e Lucio:** a ogni regata nuova Claude rilegge giuria e rivali (`tests/rivedi_regate.py`, `STATISTICHE-REGATE.md`). **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 12 dic). **Lucio:** oss. 135 e lezione 11.

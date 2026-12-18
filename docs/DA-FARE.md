@@ -18,7 +18,7 @@
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 193 | **Fisica delle prossime barche, dal fiocco** (via di Ale, 18 dic): banchi a regime fatti, P1 e P2 passano, **P3 no** (con 8-10 m/s troppo lenta e troppo stretta; diagnosi: aprire le vele invece di un fattore, a 10 m/s resta sotto di 0,18). Prossimo: `motore2.js` in movimento per P4-P8 | `PROPOSTA-VOCE-193.md` («Esito»), `sperimentale/voce-193/` | Opus |
-| 194 | **Il velista si muove come a bordo:** solo disegno. Pezzo 1 pubblicato (1.4.43); via ai pezzi 2 e 3 (Ale, 18 dic: «l'animazione per ora va bene; quando sarà completa in tutti i movimenti la miglioreremo nei particolari»). Pezzo 2 (dove sta seduto) in collaudo; pezzo 3 (scuffia, fonte F220) con criteri scritti. Poi i particolari, prolunga del timone compresa (oss. 170) | `PROPOSTA-VOCE-194.md` | Opus |
+| 194 | **Il velista si muove come a bordo:** pezzi 1-3 pubblicati (1.4.43, 1.4.45). Restano i particolari (Ale: «quando sarà completa in tutti i movimenti la miglioreremo nei particolari»), prolunga del timone compresa (oss. 170); e la domanda di fisica: col vento leggero il velista sta dentro e lascia sbandare? (oggi a 6 nodi è sporto a metà) | `PROPOSTA-VOCE-194.md` | Opus |
 
 ## Fase 4 — Onde
 
@@ -31,7 +31,6 @@
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 114 | **Guida dei rivali come macchina a stati.** Entrati: stato della guida (1.4.9), memorie (1.4.10-11), partenza passo 2 (1.4.13), sblocco fra rivali (1.4.25). Boe ferme dall'8 dic. Dentro anche: attesa prima del via (114 A, patch `v114e`), zig-zag (104), ingaggio prima di virare (Ale, 25 nov), pulizia degli interruttori V106, V122, V108 (112). **Casi veri da usare (oss. 165, 15 dic):** due rivali addosso a una barca ferma in attesa del via, uno che vira davanti ad Ale 2 s dopo il via. **Criteri già fissati:** alle boe prima F5 sotto 46 contatti; tornano verdi `avversari_deriva` caso 83 e `avversari1b` scenario 5 in Firefox | `PROPOSTA-VOCE-114.md`, `PROPOSTA-VOCE-114-PARTENZA.md`, `PROPOSTA-VOCE-114-BOE.md`, `PROPOSTA-VOCE-114A.md` | Opus |
-| 196 | **Rivali misti, mai tutti uguali** (oss. 166): 1.4.44, sempre 2-3 esperti su 5 (1-2 su 3); collaudata sul PC, giro GitHub in corso | `PROPOSTA-ALLENAMENTO-MISTI.md` | Sonnet |
 | 167 | **Carattere del rivale fisso per persona:** A e B1 entrate (1.4.15, 1.4.16); B2 (l'aggressivo copre) ferma dopo tre varianti, B3 e B4 con lei | `PROPOSTA-VOCE-167.md` §10 | Opus |
 | 105 | **Chi ha la precedenza scansa all'ultimo:** giuria fatta (1.3.84); la guida (A2) **aspetta la 114** (Ale, 14 dic) | `PROPOSTA-VOCE-105.md` | Opus |
 | 95 | **Rivali by the lee:** non fa guadagnare velocità, risparmia una strambata vicino a layline o boa. Aperta (Ale, 14 dic); prossimo: proposta | `PROPOSTA-STRAPOGGIO-86.md` | Sonnet |
