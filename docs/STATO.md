@@ -9,7 +9,7 @@
 - **18 dic, via di Ale a tutto** («vai con tutti i numeri»; `DECISIONI.md`). Pubblicate: **1.4.43** (velista che passa da un lato all'altro), **1.4.44** (196: rivali misti sempre 2-3 esperti su 5), **1.4.45** (194 pezzi 2-3: velista avanti in poppa, scuffia disegnata). Tutte verdi in Chromium e Firefox. Non entrato il «busto dentro col vento leggero»: la fisica a 6 nodi tiene il velista sporto a metà (domanda sulla fisica, voce nuova).
 - **1.4.46 (191 P1):** col vento leggero bolina più corta (360 m a 6 nodi, 440 a 7): primo arrivato in 20-21 minuti invece di 23-26. Accettato da Ale un numero fuori: virate per bolina −20,6% a 6 nodi. Prossimo: P2, arrivo di lato.
 - **193:** banchi a regime (`sperimentale/voce-193/`): P1 e P2 passano, P3 no a 8-10 m/s (troppo lenta, troppo stretta); diagnosi: aprire le vele invece di un fattore. Prossimo: `motore2.js` in movimento.
-- **195 (giuria):** provata il 18 dic, non entra. A: tre regole, tutte fanno cadere 15g e 15h; B: verdetti ancora rovesciati a metà accostata (750, soglia 0). **114 boe:** ferme dall'8 dic, proposta nuova da scrivere.
+- **195 (giuria):** provata il 18 dic, non entra. A: tre regole, tutte fanno cadere 15g e 15h; B, seconda prova: rovesci a metà accostata 2420 → 82 (soglia 0), il resto passa; decide Ale. **114 boe:** ferme dall'8 dic, proposta nuova da scrivere.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale

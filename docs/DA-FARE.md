@@ -11,7 +11,7 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 195 | **Giuria con prue molto diverse ed esonero di chi scansa:** provate il 18 dic, **non entra nessuna**. A (tre regole): tutte fanno cadere 15g e 15h e cambiano la Scuola (forse sono le scene da rivedere con le fonti). B: verdetti ancora rovesciati a metà accostata (750, soglia 0). Decide Ale se riprovare la B ricordando l'inizio dell'accostata | `PROPOSTA-VOCE-195.md` (Esito) | Opus |
+| 195 | **Giuria con prue molto diverse ed esonero di chi scansa:** A non entra (tre regole, tutte fanno cadere 15g e 15h). B seconda prova: rovesci a metà accostata 2420 → 82 (soglia 0), tutto il resto passa. **Decide Ale:** terza prova o B con N7 fuori dichiarato | `PROPOSTA-VOCE-195.md` | Opus |
 
 **In corso (Ale, 15 dic):**
 

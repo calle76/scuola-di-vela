@@ -56,3 +56,18 @@ Patch in `sperimentale/voce-195/` (`v195-spenta`, `v195-a1`, `-a2`, `-a3`, `-b`)
 **B:** passa N2, N3, N5 e N8, ma i verdetti a metà accostata si rovesciano ancora (750 contro 2145). Due cause probabili, non verificate: la ricerca dell'inizio si ferma a 5,2 s, quindi nelle accostate più lunghe il punto di partenza scivola; e l'esonero cambia 9 volte più spesso di oggi (75617 cambi contro 8563), perché a 1 °/s la barca entra ed esce di continuo dal «sta girando». Una seconda prova (l'inizio ricordato finché l'accostata dura, su semi nuovi) sarebbe una variante nuova, scritta dopo aver visto questi numeri: decide Ale.
 
 **Il metro:** N7 vede (2145 rovesci sul gioco com'è, la controprova), N1 vede (23 casi). La 192 B del 15 dicembre come controprova di N7 non è stata rifatta: al suo posto il gioco com'è, che ne ha già 2145.
+
+## B, seconda prova (18 dicembre 2026; Ale: «si prova, inutile lasciare sempre le cose in lista»)
+
+Variante scritta dopo aver visto la prima (dichiarato), misurata su semi nuovi 195451-195900: il verdetto si decide all'inizio dell'accostata e resta finché l'accostata è la stessa; l'inizio si cerca anche con la prua di adesso, l'inversione del verso si vede a ogni passo, e per uscire c'è un'isteresi (W195/2). Patch `v195-b2.patch`; giri 50297705950 (collaudi), 50297692440 (450 regate). Su 2 e poi 4 semi di prova (195901-195904) tre ritocchi, ciascuno guardando i rovesci rimasti uno per uno.
+
+| # | gioco com'è | B seconda prova | soglia | |
+| --- | --- | --- | --- | --- |
+| N2 casi ufficiali | | c147c instabile prima e dopo | nessuna concorde che smette | sì |
+| N3 `regole_15_16`, `semaforo` | | verdi, Chromium e Firefox | verdi | sì |
+| N5 contatti | 352 | 371 (+5,4%; fra rivali 146 → 144; col pilota 206 → 227) | +10% | sì |
+| N6 interruttore spento | | 450 su 450 identiche | | sì |
+| N7 rovesci a metà accostata | 2420 | **82 (−97%)** | 0 | **no** |
+| N8 Scuola (R3) | | 12 su 12 | | sì |
+
+**Non entra per N7.** I rovesci rimasti, guardati sui semi di prova, nascono quando due barche si avvicinano e la giuria comincia allora a ricordare la loro storia: per i primi istanti l'esonero non ha ancora un passato su cui decidere. Da sapere anche: l'esonero cambia 8 volte più spesso di oggi (74729 cambi contro 9120), cioè all'inizio e alla fine di ogni accostata; il semaforo resta verde nei collaudi, ma potrebbe vedersi cambiare colore più spesso. Decide Ale: terza prova (l'esonero che parte solo quando la memoria della coppia copre l'inizio dell'accostata), oppure B così con N7 fuori dichiarato.
