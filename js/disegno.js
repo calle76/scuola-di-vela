@@ -519,6 +519,25 @@
     if (st.me) scritta(S.x, S.y, st.me);
     ctx.restore();
   }
+  // ---- il velista passa da un lato all'altro (1.4.43, voce 194, docs/PROPOSTA-VOCE-194.md) ----
+  // Solo disegno: niente di questo entra in S, nella fisica o nelle registrazioni. Per ogni barca: c = dove sta (-1 a sinistra, 1 a dritta, in mezzo mentre passa),
+  // m = mano che tiene la barra (1 destra, -1 sinistra), att = attesa prima di passare (col vento leggero si aspetta di piu', F217), w = secondi dall'arrivo sul lato nuovo.
+  // F217, F218: passa con barra e scotta nelle stesse mani, arriva con la barra dietro la schiena e le scambia dopo. I secondi sono ipotesi nostre, nessuna fonte li da'.
+  const VELISTA = { passa: 1.2, attesa: 0.5, mani: 0.5, scambio: 0.3, sguardo: 15, testa: 0.21, pelle: "#F2D2B6", scuro: "#22303C" }, velisti = new WeakMap();
+  let V194 = true; /* false: salta di lato in un fotogramma, come fino alla 1.4.42 */
+  function velistaDi(b, ws){
+    const T = riv.on ? riv.pos : simTime;
+    let v = velisti.get(b); const dt = v ? T - v.T : -1;
+    if (!v) velisti.set(b, v = {});
+    if (!V194 || !(dt >= 0 && dt <= 0.5) || b.capsized){ Object.assign(v, { c: ws, m: -ws, lato: ws, att: 0, w: 9, g: 0 }); } /* il tempo salta (moviola, regata nuova, scuffia): subito al posto giusto */
+    else if (dt > 0){
+      if (v.lato !== ws){ v.lato = ws; v.w = 0; v.g = 0; v.att = Math.abs(v.c) < 1 ? 0 : VELISTA.attesa * clamp((12 - ((info && info.aws) || 0) * KN) / 6, 0, 1); }
+      const p = Math.max(0, dt - v.att); v.att = Math.max(0, v.att - dt);
+      if (v.c !== ws) v.c = ws > 0 ? Math.min(1, v.c + 2 * p / VELISTA.passa) : Math.max(-1, v.c - 2 * p / VELISTA.passa);
+      else if (v.m !== -ws){ v.w += dt; v.g = clamp((v.w - VELISTA.mani) / VELISTA.scambio, 0, 1); if (v.g >= 1){ v.m = -ws; v.g = 0; } }
+    }
+    v.T = T; return v;
+  }
   function drawBoat(){
     const t = simTime;
     ctx.save(); ctx.translate(S.x, S.y); ctx.rotate(S.h * D2R);
@@ -567,24 +586,39 @@
     ctx.lineWidth = 0.06; ctx.beginPath(); ctx.moveTo(0, 2.05); ctx.lineTo(Math.sin(tau) * 1.0, 2.05 - Math.cos(tau) * 1.0); ctx.stroke();
     // timoniere seduto sopravento (1.0.23): piedi nel pozzetto, sedere sul bordo, busto che esce fuori bordo quanto più si sporge,
     // braccio sulla prolunga del timone; dall'alto il busto dritto si vede corto, sdraiato fuori bordo si vede lungo
-    const ws = -S.boomSide, hk = S.hike || 0; // lato sopravento: opposto al boma
-    const hipX = ws * (0.5 + 0.14 * hk), shX = hipX + ws * (0.12 + 0.72 * hk), shY = 1.0 - 0.08 * hk;
-    ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineCap = "round";
+    // 1.4.43 (voce 194): e = dove sta fra i due lati, con partenza e arrivo morbidi; ch = quanto e' abbassato (1 in mezzo, sotto il boma): peso un po' indietro, busto
+    // piegato in avanti. Fermo su un lato (e = 1 o -1, ch = 0) la posizione e' quella di prima
+    const vel = velistaDi(S, -S.boomSide), e = vel.c * (1.5 - 0.5 * vel.c * vel.c), ch = 1 - e * e; // lato sopravento: opposto al boma
+    const hk = (S.hike || 0) * (1 - ch), hipX = e * (0.5 + 0.14 * hk), hipY = 1.12 + 0.22 * ch, shX = hipX + e * (0.12 + 0.72 * hk), shY = 1.0 - 0.08 * hk - 0.12 * ch;
+    ctx.strokeStyle = VELISTA.scuro; ctx.lineCap = "round";
     ctx.lineWidth = 0.11; // gambe (1.0.30: due, piedi uno avanti all'altro nel pozzetto)
-    for (const fy of [1.12, 1.48]){ ctx.beginPath(); ctx.moveTo(ws * 0.08, fy); ctx.lineTo(hipX, 1.12 + (fy - 1.12) * 0.3); ctx.stroke(); }
-    ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(hipX, 1.12); ctx.lineTo(shX, shY); ctx.stroke();           // busto
+    for (const fy of [1.12, 1.48]){ ctx.beginPath(); ctx.moveTo(e * 0.08, fy); ctx.lineTo(hipX, hipY + (fy - 1.12) * 0.3); ctx.stroke(); }
+    ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shX, shY); ctx.stroke();           // busto
     // prolunga del timone: dalla fine della barra alla mano, che sta a un braccio (45 cm) dalla spalla; il braccio non si allunga mai.
     // 1.0.41: due spalle ai lati della fine del busto (dietro per il braccio della barra, davanti per quello della scotta, verso il centro del pozzetto);
     // ogni braccio ha un bordo scuro, così si distingue dal busto dello stesso colore e si vede che parte dalla spalla e non dal fianco
-    const shA = [shX, shY + 0.14], shB = [shX, shY - 0.14], tx0 = Math.sin(tau) * 1.0, ty0 = 2.05 - Math.cos(tau) * 1.0;
+    // 1.4.43: le spalle girano col busto, che guarda sempre verso il centro (in mezzo alla barca guarda la prua): la mano destra sta dietro sul lato sinistro, davanti su quello dritto
+    const mB = vel.g < 0.5 ? vel.m : -vel.m, rx = 0.14 * Math.sqrt(Math.max(0, ch)), ry = 0.14 * e;
+    const shA = [shX + mB * rx, shY - mB * ry], shB = [shX - mB * rx, shY + mB * ry], tx0 = Math.sin(tau) * 1.0, ty0 = 2.05 - Math.cos(tau) * 1.0;
     const braccio = (sh, tx, ty) => { const d = Math.hypot(tx - sh[0], ty - sh[1]), a = Math.min(0.45, d), hx = sh[0] + (tx - sh[0]) / (d || 1) * a, hy = sh[1] + (ty - sh[1]) / (d || 1) * a;
       ctx.strokeStyle = "rgba(0,0,0,.4)"; ctx.lineWidth = 0.12; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(hx, hy); ctx.stroke();
-      ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(hx, hy); ctx.stroke(); return [hx, hy]; };
-    const [hdX, hdY] = braccio(shA, tx0, ty0);
+      ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(hx, hy); ctx.stroke();
+      ctx.fillStyle = VELISTA.pelle; ctx.beginPath(); ctx.arc(hx, hy, 0.065, 0, Math.PI * 2); ctx.fill(); return [hx, hy]; };
+    // shA: spalla della mano alla barra. Arrivati sul lato nuovo e' quella davanti, e la mano resta dietro la schiena finche' non si scambiano
+    const die = clamp(vel.m * e, 0, 1) * (1 - vel.g), dst = Math.hypot(tx0 - shA[0], ty0 - shA[1]) || 1, rag = Math.min(0.45, dst);
+    const mx0 = shA[0] + (tx0 - shA[0]) / dst * rag, my0 = shA[1] + (ty0 - shA[1]) / dst * rag;
+    const [hdX, hdY] = die > 0 ? braccio(shA, mx0 + (shX + e * 0.06 - mx0) * die, my0 + (shY + 0.2 - my0) * die) : braccio(shA, tx0, ty0);
     ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.035; ctx.beginPath(); ctx.moveTo(tx0, ty0); ctx.lineTo(hdX, hdY); ctx.stroke();
     braccio(shB, 0, 1.5);
     ctx.fillStyle = S.sailorColor || colors.sailor; for (const sh of [shA, shB]){ ctx.beginPath(); ctx.arc(sh[0], sh[1], 0.1, 0, Math.PI * 2); ctx.fill(); }   // spalle
-    ctx.fillStyle = "#F2D2B6"; ctx.beginPath(); ctx.arc(shX + ws * (0.08 + 0.1 * hk), shY - 0.04, 0.13, 0, Math.PI * 2); ctx.fill();
+    // testa (Ale, 17 dic: «non ha un davanti ne' un dietro»): cappellino scuro con la visiera in avanti. Guarda verso prua, appena verso
+    // il centro della barca; in mezzo, mentre passa, dritto a prua: con 45 gradi e la visiera bianca (prima prova) ad Ale sembrava una barba e la testa girava troppo. Testa piu' grande del vero (21 cm di raggio), se no a schermo
+    // e' di 4 pixel; misure, colori e angolo sono scelte nostre
+    vel.hx = shX + e * (0.08 + 0.1 * hk); vel.hy = shY - 0.04 - 0.1 * ch; vel.mano = Math.hypot(hdX - shA[0], hdY - shA[1]); // per i collaudi: testa e mano alla barra
+    ctx.save(); ctx.translate(vel.hx, vel.hy); ctx.rotate(vel.sg = -e * VELISTA.sguardo * D2R);
+    ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.ellipse(0, -0.2, 0.15, 0.2, 0, 0, Math.PI * 2); ctx.fill(); /* visiera, in avanti */
+    ctx.beginPath(); ctx.arc(0, 0, VELISTA.testa, 0, Math.PI * 2); ctx.fill(); /* cappellino: dall'alto copre tutta la testa */
+    ctx.restore();
     // randa e boma
     const bs = S.dispBoom >= 0 ? 1 : -1; // lato su cui sta il boma (anche durante lo spostamento)
     const mastY = -0.95, boomLen = 2.75, b = S.dispBoom * D2R;

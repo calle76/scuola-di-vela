@@ -2,11 +2,13 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 15 dicembre 2026 (gioco pubblicato alla **1.4.42**, tag `v1.4.42`; la 1.4.43 è scritta, non pubblicata; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 17 dicembre 2026 (gioco pubblicato alla **1.4.42**, tag `v1.4.42`; la 1.4.43 è scritta, non pubblicata; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **DA FARE PER PRIMA COSA: finire la 1.4.43** (il velista passa da un lato all'altro, 194 pezzo 1). È nei file di lavoro e in `sperimentale/voce-194/v1443.patch`. Leggere il giro GitHub `collaudo_velista` con la patch; se è verde, completare «Misurato» nel CHANGELOG, commit, tag, push. Poi `rivedi_regate.py` sulla regata del 15/12 10:38 e la mappa del gioco.
+- **DA FARE PER PRIMA COSA (17 dic): finire la 1.4.43** (velista, 194 pezzo 1; nei file di lavoro e in `sperimentale/voce-194/v1443.patch`, col viso e il cappellino chiesti da Ale, oss. 169; **prima di pubblicare: la prolunga del timone, oss. 170**). Il giro GitHub 49532089200 cade solo su M3 (identiche al bit 8 su 20 in Chromium, 13 in Firefox). Sul PC, con apertura e corsa in un solo `evaluate`, sono 20 su 20: il disegno non cambia le regate. Corretto così `collaudo_velista.py` (17 dic), **non ancora rilanciato**; che la causa su GitHub sia proprio quella è probabile, non provato (sul PC le chiamate separate danno 10 su 10). Resta: rilanciarlo su GitHub in Chromium e Firefox con la patch, completare «Misurato», commit, tag, push. Prima del commit: `git merge --ff-only origin/main` (voce 197, solo documenti).
+- **Giro notturno 50004820165:** rosso solo per un crash di Chromium in `collaudo_timone2.py`, non per il gioco.
+- **Regate fino al 16/12 riviste:** oss. 167 (rivali sopra la boa di bolina, 3 passaggi su 88; nessuna penalità nelle regate con punti) e 168 (scontri prima del via → 114). **Prossimo:** proposta sulle boe.
 - **15 dic:** La 192 (giuria) non è entrata: rovesciava il verdetto a metà accostata → voce 195. **Fiocco (193):** trovati i numeri veri di una deriva a due (`RICERCA-FIOCCO-193.md`). `DA-FARE.md` accorciata. Regata di Ale letta (oss. 165-166): scontri al via evitabili (→ 114), cinque rivali tutti principianti (→ 196).
 - **14 dic:** 1.4.39 versione di prova `?prova` (cantiere della carriera nuova); 1.4.40-1.4.41 vento e giornata nell'allenamento; **1.4.42** rivali misti nell'allenamento (voce 186). Carriera decisa momento per momento: sempre 6 barche, campionato da 18, 3 tappe da 2, finale ai primi 6, quattro Coach, 5-6 anni (`CARRIERA.md`, `DECISIONI.md`); simulata, passa coi rivali 3 punti più deboli (`carriera-185/PROPOSTA-SEMPRE-SEI.md`). 129 regate riviste (`STATISTICHE-REGATE.md`).
 - **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera, cancello, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
@@ -50,6 +52,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 166), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F219), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 170), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F219), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.
