@@ -91,3 +91,20 @@ Motore di P4 più la rotazione (`motore2_collo.js`, uscita `motore2_collo.txt`):
   - lo smorzamento tarato è 4468, contro i 400 del gioco: undici volte tanto;
   - i controlli vengono schiacciati: la virata blu dura 3,30 s contro 2,9, la verde 3,96 contro 5. Il modello rende la durata poco sensibile alla barra.
   - La rotazione va rifatta prima di portarla nel gioco: smorzamento lineare più quadratico, oppure lo scarroccio durante la virata, che qui manca.
+
+## Rotazione e poppa, seconde prove (18 dicembre 2026, sera)
+
+**Rotazione (P5): seconda prova migliore** (`motore2_collo.js lin`, uscite in `motore2_collo.txt`). Il freno dell'acqua sulla rotazione è ora proporzionale alla velocità della barca (derivata idrodinamica Nr', la forma di solito usata per gli scafi), non al quadrato della rotazione. Tarato sulla virata rossa di F4, Nr' = 0,019.
+
+| Virata di F4 | Misurata | Quadratico (prima prova) | Lineare (seconda prova) |
+| --- | --- | --- | --- |
+| blu | 2,9 s | 3,30 | **2,40** |
+| verde | 5 s | 3,96 | **4,59** |
+
+Entrambi i controlli stanno entro 0,5 s (la lettura del grafico ha ±1 s). L'inerzia conta poco: con 300, 500 e 800 kg·m² i tempi cambiano di meno di 0,1 s. P5: 20 su 20, guadagno del fiocco a collo 0,54-0,67 s. **Si tiene la forma lineare.**
+
+**Poppa (P6): seconda prova, non passa, e la causa ora è una sola** (`banco_p6b.js`, `banco_p6b.txt`). Oltre l'ultima incidenza misurata ogni vela è una lastra in stallo (forza perpendicolare alla vela 1,2 a 90°; provati 1,1 e 1,3).
+- **Correzione d'insieme riportata a 1 entro 120°:** a 160° la farfalla dà **1,17** contro 1,22 di F214, il fiocco coperto **0,84** contro 1,03; rapporto 1,39 (soglia 1,05-1,35).
+- **Correzione di 100° tenuta:** valori assurdi (2,4 e 3,4). Va sciolta.
+- **La causa che resta è l'ombra:** la tabella ORC (barche a chiglia) spegne del tutto il fiocco coperto da 150° in su. In F214, che è una deriva, il fiocco coperto tira ancora: ne servirebbe il 46%.
+- **Non la cambio:** prendere l'ombra da F214 vorrebbe dire tarare sul numero con cui si giudica, e P6 non misurerebbe più nulla. Serve una seconda fonte sull'ombra del fiocco in poppa; va in `LIBRERIA.md` come ricerca da fare.

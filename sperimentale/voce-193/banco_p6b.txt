@@ -1,0 +1,9 @@
+a 160 gradi apparenti | coperto | farfalla | rapporto   (F214 fig. 10: circa 1,03 | 1,22 | 1,18; soglia P6 sul rapporto 1,05-1,35)
+  correzione tenuta, CN90 1.1 | 2.26 (randa a 79.5°) | 3.15 | 1.396 FUORI
+  correzione tenuta, CN90 1.2 | 2.43 (randa a 73.5°) | 3.40 | 1.396 FUORI
+  correzione tenuta, CN90 1.3 | 2.63 (randa a 0°) | 3.67 | 1.396 FUORI
+  correzione sciolta, CN90 1.1 | 0.79 (randa a 85°) | 1.10 | 1.391 FUORI
+  correzione sciolta, CN90 1.2 | 0.84 (randa a 85°) | 1.17 | 1.395 FUORI
+  correzione sciolta, CN90 1.3 | 0.89 (randa a 81°) | 1.25 | 1.398 FUORI
+coperto, da 100 a 180 gradi (sciolta, CN90 1,2): 100: 1.27, 120: 0.86, 140: 0.84, 150: 0.83, 160: 0.84, 170: 0.85, 180: 0.86
+ombra del fiocco (F215, barche a chiglia) a 150 e oltre: 0; quanta ne servirebbe per il rapporto di F214 a 160 (sciolta, 1,2): 0.46

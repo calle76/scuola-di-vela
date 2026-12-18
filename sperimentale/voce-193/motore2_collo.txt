@@ -25,3 +25,29 @@ P5, 20 coppie: vento, barra | sbatte s | a collo s | guadagno s
   6.22 m/s, 21°/s fino a 37° | 3.36 | 2.90 | 0.46
 P5: a collo piu' in fretta in 20 coppie su 20 (soglia 18) -> PASSA; guadagno medio 0.50 s
 scala col solo fiocco (3,6 m²), virata rossa: 3.26 contro 3.12 s, guadagno 0.14 s
+
+=== seconda prova: smorzamento lineare ===
+inerzia 500:
+smorzamento lineare: Nr' tarato sulla rossa 0.0189
+  controllo rossa: da bolina a bolina 3.40 s (F4 3.4), minimo 2.40 nodi
+  controllo blu: da bolina a bolina 2.40 s (F4 2.9), minimo 2.11 nodi
+  controllo verde: da bolina a bolina 4.59 s (F4 5), minimo 2.64 nodi
+P5, 20 coppie: vento, barra | sbatte s | a collo s | guadagno s
+P5: a collo piu' in fretta in 20 coppie su 20 (soglia 18) -> PASSA; guadagno medio 0.62 s
+scala col solo fiocco (3,6 m²), virata rossa: 3.19 contro 3.00 s, guadagno 0.19 s
+inerzia 300:
+smorzamento lineare: Nr' tarato sulla rossa 0.0193
+  controllo rossa: da bolina a bolina 3.40 s (F4 3.4), minimo 2.40 nodi
+  controllo blu: da bolina a bolina 2.41 s (F4 2.9), minimo 2.12 nodi
+  controllo verde: da bolina a bolina 4.64 s (F4 5), minimo 2.62 nodi
+P5, 20 coppie: vento, barra | sbatte s | a collo s | guadagno s
+P5: a collo piu' in fretta in 20 coppie su 20 (soglia 18) -> PASSA; guadagno medio 0.67 s
+scala col solo fiocco (3,6 m²), virata rossa: 3.18 contro 2.98 s, guadagno 0.20 s
+inerzia 800:
+smorzamento lineare: Nr' tarato sulla rossa 0.0182
+  controllo rossa: da bolina a bolina 3.40 s (F4 3.4), minimo 2.40 nodi
+  controllo blu: da bolina a bolina 2.42 s (F4 2.9), minimo 2.07 nodi
+  controllo verde: da bolina a bolina 4.52 s (F4 5), minimo 2.68 nodi
+P5, 20 coppie: vento, barra | sbatte s | a collo s | guadagno s
+P5: a collo piu' in fretta in 20 coppie su 20 (soglia 18) -> PASSA; guadagno medio 0.54 s
+scala col solo fiocco (3,6 m²), virata rossa: 3.22 contro 3.04 s, guadagno 0.18 s
