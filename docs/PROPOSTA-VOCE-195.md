@@ -35,3 +35,24 @@ Prima di misurare si cerca nel Case Book (F177) un caso con prue molto diverse; 
 A e B si provano separate. Rischio principale: A cambia anche la guida dei rivali (usa la stessa regola); se N5 non passa, si prova solo nella giuria al contatto, e lo si dice.
 
 **Modello:** Opus. **Aspetta il via di Ale.**
+
+## Esito (18 dicembre 2026, via di Ale «prova entrambe»): non entra nessuna delle due
+
+Patch in `sperimentale/voce-195/` (`v195-spenta`, `v195-a1`, `-a2`, `-a3`, `-b`); strumenti `rigiudica_195.py` (contatti registrati) e `misura_195.py` (regate intere). Collaudi: giri 50287767260 (A1), 50287780057 (A2), 50287792616 (A3), 50287804726 (B); regate intere: giro 50288206501 (450 semi nuovi 195001-195450, ogni variante sugli stessi semi). Nel Case Book (F177) nessun caso con prue molto diverse dice chi è sopravento: nessuna candidata scartata prima di misurare.
+
+| # | A1 (prua più vicina al vento) | A2 (più a monte del vento) | A3 (vista di chi sta davanti) | B (esonero dall'inizio dell'accostata) |
+| --- | --- | --- | --- | --- |
+| N1 verdetti di regola 11 che cambiano scambiando le barche (oggi 23 su 82) | 0, sì | 0, sì | 0, sì | – |
+| N2 casi ufficiali | **c46c smette di concordare** | **c46c e c53c** | sì | sì (c147c era instabile e resta instabile: 7 su 16 invece di 9) |
+| N3 `regole_15_16`, `semaforo` | **cadono 15g e 15h**, Chromium e Firefox | **15g e 15h** | **15g e 15h** | verdi, Chromium e Firefox |
+| N4 caso del 9/12 a 456,59 s | Rossa | Rossa | Rossa | Rossa, **ma anche il gioco com'è dà Rossa con lo strumento di oggi: N4 non distingue** |
+| N5 contatti (gioco 323) | 321 | 314 | 320 | 321, sì |
+| N6 interruttori spenti | 450 su 450 identiche | | | |
+| N7 rovesci dell'esonero a metà accostata, sulle 450 regate (gioco 2145; in `collaudo_semaforo.py` non contati a fotogramma: il collaudo è solo verde) | – | – | – | **750: no** (soglia 0) |
+| N8 Scuola (R3) | **10 e 6 su 12** | **7 e 4 su 12** | **8 e 5 su 12** | 12 su 12 |
+
+**A:** tutte e tre le regole tolgono i verdetti che dipendevano dal numero, ma tutte e tre fanno cadere 15g e 15h e cambiano la Scuola: A resta com'è. Visto dopo, non deciso: in 15g e 15h tre regole diverse danno lo stesso verdetto, opposto a quello atteso dalle scene; può darsi che siano le due scene a contare sul punto di vista della barca A. Da guardare con le fonti prima di ogni nuova prova.
+
+**B:** passa N2, N3, N5 e N8, ma i verdetti a metà accostata si rovesciano ancora (750 contro 2145). Due cause probabili, non verificate: la ricerca dell'inizio si ferma a 5,2 s, quindi nelle accostate più lunghe il punto di partenza scivola; e l'esonero cambia 9 volte più spesso di oggi (75617 cambi contro 8563), perché a 1 °/s la barca entra ed esce di continuo dal «sta girando». Una seconda prova (l'inizio ricordato finché l'accostata dura, su semi nuovi) sarebbe una variante nuova, scritta dopo aver visto questi numeri: decide Ale.
+
+**Il metro:** N7 vede (2145 rovesci sul gioco com'è, la controprova), N1 vede (23 casi). La 192 B del 15 dicembre come controprova di N7 non è stata rifatta: al suo posto il gioco com'è, che ne ha già 2145.

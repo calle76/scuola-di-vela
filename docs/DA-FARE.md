@@ -11,7 +11,7 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 195 | **Quello che resta della 192, proposta nuova scritta (18 dic):** (A) chi è sopravento con prue molto diverse: tre convenzioni da misurare insieme, scelta quella che passa tutto; (B) esonero di chi scansa con l'inizio dell'accostata cercato all'indietro, così il verdetto non si rovescia. **Aspetta il via** | `PROPOSTA-VOCE-195.md` | Opus |
+| 195 | **Giuria con prue molto diverse ed esonero di chi scansa:** provate il 18 dic, **non entra nessuna**. A (tre regole): tutte fanno cadere 15g e 15h e cambiano la Scuola (forse sono le scene da rivedere con le fonti). B: verdetti ancora rovesciati a metà accostata (750, soglia 0). Decide Ale se riprovare la B ricordando l'inizio dell'accostata | `PROPOSTA-VOCE-195.md` (Esito) | Opus |
 
 **In corso (Ale, 15 dic):**
 

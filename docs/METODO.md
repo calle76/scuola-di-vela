@@ -428,3 +428,6 @@ La controprova di M7 (velista avanti in poppa, 1.4.45) diceva «cadrebbe» con z
 
 ## Registri e allegati di GitHub: il server cambia a ogni giro (18 dicembre 2026)
 Ale ha dato il permesso per productionresultssa4.blob.core.windows.net, ma gli allegati dei giri arrivano da server gemelli col numero che cambia (sa4, sa6, sa7, sa11). **Applicato:** si aggiunge a `allowed_domains` il numero che compare nell'errore, sempre della forma productionresultssaN.blob.core.windows.net, e lo si dice nel rapporto.
+
+## Il riepilogo di GitHub non mostra tutte le righe cadute (18 dicembre 2026)
+Nel riepilogo dei giri (e in `--log-failed`) della 195 compariva solo «R3 le regate della Scuola» con «ESITO: FALLITO (3)»; le altre due righe cadute, le scene 15g e 15h, c'erano solo nell'uscita completa del collaudo, negli allegati. **Applicato:** quando il numero dei FALLITO mostrati non torna con quello dell'ESITO, si scarica l'allegato (`gh run download … -n collaudi-chromium-N`, con `XDG_CACHE_HOME` nella cartella temporanea) e si legge l'uscita intera. Registri e allegati arrivano da results-receiver.actions.githubusercontent.com e da productionresultssaN.blob.core.windows.net con N che va da 0 a oltre 30.
