@@ -46,3 +46,28 @@ La barca a schermo è piccola: i gesti minuti (le mani) potrebbero non vedersi. 
 ## Pezzo 1: via di Ale il 15 dicembre 2026, scritto ma NON ancora pubblicato
 
 Patch della 1.4.43: `sperimentale/voce-194/v1443.patch` (anche nei file di lavoro, non committata). Collaudo `tests/collaudo_velista.py`, Chromium: M1 e M2 passano a 6 e 10 nodi (passaggio fra 0,82 e 1,72 s, testa al più 4,3 cm, 111 scambi di mani tutti dopo l'arrivo). Guardati i fotogrammi ingranditi di una virata e di una strambata: movimento leggibile. **Mancano:** 14 nodi, controprova, M3 (al bit), M4 (tempo), M6 (senza `#collaudo`), Firefox: giro GitHub lanciato a fine sessione. Se è verde: completare «Misurato» nel CHANGELOG, commit, tag, push.
+
+## Pezzo 2: dove sta seduto (via di Ale, 18 dicembre 2026: «l'animazione per ora va bene; quando sarà completa in tutti i movimenti la miglioreremo nei particolari»)
+
+**Cosa:** il posto del velista insegue, in circa 1 s, quello giusto per vento e andatura (F219, solo dal riassunto: è un'indicazione, non una misura):
+- **avanti e indietro:** di bolina come oggi; dal traverso alla poppa si sposta avanti fino a 35 cm (in poppa «più avanti possibile»);
+- **col vento leggero** (sotto 8 nodi veri, del tutto sotto 6) e senza bisogno di sporgersi, il busto sta **dentro** la barca: spalle 15 cm all'interno del bordo invece che fuori;
+- **sporgersi:** resta quello della fisica (`S.hike`), che già si distende nelle raffiche e si raccoglie nei cali.
+Numeri (35 cm, 15 cm, 1 s, le soglie di vento) **ipotesi nostre**. Solo disegno, come il pezzo 1.
+
+**Criteri (scritti prima):**
+- **M5** (già nella proposta): a 6 nodi di bolina la testa resta dentro lo scafo (|x| ≤ mezza larghezza dello scafo a quell'altezza − 5 cm; corretto prima del codice: con «+ 5 cm» passava già il pezzo 1, testa a 0,70 m contro un bordo a circa 0,66, e la controprova non avrebbe potuto cadere) in almeno il 95% dei fotogrammi senza manovra; a 14 nodi sta fuori in almeno il 95%.
+- **M7:** in poppa (oltre 150° dal vento vero) i fianchi stanno almeno 25 cm più avanti che di bolina, a 6, 10 e 14 nodi.
+- **M8:** il posto non salta: testa al più 15 cm fra due fotogrammi anche cambiando andatura (stessa soglia di M1), con M1-M4 e M6 ancora verdi.
+- **Controprova:** col solo pezzo 1 (pezzo 2 spento) M5 a 6 nodi e M7 devono cadere.
+
+## Pezzo 3: la scuffia (via di Ale, 18 dicembre 2026; fonte trovata: F220, solo dal riassunto della ricerca)
+
+**Cosa dice la fonte:** si libera la scotta, si va in fretta alla deriva, ci si sale vicino allo scafo (non sulla punta), ci si sbilancia all'indietro tenendo il bordo; si entra mentre la barca torna su, oppure dopo, da poppa.
+**Proposta (solo disegno, `drawCapsized`):** al posto del cerchietto, (1) appena scuffiata la persona è in acqua accanto al pozzetto e nuota fino alla deriva, disegnata come un rettangolo che esce dal fondo; (2) mentre la barca si raddrizza (i 10 s di oggi, `RADD2`) sta sulla deriva vicino allo scafo, sbilanciata all'indietro, sempre di più; (3) nell'ultimo terzo entra mentre la barca torna su, e finisce seduta sopravento dove la mette il disegno normale. Tempi a nuoto (2 s) e terzi: **ipotesi nostre**.
+
+**Criteri (scritti prima):**
+- **S1:** regate identiche al bit con e senza (come M3), niente di nuovo nello stato della barca.
+- **S2:** dalla scuffia a 5 s dopo il raddrizzamento la testa non salta mai più di 15 cm fra due fotogrammi, compreso il passaggio al disegno normale; 20 scuffie con semi fissi, a 10 e 14 nodi. **Controprova:** col disegno di oggi S2 deve cadere (il cerchietto sta a 0,9 m dal centro e il velista seduto altrove).
+- **S3:** l'ordine è sempre in acqua → sulla deriva → in barca, in tutte e 20.
+- **S4:** M4 ancora verde (il disegno non costa più di 0,3 ms a fotogramma con 6 barche).

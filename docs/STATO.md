@@ -2,30 +2,23 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 17 dicembre 2026 (gioco pubblicato alla **1.4.42**, tag `v1.4.42`; la 1.4.43 è scritta, non pubblicata; versione di prova con `?prova`). La pagina di prima del riordino, intera: `archivio/STATO-28nov.md`.*
+*Aggiornato: 18 dicembre 2026 (gioco pubblicato alla **1.4.43**, tag `v1.4.43`; 1.4.44 e pezzo 2 del velista in collaudo; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **DA FARE PER PRIMA COSA (17 dic): finire la 1.4.43** (velista, 194 pezzo 1; nei file di lavoro e in `sperimentale/voce-194/v1443.patch`, col viso e il cappellino chiesti da Ale, oss. 169; **prima di pubblicare: la prolunga del timone, oss. 170**). Il giro GitHub 49532089200 cade solo su M3 (identiche al bit 8 su 20 in Chromium, 13 in Firefox). Sul PC, con apertura e corsa in un solo `evaluate`, sono 20 su 20: il disegno non cambia le regate. Corretto così `collaudo_velista.py` (17 dic), **non ancora rilanciato**; che la causa su GitHub sia proprio quella è probabile, non provato (sul PC le chiamate separate danno 10 su 10). Resta: rilanciarlo su GitHub in Chromium e Firefox con la patch, completare «Misurato», commit, tag, push. Prima del commit: `git merge --ff-only origin/main` (voce 197, solo documenti).
-- **Giro notturno 50004820165:** rosso solo per un crash di Chromium in `collaudo_timone2.py`, non per il gioco.
-- **Regate fino al 16/12 riviste:** oss. 167 (rivali sopra la boa di bolina, 3 passaggi su 88; nessuna penalità nelle regate con punti) e 168 (scontri prima del via → 114). **Prossimo:** proposta sulle boe.
-- **15 dic:** La 192 (giuria) non è entrata: rovesciava il verdetto a metà accostata → voce 195. **Fiocco (193):** trovati i numeri veri di una deriva a due (`RICERCA-FIOCCO-193.md`). `DA-FARE.md` accorciata. Regata di Ale letta (oss. 165-166): scontri al via evitabili (→ 114), cinque rivali tutti principianti (→ 196).
-- **14 dic:** 1.4.39 versione di prova `?prova` (cantiere della carriera nuova); 1.4.40-1.4.41 vento e giornata nell'allenamento; **1.4.42** rivali misti nell'allenamento (voce 186). Carriera decisa momento per momento: sempre 6 barche, campionato da 18, 3 tappe da 2, finale ai primi 6, quattro Coach, 5-6 anni (`CARRIERA.md`, `DECISIONI.md`); simulata, passa coi rivali 3 punti più deboli (`carriera-185/PROPOSTA-SEMPRE-SEI.md`). 129 regate riviste (`STATISTICHE-REGATE.md`).
-- **Il gioco:** Scuola chiusa come contenuti; Deriva con lezioni 21-25, torneo di 4 regate lunghe con lo scarto, giornate di vento, regata leggera, cancello, bacheca, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach. Com'è fatto: `IL-GIOCO.md`.
-- **Fermi o lasciati così (Ale):** oss. 147 e 150; onde (88) ferme fino al Gennaker, lezione delle S (87) tolta; 168 non entrata.
+- **18 dic, via di Ale a tutto** («vai con tutti i numeri»; `DECISIONI.md`). **1.4.43** pubblicata (velista che passa da un lato all'altro; verde in Chromium e Firefox). **1.4.44** (196, rivali misti sempre 2-3 esperti su 5): verde sul PC, patch `sperimentale/voce-196/v1444.patch` sul giro GitHub. **194 pezzo 2** (dove sta seduto: avanti in poppa, busto dentro col vento leggero) scritto, in collaudo; pezzo 3 (scuffia, F220) con criteri.
+- **191 P1:** taratura dei lati col vento leggero fatta su GitHub (giro 50231531134), **non letta**: i registri e gli allegati di GitHub stanno su un dominio che la modalità automatica blocca. Serve il permesso di Ale.
+- **193:** banchi a regime (`sperimentale/voce-193/`): P1 e P2 passano, P3 no a 8-10 m/s (troppo lenta, troppo stretta); diagnosi: aprire le vele invece di un fattore. Prossimo: `motore2.js` in movimento.
+- **Regate fino al 16/12 riviste:** oss. 167-168. **Prossimo sui rivali:** proposta sulle boe (114).
+- **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
 
-- **Da guardare:** una virata e una strambata nella 1.4.43, quando esce: il movimento del velista piace? Poi i pezzi 2-3 della 194.
-- **Via da dare, uno per volta:** 196 (rivali misti mai tutti uguali), 191 P1 (lati più corti col vento leggero), 193 (modello a due vele).
-- **Da giocare:** l'allenamento coi rivali misti (1.4.42) (la carta non serve più: non dà il senso del gioco vero). La versione di prova resta un cantiere (Ale, 14 dic).
-- **Da fare:** 12 volti dei quattro Coach (contento, serio, arrabbiato), quando vuoi.
-- **Decise il 14 dic:** 105 A2 aspetta la 114; la 95 resta aperta (i rivali possono fare le manovre del giocatore).
-- **Carriera aperta (185):** decisa in `CARRIERA.md`; simulazioni e prototipo di carta (`carta.html`) in `sperimentale/carriera-185/`; dubbi in `PROPOSTA-CARRIERA-APERTA.md` §23.
-- **Da provare giocando:** il cancello (girarlo orzando con la scotta lascata: il pilota delle misure scuffia spesso lì); i suoni nuovi in cuffia, con «prua in alto» e «nord in alto»; la regata leggera; il rivale che non si ferma dopo la boa.
-- **Regate registrate (Ale, 14 dic):** a ogni regata nuova Claude rilegge giuria e rivali e aggiorna `STATISTICHE-REGATE.md` (`tests/rivedi_regate.py`); i verdetti diversi si guardano a mano.
-- **Velista:** domande C1-C5 in `DOMANDE-AL-VELISTA.md` (C5: raffiche da terra col vento leggero).
-- **Regate di Ale e Lucio** (Deriva, Allenamento, rivali esperti); tasto M sui momenti alla boa. **Lucio:** oss. 135 e lezione 11. **Disco esterno:** `bash tests/copia_su_disco.sh` da solo, senza altre parole dopo (ultima il 12 dic alle 19.21).
+- **Permesso:** leggere registri e allegati dei giri GitHub (dominio `productionresultssa4.blob.core.windows.net`): senza, i giri si leggono solo come verde o rosso.
+- **Da guardare:** il velista col pezzo 2 quando esce. **Da giocare:** allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
+- **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C5 (`DOMANDE-AL-VELISTA.md`).
+- **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.
+- **Regate di Ale e Lucio:** a ogni regata nuova Claude rilegge giuria e rivali (`tests/rivedi_regate.py`, `STATISTICHE-REGATE.md`). **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 12 dic). **Lucio:** oss. 135 e lezione 11.
 
 **Mappa del gioco** (pagina per Ale, stesso link, si aggiorna a ogni fine blocco insieme a questa pagina): https://claude.ai/artifact/FUqqri6oT1ZyJmGSst3HS4
 

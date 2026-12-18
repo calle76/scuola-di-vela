@@ -1,0 +1,19 @@
+P2, vento 5 m/s, senza riduzione di potenza (come F212): andatura vera | nodi F212, nostri, scarto | vento apparente | residuo
+    30 | 3.98 4.25 +0.27 | 19.7 | 1.2e-6
+    40 | 4.93 5.12 +0.19 | 25.3 | 5.9e-6
+    50 | 5.66 5.67 +0.01 | 30.9 | 6.7e-6
+    60 | 6.23 6.14 -0.09 | 36.5 | 4.7e-6
+    70 | 6.63 6.48 -0.15 | 42.2 | 4.8e-6
+    80 | 6.84 6.69 -0.15 | 48.1 | 7.4e-6
+    90 | 6.85 6.72 -0.13 | 54.8 | 9.1e-6
+   100 | 6.66 6.59 -0.07 | 62.5 | 9.8e-6
+   110 | 6.33 6.32 -0.01 | 71.7 | 1.1e-5
+   120 | 5.91 5.96 +0.05 | 82.5 | 9.3e-6
+   130 | 5.46 5.45 -0.01 | 96.1 | 7.8e-6
+P2: 11 andature su 11 entro 0,4 nodi -> PASSA
+P3, bolina, angolo vero con la velocità verso il vento più alta (a passi di 1 grado, scarroccio compreso):
+  5 m/s | velocità 4.90 (fascia 4.90-5.80) ok | verso il vento 3.77 (fascia 3.15-4.20) ok | prua 36° dal vento, col scarroccio 39.8° | potenza 100%
+  6 m/s | velocità 5.55 (fascia 5.20-6.25) ok | verso il vento 4.12 (fascia 3.30-4.35) ok | prua 38° dal vento, col scarroccio 42.0° | potenza 100%
+  8 m/s | velocità 5.62 (fascia 5.70-6.90) FUORI | verso il vento 4.36 (fascia 3.55-4.60) ok | prua 35° dal vento, col scarroccio 39.0° | potenza 66%
+  10 m/s | velocità 5.62 (fascia 6.10-7.35) FUORI | verso il vento 4.49 (fascia 3.70-4.75) ok | prua 33° dal vento, col scarroccio 37.0° | potenza 46%
+P3: 6 su 8 dentro -> NON PASSA

@@ -1,0 +1,16 @@
+Voce 193 P1, banco delle forze (coefficienti sull'area totale 12,7 m2)
+fattori d'insieme tarati: 20: portanza 1.190, resistenza 1.292; 40: portanza 1.197, resistenza 1.511; 60: portanza 1.295, resistenza 2.157; 80: portanza 1.317, resistenza 2.670; 100: portanza 1.150, resistenza 3.005
+apparente | F212 spinta, lato | somma sola: spinta, lato | con fattore: spinta, lato | scarti col fattore | scotte: randa, fiocco | ombra
+  20 T | 0.19 1.25 | 0.18 1.04 | 0.19 1.25 | 0.000 0.000 | 5.0 5.0 | 1.00
+  30 C | 0.41 1.47 | 0.37 1.23 | 0.40 1.38 | -0.008 -0.088 | 11.0 13.0 | 1.00
+  40 T | 0.63 1.51 | 0.59 1.21 | 0.63 1.49 | 0.002 -0.019 | 15.0 23.0 | 1.00
+  50 C | 0.85 1.49 | 0.79 1.11 | 0.86 1.50 | 0.009 0.010 | 25.0 31.0 | 1.00
+  60 T | 1.05 1.43 | 0.92 0.91 | 1.06 1.43 | 0.000 0.000 | 33.0 41.0 | 0.86
+  70 C | 1.24 1.28 | 1.01 0.70 | 1.20 1.25 | -0.038 -0.035 | 43.0 51.0 | 0.72
+  80 T | 1.32 1.05 | 1.06 0.49 | 1.32 1.05 | 0.000 -0.000 | 53.0 61.0 | 0.57
+  90 C | 1.32 0.80 | 1.06 0.29 | 1.31 0.82 | -0.011 0.018 | 63.0 71.0 | 0.42
+ 100 T | 1.27 0.62 | 1.03 0.10 | 1.27 0.62 | -0.000 0.000 | 73.0 80.0 | 0.28
+P1 (soglia: scarto medio <= 0,08 spinta, <= 0,15 lato), angoli di CONTROLLO: spinta 0.017, lato 0.038 -> PASSA
+   angoli di taratura (non fanno prova): spinta 0.000, lato 0.004
+   controprova, somma senza fattore, tutti gli angoli: spinta 0.141, lato 0.423 -> non passerebbe
+curve lette: fiocco massimo 1.56 a 19.0 gradi, 10 gradi dopo 1.15 (-26%); randa 1.22 a 27.0, 10 dopo 0.95 (-22%)

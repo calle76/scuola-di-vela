@@ -45,3 +45,17 @@ Collaudi da adattare dicendolo: `collaudo_allenamento.py` e `collaudo_allenament
 - **M4 passa:** 20 regate su 20 col livello in acqua uguale al rivale, scritto nella registrazione e nella riga degli avversari, senza pulsante, «avversari=misti».
 - **M5 passa:** pannello e riquadro a 1360x650 e 768 senza eccessi (A5), in Chromium e Firefox.
 - **Errore del metro, corretto:** la prima M4 dava 0 su 20 perché leggeva la registrazione prima del primo passo (si apre lì): ora fa un passo prima di leggere.
+
+## Voce 196: mai tutti uguali (via di Ale, 18 dicembre 2026; criteri scritti prima del codice)
+
+**Perché (oss. 166):** il sorteggio «ognuno per conto suo» ha dato cinque principianti su cinque (1 volta su 32).
+**Regola nuova:** prima si sorteggia **quanti** esperti, poi **quali**. Con *n* rivali gli esperti sono *n*/2 arrotondato in giù o in su, a testa o croce (con 5: 2 o 3; con 3: 1 o 2); i posti degli esperti si mescolano a sorte. Chi entra scelto a mano prende il livello lasciato libero da chi esce, così il conto resta quello; chi resta in acqua tiene il suo (come nella 1.4.42). Numeri: ipotesi nostra, finché il campionato vero non dirà le sue quote.
+
+| | Criterio | Soglia |
+| --- | --- | --- |
+| N1 | fuori dall'allenamento niente cambia | `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` al bit; `"misti"` si usa solo nell'allenamento (letto nel codice) |
+| N2 | con il livello forzato (`__sv.misti`) l'allenamento è identico al bit a quello della 1.4.42 | A1, A2, A6, A7 di `collaudo_allenamento.py` verdi, 20 su 20 dove c'è il confronto |
+| N3 | il conto: 1000 allenamenti a 6 barche e 1000 a 4 | esperti sempre 2-3 su 5 e 1-2 su 3; ognuno dei due casi fra il 45 e il 55%; ogni posto esperto fra il 45 e il 55% |
+| N4 | scelte a mano: 200 allenamenti con 1-3 rivali scelti | conto ancora 2-3 su 5 (1-2 su 3) in almeno 195 su 200 (le eccezioni possibili: persone già in acqua che restano col loro livello); il livello in acqua uguale a quello scritto, 200 su 200 |
+
+**Collaudi da adattare, dicendolo:** `collaudo_allenamento.py` A8 (M3 voleva visti tutti i casi da 0 a 5 esperti: ora 0, 1, 4, 5 non devono uscire mai).

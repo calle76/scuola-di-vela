@@ -42,3 +42,23 @@ Per tarare si usano **solo le forze** (P1). Velocità e virata sono dati diversi
 - Oltre 130° veri la fonte usa lo spinnaker: con solo randa e fiocco lì non c'è confronto.
 
 **Aspetta il via di Ale.** È un lavoro di solo calcolo: niente da vedere finché i numeri non tornano, poi si passa al prototipo da provare.
+
+## Esito, P1 (18 dicembre 2026, via di Ale: «vai con tutti i numeri»)
+
+Banco `sperimentale/voce-193/banco_forze.js`, uscita in `banco_forze.txt`. Curve di ogni vela da sola lette da F214 fig. 15 a) e 16 a) (fiocco pancia 14%, randa 10%), ombra da F215, aree 9,1 e 3,6 m², scotte scelte per la spinta massima. **Precisazione del metro (non cambia la soglia):** la correzione d'insieme si tara sugli angoli 20, 40, 60, 80 e 100 e P1 si giudica solo sugli altri (30, 50, 70, 90); sugli angoli di taratura lo scarto è zero per costruzione.
+
+- **P1 passa:** sugli angoli di controllo lo scarto medio è 0,017 sulla spinta (soglia 0,08) e 0,038 sulla forza di lato (soglia 0,15). Lo scarto più grande è a 30° sulla forza di lato (−0,088).
+- **Controprova:** la somma senza correzione dà 0,141 e 0,423: non passerebbe. Il metro vede la differenza.
+- **Cosa non convince:** per tornare a F212 la correzione sulla **resistenza** cresce molto con l'angolo: 1,29 a 20°, 1,51 a 40°, 2,16 a 60°, 2,67 a 80°, 3,01 a 100°. Quella sulla portanza resta fra 1,15 e 1,32. Probabile causa: le prove di F212 sono con lo scafo e con le vele regolate per la spinta più grande con vele vere; nel banco le scotte arrivano dove le curve misurate da sole hanno meno resistenza. Va guardato nel passo P2, prima di fidarsi della resistenza fra 60° e 100°.
+- **Curve lette:** fiocco al massimo 1,56 a 19°, randa 1,22 a 27°, come nella ricerca. Nei 10° dopo il massimo perdono quasi lo stesso (fiocco −26%, randa −22%); la differenza è nella forma: la randa perde il 20% nei primi 3°, il fiocco cala piano.
+- **Dal foglio di calcolo (F212):** dislocamento 275 kg, centro velico a 2,81 m sull'acqua, pescaggio con la deriva 1,085 m, area dello scafo sotto l'acqua vista di lato 0,974 m². Servono a P2.
+
+## Esito, P2 e P3 (18 dicembre 2026)
+
+Banco `sperimentale/voce-193/banco_velocita.js` (uscita in `banco_velocita.txt`): velocità a regime con le vele di P1 e lo scafo, la deriva e il timone di F212 (le sue equazioni: avanti, di lato, imbardata). Per il vento forte, **ipotesi nostre** dichiarate nel file: raddrizzamento col trapezio al più 220 kgf·m (F4), braccio 2,81 + 0,40 m, e quando il momento non basta le due forze delle vele calano dello stesso fattore.
+
+- **P2 passa:** 11 andature su 11 entro 0,4 nodi da F212 a 5 m/s; scarto più grande +0,27 a 30°, poi +0,19 a 40°, gli altri entro 0,15. **Attenzione:** P2 non è una prova indipendente, scafo e forze di bersaglio sono dello stesso autore; dice che il banco è montato bene.
+- **P3 non passa (6 su 8):** a 5 e 6 m/s velocità e velocità verso il vento sono nelle fasce delle barche vere (4,90 e 3,77 nodi; 5,55 e 4,12). **A 8 e 10 m/s la barca è troppo lenta:** 5,62 nodi tutte e due le volte, contro fasce da 5,70 e da 6,10 (sotto di 0,08 e 0,48); la velocità verso il vento invece è dentro (4,36 e 4,49). **Stringe troppo:** il meglio verso il vento esce a 37-42° dal vento, scarroccio compreso, contro i 44-52° del migliore misurato (F213). La potenza scende al 66% a 8 m/s e al 46% a 10, contro l'80% e il 65% dell'ipotesi di F213.
+- **Cause possibili, da guardare prima di toccare numeri:** (1) il modo in cui calano le vele: noi riduciamo spinta e forza di lato insieme, mentre chi regola apre la randa e perde soprattutto forza di lato, tenendo spinta; questo porterebbe la barca più veloce e più larga; (2) il braccio sbandante (0,40 m sotto l'acqua è un'ipotesi); (3) il raddrizzamento di F4 è di un'altra fonte. Per P3 non si ritara: si cerca la causa.
+- **Fermo qui per questa voce in questa sessione:** P4-P8 (virata, fiocco a collo, farfalla, vento forte, barca della Deriva) hanno bisogno del motore in movimento (`motore2.js`), non del banco a regime.
+- **Diagnosi della causa (1), stesso giorno** (`diagnosi_p3.js`, non cambia il modello): se col vento forte le scotte si aprono per la spinta massima con la forza di lato sotto il limite, invece di ridurre tutto dello stesso fattore, la bolina diventa 4,90 / 5,71 / 6,07 / 5,92 nodi a 5 / 6 / 8 / 10 m/s, verso il vento 3,76 / 4,12 / 4,48 / 4,43, angolo 40-44°. **A 8 m/s rientra; a 10 m/s resta sotto di 0,18 nodi** e l'angolo resta un po' più stretto del vero. Proposta per il motore: il vento forte si fa aprendo le vele (è anche quello che chi gioca impara a fare), non con un fattore. Il resto della distanza a 10 m/s si guarda col motore in movimento (P7).

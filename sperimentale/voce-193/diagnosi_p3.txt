@@ -1,0 +1,4 @@
+5 m/s, scotte aperte per il limite | velocità 4.90 (fascia 4.90-5.80) | verso il vento 3.76 (fascia 3.15-4.20) | col scarroccio 39.8°
+6 m/s, scotte aperte per il limite | velocità 5.71 (fascia 5.20-6.25) | verso il vento 4.12 (fascia 3.30-4.35) | col scarroccio 43.8°
+8 m/s, scotte aperte per il limite | velocità 6.07 (fascia 5.70-6.90) | verso il vento 4.48 (fascia 3.55-4.60) | col scarroccio 42.5°
+10 m/s, scotte aperte per il limite | velocità 5.92 (fascia 6.10-7.35) | verso il vento 4.43 (fascia 3.70-4.75) | col scarroccio 41.6°

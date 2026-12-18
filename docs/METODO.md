@@ -413,3 +413,9 @@ Il registro di GitHub mostra solo le ultime 15 righe di un collaudo fallito: con
 
 ## Una modifica alla giuria si prova anche sul semaforo, prima di scrivere i criteri (15 dicembre 2026)
 La 192 B passava tutti i suoi criteri ed era già scritta come versione pronta; cadeva solo `collaudo_semaforo.py`, che i criteri non nominavano. **Applicato:** i criteri di ogni voce sulla giuria comprendono `collaudo_semaforo.py` nei due browser (il verdetto non cambia da un istante all'altro), e i documenti dicono «entrata» solo dopo l'ultimo giro verde.
+
+## Prima di scrivere un documento nuovo, guardare se c'è già (18 dicembre 2026)
+Ho scritto da capo `PROPOSTA-VOCE-193.md` senza accorgermi che c'era già quella del 15 dicembre, con le soglie su cui Ale aveva dato il via; rimessa com'era prima di usarla. **Applicato:** prima di creare un file in `docs/` o in `sperimentale/`, `git ls-files` sul nome, e la voce di `DA-FARE.md` dice sempre dove sta la proposta.
+
+## Un collaudo in background si controlla dal suo file, non con `ps` (18 dicembre 2026)
+Ogni comando gira nella sua sandbox con i suoi processi: `ps` da un altro comando non vede il collaudo, e Python sotto `freno.py` tiene l'uscita in memoria finché non finisce. Ho creduto morto un collaudo ancora vivo e ne ho lanciato un secondo insieme (fermato subito). **Applicato:** i collaudi in background si lanciano con `python -u` e l'uscita in un file del blocco note; se il file è vuoto si aspetta l'avviso di fine, non si rilancia.
