@@ -101,3 +101,12 @@ Il giro completo della 1.4.47 (terza prova) ha trovato `collaudo_giuria_virata` 
 - `collaudo_momenti`, D1b: su 40 regate «posti persi» non vince mai (manovra 26, salto 7, guadagnati 6). È ancora da capire se è un caso o un effetto vero.
 
 **Manca la misura dei rovesci** (N7, N5, N6; giro 50323425219, semi 196451-196900). È finita su GitHub, ma lo scarico degli allegati ora viene rifiutato da qui: la scarica Ale. La «terza prova» sopra resta come storia, **non è entrata**.
+
+**Il rosso di `collaudo_momenti` (D1b), guardato sul PC (Chromium, col freno):**
+
+| Semi | Senza la B | Con la B (quarta prova) |
+| --- | --- | --- |
+| 9001-9040 (quelli della guardia) | «posti persi» vince 1 volta (seme 9025): passa | 0 volte: non passa |
+| 9041-9080 (mai guardati) | (uscita persa) | 2 volte: passa |
+
+Sui semi nuovi, con la B, «posti persi» vince ancora. La guardia stava in piedi su una sola regata su 40: la B non toglie quel tipo di momento, cambia quale regata lo mostra. **Proposta per l'ingresso:** dichiarare D1b tra i fallimenti noti con questo motivo e i numeri. La soglia non si cambia.
