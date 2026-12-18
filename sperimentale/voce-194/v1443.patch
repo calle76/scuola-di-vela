@@ -1,8 +1,8 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index f0f96db..3f3401a 100644
+index f0f96db..44a3ae3 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -6,6 +6,14 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+@@ -6,6 +6,15 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
  
  **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
  
@@ -10,6 +10,7 @@ index f0f96db..3f3401a 100644
 +
 +- **Perché:** Ale: «si potrebbe migliorare il comportamento del velista? fargli fare più movimenti». Fino alla 1.4.42 in virata saltava da un bordo all'altro in un fotogramma.
 +- **Cosa cambia (`js/disegno.js`, `velistaDi`):** quando il boma cambia lato il velista arretra un poco, si abbassa e attraversa in 1,2 s; arriva con la barra dietro la schiena e dopo mezzo secondo scambia le mani (F217, F218). Col vento leggero aspetta fino a mezzo secondo prima di partire. Vale per tutte le barche e nella moviola. I secondi sono ipotesi nostre. **Solo disegno:** velocità, sbandamento e regate non cambiano. `V194` false: com'era.
++- **Davanti e dietro (17 dicembre):** Ale, provandola: «non si capisce in che modo si gira, è tutto rosso, non ha un davanti né un dietro». Ora cappellino scuro con la visiera in avanti (col viso chiaro davanti ad Ale sembrava una testa pelata con la visiera girata a poppa), gambe scure, mani color pelle; busto e braccia restano del colore della barca. Guarda verso prua, girato di 15° verso il centro della barca (la prima prova, con 45° e una visiera bianca, ad Ale sembrava una barba che ruotava). La testa è più grande del vero (21 cm di raggio), altrimenti a schermo è di 4 pixel. Misure e colori sono scelte nostre.
 +- **Misurato:** passaggio a 6 nodi 1,42-1,57 s in virata e 1,13-1,72 s in strambata, a 10 nodi 1,20-1,22 e 0,82-1,72 (attesi 0,8-2,0); testa al più 4,3 cm fra due fotogrammi (15); 111 scambi di mani, sempre dopo l'arrivo. DA COMPLETARE col giro GitHub: 14 nodi, M3, M4, Firefox.
 +- **Non entrata la voce 192 (giuria):** la correzione B, pronta, è stata tolta prima di pubblicare: in `collaudo_semaforo.py` (seme 5 esperti) il semaforo diceva giallo e un istante dopo la colpa andava all'altra barca. La giuria resta quella della 1.4.42 (`docs/PROPOSTA-VOCE-192.md`, «Esito»).
 +- **Strumenti corretti:** `tests/rigiudica_registrazioni.py` chiamava «giuria di oggi» quella della 1.4.20 (senza la voce 173); `tests/collaudo_casi.py --salva` riscriveva il riferimento anche con un banco interrotto.
@@ -31,7 +32,7 @@ index fc59d8a..b6e1cfe 100644
      frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
      briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
 diff --git a/js/disegno.js b/js/disegno.js
-index 752a46a..560540a 100644
+index 752a46a..c489537 100644
 --- a/js/disegno.js
 +++ b/js/disegno.js
 @@ -519,6 +519,25 @@
@@ -42,7 +43,7 @@ index 752a46a..560540a 100644
 +  // Solo disegno: niente di questo entra in S, nella fisica o nelle registrazioni. Per ogni barca: c = dove sta (-1 a sinistra, 1 a dritta, in mezzo mentre passa),
 +  // m = mano che tiene la barra (1 destra, -1 sinistra), att = attesa prima di passare (col vento leggero si aspetta di piu', F217), w = secondi dall'arrivo sul lato nuovo.
 +  // F217, F218: passa con barra e scotta nelle stesse mani, arriva con la barra dietro la schiena e le scambia dopo. I secondi sono ipotesi nostre, nessuna fonte li da'.
-+  const VELISTA = { passa: 1.2, attesa: 0.5, mani: 0.5, scambio: 0.3 }, velisti = new WeakMap();
++  const VELISTA = { passa: 1.2, attesa: 0.5, mani: 0.5, scambio: 0.3, sguardo: 15, testa: 0.21, pelle: "#F2D2B6", scuro: "#22303C" }, velisti = new WeakMap();
 +  let V194 = true; /* false: salta di lato in un fotogramma, come fino alla 1.4.42 */
 +  function velistaDi(b, ws){
 +    const T = riv.on ? riv.pos : simTime;
@@ -60,22 +61,23 @@ index 752a46a..560540a 100644
    function drawBoat(){
      const t = simTime;
      ctx.save(); ctx.translate(S.x, S.y); ctx.rotate(S.h * D2R);
-@@ -567,24 +586,31 @@
+@@ -567,24 +586,39 @@
      ctx.lineWidth = 0.06; ctx.beginPath(); ctx.moveTo(0, 2.05); ctx.lineTo(Math.sin(tau) * 1.0, 2.05 - Math.cos(tau) * 1.0); ctx.stroke();
      // timoniere seduto sopravento (1.0.23): piedi nel pozzetto, sedere sul bordo, busto che esce fuori bordo quanto più si sporge,
      // braccio sulla prolunga del timone; dall'alto il busto dritto si vede corto, sdraiato fuori bordo si vede lungo
 -    const ws = -S.boomSide, hk = S.hike || 0; // lato sopravento: opposto al boma
 -    const hipX = ws * (0.5 + 0.14 * hk), shX = hipX + ws * (0.12 + 0.72 * hk), shY = 1.0 - 0.08 * hk;
+-    ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineCap = "round";
 +    // 1.4.43 (voce 194): e = dove sta fra i due lati, con partenza e arrivo morbidi; ch = quanto e' abbassato (1 in mezzo, sotto il boma): peso un po' indietro, busto
-+    // piegato in avanti. Fermo su un lato (e = 1 o -1, ch = 0) il disegno e' quello di prima
++    // piegato in avanti. Fermo su un lato (e = 1 o -1, ch = 0) la posizione e' quella di prima
 +    const vel = velistaDi(S, -S.boomSide), e = vel.c * (1.5 - 0.5 * vel.c * vel.c), ch = 1 - e * e; // lato sopravento: opposto al boma
 +    const hk = (S.hike || 0) * (1 - ch), hipX = e * (0.5 + 0.14 * hk), hipY = 1.12 + 0.22 * ch, shX = hipX + e * (0.12 + 0.72 * hk), shY = 1.0 - 0.08 * hk - 0.12 * ch;
-     ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineCap = "round";
++    ctx.strokeStyle = VELISTA.scuro; ctx.lineCap = "round";
      ctx.lineWidth = 0.11; // gambe (1.0.30: due, piedi uno avanti all'altro nel pozzetto)
 -    for (const fy of [1.12, 1.48]){ ctx.beginPath(); ctx.moveTo(ws * 0.08, fy); ctx.lineTo(hipX, 1.12 + (fy - 1.12) * 0.3); ctx.stroke(); }
 -    ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(hipX, 1.12); ctx.lineTo(shX, shY); ctx.stroke();           // busto
 +    for (const fy of [1.12, 1.48]){ ctx.beginPath(); ctx.moveTo(e * 0.08, fy); ctx.lineTo(hipX, hipY + (fy - 1.12) * 0.3); ctx.stroke(); }
-+    ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shX, shY); ctx.stroke();           // busto
++    ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shX, shY); ctx.stroke();           // busto
      // prolunga del timone: dalla fine della barra alla mano, che sta a un braccio (45 cm) dalla spalla; il braccio non si allunga mai.
      // 1.0.41: due spalle ai lati della fine del busto (dietro per il braccio della barra, davanti per quello della scotta, verso il centro del pozzetto);
      // ogni braccio ha un bordo scuro, così si distingue dal busto dello stesso colore e si vede che parte dalla spalla e non dal fianco
@@ -85,8 +87,10 @@ index 752a46a..560540a 100644
 +    const shA = [shX + mB * rx, shY - mB * ry], shB = [shX - mB * rx, shY + mB * ry], tx0 = Math.sin(tau) * 1.0, ty0 = 2.05 - Math.cos(tau) * 1.0;
      const braccio = (sh, tx, ty) => { const d = Math.hypot(tx - sh[0], ty - sh[1]), a = Math.min(0.45, d), hx = sh[0] + (tx - sh[0]) / (d || 1) * a, hy = sh[1] + (ty - sh[1]) / (d || 1) * a;
        ctx.strokeStyle = "rgba(0,0,0,.4)"; ctx.lineWidth = 0.12; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(hx, hy); ctx.stroke();
-       ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(hx, hy); ctx.stroke(); return [hx, hy]; };
+-      ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(hx, hy); ctx.stroke(); return [hx, hy]; };
 -    const [hdX, hdY] = braccio(shA, tx0, ty0);
++      ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(hx, hy); ctx.stroke();
++      ctx.fillStyle = VELISTA.pelle; ctx.beginPath(); ctx.arc(hx, hy, 0.065, 0, Math.PI * 2); ctx.fill(); return [hx, hy]; };
 +    // shA: spalla della mano alla barra. Arrivati sul lato nuovo e' quella davanti, e la mano resta dietro la schiena finche' non si scambiano
 +    const die = clamp(vel.m * e, 0, 1) * (1 - vel.g), dst = Math.hypot(tx0 - shA[0], ty0 - shA[1]) || 1, rag = Math.min(0.45, dst);
 +    const mx0 = shA[0] + (tx0 - shA[0]) / dst * rag, my0 = shA[1] + (ty0 - shA[1]) / dst * rag;
@@ -95,7 +99,14 @@ index 752a46a..560540a 100644
      braccio(shB, 0, 1.5);
      ctx.fillStyle = S.sailorColor || colors.sailor; for (const sh of [shA, shB]){ ctx.beginPath(); ctx.arc(sh[0], sh[1], 0.1, 0, Math.PI * 2); ctx.fill(); }   // spalle
 -    ctx.fillStyle = "#F2D2B6"; ctx.beginPath(); ctx.arc(shX + ws * (0.08 + 0.1 * hk), shY - 0.04, 0.13, 0, Math.PI * 2); ctx.fill();
-+    ctx.fillStyle = "#F2D2B6"; ctx.beginPath(); ctx.arc(vel.hx = shX + e * (0.08 + 0.1 * hk), vel.hy = shY - 0.04 - 0.1 * ch, 0.13, 0, Math.PI * 2); ctx.fill(); vel.mano = Math.hypot(hdX - shA[0], hdY - shA[1]); // per i collaudi: testa e mano alla barra
++    // testa (Ale, 17 dic: «non ha un davanti ne' un dietro»): cappellino scuro con la visiera in avanti. Guarda verso prua, appena verso
++    // il centro della barca; in mezzo, mentre passa, dritto a prua: con 45 gradi e la visiera bianca (prima prova) ad Ale sembrava una barba e la testa girava troppo. Testa piu' grande del vero (21 cm di raggio), se no a schermo
++    // e' di 4 pixel; misure, colori e angolo sono scelte nostre
++    vel.hx = shX + e * (0.08 + 0.1 * hk); vel.hy = shY - 0.04 - 0.1 * ch; vel.mano = Math.hypot(hdX - shA[0], hdY - shA[1]); // per i collaudi: testa e mano alla barra
++    ctx.save(); ctx.translate(vel.hx, vel.hy); ctx.rotate(vel.sg = -e * VELISTA.sguardo * D2R);
++    ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.ellipse(0, -0.2, 0.15, 0.2, 0, 0, Math.PI * 2); ctx.fill(); /* visiera, in avanti */
++    ctx.beginPath(); ctx.arc(0, 0, VELISTA.testa, 0, Math.PI * 2); ctx.fill(); /* cappellino: dall'alto copre tutta la testa */
++    ctx.restore();
      // randa e boma
      const bs = S.dispBoom >= 0 ? 1 : -1; // lato su cui sta il boma (anche durante lo spostamento)
      const mastY = -0.95, boomLen = 2.75, b = S.dispBoom * D2R;

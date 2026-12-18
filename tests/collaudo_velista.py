@@ -61,7 +61,7 @@ async def main():
         for seme in range(1, 21):
             z = []
             for a in (True, False):
-                pg = await pagina(); await pg.evaluate(APRI, [seme, 0]); z.append(await pg.evaluate(IMPRONTA, [a])); await pg.close()
+                pg = await pagina(); z.append(await pg.evaluate("a => { (" + APRI + ")([a[0], 0]); return (" + IMPRONTA + ")([a[1]]); }", [seme, a])); await pg.close()   # apertura e corsa in un solo evaluate: fra due chiamate la pagina avanza da sola
             uguali.append(z[0][0] == z[1][0]); sporchi += z[0][1]; visti += z[0][3]; imp.append(z[0][0])
         chk(metro.tutti(uguali, 20) and len(set(imp)) == 20 and visti > 20, f"M3 {sum(uguali)} regate su {len(uguali)} identiche al bit con e senza il passaggio (200 s; semi diversi danno {len(set(imp))} regate diverse; velisti disegnati {visti})")
         chk(sporchi == 0, f"M3 niente del disegno nello stato della barca ({sporchi} voci)")
