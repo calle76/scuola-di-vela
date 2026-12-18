@@ -1,0 +1,23 @@
+diff --git a/js/regate.js b/js/regate.js
+index 307b00e..26f7aea 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -85,6 +85,9 @@
+   // 1.3.26 (voce 63, docs/PROPOSTA-PERCORSO-LUNGO.md; via di Ale del 20 nov): regate lunghe in Deriva (torneo, stagione, finale), bolina del bastone e lato del triangolo in metri,
+   // misurati col pilota per 9-11 minuti (semi 1-10 di scelta, 101-110 di conferma: mediane 10,3 e 10,0 min). Accese per chi gioca; con #collaudo spente, finché i collaudi
+   // scritti per le regate corte non sono adattati (__sv.lungo = true le accende: tests/collaudo_percorso_lungo.py, tests/misura_percorso_lungo.py)
++  /* 1.4.46, voce 191 P1: col vento leggero la bolina sopra il cancello si accorcia, perche' il primo arrivi entro 21,6 minuti (18 piu' il 20%); il lato piu' lungo che ci sta, scelto sui semi 191301-191400 (giro 50231531134): 6 nodi 360 m (primo mediano 20,3 min), 7 nodi 440 m (21,2), da 8 nodi in su quello di sempre (8 nodi 20,9 min) */
++  let V191 = true; const LATI_LEGGERI = { 6: 360, 7: 440 };
++  const latoLA2 = tws => (V191 && LATI_LEGGERI[Math.round(tws)]) || LATO_LA2;
+   let LUNGO = !(location.hash === "#collaudo" || location.hash === "#collaudo-lab"), LATO_BAS = 620, LATO_TRI = 470, DISIMPEGNO = true, DISIMP_M = 50, CANCELLO = true, LATO_LA2 = 480, CANC_G = 93, CANC_W = 40, CANC_SCELTA = 60, CANC_BASSA = 4; /* voce 176 B (docs/PROPOSTA-VOCE-176.md, tappa B): nelle regate lunghe a bastone il percorso LA2 di F15 (due giri, cancello di poppa). CANC_G: cancello 93 m sopravvento alla linea (F186, 0,05 miglia); CANC_W: largo 40 m, 9,5 lunghezze (F186, F187); LATO_LA2: la bolina sopra il cancello, scelta per regate di circa 15 minuti (Ale, 12 dic); CANC_SCELTA, CANC_BASSA: a 60 m i rivali scelgono la boa piu' sottovento se e' piu' bassa di almeno 4 m, se no la piu' vicina (ipotesi nostre). CANCELLO false: come la 1.4.33 */ /* voce 176 A: boa di disimpegno nelle regate lunghe a bastone, 50 m a sinistra della boa 1 guardando il vento (F186: 50-100 m) */ /* 1.3.66 (voce 92): con la barca M le regate lunghe duravano meno di 9 minuti (bastone 560 m: 8,6-8,9 in collaudo_percorso_lungo, 9,36 sui semi 1-10); scelti 620 e 470 m sui semi 1-10 (10,26 e 9,77 min), confermati sui 101-110 in Chromium e Firefox (10,85 e 9,81). Prima: triangolo da 460 a 440 m il 21 nov: stava nella metà alta dei 9-11 minuti (10,0-11,1, in Firefox fuori fascia); riconfermato sui semi 601-610 */
+   let TRI_L = 140; // 1.0.55: lato del triangolo del torneo, in metri: il più piccolo con la mediana del pilota fra 4 e 5,5 minuti (C8: 4,03 sui semi 1-20, 4,16 sui 61-80); __sv.triL serve alla misura
+   const FLEET_LOOK = [
+@@ -2323,7 +2326,7 @@
+     el.href = u; el.download = "finale-" + a.codice + "-" + a.io + ".json"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+   function torRc(){
+     const k = tor.ris.length, g = tor.regate[k];
+-    return { title: tor.all ? "Allenamento: " + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), giorn: g.giorn, up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + LATO_LA2 : LATO_BAS) : undefined, lungo: !!tor.lungo };
++    return { title: tor.all ? "Allenamento: " + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), giorn: g.giorn, up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + latoLA2(g.tws) : LATO_BAS) : undefined, lungo: !!tor.lungo };
+   }
+   const torBrief = () => (tor.all ? "Allenamento, una regata come quelle del torneo (" + torFormato(tor, 0) + "). Punti come nel torneo: " : "Torneo, " + torNome(tor.ris.length) + ". Punti: ") + "1 al primo, 2 al secondo e così via; chi non arriva o si ritira ne prende " +
+     torDnf() + (torGiri(tor, tor.ris.length) ? ". In questa regata un contatto con colpa costa due giri di penalità e toccare una boa un giro (regola 44.2); chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva"
