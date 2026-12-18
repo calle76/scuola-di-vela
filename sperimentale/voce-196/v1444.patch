@@ -1,0 +1,115 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 287471c..82c688b 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.44 — Rivali misti, mai tutti uguali (voce 196, via di Ale, 18 dicembre 2026)
++
++- **Perché (oss. 166):** nella 1.4.42 ogni rivale era esperto o principiante a testa o croce, per conto suo: una volta su 32 uscivano cinque principianti (è successo ad Ale: distacco record di 44 s).
++- **Cosa cambia (`js/regate.js`, `livMisti`):** prima si sorteggia **quanti** esperti, poi **quali**: con 5 rivali 2 o 3, con 3 rivali 1 o 2, a testa o croce; i posti si mescolano. Chi entra scelto a mano prende il livello lasciato libero da chi esce; chi resta in acqua tiene il suo. Solo l'allenamento (l'unico con i rivali misti). Numeri: ipotesi nostra. Proposta: `docs/PROPOSTA-ALLENAMENTO-MISTI.md`, «Voce 196».
++- **Misurato:** `collaudo_allenamento.py` A8 adattato (N3, N4 al posto della M3 di prima, che voleva visti tutti i casi da 0 a 5 esperti): 1000 allenamenti a 4 barche, esperti sempre 1 o 2 (51,0% e 49,0%); 1000 a 6 barche, sempre 2 o 3 (49,5% e 50,5%); ogni posto esperto fra il 47,3 e il 52,3% (soglie 45-55%); scelte a mano 198 su 198 col conto giusto; M4 20 regate su 20. Controprova: con la 1.4.42 uscivano tutti i casi da 0 a 5 (esito della 1.4.42), quindi N3 sarebbe caduto. `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` invariati.
++
+ ## 1.4.43 — Il velista passa da un lato all'altro in virata e strambata (voce 194, pezzo 1, via di Ale, 15 dicembre 2026)
+ 
+ - **Perché:** Ale: «si potrebbe migliorare il comportamento del velista? fargli fare più movimenti». Fino alla 1.4.42 in virata saltava da un bordo all'altro in un fotogramma.
+diff --git a/js/gioco.js b/js/gioco.js
+index 34f102e..e3ad267 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.43"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.44"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/regate.js b/js/regate.js
+index d82561c..307b00e 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -147,7 +147,9 @@
+   /* voce 186: nell'allenamento ogni rivale e' esperto o principiante a sorte, meta' e meta' (ipotesi nostra). MISTI: null = a sorte; "esperti" o "principianti" = tutti
+      cosi' ma con la strada nuova (solo per la misura M2); false = com'era fino alla 1.4.41, col pulsante */
+   let MISTI = null;
+-  const livMisto = () => MISTI ? MISTI : Math.random() < 0.5 ? "esperti" : "principianti";
++  /* 1.4.44 (voce 196, oss. 166): prima quanti esperti (n/2 in giu' o in su, a testa o croce), poi quali (mescolati); col livello forzato nessun numero a caso */
++  const livMisti = n => { if (MISTI) return Array(n).fill(MISTI); const e = Math.floor(n / 2) + (n % 2 && Math.random() < 0.5 ? 1 : 0), L = Array.from({ length: n }, (_, k) => k < e ? "esperti" : "principianti");
++    for (let i = n - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+   const sorteggiaAggressiva = (liv, n = AV_N) => liv === "esperti" ? Math.floor(Math.random() * n) : -1;
+   const carattere = (k, aggro) => k === aggro ? "aggressiva" : (Math.random() < 0.5 ? "prudente" : "normale");
+   const CHAR_TEXT = { prudente: "prudente in partenza", normale: "normale", aggressiva: "aggressiva in partenza" }; // 1.2.35: «sta alla larga» prometteva più del codice (solo 1 s di margine in più, riga di goStart)
+@@ -2145,7 +2147,7 @@
+     try {
+       const liv = S ? S.liv : livS ? livS : opt.aiLevel === "nessuno" ? "principianti" : opt.aiLevel, aggro = sorteggiaAggressiva(liv === "misti" && MISTI ? MISTI : liv, tp ? tp.bat[0].length - 1 : nAv); // 1.2.39: al nazionale 5
+       const T = { ver: VERSIONE, liv: liv === "misti" && MISTI ? MISTI : liv, n: LUNGO ? TOR_N_LUNGO : TOR_N, lungo: LUNGO, regate: [0, 1, 2, 3].slice(0, LUNGO ? TOR_N_LUNGO : TOR_N).map(() => ({ wind: Math.floor(Math.random() * 8) * 45, tws: tp ? tp.tws : Math.random() < 0.5 ? 10 : 12 })), // 1.2.21: forza del vento sorteggiata
+-               av: (tp ? tp.bat[0].slice(1) : torScegli(nAv)).map((nome, k) => { const lv = liv === "misti" ? livMisto() : null; return { nome, ai: aiTratti(lv || liv, S && S.gruppo ? S.gruppo[nome] : rivaleTr(nome)), char: (carattere(k, aggro), carDi(nome, S)), ...(lv ? { liv: lv } : {}) }; }), ris: [] }; /* 1.4.42 (voce 186): con "misti" il livello e' di ogni rivale */ /* 1.4.15 (voce 167 A): il carattere è della persona; il sorteggio di prima si fa ancora, perché i numeri a caso dopo restino gli stessi */
++               av: (L => { const M = liv === "misti" ? livMisti(L.length) : null; return L.map((nome, k) => { const lv = M ? M[k] : null; return { nome, ai: aiTratti(lv || liv, S && S.gruppo ? S.gruppo[nome] : rivaleTr(nome)), char: (carattere(k, aggro), carDi(nome, S)), ...(lv ? { liv: lv } : {}) }; }); })(tp ? tp.bat[0].slice(1) : torScegli(nAv)), ris: [] }; /* 1.4.42 (voce 186): con "misti" il livello e' di ogni rivale */ /* 1.4.15 (voce 167 A): il carattere è della persona; il sorteggio di prima si fa ancora, perché i numeri a caso dopo restino gli stessi */
+       if (tp) T.st = S.tappe.indexOf(tp);
+       if (LEGGERA && T.lungo){ const k = Math.floor(Math.random() * T.n), n = 6 + Math.floor(Math.random() * 3); T.regate[k].tws = n; } /* voce 179 */
+       return T;
+@@ -2470,8 +2472,10 @@
+   function allScelti(T){ // mette in acqua i rivali scelti, senza toccare il vento: chi c'era già resta com'è (1.4.15: il carattere è della persona); senza scelte nessun numero a caso
+     const n = T.sorte.length, v = [...T.av, ...T.sorte];
+     allSel.chi = allSel.chi.slice(0, n); // da 6 a 4 barche restano i primi tre
+-    T.av = [...allSel.chi, ...T.sorte.map(a => a.nome).filter(x => !allSel.chi.includes(x))].slice(0, n).map((nome, k) =>
+-      { const c = v.find(a => a.nome === nome), lv = c ? c.liv : T.liv === "misti" ? livMisto() : MISTI && T.liv === MISTI && T.av.some(a => a.liv) ? MISTI : null;
++    const nomi = [...allSel.chi, ...T.sorte.map(a => a.nome).filter(x => !allSel.chi.includes(x))].slice(0, n);
++    const lib = T.sorte.map(a => a.liv); nomi.forEach(nome => { const c = v.find(a => a.nome === nome), i = c ? lib.indexOf(c.liv) : -1; if (i >= 0) lib.splice(i, 1); }); /* 1.4.44 (voce 196): i livelli lasciati liberi da chi esce, per chi entra scelto a mano */
++    T.av = nomi.map((nome, k) =>
++      { const c = v.find(a => a.nome === nome), lv = c ? c.liv : T.liv === "misti" ? (lib.length ? lib.shift() : livMisti(1)[0]) : MISTI && T.liv === MISTI && T.av.some(a => a.liv) ? MISTI : null;
+         return { nome, ai: c ? c.ai : aiTratti(lv || T.liv, rivaleTr(nome)), char: rivaleCar(nome), ...(lv ? { liv: lv } : {}) }; }); /* 1.4.15 (voce 167 A): il carattere è della persona, non del posto; 1.4.42: il livello del rivale resta suo finché resta in acqua */
+     return T;
+   }
+diff --git a/tests/collaudo_allenamento.py b/tests/collaudo_allenamento.py
+index 4331205..e601b3c 100644
+--- a/tests/collaudo_allenamento.py
++++ b/tests/collaudo_allenamento.py
+@@ -9,7 +9,7 @@
+ #  A5 riquadro e menu di Deriva a 1360x650 e 1360x768 senza eccesso, pagina senza #collaudo, 0 errori; nel menu niente regate dei salti e dei giri; Ricomincia e Cambia vento ci sono
+ #  A6 (1.3.54) la registrazione scrive il livello vero: avversari= della regata in corso, non quello del menu: allenamento, torneo e regata della Scuola x i due livelli (nella Scuola è quello del menu), coi due livelli del menu
+ #  A8 (1.4.42, voce 186, docs/PROPOSTA-ALLENAMENTO-MISTI.md) rivali misti, come gioca chi gioca (nessun livello forzato): M3 1000 allenamenti nuovi, esperti fra il 47 e il 53%,
+-#     con 3 e 5 rivali visti tutti i casi da 0 a n esperti; M4 20 regate aperte: livello di ogni barca uguale a quello del rivale, scritto nella registrazione, «avversari=misti»;
++#     con 3 e 5 rivali visti tutti i casi da 0 a n esperti (dalla 1.4.44, voce 196: N3 con 5 rivali sempre 2-3 esperti, con 3 sempre 1-2; N4 scelte a mano); M4 20 regate aperte: livello di ogni barca uguale a quello del rivale, scritto nella registrazione, «avversari=misti»;
+ #     il pulsante del livello non c'è e la riga degli avversari dice chi è esperto. Dalla 1.4.42 A1, A2, A6, A7 forzano un livello uguale per tutti con __sv.misti
+ #  A7 (1.3.55, voce 83) scegliere i rivali: S1 40 scelte a caso in acqua (nomi, numero, tratti), S3 16 regate col pilota, S4 cosa si salva, S5 riquadri a 1360x650 e 768 con mouse e tastiera, S6 vento e passaggio da 6 a 4
+ # Uso: python tests/collaudo_allenamento.py   (BROWSER=firefox per Firefox; --lungo: A2 con le regate lunghe, come chi gioca; A1 A2 A4 A5 A6 A7: solo quelle parti)
+@@ -174,15 +174,30 @@ async def main():
+         # ---- A8 ----
+         if not SOLO or "A8" in SOLO:
+             ctx, pg, errs = await pagina(b)
+-            r8 = await pg.evaluate("""() => { const sv = __sv; sv.fast(0); sv.skipBrief = true; sv.store = 'scuolaVelaSim.v1'; __seed(8601); sv.misti = null; let esp = 0, tot = 0; const casi = { 3: new Set(), 5: new Set() };
+-              for (let k = 0; k < 1000; k++){ allSel.sei = k % 2 === 1; allSel.chi = []; const T = allNuovo(), e = T.av.filter(a => a.liv === "esperti").length; esp += e; tot += T.av.length; casi[T.av.length].add(e);
++            r8 = await pg.evaluate("""() => { const sv = __sv; sv.fast(0); sv.skipBrief = true; sv.store = 'scuolaVelaSim.v1'; __seed(8601); sv.misti = null; let esp = 0, tot = 0; const casi = { 3: new Set(), 5: new Set() }, conta = { 3: {}, 5: {} }, posto = { 3: [0, 0, 0], 5: [0, 0, 0, 0, 0] }, nn = { 3: 0, 5: 0 };
++              for (let k = 0; k < 2000; k++){ allSel.sei = k % 2 === 1; allSel.chi = []; const T = allNuovo(), n = T.av.length, e = T.av.filter(a => a.liv === "esperti").length; esp += e; tot += n; casi[n].add(e); conta[n][e] = (conta[n][e] || 0) + 1; nn[n]++;
++                T.av.forEach((a, i) => { if (a.liv === "esperti") posto[n][i]++; });
+                 if (!T.av.every(a => a.liv === "esperti" || a.liv === "principianti")) return { rotto: k }; }
++              /* N4 (voce 196): 200 allenamenti con 1-3 rivali scelti a mano, presi da un altro sorteggio */
++              let scelteOk = 0, scelteTot = 0, scelteLiv = 0;
++              for (let k = 0; k < 200; k++){ allSel.sei = k % 2 === 1; allSel.chi = []; const altri = allNuovo().sorte.map(a => a.nome); const T = allNuovo(), n = T.sorte.length, dentro = T.sorte.map(a => a.nome);
++                const fuori = altri.filter(x => !dentro.includes(x)), m = 1 + k % 3; if (!fuori.length) continue;
++                allSel.chi = fuori.slice(0, m); allScelti(T); const e = T.av.filter(a => a.liv === "esperti").length; scelteTot++;
++                if (e === Math.floor(n / 2) || e === Math.ceil(n / 2)) scelteOk++; if (T.av.every(a => a.liv === "esperti" || a.liv === "principianti") && allSel.chi.every(c => T.av.some(a => a.nome === c))) scelteLiv++; }
++              allSel.chi = [];
+               const reg = []; for (let k = 0; k < 20; k++){ allSel.sei = k % 2 === 1; __seed(8700 + k); allApri(); const pul = document.querySelectorAll('[data-all="esp"]').length, riga = document.getElementById("torBody").textContent;
+                 document.getElementById("allGo").click(); sv.run(1 / 60, 1); /* la registrazione si apre al primo passo */ const B = sv.R.boats.slice(1), sit = (typeof ses !== "undefined" && ses.sit) || "", set = sesSet();
+                 reg.push({ pul, uguali: B.every((b, i) => b.liv && b.liv === allen.av[i].liv), scritto: B.every(b => sit.includes(b.liv === "esperti" ? "esperto" : "principiante")), misti: /avversari=misti/.test(set), riga: /esperto|principiante/.test(riga) && /a sorte/.test(riga) }); showMenu(); }
+-              return { esp, tot, c3: [...casi[3]].sort(), c5: [...casi[5]].sort(), reg }; }""")
++              return { esp, tot, c3: [...casi[3]].sort(), c5: [...casi[5]].sort(), conta, posto, nn, scelteOk, scelteTot, scelteLiv, reg }; }""")
+             q8 = r8["esp"] / r8["tot"]
+-            chk("A8", 0.47 <= q8 <= 0.53 and r8["c3"] == [0, 1, 2, 3] and r8["c5"] == [0, 1, 2, 3, 4, 5] and not errs, f"A8 M3 esperti {r8['esp']} su {r8['tot']} ({q8:.3f}, soglia 0,47-0,53); con 3 rivali {r8['c3']}, con 5 {r8['c5']}; errori {errs[:1]}")
++            # N3 (voce 196, 1.4.44): con 5 rivali sempre 2 o 3 esperti, con 3 sempre 1 o 2; ogni caso e ogni posto fra il 45 e il 55%
++            c, po, nn = r8["conta"], r8["posto"], r8["nn"]
++            f = lambda n, e: c[str(n)].get(str(e), 0) / max(1, nn[str(n)])
++            pq = [po[str(n)][i] / max(1, nn[str(n)]) for n in (3, 5) for i in range(n)]
++            chk("A8", r8["c3"] == [1, 2] and r8["c5"] == [2, 3] and all(0.45 <= f(n, e) <= 0.55 for n, e in ((3, 1), (3, 2), (5, 2), (5, 3))) and all(0.45 <= q <= 0.55 for q in pq) and nn["3"] >= 900 and nn["5"] >= 900 and not errs,
++                f"A8 N3 {nn['3']} allenamenti a 4 barche, esperti visti {r8['c3']} (1: {f(3, 1):.3f}, 2: {f(3, 2):.3f}); {nn['5']} a 6 barche, visti {r8['c5']} (2: {f(5, 2):.3f}, 3: {f(5, 3):.3f}); posti esperti {min(pq):.3f}-{max(pq):.3f} (soglie 0,45-0,55); in tutto {r8['esp']} su {r8['tot']} ({q8:.3f}); errori {errs[:1]}")
++            chk("A8", r8["scelteTot"] >= 190 and r8["scelteOk"] >= r8["scelteTot"] - 5 and r8["scelteLiv"] == r8["scelteTot"],
++                f"A8 N4 rivali scelti a mano: conto giusto {r8['scelteOk']} su {r8['scelteTot']} (soglia: al più 5 eccezioni), scelti in acqua col loro livello {r8['scelteLiv']} su {r8['scelteTot']}")
+             g = r8["reg"]
+             chk("A8", len(g) == 20 and all(x["uguali"] and x["scritto"] and x["misti"] and x["riga"] and x["pul"] == 0 for x in g) and not errs, f"A8 M4 regate con livello in acqua, nella registrazione e nella riga, senza pulsante: {sum(x['uguali'] and x['scritto'] and x['misti'] and x['riga'] and x['pul'] == 0 for x in g)} su {len(g)}; primo {g[0] if g else None}; errori {errs[:1]}")
+             await ctx.close()
