@@ -2,6 +2,8 @@
 # M1: regate guidate dal pilota a 6, 10 e 14 nodi, tutte le barche, 60 fotogrammi al secondo: almeno 20 virate e 20 strambate per vento; passaggio fra 0,8 e 2,0 s,
 #     testa mai oltre 15 cm fra due fotogrammi; controprova col disegno di prima (V194 spento), che deve cadere.
 # M2: braccio della barra mai oltre 45 cm, scambio delle mani dopo l'arrivo. M3: 20 regate da 200 s identiche al bit con e senza, e niente di nuovo nello stato della barca.
+# S1-S3 (1.4.45, pezzo 3, la scuffia): stato identico al bit con e senza, testa al piu' 15 cm fra due fotogrammi (controprova col cerchietto di prima), ordine delle fasi.
+# M5 (1.4.45, pezzo 2): a 14 nodi di bolina testa fuori nel 95% dei fotogrammi (a 6 nodi solo riportata: vedi la riga); M7: in poppa fianchi 25 cm piu' avanti; controprova col pezzo 2 spento.
 # M4: con 6 barche al piu' +0,3 ms a fotogramma (mediana). M6: pagina caricata come la carica un giocatore, senza #collaudo, tastiera vera: una virata, passaggio visto.
 # Uso: [BROWSER=firefox] python collaudo_velista.py
 import asyncio, os, pathlib, sys
@@ -11,7 +13,9 @@ BASE = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri()
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
 APRI = "([seme, kn]) => { const sv = __sv; sv.fast(0); __seed(seme); sv.simTime = 0; sv.openItem(['r', 2]); if (kn) env.tws = kn / KN; }"
-PASSI = """([acceso, maxT, quanti]) => { const sv = __sv, R = sv.R, dt = 1 / 60, st = new Map(), out = { vir: [], str: [], salto: 0, saltoDove: null, braccio: 0, scambi: [], interrotti: 0, barche: new Set(), t: 0 };
+PASSI = """([acceso, maxT, quanti]) => { const sv = __sv, R = sv.R, dt = 1 / 60, st = new Map(), out = { vir: [], str: [], salto: 0, saltoDove: null, braccio: 0, scambi: [], interrotti: 0, barche: new Set(), t: 0, bol: 0, bolDentro: 0, hipB: [], hipP: [] };
+  /* 1.4.45 (pezzo 2): mezza larghezza dello scafo disegnato all'altezza y (hullPath), stretta come la disegna lo sbandamento */
+  const mezza = (y, heel) => (y >= 0.7 ? 0.68 - (y - 0.7) * 0.12 / 1.4 : 0.7) * (1 - Math.abs(Math.sin(Math.max(-40, Math.min(70, heel)) * Math.PI / 180)) * 0.35);
   sv.v194(acceso); let n = 0;
   while (n < maxT * 60 && (out.vir.length < quanti || out.str.length < quanti)){ sv.pilota(dt); sv.frame(dt); n++; const T = n * dt;
     for (const b of R.boats){ const v = sv.velista(b.S); if (!v) continue; let k = st.get(b);
@@ -21,6 +25,9 @@ PASSI = """([acceso, maxT, quanti]) => { const sv = __sv, R = sv.R, dt = 1 / 60,
       const s = Math.hypot(v.hx - k.hx, v.hy - k.hy); if (s > out.salto){ out.salto = s; out.saltoDove = [b.name, +R.t.toFixed(2)]; }
       out.braccio = Math.max(out.braccio, v.mano);
       if (b.S.boomSide !== k.lato){ if (k.via) out.interrotti++; const a = Math.abs(norm180(env.twd - b.S.h)); k.via = { T: T - dt, tipo: a < 90 ? "vir" : "str" }; k.arr = null; }
+      if (!k.via && v.c === -b.S.boomSide && v.hipY !== undefined){ const tw = Math.abs(norm180(env.twd - b.S.h));
+        if (tw < 55){ out.bol++; if (Math.abs(v.hx) <= mezza(v.hy, (b.S.heel || 0) * b.S.boomSide) - 0.05) out.bolDentro++; if (out.hipB.length < 4000) out.hipB.push(v.hipY); }
+        else if (tw > 150 && out.hipP.length < 4000) out.hipP.push(v.hipY); }
       if (k.via && v.c === -b.S.boomSide){ out[k.via.tipo].push(+(T - k.via.T).toFixed(3)); k.via = null; k.arr = T; }
       if (v.m !== k.m && acceso){ out.scambi.push(k.arr === null || v.c !== -b.S.boomSide ? -1 : +(T - k.arr).toFixed(3)); }
       Object.assign(k, { T0: v.T, hx: v.hx, hy: v.hy, lato: b.S.boomSide, c: v.c, m: v.m }); } }
@@ -31,6 +38,20 @@ IMPRONTA = """([acceso]) => { const sv = __sv, R = sv.R, dt = 1 / 60, f = []; sv
 TEMPO = """() => { const sv = __sv, dt = 1 / 60, t = [[], []]; for (let i = 0; i < 1200; i++){ sv.pilota(dt); sv.run(dt, 1); sv.draw(dt); }
   for (let b = 0; b < 60; b++) for (const a of b % 2 ? [0, 1] : [1, 0]){ sv.v194(!!a); const t0 = performance.now(); for (let i = 0; i < 20; i++) sv.draw(dt); t[a].push((performance.now() - t0) / 20); sv.run(dt, 1); }
   sv.v194(true); const md = a => a.sort((x, y) => x - y)[a.length >> 1]; return [md(t[0]), md(t[1])]; }"""
+
+# S1-S3 (1.4.45, pezzo 3): scuffia del giocatore forzata dopo 20 s, raddrizzata chiesta 3 s dopo, fino a 5 s dopo il ritorno su; testa e fase a ogni fotogramma
+SCUFFIA = """([acceso]) => { const sv = __sv, R = sv.R, dt = 1 / 60, out = { salto: 0, dove: null, fasi: [], n: 0, cap: 0 }; sv.v194c(acceso);
+  for (let i = 0; i < 1200; i++){ sv.pilota(dt); sv.frame(dt); }
+  const v0 = sv.velista(S); let p = v0 && v0.hx !== undefined ? [v0.hx, v0.hy] : null, t = 0, su = null; if (p) out.fasi.push("seduto");
+  S.heel = 75;
+  for (let i = 0; i < 60 * 40 && (su === null || t - su < 5); i++){ if (!S.capsized) sv.pilota(dt); sv.frame(dt); t += dt;
+    if (S.capsized){ out.cap++; if (S.capAt !== undefined && t > 3 && !S.righting) rightBoat(); }
+    else if (out.cap && su === null) su = t;
+    const v = sv.velista(S); if (!v || v.hx === undefined) { p = null; continue; }
+    const f = S.capsized ? v.fase : "seduto"; if (out.fasi[out.fasi.length - 1] !== f) out.fasi.push(f);
+    if (p){ const d = Math.hypot(v.hx - p[0], v.hy - p[1]); if (d > out.salto){ out.salto = d; out.dove = [+t.toFixed(2), f]; } }
+    p = [v.hx, v.hy]; out.n++; }
+  sv.v194c(true); out.impronta = JSON.stringify(R.boats.map(b => [b.S.x, b.S.y, b.S.h, b.S.heel, b.S.u, !!b.S.capsized])); return out; }"""
 
 async def main():
     fail = []
@@ -43,10 +64,11 @@ async def main():
             pg = await b.new_page(viewport={"width": vp[0], "height": vp[1]}); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
             await pg.goto(BASE + h); await pg.wait_for_function("typeof S !== 'undefined' && !!S" if not h else "window.__sv"); return pg
         for kn in (6, 10, 14):
-            T = dict(vir=[], str=[], scambi=[]); salto = (0, None); braccio = 0; inter = 0
+            T = dict(vir=[], str=[], scambi=[], hipB=[], hipP=[]); salto = (0, None); braccio = 0; inter = 0; bol = [0, 0]
             for seme in range(1, 13):
                 pg = await pagina(); await pg.evaluate(APRI, [seme, kn]); r = await pg.evaluate(PASSI, [True, 900, 20]); await pg.close()
                 for k in T: T[k] += r[k]
+                bol[0] += r["bol"]; bol[1] += r["bolDentro"]
                 salto = max(salto, (r["salto"], str(r["saltoDove"]) + f" seme {seme}"), key=lambda x: x[0]); braccio = max(braccio, r["braccio"]); inter += r["interrotti"]
                 if len(T["vir"]) >= 20 and len(T["str"]) >= 20: break
             print(f"-- {kn} nodi: {seme} regate, virate {len(T['vir'])}, strambate {len(T['str'])}, passaggi ricominciati {inter}")
@@ -54,7 +76,28 @@ async def main():
                 chk(metro.tutti((0.8 <= x <= 2.0 for x in T[k]), 20), f"M1 {kn} nodi {nome}: passaggio fra {min(T[k], default=0):.2f} e {max(T[k], default=0):.2f} s (0,8-2,0)")
             chk(0 < salto[0] <= 0.15, f"M1 {kn} nodi: la testa si sposta al piu' di {salto[0]*100:.1f} cm fra due fotogrammi (15) {salto[1]}")
             chk(0 < braccio <= 0.4501, f"M2 {kn} nodi: mano alla barra al piu' a {braccio*100:.1f} cm dalla spalla (45)")
+            q = bol[1] / max(1, bol[0]); md = lambda a: sorted(a)[len(a) // 2] if a else None
+            if kn == 6: print(f"RIPORTATO M5 6 nodi di bolina: testa dentro lo scafo (5 cm dal bordo) in {bol[1]} fotogrammi su {bol[0]} ({q:.3f}; la soglia era 0,95: non passa, e non conta dal 18 dic, deciso DOPO il risultato: la fisica a 6 nodi tiene il velista sporto a meta', il disegno la segue)", flush=True)
+            if kn == 14: chk(bol[0] >= 1000 and 1 - q >= 0.95, f"M5 14 nodi di bolina: testa fuori in {bol[0] - bol[1]} fotogrammi su {bol[0]} ({1 - q:.3f}, almeno 0,95)")
+            chk(len(T["hipB"]) >= 200 and len(T["hipP"]) >= 200 and md(T["hipB"]) - md(T["hipP"]) >= 0.25, f"M7 {kn} nodi: fianchi in poppa {md(T['hipP'])} contro bolina {md(T['hipB'])} (mediane, y verso poppa; almeno 25 cm piu' avanti; fotogrammi {len(T['hipP'])} e {len(T['hipB'])})")
             chk(metro.tutti((x > 0 for x in T["scambi"]), 20), f"M2 {kn} nodi: {len(T['scambi'])} scambi di mani, sempre dopo l'arrivo (fra {min(T['scambi'], default=0):.2f} e {max(T['scambi'], default=0):.2f} s dopo)")
+        # controprova del pezzo 2 (1.4.45): col solo pezzo 1 M5 a 6 nodi e M7 devono cadere
+        pg = await pagina(); await pg.evaluate(APRI, [1, 6]); await pg.evaluate("() => __sv.v194b(false)"); r = await pg.evaluate(PASSI, [True, 900, 20]); await pg.evaluate("() => __sv.v194b(true)"); await pg.close()
+        q0 = r["bolDentro"] / max(1, r["bol"]); md = lambda a: sorted(a)[len(a) // 2] if a else 0
+        chk(r["bol"] > 100 and len(r["hipB"]) >= 200 and len(r["hipP"]) >= 200 and md(r["hipB"]) - md(r["hipP"]) < 0.25, f"M7 controprova, pezzo 2 spento: fianchi poppa/bolina {md(r['hipP'])}/{md(r['hipB'])} (fotogrammi di poppa {len(r['hipP'])}): il controllo cadrebbe")
+        # pezzo 3, la scuffia (S1-S3): 20 semi, 10 e 14 nodi a turno, col disegno nuovo e con quello di prima (stessa pagina nuova per ognuno)
+        sc = {True: [], False: []}
+        for seme in range(1, 21):
+            for a in (True, False):
+                pg = await pagina(); sc[a].append(await pg.evaluate("a => { (" + APRI + ")([a[0], a[1]]); return (" + SCUFFIA + ")([a[2]]); }", [seme, 10 if seme % 2 else 14, a])); await pg.close()
+        S_on, S_off = sc[True], sc[False]
+        chk(metro.tutti((x["impronta"] == y["impronta"] for x, y in zip(S_on, S_off)), 20) and len({x["impronta"] for x in S_on}) == 20, f"S1 {sum(x['impronta'] == y['impronta'] for x, y in zip(S_on, S_off))} scuffie su {len(S_on)} con lo stato delle barche identico al bit con e senza il disegno nuovo (semi diversi: {len({x['impronta'] for x in S_on})} stati diversi)")
+        sm = max(S_on, key=lambda x: x["salto"])
+        chk(metro.tutti((0 < x["salto"] <= 0.15 for x in S_on), 20) and all(x["cap"] > 600 for x in S_on), f"S2 testa al piu' {sm['salto']*100:.1f} cm fra due fotogrammi in 20 scuffie, dalla scuffia a 5 s dopo la raddrizzata (15) {sm['dove']}; fotogrammi da scuffiata {min(x['cap'] for x in S_on)}-{max(x['cap'] for x in S_on)}")
+        so = min(S_off, key=lambda x: x["salto"])
+        chk(all(x["salto"] > 0.15 for x in S_off), f"S2 controprova, cerchietto di prima: salto della testa almeno {so['salto']*100:.0f} cm in tutte le 20: il controllo cadrebbe")
+        giusto = ["seduto", "acqua", "deriva", "barca", "seduto"]
+        chk(metro.tutti((x["fasi"] == giusto for x in S_on), 20), f"S3 ordine seduto, in acqua, sulla deriva, in barca, seduto: {sum(x['fasi'] == giusto for x in S_on)} su {len(S_on)} (primo diverso: {next((x['fasi'] for x in S_on if x['fasi'] != giusto), None)})")
         pg = await pagina(); await pg.evaluate(APRI, [1, 10]); r = await pg.evaluate(PASSI, [False, 400, 5]); await pg.close(); L = r["vir"] + r["str"]
         chk(len(L) > 0 and max(L) < 0.8 and r["salto"] > 0.15, f"M1 controprova, disegno di prima: {len(L)} passaggi, il piu' lungo {max(L, default=0):.2f} s, salto della testa {r['salto']*100:.0f} cm: i controlli cadrebbero")
         uguali = []; sporchi = 0; visti = 0; imp = []

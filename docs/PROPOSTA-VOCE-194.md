@@ -71,3 +71,7 @@ Numeri (35 cm, 15 cm, 1 s, le soglie di vento) **ipotesi nostre**. Solo disegno,
 - **S2:** dalla scuffia a 5 s dopo il raddrizzamento la testa non salta mai più di 15 cm fra due fotogrammi, compreso il passaggio al disegno normale; 20 scuffie con semi fissi, a 10 e 14 nodi. **Controprova:** col disegno di oggi S2 deve cadere (il cerchietto sta a 0,9 m dal centro e il velista seduto altrove).
 - **S3:** l'ordine è sempre in acqua → sulla deriva → in barca, in tutte e 20.
 - **S4:** M4 ancora verde (il disegno non costa più di 0,3 ms a fotogramma con 6 barche).
+
+## Esito dei pezzi 2 e 3 (18 dicembre 2026): 1.4.45
+
+Numeri in `CHANGELOG.md`, 1.4.45. Passano M7, M5 a 14 nodi, S1-S3, e restano verdi M1-M4 e M6, in Chromium e Firefox. **Non entra il «busto dentro col vento leggero»:** M5 a 6 nodi non passa, perché la fisica a 6 nodi di bolina tiene il velista sporto a metà (`S.hike` 0,48) e il disegno deve mostrare dove sta il peso. Se il velista vero col vento leggero stia dentro lasciando sbandare un poco è una domanda sulla fisica (voce nuova, da chiedere anche al velista). Restano i particolari, prolunga del timone compresa (oss. 170).
