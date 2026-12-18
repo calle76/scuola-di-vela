@@ -31,7 +31,7 @@ index f071d90..fbd6d13 100644
    function freshState(x, y, h, sheet){
      const twa = norm180(env.twd - h);
 diff --git a/js/regate.js b/js/regate.js
-index 26f7aea..6bcff13 100644
+index 26f7aea..d788a68 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -1067,6 +1067,20 @@
@@ -76,7 +76,7 @@ index 26f7aea..6bcff13 100644
 +    for (; k > 0 && R.t - q[k - 1][0] <= T15 + 1e-9; k--){
 +      const dt = q[k][0] - q[k - 1][0]; if (dt < 1e-6) continue; const d = norm180(q[k][3] - q[k - 1][3]);
 +      if (!verso) verso = sgn(d);
-+      if (!verso || verso * d / dt < W195) break;
++      if (!verso || Math.abs(d) / dt < W195) break; /* quarta prova (18 dic): l'accostata continua anche se il verso s'inverte; con un zigzag l'inizio e' quello del primo tratto (scena V2 del 29/11) */
 +    }
 +    return k === q.length - 1 ? null : q[k][0];
 +  }
@@ -90,8 +90,8 @@ index 26f7aea..6bcff13 100644
 +      if (A){
 +        const sS = p.ha.storiaS || [], n = sS.length, w = n >= 2 ? norm180(sS[n - 1][3] - sS[n - 2][3]) / Math.max(sS[n - 1][0] - sS[n - 2][0], 1e-6) : 0;
 +        const stessa = (A.gira && R.t - A.c < 2 * PREC_PASSO) || /* accostata nata da un'inversione: la storia la vede solo al campione dopo */
-+          (c !== null ? Math.abs(c - A.c) < 1e-6 || (c > A.c && c <= R.t - T15 + PREC_PASSO + 1e-6) || (A.gira && Math.abs(c - A.c) <= PREC_PASSO + 1e-6) : sgn(w) === A.verso && Math.abs(w) >= W195 / 2);
-+        if (stessa && R.t !== A.tP){ const d = norm180(p.ha.S.h - A.hP); A.inv = sgn(d) === -A.verso && Math.abs(d) > 1e-9 ? (A.inv || 0) + 1 : 0; A.hP = p.ha.S.h; A.tP = R.t; } /* inversione vista a ogni passo, non ai campioni: tre passi di fila all'indietro */
++          (c !== null ? Math.abs(c - A.c) < 1e-6 || (c > A.c && c <= R.t - T15 + PREC_PASSO + 1e-6) || (A.gira && Math.abs(c - A.c) <= PREC_PASSO + 1e-6) : Math.abs(w) >= W195 / 2);
++        if (stessa && R.t !== A.tP){ const d = norm180(p.ha.S.h - A.hP); A.inv = 0 * d; A.hP = p.ha.S.h; A.tP = R.t; } /* inversione vista a ogni passo, non ai campioni: tre passi di fila all'indietro */
 +        if (stessa && (A.inv || 0) < 3) return A.e; p.acc = null;
 +        if (stessa){ const c2 = R.t - 3 / 60; let m = null; for (const z of p.m14){ if (z[0] <= c2 + 1e-6 || !m) m = z; if (z[0] > c2 + 1e-6) break; }
 +          if (m && m[0] > c2 + PREC_PASSO + 1e-6) m = [m[0], m[1], true];
