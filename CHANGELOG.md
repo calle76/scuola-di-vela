@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.44 — Rivali misti, mai tutti uguali (voce 196, via di Ale, 18 dicembre 2026)
+
+- **Perché (oss. 166):** nella 1.4.42 ogni rivale era esperto o principiante a testa o croce, per conto suo: una volta su 32 uscivano cinque principianti (è successo ad Ale: distacco record di 44 s).
+- **Cosa cambia (`js/regate.js`, `livMisti`):** prima si sorteggia **quanti** esperti, poi **quali**: con 5 rivali 2 o 3, con 3 rivali 1 o 2, a testa o croce; i posti si mescolano. Chi entra scelto a mano prende il livello lasciato libero da chi esce; chi resta in acqua tiene il suo. Solo l'allenamento (l'unico con i rivali misti). Numeri: ipotesi nostra. Proposta: `docs/PROPOSTA-ALLENAMENTO-MISTI.md`, «Voce 196».
+- **Misurato:** `collaudo_allenamento.py` A8 adattato (N3, N4 al posto della M3 di prima, che voleva visti tutti i casi da 0 a 5 esperti): 1000 allenamenti a 4 barche, esperti sempre 1 o 2 (51,0% e 49,0%); 1000 a 6 barche, sempre 2 o 3 (49,5% e 50,5%); ogni posto esperto fra il 47,3 e il 52,3% (soglie 45-55%); scelte a mano 198 su 198 col conto giusto; M4 20 regate su 20. Controprova: con la 1.4.42 uscivano tutti i casi da 0 a 5 (esito della 1.4.42), quindi N3 sarebbe caduto. `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` invariati. Giro GitHub 50235552433 (allenamento) verde in Chromium e Firefox.
+
 ## 1.4.43 — Il velista passa da un lato all'altro in virata e strambata (voce 194, pezzo 1, via di Ale, 15 dicembre 2026)
 
 - **Perché:** Ale: «si potrebbe migliorare il comportamento del velista? fargli fare più movimenti». Fino alla 1.4.42 in virata saltava da un bordo all'altro in un fotogramma.

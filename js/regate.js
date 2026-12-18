@@ -147,7 +147,9 @@
   /* voce 186: nell'allenamento ogni rivale e' esperto o principiante a sorte, meta' e meta' (ipotesi nostra). MISTI: null = a sorte; "esperti" o "principianti" = tutti
      cosi' ma con la strada nuova (solo per la misura M2); false = com'era fino alla 1.4.41, col pulsante */
   let MISTI = null;
-  const livMisto = () => MISTI ? MISTI : Math.random() < 0.5 ? "esperti" : "principianti";
+  /* 1.4.44 (voce 196, oss. 166): prima quanti esperti (n/2 in giu' o in su, a testa o croce), poi quali (mescolati); col livello forzato nessun numero a caso */
+  const livMisti = n => { if (MISTI) return Array(n).fill(MISTI); const e = Math.floor(n / 2) + (n % 2 && Math.random() < 0.5 ? 1 : 0), L = Array.from({ length: n }, (_, k) => k < e ? "esperti" : "principianti");
+    for (let i = n - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
   const sorteggiaAggressiva = (liv, n = AV_N) => liv === "esperti" ? Math.floor(Math.random() * n) : -1;
   const carattere = (k, aggro) => k === aggro ? "aggressiva" : (Math.random() < 0.5 ? "prudente" : "normale");
   const CHAR_TEXT = { prudente: "prudente in partenza", normale: "normale", aggressiva: "aggressiva in partenza" }; // 1.2.35: «sta alla larga» prometteva più del codice (solo 1 s di margine in più, riga di goStart)
@@ -2145,7 +2147,7 @@
     try {
       const liv = S ? S.liv : livS ? livS : opt.aiLevel === "nessuno" ? "principianti" : opt.aiLevel, aggro = sorteggiaAggressiva(liv === "misti" && MISTI ? MISTI : liv, tp ? tp.bat[0].length - 1 : nAv); // 1.2.39: al nazionale 5
       const T = { ver: VERSIONE, liv: liv === "misti" && MISTI ? MISTI : liv, n: LUNGO ? TOR_N_LUNGO : TOR_N, lungo: LUNGO, regate: [0, 1, 2, 3].slice(0, LUNGO ? TOR_N_LUNGO : TOR_N).map(() => ({ wind: Math.floor(Math.random() * 8) * 45, tws: tp ? tp.tws : Math.random() < 0.5 ? 10 : 12 })), // 1.2.21: forza del vento sorteggiata
-               av: (tp ? tp.bat[0].slice(1) : torScegli(nAv)).map((nome, k) => { const lv = liv === "misti" ? livMisto() : null; return { nome, ai: aiTratti(lv || liv, S && S.gruppo ? S.gruppo[nome] : rivaleTr(nome)), char: (carattere(k, aggro), carDi(nome, S)), ...(lv ? { liv: lv } : {}) }; }), ris: [] }; /* 1.4.42 (voce 186): con "misti" il livello e' di ogni rivale */ /* 1.4.15 (voce 167 A): il carattere è della persona; il sorteggio di prima si fa ancora, perché i numeri a caso dopo restino gli stessi */
+               av: (L => { const M = liv === "misti" ? livMisti(L.length) : null; return L.map((nome, k) => { const lv = M ? M[k] : null; return { nome, ai: aiTratti(lv || liv, S && S.gruppo ? S.gruppo[nome] : rivaleTr(nome)), char: (carattere(k, aggro), carDi(nome, S)), ...(lv ? { liv: lv } : {}) }; }); })(tp ? tp.bat[0].slice(1) : torScegli(nAv)), ris: [] }; /* 1.4.42 (voce 186): con "misti" il livello e' di ogni rivale */ /* 1.4.15 (voce 167 A): il carattere è della persona; il sorteggio di prima si fa ancora, perché i numeri a caso dopo restino gli stessi */
       if (tp) T.st = S.tappe.indexOf(tp);
       if (LEGGERA && T.lungo){ const k = Math.floor(Math.random() * T.n), n = 6 + Math.floor(Math.random() * 3); T.regate[k].tws = n; } /* voce 179 */
       return T;
@@ -2470,8 +2472,10 @@
   function allScelti(T){ // mette in acqua i rivali scelti, senza toccare il vento: chi c'era già resta com'è (1.4.15: il carattere è della persona); senza scelte nessun numero a caso
     const n = T.sorte.length, v = [...T.av, ...T.sorte];
     allSel.chi = allSel.chi.slice(0, n); // da 6 a 4 barche restano i primi tre
-    T.av = [...allSel.chi, ...T.sorte.map(a => a.nome).filter(x => !allSel.chi.includes(x))].slice(0, n).map((nome, k) =>
-      { const c = v.find(a => a.nome === nome), lv = c ? c.liv : T.liv === "misti" ? livMisto() : MISTI && T.liv === MISTI && T.av.some(a => a.liv) ? MISTI : null;
+    const nomi = [...allSel.chi, ...T.sorte.map(a => a.nome).filter(x => !allSel.chi.includes(x))].slice(0, n);
+    const lib = T.sorte.map(a => a.liv); nomi.forEach(nome => { const c = v.find(a => a.nome === nome), i = c ? lib.indexOf(c.liv) : -1; if (i >= 0) lib.splice(i, 1); }); /* 1.4.44 (voce 196): i livelli lasciati liberi da chi esce, per chi entra scelto a mano */
+    T.av = nomi.map((nome, k) =>
+      { const c = v.find(a => a.nome === nome), lv = c ? c.liv : T.liv === "misti" ? (lib.length ? lib.shift() : livMisti(1)[0]) : MISTI && T.liv === MISTI && T.av.some(a => a.liv) ? MISTI : null;
         return { nome, ai: c ? c.ai : aiTratti(lv || T.liv, rivaleTr(nome)), char: rivaleCar(nome), ...(lv ? { liv: lv } : {}) }; }); /* 1.4.15 (voce 167 A): il carattere è della persona, non del posto; 1.4.42: il livello del rivale resta suo finché resta in acqua */
     return T;
   }

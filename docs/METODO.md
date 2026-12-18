@@ -419,3 +419,6 @@ Ho scritto da capo `PROPOSTA-VOCE-193.md` senza accorgermi che c'era già quella
 
 ## Un collaudo in background si controlla dal suo file, non con `ps` (18 dicembre 2026)
 Ogni comando gira nella sua sandbox con i suoi processi: `ps` da un altro comando non vede il collaudo, e Python sotto `freno.py` tiene l'uscita in memoria finché non finisce. Ho creduto morto un collaudo ancora vivo e ne ho lanciato un secondo insieme (fermato subito). **Applicato:** i collaudi in background si lanciano con `python -u` e l'uscita in un file del blocco note; se il file è vuoto si aspetta l'avviso di fine, non si rilancia.
+
+## `STATO.md` si misura prima del commit (18 dicembre 2026)
+La sessione del 17 aveva allungato `STATO.md` a 7697 byte; il controllo T4 (al più 7000) l'ha visto solo dopo il push della 1.4.43, e due giri di controlli sono venuti rossi. Sul PC `controllo_testi.js` non gira (serve TypeScript e il proxy non lascia scaricarlo). **Applicato:** prima di ogni commit che tocca `STATO.md`, `wc -c docs/STATO.md` (al più 7000).
