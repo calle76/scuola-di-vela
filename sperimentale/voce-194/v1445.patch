@@ -30,10 +30,10 @@ index b6e1cfe..43d420e 100644
      frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
      briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
 diff --git a/js/disegno.js b/js/disegno.js
-index c489537..9768e71 100644
+index c489537..09d764c 100644
 --- a/js/disegno.js
 +++ b/js/disegno.js
-@@ -525,12 +525,22 @@
+@@ -525,18 +525,28 @@
    // F217, F218: passa con barra e scotta nelle stesse mani, arriva con la barra dietro la schiena e le scambia dopo. I secondi sono ipotesi nostre, nessuna fonte li da'.
    const VELISTA = { passa: 1.2, attesa: 0.5, mani: 0.5, scambio: 0.3, sguardo: 15, testa: 0.21, pelle: "#F2D2B6", scuro: "#22303C" }, velisti = new WeakMap();
    let V194 = true; /* false: salta di lato in un fotogramma, come fino alla 1.4.42 */
@@ -57,6 +57,13 @@ index c489537..9768e71 100644
        if (v.lato !== ws){ v.lato = ws; v.w = 0; v.g = 0; v.att = Math.abs(v.c) < 1 ? 0 : VELISTA.attesa * clamp((12 - ((info && info.aws) || 0) * KN) / 6, 0, 1); }
        const p = Math.max(0, dt - v.att); v.att = Math.max(0, v.att - dt);
        if (v.c !== ws) v.c = ws > 0 ? Math.min(1, v.c + 2 * p / VELISTA.passa) : Math.max(-1, v.c - 2 * p / VELISTA.passa);
+       else if (v.m !== -ws){ v.w += dt; v.g = clamp((v.w - VELISTA.mani) / VELISTA.scambio, 0, 1); if (v.g >= 1){ v.m = -ws; v.g = 0; } }
+     }
+-    v.T = T; return v;
++    v.T = T; v.scuffia = false; return v;
+   }
+   function drawBoat(){
+     const t = simTime;
 @@ -589,10 +599,11 @@
      // 1.4.43 (voce 194): e = dove sta fra i due lati, con partenza e arrivo morbidi; ch = quanto e' abbassato (1 in mezzo, sotto il boma): peso un po' indietro, busto
      // piegato in avanti. Fermo su un lato (e = 1 o -1, ch = 0) la posizione e' quella di prima
@@ -81,7 +88,7 @@ index c489537..9768e71 100644
      // 1.0.23: nei primi 0,6 s dopo la scuffia l'albero finisce di cadere (prima la barca passava di colpo da sbandata a sdraiata)
      const fall = S.capAt === undefined ? 1 : Math.min(1, (t - S.capAt) / 0.6);
      const lie = (1 - prog) * (0.75 + 0.25 * (1 - (1 - fall) * (1 - fall))); // 1 = sdraiata, 0 = dritta
-@@ -694,10 +706,37 @@
+@@ -694,10 +706,38 @@
      ctx.fillStyle = "rgba(251,251,247,.8)"; ctx.strokeStyle = "rgba(60,70,80,.6)"; ctx.lineWidth = 0.04;
      ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(side * L, mastY - 0.2); ctx.lineTo(side * 0.4 * lie, mastY + 2.7); ctx.closePath(); ctx.fill(); ctx.stroke();
      ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(side * L, mastY - 0.2); ctx.stroke();
@@ -102,8 +109,9 @@ index c489537..9768e71 100644
 +    const bordo = 0.68 * (1 - 0.45 * lie), piede = [e * (bordo + 0.25), 0.3];
 +    if (lie > 0.3){ ctx.fillStyle = colors.spar; ctx.globalAlpha = Math.min(1, (lie - 0.3) * 3); ctx.fillRect(Math.min(e * bordo, e * (bordo + 1.0 * lie)), 0.14, 1.0 * lie, 0.26); ctx.globalAlpha = 1; } /* deriva fuori dal fondo */
 +    const nuoto = liscio(tc / SC.nuoto), sale = liscio((tc - SC.nuoto) / SC.sale), sbil = SC.sbil0 + (1 - SC.sbil0) * liscio(prog / SC.entra), dentro = liscio((prog - SC.entra) / (1 - SC.entra));
-+    const tip = [e * SC.punta, 0.3], suDeriva = [piede[0] + e * (0.35 + 0.45 * sbil), 0.3];
-+    let H = [seduto[0] + (tip[0] - seduto[0]) * nuoto, seduto[1] + (tip[1] - seduto[1]) * nuoto]; /* in acqua, dal posto dov'era alla punta della deriva */
++    if (!v.scuffia){ v.scuffia = true; v.p0 = v.hx !== undefined && v.hy !== undefined ? [v.hx, v.hy] : seduto; } /* parte da dove era disegnata la testa (anche in poppa o a meta' virata) */
++    const tip = [e * SC.punta, 0.3], suDeriva = [piede[0] + e * (0.35 + 0.45 * sbil), 0.3], p0 = v.p0;
++    let H = [p0[0] + (tip[0] - p0[0]) * nuoto, p0[1] + (tip[1] - p0[1]) * nuoto]; /* in acqua, dal posto dov'era alla punta della deriva */
 +    H = [H[0] + (suDeriva[0] - H[0]) * sale, H[1] + (suDeriva[1] - H[1]) * sale];
 +    H = [H[0] + (seduto[0] - H[0]) * dentro, H[1] + (seduto[1] - H[1]) * dentro];
 +    const inAcqua = sale < 0.5 && dentro < 0.5;
@@ -137,7 +145,7 @@ index e3ad267..603d65e 100644
    function freshState(x, y, h, sheet){
      const twa = norm180(env.twd - h);
 diff --git a/tests/collaudo_velista.py b/tests/collaudo_velista.py
-index 01e15f2..7267319 100644
+index 01e15f2..220b888 100644
 --- a/tests/collaudo_velista.py
 +++ b/tests/collaudo_velista.py
 @@ -2,6 +2,8 @@
@@ -214,9 +222,9 @@ index 01e15f2..7267319 100644
 +            chk(len(T["hipB"]) >= 200 and len(T["hipP"]) >= 200 and md(T["hipB"]) - md(T["hipP"]) >= 0.25, f"M7 {kn} nodi: fianchi in poppa {md(T['hipP'])} contro bolina {md(T['hipB'])} (mediane, y verso poppa; almeno 25 cm piu' avanti; fotogrammi {len(T['hipP'])} e {len(T['hipB'])})")
              chk(metro.tutti((x > 0 for x in T["scambi"]), 20), f"M2 {kn} nodi: {len(T['scambi'])} scambi di mani, sempre dopo l'arrivo (fra {min(T['scambi'], default=0):.2f} e {max(T['scambi'], default=0):.2f} s dopo)")
 +        # controprova del pezzo 2 (1.4.45): col solo pezzo 1 M5 a 6 nodi e M7 devono cadere
-+        pg = await pagina(); await pg.evaluate(APRI, [1, 6]); await pg.evaluate("() => __sv.v194b(false)"); r = await pg.evaluate(PASSI, [True, 400, 5]); await pg.evaluate("() => __sv.v194b(true)"); await pg.close()
++        pg = await pagina(); await pg.evaluate(APRI, [1, 6]); await pg.evaluate("() => __sv.v194b(false)"); r = await pg.evaluate(PASSI, [True, 900, 20]); await pg.evaluate("() => __sv.v194b(true)"); await pg.close()
 +        q0 = r["bolDentro"] / max(1, r["bol"]); md = lambda a: sorted(a)[len(a) // 2] if a else 0
-+        chk(r["bol"] > 100 and len(r["hipB"]) > 100 and (not r["hipP"] or md(r["hipB"]) - md(r["hipP"]) < 0.25), f"M7 controprova, pezzo 2 spento: fianchi poppa/bolina {md(r['hipP'])}/{md(r['hipB'])} (fotogrammi di poppa {len(r['hipP'])}): il controllo cadrebbe")
++        chk(r["bol"] > 100 and len(r["hipB"]) >= 200 and len(r["hipP"]) >= 200 and md(r["hipB"]) - md(r["hipP"]) < 0.25, f"M7 controprova, pezzo 2 spento: fianchi poppa/bolina {md(r['hipP'])}/{md(r['hipB'])} (fotogrammi di poppa {len(r['hipP'])}): il controllo cadrebbe")
 +        # pezzo 3, la scuffia (S1-S3): 20 semi, 10 e 14 nodi a turno, col disegno nuovo e con quello di prima (stessa pagina nuova per ognuno)
 +        sc = {True: [], False: []}
 +        for seme in range(1, 21):
