@@ -1,0 +1,22 @@
+vento m/s | durata della virata s | bolina: angolo, nodi | minimo nodi (% di prima) | di nuovo al 90% dopo s   [CS 0,10, acqua 10%]
+6 | 2.9 | 38°, 5.55 | 2.02 (36%) | 6.6 ok
+6 | 3.4 | 38°, 5.55 | 2.13 (38%) | 6.9 ok
+6 | 5 | 38°, 5.55 | 2.47 (45%) | 7.8 ok
+7 | 2.9 | 36°, 5.58 | 2.01 (36%) | 6.3 ok
+7 | 3.4 | 36°, 5.58 | 2.12 (38%) | 6.6 ok
+7 | 5 | 36°, 5.58 | 2.43 (44%) | 7.6 ok
+P4: 6 su 6 dentro -> PASSA
+sensibilita' (6,5 m/s, 3,4 s): minimo nodi / 90% dopo s
+  CS 0.05, acqua 0% | 2.07 / 6.4
+  CS 0.05, acqua 10% | 2.19 / 6.6
+  CS 0.05, acqua 20% | 2.29 / 6.9
+  CS 0.10, acqua 0% | 2.01 / 6.4
+  CS 0.10, acqua 10% | 2.13 / 6.7
+  CS 0.10, acqua 20% | 2.23 / 6.9
+  CS 0.20, acqua 0% | 1.88 / 6.5
+  CS 0.20, acqua 10% | 2.01 / 6.8
+  CS 0.20, acqua 20% | 2.12 / 7.0
+  timone x0 (3,4 s, 41 gradi) | 4.33 / 4.1
+  timone x0.5 (3,4 s, 41 gradi) | 3.46 / 5.4
+  timone x1 (3,4 s, 41 gradi) | 2.13 / 6.7
+F4 (fig. 5): minimo 2,8-3,3 nodi da 6,2-7,4 (42-53%), circa 10 s per tornare vicino a prima

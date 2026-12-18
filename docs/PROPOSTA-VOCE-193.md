@@ -72,3 +72,12 @@ P4 e P5 (virata, fiocco a collo) hanno bisogno del motore in movimento e restano
 - **P8 passa:** i banchi non toccano `js/`; `impronta1b` 25 corse su 25 identiche al riferimento (18 dic).
 
 **Prossimo:** `motore2.js` in movimento per P4 e P5, con le curve oltre lo stallo per la poppa (P6 da rifare lì).
+
+## Esito, P4 (18 dicembre 2026, sera)
+
+Primo motore in movimento, `motore2_virata.js` (uscita `motore2_virata.txt`). È solo il moto in avanti: la prua gira come nelle tre virate misurate di F4 (2,9, 3,4 e 5 s) e le vele hanno la tabella di P1. Ipotesi nostre dichiarate nel file: vele che sbattono sotto 10° apparenti (0,10), acqua trascinata 10%, forma della barra a mezzo seno.
+
+- **Prima prova, 0 su 6:** senza la resistenza del timone la barca perde solo il 20-30% (minimo 3,9-4,5 nodi). Causa visibile: la barra a 40° frena molto.
+- **Seconda prova, P4 passa (6 su 6):** con la resistenza del timone di F212 (termine con il quadrato della barra, già nello scafo del banco) e la barra misurata in ogni virata di F4, il minimo è fra **2,01 e 2,47 nodi** (36-45% della velocità di prima; soglia 1,8-3,8) e la barca torna al 90% **in 6,3-7,8 s** (soglia 15).
+- **Cosa non convince:** (1) perde un po' più di F4 (36-45% contro 42-53%) e torna più in fretta (circa 7 s contro circa 10); (2) la virata veloce perde di più, come in una sola delle due figure di F4; (3) il termine del timone di F212 è tarato per barre piccole e qui arriva a 47°: metà del termine dà 3,46 nodi, tutto 2,13. Le ipotesi sulle vele e sull'acqua contano poco (1,88-2,29 nodi).
+- **P5 (fiocco a collo) resta da fare:** serve la rotazione della barca (inerzia e smorzamento), che questo motore non ha; con la prua imposta il momento del fiocco non cambia niente.
