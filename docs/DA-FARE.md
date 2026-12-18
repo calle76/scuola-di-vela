@@ -11,14 +11,15 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
+| M4 | **Costo del disegno col velista** (`collaudo_velista` M4): sui giri GitHub a volte +3 / +5 ms a fotogramma contro +0,30 (giri 50310322735, 50368027318), a volte verde con lo stesso codice. Capire perché, prima di dichiararlo | `CHANGELOG.md` 1.4.47 | Opus |
 | 195 | **Giuria con prue molto diverse:** B, quarta prova (l'accostata continua anche se il verso s'inverte): scena vera V2 di nuovo giusta, collaudi della giuria verdi; **manca da leggere la misura dei rovesci** (giro 50323425219, la scarica Ale) e da capire il rosso di `collaudo_momenti` (D1b: «posti persi» non vince mai su 40 regate). La A non entra | `PROPOSTA-VOCE-195.md` | Opus |
 
 **In corso (Ale, 15 dic):**
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 193 | **Fisica delle prossime barche, dal fiocco:** banchi P1-P8 fatti; passano tutti tranne **P3** (vento forte: a 10 m/s la barca è sotto la fascia minima). Rotazione con smorzamento lineare (controlli entro 0,5 s); poppa con le fonti ORC e Chalmers (assoluti alti del 12%). Prossimo: P3, poi la barca nel prototipo | `PROPOSTA-VOCE-193.md` («Esito»), `sperimentale/voce-193/` | Opus |
-| Fiocco | **La barca a fiocco nel gioco, livello Fiocco aperto a tutti** (Ale, 18 dic): proposta in tre tappe scritta, aspetta il via e tre risposte (trapezio, prodiere, disegno) | `PROPOSTA-FIOCCO-NEL-GIOCO.md` | Opus |
+| 193 | **Fisica delle prossime barche, dal fiocco:** banchi fatti; passano tutti tranne P3 (vento forte, a 10 m/s la barca stringe troppo) e P6 dopo la correzione (vedi la proposta: nel gioco l'ombra totale da 150°) | `PROPOSTA-VOCE-193.md`, `sperimentale/voce-193/` | Opus |
+| Fiocco | **La barca a fiocco nel gioco, nella prova:** F1 essenziale nella 1.4.47 (navigazione libera, E/D fiocco, F farfalla). Restano di F1: fiocco a collo, secondo velista, riga nel pannello; poi F2 (regate) e F3 (lezioni, carriera) | `PROPOSTA-FIOCCO-NEL-GIOCO.md` | Opus |
 | 194 | **Il velista si muove come a bordo:** pezzi 1-3 pubblicati (1.4.43, 1.4.45). Restano i particolari (Ale: «quando sarà completa in tutti i movimenti la miglioreremo nei particolari»), prolunga del timone compresa (oss. 170); e la domanda di fisica: col vento leggero il velista sta dentro e lascia sbandare? (oggi a 6 nodi è sporto a metà) | `PROPOSTA-VOCE-194.md` | Opus |
 
 ## Fase 4 — Onde

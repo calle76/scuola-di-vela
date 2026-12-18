@@ -662,6 +662,16 @@
     }
     // boma
     ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.09; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(ex, ey); ctx.stroke();
+    if (S.fiocco && S.jibAng !== undefined){ /* 1.4.47 (livello Fiocco, prova): il fiocco visto dall'alto, dalla prua alla testa d'albero; a farfalla dall'altro lato.
+       Disegno semplice, scelte nostre: base di 1,4 m, pancia in proporzione al carico come la randa */
+      const js = S.farfallaOn ? -bs : bs, ja = S.jibAng * D2R, tkY = -2.0, cx = js * Math.sin(ja) * 1.4, cy = tkY + Math.cos(ja) * 1.4;
+      const jn = [Math.cos(ja) * js, -Math.sin(ja) * js], pj = (0.12 + 0.25 * load) * (st === "flog" ? Math.sin(t * 26) : 1);
+      const jhx = hx * 0.85, jhy = mastY - 0.15 + hy * 0.85;
+      ctx.fillStyle = S.sailColor || colors.sail; ctx.strokeStyle = "rgba(60,70,80,.6)"; ctx.lineWidth = 0.04;
+      ctx.beginPath(); ctx.moveTo(0, tkY); ctx.quadraticCurveTo(cx / 2 + jn[0] * pj, (tkY + cy) / 2 + jn[1] * pj, cx, cy);
+      ctx.quadraticCurveTo((cx + jhx) / 2 + jn[0] * pj * 1.5, (cy + jhy) / 2 + jn[1] * pj * 1.5, jhx, jhy); ctx.lineTo(0, tkY); ctx.fill(); ctx.stroke();
+      if (S.farfallaOn){ ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.05; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(cx, cy); ctx.stroke(); } /* il tangone */
+    }
     // filetti: vicino all'inferitura, uno per lato della vela
     const f = 0.3, qx = 2 * (1 - f) * f * mx + f * f * tx, qy = (1 - f) * (1 - f) * mastY + 2 * (1 - f) * f * my + f * f * ty;
     const cx = tx, cy = ty - mastY, cl = Math.hypot(cx, cy), ax = cx / cl, ay = cy / cl; // direzione verso la balumina

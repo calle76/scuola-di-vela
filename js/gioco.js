@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.46"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.47"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -25,7 +25,7 @@
     ctl.sheet = sheet; ctl.tiller = 0;
     wake.length = 0; spinta = 0; shiftSt = null; shiftDeg = 0; // i salti li rimettono la navigazione libera e le regate dell'1b
     Object.assign(local, env);
-    info = step(S, ctl, local, 0);
+    info = passoBarca(S, ctl, local, 0);
     S.dispBoom = S.boomSide * S.boom;
   }
   const curStep = () => mode === "lesson" ? LESSONS[lessonIdx].steps[stepIdx] : null;
@@ -152,7 +152,7 @@
 
   // ---------- lettura per le condizioni ----------
   function ttState(){
-    if (Math.abs(info.awa) < BOAT.luffA0 + BOAT.luffW * 0.5) return "flog";
+    if (Math.abs(info.awa) < luffBarca(S) + BOAT.luffW * 0.5) return "flog"; /* 1.4.47: l'angolo morto della barca in uso (revisione) */
     if (info.alpha < 8) return "wind";
     if (info.alpha > 27) return "lee";
     return "ok";
@@ -185,7 +185,7 @@
   // nascosta (decisione 4 del piano) fino alla 1.3.5, la versione dei punti di Deriva: da lì DERIVA_IN_CARRIERA e in carriera Deriva si apre con l'attestato
   const LIV_KEY = "scuolaVelaLivello", DERIVA_IN_CARRIERA = true;
   let livello = "scuola";
-  try { if (MEMORIA.getItem(LIV_KEY) === "deriva") livello = "deriva"; } catch(e){}
+  try { const lv = MEMORIA.getItem(LIV_KEY); if (lv === "deriva" || lv === "fiocco" && PROVA) livello = lv; } catch(e){} /* 1.4.47: il Fiocco solo nella prova */
   const livMenu = () => modo === "carriera" && !DERIVA_IN_CARRIERA ? null : modo === "carriera" && !progress.brevetto ? "scuola" : livello; // null = menu della carriera di prima, senza i due livelli
   // record e fantasmi dei percorsi cambiati usano chiavi nuove; i completamenti restano.
   // 0.14: giro di boa dal lato giusto (prove 4 e 5, regate). 0.19: linea d'arrivo in tutte le prove.
@@ -355,9 +355,9 @@
   const fmtTime = sec => { const m = Math.floor(sec / 60), s2 = sec % 60; return m ? m + " min " + s2 + " s" : s2 + " s"; };
 
   function openItem(it){
-    if (it !== "free" && it[0] !== "r" && gruppoDi(it) >= 0) menuGr = gruppoDi(it); // 1.3.1: le voci di Deriva non stanno nei gruppi della Scuola // 1.2.4: tornando al menu si ritrova la scheda della voce aperta
+    if (it !== "free" && it !== "freeF" && it[0] !== "r" && gruppoDi(it) >= 0) menuGr = gruppoDi(it); // 1.3.1: le voci di Deriva non stanno nei gruppi della Scuola // 1.2.4: tornando al menu si ritrova la scheda della voce aperta
     $("menu").hidden = true; $("game").hidden = false; resize();
-    if (it === "free") startFree(); else if (it[0] === "r") startRace(it[1]); else it[0] === "l" ? startLesson(it[1]) : startMission(it[1]);
+    if (it === "free" || it === "freeF") startFree(it === "freeF"); else if (it[0] === "r") startRace(it[1]); else it[0] === "l" ? startLesson(it[1]) : startMission(it[1]);
     window.scrollTo(0, 0); canvas.focus();
   }
   const oggi = () => { const d = new Date(); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
@@ -432,10 +432,14 @@
     const quiz = `<div class="rip2">` + GRUPPI[menuGr][1].filter(([t, i]) => t === "l" && !LESSONS[i].nascosta).map(([, i]) => { const L = LESSONS[i], best = progress.quiz?.["q" + i], n = quizDi(i).length;
       return `<button data-q="${i}" title="${esc(ripName(i) + " · " + L.title + " · " + (best !== undefined ? "migliore: " + best + " su " + n : n + " domande"))}"><span>${numLez(i)} · ${L.title}</span>${best !== undefined && best * 5 >= n * 4 ? "<small>✓</small>" : ""}</button>`; }).join("") + `</div>`;
     const dvChiusa = modo === "carriera" && !progress.brevetto; // 1.3.5: in carriera Deriva si apre con l'attestato
-    const livSel = LV === null ? "" : `<div class="seg" id="livSel"><button data-v="scuola" aria-pressed="${LV === "scuola"}">La scuola</button><button data-v="deriva" aria-pressed="${LV === "deriva"}"${dvChiusa ? ` disabled title="Si apre con l'attestato della Scuola"` : ""}>Deriva</button></div>`;
-    const sotto = LV === "deriva" ? "Il secondo livello, con la stessa barca: gareggiare e rivedere le tue regate." // col selettore dei livelli la frase lunga andava a capo
+    const livSel = LV === null ? "" : `<div class="seg" id="livSel"><button data-v="scuola" aria-pressed="${LV === "scuola"}">La scuola</button><button data-v="deriva" aria-pressed="${LV === "deriva"}"${dvChiusa ? ` disabled title="Si apre con l'attestato della Scuola"` : ""}>Deriva</button>${PROVA ? `<button data-v="fiocco" aria-pressed="${LV === "fiocco"}">Fiocco</button>` : ""}</div>`;
+    const sotto = LV === "fiocco" ? "Il terzo livello, in prova: una deriva a due, con randa e fiocco." : LV === "deriva" ? "Il secondo livello, con la stessa barca: gareggiare e rivedere le tue regate." // col selettore dei livelli la frase lunga andava a capo
       : "Un simulatore per imparare a governare una deriva. Segui l'ordine numerato" + (LV === null ? " della Scuola" : "") + ", oppure apri qualsiasi voce.";
-    const tiles = LV === "deriva" ? `<div class="tiles">
+    const tiles = LV === "fiocco" ? `<div class="tiles">
+        <section class="tile"><div><div class="part-head"><h2>Fiocco</h2><span>in prova</span></div><div class="items"><button class="item wide free" id="goFreeF"><span class="num">⛵</span><span class="title">Naviga con randa e fiocco</span><span></span><span class="desc">La barca a due, con le tre boe della navigazione libera.</span></button></div>
+          <p class="liv-nota"><kbd>E</kbd> cazza e <kbd>D</kbd> lasca il fiocco: il fiocco automatico si spegne. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi.</p></div></section>
+        <section class="tile"><div><div class="part-head"><h2>Cosa c'è</h2></div><p class="liv-nota">Una barca di 4,7 m per due, randa di 9,1 m² e fiocco di 3,6 m², col prodiere al trapezio quando serve. I numeri vengono dalle misure di un 470 (galleria del vento, vasca e virate in mare). Regate, lezioni e carriera arriveranno dopo.</p></div></section>
+      </div>` : LV === "deriva" ? `<div class="tiles">
         <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
           <div><div class="part-head"><h2>Ripassi</h2></div><div class="review"><div class="rip2">${ORD_D.map(ripBtn).join("")}</div></div></div></section>
         <section class="tile"><div><div class="part-head"><h2>Allenamento</h2><span>una regata singola</span></div><div class="items"><button class="item wide" id="goAll"><span class="num">⚑</span><span class="title">Allenamento</span><span class="state ${progress.done.ra ? "ok" : "todo"}">${allRecord() ? "Record: " + allRecord() + " su 4" : progress.done.ra ? "Fatta" : "Da fare"}</span><span class="desc">Una regata come quelle del torneo: scegli percorso, penalità, barche e rivali.</span></button></div></div>
@@ -465,6 +469,7 @@
     if ($("livSel")) $("livSel").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.v !== livello){ livello = b.dataset.v; try { MEMORIA.setItem(LIV_KEY, livello); } catch(e){} showMenu(); } };
     if ($("schede")) $("schede").onclick = e => { const b = e.target.closest("button[data-g]"); if (b && +b.dataset.g !== menuGr){ menuGr = +b.dataset.g; showMenu(); } };
     if ($("goFree")) $("goFree").onclick = () => openItem("free");
+    if ($("goFreeF")) $("goFreeF").onclick = () => openItem("freeF"); /* 1.4.47 */
     if ($("goTor")) $("goTor").onclick = torApri;
     if ($("goAll")) $("goAll").onclick = allApri; // 1.3.51
     if ($("goEsame")) $("goEsame").onclick = openEsame;
@@ -854,11 +859,13 @@
   $("mNext").onclick = goNext;
 
   // ---- navigazione libera ----
-  function startFree(){
-    mode = "free"; showCards("free"); regReset(); setWhere("Navigazione libera");
+  function startFree(fio = false){ /* 1.4.47: fio = la barca a due del livello Fiocco (solo nella prova, js/fiocco.js) */
+    mode = "free"; showCards("free"); regReset(); setWhere(fio ? "Fiocco · navigazione libera" : "Navigazione libera");
     env.twd = freeEnv.twd; env.tws = freeEnv.tws / KN;
     curMarks = [{ x: 0, y: -160, label: "Boa 1" }, { x: 110, y: -40, label: "Boa 2" }, { x: -110, y: -40, label: "Boa 3" }];
     freshState(0, 30, norm360(env.twd + 90), 0.3);
+    if (fio){ S.fiocco = true; S.farfalla = false; ctl.jib = 0.3; S.fioccoAuto = true; toast("Fiocco: E cazza, D lasca (il fiocco automatico si spegne), F farfalla in poppa", 6); }
+    else delete ctl.jib;
     setShifts("osc"); // i salti di vento della barca dell'1b (1.0.28)
     setGusts(freeEnv.gusts);
     setControls([], true, true); setHud(3); $("hint").hidden = !opt.hint;
@@ -893,6 +900,8 @@
     if (k === "Shift"){ keys.add(k); return; } // 1.0.24: Maiusc + freccia, la barra arriva fino a 45°
     if (k === "q"){ if (!sesTyping()) keys.add("q"); return; } // vista, tenuto premuto (anche con Bloc Maiusc: k è minuscolo)
     if (k === "z"){ if (!sesTyping()) keys.add("z"); return; } // 1.0.26: spingi il boma, tenuto premuto
+    if (S && S.fiocco && (k === "e" || k === "d")){ if (!sesTyping()) keys.add(k); return; } /* 1.4.47: fiocco, E cazza e D lasca (Q e' gia' la vista) */
+    if (S && S.fiocco && k === "f"){ if (!sesTyping()){ S.farfalla = !S.farfalla; toast(S.farfalla ? "Farfalla: il fiocco va dall'altro lato oltre 150 gradi di vento apparente" : "Fiocco dallo stesso lato della randa"); } return; }
     if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(k)){
       if (e.target.tagName === "SELECT") return;
       e.preventDefault(); keys.add(k);
@@ -972,6 +981,12 @@
     if (autoSheetAttiva() && allowSheet && (keys.has("ArrowUp") || keys.has("ArrowDown"))) autoSheetSpegni(); // i tasti della scotta tolgono l'automatismo
     if ((allowSheet || allowSem.includes("cazza")) && keys.has("ArrowUp") || semHeld.has("cazza")) ctl.sheet = Math.max(0, ctl.sheet - 0.27 * dt);
     if ((allowSheet || allowSem.includes("lasca")) && keys.has("ArrowDown") || semHeld.has("lasca")) ctl.sheet = Math.min(1, ctl.sheet + 0.27 * dt);
+    if (S.fiocco){ /* 1.4.47: la scotta del fiocco; i tasti spengono il fiocco automatico, come per la randa */
+      if (keys.has("e") || keys.has("d")) S.fioccoAuto = false;
+      if (keys.has("e")) ctl.jib = Math.max(0, ctl.jib - 0.27 * dt);
+      if (keys.has("d")) ctl.jib = Math.min(1, ctl.jib + 0.27 * dt);
+      if (S.fioccoAuto && info) ctl.jib = fioccoAuto(Math.abs(info.awa));
+    }
   }
 
   // ======================================================================
@@ -1026,7 +1041,7 @@
     Object.assign(local, windAt(S.x, S.y));
     if (mode === "race" && R && R.ombra) local.tws *= 1 - ombraSu(R.boats[0]); // 1.2.25: cono d'ombra (js/regate.js)
     if (!S.capsized){
-      const n = 4; for (let i = 0; i < n; i++) info = step(S, ctl, local, dt / n);
+      const n = 4; for (let i = 0; i < n; i++) info = passoBarca(S, ctl, local, dt / n);
       detectManeuvers();
       ironsCheck(dt);
       backCheck(dt);

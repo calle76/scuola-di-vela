@@ -225,7 +225,7 @@
     if (LAB) return;
     // continui: vento apparente, velocità, vela che sbatte (ipotesi nostre le curve; crescono sempre coi numeri, criterio S3)
     const aws = Math.max(0, info.aws || 0), u = Math.abs(S.u || 0);
-    const sbatte = !S.capsized && aws > 1 && (Math.abs(info.awa) < BOAT.luffA0 + BOAT.luffW * 0.5 || info.alpha < 6);
+    const sbatte = !S.capsized && aws > 1 && (Math.abs(info.awa) < luffBarca(S) + BOAT.luffW * 0.5 || info.alpha < 6);
     /* voce 175: fruscio della raffica, dove il vento apparente e' basso (poppa): g = vento vero sulla barca oltre il 105% del medio, al massimo al 125%;
        pesa (1 - aws / 7) e sparisce sopra 7 m/s apparenti (bolina), per non superare il tetto S2. 0,45, 105-125% e 7 m/s: ipotesi nostre */
     const gRaff = env.tws > 0 ? clamp((local.tws / env.tws - 1.05) / 0.20, 0, 1) * clamp(1 - aws / 7, 0, 1) : 0;
@@ -352,7 +352,7 @@
         if (d < d1){ b2 = b1; d2 = d1; b1 = b; d1 = d; } else if (d < d2){ b2 = b; d2 = d; }
         const k = Math.pow(clamp((D_RIV - d) / (D_RIV - D_RIV_PIENO), 0, 1), 2), pan = K_RIV * sLato(b.S.x, b.S.y);
         if (b.S.boomSide !== m.bs){ m.bs = b.S.boomSide; if (va && k > 0 && !b.S.capsized){ if (suoniAttivi() && sAmb && !suoniMuta.rivali) try { sTaglio2(sAmb.eventi, SUONI_DATI.eventi.boma[Math.floor(sRand2() * SUONI_DATI.eventi.boma.length)], 0.3 * k, 0.04, pan); } catch(e){} } }
-        const bi = b.info, sb = !!bi && !b.S.capsized && bi.aws > 1 && (Math.abs(bi.awa) < BOAT.luffA0 + BOAT.luffW * 0.5 || bi.alpha < 6);
+        const bi = b.info, sb = !!bi && !b.S.capsized && bi.aws > 1 && (Math.abs(bi.awa) < luffBarca(b.S) + BOAT.luffW * 0.5 || bi.alpha < 6);
         if (!(va && sb && k > 0)) m.c = null;
         else { const rit = 1 + 0.35 * bi.aws * KN; if (m.c === null) m.c = (0.6 + sRand2() * 0.8) / rit; m.c -= dt;
           if (m.c <= 0){ m.c = Math.max(0, m.c + (0.6 + sRand2() * 0.8) / rit); if (suoniAttivi() && sReg && !suoniMuta.rivali) try { sColpoRiv(COLPI_VOL * Math.min(1, bi.aws / 8) * RIV_ACQUA * k, pan); } catch(e){} } } }

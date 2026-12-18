@@ -17,7 +17,7 @@
     if (riv.on){ rivTick(dt); draw(0.016); suoniAgg(dt, true, true); return; } // moviola: gioco fermo, né registratore né pannello (né suoni)
     const st = curStep(), paused = (st && st.pause) || briefing || $("gloss").open || $("quiz").open || $("setDlg").open || $("torDlg").open;
     if (!paused){ for (let k = 0; k < timeScale; k++){ simulate(dt, st); simTime += dt; } }
-    else { if (st && st.pause) ctl.sheet = autoSheet(); info = step(S, ctl, local, 0); S.dispBoom = S.boomSide * S.boom; }
+    else { if (st && st.pause) ctl.sheet = autoSheet(); info = passoBarca(S, ctl, local, 0); S.dispBoom = S.boomSide * S.boom; }
     draw(paused ? 0.016 : dt);
     suoniAgg(dt, paused); // 1.2.5 (js/suoni.js): legge lo stato e suona; non tocca la simulazione
     sesTick(dt);

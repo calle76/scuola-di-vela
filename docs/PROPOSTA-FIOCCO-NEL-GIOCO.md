@@ -56,3 +56,27 @@ Guidando la barca col pilota automatico (`#collaudo`) e in una pagina senza `#co
 - Il livello del Fiocco nella carriera (sponsor, circoli, prodiere) è deciso in `CARRIERA.md`, ma lo si attacca solo in F3.
 
 **Aspetta il via di Ale**, e le risposte ai tre punti sopra.
+
+## Esito F1 essenziale (1.4.47, 18 dicembre 2026, notte)
+
+Via di Ale: «fai un livello con le cose essenziali per provarlo», solo nella versione di prova (`?prova`). Risposte ai tre punti: sì a tutte e tre le proposte.
+
+| # | Risultato | |
+| --- | --- | --- |
+| G1 | 10 andature su 11; a 30° 2,25 nodi contro 3,98 | **no** (la sola bolina più stretta) |
+| G2 | 6 su 6 a 5, 6 e 8 m/s; 10 m/s riportato (58°, 10,3 nodi) | sì |
+| G3 | 20 su 20, virate vere (minimo 1,88-2,83 nodi, 90% in 6,7-12,2 s) | sì |
+| G4 | fiocco a collo non ancora nel gioco | da fare |
+| G5 | farfalla: spinta +13%, velocità +5%; ombra cambiata dopo aver visto il 2,5% | sì, ma lo decide quasi l'ipotesi dell'ombra |
+| G6 | 140 valutate su 160 (escluse 20 con randa tutta lascata sotto 70°), nessuna bloccata, nessuna scuffia; prua tenuta ferma | sì |
+| G7 | Deriva identica (`impronta1b`, `polare`, `raffiche_e_virate`) | sì |
+| G8 | pannello: non cambiato (il fiocco non ha ancora una sua riga) | sì |
+
+**Ipotesi nuove, rispetto ai banchi:**
+- angolo morto 12° (F212 spinge a 20° apparenti);
+- ombra in poppa da 135° a 150°, poi totale;
+- inerzia di rollio 450.
+
+**Manca per F1 completo:** fiocco a collo, secondo velista disegnato, riga del fiocco nel pannello.
+
+**Revisione indipendente (18 dic):** vedi la voce 1.4.47 del CHANGELOG; corretti l'avviso «la vela sbatte» sul Fiocco (usava l'angolo morto della Deriva), i numeri di G3 e G6 e le ipotesi non dichiarate. G1 (10 su 11) non passa: il livello esce nella prova lo stesso, come chiesto da Ale ("cose essenziali per provarlo").

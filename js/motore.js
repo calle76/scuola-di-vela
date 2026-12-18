@@ -175,7 +175,7 @@ function step(S, C, E, dt){
   const ch = Math.cos((S.heel || 0) * D2R);
   const q = 0.5 * BOAT.rho * BOAT.sailArea * aws * aws * ch; // la vela inclinata prende meno vento
   const lf = Math.max(0, Math.min(1, (A - BOAT.luffA0) / BOAT.luffW)); // vento apparente troppo stretto: la vela si sgonfia (angolo morto)
-  if (S.flat === undefined) S.flat = 1; const [cl84, cd84] = vela84(alpha, A, lf, S.flat, S.tw84 || 0); const L = q * cl84, Dg = q * cd84; // vela che sbatte: più resistenza
+  if (S.flat === undefined) S.flat = 1; const [cl84, cd84] = vela84(alpha, A, lf, S.flat, S.tw84 || 0); let L = q * cl84, Dg = q * cd84; if (C.fiocco){ const J = C.fiocco(S, C, A, aws, ch, lf); L += J.L; Dg += J.D; } /* 1.4.47: il fiocco della barca a due (js/fiocco.js); senza, niente cambia */ // vela che sbatte: più resistenza
   let push = null; // boma spinto (1b): forza e momento della vela a collo, nel riferimento della barca (x avanti, y a dritta)
   if (C.push){
     if (!S.pushSide) S.pushSide = S.boomSide;
@@ -191,7 +191,7 @@ function step(S, C, E, dt){
   const pala = S.u >= RUD2.uMin && !push, a2 = pala ? rud2Alpha(S, C.tiller) : 0; // pala: il timone che stalla (sopra uMin e senza boma spinto)
   const rud = pala ? 0 : C.tiller * BOAT.maxRudder; // con la pala la barra conta solo attraverso a2
   const app84 = V84.app[0] + (V84.app[1] - V84.app[0]) * Math.max(0, Math.min(1, (Math.abs(norm180(E.twd - S.h)) - V84.dw[0]) / (V84.dw[1] - V84.dw[0])));
-  const res = hullDrag(S.u, app84) * (S.u < 0 ? BOAT.backDrag : 1) +
+  const res = (BOAT.hullF ? BOAT.hullF(S.u) : hullDrag(S.u, app84)) * /* 1.4.47: scafo della barca a due (js/fiocco.js) */ (S.u < 0 ? BOAT.backDrag : 1) +
               (pala ? RUD2.dragK * S.u * S.u * Math.sin(Math.abs(a2) * D2R) ** 2 :
               BOAT.rudderDragK * S.u * Math.abs(S.u) * Math.sin(Math.abs(rud) * D2R) ** 2);
   const heelDrag = 1 + Math.pow(Math.abs(S.heel || 0) / 30, 2) * 0.6;

@@ -169,3 +169,5 @@ Con 5,5 m: 5 su 8; con 7 m: 6 su 8.
 **In tutti e tre i modi di alleggerire (prima prova, scotte aperte, ORC) il difetto è lo stesso:** a 10 m/s la barca del banco stringe troppo (37° contro i 44-52° delle barche vere). Verso il vento va bene, ma va più piano. È il rischio scritto nella proposta: la fonte stessa a 10 m/s calcola 0,9 nodi in più del misurato, e la regata vera aveva onda. Lo scafo del banco (F212) non ha l'onda. **Ci si ferma qui per P3:** si riporta, non si ritara.
 
 **Si tiene il modo di ORC** per alleggerire: è quello con fonte, e porta 8 m/s dentro.
+
+**Correzione (18 dic, notte): il «P6 passa» scritto dopo il cambio dell'ombra era sbagliato.** In `banco_p6b.js` l'ultima riga aggiungeva il fiocco sul tangone allo «stesso lato», che conteneva già il fiocco coperto: lo contava due volte. Con l'ombra di ORC fino a 180° il fiocco coperto tira ancora il 44% a 160°, e la farfalla guadagna circa il 2,5% (misurato nel gioco, `tests/fisica/fiocco_banco.js`). Nel gioco (1.4.47) l'ombra va da 135° a 150° e poi è totale, come in F214 su una deriva (ipotesi nostra): farfalla +13%.

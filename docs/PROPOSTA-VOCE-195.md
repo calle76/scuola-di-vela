@@ -110,3 +110,13 @@ Il giro completo della 1.4.47 (terza prova) ha trovato `collaudo_giuria_virata` 
 | 9041-9080 (mai guardati) | (uscita persa) | 2 volte: passa |
 
 Sui semi nuovi, con la B, «posti persi» vince ancora. La guardia stava in piedi su una sola regata su 40: la B non toglie quel tipo di momento, cambia quale regata lo mostra. **Proposta per l'ingresso:** dichiarare D1b tra i fallimenti noti con questo motivo e i numeri. La soglia non si cambia.
+
+## B, quarta prova: la misura (giro 50323425219, semi 196451-196900, scaricata da Ale il 18 dicembre)
+
+| # | Gioco | B4 | Soglia | Passa |
+| --- | --- | --- | --- | --- |
+| N5 contatti | 330 | 335 (+1,5%; fra rivali 146 → 144; col pilota 184 → 191) | +10% | sì |
+| N6 interruttore spento | | 450 su 450 identiche | | sì |
+| N7 rovesci a metà accostata | 2254 | **90 (−96%)** | 0 | **no, accettato** (regola di Ale: se N7 non va a 0, entra col numero dichiarato) |
+
+Altro: errori 0; non arrivati 401 → 404; regola 11 da 86 a 91, regola 16 da 23 a 20, regola 12 da 2 a 0; 155 regate su 450 uguali al gioco. Collaudi mirati (giro 50323432472): verdi casi, regole 15-16, semaforo, regola 18, giuria in virata; coach cambia al bit (da dichiarare); momenti D1b rosso su 9001-9040 (0 vinte su 40 «persi»; senza B 1 su 40, con B su 9041-9080 2 su 40: caso, da dichiarare in `fallimenti_noti.txt`). **Entra come 1.4.48, dopo il livello Fiocco**, con giro completo prima del tag.
