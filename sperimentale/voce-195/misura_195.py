@@ -2,7 +2,7 @@
 # ogni variante degli interruttori (spento, a1, a2, a3, b); sul gioco senza patch solo «gioco». In piu' (N7): a ogni passo, per ogni coppia con la memoria della
 # 43.1(a), il risultato dell'esonero (esonero431a); un «rovescio» e' un cambio di quel risultato in un passo in cui chi ha la precedenza gira, nello stesso verso
 # del passo prima, ad almeno 8 gradi/s in tutti e due (W_VERA del gioco, non W195: il metro non usa la soglia della correzione). Controprova: il gioco com'e'.
-# Uso: python sperimentale/voce-195/misura_195.py --semi 195001-195003   |   --leggi gioco.txt patch.txt
+# Uso: python sperimentale/voce-195/misura_195.py --semi 195001-195003 [--varianti spento,b]   |   --leggi gioco.txt patch.txt
 import asyncio, collections, json, os, pathlib, sys
 RAD = pathlib.Path(__file__).resolve().parents[2]
 exec((RAD / "sperimentale" / "voce-168" / "misura_intere.py").read_text().split("async def corri")[0])
@@ -21,7 +21,7 @@ async def corri(a, z):
     async with async_playwright() as p:
         b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
         for s in range(a, z + 1):
-            for v in ("spento", "a1", "a2", "a3", "b"):
+            for v in (sys.argv[sys.argv.index("--varianti") + 1].split(",") if "--varianti" in sys.argv else ("spento", "a1", "a2", "a3", "b")):
                 q = await b.new_page(); errs = []; q.on("pageerror", lambda e: errs.append(str(e)))
                 await q.goto((RAD / "index.html").as_uri() + "#collaudo"); await q.wait_for_timeout(200)
                 c_e = await q.evaluate("v => { __sv.lungo = true; if (typeof V195A === 'undefined') return false; V195A = v[0] === 'a' ? +v[1] : 0; V195B = v === 'b'; return true; }", v)

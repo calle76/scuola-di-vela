@@ -1,0 +1,73 @@
+diff --git a/js/regate.js b/js/regate.js
+index 26f7aea..4445960 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1067,6 +1067,20 @@
+   // spostamento laterale di B rispetto alla prua di A (positivo a dritta della prua di A); la barca più sopravento è quella con y minore
+   const latDi = (A, B) => { const h = A.S.h * D2R; return (B.S.x - A.S.x) * Math.cos(h) + (B.S.y - A.S.y) * Math.sin(h); };
+   const piuSopravento = (A, B) => toWF(A.S.x, A.S.y)[1] < toWF(B.S.x, B.S.y)[1] ? A : B;
++  /* voce 195 A (docs/PROPOSTA-VOCE-195.md): con prue molto diverse le due viste (il lato di B dalla prua di A, il lato di A dalla prua di B) possono non concordare,
++     e la risposta dipendeva dal numero della barca. Solo quando non concordano si decide con una regola uguale scambiando le barche: V195A 1 la vista della barca
++     con la prua piu' vicina al vento; 2 chi sta piu' a monte del vento, fra i centri; 3 la vista di chi sta davanti (la barca che l'altra ha piu' a prua).
++     V195A 0: solo dalla prua di A, come fino alla 1.4.46. Restituisce la barca sopravento, o null se le viste concordano */
++  let V195A = 0;
++  function sopra195(A, B, tA){
++    const a = latDi(A, B) * tA > 0, b = latDi(B, A) * tA > 0; /* a: B sopravento vista da A; b: A sopravento vista da B */
++    if (!V195A || a !== b) return null;
++    if (V195A === 2) return piuSopravento(A, B);
++    let X;
++    if (V195A === 1) X = Math.abs(norm180(windOf(A) - A.S.h)) <= Math.abs(norm180(windOf(B) - B.S.h)) ? A : B;
++    else { const av = (P, Q) => { const h = Q.S.h * D2R; return (P.S.x - Q.S.x) * Math.sin(h) - (P.S.y - Q.S.y) * Math.cos(h); }; X = av(A, B) >= av(B, A) ? A : B; }
++    return X === A ? (a ? B : A) : (b ? A : B);
++  }
+   // 21.2: sta scontando (solo il giocatore, giriPenalita); 21.1: dopo lo sparo è ancora oltre la linea e deve tornare (b.ocs). 0 se nessuna delle due
+   const subordinata = b => b.sconta ? 21.2 : (R.t >= 0 && b.ocs && b.fin === null && !b.dnf) ? 21.1 : 0;
+   // ritorna { cede: la barca che deve cedere, regola: 10-13, 21.1 o 21.2 }
+@@ -1081,6 +1095,7 @@
+     if (tA !== tB) return { cede: tA < 0 ? A : B, regola: 10 };
+     if (dietroA(A.S, B.S)) return { cede: A, regola: 12 };                                       // 12: stesse mure, non affiancate, cede quella dietro
+     if (dietroA(B.S, A.S)) return { cede: B, regola: 12 };
++    const s195 = V195A ? sopra195(A, B, tA) : null; if (s195) return { cede: s195, regola: 11 };
+     const lat = latDi(A, B);                                                                         // 11: affiancate, cede la sopravento
+     if (lat === 0) return { cede: piuSopravento(A, B), regola: 11 };
+     return { cede: lat * tA > 0 ? B : A, regola: 11 };                                             // B sta dal lato delle mure di A: B è sopravento
+@@ -1123,8 +1138,39 @@
+   /* 1.3.84 (voce 105, F15 43.1(a)): la 16 non vale se, nel primo campione degli ultimi T15 s (quando chi ha la precedenza aveva la prua h0 con cui si giudica
+      la 16), l'altra non si teneva lontana: ha cambiato rotta perche' l'altra non cedeva (regola 14) e la colpa resta a chi doveva cedere. Con l'ultimo campione
+      entro G16/2 da h0 si prendeva un istante gia' dentro l'orzata (collaudo_regole_15_16, 16b) */
++  /* voce 195 B: l'inizio dell'accostata di chi ha la precedenza, cercato all'indietro nella sua storia: il primo istante del tratto continuo in cui gira nello
++     stesso verso a piu' di W195 gradi/s (ipotesi nostra), al piu' T15 s prima. Mentre l'accostata continua quell'istante non cambia, e il verdetto non si
++     rovescia (la 192 B lo trovava solo dopo G16 gradi). Se non sta girando: null, e si fa come prima. V195B false: come fino alla 1.4.46 */
++  let V195B = true; const W195 = 1;
++  function inizio195(K){
++    const q = (K.storiaS || []).concat([[R.t, 0, 0, K.S.h]]); let k = q.length - 1, verso = 0;
++    for (; k > 0 && R.t - q[k - 1][0] <= T15 + 1e-9; k--){
++      const dt = q[k][0] - q[k - 1][0]; if (dt < 1e-6) continue; const d = norm180(q[k][3] - q[k - 1][3]);
++      if (!verso) verso = sgn(d);
++      if (!verso || verso * d / dt < W195) break;
++    }
++    return k === q.length - 1 ? null : q[k][0];
++  }
+   function esonero431a(p){
+     if (!V105B || !p || !p.m14) return false;
++    if (V195B){ /* 18 dic, seconda prova (la prima rovesciava ancora 750 volte in 450 regate): il verdetto si decide una volta, all'inizio dell'accostata (inizio195,
++       cercato a ogni chiamata anche con la prua di adesso), e resta finche' l'accostata e' la stessa: stesso inizio, o un inizio scivolato solo perche' la ricerca si
++       ferma a T15 s. Se per un istante la barca sembra non girare, l'accostata resta finche' gli ultimi due campioni della storia girano nello stesso verso ad
++       almeno W195/2 gradi/s (isteresi, ipotesi nostra: con una sola soglia entrava e usciva di continuo) */
++      const c = inizio195(p.ha), A = p.acc;
++      if (A){
++        const sS = p.ha.storiaS || [], n = sS.length, w = n >= 2 ? norm180(sS[n - 1][3] - sS[n - 2][3]) / Math.max(sS[n - 1][0] - sS[n - 2][0], 1e-6) : 0;
++        const stessa = (A.gira && R.t - A.c < 2 * PREC_PASSO) || /* accostata nata da un'inversione: la storia la vede solo al campione dopo */
++          (c !== null ? Math.abs(c - A.c) < 1e-6 || (c > A.c && c <= R.t - T15 + PREC_PASSO + 1e-6) || (A.gira && Math.abs(c - A.c) <= PREC_PASSO + 1e-6) : sgn(w) === A.verso && Math.abs(w) >= W195 / 2);
++        if (stessa && R.t !== A.tP){ const d = norm180(p.ha.S.h - A.hP); A.inv = sgn(d) === -A.verso && Math.abs(d) > 1e-9 ? (A.inv || 0) + 1 : 0; A.hP = p.ha.S.h; A.tP = R.t; } /* inversione vista a ogni passo, non ai campioni: tre passi di fila all'indietro */
++        if (stessa && (A.inv || 0) < 3) return A.e; p.acc = null;
++        if (stessa){ const c2 = R.t - 3 / 60; let m = null; for (const z of p.m14){ if (z[0] <= c2 + 1e-6 || !m) m = z; if (z[0] > c2 + 1e-6) break; }
++          if (m && m[0] > c2 + PREC_PASSO + 1e-6) m = [m[0], m[1], true];
++          if (m){ p.acc = { c: c2, verso: -A.verso, e: !m[2], hP: p.ha.S.h, tP: R.t, inv: 0, gira: true }; return p.acc.e; } } }
++      if (c !== null){ let m = null; for (const z of p.m14){ if (z[0] <= c + 1e-6 || !m) m = z; if (z[0] > c + 1e-6) break; }
++        if (m && m[0] > c + PREC_PASSO + 1e-6) m = [m[0], m[1], true]; /* terza prova: la memoria della coppia comincia dopo l'inizio dell'accostata, quindi non si sa
++          se l'altra si teneva lontana: niente esonero, deciso una volta per tutta l'accostata (prima: il primo campione, e il verdetto cambiava quando la memoria arrivava) */
++        if (m){ const q = p.ha.storiaS || [], n = q.length, d0 = n ? norm180(p.ha.S.h - q[n - 1][3]) : 0, v = Math.abs(d0) > 1e-6 || n < 2 ? sgn(d0) : sgn(norm180(q[n - 1][3] - q[n - 2][3])); /* il verso dell'ultimo tratto: dall'inizio, oltre 180 gradi, si capovolgeva */ p.acc = { c, verso: v, e: !m[2], hP: p.ha.S.h, tP: R.t, inv: 0 }; return p.acc.e; } } }
+     for (const [t, h, lon] of p.m14) if (R.t - t <= T15 + 1e-9) return !lon;
+     return false;
+   }
