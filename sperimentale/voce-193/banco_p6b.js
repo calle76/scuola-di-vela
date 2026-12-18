@@ -30,3 +30,9 @@ console.log("ombra del fiocco (F215, barche a chiglia) a 150 e oltre: 0; quanta 
 { const c = spinta(160, false, "sciolta", 1.44), f = spinta(160, true, "sciolta", 1.44), cm = c.x * S / SM;
   console.log(`CN90 1,44 (sciolta): coperto ${c.x.toFixed(2)} (randa sulla sua area ${cm.toFixed(2)}), farfalla ${f.x.toFixed(2)}, rapporto ${(f.x / c.x).toFixed(3)}`);
   console.log(`fiocco tangonato: tira ${((f.x - c.x) * S / SJ).toFixed(2)} sulla sua area nel banco, circa 0,67 in F214`); }
+// Quarta lettura (18 dic sera): ORC VPP Documentation 2026 (orc.org), «no spinnaker»: il fiocco col tangone in poppa si calcola coi coefficienti dello
+// spinnaker asimmetrico su tangone (tabella 5.10) e 1,064 volte l'area del fiocco. A 160 gradi (fra 150 e 170): CD 0,6785, CL 0,253. Fonte indipendente
+// dal metro (F214). La randa resta lastra con CN90 1,44 (Chalmers; ORC tab. 5.2 da' 1,32 a 160).
+{ const b = 160 * R, cd = 0.6785, clq = 0.253, xj = (clq * Math.sin(b) - cd * Math.cos(b)) * 1.064;
+  const c = spinta(160, false, "sciolta", 1.44), f = c.x + SJ / S * xj;
+  console.log(`fiocco su tangone secondo ORC: ${xj.toFixed(2)} sulla sua area (F214: circa 0,67). Coperto ${c.x.toFixed(2)}, farfalla ${f.toFixed(2)}, rapporto ${(f / c.x).toFixed(3)} ${f / c.x >= 1.05 && f / c.x <= 1.35 ? "dentro" : "FUORI"} (F214: 1,03 | 1,22 | 1,18)`); }

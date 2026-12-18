@@ -11,3 +11,4 @@ coperto, da 100 a 180 gradi (sciolta, CN90 1,2): 100: 1.27, 120: 0.86, 140: 0.84
 ombra del fiocco (F215, barche a chiglia) a 150 e oltre: 0; quanta ne servirebbe per il rapporto di F214 a 160 (sciolta, 1,2): 0.46
 CN90 1,44 (sciolta): coperto 0.97 (randa sulla sua area 1.36), farfalla 1.36, rapporto 1.398
 fiocco tangonato: tira 1.37 sulla sua area nel banco, circa 0,67 in F214
+fiocco su tangone secondo ORC: 0.77 sulla sua area (F214: circa 0,67). Coperto 0.97, farfalla 1.19, rapporto 1.224 dentro (F214: 1,03 | 1,22 | 1,18)

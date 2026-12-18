@@ -126,3 +126,21 @@ Le due fonti sono indipendenti e concordano: **l'ombra totale di F215 era giusta
 **Causa che resta:** nel banco il fiocco a farfalla tira come una vela libera (1,37 sulla sua area), mentre in F214 tira circa 0,67. Un fiocco tangonato, senza boma e girato, presenta meno area al vento. Il dato viene da una sola fonte, la stessa del metro, quindi non lo uso per tarare.
 
 Si tiene 1,44 (due fonti) per la vela in poppa; per il fiocco a farfalla serve una seconda fonte. La riga in `LIBRERIA.md` va letta così.
+
+**Poppa, quarta lettura (stessa sera): P6 passa con fonti indipendenti dal metro.** Fonte nuova: la documentazione del calcolo ORC (*ORC VPP Documentation 2026*, orc.org; tabelle 5.2, 5.5, 5.10 e funzioni d'ombra §5.6).
+
+| Cosa | Fonti | Valore |
+| --- | --- | --- |
+| Fiocco col tangone | ORC: coefficienti dello spinnaker asimmetrico su tangone, area del fiocco × 1,064 | **0,77** sulla sua area a 160° |
+| Fiocco col tangone | F214 | 0,67 |
+| Randa in poppa | ORC (tab. 5.2), Chalmers, F214 | 1,32, 1,40-1,45, 1,44 |
+
+Le fonti concordano. Col fiocco su tangone di ORC e la randa a 1,44: fiocco coperto **0,97**, farfalla **1,19**, rapporto **1,22** (soglia 1,05-1,35; F214: 1,03, 1,22, 1,18). **P6 passa.** Il fiocco viene da ORC, non da F214, quindi il metro non è servito a tarare.
+
+**Errore mio trovato strada facendo (va corretto in P1):** F215, usata dal 18 dic come «ombra della randa sul fiocco», è la portanza del fiocco stesso nella tabella ORC (tab. 5.5: 1,45 a 50°, 0 a 150°), non un'ombra. In ORC un fiocco non sovrapposto non è mai coperto (§5.6.2: il fattore conta solo la parte che sporge oltre il triangolo di prua). Il banco P1 la usa come moltiplicatore sul fiocco fra 50° e 150°; P1 passa lo stesso perché la correzione d'insieme compensa.
+
+**Cosa resta aperto:** quanto tira il fiocco coperto in poppa.
+- ORC: niente ombra (0,87 a 160°);
+- F214: quasi niente (fra 0 e 0,3, secondo quanto si assegna alla randa).
+
+Sono barche diverse (chiglia e deriva). **Prossimo:** rifare P1 con l'ombra giusta e vedere quanto cambia la correzione d'insieme.
