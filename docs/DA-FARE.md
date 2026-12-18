@@ -11,13 +11,13 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 195 | **Giuria con prue molto diverse ed esonero di chi scansa:** A non entra (tre regole, tutte fanno cadere 15g e 15h). B seconda prova: rovesci a metà accostata 2420 → 82 (soglia 0), tutto il resto passa. **Decide Ale:** terza prova o B con N7 fuori dichiarato | `PROPOSTA-VOCE-195.md` | Opus |
+| 195 | **Giuria con prue molto diverse:** B, quarta prova (l'accostata continua anche se il verso s'inverte): scena vera V2 di nuovo giusta, collaudi della giuria verdi; **manca da leggere la misura dei rovesci** (giro 50323425219, la scarica Ale) e da capire il rosso di `collaudo_momenti` (D1b: «posti persi» non vince mai su 40 regate). La A non entra | `PROPOSTA-VOCE-195.md` | Opus |
 
 **In corso (Ale, 15 dic):**
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 193 | **Fisica delle prossime barche, dal fiocco** (via di Ale, 18 dic): banchi a regime fatti, P1 e P2 passano, **P3 no** (con 8-10 m/s troppo lenta e troppo stretta; diagnosi: aprire le vele invece di un fattore, a 10 m/s resta sotto di 0,18). Prossimo: `motore2.js` in movimento per P4-P8 | `PROPOSTA-VOCE-193.md` («Esito»), `sperimentale/voce-193/` | Opus |
+| 193 | **Fisica delle prossime barche, dal fiocco:** banchi P1-P8 fatti; passano P1, P2, P4 (virata, col timone di F212), P5 (ma il criterio misura poco), P7 di poco, P8; **non passano P3** (vento forte) **e P6** (farfalla: il banco non vale in poppa). Prossimo: rotazione da rifare (smorzamento 11 volte il gioco) e curve oltre lo stallo per la poppa | `PROPOSTA-VOCE-193.md` («Esito»), `sperimentale/voce-193/` | Opus |
 | 194 | **Il velista si muove come a bordo:** pezzi 1-3 pubblicati (1.4.43, 1.4.45). Restano i particolari (Ale: «quando sarà completa in tutti i movimenti la miglioreremo nei particolari»), prolunga del timone compresa (oss. 170); e la domanda di fisica: col vento leggero il velista sta dentro e lascia sbandare? (oggi a 6 nodi è sporto a metà) | `PROPOSTA-VOCE-194.md` | Opus |
 
 ## Fase 4 — Onde

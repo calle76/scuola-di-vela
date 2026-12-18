@@ -71,3 +71,18 @@ Variante scritta dopo aver visto la prima (dichiarato), misurata su semi nuovi 1
 | N8 Scuola (R3) | | 12 su 12 | | sì |
 
 **Non entra per N7.** I rovesci rimasti, guardati sui semi di prova, nascono quando due barche si avvicinano e la giuria comincia allora a ricordare la loro storia: per i primi istanti l'esonero non ha ancora un passato su cui decidere. Da sapere anche: l'esonero cambia 8 volte più spesso di oggi (74729 cambi contro 9120), cioè all'inizio e alla fine di ogni accostata; il semaforo resta verde nei collaudi, ma potrebbe vedersi cambiare colore più spesso. Decide Ale: terza prova (l'esonero che parte solo quando la memoria della coppia copre l'inizio dell'accostata), oppure B così con N7 fuori dichiarato.
+
+## B, terza prova: entra nella 1.4.47 con N7 fuori dichiarato (18 dicembre 2026)
+
+Ale ha scelto (a), una terza prova, con la regola detta prima: se N7 non arriva a 0, entra così col numero dichiarato. Cambi rispetto alla seconda, scritti dopo aver visto i suoi rovesci uno per uno sui semi di prova 195901-195912: (1) se la memoria della coppia comincia dopo l'inizio dell'accostata, niente esonero, deciso una volta; (2) il verso dell'accostata dall'ultimo tratto, perché contato dall'inizio si capovolgeva oltre 180°. Provata e tolta una quarta idea (l'inversione solo dopo 2°: 15 rovesci su 12 semi invece di 1 su 8). Patch `v195-b3.patch`; misura su semi nuovi 196001-196450 (giro 50307466253), collaudi 50307481478.
+
+| # | gioco com'è | terza prova | soglia | |
+| --- | --- | --- | --- | --- |
+| N2 casi ufficiali | | c147c instabile prima e dopo (9 su 16 in Chromium, 10 in Firefox) | nessuna concorde che smette | sì |
+| N3 `regole_15_16`, `semaforo`, `regola18` | | verdi, Chromium e Firefox | verdi | sì |
+| N5 contatti | 323 | 340 (+5,3%; fra rivali 114 → 133, +17%) | +10% | sì |
+| N6 interruttore spento | | 450 su 450 identiche | | sì |
+| N7 rovesci a metà accostata | 2195 | **65 (−97%)** | 0 | **no, accettato** |
+| N8 Scuola (R3) | | 12 su 12 | | sì |
+
+Da tenere d'occhio giocando: i contatti fra rivali (+17%) e il semaforo, che può cambiare colore più spesso (l'esonero cambia 68372 volte contro 8679).
