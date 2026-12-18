@@ -2,12 +2,12 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 18 dicembre 2026 (gioco pubblicato alla **1.4.45**, tag `v1.4.45`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 18 dicembre 2026 (gioco pubblicato alla **1.4.46**, tag `v1.4.46`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **18 dic, via di Ale a tutto** («vai con tutti i numeri»; `DECISIONI.md`). Pubblicate: **1.4.43** (velista che passa da un lato all'altro), **1.4.44** (196: rivali misti sempre 2-3 esperti su 5), **1.4.45** (194 pezzi 2-3: velista avanti in poppa, scuffia disegnata). Tutte verdi in Chromium e Firefox. Non entrato il «busto dentro col vento leggero»: la fisica a 6 nodi tiene il velista sporto a metà (domanda sulla fisica, voce nuova).
-- **191 P1** (lati più corti col vento leggero): misurato, 6 nodi 360 m e 7 nodi 440 m; passa tutto tranne Q3 a 6 nodi (virate per bolina −20,6%, soglia −20%). Decide Ale (`PROPOSTA-VOCE-191.md`, Esito).
+- **1.4.46 (191 P1):** col vento leggero bolina più corta (360 m a 6 nodi, 440 a 7): primo arrivato in 20-21 minuti invece di 23-26. Accettato da Ale un numero fuori: virate per bolina −20,6% a 6 nodi. Prossimo: P2, arrivo di lato.
 - **193:** banchi a regime (`sperimentale/voce-193/`): P1 e P2 passano, P3 no a 8-10 m/s (troppo lenta, troppo stretta); diagnosi: aprire le vele invece di un fattore. Prossimo: `motore2.js` in movimento.
 - **195:** proposta nuova scritta, aspetta il via. **114 boe:** ferme dall'8 dic, proposta nuova da scrivere.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.

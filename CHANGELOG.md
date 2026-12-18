@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.46 — Regate più corte col vento leggero (voce 191, P1; scelta (a) di Ale, 18 dicembre 2026)
+
+- **Perché:** col vento a 6-7 nodi le regate lunghe a bastone duravano 23-26 minuti, contro i 18 di quelle a 10-12 nodi; la soglia era 21,6 (+20%).
+- **Cosa (`js/regate.js`, `latoLA2`, interruttore `V191`):** la bolina sopra il cancello è di 360 m a 6 nodi e di 440 m a 7; da 8 nodi in su resta di 480 m. È il lato più lungo sotto 21,6 minuti, scelto sui semi 191301-191400 (giro 50231531134). `collaudo_percorso_lungo.py` P2 ora si aspetta il lato del vento della regata.
+- **Misurato** (semi di conferma 191001-191300, giri 50259671086 e 50259689196, 600 regate leggere e 120 forti per versione, 0 errori): primo mediano 26,0 → 20,4 min a 6 nodi, 23,1 → 21,3 a 7, 21,0 a 8 (uguale); a 10 e 12 nodi 120 regate su 120 identiche al bit; contatti per regata 0,385 → 0,295 (6 nodi), 0,360 → 0,330 (7 nodi); fuori tempo 0 e 0. **Fuori soglia, accettato da Ale:** a 6 nodi le virate per bolina calano del 20,6% (9,07 → 7,20; soglia −20%); al metro di bolina crescono un poco (0,0189 → 0,0200). Controlli prima di pubblicare (criteri scritti prima, `PROPOSTA-VOCE-191.md`): **L1** il lato più ventoso conta ancora: sui semi nuovi 191401-191700 (giro 50271657223), a 6 e 7 nodi chi fa la bolina nella metà forte batte chi la fa nella debole in 120 coppie su 187 (64,2%, soglia 60%), guadagno mediano 3,2% (2-8%); prima della modifica a 6 nodi 99 coppie su 100 non si potevano confrontare (lo strumento ferma la regata a 25 minuti). **L2** a 8 nodi 400 regate su 400 identiche. **K** `collaudo_percorso_lungo` verde in Chromium e Firefox (giro 50271672432); `impronta1b` 25 corse identiche; `polare.js` e `raffiche_e_virate.js` invariati.
+
 ## 1.4.45 — Il velista: dove sta seduto e cosa fa quando scuffia (voce 194, pezzi 2 e 3, via di Ale, 18 dicembre 2026)
 
 - **Perché:** Ale, 18 dic: «l'animazione per ora va bene. poi quando sarà completa in tutti i movimenti la miglioreremo nei particolari».

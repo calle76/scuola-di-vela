@@ -1,5 +1,5 @@
 # Regate lunghe di Deriva (1.3.26, voce 63, docs/PROPOSTA-PERCORSO-LUNGO.md; criteri L1-L3 scritti prima, soglie della proposta con la durata di Ale: 9-11 minuti).
-#   P1 per chi gioca (pagina senza #collaudo) un torneo nuovo è lungo: 4 regate (dalla 1.3.83; prima 3), bastone col cancello, boa 1 a 573 m dalla linea (dalla 1.4.34, voce 176 B: 93 + 480, scelta B di Ale del 13 dic; prima una bolina di 620 m), triangolo 470 m (dalla 1.3.66; prima 560 e 440); con #collaudo resta corto finché non lo si accende
+#   P1 per chi gioca (pagina senza #collaudo) un torneo nuovo è lungo: 4 regate (dalla 1.3.83; prima 3), bastone col cancello, boa 1 a 573 m dalla linea (dalla 1.4.34, voce 176 B: 93 + 480, scelta B di Ale del 13 dic; prima una bolina di 620 m; dalla 1.4.46, voce 191, 453 m a 6 nodi e 533 a 7 in P2), triangolo 470 m (dalla 1.3.66; prima 560 e 440); con #collaudo resta corto finché non lo si accende
 #   P2 un torneo lungo intero, col pilota sul giocatore: dalla 1.3.83 (voce 103, tappa a, PROPOSTA-CARRIERA-TAPPA-A.md A2 e A4) 3 tornei a semi fissi: finiscono dopo 4 regate,
 #      ogni barca ha uno scarto e il totale è la somma meno la peggiore; la marcatura (R.marca) mai nelle regate 1-3. Prima: 3 regate senza scarto
 #   P3 un torneo corto già cominciato (salvato senza n né lungo) resta di 4 regate corte, con lo scarto
@@ -24,7 +24,7 @@ TORNEO = """async seme => {
   sv.fast(0); sel('aiLevel', 'medio'); sel('cdSel', '60'); window.confirm = () => true; sv.lungo = true; sv.rot.spento = true;
   if (sv.tor){ sv.torApri(); const r = document.getElementById('torRit'); if (r) r.click(); }
   sv.torApri(); document.getElementById('torGo').click(); const T = sv.tor, ups = [], marche = [];
-  for (let k = 0; k < 4 && !T.fine; k++){ sv.simTime = 0; sv.openItem(["r", "t"]); const R = sv.R; ups.push([R.up, !!R.tri]);
+  for (let k = 0; k < 4 && !T.fine; k++){ sv.simTime = 0; sv.openItem(["r", "t"]); const R = sv.R; ups.push([R.up, !!R.tri, T.regate[k].tws]);
     while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf) && !(R.boats[0].fin !== null && R.t > R.boats[0].fin + 400)){ sv.pilota(dt); sv.run(dt, 1); }
     marche.push(R.marca || 0); sv.torEsci(); if (!T.fine){ sv.torApri(); const go = document.getElementById('torGo'); if (go) go.click(); } }
   const cl = sv.torSerie(T.ris), leg = torTabella(T, ['Tu'].concat(T.av.map(a => a.nome)));
@@ -60,7 +60,7 @@ async def main():
             somme = all(abs(x["tot"] - (sum(x["p"]) - x["p"][x["sc"]])) < 1e-9 for x in r["cl"] if x["sc"] >= 0)
             marca4 += r["marche"][3] > 0 if len(r["marche"]) == 4 else 0
             chk("P2", r["n"] == 4 and r["regate"] == 4 and r["fine"] and all(x >= 0 for x in r["scarti"]) and somme and "fra parentesi lo scarto" in r["leg"]
-                and [u for u, _ in r["ups"]] == [573, 470, 573, 470] and not any(r["marche"][:3]),
+                and [u for u, _, _ in r["ups"]] == [93 + {6: 360, 7: 440}.get(w, 480) if not t else 470 for _, t, w in r["ups"]] and [t for _, t, _ in r["ups"]] == [False, True, False, True] and not any(r["marche"][:3]),
                 f"P2 torneo lungo seme {seme}: {r['regate']} regate, finito {r['fine']}, scarti {r['scarti']}, totali giusti {somme}, marcatura per regata {r['marche']}, lati {r['ups']}")
         print(f"P2: marcatura nella 4ª regata in {marca4} tornei su 3 (si riporta; il caso costruito è in collaudo_finale_subito)", flush=True)
         # P4: L1-L3

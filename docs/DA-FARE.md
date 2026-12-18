@@ -50,7 +50,7 @@
 | --- | --- | --- | --- |
 | 185 | **Carriera aperta:** decisa e simulata; si costruisce nella versione di prova (`?prova`), che resta un cantiere: si gioca la versione vecchia. Non urgente | `CARRIERA.md`, `PROPOSTA-CARRIERA-NEL-GIOCO.md` | Opus |
 | 189 | **Sempre sei barche, campionato da 18, 3 tappe da 2:** decisa e simulata. **Nel gioco: non ora** (Ale, 15 dic: «basta scegliere dal menù, inutile lavorarci») | `CARRIERA.md` §1-2, `sperimentale/carriera-185/PROPOSTA-SEMPRE-SEI.md` | Opus |
-| 191 | **Percorsi per barca e per giornata**: P1 misurato il 18 dic (6 nodi 360 m, 7 nodi 440 m): passa tutto tranne Q3 a 6 nodi (virate per bolina −20,6%, soglia −20%). **Decide Ale:** tutta, solo 7 nodi, o 6 nodi a 400 m da rimisurare | `PROPOSTA-VOCE-191.md` (Esito di P1), `sperimentale/voce-191/v1446.patch` | Opus |
+| 191 | **Percorsi per barca e per giornata**: P1 nel gioco (1.4.46: bolina di 360 m a 6 nodi, 440 a 7). Prossimo **P2, arrivo di lato** (stesse boe, l'ultima parte poppa e lasco), poi P3 trapezio solo se serve | `PROPOSTA-VOCE-191.md` | Opus |
 | 103 | **Carriera per tutti i livelli:** tappa (a) fatta (1.3.83); il resto nell'ordine di `CARRIERA.md` §10 | `PROPOSTA-CARRIERA-TAPPA-A.md` | Opus |
 | 82 | **Rivali che crescono e imparano dai propri errori:** via di Ale (2 dic), riscritta sulla carriera aperta; i numeri vanno rifatti col campionato da 18 (la proposta dice 16). Mancano le liste dei nomi (Ale). Dopo la Fase 5 | `PROPOSTA-RIVALI-CHE-CRESCONO.md`, `PROPOSTA-RIVALI-CHE-IMPARANO.md` | Opus |
 | 74 | **Storico dei rivali:** resta la riga a fine torneo (consigliata) | `PROPOSTA-STORICO-RIVALI.md` | Opus |

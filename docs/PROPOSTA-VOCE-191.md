@@ -74,3 +74,5 @@ Non misurato: il rischio della voce 178 (il lato più ventoso tarato sui lati di
 - **L1, il lato più ventoso (voce 178) coi lati nuovi:** `sperimentale/voce-178/misura_lato_leggero.py`, semi nuovi 191401-191700, gioco e patch sugli stessi semi. Sulle regate a 6 e 7 nodi (le sole che cambiano), con la patch: chi fa la bolina nella metà forte batte chi la fa nella debole in almeno il 60% delle coppie (C7 della 178), con un guadagno fra il 2 e l'8%. Se C7 con la patch stesse sotto il 60% ma non più di 5 punti sotto il gioco com'è sugli stessi semi, lo si riporta (con circa 200 coppie lo scarto casuale è di circa 3,5 punti).
 - **L2:** a 8 nodi le regate della misura identiche al bit fra gioco e patch.
 - **K:** `collaudo_percorso_lungo` (P2 corretto per i lati nuovi), Chromium e Firefox; `polare.js`, `raffiche_e_virate.js`, `collaudo_versione`.
+
+**Esito dei controlli (18 dic): passano tutti** (L1 64,2% e 3,2%; L2 400 su 400; K verdi). **P1 nel gioco con la 1.4.46.** Prossimo: P2, arrivo di lato.
