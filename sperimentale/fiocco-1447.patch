@@ -1,25 +1,29 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 32bb65c..8e962b8 100644
+index 32bb65c..88bafa8 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -6,6 +6,23 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+@@ -6,6 +6,27 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
  
  **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
  
 +## 1.4.47 — Il livello Fiocco nella versione di prova: la barca a due, navigazione libera (Ale, 18 dicembre 2026)
 +
 +- **Cosa:** nella prova (`?prova`) il menu ha un terzo livello, **Fiocco**, con la navigazione libera su una deriva a due (randa 9,1 m², fiocco 3,6 m², 275 kg, prodiere al trapezio automatico). <kbd>E</kbd> cazza e <kbd>D</kbd> lasca il fiocco (il fiocco automatico, acceso all'inizio, si spegne); <kbd>F</kbd> mette la farfalla oltre 150° di vento apparente. Il sito normale non cambia.
-+- **Come (`js/fiocco.js`, nuovo):** la barca a due usa il motore della Deriva con i numeri del 470 (F212: massa, aree, centro velico, resistenza dello scafo; F4: raddrizzamento col trapezio). Il fiocco viene dalla voce 193: curve di F214, stallo a lastra (1,44, Chalmers e F214), farfalla col tangone di ORC. `js/motore.js` ha due agganci (`C.fiocco`, `BOAT.hullF`) che senza fiocco non fanno niente.
-+- **Ipotesi nostre:** angolo morto più stretto (12° invece di 22°: F212 spinge già a 20° apparenti); ombra della randa sul fiocco da 135° a 150° apparenti, poi totale (con la forma di ORC fino a 180° la farfalla guadagnava solo il 2,5%); inerzie; fiocco automatico a 17° di incidenza.
++- **Come (`js/fiocco.js`, nuovo):** la barca a due usa il motore della Deriva con i numeri del 470 (F212: massa, aree, centro velico, resistenza dello scafo; F4: raddrizzamento col trapezio). Il fiocco viene dalla voce 193: curve di F214, stallo a lastra (1,44, Chalmers e F214), farfalla col tangone di ORC. `js/motore.js` ha due agganci (`C.fiocco`, `BOAT.hullF`) che senza fiocco non fanno niente (la proposta diceva motore non toccato: è cambiato così). Presi dalla Deriva senza cambiarli: stabilità di forma (curva della Deriva per 275 kg), timone (cambia solo l'inerzia), riduzione della randa col vento. Rispetto alla proposta mancano il vento forte alla maniera ORC e lo smorzamento della rotazione tarato su F4; i tasti sono E/D invece di Q/E (Q è già la vista).
++- **Ipotesi nostre, due scelte dopo la prima misura (detto chiaro):** angolo morto 12° invece di 22° (F212 spinge già a 20° apparenti; con 22° G2 passa lo stesso e G1 resta 10 su 11, a 30° 1,63 nodi invece di 2,25); **ombra della randa sul fiocco cambiata dopo aver visto G5 fallire**: con la forma di ORC fino a 180° la farfalla guadagnava il 2,5%, ora l'ombra va da 135° a 150° e poi è totale (come F214 su una deriva, ma è un'ipotesi: G5 così lo decide quasi l'ombra). Inerzie e fiocco automatico a 17° di incidenza.
 +- **Misurato col pilota** (`tests/fisica/fiocco_banco.js`, `fiocco_virata.js`, `tests/collaudo_fiocco_livello.py`; `docs/PROPOSTA-FIOCCO-NEL-GIOCO.md`):
 +  - **G1, velocità a 5 m/s contro F212: 10 andature su 11** entro 0,4 nodi. **A 30° no:** 2,25 nodi contro 3,98, la bolina più stretta della tabella; la vela della Deriva vicino al vento ha una forma sua, non toccata.
 +  - **G2, bolina contro le barche vere: 6 su 6** a 5, 6 e 8 m/s. A 10 m/s la barca sceglie 58° e va a 10,3 nodi: fuori, riportato (era già il limite dei banchi).
-+  - **G3, virata a 6-7 m/s: 20 su 20** (minimo 1,9-2,5 nodi, 90% in 6,7-8,1 s).
-+  - **G5, farfalla: +13%** (soglia 5-35%).
-+  - **G6, 160 partenze da ferma:** nessuna bloccata.
++  - **G3, virata a 6-7 m/s: 20 su 20** (minimo 1,88-2,83 nodi, 90% in 6,7-12,2 s, 16 su 20 entro 8,1; il banco ora controlla anche che sia una virata, mai oltre 90° dal vento, e che finisca sulla bolina nuova).
++  - **G5, farfalla: spinta +13%** (soglia 5-35%), **velocità +5%** (4,22 → 4,42 nodi).
++  - **G6, partenze da ferma: 140 valutate su 160, nessuna bloccata, nessuna scuffia.** Escluse le 20 con la randa tutta lascata sotto 70° veri (14 ferme: lì la randa aperta non porta). Prua tenuta ferma: la barca che finisce nel vento da ferma qui non si vede.
 +  - **G7, Deriva:** identica (`impronta1b` 25 su 25, `polare` e `raffiche_e_virate` uguali carattere per carattere).
 +  - **Browser:** il livello si apre solo con `?prova`, va, E e F funzionano, nessun errore di pagina, anche senza `#collaudo`.
-+- **Non c'è ancora:** fiocco a collo in virata (G4), secondo velista disegnato, regate, lezioni, carriera (tappe F2 e F3).
++- **Revisione indipendente** (un revisore separato, senza il ragionamento di chi ha scritto il codice): ha trovato l'avviso «la vela sbatte» (pannello, disegno, suono) che sul Fiocco usava l'angolo morto della Deriva, 22° invece di 12° (sbagliava proprio sulla bolina migliore, 25° apparenti): corretto con `luffBarca`; i numeri della Deriva salvati a ogni passo (il laboratorio può cambiarli); i numeri di G3 e il conteggio di G6 riportati male; le ipotesi non dichiarate sopra; la causa di Q6b (sotto).
++- **Giro completo 50368027318:** rossi solo `collaudo_riquadro_bandiere` Q6b (Chromium e Firefox) e `collaudo_velista` M4 (Chromium), tutti e due già rossi prima del Fiocco.
++  - **Q6b** (schermata a -30 s confrontata al pixel): 92 pixel diversi attorno alla barca nella regata 2, uguali nel giro programmato del 18 dicembre sulla 1.4.44 (50248474885), verde il 17 sulla 1.4.42. **La causa è la 1.4.44** (rivali misti, 2-3 esperti su 5: a -30 s cambia chi sta attorno alla barca), cambio voluto mai dichiarato: col riferimento alla 1.4.43 zero pixel diversi, prova sul PC. Io l'avevo attribuito al velista della 1.4.45: sbagliato, l'ha visto il revisore. **La 1.4.44-1.4.46 sono uscite con questo rosso.** Riferimento portato alla 1.4.45 (zero pixel diversi col Fiocco dentro, verificato).
++  - **M4** (costo di un fotogramma col velista): +3,28 ms contro +0,30, già +4,92 in un giro senza Fiocco e verde in un altro con lo stesso codice: instabile ma molto sopra la soglia, da indagare (in lista).
++- **Non c'è ancora:** fiocco a collo in virata (G4), secondo velista disegnato, registrazioni che riconoscano il Fiocco, regate, lezioni, carriera (tappe F2 e F3).
 +- **Errore trovato strada facendo:** in `banco_p6b.js` l'ultima riga contava due volte il fiocco (coperto più tangone); il «P6 passa» scritto dopo il cambio dell'ombra era sbagliato. Corretto in `PROPOSTA-VOCE-193.md`.
 +- **La 195 B (quarta prova) resta fuori:** aspetta la misura dei rovesci; quando entrerà sarà la 1.4.48 (`sperimentale/voce-195/v1447.patch` va riportata).
 +
@@ -74,13 +78,16 @@ index 09d764c..fd21d7e 100644
      const cx = tx, cy = ty - mastY, cl = Math.hypot(cx, cy), ax = cx / cl, ay = cy / cl; // direzione verso la balumina
 diff --git a/js/fiocco.js b/js/fiocco.js
 new file mode 100644
-index 0000000..788f727
+index 0000000..dc2de50
 --- /dev/null
 +++ b/js/fiocco.js
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,68 @@
 +// Scuola di vela, fiocco.js — La barca a due del livello Fiocco (solo nella versione di prova, 1.4.47): i numeri del 470 e il fiocco, sopra il motore della Deriva.
-+// docs/PROPOSTA-FIOCCO-NEL-GIOCO.md (tappa F1) e docs/PROPOSTA-VOCE-193.md (banchi). js/motore.js non cambia: stepFiocco mette per un passo i numeri della barca a due
-+// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. Senza S.fiocco il gioco non chiama niente di qui.
++// docs/PROPOSTA-FIOCCO-NEL-GIOCO.md (tappa F1) e docs/PROPOSTA-VOCE-193.md (banchi). Il motore e' quello della Deriva: stepFiocco mette per un passo i numeri della barca a due
++// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci, che senza
++// fiocco non fanno niente. Senza S.fiocco il gioco usa di qui solo luffBarca (l'angolo morto, uguale a BOAT.luffA0).
++// Presi dalla Deriva senza cambiarli (ipotesi dichiarate): stabilita' di forma (curva della Deriva per 275 kg), timone (pala e braccio della Deriva, cambia solo Izz),
++// riduzione della randa col vento (V84, sui 9,1 m2).
 +
 +  // ======================================================================
 +  // LA BARCA A DUE
@@ -134,16 +141,17 @@ index 0000000..788f727
 +
 +  // ---- un passo della barca a due ----
 +  const FI_SALVA_B = {}, FI_SALVA_R = {};
-+  for (const k in FIOCCO.barca) FI_SALVA_B[k] = BOAT[k];
-+  for (const k in FIOCCO.rud2) FI_SALVA_R[k] = RUD2[k];
-+  function stepFiocco(S, C, E, dt){
++  function stepFiocco(S, C, E, dt){ /* i numeri della Deriva si salvano a ogni passo: il laboratorio (#lab) puo' averli cambiati (revisione) */
++    for (const k in FIOCCO.barca) FI_SALVA_B[k] = BOAT[k];
++    for (const k in FIOCCO.rud2) FI_SALVA_R[k] = RUD2[k];
 +    Object.assign(BOAT, FIOCCO.barca); Object.assign(RUD2, FIOCCO.rud2); C.fiocco = forzeFiocco;
 +    try { return step(S, C, E, dt); }
 +    finally { for (const k in FI_SALVA_B){ if (FI_SALVA_B[k] === undefined) delete BOAT[k]; else BOAT[k] = FI_SALVA_B[k]; } Object.assign(RUD2, FI_SALVA_R); delete C.fiocco; }
 +  }
++  const luffBarca = S => S && S.fiocco ? FIOCCO.barca.luffA0 : BOAT.luffA0;
 +  const passoBarca = (S, C, E, dt) => S.fiocco ? stepFiocco(S, C, E, dt) : step(S, C, E, dt);
 diff --git a/js/gioco.js b/js/gioco.js
-index f071d90..632cf06 100644
+index f071d90..4d28f31 100644
 --- a/js/gioco.js
 +++ b/js/gioco.js
 @@ -14,7 +14,7 @@
@@ -164,6 +172,15 @@ index f071d90..632cf06 100644
      S.dispBoom = S.boomSide * S.boom;
    }
    const curStep = () => mode === "lesson" ? LESSONS[lessonIdx].steps[stepIdx] : null;
+@@ -152,7 +152,7 @@
+ 
+   // ---------- lettura per le condizioni ----------
+   function ttState(){
+-    if (Math.abs(info.awa) < BOAT.luffA0 + BOAT.luffW * 0.5) return "flog";
++    if (Math.abs(info.awa) < luffBarca(S) + BOAT.luffW * 0.5) return "flog"; /* 1.4.47: l'angolo morto della barca in uso (revisione) */
+     if (info.alpha < 8) return "wind";
+     if (info.alpha > 27) return "lee";
+     return "ok";
 @@ -185,7 +185,7 @@
    // nascosta (decisione 4 del piano) fino alla 1.3.5, la versione dei punti di Deriva: da lì DERIVA_IN_CARRIERA e in carriera Deriva si apre con l'attestato
    const LIV_KEY = "scuolaVelaLivello", DERIVA_IN_CARRIERA = true;
@@ -280,6 +297,28 @@ index 1ce82be..5a8bbf2 100644
                (pala ? RUD2.dragK * S.u * S.u * Math.sin(Math.abs(a2) * D2R) ** 2 :
                BOAT.rudderDragK * S.u * Math.abs(S.u) * Math.sin(Math.abs(rud) * D2R) ** 2);
    const heelDrag = 1 + Math.pow(Math.abs(S.heel || 0) / 30, 2) * 0.6;
+diff --git a/js/suoni.js b/js/suoni.js
+index b310f37..46117bd 100644
+--- a/js/suoni.js
++++ b/js/suoni.js
+@@ -225,7 +225,7 @@
+     if (LAB) return;
+     // continui: vento apparente, velocità, vela che sbatte (ipotesi nostre le curve; crescono sempre coi numeri, criterio S3)
+     const aws = Math.max(0, info.aws || 0), u = Math.abs(S.u || 0);
+-    const sbatte = !S.capsized && aws > 1 && (Math.abs(info.awa) < BOAT.luffA0 + BOAT.luffW * 0.5 || info.alpha < 6);
++    const sbatte = !S.capsized && aws > 1 && (Math.abs(info.awa) < luffBarca(S) + BOAT.luffW * 0.5 || info.alpha < 6);
+     /* voce 175: fruscio della raffica, dove il vento apparente e' basso (poppa): g = vento vero sulla barca oltre il 105% del medio, al massimo al 125%;
+        pesa (1 - aws / 7) e sparisce sopra 7 m/s apparenti (bolina), per non superare il tetto S2. 0,45, 105-125% e 7 m/s: ipotesi nostre */
+     const gRaff = env.tws > 0 ? clamp((local.tws / env.tws - 1.05) / 0.20, 0, 1) * clamp(1 - aws / 7, 0, 1) : 0;
+@@ -352,7 +352,7 @@
+         if (d < d1){ b2 = b1; d2 = d1; b1 = b; d1 = d; } else if (d < d2){ b2 = b; d2 = d; }
+         const k = Math.pow(clamp((D_RIV - d) / (D_RIV - D_RIV_PIENO), 0, 1), 2), pan = K_RIV * sLato(b.S.x, b.S.y);
+         if (b.S.boomSide !== m.bs){ m.bs = b.S.boomSide; if (va && k > 0 && !b.S.capsized){ if (suoniAttivi() && sAmb && !suoniMuta.rivali) try { sTaglio2(sAmb.eventi, SUONI_DATI.eventi.boma[Math.floor(sRand2() * SUONI_DATI.eventi.boma.length)], 0.3 * k, 0.04, pan); } catch(e){} } }
+-        const bi = b.info, sb = !!bi && !b.S.capsized && bi.aws > 1 && (Math.abs(bi.awa) < BOAT.luffA0 + BOAT.luffW * 0.5 || bi.alpha < 6);
++        const bi = b.info, sb = !!bi && !b.S.capsized && bi.aws > 1 && (Math.abs(bi.awa) < luffBarca(b.S) + BOAT.luffW * 0.5 || bi.alpha < 6);
+         if (!(va && sb && k > 0)) m.c = null;
+         else { const rit = 1 + 0.35 * bi.aws * KN; if (m.c === null) m.c = (0.6 + sRand2() * 0.8) / rit; m.c -= dt;
+           if (m.c <= 0){ m.c = Math.max(0, m.c + (0.6 + sRand2() * 0.8) / rit); if (suoniAttivi() && sReg && !suoniMuta.rivali) try { sColpoRiv(COLPI_VOL * Math.min(1, bi.aws / 8) * RIV_ACQUA * k, pan); } catch(e){} } } }
 diff --git a/tests/collaudo_fiocco_livello.py b/tests/collaudo_fiocco_livello.py
 new file mode 100644
 index 0000000..241661e
@@ -320,16 +359,39 @@ index 0000000..241661e
 +    chk(not errs, f"L5 errori di pagina: {errs[:3]}")
 +    print("ESITO:", "OK" if not ko else f"FALLITO ({len(ko)})"); sys.exit(1 if ko else 0)
 +asyncio.run(main())
+diff --git a/tests/collaudo_riquadro_bandiere.py b/tests/collaudo_riquadro_bandiere.py
+index 3bcf9be..2e8d594 100644
+--- a/tests/collaudo_riquadro_bandiere.py
++++ b/tests/collaudo_riquadro_bandiere.py
+@@ -9,7 +9,7 @@ import asyncio, pathlib, sys, os, subprocess, tempfile, statistics
+ import metro   # controlli che cadono anche a zero casi (docs/PROPOSTA-TEST-DEI-TEST.md)
+ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parents[1]
+-RIF = "v1.3.82"  # 1.0.69 (c90725d, l'ultima senza riquadro) fino al 27 nov 2026; # 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
++RIF = "v1.4.45"  # 18 dic 2026 (1.4.47): v1.4.45: i rivali misti della 1.4.44 cambiano 92 pixel attorno alla barca nella regata 2 (con v1.4.43 zero) (giro 50368027318); prima v1.3.82. 1.0.69 (c90725d, l'ultima senza riquadro) fino al 27 nov 2026; # 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
+ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+   window.__seed = v => { s = v; }; })();"""
+@@ -206,7 +206,7 @@ async def main():
+           const conf = async (u, v) => { const A = await carica(u), B = await carica(v); let fuori = 0, dentro = 0; for (let y = 0; y < A.height; y++) for (let x = 0; x < A.width; x++){ const k = 4 * (y * A.width + x); if (A.data[k] !== B.data[k] || A.data[k + 1] !== B.data[k + 1] || A.data[k + 2] !== B.data[k + 2]){ const zona = (x > A.width - 330 && y > A.height - 130) || (x > A.width - 100 && y < 90) || (x < 130 && y > 30 && y < 56) || (x > A.width - 260 && y > 80 && y < 104) || (Math.abs(x - A.width / 2) < 250 && y > 230 && y < 540) || (x < 130 && y > 560); if (zona) dentro++; else fuori++; } } return [fuori, dentro]; };
+           return [await conf(a0, b0), await conf(a2, b2)]; }""", [sn[0], sn[2], sv_[0], sv_[2]])
+         await ctxp.close()
+-        chk("Q6b la schermata a -30 s della regata 1a e della 1b è identica al pixel alla 1.3.68 (fino al 27 nov 2026 alla 1.0.69) fuori dalle zone del vento (in basso a destra, dov'è ora; in alto a destra, dov'era), dell'angolo in basso a sinistra dove cade la freccia dell'obiettivo (più grande e col nome dalla 1.3.36, voluto: 72x44 px, 1330 pixel misurati), delle vecchie scritte «Q vista» e «1 / 2 zoom» della vecchia spia in alto a sinistra e dell'area attorno alla barca (frecce senza nomi, senza banderuola) (pixel diversi fuori / dentro quelle zone: regata 0 %s, solo riportata dalla 1.1.0 perché era della barca dell'1a e cambia per scelta; regata 2 %s; fino al 27 nov 2026 il metro doveva vedere almeno una differenza nelle zone, perché il riferimento era senza riquadro: con la 1.3.61 le zone sono uguali anche loro e si chiede 0 dappertutto)" % (diff[0], diff[1]), diff[1][0] == 0 and diff[1][1] == 0)
++        chk("Q6b la schermata a -30 s della regata 1a e della 1b è identica al pixel alla 1.4.45 (dal 18 dic 2026; prima alla 1.3.68, fino al 27 nov 2026 alla 1.0.69) fuori dalle zone del vento (in basso a destra, dov'è ora; in alto a destra, dov'era), dell'angolo in basso a sinistra dove cade la freccia dell'obiettivo (più grande e col nome dalla 1.3.36, voluto: 72x44 px, 1330 pixel misurati), delle vecchie scritte «Q vista» e «1 / 2 zoom» della vecchia spia in alto a sinistra e dell'area attorno alla barca (frecce senza nomi, senza banderuola) (pixel diversi fuori / dentro quelle zone: regata 0 %s, solo riportata dalla 1.1.0 perché era della barca dell'1a e cambia per scelta; regata 2 %s; fino al 27 nov 2026 il metro doveva vedere almeno una differenza nelle zone, perché il riferimento era senza riquadro: con la 1.3.61 le zone sono uguali anche loro e si chiede 0 dappertutto)" % (diff[0], diff[1]), diff[1][0] == 0 and diff[1][1] == 0)
+         # ---- Q7 ----
+         # 1.0.70: una sola misura era troppo rumorosa (0,05 / 0,06 / -0,08 / 0,345 ms in quattro giri, rumore fra blocchi 6 ms): ora 5 ripetizioni in pagine nuove e conta la MEDIANA delle differenze; le soglie (0,2 ms o 3%) non sono cambiate
+         diffs = []; pct = []; mns = []; err7 = None
 diff --git a/tests/fisica/fiocco_banco.js b/tests/fisica/fiocco_banco.js
 new file mode 100644
-index 0000000..93b80f2
+index 0000000..422853d
 --- /dev/null
 +++ b/tests/fisica/fiocco_banco.js
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,37 @@
 +// Livello Fiocco (1.4.47, docs/PROPOSTA-FIOCCO-NEL-GIOCO.md): la barca a due del gioco (js/motore.js + js/fiocco.js) contro i banchi della voce 193.
 +// G1: velocità a regime con 5 m/s, 11 andature, contro F212 (banco P2), entro 0,4 nodi. G2: bolina a 5, 6, 8 m/s contro F213 (fascia -0,4/+0,4), 10 m/s riportato.
 +// G5: farfalla contro fiocco dallo stesso lato a 160 gradi apparenti, rapporto della spinta 1,05-1,35. G6: partenza da ferma a ogni angolo, 4-20 nodi, vele
-+// cazzate e lascate, nessuna barca bloccata (sotto 0,3 m/s dopo 60 s fuori dall'angolo morto). G7: la Deriva al bit, la danno impronta1b, polare, raffiche.
++// cazzate e lascate, nessuna barca bloccata (sotto 0,3 m/s dopo 60 s); escluse e contate a parte le 20 con la randa lascata sotto 70 gradi veri (la randa
++// tutta aperta li' non porta: ferma anche la Deriva); prua tenuta ferma, quindi qui non si vede la barca che finisce nel vento da ferma. Le scuffie si contano. G7: la Deriva al bit, la danno impronta1b, polare, raffiche.
 +// Come polare.js: prua tenuta ferma, scotte provate a passi; il fiocco ha le sue scotte provate anche lui. Uso: node tests/fisica/fiocco_banco.js
 +const fs = require("fs"), path = require("path"), J = p => fs.readFileSync(path.join(__dirname, "..", "..", "js", p), "utf8");
 +const M = new Function(J("motore.js") + J("fiocco.js") + "\nreturn { step, stepFiocco, FIOCCO, fioccoAuto };")();
@@ -355,15 +417,16 @@ index 0000000..93b80f2
 +function a160(farf){ let best = null; for (let a = 150; a <= 178; a += 1){ const b = migliore(a, 5, farf); if (b && Math.abs(Math.abs(b.info.awa) - 160) < 2.5 && (!best || Math.abs(Math.abs(b.info.awa) - 160) < Math.abs(Math.abs(best.info.awa) - 160))) best = { ...b, a }; } return best; }
 +const c5 = a160(false), f5 = a160(true), sp = b => b.info.drive;
 +console.log(`G5: a ${Math.abs(c5.info.awa).toFixed(0)} e ${Math.abs(f5.info.awa).toFixed(0)} gradi apparenti, spinta fiocco dallo stesso lato ${sp(c5).toFixed(1)} N, a farfalla ${sp(f5).toFixed(1)} N, rapporto ${(sp(f5) / sp(c5)).toFixed(3)} -> ${sp(f5) / sp(c5) >= 1.05 && sp(f5) / sp(c5) <= 1.35 ? "PASSA" : "NON PASSA"} (velocità ${(c5.u * KN).toFixed(2)} e ${(f5.u * KN).toFixed(2)} nodi)`);
-+let bloc = [], n6 = 0;
++let bloc = [], n6 = 0, escl = 0, esclFerme = 0, scuf = 0;
 +for (const kn of [4, 8, 12, 16, 20]) for (let a = 40; a <= 180; a += 20) for (const sh of [0, 1]) for (const jb of [0, 1]){ n6++;
 +  const S = { x: 0, y: 0, h: 0, u: 0, vl: 0, r: 0, fiocco: true }, C = { sheet: sh, tiller: 0, jib: jb }; let cap = false;
 +  for (let t = 0; t < 60; t += 0.05){ S.h = 0; M.stepFiocco(S, C, { twd: a, tws: kn / KN }, 0.05); if (Math.abs(S.heel) > 60){ cap = true; break; } }
-+  if (!cap && S.u < 0.3 && !(sh === 1 && a < 70)) bloc.push(`${kn} nodi ${a}° randa ${sh ? "lascata" : "cazzata"} fiocco ${jb ? "lascato" : "cazzato"}: ${S.u.toFixed(2)} m/s`); }
-+console.log(`G6: ${n6} partenze da ferma, bloccate ${bloc.length}${bloc.length ? ": " + bloc.slice(0, 8).join("; ") : ""} -> ${bloc.length ? "NON PASSA" : "PASSA"}`);
++  if (cap) scuf++; if (sh === 1 && a < 70){ escl++; esclFerme += !cap && S.u < 0.3; continue; }
++  if (!cap && S.u < 0.3) bloc.push(`${kn} nodi ${a}° randa ${sh ? "lascata" : "cazzata"} fiocco ${jb ? "lascato" : "cazzato"}: ${S.u.toFixed(2)} m/s`); }
++console.log(`G6: ${n6 - escl} partenze da ferma valutate (escluse ${escl}, di cui ferme ${esclFerme}), scuffie ${scuf}, bloccate ${bloc.length}${bloc.length ? ": " + bloc.slice(0, 8).join("; ") : ""} -> ${bloc.length ? "NON PASSA" : "PASSA"}`);
 diff --git a/tests/fisica/fiocco_virata.js b/tests/fisica/fiocco_virata.js
 new file mode 100644
-index 0000000..91e7843
+index 0000000..6fdc430
 --- /dev/null
 +++ b/tests/fisica/fiocco_virata.js
 @@ -0,0 +1,23 @@
@@ -377,18 +440,18 @@ index 0000000..91e7843
 +function virata(U, vel){ const twd = 0, S = { x: 0, y: 0, h: 45, u: 2, vl: 0, r: 0, fiocco: true }, C = { sheet: 0.2, tiller: 0, jib: 0.2 }, dt = 0.02; let info, t = 0;
 +  const pilota = h0 => { C.tiller = Math.max(-1, Math.min(1, M.norm180(S.h - h0) / 25 + S.r * 0.03)); };
 +  for (; t < 60; t += dt){ pilota(45); info = M.stepFiocco(S, C, { twd, tws: U }, dt); C.sheet = scotta(Math.abs(info.awa)); C.jib = M.fioccoAuto(Math.abs(info.awa)); }
-+  const v0 = S.u; let vmin = v0, fase = 0, tv = 0, t90 = null;
++  const v0 = S.u; let vmin = v0, fase = 0, t90 = null, hMax = -999; /* hMax: la prua non deve mai passare da poppa (sarebbe una strambata) */
 +  for (t = 0; t < 40; t += dt){
 +    if (fase === 0){ C.tiller = Math.min(1, C.tiller + vel / 45 * dt); if (M.norm180(S.h) < -35) fase = 1; } /* barra verso sinistra: dal 45 al -45 (la barra a dritta orza qui: segno di prova) */
 +    else pilota(-45);
 +    info = M.stepFiocco(S, C, { twd, tws: U }, dt); C.sheet = scotta(Math.abs(info.awa)); C.jib = M.fioccoAuto(Math.abs(info.awa));
-+    vmin = Math.min(vmin, S.u); if (fase === 1 && t90 === null && S.u >= 0.9 * v0) t90 = t; if (Math.abs(S.heel) > 60) return { cap: true };
++    vmin = Math.min(vmin, S.u); hMax = Math.max(hMax, Math.abs(M.norm180(S.h))); if (fase === 1 && t90 === null && S.u >= 0.9 * v0) t90 = t; if (Math.abs(S.heel) > 60) return { cap: true };
 +  }
-+  return { v0: v0 * KN, vmin: vmin * KN, t90, fine: S.h }; }
++  return { v0: v0 * KN, vmin: vmin * KN, t90, fine: S.h, hMax }; }
 +let s = 4401; const caso = () => (s = (s * 16807) % 2147483647) / 2147483647; let ok = 0; const R = [];
 +for (let k = 0; k < 20; k++){ const U = 6 + caso(), vel = 8 + 27 * caso(), r = virata(U, vel); R.push(r);
-+  const okr = !r.cap && r.vmin >= 1.8 && r.vmin <= 3.8 && r.t90 !== null && r.t90 <= 15; ok += okr;
-+  console.log(`  ${U.toFixed(2)} m/s, barra ${vel.toFixed(0)}°/s | prima ${r.cap ? "scuffia" : r.v0.toFixed(2)} | minimo ${r.cap ? "-" : r.vmin.toFixed(2)} | 90% dopo ${r.t90 === null ? "mai" : r.t90.toFixed(1)} s | prua finale ${r.fine === undefined ? "-" : M.norm180(r.fine).toFixed(0)} ${okr ? "ok" : "FUORI"}`); }
++  const okr = !r.cap && r.vmin >= 1.8 && r.vmin <= 3.8 && r.t90 !== null && r.t90 <= 15 && r.hMax <= 90 && Math.abs(M.norm180(r.fine) + 45) < 10; ok += okr;
++  console.log(`  ${U.toFixed(2)} m/s, barra ${vel.toFixed(0)}°/s | prima ${r.cap ? "scuffia" : r.v0.toFixed(2)} | minimo ${r.cap ? "-" : r.vmin.toFixed(2)} | 90% dopo ${r.t90 === null ? "mai" : r.t90.toFixed(1)} s | prua finale ${r.fine === undefined ? "-" : M.norm180(r.fine).toFixed(0)}, la piu' lontana dal vento ${r.hMax === undefined ? "-" : r.hMax.toFixed(1)} ${okr ? "ok" : "FUORI"}`); }
 +console.log(`G3: ${ok} su 20 -> ${ok >= 20 ? "PASSA" : "NON PASSA"}`);
 diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
 index fad2c56..0edc2bb 100755
