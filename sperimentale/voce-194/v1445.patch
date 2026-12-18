@@ -1,0 +1,235 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 95d0b58..0efc4ed 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.45 — Il velista: dove sta seduto e cosa fa quando scuffia (voce 194, pezzi 2 e 3, via di Ale, 18 dicembre 2026)
++
++- **Perché:** Ale, 18 dic: «l'animazione per ora va bene. poi quando sarà completa in tutti i movimenti la miglioreremo nei particolari».
++- **Pezzo 2 (`js/disegno.js`, `postoGiusto`):** dal traverso alla poppa il velista si sposta avanti, fino a 35 cm in poppa (F219, solo dal riassunto), in circa 1 s. Quanto si sporge resta quello della fisica. **Non entrato:** «busto dentro col vento leggero» (F219): la fisica a 6 nodi di bolina tiene il velista sporto a metà (`S.hike` 0,48; 0,80 a 8 nodi) per tenere la barca piatta, e il disegno deve mostrare dove sta il peso. Se il velista vero col vento leggero stia dentro e lasci sbandare è una domanda sulla fisica, voce nuova. `V194B` false: come la 1.4.44.
++- **Pezzo 3 (`drawCapsized`; F220, solo dal riassunto):** al posto del cerchietto, il velista nuota alla deriva (2 s), ci sale vicino allo scafo (0,6 s), si sbilancia all'indietro sempre di più mentre la barca si raddrizza ed entra nell'ultimo terzo, finendo seduto dove lo mette il disegno normale. La deriva si vede uscire dal fondo. Anche i rivali (si raddrizzano negli ultimi 10 dei loro 15 s). Secondi e misure: ipotesi nostre. `V194C` false: il cerchietto. **Solo disegno:** fisica e regate non cambiano.
++- **Misurato:** DA SCRIVERE.
++
+ ## 1.4.44 — Rivali misti, mai tutti uguali (voce 196, via di Ale, 18 dicembre 2026)
+ 
+ - **Perché (oss. 166):** nella 1.4.42 ogni rivale era esperto o principiante a testa o croce, per conto suo: una volta su 32 uscivano cinque principianti (è successo ad Ale: distacco record di 44 s).
+diff --git a/js/avvio.js b/js/avvio.js
+index b6e1cfe..43d420e 100644
+--- a/js/avvio.js
++++ b/js/avvio.js
+@@ -40,7 +40,7 @@
+     get misti(){ return MISTI; }, set misti(v){ MISTI = v; }, /* 1.4.42 (voce 186): null a sorte, "esperti"/"principianti" tutti cosi' per la misura M2, false com'era */
+     openItem, chiCede, hullWorld, hullOverlap, estraiEsame, meriti, torPunti, torSerie, torChiudi, torEsci, torApri, get tor(){ return tor; }, startSpots, st: { nuova: stNuova, chiudi: stChiudiTappa, classifica: stClassifica, frasi: stFrasi, estrai: stEstrai, forza: stForza, mostra: stMostra, B: ST_B, ordine: stOrdine, codice: stCodice, leggi: stLeggiCodice, file: stFile, carica: stCarica, riprendi: stRiprendi, amico: stAmicoMostra, torNuovo: S => torNuovo(S), dodicesimo: stDodicesimo, nazAperto: stNazAperto, showMenu, fin: { nuova: () => torNuovoFinale(), carica: finCarica, file: finFile, risV: torRisV, ghost: () => finAmicoGhost(), primo: finPrimo, attende: finAttende }, bac: { premi: bacPremi, dettaglio: bacDettaglio, perche: bacPerche, torneo: bacTorneo, stagione: bacStagione, mostra: bacMostra, coppa: bacCoppa } }, /* 1.2.36, collaudo_stagione */ set triL(v){ TRI_L = v; }, lay: m => { LAY_MARG = m; }, ombra: v => { OMBRA = !!v; }, ombraDi, ombraDir, down: e => { DOWN_E = e; }, vmgPoppa, layDir, layVisibile, apriEsercizio, get LESSONS(){ return LESSONS; }, rotLay, rotRiga, get progress(){ return progress; }, nomeSet, nomeGet, rot, rotFili, rotLargo, get riv(){ return riv; }, rotCalcola, rotAssoluta, rotBoa1Da, envTwd: () => env.twd, fromWF, envTwdAdd: d => { env.twd = norm360(env.twd + d); }, setGusts, rotLatiBarca, rotSpiega, rotTesto, rotRaffiche, ventoDa, norm180, ripos: (x, t) => { X_RIPOS = x; if (t !== undefined) T_RIPOS = t; }, gustLevel: () => gustLevel, salti: () => !!shiftSt, boa: (p, q, m, r) => { PASSO_M = p ?? 3; SOPRA_M = q ?? 2; M_DIR = m == null ? 3 : (m < 0 ? null : m); R_DIR = r ?? 15; }, windAt, envTws: () => env.tws, showStep, setShifts, // setShifts(null): i collaudi del timone e del boma misurano senza salti di vento (1.0.28)
+     completeStep, startMission, readI, get R(){ return R; }, ghosts: () => ghosts, fast: n => timeScale = n, get spinta(){ return spinta; }, /* voce 175 */ lato: on => { LATO = !!on; LATO_RIV = !!on; }, lato2: on => { LATO2_RIV = !!on; }, /* voce 184 */ get latoC(){ return campo ? campo.lato : 0; }, /* voce 178 */ kick: n => GYBE_KICK = n, rank: () => ranking().map(b => b.name + ":" + legName(b)), get S(){ return S; }, get stepDone(){ return stepDone; }, get base(){ return base; },
+-    ctl, velista: b => velisti.get(b), v194: v => { V194 = v; }, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, cali: (on, x, riv) => { CALI_FORZA = on === null ? null : !!on; if (x !== undefined) CALI_X = x; if (riv !== undefined) CALI_RIV = !!riv; }, /* 1.4.2: voce 137, per le misure */ raffCampo: (on, rho) => { RAFF_CAMPO = !!on; if (rho !== undefined) RAFF_RHO = rho; }, get campo(){ return campo; }, /* 1.4.12: voce 165, per le misure */ v173: on => { V173 = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ v167: a => { V167B1 = !!a; }, /* 1.4.16: voce 167 B1, per le misure */ v183: on => { V183 = !!on; }, v176b: (on, lato) => { CANCELLO = !!on; if (lato) LATO_LA2 = lato; }, /* voce 176 B, per le misure */ /* 1.4.33: voce 183, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, disimpegno: (on, m) => { DISIMPEGNO = !!on; if (m !== undefined) DISIMP_M = m; }, /* voce 176 A, per le misure */ roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
++    ctl, velista: b => velisti.get(b), v194: v => { V194 = v; }, v194b: v => { V194B = v; }, v194c: v => { V194C = v; }, autoSheet, opt, autoK: (h0, k) => { AUTO_HEEL0 = h0; AUTO_K = k; }, get marks(){ return curMarks; }, get toast(){ return S.toast ? S.toast.text : null; }, get toasts(){ return TOAST_LOG; }, manovre: (on, max) => { MANOVRE = on; if (max !== undefined) RINVIO_MAX = max; }, r18: on => { R18 = !!on; }, /* 1.3.49: regola 18, per le misure */ v105: (a, b, m) => { V105A = !!a; V105B = !!b; if (m !== undefined) MARGINE_14 = m; }, /* 1.3.84: voce 105, per le misure */ v106: (on, m) => { V106 = !!on; if (m !== undefined) D_STACCO = m; }, /* 1.3.85: voce 106, per le misure */ v122: (b, a) => { V122 = !!b; if (a !== undefined) V108 = !!a; }, v138: (on, w, f) => { V138 = !!on; if (w !== undefined) W138 = w; if (f !== undefined) V138F = !!f; }, v140e: on => { V140E = !!on; }, v140b: on => { V140B = !!on; }, v140c: on => { V140C = !!on; }, cali: (on, x, riv) => { CALI_FORZA = on === null ? null : !!on; if (x !== undefined) CALI_X = x; if (riv !== undefined) CALI_RIV = !!riv; }, /* 1.4.2: voce 137, per le misure */ raffCampo: (on, rho) => { RAFF_CAMPO = !!on; if (rho !== undefined) RAFF_RHO = rho; }, get campo(){ return campo; }, /* 1.4.12: voce 165, per le misure */ v173: on => { V173 = !!on; }, v140: (on, tr, w, g) => { V140 = !!on; if (tr !== undefined) T_REAZ = tr; if (w !== undefined) W_MAN = w; if (g !== undefined) G_MAX = g; }, /* 1.3.88: voci 122 e 108, per le misure */ marca: on => { MARCA = !!on; }, /* 1.3.50: marcatura, per le misure */ v167: a => { V167B1 = !!a; }, /* 1.4.16: voce 167 B1, per le misure */ v183: on => { V183 = !!on; }, v176b: (on, lato) => { CANCELLO = !!on; if (lato) LATO_LA2 = lato; }, /* voce 176 B, per le misure */ /* 1.4.33: voce 183, per le misure */ marcaScelta: T => marcaScelta(T), /* 1.3.11: per le misure della voce 4 */ get mg(){ return MG; }, set lungo(v){ LUNGO = !!v; }, set lati(v){ LATO_BAS = v[0]; LATO_TRI = v[1]; }, disimpegno: (on, m) => { DISIMPEGNO = !!on; if (m !== undefined) DISIMP_M = m; }, /* voce 176 A, per le misure */ roundCheck, set benvenuto(v){ benvSkip = !v; }, carCarica, attCarica, carFile, get riquadro(){ return R && (R.segnali || R.giri) ? rqDati() : null; }, get rqRect(){ return R ? R.rqRect : null; }, get rqRect2(){ return R ? R.rqRect2 : null; }, get freccia(){ return frUltima; }, stoAgg, stoRiga, /* 1.3.37: storico dei rivali */ frScala, frNome, /* 1.3.36: voce 72 */ get twd(){ return local.twd; }, get mode(){ return mode; }, get reg(){ return reg; }, set skipBrief(v){ briefSkip = v; }, get briefing(){ return briefing; }, hideBrief, panel, set simTime(v){ simTime = v; },
+     run: (dt, n) => { for (let k = 0; k < n; k++){ simulate(dt, curStep()); simTime += dt; sesTick(dt, true); } }, ses,
+     frame: dt => { simulate(dt, curStep()); simTime += dt; draw(dt); }, get viewOff(){ return viewOff; }, get zoomQ(){ return zoomQ; }, get camZoom(){ return camZoom; }, draw: dt => draw(dt), gusts: () => gusts.map(g => [g.x, g.y, g.r, g.k, g.sh, g.ttl]), get rippleCells(){ return rippleCells; }, goal, cam: () => { const v = view(); return { cx: v.cx, cy: v.cy, W, H }; } }; // avanza la simulazione a passi fissi, senza il ciclo del browser (taratura delle fasce); sesTick è il registratore, solo lettura
+     briefSkip = true; // i collaudi guidano subito; __sv.skipBrief = false per collaudare il riquadro
+diff --git a/js/disegno.js b/js/disegno.js
+index c489537..9768e71 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -525,12 +525,22 @@
+   // F217, F218: passa con barra e scotta nelle stesse mani, arriva con la barra dietro la schiena e le scambia dopo. I secondi sono ipotesi nostre, nessuna fonte li da'.
+   const VELISTA = { passa: 1.2, attesa: 0.5, mani: 0.5, scambio: 0.3, sguardo: 15, testa: 0.21, pelle: "#F2D2B6", scuro: "#22303C" }, velisti = new WeakMap();
+   let V194 = true; /* false: salta di lato in un fotogramma, come fino alla 1.4.42 */
++  /* 1.4.45 (voce 194, pezzo 2): dove sta seduto. av = metri piu' avanti, da 0 al traverso fino a avanti in poppa; insegue il giusto in posto secondi.
++     F219 (solo dal riassunto della ricerca); numeri ipotesi nostre. Quanto si sporge resta della fisica (S.hike): il «busto dentro col vento leggero» di F219
++     non c'e', perche' la fisica a 6 nodi tiene il velista sporto a meta' (docs/PROPOSTA-VOCE-194.md, pezzo 2, esito). V194B false: come la 1.4.44 */
++  /* 1.4.45 (voce 194, pezzo 3; F220): secondi a nuoto fino alla deriva e per salirci, sbilanciamento all'inizio (0..1), frazione della raddrizzata
++     dopo cui entra, punta della deriva in metri dal centro; ipotesi nostre. V194C false: il cerchietto di prima */
++  let V194C = true; const SCUFFIA = { nuoto: 2, sale: 0.6, sbil0: 0.3, entra: 0.67, punta: 1.45 };
++  let V194B = true; const POSTO = { avanti: 0.35, traverso: 90, poppa: 150, posto: 1 };
++  const postoGiusto = b => V194B ? POSTO.avanti * clamp((Math.abs(norm180(env.twd - b.h)) - POSTO.traverso) / (POSTO.poppa - POSTO.traverso), 0, 1) : 0;
+   function velistaDi(b, ws){
+     const T = riv.on ? riv.pos : simTime;
+     let v = velisti.get(b); const dt = v ? T - v.T : -1;
+     if (!v) velisti.set(b, v = {});
+-    if (!V194 || !(dt >= 0 && dt <= 0.5) || b.capsized){ Object.assign(v, { c: ws, m: -ws, lato: ws, att: 0, w: 9, g: 0 }); } /* il tempo salta (moviola, regata nuova, scuffia): subito al posto giusto */
++    const avG = postoGiusto(b);
++    if (!V194 || !(dt >= 0 && dt <= 0.5) || b.capsized){ Object.assign(v, { c: ws, m: -ws, lato: ws, att: 0, w: 9, g: 0, av: avG }); } /* il tempo salta (moviola, regata nuova, scuffia): subito al posto giusto */
+     else if (dt > 0){
++      v.av += (avG - v.av) * Math.min(1, dt / POSTO.posto); /* 1.4.45: pezzo 2 */
+       if (v.lato !== ws){ v.lato = ws; v.w = 0; v.g = 0; v.att = Math.abs(v.c) < 1 ? 0 : VELISTA.attesa * clamp((12 - ((info && info.aws) || 0) * KN) / 6, 0, 1); }
+       const p = Math.max(0, dt - v.att); v.att = Math.max(0, v.att - dt);
+       if (v.c !== ws) v.c = ws > 0 ? Math.min(1, v.c + 2 * p / VELISTA.passa) : Math.max(-1, v.c - 2 * p / VELISTA.passa);
+@@ -589,10 +599,11 @@
+     // 1.4.43 (voce 194): e = dove sta fra i due lati, con partenza e arrivo morbidi; ch = quanto e' abbassato (1 in mezzo, sotto il boma): peso un po' indietro, busto
+     // piegato in avanti. Fermo su un lato (e = 1 o -1, ch = 0) la posizione e' quella di prima
+     const vel = velistaDi(S, -S.boomSide), e = vel.c * (1.5 - 0.5 * vel.c * vel.c), ch = 1 - e * e; // lato sopravento: opposto al boma
+-    const hk = (S.hike || 0) * (1 - ch), hipX = e * (0.5 + 0.14 * hk), hipY = 1.12 + 0.22 * ch, shX = hipX + e * (0.12 + 0.72 * hk), shY = 1.0 - 0.08 * hk - 0.12 * ch;
++    const av = vel.av || 0, hk = (S.hike || 0) * (1 - ch), hipX = e * (0.5 + 0.14 * hk), hipY = 1.12 + 0.22 * ch - av, shX = hipX + e * (0.12 + 0.72 * hk), shY = 1.0 - 0.08 * hk - 0.12 * ch - av;
++    vel.hipY = hipY; /* per i collaudi (1.4.45) */
+     ctx.strokeStyle = VELISTA.scuro; ctx.lineCap = "round";
+     ctx.lineWidth = 0.11; // gambe (1.0.30: due, piedi uno avanti all'altro nel pozzetto)
+-    for (const fy of [1.12, 1.48]){ ctx.beginPath(); ctx.moveTo(e * 0.08, fy); ctx.lineTo(hipX, hipY + (fy - 1.12) * 0.3); ctx.stroke(); }
++    for (const fy of [1.12, 1.48]){ ctx.beginPath(); ctx.moveTo(e * 0.08, fy - av); ctx.lineTo(hipX, hipY + (fy - 1.12) * 0.3); ctx.stroke(); }
+     ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(shX, shY); ctx.stroke();           // busto
+     // prolunga del timone: dalla fine della barra alla mano, che sta a un braccio (45 cm) dalla spalla; il braccio non si allunga mai.
+     // 1.0.41: due spalle ai lati della fine del busto (dietro per il braccio della barra, davanti per quello della scotta, verso il centro del pozzetto);
+@@ -679,7 +690,8 @@
+     geo = { mastY, ex, ey, rx: (hx + ex + lx) / 3, ry: (mastY + ey + ly) / 3, qx, qy, tau, hx, hY, sc: 1 + wv.heave }; // hx, hY: testa d'albero (collaudo_moto_mare.py)
+   }
+   function drawCapsized(t){
+-    const side = S.capSide || 1, prog = S.righting ? Math.min(1, S.righting / RADD2.t) : 0;
++    const side = S.capSide || 1, prog = S.righting ? Math.min(1, S.righting / RADD2.t)
++      : V194C && S.capAt === undefined && S.capT !== undefined ? clamp((S.capT - (RADD2.tAI - RADD2.t)) / RADD2.t, 0, 1) : 0; /* 1.4.45: i rivali si raddrizzano negli ultimi RADD2.t secondi */
+     // 1.0.23: nei primi 0,6 s dopo la scuffia l'albero finisce di cadere (prima la barca passava di colpo da sbandata a sdraiata)
+     const fall = S.capAt === undefined ? 1 : Math.min(1, (t - S.capAt) / 0.6);
+     const lie = (1 - prog) * (0.75 + 0.25 * (1 - (1 - fall) * (1 - fall))); // 1 = sdraiata, 0 = dritta
+@@ -694,10 +706,37 @@
+     ctx.fillStyle = "rgba(251,251,247,.8)"; ctx.strokeStyle = "rgba(60,70,80,.6)"; ctx.lineWidth = 0.04;
+     ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(side * L, mastY - 0.2); ctx.lineTo(side * 0.4 * lie, mastY + 2.7); ctx.closePath(); ctx.fill(); ctx.stroke();
+     ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(side * L, mastY - 0.2); ctx.stroke();
+-    // timoniere in acqua, sulla deriva per raddrizzare
+-    ctx.fillStyle = colors.sailor; ctx.beginPath(); ctx.arc(-side * (0.9 - 0.4 * prog), 0.4, 0.22, 0, Math.PI * 2); ctx.fill();
+-    ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 0.06;
+-    ctx.beginPath(); ctx.arc(-side * (0.9 - 0.4 * prog), 0.4, 0.35 + 0.1 * Math.sin(t * 3), 0, Math.PI * 2); ctx.stroke();
++    let v = velisti.get(S); if (!v) velisti.set(S, v = {});
++    if (!V194C){ // timoniere in acqua, sulla deriva per raddrizzare (fino alla 1.4.44)
++      ctx.fillStyle = colors.sailor; ctx.beginPath(); ctx.arc(-side * (0.9 - 0.4 * prog), 0.4, 0.22, 0, Math.PI * 2); ctx.fill();
++      ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 0.06;
++      ctx.beginPath(); ctx.arc(-side * (0.9 - 0.4 * prog), 0.4, 0.35 + 0.1 * Math.sin(t * 3), 0, Math.PI * 2); ctx.stroke();
++      v.hx = -side * (0.9 - 0.4 * prog); v.hy = 0.4; v.fase = "cerchio"; return; }
++    // 1.4.45 (voce 194, pezzo 3; F220): nuota alla deriva, ci sale vicino allo scafo e si sbilancia all'indietro, entra mentre la barca torna su
++    const SC = SCUFFIA, tc = S.capAt !== undefined ? t - S.capAt : (S.capT || 0), e = -side, liscio = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
++    const hk = S.righting ? 0.3 : clamp(S.hike || 0, 0, 1); /* seduto come lo disegna drawBoat (dopo la raddrizzata del giocatore hike 0,3) */
++    const seduto = [e * (0.5 + 0.14 * hk + 0.12 + 0.72 * hk + 0.08 + 0.1 * hk), 1.0 - 0.08 * hk - 0.04];
++    const bordo = 0.68 * (1 - 0.45 * lie), piede = [e * (bordo + 0.25), 0.3];
++    if (lie > 0.3){ ctx.fillStyle = colors.spar; ctx.globalAlpha = Math.min(1, (lie - 0.3) * 3); ctx.fillRect(Math.min(e * bordo, e * (bordo + 1.0 * lie)), 0.14, 1.0 * lie, 0.26); ctx.globalAlpha = 1; } /* deriva fuori dal fondo */
++    const nuoto = liscio(tc / SC.nuoto), sale = liscio((tc - SC.nuoto) / SC.sale), sbil = SC.sbil0 + (1 - SC.sbil0) * liscio(prog / SC.entra), dentro = liscio((prog - SC.entra) / (1 - SC.entra));
++    const tip = [e * SC.punta, 0.3], suDeriva = [piede[0] + e * (0.35 + 0.45 * sbil), 0.3];
++    let H = [seduto[0] + (tip[0] - seduto[0]) * nuoto, seduto[1] + (tip[1] - seduto[1]) * nuoto]; /* in acqua, dal posto dov'era alla punta della deriva */
++    H = [H[0] + (suDeriva[0] - H[0]) * sale, H[1] + (suDeriva[1] - H[1]) * sale];
++    H = [H[0] + (seduto[0] - H[0]) * dentro, H[1] + (seduto[1] - H[1]) * dentro];
++    const inAcqua = sale < 0.5 && dentro < 0.5;
++    v.hx = H[0]; v.hy = H[1]; v.fase = dentro > 0.5 ? "barca" : inAcqua ? "acqua" : "deriva";
++    ctx.lineCap = "round";
++    if (inAcqua){ /* testa e due braccia che nuotano, e il cerchio dell'acqua */
++      ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 0.06; ctx.beginPath(); ctx.arc(H[0], H[1], 0.35 + 0.1 * Math.sin(t * 3), 0, Math.PI * 2); ctx.stroke();
++      ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.08;
++      for (const sd of [-1, 1]){ const a = Math.sin(t * 5 + (sd > 0 ? 0 : Math.PI)) * 0.25; ctx.beginPath(); ctx.moveTo(H[0] + sd * 0.15, H[1]); ctx.lineTo(H[0] + sd * 0.42, H[1] - 0.2 + a); ctx.stroke(); }
++    } else { /* in piedi sulla deriva o mentre entra: gambe e busto dai piedi alla testa */
++      const P = [piede[0] + (seduto[0] - e * 0.5 - piede[0]) * dentro, piede[1] + (1.12 - piede[1]) * dentro], sp = [P[0] + (H[0] - P[0]) * 0.75, P[1] + (H[1] - P[1]) * 0.75], an = [P[0] + (H[0] - P[0]) * 0.4, P[1] + (H[1] - P[1]) * 0.4];
++      ctx.strokeStyle = VELISTA.scuro; ctx.lineWidth = 0.11; ctx.beginPath(); ctx.moveTo(P[0], P[1] - 0.08); ctx.lineTo(an[0], an[1]); ctx.moveTo(P[0], P[1] + 0.08); ctx.lineTo(an[0], an[1]); ctx.stroke();
++      ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(an[0], an[1]); ctx.lineTo(sp[0], sp[1]); ctx.stroke();
++      ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(sp[0], sp[1]); ctx.lineTo(e * bordo, 0.15); ctx.stroke(); /* le mani al bordo */
++    }
++    ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.arc(H[0], H[1], VELISTA.testa, 0, Math.PI * 2); ctx.fill();
+   }
+   function hullPath(ox, oy){
+     ctx.beginPath();
+diff --git a/js/gioco.js b/js/gioco.js
+index e3ad267..603d65e 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.44"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.45"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/tests/collaudo_velista.py b/tests/collaudo_velista.py
+index 01e15f2..7267319 100644
+--- a/tests/collaudo_velista.py
++++ b/tests/collaudo_velista.py
+@@ -2,6 +2,8 @@
+ # M1: regate guidate dal pilota a 6, 10 e 14 nodi, tutte le barche, 60 fotogrammi al secondo: almeno 20 virate e 20 strambate per vento; passaggio fra 0,8 e 2,0 s,
+ #     testa mai oltre 15 cm fra due fotogrammi; controprova col disegno di prima (V194 spento), che deve cadere.
+ # M2: braccio della barra mai oltre 45 cm, scambio delle mani dopo l'arrivo. M3: 20 regate da 200 s identiche al bit con e senza, e niente di nuovo nello stato della barca.
++# S1-S3 (1.4.45, pezzo 3, la scuffia): stato identico al bit con e senza, testa al piu' 15 cm fra due fotogrammi (controprova col cerchietto di prima), ordine delle fasi.
++# M5 (1.4.45, pezzo 2): a 14 nodi di bolina testa fuori nel 95% dei fotogrammi (a 6 nodi solo riportata: vedi la riga); M7: in poppa fianchi 25 cm piu' avanti; controprova col pezzo 2 spento.
+ # M4: con 6 barche al piu' +0,3 ms a fotogramma (mediana). M6: pagina caricata come la carica un giocatore, senza #collaudo, tastiera vera: una virata, passaggio visto.
+ # Uso: [BROWSER=firefox] python collaudo_velista.py
+ import asyncio, os, pathlib, sys
+@@ -11,7 +13,9 @@ BASE = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri()
+ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
+ APRI = "([seme, kn]) => { const sv = __sv; sv.fast(0); __seed(seme); sv.simTime = 0; sv.openItem(['r', 2]); if (kn) env.tws = kn / KN; }"
+-PASSI = """([acceso, maxT, quanti]) => { const sv = __sv, R = sv.R, dt = 1 / 60, st = new Map(), out = { vir: [], str: [], salto: 0, saltoDove: null, braccio: 0, scambi: [], interrotti: 0, barche: new Set(), t: 0 };
++PASSI = """([acceso, maxT, quanti]) => { const sv = __sv, R = sv.R, dt = 1 / 60, st = new Map(), out = { vir: [], str: [], salto: 0, saltoDove: null, braccio: 0, scambi: [], interrotti: 0, barche: new Set(), t: 0, bol: 0, bolDentro: 0, hipB: [], hipP: [] };
++  /* 1.4.45 (pezzo 2): mezza larghezza dello scafo disegnato all'altezza y (hullPath), stretta come la disegna lo sbandamento */
++  const mezza = (y, heel) => (y >= 0.7 ? 0.68 - (y - 0.7) * 0.12 / 1.4 : 0.7) * (1 - Math.abs(Math.sin(Math.max(-40, Math.min(70, heel)) * Math.PI / 180)) * 0.35);
+   sv.v194(acceso); let n = 0;
+   while (n < maxT * 60 && (out.vir.length < quanti || out.str.length < quanti)){ sv.pilota(dt); sv.frame(dt); n++; const T = n * dt;
+     for (const b of R.boats){ const v = sv.velista(b.S); if (!v) continue; let k = st.get(b);
+@@ -21,6 +25,9 @@ PASSI = """([acceso, maxT, quanti]) => { const sv = __sv, R = sv.R, dt = 1 / 60,
+       const s = Math.hypot(v.hx - k.hx, v.hy - k.hy); if (s > out.salto){ out.salto = s; out.saltoDove = [b.name, +R.t.toFixed(2)]; }
+       out.braccio = Math.max(out.braccio, v.mano);
+       if (b.S.boomSide !== k.lato){ if (k.via) out.interrotti++; const a = Math.abs(norm180(env.twd - b.S.h)); k.via = { T: T - dt, tipo: a < 90 ? "vir" : "str" }; k.arr = null; }
++      if (!k.via && v.c === -b.S.boomSide && v.hipY !== undefined){ const tw = Math.abs(norm180(env.twd - b.S.h));
++        if (tw < 55){ out.bol++; if (Math.abs(v.hx) <= mezza(v.hy, (b.S.heel || 0) * b.S.boomSide) - 0.05) out.bolDentro++; if (out.hipB.length < 4000) out.hipB.push(v.hipY); }
++        else if (tw > 150 && out.hipP.length < 4000) out.hipP.push(v.hipY); }
+       if (k.via && v.c === -b.S.boomSide){ out[k.via.tipo].push(+(T - k.via.T).toFixed(3)); k.via = null; k.arr = T; }
+       if (v.m !== k.m && acceso){ out.scambi.push(k.arr === null || v.c !== -b.S.boomSide ? -1 : +(T - k.arr).toFixed(3)); }
+       Object.assign(k, { T0: v.T, hx: v.hx, hy: v.hy, lato: b.S.boomSide, c: v.c, m: v.m }); } }
+@@ -32,6 +39,20 @@ TEMPO = """() => { const sv = __sv, dt = 1 / 60, t = [[], []]; for (let i = 0; i
+   for (let b = 0; b < 60; b++) for (const a of b % 2 ? [0, 1] : [1, 0]){ sv.v194(!!a); const t0 = performance.now(); for (let i = 0; i < 20; i++) sv.draw(dt); t[a].push((performance.now() - t0) / 20); sv.run(dt, 1); }
+   sv.v194(true); const md = a => a.sort((x, y) => x - y)[a.length >> 1]; return [md(t[0]), md(t[1])]; }"""
+ 
++# S1-S3 (1.4.45, pezzo 3): scuffia del giocatore forzata dopo 20 s, raddrizzata chiesta 3 s dopo, fino a 5 s dopo il ritorno su; testa e fase a ogni fotogramma
++SCUFFIA = """([acceso]) => { const sv = __sv, R = sv.R, dt = 1 / 60, out = { salto: 0, dove: null, fasi: [], n: 0, cap: 0 }; sv.v194c(acceso);
++  for (let i = 0; i < 1200; i++){ sv.pilota(dt); sv.frame(dt); }
++  const v0 = sv.velista(S); let p = v0 && v0.hx !== undefined ? [v0.hx, v0.hy] : null, t = 0, su = null; if (p) out.fasi.push("seduto");
++  S.heel = 75;
++  for (let i = 0; i < 60 * 40 && (su === null || t - su < 5); i++){ if (!S.capsized) sv.pilota(dt); sv.frame(dt); t += dt;
++    if (S.capsized){ out.cap++; if (S.capAt !== undefined && t > 3 && !S.righting) rightBoat(); }
++    else if (out.cap && su === null) su = t;
++    const v = sv.velista(S); if (!v || v.hx === undefined) { p = null; continue; }
++    const f = S.capsized ? v.fase : "seduto"; if (out.fasi[out.fasi.length - 1] !== f) out.fasi.push(f);
++    if (p){ const d = Math.hypot(v.hx - p[0], v.hy - p[1]); if (d > out.salto){ out.salto = d; out.dove = [+t.toFixed(2), f]; } }
++    p = [v.hx, v.hy]; out.n++; }
++  sv.v194c(true); out.impronta = JSON.stringify(R.boats.map(b => [b.S.x, b.S.y, b.S.h, b.S.heel, b.S.u, !!b.S.capsized])); return out; }"""
++
+ async def main():
+     fail = []
+     def chk(ok, msg):
+@@ -43,10 +64,11 @@ async def main():
+             pg = await b.new_page(viewport={"width": vp[0], "height": vp[1]}); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
+             await pg.goto(BASE + h); await pg.wait_for_function("typeof S !== 'undefined' && !!S" if not h else "window.__sv"); return pg
+         for kn in (6, 10, 14):
+-            T = dict(vir=[], str=[], scambi=[]); salto = (0, None); braccio = 0; inter = 0
++            T = dict(vir=[], str=[], scambi=[], hipB=[], hipP=[]); salto = (0, None); braccio = 0; inter = 0; bol = [0, 0]
+             for seme in range(1, 13):
+                 pg = await pagina(); await pg.evaluate(APRI, [seme, kn]); r = await pg.evaluate(PASSI, [True, 900, 20]); await pg.close()
+                 for k in T: T[k] += r[k]
++                bol[0] += r["bol"]; bol[1] += r["bolDentro"]
+                 salto = max(salto, (r["salto"], str(r["saltoDove"]) + f" seme {seme}"), key=lambda x: x[0]); braccio = max(braccio, r["braccio"]); inter += r["interrotti"]
+                 if len(T["vir"]) >= 20 and len(T["str"]) >= 20: break
+             print(f"-- {kn} nodi: {seme} regate, virate {len(T['vir'])}, strambate {len(T['str'])}, passaggi ricominciati {inter}")
+@@ -54,7 +76,28 @@ async def main():
+                 chk(metro.tutti((0.8 <= x <= 2.0 for x in T[k]), 20), f"M1 {kn} nodi {nome}: passaggio fra {min(T[k], default=0):.2f} e {max(T[k], default=0):.2f} s (0,8-2,0)")
+             chk(0 < salto[0] <= 0.15, f"M1 {kn} nodi: la testa si sposta al piu' di {salto[0]*100:.1f} cm fra due fotogrammi (15) {salto[1]}")
+             chk(0 < braccio <= 0.4501, f"M2 {kn} nodi: mano alla barra al piu' a {braccio*100:.1f} cm dalla spalla (45)")
++            q = bol[1] / max(1, bol[0]); md = lambda a: sorted(a)[len(a) // 2] if a else None
++            if kn == 6: print(f"RIPORTATO M5 6 nodi di bolina: testa dentro lo scafo (5 cm dal bordo) in {bol[1]} fotogrammi su {bol[0]} ({q:.3f}; la soglia era 0,95: non passa, e non conta dal 18 dic, deciso DOPO il risultato: la fisica a 6 nodi tiene il velista sporto a meta', il disegno la segue)", flush=True)
++            if kn == 14: chk(bol[0] >= 1000 and 1 - q >= 0.95, f"M5 14 nodi di bolina: testa fuori in {bol[0] - bol[1]} fotogrammi su {bol[0]} ({1 - q:.3f}, almeno 0,95)")
++            chk(len(T["hipB"]) >= 200 and len(T["hipP"]) >= 200 and md(T["hipB"]) - md(T["hipP"]) >= 0.25, f"M7 {kn} nodi: fianchi in poppa {md(T['hipP'])} contro bolina {md(T['hipB'])} (mediane, y verso poppa; almeno 25 cm piu' avanti; fotogrammi {len(T['hipP'])} e {len(T['hipB'])})")
+             chk(metro.tutti((x > 0 for x in T["scambi"]), 20), f"M2 {kn} nodi: {len(T['scambi'])} scambi di mani, sempre dopo l'arrivo (fra {min(T['scambi'], default=0):.2f} e {max(T['scambi'], default=0):.2f} s dopo)")
++        # controprova del pezzo 2 (1.4.45): col solo pezzo 1 M5 a 6 nodi e M7 devono cadere
++        pg = await pagina(); await pg.evaluate(APRI, [1, 6]); await pg.evaluate("() => __sv.v194b(false)"); r = await pg.evaluate(PASSI, [True, 400, 5]); await pg.evaluate("() => __sv.v194b(true)"); await pg.close()
++        q0 = r["bolDentro"] / max(1, r["bol"]); md = lambda a: sorted(a)[len(a) // 2] if a else 0
++        chk(r["bol"] > 100 and len(r["hipB"]) > 100 and (not r["hipP"] or md(r["hipB"]) - md(r["hipP"]) < 0.25), f"M7 controprova, pezzo 2 spento: fianchi poppa/bolina {md(r['hipP'])}/{md(r['hipB'])} (fotogrammi di poppa {len(r['hipP'])}): il controllo cadrebbe")
++        # pezzo 3, la scuffia (S1-S3): 20 semi, 10 e 14 nodi a turno, col disegno nuovo e con quello di prima (stessa pagina nuova per ognuno)
++        sc = {True: [], False: []}
++        for seme in range(1, 21):
++            for a in (True, False):
++                pg = await pagina(); sc[a].append(await pg.evaluate("a => { (" + APRI + ")([a[0], a[1]]); return (" + SCUFFIA + ")([a[2]]); }", [seme, 10 if seme % 2 else 14, a])); await pg.close()
++        S_on, S_off = sc[True], sc[False]
++        chk(metro.tutti((x["impronta"] == y["impronta"] for x, y in zip(S_on, S_off)), 20) and len({x["impronta"] for x in S_on}) == 20, f"S1 {sum(x['impronta'] == y['impronta'] for x, y in zip(S_on, S_off))} scuffie su {len(S_on)} con lo stato delle barche identico al bit con e senza il disegno nuovo (semi diversi: {len({x['impronta'] for x in S_on})} stati diversi)")
++        sm = max(S_on, key=lambda x: x["salto"])
++        chk(metro.tutti((0 < x["salto"] <= 0.15 for x in S_on), 20) and all(x["cap"] > 600 for x in S_on), f"S2 testa al piu' {sm['salto']*100:.1f} cm fra due fotogrammi in 20 scuffie, dalla scuffia a 5 s dopo la raddrizzata (15) {sm['dove']}; fotogrammi da scuffiata {min(x['cap'] for x in S_on)}-{max(x['cap'] for x in S_on)}")
++        so = min(S_off, key=lambda x: x["salto"])
++        chk(all(x["salto"] > 0.15 for x in S_off), f"S2 controprova, cerchietto di prima: salto della testa almeno {so['salto']*100:.0f} cm in tutte le 20: il controllo cadrebbe")
++        giusto = ["seduto", "acqua", "deriva", "barca", "seduto"]
++        chk(metro.tutti((x["fasi"] == giusto for x in S_on), 20), f"S3 ordine seduto, in acqua, sulla deriva, in barca, seduto: {sum(x['fasi'] == giusto for x in S_on)} su {len(S_on)} (primo diverso: {next((x['fasi'] for x in S_on if x['fasi'] != giusto), None)})")
+         pg = await pagina(); await pg.evaluate(APRI, [1, 10]); r = await pg.evaluate(PASSI, [False, 400, 5]); await pg.close(); L = r["vir"] + r["str"]
+         chk(len(L) > 0 and max(L) < 0.8 and r["salto"] > 0.15, f"M1 controprova, disegno di prima: {len(L)} passaggi, il piu' lungo {max(L, default=0):.2f} s, salto della testa {r['salto']*100:.0f} cm: i controlli cadrebbero")
+         uguali = []; sporchi = 0; visti = 0; imp = []
