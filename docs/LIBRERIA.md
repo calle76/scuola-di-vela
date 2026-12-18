@@ -56,3 +56,5 @@
 | --- | --- | --- | --- |
 | Masuyama e altri, *帆走工学* (Kaibundo), cap. 4.6 «Le vele del 470» | libro (giapponese) | Galleria del vento del 470 più recente, randa e fiocco | ricerca del 15 dic |
 | Y. Tahara, Y. Masuyama e altri, «Sail Performance Analysis of Sailing Yachts by Numerical Calculations and Experiments» (2012) | rete (IntechOpen, libero): da leggere | Forze e forma delle vele misurate in mare e calcolate | F4, ricerca del 15 dic |
+| Chalmers, «Wind-Tunnel Investigation of the ILCA 7 MKII Sail in Downwind Conditions» (2024-2025), con i dati pubblici; https://research.chalmers.se/publication/546299 | rete (testo e dati liberi): da leggere | Vela di una deriva in poppa, misurata con molte regolazioni: seconda fonte per la forza di una vela in stallo (193 P6, la «lastra» con CN 1,2). Non c'è il fiocco | ricerca del 18 dic |
+| Ombra della randa sul fiocco in poppa, su una deriva | da cercare | Oggi solo F214 (fiocco coperto ancora al 46% a 160°) contro F215 (ORC, barche a chiglia: 0 da 150°); serve una seconda fonte prima di scegliere (193 P6) | ricerca del 18 dic |
