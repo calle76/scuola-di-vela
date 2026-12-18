@@ -43,3 +43,29 @@ Per le barche dopo, in proporzione (Mondiale giovanile, 35 : 30 : 25): Fiocco ci
 | Q4 | Contatti per regata, barche fuori tempo | non oltre +10% di oggi; fuori tempo non oltre 0,5% |
 
 Lunghezza scelta su altri semi (191301-191400) fra 360, 400, 440 e 480 m per ogni vento. **Rischio:** il lato più ventoso delle giornate leggere (voce 178) è tarato sui lati di oggi: da ricontrollare.
+
+## Esito di P1 (18 dicembre 2026)
+
+**Scelta** sui semi 191301-191400 (giro 50231531134, 800 regate, 0 errori), primo mediano in minuti:
+
+| vento | 360 m | 400 m | 440 m | 480 m (oggi) |
+| --- | --- | --- | --- | --- |
+| 6 nodi | **20,3** | 22,3 | 23,8 | 25,9 |
+| 7 nodi | 18,1 | 19,6 | **21,2** | 23,0 |
+| 8 nodi | 16,6 | 18,0 | 19,6 | **20,9** |
+
+Con la regola scritta prima (il lato più lungo sotto 21,6): 6 nodi 360 m, 7 nodi 440 m, 8 nodi come oggi. Patch `sperimentale/voce-191/v1446.patch` (interruttore `V191`; corregge anche `collaudo_percorso_lungo.py` P2, che si aspettava sempre 573 m).
+
+**Conferma** sui semi 191001-191300, mai guardati (giri 50259671086 e 50259689196; 600 regate leggere e 120 forti per versione, 0 errori; il lato vero letto in ogni regata: 453, 533, 573 m):
+
+| # | gioco com'è | con la patch | soglia | |
+| --- | --- | --- | --- | --- |
+| Q1 primo mediano 6 / 7 / 8 nodi | 26,0 / 23,1 / 21,0 | **20,4 / 21,3 / 21,0** | 16-21,6 | sì |
+| Q2 10 e 12 nodi | | 120 su 120 identiche al bit | tutte | sì |
+| Q3 virate per bolina 6 / 7 nodi | 9,07 / 8,29 | 7,20 / 7,65 | al più −20% | **6 nodi −20,6%: no**; 7 nodi −7,7% sì |
+| Q4 contatti per regata 6 / 7 nodi | 0,385 / 0,360 | 0,295 / 0,330 | al più +10% | sì |
+| Q4 fuori tempo | 0 | 0 | al più 0,5% | sì |
+
+**Non passa per Q3 a 6 nodi, di 0,6 punti.** Detto, non deciso: la bolina è più corta del 25% e le virate calano del 20,6%, quindi le virate al metro crescono un poco (0,0189 → 0,0200); la soglia contava le virate per bolina e non al metro, e cambiarla adesso sarebbe cambiarla dopo il risultato. Decide Ale: (a) entra tutta, con Q3 a 6 nodi fuori dichiarato; (b) entra solo 7 nodi (440 m), 6 nodi resta a 480 m e 26 minuti; (c) 6 nodi a 400 m, da rimisurare (sui semi di scelta il primo ci mette 22,3 minuti: Q1 probabilmente no).
+
+Non misurato: il rischio della voce 178 (il lato più ventoso tarato sui lati di oggi) e i collaudi del gioco con la patch.
