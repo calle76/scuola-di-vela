@@ -81,3 +81,13 @@ Primo motore in movimento, `motore2_virata.js` (uscita `motore2_virata.txt`). È
 - **Seconda prova, P4 passa (6 su 6):** con la resistenza del timone di F212 (termine con il quadrato della barra, già nello scafo del banco) e la barra misurata in ogni virata di F4, il minimo è fra **2,01 e 2,47 nodi** (36-45% della velocità di prima; soglia 1,8-3,8) e la barca torna al 90% **in 6,3-7,8 s** (soglia 15).
 - **Cosa non convince:** (1) perde un po' più di F4 (36-45% contro 42-53%) e torna più in fretta (circa 7 s contro circa 10); (2) la virata veloce perde di più, come in una sola delle due figure di F4; (3) il termine del timone di F212 è tarato per barre piccole e qui arriva a 47°: metà del termine dà 3,46 nodi, tutto 2,13. Le ipotesi sulle vele e sull'acqua contano poco (1,88-2,29 nodi).
 - **P5 (fiocco a collo) resta da fare:** serve la rotazione della barca (inerzia e smorzamento), che questo motore non ha; con la prua imposta il momento del fiocco non cambia niente.
+
+## Esito, P5 (18 dicembre 2026, sera)
+
+Motore di P4 più la rotazione (`motore2_collo.js`, uscita `motore2_collo.txt`): il timone (F212) gira la barca, il fiocco aggiunge il suo momento (F216, tabella 14) finché il vento apparente è entro 15° dalla prua, e l'acqua frena la rotazione. Ipotesi nostre dichiarate nel file: inerzia 500 kg·m², scala del momento del fiocco (vento apparente × 12,7 m² × 4,7 m), timone al centro a 10° dalla bolina nuova. Lo smorzamento è tarato su **una** virata di F4 (la rossa, 3,4 s); le altre due servono da controllo.
+
+- **P5 passa, ma il criterio misura poco.** A collo si gira più in fretta in **20 coppie su 20** (soglia 18), con 0,46-0,56 s di guadagno su 3,2-3,7 s. Con la scala del solo fiocco (3,6 m²) il guadagno è 0,14 s. Il modello non ha nulla di casuale: qualunque momento nel verso giusto vince in tutte le coppie. **Lezione:** un criterio «quante volte vince» su un modello deterministico non può non passare; serviva una soglia sul guadagno (per esempio fra 0,2 e 1 s, se ci fosse una fonte).
+- **Cosa non convince:**
+  - lo smorzamento tarato è 4468, contro i 400 del gioco: undici volte tanto;
+  - i controlli vengono schiacciati: la virata blu dura 3,30 s contro 2,9, la verde 3,96 contro 5. Il modello rende la durata poco sensibile alla barra.
+  - La rotazione va rifatta prima di portarla nel gioco: smorzamento lineare più quadratico, oppure lo scarroccio durante la virata, che qui manca.

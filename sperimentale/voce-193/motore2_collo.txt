@@ -1,0 +1,27 @@
+Kq tarato sulla rossa: 4468 N·m·s² (il gioco: 400)
+  controllo rossa: da bolina a bolina 3.40 s (F4 3.4), minimo 2.47 nodi
+  controllo blu: da bolina a bolina 3.30 s (F4 2.9), minimo 1.75 nodi
+  controllo verde: da bolina a bolina 3.96 s (F4 5), minimo 3.00 nodi
+P5, 20 coppie: vento, barra | sbatte s | a collo s | guadagno s
+  6.15 m/s, 11°/s fino a 30° | 3.68 | 3.16 | 0.52
+  6.06 m/s, 12°/s fino a 30° | 3.65 | 3.15 | 0.50
+  6.49 m/s, 33°/s fino a 46° | 3.28 | 2.76 | 0.51
+  6.42 m/s, 23°/s fino a 38° | 3.27 | 2.80 | 0.47
+  6.96 m/s, 20°/s fino a 36° | 3.23 | 2.72 | 0.51
+  6.67 m/s, 12°/s fino a 30° | 3.58 | 3.03 | 0.55
+  6.66 m/s, 13°/s fino a 31° | 3.50 | 2.97 | 0.53
+  6.56 m/s, 26°/s fino a 41° | 3.25 | 2.76 | 0.49
+  6.08 m/s, 11°/s fino a 30° | 3.67 | 3.16 | 0.51
+  6.99 m/s, 21°/s fino a 37° | 3.21 | 2.70 | 0.51
+  6.39 m/s, 28°/s fino a 42° | 3.26 | 2.77 | 0.48
+  6.63 m/s, 20°/s fino a 36° | 3.29 | 2.81 | 0.48
+  6.10 m/s, 25°/s fino a 40° | 3.34 | 2.88 | 0.46
+  6.41 m/s, 10°/s fino a 29° | 3.72 | 3.16 | 0.56
+  6.40 m/s, 33°/s fino a 45° | 3.28 | 2.77 | 0.51
+  6.17 m/s, 25°/s fino a 40° | 3.33 | 2.87 | 0.46
+  6.10 m/s, 24°/s fino a 39° | 3.34 | 2.88 | 0.46
+  6.33 m/s, 32°/s fino a 45° | 3.28 | 2.78 | 0.50
+  6.08 m/s, 29°/s fino a 42° | 3.35 | 2.88 | 0.47
+  6.22 m/s, 21°/s fino a 37° | 3.36 | 2.90 | 0.46
+P5: a collo piu' in fretta in 20 coppie su 20 (soglia 18) -> PASSA; guadagno medio 0.50 s
+scala col solo fiocco (3,6 m²), virata rossa: 3.26 contro 3.12 s, guadagno 0.14 s
