@@ -1,0 +1,12 @@
+vento m/s | bolina a vele piene: prua, nodi, momento sbandante kgf·m | da alleggerire col trapezio (220) | senza trapezio, DELTA 0,7 / 0,9 / 1,1 m (164 / 148 / 132)
+3 | 42°, 3.63, 63 | no | no / no / no
+4 | 40°, 4.42, 106 | no | no / no / no
+5 | 36°, 4.90, 157 | no | no / sì / sì
+6 | 38°, 5.55, 215 | no | sì / sì / sì
+7 | 38°, 6.14, 287 | sì | sì / sì / sì
+8 | 56°, 10.03, 493 | sì | sì / sì / sì
+9 | 51°, 11.50, 617 | sì | sì / sì / sì
+10 | 58°, 54.78, 3099 | sì | sì / sì / sì
+col trapezio il primo vento da alleggerire: 7 m/s (soglia: piene a 6, da alleggerire a 8) -> sì
+senza trapezio: 6 / 5 / 5 m/s con DELTA 0,7 / 0,9 / 1,1 (soglia: 5 o 6, con DELTA 0,9) -> sì
+P7 -> PASSA
