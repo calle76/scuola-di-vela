@@ -11,7 +11,7 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 195 | **Quello che resta della 192, con proposta nuova.** (A) Chi è sopravento con prue molto diverse dipende dal numero della barca (23 contatti registrati su 81 di regola 11); la media delle prue fa cadere le scene 15g e 15h. (B) L'esonero di chi scansa guardato all'inizio vero dell'accostata: giusto, ma il verdetto si rovescia a metà accostata (semaforo, seme 5 esperti) | `PROPOSTA-VOCE-192.md`, «Esito» | Opus |
+| 195 | **Quello che resta della 192, proposta nuova scritta (18 dic):** (A) chi è sopravento con prue molto diverse: tre convenzioni da misurare insieme, scelta quella che passa tutto; (B) esonero di chi scansa con l'inizio dell'accostata cercato all'indietro, così il verdetto non si rovescia. **Aspetta il via** | `PROPOSTA-VOCE-195.md` | Opus |
 
 **In corso (Ale, 15 dic):**
 

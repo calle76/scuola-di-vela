@@ -422,3 +422,6 @@ Ogni comando gira nella sua sandbox con i suoi processi: `ps` da un altro comand
 
 ## `STATO.md` si misura prima del commit (18 dicembre 2026)
 La sessione del 17 aveva allungato `STATO.md` a 7697 byte; il controllo T4 (al più 7000) l'ha visto solo dopo il push della 1.4.43, e due giri di controlli sono venuti rossi. Sul PC `controllo_testi.js` non gira (serve TypeScript e il proxy non lascia scaricarlo). **Applicato:** prima di ogni commit che tocca `STATO.md`, `wc -c docs/STATO.md` (al più 7000).
+
+## Anche la controprova chiede un numero minimo di casi (18 dicembre 2026)
+La controprova di M7 (velista avanti in poppa, 1.4.45) diceva «cadrebbe» con zero fotogrammi di poppa: la corsa era troppo corta e la condizione «niente poppa» la faceva passare. Era la regola del metro che non misura, applicata al criterio ma non alla sua controprova. **Applicato:** ogni controprova ha la sua soglia di casi (qui almeno 200 fotogrammi), scritta come quella del criterio.
