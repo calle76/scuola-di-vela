@@ -86,3 +86,18 @@ Ale ha scelto (a), una terza prova, con la regola detta prima: se N7 non arriva 
 | N8 Scuola (R3) | | 12 su 12 | | sì |
 
 Da tenere d'occhio giocando: i contatti fra rivali (+17%) e il semaforo, che può cambiare colore più spesso (l'esonero cambia 68372 volte contro 8679).
+
+## B, quarta prova (18 dicembre 2026, sera): la terza non entra
+
+Il giro completo della 1.4.47 (terza prova) ha trovato `collaudo_giuria_virata` rosso in tutti e due i browser. **V2**, il contatto vero del 29/11 17:49 in cui la Verde orza addosso alla Rossa, dava Rossa 11 invece di Verde 16.
+
+**Causa vista:** la Verde zigzaga di circa 30° ogni secondo e mezzo. La terza prova apriva un'accostata nuova a ogni inversione, e l'ultima (0,5 s prima del contatto) cominciava quando la Rossa non si teneva già più lontana: esonero alla Verde.
+
+**Quarta prova** (`v195-b4.patch`, nella versione `v1447.patch`): l'accostata continua anche se il verso s'inverte (`inizio195` guarda solo quanto gira, non in che verso), e non ci sono più accostate nuove per inversione.
+
+**Risultati** (giro mirato 50323432472, Chromium e Firefox):
+- verdi: V1, V2 e V3 di nuovo giusti; regole 15-16, semaforo, regola 18, casi ufficiali;
+- `collaudo_coach` cambia al bit: è atteso, va dichiarato;
+- `collaudo_momenti`, D1b: su 40 regate «posti persi» non vince mai (manovra 26, salto 7, guadagnati 6). È ancora da capire se è un caso o un effetto vero.
+
+**Manca la misura dei rovesci** (N7, N5, N6; giro 50323425219, semi 196451-196900). È finita su GitHub, ma lo scarico degli allegati ora viene rifiutato da qui: la scarica Ale. La «terza prova» sopra resta come storia, **non è entrata**.
