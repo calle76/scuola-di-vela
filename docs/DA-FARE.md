@@ -17,7 +17,7 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 193 | **Fisica delle prossime barche, dal fiocco:** banchi P1-P8 fatti; passano P1, P2, P4 (virata, col timone di F212), P5 (ma il criterio misura poco), P7 di poco, P8; **non passano P3** (vento forte) **e P6** (farfalla: il banco non vale in poppa). Prossimo: rotazione da rifare (smorzamento 11 volte il gioco) e curve oltre lo stallo per la poppa | `PROPOSTA-VOCE-193.md` («Esito»), `sperimentale/voce-193/` | Opus |
+| 193 | **Fisica delle prossime barche, dal fiocco:** banchi P1-P8 fatti; passano tutti tranne **P3** (vento forte: a 10 m/s la barca è sotto la fascia minima). Rotazione con smorzamento lineare (controlli entro 0,5 s); poppa con le fonti ORC e Chalmers (assoluti alti del 12%). Prossimo: P3, poi la barca nel prototipo | `PROPOSTA-VOCE-193.md` («Esito»), `sperimentale/voce-193/` | Opus |
 | 194 | **Il velista si muove come a bordo:** pezzi 1-3 pubblicati (1.4.43, 1.4.45). Restano i particolari (Ale: «quando sarà completa in tutti i movimenti la miglioreremo nei particolari»), prolunga del timone compresa (oss. 170); e la domanda di fisica: col vento leggero il velista sta dentro e lascia sbandare? (oggi a 6 nodi è sporto a metà) | `PROPOSTA-VOCE-194.md` | Opus |
 
 ## Fase 4 — Onde

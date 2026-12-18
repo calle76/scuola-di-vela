@@ -23,7 +23,11 @@ const jib = a => [cl(a, JA, JL), interp(Math.max(0, a), JDa, JD)];
 const main = a => [cl(a, MA, ML), interp(Math.max(0, a), MDa, MD)];
 // F215: ombra del fiocco
 const OB = [50, 60, 100, 150], OV = [1.45, 1.25, 0.40, 0];
-const ombra = A => A <= 50 ? 1 : interp(A, OB, OV) / 1.45;
+const OMBRA_F215 = A => A <= 50 ? 1 : interp(A, OB, OV) / 1.45; // fino al 18 dic sera: lettura sbagliata
+// 18 dic sera: F215 e' la portanza del fiocco nella tabella ORC (tab. 5.5), non un'ombra; ORC §5.6.2: un fiocco non sovrapposto non e' mai coperto. Ombra spenta
+// In poppa: la forma di ORC §5.6.2 (da 135 gradi, lineare fino a 180) con tutto il fiocco coperto (fj = 1, IPOTESI nostra: su una deriva il fiocco sta
+// tutto nella scia della randa, come in F214; per ORC fj conta solo la parte di un genoa oltre il triangolo di prua)
+const ombra = A => A <= 135 ? 1 : Math.max(0, 1 - (A - 135) / 45);
 const SM = 9.1, SJ = 3.6, S = SM + SJ;
 const BOOM = [0, 85], JIBS = [5, 80]; // escursione delle scotte, gradi dall'asse: randa come il gioco (ma da 0), fiocco come il prototipo di ottobre (IPOTESI)
 // F212

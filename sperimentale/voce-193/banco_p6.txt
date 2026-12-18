@@ -1,8 +1,8 @@
 apparente | coperto: spinta (randa, fiocco) | farfalla: spinta (randa, fiocco) | rapporto
-150 | 1.510 (0, 5) | 2.098 (0, 5) | 1.389
-155 | 1.502 (0, 5) | 2.084 (0, 5) | 1.388
-160 | 1.482 (0, 5) | 2.055 (0, 5) | 1.387
-165 | 1.450 (0, 5) | 2.010 (0, 5) | 1.386
-170 | 1.408 (0, 5) | 1.950 (0, 5) | 1.385
-175 | 1.355 (0, 5) | 1.875 (0, 5) | 1.384
-P6 a 160 gradi: rapporto 1.387 (soglia 1,05-1,35) -> NON PASSA; valori assoluti: coperto 1.48 contro circa 1,03 di F214, farfalla 2.06 contro circa 1,22
+150 | 1.506 (0, 5) | 1.661 (0, 5) | 1.103
+155 | 1.449 (0, 5) | 1.654 (0, 5) | 1.142
+160 | 1.381 (0, 5) | 1.635 (0, 5) | 1.183
+165 | 1.305 (0, 5) | 1.602 (0, 5) | 1.228
+170 | 1.221 (0, 5) | 1.558 (0, 5) | 1.276
+175 | 1.132 (0, 5) | 1.502 (0, 5) | 1.327
+P6 a 160 gradi: rapporto 1.183 (soglia 1,05-1,35) -> PASSA; valori assoluti: coperto 1.38 contro circa 1,03 di F214, farfalla 1.63 contro circa 1,22

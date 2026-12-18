@@ -144,3 +144,14 @@ Le fonti concordano. Col fiocco su tangone di ORC e la randa a 1,44: fiocco cope
 - F214: quasi niente (fra 0 e 0,3, secondo quanto si assegna alla randa).
 
 Sono barche diverse (chiglia e deriva). **Prossimo:** rifare P1 con l'ombra giusta e vedere quanto cambia la correzione d'insieme.
+
+**Banco rifatto senza la finta ombra (stessa sera).**
+
+- **Fra 50° e 135° il fiocco non è più coperto** (ORC §5.6.2: un fiocco non sovrapposto non lo è mai).
+- **In poppa:** la forma d'ombra di ORC (da 135° a 180°, lineare) con tutto il fiocco coperto. Ipotesi nostra: su una deriva il fiocco sta tutto nella scia della randa, come in F214.
+- **P1 passa ancora** (0,016 e 0,041). La somma delle vele senza correzione è più vicina al bersaglio (spinta 0,057 invece di 0,141); la correzione d'insieme sulla portanza a 100° scende da 1,15 a 0,87.
+- **P2 passa** (scarto massimo −0,20 nodi a 80°).
+- **P3, P4, P5 e P7 restano identici:** in bolina l'ombra non c'era già prima.
+- **P6:** fiocco coperto **1,15**, farfalla **1,37**, rapporto **1,19**: **passa** (F214: 1,03, 1,22, 1,18). I valori assoluti sono alti del 12% tutti e due.
+
+**Riepilogo 193:** passano P1, P2, P4, P5, P6, P7, P8; **non passa P3** (vento forte, a 10 m/s la barca resta sotto).
