@@ -108,3 +108,21 @@ Entrambi i controlli stanno entro 0,5 s (la lettura del grafico ha ±1 s). L'ine
 - **Correzione di 100° tenuta:** valori assurdi (2,4 e 3,4). Va sciolta.
 - **La causa che resta è l'ombra:** la tabella ORC (barche a chiglia) spegne del tutto il fiocco coperto da 150° in su. In F214, che è una deriva, il fiocco coperto tira ancora: ne servirebbe il 46%.
 - **Non la cambio:** prendere l'ombra da F214 vorrebbe dire tarare sul numero con cui si giudica, e P6 non misurerebbe più nulla. Serve una seconda fonte sull'ombra del fiocco in poppa; va in `LIBRERIA.md` come ricerca da fare.
+
+**Poppa, terza lettura (stessa sera): la causa scritta sopra era sbagliata.**
+
+| Fonte | Cosa dice |
+| --- | --- |
+| Chalmers, ILCA 7 in galleria (fig. 16-18) | una vela da sola, in poppa, spinge 1,40 a 150°, 1,45 a 170°, 1,43 a 190° |
+| F214 fig. 10, fiocco coperto del tutto | randa sulla sua area 1,03 × 0,519 / 0,371 = 1,44 |
+
+Le due fonti sono indipendenti e concordano: **l'ombra totale di F215 era giusta**, mentre era basso il mio 1,2 per la vela in stallo.
+
+**Con 1,44:**
+- fiocco coperto **0,97** contro 1,03 (−6%);
+- farfalla **1,36** contro 1,22 (+11%);
+- rapporto 1,40, ancora fuori (soglia 1,05-1,35).
+
+**Causa che resta:** nel banco il fiocco a farfalla tira come una vela libera (1,37 sulla sua area), mentre in F214 tira circa 0,67. Un fiocco tangonato, senza boma e girato, presenta meno area al vento. Il dato viene da una sola fonte, la stessa del metro, quindi non lo uso per tarare.
+
+Si tiene 1,44 (due fonti) per la vela in poppa; per il fiocco a farfalla serve una seconda fonte. La riga in `LIBRERIA.md` va letta così.

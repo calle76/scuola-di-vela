@@ -18,8 +18,15 @@ function spinta(A, farf, modo, CN90){ let best = null; const [kl, kd] = kk(A, mo
     const L = (SM * lm + SJ * lj * o) / S, D = (SM * dm + SJ * dj * o) / S, [x] = forze(A, L * kl, D * kd); if (!best || x > best.x) best = { x, bm, bj }; }
   return best; }
 console.log("a 160 gradi apparenti | coperto | farfalla | rapporto   (F214 fig. 10: circa 1,03 | 1,22 | 1,18; soglia P6 sul rapporto 1,05-1,35)");
-for (const modo of ["tenuta", "sciolta"]) for (const CN90 of [1.1, 1.2, 1.3]){ const c = spinta(160, false, modo, CN90), f = spinta(160, true, modo, CN90), r = f.x / c.x;
+for (const modo of ["tenuta", "sciolta"]) for (const CN90 of [1.1, 1.2, 1.3, 1.44]){ const c = spinta(160, false, modo, CN90), f = spinta(160, true, modo, CN90), r = f.x / c.x;
   console.log(`  correzione ${modo}, CN90 ${CN90} | ${c.x.toFixed(2)} (randa a ${c.bm}°) | ${f.x.toFixed(2)} | ${r.toFixed(3)} ${r >= 1.05 && r <= 1.35 ? "dentro" : "FUORI"}`); }
 console.log("coperto, da 100 a 180 gradi (sciolta, CN90 1,2):", [100, 120, 140, 150, 160, 170, 180].map(A => `${A}: ${spinta(A, false, "sciolta", 1.2).x.toFixed(2)}`).join(", "));
 console.log("ombra del fiocco (F215, barche a chiglia) a 150 e oltre: 0; quanta ne servirebbe per il rapporto di F214 a 160 (sciolta, 1,2):",
   (() => { const c = spinta(160, false, "sciolta", 1.2).x, f = spinta(160, true, "sciolta", 1.2).x; return ((f / 1.18 - c) / (f - c)).toFixed(2); })());
+
+// Terza lettura (18 dic sera): due fonti dicono che la randa da sola in poppa spinge circa 1,44 sulla sua area: Chalmers ILCA 7 (fig. 16-18: 1,40 a 150,
+// 1,45 a 170, 1,43 a 190 gradi, scotta a 90) e F214 fig. 10 col fiocco coperto del tutto (1,03 x 0,519 / 0,371 = 1,44). Allora l'ombra totale di F215 torna,
+// e la farfalla di F214 (1,22) vuol dire che il fiocco tangonato tira solo circa 0,67 sulla sua area: dato di una sola fonte, la stessa del metro.
+{ const c = spinta(160, false, "sciolta", 1.44), f = spinta(160, true, "sciolta", 1.44), cm = c.x * S / SM;
+  console.log(`CN90 1,44 (sciolta): coperto ${c.x.toFixed(2)} (randa sulla sua area ${cm.toFixed(2)}), farfalla ${f.x.toFixed(2)}, rapporto ${(f.x / c.x).toFixed(3)}`);
+  console.log(`fiocco tangonato: tira ${((f.x - c.x) * S / SJ).toFixed(2)} sulla sua area nel banco, circa 0,67 in F214`); }
