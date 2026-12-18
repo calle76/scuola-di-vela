@@ -163,3 +163,25 @@ Patch `boa1.patch` (stato BOA sopra canonico). Scelte dichiarate prima di misura
 BZ8 dice solo i non arrivati: **l'arrivo mediano dei rivali lo strumento non lo registra** (errore mio, visto dopo il lancio). BZ3 (banco F5) e i collaudi K non sono stati lanciati: BZ1 non passa già.
 
 **Cosa dice:** il «rallenta» toglie un quarto degli zig-zag alla boa, sempre lo stesso quarto su tutti e due i gruppi di semi, non la metà. Gli zig-zag che restano sono ancora per il 67-70% «cedo / non cedo» (C1), quasi tutti nello stato BOA: la frenata finisce presto (dopo T_BOA, quando la distanza cresce, o per l'uscita d'emergenza a meno di una lunghezza prevista, frequente alla boa dove le barche stanno a 5-10 m) e dopo si torna alla guida di prima. E come temuto le cessioni reciproche alla boa crescono (+39%, +40%): chi frena tiene il «cedo» fisso mentre l'altra decide da capo. La seconda variante dichiarata (T_BOA 8/5 s) era solo per un mancato di poco: non la provo. **Il gioco resta alla 1.4.15.** Decide Ale.
+
+## Proposta nuova (18 dicembre 2026; fermata 1, nessun codice)
+
+**Cosa ha insegnato il passo 1:** il «rallenta» toglieva un quarto degli zig-zag, sempre lo stesso quarto. Quelli rimasti erano ancora «cedo / non cedo» dentro lo stato BOA, per due ragioni: la cessione finiva presto (T_BOA, la distanza che cresce, l'uscita d'emergenza a 5-10 m, frequente alla boa) e dopo si tornava a decidere da capo a ogni passo; e chi frenava teneva il «cedo» mentre l'altra decideva da sola, così le cessioni reciproche crescevano (+40%).
+
+**Il modello nuovo, una cosa sola: alla boa la decisione si prende una volta e vale per tutte e due le barche.**
+1. **Una decisione per coppia, non per barca:** entrando entro 40 m dalla stessa boa, la coppia ha un solo «chi cede», preso con l'ordine della giuria (come la correzione «canonico» dell'8 dic) e scritto nella coppia; tutte e due lo leggono. Le cessioni reciproche spariscono per costruzione.
+2. **La decisione resta finché una delle due ha girato la boa**, o finché la distanza supera i 25 m (ipotesi nostra: oltre la zona di tre lunghezze). Non scade dopo un tempo fisso.
+3. **Chi cede passa dietro invece di frenare:** punta a un punto 1,5 lunghezze dietro la poppa dell'altra (ipotesi nostra), con la rotta di oggi per arrivarci, e torna alla rotta per la boa quando l'altra ha girato. Rallenta solo se quel punto è più vicino di una lunghezza. Lo scarto d'emergenza di oggi resta solo sotto una lunghezza di distanza prevista, e anche allora la decisione non cambia.
+
+**Costanti nuove (ipotesi nostre):** D_FINE 25 m; dietro di 1,5 lunghezze; nessuna differenza fra principiante ed esperto alla prima prova (l'esperto più deciso si prova dopo, se serve).
+
+**Criteri:** gli stessi BZ0-BZ8, K, K2 e S di sopra, con due cambi dichiarati prima di misurare:
+- **la base è il gioco alla 1.4.46** (dalla 1.4.15 sono cambiati la boa di disimpegno, il cancello, la seconda bolina e il lato più ventoso), rimisurata sugli stessi semi;
+- **in più CR, le cessioni reciproche alla boa:** almeno −80% (per costruzione dovrebbero sparire; quelle che restano dicono dove la coppia non è riconosciuta);
+- e lo strumento registra anche l'arrivo mediano dei rivali (BZ8 l'8 dic non lo aveva).
+
+**Semi** (mai usati): regate intere di guardia 114001-114150, conferma 114151-114300; banco F5 di guardia 68201-71800, conferma 71801-75400. Passa solo se passa sui semi di conferma.
+
+**Rischi:** chi passa dietro con barche di velocità molto diversa può allungare il giro della boa (BZ4, BZ5); una terza barca che arriva cambia le coppie mentre la decisione è presa (le coppie con una terza barca entro 10 m si contano a parte); la guida dei rivali che passa dietro alla boa deve restare dentro la regola 18 vista dalla giuria (K2 `regola18`).
+
+**Modello:** Opus. **Aspetta il via di Ale.**

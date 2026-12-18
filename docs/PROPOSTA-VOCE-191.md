@@ -76,3 +76,28 @@ Non misurato: il rischio della voce 178 (il lato più ventoso tarato sui lati di
 - **K:** `collaudo_percorso_lungo` (P2 corretto per i lati nuovi), Chromium e Firefox; `polare.js`, `raffiche_e_virate.js`, `collaudo_versione`.
 
 **Esito dei controlli (18 dic): passano tutti** (L1 64,2% e 3,2%; L2 400 su 400; K verdi). **P1 nel gioco con la 1.4.46.** Prossimo: P2, arrivo di lato.
+
+## P2, l'arrivo di lato (proposta, 18 dicembre 2026; fermata 1, nessun codice)
+
+**Cosa dicono le fonti** (F207, Addendum C, disegni LG, LR, LGA, LRA, guardati il 18 dic): dopo l'ultima poppa si gira una delle due boe del cancello, la sinistra (4s) per LG e la destra (4p) per LR guardando verso il basso del campo, e si va a una linea d'arrivo **posata di lato e più in basso della linea di partenza**, fra la barca giuria d'arrivo e una boa. Il lato d'arrivo nel disegno è un lasco largo, lungo circa una volta e mezza la distanza fra il cancello e la linea di partenza. Il disegno non dà le misure: sono stime nostre lette sul disegno.
+
+**Modello più semplice:** nelle regate lunghe a bastone col disimpegno (il nostro LA), a sorteggio per tappa, metà dei tornei con l'arrivo di oggi e metà con l'arrivo di lato, sinistro o destro a sorte (LGA, LRA). Dopo l'ultima poppa si gira la boa del cancello dal lato dell'arrivo, poi si va alla linea d'arrivo nuova. Boe, linea di partenza e lunghezza della bolina (anche quella del P1) non cambiano.
+
+**Costanti nuove (ipotesi nostre, dal disegno):** linea d'arrivo larga 40 m come il cancello, il suo centro 130 m dal centro del cancello, a 125° dal vento (lasco largo, fra i 110-120° dei trapezi di F210 §5.4-5.5 e la poppa), dal lato della boa girata.
+
+**Criteri** (attese nostre, scritte prima; semi di scelta 191701-191800, conferma 191801-192100 mai usati; Chromium e Firefox):
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| R1 | Arrivo mediano del primo, arrivo di lato contro arrivo di oggi, stessi semi | entro ±10% (il P1 resta valido) |
+| R2 | I rivali arrivano: non arrivati | non oltre +5% di oggi |
+| R3 | Il giro della boa del cancello prima dell'arrivo: giri dei rivali oltre 60 s | non più di oggi |
+| R4 | Contatti per regata | non oltre +10%; contatti sulla linea d'arrivo riportati a parte |
+| R5 | La giuria della linea: chi taglia la linea nuova è arrivato, chi la taglia dal lato sbagliato no | un collaudo nuovo con 4 casi fatti a mano (giusto, al contrario, fuori dalle boe, girata la boa sbagliata), tutti giusti; controprova: col controllo spento almeno uno sbagliato |
+| R6 | Arrivo di oggi | regate identiche al bit quando il sorteggio dà l'arrivo di oggi |
+| R7 | Disegno: la linea d'arrivo nuova si vede sulla mappa e nella moviola | schermate guardate; pannello 1360x650 senza pixel di eccesso |
+| K | `percorso_lungo`, `giri_avversari`, `regola18`, `avversari_deriva` (caso 83 noto) | verdi o noti |
+
+**Rischi:** il pilota dei collaudi e la guida dei rivali conoscono solo l'arrivo sulla linea di partenza (da insegnare: rotta verso la linea nuova, layline del lasco); la registrazione e la moviola devono sapere dov'è la linea; la Coach e le lezioni che parlano dell'arrivo vanno rilette.
+
+**Modello:** Opus. **Aspetta il via di Ale.**
