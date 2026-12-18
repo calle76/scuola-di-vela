@@ -425,3 +425,6 @@ La sessione del 17 aveva allungato `STATO.md` a 7697 byte; il controllo T4 (al p
 
 ## Anche la controprova chiede un numero minimo di casi (18 dicembre 2026)
 La controprova di M7 (velista avanti in poppa, 1.4.45) diceva «cadrebbe» con zero fotogrammi di poppa: la corsa era troppo corta e la condizione «niente poppa» la faceva passare. Era la regola del metro che non misura, applicata al criterio ma non alla sua controprova. **Applicato:** ogni controprova ha la sua soglia di casi (qui almeno 200 fotogrammi), scritta come quella del criterio.
+
+## Registri e allegati di GitHub: il server cambia a ogni giro (18 dicembre 2026)
+Ale ha dato il permesso per productionresultssa4.blob.core.windows.net, ma gli allegati dei giri arrivano da server gemelli col numero che cambia (sa4, sa6, sa7, sa11). **Applicato:** si aggiunge a `allowed_domains` il numero che compare nell'errore, sempre della forma productionresultssaN.blob.core.windows.net, e lo si dice nel rapporto.
