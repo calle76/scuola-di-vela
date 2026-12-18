@@ -18,6 +18,7 @@
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 193 | **Fisica delle prossime barche, dal fiocco:** banchi P1-P8 fatti; passano tutti tranne **P3** (vento forte: a 10 m/s la barca è sotto la fascia minima). Rotazione con smorzamento lineare (controlli entro 0,5 s); poppa con le fonti ORC e Chalmers (assoluti alti del 12%). Prossimo: P3, poi la barca nel prototipo | `PROPOSTA-VOCE-193.md` («Esito»), `sperimentale/voce-193/` | Opus |
+| Fiocco | **La barca a fiocco nel gioco, livello Fiocco aperto a tutti** (Ale, 18 dic): proposta in tre tappe scritta, aspetta il via e tre risposte (trapezio, prodiere, disegno) | `PROPOSTA-FIOCCO-NEL-GIOCO.md` | Opus |
 | 194 | **Il velista si muove come a bordo:** pezzi 1-3 pubblicati (1.4.43, 1.4.45). Restano i particolari (Ale: «quando sarà completa in tutti i movimenti la miglioreremo nei particolari»), prolunga del timone compresa (oss. 170); e la domanda di fisica: col vento leggero il velista sta dentro e lascia sbandare? (oggi a 6 nodi è sporto a metà) | `PROPOSTA-VOCE-194.md` | Opus |
 
 ## Fase 4 — Onde
