@@ -155,3 +155,17 @@ Sono barche diverse (chiglia e deriva). **Prossimo:** rifare P1 con l'ombra gius
 - **P6:** fiocco coperto **1,15**, farfalla **1,37**, rapporto **1,19**: **passa** (F214: 1,03, 1,22, 1,18). I valori assoluti sono alti del 12% tutti e due.
 
 **Riepilogo 193:** passano P1, P2, P4, P5, P6, P7, P8; **non passa P3** (vento forte, a 10 m/s la barca resta sotto).
+
+**P3, terza prova (stessa sera): 7 su 8, non passa ancora** (`diagnosi_p3_orc.js`, `diagnosi_p3_orc.txt`). Per alleggerire si usa ora il modo di ORC (§5.1.3, eq. 5.47-5.48): appiattire riduce la portanza in proporzione e la resistenza indotta col quadrato, fino a 0,53; solo dopo si riduce l'area. Ipotesi nostra: altezza efficace della vela 6,25 m (provati 5,5 e 7).
+
+| Vento | Velocità | Verso il vento | Angolo col scarroccio | Appiattimento |
+| --- | --- | --- | --- | --- |
+| 5 e 6 m/s | dentro | dentro | | |
+| 8 m/s | 5,74 (fascia da 5,70) | 4,47 | | 0,66 |
+| 10 m/s | **5,71 (fascia da 6,10)** | 4,56 (dentro) | **37°** | 0,53 |
+
+Con 5,5 m: 5 su 8; con 7 m: 6 su 8.
+
+**In tutti e tre i modi di alleggerire (prima prova, scotte aperte, ORC) il difetto è lo stesso:** a 10 m/s la barca del banco stringe troppo (37° contro i 44-52° delle barche vere). Verso il vento va bene, ma va più piano. È il rischio scritto nella proposta: la fonte stessa a 10 m/s calcola 0,9 nodi in più del misurato, e la regata vera aveva onda. Lo scafo del banco (F212) non ha l'onda. **Ci si ferma qui per P3:** si riporta, non si ritara.
+
+**Si tiene il modo di ORC** per alleggerire: è quello con fonte, e porta 8 m/s dentro.

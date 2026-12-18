@@ -1,0 +1,18 @@
+altezza efficace 6.25 m:
+  5 m/s | velocità 4.90 (fascia 4.90-5.80) ok | verso il vento 3.77 (3.15-4.20) ok | col scarroccio 39.8° | appiattimento 1.00
+  6 m/s | velocità 5.55 (fascia 5.20-6.25) ok | verso il vento 4.12 (3.30-4.35) ok | col scarroccio 42.0° | appiattimento 1.00
+  8 m/s | velocità 5.74 (fascia 5.70-6.90) ok | verso il vento 4.47 (3.55-4.60) ok | col scarroccio 38.8° | appiattimento 0.66
+  10 m/s | velocità 5.71 (fascia 6.10-7.35) FUORI | verso il vento 4.56 (3.70-4.75) ok | col scarroccio 36.9° | appiattimento 0.53
+  P3: 7 su 8 -> NON PASSA
+altezza efficace 5.5 m:
+  5 m/s | velocità 4.90 (fascia 4.90-5.80) ok | verso il vento 3.77 (3.15-4.20) ok | col scarroccio 39.8° | appiattimento 1.00
+  6 m/s | velocità 5.55 (fascia 5.20-6.25) ok | verso il vento 4.12 (3.30-4.35) ok | col scarroccio 42.0° | appiattimento 1.00
+  8 m/s | velocità 5.96 (fascia 5.70-6.90) ok | verso il vento 4.66 (3.55-4.60) FUORI | col scarroccio 38.6° | appiattimento 0.65
+  10 m/s | velocità 6.06 (fascia 6.10-7.35) FUORI | verso il vento 4.87 (3.70-4.75) FUORI | col scarroccio 36.5° | appiattimento 0.53
+  P3: 5 su 8 -> NON PASSA
+altezza efficace 7 m:
+  5 m/s | velocità 4.90 (fascia 4.90-5.80) ok | verso il vento 3.77 (3.15-4.20) ok | col scarroccio 39.8° | appiattimento 1.00
+  6 m/s | velocità 5.55 (fascia 5.20-6.25) ok | verso il vento 4.12 (3.30-4.35) ok | col scarroccio 42.0° | appiattimento 1.00
+  8 m/s | velocità 5.58 (fascia 5.70-6.90) FUORI | verso il vento 4.33 (3.55-4.60) ok | col scarroccio 39.1° | appiattimento 0.66
+  10 m/s | velocità 5.37 (fascia 6.10-7.35) FUORI | verso il vento 4.32 (3.70-4.75) ok | col scarroccio 36.4° | appiattimento 0.53
+  P3: 6 su 8 -> NON PASSA
