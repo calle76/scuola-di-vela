@@ -69,3 +69,8 @@ Con la regola scritta prima (il lato più lungo sotto 21,6): 6 nodi 360 m, 7 nod
 **Non passa per Q3 a 6 nodi, di 0,6 punti.** Detto, non deciso: la bolina è più corta del 25% e le virate calano del 20,6%, quindi le virate al metro crescono un poco (0,0189 → 0,0200); la soglia contava le virate per bolina e non al metro, e cambiarla adesso sarebbe cambiarla dopo il risultato. Decide Ale: (a) entra tutta, con Q3 a 6 nodi fuori dichiarato; (b) entra solo 7 nodi (440 m), 6 nodi resta a 480 m e 26 minuti; (c) 6 nodi a 400 m, da rimisurare (sui semi di scelta il primo ci mette 22,3 minuti: Q1 probabilmente no).
 
 Non misurato: il rischio della voce 178 (il lato più ventoso tarato sui lati di oggi) e i collaudi del gioco con la patch.
+
+**Ale (18 dic): (a), entra tutta, con Q3 a 6 nodi fuori dichiarato.** Controlli prima di pubblicare, soglie scritte prima di misurare:
+- **L1, il lato più ventoso (voce 178) coi lati nuovi:** `sperimentale/voce-178/misura_lato_leggero.py`, semi nuovi 191401-191700, gioco e patch sugli stessi semi. Sulle regate a 6 e 7 nodi (le sole che cambiano), con la patch: chi fa la bolina nella metà forte batte chi la fa nella debole in almeno il 60% delle coppie (C7 della 178), con un guadagno fra il 2 e l'8%. Se C7 con la patch stesse sotto il 60% ma non più di 5 punti sotto il gioco com'è sugli stessi semi, lo si riporta (con circa 200 coppie lo scarto casuale è di circa 3,5 punti).
+- **L2:** a 8 nodi le regate della misura identiche al bit fra gioco e patch.
+- **K:** `collaudo_percorso_lungo` (P2 corretto per i lati nuovi), Chromium e Firefox; `polare.js`, `raffiche_e_virate.js`, `collaudo_versione`.
