@@ -60,3 +60,34 @@
 ## Ordine consigliato
 
 F2.0, poi la voce 200, poi F2.1 e F2.2. **Serve il via di Ale** sull'insieme; le scelte tecniche le faccio io.
+
+## F2.1: rotta ottimale e layline del Fiocco (19 dicembre 2026)
+
+**Modello.** Una seconda tabella (`ROT_POL_F`, stesso formato, in `js/rotta-dati.js`), calcolata col motore del gioco: prua ferma, randa a 26 posizioni, fiocco automatico o a 6 posizioni fisse, farfalla provata da 140°. `rotRiga` sceglie la tabella dalla barca in gara (`S.fiocco`); rotta, layline e secondi persi del Coach la usano da soli. Costo di virata e strambata misurato come per la Deriva. Le regate del Fiocco non ci sono ancora (F2.2): nei collaudi la barca del Fiocco si mette da fuori in una regata del torneo.
+
+**Criteri, scritti prima di misurare (soglie: attese nostre).**
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| R1 | Deriva: tabella e rotte sulle stesse regate, prima e dopo | identiche al bit |
+| R2 | Tabella contro il motore in punti a caso fra le righe (forza e angolo), almeno 100 | scarto mediano entro 2%, 95% dei punti entro 6% |
+| R3 | Regate del Fiocco col pilota, 6-14 nodi, semi scelti e poi semi mai guardati: rotta mancante o più lenta della barca oltre l'1% | 0 |
+| R4 | Boe girate dal lato giusto nelle stesse rotte | tutte |
+| R5 | Controprova: stesse regate con la tabella della Deriva | almeno 10 casi sbagliati, o rotta diversa in quasi tutte, detto com'è |
+| R6 | Layline: angolo della tabella contro la miglior bolina cercata col motore a passi di 1°, 6-16 nodi | entro 3° |
+| R7 | Tempo di calcolo della rotta, Fiocco contro Deriva | al più +25% |
+
+**Aggiunta dopo la prima prova (13 regate), dichiarata:** R3 col pilota misura poco. Il pilota, tarato sulla Deriva, va l'8-21% più piano della rotta; uno più forte scuffia a 14 nodi e resta al 6-19%; la controprova R5 dà 0 casi. Criteri nuovi, scritti prima di misurarli:
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| R3b | «Barca a numeri»: va alla velocità della tabella, per ogni lato prova 150 piani di virate a caso e tiene il migliore; non usa la ricerca della rotta. (Prima stesura, scartata su 8 regate: sempre la direzione che avvicina di più; era il 10% più lenta della rotta e la controprova dava 0.) Rotta più lenta di lei oltre l'1%, o mancante | 0 |
+| R5b | Controprova: la stessa barca contro la rotta con la tabella della Deriva | almeno 10 casi |
+
+**Prime misure sul PC (19 dicembre 2026).**
+
+- R1: 8 regate del torneo su 8, rotta, testi e fili identici alla 1.4.57; tabella della Deriva identica al bit.
+- R2: 120 punti, scarto mediano 0,07%, 95% entro 1,40%. R6: differenza massima 1,7° (10 nodi). R7: 0,94 volte la Deriva (mediana su 8 regate).
+- Virata 0,5-1,5 s (mediana 0,6), strambata 0-0,1 s: nella rotta contano 1 s tutte e due (il minimo già usato, ipotesi nostra).
+- R3: 0 casi, ma la controprova R5 dà 0: con queste barche guidate il criterio non distingue una tabella giusta da una sbagliata.
+- **R3b non passa:** la barca a numeri batte la rotta di oltre l'1% in 5 regate su 8 (fino al 2,8%). Succede anche con la Deriva, in 2 regate su 4 (1,3% e 1,8%). Si perde quasi tutto di bolina. Viene quindi dalla ricerca della rotta, che c'era già, e non dalla tabella: voce 199.
