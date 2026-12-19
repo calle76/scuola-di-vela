@@ -6,6 +6,8 @@
 #   B4 Deriva identica alla 1.4.54, pixel per pixel e nel testo del consiglio (stesso seme, stessi momenti); controprova: la barca a due e' diversa
 #   B5 disegno al piu' +0,3 ms a fotogramma rispetto a nessun filetto, con le due controprove di collaudo_velista (stesso disegno due volte, 1 ms in piu')
 #   B6 il pannello dice la cosa giusta, prima il fiocco e poi la randa; a 1360x650 nessun pixel di eccesso. B7 nessun errore, e tutto parte anche senza #collaudo, coi tasti
+#   D1 Deriva (1.4.56, oss. 178): il filetto che si agita e' quello giusto e si stacca dalla vela, sui due bordi; D2 con la scotta automatica il consiglio non lampeggia; controprove con la 1.4.54
+#   In B4 la copia della 1.4.54 riceve queste due sole correzioni: tutto il resto deve essere identico
 # Uso: [BROWSER=firefox] python tests/collaudo_filetti_fiocco.py
 import asyncio, os, pathlib, subprocess, sys, tempfile
 from metro import tutti
@@ -27,6 +29,14 @@ VIOLA = """o => { const c = document.getElementById("c"), g = c.getContext("2d")
   for (let i = 0; i < d.length; i += 4) if (d[i] > 190 && d[i + 1] < 70 && d[i + 2] > 130 && d[i + 2] < 190) n++; out.push([geo.fil.vista, n]); }); return out; }"""
 FOTO = """async ([deriva, n]) => { const c = document.getElementById("c"), out = []; let k = 0; for (const kn of [6, 12]) for (const twa of [30, 45, 90, 140]) for (const sheet of [0, .4, 1]){ k = 0;
   naviga({ deriva, kn, twa, sheet, seme: 7 }, () => { if (k++ % 100 === 0){ draw(1 / 60); panel(); out.push(c.toDataURL() + document.getElementById("hint").textContent); } }); } const h = []; for (const u of out){ let x = 5381; for (let i = 0; i < u.length; i++) x = (x * 33 ^ u.charCodeAt(i)) >>> 0; h.push(x + ":" + u.length); } return h; }"""
+DERIVA = """o => { const r = { n: 0, ok: 0, cambi: 0 }, c = CanvasRenderingContext2D.prototype, mt = c.moveTo, lt = c.lineTo, sk = c.stroke, rosso = colors["tt-port"], verde = colors["tt-stbd"]; let p = [], ult = null, L = [];
+  const prova = (S0 => document.createElement("canvas").getContext("2d"))(); const norm = x => { prova.strokeStyle = x; return prova.strokeStyle; }, R = norm(rosso), V = norm(verde);
+  naviga({ ...o, deriva: true }, () => { r.n++; if (o.testi){ panel(); const m = document.getElementById("hint").textContent; r.cambi += ult !== null && m !== ult; ult = m; return; }
+    L = []; c.moveTo = function(x, y){ p = [[x, y]]; return mt.call(this, x, y); }; c.lineTo = function(x, y){ p.push([x, y]); return lt.call(this, x, y); }; c.stroke = function(){ if (p.length === 7 && (this.strokeStyle === R || this.strokeStyle === V)) L.push([this.strokeStyle === R ? -1 : 1, p]); return sk.call(this); };
+    try { drawBoat(); } finally { c.moveTo = mt; c.lineTo = lt; c.stroke = sk; }
+    /* quanto la punta si scosta di lato rispetto all'altro filetto, che e' dritto: positivo = verso l'esterno della vela (dal lato del filetto) */
+    const bs = S.dispBoom >= 0 ? 1 : -1, tt = ttState(), chi = tt === "wind" ? -bs : tt === "lee" ? bs : 0, a = L.find(q => q[0] === chi), d = L.find(q => q[0] === -chi); if (!a || !d || L.length !== 2) return;
+    const v = q => [q[6][0] - q[0][0], q[6][1] - q[0][1]], va = v(a[1]), vd = v(d[1]), f = [a[1][0][0] - d[1][0][0], a[1][0][1] - d[1][0][1]], fuori = (va[0] - vd[0]) * f[0] + (va[1] - vd[1]) * f[1]; r.ok += fuori > 0; }); return r; }"""
 TEMPO = """([finto, extra]) => { const g = document.getElementById("c").getContext("2d"), fine = () => g.getImageData(0, 0, 1, 1), t = [[], []], vero = [filettiVela, nastro], nulla = () => {}; naviga({ kn: 10, twa: 60 }, () => {}); for (let i = 0; i < 600; i++) draw(1 / 60); fine();
   for (let b = 0; b < 60; b++) for (const a of b % 2 ? [0, 1] : [1, 0]){ if (finto || a){ filettiVela = vero[0]; nastro = vero[1]; } else { filettiVela = nulla; nastro = nulla; } const t0 = performance.now();
     for (let i = 0; i < 20; i++){ draw(1 / 60); if (a && extra){ const u = performance.now() + extra; while (performance.now() < u); } } fine(); t[a].push((performance.now() - t0) / 20); }
@@ -81,12 +91,19 @@ async def main():
             subprocess.run(f"git -C '{ROOT}' archive {RIF} index.html js fonts img | tar -x -C '{tmp}'", shell=True, check=True)
             ver = await (pg := await pagina()).evaluate("VERSIONE"); f = pathlib.Path(tmp) / "js/gioco.js"; t = f.read_text(encoding="utf8"); assert 'VERSIONE = "1.4.54"' in t
             f.write_text(t.replace('VERSIONE = "1.4.54"', f'VERSIONE = "{ver}"'), encoding="utf8") # la versione e' scritta sul mare: si toglie solo quella differenza
-            F = {}
+            pv = await pagina(tmp); DER = [dict(kn=8, twa=g * m, sheet=s) for g, s in ((90, 0), (60, 1)) for m in (1, -1)]; AUT = [dict(kn=kn, twa=g * m, testi=1) for kn in (8, 12) for g in (60, 90) for m in (1, -1)]
+            vecchi = [await pv.evaluate(DERIVA, o) for o in DER]; lamp = [await pv.evaluate(DERIVA, o) for o in AUT]; await pv.close()
+            nuovi = [await pg.evaluate(DERIVA, o) for o in DER]; fermi = [await pg.evaluate(DERIVA, o) for o in AUT]
+            chk(tutti([r["ok"] == r["n"] == 300 for r in nuovi], 4), f"D1 Deriva, filetto agitato verso l'esterno: {[r['ok'] for r in nuovi]} su 300"); chk(sum(r["ok"] == 0 for r in vecchi) == 2, f"D1 controprova, 1.4.54: {[r['ok'] for r in vecchi]}")
+            chk(tutti([r["cambi"] <= 1 and r["n"] == 300 for r in fermi], 8), f"D2 Deriva, scotta automatica: cambi in 15 s {[r['cambi'] for r in fermi]}"); chk(max(r["cambi"] for r in lamp) > 5, f"D2 controprova, 1.4.54: {[r['cambi'] for r in lamp]}")
+            f = pathlib.Path(tmp) / "js/disegno.js"; t = f.read_text(encoding="utf8")
+            for a, z in (("curl = (isLee ? 0.25 : -0.25) * u * u * side * bs;", "curl = -0.25 * side * u * u;"), ("if (I.alpha < 17){", "if (I.alpha < 16){")): assert t.count(a) == 1, a; t = t.replace(a, z)
+            f.write_text(t, encoding="utf8"); F = {}
             for dove, rad in (("ora", ROOT), ("prima", tmp)):
                 for der in (True, False): await pg.close(); pg = await pagina(rad); F[dove, der] = await pg.evaluate(FOTO, [der, 0])
             await pg.close()
         u = sum(x == y for x, y in zip(F["ora", True], F["prima", True])); d = sum(x != y for x, y in zip(F["ora", False], F["prima", False])); n = len(F["ora", True])
-        chk(n >= 60 and n == len(F["prima", True]) == u, f"B4 Deriva: {u} immagini identiche su {n}"); chk(d >= .9 * len(F["ora", False]) > 50, f"B4 controprova, barca a due: {d} immagini diverse su {len(F['ora', False])}")
+        chk(n >= 60 and n == len(F["prima", True]) == u, f"B4 Deriva, a parte le due correzioni: {u} immagini identiche su {n}"); chk(d >= .9 * len(F["ora", False]) > 50, f"B4 controprova, barca a due: {d} immagini diverse su {len(F['ora', False])}")
         T = {}
         for nome, arg in (("vero", [False, 0]), ("finto", [True, 0]), ("extra", [False, 1])): pg = await pagina(); T[nome] = await pg.evaluate(TEMPO, arg); await pg.close()
         dt = {k: v[1] - v[0] for k, v in T.items()}; chk(dt["vero"] <= .3 and T["vero"][0] > 0, f"B5 un fotogramma {T['vero'][0]:.2f} ms senza filetti, {T['vero'][1]:.2f} con ({dt['vero']:+.2f})")

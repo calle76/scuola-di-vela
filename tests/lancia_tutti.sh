@@ -122,6 +122,7 @@ TESTS=(
     "collaudo_virata_fiocco.py|py|chiaro|0||collaudo_virata_fiocco.py"
     "collaudo_fiocco_collo.py|py|chiaro|0||collaudo_fiocco_collo.py"
     "fiocco_consiglio.js|node|chiaro|0||fisica/fiocco_consiglio.js"
+    "fiocco_farfalla.js|node|chiaro|0||fisica/fiocco_farfalla.js"
     "collaudo_filetti_fiocco.py|py|chiaro|0||collaudo_filetti_fiocco.py"
     "collaudo_moviola_via.py|py|chiaro|0||collaudo_moviola_via.py"
     "collaudo_sei_barche.py --veloce|py|chiaro|1||collaudo_sei_barche.py"

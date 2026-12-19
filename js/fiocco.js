@@ -67,7 +67,7 @@
   const fiOmbra = A => A <= 135 ? 1 : Math.max(0, 1 - (A - 135) / 15);
   function fioccoNormale(S, C, A, aws, ch, lf){
     const F = FIOCCO, qj = 0.5 * BOAT.rho * F.area * aws * aws * ch;
-    S.farfallaOn = !!(S.farfalla && A > 150);
+    S.farfallaOn = !!(S.farfalla && A > (S.farfallaOn ? 145 : 150)); /* 1.4.56 (oss. 179): torna dall'altro lato sotto 145, ipotesi nostra; con un angolo solo saltava a ogni istante (misurato: bastano 148) */
     if (S.farfallaOn){ S.jibAng = 90; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
     const ang = Math.min(F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), Math.max(0, A - 2));
     S.jibAng = ang;

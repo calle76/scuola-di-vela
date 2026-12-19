@@ -44,7 +44,7 @@
     // ai bordi della banda il messaggio dice da che parte si guadagna velocità, senza il rosso di «troppo cazzata» dove cazzare o lascare un poco conviene ancora
     if (I.tt === "ok" || I.tt === "lee" && I.alpha <= 30){
       const pre = kind === "sail" ? "La vela è regolata, " : "I filetti sono dritti, ";
-      if (I.alpha < 17){ cls = ""; msg = pre + "ma cazzando un po' vai più veloce."; }
+      if (I.alpha < 16){ /* 1.4.56 (oss. 178): era 17, lo stesso angolo che tiene la scotta automatica, e il consiglio lampeggiava */ cls = ""; msg = pre + "ma cazzando un po' vai più veloce."; }
       else if (I.alpha > 25 && I.sheet <= 0.99){ cls = ""; msg = pre + "ma lascando un po' vai più veloce."; }
       else if (I.alpha > 25){ cls = "good"; msg = "Vela tutta aperta: più di così non si può."; }
     }
@@ -679,7 +679,7 @@
       /* 1.4.55 (voce 201): due filetti vicino allo strallo, uno per lato; col vento da dietro non si vedono */
       const fj = filettiFiocco(S, info).fiocco, g = 0.25;
       if (fj !== "dietro"){ const jx = 2 * (1 - g) * g * (cx / 2 + jn[0] * pj) + g * g * cx, jy = (1 - g) * (1 - g) * tkY + 2 * (1 - g) * g * ((tkY + cy) / 2 + jn[1] * pj) + g * g * cy;
-        filettiVela(t, jx, jy, cx / 1.4, (cy - tkY) / 1.4, js * ja, js, fj, 0.6, true); }
+        filettiVela(t, jx, jy, cx / 1.4, (cy - tkY) / 1.4, js * ja, js, fj, 0.6); }
     }
     // filetti della randa: nella Deriva vicino all'inferitura, uno per lato della vela
     const f = 0.3, qx = 2 * (1 - f) * f * mx + f * f * tx, qy = (1 - f) * (1 - f) * mastY + 2 * (1 - f) * f * my + f * f * ty;
@@ -700,12 +700,12 @@
     geo = { mastY, ex, ey, rx: (hx + ex + lx) / 3, ry: (mastY + ey + ly) / 3, qx, qy, tau, hx, hY, sc: 1 + wv.heave, fil }; // hx, hY: testa d'albero (collaudo_moto_mare.py)
   }
   // ---- i filetti ----
-  // due filetti, uno per lato della vela, dal punto (qx, qy) verso la balumina (ax, ay); b = angolo della vela in radianti, bs = lato sottovento (quello del boma), st = come in ttState().
-  // fuori: il filetto che si agita si stacca dalla vela dal suo lato (il fiocco). Senza, piega sempre verso sinistra, com'e' da sempre nella Deriva (oss. 178)
-  function filettiVela(t, qx, qy, ax, ay, b, bs, st, Lt, fuori){
+  // due filetti, uno per lato della vela, dal punto (qx, qy) verso la balumina (ax, ay); b = angolo della vela in radianti, bs = lato sottovento (quello del boma), st = come in ttState()
+  // il filetto che si agita si stacca dalla vela dal suo lato (nella Deriva dalla 1.4.56: prima piegava sempre a sinistra, oss. 178)
+  function filettiVela(t, qx, qy, ax, ay, b, bs, st, Lt){
     for (const side of [-1, 1]){
       const isLee = side === bs, bad = (st === "flog") || (st === "wind" && !isLee) || (st === "lee" && isLee);
-      nastro(t, qx + Math.cos(b) * side * 0.1, qy - Math.sin(b) * side * 0.1, ax, ay, Lt, side < 0 ? colors["tt-port"] : colors["tt-stbd"], bad ? 0.09 : 0, !bad ? 0 : fuori ? -0.25 * side : (isLee ? 0.25 : -0.25) * side * bs, side);
+      nastro(t, qx + Math.cos(b) * side * 0.1, qy - Math.sin(b) * side * 0.1, ax, ay, Lt, side < 0 ? colors["tt-port"] : colors["tt-stbd"], bad ? 0.09 : 0, bad ? -0.25 * side : 0, side);
     }
   }
   function nastro(t, ox, oy, ax, ay, Lt, col, onda, piega, fase){

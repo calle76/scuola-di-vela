@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.56 — Tre difetti piccoli: filetti della Deriva, consiglio che lampeggiava, farfalla del Fiocco (19 dicembre 2026)
+
+- **Deriva, filetti (oss. 178):** il filetto che si agita piegava sempre verso sinistra, e su un bordo attraversava la vela. Ora si stacca sempre dal suo lato.
+- **Deriva, consiglio (oss. 178):** con la scotta automatica e il vento fermo «Filetti dritti» e «cazzando un po' vai più veloce» si alternavano di continuo, perché l'automatico tiene 17° e il confine era proprio 17°. Ora il confine è 16°.
+- **Fiocco (prova), farfalla (oss. 179):** vicino a 150° di vento apparente il fiocco saltava da un lato all'altro a ogni istante (nel banco `tests/fisica/fiocco_farfalla.js` fino a 1252 volte in 30 s). Ora va a farfalla sopra 150° e torna sotto 145° (ipotesi nostra: bastavano 148).
+- La fisica della Deriva non cambia.
+
 ## 1.4.55 — Fiocco (prova): i filetti su tutte e due le vele (19 dicembre 2026)
 
 - **Cosa cambia (voce 201, chiesta da Massimo), solo nella barca a due:** sul fiocco due filetti vicino allo strallo, uno per lato; sulla randa uno solo, viola, sulla balumina, al posto dei due vicino all'albero. La fisica non cambia.

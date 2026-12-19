@@ -470,3 +470,6 @@ L'equipaggio che passa in anticipo andava bene in tutte le virate, ma la stessa 
 
 ## Un collaudo del disegno deve guardare il disegno (19 dicembre 2026, voce 201)
 Due volte il collaudo dei filetti è stato verde senza misurare niente: prima il quadro era largo zero (pagina ancora al menu), poi leggeva lo stato calcolato e non i tratti disegnati, e su un bordo solo. La prima volta l'ha mostrato una controprova caduta, la seconda il revisore togliendo i filetti. **Applicato:** un collaudo del disegno controlla per primo che il quadro abbia una misura, legge tratti o pixel, prova i due bordi, e ha come controprova il gioco senza la cosa nuova.
+
+## Un difetto chiaro trovato per strada si corregge, non si mette in lista (19 dicembre 2026, 1.4.56)
+Chiusa la 1.4.55, due difetti piccoli erano finiti in DA-FARE; Ale ha chiesto perché. La correzione erano quattro righe. **Applicato:** un difetto chiaro trovato dal revisore si corregge prima di chiudere, o nella versione subito dopo se tocca un'altra barca; in lista solo ciò che chiede una scelta.
