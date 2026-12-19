@@ -184,4 +184,47 @@ BZ8 dice solo i non arrivati: **l'arrivo mediano dei rivali lo strumento non lo 
 
 **Rischi:** chi passa dietro con barche di velocità molto diversa può allungare il giro della boa (BZ4, BZ5); una terza barca che arriva cambia le coppie mentre la decisione è presa (le coppie con una terza barca entro 10 m si contano a parte); la guida dei rivali che passa dietro alla boa deve restare dentro la regola 18 vista dalla giuria (K2 `regola18`).
 
-**Modello:** Opus. **Aspetta il via di Ale.**
+**Modello:** Opus. **Via di Ale: 19 dic («Ok via 114»).**
+
+## Prove di sviluppo della proposta nuova (19 dicembre 2026)
+
+Semi di sviluppo 31001-31050 (150 regate), scelti per non toccare quelli di guardia e conferma. Base: il gioco alla 1.4.48-1.4.50 (la guida dei rivali è la stessa), non la 1.4.46 scritta sopra: la 114 si tara sulla giuria nuova. Strumento corretto durante la prova: un pezzo era caduto scrivendo e il giro restava verde con 20 regate in meno; ora cade il giro, e `confronta_boe.py` rifiuta due liste di regate diverse.
+
+| Variante | zig-zag alla boa | contatti alla boa | giri oltre 60 s | cessioni reciproche |
+| --- | --- | --- | --- | --- |
+| soglie | −50% | +20% | non di più | −80% |
+| **boa2**, come scritta (130 regate comuni, giro 50446689272) | 213 → 128 (−40%) | 10 → 20 | 4 → 15 | 76 → 41 |
+| **b**: si ridecide se una vira; chi rallenta non scende sotto 1,2 m/s; niente «dietro» se gira oltre 45° | 258 → 182 (−29%) | 14 → 17 | 5 → 8 | 88 → 74 |
+| **c**: solo la decisione unica, scarto di oggi | 258 → 245 (−5%) | 14 → 11 | 5 → 20 | 88 → 70 |
+| **d**: come b, e chi è più vicino alla boa non passa dietro | 258 → 222 (−14%) | 14 → 21 | 5 → 13 | 88 → 95 |
+| **a**: come b, senza il limite dei 45° | 258 → 205 (−21%) | 14 → 34 | 5 → 31 | 88 → 100 |
+
+(a, b, c, d: giri 50447544689, 50447547541, 50447550659, 50447553754; della a ho unito io i pezzi, GitHub non era riuscito a salvare l'allegato finale.)
+
+**Cosa si è visto, scena per scena** (`traccia_boe.py`, cinque contatti) **e contando gli zig-zag rimasti:**
+1. la decisione restava anche dopo una virata, quando la regola è un'altra;
+2. chi rallentava si piantava alla boa (0,2-1 m/s) e chi arrivava lo urtava;
+3. la decisione unica toglie davvero il «cedo / non cedo» (classe C1, da 207 a 57 nella b), ma nascono zig-zag con la barca che cede sempre e cambia lato di scarto (C3, da 8 a 70);
+4. le cessioni reciproche rimaste vengono per 62 su 74 dalla memoria della 1.4.11, e metà sono con una barca che ha appena girato, che la coppia non vedeva;
+5. **errore mio nelle prove a, b, c, d:** quando non si passa dietro, la barca scartava anche con l'altra lontana. I loro numeri valgono come diagnosi, non come giudizio sull'idea.
+
+**Varianti e-h** (tutte con: coppia anche con chi ha appena girato, la memoria della 1.4.11 non vale dentro la coppia, il lato dello scarto si tiene, si comincia a cedere sotto 2 lunghezze previste e si smette sopra 3): **e** passa dietro; **f** come e, con la prua tenuta 2 s; **g** senza passare dietro; **h** come g, con la prua tenuta 2 s. **Se nessuna arriva alle soglie sui semi di sviluppo mi fermo e riporto**, senza usare i semi di guardia.
+
+### Esito delle varianti e-h: nessuna passa, mi fermo (19 dic)
+
+| | soglia | e | f | g | h |
+| --- | --- | --- | --- | --- | --- |
+| zig-zag alla boa (258) | −50% | 163, −37% | 146, −43% | 133, −48% | **97, −62%** |
+| **contatti alla boa (14)** | al più 16 | **43** | **41** | **35** | **34** |
+| giri oltre 60 s (5) | 5 | 4 | 5 | 8 | 8 |
+| cessioni reciproche (88) | −80% | 30, −66% | 22, −75% | 15, −83% | 19, −78% |
+| contatti in acqua libera (4) | ±5% | 8 | 10 | 7 | 10 |
+| zig-zag in acqua libera (178) | ±5% | 144 | 172 | 156 | 175 |
+| arrivo mediano dei rivali | ±1% | +0,9% | +0,7% | +0,4% | +1,0% (appena fuori) |
+| non arrivati (143) | +5% | 143 | 138 | 145 | 134 |
+
+(Giri 50448956006, 50448958417, 50448961210, 50448963691. Prima del via e nei primi 30 s identico; coppie e mediana del giro dentro.) Semi di guardia e conferma **non usati**; banco F5 e collaudi K non lanciati. **Il gioco non cambia.**
+
+**Cosa dice:** la decisione unica, la coppia con chi ha appena girato e la prua tenuta fanno quello che devono: meno zig-zag e molte meno cessioni reciproche. Ma i contatti più che raddoppiano in tutte e quattro. Nella h sono 34: 25 fra barche dello stesso tratto, 16 fra rivali e 18 col giocatore (il pilota). In almeno due delle sei scene guardate (31001 e 31038) le barche arrivano quasi parallele e si stringono: chi cede tiene il suo lato, il lato non libera, e nessuno rallenta. **Lo zig-zag di oggi, in quei casi, evitava l'urto.**
+
+**Prossima prova, se Ale vuole (ipotesi, non misurata):** dalla h, quando nessuno scarto dal lato scelto lascia 2 lunghezze, chi cede rallenta senza piantarsi (mai sotto 1,2 m/s) finché l'altra è avanti, e può cambiare lato una volta sola se sta per urtare. Una variante sola, stessi semi di sviluppo e stesse soglie; se i contatti restano oltre 16, la voce si chiude così e la guida alla boa resta quella di oggi.

@@ -437,3 +437,12 @@ La 195 B, terza prova, aveva verdi tutti i collaudi mirati scelti (regole 15-16,
 
 ## Una revisione indipendente prima di ogni versione con codice nuovo (18 dicembre 2026, livello Fiocco)
 Per la 1.4.47 la revisione indipendente l'ha chiesta Ale, non io. Un revisore separato, che ha ricevuto solo la proposta, il codice e i risultati, ha trovato in dieci minuti: un difetto vero (l'avviso «la vela sbatte» sul Fiocco usava l'angolo morto della Deriva), numeri riportati meglio di come uscivano (G3, G6), un'ipotesi cambiata dopo aver visto il criterio fallire e non detta, e la causa sbagliata di un rosso (io avevo detto 1.4.45; era la 1.4.44, verificato). **Da ora:** prima di pubblicare una versione con codice nuovo nel gioco, una revisione indipendente con un revisore separato, senza aspettare che la chieda Ale; il suo rapporto e cosa si è corretto vanno nel CHANGELOG. E un rosso non si attribuisce a una versione senza averla provata come riferimento.
+
+## I criteri non vedono quello che non nominano (19 dicembre 2026, 1.4.48-1.4.50 e voce 114)
+Tre versioni, e ogni volta il difetto era fuori dai criteri: un verdetto della giuria che poteva restare per sempre, rotte che giravano la boa dal lato sbagliato, le scritte della barra del fiocco nascoste. Due li ha trovati il revisore indipendente, uno il controllo di un numero fuori soglia. **Applicato:** prima di misurare si scrive anche «che cosa potrebbe andare storto senza che nessun criterio se ne accorga», e per ogni cosa visibile il collaudo controlla che si veda.
+
+## Un giro verde può aver perso dei pezzi (19 dicembre 2026, voce 114)
+Un pezzo della misura era caduto scrivendo l'uscita e GitHub l'aveva segnato verde: 130 regate contro 150, coi contatti «prima del via» che sembravano cambiati e non lo erano. **Applicato:** `misura.yml` scrive direttamente nel file e fallisce se lo script cade; `confronta_boe.py` si rifiuta di confrontare liste di regate diverse.
+
+## Rileggere la differenza prima di lanciare, non dopo (19 dicembre 2026, voce 114)
+Quattro varianti sono partite con un errore mio (la barca scartava anche con l'altra lontana), visto solo rileggendo la patch successiva. **Applicato:** prima di un lancio di più varianti si rilegge tutta la differenza, ramo per ramo, chiedendosi che cosa fa la barca quando non c'è pericolo.
