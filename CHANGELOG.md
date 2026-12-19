@@ -6,6 +6,20 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.53 — Fiocco (prova): al traverso col vento forte non corre più troppo (19 dicembre 2026)
+
+- **Il difetto:** al traverso la barca a due faceva 13,7 nodi con 8 m/s di vento e 18,2 con 10; i calcoli pubblicati per il 470 (F4) dicono 10,8 e 11,6.
+- **La causa:** fra 40 e 100° di vento apparente le vele davano quasi la spinta giusta ma troppa poca forza di lato (a 55°: 54 kgf contro 84 di F212). L'equipaggio reggeva tutto e non doveva mai alleggerire. La resistenza dello scafo, il primo sospetto, non era la causa.
+- **La correzione** (`js/fiocco.js`, due agganci nuovi in `js/motore.js` che nella Deriva non fanno niente): la forza di lato che manca, da F212, sopra i 40° apparenti; quando l'equipaggio è al limite si riducono insieme tutte le forze delle vele, come in F4; svergolare conta solo per la randa; oltre 6 m/s lo scafo frena con la pendenza ricavata da F4.
+- **Misurato** (`tests/fisica/fiocco_traverso.js`), a 90° con 5-10 m/s: entro 0,5 nodi da F4 (il revisore, rileggendo la figura, arriva a circa 0,9 a 10 m/s; soglia 1). Bolina ancora in fascia (6 su 6), virate 20 su 20. Deriva identica al bit.
+- **Non passa (G1):** con 5 m/s tre andature su undici escono dai 0,4 nodi da F212: 30° (−1,73), 90° (−0,46) e 100° (−0,41). Le ultime due escono per questa correzione; F4, a 90°, dà però 6,4 nodi come il gioco.
+- **Resta veloce al lasco col vento forte:** a 110° con 10 m/s 14,2 nodi (prima 19,1); F4 circa 12,9, i 470 veri con GPS circa 13,4 e di solito con lo spinnaker (F221, fonte nuova).
+- **Scuffie virando in raffica:** 1 su 1296 nella griglia S1 (soglia 1%, passa); nella griglia severa S2, fino a 22 nodi, 9,2% contro il 6,8% di prima (non passava e non passa).
+- **Scuffie nuove in raffica forte a scotta ferma:** per esempio da 7 a 11 m/s a 75°, 13 su 20 (prima 0). Lascando quando sbanda oltre 15° nessuna. È l'effetto voluto: prima la barca perdonava troppo.
+- **Revisione indipendente:** ha trovato che dopo una raffica la barca restava fino a 0,8 nodi più lenta. La prima correzione faceva scuffiare 6 virate su 144 in raffica, l'ha preso `collaudo_virata_fiocco`; la seconda no: la forza torna piena poco a poco, e ora lo controlla T2 (al massimo 0,03 nodi di differenza; T2 resta 6 su 7, perché a 75° con raffica da 10 a 13 m/s e scotta ferma la barca scuffia). Il controllo K5 di `fiocco_collo.js` (barca uguale alla 1.4.51) non vale più e si lancia solo a richiesta. Alla rilettura ha trovato 34 scuffie su 1296 virando senza <kbd>C</kbd>, che il nostro controllo (fatto tenendo C) non vedeva: per questo la forza di lato parte da 40° e non da 30°.
+- **Collaudo corretto, M4 di `collaudo_velista.py`** (costo del disegno del velista, rosso a caso sui giri: +3/+5 ms): sbagliava il metro. Il browser accoda i comandi e un blocco pagava anche per l'altro: il disegno confrontato con se stesso dava 19,5 ms di differenza. Ora ogni blocco svuota la coda e si usa la media dei blocchi centrali; soglia invariata (0,30 ms), due controprove. Costo vero fra −0,04 e +0,06 ms. Il gioco non cambia.
+- **Giri su GitHub** prima di pubblicare, Chromium e Firefox: verdi i tre collaudi del Fiocco (50478316338) e, col metro corretto, `collaudo_velista` (50482910465).
+
 ## 1.4.52 — Fiocco (prova): il fiocco a collo e il prodiere (19 dicembre 2026)
 
 - **Fiocco a collo, tasto <kbd>C</kbd> tenuto premuto** (`js/fiocco.js`, `js/gioco.js`): se la barca resta ferma con la prua nel vento, il fiocco va sopravento e la fa uscire. In virata resta dal lato vecchio e aiuta un poco a finire il giro. Il pannello scrive «a collo». La proposta diceva <kbd>Q</kbd>, che è la vista.

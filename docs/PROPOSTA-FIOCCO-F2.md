@@ -1,6 +1,6 @@
 # F2: le regate del Fiocco (proposta, 19 dicembre 2026)
 
-**Fermata 1: niente codice nel gioco.** Viene da `PROPOSTA-FIOCCO-NEL-GIOCO.md` (tappa F2). Tutto resta nella versione di prova (`?prova`).
+**Via di Ale il 19 dicembre 2026, nell'ordine in fondo. F2.0 fatta nella 1.4.53.** Viene da `PROPOSTA-FIOCCO-NEL-GIOCO.md` (tappa F2). Tutto resta nella versione di prova (`?prova`).
 
 ## Cosa cambia fra le due barche (misurato, `sperimentale/fiocco-f2/angoli.js`)
 
@@ -27,8 +27,9 @@
 | Scarto | +0,1 | +0,1 | +0,2 | **+2,9** | **+4,0** | **+6,6** |
 
 - Fino a circa 14 nodi di vento la barca torna; da 15-16 in su corre troppo.
-- **Causa non ancora provata.** Due sospetti: la resistenza dello scafo oltre 6 m/s, dove la tabella finisce e il gioco prolunga la retta; la spinta delle vele quando il peso è già tutto fuori (da 8 m/s).
-- Il lasco (105-150°) non è ancora confrontato con la fonte.
+- **Causa trovata (1.4.53): troppo poca forza di lato delle vele** fra 40 e 100° apparenti (`sperimentale/fiocco-f2/spinta.js`). Prima di misurare: Due sospetti: la resistenza dello scafo oltre 6 m/s, dove la tabella finisce e il gioco prolunga la retta; la spinta delle vele quando il peso è già tutto fuori (da 8 m/s).
+- **Dopo la 1.4.53** (`tests/fisica/fiocco_traverso.js`): scarto al massimo 0,5 nodi a 90°. Al lasco resta veloce col vento forte: a 110° con 10 m/s 14,2 nodi, contro circa 12,9 di F4 e 13,4 dei 470 veri (F221, di solito con lo spinnaker).
+- **Da sapere per i rivali (F2.2):** ora in raffica forte a scotta ferma la barca scuffia, come deve; i rivali devono lascare. Il criterio F3 lo misura.
 - **Criterio della correzione (attesa nostra):** scarto entro 1 nodo a 90° da 5 a 10 m/s, con bolina e virata della 1.4.52 ancora dentro i loro criteri.
 
 ## I passi, ognuno una versione

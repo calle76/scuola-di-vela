@@ -1,6 +1,6 @@
 // Fiocco a collo (1.4.52, docs/PROPOSTA-FIOCCO-NEL-GIOCO.md, K1-K5). La barca a due del gioco (js/motore.js + js/fiocco.js); il tasto C e' C.collo.
 // K1 20 coppie di virate con la barra di F4 (stessi semi di fiocco_virata.js): tempo dai 45 gradi di un bordo ai 40 dell'altro (il pilota ai 45 si assesta senza sempre toccarli: nella prima stesura il tempo restava vuoto), a collo fino a 30 oltre il vento, contro lasciato.
-// K2 da ferma nel vento, barra al centro. K3 le 1296 virate di S1 dell'oss. 173 tenendo C. K4 C tenuto in bolina. K5 senza C identica al riferimento (RIF, di default v1.4.51).
+// K2 da ferma nel vento, barra al centro. K3 le 1296 virate di S1 dell'oss. 173 tenendo C. K4 C tenuto in bolina. K5 senza C identica al riferimento (solo se si da' RIF=tag: passava contro v1.4.51 nella 1.4.52; dalla 1.4.53 la barca a due e' cambiata apposta).
 // Uso: node tests/fisica/fiocco_collo.js [veloce]   (veloce: senza K3 e K5)
 const fs = require("fs"), path = require("path"), R0 = path.join(__dirname, "..", ".."), KN = 1.943844, DT = 1 / 240, cl = (x, a, b) => Math.max(a, Math.min(b, x));
 const carica = src => new Function(src + "\nreturn { stepFiocco, fioccoAuto, BOAT, norm180 };")();
@@ -30,10 +30,10 @@ esito("K4", k4.every(x => x >= 20), `velocita' persa tenendo C in bolina a 6, 10
 if (process.argv[2] !== "veloce"){
   const V = require("../../sperimentale/oss-173/varianti.js"), r = V.griglia({ ...M, passoBarca: (S, C, E, dt) => { C.collo = C.tiller !== 0 && M.norm180(-S.h) > -30; return M.stepFiocco(S, C, E, dt); } }, true, V.G1);
   esito("K3", r.n > 1200 && r.sv === 0 && r.so / r.n <= .01, `scuffie sopravento ${r.sv}, sottovento ${r.so} su ${r.n}, sbandamento sopravento fino a ${(-r.mn).toFixed(1)}`);
-  const rif = process.env.RIF || "v1.4.51", git = n => require("child_process").execFileSync("git", ["show", `${rif}:js/${n}`], { cwd: R0, encoding: "utf8" }), O = carica(git("motore.js") + "\n" + git("fiocco.js"));
+  if (process.env.RIF){ const rif = process.env.RIF, git = n => require("child_process").execFileSync("git", ["show", `${rif}:js/${n}`], { cwd: R0, encoding: "utf8" }), O = carica(git("motore.js") + "\n" + git("fiocco.js"));
   let passi = 0, div = 0, c = 7; const rnd = () => (c = (c * 16807) % 2147483647) / 2147483647;
   for (let k = 0; k < 40; k++){ const h = 360 * rnd(), S = [nuova(h, 1), nuova(h, 1)], C = [{ sheet: .3, tiller: 0, jib: .3 }, { sheet: .3, tiller: 0, jib: .3 }], E = { twd: 0, tws: (4 + 14 * rnd()) / KN };
     for (let i = 0; i < 4800; i++){ if (i % 240 === 0){ const t = 2 * rnd() - 1, q = rnd(), j = rnd(), ff = rnd() < .3; for (const n of [0, 1]){ C[n].tiller = t * .5; C[n].sheet = q; C[n].jib = j; S[n].farfalla = ff; } }
       M.stepFiocco(S[0], C[0], E, DT); O.stepFiocco(S[1], C[1], E, DT); passi++; if (["x", "y", "h", "u", "vl", "r", "heel", "hike"].some(z => S[0][z] !== S[1][z])) div++; } }
-  esito("K5", passi > 1e5 && div === 0, `senza C, passi diversi da ${rif}: ${div} su ${passi}`); }
+  esito("K5", passi > 1e5 && div === 0, `senza C, passi diversi da ${rif}: ${div} su ${passi}`); } else console.log("K5 non misurato: serve RIF=tag"); }
 console.log("ESITO:", tutti ? "OK" : "FALLITO"); process.exit(tutti ? 0 : 1);

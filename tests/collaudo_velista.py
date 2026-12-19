@@ -4,7 +4,7 @@
 # M2: braccio della barra mai oltre 45 cm, scambio delle mani dopo l'arrivo. M3: 20 regate da 200 s identiche al bit con e senza, e niente di nuovo nello stato della barca.
 # S1-S3 (1.4.45, pezzo 3, la scuffia): stato identico al bit con e senza, testa al piu' 15 cm fra due fotogrammi (controprova col cerchietto di prima), ordine delle fasi.
 # M5 (1.4.45, pezzo 2): a 14 nodi di bolina testa fuori nel 95% dei fotogrammi (a 6 nodi solo riportata: vedi la riga); M7: in poppa fianchi 25 cm piu' avanti; controprova col pezzo 2 spento.
-# M4: con 6 barche al piu' +0,3 ms a fotogramma (mediana). M6: pagina caricata come la carica un giocatore, senza #collaudo, tastiera vera: una virata, passaggio visto.
+# M4: con 6 barche al piu' +0,3 ms a fotogramma (media dei blocchi centrali, coda del disegno svuotata), con due controprove. M6: pagina caricata come la carica un giocatore, senza #collaudo, tastiera vera: una virata, passaggio visto.
 # Uso: [BROWSER=firefox] python collaudo_velista.py
 import asyncio, os, pathlib, sys
 import metro
@@ -35,9 +35,11 @@ PASSI = """([acceso, maxT, quanti]) => { const sv = __sv, R = sv.R, dt = 1 / 60,
 IMPRONTA = """([acceso]) => { const sv = __sv, R = sv.R, dt = 1 / 60, f = []; sv.v194(acceso); const k0 = Object.keys(R.boats[1].S).filter(k => /velist|mano|hx|hy/.test(k)).length;
   for (let i = 0; i < 12000; i++){ sv.pilota(dt); sv.run(dt, 1); if (i % 20 === 0) sv.draw(dt); if (i % 600 === 0) f.push(R.boats.map(b => [b.S.x, b.S.y, b.S.h, b.S.heel, b.S.u])); }
   sv.v194(true); return [JSON.stringify(f), k0 + Object.keys(R.boats[1].S).filter(k => /velist|mano|hx|hy/.test(k)).length, R.boats.length, R.boats.reduce((a, b) => a + (sv.velista(b.S) ? 1 : 0), 0)]; }"""
-TEMPO = """() => { const sv = __sv, dt = 1 / 60, t = [[], []]; for (let i = 0; i < 1200; i++){ sv.pilota(dt); sv.run(dt, 1); sv.draw(dt); }
-  for (let b = 0; b < 60; b++) for (const a of b % 2 ? [0, 1] : [1, 0]){ sv.v194(!!a); const t0 = performance.now(); for (let i = 0; i < 20; i++) sv.draw(dt); t[a].push((performance.now() - t0) / 20); sv.run(dt, 1); }
-  sv.v194(true); const md = a => a.sort((x, y) => x - y)[a.length >> 1]; return [md(t[0]), md(t[1])]; }"""
+# 19 dic 2026 (voce M4): il browser accoda i comandi del disegno e li esegue ogni tanto; senza svuotare la coda un blocco pagava anche per l'altro, e il disegno confrontato con se stesso
+# dava -19,5 ms (sperimentale/m4/tempo_disegno.py). Ora ogni blocco legge un pixel alla fine, e si confronta la media fra il 10 e il 90% (prima la mediana). finto: lo stesso disegno due volte; extra: ms in piu' finti.
+TEMPO = """([finto, extra]) => { const sv = __sv, dt = 1 / 60, t = [[], []], g = document.getElementById("c").getContext("2d"), fine = () => g.getImageData(0, 0, 1, 1); for (let i = 0; i < 1200; i++){ sv.pilota(dt); sv.run(dt, 1); sv.draw(dt); } fine();
+  for (let b = 0; b < 60; b++) for (const a of b % 2 ? [0, 1] : [1, 0]){ sv.v194(finto || !!a); const t0 = performance.now(); for (let i = 0; i < 20; i++){ sv.draw(dt); if (a && extra){ const u = performance.now() + extra; while (performance.now() < u); } } fine(); t[a].push((performance.now() - t0) / 20); sv.run(dt, 1); }
+  sv.v194(true); const md = a => { a.sort((x, y) => x - y); const c = a.slice(6, 54); return c.reduce((x, y) => x + y, 0) / c.length; }; return [md(t[0]), md(t[1])]; }"""
 
 # S1-S3 (1.4.45, pezzo 3): scuffia del giocatore forzata dopo 20 s, raddrizzata chiesta 3 s dopo, fino a 5 s dopo il ritorno su; testa e fase a ogni fotogramma
 SCUFFIA = """([acceso]) => { const sv = __sv, R = sv.R, dt = 1 / 60, out = { salto: 0, dove: null, fasi: [], n: 0, cap: 0 }; sv.v194c(acceso);
@@ -108,8 +110,13 @@ async def main():
             uguali.append(z[0][0] == z[1][0]); sporchi += z[0][1]; visti += z[0][3]; imp.append(z[0][0])
         chk(metro.tutti(uguali, 20) and len(set(imp)) == 20 and visti > 20, f"M3 {sum(uguali)} regate su {len(uguali)} identiche al bit con e senza il passaggio (200 s; semi diversi danno {len(set(imp))} regate diverse; velisti disegnati {visti})")
         chk(sporchi == 0, f"M3 niente del disegno nello stato della barca ({sporchi} voci)")
-        pg = await pagina(vp=(1360, 650)); await pg.evaluate(APRI, [1, 0]); t = await pg.evaluate(TEMPO); await pg.close()
+        M4 = {}
+        for nome, arg in (("vero", [False, 0]), ("finto", [True, 0]), ("extra", [False, 1])):   # extra 1 ms: deve cadere anche se il disegno nuovo costasse un poco meno
+            pg = await pagina(vp=(1360, 650)); await pg.evaluate(APRI, [1, 0]); M4[nome] = await pg.evaluate(TEMPO, arg); await pg.close()
+        t, f, x = M4["vero"], M4["finto"], M4["extra"]
         chk(t[1] - t[0] <= 0.3 and t[0] > 0, f"M4 un fotogramma {t[0]:.2f} ms prima, {t[1]:.2f} ms adesso ({t[1]-t[0]:+.2f}, al piu' +0,30)")
+        chk(abs(f[1] - f[0]) <= 0.3, f"M4 controprova, lo stesso disegno due volte: {f[1]-f[0]:+.2f} ms (entro 0,30: il metro non inventa differenze)")
+        chk(x[1] - x[0] > 0.3, f"M4 controprova, 1 ms in piu' aggiunto apposta: {x[1]-x[0]:+.2f} ms: il controllo cadrebbe")
         pg = await pagina("", (1360, 650)); chk(await pg.evaluate("typeof window.__sv") == "undefined", "M6 pagina senza gli agganci dei collaudi")
         await pg.evaluate("openItem('free')"); await pg.wait_for_timeout(500); await pg.click("#c"); h0 = await pg.evaluate("S.boomSide")
         await pg.evaluate("""() => { window.__c = []; const f = () => { const v = velisti.get(S); if (v) __c.push([performance.now(), v.c, S.boomSide, S.tacks]); requestAnimationFrame(f); }; f(); }""")

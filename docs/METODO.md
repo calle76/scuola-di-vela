@@ -455,3 +455,9 @@ Il Fiocco aveva l'inerzia di rollio scalata e lo smorzamento no, e nessun criter
 
 ## Provare il comando nel momento in cui serve, non solo in quello comodo (19 dicembre 2026, 1.4.52)
 Il fiocco a collo passava 30 prove su 30, ma tutte premevano il tasto a velocità zero: da 14 nodi la barca nel vento va subito indietro, e lì il tasto non faceva niente. L'ha trovato il revisore. **Applicato:** per ogni comando nuovo una prova parte dalla situazione già avviata (la barca che arretra, che sbanda, in ritardo di qualche secondo). E quando si prende un coefficiente si copia anche la formula con cui la fonte l'ha diviso.
+
+## Una barca che va troppo forte: guardare tutte le forze, non solo quella che spinge (19 dicembre 2026, 1.4.53)
+Al traverso il Fiocco correva troppo e il primo sospetto era lo scafo. Scafo e spinta erano giusti: mancava la forza di lato, quindi l'equipaggio non era mai al limite. I banchi della 193 arrivavano a 5 m/s al traverso e non potevano vederlo. **Applicato:** per ogni barca nuova si confrontano con la fonte spinta, forza di lato e resistenza, a ogni andatura e fino al vento più forte giocabile. E una correzione suggerita dal revisore si collauda come codice nuovo: la prima, di una riga, faceva scuffiare 6 virate su 144.
+
+## Un collaudo rosso a caso: prima si confronta la cosa con se stessa (19 dicembre 2026, M4)
+M4 è stato rifatto quattro volte «finché passava». È bastato misurare lo stesso disegno due volte per vedere 19,5 ms di differenza inventati dal metro. **Applicato:** ogni misura di tempo ha due controprove, lo stesso codice due volte (deve dare zero) e un costo aggiunto apposta (deve cadere). Un rosso a caso si studia alla seconda volta, non si rilancia.

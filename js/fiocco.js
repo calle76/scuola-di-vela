@@ -1,6 +1,6 @@
 // Scuola di vela, fiocco.js — La barca a due del livello Fiocco (solo nella versione di prova, 1.4.47): i numeri del 470 e il fiocco, sopra il motore della Deriva.
 // docs/PROPOSTA-FIOCCO-NEL-GIOCO.md (tappa F1) e docs/PROPOSTA-VOCE-193.md (banchi). Il motore e' quello della Deriva: stepFiocco mette per un passo i numeri della barca a due
-// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci e BOAT.hikeIn (1.4.51), che senza
+// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci, BOAT.hikeIn (1.4.51), BOAT.quotaRanda e BOAT.riduci (1.4.53), che senza
 // fiocco non fanno niente. Senza S.fiocco il gioco usa di qui solo luffBarca (l'angolo morto, uguale a BOAT.luffA0).
 // Presi dalla Deriva senza cambiarli (ipotesi dichiarate): stabilita' di forma (curva della Deriva per 275 kg), timone (pala e braccio della Deriva, cambia solo Izz),
 // riduzione della randa col vento (V84, sui 9,1 m2).
@@ -20,12 +20,19 @@
       rollI: 450,       // kg·m², inerzia di rollio: quella della Deriva in proporzione alla massa (ipotesi nostra)
       rollDamp: 900,    // smorzamento del rollio: quello della Deriva in proporzione all'inerzia, 520 · 450 / 260 (ipotesi nostra). 1.4.51: prima era rimasto 520
       hikeIn: 0.45,     // s, il peso rientra in fretta quando le vele si svuotano (in virata); per uscire resta 0,9 come la Deriva. Ipotesi nostra, 1.4.51 (oss. 173)
+      quotaRanda: 9.1 / 12.7, // 1.4.53: svergolare abbassa il centro velico solo per la quota della randa
+      /* 1.4.53 (F2.0): equipaggio al limite e randa gia' piatta (0,6): non si svergola oltre quanto svergola la randa piatta, si riducono insieme tutte le forze delle due vele,
+         come F4 (power-down) e ORC (area). S.pot = quota di forza rimasta; stesso ritardo dell'appiattimento. Quando la randa non e' piu' piatta la forza torna piena poco a poco (costante di 10 s: 0,15, ipotesi nostra):
+         senza, dopo una raffica la barca restava piu' lenta (revisione); togliendola di colpo, la riduzione ripartiva tardi e si scuffiava in virata (6 su 144) */
+      riduci: (S, t, k, limite, momento) => { const piatta = S.flat < V84.flMin + 0.02, p = piatta || S.pot < 1 ? Math.min(1, S.pot * limite / Math.max(1, momento)) : 1;
+        S.pot = Math.min(1, S.pot + (p - S.pot) * k + (piatta ? 0 : (1 - S.pot) * k * 0.15)); return Math.min(t, V84.tw); },
       hullF: u => { const a = Math.abs(u), V = FIOCCO.V, D = FIOCCO.D, n = V.length - 1;
-        const k = a >= V[n] ? D[n] + (D[n] - D[n - 1]) / (V[n] - V[n - 1]) * (a - V[n]) : (() => { let i = 1; while (V[i] < a) i++; return D[i - 1] + (D[i] - D[i - 1]) * (a - V[i - 1]) / (V[i] - V[i - 1]); })();
+        const k = a >= V[n] ? D[n] + FIOCCO.DV * (a - V[n]) : (() => { let i = 1; while (V[i] < a) i++; return D[i - 1] + (D[i] - D[i - 1]) * (a - V[i - 1]) / (V[i] - V[i - 1]); })();
         return Math.sign(u) * k * 9.80665; } // N: resistenza dello scafo del 470 dritto (F212, tabella in kgf, la stessa dei banchi)
     },
     rud2: { Izz: 500 },  // kg·m², inerzia d'imbardata (stima, banco P5: fra 300 e 800 cambia meno di 0,1 s)
     V: [0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6], D: [0, .4, 1.3, 2.8, 5.3, 9.5, 18, 27.5, 37, 43.3, 48, 52.7, 56.5],
+    DV: 13.6,           // kgf per m/s oltre la tabella: pendenza fra due punti calcolati in F4 pp. 45-46 (53 kgf a 10,8 nodi, 60 a 11,8; con lo spinnaker e ad angoli diversi, ma all'equilibrio la spinta vale la resistenza). 1.4.53: prima 7,6, l'ultimo tratto di F212
     area: 3.6,          // m², fiocco (F212)
     jMin: 8, jMax: 80,  // gradi dall'asse della barca: fiocco cazzato a ferro e tutto lascato (ipotesi nostre, come il prototipo di ottobre)
     // F214 fig. 15 a), fiocco da solo: portanza e resistenza per incidenza (gradi), lette dal grafico (banco_forze.js)
@@ -39,6 +46,9 @@
        fa poggiare. Oltre 20 gradi restano i valori di 20 e cresce il freno, come una lastra (kX); fra 60 e 90 l'effetto si spegne. F216 divide
        i momenti per area^1,5 (eq. 10-2): S = 12,7 m², L = radice di S. La fonte e' uno yacht di 70 piedi in scala 1:17, col fiocco piu' grande del nostro in proporzione: ipotesi nostra usarla qui */
     K: { A: [0, 5, 15, 20], X: [0.04, -0.01, -0.04, -0.02], Y: [0.31, 0.52, 0.21, 0.18], N: [0.22, 0.25, 0.25, 0.26], S: 12.7, L: Math.sqrt(12.7), kX: 1.44 * 3.6 / 12.7 },
+    /* 1.4.53 (F2.0): forza di lato che manca al gioco rispetto a F212 (coefficiente sui 12,7 m², vele regolate per la spinta massima) e spinta del gioco con quella regolazione, per
+       vento apparente (sperimentale/fiocco-f2/varianti.js tabella). Fino a 40 gradi niente: la bolina torna gia', e con lo 0,29 di F212 a 40 gradi si scuffiava virando in raffica a 16 nodi (34 su 1296 contro 1; scelta nostra dopo la prova), da 100 a 135 si spegne (ipotesi nostra: F212 finisce a 100) */
+    Z: { A: [30, 40, 50, 60, 70, 80, 90, 100, 135], Y: [0, 0, 0.43, 0.53, 0.56, 0.53, 0.50, 0.53, 0], X: [0.47, 0.69, 0.84, 0.96, 1.11, 1.20, 1.28, 1.31, 1.31] },
     incAuto: 17         // gradi: il fiocco automatico tiene il fiocco a questa incidenza (poco sotto la portanza massima di F214, 19)
   };
   const fiInterp = (x, X, Y) => { if (x <= X[0]) return Y[0]; for (let i = 1; i < X.length; i++) if (x <= X[i]) return Y[i - 1] + (Y[i] - Y[i - 1]) * (x - X[i - 1]) / (X[i] - X[i - 1]); return Y[Y.length - 1]; };
@@ -58,7 +68,12 @@
     const [cl, cd] = fiCurva(A - ang), o = fiOmbra(A);
     return { L: qj * cl * lf * o, D: qj * (cd * lf + 0.1 * (1 - lf)) * o }; // vento troppo stretto: il fiocco sbatte come la randa (stesso lf); 0,1 ipotesi nostra
   }
-  function forzeFiocco(S, C, A, aws, ch, lf){
+  /* 1.4.53: le due vele insieme: fiocco, piu' la forza di lato che manca (in proporzione alla spinta che le vele danno davvero: lascate o troppo cazzate ne danno meno), per la quota S.pot */
+  function forzeFiocco(S, C, A, aws, ch, lf, Lr, Dr){ if (S.pot === undefined) S.pot = 1;
+    const J = forzaFiocco(S, C, A, aws, ch, lf), L = Lr + J.L, D = Dr + J.D, a = A * D2R, Z = FIOCCO.Z, qs = 0.5 * BOAT.rho * aws * aws * ch * FIOCCO.K.S;
+    const y = S.colloLato && S.colloLato === -S.boomSide ? 0 : fiInterp(A, Z.A, Z.Y) * Math.max(0, Math.min(1, (L * Math.sin(a) - D * Math.cos(a)) / Math.max(1e-9, qs * fiInterp(A, Z.A, Z.X)))) * qs;
+    return { L: (L + y * Math.cos(a)) * S.pot - Lr, D: (D + y * Math.sin(a)) * S.pot - Dr }; }
+  function forzaFiocco(S, C, A, aws, ch, lf){
     const nc = S.colloLato && S.colloLato === -S.boomSide ? Math.max(0, Math.min(1, (90 - A) / 30)) : 0; S.collo = nc >= 0.5; S.colloN = 0; /* a collo: tenuto dal lato sopravento */
     const J = fioccoNormale(S, C, A, aws, ch, lf); if (!nc) return J;
     /* a collo il fiocco sbatterebbe (0,1 di resistenza, come sopra), piu' la differenza misurata in F216; fra 60 e 90 gradi torna poco a poco quello normale */

@@ -175,7 +175,7 @@ function step(S, C, E, dt){
   const ch = Math.cos((S.heel || 0) * D2R);
   const q = 0.5 * BOAT.rho * BOAT.sailArea * aws * aws * ch; // la vela inclinata prende meno vento
   const lf = Math.max(0, Math.min(1, (A - BOAT.luffA0) / BOAT.luffW)); // vento apparente troppo stretto: la vela si sgonfia (angolo morto)
-  if (S.flat === undefined) S.flat = 1; const [cl84, cd84] = vela84(alpha, A, lf, S.flat, S.tw84 || 0); let L = q * cl84, Dg = q * cd84; if (C.fiocco){ const J = C.fiocco(S, C, A, aws, ch, lf); L += J.L; Dg += J.D; } /* 1.4.47: il fiocco della barca a due (js/fiocco.js); senza, niente cambia */ // vela che sbatte: più resistenza
+  if (S.flat === undefined) S.flat = 1; const [cl84, cd84] = vela84(alpha, A, lf, S.flat, S.tw84 || 0); let L = q * cl84, Dg = q * cd84; if (C.fiocco){ const J = C.fiocco(S, C, A, aws, ch, lf, L, Dg); L += J.L; Dg += J.D; } /* 1.4.47: il fiocco della barca a due (js/fiocco.js); senza, niente cambia */ // vela che sbatte: più resistenza
   let push = null; // boma spinto (1b): forza e momento della vela a collo, nel riferimento della barca (x avanti, y a dritta)
   if (C.push){
     if (!S.pushSide) S.pushSide = S.boomSide;
@@ -208,13 +208,14 @@ function step(S, C, E, dt){
   // sbandamento: momento sbandante della vela contro timoniere sporto fuori e forma dello scafo
   S.heel = S.heel || 0; S.heelRate = S.heelRate || 0; S.hike = S.hike === undefined ? 0.2 : S.hike;
   const phi = S.heel * D2R;
-  const mHeel = side * (BOAT.zCE - V84.zH * (S.tw84 || 0)) * Math.cos(phi);
+  const zH84 = V84.zH * (BOAT.quotaRanda || 1); /* 1.4.53: nella barca a due si svergola solo la randa (js/fiocco.js) */
+  const mHeel = side * (BOAT.zCE - zH84 * (S.tw84 || 0)) * Math.cos(phi);
   const rmMax = BOAT.sailorMass * 9.81 * BOAT.hikeArm;
   if (S.tw84 === undefined) S.tw84 = 0; /* vela piatta e svergolata col timoniere al limite (Day 2.3-2.4): insieme fino a 0,6 e 0,186, poi svergola ancora fino a 1 */
   const pieno84 = Math.max(1, Math.abs(side) / Math.max(0.3, ch) / S.flat), av84 = rmMax + V84.k08 + forma84(V84.hT), tb84 = svergola84;
-  const f84 = Math.max(V84.flMin, Math.min(1, av84 / (pieno84 * (BOAT.zCE - V84.zH * tb84(S.flat)))));
-  const t84 = f84 > V84.flMin + 1e-9 ? tb84(f84) : Math.max(V84.tw, Math.min(1, (BOAT.zCE - av84 / (V84.flMin * pieno84)) / V84.zH));
-  const k84 = Math.min(1, dt / V84.flTau); S.flat += (f84 - S.flat) * k84; S.tw84 += (t84 - S.tw84) * k84;
+  const f84 = Math.max(V84.flMin, Math.min(1, av84 / (pieno84 * (BOAT.zCE - zH84 * tb84(S.flat)))));
+  let t84 = f84 > V84.flMin + 1e-9 ? tb84(f84) : Math.max(V84.tw, Math.min(1, (BOAT.zCE - av84 / (V84.flMin * pieno84)) / zH84));
+  const k84 = Math.min(1, dt / V84.flTau); if (BOAT.riduci) t84 = BOAT.riduci(S, t84, k84, av84, Math.abs(side) / Math.max(0.3, ch) * (BOAT.zCE - zH84 * S.tw84)); /* 1.4.53: la barca a due riduce tutte le vele insieme */ S.flat += (f84 - S.flat) * k84; S.tw84 += (t84 - S.tw84) * k84;
   const hikeTarget = Math.max(0, Math.min(1, (mHeel - V84.k08) / rmMax)); // punta a tenere la barca quasi piatta
   S.hike += (hikeTarget - S.hike) * Math.min(1, dt / (BOAT.hikeIn && hikeTarget < S.hike ? BOAT.hikeIn : 0.9)); // il timoniere reagisce con un certo ritardo; hikeIn (1.4.51): rientro piu' svelto, solo la barca a due (js/fiocco.js)
   const mRight = rmMax * S.hike * Math.cos(phi) + forma84(S.heel);
