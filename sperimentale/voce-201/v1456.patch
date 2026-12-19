@@ -1,0 +1,166 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0b02c50..f6ecb8d 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.56 — Tre difetti piccoli: filetti della Deriva, consiglio che lampeggiava, farfalla del Fiocco (19 dicembre 2026)
++
++- **Deriva, filetti (oss. 178):** il filetto che si agita piegava sempre verso sinistra, e su un bordo attraversava la vela. Ora si stacca sempre dal suo lato.
++- **Deriva, consiglio (oss. 178):** con la scotta automatica e il vento fermo «Filetti dritti» e «cazzando un po' vai più veloce» si alternavano di continuo, perché l'automatico tiene 17° e il confine era proprio 17°. Ora il confine è 16°.
++- **Fiocco (prova), farfalla (oss. 179):** vicino a 150° di vento apparente il fiocco saltava da un lato all'altro a ogni istante (fino a 1624 volte in 30 s). Ora va a farfalla sopra 150° e torna sotto 145° (ipotesi nostra: bastavano 148).
++- La fisica della Deriva non cambia.
++
+ ## 1.4.55 — Fiocco (prova): i filetti su tutte e due le vele (19 dicembre 2026)
+ 
+ - **Cosa cambia (voce 201, chiesta da Massimo), solo nella barca a due:** sul fiocco due filetti vicino allo strallo, uno per lato; sulla randa uno solo, viola, sulla balumina, al posto dei due vicino all'albero. La fisica non cambia.
+diff --git a/js/disegno.js b/js/disegno.js
+index c3aa659..187114b 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -44,7 +44,7 @@
+     // ai bordi della banda il messaggio dice da che parte si guadagna velocità, senza il rosso di «troppo cazzata» dove cazzare o lascare un poco conviene ancora
+     if (I.tt === "ok" || I.tt === "lee" && I.alpha <= 30){
+       const pre = kind === "sail" ? "La vela è regolata, " : "I filetti sono dritti, ";
+-      if (I.alpha < 17){ cls = ""; msg = pre + "ma cazzando un po' vai più veloce."; }
++      if (I.alpha < 16){ /* 1.4.56 (oss. 178): era 17, lo stesso angolo che tiene la scotta automatica, e il consiglio lampeggiava */ cls = ""; msg = pre + "ma cazzando un po' vai più veloce."; }
+       else if (I.alpha > 25 && I.sheet <= 0.99){ cls = ""; msg = pre + "ma lascando un po' vai più veloce."; }
+       else if (I.alpha > 25){ cls = "good"; msg = "Vela tutta aperta: più di così non si può."; }
+     }
+@@ -679,7 +679,7 @@
+       /* 1.4.55 (voce 201): due filetti vicino allo strallo, uno per lato; col vento da dietro non si vedono */
+       const fj = filettiFiocco(S, info).fiocco, g = 0.25;
+       if (fj !== "dietro"){ const jx = 2 * (1 - g) * g * (cx / 2 + jn[0] * pj) + g * g * cx, jy = (1 - g) * (1 - g) * tkY + 2 * (1 - g) * g * ((tkY + cy) / 2 + jn[1] * pj) + g * g * cy;
+-        filettiVela(t, jx, jy, cx / 1.4, (cy - tkY) / 1.4, js * ja, js, fj, 0.6, true); }
++        filettiVela(t, jx, jy, cx / 1.4, (cy - tkY) / 1.4, js * ja, js, fj, 0.6); }
+     }
+     // filetti della randa: nella Deriva vicino all'inferitura, uno per lato della vela
+     const f = 0.3, qx = 2 * (1 - f) * f * mx + f * f * tx, qy = (1 - f) * (1 - f) * mastY + 2 * (1 - f) * f * my + f * f * ty;
+@@ -700,12 +700,12 @@
+     geo = { mastY, ex, ey, rx: (hx + ex + lx) / 3, ry: (mastY + ey + ly) / 3, qx, qy, tau, hx, hY, sc: 1 + wv.heave, fil }; // hx, hY: testa d'albero (collaudo_moto_mare.py)
+   }
+   // ---- i filetti ----
+-  // due filetti, uno per lato della vela, dal punto (qx, qy) verso la balumina (ax, ay); b = angolo della vela in radianti, bs = lato sottovento (quello del boma), st = come in ttState().
+-  // fuori: il filetto che si agita si stacca dalla vela dal suo lato (il fiocco). Senza, piega sempre verso sinistra, com'e' da sempre nella Deriva (oss. 178)
+-  function filettiVela(t, qx, qy, ax, ay, b, bs, st, Lt, fuori){
++  // due filetti, uno per lato della vela, dal punto (qx, qy) verso la balumina (ax, ay); b = angolo della vela in radianti, bs = lato sottovento (quello del boma), st = come in ttState()
++  // il filetto che si agita si stacca dalla vela dal suo lato (nella Deriva dalla 1.4.56: prima piegava sempre a sinistra, oss. 178)
++  function filettiVela(t, qx, qy, ax, ay, b, bs, st, Lt){
+     for (const side of [-1, 1]){
+       const isLee = side === bs, bad = (st === "flog") || (st === "wind" && !isLee) || (st === "lee" && isLee);
+-      nastro(t, qx + Math.cos(b) * side * 0.1, qy - Math.sin(b) * side * 0.1, ax, ay, Lt, side < 0 ? colors["tt-port"] : colors["tt-stbd"], bad ? 0.09 : 0, !bad ? 0 : fuori ? -0.25 * side : (isLee ? 0.25 : -0.25) * side * bs, side);
++      nastro(t, qx + Math.cos(b) * side * 0.1, qy - Math.sin(b) * side * 0.1, ax, ay, Lt, side < 0 ? colors["tt-port"] : colors["tt-stbd"], bad ? 0.09 : 0, bad ? -0.25 * side : 0, side);
+     }
+   }
+   function nastro(t, ox, oy, ax, ay, Lt, col, onda, piega, fase){
+diff --git a/js/fiocco.js b/js/fiocco.js
+index ac2deb0..ccdede4 100644
+--- a/js/fiocco.js
++++ b/js/fiocco.js
+@@ -67,7 +67,7 @@
+   const fiOmbra = A => A <= 135 ? 1 : Math.max(0, 1 - (A - 135) / 15);
+   function fioccoNormale(S, C, A, aws, ch, lf){
+     const F = FIOCCO, qj = 0.5 * BOAT.rho * F.area * aws * aws * ch;
+-    S.farfallaOn = !!(S.farfalla && A > 150);
++    S.farfallaOn = !!(S.farfalla && A > (S.farfallaOn ? 145 : 150)); /* 1.4.56 (oss. 179): torna dall'altro lato sotto 145, ipotesi nostra; con un angolo solo saltava a ogni istante (misurato: bastano 148) */
+     if (S.farfallaOn){ S.jibAng = 90; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
+     const ang = Math.min(F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), Math.max(0, A - 2));
+     S.jibAng = ang;
+diff --git a/js/gioco.js b/js/gioco.js
+index 38a836e..ae783d6 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.55"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.56"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/tests/collaudo_filetti_fiocco.py b/tests/collaudo_filetti_fiocco.py
+index b214577..786272e 100644
+--- a/tests/collaudo_filetti_fiocco.py
++++ b/tests/collaudo_filetti_fiocco.py
+@@ -6,6 +6,8 @@
+ #   B4 Deriva identica alla 1.4.54, pixel per pixel e nel testo del consiglio (stesso seme, stessi momenti); controprova: la barca a due e' diversa
+ #   B5 disegno al piu' +0,3 ms a fotogramma rispetto a nessun filetto, con le due controprove di collaudo_velista (stesso disegno due volte, 1 ms in piu')
+ #   B6 il pannello dice la cosa giusta, prima il fiocco e poi la randa; a 1360x650 nessun pixel di eccesso. B7 nessun errore, e tutto parte anche senza #collaudo, coi tasti
++#   D1 Deriva (1.4.56, oss. 178): il filetto che si agita e' quello giusto e si stacca dalla vela, sui due bordi; D2 con la scotta automatica il consiglio non lampeggia; controprove con la 1.4.54
++#   In B4 la copia della 1.4.54 riceve queste due sole correzioni: tutto il resto deve essere identico
+ # Uso: [BROWSER=firefox] python tests/collaudo_filetti_fiocco.py
+ import asyncio, os, pathlib, subprocess, sys, tempfile
+ from metro import tutti
+@@ -27,6 +29,14 @@ VIOLA = """o => { const c = document.getElementById("c"), g = c.getContext("2d")
+   for (let i = 0; i < d.length; i += 4) if (d[i] > 190 && d[i + 1] < 70 && d[i + 2] > 130 && d[i + 2] < 190) n++; out.push([geo.fil.vista, n]); }); return out; }"""
+ FOTO = """async ([deriva, n]) => { const c = document.getElementById("c"), out = []; let k = 0; for (const kn of [6, 12]) for (const twa of [30, 45, 90, 140]) for (const sheet of [0, .4, 1]){ k = 0;
+   naviga({ deriva, kn, twa, sheet, seme: 7 }, () => { if (k++ % 100 === 0){ draw(1 / 60); panel(); out.push(c.toDataURL() + document.getElementById("hint").textContent); } }); } const h = []; for (const u of out){ let x = 5381; for (let i = 0; i < u.length; i++) x = (x * 33 ^ u.charCodeAt(i)) >>> 0; h.push(x + ":" + u.length); } return h; }"""
++DERIVA = """o => { const r = { n: 0, ok: 0, cambi: 0 }, c = CanvasRenderingContext2D.prototype, mt = c.moveTo, lt = c.lineTo, sk = c.stroke, rosso = colors["tt-port"], verde = colors["tt-stbd"]; let p = [], ult = null, L = [];
++  const prova = (S0 => document.createElement("canvas").getContext("2d"))(); const norm = x => { prova.strokeStyle = x; return prova.strokeStyle; }, R = norm(rosso), V = norm(verde);
++  naviga({ ...o, deriva: true }, () => { r.n++; if (o.testi){ panel(); const m = document.getElementById("hint").textContent; r.cambi += ult !== null && m !== ult; ult = m; return; }
++    L = []; c.moveTo = function(x, y){ p = [[x, y]]; return mt.call(this, x, y); }; c.lineTo = function(x, y){ p.push([x, y]); return lt.call(this, x, y); }; c.stroke = function(){ if (p.length === 7 && (this.strokeStyle === R || this.strokeStyle === V)) L.push([this.strokeStyle === R ? -1 : 1, p]); return sk.call(this); };
++    try { drawBoat(); } finally { c.moveTo = mt; c.lineTo = lt; c.stroke = sk; }
++    /* quanto la punta si scosta di lato rispetto all'altro filetto, che e' dritto: positivo = verso l'esterno della vela (dal lato del filetto) */
++    const bs = S.dispBoom >= 0 ? 1 : -1, tt = ttState(), chi = tt === "wind" ? -bs : tt === "lee" ? bs : 0, a = L.find(q => q[0] === chi), d = L.find(q => q[0] === -chi); if (!a || !d || L.length !== 2) return;
++    const v = q => [q[6][0] - q[0][0], q[6][1] - q[0][1]], va = v(a[1]), vd = v(d[1]), f = [a[1][0][0] - d[1][0][0], a[1][0][1] - d[1][0][1]], fuori = (va[0] - vd[0]) * f[0] + (va[1] - vd[1]) * f[1]; r.ok += fuori > 0; }); return r; }"""
+ TEMPO = """([finto, extra]) => { const g = document.getElementById("c").getContext("2d"), fine = () => g.getImageData(0, 0, 1, 1), t = [[], []], vero = [filettiVela, nastro], nulla = () => {}; naviga({ kn: 10, twa: 60 }, () => {}); for (let i = 0; i < 600; i++) draw(1 / 60); fine();
+   for (let b = 0; b < 60; b++) for (const a of b % 2 ? [0, 1] : [1, 0]){ if (finto || a){ filettiVela = vero[0]; nastro = vero[1]; } else { filettiVela = nulla; nastro = nulla; } const t0 = performance.now();
+     for (let i = 0; i < 20; i++){ draw(1 / 60); if (a && extra){ const u = performance.now() + extra; while (performance.now() < u); } } fine(); t[a].push((performance.now() - t0) / 20); }
+@@ -81,12 +91,19 @@ async def main():
+             subprocess.run(f"git -C '{ROOT}' archive {RIF} index.html js fonts img | tar -x -C '{tmp}'", shell=True, check=True)
+             ver = await (pg := await pagina()).evaluate("VERSIONE"); f = pathlib.Path(tmp) / "js/gioco.js"; t = f.read_text(encoding="utf8"); assert 'VERSIONE = "1.4.54"' in t
+             f.write_text(t.replace('VERSIONE = "1.4.54"', f'VERSIONE = "{ver}"'), encoding="utf8") # la versione e' scritta sul mare: si toglie solo quella differenza
+-            F = {}
++            pv = await pagina(tmp); DER = [dict(kn=8, twa=g * m, sheet=s) for g, s in ((90, 0), (60, 1)) for m in (1, -1)]; AUT = [dict(kn=kn, twa=g * m, testi=1) for kn in (8, 12) for g in (60, 90) for m in (1, -1)]
++            vecchi = [await pv.evaluate(DERIVA, o) for o in DER]; lamp = [await pv.evaluate(DERIVA, o) for o in AUT]; await pv.close()
++            nuovi = [await pg.evaluate(DERIVA, o) for o in DER]; fermi = [await pg.evaluate(DERIVA, o) for o in AUT]
++            chk(tutti([r["ok"] == r["n"] == 300 for r in nuovi], 4), f"D1 Deriva, filetto agitato verso l'esterno: {[r['ok'] for r in nuovi]} su 300"); chk(sum(r["ok"] == 0 for r in vecchi) == 2, f"D1 controprova, 1.4.54: {[r['ok'] for r in vecchi]}")
++            chk(tutti([r["cambi"] <= 1 and r["n"] == 300 for r in fermi], 8), f"D2 Deriva, scotta automatica: cambi in 15 s {[r['cambi'] for r in fermi]}"); chk(max(r["cambi"] for r in lamp) > 5, f"D2 controprova, 1.4.54: {[r['cambi'] for r in lamp]}")
++            f = pathlib.Path(tmp) / "js/disegno.js"; t = f.read_text(encoding="utf8")
++            for a, z in (("curl = (isLee ? 0.25 : -0.25) * u * u * side * bs;", "curl = -0.25 * side * u * u;"), ("if (I.alpha < 17){", "if (I.alpha < 16){")): assert t.count(a) == 1, a; t = t.replace(a, z)
++            f.write_text(t, encoding="utf8"); F = {}
+             for dove, rad in (("ora", ROOT), ("prima", tmp)):
+                 for der in (True, False): await pg.close(); pg = await pagina(rad); F[dove, der] = await pg.evaluate(FOTO, [der, 0])
+             await pg.close()
+         u = sum(x == y for x, y in zip(F["ora", True], F["prima", True])); d = sum(x != y for x, y in zip(F["ora", False], F["prima", False])); n = len(F["ora", True])
+-        chk(n >= 60 and n == len(F["prima", True]) == u, f"B4 Deriva: {u} immagini identiche su {n}"); chk(d >= .9 * len(F["ora", False]) > 50, f"B4 controprova, barca a due: {d} immagini diverse su {len(F['ora', False])}")
++        chk(n >= 60 and n == len(F["prima", True]) == u, f"B4 Deriva, a parte le due correzioni: {u} immagini identiche su {n}"); chk(d >= .9 * len(F["ora", False]) > 50, f"B4 controprova, barca a due: {d} immagini diverse su {len(F['ora', False])}")
+         T = {}
+         for nome, arg in (("vero", [False, 0]), ("finto", [True, 0]), ("extra", [False, 1])): pg = await pagina(); T[nome] = await pg.evaluate(TEMPO, arg); await pg.close()
+         dt = {k: v[1] - v[0] for k, v in T.items()}; chk(dt["vero"] <= .3 and T["vero"][0] > 0, f"B5 un fotogramma {T['vero'][0]:.2f} ms senza filetti, {T['vero'][1]:.2f} con ({dt['vero']:+.2f})")
+diff --git a/tests/fisica/fiocco_farfalla.js b/tests/fisica/fiocco_farfalla.js
+new file mode 100644
+index 0000000..179475d
+--- /dev/null
++++ b/tests/fisica/fiocco_farfalla.js
+@@ -0,0 +1,15 @@
++// Oss. 179 (1.4.56), barca a due del gioco: vicino a 150 gradi di vento apparente il fiocco a farfalla non salta piu' da un lato all'altro a ogni istante.
++// FA1 prua ferma, vento fermo: al piu' un cambio in 30 s. FA2 vento che oscilla di 4 gradi e del 10% (periodo 5 s): al piu' 2 cambi per periodo (uno per verso). FA3 con F spento mai a farfalla, oltre 152 gradi sempre. Controprova: un angolo solo, 150.
++// Uso: node tests/fisica/fiocco_farfalla.js
++const { carica } = require("../../sperimentale/oss-173/banco_virata.js"), KN = 1.943844, DT = 1 / 60, riga = "(S.farfallaOn ? 145 : 150)";
++const M = carica(), V = carica(s => { if (s.split(riga).length !== 2) throw Error("riga non trovata"); return s.replace(riga, "150"); });
++function corsa(m, kn, jib, twa, osc, farfalla = true){ const S = { x: 0, y: 0, h: -twa, u: 2, vl: 0, r: 0, fiocco: true, farfalla, boomSide: twa > 0 ? -1 : 1 }, C = { sheet: 1, tiller: 0, jib }, E = { twd: 0, tws: kn / KN }; let c = 0, p, male = 0;
++  for (let t = 0; t < 60; t += DT){ S.h = -twa; S.r = 0; if (osc){ const w = Math.sin(t * 2 * Math.PI / 5); E.twd = 4 * w; E.tws = kn * (1 + .1 * w) / KN; } const i = m.passoBarca(S, C, E, DT), A = Math.abs(i.awa); if (t > 30){ c += p !== S.farfallaOn; if (farfalla ? A > 152 && !S.farfallaOn : S.farfallaOn) male++; } p = S.farfallaOn; } return { c, male }; }
++let ko = 0; const dico = (n, ok, d) => { ko += !ok; console.log(`${n}: ${d} -> ${ok ? "PASSA" : "NON PASSA"}`); };
++const R = { f: [], o: [], vf: [], vo: [], spento: [] };
++for (const kn of [7, 11, 15]) for (const jib of [.2, 1]) for (let g = 156; g <= 174; g += 1) for (const s of [1, -1]){ R.f.push(corsa(M, kn, jib, g * s, false)); R.vf.push(corsa(V, kn, jib, g * s, false)); if (jib === 1 && g % 3 === 0){ R.o.push(corsa(M, kn, jib, g * s, true)); R.vo.push(corsa(V, kn, jib, g * s, true)); R.spento.push(corsa(M, kn, jib, g * s, true, false)); } }
++const mx = a => Math.max(...a.map(x => x.c)), male = a => a.reduce((x, y) => x + y.male, 0);
++dico("FA1", R.f.length === 228 && mx(R.f) <= 1, `${R.f.length} corse, al piu' ${mx(R.f)} cambi in 30 s`); dico("FA1 controprova", mx(R.vf) > 20, `con un angolo solo fino a ${mx(R.vf)}`);
++dico("FA2", R.o.length === 42 && mx(R.o) <= 13, `${R.o.length} corse col vento che oscilla, al piu' ${mx(R.o)} cambi in 30 s (sei periodi; con un angolo solo ${mx(R.vo)})`);
++dico("FA3", male(R.f) + male(R.o) + male(R.spento) === 0, `passi a farfalla quando non deve, o il contrario: ${male(R.f) + male(R.o) + male(R.spento)}`);
++console.log(ko ? "ESITO: FALLITO" : "ESITO: OK"); process.exit(ko ? 1 : 0);
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 6d14525..1db207a 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -122,6 +122,7 @@ TESTS=(
+     "collaudo_virata_fiocco.py|py|chiaro|0||collaudo_virata_fiocco.py"
+     "collaudo_fiocco_collo.py|py|chiaro|0||collaudo_fiocco_collo.py"
+     "fiocco_consiglio.js|node|chiaro|0||fisica/fiocco_consiglio.js"
++    "fiocco_farfalla.js|node|chiaro|0||fisica/fiocco_farfalla.js"
+     "collaudo_filetti_fiocco.py|py|chiaro|0||collaudo_filetti_fiocco.py"
+     "collaudo_moviola_via.py|py|chiaro|0||collaudo_moviola_via.py"
+     "collaudo_sei_barche.py --veloce|py|chiaro|1||collaudo_sei_barche.py"
