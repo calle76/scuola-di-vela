@@ -6,6 +6,15 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.59 — Rotta ottimale: trova una strada migliore (voce 199, 19 dicembre 2026)
+
+- **Il difetto:** una barca simulata che prova piani di virate a caso batteva la «rotta ottimale» in circa un terzo delle regate, anche con la Deriva. E dopo la boa la rotta poteva passare sopra quella appena girata.
+- **La causa:** per ogni spicchio di 2° il calcolo teneva il punto più lontano dall'inizio del lato. Di bolina vinceva così il punto più esterno, non quello più avanti verso la boa.
+- **La correzione (`js/rotta.js`):** strisce larghe 1 m lungo la retta verso la boa, e in ognuna il punto più avanti (ipotesi nostra, scelta su cinque casi difficili); nessun passo a meno di 2 m dalla boa appena girata. Cambiano la rotta ottimale e ciò che il Coach ne ricava; la regata no.
+- **Il calcolo dura di più** (circa 10 s invece di 6 sul PC di Ale; scelta sua): il pulsante scrive a che punto è e la pagina non resta bloccata.
+- **Misure, 400 regate su semi mai guardati (401-440), Deriva e Fiocco:** la barca simulata batte la rotta di oltre l'1% in 0 casi (prima 120 e 134); passaggi sopra la boa appena girata 0 (prima 104 e 122 su 1600 giri); rotta più veloce di prima di circa 27 s (mediana, 2,7-2,9%), mai più lenta. Una prima stesura con strisce di 5 m non era passata (22 casi su 400 con la Deriva). Tutto in `docs/PROPOSTA-VOCE-199.md`.
+- **Dal revisore indipendente:** lasciando la regata a metà calcolo il calcolo si abbandona, e un errore non blocca più il pulsante. Nuovo `tests/collaudo_rotta_pulsante.py`.
+
 ## 1.4.58 — Fiocco (prova): rotta ottimale e layline con la barca giusta; una domanda del ripasso 11 (19 dicembre 2026)
 
 - **Fiocco (F2.1):** rotta ottimale, layline e secondi persi del Coach usano una tabella delle velocità della barca a due, calcolata col motore del gioco. Una virata conta 1 s (misurata 0,5-1,5), nella Deriva resta 2. Serve alle regate del Fiocco, che non ci sono ancora (F2.2). La Deriva non cambia.

@@ -479,3 +479,6 @@ Il filetto della randa era sulla balumina, ma a un'altezza che dall'alto cadeva 
 
 ## Un «mai più lento della barca» vale quanto la barca (19 dicembre 2026, F2.1)
 La rotta del Fiocco non era mai più lenta della barca guidata, ma quella barca andava circa il 15% più piano: passava anche con la tabella sbagliata. L'ha mostrato la controprova (1 caso su 299). Un avversario simulato, che non usa il calcolo da controllare, ha distinto le due tabelle (315 casi contro 143) e ha trovato un limite vecchio anche nella Deriva. **Applicato:** prima di fidarsi di un confronto con una barca si guarda quanto è lontana dal limite; se la controprova non vede niente, si cambia metro e lo si dichiara.
+
+## Un calcolo fatto a pezzi trova il gioco cambiato (19 dicembre 2026, 1.4.59)
+Dividere il calcolo della rotta per non bloccare la pagina ha aperto due casi nuovi: il giocatore che intanto va altrove (vento e barca non sono più quelli) e un errore che lascia il pulsante spento. Li ha visti il revisore, non le 400 regate. **Applicato:** ogni lavoro che dura più di un istante ha nel collaudo tre prove in più: lasciato a metà, rifatto subito, finito con un errore.

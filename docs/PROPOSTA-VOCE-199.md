@@ -44,3 +44,21 @@ Mediana: rotta 20 s più veloce della vecchia (2%). Non pubblicata: prima una va
 **Variante, scelta su cinque dei casi falliti** (307, 312, 314, 320, 321; si perdono 10-17 s quasi sempre nella seconda bolina): strisce di 3, 2,5, 2 e 1 m, confini spostati a ogni passo, passo di 1 e 0,5 s. Con **1 m** la rotta batte la barca a numeri in 5 casi su 5 (da −0,3 a −3,0%). Il calcolo, alleggerito a parità di risultato, dura 1,6-1,9 volte il vecchio (circa 10 s sul PC di Ale).
 
 **S7 tolto, decisione di Ale** (19 dic: «non importa se ci mette un po' a calcolarla, l'importante è che funzioni bene»): il tempo si riporta soltanto. Dal pulsante il calcolo va un lato per volta e scrive a che punto è, così la pagina non resta bloccata. Gli altri criteri e le soglie non cambiano. **Semi di conferma mai guardati: 401-440.**
+
+## Esito: 1.4.59, strisce di 1 m (giro 50535613218, semi 401-440 mai guardati, 400 regate; collaudi 50535617268 verdi)
+
+| # | Deriva | Fiocco | |
+| --- | --- | --- | --- |
+| S1 | 0 su 400 | 0 su 400 | sì |
+| S2 | vecchia 120 (30,0%) | vecchia 134 (33,5%) | sì |
+| S3 | non misurato | 0 su 302 | sì |
+| S4 | 0 boe girate male | 0 | sì |
+| S5 | 0, vecchia 104 su 1600 giri | 0, vecchia 122 | sì |
+| S6 | 0 su 400, la peggiore 3,7 s più veloce | 0 su 400, 7,4 s più veloce | sì |
+| S7 (solo riportato) | 1,73 volte | 1,86 volte | tolto |
+
+Mediana: rotta più veloce della vecchia di 27,8 s (2,70%) con la Deriva e 27,2 s (2,85%) col Fiocco; al massimo 86,9 e 103,5 s. S8 e S9: collaudi scelti verdi in Chromium e Firefox (un «noto» già dichiarato).
+
+**Dopo la misura, dal revisore** (niente di grave): se a metà calcolo si lascia la regata, il calcolo si abbandona; se c'è un errore il pulsante si libera; la strada veloce chiede sempre anche la semiretta della boa. Nuovo `collaudo_rotta_pulsante.py`. Con queste correzioni i collaudi di rotta, Coach, moviola e layline sono verdi nei due browser (giro 50541122620). La rotta non cambia: strada veloce e strada lunga identiche punto per punto in 8 regate su 8 (semi 451-452, Deriva e Fiocco).
+
+**Limite:** la barca a numeri prova 150 piani a caso per lato: dice che la rotta non perde da quella, non che sia la migliore possibile.
