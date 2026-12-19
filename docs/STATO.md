@@ -2,7 +2,7 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 19 dicembre 2026 (gioco pubblicato alla **1.4.56**, tag `v1.4.56`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 19 dicembre 2026 (gioco pubblicato alla **1.4.57**, tag `v1.4.57`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
@@ -15,7 +15,7 @@
 ## Cosa aspetta Ale
 
 - **Il via** alla 191 P2 (arrivo di lato). Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
-- **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (si leggono bene? sono abbastanza grandi?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
+- **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C5 (`DOMANDE-AL-VELISTA.md`).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.
 - **Regate di Ale e Lucio:** a ogni regata nuova Claude rilegge giuria e rivali (`tests/rivedi_regate.py`, `STATISTICHE-REGATE.md`). **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 12 dic). **Lucio:** oss. 135 e lezione 11.

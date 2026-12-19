@@ -685,7 +685,8 @@
     const f = 0.3, qx = 2 * (1 - f) * f * mx + f * f * tx, qy = (1 - f) * (1 - f) * mastY + 2 * (1 - f) * f * my + f * f * ty;
     let fil = null;
     if (S.fiocco){ /* 1.4.55 (voce 201): nella barca a due un filetto solo, sulla balumina; troppo cazzata sparisce dietro la vela e resta il punto dov'e' attaccato */
-      const g = 0.35, px = (1 - g) * (1 - g) * ex + 2 * (1 - g) * g * lx + g * g * hx, py = (1 - g) * (1 - g) * ey + 2 * (1 - g) * g * ly + g * g * hY;
+      /* 1.4.57 (Ale, oss. 180): g era 0.35, e dall'alto il filetto cadeva a meta' vela; ora parte vicino alla fine del boma (punto scelto a occhio, nostro) */
+      const g = 0.1, px = (1 - g) * (1 - g) * ex + 2 * (1 - g) * g * lx + g * g * hx, py = (1 - g) * (1 - g) * ey + 2 * (1 - g) * g * ly + g * g * hY;
       const dx = px - g * hx, dy = py - mastY - g * hy, dl = Math.hypot(dx, dy) || 1;
       fil = filettiFiocco(S, info); fil.vista = baluminaVista(fil.nascosto, t);
       ctx.fillStyle = FILETTI.colore; ctx.beginPath(); ctx.arc(px, py, 0.06, 0, Math.PI * 2); ctx.fill();

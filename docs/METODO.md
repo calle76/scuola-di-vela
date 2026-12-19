@@ -473,3 +473,6 @@ Due volte il collaudo dei filetti è stato verde senza misurare niente: prima il
 
 ## Un difetto chiaro trovato per strada si corregge, non si mette in lista (19 dicembre 2026, 1.4.56)
 Chiusa la 1.4.55, due difetti piccoli erano finiti in DA-FARE; Ale ha chiesto perché. La correzione erano quattro righe. **Applicato:** un difetto chiaro trovato dal revisore si corregge prima di chiudere, o nella versione subito dopo se tocca un'altra barca; in lista solo ciò che chiede una scelta.
+
+## Un punto giusto sulla vela può sembrare sbagliato visto dall'alto (19 dicembre 2026, 1.4.57)
+Il filetto della randa era sulla balumina, ma a un'altezza che dall'alto cadeva a metà vela. **Applicato:** la posizione di un disegno nuovo si sceglie su una tavola di immagini con più varianti, ai due bordi, prima di pubblicare.

@@ -6,6 +6,11 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.57 — Fiocco (prova): il filetto della randa più vicino alla fine del boma (19 dicembre 2026)
+
+- **Chiesto da Ale giocando (oss. 180):** i filetti del fiocco vanno bene dove sono; quello della randa era attaccato alla balumina ma troppo in alto, e visto dall'alto cadeva a metà vela. Ora parte vicino alla fine del boma (punto scelto a occhio su quattro, ipotesi nostra).
+- Cambia solo il disegno della barca a due: fisica, consigli e Deriva restano uguali.
+
 ## 1.4.56 — Tre difetti piccoli: filetti della Deriva, consiglio che lampeggiava, farfalla del Fiocco (19 dicembre 2026)
 
 - **Deriva, filetti (oss. 178):** il filetto che si agita piegava sempre verso sinistra, e su un bordo attraversava la vela. Ora si stacca sempre dal suo lato.

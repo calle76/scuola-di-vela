@@ -8,6 +8,7 @@
 #   B6 il pannello dice la cosa giusta, prima il fiocco e poi la randa; a 1360x650 nessun pixel di eccesso. B7 nessun errore, e tutto parte anche senza #collaudo, coi tasti
 #   D1 Deriva (1.4.56, oss. 178): il filetto che si agita e' quello giusto e si stacca dalla vela, sui due bordi; D2 con la scotta automatica il consiglio non lampeggia; controprove con la 1.4.54
 #   In B4 la copia della 1.4.54 riceve queste due sole correzioni: tutto il resto deve essere identico
+#   B9 (1.4.57, oss. 180) il filetto della randa parte vicino alla fine del boma: al piu' il 25% della lunghezza del boma, in tutti i casi di B1; controprova col punto di prima
 # Uso: [BROWSER=firefox] python tests/collaudo_filetti_fiocco.py
 import asyncio, os, pathlib, subprocess, sys, tempfile
 from metro import tutti
@@ -18,11 +19,11 @@ NAVIGA = """() => { document.getElementById("menu").hidden = true; document.getE
     S.h = -o.twa; S.u = 2; S.boomSide = o.twa > 0 ? -1 : 1; /* boma sottovento: in poppa piena restava dal lato di partenza, cioe' by the lee */ if (o.jib !== undefined){ S.fioccoAuto = false; ctl.jib = o.jib; } if (o.tasto) keys.add(o.tasto); S.farfalla = !!o.farf;
     for (let i = 0; i < 2400; i++){ S.h = -o.twa; S.r = 0; ctl.tiller = 0; if (o.u !== undefined) S.u = o.u; if (o.alpha) ctl.sheet = clamp((Math.abs(info ? info.awa : 60) - o.alpha - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1); else if (o.sheet === undefined) { if (info) ctl.sheet = autoSheet(false); } else ctl.sheet = o.sheet;
       simulate(DT, null); simTime += DT; if (S.capsized) return false; if (i >= 1500 && i % 3 === 0) letto(); } releaseKeys(); return true; }; }"""
-MISURA = """o => { const r = { n: 0, st: {}, vista: 0, alpha: 0, scuffia: false, jib: 0 }; r.dis = 0; r.cambi = 0; let ult = null; if (o.senza) window.__fv = filettiVela, filettiVela = () => {};
+MISURA = """o => { const r = { n: 0, st: {}, vista: 0, alpha: 0, scuffia: false, jib: 0 }; r.dis = 0; r.lont = 0; r.nv = 0; r.cambi = 0; let ult = null; if (o.senza) window.__fv = filettiVela, filettiVela = () => {};
   r.scuffia = !naviga(o, () => { window.__n = []; drawBoat(); const f = geo.fil, j = __n.filter(a => a[6] !== FILETTI.colore), v = __n.filter(a => a[6] === FILETTI.colore); window.__n = null;
     const bs = S.dispBoom >= 0 ? 1 : -1, mosso = { ok: [], wind: [-bs], lee: [bs], flog: [-1, 1] }[f.fiocco]; /* quali lati devono agitarsi: rosso -1, verde 1 */
     const giusti = f.fiocco === "dietro" ? j.length === 0 : j.length === 2 && j.every(a => a[6] === colors[a[9] < 0 ? "tt-port" : "tt-stbd"] && a[2] > -2.1 && a[2] < -1 && (a[7] > 0) === mosso.includes(a[9]) && Math.sign(a[8]) === (mosso.includes(a[9]) ? -a[9] : 0));
-    r.dis += giusti && v.length === (f.vista ? 1 : 0) && v.every(a => a[2] > -0.9); if (o.testi){ panel(); const m = document.getElementById("hint").textContent; r.cambi += ult !== null && m !== ult; ult = m; } r.n++; r.st[f.fiocco] = (r.st[f.fiocco] || 0) + 1; r.vista += f.vista; r.alpha += info.alpha; });
+    r.dis += giusti && v.length === (f.vista ? 1 : 0) && v.every(a => a[2] > -0.9); for (const a of v){ r.nv++; r.lont = Math.max(r.lont, Math.hypot(a[1] - geo.ex, a[2] - geo.ey) / Math.hypot(geo.ex, geo.ey - geo.mastY)); } if (o.testi){ panel(); const m = document.getElementById("hint").textContent; r.cambi += ult !== null && m !== ult; ult = m; } r.n++; r.st[f.fiocco] = (r.st[f.fiocco] || 0) + 1; r.vista += f.vista; r.alpha += info.alpha; });
   if (o.senza) filettiVela = __fv;
   r.alpha /= r.n || 1; r.vista /= r.n || 1; r.jib = ctl.jib; r.auto = S.fioccoAuto; panel(); r.msg = document.getElementById("hint").textContent; const p = document.querySelector(".panel"); r.ecc = p.scrollHeight - p.clientHeight; return r; }"""
 VIOLA = """o => { const c = document.getElementById("c"), g = c.getContext("2d"), out = []; naviga(o, () => { if (out.length >= 60) return; zoomQ = 4; /* colore: FILETTI.colore */ draw(1 / 60); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;
@@ -83,6 +84,9 @@ async def main():
                          "poppa, randa cazzata": "lasca la randa", "nel vento": "Troppo vicino al vento", "a collo, ferma nel vento": "tieni C", "poppa piena, fiocco cazzato": "lasca anche il fiocco"}.items(): chk(testo in msg[n]["msg"], f"B6 {n}: {msg[n]['msg']!r}")
         chk(all(msg[n]["st"] == {"dietro": 300} for n in msg if n.startswith("poppa")), "B6 in poppa i filetti del fiocco non si vedono")
         ecc = max(x["ecc"] for x in list(msg.values()) + [c[3] for c in casi]); chk(ecc <= 0, f"B6 pannello a 1360x650, eccesso massimo {ecc} px")
+        con = [c[3] for c in casi if c[3]["nv"]]; chk(tutti([r["lont"] <= .25 for r in con], 270), f"B9 filetto della randa, distanza dalla fine del boma: al piu' {100 * max(r['lont'] for r in con):.0f}% del boma in {len(con)} casi")
+        await pg.evaluate("() => { window.__db = drawBoat; const a = drawBoat.toString(), z = a.replace('g = 0.1, px', 'g = 0.35, px'); if (a === z) throw Error('punto del filetto non trovato'); drawBoat = (0, eval)('(' + z + ')'); }")
+        r = await mis(kn=8, twa=60); await pg.evaluate("drawBoat = __db"); chk(r["nv"] > 0 and r["lont"] > .25, f"B9 controprova, punto della 1.4.56: {100 * r['lont']:.0f}%")
         (QUI / "output").mkdir(exist_ok=True)
         for n, o in {"regolate": dict(kn=8, twa=60, alpha=19), "fiocco_cazzato": dict(kn=8, twa=90, jib=0), "randa_cazzata": dict(kn=8, twa=90, sheet=0), "fiocco_lasco": dict(kn=8, twa=45, jib=1)}.items():
             await pg.evaluate("o => { naviga(o, () => {}); zoomQ = 4; draw(1 / 60); panel(); }", o); await pg.screenshot(path=str(QUI / "output" / f"filetti_{n}.png"))
