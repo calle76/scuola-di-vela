@@ -228,3 +228,18 @@ Semi di sviluppo 31001-31050 (150 regate), scelti per non toccare quelli di guar
 **Cosa dice:** la decisione unica, la coppia con chi ha appena girato e la prua tenuta fanno quello che devono: meno zig-zag e molte meno cessioni reciproche. Ma i contatti più che raddoppiano in tutte e quattro. Nella h sono 34: 25 fra barche dello stesso tratto, 16 fra rivali e 18 col giocatore (il pilota). In almeno due delle sei scene guardate (31001 e 31038) le barche arrivano quasi parallele e si stringono: chi cede tiene il suo lato, il lato non libera, e nessuno rallenta. **Lo zig-zag di oggi, in quei casi, evitava l'urto.**
 
 **Prossima prova, se Ale vuole (ipotesi, non misurata):** dalla h, quando nessuno scarto dal lato scelto lascia 2 lunghezze, chi cede rallenta senza piantarsi (mai sotto 1,2 m/s) finché l'altra è avanti, e può cambiare lato una volta sola se sta per urtare. Una variante sola, stessi semi di sviluppo e stesse soglie; se i contatti restano oltre 16, la voce si chiude così e la guida alla boa resta quella di oggi.
+
+### Ultima prova, variante i: non passa, la parte delle boe si chiude (19 dic; via di Ale: «Si fai la prova»)
+
+Dalla h: quando nessuno scarto dal lato tenuto lascia 2 lunghezze e l'altra è avanti o di fianco, chi cede rallenta (non lasca più sotto 1,2 m/s); se passerebbe a meno di una lunghezza può cambiare lato una volta. Patch `boa5i.patch`, giro 50451959473, stessi semi 31001-31050, base identica a quella delle altre.
+
+| | base | i | soglia | |
+| --- | --- | --- | --- | --- |
+| zig-zag alla boa | 258 | 115 (−55%) | −50% | sì |
+| **contatti alla boa** | 14 | **25** | al più 16 | **no** |
+| **giri oltre 60 s** | 5 | **12** | 5 | **no** |
+| cessioni reciproche | 88 | 17 (−81%) | −80% | sì |
+| contatti / zig-zag in acqua libera | 4 / 178 | 6 / 139 | ±5% | no / no (−22%, in meglio) |
+| coppie alla boa; mediana del giro; arrivo mediano; non arrivati | 74; 17,5 s; 1050,0 s; 143 | 56; 17,5 s; 1054,2 s; 144 | | sì |
+
+Rallentare aiuta (contatti 34 → 25 rispetto alla h) ma non basta. In una delle due scene riguardate (31001) chi cede non rallenta affatto: la previsione è in linea retta e dice «passi», mentre l'altra sta per piegare attorno alla boa. **Ipotesi, non misurata:** per riaprire la voce servirebbe una previsione che conosca la curva del giro, per tutte e due le barche. **Il gioco non cambia**; semi di guardia e conferma mai usati, restano buoni.

@@ -7,14 +7,14 @@
 ## Dove siamo
 
 - **19 dic, pubblicate tre versioni, tutte passate dal revisore indipendente:** **1.4.48** (195 B: chi scansa resta esonerato per tutta l'accostata; rovesci a metà accostata −95%), **1.4.49** (Fiocco: la barra che dice quanto è cazzato o lascato), **1.4.50** (rotta ottimale mai più lenta della barca, boe sempre girate dal lato giusto; un criterio non passato, dichiarato).
-- **114 boe, in corso** (via di Ale, 19 dic): prove di sviluppo in `PROPOSTA-VOCE-114-BOE.md`, in fondo. Nove varianti, nessuna passa: la migliore toglie il 62% degli zig-zag ma porta i contatti alla boa da 14 a 34 su 150 regate. Il gioco non è cambiato.
+- **114, parte delle boe: chiusa senza entrare** (19 dic). Dieci varianti, nessuna passa; l'ultima, con chi cede che rallenta: zig-zag −55%, ma contatti alla boa da 14 a 25 su 150 regate (soglia 16). La guida alla boa resta quella di prima (`PROPOSTA-VOCE-114-BOE.md`, in fondo: cosa servirebbe per riaprirla).
 - **Regate di Massimo del 18 dic:** quattro secondi posti, nessun contatto; da lì la 1.4.50 e l'oss. 172.
 - **Fiocco nella prova** (`?prova`): navigazione libera con la barca a due. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2. **Aperta:** M4 (costo del disegno col velista, a volte rosso sui giri).
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
 
-- **114 boe:** un'ultima prova (chi cede rallenta) o si chiude lì. **Il via** alla proposta 191 P2 (arrivo di lato). Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
+- **Il via** alla proposta 191 P2 (arrivo di lato). Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** la barra del fiocco (1.4.49, `?prova`); allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C5 (`DOMANDE-AL-VELISTA.md`).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.
