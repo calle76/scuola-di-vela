@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.51"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.52"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -437,7 +437,7 @@
       : "Un simulatore per imparare a governare una deriva. Segui l'ordine numerato" + (LV === null ? " della Scuola" : "") + ", oppure apri qualsiasi voce.";
     const tiles = LV === "fiocco" ? `<div class="tiles">
         <section class="tile"><div><div class="part-head"><h2>Fiocco</h2><span>in prova</span></div><div class="items"><button class="item wide free" id="goFreeF"><span class="num">⛵</span><span class="title">Naviga con randa e fiocco</span><span></span><span class="desc">La barca a due, con le tre boe della navigazione libera.</span></button></div>
-          <p class="liv-nota"><kbd>E</kbd> cazza e <kbd>D</kbd> lasca il fiocco: il fiocco automatico si spegne. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi.</p></div></section>
+          <p class="liv-nota"><kbd>E</kbd> cazza e <kbd>D</kbd> lasca il fiocco: il fiocco automatico si spegne. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi. <kbd>C</kbd> tenuto premuto mette il fiocco a collo: se resti fermo con la prua nel vento ti fa uscire. In virata aiuta appena. Lascialo quando la prua è fuori dal vento, se no ti frena.</p></div></section>
         <section class="tile"><div><div class="part-head"><h2>Cosa c'è</h2></div><p class="liv-nota">Una barca di 4,7 m per due, randa di 9,1 m² e fiocco di 3,6 m², col prodiere al trapezio quando serve. I numeri vengono dalle misure di un 470 (galleria del vento, vasca e virate in mare). Regate, lezioni e carriera arriveranno dopo.</p></div></section>
       </div>` : LV === "deriva" ? `<div class="tiles">
         <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
@@ -864,7 +864,7 @@
     env.twd = freeEnv.twd; env.tws = freeEnv.tws / KN;
     curMarks = [{ x: 0, y: -160, label: "Boa 1" }, { x: 110, y: -40, label: "Boa 2" }, { x: -110, y: -40, label: "Boa 3" }];
     freshState(0, 30, norm360(env.twd + 90), 0.3);
-    if (fio){ S.fiocco = true; S.farfalla = false; ctl.jib = 0.3; S.fioccoAuto = true; toast("Fiocco: E cazza, D lasca (il fiocco automatico si spegne), F farfalla in poppa", 6); }
+    if (fio){ S.fiocco = true; S.farfalla = false; ctl.jib = 0.3; S.fioccoAuto = true; toast("Fiocco: E cazza, D lasca (il fiocco automatico si spegne), C a collo se resti nel vento, F farfalla in poppa", 6); }
     else delete ctl.jib;
     setShifts("osc"); // i salti di vento della barca dell'1b (1.0.28)
     setGusts(freeEnv.gusts);
@@ -901,6 +901,7 @@
     if (k === "q"){ if (!sesTyping()) keys.add("q"); return; } // vista, tenuto premuto (anche con Bloc Maiusc: k è minuscolo)
     if (k === "z"){ if (!sesTyping()) keys.add("z"); return; } // 1.0.26: spingi il boma, tenuto premuto
     if (S && S.fiocco && (k === "e" || k === "d")){ if (!sesTyping()) keys.add(k); return; } /* 1.4.47: fiocco, E cazza e D lasca (Q e' gia' la vista) */
+    if (S && S.fiocco && k === "c"){ if (!sesTyping() && !e.ctrlKey && !e.metaKey) keys.add("c"); return; } /* 1.4.52: fiocco a collo, tenuto premuto */
     if (S && S.fiocco && k === "f"){ if (!sesTyping()){ S.farfalla = !S.farfalla; toast(S.farfalla ? "Farfalla: il fiocco va dall'altro lato oltre 150 gradi di vento apparente" : "Fiocco dallo stesso lato della randa"); } return; }
     if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(k)){
       if (e.target.tagName === "SELECT") return;
@@ -987,6 +988,7 @@
       if (keys.has("e")) ctl.jib = Math.max(0, ctl.jib - 0.27 * dt);
       if (keys.has("d")) ctl.jib = Math.min(1, ctl.jib + 0.27 * dt);
       if (S.fioccoAuto && info) ctl.jib = fioccoAuto(Math.abs(info.awa));
+      ctl.collo = keys.has("c") && !S.capsized; /* 1.4.52 */
     }
   }
 

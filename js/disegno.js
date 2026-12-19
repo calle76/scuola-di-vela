@@ -24,7 +24,7 @@
     $("sheet").value = Math.round(ctl.sheet * 100);
     $("ctlJib").hidden = !S.fiocco; /* 1.4.49 (Ale, 19 dic): la barra del fiocco, solo con la barca a due */
     if (S.fiocco){ $("jib").value = Math.round(ctl.jib * 100);
-      $("vJib").textContent = S.farfallaOn ? "a farfalla" : (S.fioccoAuto ? "automatico" : "a mano") + (S.jibAng === undefined ? "" : " · " + Math.round(S.jibAng) + "°"); }
+      $("vJib").textContent = S.farfallaOn ? "a farfalla" : S.collo && !S.capsized ? "a collo" : (S.fioccoAuto ? "automatico" : "a mano") + (S.jibAng === undefined ? "" : " · " + Math.round(S.jibAng) + "°"); }
     /* lezione 6, «La scuffia»: niente raddrizzamento finché non si passa al passo dopo. 1.3.39 (Ale, 22 nov: scuffia sulla linea d'arrivo, il riquadro restava sopra il resoconto): a regata finita per il giocatore non serve */
     const noRight = !!(st && st.noRight) || !!(mode === "race" && R && R.boats[0] && (R.boats[0].fin !== null || R.boats[0].dnf));
     $("rightBtn").hidden = !S.capsized || S.righting > 0 || noRight;
@@ -633,6 +633,7 @@
     ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.ellipse(0, -0.2, 0.15, 0.2, 0, 0, Math.PI * 2); ctx.fill(); /* visiera, in avanti */
     ctx.beginPath(); ctx.arc(0, 0, VELISTA.testa, 0, Math.PI * 2); ctx.fill(); /* cappellino: dall'alto copre tutta la testa */
     ctx.restore();
+    if (S.fiocco) drawProdiere(vel, e, ch, lee * sinH);
     // randa e boma
     const bs = S.dispBoom >= 0 ? 1 : -1; // lato su cui sta il boma (anche durante lo spostamento)
     const mastY = -0.95, boomLen = 2.75, b = S.dispBoom * D2R;
@@ -667,7 +668,7 @@
     ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.09; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(ex, ey); ctx.stroke();
     if (S.fiocco && S.jibAng !== undefined){ /* 1.4.47 (livello Fiocco, prova): il fiocco visto dall'alto, dalla prua alla testa d'albero; a farfalla dall'altro lato.
        Disegno semplice, scelte nostre: base di 1,4 m, pancia in proporzione al carico come la randa */
-      const js = S.farfallaOn ? -bs : bs, ja = S.jibAng * D2R, tkY = -2.0, cx = js * Math.sin(ja) * 1.4, cy = tkY + Math.cos(ja) * 1.4;
+      const js = S.farfallaOn ? -bs : S.collo ? S.colloLato : bs, ja = S.jibAng * D2R, tkY = -2.0, cx = js * Math.sin(ja) * 1.4, cy = tkY + Math.cos(ja) * 1.4;
       const jn = [Math.cos(ja) * js, -Math.sin(ja) * js], pj = (0.12 + 0.25 * load) * (st === "flog" ? Math.sin(t * 26) : 1);
       const jhx = hx * 0.85, jhy = mastY - 0.15 + hy * 0.85;
       ctx.fillStyle = S.sailColor || colors.sail; ctx.strokeStyle = "rgba(60,70,80,.6)"; ctx.lineWidth = 0.04;
@@ -701,6 +702,21 @@
     // 1.0.70: la banderuola in testa d'albero non c'è più (su richiesta di Ale: c'è la freccia del vento apparente); restano l'albero e il suo piede
     ctx.restore();
     geo = { mastY, ex, ey, rx: (hx + ex + lx) / 3, ry: (mastY + ey + ly) / 3, qx, qy, tau, hx, hY, sc: 1 + wv.heave }; // hx, hY: testa d'albero (collaudo_moto_mare.py)
+  }
+  // ---- il prodiere (1.4.52, livello Fiocco) ----
+  // Solo disegno. Sta davanti al timoniere e passa con lui; quando il peso e' fuori (S.hike, lo stesso numero della fisica) va al trapezio: piedi sul bordo, corpo fuori,
+  // cavo dall'albero alla vita. Misure e soglie sono scelte nostre, nessuna fonte
+  const PRODIERE = { y: -0.12, da: 0.3, a: 0.65 };
+  function drawProdiere(vel, e, ch, sb){
+    const tr = clamp(((S.hike || 0) - PRODIERE.da) / (PRODIERE.a - PRODIERE.da), 0, 1) * (1 - ch), y = PRODIERE.y, mix = (a, b) => a + (b - a) * tr;
+    const px = e * mix(0.1, 0.66), vx = e * mix(0.5, 1.42), sx = e * mix(0.66, 1.9), hx = e * mix(0.74, 2.14); /* piedi, vita, spalle, testa */
+    ctx.lineCap = "round"; ctx.strokeStyle = VELISTA.scuro; ctx.lineWidth = 0.11;
+    for (const d of [-0.1, 0.12]){ ctx.beginPath(); ctx.moveTo(px, y + d * 1.4); ctx.lineTo(vx, y + d * 0.5); ctx.stroke(); }
+    ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(vx, y); ctx.lineTo(sx, y); ctx.stroke();
+    ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(sx, y - 0.1); ctx.lineTo(sx - e * 0.4, y - 0.22); ctx.stroke(); /* il braccio alla scotta del fiocco */
+    if (tr > 0.05){ ctx.strokeStyle = colors.spar; ctx.globalAlpha = tr; ctx.lineWidth = 0.03; ctx.beginPath(); ctx.moveTo(sb * 3.5, -0.95); ctx.lineTo(vx, y); ctx.stroke(); ctx.globalAlpha = 1; }
+    ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.ellipse(hx, y - 0.2, 0.15, 0.2, 0, 0, Math.PI * 2); ctx.arc(hx, y, VELISTA.testa, 0, Math.PI * 2); ctx.fill();
+    vel.p = { x: hx, y, tr }; /* per i collaudi */
   }
   function drawCapsized(t){
     const side = S.capSide || 1, prog = S.righting ? Math.min(1, S.righting / RADD2.t)
@@ -751,6 +767,11 @@
       ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(sp[0], sp[1]); ctx.lineTo(e * bordo, 0.15); ctx.stroke(); /* le mani al bordo */
     }
     ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.arc(H[0], H[1], VELISTA.testa, 0, Math.PI * 2); ctx.fill();
+    if (S.fiocco){ /* 1.4.52: il prodiere resta in acqua accanto alla prua e rientra insieme al timoniere; scelta nostra */
+      const q = [e * (1.0 - 0.3 * dentro), -0.9 + (PRODIERE.y + 0.9) * dentro]; v.p = { x: q[0], y: q[1], tr: 0 };
+      if (dentro < 0.5){ ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 0.06; ctx.beginPath(); ctx.arc(q[0], q[1], 0.35 + 0.1 * Math.sin(t * 3 + 1), 0, Math.PI * 2); ctx.stroke(); }
+      ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(e * bordo, q[1] + 0.1); ctx.stroke();
+      ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.arc(q[0], q[1], VELISTA.testa, 0, Math.PI * 2); ctx.fill(); }
   }
   function hullPath(ox, oy){
     ctx.beginPath();

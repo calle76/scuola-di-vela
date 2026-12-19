@@ -1,0 +1,6 @@
+// K2 in dettaglio: barca a due ferma nel vento, barra al centro, C tenuto; per scotta della randa: tempo fino a 45 gradi o dove si ferma. Uso: node ferma.js
+const fs = require("fs"), path = require("path"), J = n => fs.readFileSync(path.join(__dirname, "../../js", n), "utf8"), DT = 1 / 240, KN = 1.943844;
+const M = new Function(J("motore.js") + "\n" + J("fiocco.js") + "\nreturn { stepFiocco, fioccoAuto, norm180 };")();
+for (const collo of [false, true]) for (const sheet of [0, .02, .1, .2, .3, .6, 1]) console.log((collo ? "C    " : "senza") + ` scotta ${sheet}: ` + [6, 10, 14].map(kn => { const S = { x: 0, y: 0, h: -5, u: 0, vl: 0, r: 0, fiocco: true, boomSide: -1 }, C = { sheet, tiller: 0, jib: .1, collo }, E = { twd: 0, tws: kn / KN }; let mx = 0, t45 = null, tr = [];
+  for (let t = 0; t < 40; t += DT){ const i = M.stepFiocco(S, C, E, DT); C.jib = M.fioccoAuto(Math.abs(i.awa)); const a = Math.abs(M.norm180(S.h)); mx = Math.max(mx, a); if (t45 === null && a >= 45) t45 = t; if (Math.abs(t % 5) < DT) tr.push(`${a.toFixed(0)}°/${(S.u * KN).toFixed(1)}`); }
+  return `${kn} nodi ${t45 === null ? "mai, max " + mx.toFixed(0) + "°" : t45.toFixed(1) + " s"} [${tr.join(" ")}]`; }).join(" | "));

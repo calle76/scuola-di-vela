@@ -2,20 +2,20 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 19 dicembre 2026 (gioco pubblicato alla **1.4.51**, tag `v1.4.51`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 19 dicembre 2026 (gioco pubblicato alla **1.4.52**, tag `v1.4.52`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **19 dic, pubblicate tre versioni, tutte passate dal revisore indipendente:** **1.4.48** (195 B: chi scansa resta esonerato per tutta l'accostata; rovesci a metà accostata −95%), **1.4.49** (Fiocco: la barra che dice quanto è cazzato o lascato), **1.4.50** (rotta ottimale mai più lenta della barca, boe sempre girate dal lato giusto; un criterio non passato, dichiarato).
 - **114, parte delle boe: chiusa senza entrare** (19 dic). Dieci varianti, nessuna passa; l'ultima, con chi cede che rallenta: zig-zag −55%, ma contatti alla boa da 14 a 25 su 150 regate (soglia 16). La guida alla boa resta quella di prima (`PROPOSTA-VOCE-114-BOE.md`, in fondo: cosa servirebbe per riaprirla).
 - **Regate di Massimo del 18 dic:** quattro secondi posti, nessun contatto; da lì la 1.4.50 e l'oss. 172.
-- **Fiocco nella prova** (`?prova`): navigazione libera con la barca a due. **1.4.51:** corretta la scuffia sopravento virando di bolina (oss. 173: era un difetto); restano scuffie sottovento virando in raffica a 19-22 nodi (6,8% nella griglia severa, soglia 1% non passata) e virare costa un po' meno velocità del 470 vero. **Nuova voce 200:** virando lo sbandamento non cambia lato, anche nella Deriva. **Da qui si riparte:** quello che manca di F1 (fiocco a collo, secondo velista). **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2. **Aperta:** M4 (costo del disegno col velista, a volte rosso sui giri).
+- **Fiocco nella prova** (`?prova`): navigazione libera con la barca a due. **1.4.51:** corretta la scuffia sopravento virando di bolina (oss. 173: era un difetto); restano scuffie sottovento virando in raffica a 19-22 nodi (6,8% nella griglia severa, soglia 1% non passata) e virare costa un po' meno velocità del 470 vero. **Nuova voce 200:** virando lo sbandamento non cambia lato, anche nella Deriva. **1.4.52:** fiocco a collo (tasto C: esce dal vento da ferma; in virata aiuta poco, 0,11 s, criterio non passato) e prodiere al trapezio: F1 è finita. **Da qui si riparte:** proposta della F2, regate del Fiocco (`PROPOSTA-FIOCCO-F2.md`, aspetta il via). **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2. **Aperta:** M4 (costo del disegno col velista, a volte rosso sui giri).
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
 
-- **Il via** alla proposta 191 P2 (arrivo di lato). Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
-- **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate di bolina in raffica (1.4.51) e barra del fiocco (1.4.49); allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
+- **Il via** alla F2 del Fiocco e alla 191 P2 (arrivo di lato). Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
+- **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C5 (`DOMANDE-AL-VELISTA.md`).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.
 - **Regate di Ale e Lucio:** a ogni regata nuova Claude rilegge giuria e rivali (`tests/rivedi_regate.py`, `STATISTICHE-REGATE.md`). **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 12 dic). **Lucio:** oss. 135 e lezione 11.

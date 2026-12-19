@@ -452,3 +452,6 @@ La 1.4.50 è uscita col controllore dei nomi rosso: l'avevo lanciato col nome sb
 
 ## Cambiare barca: ogni costante di una coppia si scala insieme (19 dicembre 2026, 1.4.51)
 Il Fiocco aveva l'inerzia di rollio scalata e lo smorzamento no, e nessun criterio guardava lo sbandamento in virata: G3 misurava solo velocità e tempi e passava 20 su 20. Il difetto l'ha trovato Ale giocando. **Applicato:** per ogni barca nuova si elencano le costanti della Deriva rimaste uguali e si dice perché; le virate si provano anche in raffica, contando le scuffie accanto a quelle della Deriva.
+
+## Provare il comando nel momento in cui serve, non solo in quello comodo (19 dicembre 2026, 1.4.52)
+Il fiocco a collo passava 30 prove su 30, ma tutte premevano il tasto a velocità zero: da 14 nodi la barca nel vento va subito indietro, e lì il tasto non faceva niente. L'ha trovato il revisore. **Applicato:** per ogni comando nuovo una prova parte dalla situazione già avviata (la barca che arretra, che sbanda, in ritardo di qualche secondo). E quando si prende un coefficiente si copia anche la formula con cui la fonte l'ha diviso.

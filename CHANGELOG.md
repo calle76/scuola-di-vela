@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.52 — Fiocco (prova): il fiocco a collo e il prodiere (19 dicembre 2026)
+
+- **Fiocco a collo, tasto <kbd>C</kbd> tenuto premuto** (`js/fiocco.js`, `js/gioco.js`): se la barca resta ferma con la prua nel vento, il fiocco va sopravento e la fa uscire. In virata resta dal lato vecchio e aiuta un poco a finire il giro. Il pannello scrive «a collo». La proposta diceva <kbd>Q</kbd>, che è la vista.
+- **Forze** da una galleria del vento (F216, tab. 14, uno yacht di 70 piedi in scala 1:17): differenza fra fiocco a collo e fiocco che sbatte. Ipotesi nostre: usare quei coefficienti su una deriva (là il fiocco è il 44% della vela, qui il 28%: la forza è forse un po' alta), valori oltre 20° apparenti, ritorno al fiocco normale fra 60 e 90°.
+- **Misurato** (`tests/fisica/fiocco_collo.js`): ferma nel vento arriva a 45° in 2,7-11,3 s, 30 volte su 30, e ci riesce anche premendo quando già va indietro (224 volte su 224, in 1,7-10,5 s); senza <kbd>C</kbd> e con la barra al centro a 45° non ci arriva mai entro 60 s, e da 14 nodi resta bloccata a 12°. Dopo una virata, dimenticarsi <kbd>C</kbd> premuto costa il 41-52% della velocità. 1296 virate con <kbd>C</kbd> fino a 30° oltre il vento: nessuna scuffia. Senza il tasto la barca a due è identica alla 1.4.51; la Deriva non cambia.
+- **Criterio non passato (K1):** in una virata normale fa guadagnare in media 0,11 s (mediana 0,06), soglia 0,2. La soglia e le forze non si ritoccano per passare.
+- **Il prodiere** (`js/disegno.js`): davanti al timoniere, passa di lato con lui, va al trapezio quando il peso è fuori; dopo una scuffia è in acqua accanto alla prua. Solo disegno, misure nostre.
+- **Revisione indipendente:** ha trovato che da 14 nodi il tasto non faceva niente se la barca andava già indietro; il momento troppo alto del 32% (F216 divide per area^1,5; errore nato nel banco P5 della voce 193); la fonte chiamata per sbaglio «Coppa America»; un salto di forza a 90°; il fiocco disegnato per un attimo dal lato sbagliato; la scritta che restava dopo una scuffia. Tutto corretto.
+- Collaudo nuovo: `collaudo_fiocco_collo.py`. Giro su GitHub prima di pubblicare, Chromium e Firefox: verdi i tre del Fiocco; `collaudo_velista` verde in Firefox, in Chromium rosso una volta (M4, il tempo di disegno già instabile) e verde rifatto uguale.
+
 ## 1.4.51 — Fiocco (prova): virando di bolina la barca non si rovescia più sopravento (oss. 173, 19 dicembre 2026)
 
 - **Difetto (Ale, provando il Fiocco):** scuffia virando di bolina in raffica. Rifatta al banco con le due barche: su 1296 virate da 6 a 16 nodi la Deriva non scuffia mai, il Fiocco 418 volte, 417 sopravento (altre 24 prove scuffiavano già andando dritte).

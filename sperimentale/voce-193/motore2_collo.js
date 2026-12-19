@@ -4,7 +4,7 @@
 // IPOTESI nostre: inerzia 500 kg·m² (il gioco ha 200, stimato 1/2,5 del 470: FISICA-E-TARATURE.md, revisione del 17 ott); smorzamento Kq tarato su UNA
 // virata di F4 (la rossa: barra a 14 gradi/s fino a 41, da bolina a bolina in 3,4 s), le altre due (blu 2,9 s, verde 5 s) sono il controllo;
 // momento del fiocco = coefficiente di F216 · pressione del vento apparente · area delle vele 12,7 m² · lunghezza 4,7 m (scala nostra: F216 e' di
-// una barca da Coppa America; provata anche l'area del solo fiocco 3,6 m²), applicato finche' il vento apparente e' entro 15 gradi dalla prua.
+// uno yacht di 70 piedi in scala 1:17, e divide per area^1,5: qui il momento e' alto del 32%, corretto nel gioco 1.4.52; provata anche l'area del solo fiocco 3,6 m²), applicato finche' il vento apparente e' entro 15 gradi dalla prua.
 // 18 dic sera, seconda prova: smorzamento lineare Nr·½ρL³·v·r («node motore2_collo.js lin [inerzia]»), perche' quello quadratico schiacciava i controlli.
 // Il timone torna al centro quando la prua e' a 10 gradi dalla bolina nuova (ipotesi nostra). Le 20 virate: vento 6-7 m/s e barra fra le tre di F4, semi fissi.
 "use strict";

@@ -35,6 +35,10 @@
     CN90: 1.44,         // oltre l'ultima misura il fiocco e' una lastra in stallo: forza perpendicolare 1,44 a 90 gradi (Chalmers e F214, banco_p6b.js)
     // ORC VPP 2026 tab. 5.10, fiocco col tangone (spinnaker asimmetrico su tangone, area x 1,064), da 130 a 180 gradi apparenti
     FA: [130, 150, 170, 180], FD: [0.68, 0.702, 0.655, 0.635], FL: [0.71, 0.391, 0.115, 0], FK: 1.064,
+    /* 1.4.52, fiocco a collo: F216 tab. 14, barca col fiocco a collo meno barca col fiocco che sbatte, per vento apparente: spinta avanti, forza di lato sottovento, momento che
+       fa poggiare. Oltre 20 gradi restano i valori di 20 e cresce il freno, come una lastra (kX); fra 60 e 90 l'effetto si spegne. F216 divide
+       i momenti per area^1,5 (eq. 10-2): S = 12,7 m², L = radice di S. La fonte e' uno yacht di 70 piedi in scala 1:17, col fiocco piu' grande del nostro in proporzione: ipotesi nostra usarla qui */
+    K: { A: [0, 5, 15, 20], X: [0.04, -0.01, -0.04, -0.02], Y: [0.31, 0.52, 0.21, 0.18], N: [0.22, 0.25, 0.25, 0.26], S: 12.7, L: Math.sqrt(12.7), kX: 1.44 * 3.6 / 12.7 },
     incAuto: 17         // gradi: il fiocco automatico tiene il fiocco a questa incidenza (poco sotto la portanza massima di F214, 19)
   };
   const fiInterp = (x, X, Y) => { if (x <= X[0]) return Y[0]; for (let i = 1; i < X.length; i++) if (x <= X[i]) return Y[i - 1] + (Y[i] - Y[i - 1]) * (x - X[i - 1]) / (X[i] - X[i - 1]); return Y[Y.length - 1]; };
@@ -45,7 +49,7 @@
   /* ombra della randa sul fiocco: comincia a 135 gradi apparenti come in ORC §5.6.2 e copre tutto il fiocco da 150 (ipotesi nostra: su una deriva il fiocco
      sta tutto nella scia della randa aperta; F214 a 160 gradi: col fiocco dallo stesso lato spinge la sola randa). Con la forma di ORC fino a 180 la farfalla guadagnava il 2,5% */
   const fiOmbra = A => A <= 135 ? 1 : Math.max(0, 1 - (A - 135) / 15);
-  function forzeFiocco(S, C, A, aws, ch, lf){
+  function fioccoNormale(S, C, A, aws, ch, lf){
     const F = FIOCCO, qj = 0.5 * BOAT.rho * F.area * aws * aws * ch;
     S.farfallaOn = !!(S.farfalla && A > 150);
     if (S.farfallaOn){ S.jibAng = 90; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
@@ -54,15 +58,27 @@
     const [cl, cd] = fiCurva(A - ang), o = fiOmbra(A);
     return { L: qj * cl * lf * o, D: qj * (cd * lf + 0.1 * (1 - lf)) * o }; // vento troppo stretto: il fiocco sbatte come la randa (stesso lf); 0,1 ipotesi nostra
   }
+  function forzeFiocco(S, C, A, aws, ch, lf){
+    const nc = S.colloLato && S.colloLato === -S.boomSide ? Math.max(0, Math.min(1, (90 - A) / 30)) : 0; S.collo = nc >= 0.5; S.colloN = 0; /* a collo: tenuto dal lato sopravento */
+    const J = fioccoNormale(S, C, A, aws, ch, lf); if (!nc) return J;
+    /* a collo il fiocco sbatterebbe (0,1 di resistenza, come sopra), piu' la differenza misurata in F216; fra 60 e 90 gradi torna poco a poco quello normale */
+    const K = FIOCCO.K, qa = 0.5 * BOAT.rho * aws * aws * ch, qs = qa * K.S, a = A * D2R, X = (fiInterp(A, K.A, K.X) - K.kX * Math.sin(Math.max(0, A - 20) * D2R)) * qs, Y = fiInterp(A, K.A, K.Y) * qs;
+    if (S.collo) S.jibAng = 25; S.colloN = nc * fiInterp(A, K.A, K.N) * qs * K.L;
+    return { L: nc * (Y * Math.cos(a) + X * Math.sin(a)) + (1 - nc) * J.L, D: nc * (Y * Math.sin(a) - X * Math.cos(a) + 0.1 * qa * FIOCCO.area) + (1 - nc) * J.D };
+  }
   /* il fiocco automatico (aiuto): la scotta che porta l'incidenza a FIOCCO.incAuto */
   function fioccoAuto(A){ const F = FIOCCO; return Math.max(0, Math.min(1, (A - F.incAuto - F.jMin) / (F.jMax - F.jMin))); }
 
   // ---- un passo della barca a due ----
   const FI_SALVA_B = {}, FI_SALVA_R = {};
   function stepFiocco(S, C, E, dt){ /* i numeri della Deriva si salvano a ogni passo: il laboratorio (#lab) puo' averli cambiati (revisione) */
+    /* 1.4.52: C tenuto premuto, il fiocco resta dal lato dov'e' (passato il vento e' a collo); a barca ferma o che va indietro con la prua nel vento va subito sopravento */
+    if (!C.collo) S.colloLato = 0; else if (!S.colloLato){ const a = norm180(E.twd - S.h); S.colloLato = S.u < BOAT.ironsU && Math.abs(a) < BOAT.ironsA ? (a >= 0 ? 1 : -1) : S.boomSide; }
     for (const k in FIOCCO.barca) FI_SALVA_B[k] = BOAT[k];
     for (const k in FIOCCO.rud2) FI_SALVA_R[k] = RUD2[k];
-    try { Object.assign(BOAT, FIOCCO.barca); Object.assign(RUD2, FIOCCO.rud2); C.fiocco = forzeFiocco; return step(S, C, E, dt); }
+    try { Object.assign(BOAT, FIOCCO.barca); Object.assign(RUD2, FIOCCO.rud2); C.fiocco = forzeFiocco; const lato = S.colloLato, info = step(S, C, E, dt);
+      if (S.colloN) S.r -= lato * S.colloN / RUD2.Izz * dt / D2R; /* il fiocco a collo spinge la prua dall'altra parte */
+      return info; }
     finally { for (const k in FI_SALVA_B){ if (FI_SALVA_B[k] === undefined) delete BOAT[k]; else BOAT[k] = FI_SALVA_B[k]; } Object.assign(RUD2, FI_SALVA_R); delete C.fiocco; }
   }
   const luffBarca = S => S && S.fiocco ? FIOCCO.barca.luffA0 : BOAT.luffA0;

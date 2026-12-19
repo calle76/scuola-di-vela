@@ -11,14 +11,14 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| M4 | **Costo del disegno col velista** (`collaudo_velista` M4): sui giri GitHub a volte +3 / +5 ms a fotogramma contro +0,30 (giri 50310322735, 50368027318), a volte verde con lo stesso codice. Capire perché, prima di dichiararlo | `CHANGELOG.md` 1.4.47 | Opus |
+| M4 | **Costo del disegno col velista** (`collaudo_velista` M4): sui giri GitHub a volte +3 / +5 ms a fotogramma contro +0,30 (giri 50310322735, 50368027318, 50467702906: quest'ultimo rosso, +3,53, e verde rifatto uguale, 50469959848), a volte verde con lo stesso codice. Capire perché, prima di dichiararlo | `CHANGELOG.md` 1.4.47 | Opus |
 
 **In corso (Ale, 15 dic):**
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 193 | **Fisica delle prossime barche, dal fiocco:** banchi fatti; passano tutti tranne P3 (vento forte, a 10 m/s la barca stringe troppo) e P6 dopo la correzione (vedi la proposta: nel gioco l'ombra totale da 150°) | `PROPOSTA-VOCE-193.md`, `sperimentale/voce-193/` | Opus |
-| Fiocco | **La barca a fiocco nel gioco, nella prova:** scuffia in virata (oss. 173) corretta nella 1.4.51. F1 essenziale nella 1.4.47 (navigazione libera, E/D fiocco, F farfalla). Restano di F1: fiocco a collo, secondo velista, riga nel pannello; poi F2 (regate) e F3 (lezioni, carriera) | `PROPOSTA-FIOCCO-NEL-GIOCO.md` | Opus |
+| Fiocco | **La barca a fiocco nel gioco, nella prova:** scuffia in virata (oss. 173) corretta nella 1.4.51. F1 essenziale nella 1.4.47 (navigazione libera, E/D fiocco, F farfalla). F1 finita nella 1.4.52 (fiocco a collo con C, prodiere). Poi F2 (regate: `PROPOSTA-FIOCCO-F2.md`, aspetta il via) e F3 (lezioni, carriera) | `PROPOSTA-FIOCCO-NEL-GIOCO.md` | Opus |
 | 198 | **Pannello di lato da rifare, più spazio alla regata** (Ale, 19 dic): le barre lunghe (timone, randa, fiocco) diventano indicatori piccoli, perché **il mouse non si usa**; frasi corte in acqua («penalità 18 a te»), spiegate per esteso dopo, nella moviola o nel Coach. Non ora: **quando si fa la F2 del Fiocco** (le regate a due mettono altri dati nel pannello: rifarlo prima vorrebbe dire farlo due volte). Prima fermata: due o tre bozze disegnate fra cui Ale sceglie | — (proposta da scrivere) | Opus |
 | 199 | **Rotta ottimale: non passare sopra la boa appena girata** (revisione indipendente, 19 dic): se dopo la boa si scende, la rotta le passa a 0,1-1,1 m dal centro (17 percorsi corti su 18, anche prima della 1.4.50). Vale pochi secondi; con l'occasione, anche le 36 rotte peggiorate di 5-18 s | `PROPOSTA-ROTTA-LENTA.md` | Opus |
 | 200 | **Virando, lo sbandamento non cambia lato col vento** (revisione indipendente, 19 dic; vecchio, anche nella Deriva): quando il vento passa la barca salta di colpo da un lato all'altro (circa 16° a 10 nodi) e il peso cambia bordo da solo. Cambierebbe la barca della Deriva e tutto ciò che vi è tarato: prima la proposta. Con l'occasione, la velocità persa in virata dal Fiocco (49-62% contro 42-53% di F4) | `PROPOSTA-SCUFFIA-FIOCCO-173.md`, in fondo | Opus |

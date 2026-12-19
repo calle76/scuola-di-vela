@@ -36,7 +36,7 @@ Per tarare si usano **solo le forze** (P1). Velocità e virata sono dati diversi
 ## Ipotesi e rischi
 
 - Galleria F214 e tabella ORC sono di barche a chiglia; la seconda anche più grandi. Il rapporto fra fiocco e randa però è quello del 470 (39%).
-- Il momento del fiocco a collo viene da una barca da Coppa America: la scala è un'ipotesi nostra.
+- Il momento del fiocco a collo viene da uno yacht di 70 piedi in scala 1:17 (non da una barca da Coppa America, come scritto qui fino al 19 dicembre), e il banco usa area × lunghezza dove la fonte divide per area^1,5 (momento alto del 32%): la scala è un'ipotesi nostra.
 - P3: il vento della regata è misurato a 1 km dal campo, e con onda. Il calcolo della fonte stessa è alto di circa 0,3 nodi a 8 m/s e 0,9 a 10: **può non passare a 10 m/s**, e allora si cerca la causa.
 - Di misurato in acqua abbiamo solo la bolina e le virate.
 - Oltre 130° veri la fonte usa lo spinnaker: con solo randa e fiocco lì non c'è confronto.
