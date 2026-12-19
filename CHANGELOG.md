@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.58 — Fiocco (prova): rotta ottimale e layline con la barca giusta; una domanda del ripasso 11 (19 dicembre 2026)
+
+- **Fiocco (F2.1):** rotta ottimale, layline e secondi persi del Coach usano una tabella delle velocità della barca a due, calcolata col motore del gioco. Una virata conta 1 s (misurata 0,5-1,5), nella Deriva resta 2. Serve alle regate del Fiocco, che non ci sono ancora (F2.2). La Deriva non cambia.
+- **Ripasso 11, domanda 3 (Massimo, oss. 181):** «con quale strumento ti accorgi di essere scarso?» dava sbagliato il filetto sopravento, che invece può essere il primo segno. Ora chiede con che cosa si misura *di quanto* si è scarsi, e il filetto non è più fra le risposte. Corretta anche la spiegazione: «verso il basso» era sbagliato mure a dritta, dove da scarsi il numero della Prua sale.
+- **Misurato** (400 regate, 6-14 nodi, `docs/PROPOSTA-FIOCCO-F2.md`): rotta mai più lenta della barca (299 arrivate), boe sempre girate dal lato giusto. Deriva identica in 8 regate su 8.
+- **Criteri non passati:** una barca simulata che prova piani di virate a caso batte la «rotta ottimale» di oltre l'1% in 143 regate su 400, al massimo del 5,1% (R3b). Succede anche con la Deriva, in 127: è un limite del calcolo che c'era già (voce 199). E la prima controprova (R5) non distingueva le due tabelle: l'ha sostituita R5b.
+
 ## 1.4.57 — Fiocco (prova): il filetto della randa più vicino alla fine del boma (19 dicembre 2026)
 
 - **Chiesto da Ale giocando (oss. 180):** i filetti del fiocco vanno bene dove sono; quello della randa era attaccato alla balumina ma troppo in alto, e visto dall'alto cadeva a metà vela. Ora parte vicino alla fine del boma (punto scelto a occhio su quattro, ipotesi nostra).

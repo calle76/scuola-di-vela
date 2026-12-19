@@ -17,9 +17,11 @@ cambia("while (R.t < 1500 && R.phase !== 'done'){", """const S = sv.S; if (S !==
     ROT_TWA.forEach((t, n) => { if (t > 90) return; const v = ri[n][0] * Math.cos((t + ri[n][1]) * D2R); if (v > m){ m = v; me.ai.up = t; } });
     if (Math.abs(norm180(local.twd - S.h)) > 140 && Math.abs(S.r) < 4 && info) ctl.sheet = clamp((Math.abs(info.awa) - 17 - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1); };
   while (R.t < 1800 && R.boats[0].fin === null && R.phase !== 'done'){""")
+# --dt 1: passo della ricerca della rotta (senza, quello del gioco: 1,5 s nelle regate lunghe)
 if "--bravo" in sys.argv: cambia("sv.pilota(dt); sv.run(dt, 1);", "{ sv.pilota(dt); bravo(); } sv.run(dt, 1);")
 GIRO = (ROOT / "tests" / "misura_giro_boa.py").read_text().split("  const SUB = 60;")[1].split("\n", 1)[1].split("  const una =")[0]  # il metro del giro della boa: roundCheck del gioco
 cambia("return { fin: R.boats[0].fin };", "const SUB = 60;\n" + GIRO + """const b = R.boats[0], o = rot.barche[0], gv = r => r ? giro(r, R.marks.slice(o.taglio.leg - 1)).every((g, j) => R.marks.slice(o.taglio.leg - 1)[j].g || g[0] === 1 && g[1] === 0) : null;
+  rot.dt = DTM;
   if (!o.taglio) return { fin: null, scuffie: S.capsizes };
   /* barca a numeri (R3b): velocita' della tabella; lato per lato prova PIANI piani (mure di partenza e istanti delle virate a caso, seme fisso) e tiene il piu' veloce. Ogni piano naviga come
      si fa a mano: se il punto si raggiunge dritti ci va dritta, altrimenti stringe o poggia all'angolo migliore e cambia mure quando lo dice il piano. Non usa la ricerca della rotta */
@@ -47,6 +49,7 @@ cambia("return { fin: R.boats[0].fin };", "const SUB = 60;\n" + GIRO + """const 
   let F, D; if (seme % 2){ F = una(true); D = una(false); } else { D = una(false); F = una(true); }
   const L = rotLatiBarca(0).map(q => [+q.vero.toFixed(1), +q.ott.toFixed(1)]);
   return { num, msN, numD: ND && +ND.t.toFixed(1), lN: N[0] && N[0].lati, lF: F[0] && F[0].lati.map(x => +x.toFixed(1)), lND: ND && ND.lati, lD: D[0] && D[0].lati.map(x => +x.toFixed(1)), t0: o.taglio.t, fin: b.fin === null || b.dsq ? null : +b.fin.toFixed(1), pen: b.pen || 0, scuffie: S.capsizes, ott: F[0] ? +F[0].tempo.toFixed(1) : null, der: D[0] ? +D[0].tempo.toFixed(1) : null, giro: gv(F[0]), msF: F[1], msD: D[1], lati: L, up: R.up, tri: !!R.tri, canc: !!R.canc };""")
+C = C.replace("DTM", arg("--dt", "undefined"))
 async def corri(a, z):
     from playwright.async_api import async_playwright
     venti = [int(v) for v in arg("--vento", "6,8,10,12,14").split(",")]; ks = [int(v) for v in arg("--k", "0,2").split(",")]

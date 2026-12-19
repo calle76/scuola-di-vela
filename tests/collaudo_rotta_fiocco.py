@@ -1,7 +1,7 @@
 # Rotta ottimale e layline della barca a due (F2.1, docs/PROPOSTA-FIOCCO-F2.md). Cinque regate intere col pilota (misura_rotta_fiocco.py) e due prove di layline.
 #   F1 la rotta c'e', non e' piu' lenta della barca oltre l'1% e gira le boe dal lato giusto; F2 controprova: con la tabella della Deriva il tempo cambia di oltre l'1% in almeno 3 regate
 #   F3 la layline disegnata usa la barca in gara: col Fiocco l'angolo e' quello della sua tabella, con la Deriva il suo, diversi con almeno un vento
-#   F4 messa sulla layline a 150 m dalla boa, la barca a due col pilota di bolina passa entro 10 m dalla boa senza virare (6, 10 e 14 nodi, le due mure)
+#   F4 messa sulla layline a 150 m dalla boa, la barca a due col pilota di bolina passa entro 8 m (circa 3 gradi) dalla boa senza virare (6, 10 e 14 nodi, le due mure)
 #   F5 nessun errore di pagina. Uso: python tests/collaudo_rotta_fiocco.py   (BROWSER=firefox)
 import asyncio, os, pathlib, subprocess, sys
 from playwright.async_api import async_playwright
@@ -36,6 +36,6 @@ async def main():
         chk(pari(r["fi"], r["aFi"]) and pari(r["de"], r["aDe"]) and any(abs(a - b) > 0.5 for a, b in zip(r["aFi"], r["aDe"])), f"F3 layline col Fiocco {[round(x[0], 1) for x in r['fi']]}, con la Deriva {[round(x[0], 1) for x in r['de']]} (6-16 nodi)")
         for kn in (6, 10, 14):
             for mura in (1, -1):
-                v = await pg.evaluate(VAI, [kn, mura]); chk(v["dmin"] <= 10 and not v["giri"], f"F4 {kn} nodi, mure {'a dritta' if mura > 0 else 'a sinistra'}: layline {v['a']:.1f}°, prua {v['prua']}°, passa a {v['dmin']:.1f} m dalla boa (soglia 10)")
+                v = await pg.evaluate(VAI, [kn, mura]); chk(v["dmin"] <= 8 and not v["giri"], f"F4 {kn} nodi, mure {'a dritta' if mura > 0 else 'a sinistra'}: layline {v['a']:.1f}°, prua {v['prua']}°, passa a {v['dmin']:.1f} m dalla boa (soglia 8)")
         chk(not errs, f"F5 errori di pagina {errs[:2]}"); await b.close()
 asyncio.run(main()); print("ESITO:", "OK" if not ko else f"FALLITO ({ko})"); sys.exit(1 if ko else 0)

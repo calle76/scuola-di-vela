@@ -61,13 +61,16 @@
 
   // ---- isocrone ----
   const ROT_TWA = []; for (let a = 30; a <= 180; a += 5) ROT_TWA.push(a); // multipli di 5: cadono sulle colonne della tabella (da 25°)
-  function rotRiga(tws){ // la polare (ROT_POL, js/rotta-dati.js): velocità e scarroccio per ogni angolo di ROT_TWA con vento tws (m/s): interpolati solo sulla forza
-    const P = ROT_POL, kn = Math.max(P.tws[0], Math.min(P.tws[P.tws.length - 1], tws * 1.9438)), i = Math.min(P.tws.length - 2, Math.floor(kn - P.tws[0])), f = kn - P.tws[i];
+  /* F2.1 (docs/PROPOSTA-FIOCCO-F2.md): tabella e costo delle manovre della barca in gara. Barca a due: virata 0,5-1,5 s, mediana 0,6 (tests/fisica/costo_manovre_fiocco.js), arrotondata
+     a 1 s, il minimo che usiamo gia' per la strambata (ipotesi nostra) */
+  const T_VIR_F = 1, rotFiocco = () => !!(S && S.fiocco), rotTVir = () => rotFiocco() ? T_VIR_F : T_VIR;
+  function rotRiga(tws){ // la polare (ROT_POL, js/rotta-dati.js; ROT_POL_F per la barca a due): velocità e scarroccio per ogni angolo di ROT_TWA con vento tws (m/s): interpolati solo sulla forza
+    const P = rotFiocco() ? ROT_POL_F : ROT_POL, kn = Math.max(P.tws[0], Math.min(P.tws[P.tws.length - 1], tws * 1.9438)), i = Math.min(P.tws.length - 2, Math.floor(kn - P.tws[0])), f = kn - P.tws[i];
     return ROT_TWA.map(a => { const j = (a - P.twa[0]) / 5; return [P.v[i][j] * (1 - f) + P.v[i + 1][j] * f, P.lee[i][j] * (1 - f) + P.lee[i + 1][j] * f]; });
   }
   // da {x, y, s (mure: +1 vento da destra, -1 da sinistra, 0 non ancora), t} fino al cancello; ritorna il punto d'arrivo con la catena .par
   function rotLato(p0, cancello){
-    const DT = rotPasso = rot.dt || (R && R.up >= 400 ? ROT_DT_LUNGO : ROT_DT); /* 1.3.27 (voce 66): passo delle isocrone, più lungo nelle regate lunghe (rot.dt solo per le misure) */
+    const tVir = rotTVir(), DT = rotPasso = rot.dt || (R && R.up >= 400 ? ROT_DT_LUNGO : ROT_DT); /* 1.3.27 (voce 66): passo delle isocrone, più lungo nelle regate lunghe (rot.dt solo per le misure) */
     let front = [Object.assign({ debt: 0, par: null, man: 0 }, p0)];
     const ox = p0.x, oy = p0.y, t0 = p0.t, tmp = { x: 0, y: 0 }; let rigaTws = NaN, rigaUlt = null;
     for (let t = t0; t < t0 + ROT_LATO_MAX && t < ROT_TMAX; t += DT){
@@ -76,7 +79,7 @@
         const w = rotVento(p.x, p.y, Q), riga = w.tws === rigaTws ? rigaUlt : (rigaTws = w.tws, rigaUlt = rotRiga(w.tws)); // 1.2.40: fuori dalle raffiche la forza è sempre la stessa
         for (let n = 0; n < ROT_TWA.length; n++) for (let si = 0; si < 2; si++){ const s = si ? -1 : 1, twa = ROT_TWA[n];
           let debt = p.debt, man = p.man;
-          if (p.s && s !== p.s){ debt += twa < 90 ? T_VIR : T_ABB; man++; }
+          if (p.s && s !== p.s){ debt += twa < 90 ? tVir : T_ABB; man++; }
           const mv = Math.max(0, DT - debt); debt = Math.max(0, debt - DT);
           const [v, lee] = riga[n], c = (w.twd - s * (twa + lee)) * D2R; // s = +1: vento da destra, la prua sta a sinistra del vento
           // 1.2.40: il punto nuovo si crea solo se entra nel fronte o finisce il lato (stessi conti e stesso ordine di prima: risultati identici, circa metà del tempo)
@@ -105,7 +108,7 @@
   const ROT_DT_LUNGO = 1.5; let rotPasso = ROT_DT; // 1.3.27 (voce 66): passo delle isocrone nelle regate lunghe (bolina da 400 m in su): il più corto sotto 3 s di calcolo su questo PC con giro valido (semi 401-403, confermato sui 404-406); rotPasso: quello del lato in calcolo
   const ROT_VIC = 40, ROT_CELLA = 4; /* 1.4.50: metri attorno a boa, cancello o arrivo in cui si tiene la griglia, e lato della cella (ipotesi nostre) */
   const rotTocca = (p, q, m) => { const dx = q.x - p.x, dy = q.y - p.y, l = dx * dx + dy * dy, f = l > 0 ? Math.max(0, Math.min(1, ((m.x - p.x) * dx + (m.y - p.y) * dy) / l)) : 0, ex = p.x + dx * f - m.x, ey = p.y + dy * f - m.y; return ex * ex + ey * ey < ROT_BOA * ROT_BOA; }; /* il tratto passa a meno di ROT_BOA m dal centro della boa */
-  const ROT_LONTANO = 8; // 1.3.23: metri oltre i quali un passo (al massimo circa 5 m in 1 s) non può tagliare la semiretta della boa
+  const ROT_LONTANO = 8; // 1.3.23: metri oltre i quali un passo (al massimo circa 5 m in 1 s; 7,7 con la barca a due) non può tagliare la semiretta della boa
   const ROT_PEZZI = 8; // 1.3.23: pezzi in cui si guarda un passo vicino alla boa (ipotesi nostra: con passi fino a 2,5 m, circa 30 cm)
   const ROT_OLTRE = 0.02; // 1.3.23: frazione del passo oltre la semiretta in cui finisce il lato (pochi cm), ipotesi nostra: un punto proprio sulla linea, se la rotta poi torna indietro, per roundCheck non ha girato
   const rotCancBoa = mk => { const ux = Math.sin(mk.out * D2R), uy = -Math.cos(mk.out * D2R), oltre = rot.giroLibero ? 0 : ROT_OLTRE; const c = (p, q) => { // 1.2.40: ux e uy una volta sola
@@ -243,7 +246,7 @@
       let mTu = 0, prev = null; for (let i = 0; i < tu.length; i += 5){ const f = tu[i], m = mure(f.x, f.y, f.h, f.t); if (prev !== null && m !== prev) mTu++; prev = m; }
       let mOt = 0; for (let i = 1; i < op.length; i++) if (op[i].s && op[i - 1].s && op[i].s !== op[i - 1].s) mOt++;
       if (L.nome === "Bolina" && mTu >= mOt + 3) motivi.push( // solo di bolina: nel gioco l'abbattuta quasi non costa (costo_manovre.js), le virate sì
-        { j, peso: L.tu - L.ott, txt: `${L.nome}: hai cambiato mure ${mTu} volte, la rotta ottimale ${mOt}. Ogni virata costa circa ${T_VIR} s.` });
+        { j, peso: L.tu - L.ott, txt: `${L.nome}: hai cambiato mure ${mTu} volte, la rotta ottimale ${mOt}. Ogni virata costa circa ${rotTVir()} s.` });
       // raffiche: quota di tempo in raffica sui due percorsi
       const inR = arr => arr.length ? arr.filter(q => rotVento(q.x, q.y, rotRaffiche(q.t)).tws > env.tws * ROT_RAFF).length / arr.length : 0;
       const rTu = inR(tu.filter((_, i) => i % 10 === 0)), rOt = inR(op);
@@ -368,7 +371,7 @@
     const L0 = sp.lati.find(L => L.nome === "Bolina" && L.lay);
     const boa = []; /* 1.3.13: delle due frasi sulla boa esce la più pesante; quella delle virate da COA_VIR virate, col peso almeno COA_MIN (prima usciva solo da 4) */
     if (L0 && L0.lay.oltre) boa.push({ tipo: "boa", t: L0.lay.t, peso: L0.lay.oltre / 2, m: L0.lay.oltre, txt: `Hai virato per la boa ${L0.lay.oltre} m oltre la layline (lezione 23).` });
-    if (L0 && L0.lay.vicine >= COA_VIR) boa.push({ tipo: "boa", t: L0.lay.tv, peso: Math.max(COA_MIN, (L0.lay.vicine - 1) * T_VIR), n: L0.lay.vicine, txt: `Negli ultimi ${LAY_VICINO} m prima della boa hai virato ${L0.lay.vicine} volte: di solito ne basta una (lezione 23).` });
+    if (L0 && L0.lay.vicine >= COA_VIR) boa.push({ tipo: "boa", t: L0.lay.tv, peso: Math.max(COA_MIN, (L0.lay.vicine - 1) * rotTVir()), n: L0.lay.vicine, txt: `Negli ultimi ${LAY_VICINO} m prima della boa hai virato ${L0.lay.vicine} volte: di solito ne basta una (lezione 23).` });
     if (boa.length) F.push(boa.sort((a, b) => b.peso - a.peso)[0]);
     // partenza
     const f0 = riv.all.reduce((a, f) => Math.abs(f.t) < Math.abs(a.t) ? f : a, riv.all[0]), kn = f0.b[0][4] * 1.9438, rit = o.taglio.t;

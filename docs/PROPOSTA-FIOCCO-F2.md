@@ -84,10 +84,21 @@ F2.0, poi la voce 200, poi F2.1 e F2.2. **Serve il via di Ale** sull'insieme; le
 | R3b | «Barca a numeri»: va alla velocità della tabella, per ogni lato prova 150 piani di virate a caso e tiene il migliore; non usa la ricerca della rotta. (Prima stesura, scartata su 8 regate: sempre la direzione che avvicina di più; era il 10% più lenta della rotta e la controprova dava 0.) Rotta più lenta di lei oltre l'1%, o mancante | 0 |
 | R5b | Controprova: la stessa barca contro la rotta con la tabella della Deriva | almeno 10 casi |
 
-**Prime misure sul PC (19 dicembre 2026).**
+**Esito (19 dicembre 2026, 1.4.58).** Su GitHub 400 regate, semi 1-20 (giro 50522881431) e semi mai guardati 201-220 (50522885036), 6-14 nodi; 299 arrivate.
 
-- R1: 8 regate del torneo su 8, rotta, testi e fili identici alla 1.4.57; tabella della Deriva identica al bit.
-- R2: 120 punti, scarto mediano 0,07%, 95% entro 1,40%. R6: differenza massima 1,7° (10 nodi). R7: 0,94 volte la Deriva (mediana su 8 regate).
-- Virata 0,5-1,5 s (mediana 0,6), strambata 0-0,1 s: nella rotta contano 1 s tutte e due (il minimo già usato, ipotesi nostra).
-- R3: 0 casi, ma la controprova R5 dà 0: con queste barche guidate il criterio non distingue una tabella giusta da una sbagliata.
-- **R3b non passa:** la barca a numeri batte la rotta di oltre l'1% in 5 regate su 8 (fino al 2,8%). Succede anche con la Deriva, in 2 regate su 4 (1,3% e 1,8%). Si perde quasi tutto di bolina. Viene quindi dalla ricerca della rotta, che c'era già, e non dalla tabella: voce 199.
+| # | Risultato | |
+| --- | --- | --- |
+| R1 | Tabella identica al bit; rotta, testi e fili identici alla 1.4.57 in 8 regate su 8 | sì |
+| R2 | 120 punti: scarto mediano 0,07%, 95% entro 1,40% | sì |
+| R3 | 0 su 299. Dice poco: la barca guidata è circa il 15% più lenta della rotta | sì |
+| R4 | boe girate male 0 su 400 | sì |
+| R5 | tabella della Deriva: 1 caso su 299 (soglia 10); tempo diverso di oltre l'1% in 247 | **no** |
+| R6 | differenza massima 1,7° (10 nodi) | sì |
+| R7 | 0,91 e 0,92 volte la Deriva | sì |
+| R3b | barca a numeri più veloce della rotta di oltre l'1% in **143 su 400** (mediana 0,5%, al massimo 5,1%) | **no** |
+| R5b | con la tabella della Deriva 315 su 400 | sì |
+
+- **Perché entra con R3b fuori:** non è la tabella. Nelle stesse 400 regate, tutto con la Deriva (tabella sua, barca a numeri sua), i casi sono 127: il limite è nella ricerca della rotta e c'era già. Si perdono circa 5 s per bolina (mediana). Con passo di 1 s invece di 1,5 resta (4 regate). La causa precisa non è provata; sospetto: per ogni spicchio si tiene solo il punto più lontano. Va nella voce 199.
+- **Costo delle manovre:** virata 0,5-1,5 s (mediana 0,6; la Deriva con lo stesso timoniere 1,0-1,5), strambata 0-0,1 s. Nella rotta contano 1 s tutte e due: ipotesi nostra, forse ottimista, perché nel gioco la virata costa poca velocità (voce 200) e il fiocco cambia lato subito. La Deriva resta a 2 s.
+- **Revisione indipendente:** nessun errore grave. Chiedeva di provare che R3b non viene dalla tabella (fatto, qui sopra).
+- **Per la F2.2:** la tabella si sceglie dalla barca del giocatore (`S.fiocco`) e vale anche per i rivali (`vmgPoppa`, `layLee`, `rotLatiBarca`). Va bene se in regata sono tutti con la stessa barca; con barche miste va passata la barca. Se cambia il motore del Fiocco, rifare la tabella (`polare_tabella_fiocco.js --scrivi`).

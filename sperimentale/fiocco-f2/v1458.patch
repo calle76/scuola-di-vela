@@ -1,5 +1,5 @@
 diff --git a/js/contenuti.js b/js/contenuti.js
-index 5bd9d72..6d2ec6b 100644
+index 5bd9d72..f03369a 100644
 --- a/js/contenuti.js
 +++ b/js/contenuti.js
 @@ -775,7 +775,7 @@
@@ -7,7 +7,7 @@ index 5bd9d72..6d2ec6b 100644
        quiz: [["Di bolina il vento gira verso la tua prua e devi poggiare per tenere l'andatura. Come sei?", "Scarso", ["Buono", "In poppa", "Nell'angolo morto"], "Vento che gira verso la prua: per restare di bolina si poggia, si è scarsi."],
               ["Il vento oscilla avanti e indietro. Di bolina quando conviene virare?", "Quando sei scarso", ["Quando sei buono", "Ogni dieci secondi", "Mai"], "Sulle altre mure lo stesso salto è buono: si vira sugli scarsi e si resta sulle mure buone."],
 -             ["Con quale strumento ti accorgi di essere scarso?", "La bussola: la prua confrontata con la sua media", ["Il contachilometri", "La scotta", "Il filetto sopravento"], "Si guarda fra quali prue si oscilla su una mura e se ne prende la media: lontani dalla media verso il basso, si è scarsi."],
-+             ["Di bolina, con quale strumento misuri di quanto sei scarso?", "La bussola: la prua confrontata con la sua media", ["Il contachilometri", "La scotta", "Il timone"], "Su ogni mura la Prua oscilla attorno a una media: se si allontana dal vento più della media, sei scarso. Il primo segno spesso lo dà il filetto sopravento, che si agita se tieni la stessa prua; ma si agita anche se hai orzato troppo o lascato, e non dice di quanti gradi."],
++             ["Di bolina, con quale strumento misuri di quanto sei scarso?", "La bussola: la prua confrontata con la sua media", ["Il contachilometri", "La scotta", "Il timone"], "Su ogni mura la Prua oscilla attorno a una media: se si allontana dal vento più della media, sei scarso. Il primo segno può darlo il filetto sopravento, che si agita se tieni la stessa prua; ma si agita anche se hai orzato troppo o lascato, e non dice di quanti gradi."],
               ["Il vento gira sempre dalla stessa parte. Che cosa fai?", "Non viro sugli scarsi: vado verso il salto", ["Viro a ogni scarso", "Vado dalla parte opposta al salto", "Mi fermo ad aspettare"], "Se il vento gira sempre dalla stessa parte non torna indietro: si va verso il salto."],
               ["Sulla stessa mura sei scarso di 5°, poi 7°, poi 10°, poi 12°. Che vento è?", "Persistente: gira sempre dalla stessa parte", ["Oscillante", "Costante", "Una raffica"], "Lo scarso cresce sempre sulla stessa mura: il vento non torna, è persistente."],
               ["La Prua va avanti e indietro ogni minuto o due. Quando sei scarso, che cosa fai?", "Viro", ["Tengo le mure fino alla layline", "Lasco tutta la vela", "Mi fermo"], "Il vento oscilla: tornerà, quindi si vira sugli scarsi."],

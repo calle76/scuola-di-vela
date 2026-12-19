@@ -66,6 +66,7 @@ Riletti tutti i testi di `js/contenuti.js` (lezioni, prove, ripassi, esame, glos
 | Allo sparo anche una parte dello scafo oltre la linea è anticipo; per tornare valgono anche i prolungamenti | F15, regole 29.1 e 21.1 (chiude la voce F14 più sotto) |
 | Comandi della virata: «Pronti a virare?», «Pronti!», «Viro!» | F60, F61; la Dispensa conferma lo schema domanda e risposta |
 | Lettura dei filetti: sopravento agitato, cazza o poggia; sottovento agitato, lasca o orza | Dispensa, F61, Lega Navale |
+| Scarso tenendo la stessa prua: il filetto sopravento può essere il primo segno (ripasso 11, 1.4.58) | Massimo (19 dic 2026); segue dalla lettura dei filetti qui sopra. Nessuna fonte scritta letta apposta |
 | Alle andature portanti i filetti non servono (il principio) | F67; F61 li limita alla bolina; Bombaci. Da quale angolo esatto, no |
 | Poppa non è l'andatura più veloce; lo sono le andature al lasco e al traverso | F69, generale; F9 con riserva. Nessuna misura di una deriva |
 | Orzi e cazzi, poggi e laschi; accelerando il vento apparente va a prua e si cazza o si poggia | Dispensa, F62 per la poggiata con la vela lascata |

@@ -476,3 +476,6 @@ Chiusa la 1.4.55, due difetti piccoli erano finiti in DA-FARE; Ale ha chiesto pe
 
 ## Un punto giusto sulla vela può sembrare sbagliato visto dall'alto (19 dicembre 2026, 1.4.57)
 Il filetto della randa era sulla balumina, ma a un'altezza che dall'alto cadeva a metà vela. **Applicato:** la posizione di un disegno nuovo si sceglie su una tavola di immagini con più varianti, ai due bordi, prima di pubblicare.
+
+## Un «mai più lento della barca» vale quanto la barca (19 dicembre 2026, F2.1)
+La rotta del Fiocco non era mai più lenta della barca guidata, ma quella barca andava circa il 15% più piano: passava anche con la tabella sbagliata. L'ha mostrato la controprova (1 caso su 299). Un avversario simulato, che non usa il calcolo da controllare, ha distinto le due tabelle (315 casi contro 143) e ha trovato un limite vecchio anche nella Deriva. **Applicato:** prima di fidarsi di un confronto con una barca si guarda quanto è lontana dal limite; se la controprova non vede niente, si cambia metro e lo si dichiara.
