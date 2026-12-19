@@ -120,3 +120,13 @@ Sui semi nuovi, con la B, «posti persi» vince ancora. La guardia stava in pied
 | N7 rovesci a metà accostata | 2254 | **90 (−96%)** | 0 | **no, accettato** (regola di Ale: se N7 non va a 0, entra col numero dichiarato) |
 
 Altro: errori 0; non arrivati 401 → 404; regola 11 da 86 a 91, regola 16 da 23 a 20, regola 12 da 2 a 0; 155 regate su 450 uguali al gioco. Collaudi mirati (giro 50323432472): verdi casi, regole 15-16, semaforo, regola 18, giuria in virata; coach cambia al bit (da dichiarare); momenti D1b rosso su 9001-9040 (0 vinte su 40 «persi»; senza B 1 su 40, con B su 9041-9080 2 su 40: caso, da dichiarare in `fallimenti_noti.txt`). **Entra come 1.4.48, dopo il livello Fiocco**, con giro completo prima del tag.
+
+## B, quinta prova (19 dicembre 2026): il verdetto scade
+
+**Pulizia, prima:** la quarta prova riscritta senza il codice morto e senza la A è identica: 100 regate su 100 uguali (giro 50424484725), 0 differenze su 5.984.212 chiamate a storie casuali (revisore indipendente).
+
+**Difetto trovato dal revisore, che nessun criterio guardava:** l'accostata continua anche se il verso s'inverte, quindi con uno zigzag lungo il verdetto dell'inizio restava valido senza limite (scene costruite: deciso a 1 s, ancora valido a 14 s con la situazione rovesciata; e un verdetto riusato 25 s dopo in un'accostata diversa, se nel mezzo nessuno lo chiedeva). Nelle sue 30 regate 2 contatti su 27 avevano un verdetto così vecchio; nessuna colpa sbagliata trovata.
+
+**Cambio:** dopo `SCAD195` = 2 · T15 = 10,4 s il verdetto si decide di nuovo sugli ultimi 5,2 s (ipotesi nostra: più lungo di una virata intera, 90° a 8-10 °/s).
+
+**Criteri, scritti prima della misura** (semi nuovi 197001-197450): scene del revisore 1, 2 e 3, tutte giuste (S1); N5 contatti al più +10%; N7 rovesci almeno −95% sul gioco di oggi (0 non si raggiunge: accettato da Ale per la quarta prova); N2, N3 e `collaudo_giuria_virata` verdi in Chromium e Firefox. Da sapere: il metro N7 interroga l'esonero a ogni passo, e ora la domanda scrive lo stato: 4 regate su 30 cambiano solo per questo (revisore).

@@ -407,3 +407,12 @@ Ale 1° in 1057,5 s, Viola 2ª a 44 s; gli altri quattro non ancora arrivati un 
 | 168 | **Ale, 15 dic 20:34: «uno scontro in partenza… si può evitare?»** | Sì. A −135,3 s la Rossa, che cedeva alla Grigia da 7 s, le arriva addosso a 0,9 nodi; la Grigia aspetta il via andando **all'indietro** a 1 nodo. Colpa alla Rossa (regola 15), confermata dalla rilettura. Stesso tipo il 16/12 a −107,9 s: la Verde cede da 9 s alla Rossa ferma e la tocca a 3,3 nodi. Come l'oss. 165 → voce 114. La regola 21.3 (chi arretra spingendo la vela al contrario si tiene lontano) non è nel gioco: da valutare lì |
 | 169 | **Ale, 17 dic, sulla 1.4.43: in virata «non si capisce in che modo si gira. È tutto rosso, non ha un davanti né un dietro»** | Vero: busto, gambe e braccia di un solo colore e testa di 4 pixel. Corretto nella 1.4.43, non ancora pubblicata: viso chiaro davanti, cappellino scuro dietro, testa più grande. Da riguardare giocando |
 | 170 | **Ale, 17 dic, sulla 1.4.43: «non si capisce dove passa il timone: dietro la schiena? come si gira lui tenendo il timone?»** | Il movimento è quello di F217-F218 (passa guardando a prua, stesse mani, barra dietro la schiena, scambio dopo), ma non si legge: la prolunga è una riga di 3,5 cm (mezzo pixel) ed è disegnata **sopra** il corpo anche quando dovrebbe stargli dietro. Da fare prima di pubblicare: prolunga più spessa e chiara, disegnata sotto il busto finché è dietro la schiena, scambio delle mani più lento |
+
+## 18 dicembre 2026, sera: quattro regate di Massimo (1.4.46; `registrazioni/regata-20261218-2153`, `-2203`, `-2219`, `-2259`), lette il 19 dicembre
+
+Secondo in tutte e quattro (166 s, 599 s, 1281 s, 1201 s). Nessun contatto: la giuria non ha avuto lavoro.
+
+| N | Cosa | Esito |
+| --- | --- | --- |
+| 171 | **Rotta ottimale più lenta di lui di 84 s** (22:19, 7 nodi, vento girato di circa 34° nella prima bolina) | Difetto nostro, causa trovata: `PROPOSTA-ROTTA-LENTA.md`, 1.4.50 |
+| 172 | **Due rivali appaiati che cedono tutti e due nello stesso istante** (22:59, 6 nodi, Blu e Grigia): 10 zig-zag nella regata, 8 fra loro due (i 2 prima del via sono della Blu con la Rossa). A 420-422 s e a 576-579 s sono a 8 m e il file segna insieme «Blu cede a Grigia» e «Grigia cede a Blu»: curvano insieme avanti e indietro fino a 60° | Caso vero per la 114 boe (decisione unica per la coppia), `PROPOSTA-VOCE-114-BOE.md` |
