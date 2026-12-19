@@ -1,0 +1,312 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 5cdbe17..f282fe4 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.52 — Fiocco (prova): il fiocco a collo e il prodiere (19 dicembre 2026)
++
++- **Fiocco a collo, tasto <kbd>C</kbd> tenuto premuto** (`js/fiocco.js`, `js/gioco.js`): se la barca resta ferma con la prua nel vento, il fiocco va sopravento e la fa uscire. In virata resta dal lato vecchio e aiuta un poco a finire il giro. Il pannello scrive «a collo». La proposta diceva <kbd>Q</kbd>, che è la vista.
++- **Forze** da una galleria del vento (F216, tab. 14, uno yacht di 70 piedi in scala 1:17): differenza fra fiocco a collo e fiocco che sbatte. Ipotesi nostre: usare quei coefficienti su una deriva (là il fiocco è il 44% della vela, qui il 28%: la forza è forse un po' alta), valori oltre 20° apparenti, ritorno al fiocco normale fra 60 e 90°.
++- **Misurato** (`tests/fisica/fiocco_collo.js`): ferma nel vento arriva a 45° in 2,7-11,3 s, 30 volte su 30, e ci riesce anche premendo quando già va indietro (224 volte su 224, in 1,7-10,5 s); senza <kbd>C</kbd> e con la barra al centro a 45° non ci arriva mai entro 60 s, e da 14 nodi resta bloccata a 12°. Dopo una virata, dimenticarsi <kbd>C</kbd> premuto costa il 41-52% della velocità. 1296 virate con <kbd>C</kbd> fino a 30° oltre il vento: nessuna scuffia. Senza il tasto la barca a due è identica alla 1.4.51; la Deriva non cambia.
++- **Criterio non passato (K1):** in una virata normale fa guadagnare in media 0,11 s (mediana 0,06), soglia 0,2. La soglia e le forze non si ritoccano per passare.
++- **Il prodiere** (`js/disegno.js`): davanti al timoniere, passa di lato con lui, va al trapezio quando il peso è fuori; dopo una scuffia è in acqua accanto alla prua. Solo disegno, misure nostre.
++- **Revisione indipendente:** ha trovato che da 14 nodi il tasto non faceva niente se la barca andava già indietro; il momento troppo alto del 32% (F216 divide per area^1,5; errore nato nel banco P5 della voce 193); la fonte chiamata per sbaglio «Coppa America»; un salto di forza a 90°; il fiocco disegnato per un attimo dal lato sbagliato; la scritta che restava dopo una scuffia. Tutto corretto.
++- Collaudo nuovo: `collaudo_fiocco_collo.py`.
++
+ ## 1.4.51 — Fiocco (prova): virando di bolina la barca non si rovescia più sopravento (oss. 173, 19 dicembre 2026)
+ 
+ - **Difetto (Ale, provando il Fiocco):** scuffia virando di bolina in raffica. Rifatta al banco con le due barche: su 1296 virate da 6 a 16 nodi la Deriva non scuffia mai, il Fiocco 418 volte, 417 sopravento (altre 24 prove scuffiavano già andando dritte).
+diff --git a/js/disegno.js b/js/disegno.js
+index ac9903a..53fc69b 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -24,7 +24,7 @@
+     $("sheet").value = Math.round(ctl.sheet * 100);
+     $("ctlJib").hidden = !S.fiocco; /* 1.4.49 (Ale, 19 dic): la barra del fiocco, solo con la barca a due */
+     if (S.fiocco){ $("jib").value = Math.round(ctl.jib * 100);
+-      $("vJib").textContent = S.farfallaOn ? "a farfalla" : (S.fioccoAuto ? "automatico" : "a mano") + (S.jibAng === undefined ? "" : " · " + Math.round(S.jibAng) + "°"); }
++      $("vJib").textContent = S.farfallaOn ? "a farfalla" : S.collo && !S.capsized ? "a collo" : (S.fioccoAuto ? "automatico" : "a mano") + (S.jibAng === undefined ? "" : " · " + Math.round(S.jibAng) + "°"); }
+     /* lezione 6, «La scuffia»: niente raddrizzamento finché non si passa al passo dopo. 1.3.39 (Ale, 22 nov: scuffia sulla linea d'arrivo, il riquadro restava sopra il resoconto): a regata finita per il giocatore non serve */
+     const noRight = !!(st && st.noRight) || !!(mode === "race" && R && R.boats[0] && (R.boats[0].fin !== null || R.boats[0].dnf));
+     $("rightBtn").hidden = !S.capsized || S.righting > 0 || noRight;
+@@ -633,6 +633,7 @@
+     ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.ellipse(0, -0.2, 0.15, 0.2, 0, 0, Math.PI * 2); ctx.fill(); /* visiera, in avanti */
+     ctx.beginPath(); ctx.arc(0, 0, VELISTA.testa, 0, Math.PI * 2); ctx.fill(); /* cappellino: dall'alto copre tutta la testa */
+     ctx.restore();
++    if (S.fiocco) drawProdiere(vel, e, ch, lee * sinH);
+     // randa e boma
+     const bs = S.dispBoom >= 0 ? 1 : -1; // lato su cui sta il boma (anche durante lo spostamento)
+     const mastY = -0.95, boomLen = 2.75, b = S.dispBoom * D2R;
+@@ -667,7 +668,7 @@
+     ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.09; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(ex, ey); ctx.stroke();
+     if (S.fiocco && S.jibAng !== undefined){ /* 1.4.47 (livello Fiocco, prova): il fiocco visto dall'alto, dalla prua alla testa d'albero; a farfalla dall'altro lato.
+        Disegno semplice, scelte nostre: base di 1,4 m, pancia in proporzione al carico come la randa */
+-      const js = S.farfallaOn ? -bs : bs, ja = S.jibAng * D2R, tkY = -2.0, cx = js * Math.sin(ja) * 1.4, cy = tkY + Math.cos(ja) * 1.4;
++      const js = S.farfallaOn ? -bs : S.collo ? S.colloLato : bs, ja = S.jibAng * D2R, tkY = -2.0, cx = js * Math.sin(ja) * 1.4, cy = tkY + Math.cos(ja) * 1.4;
+       const jn = [Math.cos(ja) * js, -Math.sin(ja) * js], pj = (0.12 + 0.25 * load) * (st === "flog" ? Math.sin(t * 26) : 1);
+       const jhx = hx * 0.85, jhy = mastY - 0.15 + hy * 0.85;
+       ctx.fillStyle = S.sailColor || colors.sail; ctx.strokeStyle = "rgba(60,70,80,.6)"; ctx.lineWidth = 0.04;
+@@ -702,6 +703,21 @@
+     ctx.restore();
+     geo = { mastY, ex, ey, rx: (hx + ex + lx) / 3, ry: (mastY + ey + ly) / 3, qx, qy, tau, hx, hY, sc: 1 + wv.heave }; // hx, hY: testa d'albero (collaudo_moto_mare.py)
+   }
++  // ---- il prodiere (1.4.52, livello Fiocco) ----
++  // Solo disegno. Sta davanti al timoniere e passa con lui; quando il peso e' fuori (S.hike, lo stesso numero della fisica) va al trapezio: piedi sul bordo, corpo fuori,
++  // cavo dall'albero alla vita. Misure e soglie sono scelte nostre, nessuna fonte
++  const PRODIERE = { y: -0.12, da: 0.3, a: 0.65 };
++  function drawProdiere(vel, e, ch, sb){
++    const tr = clamp(((S.hike || 0) - PRODIERE.da) / (PRODIERE.a - PRODIERE.da), 0, 1) * (1 - ch), y = PRODIERE.y, mix = (a, b) => a + (b - a) * tr;
++    const px = e * mix(0.1, 0.66), vx = e * mix(0.5, 1.42), sx = e * mix(0.66, 1.9), hx = e * mix(0.74, 2.14); /* piedi, vita, spalle, testa */
++    ctx.lineCap = "round"; ctx.strokeStyle = VELISTA.scuro; ctx.lineWidth = 0.11;
++    for (const d of [-0.1, 0.12]){ ctx.beginPath(); ctx.moveTo(px, y + d * 1.4); ctx.lineTo(vx, y + d * 0.5); ctx.stroke(); }
++    ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(vx, y); ctx.lineTo(sx, y); ctx.stroke();
++    ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(sx, y - 0.1); ctx.lineTo(sx - e * 0.4, y - 0.22); ctx.stroke(); /* il braccio alla scotta del fiocco */
++    if (tr > 0.05){ ctx.strokeStyle = colors.spar; ctx.globalAlpha = tr; ctx.lineWidth = 0.03; ctx.beginPath(); ctx.moveTo(sb * 3.5, -0.95); ctx.lineTo(vx, y); ctx.stroke(); ctx.globalAlpha = 1; }
++    ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.ellipse(hx, y - 0.2, 0.15, 0.2, 0, 0, Math.PI * 2); ctx.arc(hx, y, VELISTA.testa, 0, Math.PI * 2); ctx.fill();
++    vel.p = { x: hx, y, tr }; /* per i collaudi */
++  }
+   function drawCapsized(t){
+     const side = S.capSide || 1, prog = S.righting ? Math.min(1, S.righting / RADD2.t)
+       : V194C && S.capAt === undefined && S.capT !== undefined ? clamp((S.capT - (RADD2.tAI - RADD2.t)) / RADD2.t, 0, 1) : 0; /* 1.4.45: i rivali si raddrizzano negli ultimi RADD2.t secondi */
+@@ -751,6 +767,11 @@
+       ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(sp[0], sp[1]); ctx.lineTo(e * bordo, 0.15); ctx.stroke(); /* le mani al bordo */
+     }
+     ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.arc(H[0], H[1], VELISTA.testa, 0, Math.PI * 2); ctx.fill();
++    if (S.fiocco){ /* 1.4.52: il prodiere resta in acqua accanto alla prua e rientra insieme al timoniere; scelta nostra */
++      const q = [e * (1.0 - 0.3 * dentro), -0.9 + (PRODIERE.y + 0.9) * dentro]; v.p = { x: q[0], y: q[1], tr: 0 };
++      if (dentro < 0.5){ ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 0.06; ctx.beginPath(); ctx.arc(q[0], q[1], 0.35 + 0.1 * Math.sin(t * 3 + 1), 0, Math.PI * 2); ctx.stroke(); }
++      ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(e * bordo, q[1] + 0.1); ctx.stroke();
++      ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.arc(q[0], q[1], VELISTA.testa, 0, Math.PI * 2); ctx.fill(); }
+   }
+   function hullPath(ox, oy){
+     ctx.beginPath();
+diff --git a/js/fiocco.js b/js/fiocco.js
+index cae8092..1d64c32 100644
+--- a/js/fiocco.js
++++ b/js/fiocco.js
+@@ -35,6 +35,10 @@
+     CN90: 1.44,         // oltre l'ultima misura il fiocco e' una lastra in stallo: forza perpendicolare 1,44 a 90 gradi (Chalmers e F214, banco_p6b.js)
+     // ORC VPP 2026 tab. 5.10, fiocco col tangone (spinnaker asimmetrico su tangone, area x 1,064), da 130 a 180 gradi apparenti
+     FA: [130, 150, 170, 180], FD: [0.68, 0.702, 0.655, 0.635], FL: [0.71, 0.391, 0.115, 0], FK: 1.064,
++    /* 1.4.52, fiocco a collo: F216 tab. 14, barca col fiocco a collo meno barca col fiocco che sbatte, per vento apparente: spinta avanti, forza di lato sottovento, momento che
++       fa poggiare. Oltre 20 gradi restano i valori di 20 e cresce il freno, come una lastra (kX); fra 60 e 90 l'effetto si spegne. F216 divide
++       i momenti per area^1,5 (eq. 10-2): S = 12,7 m², L = radice di S. La fonte e' uno yacht di 70 piedi in scala 1:17, col fiocco piu' grande del nostro in proporzione: ipotesi nostra usarla qui */
++    K: { A: [0, 5, 15, 20], X: [0.04, -0.01, -0.04, -0.02], Y: [0.31, 0.52, 0.21, 0.18], N: [0.22, 0.25, 0.25, 0.26], S: 12.7, L: Math.sqrt(12.7), kX: 1.44 * 3.6 / 12.7 },
+     incAuto: 17         // gradi: il fiocco automatico tiene il fiocco a questa incidenza (poco sotto la portanza massima di F214, 19)
+   };
+   const fiInterp = (x, X, Y) => { if (x <= X[0]) return Y[0]; for (let i = 1; i < X.length; i++) if (x <= X[i]) return Y[i - 1] + (Y[i] - Y[i - 1]) * (x - X[i - 1]) / (X[i] - X[i - 1]); return Y[Y.length - 1]; };
+@@ -45,7 +49,7 @@
+   /* ombra della randa sul fiocco: comincia a 135 gradi apparenti come in ORC §5.6.2 e copre tutto il fiocco da 150 (ipotesi nostra: su una deriva il fiocco
+      sta tutto nella scia della randa aperta; F214 a 160 gradi: col fiocco dallo stesso lato spinge la sola randa). Con la forma di ORC fino a 180 la farfalla guadagnava il 2,5% */
+   const fiOmbra = A => A <= 135 ? 1 : Math.max(0, 1 - (A - 135) / 15);
+-  function forzeFiocco(S, C, A, aws, ch, lf){
++  function fioccoNormale(S, C, A, aws, ch, lf){
+     const F = FIOCCO, qj = 0.5 * BOAT.rho * F.area * aws * aws * ch;
+     S.farfallaOn = !!(S.farfalla && A > 150);
+     if (S.farfallaOn){ S.jibAng = 90; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
+@@ -54,15 +58,27 @@
+     const [cl, cd] = fiCurva(A - ang), o = fiOmbra(A);
+     return { L: qj * cl * lf * o, D: qj * (cd * lf + 0.1 * (1 - lf)) * o }; // vento troppo stretto: il fiocco sbatte come la randa (stesso lf); 0,1 ipotesi nostra
+   }
++  function forzeFiocco(S, C, A, aws, ch, lf){
++    const nc = S.colloLato && S.colloLato === -S.boomSide ? Math.max(0, Math.min(1, (90 - A) / 30)) : 0; S.collo = nc >= 0.5; S.colloN = 0; /* a collo: tenuto dal lato sopravento */
++    const J = fioccoNormale(S, C, A, aws, ch, lf); if (!nc) return J;
++    /* a collo il fiocco sbatterebbe (0,1 di resistenza, come sopra), piu' la differenza misurata in F216; fra 60 e 90 gradi torna poco a poco quello normale */
++    const K = FIOCCO.K, qa = 0.5 * BOAT.rho * aws * aws * ch, qs = qa * K.S, a = A * D2R, X = (fiInterp(A, K.A, K.X) - K.kX * Math.sin(Math.max(0, A - 20) * D2R)) * qs, Y = fiInterp(A, K.A, K.Y) * qs;
++    if (S.collo) S.jibAng = 25; S.colloN = nc * fiInterp(A, K.A, K.N) * qs * K.L;
++    return { L: nc * (Y * Math.cos(a) + X * Math.sin(a)) + (1 - nc) * J.L, D: nc * (Y * Math.sin(a) - X * Math.cos(a) + 0.1 * qa * FIOCCO.area) + (1 - nc) * J.D };
++  }
+   /* il fiocco automatico (aiuto): la scotta che porta l'incidenza a FIOCCO.incAuto */
+   function fioccoAuto(A){ const F = FIOCCO; return Math.max(0, Math.min(1, (A - F.incAuto - F.jMin) / (F.jMax - F.jMin))); }
+ 
+   // ---- un passo della barca a due ----
+   const FI_SALVA_B = {}, FI_SALVA_R = {};
+   function stepFiocco(S, C, E, dt){ /* i numeri della Deriva si salvano a ogni passo: il laboratorio (#lab) puo' averli cambiati (revisione) */
++    /* 1.4.52: C tenuto premuto, il fiocco resta dal lato dov'e' (passato il vento e' a collo); a barca ferma o che va indietro con la prua nel vento va subito sopravento */
++    if (!C.collo) S.colloLato = 0; else if (!S.colloLato){ const a = norm180(E.twd - S.h); S.colloLato = S.u < BOAT.ironsU && Math.abs(a) < BOAT.ironsA ? (a >= 0 ? 1 : -1) : S.boomSide; }
+     for (const k in FIOCCO.barca) FI_SALVA_B[k] = BOAT[k];
+     for (const k in FIOCCO.rud2) FI_SALVA_R[k] = RUD2[k];
+-    try { Object.assign(BOAT, FIOCCO.barca); Object.assign(RUD2, FIOCCO.rud2); C.fiocco = forzeFiocco; return step(S, C, E, dt); }
++    try { Object.assign(BOAT, FIOCCO.barca); Object.assign(RUD2, FIOCCO.rud2); C.fiocco = forzeFiocco; const lato = S.colloLato, info = step(S, C, E, dt);
++      if (S.colloN) S.r -= lato * S.colloN / RUD2.Izz * dt / D2R; /* il fiocco a collo spinge la prua dall'altra parte */
++      return info; }
+     finally { for (const k in FI_SALVA_B){ if (FI_SALVA_B[k] === undefined) delete BOAT[k]; else BOAT[k] = FI_SALVA_B[k]; } Object.assign(RUD2, FI_SALVA_R); delete C.fiocco; }
+   }
+   const luffBarca = S => S && S.fiocco ? FIOCCO.barca.luffA0 : BOAT.luffA0;
+diff --git a/js/gioco.js b/js/gioco.js
+index 28c62ce..bdba49b 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.51"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.52"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -437,7 +437,7 @@
+       : "Un simulatore per imparare a governare una deriva. Segui l'ordine numerato" + (LV === null ? " della Scuola" : "") + ", oppure apri qualsiasi voce.";
+     const tiles = LV === "fiocco" ? `<div class="tiles">
+         <section class="tile"><div><div class="part-head"><h2>Fiocco</h2><span>in prova</span></div><div class="items"><button class="item wide free" id="goFreeF"><span class="num">⛵</span><span class="title">Naviga con randa e fiocco</span><span></span><span class="desc">La barca a due, con le tre boe della navigazione libera.</span></button></div>
+-          <p class="liv-nota"><kbd>E</kbd> cazza e <kbd>D</kbd> lasca il fiocco: il fiocco automatico si spegne. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi.</p></div></section>
++          <p class="liv-nota"><kbd>E</kbd> cazza e <kbd>D</kbd> lasca il fiocco: il fiocco automatico si spegne. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi. <kbd>C</kbd> tenuto premuto mette il fiocco a collo: se resti fermo con la prua nel vento ti fa uscire. In virata aiuta appena. Lascialo quando la prua è fuori dal vento, se no ti frena.</p></div></section>
+         <section class="tile"><div><div class="part-head"><h2>Cosa c'è</h2></div><p class="liv-nota">Una barca di 4,7 m per due, randa di 9,1 m² e fiocco di 3,6 m², col prodiere al trapezio quando serve. I numeri vengono dalle misure di un 470 (galleria del vento, vasca e virate in mare). Regate, lezioni e carriera arriveranno dopo.</p></div></section>
+       </div>` : LV === "deriva" ? `<div class="tiles">
+         <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
+@@ -864,7 +864,7 @@
+     env.twd = freeEnv.twd; env.tws = freeEnv.tws / KN;
+     curMarks = [{ x: 0, y: -160, label: "Boa 1" }, { x: 110, y: -40, label: "Boa 2" }, { x: -110, y: -40, label: "Boa 3" }];
+     freshState(0, 30, norm360(env.twd + 90), 0.3);
+-    if (fio){ S.fiocco = true; S.farfalla = false; ctl.jib = 0.3; S.fioccoAuto = true; toast("Fiocco: E cazza, D lasca (il fiocco automatico si spegne), F farfalla in poppa", 6); }
++    if (fio){ S.fiocco = true; S.farfalla = false; ctl.jib = 0.3; S.fioccoAuto = true; toast("Fiocco: E cazza, D lasca (il fiocco automatico si spegne), C a collo se resti nel vento, F farfalla in poppa", 6); }
+     else delete ctl.jib;
+     setShifts("osc"); // i salti di vento della barca dell'1b (1.0.28)
+     setGusts(freeEnv.gusts);
+@@ -901,6 +901,7 @@
+     if (k === "q"){ if (!sesTyping()) keys.add("q"); return; } // vista, tenuto premuto (anche con Bloc Maiusc: k è minuscolo)
+     if (k === "z"){ if (!sesTyping()) keys.add("z"); return; } // 1.0.26: spingi il boma, tenuto premuto
+     if (S && S.fiocco && (k === "e" || k === "d")){ if (!sesTyping()) keys.add(k); return; } /* 1.4.47: fiocco, E cazza e D lasca (Q e' gia' la vista) */
++    if (S && S.fiocco && k === "c"){ if (!sesTyping() && !e.ctrlKey && !e.metaKey) keys.add("c"); return; } /* 1.4.52: fiocco a collo, tenuto premuto */
+     if (S && S.fiocco && k === "f"){ if (!sesTyping()){ S.farfalla = !S.farfalla; toast(S.farfalla ? "Farfalla: il fiocco va dall'altro lato oltre 150 gradi di vento apparente" : "Fiocco dallo stesso lato della randa"); } return; }
+     if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(k)){
+       if (e.target.tagName === "SELECT") return;
+@@ -987,6 +988,7 @@
+       if (keys.has("e")) ctl.jib = Math.max(0, ctl.jib - 0.27 * dt);
+       if (keys.has("d")) ctl.jib = Math.min(1, ctl.jib + 0.27 * dt);
+       if (S.fioccoAuto && info) ctl.jib = fioccoAuto(Math.abs(info.awa));
++      ctl.collo = keys.has("c") && !S.capsized; /* 1.4.52 */
+     }
+   }
+ 
+diff --git a/js/registratore.js b/js/registratore.js
+index d59e0ce..2923a59 100644
+--- a/js/registratore.js
++++ b/js/registratore.js
+@@ -7,7 +7,7 @@
+   // Tutto per confronto fra un fotogramma e il precedente: contatori, registro, messaggi, testi, tasti, impostazioni.
+   // ======================================================================
+   const AND_CODE = { "Angolo morto": "AM", "Bolina stretta": "BS", "Bolina larga": "BL", "Traverso": "TR", "Lasco": "LA", "Gran lasco": "GL", "Poppa": "PO" };
+-  const SES_KEY = { ArrowLeft: "←", ArrowRight: "→", ArrowUp: "↑", ArrowDown: "↓", " ": "spazio", cazza: "W(cazza)", lasca: "S(lasca)", q: "Q(vista)" }; // solo i tasti del gioco
++  const SES_KEY = { ArrowLeft: "←", ArrowRight: "→", ArrowUp: "↑", ArrowDown: "↓", " ": "spazio", cazza: "W(cazza)", lasca: "S(lasca)", q: "Q(vista)", c: "C(fiocco a collo)" }; // solo i tasti del gioco
+   const SES_CNT = [["tacks", "virata"], ["gybesC", "strambata"], ["gybesV", "strambata_vela_aperta"], ["capsizes", "scuffia"], ["markIdx", "boa"]];
+   const sesNuova = () => ({ on: false, offAt: null, pause: 0, start: null, set0: "", lines: [], t: 0, sim: 0, nextS: 0, dirty: false, flash: 0, marks: [], cnt: {}, andT: {}, msgN: {}, msgT: {}, stepT: {}, stepName: {}, L: null,
+     auto: false, taglio: 0, pz: 0, p0: 0, ult: 0, nome: "", quando: "", sit: "", marc: "", torn: "" }); // da auto in poi: registrazione automatica di regata (1.0.60)
+diff --git a/tests/collaudo_fiocco_collo.py b/tests/collaudo_fiocco_collo.py
+new file mode 100644
+index 0000000..442c262
+--- /dev/null
++++ b/tests/collaudo_fiocco_collo.py
+@@ -0,0 +1,51 @@
++# Fiocco a collo e prodiere nella pagina vera (1.4.52, docs/PROPOSTA-FIOCCO-NEL-GIOCO.md, K6 e K7), con e senza #collaudo, tasti veri.
++#   C1 virata di bolina tenendo C: passato il vento il fiocco e' a collo, il pannello lo scrive; lasciato C torna normale
++#   C2 ferma nel vento a 10 nodi, e a 14 con C premuto dopo 4 s mentre la barca va gia' indietro: la prua arriva a 45 gradi entro 15 s; C3 con la barca della Deriva il tasto C non fa niente e il prodiere non c'e'
++#   C4 il prodiere: sopravento su tutti e due i lati, al trapezio col vento forte e a bordo col vento leggero, testa mai a meno di 40 cm da quella del timoniere
++#   C5 pannello a 1360x650 senza eccesso con «a collo»; C6 nessun errore di pagina.   Uso: python tests/collaudo_fiocco_collo.py   (BROWSER=firefox)
++import asyncio, os, pathlib, sys
++from playwright.async_api import async_playwright
++QUI = pathlib.Path(__file__).resolve().parent; URL = (QUI.parent / "index.html").as_uri()
++PREP = """([kn, h, u]) => { startFree(true); opt.helm = "barra"; opt.autoCenter = true; opt.autoSheet = false; setGusts(0); setShifts(null); env.twd = 0; env.tws = kn / KN; S.h = h; S.u = u; ctl.sheet = 0.02; userZoom = 3;
++  window.__t = { n: 0, min: 9, sopra: 0, tr: 0, collo: 0, testo: "", ecc: -9 }; if (!window.__w){ window.__w = 1; const f = () => { const v = velisti.get(S), T = window.__t; if (v && v.p && !S.capsized && Math.abs(v.c) <= 1){ T.n++;
++    T.min = Math.min(T.min, Math.hypot(v.p.x - v.hx, v.p.y - v.hy)); if (Math.abs(v.c) === 1 && Math.sign(v.p.x) === -S.boomSide) T.sopra++; if (Math.abs(v.c) === 1) T.fermo = (T.fermo || 0) + 1; T.tr = v.p.tr; }
++    if (S.collo){ T.collo++; T.testo = document.getElementById("vJib").textContent; const p = document.querySelector(".panel"); T.ecc = Math.max(T.ecc, p.scrollHeight - p.clientHeight); } requestAnimationFrame(f); }; f(); } }"""
++async def main():
++    ko, errs = [], []
++    async with async_playwright() as p:
++        b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
++        async def giro(hash_):
++            nome = hash_ or "senza #collaudo"
++            def chk(ok, testo): print(("OK   " if ok else "NO   ") + nome + ": " + testo, flush=True); ok or ko.append(testo)
++            pg = await b.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e))); pg.set_default_timeout(20000)
++            await pg.goto(URL + "?prova" + hash_); await pg.wait_for_function("typeof startFree === 'function'"); await pg.wait_for_timeout(400)
++            await pg.click('#livSel button[data-v="fiocco"]'); await pg.click("#goFreeF"); await pg.wait_for_timeout(200)
++            for _ in range(3): await pg.keyboard.press("Enter")
++            await pg.evaluate(PREP, [12, 315, 2.5]); await pg.wait_for_timeout(3000); tr = await pg.evaluate("window.__t.tr")
++            await pg.evaluate("S.h = 315; S.r = 0"); await pg.keyboard.down("c"); await pg.keyboard.down("ArrowLeft" if await pg.evaluate("norm180(env.twd - S.h) < 0") else "ArrowRight")
++            # la barra dal lato sottovento: se la prua si allontana dal vento si usa l'altra freccia
++            a0 = await pg.evaluate("Math.abs(norm180(env.twd - S.h))"); await pg.wait_for_timeout(500)
++            if await pg.evaluate("Math.abs(norm180(env.twd - S.h))") > a0:
++                for k in ("ArrowLeft", "ArrowRight"): await pg.keyboard.up(k)
++                await pg.evaluate("S.h = 315; S.r = 0; ctl.tiller = 0"); await pg.keyboard.down("ArrowLeft")
++            await pg.wait_for_function("S.collo && norm180(env.twd - S.h) < -12 || S.capsized", polling=30)
++            (QUI / "output").mkdir(exist_ok=True); await pg.screenshot(path=str(QUI / "output" / f"fiocco_collo{'_c' if hash_ else ''}.png"))
++            for k in ("ArrowLeft", "ArrowRight", "c"): await pg.keyboard.up(k)
++            await pg.wait_for_function("!S.collo"); await pg.wait_for_timeout(2500); t = await pg.evaluate("({ ...window.__t, cap: S.capsized, txt: document.getElementById('vJib').textContent, tacks: S.tacks })")
++            chk(t["collo"] > 0 and t["testo"] == "a collo" and t["txt"] != "a collo" and not t["cap"] and t["tacks"] >= 1, f"C1 {t}")
++            chk(t["ecc"] <= 0, f"C5 eccesso del pannello {t['ecc']} px")
++            await pg.screenshot(path=str(QUI / "output" / f"fiocco_prodiere{'_c' if hash_ else ''}.png"))
++            chk(t["fermo"] > 50 and t["sopra"] >= t["fermo"] * 0.98 and t["min"] >= 0.4 and tr > 0.5, f"C4 sopravento {t['sopra']} fotogrammi su {t['fermo']}, distanza minima fra le teste {t['min']:.2f} m, trapezio a 12 nodi {tr:.2f}")
++            for kn, dopo in ((10, 0), (14, 4000)):
++                await pg.evaluate(PREP, [kn, 355, 0]); await pg.wait_for_timeout(dopo); u0 = await pg.evaluate("S.u * KN"); await pg.keyboard.down("c"); ok = True
++                try: await pg.wait_for_function("Math.abs(norm180(env.twd - S.h)) >= 45", timeout=15000, polling=50)
++                except Exception: ok = False
++                await pg.keyboard.up("c"); chk(ok and (not dopo or u0 < -0.97), f"C2 {kn} nodi, C premuto dopo {dopo / 1000:.0f} s a {u0:.2f} nodi: prua a {await pg.evaluate('Math.abs(norm180(env.twd - S.h))'):.0f} gradi")
++            await pg.evaluate(PREP, [12, 190, 2]); await pg.evaluate("ctl.sheet = 1"); await pg.wait_for_timeout(2500); m = await pg.evaluate("window.__t.min"); chk(m >= 0.4, f"C4 in poppa: distanza minima fra le teste {m:.2f} m")
++            await pg.evaluate(PREP, [5, 270, 1.5]); await pg.wait_for_timeout(3000); tl = await pg.evaluate("window.__t.tr"); chk(tl < 0.5, f"C4 col vento di 5 nodi trapezio {tl:.2f}")
++            await pg.evaluate("startFree()"); await pg.keyboard.down("c"); await pg.wait_for_timeout(400); d = await pg.evaluate("({ c: keys.has('c'), collo: !!S.collo, p: !!(velisti.get(S) || {}).p })"); await pg.keyboard.up("c"); chk(not any(d.values()), f"C3 Deriva: {d}")
++            await pg.close()
++        await asyncio.gather(giro("#collaudo"), giro("")); await b.close()
++    print(("OK   " if not errs else "NO   ") + f"C6 errori di pagina: {errs[:3]}"); n = len(ko) + (1 if errs else 0)
++    print("ESITO:", "OK" if not n else f"FALLITO ({n})"); sys.exit(1 if n else 0)
++asyncio.run(main())
+diff --git a/tests/fisica/fiocco_collo.js b/tests/fisica/fiocco_collo.js
+new file mode 100644
+index 0000000..b693534
+--- /dev/null
++++ b/tests/fisica/fiocco_collo.js
+@@ -0,0 +1,39 @@
++// Fiocco a collo (1.4.52, docs/PROPOSTA-FIOCCO-NEL-GIOCO.md, K1-K5). La barca a due del gioco (js/motore.js + js/fiocco.js); il tasto C e' C.collo.
++// K1 20 coppie di virate con la barra di F4 (stessi semi di fiocco_virata.js): tempo dai 45 gradi di un bordo ai 40 dell'altro (il pilota ai 45 si assesta senza sempre toccarli: nella prima stesura il tempo restava vuoto), a collo fino a 30 oltre il vento, contro lasciato.
++// K2 da ferma nel vento, barra al centro. K3 le 1296 virate di S1 dell'oss. 173 tenendo C. K4 C tenuto in bolina. K5 senza C identica al riferimento (RIF, di default v1.4.51).
++// Uso: node tests/fisica/fiocco_collo.js [veloce]   (veloce: senza K3 e K5)
++const fs = require("fs"), path = require("path"), R0 = path.join(__dirname, "..", ".."), KN = 1.943844, DT = 1 / 240, cl = (x, a, b) => Math.max(a, Math.min(b, x));
++const carica = src => new Function(src + "\nreturn { stepFiocco, fioccoAuto, BOAT, norm180 };")();
++const M = carica(fs.readFileSync(path.join(R0, "js/motore.js"), "utf8") + "\n" + fs.readFileSync(path.join(R0, "js/fiocco.js"), "utf8"));
++const scotta = A => cl((Math.max(9, A - 17) - 9) / 76, 0, 1), nuova = (h, u) => ({ x: 0, y: 0, h, u, vl: 0, r: 0, heel: 0, heelRate: 0, fiocco: true }); let tutti = true;
++const esito = (n, ok, t) => { tutti = tutti && ok; console.log(`${n}: ${t} -> ${ok ? "PASSA" : "NON PASSA"}`); };
++function virata(U, vel, collo){ const S = nuova(45, 2), C = { sheet: .2, tiller: 0, jib: .2 }, E = { twd: 0, tws: U }; let info; const passo = () => { info = M.stepFiocco(S, C, E, DT); C.sheet = scotta(Math.abs(info.awa)); C.jib = M.fioccoAuto(Math.abs(info.awa)); };
++  const pilota = h0 => { C.tiller = cl(M.norm180(S.h - h0) / 25 + S.r * .03, -1, 1); };
++  for (let t = 0; t < 60; t += DT){ pilota(45); passo(); } const v0 = S.u; let mn = v0, t45 = null, t90 = null, f = false;
++  for (let t = 0; t < 40; t += DT){ const a = M.norm180(S.h); if (a < -35) f = true; if (!f) C.tiller = Math.min(1, C.tiller + vel / 45 * DT); else pilota(-45); C.collo = collo && a > -30 && !f; passo();
++    if (Math.abs(S.heel) > 60) return { cap: true }; mn = Math.min(mn, S.u); if (t45 === null && M.norm180(S.h) <= -40) t45 = t; if (f && t90 === null && S.u >= .9 * v0) t90 = t; }
++  return { t45, t90, mn: mn * KN, p: mn / v0 * 100 }; }
++let s = 4401; const caso = () => (s = (s * 16807) % 2147483647) / 2147483647, g = [], a = [], b = [];
++for (let k = 0; k < 20; k++){ const U = 6 + caso(), vel = 8 + 27 * caso(), x = virata(U, vel, false), y = virata(U, vel, true); a.push(x); b.push(y); g.push(x.t45 - y.t45); }
++const med = v => v.reduce((x, y) => x + y, 0) / v.length, fa = (v, k) => `${Math.min(...v.map(x => x[k])).toFixed(2)}-${Math.max(...v.map(x => x[k])).toFixed(2)}`;
++console.log(`  lasciato: ${fa(a, "t45")} s, minimo ${fa(a, "mn")} nodi (${fa(a, "p")}%), 90% ${fa(a, "t90")} s | a collo: ${fa(b, "t45")} s, minimo ${fa(b, "mn")} nodi (${fa(b, "p")}%), 90% ${fa(b, "t90")} s`);
++esito("K1", med(g) >= .2 && med(g) <= 1 && Math.min(...g) >= 0 && ![...a, ...b].some(x => x.cap || x.t45 === null), `guadagno medio ${med(g).toFixed(2)} s, mediana ${[...g].sort((x, y) => x - y).slice(9, 11).reduce((x, y) => x + y / 2, 0).toFixed(2)}, da ${Math.min(...g).toFixed(2)} a ${Math.max(...g).toFixed(2)}`);
++function ferma(kn, h, collo, dopo = 0, sheet = .3){ const S = nuova(h, 0), C = { sheet, tiller: 0, jib: .1 }, E = { twd: 0, tws: kn / KN }; S.boomSide = h <= 0 ? -1 : 1;
++  for (let t = 0; t < 60 + dopo; t += DT){ C.collo = collo && t >= dopo; if (dopo && t >= dopo && t < dopo + DT && (Math.abs(M.norm180(S.h)) >= 36 || S.u >= .5)) return -1; /* gia' uscita da sola: ferma nel vento e' prua sotto 36 gradi e meno di 0,5 m/s, come nel motore (ironsA, ironsU) */ const i = M.stepFiocco(S, C, E, DT); C.jib = M.fioccoAuto(Math.abs(i.awa)); if (Math.abs(M.norm180(S.h)) >= 45) return t < dopo ? -1 : t - dopo; } return 60; }
++const k2 = []; for (const kn of [6, 8, 10, 12, 14, 16]) for (const h of [0, -5, 5, -10, 10]) k2.push([ferma(kn, h, false), ferma(kn, h, true)]);
++esito("K2", k2.every(([x, y]) => y < x && y < 60), `${k2.filter(([x, y]) => y < x && y < 60).length} su ${k2.length} prima; senza ${Math.min(...k2.map(x => x[0])).toFixed(1)}-${Math.max(...k2.map(x => x[0])).toFixed(1)} s, con C ${Math.min(...k2.map(x => x[1])).toFixed(1)}-${Math.max(...k2.map(x => x[1])).toFixed(1)} s (60 = mai)`);
++/* K2b (revisione indipendente): C premuto quando la barca sta gia' andando indietro; prima prova premeva solo a velocita' zero, e da 14 nodi il tasto non faceva niente */
++const kb = []; for (const kn of [6, 8, 10, 12, 14, 16]) for (const h of [0, -5, 5, -10, 10]) for (const dopo of [2, 4, 10]) for (const sh of [.05, .3, 1]) kb.push(ferma(kn, h, true, dopo, sh));
++const kv = kb.filter(x => x >= 0); esito("K2b", kv.length > 200 && kv.every(x => x < 60), `C premuto dopo 2, 4, 10 s: fuori dal vento ${kv.filter(x => x < 60).length} su ${kv.length} (gia' fuori da sole ${kb.length - kv.length}), in ${Math.min(...kv).toFixed(1)}-${Math.max(...kv).toFixed(1)} s`);
++const k4 = [6, 10, 14].map(kn => { const S = nuova(-45, 2), C = { sheet: .05, tiller: 0, jib: .1 }, E = { twd: 0, tws: kn / KN }; let v0; for (let t = 0; t < 80; t += DT){ if (t >= 40 && !v0){ v0 = S.u; C.collo = true; S.colloLato = 1; } S.h = -45; S.r = 0; const i = M.stepFiocco(S, C, E, DT); C.jib = M.fioccoAuto(Math.abs(i.awa)); } return 100 * (1 - S.u / v0); });
++esito("K4", k4.every(x => x >= 20), `velocita' persa tenendo C in bolina a 6, 10, 14 nodi: ${k4.map(x => x.toFixed(0) + "%").join(", ")}`);
++if (process.argv[2] !== "veloce"){
++  const V = require("../../sperimentale/oss-173/varianti.js"), r = V.griglia({ ...M, passoBarca: (S, C, E, dt) => { C.collo = C.tiller !== 0 && M.norm180(-S.h) > -30; return M.stepFiocco(S, C, E, dt); } }, true, V.G1);
++  esito("K3", r.n > 1200 && r.sv === 0 && r.so / r.n <= .01, `scuffie sopravento ${r.sv}, sottovento ${r.so} su ${r.n}, sbandamento sopravento fino a ${(-r.mn).toFixed(1)}`);
++  const rif = process.env.RIF || "v1.4.51", git = n => require("child_process").execFileSync("git", ["show", `${rif}:js/${n}`], { cwd: R0, encoding: "utf8" }), O = carica(git("motore.js") + "\n" + git("fiocco.js"));
++  let passi = 0, div = 0, c = 7; const rnd = () => (c = (c * 16807) % 2147483647) / 2147483647;
++  for (let k = 0; k < 40; k++){ const h = 360 * rnd(), S = [nuova(h, 1), nuova(h, 1)], C = [{ sheet: .3, tiller: 0, jib: .3 }, { sheet: .3, tiller: 0, jib: .3 }], E = { twd: 0, tws: (4 + 14 * rnd()) / KN };
++    for (let i = 0; i < 4800; i++){ if (i % 240 === 0){ const t = 2 * rnd() - 1, q = rnd(), j = rnd(), ff = rnd() < .3; for (const n of [0, 1]){ C[n].tiller = t * .5; C[n].sheet = q; C[n].jib = j; S[n].farfalla = ff; } }
++      M.stepFiocco(S[0], C[0], E, DT); O.stepFiocco(S[1], C[1], E, DT); passi++; if (["x", "y", "h", "u", "vl", "r", "heel", "hike"].some(z => S[0][z] !== S[1][z])) div++; } }
++  esito("K5", passi > 1e5 && div === 0, `senza C, passi diversi da ${rif}: ${div} su ${passi}`); }
++console.log("ESITO:", tutti ? "OK" : "FALLITO"); process.exit(tutti ? 0 : 1);
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 137559e..7e72e20 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -120,6 +120,7 @@ TESTS=(
+     "collaudo_giuria_virata.py|py|chiaro|0||collaudo_giuria_virata.py"
+     "collaudo_fiocco_livello.py|py|chiaro|0||collaudo_fiocco_livello.py"
+     "collaudo_virata_fiocco.py|py|chiaro|0||collaudo_virata_fiocco.py"
++    "collaudo_fiocco_collo.py|py|chiaro|0||collaudo_fiocco_collo.py"
+     "collaudo_moviola_via.py|py|chiaro|0||collaudo_moviola_via.py"
+     "collaudo_sei_barche.py --veloce|py|chiaro|1||collaudo_sei_barche.py"
+     "collaudo_nazionale.py|py|chiaro|1||collaudo_nazionale.py"
