@@ -65,7 +65,7 @@ Via di Ale: «fai un livello con le cose essenziali per provarlo», solo nella v
 | --- | --- | --- |
 | G1 | 10 andature su 11; a 30° 2,25 nodi contro 3,98 | **no** (la sola bolina più stretta) |
 | G2 | 6 su 6 a 5, 6 e 8 m/s; 10 m/s riportato (58°, 10,3 nodi) | sì |
-| G3 | 20 su 20, virate vere (minimo 1,88-2,83 nodi, 90% in 6,7-12,2 s) | sì |
+| G3 | 20 su 20, virate vere (minimo 1,88-2,83 nodi, 90% in 6,7-12,2 s; dalla 1.4.51 3,10-3,75 nodi e 6,0-9,4 s) | sì |
 | G4 | fiocco a collo non ancora nel gioco | da fare |
 | G5 | farfalla: spinta +13%, velocità +5%; ombra cambiata dopo aver visto il 2,5% | sì, ma lo decide quasi l'ipotesi dell'ombra |
 | G6 | 140 valutate su 160 (escluse 20 con randa tutta lascata sotto 70°), nessuna bloccata, nessuna scuffia; prua tenuta ferma | sì |

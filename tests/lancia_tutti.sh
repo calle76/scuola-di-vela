@@ -119,6 +119,7 @@ TESTS=(
     "collaudo_errore_file.py|py|chiaro|0||collaudo_errore_file.py"
     "collaudo_giuria_virata.py|py|chiaro|0||collaudo_giuria_virata.py"
     "collaudo_fiocco_livello.py|py|chiaro|0||collaudo_fiocco_livello.py"
+    "collaudo_virata_fiocco.py|py|chiaro|0||collaudo_virata_fiocco.py"
     "collaudo_moviola_via.py|py|chiaro|0||collaudo_moviola_via.py"
     "collaudo_sei_barche.py --veloce|py|chiaro|1||collaudo_sei_barche.py"
     "collaudo_nazionale.py|py|chiaro|1||collaudo_nazionale.py"

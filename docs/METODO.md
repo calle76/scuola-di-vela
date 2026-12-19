@@ -449,3 +449,6 @@ Quattro varianti sono partite con un errore mio (la barca scartava anche con l'a
 
 ## «File non trovato» è un controllo non fatto (19 dicembre 2026, 1.4.50)
 La 1.4.50 è uscita col controllore dei nomi rosso: l'avevo lanciato col nome sbagliato, aveva risposto «file non trovato» e non me n'ero accorto; i controlli rossi li ho visti tre push dopo. Nessun effetto sul gioco (un interruttore delle misure letto e mai dichiarato). **Applicato:** prima di un tag si lanciano i controlli veloci con i nomi scritti in `controlli.yml`, e l'esito di `controlli.yml` si legge dopo ogni push, non a fine blocco.
+
+## Cambiare barca: ogni costante di una coppia si scala insieme (19 dicembre 2026, 1.4.51)
+Il Fiocco aveva l'inerzia di rollio scalata e lo smorzamento no, e nessun criterio guardava lo sbandamento in virata: G3 misurava solo velocità e tempi e passava 20 su 20. Il difetto l'ha trovato Ale giocando. **Applicato:** per ogni barca nuova si elencano le costanti della Deriva rimaste uguali e si dice perché; le virate si provano anche in raffica, contando le scuffie accanto a quelle della Deriva.

@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.51 — Fiocco (prova): virando di bolina la barca non si rovescia più sopravento (oss. 173, 19 dicembre 2026)
+
+- **Difetto (Ale, provando il Fiocco):** scuffia virando di bolina in raffica. Rifatta al banco con le due barche: su 1296 virate da 6 a 16 nodi la Deriva non scuffia mai, il Fiocco 418 volte, 417 sopravento (altre 24 prove scuffiavano già andando dritte).
+- **Causa:** quando la prua entra nel vento le vele si svuotano in mezzo secondo, ma il peso rientrava col ritardo della Deriva (0,9 s): col trapezio vale tre volte tanto e rovesciava la barca. E lo smorzamento del rollio era rimasto quello della Deriva, mentre l'inerzia era stata scalata.
+- **Cosa (`js/fiocco.js`, un aggancio in `js/motore.js`):** smorzamento 900 (520 in proporzione all'inerzia) e peso che rientra in 0,45 s (`hikeIn`); per uscire restano 0,9. Ipotesi nostre. Solo la barca a due: la Deriva è identica (`impronta1b`, `polare`, `raffiche_e_virate`).
+- **Misurato** (`docs/PROPOSTA-SCUFFIA-FIOCCO-173.md`): scuffie sopravento 417 → 0 e, su altre virate mai usate per scegliere, 471 → 0; velocità a regime uguale; G2, G3, G5, G6 passano ancora, G1 resta 10 su 11. La strambata con la vela aperta scuffia ancora, da 11 nodi come la Deriva (prima da 10).
+- **Criterio non passato (S2, al più 1% di scuffie):** ne restano 88 su 1296 (6,8%), tutte sottovento, con 15-17 nodi più una raffica di 4-5; la Deriva nelle stesse virate 28 su 1224, più 72 prove in cui scuffia già andando dritta. Nessuna delle 88 scuffia con la stessa raffica senza virare: è la virata in raffica. Nella 1.4.50, 56 di queste 88 si rovesciavano già, sopravento; le altre 32 partivano da andature che scuffiavano già dritte. Entra lo stesso, dichiarato.
+- **Virare ora costa meno velocità** (banco G3, 20 virate a 6-7 m/s): minimo da 1,88-2,83 a 3,10-3,75 nodi (soglia 3,8: passa di poco), cioè dal 30-48% al 49-62% della velocità di prima; il 470 misurato (F4) sta al 42-53%. Prima si perdeva troppo, ora un po' poco.
+- **Revisione indipendente:** ha trovato l'effetto sulla velocità, non dichiarato nella prima stesura; il collaudo che restava verde togliendo il rientro svelto (ora ha una soglia sullo sbandamento, le raffiche e una controprova per ogni correzione); i confronti imprecisi sulle 88 scuffie; e un difetto più profondo, vecchio e anche della Deriva: lo sbandamento non cambia lato quando il vento passa (voce 200).
+- Collaudo nuovo: `collaudo_virata_fiocco.py`, 144 virate nella pagina vera.
+
 ## 1.4.50 — Rotta ottimale: non supera più la boa quando il vento gira (regata di Massimo, 19 dicembre 2026)
 
 - **Difetto:** nella regata del 18 dicembre, 22:19, la «rotta ottimale» era 83 s più lenta del giocatore. Su 698 barche a 6-8 nodi (giro 50424999415) 9 rotte più lente della barca e 9 mancanti, tutte col vento che gira sempre dalla stessa parte.

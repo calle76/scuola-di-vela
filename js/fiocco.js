@@ -1,6 +1,6 @@
 // Scuola di vela, fiocco.js — La barca a due del livello Fiocco (solo nella versione di prova, 1.4.47): i numeri del 470 e il fiocco, sopra il motore della Deriva.
 // docs/PROPOSTA-FIOCCO-NEL-GIOCO.md (tappa F1) e docs/PROPOSTA-VOCE-193.md (banchi). Il motore e' quello della Deriva: stepFiocco mette per un passo i numeri della barca a due
-// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci, che senza
+// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci e BOAT.hikeIn (1.4.51), che senza
 // fiocco non fanno niente. Senza S.fiocco il gioco usa di qui solo luffBarca (l'angolo morto, uguale a BOAT.luffA0).
 // Presi dalla Deriva senza cambiarli (ipotesi dichiarate): stabilita' di forma (curva della Deriva per 275 kg), timone (pala e braccio della Deriva, cambia solo Izz),
 // riduzione della randa col vento (V84, sui 9,1 m2).
@@ -18,6 +18,8 @@
       hikeArm: 1.69,    // m, ... con questo braccio: 130 · 9,81 · 1,69 = 2155 N·m, i 220 kgf·m col trapezio di F4 fig. 4 (il prodiere al trapezio, automatico)
       luffA0: 12,       // gradi di vento apparente sotto cui le vele si sgonfiano: F212 da' spinta positiva gia' a 20 gradi (0,19; -0,04 a 10). La Deriva: 22
       rollI: 450,       // kg·m², inerzia di rollio: quella della Deriva in proporzione alla massa (ipotesi nostra)
+      rollDamp: 900,    // smorzamento del rollio: quello della Deriva in proporzione all'inerzia, 520 · 450 / 260 (ipotesi nostra). 1.4.51: prima era rimasto 520
+      hikeIn: 0.45,     // s, il peso rientra in fretta quando le vele si svuotano (in virata); per uscire resta 0,9 come la Deriva. Ipotesi nostra, 1.4.51 (oss. 173)
       hullF: u => { const a = Math.abs(u), V = FIOCCO.V, D = FIOCCO.D, n = V.length - 1;
         const k = a >= V[n] ? D[n] + (D[n] - D[n - 1]) / (V[n] - V[n - 1]) * (a - V[n]) : (() => { let i = 1; while (V[i] < a) i++; return D[i - 1] + (D[i] - D[i - 1]) * (a - V[i - 1]) / (V[i] - V[i - 1]); })();
         return Math.sign(u) * k * 9.80665; } // N: resistenza dello scafo del 470 dritto (F212, tabella in kgf, la stessa dei banchi)
@@ -60,8 +62,7 @@
   function stepFiocco(S, C, E, dt){ /* i numeri della Deriva si salvano a ogni passo: il laboratorio (#lab) puo' averli cambiati (revisione) */
     for (const k in FIOCCO.barca) FI_SALVA_B[k] = BOAT[k];
     for (const k in FIOCCO.rud2) FI_SALVA_R[k] = RUD2[k];
-    Object.assign(BOAT, FIOCCO.barca); Object.assign(RUD2, FIOCCO.rud2); C.fiocco = forzeFiocco;
-    try { return step(S, C, E, dt); }
+    try { Object.assign(BOAT, FIOCCO.barca); Object.assign(RUD2, FIOCCO.rud2); C.fiocco = forzeFiocco; return step(S, C, E, dt); }
     finally { for (const k in FI_SALVA_B){ if (FI_SALVA_B[k] === undefined) delete BOAT[k]; else BOAT[k] = FI_SALVA_B[k]; } Object.assign(RUD2, FI_SALVA_R); delete C.fiocco; }
   }
   const luffBarca = S => S && S.fiocco ? FIOCCO.barca.luffA0 : BOAT.luffA0;

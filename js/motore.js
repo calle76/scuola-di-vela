@@ -216,7 +216,7 @@ function step(S, C, E, dt){
   const t84 = f84 > V84.flMin + 1e-9 ? tb84(f84) : Math.max(V84.tw, Math.min(1, (BOAT.zCE - av84 / (V84.flMin * pieno84)) / V84.zH));
   const k84 = Math.min(1, dt / V84.flTau); S.flat += (f84 - S.flat) * k84; S.tw84 += (t84 - S.tw84) * k84;
   const hikeTarget = Math.max(0, Math.min(1, (mHeel - V84.k08) / rmMax)); // punta a tenere la barca quasi piatta
-  S.hike += (hikeTarget - S.hike) * Math.min(1, dt / 0.9); // il timoniere reagisce con un certo ritardo
+  S.hike += (hikeTarget - S.hike) * Math.min(1, dt / (BOAT.hikeIn && hikeTarget < S.hike ? BOAT.hikeIn : 0.9)); // il timoniere reagisce con un certo ritardo; hikeIn (1.4.51): rientro piu' svelto, solo la barca a due (js/fiocco.js)
   const mRight = rmMax * S.hike * Math.cos(phi) + forma84(S.heel);
   const acc = (mHeel - mRight) / BOAT.rollI - BOAT.rollDamp / BOAT.rollI * S.heelRate;
   S.heelRate += acc * dt;
