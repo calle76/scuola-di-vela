@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.48"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.49"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -919,6 +919,7 @@
   $("tiller").addEventListener("input", e => { tillerAim = e.target.value / 100; dragTiller = true; });
   ["pointerup","change","touchend"].forEach(ev => $("tiller").addEventListener(ev, () => dragTiller = false));
   $("sheet").addEventListener("input", e => { autoSheetSpegni(); ctl.sheet = e.target.value / 100; });
+  $("jib").addEventListener("input", e => { if (!S || !S.fiocco) return; S.fioccoAuto = false; ctl.jib = e.target.value / 100; }); /* 1.4.49: come i tasti E e D */
   function seg(id, key){
     $(id).addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;

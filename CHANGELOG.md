@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.49 — Fiocco (prova): la barra che dice quanto è cazzato o lascato (Ale, 19 dicembre 2026)
+
+- **Difetto (Ale, provando il Fiocco):** «non c'è una barra che dica quanto la sto cazzando o lascando». Nella 1.4.47 la scotta del fiocco si vedeva solo dal disegno della vela.
+- **Cosa (`index.html`, `js/disegno.js`, `js/gioco.js`):** sotto la scotta della randa c'è quella del fiocco, solo con la barca a due: a sinistra cazzata, a destra lascata. Accanto, l'angolo del fiocco e chi lo regola («automatico», «a mano», «a farfalla»). Si muove con <kbd>E</kbd> e <kbd>D</kbd> o col mouse; toccarla spegne il fiocco automatico, come i tasti; per riaccenderlo bisogna ripartire. La fisica non cambia.
+- **Revisione indipendente:** nella prima stesura le scritte «cazzata» e «lascata» erano nascoste fuori dalle lezioni, e il collaudo non lo vedeva. Corretto prima di pubblicare; ora il collaudo le controlla (L6) e misura il pannello anche a barca scuffiata (L7).
+
 ## 1.4.48 — Giuria: chi scansa resta esonerato per tutta l'accostata (voce 195 B; via di Ale, 19 dicembre 2026)
 
 - **Difetto:** chi ha la precedenza e gira verso l'altra è esonerato se l'altra non si teneva lontana (43.1(a), 1.3.84). Il gioco lo controllava sul primo campione degli ultimi 5,2 s, che scivola col tempo: a metà accostata il verdetto poteva rovesciarsi (semaforo giallo, poi colpa all'altra).

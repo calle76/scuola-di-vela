@@ -103,6 +103,7 @@ canvas:focus{outline:none}
 .panel.play > #done,.panel.play > #rDone,.panel.play > #rightBtn{order:5}
 .panel.play > #mission,.panel.play > #race,.panel.play > #free{order:6} .panel.play > #mRow,.panel.play > #rRow{order:7}
 .panel.noends .ends{display:none} /* le scritte agli estremi dei cursori servono nelle lezioni 1 e 2 */
+.panel.noends #ctlJib .ends{display:flex} /* 1.4.49: il fiocco non ha lezioni, e senza scritte non si sa da che parte e' cazzato (revisione indipendente) */
 .brief-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .brief-line h2{margin:0!important}
 #race.brief-line{justify-content:flex-end} /* 1.0.70: il titolo della regata non si ripete, resta il pulsante Istruzioni */
@@ -459,6 +460,11 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
       <section class="ctl" id="ctlSheet">
         <label for="sheet"><span>Scotta della randa</span><b id="vSh">—</b></label>
         <input autocomplete="off" id="sheet" type="range" min="0" max="100" value="40">
+        <div class="ends"><span>cazzata</span><span>lascata</span></div>
+      </section>
+      <section class="ctl" id="ctlJib" hidden>
+        <label for="jib" title="E cazza, D lasca. A sinistra il fiocco è cazzato, a destra è lascato. I gradi sono l'angolo fra il fiocco e l'asse della barca."><span>Scotta del fiocco (E cazza, D lasca)</span><b id="vJib">—</b></label>
+        <input autocomplete="off" id="jib" type="range" min="0" max="100" value="30">
         <div class="ends"><span>cazzata</span><span>lascata</span></div>
       </section>
       <p class="keys" title="La sola freccia porta la barra fino a 35°; Maiusc + freccia fino in fondo, 45°, dove la pala può stallare. Z tenuto premuto spinge il boma fuori."><kbd>←</kbd><kbd>→</kbd> barra &nbsp;<kbd>↑</kbd> cazza &nbsp;<kbd>↓</kbd> lasca &nbsp;<kbd>Spazio</kbd> centra la barra<span id="kQ" hidden> &nbsp;<kbd>Q</kbd> vista</span></p>
