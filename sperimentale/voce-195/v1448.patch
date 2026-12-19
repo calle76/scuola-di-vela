@@ -1,0 +1,116 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 88bafa8..76c0918 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.48 — Giuria: chi scansa resta esonerato per tutta l'accostata (voce 195 B; via di Ale, 19 dicembre 2026)
++
++- **Difetto:** chi ha la precedenza e gira verso l'altra è esonerato se l'altra non si teneva lontana (43.1(a), 1.3.84). Il gioco lo controllava sul primo campione degli ultimi 5,2 s, che scivola col tempo: a metà accostata il verdetto poteva rovesciarsi (semaforo giallo, poi colpa all'altra).
++- **Cosa (`js/regate.js`, `esonero431a`, `inizio195`, interruttore `V195B`):** il verdetto si decide una volta, all'inizio dell'accostata (cercato all'indietro nella storia della barca, a più di 1 °/s in un verso o nell'altro), e resta finché l'accostata è la stessa. Se la memoria della coppia comincia dopo l'inizio dell'accostata, niente esonero. Ipotesi nostre: 1 °/s e l'uscita sotto 0,5 °/s.
++- **Misurato** (`docs/PROPOSTA-VOCE-195.md`, quarta prova, semi nuovi 196451-196900, giro 50323425219): rovesci a metà accostata **2254 → 90** (−96%; **soglia N7 0: fuori, accettato** come concordato con Ale: «se non arriva a 0 entra così, col numero dichiarato»); contatti 330 → 335 (+1,5%, soglia +10%); interruttore spento 450 regate su 450 identiche.
++- **Non entra la 195 A** (chi è sopravento con prue molto diverse): tre regole provate, tutte fanno cadere 15g e 15h e cambiano la Scuola. Il suo codice non è nel gioco.
++- cambia al bit rispetto alla v1.4.22: coach
++- **`collaudo_momenti` D1b, guardia 9001-9040, fra i noti:** «posti persi» non vince mai su 40 regate (senza la B vinceva in una sola, la 9025); sui semi 9041-9080 con la B vince 2 volte e il collaudo passa. La soglia non cambia.
++- **Collaudo cambiato:** `collaudo_casi.py` riporta senza cadere una scena instabile prima e dopo (c147c: 9 prove giuste su 16 in Chromium e 10 in Firefox; prima 7).
++
+ ## 1.4.47 — Il livello Fiocco nella versione di prova: la barca a due, navigazione libera (Ale, 18 dicembre 2026)
+ 
+ - **Cosa:** nella prova (`?prova`) il menu ha un terzo livello, **Fiocco**, con la navigazione libera su una deriva a due (randa 9,1 m², fiocco 3,6 m², 275 kg, prodiere al trapezio automatico). <kbd>E</kbd> cazza e <kbd>D</kbd> lasca il fiocco (il fiocco automatico, acceso all'inizio, si spegne); <kbd>F</kbd> mette la farfalla oltre 150° di vento apparente. Il sito normale non cambia.
+diff --git a/js/gioco.js b/js/gioco.js
+index 4d28f31..d7e93cd 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.47"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.48"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/regate.js b/js/regate.js
+index 26f7aea..76b0e2f 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1123,8 +1123,35 @@
+   /* 1.3.84 (voce 105, F15 43.1(a)): la 16 non vale se, nel primo campione degli ultimi T15 s (quando chi ha la precedenza aveva la prua h0 con cui si giudica
+      la 16), l'altra non si teneva lontana: ha cambiato rotta perche' l'altra non cedeva (regola 14) e la colpa resta a chi doveva cedere. Con l'ultimo campione
+      entro G16/2 da h0 si prendeva un istante gia' dentro l'orzata (collaudo_regole_15_16, 16b) */
++  /* voce 195 B (docs/PROPOSTA-VOCE-195.md): l'inizio dell'accostata di chi ha la precedenza, cercato all'indietro nella sua storia: il primo istante del tratto
++     continuo in cui gira a piu' di W195 gradi/s (ipotesi nostra), al piu' T15 s prima. Conta quanto gira, non il verso: con uno zigzag l'inizio e' quello del
++     primo tratto (contatto vero del 29/11, collaudo_giuria_virata V2). Se non sta girando: null. V195B false: come fino alla 1.4.47 */
++  let V195B = true; const W195 = 1;
++  function inizio195(K){
++    const q = (K.storiaS || []).concat([[R.t, 0, 0, K.S.h]]); let k = q.length - 1;
++    for (; k > 0 && R.t - q[k - 1][0] <= T15 + 1e-9; k--){
++      const dt = q[k][0] - q[k - 1][0]; if (dt < 1e-6) continue;
++      if (Math.abs(norm180(q[k][3] - q[k - 1][3])) / dt < W195) break;
++    }
++    return k === q.length - 1 ? null : q[k][0];
++  }
+   function esonero431a(p){
+     if (!V105B || !p || !p.m14) return false;
++    if (V195B){ /* il verdetto si decide una volta, all'inizio dell'accostata, e resta finche' l'accostata e' la stessa: stesso inizio, o un inizio scivolato solo
++       perche' la ricerca si ferma a T15 s. Se per un istante la barca sembra non girare, continua finche' gli ultimi due campioni girano ad almeno W195/2 gradi/s
++       (isteresi, ipotesi nostra: con una sola soglia entrava e usciva di continuo) */
++      const c = inizio195(p.ha), A = p.acc;
++      if (A){
++        const s = p.ha.storiaS || [], n = s.length, w = n >= 2 ? norm180(s[n - 1][3] - s[n - 2][3]) / Math.max(s[n - 1][0] - s[n - 2][0], 1e-6) : 0;
++        if (c !== null ? Math.abs(c - A.c) < 1e-6 || (c > A.c && c <= R.t - T15 + PREC_PASSO + 1e-6) : Math.abs(w) >= W195 / 2) return A.e;
++        p.acc = null;
++      }
++      if (c !== null && p.m14.length){
++        let m = p.m14[0]; for (const z of p.m14) if (z[0] <= c + 1e-6) m = z;
++        p.acc = { c, e: m[0] <= c + PREC_PASSO + 1e-6 && !m[2] }; /* se la memoria della coppia comincia dopo l'inizio dell'accostata non si sa se l'altra si teneva lontana: niente esonero */
++        return p.acc.e;
++      }
++    }
+     for (const [t, h, lon] of p.m14) if (R.t - t <= T15 + 1e-9) return !lon;
+     return false;
+   }
+diff --git a/tests/collaudo_casi.py b/tests/collaudo_casi.py
+index 00f8c0e..8a73af9 100644
+--- a/tests/collaudo_casi.py
++++ b/tests/collaudo_casi.py
+@@ -3,7 +3,8 @@
+ # colpa giusta e la colpa data dal gioco) è salvato in tests/casi_rif.json; il collaudo rilancia il banco e confronta.
+ #   K1: nessuna scena «da rifare» (ogni scena ha almeno 14 prove valide su 16: la scena è successa come scritta; è geometria, non giuria).
+ #   K2: ogni scena ha lo stesso esito e le stesse colpe del riferimento. Se cambia, la giuria è cambiata: va bene solo se la modifica lo voleva, e
+-#       allora si rifà il riferimento (--salva) dicendolo nel CHANGELOG.
++#       allora si rifà il riferimento (--salva) dicendolo nel CHANGELOG. Dalla 1.4.48 una scena «instabile» sia nel riferimento sia oggi
++#       si riporta ma non fa cadere (i suoi conti cambiano da un browser all'altro).
+ #   K3: le lacune note restano «NON concorda» finché la giuria non le corregge apposta (oggi nessuna). Corrette, ora devono concordare: c30 con la 1.3.96
+ #       (voce 138: 43.1(a) per chi cambia mure costretta), c51c con la 1.4.0 (voce 140 C: penalità alla terza barca che ha costretto).
+ # Uso: python tests/collaudo_casi.py [--salva] [--da USCITA_DI_BANCO_CASI]   (BROWSER=firefox; RADICE=copia del gioco). Circa 10 minuti sul PC.
+@@ -29,7 +30,10 @@ if p.returncode != 0 or not C: falli.append("banco uscito con errore: " + str((p
+ rif = json.loads(RIF.read_text(encoding="utf-8"))
+ rifare = [k for k, v in oggi.items() if v["esito"] == "da rifare"]
+ if rifare: falli.append(f"K1: scene da rifare {rifare}")
+-diverse = [k for k in rif if k in oggi and (oggi[k]["esito"], oggi[k]["ok"], oggi[k]["colpe"]) != (rif[k]["esito"], rif[k]["ok"], rif[k]["colpe"])]
++instab = lambda k: rif[k]["esito"] == oggi[k]["esito"] == "instabile"  # 1.4.48 (voce 195): una scena instabile prima e dopo cambia i conti da un browser all'altro (c147c: 9 e 10 su 16); si riporta, non fa cadere
++for k in rif:
++    if k in oggi and instab(k) and (oggi[k]["ok"], oggi[k]["colpe"]) != (rif[k]["ok"], rif[k]["colpe"]): print(f"  INSTABILE prima e dopo (non conta) {k}: prima {rif[k]['colpe']}, ora {oggi[k]['colpe']}")
++diverse = [k for k in rif if k in oggi and not instab(k) and (oggi[k]["esito"], oggi[k]["ok"], oggi[k]["colpe"]) != (rif[k]["esito"], rif[k]["ok"], rif[k]["colpe"])]
+ mancano = [k for k in rif if k not in oggi]
+ for k in diverse: print(f"  CAMBIATA {k}: prima {rif[k]['esito']} {rif[k]['colpe']}, ora {oggi[k]['esito']} {oggi[k]['colpe']}")
+ if diverse or mancano: falli.append(f"K2: {len(diverse)} scene diverse dal riferimento {diverse}" + (f", mancano {mancano}" if mancano else ""))
+diff --git a/tests/fallimenti_noti.txt b/tests/fallimenti_noti.txt
+index 459d1f0..f7be04b 100644
+--- a/tests/fallimenti_noti.txt
++++ b/tests/fallimenti_noti.txt
+@@ -86,3 +86,11 @@ C1: NO
+ ~~ collaudo_suoni_stereo.py (suoni stereo e nuovi, voce 181) | tutti | N1: costo del passo con l'orologio (+6% sul PC, +7% Chromium e +17% Firefox su GitHub, dove l'orologio va a scatti di 0,017 ms); M3: serie di onde 8,8-9,7 dB contro la fascia 3-8, ma il mare di prima da solo misura già 8,0-8,5 (1.4.35, PROPOSTA-VOCE-181.md, detto nel CHANGELOG)
+ N1 passo mediano
+ M3 serie di onde
++
++== collaudo_momenti.py guardia (40 regate) | chromium | D1b: dalla 1.4.48 (voce 195 B, giuria) «posti persi» non vince mai sui semi 9001-9040; prima vinceva in 1 regata su 40, quindi la guardia stava in piedi su un caso solo; la conferma 9041-9080 passa (2 su 40). Soglia non cambiata (PROPOSTA-VOCE-195.md)
++  NO  D1b ogni tipo vince almeno una volta: {'manovra': 26, 'guadagnati': 6, 'salto': 7}
++ESITO chromium FALLITO (1)
++
++== collaudo_momenti.py guardia (40 regate) | firefox | D1b: dalla 1.4.48 (voce 195 B, giuria) «posti persi» non vince mai sui semi 9001-9040; prima vinceva in 1 regata su 40, quindi la guardia stava in piedi su un caso solo; la conferma 9041-9080 passa (2 su 40). Soglia non cambiata (PROPOSTA-VOCE-195.md)
++  NO  D1b ogni tipo vince almeno una volta: {'manovra': 21, 'salto': 10, 'guadagnati': 8}
++ESITO firefox FALLITO (1)

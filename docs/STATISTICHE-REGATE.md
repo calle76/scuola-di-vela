@@ -139,6 +139,10 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20261215-2034 | 1.4.43 | Callle76 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 24 | 7 | 1 | 0 | 7 | 1 |
 | 20261215-2152 | 1.4.42 | LucioDodicesimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | 0 | 27 | 6 | 0 | 0 | 6 | 0 |
 | 20261216-2016 | 1.4.43 | Callle76 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 15 | 0 | 33 | 9 | 1 | 0 | 12 | 2 |
+| 20261218-2153 | 1.4.46 | Massimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 5 | 2 | 0 | 0 | 1 | 0 |
+| 20261218-2203 | 1.4.46 | Massimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 0 |
+| 20261218-2219 | 1.4.46 | Massimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 14 | 8 | 0 | 0 | 1 | 0 |
+| 20261218-2259 | 1.4.46 | Massimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 26 | 5 | 0 | 0 | 3 | 0 |
 
 ## Verdetti diversi da guardare
 - **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
