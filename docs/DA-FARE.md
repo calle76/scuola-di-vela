@@ -20,6 +20,7 @@
 | --- | --- | --- | --- |
 | 193 | **Fisica delle prossime barche, dal fiocco:** banchi fatti; passano tutti tranne P3 (vento forte, a 10 m/s la barca stringe troppo) e P6 dopo la correzione (vedi la proposta: nel gioco l'ombra totale da 150°) | `PROPOSTA-VOCE-193.md`, `sperimentale/voce-193/` | Opus |
 | Fiocco | **La barca a fiocco nel gioco, nella prova:** F1 essenziale nella 1.4.47 (navigazione libera, E/D fiocco, F farfalla). Restano di F1: fiocco a collo, secondo velista, riga nel pannello; poi F2 (regate) e F3 (lezioni, carriera) | `PROPOSTA-FIOCCO-NEL-GIOCO.md` | Opus |
+| 198 | **Pannello di lato da rifare, più spazio alla regata** (Ale, 19 dic): le barre lunghe (timone, randa, fiocco) diventano indicatori piccoli, perché **il mouse non si usa**; frasi corte in acqua («penalità 18 a te»), spiegate per esteso dopo, nella moviola o nel Coach. Non ora: **quando si fa la F2 del Fiocco** (le regate a due mettono altri dati nel pannello: rifarlo prima vorrebbe dire farlo due volte). Prima fermata: due o tre bozze disegnate fra cui Ale sceglie | — (proposta da scrivere) | Opus |
 | 194 | **Il velista si muove come a bordo:** pezzi 1-3 pubblicati (1.4.43, 1.4.45). Restano i particolari (Ale: «quando sarà completa in tutti i movimenti la miglioreremo nei particolari»), prolunga del timone compresa (oss. 170); e la domanda di fisica: col vento leggero il velista sta dentro e lascia sbandare? (oggi a 6 nodi è sporto a metà) | `PROPOSTA-VOCE-194.md` | Opus |
 
 ## Fase 4 — Onde

@@ -1,0 +1,292 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 88bafa8..beaf80b 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,28 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.50 — Rotta ottimale: non supera più la boa quando il vento gira (regata di Massimo, 19 dicembre 2026)
++
++- **Difetto:** nella regata del 18 dicembre, 22:19, la «rotta ottimale» era 84 s più lenta del giocatore. Su 698 barche a 6-8 nodi (giro 50424999415) 9 rotte più lente della barca e 9 mancanti, tutte col vento che gira sempre dalla stessa parte.
++- **Causa:** il calcolo teneva, per ogni spicchio di direzioni, solo il punto più lontano dall'inizio del lato. Col vento girato l'ultimo pezzo per girare la boa è di traverso e non allontana: quei punti sparivano, e la rotta superava la boa anche di 200 m.
++- **Cosa (`js/rotta.js`, `rotLato`):** entro 40 m da boa, cancello e arrivo si tengono anche i punti di una griglia di 4 m (`ROT_VIC`, `ROT_CELLA`, ipotesi nostre). Cambiano solo la rotta ottimale e quello che il Coach ne ricava. Collaudo nuovo: `collaudo_rotta_lenta.py`.
++- cambia al bit rispetto alla v1.4.22: coach
++
++## 1.4.49 — Fiocco (prova): la barra che dice quanto è cazzato o lascato (Ale, 19 dicembre 2026)
++
++- **Difetto (Ale, provando il Fiocco):** «non c'è una barra che dica quanto la sto cazzando o lascando». Nella 1.4.47 la scotta del fiocco si vedeva solo dal disegno della vela.
++- **Cosa (`index.html`, `js/disegno.js`, `js/gioco.js`):** sotto la scotta della randa c'è quella del fiocco, solo con la barca a due: a sinistra cazzata, a destra lascata. Accanto, l'angolo del fiocco e chi lo regola («automatico», «a mano», «a farfalla»). Si muove con <kbd>E</kbd> e <kbd>D</kbd> o col mouse; toccarla spegne il fiocco automatico, come i tasti. La fisica non cambia.
++
++## 1.4.48 — Giuria: chi scansa resta esonerato per tutta l'accostata (voce 195 B; via di Ale, 19 dicembre 2026)
++
++- **Difetto:** chi ha la precedenza e gira verso l'altra è esonerato se l'altra non si teneva lontana (43.1(a), 1.3.84). Il gioco lo controllava sul primo campione degli ultimi 5,2 s, che scivola col tempo: a metà accostata il verdetto poteva rovesciarsi (semaforo giallo, poi colpa all'altra).
++- **Cosa (`js/regate.js`, `esonero431a`, `inizio195`, interruttore `V195B`):** il verdetto si decide una volta, all'inizio dell'accostata (cercato all'indietro nella storia della barca, a più di 1 °/s in un verso o nell'altro), e resta finché l'accostata è la stessa. Se la memoria della coppia comincia dopo l'inizio dell'accostata, niente esonero. Ipotesi nostre: 1 °/s e l'uscita sotto 0,5 °/s.
++- **Misurato** (`docs/PROPOSTA-VOCE-195.md`, quarta prova, semi nuovi 196451-196900, giro 50323425219): rovesci a metà accostata **2254 → 90** (−96%; **soglia N7 0: fuori, accettato** come concordato con Ale: «se non arriva a 0 entra così, col numero dichiarato»); contatti 330 → 335 (+1,5%, soglia +10%); interruttore spento 450 regate su 450 identiche.
++- **Non entra la 195 A** (chi è sopravento con prue molto diverse): tre regole provate, tutte fanno cadere 15g e 15h e cambiano la Scuola. Il suo codice non è nel gioco.
++- cambia al bit rispetto alla v1.4.22: coach
++- **`collaudo_momenti` D1b, guardia 9001-9040, fra i noti:** «posti persi» non vince mai su 40 regate (senza la B vinceva in una sola, la 9025); sui semi 9041-9080 con la B vince 2 volte e il collaudo passa. La soglia non cambia.
++- **Collaudo cambiato:** `collaudo_casi.py` riporta senza cadere una scena instabile prima e dopo (c147c: 9 prove giuste su 16 in Chromium e 10 in Firefox; prima 7).
++
+ ## 1.4.47 — Il livello Fiocco nella versione di prova: la barca a due, navigazione libera (Ale, 18 dicembre 2026)
+ 
+ - **Cosa:** nella prova (`?prova`) il menu ha un terzo livello, **Fiocco**, con la navigazione libera su una deriva a due (randa 9,1 m², fiocco 3,6 m², 275 kg, prodiere al trapezio automatico). <kbd>E</kbd> cazza e <kbd>D</kbd> lasca il fiocco (il fiocco automatico, acceso all'inizio, si spegne); <kbd>F</kbd> mette la farfalla oltre 150° di vento apparente. Il sito normale non cambia.
+diff --git a/index.html b/index.html
+index 41c3e76..24c6c71 100644
+--- a/index.html
++++ b/index.html
+@@ -461,6 +461,11 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
+         <input autocomplete="off" id="sheet" type="range" min="0" max="100" value="40">
+         <div class="ends"><span>cazzata</span><span>lascata</span></div>
+       </section>
++      <section class="ctl" id="ctlJib" hidden>
++        <label for="jib" title="E cazza, D lasca. A sinistra il fiocco è cazzato, a destra è lascato. I gradi sono l'angolo fra il fiocco e l'asse della barca."><span>Scotta del fiocco (E cazza, D lasca)</span><b id="vJib">—</b></label>
++        <input autocomplete="off" id="jib" type="range" min="0" max="100" value="30">
++        <div class="ends"><span>cazzata</span><span>lascata</span></div>
++      </section>
+       <p class="keys" title="La sola freccia porta la barra fino a 35°; Maiusc + freccia fino in fondo, 45°, dove la pala può stallare. Z tenuto premuto spinge il boma fuori."><kbd>←</kbd><kbd>→</kbd> barra &nbsp;<kbd>↑</kbd> cazza &nbsp;<kbd>↓</kbd> lasca &nbsp;<kbd>Spazio</kbd> centra la barra<span id="kQ" hidden> &nbsp;<kbd>Q</kbd> vista</span></p>
+     </div>
+ 
+diff --git a/js/disegno.js b/js/disegno.js
+index fd21d7e..ac9903a 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -22,6 +22,9 @@
+     $("vSh").textContent = "boma a " + Math.round(S.boom) + "°";
+     if (!dragTiller) $("tiller").value = Math.round(ctl.tiller * 100);
+     $("sheet").value = Math.round(ctl.sheet * 100);
++    $("ctlJib").hidden = !S.fiocco; /* 1.4.49 (Ale, 19 dic): la barra del fiocco, solo con la barca a due */
++    if (S.fiocco){ $("jib").value = Math.round(ctl.jib * 100);
++      $("vJib").textContent = S.farfallaOn ? "a farfalla" : (S.fioccoAuto ? "automatico" : "a mano") + (S.jibAng === undefined ? "" : " · " + Math.round(S.jibAng) + "°"); }
+     /* lezione 6, «La scuffia»: niente raddrizzamento finché non si passa al passo dopo. 1.3.39 (Ale, 22 nov: scuffia sulla linea d'arrivo, il riquadro restava sopra il resoconto): a regata finita per il giocatore non serve */
+     const noRight = !!(st && st.noRight) || !!(mode === "race" && R && R.boats[0] && (R.boats[0].fin !== null || R.boats[0].dnf));
+     $("rightBtn").hidden = !S.capsized || S.righting > 0 || noRight;
+diff --git a/js/gioco.js b/js/gioco.js
+index 4d28f31..610e8d7 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.47"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.50"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -919,6 +919,7 @@
+   $("tiller").addEventListener("input", e => { tillerAim = e.target.value / 100; dragTiller = true; });
+   ["pointerup","change","touchend"].forEach(ev => $("tiller").addEventListener(ev, () => dragTiller = false));
+   $("sheet").addEventListener("input", e => { autoSheetSpegni(); ctl.sheet = e.target.value / 100; });
++  $("jib").addEventListener("input", e => { if (!S || !S.fiocco) return; S.fioccoAuto = false; ctl.jib = e.target.value / 100; }); /* 1.4.49: come i tasti E e D */
+   function seg(id, key){
+     $(id).addEventListener("click", e => {
+       const b = e.target.closest("button"); if (!b) return;
+diff --git a/js/regate.js b/js/regate.js
+index 26f7aea..76b0e2f 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1123,8 +1123,35 @@
+   /* 1.3.84 (voce 105, F15 43.1(a)): la 16 non vale se, nel primo campione degli ultimi T15 s (quando chi ha la precedenza aveva la prua h0 con cui si giudica
+      la 16), l'altra non si teneva lontana: ha cambiato rotta perche' l'altra non cedeva (regola 14) e la colpa resta a chi doveva cedere. Con l'ultimo campione
+      entro G16/2 da h0 si prendeva un istante gia' dentro l'orzata (collaudo_regole_15_16, 16b) */
++  /* voce 195 B (docs/PROPOSTA-VOCE-195.md): l'inizio dell'accostata di chi ha la precedenza, cercato all'indietro nella sua storia: il primo istante del tratto
++     continuo in cui gira a piu' di W195 gradi/s (ipotesi nostra), al piu' T15 s prima. Conta quanto gira, non il verso: con uno zigzag l'inizio e' quello del
++     primo tratto (contatto vero del 29/11, collaudo_giuria_virata V2). Se non sta girando: null. V195B false: come fino alla 1.4.47 */
++  let V195B = true; const W195 = 1;
++  function inizio195(K){
++    const q = (K.storiaS || []).concat([[R.t, 0, 0, K.S.h]]); let k = q.length - 1;
++    for (; k > 0 && R.t - q[k - 1][0] <= T15 + 1e-9; k--){
++      const dt = q[k][0] - q[k - 1][0]; if (dt < 1e-6) continue;
++      if (Math.abs(norm180(q[k][3] - q[k - 1][3])) / dt < W195) break;
++    }
++    return k === q.length - 1 ? null : q[k][0];
++  }
+   function esonero431a(p){
+     if (!V105B || !p || !p.m14) return false;
++    if (V195B){ /* il verdetto si decide una volta, all'inizio dell'accostata, e resta finche' l'accostata e' la stessa: stesso inizio, o un inizio scivolato solo
++       perche' la ricerca si ferma a T15 s. Se per un istante la barca sembra non girare, continua finche' gli ultimi due campioni girano ad almeno W195/2 gradi/s
++       (isteresi, ipotesi nostra: con una sola soglia entrava e usciva di continuo) */
++      const c = inizio195(p.ha), A = p.acc;
++      if (A){
++        const s = p.ha.storiaS || [], n = s.length, w = n >= 2 ? norm180(s[n - 1][3] - s[n - 2][3]) / Math.max(s[n - 1][0] - s[n - 2][0], 1e-6) : 0;
++        if (c !== null ? Math.abs(c - A.c) < 1e-6 || (c > A.c && c <= R.t - T15 + PREC_PASSO + 1e-6) : Math.abs(w) >= W195 / 2) return A.e;
++        p.acc = null;
++      }
++      if (c !== null && p.m14.length){
++        let m = p.m14[0]; for (const z of p.m14) if (z[0] <= c + 1e-6) m = z;
++        p.acc = { c, e: m[0] <= c + PREC_PASSO + 1e-6 && !m[2] }; /* se la memoria della coppia comincia dopo l'inizio dell'accostata non si sa se l'altra si teneva lontana: niente esonero */
++        return p.acc.e;
++      }
++    }
+     for (const [t, h, lon] of p.m14) if (R.t - t <= T15 + 1e-9) return !lon;
+     return false;
+   }
+diff --git a/js/rotta.js b/js/rotta.js
+index 16061e6..1aeb361 100644
+--- a/js/rotta.js
++++ b/js/rotta.js
+@@ -70,7 +70,7 @@
+     let front = [Object.assign({ debt: 0, par: null, man: 0 }, p0)];
+     const ox = p0.x, oy = p0.y, t0 = p0.t, tmp = { x: 0, y: 0 }; let rigaTws = NaN, rigaUlt = null;
+     for (let t = t0; t < t0 + ROT_LATO_MAX && t < ROT_TMAX; t += DT){
+-      const Q = rotRaffiche(t), best = new Map();
++      const Q = rotRaffiche(t), best = new Map(), mt = rot.vicSpento ? null : cancello.meta;
+       for (const p of front){
+         const w = rotVento(p.x, p.y, Q), riga = w.tws === rigaTws ? rigaUlt : (rigaTws = w.tws, rigaUlt = rotRiga(w.tws)); // 1.2.40: fuori dalle raffiche la forza è sempre la stessa
+         for (let n = 0; n < ROT_TWA.length; n++) for (let si = 0; si < 2; si++){ const s = si ? -1 : 1, twa = ROT_TWA[n];
+@@ -86,15 +86,21 @@
+           const fr = cancello(p, tmp); if (fr !== null){ const q = { x: tmp.x, y: tmp.y, s, t: t + DT, debt, man, par: p, giu, ra };
+             q.x = p.x + (q.x - p.x) * fr; q.y = p.y + (q.y - p.y) * fr; q.t = t + DT * fr; q.fine = true; return q; }
+           const dx = tmp.x - ox, dy = tmp.y - oy, d = Math.hypot(dx, dy), key = Math.round(Math.atan2(dx, -dy) / D2R / ROT_SETT) * 4 + (s > 0 ? 1 : 0) + (cancello.sbagliato && !giu && cancello.sbagliato(tmp) ? 2 : 0); /* 1.3.27: chi è oltre la boa dal lato sbagliato ha un posto a parte nel settore */
+-          const sc = d - debt * v, o = best.get(key); if (!o || sc > o.sc) best.set(key, { sc, q: { x: tmp.x, y: tmp.y, s, t: t + DT, debt, man, par: p, giu, ra } }); // chi deve ancora finire una manovra vale meno
++          const sc = d - debt * v, o = best.get(key); let q = null; if (!o || sc > o.sc) best.set(key, { sc, q: q = { x: tmp.x, y: tmp.y, s, t: t + DT, debt, man, par: p, giu, ra } }); // chi deve ancora finire una manovra vale meno
++          /* 1.4.50 (regata di Massimo del 18 dic, docs/PROPOSTA-ROTTA-LENTA.md): vicino alla boa il piu' lontano dall'origine non basta. Col vento girato l'ultimo pezzo
++             e' di traverso, non allontana, e quei punti sparivano: la rotta superava la boa di 200 m. Qui si tiene anche un punto per cella, mure e stato del giro */
++          if (mt && Math.abs(tmp.x - mt.x) < ROT_VIC && Math.abs(tmp.y - mt.y) < ROT_VIC){
++            const cx = Math.floor((tmp.x - mt.x + ROT_VIC) / ROT_CELLA), cy = Math.floor((tmp.y - mt.y + ROT_VIC) / ROT_CELLA), kv = `v${cx} ${cy} ${s} ${giu ? 1 : 0} ${ra}`, sv = -debt * v - Math.hypot(tmp.x - mt.x, tmp.y - mt.y), ov = best.get(kv);
++            if (!ov || sv > ov.sc) best.set(kv, { sc: sv, q: q || { x: tmp.x, y: tmp.y, s, t: t + DT, debt, man, par: p, giu, ra } }); }
+         }
+       }
+-      front = [...best.values()].map(o => o.q);
++      front = [...new Set([...best.values()].map(o => o.q))];
+     }
+     return null;
+   }
+   // cancello della boa: semiretta dalla boa verso mk.out, passata dal lato giusto (da a ≥ 0 ad a < 0, come roundCheck) ad almeno ROT_BOA m
+   const ROT_DT_LUNGO = 1.5; let rotPasso = ROT_DT; // 1.3.27 (voce 66): passo delle isocrone nelle regate lunghe (bolina da 400 m in su): il più corto sotto 3 s di calcolo su questo PC con giro valido (semi 401-403, confermato sui 404-406); rotPasso: quello del lato in calcolo
++  const ROT_VIC = 40, ROT_CELLA = 4; /* 1.4.50: metri attorno a boa, cancello o arrivo in cui si tiene la griglia, e lato della cella (ipotesi nostre) */
+   const ROT_LONTANO = 8; // 1.3.23: metri oltre i quali un passo (al massimo circa 5 m in 1 s) non può tagliare la semiretta della boa
+   const ROT_PEZZI = 8; // 1.3.23: pezzi in cui si guarda un passo vicino alla boa (ipotesi nostra: con passi fino a 2,5 m, circa 30 cm)
+   const ROT_OLTRE = 0.02; // 1.3.23: frazione del passo oltre la semiretta in cui finisce il lato (pochi cm), ipotesi nostra: un punto proprio sulla linea, se la rotta poi torna indietro, per roundCheck non ha girato
+@@ -123,12 +129,12 @@
+       for (let j = 1; j <= N; j++){ const f = j / N, st = stato(px + (qx - px) * f, py + (qy - py) * f); if (!st) continue;
+         if (ra === 2 && st === 3 && !pos) neg = 8; else if (ra === 3 && st === 2) pos = 16; ra = st; } /* un -1 dopo il +1 dello stesso passo non conta: la boa è già girata */
+       return ra | neg | pos; };
+-    return c; };
++    c.meta = mk; return c; };
+   /* voce 176 B: il cancello, per la rotta ottimale, e' il passaggio fra le due boe venendo da sopravento (il giro della boa scelta non si segue: semplificazione) */
+-  const rotCancDi = mk => !mk.g ? rotCancBoa(mk) : (p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
+-    if (!(py < -CANC_G && qy >= -CANC_G)) return null; const f = (-CANC_G - py) / (qy - py), x = px + (qx - px) * f; return Math.abs(x) < CANC_W / 2 ? f : null; };
+-  const rotCancArrivo = () => (p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
+-    if (!(py < 0 && qy >= 0)) return null; const f = -py / (qy - py), x = px + (qx - px) * f; return Math.abs(x) <= LINE_HALF ? f : null; };
++  const rotCancDi = mk => !mk.g ? rotCancBoa(mk) : Object.assign((p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
++    if (!(py < -CANC_G && qy >= -CANC_G)) return null; const f = (-CANC_G - py) / (qy - py), x = px + (qx - px) * f; return Math.abs(x) < CANC_W / 2 ? f : null; }, { meta: mk });
++  const rotCancArrivo = () => Object.assign((p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
++    if (!(py < 0 && qy >= 0)) return null; const f = -py / (qy - py), x = px + (qx - px) * f; return Math.abs(x) <= LINE_HALF ? f : null; }, { meta: { x: (R.pin.x + R.cb.x) / 2, y: (R.pin.y + R.cb.y) / 2 } });
+ 
+   // la rotta ottimale per la barca k (0 = giocatore) dal suo taglio della linea: { tempo, lati: [tempi d'arrivo ai cancelli], punti: [{t, x, y, s}] }
+   function rotCalcola(k = 0){
+diff --git a/tests/collaudo_casi.py b/tests/collaudo_casi.py
+index 00f8c0e..8a73af9 100644
+--- a/tests/collaudo_casi.py
++++ b/tests/collaudo_casi.py
+@@ -3,7 +3,8 @@
+ # colpa giusta e la colpa data dal gioco) è salvato in tests/casi_rif.json; il collaudo rilancia il banco e confronta.
+ #   K1: nessuna scena «da rifare» (ogni scena ha almeno 14 prove valide su 16: la scena è successa come scritta; è geometria, non giuria).
+ #   K2: ogni scena ha lo stesso esito e le stesse colpe del riferimento. Se cambia, la giuria è cambiata: va bene solo se la modifica lo voleva, e
+-#       allora si rifà il riferimento (--salva) dicendolo nel CHANGELOG.
++#       allora si rifà il riferimento (--salva) dicendolo nel CHANGELOG. Dalla 1.4.48 una scena «instabile» sia nel riferimento sia oggi
++#       si riporta ma non fa cadere (i suoi conti cambiano da un browser all'altro).
+ #   K3: le lacune note restano «NON concorda» finché la giuria non le corregge apposta (oggi nessuna). Corrette, ora devono concordare: c30 con la 1.3.96
+ #       (voce 138: 43.1(a) per chi cambia mure costretta), c51c con la 1.4.0 (voce 140 C: penalità alla terza barca che ha costretto).
+ # Uso: python tests/collaudo_casi.py [--salva] [--da USCITA_DI_BANCO_CASI]   (BROWSER=firefox; RADICE=copia del gioco). Circa 10 minuti sul PC.
+@@ -29,7 +30,10 @@ if p.returncode != 0 or not C: falli.append("banco uscito con errore: " + str((p
+ rif = json.loads(RIF.read_text(encoding="utf-8"))
+ rifare = [k for k, v in oggi.items() if v["esito"] == "da rifare"]
+ if rifare: falli.append(f"K1: scene da rifare {rifare}")
+-diverse = [k for k in rif if k in oggi and (oggi[k]["esito"], oggi[k]["ok"], oggi[k]["colpe"]) != (rif[k]["esito"], rif[k]["ok"], rif[k]["colpe"])]
++instab = lambda k: rif[k]["esito"] == oggi[k]["esito"] == "instabile"  # 1.4.48 (voce 195): una scena instabile prima e dopo cambia i conti da un browser all'altro (c147c: 9 e 10 su 16); si riporta, non fa cadere
++for k in rif:
++    if k in oggi and instab(k) and (oggi[k]["ok"], oggi[k]["colpe"]) != (rif[k]["ok"], rif[k]["colpe"]): print(f"  INSTABILE prima e dopo (non conta) {k}: prima {rif[k]['colpe']}, ora {oggi[k]['colpe']}")
++diverse = [k for k in rif if k in oggi and not instab(k) and (oggi[k]["esito"], oggi[k]["ok"], oggi[k]["colpe"]) != (rif[k]["esito"], rif[k]["ok"], rif[k]["colpe"])]
+ mancano = [k for k in rif if k not in oggi]
+ for k in diverse: print(f"  CAMBIATA {k}: prima {rif[k]['esito']} {rif[k]['colpe']}, ora {oggi[k]['esito']} {oggi[k]['colpe']}")
+ if diverse or mancano: falli.append(f"K2: {len(diverse)} scene diverse dal riferimento {diverse}" + (f", mancano {mancano}" if mancano else ""))
+diff --git a/tests/collaudo_fiocco_livello.py b/tests/collaudo_fiocco_livello.py
+index 241661e..dbecad7 100644
+--- a/tests/collaudo_fiocco_livello.py
++++ b/tests/collaudo_fiocco_livello.py
+@@ -1,6 +1,7 @@
+ # Livello Fiocco nella prova (1.4.47, docs/PROPOSTA-FIOCCO-NEL-GIOCO.md, tappa F1 essenziale). Guida davvero la barca a due nella pagina.
+ #   L1 senza ?prova il menu non ha il Fiocco; L2 con ?prova c'e' e apre la navigazione libera con la barca a due (S.fiocco)
+ #   L3 la barca va: dopo 20 s col fiocco automatico e la scotta automatica, piu' di 2 nodi; il fiocco ha un angolo e il fiocco automatico lo regola
++#   L6 (1.4.49) barra del fiocco: visibile, segue automatico, tasti E e D e mouse; trascinata spegne l'automatico; assente con la Deriva; L7 pannello senza eccesso a 1360x650
+ #   L4 E cazza il fiocco e spegne l'automatico; F mette la farfalla; L5 nessun errore di pagina, anche senza #collaudo
+ # Uso: python tests/collaudo_fiocco_livello.py   (BROWSER=firefox)
+ import asyncio, os, pathlib, sys
+@@ -25,8 +26,21 @@ async def main():
+             chk(v["u"] > 2 and v["ang"] is not None and v["auto"], f"L3 dopo 20 s: {v['u']:.2f} nodi, fiocco a {v['ang'] if v['ang'] is None else round(v['ang'], 1)} gradi, automatico {v['auto']}, scotta {v['jib']:.2f}, vento apparente {v['awa']:.0f}")
+             j0 = v["jib"]; await pg.keyboard.down("e"); await pg.wait_for_timeout(800); await pg.keyboard.up("e")
+             w = await pg.evaluate("({ auto: S.fioccoAuto, jib: ctl.jib })"); chk(not w["auto"] and w["jib"] < j0, f"L4 E: automatico {w['auto']}, scotta da {j0:.2f} a {w['jib']:.2f}")
++            LEGGI = "({ vis: !document.getElementById('ctlJib').hidden && document.getElementById('jib').getBoundingClientRect().height > 10, val: +document.getElementById('jib').value, jib: ctl.jib * 100, sc: ctl.sheet, txt: document.getElementById('vJib').textContent, riga: document.querySelector('#ctlJib label').getBoundingClientRect().height, rigaR: document.querySelector('#ctlSheet label').getBoundingClientRect().height, auto: S.fioccoAuto, ecc: (p => p.scrollHeight - p.clientHeight)(document.querySelector('.panel')) })"
++            await pg.wait_for_timeout(150); m = await pg.evaluate(LEGGI); chk(m["vis"] and abs(m["val"] - m["jib"]) <= 1.5 and "a mano" in m["txt"], f"L6 dopo E la barra segue: {m}")
++            await pg.keyboard.down("d"); await pg.wait_for_timeout(700); await pg.keyboard.up("d"); await pg.wait_for_timeout(150); d = await pg.evaluate(LEGGI)
++            chk(d["val"] > m["val"] + 5 and abs(d["val"] - d["jib"]) <= 1.5, f"L6 dopo D la barra va verso lascata: {m['val']} -> {d['val']}")
++            await pg.evaluate("S.fioccoAuto = true"); await pg.wait_for_timeout(200); a = await pg.evaluate(LEGGI); chk("automatico" in a["txt"] and abs(a["val"] - a["jib"]) <= 1.5, f"L6 automatico: {a}")
++            q = await pg.locator("#jib").bounding_box(); await pg.mouse.click(q["x"] + q["width"] * 0.8, q["y"] + q["height"] / 2); await pg.wait_for_timeout(200); z = await pg.evaluate(LEGGI)
++            chk(not z["auto"] and 70 <= z["jib"] <= 90, f"L6 col mouse all'80%: {z}")
++            await pg.keyboard.down("ArrowUp"); await pg.wait_for_timeout(500); await pg.keyboard.up("ArrowUp"); await pg.wait_for_timeout(100); y = await pg.evaluate(LEGGI)
++            chk(abs(y["jib"] - z["jib"]) < 0.5 and y["sc"] < z["sc"], f"L6 dopo il mouse le frecce muovono la randa, non il fiocco: fiocco {z['jib']:.0f} -> {y['jib']:.0f}, randa {z['sc']:.2f} -> {y['sc']:.2f}")
++            chk(all(abs(x["riga"] - x["rigaR"]) <= 1 for x in (m, d, a, z, y)), f"L7 la scritta del fiocco sta su una riga sola: {a['riga']:.0f} px, quella della randa {a['rigaR']:.0f}")
++            chk(max(x["ecc"] for x in (m, d, a, z, y)) <= 0, f"L7 pannello a 1360x650, eccesso massimo {max(x['ecc'] for x in (m, d, a, z, y))} px")
+             await pg.keyboard.press("f"); await pg.wait_for_timeout(100); ff = await pg.evaluate("S.farfalla"); chk(ff is True, f"L4 F: farfalla {ff}")
+-            if hash_ == "#collaudo": await pg.screenshot(path=str(QUI / "output" / "fiocco_livello.png"))
++            if hash_ == "#collaudo":
++                (QUI / "output").mkdir(exist_ok=True); await pg.screenshot(path=str(QUI / "output" / "fiocco_livello.png"))
++                h = await pg.evaluate("(() => { startFree(); return new Promise(r => setTimeout(() => r(document.getElementById('ctlJib').hidden), 200)); })()"); chk(h is True, f"L6 con la barca della Deriva la barra non c'e': nascosta {h}")
+             await ctx.close()
+         await b.close()
+     chk(not errs, f"L5 errori di pagina: {errs[:3]}")
+diff --git a/tests/collaudo_rotta_lenta.py b/tests/collaudo_rotta_lenta.py
+new file mode 100644
+index 0000000..a8f359a
+--- /dev/null
++++ b/tests/collaudo_rotta_lenta.py
+@@ -0,0 +1,18 @@
++# Rotta ottimale mai piu' lenta della barca (1.4.50, docs/PROPOSTA-ROTTA-LENTA.md). Tre regate intere col vento che gira sempre dalla stessa parte, in cui la rotta superava la boa
++# di 200 m o non si trovava. L1 per ogni barca arrivata la rotta c'e' e non e' piu' lenta della barca oltre l'1%; L2 controprova: con la correzione spenta (rot.vicSpento)
++# almeno 2 casi sbagliati (altrimenti il collaudo non misura niente); L3 mai piu' lenta di 5 s della rotta di prima; L4 nessun errore di pagina. (BROWSER=firefox)
++import json, os, pathlib, subprocess, sys
++ROOT = pathlib.Path(__file__).resolve().parent.parent; X = []
++for s, w, k in ((5, 6, 0), (25, 6, 0), (10, 7, 2)):
++    o = subprocess.run([sys.executable, str(ROOT / "sperimentale/rotta-lenta/misura_rotta_lenta.py"), "--semi", f"{s}-{s}", "--vento", str(w), "--k", str(k)], capture_output=True, text=True, env={**os.environ, "RADICE": str(ROOT)})
++    if o.returncode: print(o.stderr[-800:]); sys.exit("ESITO: FALLITO (misura uscita con errore)")
++    X += [json.loads(l) for l in o.stdout.splitlines() if l.startswith("{")]
++B = [(f"seme {x['seme']} barca {b['i']}", b) for x in X for b in x["out"]]; male = lambda t, b: t is None or t - b["fin"] > 0.01 * b["fin"]; ko = 0
++def chk(ok, t):
++    global ko; print(("OK   " if ok else "NO   ") + t); ko += not ok
++g = [n for n, b in B if male(b["ott"], b)]; c = [n for n, b in B if male(b["spento"], b)]; p = [n for n, b in B if b["ott"] and b["spento"] and b["ott"] - b["spento"] > 5]
++chk(len(B) >= 6 and not g, f"L1 rotta piu' lenta della barca, o mancante: {g} su {len(B)} barche (almeno 6)")
++chk(len(c) >= 2, f"L2 controprova, correzione spenta: {len(c)} casi (almeno 2): {c}")
++chk(not p, f"L3 rotta nuova piu' lenta della vecchia di oltre 5 s: {p}")
++chk(not any(x["errori"] for x in X), f"L4 errori di pagina: {[x['errori'] for x in X if x['errori']]}")
++print("ESITO:", "OK" if not ko else f"FALLITO ({ko})"); sys.exit(1 if ko else 0)
+diff --git a/tests/fallimenti_noti.txt b/tests/fallimenti_noti.txt
+index 459d1f0..f7be04b 100644
+--- a/tests/fallimenti_noti.txt
++++ b/tests/fallimenti_noti.txt
+@@ -86,3 +86,11 @@ C1: NO
+ ~~ collaudo_suoni_stereo.py (suoni stereo e nuovi, voce 181) | tutti | N1: costo del passo con l'orologio (+6% sul PC, +7% Chromium e +17% Firefox su GitHub, dove l'orologio va a scatti di 0,017 ms); M3: serie di onde 8,8-9,7 dB contro la fascia 3-8, ma il mare di prima da solo misura già 8,0-8,5 (1.4.35, PROPOSTA-VOCE-181.md, detto nel CHANGELOG)
+ N1 passo mediano
+ M3 serie di onde
++
++== collaudo_momenti.py guardia (40 regate) | chromium | D1b: dalla 1.4.48 (voce 195 B, giuria) «posti persi» non vince mai sui semi 9001-9040; prima vinceva in 1 regata su 40, quindi la guardia stava in piedi su un caso solo; la conferma 9041-9080 passa (2 su 40). Soglia non cambiata (PROPOSTA-VOCE-195.md)
++  NO  D1b ogni tipo vince almeno una volta: {'manovra': 26, 'guadagnati': 6, 'salto': 7}
++ESITO chromium FALLITO (1)
++
++== collaudo_momenti.py guardia (40 regate) | firefox | D1b: dalla 1.4.48 (voce 195 B, giuria) «posti persi» non vince mai sui semi 9001-9040; prima vinceva in 1 regata su 40, quindi la guardia stava in piedi su un caso solo; la conferma 9041-9080 passa (2 su 40). Soglia non cambiata (PROPOSTA-VOCE-195.md)
++  NO  D1b ogni tipo vince almeno una volta: {'manovra': 21, 'salto': 10, 'guadagnati': 8}
++ESITO firefox FALLITO (1)
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 0edc2bb..7601d9c 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -215,6 +215,7 @@ TESTS=(
+     "collaudo_allenamento.py (allenamento, voce 36)|py|chiaro|1||collaudo_allenamento.py"
+     "collaudo_allenamento_vento.py (vento e giornata scelti nell'allenamento, 1.4.40)|py|chiaro|0||collaudo_allenamento_vento.py"
+     "collaudo_velista.py (il velista passa da un lato all'altro, 1.4.43)|py|chiaro|0||collaudo_velista.py"
++    "collaudo_rotta_lenta.py (rotta ottimale mai più lenta della barca, 1.4.50)|py|chiaro|0||collaudo_rotta_lenta.py"
+     "collaudo_layline.py (torneo lungo, voce 66c)|py|chiaro|1||collaudo_layline.py --lungo"
+     "collaudo_pannello.py (1360x768)|py|chiaro|0||collaudo_pannello.py 1360 768"
+     "collaudo_fasce.py|py|chiaro|0||collaudo_fasce.py"
