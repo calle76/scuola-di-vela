@@ -1,27 +1,28 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 9ef63ed..3c4e3fb 100644
+index 9ef63ed..91e8f51 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
  
  **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
  
 +## 1.4.53 — Fiocco (prova): al traverso col vento forte non corre più troppo (19 dicembre 2026)
 +
 +- **Il difetto:** al traverso la barca a due faceva 13,7 nodi con 8 m/s di vento e 18,2 con 10; i calcoli pubblicati per il 470 (F4) dicono 10,8 e 11,6.
-+- **La causa:** fra 40 e 100° di vento apparente le vele davano quasi la spinta giusta ma troppa poca forza di lato (a 55°: 54 kgf contro 84 di F212). L'equipaggio reggeva tutto e non doveva mai alleggerire. La resistenza dello scafo, il primo sospetto, era giusta.
-+- **La correzione** (`js/fiocco.js`, quattro agganci in `js/motore.js` che nella Deriva non fanno niente): la forza di lato che manca, da F212; quando l'equipaggio è al limite si riducono insieme tutte le forze delle vele, come in F4; svergolare conta solo per la randa; oltre 6 m/s lo scafo frena con la pendenza ricavata da F4.
-+- **Misurato** (`tests/fisica/fiocco_traverso.js`), a 90° con 5-10 m/s: entro 0,5 nodi da F4 (il revisore, rileggendo la figura, arriva a circa 0,9 a 10 m/s; soglia 1). Bolina ancora in fascia (6 su 6), virate 20 su 20, nessuna scuffia su 1296 virate. Deriva identica al bit.
++- **La causa:** fra 40 e 100° di vento apparente le vele davano quasi la spinta giusta ma troppa poca forza di lato (a 55°: 54 kgf contro 84 di F212). L'equipaggio reggeva tutto e non doveva mai alleggerire. La resistenza dello scafo, il primo sospetto, non era la causa.
++- **La correzione** (`js/fiocco.js`, due agganci nuovi in `js/motore.js` che nella Deriva non fanno niente): la forza di lato che manca, da F212, sopra i 40° apparenti; quando l'equipaggio è al limite si riducono insieme tutte le forze delle vele, come in F4; svergolare conta solo per la randa; oltre 6 m/s lo scafo frena con la pendenza ricavata da F4.
++- **Misurato** (`tests/fisica/fiocco_traverso.js`), a 90° con 5-10 m/s: entro 0,5 nodi da F4 (il revisore, rileggendo la figura, arriva a circa 0,9 a 10 m/s; soglia 1). Bolina ancora in fascia (6 su 6), virate 20 su 20. Deriva identica al bit.
 +- **Non passa (G1):** con 5 m/s tre andature su undici escono dai 0,4 nodi da F212: 30° (−1,73), 90° (−0,46) e 100° (−0,41). Le ultime due escono per questa correzione; F4, a 90°, dà però 6,4 nodi come il gioco.
 +- **Resta veloce al lasco col vento forte:** a 110° con 10 m/s 14,2 nodi (prima 19,1); F4 circa 12,9, i 470 veri con GPS circa 13,4 e di solito con lo spinnaker (F221, fonte nuova).
++- **Scuffie virando in raffica:** 1 su 1296 nella griglia S1 (soglia 1%, passa); nella griglia severa S2, fino a 22 nodi, 9,2% contro il 6,8% di prima (non passava e non passa).
 +- **Scuffie nuove in raffica forte a scotta ferma:** per esempio da 7 a 11 m/s a 75°, 10 su 20 (prima 0). Lascando quando sbanda oltre 15° nessuna. È l'effetto voluto: prima la barca perdonava troppo.
-+- **Revisione indipendente:** ha trovato che dopo una raffica la barca restava fino a 0,8 nodi più lenta. La prima correzione faceva scuffiare 6 virate su 144 in raffica, l'ha preso `collaudo_virata_fiocco`; la seconda, rifatta dopo la revisione, no: la forza torna piena in circa 10 s. Ora lo controlla T2 (al massimo 0,03 nodi di differenza; T2 resta 6 su 7, perché a 75° con raffica da 10 a 13 m/s e scotta ferma la barca scuffia). Il controllo K5 di `fiocco_collo.js` (barca uguale alla 1.4.51) non vale più e si lancia solo a richiesta.
++- **Revisione indipendente:** ha trovato che dopo una raffica la barca restava fino a 0,8 nodi più lenta. La prima correzione faceva scuffiare 6 virate su 144 in raffica, l'ha preso `collaudo_virata_fiocco`; la seconda no: la forza torna piena poco a poco, e ora lo controlla T2 (al massimo 0,03 nodi di differenza; T2 resta 6 su 7, perché a 75° con raffica da 10 a 13 m/s e scotta ferma la barca scuffia). Il controllo K5 di `fiocco_collo.js` (barca uguale alla 1.4.51) non vale più e si lancia solo a richiesta. Alla rilettura ha trovato 34 scuffie su 1296 virando senza <kbd>C</kbd>, che il nostro controllo (fatto tenendo C) non vedeva: per questo la forza di lato parte da 40° e non da 30°.
 +
  ## 1.4.52 — Fiocco (prova): il fiocco a collo e il prodiere (19 dicembre 2026)
  
  - **Fiocco a collo, tasto <kbd>C</kbd> tenuto premuto** (`js/fiocco.js`, `js/gioco.js`): se la barca resta ferma con la prua nel vento, il fiocco va sopravento e la fa uscire. In virata resta dal lato vecchio e aiuta un poco a finire il giro. Il pannello scrive «a collo». La proposta diceva <kbd>Q</kbd>, che è la vista.
 diff --git a/js/fiocco.js b/js/fiocco.js
-index 1d64c32..377aaf2 100644
+index 1d64c32..df6d09a 100644
 --- a/js/fiocco.js
 +++ b/js/fiocco.js
 @@ -1,6 +1,6 @@
@@ -38,7 +39,7 @@ index 1d64c32..377aaf2 100644
        hikeIn: 0.45,     // s, il peso rientra in fretta quando le vele si svuotano (in virata); per uscire resta 0,9 come la Deriva. Ipotesi nostra, 1.4.51 (oss. 173)
 +      quotaRanda: 9.1 / 12.7, // 1.4.53: svergolare abbassa il centro velico solo per la quota della randa
 +      /* 1.4.53 (F2.0): equipaggio al limite e randa gia' piatta (0,6): non si svergola oltre quanto svergola la randa piatta, si riducono insieme tutte le forze delle due vele,
-+         come F4 (power-down) e ORC (area). S.pot = quota di forza rimasta; stesso ritardo dell'appiattimento. Quando la randa non e' piu' piatta la forza torna piena in circa 10 s (0,15, ipotesi nostra):
++         come F4 (power-down) e ORC (area). S.pot = quota di forza rimasta; stesso ritardo dell'appiattimento. Quando la randa non e' piu' piatta la forza torna piena poco a poco (costante di 10 s: 0,15, ipotesi nostra):
 +         senza, dopo una raffica la barca restava piu' lenta (revisione); togliendola di colpo, la riduzione ripartiva tardi e si scuffiava in virata (6 su 144) */
 +      riduci: (S, t, k, limite, momento) => { const piatta = S.flat < V84.flMin + 0.02, p = piatta || S.pot < 1 ? Math.min(1, S.pot * limite / Math.max(1, momento)) : 1;
 +        S.pot = Math.min(1, S.pot + (p - S.pot) * k + (piatta ? 0 : (1 - S.pot) * k * 0.15)); return Math.min(t, V84.tw); },
@@ -58,8 +59,8 @@ index 1d64c32..377aaf2 100644
         i momenti per area^1,5 (eq. 10-2): S = 12,7 m², L = radice di S. La fonte e' uno yacht di 70 piedi in scala 1:17, col fiocco piu' grande del nostro in proporzione: ipotesi nostra usarla qui */
      K: { A: [0, 5, 15, 20], X: [0.04, -0.01, -0.04, -0.02], Y: [0.31, 0.52, 0.21, 0.18], N: [0.22, 0.25, 0.25, 0.26], S: 12.7, L: Math.sqrt(12.7), kX: 1.44 * 3.6 / 12.7 },
 +    /* 1.4.53 (F2.0): forza di lato che manca al gioco rispetto a F212 (coefficiente sui 12,7 m², vele regolate per la spinta massima) e spinta del gioco con quella regolazione, per
-+       vento apparente (sperimentale/fiocco-f2/varianti.js tabella). Sotto 30 gradi niente (la bolina torna gia'), da 100 a 135 si spegne (ipotesi nostra: F212 finisce a 100) */
-+    Z: { A: [30, 40, 50, 60, 70, 80, 90, 100, 135], Y: [0, 0.29, 0.43, 0.53, 0.56, 0.53, 0.50, 0.53, 0], X: [0.47, 0.69, 0.84, 0.96, 1.11, 1.20, 1.28, 1.31, 1.31] },
++       vento apparente (sperimentale/fiocco-f2/varianti.js tabella). Fino a 40 gradi niente: la bolina torna gia', e con lo 0,29 di F212 a 40 gradi si scuffiava virando in raffica a 16 nodi (34 su 1296 contro 1; scelta nostra dopo la prova), da 100 a 135 si spegne (ipotesi nostra: F212 finisce a 100) */
++    Z: { A: [30, 40, 50, 60, 70, 80, 90, 100, 135], Y: [0, 0, 0.43, 0.53, 0.56, 0.53, 0.50, 0.53, 0], X: [0.47, 0.69, 0.84, 0.96, 1.11, 1.20, 1.28, 1.31, 1.31] },
      incAuto: 17         // gradi: il fiocco automatico tiene il fiocco a questa incidenza (poco sotto la portanza massima di F214, 19)
    };
    const fiInterp = (x, X, Y) => { if (x <= X[0]) return Y[0]; for (let i = 1; i < X.length; i++) if (x <= X[i]) return Y[i - 1] + (Y[i] - Y[i - 1]) * (x - X[i - 1]) / (X[i] - X[i - 1]); return Y[Y.length - 1]; };
