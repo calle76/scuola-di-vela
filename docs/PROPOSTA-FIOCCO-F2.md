@@ -102,3 +102,20 @@ F2.0, poi la voce 200, poi F2.1 e F2.2. **Serve il via di Ale** sull'insieme; le
 - **Costo delle manovre:** virata 0,5-1,5 s (mediana 0,6; la Deriva con lo stesso timoniere 1,0-1,5), strambata 0-0,1 s. Nella rotta contano 1 s tutte e due: ipotesi nostra, forse ottimista, perché nel gioco la virata costa poca velocità (voce 200) e il fiocco cambia lato subito. La Deriva resta a 2 s.
 - **Revisione indipendente:** nessun errore grave. Chiedeva di provare che R3b non viene dalla tabella (fatto, qui sopra).
 - **Per la F2.2:** la tabella si sceglie dalla barca del giocatore (`S.fiocco`) e vale anche per i rivali (`vmgPoppa`, `layLee`, `rotLatiBarca`). Va bene se in regata sono tutti con la stessa barca; con barche miste va passata la barca. Se cambia il motore del Fiocco, rifare la tabella (`polare_tabella_fiocco.js --scrivi`).
+
+## F2.2: rivali con la barca a due (20 dicembre 2026)
+
+**Modello.** Dal menu del Fiocco si apre lo stesso riquadro dell'allenamento («Regata del Fiocco»), con percorso, penalità, barche, vento e rivali da scegliere; record a parte. La guida dei rivali è quella della Deriva. Cambia solo questo:
+
+| Cosa | Numero | Da dove |
+| --- | --- | --- |
+| Lunghezza della barca in gara (distanze della guida, zona della boa, cono, scafo dei contatti, disegno) | 4,7 m invece di 4,2 | F212; larghezza in proporzione, ipotesi nostra |
+| Angolo di bolina dei rivali | 2° più largo | `guida_bolina.js`, stessa guida sulle due barche, 6-14 nodi |
+| Angolo in poppa | dalla tabella del Fiocco, a farfalla | F2.1 |
+| Fiocco dei rivali | automatico; mollato quando è mollata la randa | ipotesi nostra |
+| Attesa del via | a 35° dal vento invece di 45-55° | a 55° col fiocco mollato va ancora a 1-2 nodi |
+| Regola «piantata nel vento» | 10° prima | differenza fra i due angoli morti (22° e 12°) |
+| Simulazione di dove ci si ferma | da 40 m dalla linea invece di 20 | arriva più veloce; ipotesi nostra |
+| Limite di scuffia in virata (voce 200) | 60° dai due lati | prima, fra 45 e 60°, scuffiava per il solo cambio di segno |
+
+**Metro:** `sperimentale/fiocco-f2/misura_rivali_fiocco.py`: la stessa regata (seme, vento, rivali) con le due barche, bastone lungo, 4 barche, penalità sul punteggio; il giocatore è guidato dal pilota. **Semi scritti prima:** 1-30 per scegliere, 201-230 per confermare, ognuno a 6, 8, 10, 12 e 14 nodi (150 regate a coppie). Le soglie sono quelle di F1-F5, qui sopra. F4 conta tutti i contatti; quelli fra soli rivali si riportano. Prima di scrivere questa riga erano state viste solo poche regate dei semi 1-5 (per far funzionare la partenza).
