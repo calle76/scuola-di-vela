@@ -136,7 +136,7 @@ async def main():
             g0 = await pg.evaluate(REGC)
             await pg.wait_for_timeout(300)   # 1.3.43: la schermata finale (e il pulsante) la mostra il pannello, aggiornato ogni 0,1 s dai fotogrammi (js/avvio.js); letto subito dopo la corsa, in Chromium mancava in 2-5 regate su 20 (K0), dopo l'attesa 0 su 20
             if not await pg.is_visible("#finRot"): nmanca += 1; print(f"  {s}-{k}: pulsante «Rotta ottimale» non visibile (voce 40): regata non controllata", flush=True); continue   # 1.3.32
-            await pg.click("#finRot"); await pg.wait_for_timeout(120)
+            await pg.click("#finRot"); await pg.wait_for_function("() => rot.on", timeout=180000); await pg.wait_for_timeout(120)
             d = await pg.evaluate(DATI)
             if d.get("manca"): nmanca += 1; print(f"  {s}-{k}: rotta ottimale assente (voce 40): regata non controllata", flush=True); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(80); continue   # Escape chiude la moviola come a fine ciclo (senza, la moviola aperta nascondeva «Rotta ottimale» nelle regate dopo)
             C = d["coach"] or []; nfr += len(C)
@@ -194,7 +194,7 @@ async def main():
         chk("K4", nclou >= 3, f"K4: regate col clou da controllare {nclou} (servono almeno 3 perché il controllo misuri)")
         print(f"frasi in tutto {nfr}, regate col clou controllato {nclou}, volti {umori}, regate col primo posto o il record {nbravo}", flush=True)
         # ---- K2 caso peggiore, K5a, K7 sull'ultima regata
-        await pg.evaluate(CORSA, [3, 2601, 0]); await pg.click("#finRot"); await pg.wait_for_timeout(120)
+        await pg.evaluate(CORSA, [3, 2601, 0]); await pg.click("#finRot"); await pg.wait_for_function("() => rot.on", timeout=180000); await pg.wait_for_timeout(120)
         w = await pg.evaluate("""() => { rot.res.ass = rotAssoluta(); rot.res.testo = rotTesto(rot.res.ott, rot.res.sp); document.getElementById('movTit').textContent = rot.res.testo;
             rot.res.coach = [
               { t: 100, peso: 50, txt: "Qui hai perso di più: fra 12:34 e 13:34 la rotta ottimale ha guadagnato 188 m di percorso su di te. Il vento era girato di 14° contro di te e la rotta ottimale ha virato (lezione 11)." },
@@ -216,7 +216,7 @@ async def main():
             stima = sum(0.1 * (1 - vpol(a, t * (1 - c)) / vpol(a, t)) for t, a in r["vv"][:-1])
             chk("K5a", r["persi"] is not None and abs(r["persi"] - stima) <= 0.25 * stima, f"K5a twa {twa}, quota {c}, {D} s: coach {r['persi']}, stima {stima:.2f}")
             print(f"K5a twa {twa}° quota {c} per {D} s: coach {r['persi']:.2f} s, stima {stima:.2f} s", flush=True)
-        await pg.evaluate(CORSA, [0, 2602, 0]); await pg.click("#finRot"); await pg.wait_for_timeout(120)
+        await pg.evaluate(CORSA, [0, 2602, 0]); await pg.click("#finRot"); await pg.wait_for_function("() => rot.on", timeout=180000); await pg.wait_for_timeout(120)
         k7 = await pg.evaluate("""() => { const P = rot.res.ott.punti, me = R.boats[0], o = rot.barche[0], salva = riv.all.map(f => ({ t: f.t, b: f.b, c: f.c })), segni = riv.segni.slice(), ocs = reg.ocs;
             riv.all = riv.all.filter(f => f.t >= o.taglio.t && f.t <= P[P.length - 1].t).map(f => { const q = rotIstante(P, f.t, q => [q.x, q.y]); return { t: f.t, b: [[q[0], q[1], 0, 0, 2], [q[0] + 500, q[1], 0, 0, 2]], c: [0, -1] }; });
             riv.segni = []; reg.ocs = 0; const finVero = me.fin, tgVero = o.taglio; me.fin = P[P.length - 1].t; o.taglio = { ...tgVero, t: 0 }; const giriVeri = o.giri; o.giri = rot.res.ott.lati.slice(0, -1).map(t => ({ t }));   // i giri di boa della traccia costruita sono quelli della rotta ottimale

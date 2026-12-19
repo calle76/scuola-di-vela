@@ -58,7 +58,7 @@ async def main():
                 await pg.keyboard.press("b"); await pg.wait_for_timeout(50)
                 l5 = await pg.evaluate(MISURA)  # L5: B fuori dalla rotta ottimale (schermata finale) non fa niente
                 if l5["larga"] or not l5["barra"]: falli.append(f"R{k+1} {seme}: L5 B fuori dalla rotta ha nascosto la barra")
-                await pg.click("#finRot"); await pg.wait_for_timeout(150)
+                await pg.click("#finRot"); await pg.wait_for_function("() => rot.on", timeout=180000); await pg.wait_for_timeout(150)
                 f = await pg.evaluate(FILI); righe += 1
                 if f["n"] < 1: falli.append(f"R{k+1} {seme}: L1 nessun filo")
                 if f["scarto"] > 0.05 or f["istanti"] > 1e-6: falli.append(f"R{k+1} {seme}: L1 estremi del filo lontani {f['scarto']:.3f} m dalla posizione allo stesso istante (o istante non a minuto pieno: {f['istanti']})")

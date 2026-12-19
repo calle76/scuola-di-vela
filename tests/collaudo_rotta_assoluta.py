@@ -66,7 +66,7 @@ async def main():
                 print(f"  {m['chiave']}: P2 dx {m['dx']}, estremità al vento {30 * m['alVentoImp']:+d}, boa 1 dai 7 punti {m['cand']}", flush=True); continue
             vis = await pg.evaluate("() => { const b = document.getElementById('finRot'); return !b.hidden && b.offsetParent !== null; }")
             if not vis: falli.append(f"R{k+1} seme {seme}: pulsante Rotta ottimale non visibile"); continue
-            await pg.click("#finRot"); await pg.wait_for_timeout(100)
+            await pg.click("#finRot"); await pg.wait_for_function("() => rot.on", timeout=180000); await pg.wait_for_timeout(100)
             chiave = f"{seme}-{k}-{storta}"
             v = await pg.evaluate(VERDE)
             if RIF: salva[chiave] = hashlib.sha1((v or "").encode()).hexdigest(); print(f"  {chiave}: verde salvata", flush=True)

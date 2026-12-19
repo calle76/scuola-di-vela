@@ -17,7 +17,7 @@ def leggi(fs):
         print(f"   S4 boe girate male: nuova {sum(not p['giro'] for p, q, x in T)}, vecchia {sum(not q['giro'] for p, q, x in T)} su {len(T)}; S5 passaggi sopra la boa appena girata: nuova {sum(p['sopra'][0] for p, q, x in T)}, vecchia {sum(q['sopra'][0] for p, q, x in T)} su {sum(p['sopra'][1] for p, q, x in T)} giri")
         d = sorted(p["t"] - q["t"] for p, q, x in T); print(f"   S6 nuova piu' lenta della vecchia di oltre 5 s: {sum(v > 5 for v in d)} su {len(d)}, la peggiore {d[-1]:+.1f} s; mediana {st.median(d):+.1f} s ({st.median((p['t'] / q['t'] - 1) * 100 for p, q, x in T):+.2f}%), la migliore {d[0]:+.1f} s")
         print(f"   S7 tempo di calcolo nuova/vecchia, mediana {st.median(p['ms'] / max(1, q['ms']) for p, q, x in T):.2f}; nuova {st.median(p['ms'] for p, q, x in T):.0f} ms, la piu' lunga {max(p['ms'] for p, q, x in T)} ms")
-    A = [x for x in X if x["fin"]]; c = [x for x in A if x["V"]["Fn"] is None or x["V"]["Fn"]["t"] - x["fin"] > 0.01 * x["fin"]]; print(f"S3 Fiocco, rotta piu' lenta della barca guidata o mancante: {len(c)} su {len(A)} arrivate")
+    A = [x for x in X if x["fin"]]; c = [x for x in A if x["V"]["Fn"] is None or x["V"]["Fn"]["t"] - (x["fin"] - x["pen"]) > 0.01 * (x["fin"] - x["pen"])]; print(f"S3 Fiocco, rotta piu' lenta della barca guidata o mancante: {len(c)} su {len(A)} arrivate")
 if "--leggi" in sys.argv: leggi(sys.argv[sys.argv.index("--leggi") + 1:])
 elif "settori" not in (G["GIOCO"] / "js/rotta.js").read_text(): print("gioco senza la correzione: niente da misurare")
 else: asyncio.run(G["corri"](*(int(x) for x in sys.argv[sys.argv.index("--semi") + 1].split("-"))))

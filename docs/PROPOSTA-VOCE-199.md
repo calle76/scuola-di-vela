@@ -26,3 +26,21 @@
 | S7 | Tempo di calcolo, mediana | non più di oggi |
 | S8 | Arrivi, penalità e posizioni delle regate | identici (la rotta si calcola a regata finita) |
 | S9 | Collaudi di rotta, Coach e moviola | verdi, o cambiati e dichiarati |
+
+## Prima misura, strisce di 5 m (giro 50528716127, semi 301-340, 400 regate; collaudi 50528719475 verdi)
+
+| # | Deriva | Fiocco | |
+| --- | --- | --- | --- |
+| S1 | 22 su 400 (5,5%) | 3 su 400 (0,8%) | **no** |
+| S2 | 137 (34,2%) | 148 (37,0%) | sì |
+| S3 | non misurato | 0 su 285 | sì |
+| S4 | 0 boe girate male | 0 | sì |
+| S5 | 0, vecchia 87 su 1600 giri | 0, vecchia 96 | sì |
+| S6 | 12 su 400, la peggiore +13,2 s | 6 su 400, +19,3 s | **no** |
+| S7 | 0,49 | 0,53 | sì |
+
+Mediana: rotta 20 s più veloce della vecchia (2%). Non pubblicata: prima una variante.
+
+**Variante, scelta su cinque dei casi falliti** (307, 312, 314, 320, 321; si perdono 10-17 s quasi sempre nella seconda bolina): strisce di 3, 2,5, 2 e 1 m, confini spostati a ogni passo, passo di 1 e 0,5 s. Con **1 m** la rotta batte la barca a numeri in 5 casi su 5 (da −0,3 a −3,0%). Il calcolo, alleggerito a parità di risultato, dura 1,6-1,9 volte il vecchio (circa 10 s sul PC di Ale).
+
+**S7 tolto, decisione di Ale** (19 dic: «non importa se ci mette un po' a calcolarla, l'importante è che funzioni bene»): il tempo si riporta soltanto. Dal pulsante il calcolo va un lato per volta e scrive a che punto è, così la pagina non resta bloccata. Gli altri criteri e le soglie non cambiano. **Semi di conferma mai guardati: 401-440.**

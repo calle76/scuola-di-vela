@@ -1,5 +1,5 @@
 # Rotta ottimale mai piu' lenta della barca (1.4.50, docs/PROPOSTA-ROTTA-LENTA.md). Cinque regate intere col vento che gira sempre dalla stessa parte, in cui la rotta superava la boa
-# di 200 m o non si trovava. L1 per ogni barca arrivata la rotta c'e' e non e' piu' lenta della barca oltre l'1%; L2 controprova: con la correzione spenta (rot.vicSpento)
+# di 200 m o non si trovava. Dalla 1.4.59 (voce 199) «spenta» vuol dire la ricerca com'era prima della 1.4.50: senza griglia vicino alla boa E a spicchi (rot.vicSpento e rot.settori). L1 per ogni barca arrivata la rotta c'e' e non e' piu' lenta della barca oltre l'1%; L2 controprova: con la correzione spenta (rot.vicSpento)
 # almeno 1 caso sbagliato (in Firefox le stesse regate vanno diversamente: 1 caso contro 6) (altrimenti il collaudo non misura niente); L3 mai piu' lenta di 15 s della rotta di prima (soglia scelta DOPO aver visto i 5-15 s della misura: il criterio V3 della proposta, 5 s, non e' passato; i casi 14 e 101 sono fra i peggiori); L5 boe girate dal lato giusto; L4 nessun errore di pagina. (BROWSER=firefox)
 import json, os, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent; X = []
