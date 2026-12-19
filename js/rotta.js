@@ -17,7 +17,7 @@
   // abbattuta 0,0 s: 1 s è un minimo nostro perché la rotta non cambi mure a ogni passo); SCARSO 6°; settori di 2° (§2 D); passo 1 s.
   // ======================================================================
   const ROT_REG = 0.5, ROT_DT = 1, T_VIR = 2, T_ABB = 1, ROT_SETT = 2, ROT_BOA = 2, ROT_LATO_MAX = 900, ROT_TMAX = 1800, SCARSO = 6, ROT_RAFF = 1.12;
-  const rot = { reg: [], barche: [], acc: 0, res: null, on: false, spento: false, giroLibero: false, laySenno: true }; /* giroLibero (voce 50): true spegne il controllo del lato della boa (spento nella 1.3.23, acceso dalla 1.3.24 quando R1-R3 sono passati su semi nuovi) */
+  const rot = { reg: [], barche: [], acc: 0, res: null, on: false, spento: false, giroLibero: false, laySenno: true, vicSpento: false }; /* giroLibero (voce 50): true spegne il controllo del lato della boa (spento nella 1.3.23, acceso dalla 1.3.24 quando R1-R3 sono passati su semi nuovi) */
 
   // ---- registrazione ----
   function rotReset(){ rot.reg = []; rot.pre = []; rot.accPre = 1e9; /* 1.4.3 (oss. 160) */ rot.barche = R ? R.boats.map(() => ({ taglio: null, giri: [] })) : []; rot.acc = 1e9; rot.res = null; rot.on = false; rot.calc = false; }

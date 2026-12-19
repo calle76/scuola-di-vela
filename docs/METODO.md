@@ -446,3 +446,6 @@ Un pezzo della misura era caduto scrivendo l'uscita e GitHub l'aveva segnato ver
 
 ## Rileggere la differenza prima di lanciare, non dopo (19 dicembre 2026, voce 114)
 Quattro varianti sono partite con un errore mio (la barca scartava anche con l'altra lontana), visto solo rileggendo la patch successiva. **Applicato:** prima di un lancio di più varianti si rilegge tutta la differenza, ramo per ramo, chiedendosi che cosa fa la barca quando non c'è pericolo.
+
+## «File non trovato» è un controllo non fatto (19 dicembre 2026, 1.4.50)
+La 1.4.50 è uscita col controllore dei nomi rosso: l'avevo lanciato col nome sbagliato, aveva risposto «file non trovato» e non me n'ero accorto; i controlli rossi li ho visti tre push dopo. Nessun effetto sul gioco (un interruttore delle misure letto e mai dichiarato). **Applicato:** prima di un tag si lanciano i controlli veloci con i nomi scritti in `controlli.yml`, e l'esito di `controlli.yml` si legge dopo ogni push, non a fine blocco.
