@@ -1,0 +1,106 @@
+diff --git a/js/regate.js b/js/regate.js
+index 6afcfb6..3dc9f13 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -540,7 +540,7 @@
+       if (Math.hypot(s.x - px, s.y - py) < 12) hold = true;
+     }
+     // prima della partenza: blocco a sé, senza la logica di bolina generale
+-    let pre = false; b.att114 = false; b.ferma114 = false; b.mem114 = false; let st = b.fin !== null ? "arrivata" : b.leg === 0 ? "rientro" : "rotta"; /* 1.4.9 (voce 114, tappa 0): lo stato della guida, solo un'etichetta (st114) */
++    let pre = false; b.frB = false; b.att114 = false; b.ferma114 = false; b.mem114 = false; let st = b.fin !== null ? "arrivata" : b.leg === 0 ? "rientro" : "rotta"; /* 1.4.9 (voce 114, tappa 0): lo stato della guida, solo un'etichetta (st114) */
+     // 1.0.16 (docs/archivio/PROPOSTA-PARTENZE.md): si aspetta quasi fermi da una a due lunghezze dietro la linea e si parte per essere a piena
+     // velocità allo zero (le misure sono nella proposta). Il blocco vale anche dopo lo sparo, finché chi è già partito non ha tagliato;
+     // l'avvicinamento resta alla logica generale, che sa fare i bordi.
+@@ -677,6 +677,7 @@
+     if ((hold && !abbrivio) || irons) sheet = 1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): per prendere abbrivio la vela si regola; con la vela che sbatte la barca dell'1b
+                                                   // non supera 2 nodi (sotto 1,1 m/s), non vira mai e scivolava al traverso per minuti, lontano dalla linea
+     if (V114S && ((b.ferma114 && !b.poggia114) || (b.att114 && s.u * 1.944 > k114("V_ATT", b)))) sheet = 1; /* voce 114 passo 2: in ARRIVO e ATTESA piano, e chi cede frena */
++    if (V114D && b.frB && s.u > U_PIANO) sheet = 1; /* voce 114, boe: chi passa dietro ed e' gia' li' rallenta */
+     if (b.stacca && b.stacca.piano) sheet = 1; /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
+     if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata
+     if (s.heel > 22) sheet = Math.min(1, sheet + 0.2);
+@@ -753,6 +754,36 @@
+     if (rx * wx + ry * wy < 0) return false; /* ancora si avvicinano */
+     return (R.t >= 0 && tackOf(b) !== tackOf(o) ? passaggioScafi(b, desired, o) : passaggio(b, desired, o)) >= 2 * L ? esci("passata") : false;
+   }
++  /* voce 114, boe (docs/PROPOSTA-VOCE-114-BOE.md, «Proposta nuova», via di Ale del 19 dic): fra due barche dirette alla stessa boa, entrate tutte e due nei 40 m e a meno di
++     D_FINE m, chi cede si decide una volta, nell'ordine della giuria (la barca col numero piu' basso per prima), e vale per tutte e due finche' una ha girato o sono oltre
++     D_FINE m (R.copB). Chi cede, dal primo momento in cui la sua rotta passerebbe a meno di 2 lunghezze, passa DIETRO lunghezze dietro la poppa dell'altra e continua
++     fino al giro; rallenta se quel punto e' a meno di una lunghezza. Sotto una lunghezza prevista resta lo scarto di prima, ma la decisione non cambia. Solo Deriva, dopo
++     i primi 30 s. Ipotesi nostre: D_FINE, DIETRO. V114D false: com'era nella 1.4.50 */
++  let V114D = true, V114W = "g"; const D_FINE = 25, DIETRO = 1.5, U_PIANO = 1.2, GIRA_MAX = 45, T_TIENI = 2;
++  /* la boa comune: quella da girare o quella appena girata, entro 40 m da tutte e due (leg 1 = verso marks[0]) */
++  function coppiaBoa(b, o){
++    const i = R.boats.indexOf(b), j = R.boats.indexOf(o), k = Math.min(i, j) + "-" + Math.max(i, j), C = R.copB || (R.copB = {}), M = R.marks, p = R.boats[Math.min(i, j)], q = R.boats[Math.max(i, j)];
++    const va = x => x.fin === null && !x.dnf && !x.S.capsized && x.leg >= 1 && !(R.giri && subordinata(x));
++    if (R.t < 30 || !va(p) || !va(q) || Math.hypot(q.S.x - p.S.x, q.S.y - p.S.y) > D_FINE){ delete C[k]; return null; }
++    const stato = [p.leg, q.leg, tackOf(p), tackOf(q)].join(); if (C[k] && C[k].stato === stato) return C[k]; /* girare la boa, virare o strambare cambia la regola: si decide di nuovo */
++    const boe = x => [x.leg - 1, x.leg - 2].filter(n => n >= 0 && n < M.length).map(n => n === x.leg - 1 ? mkOf(x) : M[n]).filter(m => m && Math.hypot(m.x - x.S.x, m.y - x.S.y) < 40), P = boe(p), Q = boe(q);
++    if (!P.some(m => Q.some(n => Math.hypot(m.x - n.x, m.y - n.y) < 1))){ delete C[k]; return null; }
++    return C[k] = { stato, stessa: p.leg === q.leg, cede: chiCede1516(p, q, true).cede, da: R.t, dietro: false, dir: 0, nd: null, tnd: -1e9 };
++  }
++  /* la prua per passare dietro a o, o null se non serve o non si puo' (si usa lo scarto di prima); b.frB: rallentare */
++  function passaDietro(b, o, c, desired, twd, side, ai){
++    const s = b.S, L = BOAT.length;
++    const lib0 = passaggio(b, desired, o); /* si comincia a cedere sotto 2 lunghezze previste, si smette sopra 3: fra le due si continua */
++    if (lib0 >= (c.dietro ? 3 : 2) * L){ c.dietro = false; c.dir = 0; c.nd = null; return desired; }
++    c.dietro = true;
++    if (V114W === "g" || V114W === "h" || !c.stessa) return null; /* solo la decisione unica: lo scarto e' quello di prima */
++    const px = o.S.x - Math.sin(o.S.h * D2R) * L * (0.5 + DIETRO), py = o.S.y + Math.cos(o.S.h * D2R) * L * (0.5 + DIETRO), dp = Math.hypot(px - s.x, py - s.y);
++    let nd = desired; if (dp < L) b.frB = true; else nd = bearingTo(s, { x: px, y: py });
++    const t2 = norm180(twd - nd), bordo = sgn(norm180(twd - desired)) || side;
++    if (sgn(t2) !== bordo || Math.abs(t2) < ai.up - 2){ nd = Math.abs(t2) < 90 ? twd - bordo * ai.up : desired; b.frB = true; } /* dietro ci si arriverebbe solo con una virata, una strambata o nell'angolo morto: si resta sulle proprie mure e si rallenta */
++    if (Math.abs(norm180(nd - desired)) > GIRA_MAX){ b.frB = false; return null; }
++    return passaggio(b, nd, o) < L ? null : nd;
++  }
+   function cedeAvv1b(b, desired, twd, side, ai){
+     const s = b.S, L = BOAT.length, vx = Math.sin(s.h * D2R) * s.u, vy = -Math.cos(s.h * D2R) * s.u;
+     if (b.virando) return desired; // a virata in corso la si finisce
+@@ -774,10 +805,18 @@
+     }
+     if (b.hp114 && !lontano98) b.hp114 = null; /* 1.4.10: vicino a boa e linea niente memoria */
+     if (b.cm && !lontano98){ if (TOAST_LOG){ R.esM = R.esM || {}; R.esM.vicino = (R.esM.vicino || 0) + 1; } b.cm = null; }
++    if (V114D && b.cm && guarda() && coppiaBoa(b, b.cm.o)) b.cm = null; /* voce 114, boe: alla boa decide la coppia, non la memoria della 1.4.11 */
+     if (b.cm){ if (best && best.o !== b.cm.o){ if (TOAST_LOG){ R.esM = R.esM || {}; R.esM.terza = (R.esM.terza || 0) + 1; } b.cm = null; } else best = { o: b.cm.o, d: Math.hypot(b.cm.o.S.x - s.x, b.cm.o.S.y - s.y), vic: false }; } /* 1.4.11: si continua con la stessa barca, salvo una terza piu' vicina nel tempo */
+     if (!best && b.hp114) best = { o: b.hp114.o, d: Math.hypot(b.hp114.o.S.x - s.x, b.hp114.o.S.y - s.y), vic: false }; /* 1.4.10: chi ha la precedenza continua lo scarto */
++    let cop = null;
++    if (V114D && guarda() && R.t >= 30){ let dm = 1e9;
++      for (const x of R.boats){ if (x === b) continue; const c = coppiaBoa(b, x); if (!c || c.cede !== b) continue; const d = Math.hypot(x.S.x - s.x, x.S.y - s.y); if (d < dm){ dm = d; cop = { o: x, c, d }; } }
++      if (cop && best && best.o !== cop.o){ const c = coppiaBoa(b, best.o); if (!c || c.cede === b) cop = c ? { o: best.o, c, d: best.d } : null; } /* una terza barca piu' urgente fuori dalle coppie: come prima */
++      if (cop){ const nd = passaDietro(b, cop.o, cop.c, desired, twd, side, ai); if (nd !== null){ b.cedeA = cop.c.dietro ? cop.o : null; b.rottaU = null; if (!cop.c.dietro) b.cedeDa = null; return nd; }
++        b.frB = false; best = { o: cop.o, d: cop.d, vic: false }; } }
+     if (!best){ b.cedeA = null; b.rottaU = null; b.cedeDa = null; return desired; }
+-    const o = best.o, devo = b.cm ? true : (guarda() && R.t >= 0 ? chiCede1516(b, o, true) : chiCede(b, o)).cede === b; b.cedeA = devo ? o : null; // 1.3.11: in Deriva anche le regole 15 e 16; 1.3.56: solo dopo lo sparo
++    const cB = V114D && guarda() && R.t >= 30 ? coppiaBoa(b, best.o) : null;
++    const o = best.o, devo = cB ? cB.cede === b : b.cm ? true : (guarda() && R.t >= 0 ? chiCede1516(b, o, true) : chiCede(b, o)).cede === b; b.cedeA = devo ? o : null; // 1.3.11: in Deriva anche le regole 15 e 16; 1.3.56: solo dopo lo sparo
+     // ha la precedenza: tiene la rotta (regole 14 e 16) fino a ULTIMO lunghezze
+     if (devo || (b.hp114 && b.hp114.o !== o)) b.hp114 = null;
+     if (!devo && best.d > ULTIMO * L && !b.hp114){ b.rottaU = null; return desired; }
+@@ -798,19 +837,22 @@
+     /* 1.3.71 (voce 2, caso 81, docs/PROPOSTA-AVVERSARI-DERIVA.md §13.4-13.9): dopo lo sparo, chi cede a una barca con le mure diverse prova gli scarti anche dalla prua che
+        aveva quando lo scarto è cominciato (dal traverso, partendo dalla bolina, poggiava al massimo a 110°) e li giudica con passaggioScafi. Solo fra mure diverse:
+        con le stesse mure le coppie dopo il via crescevano (28 -> 47 su 450 regate) */
+-    const nuova = devo && R.t >= 0 && tackOf(b) !== tackOf(o);
+-    for (const base of nuova ? [rotta, b.cedeH] : [rotta]) for (const da of devo ? SCARTI : SCARTI.slice(0, 3)) for (const dir of [prima, -prima]){
++    const nuova = devo && R.t >= 0 && tackOf(b) !== tackOf(o), tieni = devo && cB ? cB : null;
++    if (tieni && (V114W === "f" || V114W === "h") && tieni.nd !== null && R.t - tieni.tnd < T_TIENI && Math.abs(norm180(twd - tieni.nd)) >= ai.up - 2 && passaggio(b, tieni.nd, o) >= L) return tieni.nd; /* la prua scelta si tiene T_TIENI s */
++    const scelgo = (nd, dir) => { if (tieni){ tieni.dir = dir; tieni.nd = nd; tieni.tnd = R.t; } return nd; }; let dirS = 0;
++    for (const base of nuova ? [rotta, b.cedeH] : [rotta]) for (const da of devo ? SCARTI : SCARTI.slice(0, 3)) for (const dir of tieni && tieni.dir ? [tieni.dir] : [prima, -prima]){ /* voce 114, boe: il lato scelto si tiene finche' dura la coppia */
+       const nd = base + dir * da, t2 = norm180(twd - nd);
+       if (sgn(t2) !== lato || Math.abs(t2) < ai.up - 2 || Math.abs(t2) > 172) continue;
+       if (Math.abs(norm180(twd - rotta)) > 100 && Math.abs(t2) < 90) continue; // chi scende non torna verso la bolina per cedere (osservazione 80)
+       if (s.u < U_ABBRIVIO && Math.abs(t2) < ai.up + 10) continue; // lenta non orza: si pianterebbe (dalla misura: piantate al via)
+       if (boa){ const px = s.x + Math.sin(nd * D2R) * 25, py = s.y - Math.cos(nd * D2R) * 25; if (Math.hypot(px - boa.x, py - boa.y) < Math.hypot(s.x - boa.x, s.y - boa.y) - 10 && (px - boa.x) * boa.ox + (py - boa.y) * boa.oy < 0) continue; } // vicino alla boa non si taglia dalla parte interna
+       const lib = nuova ? passaggioScafi(b, nd) : passaggio(b, nd); /* 1.3.71: due lunghezze libere fra gli scafi, con l'accostata */
+-      if (lib >= 2 * L){ if (V114H && !devo && !b.hp114 && lontano98) b.hp114 = { o, da: R.t }; if (V114M && devo && lontano98 && !b.cm) b.cm = { o, da: R.t }; return nd; } /* 1.4.10 e 1.4.11: comincia la memoria */
+-      if (lib > meglio){ meglio = lib; scelta = nd; }
++      if (lib >= 2 * L){ scelgo(nd, dir); if (V114H && !devo && !b.hp114 && lontano98) b.hp114 = { o, da: R.t }; if (V114M && devo && !cB && lontano98 && !b.cm) b.cm = { o, da: R.t }; return nd; } /* 1.4.10 e 1.4.11: comincia la memoria */
++      if (lib > meglio){ meglio = lib; scelta = nd; dirS = dir; }
+     }
+     if (scelta !== null && V114H && !devo && !b.hp114 && lontano98) b.hp114 = { o, da: R.t };
+-    if (scelta !== null && V114M && devo && lontano98 && !b.cm) b.cm = { o, da: R.t };
++    if (scelta !== null) scelgo(scelta, dirS);
++    if (scelta !== null && V114M && devo && !cB && lontano98 && !b.cm) b.cm = { o, da: R.t };
+     return scelta === null ? desired : scelta;
+   }
+   const GYBE_MIN = 10, SCARTO_MAX = 25; // secondi, ipotesi nostre
