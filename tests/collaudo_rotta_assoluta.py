@@ -81,7 +81,7 @@ async def main():
                 else: await pg.click("#movAss")
                 await pg.wait_for_function("() => __sv.rot.res.ass !== undefined", timeout=60000); await pg.wait_for_timeout(50)
                 scrive = await pg.evaluate("() => __fr.includes('Sto calcolando')")
-                k3 = await pg.evaluate("() => ({ nascosto: document.getElementById('movAss').hidden, testo: document.getElementById('movTit').textContent.includes('Partenza ideale') })")
+                k3 = await pg.evaluate("() => ({ nascosto: document.getElementById('movAss').getAttribute('aria-pressed') === 'true' && rot.vis.ass, testo: document.getElementById('movTit').textContent.includes('Partenza ideale') })")
                 kk.append(dict(lazy=k0["ass"] and k0["btn"], scrive=scrive, dopo=k3["nascosto"] and k3["testo"], ecc=a0["ecc"], come="V" if n % 2 else "pulsante"))
                 m = await pg.evaluate(MISURE, n < 20 and not storta)
                 if m.get("manca"): falli.append(f"{chiave}: rotta in assoluto non calcolata ({m})"); righe.append(dict(chiave=chiave, manca=True)); continue

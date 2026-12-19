@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.60 — Schermata della rotta ottimale: due schede, linee e tratti da scegliere (voce 206, 19 dicembre 2026)
+
+- **Chiesta da Ale:** le tre linee si coprivano e il riquadro col testo copriva più di metà della mappa.
+- **Nella colonna di destra** (al posto degli strumenti, finché la schermata è aperta): due schede, «Rotta ottimale» e «Migliore in assoluto»; pulsanti per accendere e spegnere tu, ottimale, assoluta, fili e layline; tabella dei tratti con il tempo della rotta, il tuo e i secondi persi (una riga scelta mostra solo quel tratto, ingrandito); il Coach. In basso resta la barra della moviola. All'apertura fili e layline sono spenti.
+- **Tasto V:** la prima volta calcola la migliore in assoluto, poi passa da una scheda all'altra. Sulle boe, in questa schermata, solo il nome.
+- **Non cambiano** il calcolo delle rotte, le frasi del Coach e la regata. Nuovo `tests/collaudo_rotta_schermata.py`.
+
 ## 1.4.59 — Rotta ottimale: trova una strada migliore (voce 199, 19 dicembre 2026)
 
 - **Il difetto:** una barca simulata che prova piani di virate a caso batteva la «rotta ottimale» in circa un terzo delle regate, anche con la Deriva. E dopo la boa la rotta poteva passare sopra quella appena girata.

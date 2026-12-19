@@ -17,7 +17,7 @@
   // abbattuta 0,0 s: 1 s è un minimo nostro perché la rotta non cambi mure a ogni passo); SCARSO 6°; strisce di 1 m (1.4.59); passo 1 s.
   // ======================================================================
   const ROT_REG = 0.5, ROT_DT = 1, T_VIR = 2, T_ABB = 1, ROT_SETT = 2, ROT_BOA = 2, ROT_LATO_MAX = 900, ROT_TMAX = 1800, SCARSO = 6, ROT_RAFF = 1.12;
-  const rot = { reg: [], barche: [], acc: 0, res: null, on: false, spento: false, giroLibero: false, laySenno: true, vicSpento: false, calcV: false, calcFine: null, settori: false /* 1.4.59: true = ricerca a spicchi fino alla 1.4.58, controprova */ }; /* giroLibero (voce 50): true spegne il controllo del lato della boa (spento nella 1.3.23, acceso dalla 1.3.24 quando R1-R3 sono passati su semi nuovi) */
+  const rot = { reg: [], barche: [], acc: 0, res: null, on: false, spento: false, giroLibero: false, laySenno: true, vicSpento: false, calcV: false, calcFine: null, vista: "ott", tratto: -1, vis: {}, tracce: null, /* 1.4.60: la scheda aperta, il tratto scelto (-1 = tutta), le linee accese, le tracce da disegnare */ settori: false /* 1.4.59: true = ricerca a spicchi fino alla 1.4.58, controprova */ }; /* giroLibero (voce 50): true spegne il controllo del lato della boa (spento nella 1.3.23, acceso dalla 1.3.24 quando R1-R3 sono passati su semi nuovi) */
 
   // ---- registrazione ----
   function rotReset(){ rot.reg = []; rot.pre = []; rot.accPre = 1e9; /* 1.4.3 (oss. 160) */ rot.barche = R ? R.boats.map(() => ({ taglio: null, giri: [] })) : []; rot.acc = 1e9; rot.res = null; rot.on = false; if (rot.calc) $("movAss").textContent = "Migliore in assoluto (V)"; rot.calc = false; if (rot.calcFine){ rot.calcFine(); rot.calcFine = null; } }
@@ -543,8 +543,8 @@
   function rotApri(){
     if (!R || !R.rotta || riv.on) return;
     if (!rot.res) rotSalva(rotCalcola(0));
-    $("movAss").hidden = !rot.res.ott || rot.res.ass !== undefined; $("movAss").disabled = !!rot.calc; // 1.2.40: la migliore in assoluto solo a richiesta (tasto V), una volta per regata
-    rot.on = true; rot.box = null; rivApri(); $("movTit").textContent = rot.res.testo; coaMostra();
+    $("movAss").disabled = !!rot.calc || rot.res.ass === null; // 1.2.40: la migliore in assoluto solo a richiesta (tasto V), una volta per regata
+    rivApri(); if (!riv.on) return; rot.on = true; $("movTit").textContent = rot.res.testo; coaMostra(); rotPannello(!!rot.res.ott);
     $("movLargo").hidden = !rot.res.ott; rotLargo(false);
   }
   // 1.2.40 (Ale, 15 novembre: «si potrebbe avere anche un tasto "vuoi la rotta" e si evita di aspettare»): il calcolo costa 3-4 s, quindi parte solo
@@ -555,23 +555,67 @@
     const r = rot.res, ASS = "Migliore in assoluto (V)"; rot.calc = true; $("movAss").disabled = true; $("movAss").textContent = "Sto calcolando…"; // 1.2.41: anche sul pulsante, perché con B il commento è nascosto
     r.testo = $("movTit").textContent = "Sto calcolando la migliore in assoluto: anche mezzo minuto…"; // nel testo della rotta: la moviola lo riscrive a ogni fotogramma (rivMostra)
     rotPiano(rotAssolutaG(), (n, di) => { if (rot.res === r) $("movAss").textContent = `Sto calcolando… ${Math.round(100 * n / di)}%`; }, ass => { $("movAss").textContent = ASS;
-      r.ass = ass; rot.calc = false; rot.box = null;
+      r.ass = ass; rot.calc = false;
       r.testo = rotTesto(r.ott, r.sp) + (r.ass ? "" : " La migliore in assoluto non si può calcolare per questa regata.");
-      $("movAss").hidden = true; $("movAss").disabled = false; if (rot.on) $("movTit").textContent = r.testo; },
+      $("movAss").disabled = !ass; if (rot.on){ $("movTit").textContent = r.testo; rotScheda(ass ? "ass" : "ott"); } },
       () => { $("movAss").textContent = ASS; $("movAss").disabled = false; rot.calc = false; r.testo = rotTesto(r.ott, r.sp); });
   }
+  // ---- schede, linee e tratti (1.4.60, voce 206, docs/PROPOSTA-VOCE-206.md; bozza B scelta da Ale il 19 dicembre 2026) ----
+  function rotAssVai(k){ /* la scheda «Migliore in assoluto» (pulsante o V): la prima volta si calcola */
+    if (!rot.on || !rot.res || !rot.res.ott || rot.calc) return;
+    if (k === "ott" || rot.res.ass) return rotScheda(k);
+    if (rot.res.ass === undefined){ if (rot.largo) rotLargo(false); /* la percentuale sta nella colonna */ rotAssChiedi(); }
+  }
+  function rotPannello(on){ /* apre e chiude la colonna della rotta; chiusa, quella del gioco torna com'era */
+    $("rotPan").hidden = !on; document.querySelector(".panel").classList.toggle("rotta", on); $("movBar").classList.toggle("rotta", on); rot.tracce = null;
+    if (on){ rot.tratto = -1; rot.vis = { tu: true, ott: true, ass: false, fili: false, lay: false }; rotScheda("ott"); }
+  }
+  function rotScheda(k){ rot.vista = k; rot.vis.ott = k === "ott"; rot.vis.ass = k === "ass";
+    $("rotOtt").setAttribute("aria-pressed", k === "ott"); $("movAss").setAttribute("aria-pressed", k === "ass"); const A = rot.res.ass, r = rot.res;
+    if (k === "ass"){ const persa = r.ott.tempo - A.tempo;
+      $("rotNota").textContent = `Partenza ideale: a ${Math.round(LINE_HALF + A.dx)} m dallo spillo, mure a ${A.mure > 0 ? "dritta" : "sinistra"}. Tempi dallo sparo; in partenza ${persa >= 0.5 ? "hai perso " + Math.round(persa) + " s" : "non hai perso niente"}.`; }
+    else $("rotNota").textContent = "Da dove e quando hai tagliato la linea, col senno di poi e senza le altre barche." + (A === null ? " La migliore in assoluto non si può calcolare per questa regata." : "");
+    const T = rotTempi(), som = c => T.some(x => x[c] === null) ? null : T.reduce((s, x) => s + x[c], 0), tempo = s => s === null ? "–" : rivTempo(s);
+    const riga = (j, nome, a, u) => `<tr data-t="${j}"><td><button>${nome}</button></td><td>${tempo(a)}</td><td>${tempo(u)}</td><td>${u === null ? "–" : (Math.round(u - a) ? (u > a ? "+" : "−") : "") + Math.round(Math.abs(u - a)) + " s"}</td></tr>`;
+    $("rotTab").innerHTML = `<tr><th>Tratto</th><th>${k === "ass" ? "Assoluta" : "Ottimale"}</th><th>Tu</th><th>Persi</th></tr>` + riga(-1, "Tutta la regata", som("rif"), som("tu")) + T.map((x, j) => riga(j, x.nome, x.rif, x.tu)).join("");
+    rotAccese();
+  }
+  const rotFini = () => rot.barche[0].giri.map(g => g.t).concat(R.boats[0].fin !== null ? [R.boats[0].fin] : []); /* i tuoi arrivi in fondo a ogni lato, come in rotSpiega */
+  const rotSalto = () => rot.barche[0].taglio.leg - 1; /* lati gia' fatti quando hai tagliato la linea (di solito 0): la migliore in assoluto li ha, la tua tabella no */
+  function rotTempi(){ /* per la scheda aperta, lato per lato: il tempo della rotta e il tuo; quella assoluta e' contata dallo sparo */
+    const L = rot.res.sp.lati, A = rot.res.ass, ass = rot.vista === "ass", fini = rotFini(), conta = {}, sa = rotSalto();
+    return L.map((x, j) => { const ce = L.filter(y => y.nome === x.nome).length > 1, n = conta[x.nome] = (conta[x.nome] || 0) + 1;
+      return { nome: x.nome + (ce ? " " + n : ""), rif: ass ? A.lati[j + sa] - (j + sa ? A.lati[j + sa - 1] : 0) : x.ott, tu: ass && !j && !sa ? (fini.length ? fini[0] : null) : x.tu }; });
+  }
+  function rotAccese(){ /* pulsanti e righe secondo lo stato, e tracce da rifare */
+    rot.tracce = null;
+    for (const b of $("rotLin").children){ b.setAttribute("aria-pressed", !!rot.vis[b.dataset.l]); if (b.dataset.l === "ass") b.disabled = !rot.res.ass; }
+    for (const r of $("rotTab").querySelectorAll("tr[data-t]")) r.classList.toggle("on", +r.dataset.t === rot.tratto);
+  }
+  function rotTracce(){ /* le linee accese, tagliate sul tratto scelto: { tu, ott, ass: [{t, x, y}] } */
+    if (rot.tracce) return rot.tracce;
+    const out = {}, j = rot.tratto, fini = rotFini(), sa = rotSalto();
+    for (const k of ["ass", "ott", "tu"]) if (rot.vis[k]){
+      const tu = k === "tu", A = tu ? null : rot.res[k], P = tu ? riv.all.map(f => ({ t: f.t, x: f.b[0][0], y: f.b[0][1] })) : A.punti, F = tu ? fini : k === "ass" ? A.lati.slice(sa) : A.lati;
+      const da = j > 0 ? F[j - 1] : tu ? (rot.vista === "ass" && !sa ? 0 : rot.barche[0].taglio.t) : k === "ass" && sa ? A.lati[sa - 1] : A.t0, a = j < 0 ? F[F.length - 1] : F[j];
+      out[k] = P.filter(q => q.t >= da - 1e-9 && q.t <= a + 1e-9); }
+    return rot.tracce = out;
+  }
+  $("rotOtt").onclick = e => { rotAssVai("ott"); if (e.detail) $("movPlay").focus(); };
+  $("rotLin").onclick = e => { const b = e.target.closest("button[data-l]"); if (!b || !rot.on) return; rot.vis[b.dataset.l] = !rot.vis[b.dataset.l]; rotAccese(); if (e.detail) $("movPlay").focus(); }; /* col mouse il fuoco torna su Pausa: lo spazio resta la pausa */
+  $("rotTab").onclick = e => { const r = e.target.closest("tr[data-t]"); if (!r || !rot.on) return; rot.tratto = +r.dataset.t; rotAccese(); if (e.detail) $("movPlay").focus(); };
   // 1.2.32 (docs/PROPOSTA-ROTTA-LEGGIBILE.md): la barra laterale del gioco si nasconde (pulsante o B) e la mappa prende tutta la finestra;
   // torna sempre quando la rotta ottimale si chiude (rivChiudi)
   function rotLargo(on){
     rot.largo = !!on; document.querySelector(".layout").classList.toggle("largo", rot.largo);
-    $("movLargo").textContent = rot.largo ? "Rimetti testo e barra (B)" : "Allarga la mappa (B)"; // 1.2.41: con B si toglie anche il commento
+    $("movLargo").textContent = rot.largo ? "Rimetti testo e barra (B)" : "Allarga (B)"; // 1.2.41: con B si toglie anche il commento
     dispatchEvent(new Event("resize"));
   }
   // 1.2.32: il filo dello stesso istante, ogni ROT_FILO s dal tuo taglio della linea, finché esistono tutte e due le rotte
   const ROT_FILO = 60; // secondi, scelta nostra di sola grafica
-  function rotFili(){
-    if (!rot.res || !rot.res.ott) return [];
-    const P = rot.res.ott.punti, tu = riv.all.filter(f => f.t >= rot.barche[0].taglio.t), out = [];
+  function rotFili(k = "ott"){ /* k: 1.4.60, anche con la migliore in assoluto (dallo sparo) */
+    if (!rot.res || !rot.res[k]) return [];
+    const P = rot.res[k].punti, tu = riv.all.filter(f => f.t >= (k === "ott" ? rot.barche[0].taglio.t : 0)), out = [];
     if (!tu.length) return out;
     const fine = Math.min(P[P.length - 1].t, tu[tu.length - 1].t);
     for (let s = P[0].t + ROT_FILO; s <= fine; s += ROT_FILO){
@@ -579,6 +623,10 @@
       if (q && f) out.push({ s: s - P[0].t, v: { x: q[0], y: q[1], t: s }, b: { x: f[0], y: f[1], t: s } });
     }
     return out;
+  }
+  function rotFiliVisti(){ /* quelli da disegnare: le due linee accese, e l'istante dentro il tratto scelto per tutte e due */
+    const T = rotTracce(), a = T[rot.vista], b = T.tu; if (!rot.vis.fili || !a || !b || !a.length || !b.length) return [];
+    const da = Math.max(a[0].t, b[0].t), fine = Math.min(a[a.length - 1].t, b[b.length - 1].t); return rotFili(rot.vista).filter(F => F.v.t >= da && F.v.t <= fine);
   }
   // la posizione all'istante T fra i due punti vicini (i punti della rotta ottimale sono circa uno al secondo: senza, il filo univa istanti diversi fino a 1 s)
   function rotIstante(A, T, xy){
@@ -590,38 +638,33 @@
   function rotEtichette(v){ // il tempo accanto al punto verde di ogni filo, in coordinate schermo
     if (!rot.on || !riv.on || !rot.res || !rot.res.ott) return;
     ctx.save(); ctx.font = font(600, 11); ctx.textAlign = "left"; ctx.textBaseline = "middle";
-    for (const F of rotFili()){ const [x, y] = toScreen(v, F.v.x, F.v.y), m = Math.round(F.s / 60) + ":00";
-      ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillText(m, x + 7, y + 1); ctx.fillStyle = "rgba(170,240,180,1)"; ctx.fillText(m, x + 6, y); }
+    for (const F of rotFiliVisti()){ const [x, y] = toScreen(v, F.v.x, F.v.y), m = Math.round(F.s / 60) + ":00";
+      ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillText(m, x + 7, y + 1); ctx.fillStyle = rot.vista === "ass" ? "rgba(230,195,255,1)" : "rgba(170,240,180,1)"; ctx.fillText(m, x + 6, y); }
     ctx.restore();
   }
   function rotVista(){ // la vista dall'alto, nord in su, che contiene campo e tracce, sopra la barra della moviola; null se la rotta non è aperta
     if (!rot.on || !riv.on || !rot.res || !rot.res.ott) return null;
-    if (!rot.box){ const P = rot.res.ott.punti.concat(rot.res.ass ? rot.res.ass.punti : []).map(q => [q.x, q.y]).concat(riv.all.map(f => [f.b[0][0], f.b[0][1]]), R.marks.map(m => [m.x, m.y]), [[R.pin.x, R.pin.y], [R.cb.x, R.cb.y]]);
-      const xs = P.map(p => p[0]), ys = P.map(p => p[1]); rot.box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
-    const [x0, y0, x1, y1] = rot.box, alto = H - $("movBar").offsetHeight - 50, /* 1.2.41: senza orologio in alto, la mappa parte da 20 px invece che da 90 */ ppm = Math.min((W - 60) / Math.max(10, x1 - x0), (alto - 40) / Math.max(10, y1 - y0));
+    const T = rotTracce(); let P = [].concat(...Object.values(T)); if (rot.tratto < 0 || !P.length) P = P.concat(R.marks, [R.pin, R.cb]);
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of P){ if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x; if (q.y < y0) y0 = q.y; if (q.y > y1) y1 = q.y; }
+    const alto = H - $("movBar").offsetHeight - 50, /* 1.2.41: senza orologio in alto, la mappa parte da 20 px invece che da 90 */ ppm = Math.min((W - Math.min(300, W * 0.35)) / Math.max(10, x1 - x0), (alto - 50) / Math.max(10, y1 - y0)); /* 1.4.60: ai lati il posto per i nomi delle boe */
     return { ppm, rot: 0, cx: W / 2 + (S.x - (x0 + x1) / 2) * ppm, cy: 20 + alto / 2 + (S.y - (y0 + y1) / 2) * ppm };
   }
-  function rotDisegna(v){ // sopra la regata, mentre la moviola è aperta dalla rotta ottimale
+  const ROT_COL = { tu: "rgba(80,150,255,", ott: "rgba(60,200,90,", ass: "rgba(200,120,255," };
+  function rotDisegna(v){ // sopra la regata, mentre la moviola è aperta dalla rotta ottimale; 1.4.60: solo le linee accese, nel tratto scelto
     if (!rot.on || !riv.on || !rot.res || !rot.res.ott) return;
-    const P = rot.res.ott.punti, T = rivT0() + riv.pos, lw = Math.max(0.25, 1.6 / v.ppm);
-    const A = rot.res.ass; // 1.2.40: la migliore in assoluto, viola, sotto le altre; segno nel punto ideale della linea e freccia della direzione
-    if (A){ const VI = "rgba(200,120,255,", Q = A.punti, pt = (x, y, r) => { ctx.fillStyle = VI + "1)"; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
-      ctx.lineWidth = lw; ctx.strokeStyle = VI + ".9)"; ctx.beginPath(); Q.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.stroke();
-      for (let s = 30; s < Q[Q.length - 1].t; s += 30){ const q = rotIstante(Q, s, q => [q.x, q.y]); if (q) pt(q[0], q[1], 2.2 * lw); }
-      const o = Q[0], L = 12, ux = Math.sin(A.dir), uy = -Math.cos(A.dir), ex = o.x + ux * L, ey = o.y + uy * L;
-      pt(o.x, o.y, 4.5 * lw); ctx.lineWidth = 2 * lw; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(ex, ey);
-      ctx.moveTo(ex - ux * 4 + uy * 3, ey - uy * 4 - ux * 3); ctx.lineTo(ex, ey); ctx.lineTo(ex - ux * 4 - uy * 3, ey - uy * 4 + ux * 3); ctx.stroke(); }
-    ctx.lineWidth = lw; ctx.strokeStyle = "rgba(60,200,90,.9)"; ctx.beginPath(); P.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.stroke();
-    const tu = riv.all.filter(f => f.t >= rot.barche[0].taglio.t); ctx.strokeStyle = "rgba(80,150,255,.85)"; ctx.beginPath(); tu.forEach((f, i) => i ? ctx.lineTo(f.b[0][0], f.b[0][1]) : ctx.moveTo(f.b[0][0], f.b[0][1])); ctx.stroke();
+    const T = rivT0() + riv.pos, lw = Math.max(0.2, 2.2 / v.ppm), Q = rotTracce();
     const punto = (x, y, r, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
-    for (let s = P[0].t + 30; s < P[P.length - 1].t; s += 30){ const q = rotIstante(P, s, q => [q.x, q.y]); if (q) punto(q[0], q[1], 2.2 * lw, "rgba(60,200,90,1)"); const f = rotIstante(tu, s, f => f.b[0]); if (f) punto(f[0], f[1], 2.2 * lw, "rgba(80,150,255,1)"); } // 1.2.32: all'istante esatto, come i fili
-    { const mk = R.marks[0], w = rotVento(mk.x, mk.y, rotRaffiche(Math.max(rot.reg[0].t, Math.min(T, rot.reg[rot.reg.length - 1].t)))), L = R.up * 1.3; // le layline col vento di adesso (layDir, come in acqua)
-      ctx.strokeStyle = "rgba(255,230,120,.8)"; ctx.setLineDash([3 * lw, 3 * lw]);
+    if (rot.vis.lay){ const mk = R.marks[0], w = rotVento(mk.x, mk.y, rotRaffiche(Math.max(rot.reg[0].t, Math.min(T, rot.reg[rot.reg.length - 1].t)))), L = R.up * 1.3; // le layline col vento di adesso (layDir, come in acqua)
+      ctx.lineWidth = lw * 0.7; ctx.strokeStyle = "rgba(255,230,120,.8)"; ctx.setLineDash([3 * lw, 3 * lw]);
       for (const dd of layDir(w)){ const d = dd * D2R; ctx.beginPath(); ctx.moveTo(mk.x, mk.y); ctx.lineTo(mk.x + Math.sin(d) * L, mk.y - Math.cos(d) * L); ctx.stroke(); }
       ctx.setLineDash([]); }
-    ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = lw * 0.9; // 1.2.32: i fili dello stesso istante
-    for (const F of rotFili()){ ctx.beginPath(); ctx.moveTo(F.v.x, F.v.y); ctx.lineTo(F.b.x, F.b.y); ctx.stroke(); }
-    ctx.lineWidth = lw;
-    if (T >= P[0].t){ const q = P.find(q => q.t >= T) || P[P.length - 1]; punto(q.x, q.y, 4 * lw, "rgba(60,200,90,.6)"); } // dove saresti adesso con la rotta ottimale
+    for (const k of ["ass", "ott", "tu"]){ const P = Q[k]; if (!P || !P.length) continue;
+      ctx.lineWidth = lw; ctx.strokeStyle = ROT_COL[k] + ".95)"; ctx.beginPath(); P.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.stroke();
+      punto(P[0].x, P[0].y, 2.6 * lw, ROT_COL[k] + "1)"); /* l'inizio */
+      if (k === "ass" && rot.tratto < 1){ const A = rot.res.ass, o = P[0], L = 22 / v.ppm, ux = Math.sin(A.dir), uy = -Math.cos(A.dir), ex = o.x + ux * L, ey = o.y + uy * L, a = L / 3; /* 1.2.40: il punto ideale della linea e la direzione */
+        ctx.lineWidth = 2 * lw; ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(ex, ey); ctx.moveTo(ex - ux * a + uy * a, ey - uy * a - ux * a); ctx.lineTo(ex, ey); ctx.lineTo(ex - ux * a - uy * a, ey - uy * a + ux * a); ctx.stroke(); }
+      if (k !== "tu" && T >= P[0].t && T <= P[P.length - 1].t){ const q = rotIstante(P, T, q => [q.x, q.y]); if (q) punto(q[0], q[1], 3.2 * lw, ROT_COL[k] + ".7)"); } } // dove saresti adesso con quella rotta
+    ctx.lineWidth = lw * 0.5; // 1.2.32: i fili dello stesso istante
+    for (const F of rotFiliVisti()){ ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.beginPath(); ctx.moveTo(F.v.x, F.v.y); ctx.lineTo(F.b.x, F.b.y); ctx.stroke(); punto(F.v.x, F.v.y, 1.8 * lw, ROT_COL[rot.vista] + "1)"); punto(F.b.x, F.b.y, 1.8 * lw, ROT_COL.tu + "1)"); }
   }
   $("finRot").onclick = rotChiedi;

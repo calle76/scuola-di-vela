@@ -223,6 +223,7 @@ TESTS=(
     "collaudo_rotta_lenta.py (rotta ottimale mai più lenta della barca, 1.4.50)|py|chiaro|0||collaudo_rotta_lenta.py"
     "collaudo_rotta_fiocco.py (rotta ottimale e layline della barca a due, 1.4.58)|py|chiaro|0||collaudo_rotta_fiocco.py"
     "collaudo_rotta_pulsante.py (pulsante Rotta ottimale col calcolo a pezzi, 1.4.59)|py|chiaro|0||collaudo_rotta_pulsante.py"
+    "collaudo_rotta_schermata.py (schede, linee e tratti della rotta ottimale, 1.4.60)|py|chiaro|0||collaudo_rotta_schermata.py"
     "collaudo_layline.py (torneo lungo, voce 66c)|py|chiaro|1||collaudo_layline.py --lungo"
     "collaudo_pannello.py (1360x768)|py|chiaro|0||collaudo_pannello.py 1360 768"
     "collaudo_fasce.py|py|chiaro|0||collaudo_fasce.py"

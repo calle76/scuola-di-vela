@@ -19,3 +19,4 @@ Riordino deciso con Ale («mettere tutto in fila o in archivio»): voci ferme, l
 | 144 | **Lacune della giuria trovate dal banco (139c)** (casi 146 e 147): provata il 4 dic e non entrata; **Ale (4 dic): la lascia così**, resta l'idea per riprovare (la manovra dopo la quale le rotte vanno a collisione; scena del 146 da rifare) | `PROPOSTA-VOCE-144.md` «Esito» | Opus |
 | 196 | **Rivali misti, mai tutti uguali** (oss. 166): chiusa il 18 dic con la 1.4.44 (sempre 2-3 esperti su 5, 1-2 su 3) | `PROPOSTA-ALLENAMENTO-MISTI.md`, `CHANGELOG.md` 1.4.44 | Sonnet |
 | 199 | **Rotta ottimale: non sempre la migliore, e sopra la boa appena girata**: chiusa il 19 dic con la 1.4.59 (strisce di 1 m: 0 casi su 400) | `PROPOSTA-VOCE-199.md`, `CHANGELOG.md` 1.4.59 | Opus |
+| 206 | **Schermata della rotta ottimale più leggibile**: chiusa il 19 dic con la 1.4.60 (bozza B: due schede, linee e tratti nella colonna di destra) | `PROPOSTA-VOCE-206.md`, `CHANGELOG.md` 1.4.60 | Opus |

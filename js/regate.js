@@ -3146,9 +3146,10 @@
     ctx.font = font(700, 13);
     { // 1.2.41: la scritta della boa va dalla parte opposta al centro del campo (linea e boe), così non copre la boa né le tracce che la girano (Ale, 15 nov 2026)
       const tb = ctx.textBaseline, C = [R.pin, R.cb, ...(R.canc ? boeFisiche().map(e => e[1]) : R.marks)].map(q => toScreen(v, q.x, q.y)), cx = C.reduce((a, q) => a + q[0], 0) / C.length, cy = C.reduce((a, q) => a + q[1], 0) / C.length;
+      const lasc = l => rot.on && riv.on ? "" : " · lasciala a " + l; /* 1.4.60: nella rotta ottimale solo il nome, la scritta lunga usciva dalla mappa */
       (R.canc ? boeFisiche().map(e => e[1]) : R.marks).forEach((mk, k) => { const [gx, gy] = toScreen(v, mk.x, mk.y), d = Math.hypot(gx - cx, gy - cy) || 1, ux = (gx - cx) / d, uy = (gy - cy) / d;
         ctx.fillStyle = "#fff"; ctx.textAlign = ux > 0.35 ? "left" : ux < -0.35 ? "right" : "center"; ctx.textBaseline = uy > 0.35 ? "top" : uy < -0.35 ? "bottom" : "middle";
-        ctx.fillText(R.tri ? "Boa " + (k + 1) + " · lasciala a sinistra" : R.canc && k >= 2 ? (mk.sb ? "Cancello · lasciala a destra" : "Cancello · lasciala a sinistra") : k ? "Boa di disimpegno · lasciala a sinistra" : "Boa di bolina · lasciala a sinistra", gx + ux * 16, gy + uy * 16); });
+        ctx.fillText((R.tri ? "Boa " + (k + 1) : R.canc && k >= 2 ? "Cancello" : k ? "Boa di disimpegno" : "Boa di bolina") + lasc(R.canc && k >= 2 && mk.sb ? "destra" : "sinistra"), gx + ux * 16, gy + uy * 16); });
       ctx.textBaseline = tb; }
     if (!(rot.on && riv.on)) drawOrologio(R.boats[0], ranking()); // 1.2.41: nella rotta ottimale niente orologio sopra la mappa (Ale, 15 nov 2026)
     ctx.restore();

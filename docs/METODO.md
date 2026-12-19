@@ -482,3 +482,6 @@ La rotta del Fiocco non era mai più lenta della barca guidata, ma quella barca 
 
 ## Un calcolo fatto a pezzi trova il gioco cambiato (19 dicembre 2026, 1.4.59)
 Dividere il calcolo della rotta per non bloccare la pagina ha aperto due casi nuovi: il giocatore che intanto va altrove (vento e barca non sono più quelli) e un errore che lascia il pulsante spento. Li ha visti il revisore, non le 400 regate. **Applicato:** ogni lavoro che dura più di un istante ha nel collaudo tre prove in più: lasciato a metà, rifatto subito, finito con un errore.
+
+## Dopo un ritocco si riguarda l'immagine (19 dicembre 2026, 1.4.60)
+Mettere i pulsanti della moviola su una riga ha allargato il riquadro fin sopra uno strumento: tutti i collaudi erano verdi, l'ha mostrato la foto. **Applicato:** ogni ritocco di grafica, anche di una riga, si chiude con una foto nuova; e il difetto visto diventa un controllo.
