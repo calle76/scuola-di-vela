@@ -1,0 +1,119 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index c37b235..a1fb36a 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,14 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.54 — Fiocco (prova): in virata la barca non salta più da un lato all'altro (19 dicembre 2026)
++
++- **Il difetto (voce 200):** quando in virata il vento passava dall'altra parte, lo sbandamento cambiava lato in un istante (fino a 43,6° in un passo) e il peso dell'equipaggio cambiava bordo da solo.
++- **La correzione, solo nella barca a due** (decisione di Ale: la Deriva nel gioco nuovo, dove tutto è da tarare): la barca resta sbandata com'era e l'equipaggio passa da un bordo all'altro in 0,8 s, come nel disegno.
++- **Secondo difetto, trovato provando:** l'equipaggio si sporgeva guardando solo la spinta delle vele, quindi a 45° di sbandamento rientrava. Ora fra 8 e 20° si sporge del tutto (ipotesi nostra, scelta dopo le prove).
++- **Misurato** (`tests/fisica/fiocco_sbandamento.js`): salto al più 0,2° (soglia 1). Scuffie in virata: griglia S1 7 su 1296 (0,5%, soglia 1%; prima 1), griglia severa S2 34 (prima 119), griglia nuova mai usata per scegliere 41 (prima 35).
++- **Velocità minima in virata:** 52-73% (prima 49-73%): non si avvicina al 42-53% del 470 vero.
++
+ ## 1.4.53 — Fiocco (prova): al traverso col vento forte non corre più troppo (19 dicembre 2026)
+ 
+ - **Il difetto:** al traverso la barca a due faceva 13,7 nodi con 8 m/s di vento e 18,2 con 10; i calcoli pubblicati per il 470 (F4) dicono 10,8 e 11,6.
+diff --git a/js/disegno.js b/js/disegno.js
+index 53fc69b..7060375 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -557,7 +557,7 @@
+     if (S.capsized){ drawCapsized(t); ctx.restore(); return; }
+     const wv = waveTilt(S.x, S.y, S.h, S.u);
+     ctx.scale(1 + wv.heave, 1 + wv.heave); // sulla cresta la barca è un filo più vicina
+-    const lee = S.boomSide, sinH = Math.sin(Math.max(-40, Math.min(70, S.heel + lee * wv.roll)) * D2R); // lee: lato verso cui sbanda (se positivo)
++    const lee = S.latoV || S.boomSide, /* 1.4.54: nella barca a due il lato sottovento della fisica, che in poppa piena puo' non essere quello del boma */ sinH = Math.sin(Math.max(-40, Math.min(70, S.heel + lee * wv.roll)) * D2R); // lee: lato verso cui sbanda (se positivo)
+     const hy = -Math.sin(wv.pitch * D2R) * 5.5; // beccheggio: la testa d'albero va avanti e indietro
+     // ombra
+     ctx.fillStyle = "rgba(0,0,0,.18)"; hullPath(0.12 + lee * sinH * 0.9, 0.18 - hy * 0.1); ctx.fill();
+@@ -602,7 +602,7 @@
+     // 1.4.43 (voce 194): e = dove sta fra i due lati, con partenza e arrivo morbidi; ch = quanto e' abbassato (1 in mezzo, sotto il boma): peso un po' indietro, busto
+     // piegato in avanti. Fermo su un lato (e = 1 o -1, ch = 0) la posizione e' quella di prima
+     const vel = velistaDi(S, -S.boomSide), e = vel.c * (1.5 - 0.5 * vel.c * vel.c), ch = 1 - e * e; // lato sopravento: opposto al boma
+-    const av = vel.av || 0, hk = (S.hike || 0) * (1 - ch), hipX = e * (0.5 + 0.14 * hk), hipY = 1.12 + 0.22 * ch - av, shX = hipX + e * (0.12 + 0.72 * hk), shY = 1.0 - 0.08 * hk - 0.12 * ch - av;
++    const av = vel.av || 0, hk = Math.max(0, S.hike || 0) * (1 - ch), hipX = e * (0.5 + 0.14 * hk), hipY = 1.12 + 0.22 * ch - av, shX = hipX + e * (0.12 + 0.72 * hk), shY = 1.0 - 0.08 * hk - 0.12 * ch - av;
+     vel.hipY = hipY; /* per i collaudi (1.4.45) */
+     ctx.strokeStyle = VELISTA.scuro; ctx.lineCap = "round";
+     ctx.lineWidth = 0.11; // gambe (1.0.30: due, piedi uno avanti all'altro nel pozzetto)
+diff --git a/js/fiocco.js b/js/fiocco.js
+index df6d09a..e4a9be7 100644
+--- a/js/fiocco.js
++++ b/js/fiocco.js
+@@ -1,6 +1,6 @@
+ // Scuola di vela, fiocco.js — La barca a due del livello Fiocco (solo nella versione di prova, 1.4.47): i numeri del 470 e il fiocco, sopra il motore della Deriva.
+ // docs/PROPOSTA-FIOCCO-NEL-GIOCO.md (tappa F1) e docs/PROPOSTA-VOCE-193.md (banchi). Il motore e' quello della Deriva: stepFiocco mette per un passo i numeri della barca a due
+-// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci, BOAT.hikeIn (1.4.51), BOAT.quotaRanda e BOAT.riduci (1.4.53), che senza
++// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci, BOAT.hikeIn (1.4.51), BOAT.quotaRanda e BOAT.riduci (1.4.53), BOAT.passaPeso e BOAT.fuori (1.4.54), che senza
+ // fiocco non fanno niente. Senza S.fiocco il gioco usa di qui solo luffBarca (l'angolo morto, uguale a BOAT.luffA0).
+ // Presi dalla Deriva senza cambiarli (ipotesi dichiarate): stabilita' di forma (curva della Deriva per 275 kg), timone (pala e braccio della Deriva, cambia solo Izz),
+ // riduzione della randa col vento (V84, sui 9,1 m2).
+@@ -20,6 +20,8 @@
+       rollI: 450,       // kg·m², inerzia di rollio: quella della Deriva in proporzione alla massa (ipotesi nostra)
+       rollDamp: 900,    // smorzamento del rollio: quello della Deriva in proporzione all'inerzia, 520 · 450 / 260 (ipotesi nostra). 1.4.51: prima era rimasto 520
+       hikeIn: 0.45,     // s, il peso rientra in fretta quando le vele si svuotano (in virata); per uscire resta 0,9 come la Deriva. Ipotesi nostra, 1.4.51 (oss. 173)
++      passaPeso: 0.8,   // s, 1.4.54 (voce 200): l'equipaggio va da un bordo all'altro in questo tempo, lo stesso del velista disegnato (1.4.43)
++      fuori: [8, 20],   // gradi, 1.4.54: sbandando sottovento da 8 a 20 gradi l'equipaggio si sporge del tutto, anche se le vele spingono meno (prima guardava solo quelle e a 45 gradi rientrava). Ipotesi nostra, scelta dopo le prove di sperimentale/voce-200/
+       quotaRanda: 9.1 / 12.7, // 1.4.53: svergolare abbassa il centro velico solo per la quota della randa
+       /* 1.4.53 (F2.0): equipaggio al limite e randa gia' piatta (0,6): non si svergola oltre quanto svergola la randa piatta, si riducono insieme tutte le forze delle due vele,
+          come F4 (power-down) e ORC (area). S.pot = quota di forza rimasta; stesso ritardo dell'appiattimento. Quando la randa non e' piu' piatta la forza torna piena poco a poco (costante di 10 s: 0,15, ipotesi nostra):
+diff --git a/js/gioco.js b/js/gioco.js
+index d25d335..afb63b4 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.53"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.54"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -1050,7 +1050,7 @@
+       backCheck(dt);
+       if (S.heel > BOAT.capsizeAt || S.heel < -45){
+         S.capCause = S.gybeAt !== undefined && simTime - S.gybeAt < 4 ? "gybe" : "heel";
+-        S.capsized = true; S.capAt = simTime; S.indietro = 0; S.capsizes++; regAdd("capsizes"); S.capSide = S.heel > 0 ? S.boomSide : -S.boomSide; S.u = 0; S.vl = 0; S.r = 0; S.heel = 90 * Math.sign(S.heel); S.heelRate = 0;
++        S.capsized = true; S.capAt = simTime; S.indietro = 0; S.capsizes++; regAdd("capsizes"); S.capSide = (S.heel > 0 ? 1 : -1) * (S.latoV || S.boomSide); S.u = 0; S.vl = 0; S.r = 0; S.heel = 90 * Math.sign(S.heel); S.heelRate = 0;
+       }
+     } else {
+       const to = (local.twd + 180) * D2R;
+@@ -1059,7 +1059,7 @@
+         S.righting += dt;
+         if (S.righting > RADD2.t){
+           const side = S.capSide; // al traverso, ferma, vela tutta lascata (RADD2; fino alla 1.0.78 l'1a ripartiva a 60° con 0,3 m/s)
+-          S.capsized = false; S.righting = 0; S.heel = 0; S.heelRate = 0; S.hike = 0.3; S.u = 0;
++          S.capsized = false; S.righting = 0; S.heel = 0; S.heelRate = 0; S.hike = 0.3; if (S.latoV) S.latoV = 0; S.u = 0;
+           S.h = norm360(local.twd + side * RADD2.twa); ctl.sheet = 1; ctl.tiller = 0;
+           S.prevSide = sgn(norm180(local.twd - S.h));
+         }
+diff --git a/js/motore.js b/js/motore.js
+index c3c9a13..1fe4b0d 100644
+--- a/js/motore.js
++++ b/js/motore.js
+@@ -207,6 +207,9 @@ function step(S, C, E, dt){
+   S.vl += (Math.max(-0.8, Math.min(0.8, latTarget)) - S.vl) * Math.min(1, dt * 2);
+   // sbandamento: momento sbandante della vela contro timoniere sporto fuori e forma dello scafo
+   S.heel = S.heel || 0; S.heelRate = S.heelRate || 0; S.hike = S.hike === undefined ? 0.2 : S.hike;
++  if (BOAT.passaPeso){ /* 1.4.54 (voce 200, solo la barca a due): quando il vento passa dall'altra parte cambia il lato sottovento, non la barca: sbandamento e peso cambiano segno (peso negativo: ancora sul bordo vecchio) */
++    if (S.latoV && S.latoV !== leewardSign){ S.heel = -S.heel; S.heelRate = -S.heelRate; S.hike = -S.hike; }
++    S.latoV = leewardSign; }
+   const phi = S.heel * D2R;
+   const zH84 = V84.zH * (BOAT.quotaRanda || 1); /* 1.4.53: nella barca a due si svergola solo la randa (js/fiocco.js) */
+   const mHeel = side * (BOAT.zCE - zH84 * (S.tw84 || 0)) * Math.cos(phi);
+@@ -216,8 +219,9 @@ function step(S, C, E, dt){
+   const f84 = Math.max(V84.flMin, Math.min(1, av84 / (pieno84 * (BOAT.zCE - zH84 * tb84(S.flat)))));
+   let t84 = f84 > V84.flMin + 1e-9 ? tb84(f84) : Math.max(V84.tw, Math.min(1, (BOAT.zCE - av84 / (V84.flMin * pieno84)) / zH84));
+   const k84 = Math.min(1, dt / V84.flTau); if (BOAT.riduci) t84 = BOAT.riduci(S, t84, k84, av84, Math.abs(side) / Math.max(0.3, ch) * (BOAT.zCE - zH84 * S.tw84)); /* 1.4.53: la barca a due riduce tutte le vele insieme */ S.flat += (f84 - S.flat) * k84; S.tw84 += (t84 - S.tw84) * k84;
+-  const hikeTarget = Math.max(0, Math.min(1, (mHeel - V84.k08) / rmMax)); // punta a tenere la barca quasi piatta
+-  S.hike += (hikeTarget - S.hike) * Math.min(1, dt / (BOAT.hikeIn && hikeTarget < S.hike ? BOAT.hikeIn : 0.9)); // il timoniere reagisce con un certo ritardo; hikeIn (1.4.51): rientro piu' svelto, solo la barca a due (js/fiocco.js)
++  const hikeTarget = Math.max(0, Math.min(1, BOAT.fuori ? Math.max((mHeel - V84.k08) / rmMax, (S.heel - BOAT.fuori[0]) / (BOAT.fuori[1] - BOAT.fuori[0])) : (mHeel - V84.k08) / rmMax)); // punta a tenere la barca quasi piatta
++  if (BOAT.passaPeso && S.hike < 0) S.hike = Math.min(0, S.hike + dt * 2 / BOAT.passaPeso); /* 1.4.54: l'equipaggio passa di la' */
++  else S.hike += (hikeTarget - S.hike) * Math.min(1, dt / (BOAT.hikeIn && hikeTarget < S.hike ? BOAT.hikeIn : 0.9)); // il timoniere reagisce con un certo ritardo; hikeIn (1.4.51): rientro piu' svelto, solo la barca a due (js/fiocco.js)
+   const mRight = rmMax * S.hike * Math.cos(phi) + forma84(S.heel);
+   const acc = (mHeel - mRight) / BOAT.rollI - BOAT.rollDamp / BOAT.rollI * S.heelRate;
+   S.heelRate += acc * dt;
