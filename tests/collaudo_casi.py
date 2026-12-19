@@ -3,7 +3,8 @@
 # colpa giusta e la colpa data dal gioco) è salvato in tests/casi_rif.json; il collaudo rilancia il banco e confronta.
 #   K1: nessuna scena «da rifare» (ogni scena ha almeno 14 prove valide su 16: la scena è successa come scritta; è geometria, non giuria).
 #   K2: ogni scena ha lo stesso esito e le stesse colpe del riferimento. Se cambia, la giuria è cambiata: va bene solo se la modifica lo voleva, e
-#       allora si rifà il riferimento (--salva) dicendolo nel CHANGELOG.
+#       allora si rifà il riferimento (--salva) dicendolo nel CHANGELOG. Dalla 1.4.48 la scena c147c, «instabile» sia nel riferimento sia oggi,
+#       si riporta ma non fa cadere (i suoi conti cambiano da un browser all'altro).
 #   K3: le lacune note restano «NON concorda» finché la giuria non le corregge apposta (oggi nessuna). Corrette, ora devono concordare: c30 con la 1.3.96
 #       (voce 138: 43.1(a) per chi cambia mure costretta), c51c con la 1.4.0 (voce 140 C: penalità alla terza barca che ha costretto).
 # Uso: python tests/collaudo_casi.py [--salva] [--da USCITA_DI_BANCO_CASI]   (BROWSER=firefox; RADICE=copia del gioco). Circa 10 minuti sul PC.
@@ -29,7 +30,10 @@ if p.returncode != 0 or not C: falli.append("banco uscito con errore: " + str((p
 rif = json.loads(RIF.read_text(encoding="utf-8"))
 rifare = [k for k, v in oggi.items() if v["esito"] == "da rifare"]
 if rifare: falli.append(f"K1: scene da rifare {rifare}")
-diverse = [k for k in rif if k in oggi and (oggi[k]["esito"], oggi[k]["ok"], oggi[k]["colpe"]) != (rif[k]["esito"], rif[k]["ok"], rif[k]["colpe"])]
+instab = lambda k: k in ("c147c",) and rif[k]["esito"] == oggi[k]["esito"] == "instabile"  # 1.4.48 (voce 195): una scena instabile prima e dopo cambia i conti da un browser all'altro (c147c: 9 e 10 su 16); si riporta, non fa cadere
+for k in rif:
+    if k in oggi and instab(k) and (oggi[k]["ok"], oggi[k]["colpe"]) != (rif[k]["ok"], rif[k]["colpe"]): print(f"  INSTABILE prima e dopo (non conta) {k}: prima {rif[k]['colpe']}, ora {oggi[k]['colpe']}")
+diverse = [k for k in rif if k in oggi and not instab(k) and (oggi[k]["esito"], oggi[k]["ok"], oggi[k]["colpe"]) != (rif[k]["esito"], rif[k]["ok"], rif[k]["colpe"])]
 mancano = [k for k in rif if k not in oggi]
 for k in diverse: print(f"  CAMBIATA {k}: prima {rif[k]['esito']} {rif[k]['colpe']}, ora {oggi[k]['esito']} {oggi[k]['colpe']}")
 if diverse or mancano: falli.append(f"K2: {len(diverse)} scene diverse dal riferimento {diverse}" + (f", mancano {mancano}" if mancano else ""))

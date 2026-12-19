@@ -130,3 +130,5 @@ Altro: errori 0; non arrivati 401 → 404; regola 11 da 86 a 91, regola 16 da 23
 **Cambio:** dopo `SCAD195` = 2 · T15 = 10,4 s il verdetto si decide di nuovo sugli ultimi 5,2 s (ipotesi nostra: più lungo di una virata intera, 90° a 8-10 °/s).
 
 **Criteri, scritti prima della misura** (semi nuovi 197001-197450): scene del revisore 1, 2 e 3, tutte giuste (S1); N5 contatti al più +10%; N7 rovesci almeno −95% sul gioco di oggi (0 non si raggiunge: accettato da Ale per la quarta prova); N2, N3 e `collaudo_giuria_virata` verdi in Chromium e Firefox. Da sapere: il metro N7 interroga l'esonero a ogni passo, e ora la domanda scrive lo stato: 4 regate su 30 cambiano solo per questo (revisore).
+
+**Misura** (giro 50436494975, 450 regate, semi 197001-197450): N5 contatti 337 → 360 (+6,8%, soglia +10%; fra rivali 152 → 161; col pilota 185 → 199); **N7 rovesci 2116 → 105 (−95,0%, soglia −95%: passa di pochissimo)**; S1 sei scene su sei giuste. Altro: errori 0; non arrivati 432 → 444; cambi dell'esonero 8630 → 67563; regate uguali al gioco 157 su 450. N2, N3 e `giuria_virata`: nel giro completo 50436498432.

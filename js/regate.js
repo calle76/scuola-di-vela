@@ -1123,8 +1123,35 @@
   /* 1.3.84 (voce 105, F15 43.1(a)): la 16 non vale se, nel primo campione degli ultimi T15 s (quando chi ha la precedenza aveva la prua h0 con cui si giudica
      la 16), l'altra non si teneva lontana: ha cambiato rotta perche' l'altra non cedeva (regola 14) e la colpa resta a chi doveva cedere. Con l'ultimo campione
      entro G16/2 da h0 si prendeva un istante gia' dentro l'orzata (collaudo_regole_15_16, 16b) */
+  /* voce 195 B (docs/PROPOSTA-VOCE-195.md): l'inizio dell'accostata di chi ha la precedenza, cercato all'indietro nella sua storia: il primo istante del tratto
+     continuo in cui gira a piu' di W195 gradi/s (ipotesi nostra), al piu' T15 s prima. Conta quanto gira, non il verso: con uno zigzag l'inizio e' quello del
+     primo tratto (contatto vero del 29/11, collaudo_giuria_virata V2). Se non sta girando: null. V195B false: come fino alla 1.4.47 */
+  let V195B = true; const W195 = 1, SCAD195 = 2 * T15;
+  function inizio195(K){
+    const q = (K.storiaS || []).concat([[R.t, 0, 0, K.S.h]]); let k = q.length - 1;
+    for (; k > 0 && R.t - q[k - 1][0] <= T15 + 1e-9; k--){
+      const dt = q[k][0] - q[k - 1][0]; if (dt < 1e-6) continue;
+      if (Math.abs(norm180(q[k][3] - q[k - 1][3])) / dt < W195) break;
+    }
+    return k === q.length - 1 ? null : q[k][0];
+  }
   function esonero431a(p){
     if (!V105B || !p || !p.m14) return false;
+    if (V195B){ /* il verdetto si decide una volta, all'inizio dell'accostata, e resta finche' l'accostata e' la stessa: stesso inizio, o un inizio scivolato solo
+       perche' la ricerca si ferma a T15 s. Se per un istante la barca sembra non girare, continua finche' gli ultimi due campioni girano ad almeno W195/2 gradi/s
+       (isteresi, ipotesi nostra: con una sola soglia entrava e usciva di continuo). Dopo SCAD195 s si decide di nuovo: con uno zigzag lungo restava quello vecchio (ipotesi nostra) */
+      const c = inizio195(p.ha), A = p.acc;
+      if (A){
+        const s = p.ha.storiaS || [], n = s.length, w = n >= 2 ? norm180(s[n - 1][3] - s[n - 2][3]) / Math.max(s[n - 1][0] - s[n - 2][0], 1e-6) : 0;
+        if (R.t - A.t <= SCAD195 && (c !== null ? Math.abs(c - A.c) < 1e-6 || (c > A.c && c <= R.t - T15 + PREC_PASSO + 1e-6) : Math.abs(w) >= W195 / 2)) return A.e;
+        p.acc = null;
+      }
+      if (c !== null && p.m14.length){
+        let m = p.m14[0]; for (const z of p.m14) if (z[0] <= c + 1e-6) m = z;
+        p.acc = { c, t: R.t, e: m[0] <= c + PREC_PASSO + 1e-6 && !m[2] }; /* se la memoria della coppia comincia dopo l'inizio dell'accostata non si sa se l'altra si teneva lontana: niente esonero */
+        return p.acc.e;
+      }
+    }
     for (const [t, h, lon] of p.m14) if (R.t - t <= T15 + 1e-9) return !lon;
     return false;
   }
