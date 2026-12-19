@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.54"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.55"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -438,7 +438,7 @@
     const tiles = LV === "fiocco" ? `<div class="tiles">
         <section class="tile"><div><div class="part-head"><h2>Fiocco</h2><span>in prova</span></div><div class="items"><button class="item wide free" id="goFreeF"><span class="num">⛵</span><span class="title">Naviga con randa e fiocco</span><span></span><span class="desc">La barca a due, con le tre boe della navigazione libera.</span></button></div>
           <p class="liv-nota"><kbd>E</kbd> cazza e <kbd>D</kbd> lasca il fiocco: il fiocco automatico si spegne. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi. <kbd>C</kbd> tenuto premuto mette il fiocco a collo: se resti fermo con la prua nel vento ti fa uscire. In virata aiuta appena. Lascialo quando la prua è fuori dal vento, se no ti frena.</p></div></section>
-        <section class="tile"><div><div class="part-head"><h2>Cosa c'è</h2></div><p class="liv-nota">Una barca di 4,7 m per due, randa di 9,1 m² e fiocco di 3,6 m², col prodiere al trapezio quando serve. I numeri vengono dalle misure di un 470 (galleria del vento, vasca e virate in mare). Regate, lezioni e carriera arriveranno dopo.</p></div></section>
+        <section class="tile"><div><div class="part-head"><h2>Cosa c'è</h2></div><p class="liv-nota">Una barca di 4,7 m per due, randa di 9,1 m² e fiocco di 3,6 m², col prodiere al trapezio quando serve. I filetti stanno sul fiocco, vicino alla prua, e in fondo alla randa (quello viola): se sparisce, la randa è troppo cazzata. I numeri vengono dalle misure di un 470 (galleria del vento, vasca e virate in mare). Regate, lezioni e carriera arriveranno dopo.</p></div></section>
       </div>` : LV === "deriva" ? `<div class="tiles">
         <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
           <div><div class="part-head"><h2>Ripassi</h2></div><div class="review"><div class="rip2">${ORD_D.map(ripBtn).join("")}</div></div></div></section>

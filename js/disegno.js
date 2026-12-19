@@ -51,13 +51,14 @@
     // oltre circa 112° di vento apparente nessuna posizione della randa dà i filetti dritti (boma al massimo a BOAT.maxBoom):
     // a scotta tutta lascata «lasca» e «troppo cazzata» sarebbero consigli sbagliati, e in poppa i filetti non si usano.
     if (I.tt === "lee" && I.sheet > 0.99){ cls = "good"; msg = "Vento da dietro: la vela è già tutta aperta. In poppa i filetti non servono."; }
+    if (S.fiocco && mode !== "lesson") [cls, msg] = consiglioFiocco(S, ctl, info, I); /* 1.4.55 (voce 201): nella barca a due si leggono i filetti delle due vele */
     /* 1.3.70 (voce 96, oss. 148): in poppa piena e oltre, fuori dalle lezioni, si dice come funziona lo strapoggio della 1.3.68 (Ale cazzava e strambava
        senza volerlo), da POPPA_SUGG gradi dal vento vero */
     /* 1.3.72 (oss. 149, regata di Ale del 27 nov alle 17:23): in strapoggio (boma dal lato da cui arriva il vento apparente) cazzare fa passare il boma ancora aperto, cioè
        strambata violenta (sheetMax sopra 45°, detectManeuvers): due scuffie. Il pannello lo riconosce e dice di non cazzare; per strambare: orza, cazza TUTTA, poi poggia */
     const strap = mode !== "lesson" && !S.capsized && !!S.boomSide && Math.abs(info.awa) >= 90 && Math.abs(info.awa) <= 175 && S.boomSide !== (info.awa >= 0 ? -1 : 1); /* da 5° oltre la poppa (il margine minimo del boma): a 180° esatti il lato del vento apparente oscilla */
     if (strap){ cls = "bad"; msg = "Sei «by the lee» (oltre la poppa, vento dal lato del boma): non cazzare, il boma passerebbe di colpo. Per strambare: orza, cazza (boma sotto 45°), poi poggia."; /* 1.3.73: niente «strapoggio» (Ale: è il nome di un evento involontario); 1.3.74: «by the lee», il nome delle fonti (F109, F144; Ale: «chiamalo by the lee») */ }
-    else if (mode !== "lesson" && I.twa >= POPPA_SUGG){
+    else if (mode !== "lesson" && I.twa >= POPPA_SUGG && !(S.fiocco && !S.farfalla && ctl.jib < 0.9)){ /* 1.4.55: col fiocco cazzato in poppa prima si dice di lascarlo */
       if (I.sheet > 0.99){ cls = "good"; msg = "Vela tutta aperta: puoi scendere fino a circa 15° oltre la poppa. Per strambare: cazza (boma sotto 45°), poi poggia."; }
       else { cls = ""; msg = "In poppa lasca tutta la scotta: così puoi scendere un po' oltre la poppa. Per strambare: cazza (boma sotto 45°), poi poggia."; }
     }
@@ -675,33 +676,45 @@
       ctx.beginPath(); ctx.moveTo(0, tkY); ctx.quadraticCurveTo(cx / 2 + jn[0] * pj, (tkY + cy) / 2 + jn[1] * pj, cx, cy);
       ctx.quadraticCurveTo((cx + jhx) / 2 + jn[0] * pj * 1.5, (cy + jhy) / 2 + jn[1] * pj * 1.5, jhx, jhy); ctx.lineTo(0, tkY); ctx.fill(); ctx.stroke();
       if (S.farfallaOn){ ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.05; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(cx, cy); ctx.stroke(); } /* il tangone */
+      /* 1.4.55 (voce 201): due filetti vicino allo strallo, uno per lato; col vento da dietro non si vedono */
+      const fj = filettiFiocco(S, info).fiocco, g = 0.25;
+      if (fj !== "dietro"){ const jx = 2 * (1 - g) * g * (cx / 2 + jn[0] * pj) + g * g * cx, jy = (1 - g) * (1 - g) * tkY + 2 * (1 - g) * g * ((tkY + cy) / 2 + jn[1] * pj) + g * g * cy;
+        filettiVela(t, jx, jy, cx / 1.4, (cy - tkY) / 1.4, js * ja, js, fj, 0.6, true); }
     }
-    // filetti: vicino all'inferitura, uno per lato della vela
+    // filetti della randa: nella Deriva vicino all'inferitura, uno per lato della vela
     const f = 0.3, qx = 2 * (1 - f) * f * mx + f * f * tx, qy = (1 - f) * (1 - f) * mastY + 2 * (1 - f) * f * my + f * f * ty;
-    const cx = tx, cy = ty - mastY, cl = Math.hypot(cx, cy), ax = cx / cl, ay = cy / cl; // direzione verso la balumina
-    for (const side of [-1, 1]){
-      const isLee = side === bs; // lato sottovento della vela = lato del boma
-      const col = side < 0 ? colors["tt-port"] : colors["tt-stbd"];
-      const ox = qx + Math.cos(b) * side * 0.1, oy = qy - Math.sin(b) * side * 0.1;
-      const bad = (st === "flog") || (st === "wind" && !isLee) || (st === "lee" && isLee);
-      ctx.strokeStyle = col; ctx.lineWidth = 0.07; ctx.beginPath(); ctx.moveTo(ox, oy);
-      const segs = 6, Lt = 0.65;
-      for (let i = 1; i <= segs; i++){
-        const u = i / segs;
-        let wig = 0, curl = 0;
-        if (bad){ wig = Math.sin(t * 25 + u * 6 + side) * 0.09 * u; curl = (isLee ? 0.25 : -0.25) * u * u * side * bs; }
-        const px = ox + ax * Lt * u + (-ay) * (wig + curl), py = oy + ay * Lt * u + ax * (wig + curl);
-        ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-    }
+    let fil = null;
+    if (S.fiocco){ /* 1.4.55 (voce 201): nella barca a due un filetto solo, sulla balumina; troppo cazzata sparisce dietro la vela e resta il punto dov'e' attaccato */
+      const g = 0.35, px = (1 - g) * (1 - g) * ex + 2 * (1 - g) * g * lx + g * g * hx, py = (1 - g) * (1 - g) * ey + 2 * (1 - g) * g * ly + g * g * hY;
+      const dx = px - g * hx, dy = py - mastY - g * hy, dl = Math.hypot(dx, dy) || 1;
+      fil = filettiFiocco(S, info); fil.vista = baluminaVista(fil.nascosto, t);
+      ctx.fillStyle = FILETTI.colore; ctx.beginPath(); ctx.arc(px, py, 0.06, 0, Math.PI * 2); ctx.fill();
+      if (fil.vista) nastro(t, px, py, dx / dl, dy / dl, 0.8, FILETTI.colore, st === "flog" || S.pushing ? 0.09 : 0.025, 0, 0);
+    } else { const cx = tx, cy = ty - mastY, cl = Math.hypot(cx, cy); filettiVela(t, qx, qy, cx / cl, cy / cl, b, bs, st, 0.65); } // direzione verso la balumina
     // albero (visibile come linea quando la barca sbanda) e segnavento in testa d'albero
     const mastSeen = Math.hypot(hx, hy) > 0.25;
     if (mastSeen){ ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.07; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(hx, hY); ctx.stroke(); }
     ctx.fillStyle = colors.spar; ctx.beginPath(); ctx.arc(0, mastY, 0.08, 0, Math.PI * 2); ctx.fill();
     // 1.0.70: la banderuola in testa d'albero non c'è più (su richiesta di Ale: c'è la freccia del vento apparente); restano l'albero e il suo piede
     ctx.restore();
-    geo = { mastY, ex, ey, rx: (hx + ex + lx) / 3, ry: (mastY + ey + ly) / 3, qx, qy, tau, hx, hY, sc: 1 + wv.heave }; // hx, hY: testa d'albero (collaudo_moto_mare.py)
+    geo = { mastY, ex, ey, rx: (hx + ex + lx) / 3, ry: (mastY + ey + ly) / 3, qx, qy, tau, hx, hY, sc: 1 + wv.heave, fil }; // hx, hY: testa d'albero (collaudo_moto_mare.py)
+  }
+  // ---- i filetti ----
+  // due filetti, uno per lato della vela, dal punto (qx, qy) verso la balumina (ax, ay); b = angolo della vela in radianti, bs = lato sottovento (quello del boma), st = come in ttState().
+  // fuori: il filetto che si agita si stacca dalla vela dal suo lato (il fiocco). Senza, piega sempre verso sinistra, com'e' da sempre nella Deriva (oss. 178)
+  function filettiVela(t, qx, qy, ax, ay, b, bs, st, Lt, fuori){
+    for (const side of [-1, 1]){
+      const isLee = side === bs, bad = (st === "flog") || (st === "wind" && !isLee) || (st === "lee" && isLee);
+      nastro(t, qx + Math.cos(b) * side * 0.1, qy - Math.sin(b) * side * 0.1, ax, ay, Lt, side < 0 ? colors["tt-port"] : colors["tt-stbd"], bad ? 0.09 : 0, !bad ? 0 : fuori ? -0.25 * side : (isLee ? 0.25 : -0.25) * side * bs, side);
+    }
+  }
+  function nastro(t, ox, oy, ax, ay, Lt, col, onda, piega, fase){
+    ctx.strokeStyle = col; ctx.lineWidth = 0.07; ctx.beginPath(); ctx.moveTo(ox, oy);
+    for (let i = 1; i <= 6; i++){
+      const u = i / 6, k = Math.sin(t * 25 + u * 6 + fase) * onda * u + piega * u * u;
+      ctx.lineTo(ox + ax * Lt * u + (-ay) * k, oy + ay * Lt * u + ax * k);
+    }
+    ctx.stroke();
   }
   // ---- il prodiere (1.4.52, livello Fiocco) ----
   // Solo disegno. Sta davanti al timoniere e passa con lui; quando il peso e' fuori (S.hike, lo stesso numero della fisica) va al trapezio: piedi sul bordo, corpo fuori,

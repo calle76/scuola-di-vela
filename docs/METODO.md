@@ -467,3 +467,6 @@ Tolto il salto dello sbandamento, le scuffie sono passate da 1 a 61: il salto na
 
 ## Un comportamento nuovo si prova anche dove non serve (19 dicembre 2026, voce 200)
 L'equipaggio che passa in anticipo andava bene in tutte le virate, ma la stessa regola scattava anche a barca ferma nel vento e la rovesciava. I banchi provavano solo le virate decise; l'ha trovato il revisore, e al giro dopo lo stesso difetto nelle virate fatte piano. **Applicato:** per ogni regola nuova del motore si elencano gli stati in cui la condizione può essere vera (ferma, indietro, piano, C, poppa) e almeno uno entra nel banco con la sua controprova (H8, H9).
+
+## Un collaudo del disegno deve guardare il disegno (19 dicembre 2026, voce 201)
+Due volte il collaudo dei filetti è stato verde senza misurare niente: prima il quadro era largo zero (pagina ancora al menu), poi leggeva lo stato calcolato e non i tratti disegnati, e su un bordo solo. La prima volta l'ha mostrato una controprova caduta, la seconda il revisore togliendo i filetti. **Applicato:** un collaudo del disegno controlla per primo che il quadro abbia una misura, legge tratti o pixel, prova i due bordi, e ha come controprova il gioco senza la cosa nuova.

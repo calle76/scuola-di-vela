@@ -41,3 +41,11 @@ Solo disegno: la fisica non cambia.
 
 ## Dopo
 Base e cunningham (voce 202): una regolazione alla volta.
+
+## Esito (1.4.55, 19 dicembre 2026)
+Soglie non cambiate. Chromium e Firefox.
+- **B1 passa:** filetti del fiocco dritti il 100% del tempo in 278 casi (soglia 95%); altri 2 sono scuffiati in raffica e non contano.
+- **B2 passa:** 100%, sui due bordi. **B3 passa:** randa tutta cazzata, filetto sempre nascosto; regolata, sempre visibile; a 24,5° il 50% del tempo.
+- **B4 passa:** 72 immagini su 72. **B5 passa:** +0,08 ms in Firefox, -0,10 in Chromium, cioè niente di misurabile.
+- **In più:** il consiglio «cazzando un po' la randa» esce solo quando fa guadagnare (247 casi, nessun peggioramento oltre 0,02 nodi). Due giri di revisione indipendente; restano aperte le voci 204 (Deriva) e 205 (farfalla a 150°).
+- **Non misurato:** se a schermo si leggono bene allo zoom normale. Lo dicono Ale e Massimo giocando.

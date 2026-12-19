@@ -1,0 +1,103 @@
+# Filetti sulle due vele del Fiocco (1.4.55, voce 201, docs/archivio/PROPOSTA-VOCE-201.md). Pagina vera con ?prova, simulate() e disegno del gioco, prua tenuta ferma 40 s e letti gli ultimi 15.
+#   B1 fiocco automatico, da 45 a 110 gradi dal vento, 6-14 nodi, senza raffiche e con le raffiche forti: filetti del fiocco dritti almeno il 95% del tempo in ogni caso
+#   B2 fiocco a mano, coi tasti veri E e D: tutto cazzato a 90 gradi si agita il sottovento, tutto lascato a 45 il sopravento, 100% dei fotogrammi; controprova: con l'automatico nessuno dei due
+#   B3 randa tutta cazzata a 90: filetto della balumina sempre nascosto, anche sullo schermo (pixel del suo colore); regolata dalla scotta automatica: visibile almeno meta' del tempo; a 24,5 gradi di incidenza circa meta'
+#   B8 il consiglio non lampeggia con la scotta automatica; i casi di B1, B2, B3 e B6 si provano sui due bordi, e si leggono le chiamate del disegno (quanti filetti, dove, quale si agita), con controprova
+#   B4 Deriva identica alla 1.4.54, pixel per pixel e nel testo del consiglio (stesso seme, stessi momenti); controprova: la barca a due e' diversa
+#   B5 disegno al piu' +0,3 ms a fotogramma rispetto a nessun filetto, con le due controprove di collaudo_velista (stesso disegno due volte, 1 ms in piu')
+#   B6 il pannello dice la cosa giusta, prima il fiocco e poi la randa; a 1360x650 nessun pixel di eccesso. B7 nessun errore, e tutto parte anche senza #collaudo, coi tasti
+# Uso: [BROWSER=firefox] python tests/collaudo_filetti_fiocco.py
+import asyncio, os, pathlib, subprocess, sys, tempfile
+from metro import tutti
+from playwright.async_api import async_playwright
+QUI = pathlib.Path(__file__).resolve().parent; ROOT = QUI.parent; RIF = "af395f4"   # la 1.4.54
+SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
+NAVIGA = """() => { document.getElementById("menu").hidden = true; document.getElementById("game").hidden = false; resize(); if (typeof nastro === "function"){ const n0 = nastro; nastro = (...a) => { if (window.__n) __n.push(a); n0(...a); }; } window.naviga = (o, letto, passo) => { const DT = 1 / 60; __seed(o.seme || 1); startFree(!o.deriva); releaseKeys(); opt.helm = "barra"; opt.autoSheet = false; setGusts(o.raf || 0); setShifts(null); env.twd = 0; env.tws = o.kn / KN;
+    S.h = -o.twa; S.u = 2; S.boomSide = o.twa > 0 ? -1 : 1; /* boma sottovento: in poppa piena restava dal lato di partenza, cioe' by the lee */ if (o.jib !== undefined){ S.fioccoAuto = false; ctl.jib = o.jib; } if (o.tasto) keys.add(o.tasto); S.farfalla = !!o.farf;
+    for (let i = 0; i < 2400; i++){ S.h = -o.twa; S.r = 0; ctl.tiller = 0; if (o.u !== undefined) S.u = o.u; if (o.alpha) ctl.sheet = clamp((Math.abs(info ? info.awa : 60) - o.alpha - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1); else if (o.sheet === undefined) { if (info) ctl.sheet = autoSheet(false); } else ctl.sheet = o.sheet;
+      simulate(DT, null); simTime += DT; if (S.capsized) return false; if (i >= 1500 && i % 3 === 0) letto(); } releaseKeys(); return true; }; }"""
+MISURA = """o => { const r = { n: 0, st: {}, vista: 0, alpha: 0, scuffia: false, jib: 0 }; r.dis = 0; r.cambi = 0; let ult = null; if (o.senza) window.__fv = filettiVela, filettiVela = () => {};
+  r.scuffia = !naviga(o, () => { window.__n = []; drawBoat(); const f = geo.fil, j = __n.filter(a => a[6] !== FILETTI.colore), v = __n.filter(a => a[6] === FILETTI.colore); window.__n = null;
+    const bs = S.dispBoom >= 0 ? 1 : -1, mosso = { ok: [], wind: [-bs], lee: [bs], flog: [-1, 1] }[f.fiocco]; /* quali lati devono agitarsi: rosso -1, verde 1 */
+    const giusti = f.fiocco === "dietro" ? j.length === 0 : j.length === 2 && j.every(a => a[6] === colors[a[9] < 0 ? "tt-port" : "tt-stbd"] && a[2] > -2.1 && a[2] < -1 && (a[7] > 0) === mosso.includes(a[9]) && Math.sign(a[8]) === (mosso.includes(a[9]) ? -a[9] : 0));
+    r.dis += giusti && v.length === (f.vista ? 1 : 0) && v.every(a => a[2] > -0.9); if (o.testi){ panel(); const m = document.getElementById("hint").textContent; r.cambi += ult !== null && m !== ult; ult = m; } r.n++; r.st[f.fiocco] = (r.st[f.fiocco] || 0) + 1; r.vista += f.vista; r.alpha += info.alpha; });
+  if (o.senza) filettiVela = __fv;
+  r.alpha /= r.n || 1; r.vista /= r.n || 1; r.jib = ctl.jib; r.auto = S.fioccoAuto; panel(); r.msg = document.getElementById("hint").textContent; const p = document.querySelector(".panel"); r.ecc = p.scrollHeight - p.clientHeight; return r; }"""
+VIOLA = """o => { const c = document.getElementById("c"), g = c.getContext("2d"), out = []; naviga(o, () => { if (out.length >= 60) return; zoomQ = 4; /* colore: FILETTI.colore */ draw(1 / 60); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i] > 190 && d[i + 1] < 70 && d[i + 2] > 130 && d[i + 2] < 190) n++; out.push([geo.fil.vista, n]); }); return out; }"""
+FOTO = """async ([deriva, n]) => { const c = document.getElementById("c"), out = []; let k = 0; for (const kn of [6, 12]) for (const twa of [30, 45, 90, 140]) for (const sheet of [0, .4, 1]){ k = 0;
+  naviga({ deriva, kn, twa, sheet, seme: 7 }, () => { if (k++ % 100 === 0){ draw(1 / 60); panel(); out.push(c.toDataURL() + document.getElementById("hint").textContent); } }); } const h = []; for (const u of out){ let x = 5381; for (let i = 0; i < u.length; i++) x = (x * 33 ^ u.charCodeAt(i)) >>> 0; h.push(x + ":" + u.length); } return h; }"""
+TEMPO = """([finto, extra]) => { const g = document.getElementById("c").getContext("2d"), fine = () => g.getImageData(0, 0, 1, 1), t = [[], []], vero = [filettiVela, nastro], nulla = () => {}; naviga({ kn: 10, twa: 60 }, () => {}); for (let i = 0; i < 600; i++) draw(1 / 60); fine();
+  for (let b = 0; b < 60; b++) for (const a of b % 2 ? [0, 1] : [1, 0]){ if (finto || a){ filettiVela = vero[0]; nastro = vero[1]; } else { filettiVela = nulla; nastro = nulla; } const t0 = performance.now();
+    for (let i = 0; i < 20; i++){ draw(1 / 60); if (a && extra){ const u = performance.now() + extra; while (performance.now() < u); } } fine(); t[a].push((performance.now() - t0) / 20); }
+  filettiVela = vero[0]; nastro = vero[1]; const md = a => { a.sort((x, y) => x - y); const c = a.slice(6, 54); return c.reduce((x, y) => x + y, 0) / c.length; }; return [md(t[0]), md(t[1])]; }"""
+async def main():
+    ko, errs = [], []
+    def chk(ok, testo): print(("OK   " if ok else "NO   ") + testo, flush=True); ok or ko.append(testo)
+    async with async_playwright() as p:
+        b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
+        async def pagina(radice=ROOT, hash_="#collaudo", fermo=True):
+            pg = await b.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e)))
+            if fermo: await pg.add_init_script("window.requestAnimationFrame = () => 0;" + SEME)
+            await pg.goto((pathlib.Path(radice) / "index.html").as_uri() + "?prova" + hash_); await pg.wait_for_function("typeof startFree === 'function' && document.getElementById('livSel')")
+            if fermo: await pg.evaluate(NAVIGA)
+            return pg
+        pg = await pagina(); wh = await pg.evaluate("[W, H, document.querySelector('.panel').clientHeight]"); chk(min(wh) > 300, f"il mare e il pannello si vedono: {wh}"); mis = lambda **o: pg.evaluate(MISURA, o)
+        casi = [(raf, kn, twa, await mis(kn=kn, twa=twa, raf=raf)) for raf in (0, 2) for kn in (6, 8, 10, 12, 14) for m in (1, -1) for twa in [m * g for g in range(45, 111, 5)]]
+        buoni = [c for c in casi if not c[3]["scuffia"]]; q = lambda r: r["st"].get("ok", 0) / r["n"]; peggio = min(buoni, key=lambda c: q(c[3]))
+        chk(tutti([c[3]["scuffia"] is False for c in casi if c[0] == 0], 140), "B1 nessuna scuffia senza raffiche")
+        chk(tutti([q(c[3]) >= .95 and c[3]["n"] == 300 for c in buoni], 240), f"B1 fiocco automatico, {len(buoni)} casi su {len(casi)} (gli altri scuffiati in raffica): filetti dritti almeno il {100 * q(peggio[3]):.0f}% del tempo (peggiore: raffiche {peggio[0]}, {peggio[1]} nodi, {peggio[2]} gradi)")
+        chk(tutti([c[3]["dis"] == c[3]["n"] for c in casi], 280), "B2 in tutti i casi di B1 ogni fotogramma disegna i filetti che deve: due sul fiocco davanti all'albero, uno o nessuno sulla balumina")
+        for nome, o, atteso in (("tutto cazzato a 90", dict(twa=90, tasto="e"), "lee"), ("tutto cazzato a 90, altro bordo", dict(twa=-90, tasto="e"), "lee"), ("tutto lascato a 45", dict(twa=45, tasto="d"), "wind"), ("tutto lascato a 45, altro bordo", dict(twa=-45, tasto="d"), "wind")):
+            rr = [await mis(kn=kn, **o) for kn in (6, 8, 10, 12, 14)]
+            chk(tutti([r["st"] == {atteso: 300} and not r["auto"] and r["jib"] == (0 if atteso == "lee" else 1) and r["dis"] == 300 for r in rr], 5), f"B2 {nome}: {[r['st'] for r in rr]}")
+            chk(tutti([("sottovento" if atteso == "lee" else "sopravento") in r["msg"] and r["msg"].startswith("Fiocco:") for r in rr], 5), f"B6 {nome}: {rr[0]['msg']!r}")
+        r = await mis(kn=8, twa=90, jib=0, senza=1); chk(r["st"] == {"lee": 300} and r["dis"] == 0, f"B2 controprova, filetti del fiocco non disegnati: fotogrammi giusti {r['dis']} su {r['n']}")
+        rr = [await mis(kn=kn, twa=90 * m, sheet=0) for kn in (6, 8, 10) for m in (1, -1)]
+        chk(tutti([r["vista"] == 0 and r["n"] > 0 for r in rr], 6), f"B3 randa tutta cazzata a 90: visibile {[r['vista'] for r in rr]}, incidenza {[round(r['alpha']) for r in rr]}")
+        calmi = [c for c in casi if c[0] == 0]; m = min(calmi, key=lambda c: c[3]["vista"])
+        chk(tutti([c[3]["vista"] >= .5 for c in calmi], 140), f"B3 randa regolata: visibile almeno il {100 * m[3]['vista']:.0f}% del tempo")
+        r = await mis(kn=8, twa=90, alpha=24.5 - 1e-9); chk(.35 <= r["vista"] <= .65, f"B3 a {r['alpha']:.1f} gradi di incidenza visibile il {100 * r['vista']:.0f}% del tempo")
+        v = await pg.evaluate(VIOLA, dict(kn=8, twa=90, alpha=24.5)); si, no = [n for x, n in v if x], [n for x, n in v if not x]
+        chk(len(si) >= 5 and len(no) >= 5 and min(si) > 2 * max(no) and min(no) > 0, f"B3 sullo schermo: pixel viola {min(si or [0])}-{max(si or [0])} col filetto, {min(no or [0])}-{max(no or [0])} col solo punto ({len(si)} e {len(no)} fotogrammi)")
+        rr = [await mis(kn=kn, twa=twa * m, testi=1) for kn in (8, 12) for twa in (45, 60, 90, 120) for m in (1, -1)]
+        chk(tutti([r["cambi"] <= 1 and r["n"] == 300 for r in rr], 16), f"B8 scotta automatica e vento fermo, il consiglio non lampeggia: cambi in 15 s {[r['cambi'] for r in rr]}")
+        rr = [await mis(kn=10, twa=163 * m, sheet=1, jib=.2, farf=1, testi=1) for m in (1, -1)]
+        chk(tutti([r["cambi"] <= 1 and r["n"] == 300 for r in rr], 2), f"B8 farfalla chiesta vicino a 150 gradi di vento apparente: cambi in 15 s {[r['cambi'] for r in rr]}")
+        CASI = {"ok": dict(kn=8, twa=60, alpha=19), "tutte e due sbagliate": dict(kn=8, twa=90, sheet=0, jib=0), "randa cazzata": dict(kn=8, twa=90, sheet=0), "randa lasca": dict(kn=8, twa=60, alpha=5),
+            "poppa": dict(kn=8, twa=155, sheet=1), "poppa, fiocco cazzato": dict(kn=8, twa=155, sheet=1, jib=.2), "poppa, randa cazzata": dict(kn=8, twa=155, sheet=.5), "nel vento": dict(kn=8, twa=10, sheet=.1, u=1), "a collo, ferma nel vento": dict(kn=8, twa=10, sheet=.1, u=0, tasto="c"), "poppa piena, fiocco cazzato": dict(kn=8, twa=172, sheet=1, jib=.2)}
+        msg = {n: await mis(**o) for n, o in CASI.items()}; spec = {n: await mis(**{**o, "twa": -o["twa"]}) for n, o in CASI.items()}
+        chk(tutti([msg[n]["msg"] == spec[n]["msg"] and spec[n]["dis"] == spec[n]["n"] == msg[n]["dis"] for n in CASI], 10), f"B6 stessi consigli e stessi filetti sull'altro bordo: {[n for n in CASI if msg[n]['msg'] != spec[n]['msg']]}")
+        m2 = await pg.evaluate("consiglioFiocco({ ...S, collo: true, u: 1 }, ctl, { awa: -40, alpha: 15 }, { tt: 'ok', alpha: 15, sheet: .2 })[1]"); m3 = await pg.evaluate("consiglioFiocco({ ...S, collo: true, u: 0 }, ctl, { awa: -40, alpha: 15 }, { tt: 'ok', alpha: 15, sheet: .2 })[1]"); chk("lascia C" in m2 and "tieni C" in m3, f"B6 a collo fuori dal vento, in corsa {m2!r}, da ferma {m3!r}")
+        for n, testo in {"ok": "Filetti dritti", "tutte e due sbagliate": "Fiocco: si agita il filetto sottovento", "randa cazzata": "sparito dietro la vela", "randa lasca": "La randa sbatte", "poppa": "vele larghe", "poppa, fiocco cazzato": "lasca anche il fiocco",
+                         "poppa, randa cazzata": "lasca la randa", "nel vento": "Troppo vicino al vento", "a collo, ferma nel vento": "tieni C", "poppa piena, fiocco cazzato": "lasca anche il fiocco"}.items(): chk(testo in msg[n]["msg"], f"B6 {n}: {msg[n]['msg']!r}")
+        chk(all(msg[n]["st"] == {"dietro": 300} for n in msg if n.startswith("poppa")), "B6 in poppa i filetti del fiocco non si vedono")
+        ecc = max(x["ecc"] for x in list(msg.values()) + [c[3] for c in casi]); chk(ecc <= 0, f"B6 pannello a 1360x650, eccesso massimo {ecc} px")
+        (QUI / "output").mkdir(exist_ok=True)
+        for n, o in {"regolate": dict(kn=8, twa=60, alpha=19), "fiocco_cazzato": dict(kn=8, twa=90, jib=0), "randa_cazzata": dict(kn=8, twa=90, sheet=0), "fiocco_lasco": dict(kn=8, twa=45, jib=1)}.items():
+            await pg.evaluate("o => { naviga(o, () => {}); zoomQ = 4; draw(1 / 60); panel(); }", o); await pg.screenshot(path=str(QUI / "output" / f"filetti_{n}.png"))
+        await pg.close()
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(f"git -C '{ROOT}' archive {RIF} index.html js fonts img | tar -x -C '{tmp}'", shell=True, check=True)
+            ver = await (pg := await pagina()).evaluate("VERSIONE"); f = pathlib.Path(tmp) / "js/gioco.js"; t = f.read_text(encoding="utf8"); assert 'VERSIONE = "1.4.54"' in t
+            f.write_text(t.replace('VERSIONE = "1.4.54"', f'VERSIONE = "{ver}"'), encoding="utf8") # la versione e' scritta sul mare: si toglie solo quella differenza
+            F = {}
+            for dove, rad in (("ora", ROOT), ("prima", tmp)):
+                for der in (True, False): await pg.close(); pg = await pagina(rad); F[dove, der] = await pg.evaluate(FOTO, [der, 0])
+            await pg.close()
+        u = sum(x == y for x, y in zip(F["ora", True], F["prima", True])); d = sum(x != y for x, y in zip(F["ora", False], F["prima", False])); n = len(F["ora", True])
+        chk(n >= 60 and n == len(F["prima", True]) == u, f"B4 Deriva: {u} immagini identiche su {n}"); chk(d >= .9 * len(F["ora", False]) > 50, f"B4 controprova, barca a due: {d} immagini diverse su {len(F['ora', False])}")
+        T = {}
+        for nome, arg in (("vero", [False, 0]), ("finto", [True, 0]), ("extra", [False, 1])): pg = await pagina(); T[nome] = await pg.evaluate(TEMPO, arg); await pg.close()
+        dt = {k: v[1] - v[0] for k, v in T.items()}; chk(dt["vero"] <= .3 and T["vero"][0] > 0, f"B5 un fotogramma {T['vero'][0]:.2f} ms senza filetti, {T['vero'][1]:.2f} con ({dt['vero']:+.2f})")
+        chk(abs(dt["finto"]) <= .3 and dt["extra"] > .3, f"B5 controprove: lo stesso disegno due volte {dt['finto']:+.2f} ms, con 1 ms in piu' {dt['extra']:+.2f}")
+        pg = await pagina(hash_="", fermo=False); await pg.click('#livSel button[data-v="fiocco"]'); await pg.click("#goFreeF")
+        for _ in range(3): await pg.keyboard.press("Enter"); await pg.wait_for_timeout(100)
+        chk(await pg.evaluate("typeof window.__sv") == "undefined", "B7 pagina senza gli agganci dei collaudi")
+        await pg.wait_for_function("geo && geo.fil && S.fiocco", timeout=10000)
+        await pg.evaluate("setInterval(() => { env.twd = 0; S.h = -90; S.r = 0; }, 15)"); await pg.wait_for_function("Math.abs(info.awa) > 45 && Math.abs(info.awa) < 100 && geo.fil.fiocco === 'ok'", timeout=20000)
+        await pg.keyboard.down("e"); await pg.wait_for_function("Math.abs(info.awa) - S.jibAng > 28 && document.getElementById('hint').textContent.includes('Fiocco: si agita il filetto sottovento')", timeout=20000); f7 = await pg.evaluate("({ f: geo.fil.fiocco, jib: ctl.jib, ang: S.jibAng, awa: info.awa, auto: S.fioccoAuto, msg: document.getElementById('hint').textContent })"); await pg.keyboard.up("e"); chk(f7["f"] == "lee" and "sottovento" in f7["msg"], f"B7 tasto E vero al traverso: il filetto sottovento si agita e il pannello lo dice: {f7}")
+        await b.close()
+    chk(not errs, f"B7 errori di pagina: {errs[:3]}")
+    print("ESITO:", "OK" if not ko else f"FALLITO ({len(ko)})"); sys.exit(1 if ko else 0)
+asyncio.run(main())

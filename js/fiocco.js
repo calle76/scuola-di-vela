@@ -90,6 +90,31 @@
   /* il fiocco automatico (aiuto): la scotta che porta l'incidenza a FIOCCO.incAuto */
   function fioccoAuto(A){ const F = FIOCCO; return Math.max(0, Math.min(1, (A - F.incAuto - F.jMin) / (F.jMax - F.jMin))); }
 
+  // ---- i filetti sulle due vele (1.4.55, voce 201, docs/archivio/PROPOSTA-VOCE-201.md) ----
+  // Solo lettura per disegno e consigli: la fisica non li usa. Dove stanno e come si leggono: F66, F67, F222, F223 (barche in generale, non 470). Le soglie in gradi sono ipotesi nostre.
+  const FILETTI = { lasco: 12, cazzato: 23, va: 22, via: 27, ritmo: 0.8, colore: "#D6249F" }; /* incidenza del fiocco sotto e sopra cui si agita un filetto; incidenza della randa da cui quello della balumina va e viene, e da cui sparisce; volte al secondo */
+  /* fiocco: "ok" dritti, "wind" si agita il sopravento, "lee" il sottovento, "flog" tutti e due (nel vento o a collo), "dietro" vento da dietro: nessuna regolazione li fa scorrere.
+     nascosto: parte del tempo in cui il filetto della balumina della randa sta dietro la vela, da 0 a 1 */
+  function filettiFiocco(S, info){ const A = Math.abs(info.awa), T = FILETTI, i = A - (S.jibAng === undefined ? FIOCCO.jMin : S.jibAng);
+    return { fiocco: S.collo || A < luffBarca(S) + BOAT.luffW * 0.5 ? "flog" : S.farfallaOn || A - FIOCCO.jMax > T.cazzato ? "dietro" : i < T.lasco ? "wind" : i > T.cazzato ? "lee" : "ok",
+      nascosto: S.pushing ? 0 : Math.max(0, Math.min(1, (info.alpha - T.va) / (T.via - T.va))) }; } /* boma spinto: la randa prende il vento al contrario, l'incidenza della scotta non vale */
+  /* il filetto della balumina si vede adesso? Sparisce per la quota giusta di ogni giro, con un ritmo un po' irregolare */
+  const baluminaVista = (nascosto, t) => { const g = t * FILETTI.ritmo + 0.15 * Math.sin(t * 1.7); return g - Math.floor(g) >= nascosto; };
+  /* il consiglio: prima il fiocco, poi la randa (Massimo, oss. 177). I = readI() */
+  function consiglioFiocco(S, C, info, I){ const f = filettiFiocco(S, info).fiocco;
+    if (S.collo) return ["", Math.abs(info.awa) < 20 || S.u < 0.5 ? "Fiocco a collo: tieni C finché la barca riparte." : "Fiocco a collo: lascia C, adesso il fiocco ti frena."];
+    if (I.tt === "flog") return ["bad", "Troppo vicino al vento: le vele sbattono. Poggia."];
+    if (f === "dietro") return I.alpha > FILETTI.via && I.sheet <= 0.99 ? ["", "Vento da dietro: lasca la randa."]
+      : !S.farfalla && C.jib < 0.9 ? ["", "Vento da dietro: lasca anche il fiocco (D). Qui i suoi filetti non servono."] : ["good", "Vento da dietro: vele larghe. Qui i filetti del fiocco non servono."];
+    if (f === "wind") return ["bad", C.jib < 0.02 ? "Fiocco: si agita il filetto sopravento. Poggia." : "Fiocco: si agita il filetto sopravento. Cazzalo (E), oppure poggia."];
+    if (f === "lee") return ["bad", "Fiocco: si agita il filetto sottovento. Lascalo (D), oppure orza."];
+    if (I.tt === "wind") return ["bad", "Il fiocco va bene. La randa sbatte: cazzala, oppure poggia."];
+    if (I.tt === "lee") return ["bad", "Il fiocco va bene. Il filetto della randa è sparito dietro la vela: lascala."];
+    /* sotto 16 gradi cazzare fa guadagnare solo se l'equipaggio regge ancora (randa non appiattita): tests/fisica/fiocco_consiglio.js. La scotta automatica tiene 17: a 17 il testo lampeggiava (revisione) */
+    if (I.alpha < 16 && I.sheet > 0.01 && S.flat >= 0.9) return ["", "I filetti sono dritti, ma cazzando un po' la randa vai più veloce."];
+    if (I.alpha > 24.5) return ["", "Il filetto della randa sparisce spesso: lascala un po'."];
+    return ["good", "Filetti dritti: vele regolate."]; }
+
   // ---- un passo della barca a due ----
   const FI_SALVA_B = {}, FI_SALVA_R = {};
   function stepFiocco(S, C, E, dt){ /* i numeri della Deriva si salvano a ogni passo: il laboratorio (#lab) puo' averli cambiati (revisione) */

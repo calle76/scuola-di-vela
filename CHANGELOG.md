@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.55 — Fiocco (prova): i filetti su tutte e due le vele (19 dicembre 2026)
+
+- **Cosa cambia (voce 201, chiesta da Massimo), solo nella barca a due:** sul fiocco due filetti vicino allo strallo, uno per lato; sulla randa uno solo, viola, sulla balumina, al posto dei due vicino all'albero. La fisica non cambia.
+- **Come si leggono:** sul fiocco si agita il sopravento se è troppo lasco, il sottovento se è troppo cazzato. Quello della randa scorre dritto se è regolata, va e viene vicino al limite, e sparisce dietro la vela (resta il punto) se è troppo cazzata. Col vento da dietro quelli del fiocco non si vedono e il pannello dice che lì non servono.
+- **Il consiglio nel pannello** parla delle due vele, prima il fiocco e poi la randa.
+- **«Cazzando un po' la randa vai più veloce»** esce solo quando è vero per questa barca: sotto 16° di incidenza e con l'equipaggio che regge ancora (`tests/fisica/fiocco_consiglio.js`).
+- **Revisione indipendente:** il collaudo non guardava se i filetti del fiocco fossero disegnati e provava un bordo solo; il filetto agitato piegava sempre a sinistra; un consiglio lampeggiava con la scotta automatica. Corretti. Gli ultimi due ci sono anche nella Deriva, che qui non si tocca (oss. 178).
+- **Misurato** (`tests/collaudo_filetti_fiocco.py`, Chromium e Firefox): col fiocco automatico filetti dritti il 100% del tempo in 278 casi (soglia 95%); Deriva identica in 72 immagini su 72; disegno al più +0,08 ms (soglia 0,3).
+- **Restano:** vicino a 150° di vento apparente la farfalla si accende e si spegne di continuo, già da prima (oss. 179).
+- **Ipotesi nostre:** le soglie (fiocco dritto fra 12 e 23° di incidenza; randa che va e viene fra 22 e 27°), dove sono disegnati, il colore e il ritmo. La lettura viene da F66, F67, F222 e F223, che parlano di barche in generale e non del 470.
+
 ## 1.4.54 — Fiocco (prova): in virata la barca non salta più da un lato all'altro (19 dicembre 2026)
 
 - **Il difetto (voce 200):** quando in virata il vento passava dall'altra parte, lo sbandamento cambiava lato in un istante (nel caso peggiore 43,6° in un passo; in strambata 5,7°) e il peso dell'equipaggio cambiava bordo da solo.
