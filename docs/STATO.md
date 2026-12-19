@@ -9,7 +9,7 @@
 - **19 dic, pubblicate tre versioni, tutte passate dal revisore indipendente:** **1.4.48** (195 B: chi scansa resta esonerato per tutta l'accostata; rovesci a metà accostata −95%), **1.4.49** (Fiocco: la barra che dice quanto è cazzato o lascato), **1.4.50** (rotta ottimale mai più lenta della barca, boe sempre girate dal lato giusto; un criterio non passato, dichiarato).
 - **114, parte delle boe: chiusa senza entrare** (19 dic). Dieci varianti, nessuna passa; l'ultima, con chi cede che rallenta: zig-zag −55%, ma contatti alla boa da 14 a 25 su 150 regate (soglia 16). La guida alla boa resta quella di prima (`PROPOSTA-VOCE-114-BOE.md`, in fondo: cosa servirebbe per riaprirla).
 - **Regate di Massimo del 18 dic:** quattro secondi posti, nessun contatto; da lì la 1.4.50 e l'oss. 172.
-- **Fiocco nella prova** (`?prova`): navigazione libera con la barca a due. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2. **Aperta:** M4 (costo del disegno col velista, a volte rosso sui giri).
+- **Fiocco nella prova** (`?prova`): navigazione libera con la barca a due. **Da qui si riparte:** Ale ha scuffiato virando di bolina in raffica (oss. 173, registrazione `sessione-20261218-2354.txt`). **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2. **Aperta:** M4 (costo del disegno col velista, a volte rosso sui giri).
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
@@ -45,6 +45,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 172), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F219), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 173), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F219), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.
