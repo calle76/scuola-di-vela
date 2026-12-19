@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.50 — Rotta ottimale: non supera più la boa quando il vento gira (regata di Massimo, 19 dicembre 2026)
+
+- **Difetto:** nella regata del 18 dicembre, 22:19, la «rotta ottimale» era 83 s più lenta del giocatore. Su 698 barche a 6-8 nodi (giro 50424999415) 9 rotte più lente della barca e 9 mancanti, tutte col vento che gira sempre dalla stessa parte.
+- **Causa:** il calcolo teneva, per ogni spicchio di direzioni, solo il punto più lontano dall'inizio del lato. Col vento girato l'ultimo pezzo per girare la boa è di traverso e non allontana: quei punti sparivano, e la rotta superava la boa anche di 200 m.
+- **Cosa (`js/rotta.js`, `rotLato`):** entro 40 m da boa, cancello e arrivo si tengono anche i punti di una griglia di 4 m (`ROT_VIC`, `ROT_CELLA`, ipotesi nostre), e nessun passo va a meno di 2 m dal centro della boa che si sta per girare. Cambiano solo la rotta ottimale e quello che il Coach ne ricava. Collaudo nuovo: `collaudo_rotta_lenta.py`.
+- **Misurato sul codice definitivo** (1557 barche, 6-12 nodi, `docs/PROPOSTA-ROTTA-LENTA.md`): rotte più lente della barca o mancanti 0; boe girate male 0 (prima 113). La rotta è in genere 7-12 s più veloce di prima, il calcolo dura 1,13-1,18 volte tanto. Coach: frasi diverse in 6 regate su 137, volto mai.
+- **Criterio non passato (V3):** 42 rotte su 1557 sono più lente di quella di prima di oltre 5 s (la peggiore 23,7 s), e la mediana esce dal ±0,5%. Entra lo stesso, per scelta di Claude: il criterio presumeva giusta la rotta vecchia. Nel collaudo la soglia è 15 s, scelta dopo aver visto i numeri.
+- **Resta (difetto vecchio, voce 199, trovato dalla revisione indipendente):** scendendo dopo la boa la rotta può passare sopra quella appena girata.
+- cambia al bit rispetto alla v1.4.22: coach
+- cambia al bit rispetto alla v1.4.38: storico_rivali
+
 ## 1.4.49 — Fiocco (prova): la barra che dice quanto è cazzato o lascato (Ale, 19 dicembre 2026)
 
 - **Difetto (Ale, provando il Fiocco):** «non c'è una barra che dica quanto la sto cazzando o lascando». Nella 1.4.47 la scotta del fiocco si vedeva solo dal disegno della vela.

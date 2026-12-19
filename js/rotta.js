@@ -9,7 +9,8 @@
   //     barca il taglio della linea e i giri di boa; ventoDa (gioco.js) rifà il vento esatto in ogni punto e istante;
   //  2. isocrone: a ogni ROT_DT s il fronte dei punti raggiungibili si allarga con la polare della barca del gioco (ROT_POL, js/rotta-dati.js,
   //     velocità di equilibrio con la scotta migliore, senza accelerazioni), ogni cambio di mure costa T_VIR o T_ABB secondi; si tiene il punto
-  //     più lontano dall'origine del lato per ogni settore di ROT_SETT gradi e per mure. Un lato finisce quando si passa il cancello della
+  //     più lontano dall'origine del lato per ogni settore di ROT_SETT gradi e per mure (1.4.50: entro ROT_VIC m dal bersaglio anche uno per
+  //     cella di ROT_CELLA m). Un lato finisce quando si passa il cancello della
   //     boa (la semiretta dalla boa verso mk.out, come roundCheck, ad almeno ROT_BOA m) o la linea d'arrivo; il lato dopo parte da lì;
   //  3. «dove hai perso»: secondi per lato e fino a due motivi riconosciuti dal vento (virata sullo scarso, raffiche, lato del campo, manovre).
   // Costanti (ipotesi nostre, §2 della proposta): T_VIR 2 s e T_ABB 1 s misurati con tests/fisica/costo_manovre.js (virata 1,9-2,7 s,
@@ -70,7 +71,7 @@
     let front = [Object.assign({ debt: 0, par: null, man: 0 }, p0)];
     const ox = p0.x, oy = p0.y, t0 = p0.t, tmp = { x: 0, y: 0 }; let rigaTws = NaN, rigaUlt = null;
     for (let t = t0; t < t0 + ROT_LATO_MAX && t < ROT_TMAX; t += DT){
-      const Q = rotRaffiche(t), best = new Map();
+      const Q = rotRaffiche(t), best = new Map(), mt = rot.vicSpento ? null : cancello.meta;
       for (const p of front){
         const w = rotVento(p.x, p.y, Q), riga = w.tws === rigaTws ? rigaUlt : (rigaTws = w.tws, rigaUlt = rotRiga(w.tws)); // 1.2.40: fuori dalle raffiche la forza è sempre la stessa
         for (let n = 0; n < ROT_TWA.length; n++) for (let si = 0; si < 2; si++){ const s = si ? -1 : 1, twa = ROT_TWA[n];
@@ -80,21 +81,30 @@
           const [v, lee] = riga[n], c = (w.twd - s * (twa + lee)) * D2R; // s = +1: vento da destra, la prua sta a sinistra del vento
           // 1.2.40: il punto nuovo si crea solo se entra nel fronte o finisce il lato (stessi conti e stesso ordine di prima: risultati identici, circa metà del tempo)
           tmp.x = p.x + Math.sin(c) * v * mv; tmp.y = p.y - Math.cos(c) * v * mv;
+          const vic = mt && Math.abs(tmp.x - mt.x) < ROT_VIC && Math.abs(tmp.y - mt.y) < ROT_VIC;
+          if (vic && cancello.boa && rotTocca(p, tmp, mt)) continue; /* 1.4.50: niente passi sopra la boa: li' dentro il controllo del giro non vede il lato, e 2 rotte su 31 la giravano al contrario */
           const ps = cancello.passo ? ((p.lo ?? (p.lo = cancello.lontano(p))) ? 4 : cancello.passo(p, tmp)) : 0; /* 1.3.23 (voce 50): niente passi che per il gioco girano la boa dal lato sbagliato, finché il ramo non l'ha già girata */
           if (ps & 8 && !p.giu) continue;
           const giu = p.giu || (ps & 16) > 0, ra = ps & 7;
           const fr = cancello(p, tmp); if (fr !== null){ const q = { x: tmp.x, y: tmp.y, s, t: t + DT, debt, man, par: p, giu, ra };
             q.x = p.x + (q.x - p.x) * fr; q.y = p.y + (q.y - p.y) * fr; q.t = t + DT * fr; q.fine = true; return q; }
           const dx = tmp.x - ox, dy = tmp.y - oy, d = Math.hypot(dx, dy), key = Math.round(Math.atan2(dx, -dy) / D2R / ROT_SETT) * 4 + (s > 0 ? 1 : 0) + (cancello.sbagliato && !giu && cancello.sbagliato(tmp) ? 2 : 0); /* 1.3.27: chi è oltre la boa dal lato sbagliato ha un posto a parte nel settore */
-          const sc = d - debt * v, o = best.get(key); if (!o || sc > o.sc) best.set(key, { sc, q: { x: tmp.x, y: tmp.y, s, t: t + DT, debt, man, par: p, giu, ra } }); // chi deve ancora finire una manovra vale meno
+          const sc = d - debt * v, o = best.get(key); let q = null; if (!o || sc > o.sc) best.set(key, { sc, q: q = { x: tmp.x, y: tmp.y, s, t: t + DT, debt, man, par: p, giu, ra } }); // chi deve ancora finire una manovra vale meno
+          /* 1.4.50 (regata di Massimo del 18 dic, docs/PROPOSTA-ROTTA-LENTA.md): vicino alla boa il piu' lontano dall'origine non basta. Col vento girato l'ultimo pezzo
+             e' di traverso, non allontana, e quei punti sparivano: la rotta superava la boa di 200 m. Qui si tiene anche un punto per cella, mure e stato del giro */
+          if (vic){
+            const cx = Math.floor((tmp.x - mt.x + ROT_VIC) / ROT_CELLA), cy = Math.floor((tmp.y - mt.y + ROT_VIC) / ROT_CELLA), kv = `v${cx} ${cy} ${s} ${giu ? 1 : 0} ${ra}`, sv = -debt * v - Math.hypot(tmp.x - mt.x, tmp.y - mt.y), ov = best.get(kv);
+            if (!ov || sv > ov.sc) best.set(kv, { sc: sv, q: q || { x: tmp.x, y: tmp.y, s, t: t + DT, debt, man, par: p, giu, ra } }); }
         }
       }
-      front = [...best.values()].map(o => o.q);
+      front = [...new Set([...best.values()].map(o => o.q))];
     }
     return null;
   }
   // cancello della boa: semiretta dalla boa verso mk.out, passata dal lato giusto (da a ≥ 0 ad a < 0, come roundCheck) ad almeno ROT_BOA m
   const ROT_DT_LUNGO = 1.5; let rotPasso = ROT_DT; // 1.3.27 (voce 66): passo delle isocrone nelle regate lunghe (bolina da 400 m in su): il più corto sotto 3 s di calcolo su questo PC con giro valido (semi 401-403, confermato sui 404-406); rotPasso: quello del lato in calcolo
+  const ROT_VIC = 40, ROT_CELLA = 4; /* 1.4.50: metri attorno a boa, cancello o arrivo in cui si tiene la griglia, e lato della cella (ipotesi nostre) */
+  const rotTocca = (p, q, m) => { const dx = q.x - p.x, dy = q.y - p.y, l = dx * dx + dy * dy, f = l > 0 ? Math.max(0, Math.min(1, ((m.x - p.x) * dx + (m.y - p.y) * dy) / l)) : 0, ex = p.x + dx * f - m.x, ey = p.y + dy * f - m.y; return ex * ex + ey * ey < ROT_BOA * ROT_BOA; }; /* il tratto passa a meno di ROT_BOA m dal centro della boa */
   const ROT_LONTANO = 8; // 1.3.23: metri oltre i quali un passo (al massimo circa 5 m in 1 s) non può tagliare la semiretta della boa
   const ROT_PEZZI = 8; // 1.3.23: pezzi in cui si guarda un passo vicino alla boa (ipotesi nostra: con passi fino a 2,5 m, circa 30 cm)
   const ROT_OLTRE = 0.02; // 1.3.23: frazione del passo oltre la semiretta in cui finisce il lato (pochi cm), ipotesi nostra: un punto proprio sulla linea, se la rotta poi torna indietro, per roundCheck non ha girato
@@ -123,12 +133,12 @@
       for (let j = 1; j <= N; j++){ const f = j / N, st = stato(px + (qx - px) * f, py + (qy - py) * f); if (!st) continue;
         if (ra === 2 && st === 3 && !pos) neg = 8; else if (ra === 3 && st === 2) pos = 16; ra = st; } /* un -1 dopo il +1 dello stesso passo non conta: la boa è già girata */
       return ra | neg | pos; };
-    return c; };
+    c.meta = mk; c.boa = true; return c; };
   /* voce 176 B: il cancello, per la rotta ottimale, e' il passaggio fra le due boe venendo da sopravento (il giro della boa scelta non si segue: semplificazione) */
-  const rotCancDi = mk => !mk.g ? rotCancBoa(mk) : (p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
-    if (!(py < -CANC_G && qy >= -CANC_G)) return null; const f = (-CANC_G - py) / (qy - py), x = px + (qx - px) * f; return Math.abs(x) < CANC_W / 2 ? f : null; };
-  const rotCancArrivo = () => (p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
-    if (!(py < 0 && qy >= 0)) return null; const f = -py / (qy - py), x = px + (qx - px) * f; return Math.abs(x) <= LINE_HALF ? f : null; };
+  const rotCancDi = mk => !mk.g ? rotCancBoa(mk) : Object.assign((p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
+    if (!(py < -CANC_G && qy >= -CANC_G)) return null; const f = (-CANC_G - py) / (qy - py), x = px + (qx - px) * f; return Math.abs(x) < CANC_W / 2 ? f : null; }, { meta: mk });
+  const rotCancArrivo = () => Object.assign((p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
+    if (!(py < 0 && qy >= 0)) return null; const f = -py / (qy - py), x = px + (qx - px) * f; return Math.abs(x) <= LINE_HALF ? f : null; }, { meta: { x: (R.pin.x + R.cb.x) / 2, y: (R.pin.y + R.cb.y) / 2 } });
 
   // la rotta ottimale per la barca k (0 = giocatore) dal suo taglio della linea: { tempo, lati: [tempi d'arrivo ai cancelli], punti: [{t, x, y, s}] }
   function rotCalcola(k = 0){
