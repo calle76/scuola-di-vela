@@ -97,7 +97,7 @@ async def main():
                 for c in ("zz", "cop", "fer", "pia"):
                     for e in r[c]: conta[c][e["z"]] += 1
                 lenti = sum(g["s"] > 60 for g in r["giro"])
-                print("REG", s, k, json.dumps({"liv": r["liv"], "boe": r["nb"], "conta": conta, "giri": len(r["giro"]), "giriLenti": lenti, "nonArr": sum(f is None for f in r["fin"]), "err": len(errs)}), flush=True)
+                print("REG", s, k, json.dumps({"liv": r["liv"], "boe": r["nb"], "conta": conta, "giri": len(r["giro"]), "giriLenti": lenti, "nonArr": sum(f is None for f in r["fin"]), "arrivi": [round(f, 1) for f in r["fin"] if f is not None], "err": len(errs)}), flush=True)
                 for c in r["cont"]: print("CONT", s, k, json.dumps(c), flush=True)
                 for c in ("zz", "cop", "fer", "pia"):
                     for e in r[c]: print(c.upper(), s, k, json.dumps(e), flush=True)

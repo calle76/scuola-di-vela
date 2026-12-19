@@ -3,10 +3,10 @@
 import collections, json, statistics, sys
 Z = ["pre", "via", "boa", "linea", "libera"]
 def leggi(f):
-    d = {"zz": collections.Counter(), "cont": collections.Counter(), "giri": [], "nonArr": 0, "reg": 0, "err": 0, "rec": [], "fin": []}
+    d = {"zz": collections.Counter(), "cont": collections.Counter(), "giri": [], "nonArr": 0, "reg": 0, "err": 0, "rec": [], "fin": [], "giriPer": 0}
     for r in open(f, encoding="utf-8"):
         if r.startswith("REG "):
-            j = json.loads(r.split(" ", 3)[3]); d["reg"] += 1; d["nonArr"] += j["nonArr"]
+            j = json.loads(r.split(" ", 3)[3]); d["reg"] += 1; d["nonArr"] += j["nonArr"]; d["fin"] += j.get("arrivi", [])
             for z in Z: d["zz"][z] += j["conta"]["zz"][z]; d["cont"][z] += j["conta"]["cont"][z]
         elif r.startswith("GIRO "): d["giri"] += [g["s"] for g in json.loads(r.split(" ", 3)[3])]
         elif r.startswith("REC "): d["rec"].append(json.loads(r.split(" ", 3)[3]))
@@ -61,4 +61,6 @@ if "--bz" in sys.argv:
     for k in ("cont", "zz"):
         for z in ("pre", "via", "libera"):
             a, b = g[k][z], p[k][z]; print(f"BZ7 {k} {z} {a} -> {b} ({pc(a, b)}, ±5%): {'sì' if abs(b - a) <= 0.05 * a else 'NO'}")
-    print(f"BZ8 non arrivati {g['nonArr']} -> {p['nonArr']} (al più +5%): {'sì' if p['nonArr'] <= 1.05 * g['nonArr'] else 'NO'}; arrivo mediano: non registrato")
+    print(f"BZ8 non arrivati {g['nonArr']} -> {p['nonArr']} (al più +5%): {'sì' if p['nonArr'] <= 1.05 * g['nonArr'] else 'NO'}")
+    if g["fin"] and p["fin"]: a, b = statistics.median(g["fin"]), statistics.median(p["fin"]); print(f"BZ8 arrivo mediano dei rivali {a:.1f} -> {b:.1f} s ({pc(a, b)}, ±1%): {'sì' if abs(b - a) <= 0.01 * a else 'NO'}")
+    rb = lambda R: sum('boa' in (e['za'], e['zc']) for e in R); a, b = rb(g['rec']), rb(p['rec']); print(f"CR cessioni reciproche alla boa {a} -> {b} ({pc(a, b)}, almeno -80%): {'sì' if b <= 0.2 * a else 'NO'}")
