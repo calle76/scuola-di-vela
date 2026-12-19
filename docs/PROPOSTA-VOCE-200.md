@@ -36,3 +36,9 @@ Il solo cambio di segno non basta. Già provato nella revisione della 1.4.51, su
 **Prima solo al Fiocco**, poi la Deriva a parte. Il Fiocco non ha ancora regate, lezioni né medaglie: lì si prova senza rompere niente, e i rivali della F2.2 nascono già sulla barca giusta. Per la Deriva si decide coi numeri del Fiocco in mano.
 
 **Deciso da Ale:** solo Fiocco.
+
+## Esito (1.4.54, 19 dicembre 2026)
+
+H1 passa (0,3°). H2 passa per il Fiocco (0 su 1296). H5 passa: le strambate cominciano a scuffiare sempre a 11 nodi (3 su 60, prima 15). H7 non passa (50-69% contro 42-53%). H3, H4 e H6 riguardano la Deriva, che non è toccata.
+
+In più rispetto alla proposta: l'equipaggio si sporge anche in base allo sbandamento (5-15°), comincia a passare a 12° apparenti (solo sopra 1 m/s e girando oltre 25°/s, controlli H8 e H9), e il timone ha la resistenza di quello del 470 (F4). La prima stesura (sporgersi a 8-20°, timone della Deriva) faceva cadere G3 (16 su 20) e K3 (26 su 1296): prove in `sperimentale/voce-200/timone.js`.

@@ -557,7 +557,7 @@
     if (S.capsized){ drawCapsized(t); ctx.restore(); return; }
     const wv = waveTilt(S.x, S.y, S.h, S.u);
     ctx.scale(1 + wv.heave, 1 + wv.heave); // sulla cresta la barca è un filo più vicina
-    const lee = S.boomSide, sinH = Math.sin(Math.max(-40, Math.min(70, S.heel + lee * wv.roll)) * D2R); // lee: lato verso cui sbanda (se positivo)
+    const lee = S.latoV || S.boomSide, /* 1.4.54: nella barca a due il lato sottovento della fisica, che in poppa piena puo' non essere quello del boma */ sinH = Math.sin(Math.max(-40, Math.min(70, S.heel + lee * wv.roll)) * D2R); // lee: lato verso cui sbanda (se positivo)
     const hy = -Math.sin(wv.pitch * D2R) * 5.5; // beccheggio: la testa d'albero va avanti e indietro
     // ombra
     ctx.fillStyle = "rgba(0,0,0,.18)"; hullPath(0.12 + lee * sinH * 0.9, 0.18 - hy * 0.1); ctx.fill();
@@ -602,7 +602,7 @@
     // 1.4.43 (voce 194): e = dove sta fra i due lati, con partenza e arrivo morbidi; ch = quanto e' abbassato (1 in mezzo, sotto il boma): peso un po' indietro, busto
     // piegato in avanti. Fermo su un lato (e = 1 o -1, ch = 0) la posizione e' quella di prima
     const vel = velistaDi(S, -S.boomSide), e = vel.c * (1.5 - 0.5 * vel.c * vel.c), ch = 1 - e * e; // lato sopravento: opposto al boma
-    const av = vel.av || 0, hk = (S.hike || 0) * (1 - ch), hipX = e * (0.5 + 0.14 * hk), hipY = 1.12 + 0.22 * ch - av, shX = hipX + e * (0.12 + 0.72 * hk), shY = 1.0 - 0.08 * hk - 0.12 * ch - av;
+    const av = vel.av || 0, hk = Math.max(0, S.hike || 0) * (1 - ch), hipX = e * (0.5 + 0.14 * hk), hipY = 1.12 + 0.22 * ch - av, shX = hipX + e * (0.12 + 0.72 * hk), shY = 1.0 - 0.08 * hk - 0.12 * ch - av;
     vel.hipY = hipY; /* per i collaudi (1.4.45) */
     ctx.strokeStyle = VELISTA.scuro; ctx.lineCap = "round";
     ctx.lineWidth = 0.11; // gambe (1.0.30: due, piedi uno avanti all'altro nel pozzetto)

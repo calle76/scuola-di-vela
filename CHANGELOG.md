@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.54 — Fiocco (prova): in virata la barca non salta più da un lato all'altro (19 dicembre 2026)
+
+- **Il difetto (voce 200):** quando in virata il vento passava dall'altra parte, lo sbandamento cambiava lato in un istante (nel caso peggiore 43,6° in un passo; in strambata 5,7°) e il peso dell'equipaggio cambiava bordo da solo.
+- **La correzione, solo nella barca a due** (decisione di Ale: la Deriva nel gioco nuovo, dove tutto è da tarare): la barca resta sbandata com'era. Virando decisi con la barca in movimento, l'equipaggio comincia a passare a 12° di vento apparente, alla velocità di un passaggio da 0,8 s, e poi esce dall'altra parte col ritardo di sempre (ipotesi nostre).
+- **Secondo difetto, trovato provando:** l'equipaggio si sporgeva guardando solo la spinta delle vele, quindi a 45° di sbandamento rientrava. Ora fra 5 e 15° si sporge del tutto (ipotesi nostra, scelta dopo le prove).
+- **Terzo difetto:** la barca a due frenava in virata col timone della Deriva. Ora ha la resistenza di quello del 470, ricavata dalle prove in vasca di F4 (12 kgf a 15° e 6 nodi; oltre 15° è una nostra estensione).
+- **Misurato** (`tests/fisica/fiocco_sbandamento.js`): salto al più 0,3° (soglia 1). Scuffie in virata su 1296, fra parentesi la 1.4.53: S1 0 (1; soglia 1%), griglia severa S2 20 (119), S3 11 (35), S4 3 (113), S5, griglia nuova con raffiche fino a 21 nodi mai guardata prima, 72 (106): 5,6%, ancora tante. Tenendo C: 5, sotto la soglia dell'1%. Ferma nel vento: 0 su 630. Virando piano con 3-10 nodi: 0 su 432.
+- **Criterio non passato (H7):** velocità minima in virata 50-69% (prima 49-73%), ancora più alta del 42-53% del 470 vero.
+- **Revisione indipendente, tre giri.** Ha trovato due difetti seri prima della pubblicazione: la barca scuffiava ferma nel vento e virando piano, anche con 4-8 nodi. Corretti (l'equipaggio passa in anticipo solo sopra 1 m/s e girando oltre 25°/s), con un controllo apposta per ognuno. Virando piano con poco vento sbanda ancora più di prima (fino a 27° contro 15).
+- **Peggiora in due casi estremi**: se il vento cala quasi a zero in mezzo secondo si può scuffiare sopravento (23 casi su 1152, prima 0); tenendo la barra all'orza in raffica si scuffia 13 volte su 108 a 14 nodi (prima 0).
+- **Giro su GitHub** (50494699536), Chromium e Firefox: verdi i tre collaudi del Fiocco e `collaudo_velista`. La controprova V2 di `collaudo_virata_fiocco` ora toglie anche le novità di questa versione; soglie uguali.
+
 ## 1.4.53 — Fiocco (prova): al traverso col vento forte non corre più troppo (19 dicembre 2026)
 
 - **Il difetto:** al traverso la barca a due faceva 13,7 nodi con 8 m/s di vento e 18,2 con 10; i calcoli pubblicati per il 470 (F4) dicono 10,8 e 11,6.

@@ -461,3 +461,9 @@ Al traverso il Fiocco correva troppo e il primo sospetto era lo scafo. Scafo e s
 
 ## Un collaudo rosso a caso: prima si confronta la cosa con se stessa (19 dicembre 2026, M4)
 M4 è stato rifatto quattro volte «finché passava». È bastato misurare lo stesso disegno due volte per vedere 19,5 ms di differenza inventati dal metro. **Applicato:** ogni misura di tempo ha due controprove, lo stesso codice due volte (deve dare zero) e un costo aggiunto apposta (deve cadere). Un rosso a caso si studia alla seconda volta, non si rilancia.
+
+## Correggere un difetto ne scopre un altro che lo copriva (19 dicembre 2026, voce 200)
+Tolto il salto dello sbandamento, le scuffie sono passate da 1 a 61: il salto nascondeva un equipaggio che a 45° rientrava. Quattro varianti sui tempi non cambiavano niente; una traccia passo passo di una sola virata l'ha mostrato subito. **Applicato:** se due varianti non spostano il numero, si guarda un caso passo passo prima di provarne altre. E la scelta si conferma su una griglia mai guardata.
+
+## Un comportamento nuovo si prova anche dove non serve (19 dicembre 2026, voce 200)
+L'equipaggio che passa in anticipo andava bene in tutte le virate, ma la stessa regola scattava anche a barca ferma nel vento e la rovesciava. I banchi provavano solo le virate decise; l'ha trovato il revisore, e al giro dopo lo stesso difetto nelle virate fatte piano. **Applicato:** per ogni regola nuova del motore si elencano gli stati in cui la condizione può essere vera (ferma, indietro, piano, C, poppa) e almeno uno entra nel banco con la sua controprova (H8, H9).

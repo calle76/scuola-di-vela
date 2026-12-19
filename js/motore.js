@@ -207,6 +207,9 @@ function step(S, C, E, dt){
   S.vl += (Math.max(-0.8, Math.min(0.8, latTarget)) - S.vl) * Math.min(1, dt * 2);
   // sbandamento: momento sbandante della vela contro timoniere sporto fuori e forma dello scafo
   S.heel = S.heel || 0; S.heelRate = S.heelRate || 0; S.hike = S.hike === undefined ? 0.2 : S.hike;
+  if (BOAT.passaPeso){ /* 1.4.54 (voce 200, solo la barca a due): quando il vento passa dall'altra parte cambia il lato sottovento, non la barca: sbandamento e peso cambiano segno (peso negativo: ancora sul bordo vecchio) */
+    if (S.latoV && S.latoV !== leewardSign){ S.heel = -S.heel; S.heelRate = -S.heelRate; S.hike = -S.hike; }
+    S.latoV = leewardSign; }
   const phi = S.heel * D2R;
   const zH84 = V84.zH * (BOAT.quotaRanda || 1); /* 1.4.53: nella barca a due si svergola solo la randa (js/fiocco.js) */
   const mHeel = side * (BOAT.zCE - zH84 * (S.tw84 || 0)) * Math.cos(phi);
@@ -216,8 +219,10 @@ function step(S, C, E, dt){
   const f84 = Math.max(V84.flMin, Math.min(1, av84 / (pieno84 * (BOAT.zCE - zH84 * tb84(S.flat)))));
   let t84 = f84 > V84.flMin + 1e-9 ? tb84(f84) : Math.max(V84.tw, Math.min(1, (BOAT.zCE - av84 / (V84.flMin * pieno84)) / zH84));
   const k84 = Math.min(1, dt / V84.flTau); if (BOAT.riduci) t84 = BOAT.riduci(S, t84, k84, av84, Math.abs(side) / Math.max(0.3, ch) * (BOAT.zCE - zH84 * S.tw84)); /* 1.4.53: la barca a due riduce tutte le vele insieme */ S.flat += (f84 - S.flat) * k84; S.tw84 += (t84 - S.tw84) * k84;
-  const hikeTarget = Math.max(0, Math.min(1, (mHeel - V84.k08) / rmMax)); // punta a tenere la barca quasi piatta
-  S.hike += (hikeTarget - S.hike) * Math.min(1, dt / (BOAT.hikeIn && hikeTarget < S.hike ? BOAT.hikeIn : 0.9)); // il timoniere reagisce con un certo ritardo; hikeIn (1.4.51): rientro piu' svelto, solo la barca a due (js/fiocco.js)
+  const hikeTarget = Math.max(0, Math.min(1, BOAT.fuori ? Math.max((mHeel - V84.k08) / rmMax, (S.heel - BOAT.fuori[0]) / (BOAT.fuori[1] - BOAT.fuori[0])) : (mHeel - V84.k08) / rmMax)); // punta a tenere la barca quasi piatta
+  if (BOAT.passaPeso && A < BOAT.passaDa && S.u > BOAT.passaU && S.r * (awa >= 0 ? 1 : -1) > BOAT.passaR) S.hike = Math.max(-0.5, S.hike - dt * 2 / BOAT.passaPeso); /* 1.4.54: orzando, l'equipaggio comincia a passare un attimo prima del vento */
+  else if (BOAT.passaPeso && S.hike < 0) S.hike = Math.min(0, S.hike + dt * 2 / BOAT.passaPeso); /* 1.4.54: l'equipaggio passa di la' */
+  else S.hike += (hikeTarget - S.hike) * Math.min(1, dt / (BOAT.hikeIn && hikeTarget < S.hike ? BOAT.hikeIn : 0.9)); // il timoniere reagisce con un certo ritardo; hikeIn (1.4.51): rientro piu' svelto, solo la barca a due (js/fiocco.js)
   const mRight = rmMax * S.hike * Math.cos(phi) + forma84(S.heel);
   const acc = (mHeel - mRight) / BOAT.rollI - BOAT.rollDamp / BOAT.rollI * S.heelRate;
   S.heelRate += acc * dt;
