@@ -13,14 +13,29 @@
 | 14 | 42° / 46° | 3,67 / 4,14 | 9,0 / 11,0 | 170° / 170° a farfalla |
 | 16 | 46° / 48° | 3,72 / 4,29 | 10,1 / 14,0 | 170° / 170° a farfalla |
 
-- **Da guardare prima:** il traverso a 14-16 nodi (11 e 14 nodi) sembra molto per una deriva a due senza spinnaker. Nessun banco lo ha confrontato con una fonte: la 193 si ferma a 5 m/s, circa 10 nodi.
+- **Il traverso col vento forte è troppo veloce** (misura qui sotto): da correggere prima dei rivali.
 - In poppa le due barche vanno quasi uguali; la differenza sta nel tenere la farfalla.
+
+## F2.0, prima misura: il traverso contro F4 (19 dicembre 2026)
+
+`sperimentale/fiocco-f2/traverso.js`, prua a 90°, velocità in nodi. F4 è il 470 con randa e fiocco, figure 30 e 31: curve **calcolate** dagli autori, lette da noi sulla griglia (circa ±0,3 nodi).
+
+| Vento, m/s (nodi) | 5 (9,7) | 6 (11,7) | 7 (13,6) | 8 (15,6) | 9 (17,5) | 10 (19,4) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gioco | 6,5 | 7,6 | 9,7 | 13,7 | 15,4 | 18,2 |
+| F4 | 6,4 | 7,5 | 9,5 | 10,8 | 11,4 | 11,6 |
+| Scarto | +0,1 | +0,1 | +0,2 | **+2,9** | **+4,0** | **+6,6** |
+
+- Fino a circa 14 nodi di vento la barca torna; da 15-16 in su corre troppo.
+- **Causa non ancora provata.** Due sospetti: la resistenza dello scafo oltre 6 m/s, dove la tabella finisce e il gioco prolunga la retta; la spinta delle vele quando il peso è già tutto fuori (da 8 m/s).
+- Il lasco (105-150°) non è ancora confrontato con la fonte.
+- **Criterio della correzione (attesa nostra):** scarto entro 1 nodo a 90° da 5 a 10 m/s, con bolina e virata della 1.4.52 ancora dentro i loro criteri.
 
 ## I passi, ognuno una versione
 
 | Passo | Cosa | Controllo principale |
 | --- | --- | --- |
-| **F2.0** | Velocità al traverso e al lasco da 12 a 16 nodi contro una fonte. Prima di tarare i rivali: se la barca cambia dopo, si rifà tutto | scarto dalla fonte, dichiarato |
+| **F2.0** | Correggere la velocità al traverso col vento forte e confrontare il lasco. Prima di tarare i rivali: se la barca cambia dopo, si rifà tutto | entro 1 nodo da F4 a 90° |
 | **F2.1** | Tabella delle velocità del Fiocco accanto a quella della Deriva (`rotta-dati.js`): rotta ottimale e layline usano quella della barca in gara | rotta mai più lenta della barca, come nella 1.4.50 |
 | **F2.2** | Rivali con la barca a due: angoli di bolina e poppa dalla tabella, fiocco automatico, farfalla in poppa. Una regata singola contro rivali, dal menu del Fiocco | F1-F5 qui sotto |
 | **F2.3** | Pannello nuovo (voce 198), due o tre bozze fra cui scegli tu | nessun pixel di eccesso |
