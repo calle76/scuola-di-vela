@@ -1,8 +1,8 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 31f049a..bf65360 100644
+index 31f049a..1acd614 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -6,6 +6,14 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+@@ -6,6 +6,15 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
  
  **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
  
@@ -12,7 +12,8 @@ index 31f049a..bf65360 100644
 +- **La causa:** per ogni spicchio di 2° il calcolo teneva il punto più lontano dall'inizio del lato. Di bolina vinceva così il punto più esterno, non quello più avanti verso la boa.
 +- **La correzione (`js/rotta.js`):** strisce larghe 1 m lungo la retta verso la boa, e in ognuna il punto più avanti (ipotesi nostra, scelta su cinque casi difficili); nessun passo a meno di 2 m dalla boa appena girata. Cambiano la rotta ottimale e ciò che il Coach ne ricava; la regata no.
 +- **Il calcolo dura di più** (circa 10 s invece di 6 sul PC di Ale; scelta sua): il pulsante scrive a che punto è e la pagina non resta bloccata.
-+- **Misure:** `docs/PROPOSTA-VOCE-199.md`.
++- **Misure, 400 regate su semi mai guardati (401-440), Deriva e Fiocco:** la barca simulata batte la rotta di oltre l'1% in 0 casi (prima 120 e 134); passaggi sopra la boa appena girata 0 (prima 104 e 122 su 1600 giri); rotta più veloce di prima di circa 27 s (mediana, 2,7-2,9%), mai più lenta. Una prima stesura con strisce di 5 m non era passata (22 casi su 400 con la Deriva). Tutto in `docs/PROPOSTA-VOCE-199.md`.
++- **Dal revisore indipendente:** lasciando la regata a metà calcolo il calcolo si abbandona, e un errore non blocca più il pulsante. Nuovo `tests/collaudo_rotta_pulsante.py`.
 +
  ## 1.4.58 — Fiocco (prova): rotta ottimale e layline con la barca giusta; una domanda del ripasso 11 (19 dicembre 2026)
  
@@ -31,7 +32,7 @@ index dbf33ab..a948c3b 100644
    function freshState(x, y, h, sheet){
      const twa = norm180(env.twd - h);
 diff --git a/js/rotta.js b/js/rotta.js
-index cafc20b..8c179b2 100644
+index cafc20b..6e0fb0a 100644
 --- a/js/rotta.js
 +++ b/js/rotta.js
 @@ -9,18 +9,18 @@
@@ -73,7 +74,7 @@ index cafc20b..8c179b2 100644
        for (const p of front){
          const w = rotVento(p.x, p.y, Q), riga = w.tws === rigaTws ? rigaUlt : (rigaTws = w.tws, rigaUlt = rotRiga(w.tws)); // 1.2.40: fuori dalle raffiche la forza è sempre la stessa
 +        /* 1.4.59: lontano da boa, arrivo e boa appena girata un passo non puo' toccarli: stessi conti senza quei controlli, con le direzioni riusate finche' il vento e' lo stesso */
-+        if (strisce && Math.hypot(p.x - me.x, p.y - me.y) > ROT_LARGO + mm && (!pg || Math.hypot(p.x - pg.x, p.y - pg.y) > ROT_BOA + mm) && (!cancello.passo || (p.lo ?? (p.lo = cancello.lontano(p))))){
++        if (strisce && Math.hypot(p.x - me.x, p.y - me.y) > ROT_LARGO + mm && (!pg || Math.hypot(p.x - pg.x, p.y - pg.y) > ROT_BOA + mm) && (!cancello.boa || (cancello.lontano && (p.lo ?? (p.lo = cancello.lontano(p)))))){
 +          if (w.tws !== dirTws || w.twd !== dirTwd){ dirTws = w.tws; dirTwd = w.twd; for (let si = 0; si < 2; si++) for (let n = 0; n < N; n++){ const c = (w.twd - (si ? -1 : 1) * (ROT_TWA[n] + riga[n][1])) * D2R; DX[si][n] = Math.sin(c) * riga[n][0]; DY[si][n] = Math.cos(c) * riga[n][0]; } }
 +          const ra = cancello.passo ? 4 : 0, sb = cancello.sbagliato && !p.giu ? cancello.sbagliato : null;
 +          for (let n = 0; n < N; n++) for (let si = 0; si < 2; si++){ const s = si ? -1 : 1, cambia = p.s && s !== p.s; let debt = cambia ? p.debt + (ROT_TWA[n] < 90 ? tVir : T_ABB) : p.debt;
@@ -110,7 +111,7 @@ index cafc20b..8c179b2 100644
    const ROT_VIC = 40, ROT_CELLA = 4; /* 1.4.50: metri attorno a boa, cancello o arrivo in cui si tiene la griglia, e lato della cella (ipotesi nostre) */
    const rotTocca = (p, q, m) => { const dx = q.x - p.x, dy = q.y - p.y, l = dx * dx + dy * dy, f = l > 0 ? Math.max(0, Math.min(1, ((m.x - p.x) * dx + (m.y - p.y) * dy) / l)) : 0, ex = p.x + dx * f - m.x, ey = p.y + dy * f - m.y; return ex * ex + ey * ey < ROT_BOA * ROT_BOA; }; /* il tratto passa a meno di ROT_BOA m dal centro della boa */
    const ROT_LONTANO = 8; // 1.3.23: metri oltre i quali un passo (al massimo circa 5 m in 1 s; 7,7 con la barca a due) non può tagliare la semiretta della boa
-@@ -143,13 +158,20 @@
+@@ -143,13 +158,21 @@
    const rotCancArrivo = () => Object.assign((p, q) => { const [px, py] = toWF(p.x, p.y), [qx, qy] = toWF(q.x, q.y);
      if (!(py < 0 && qy >= 0)) return null; const f = -py / (qy - py), x = px + (qx - px) * f; return Math.abs(x) <= LINE_HALF ? f : null; }, { meta: { x: (R.pin.x + R.cb.x) / 2, y: (R.pin.y + R.cb.y) / 2 } });
  
@@ -121,8 +122,9 @@ index cafc20b..8c179b2 100644
 +     rotCorri (collaudi e misure) lo fa tutto di seguito: stesso risultato */
 +  const rotCorri = g => { let r; do r = g.next(); while (!r.done); return r.value; };
 +  const rotCalcola = (k = 0) => rotCorri(rotCalcolaG(k)), rotAssoluta = forza => rotCorri(rotAssolutaG(forza));
-+  function rotPiano(g, avanza, fine){ /* se comincia un'altra regata il calcolo si lascia */
-+    const di = rot.barche, passo = () => { if (rot.barche !== di) return; const r = g.next(); if (r.done) fine(r.value); else { avanza(r.value[0], r.value[1]); setTimeout(passo, 20); } }; setTimeout(passo, 60); }
++  function rotPiano(g, avanza, fine, lascia){ /* se si lascia la regata (menu, lezione, altra regata) il calcolo si abbandona: vento e barca non sarebbero piu' quelli; un errore vale «non si puo' calcolare» */
++    const di = rot.barche, barca = S, passo = () => { if (rot.barche !== di) return; if (S !== barca || mode !== "race") return lascia();
++      let r; try { r = g.next(); } catch (e){ console.error(e); r = { done: true, value: null }; } if (r.done) fine(r.value); else { avanza(r.value[0], r.value[1]); setTimeout(passo, 20); } }; setTimeout(passo, 60); }
 +  function* rotCalcolaG(k = 0){
      const o = rot.barche[k]; if (!o || !o.taglio || rot.reg.length < 2) return null;
      const tg = o.taglio, w = rotVento(tg.x, tg.y, rotRaffiche(tg.t));
@@ -133,7 +135,7 @@ index cafc20b..8c179b2 100644
        const pezzo = []; for (let r = q; r && r !== p; r = r.par) pezzo.push({ t: r.t, x: r.x, y: r.y, s: r.s, man: r.man }); cat.push(...pezzo.reverse());
        p = { x: q.x, y: q.y, t: q.t, s: q.s }; }
      return { tempo: p.t, t0: tg.t, lati, punti: [{ t: tg.t, x: tg.x, y: tg.y, s: 0 }].concat(cat) };
-@@ -161,14 +183,14 @@
+@@ -161,14 +184,14 @@
    // barche non esistono: lo dice il testo. Costanti nostre: 7 punti, 10 m (§8). I punti stanno fra spillo e comitato (non fromWF, che segue il vento impostato).
    const ROT_ASS_N = 7, ROT_ASS_PASSO = 10;
    const rotCatena = (q, p) => { const pezzo = []; for (let r = q; r && r !== p; r = r.par) pezzo.push({ t: r.t, x: r.x, y: r.y, s: r.s, man: r.man }); return pezzo.reverse(); }; // come in rotCalcola
@@ -151,7 +153,7 @@ index cafc20b..8c179b2 100644
      const punti = [{ t: 0, x: m.p.x, y: m.p.y, s: 0 }].concat(cat), d = punti.find(c => c.t >= 5) || punti[punti.length - 1];
      return { tempo: q.t, t0: 0, lati, punti, dx: m.dx, mure: (cat.find(c => c.s) || { s: 0 }).s, dir: Math.atan2(d.x - m.p.x, -(d.y - m.p.y)), cand: cand.map(c => ({ dx: c.dx, boa: c.boa })) };
    }
-@@ -180,7 +202,7 @@
+@@ -180,7 +203,7 @@
      const o = rot.barche[k], b = R.boats[k]; if (!o || !o.taglio || rot.reg.length < 2) return [];
      const inizi = [o.taglio].concat(o.giri), fini = o.giri.map(g => g.t).concat(b.fin !== null && !b.dsq ? [b.fin - (b.pen || 0)] : []), canc = R.marks.slice(o.taglio.leg - 1).map(rotCancDi).concat([rotCancArrivo()]), out = [];
      for (let j = 0; j < fini.length && j < canc.length; j++){
@@ -160,15 +162,15 @@ index cafc20b..8c179b2 100644
        let man = 0; for (let r = q; r && r.par; r = r.par) if (r.par.s && r.s !== r.par.s) man++;
        out.push({ lato: j, vero: fini[j] - a.t, ott: q.t - a.t, manOtt: man }); }
      return out;
-@@ -508,11 +530,18 @@
+@@ -508,11 +531,18 @@
      }
      return t;
    }
 +  function rotChiedi(){ /* 1.4.59: dal pulsante. La prima volta si calcola un lato per volta, scrivendo a che punto e'; poi si apre */
 +    if (!R || !R.rotta || riv.on || rot.calcV) return; if (rot.res) return rotApri();
-+    const b = $("finRot"), testo = b.textContent, fatto = () => { rot.calcV = false; b.disabled = false; b.textContent = testo; }, barche = rot.barche;
++    const b = $("finRot"), testo = b.textContent, fatto = () => { rot.calcV = false; b.disabled = false; b.textContent = testo; }, chiudi = () => { fatto(); rot.calcFine = null; };
 +    rot.calcV = true; b.disabled = true; b.textContent = "Sto calcolando…"; rot.calcFine = fatto;
-+    rotPiano(rotCalcolaG(0), (n, di) => { b.textContent = `Sto calcolando… ${Math.round(100 * n / di)}%`; }, ott => { fatto(); rot.calcFine = null; if (rot.barche === barche && !rot.res) rotSalva(ott); if (mode === "race") rotApri(); });
++    rotPiano(rotCalcolaG(0), (n, di) => { b.textContent = `Sto calcolando… ${Math.round(100 * n / di)}%`; }, ott => { chiudi(); if (!rot.res) rotSalva(ott); rotApri(); }, chiudi);
 +  }
 +  function rotSalva(ott){ rot.res = ott ? { ott, sp: rotSpiega(ott) } : { ott: null, testo: "La rotta ottimale non si può calcolare per questa regata (manca il taglio della linea o l'arrivo)." };
 +    if (ott){ rot.res.testo = rotTesto(ott, rot.res.sp); rot.res.coach = coaFrasi(ott, rot.res.sp);
@@ -182,7 +184,7 @@ index cafc20b..8c179b2 100644
      $("movAss").hidden = !rot.res.ott || rot.res.ass !== undefined; $("movAss").disabled = !!rot.calc; // 1.2.40: la migliore in assoluto solo a richiesta (tasto V), una volta per regata
      rot.on = true; rot.box = null; rivApri(); $("movTit").textContent = rot.res.testo; coaMostra();
      $("movLargo").hidden = !rot.res.ott; rotLargo(false);
-@@ -523,11 +552,11 @@
+@@ -523,11 +553,12 @@
    function rotAssChiedi(){
      if (!rot.on || !rot.res || !rot.res.ott || rot.res.ass !== undefined || rot.calc) return;
      const r = rot.res, ASS = "Migliore in assoluto (V)"; rot.calc = true; $("movAss").disabled = true; $("movAss").textContent = "Sto calcolando…"; // 1.2.41: anche sul pulsante, perché con B il commento è nascosto
@@ -194,13 +196,64 @@ index cafc20b..8c179b2 100644
 +      r.ass = ass; rot.calc = false; rot.box = null;
        r.testo = rotTesto(r.ott, r.sp) + (r.ass ? "" : " La migliore in assoluto non si può calcolare per questa regata.");
 -      $("movAss").hidden = true; $("movAss").disabled = false; if (rot.on) $("movTit").textContent = r.testo; }, 60);
-+      $("movAss").hidden = true; $("movAss").disabled = false; if (rot.on) $("movTit").textContent = r.testo; });
++      $("movAss").hidden = true; $("movAss").disabled = false; if (rot.on) $("movTit").textContent = r.testo; },
++      () => { $("movAss").textContent = ASS; $("movAss").disabled = false; rot.calc = false; r.testo = rotTesto(r.ott, r.sp); });
    }
    // 1.2.32 (docs/PROPOSTA-ROTTA-LEGGIBILE.md): la barra laterale del gioco si nasconde (pulsante o B) e la mappa prende tutta la finestra;
    // torna sempre quando la rotta ottimale si chiude (rivChiudi)
-@@ -593,4 +622,4 @@
+@@ -593,4 +624,4 @@
      ctx.lineWidth = lw;
      if (T >= P[0].t){ const q = P.find(q => q.t >= T) || P[P.length - 1]; punto(q.x, q.y, 4 * lw, "rgba(60,200,90,.6)"); } // dove saresti adesso con la rotta ottimale
    }
 -  $("finRot").onclick = rotApri;
 +  $("finRot").onclick = rotChiedi;
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 72b85e0..304f894 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -222,6 +222,7 @@ TESTS=(
+     "collaudo_velista.py (il velista passa da un lato all'altro, 1.4.43)|py|chiaro|0||collaudo_velista.py"
+     "collaudo_rotta_lenta.py (rotta ottimale mai più lenta della barca, 1.4.50)|py|chiaro|0||collaudo_rotta_lenta.py"
+     "collaudo_rotta_fiocco.py (rotta ottimale e layline della barca a due, 1.4.58)|py|chiaro|0||collaudo_rotta_fiocco.py"
++    "collaudo_rotta_pulsante.py (pulsante Rotta ottimale col calcolo a pezzi, 1.4.59)|py|chiaro|0||collaudo_rotta_pulsante.py"
+     "collaudo_layline.py (torneo lungo, voce 66c)|py|chiaro|1||collaudo_layline.py --lungo"
+     "collaudo_pannello.py (1360x768)|py|chiaro|0||collaudo_pannello.py 1360 768"
+     "collaudo_fasce.py|py|chiaro|0||collaudo_fasce.py"
+diff --git a/tests/collaudo_rotta_pulsante.py b/tests/collaudo_rotta_pulsante.py
+new file mode 100644
+index 0000000..4f8a704
+--- /dev/null
++++ b/tests/collaudo_rotta_pulsante.py
+@@ -0,0 +1,32 @@
++# Il pulsante «Rotta ottimale» col calcolo un lato per volta (1.4.59, voce 199). Regate lunghe del torneo col pilota.
++#   P1 doppio clic: scrive a che punto e', si apre una volta, il pulsante torna com'era, il risultato e' identico al calcolo tutto di seguito; P2 anche la migliore in assoluto (V)
++#   P3 lasciando la regata a meta' calcolo (altra regata, lezione) niente rotta salvata e pulsanti liberi; P4 un errore nel calcolo: «non si puo' calcolare» e pulsante libero
++#   P5 nessun errore di pagina. Uso: python tests/collaudo_rotta_pulsante.py   (BROWSER=firefox)
++import asyncio, os, pathlib, sys
++from playwright.async_api import async_playwright
++R = pathlib.Path(__file__).resolve().parent.parent; A = {"__file__": str(R / "tests/collaudo_rotta_assoluta.py")}
++exec((R / "tests/collaudo_rotta_assoluta.py").read_text().split("async def main")[0], A)
++ko = 0
++def chk(ok, t):
++    global ko; print(("OK   " if ok else "NO   ") + t, flush=True); ko += not ok
++STATO = "() => ({ on: rot.on, res: !!rot.res, calc: rot.calc, calcV: rot.calcV, t: document.getElementById('finRot').textContent, sp: document.getElementById('finRot').disabled, v: document.getElementById('movAss').textContent })"
++LIBERO = dict(on=False, res=False, calc=False, calcV=False, t="Rotta ottimale", sp=False, v="Migliore in assoluto (V)")
++async def main():
++    async with async_playwright() as p:
++        b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch(); pg = await b.new_page(viewport={"width": 1360, "height": 650}); E = []; pg.on("pageerror", lambda e: E.append(str(e)))
++        await pg.goto((R / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(400)
++        await pg.evaluate("() => { __sv.lungo = true; window.__b = []; new MutationObserver(() => { const t = document.getElementById('finRot').textContent; if (__b.at(-1) !== t) __b.push(t); }).observe(document.getElementById('finRot'), { childList: true, characterData: true, subtree: true }); }")
++        corri = lambda: pg.evaluate(A["CORSA"], [0, 2602, 0]); clic = "document.getElementById('finRot').click()"
++        meta = lambda i: pg.wait_for_function(f"() => /%/.test(document.getElementById('{i}').textContent)", timeout=120000)
++        await corri(); await pg.evaluate("() => { " + clic + "; " + clic + "; }"); await pg.wait_for_function("() => rot.on", timeout=180000)
++        r = await pg.evaluate("() => ({ b: __b, ott: !!rot.res.ott, uguale: JSON.stringify(rotCalcola(0)) === JSON.stringify(rot.res.ott) })"); s = await pg.evaluate(STATO)
++        chk(r["ott"] and r["uguale"] and sum("%" in x for x in r["b"]) >= 3 and r["b"][-1] == "Rotta ottimale" and not s["sp"] and not s["calcV"], f"P1 scritte {r['b']}, risultato uguale {r['uguale']}")
++        await pg.keyboard.press("v"); await meta("movAss"); await pg.wait_for_function("() => rot.res.ass !== undefined", timeout=240000)
++        chk(await pg.evaluate("() => !!rot.res.ass && JSON.stringify(rotAssoluta()) === JSON.stringify(rot.res.ass) && !rot.calc"), "P2 la migliore in assoluto, uguale al calcolo tutto di seguito")
++        for nome, via in (("altra regata", "__sv.openItem(['r', 0])"), ("lezione", "__sv.openItem(['l', 1])")):
++            await corri(); await pg.evaluate("() => { " + clic + "; }"); await meta("finRot"); await pg.evaluate("() => { " + via + "; }"); await pg.wait_for_timeout(5000)
++            s = await pg.evaluate(STATO); chk(s == LIBERO, f"P3 {nome} a meta' calcolo: {s}")
++        await corri(); await pg.evaluate("() => { const v = rot.reg; " + clic + "; rot.reg = null; window.__reg = v; }"); await pg.wait_for_function("() => rot.res", timeout=60000); await pg.evaluate("() => { rot.reg = __reg; }")
++        s = await pg.evaluate(STATO); t = await pg.evaluate("() => [rot.res.ott, rot.res.testo]"); chk(not s["sp"] and not s["calcV"] and t[0] is None and "non si può" in t[1], f"P4 errore nel calcolo: {s}")
++        chk(not E, f"P5 errori di pagina {E[:2]}"); await b.close()
++asyncio.run(main()); print("ESITO:", "OK" if not ko else f"FALLITO ({ko})"); sys.exit(1 if ko else 0)
