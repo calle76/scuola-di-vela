@@ -1,0 +1,28 @@
+# Voce 199: la «rotta ottimale» non è sempre la migliore (19 dicembre 2026; via di Ale lo stesso giorno)
+
+**Due difetti.** (a) Una barca a numeri, che prova 150 piani di virate a caso per lato, batte la rotta di oltre l'1% in 127 regate su 400 con la Deriva e in 143 col Fiocco (`PROPOSTA-FIOCCO-F2.md`, R3b). (b) Dopo la boa la rotta può passare sopra quella appena girata (17 percorsi corti su 18).
+
+**Causa di (a), misurata** (`sperimentale/voce-199/prova_ricerca.py`, 6 regate, semi 2-4, 8 e 14 nodi, Deriva): per ogni spicchio di 2° il calcolo tiene solo il punto più lontano dall'inizio del lato. Di bolina il fronte è una linea quasi dritta, quindi nello spicchio vince sempre il punto più esterno, non quello più avanti: la rotta scivola verso i lati del campo. Con spicchi più stretti migliora, ma il calcolo dura 2 e 4 volte tanto.
+
+| Ricerca | Rotta contro barca a numeri, sei regate | Tempo di calcolo |
+| --- | --- | --- |
+| oggi, spicchi di 2° | da −1,6 a +1,8% (più lenta in 5) | 4,9-7,4 s |
+| spicchi di 0,5° | da −2,6 a −0,3% | 17-25 s |
+| strisce di 10 m | da −3,5 a −0,4% | 1,4-1,7 s |
+| **strisce di 5 m** | da −3,9 a −0,5% | 2,2-3,6 s |
+
+**Correzione.** (a) Strisce larghe `ROT_STR` = 5 m parallele alla retta inizio del lato-boa; in ognuna si tiene il punto più avanti. La griglia vicino alla boa resta. (b) Nessun passo a meno di `ROT_BOA` (2 m) dal centro della boa appena girata. `rot.settori = true` rimette tutto com'era (controprova). Larghezza scelta sui semi 2-4: ipotesi nostra.
+
+**Criteri, scritti prima di misurare la correzione** (semi mai guardati 301-340, Deriva e Fiocco, 6-14 nodi):
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| S1 | Rotta più lenta della barca a numeri oltre l'1%, o mancante | al più 1% delle rotte, Deriva e Fiocco |
+| S2 | Controprova, `rot.settori` acceso, stesse regate | almeno 20% |
+| S3 | Rotta più lenta della barca guidata oltre l'1%, o mancante | 0 |
+| S4 | Boe girate dal lato giusto | tutte |
+| S5 | Passaggi a meno di 2 m dalla boa appena girata | 0; con `rot.settori` almeno 10 |
+| S6 | Rotta nuova più lenta della vecchia di oltre 5 s | al più 1% delle rotte |
+| S7 | Tempo di calcolo, mediana | non più di oggi |
+| S8 | Arrivi, penalità e posizioni delle regate | identici (la rotta si calcola a regata finita) |
+| S9 | Collaudi di rotta, Coach e moviola | verdi, o cambiati e dichiarati |
