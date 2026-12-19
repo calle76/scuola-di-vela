@@ -12,7 +12,7 @@
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | M4 | **Costo del disegno col velista** (`collaudo_velista` M4): sui giri GitHub a volte +3 / +5 ms a fotogramma contro +0,30 (giri 50310322735, 50368027318), a volte verde con lo stesso codice. Capire perché, prima di dichiararlo | `CHANGELOG.md` 1.4.47 | Opus |
-| 195 | **Giuria con prue molto diverse:** B, quarta prova (l'accostata continua anche se il verso s'inverte): scena vera V2 di nuovo giusta, collaudi della giuria verdi; **manca da leggere la misura dei rovesci** (giro 50323425219, la scarica Ale) e da capire il rosso di `collaudo_momenti` (D1b: «posti persi» non vince mai su 40 regate). La A non entra | `PROPOSTA-VOCE-195.md` | Opus |
+| 195 | **Giuria con prue molto diverse:** B quarta prova **misurata e pronta per entrare come 1.4.48**: rovesci 2254 → 90 (fuori dichiarato, regola di Ale), contatti +1,5%, spenta identica. Da fare: riportare `sperimentale/voce-195/v1447.patch` sopra la 1.4.47 (numero 1.4.48), dichiarare coach al bit e momenti D1b (caso: 1 su 40 senza B, 2 su 40 su altri semi), giro completo, revisione indipendente. La A non entra | `PROPOSTA-VOCE-195.md` | Opus |
 
 **In corso (Ale, 15 dic):**
 
