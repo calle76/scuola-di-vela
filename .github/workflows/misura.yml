@@ -104,8 +104,11 @@ jobs:
           ARGOMENTI: ${{ inputs.argomenti }}
         run: |
           mkdir -p uscite
+          # 19 dic 2026: l'uscita va dritta nel file, non in «| tee»: un pezzo era caduto scrivendo (BlockingIOError) e il giro restava verde con 20 regate in meno
+          F="uscite/${{ matrix.versione }}-$(printf '%06d' ${{ matrix.primo }}).txt"
           # ARGOMENTI senza virgolette di proposito: sono più parole (per esempio --conf m4 --lungo)
-          .venv-collaudi/bin/python "$SCRIPT" --semi ${{ matrix.primo }}-${{ matrix.ultimo }} $ARGOMENTI 2>&1 | tee "uscite/${{ matrix.versione }}-$(printf '%06d' ${{ matrix.primo }}).txt"
+          .venv-collaudi/bin/python "$SCRIPT" --semi ${{ matrix.primo }}-${{ matrix.ultimo }} $ARGOMENTI > "$F" 2>&1 || { tail -n 30 "$F" | cut -c1-400; echo "misura uscita con errore"; exit 1; }
+          tail -n 5 "$F" | cut -c1-400
       - uses: actions/upload-artifact@v4
         if: always()
         with:

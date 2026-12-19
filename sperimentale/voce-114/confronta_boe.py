@@ -3,10 +3,10 @@
 import collections, json, statistics, sys
 Z = ["pre", "via", "boa", "linea", "libera"]
 def leggi(f):
-    d = {"zz": collections.Counter(), "cont": collections.Counter(), "giri": [], "nonArr": 0, "reg": 0, "err": 0, "rec": [], "fin": [], "giriPer": 0}
+    d = {"zz": collections.Counter(), "cont": collections.Counter(), "giri": [], "nonArr": 0, "reg": 0, "err": 0, "rec": [], "fin": [], "chi": set()}
     for r in open(f, encoding="utf-8"):
         if r.startswith("REG "):
-            j = json.loads(r.split(" ", 3)[3]); d["reg"] += 1; d["nonArr"] += j["nonArr"]; d["fin"] += j.get("arrivi", [])
+            j = json.loads(r.split(" ", 3)[3]); d["reg"] += 1; d["chi"].add(tuple(r.split(" ", 3)[1:3])); d["nonArr"] += j["nonArr"]; d["fin"] += j.get("arrivi", [])
             for z in Z: d["zz"][z] += j["conta"]["zz"][z]; d["cont"][z] += j["conta"]["cont"][z]
         elif r.startswith("GIRO "): d["giri"] += [g["s"] for g in json.loads(r.split(" ", 3)[3])]
         elif r.startswith("REC "): d["rec"].append(json.loads(r.split(" ", 3)[3]))
@@ -23,6 +23,7 @@ def cause(R):
         else: C["altro (15-16, ...)"] += 1
     return C
 g, p = leggi(sys.argv[1]), leggi(sys.argv[2])
+if g["chi"] != p["chi"]: sys.exit(f"REGATE DIVERSE: {len(g['chi'])} / {len(p['chi'])}, mancano nella prima {sorted(p['chi'] - g['chi'])[:8]}, nella seconda {sorted(g['chi'] - p['chi'])[:8]}. Confronto non alla pari.")
 print(f"regate {g['reg']} / {p['reg']}, errori pagina {g['err']} / {p['err']}")
 cg, cp = cause(g["rec"]), cause(p["rec"])
 print("\ncessioni reciproche (episodi):")
