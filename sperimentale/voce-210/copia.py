@@ -6,7 +6,7 @@ A_BARCA = 70 / 6   # metri di linea a barca oggi
 NUOVI = [("Arancio", "arancione", "#E07A1F"), ("Gialla", "gialla", "#B89B00"), ("Rosa", "rosa", "#D6589A"), ("Turchese", "turchese", "#1BA3A8"), ("Marrone", "marrone", "#7A4A21"), ("Nera", "nera", "#15181B")]
 NUOVI += [(f"Barca{k}", f"numero {k}", "#%02X%02X%02X" % tuple(int(255 * v) for v in colorsys.hsv_to_rgb(k * .37 % 1, .8, .5))) for k in range(13, 25)]   # oltre le 12: colori qualunque, conta solo la partenza
 def linea(n, tipo): return 70.0 if tipo in ("fissa", "fissa a turni") else 35.0 if tipo == "corta" else A_BARCA * n
-def copia(n, metri, turni=0):
+def copia(n, metri, turni=0, lato=1):   # lato: quante volte piu' lunga la bolina sopra il cancello (tutte e due le boline e la poppa)
     d = pathlib.Path(tempfile.mkdtemp(prefix=f"v210_{n}_")); shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
     for x in ROOT.iterdir():   # caratteri e immagini, se ci sono
         if x.is_dir() and x.name in ("font", "fonts", "img", "immagini", "assets"): (d / x.name).symlink_to(x)
@@ -43,4 +43,5 @@ def copia(n, metri, turni=0):
         c("      const y = toWF(s.x, s.y)[1];\n      if (y <= LB || s.u < 0.05) return b.glY = y;", "      yield; const y = toWF(s.x, s.y)[1];\n      if (y <= LB || s.u < 0.05) return y;")
         c("    return b.glY = toWF(s.x, s.y)[1];", "    return toWF(s.x, s.y)[1];")
         c("  function aiControl(b, dt){\n", "  function aiControl(b, dt){\n    turni();\n")
+    if lato != 1: c("CANC_G + latoLA2(g.tws)", f"CANC_G + {lato!r} * latoLA2(g.tws)")
     c("allSel.sei || allFio ? 5 : AV_N", str(av)); f.write_text(s, encoding="utf8"); return d

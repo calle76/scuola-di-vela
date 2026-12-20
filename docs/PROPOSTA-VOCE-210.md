@@ -83,6 +83,8 @@ Un seme solo, 3600 passi per caso; il freno termico ha fatto 4 pause e i massimi
 
 **Regate intere per cercare il limite (scritto prima dei risultati):** coi turni, 6, 8, 10, 12, 16, 20 e 24 barche, venti 6, 10 e 14, semi 210301-210340, 120 regate per caso (errore sul totale circa 20%: anche questa cerca la zona, poi si conferma). Conferma delle partenze: 3 minuti, coi turni, 6, 12, 16 e 24 barche, semi mai guardati 210501-210600, 500 per caso.
 
+**Lati più lunghi (scritto il 20 dicembre, prima di vedere qualunque regata coi lati lunghi; nasce dalle regate intere, dove i contatti crescono alla prima boa e nella poppa).** Casi `8l, 10l, 12l, 16l`: come `q`, con la bolina sopra il cancello lunga 1,5 volte (720 m invece di 480; 540 e 660 a 6 e 7 nodi). 1,5 è un'ipotesi nostra: abbastanza da vedere un effetto, se c'è. Confronto coi lati di oggi (`8q, 12q`) sugli stessi semi, mai guardati: 210401-210440, venti 6, 10 e 14, 120 regate per caso. Il rimedio **funziona** se i contatti per barca alle boe e in tutta la regata scendono di almeno il 20% in `12l` contro `12q`, per tutte e due le barche; un numero di barche **passa** solo con gli stessi R1-R4 di prima, contro le 6 di oggi. Da sapere: una regata più lunga dà più tempo per toccarsi, quindi il totale può anche salire; la regata durerebbe circa una volta e mezza.
+
 ## Risultati finora (20 dicembre, provvisori)
 
 **Partenze con 3 minuti, senza turni** (720 per caso; giro 50640623984 interrotto per liberare GitHub, tenuti i 144 semi completi in tutti i casi). Contatti per barca contro le 6 di oggi, fino a 30 s dopo il via, Deriva / Fiocco:
@@ -95,7 +97,21 @@ Un seme solo, 3600 passi per caso; il freno termico ha fatto 4 pause e i massimi
 
 Coi 70 m P1, P2, P3 e P5 non passano con nessun numero di barche. Con la linea in proporzione nessun criterio è bocciato; restano non dimostrati P5 (8 e 12 barche Deriva, tutte Fiocco) e P2 (12 Deriva).
 
-**Partenze con 1 minuto, coi turni, fino a 24 barche** (giro 50644729253, primi 48 semi su 60, 240 per caso). In tutto: Deriva da -6% a -16%, Fiocco da -6% a +14%, senza una crescita col numero di barche. Unica bocciatura: P1 nel Fiocco a 12 barche, +27% [-1, +71], che a 16, 20 e 24 non c'è (+13%, -1%, +16%): con 56 contatti di riferimento la fascia è troppo larga per decidere. Il giocatore parte entro 15 s un po' meno spesso a 20-24 barche (da -5 a -7 punti, soglia -10: non dimostrato). I turni da soli (6q) non cambiano niente di visibile.
+**Partenze con 1 minuto, coi turni, fino a 24 barche** (giro 50644729253 completo, 60 semi, 300 per caso). Contatti per barca in tutto, contro le 6 di oggi, per 8 / 12 / 16 / 20 / 24 barche: Deriva -7 / -9 / -8 / -8 / -19%, Fiocco +1 / +12 / +8 / -8 / +6%: nessuna crescita col numero di barche. Nessun criterio bocciato. Nella Deriva non dimostrato solo P5 a 12 e 16 (+17%); nel Fiocco restano non dimostrati quasi tutti i contatti (72 di riferimento prima del via: fasce larghe) e P6 a 20 e 24 (-3 e -6 punti, soglia -10). P1 nel Fiocco a 12 barche e' il valore piu' alto: +24% [-4, +65]; nella lettura parziale su 48 semi era +27%, sopra la soglia, quindi va guardato nella conferma. I turni da soli (6q): -3% e +4%.
+
+**Regate intere coi turni** (giro 50651488744, 120 regate per caso, linea in proporzione, 0 errori di pagina). Contatti per barca a regata:
+
+| Barche | Deriva, tutti | Deriva, alle boe | Fiocco, tutti | Fiocco, alle boe |
+| --- | --- | --- | --- | --- |
+| 6 | 0.46 | 0.06 | 0.33 | 0.06 |
+| 8 | 0.59 (+30%) | 0.07 (+23%) | 0.42 (+28%) | 0.09 (+50%) |
+| 10 | 0.58 (+28%) | 0.10 (+69%) | 0.48 (+49%) | 0.16 (+169%) |
+| 12 | 0.75 (+66%) | 0.12 (+95%) | 0.56 (+72%) | 0.17 (+190%) |
+| 16 | 1.01 (+122%) | 0.26 (+330%) | 0.83 (+156%) | 0.29 (+396%) |
+| 20 | 1.14 (+150%) | 0.39 (+530%) | 1.12 (+244%) | 0.46 (+690%) |
+| 24 | 1.37 (+201%) | 0.51 (+731%) | 1.52 (+367%) | 0.63 (+979%) |
+
+Da 10 barche in su R1 e R2 (boe) non passano per nessuna delle due barche; con 8 la Deriva e' in bilico e nel Fiocco R1 non passa per poco (la fascia va da -3 a +75%) come P1. R4 (boe dal lato sbagliato) cade a 24 nella Deriva e a 10, 16, 20 e 24 nel Fiocco; P6 nel Fiocco a 20 e 24 (-15 e -18 punti). R3 passa sempre (almeno 99,5%). La bolina non si giudica: nelle 6 barche i contatti sono meno di 20. **Il limite e' il percorso, non la partenza**: i contatti crescono nella prima bolina con la sua boa e nella prima poppa. Conferma per 8 barche (scritta prima): casi 6f e 8q, semi mai guardati 210701-210820, venti 6, 10 e 14, 360 regate per caso, stesse soglie.
 
 **Calcolo coi turni, PC di Ale** (0 pause del freno), Fiocco prima del via, media / uno su venti: Chromium 12 barche 4,1 / 7,8 ms, 24 barche 6,3 / 9,2; Firefox 8,4 / 14 e 10,8 / 16. T3 in media (8 ms) in Firefox col Fiocco non passa da 12 in su. Il disegno non è compreso: senza scheda video non si misura.
 

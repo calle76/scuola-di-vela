@@ -3,7 +3,7 @@
 #      misura_210.py --leggi a.txt ...       --neutra (controprova 1: copia a 6 barche contro gioco vero)
 import asyncio, collections, importlib.util, json, os, pathlib, random, shutil, sys
 QUI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(QUI)); from copia import ROOT, copia, linea
-TIPI = {"f": "fissa", "p": "in proporzione", "c": "corta", "q": "in proporzione a turni", "t": "fissa a turni"}; TURNI = 200   # q, t: come p e f, coi conti dei rivali a turno (copia.py)
+TIPI = {"f": "fissa", "p": "in proporzione", "c": "corta", "q": "in proporzione a turni", "t": "fissa a turni", "l": "in proporzione a turni, lati lunghi"}; LUNGHI = 1.5; TURNI = 200   # q, t: come p e f, coi conti dei rivali a turno (copia.py)
 sp = importlib.util.spec_from_file_location("mrf", ROOT / "sperimentale/fiocco-f2/misura_rivali_fiocco.py"); mrf = importlib.util.module_from_spec(sp); sp.loader.exec_module(mrf); arg = mrf.arg; J = mrf.CORSA
 def c(a, b):
     global J
@@ -12,12 +12,14 @@ c("cd.value = '60'", "cd.value = 'PREP'"); c("let passi = 0, via = null;", "cons
 c("sv.run(dt, 1); passi++;", """sv.run(dt, 1); passi++; { const L = R.contLog || []; while (CC.length < L.length){ const q = L[CC.length]; CC.push([+q.t.toFixed(1), q.i, q.j, q.r, Math.max(R.boats[q.i].leg, R.boats[q.j].leg), q.dm > 999 ? null : Math.round(q.dm)]); } }
     if (anticipo === null && R.t >= 0.2) anticipo = riv.filter(b => b.ocs).length;""")
 c("return { n: riv.length,", "return { mioT: me.tLinea === undefined ? null : +me.tLinea.toFixed(1), miaColpa: (R.contLog || []).filter(q => q.g === 0).length, rinvii: riv.reduce((a, b) => a + (b.rinvioVia || 0), 0), ripos: riv.reduce((a, b) => a + (b.riposN || 0), 0), cc: CC, anticipo, nomi: new Set(riv.map(b => b.name)).size, linea: Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y), n: riv.length,")
+c("linea: Math.hypot", "up: +R.up.toFixed(1), linea: Math.hypot")
+if "--solo-via" not in sys.argv: c("R.t < 2400", "R.t < 3600")   # coi lati lunghi e 6 nodi 40 minuti possono non bastare; uguale per tutti i casi
 J = J.replace("PREP", arg("--prep", "60"))
 TOGLI = ("dove", "pre", "regole", "via", "fuori")
 async def corri(a, z):
     from playwright.async_api import async_playwright
     venti = [int(v) for v in arg("--vento", "6,8,10,12,14").split(",")]; barche = arg("--barche", "deriva,fiocco").split(","); neutra = "--neutra" in sys.argv
-    casi = ["6f"] if neutra else arg("--casi").split(","); D = {k: copia(int(k[:-1]), linea(int(k[:-1]), TIPI[k[-1]]), TURNI if k[-1] in "qt" else 0) for k in casi}; diverse = fatte = 0
+    casi = ["6f"] if neutra else arg("--casi").split(","); D = {k: copia(int(k[:-1]), linea(int(k[:-1]), TIPI[k[-1]]), TURNI if k[-1] in "qtl" else 0, LUNGHI if k[-1] == "l" else 1) for k in casi}; diverse = fatte = 0
     if neutra: D = {"vero": ROOT, **D}
     async with async_playwright() as p:
         br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
