@@ -70,4 +70,13 @@ Una copia del gioco fatta al momento dallo strumento (`sperimentale/voce-210/`),
 
 **Revisore indipendente (20 dicembre, sullo strumento, prima di vedere i risultati; i primi tre giri sono stati annullati e rifatti).** Corretti: una distanza rimasta ferma (`X_RIPOS`, da dove chi scivola verso la boa torna indietro), ora in proporzione alla linea; la preparazione di 3 minuti, che mancava fra i casi che decidono; la soglia dei 20 contatti, che ne chiedeva 60; gli esiti di R3 e R4; il tempo del giocatore alla linea (P6). Da sapere: i posti d'attesa dei rivali non restano a 14 m ma scendono a 12,4, 11,7 e 11,2 m, quindi con la linea in proporzione la partenza è comunque un po' più fitta di oggi; chi parte in anticipo conta sia in P4 sia in P3.
 
+**Conti a turno (Ale, 20 dicembre: «ok vai con i turni»; scritto prima di vedere qualunque risultato delle partenze).** Prima del via ogni rivale simula la propria partenza 4 volte al secondo e dove si fermerebbe 2 volte al secondo, tutto in un fotogramma. Nella copia i conti stanno in una fila sola, al più 200 passi simulati per fotogramma (ipotesi nostra; contati in passi, non in millisecondi, così la regata non dipende dal computer). Casi `6q, 8q, 10q, 12q`: linea in proporzione coi turni. Stesse soglie P1-P6 contro le 6 barche di oggi; `6q` dice se i turni da soli cambiano qualcosa. **Il numero di barche si sceglie sui casi coi turni**, e le regate intere (B) si fanno solo con quelli.
+
+| Chromium, PC di Ale, Fiocco, prima del via | Oggi: uno su venti / peggiore | A turni |
+| --- | --- | --- |
+| 6 barche | 15,9 / 84 ms | 6,9 / 22 ms |
+| 12 barche | 18,6 / 174 ms | 8,1 / 23 ms |
+
+Un seme solo, 3600 passi per caso; il freno termico ha fatto 4 pause e i massimi sopra 1 s (8q, 10p) sono quelle.
+
 **Costanti nuove (ipotesi nostre):** 11,7 m a barca (la densità di oggi), posti a ±80% della mezza linea (come oggi), riquadro di nascita largo 11,7 m a barca.

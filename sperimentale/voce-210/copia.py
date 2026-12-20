@@ -4,8 +4,8 @@ import pathlib, shutil, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 A_BARCA = 70 / 6   # metri di linea a barca oggi
 NUOVI = [("Arancio", "arancione", "#E07A1F"), ("Gialla", "gialla", "#B89B00"), ("Rosa", "rosa", "#D6589A"), ("Turchese", "turchese", "#1BA3A8"), ("Marrone", "marrone", "#7A4A21"), ("Nera", "nera", "#15181B")]
-def linea(n, tipo): return 70.0 if tipo == "fissa" else 35.0 if tipo == "corta" else A_BARCA * n
-def copia(n, metri):
+def linea(n, tipo): return 70.0 if tipo in ("fissa", "fissa a turni") else 35.0 if tipo == "corta" else A_BARCA * n
+def copia(n, metri, turni=0):
     d = pathlib.Path(tempfile.mkdtemp(prefix=f"v210_{n}_")); shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
     for x in ROOT.iterdir():   # caratteri e immagini, se ci sono
         if x.is_dir() and x.name in ("font", "fonts", "img", "immagini", "assets"): (d / x.name).symlink_to(x)
@@ -24,4 +24,19 @@ def copia(n, metri):
     c("passo = nAv > 3 ? 14 : 24", f"passo = nAv > 3 ? {passo!r} : 24")
     c("const pool = RIVALI_ZONALE.map(r => r[0]); return", "const pool = RIVALI_ZONALE.map(r => r[0]); if (n > 10) pool.push(RIVALI_NAZIONALE[Math.floor(Math.random() * 10)][0]); return")
     c("let X_RIPOS = -25,", f"let X_RIPOS = {-25 * h / 35!r},")   # revisore, 20 dic: restava a -25 m anche con la linea lunga
+    if turni:   # i conti che i rivali fanno prima del via (startTime, glideY) in una fila sola, al piu' TURNI passi simulati per fotogramma: contati in passi, non in millisecondi, cosi' la regata non dipende dal computer
+        c("  function startTime(b, d, w, tMax){", f"""  const TURNI = {turni};
+  function turni(){{ if (R.turnoT === R.t) return; R.turnoT = R.t; const q = R.fila || (R.fila = []); for (let n = TURNI; n > 0 && q.length;){{ const r = q[0].g.next(); if (r.done){{ const f = q.shift().f; f(r.value); }} else n--; }} }}
+  function turnoVia(b, d, w, tMax){{ if (b.viaJ === 2){{ b.viaJ = 0; return true; }} if (!b.viaJ){{ b.viaJ = 1; (R.fila || (R.fila = [])).push({{ g: startTime(b, d, w, tMax), f: v => {{ b.viaT = v; b.viaJ = 2; }} }}); }} return false; }}
+  function* startTime(b, d, w, tMax){{""")
+        c("      if (toWF(s.x, s.y)[1] <= 0) return t;", "      yield; if (toWF(s.x, s.y)[1] <= 0) return t;")
+        c("if (b.simT <= 0){ b.simT = 0.25; const T = startTime(b, lineAim, w, -R.t + 2);", "if (b.simT <= 0 && turnoVia(b, lineAim, w, -R.t + 2)){ b.simT = 0.25; const T = b.viaT;")
+        c("    b.glAt = R.t;\n    const s = Object.assign({}, b.S)", """    if (!b.glJ){ b.glJ = 1; (R.fila || (R.fila = [])).push({ g: glideG(b, w), f: v => { b.glY = v; b.glAt = R.t; b.glJ = 0; } }); }
+    return b.glAt !== undefined && R.t - b.glAt < 2 ? b.glY : by0;
+  }
+  function* glideG(b, w){
+    const s = Object.assign({}, b.S)""")
+        c("      const y = toWF(s.x, s.y)[1];\n      if (y <= LB || s.u < 0.05) return b.glY = y;", "      yield; const y = toWF(s.x, s.y)[1];\n      if (y <= LB || s.u < 0.05) return y;")
+        c("    return b.glY = toWF(s.x, s.y)[1];", "    return toWF(s.x, s.y)[1];")
+        c("  function aiControl(b, dt){\n", "  function aiControl(b, dt){\n    turni();\n")
     c("allSel.sei || allFio ? 5 : AV_N", str(av)); f.write_text(s, encoding="utf8"); return d

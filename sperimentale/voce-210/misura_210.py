@@ -3,7 +3,7 @@
 #      misura_210.py --leggi a.txt ...       --neutra (controprova 1: copia a 6 barche contro gioco vero)
 import asyncio, collections, importlib.util, json, os, pathlib, random, shutil, sys
 QUI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(QUI)); from copia import ROOT, copia, linea
-TIPI = {"f": "fissa", "p": "in proporzione", "c": "corta"}
+TIPI = {"f": "fissa", "p": "in proporzione", "c": "corta", "q": "in proporzione a turni", "t": "fissa a turni"}; TURNI = 200   # q, t: come p e f, coi conti dei rivali a turno (copia.py)
 sp = importlib.util.spec_from_file_location("mrf", ROOT / "sperimentale/fiocco-f2/misura_rivali_fiocco.py"); mrf = importlib.util.module_from_spec(sp); sp.loader.exec_module(mrf); arg = mrf.arg; J = mrf.CORSA
 def c(a, b):
     global J
@@ -17,7 +17,7 @@ TOGLI = ("dove", "pre", "regole", "via", "fuori")
 async def corri(a, z):
     from playwright.async_api import async_playwright
     venti = [int(v) for v in arg("--vento", "6,8,10,12,14").split(",")]; barche = arg("--barche", "deriva,fiocco").split(","); neutra = "--neutra" in sys.argv
-    casi = ["6f"] if neutra else arg("--casi").split(","); D = {k: copia(int(k[:-1]), linea(int(k[:-1]), TIPI[k[-1]])) for k in casi}; diverse = fatte = 0
+    casi = ["6f"] if neutra else arg("--casi").split(","); D = {k: copia(int(k[:-1]), linea(int(k[:-1]), TIPI[k[-1]]), TURNI if k[-1] in "qt" else 0) for k in casi}; diverse = fatte = 0
     if neutra: D = {"vero": ROOT, **D}
     async with async_playwright() as p:
         br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
