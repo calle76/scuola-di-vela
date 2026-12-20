@@ -1,0 +1,68 @@
+# Voce 210: quante barche in regata, 8, 10 o 12? (proposta dello studio, 20 dicembre 2026)
+
+**Ale:** «fino a che punto possiamo spingerci, senza rallentare il gioco ma soprattutto senza avere scontri e peggiorando le cose»; poi, lo stesso giorno: «il punto critico è la partenza». È uno studio: **il gioco non si tocca**. Alla fine si dice quante barche reggono e che cosa servirebbe per averle.
+
+## Cosa dice il codice, prima di misurare
+
+- La linea è di 70 m. In sei sono **11,7 m a barca**. I cinque rivali hanno posti d'attesa ogni 14 m, scritti uno per uno: oltre cinque rivali il gioco di oggi non sa dove metterli.
+- Le barche nascono in un riquadro largo 70 m, ad almeno 20 m l'una dall'altra. Provato con 1000 sorteggi (preparazione di 60 s): in 8 il posto non si trova 606 volte, in 10 e 12 mai. Allargando il riquadro in proporzione: 0, 0 e 7 volte.
+- I colori delle barche sono cinque; i nomi del circuito zonale dieci.
+
+## Cosa dicono le fonti sulla linea
+
+F210 §6.2 (World Sailing, 2024): lunghezza = barche × lunghezza della barca × 1,5 per le derive come la nostra; può essere di più con vento forte. F210 §6.3: nelle finali a 10 barche, circa 100 m. F163 §L.3.1: da 1,5 a 3 volte.
+
+| Barche | Regola 1,5: Deriva / Fiocco | Come nelle finali (10 m a barca) | Come oggi (11,7 m a barca) |
+| --- | --- | --- | --- |
+| 6 | 38 / 42 m | 60 m | **70 m** |
+| 8 | 50 / 56 m | 80 m | 93 m |
+| 10 | 63 / 71 m | 100 m | 117 m |
+| 12 | 76 / 85 m | 120 m | 140 m |
+
+Quindi 70 m bastano alla regola fino a 11 Derive o 9 Fiocchi, ma quella è una linea affollata. Si provano i due estremi: **70 m fissi** e **in proporzione** (11,7 m a barca).
+
+**Ale, 20 dicembre, prima di ogni risultato: «la linea di partenza credo si possa allungare».** Quindi il caso che decide è la linea **in proporzione**; i 70 m fissi restano come confronto, per dire quanto serve allungarla.
+
+## Il modello più semplice
+
+Una copia del gioco fatta al momento dallo strumento (`sperimentale/voce-210/`), con: numero di barche; linea; posti d'attesa dei rivali ogni tanti metri uguali fra ±80% della mezza linea (come oggi); riquadro di nascita in proporzione alle barche, **uguale con le due linee**, così fra le due cambia solo la linea; sei colori in più. La guida dei rivali e la giuria non si toccano. Con 12 barche entra un rivale del circuito nazionale, perché i nomi zonali sono dieci.
+
+## Le misure
+
+- **A. Partenze** (decide per prima): da 60 s prima del via a 30 s dopo. 1500 per caso (semi 210001-210300, cinque venti da 6 a 14 nodi), Deriva e Fiocco, 6, 8, 10, 12 barche, due linee. Alcune anche con 3 minuti di preparazione.
+- **B. Regate intere:** 300 per caso (semi 210301-210360).
+- **C. Conferma** del numero di barche scelto contro le 6, su semi mai guardati (da 210501).
+- **D. Tempo di calcolo** sul PC di Ale: simulazione, disegno e pannello, Chromium e Firefox.
+- **E. Cosa si vede:** pannello, colori, nomi sopra le barche.
+
+**Per barca** = due volte i contatti, diviso le barche: quante volte, in media, una barca si tocca con un'altra.
+
+## Criteri (soglie: attese nostre, scritte prima di misurare)
+
+| # | Cosa | Soglia, contro le 6 barche di oggi |
+| --- | --- | --- |
+| P1 | Contatti per barca prima del via | non oltre +25% |
+| P2 | Contatti per barca nei primi 30 s dopo il via | non oltre +25% |
+| P3 | Rivali che tagliano la linea entro 15 s dal via | non oltre 5 punti in meno |
+| P4 | Rivali oltre la linea al via (partenza anticipata) | non oltre 3 punti in più |
+| P5 | Contatti del giocatore (pilota) fino a 30 s dopo il via | non oltre +25% |
+| R1 | Contatti per barca in tutta la regata | non oltre +25% |
+| R2 | Contatti per barca in bolina; alle boe (a meno di 20 m) | non oltre +25%; non oltre +50% (sono pochi) |
+| R3 | Rivali arrivati | almeno 98% |
+| R4 | Scuffie dei rivali; boe girate dal lato sbagliato, per 100 barche | non oltre +2; non oltre +2 |
+| T1 | Tempo medio di un fotogramma (simulazione, disegno, pannello) | sotto 8 ms, metà dei 16,7 disponibili |
+| T2 | Il fotogramma lento (uno su venti) | sotto 16,7 ms |
+| T3 | Gli stessi due tempi **nell'ultimo minuto prima del via**, dove i rivali provano la propria partenza e il calcolo pesa di più (visto nella prova dello strumento) | come T1 e T2 |
+| V1 | Pannello a 1360x650 | 0 px di eccesso |
+| V2 | Colori: distanza fra i due più simili (CIELAB) | non meno di quella fra i cinque di oggi |
+| V3 | Nomi sopra le barche resi trasparenti perché coperti | riportato, senza soglia |
+
+**Come si legge:** ogni percentuale ha la sua fascia al 95% (ricampionando i semi). *Passa* se tutta la fascia sta sotto la soglia; *non passa* se la stima sta sopra; in mezzo è *non dimostrato*. Con meno di 20 contatti nelle 6 barche il confronto non si giudica. Dalle 1500 regate della 207: con 1500 partenze l'errore sui contatti prima del via è circa 7% (Deriva) e 11% (Fiocco); con 300 regate quello sul totale è 10-14%, sulle boe oltre il 30%: lì si può vedere solo un peggioramento grosso.
+
+**Regola per scegliere:** il numero più alto che passa P1-P5, R1-R4 e T1-T3 con la linea in proporzione, per ciascuna barca. V1 e V2 non bocciano: dicono quanto lavoro servirebbe.
+
+**Controprove:** (1) con 6 barche e 70 m la copia deve dare regate identiche al gioco; (2) con 6 barche su 35 m P1 o P2 devono peggiorare, se no il metro non vede l'affollamento; (3) il tempo dello stesso codice misurato due volte deve essere uguale, e con un costo aggiunto deve salire.
+
+**Che cosa può andare storto senza che i criteri lo vedano:** pochi contatti perché i rivali restano lontani dalla linea (lo guarda P3); barche ferme una accanto all'altra; una linea lunga col vento diverso ai due capi. Il pilota guida come un rivale: un giocatore vero può toccarsi di più o di meno.
+
+**Costanti nuove (ipotesi nostre):** 11,7 m a barca (la densità di oggi), posti a ±80% della mezza linea (come oggi), riquadro di nascita largo 11,7 m a barca.
