@@ -79,4 +79,6 @@ Una copia del gioco fatta al momento dallo strumento (`sperimentale/voce-210/`),
 
 Un seme solo, 3600 passi per caso; il freno termico ha fatto 4 pause e i massimi sopra 1 s (8q, 10p) sono quelle.
 
+**Ricerca del limite (Ale, 20 dicembre: «se tutto funziona bene spingiti oltre le 12 barche, vorrei capire il limite»; scritto prima dei risultati).** Solo partenze coi turni, 1 minuto di preparazione, 300 per caso (semi 210001-210060): 6, 8, 12, 16, 20 e 24 barche, linea 11,7 m a barca (187, 233 e 280 m). Serve a trovare la zona del limite, non a decidere: con 300 partenze l'errore è di 15-25%. Poi, attorno al limite, 1500 partenze con 3 minuti e con 1 minuto, su semi mai guardati, con le soglie P1-P6. Oltre 11 rivali entrano tutti i nazionali, più forti; oltre 20 i nomi zonali si ripetono.
+
 **Costanti nuove (ipotesi nostre):** 11,7 m a barca (la densità di oggi), posti a ±80% della mezza linea (come oggi), riquadro di nascita largo 11,7 m a barca.

@@ -6,8 +6,9 @@ import asyncio, collections, pathlib, shutil, statistics as st, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from copia import copia, linea
 SEMI = int(sys.argv[sys.argv.index("--semi") + 1]) if "--semi" in sys.argv else 2
 arg = lambda n, d: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+NN = [int(x) for x in arg("--barche", "6,8,10,12").split(",")]
 CASI = [("6f", 6, 0), ("8p", 8, 0), ("10p", 10, 0), ("12p", 12, 0), ("6f bis", 6, 0), ("6f+1", 6, 1)]
-if "--turni" in sys.argv: CASI = [(f"{n}{t}", n, 0) for n in (6, 8, 10, 12) for t in "pq"]   # p: conti come oggi; q: a turni
+if "--turni" in sys.argv: CASI = [(f"{n}{t}", n, 0) for n in NN for t in ("q" if "--barche" in sys.argv else "pq")]   # p: conti come oggi; q: a turni
 JS = """([seme, fio, extra]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.lungo = true; let s = seme * 1013 + 5;
   Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const cd = document.getElementById('cdSel'); cd.value = '60'; cd.dispatchEvent(new Event('change')); allSel.sei = true; allSel.chi = []; allFio = fio; allen = allNuovo(); Object.assign(allen.regate[0], { tri: false, giri: false, tws: 10, wind: 45 }); openItem(["r", "a"]);
@@ -17,7 +18,7 @@ JS = """([seme, fio, extra]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.l
   return out; }"""
 async def main():
     from playwright.async_api import async_playwright
-    D = {(n, t): copia(n, linea(n, "in proporzione"), 200 if t else 0) for n in (6, 8, 10, 12) for t in ((False, True) if "--turni" in sys.argv else (False,))}
+    D = {(n, t): copia(n, linea(n, "in proporzione"), 200 if t else 0) for n in NN for t in ((False, True) if "--turni" in sys.argv else (False,))}
     async with async_playwright() as p:
         for nome in arg("--browser", "chromium,firefox").split(","):
             br = await getattr(p, nome).launch(); T = collections.defaultdict(lambda: collections.defaultdict(list)); errs = []

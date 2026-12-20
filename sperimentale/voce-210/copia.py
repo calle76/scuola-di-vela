@@ -1,9 +1,10 @@
 # Voce 210 (docs/PROPOSTA-VOCE-210.md): copia del gioco con N barche e una linea lunga LINEA metri. Il gioco vero non si tocca.
 # Ogni sostituzione deve trovare il suo testo una volta sola, se no si ferma. Con 6 barche e 70 m la copia gioca regate identiche al gioco.
-import pathlib, shutil, tempfile
+import colorsys, pathlib, shutil, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 A_BARCA = 70 / 6   # metri di linea a barca oggi
 NUOVI = [("Arancio", "arancione", "#E07A1F"), ("Gialla", "gialla", "#B89B00"), ("Rosa", "rosa", "#D6589A"), ("Turchese", "turchese", "#1BA3A8"), ("Marrone", "marrone", "#7A4A21"), ("Nera", "nera", "#15181B")]
+NUOVI += [(f"Barca{k}", f"numero {k}", "#%02X%02X%02X" % tuple(int(255 * v) for v in colorsys.hsv_to_rgb(k * .37 % 1, .8, .5))) for k in range(13, 25)]   # oltre le 12: colori qualunque, conta solo la partenza
 def linea(n, tipo): return 70.0 if tipo in ("fissa", "fissa a turni") else 35.0 if tipo == "corta" else A_BARCA * n
 def copia(n, metri, turni=0):
     d = pathlib.Path(tempfile.mkdtemp(prefix=f"v210_{n}_")); shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
@@ -22,8 +23,11 @@ def copia(n, metri, turni=0):
     c("x: -35 + Math.floor(k / 2) * (70 / ", f"x: -{xh!r} + Math.floor(k / 2) * ({2 * xh!r} / ")
     c("nAv > 3 ? [-28, -14, 0, 14, 28].slice(0, nAv)", f"nAv > 3 ? Array.from({{ length: nAv }}, (_, k) => {-0.4 * metri!r} + k * {passo!r})")
     c("passo = nAv > 3 ? 14 : 24", f"passo = nAv > 3 ? {passo!r} : 24")
-    c("const pool = RIVALI_ZONALE.map(r => r[0]); return", "const pool = RIVALI_ZONALE.map(r => r[0]); if (n > 10) pool.push(RIVALI_NAZIONALE[Math.floor(Math.random() * 10)][0]); return")
+    c("const pool = RIVALI_ZONALE.map(r => r[0]); return", "const pool = RIVALI_ZONALE.map(r => r[0]); if (n === 11) pool.push(RIVALI_NAZIONALE[Math.floor(Math.random() * 10)][0]); else if (n > 11) pool.push(...RIVALI_NAZIONALE.map(r => r[0])); if (n > 20) pool.push(...RIVALI_ZONALE.map(r => r[0] + ' 2')); return")
     c("let X_RIPOS = -25,", f"let X_RIPOS = {-25 * h / 35!r},")   # revisore, 20 dic: restava a -25 m anche con la linea lunga
+    if n > 21:   # oltre 20 rivali i nomi finiscono: una seconda copia degli zonali, con le stesse doti
+        c("  function rivaleTr(nome){\n", '  function rivaleTr(nome){ nome = nome.replace(/ 2$/, "");\n')
+        c("return progress.rivali[nome].car;", 'return progress.rivali[nome.replace(/ 2$/, "")].car;')
     if turni:   # i conti che i rivali fanno prima del via (startTime, glideY) in una fila sola, al piu' TURNI passi simulati per fotogramma: contati in passi, non in millisecondi, cosi' la regata non dipende dal computer
         c("  function startTime(b, d, w, tMax){", f"""  const TURNI = {turni};
   function turni(){{ if (R.turnoT === R.t) return; R.turnoT = R.t; const q = R.fila || (R.fila = []); for (let n = TURNI; n > 0 && q.length;){{ const r = q[0].g.next(); if (r.done){{ const f = q.shift().f; f(r.value); }} else n--; }} }}
