@@ -487,4 +487,4 @@ Dividere il calcolo della rotta per non bloccare la pagina ha aperto due casi nu
 Mettere i pulsanti della moviola su una riga ha allargato il riquadro fin sopra uno strumento: tutti i collaudi erano verdi, l'ha mostrato la foto. **Applicato:** ogni ritocco di grafica, anche di una riga, si chiude con una foto nuova; e il difetto visto diventa un controllo.
 
 ## Prima di misurare si rileggono le decisioni (20 dicembre 2026, 1.4.61)
-I rivali del Fiocco sono stati tarati con 4 barche, ma «sempre sei» era deciso dal 14 dicembre: la conferma è stata rifatta. **Applicato:** prima di scrivere le condizioni di una misura, `grep` delle decisioni su barche, vento e percorso.
+I rivali del Fiocco sono stati tarati con 4 barche, ma «sempre sei» era deciso dal 14 dicembre: la conferma è stata rifatta. **Applicato:** prima di scrivere le condizioni di una misura, `grep` delle decisioni su barche, vento e percorso. E prima del push della versione si lancia anche `node tests/controllo_testi.js`: qui il rosso l'ha trovato GitHub, a versione già pubblicata (`STATO.md` troppo lungo).
