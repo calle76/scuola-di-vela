@@ -20,7 +20,8 @@ c("return { n: riv.length,", "return { mioT: me.tLinea === undefined ? null : +m
 c("linea: Math.hypot", "giornata, up: +R.up.toFixed(1), fuoriPorta: riv.reduce((a, b) => a + (b.fuoriPorta || 0), 0), porta: [0, 1].map(k => riv.reduce((a, b) => a + (b.boePorta || []).filter(q => q === k).length, 0)), linea: Math.hypot")
 if "--solo-via" not in sys.argv: c("R.t < 2400", "R.t < 3600 + Math.max(...R.boats.map(b => b.rit || 0))")   # coi lati lunghi e 6 nodi 40 minuti possono non bastare; uguale per tutti i casi
 J = J.replace("PREP", arg("--prep", "60"))
-TOGLI = ("dove", "pre", "regole", "via", "fuori")
+c("q.dove.push([+R.t.toFixed(0),", "q.dove.push([+(R.t - rit(b)).toFixed(0), b.gruppo || 0,")   # dove: tempo dal proprio via e gruppo
+TOGLI = ("pre", "regole", "via", "fuori") if "--dove" in sys.argv else ("dove", "pre", "regole", "via", "fuori")
 async def corri(a, z):
     from playwright.async_api import async_playwright
     venti = [int(v) for v in arg("--vento", "6,8,10,12,14").split(",")]; barche = arg("--barche", "deriva,fiocco").split(","); neutra = "--neutra" in sys.argv
