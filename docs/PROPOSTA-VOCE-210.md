@@ -81,4 +81,24 @@ Un seme solo, 3600 passi per caso; il freno termico ha fatto 4 pause e i massimi
 
 **Ricerca del limite (Ale, 20 dicembre: «se tutto funziona bene spingiti oltre le 12 barche, vorrei capire il limite»; scritto prima dei risultati).** Solo partenze coi turni, 1 minuto di preparazione, 300 per caso (semi 210001-210060): 6, 8, 12, 16, 20 e 24 barche, linea 11,7 m a barca (187, 233 e 280 m). Serve a trovare la zona del limite, non a decidere: con 300 partenze l'errore è di 15-25%. Poi, attorno al limite, 1500 partenze con 3 minuti e con 1 minuto, su semi mai guardati, con le soglie P1-P6. Oltre 11 rivali entrano tutti i nazionali, più forti; oltre 20 i nomi zonali si ripetono.
 
+**Regate intere per cercare il limite (scritto prima dei risultati):** coi turni, 6, 8, 10, 12, 16, 20 e 24 barche, venti 6, 10 e 14, semi 210301-210340, 120 regate per caso (errore sul totale circa 20%: anche questa cerca la zona, poi si conferma). Conferma delle partenze: 3 minuti, coi turni, 6, 12, 16 e 24 barche, semi mai guardati 210501-210600, 500 per caso.
+
+## Risultati finora (20 dicembre, provvisori)
+
+**Partenze con 3 minuti, senza turni** (720 per caso; giro 50640623984 interrotto per liberare GitHub, tenuti i 144 semi completi in tutti i casi). Contatti per barca contro le 6 di oggi, fino a 30 s dopo il via, Deriva / Fiocco:
+
+| Barche | Linea in proporzione | Linea di 70 m |
+| --- | --- | --- |
+| 8 | +7% / +6% | +67% / +41% |
+| 10 | +9% / +5% | +126% / +84% |
+| 12 | +11% / +8% | +183% / +143% |
+
+Coi 70 m P1, P2, P3 e P5 non passano con nessun numero di barche. Con la linea in proporzione nessun criterio è bocciato; restano non dimostrati P5 (8 e 12 barche Deriva, tutte Fiocco) e P2 (12 Deriva).
+
+**Partenze con 1 minuto, coi turni, fino a 24 barche** (giro 50644729253, primi 48 semi su 60, 240 per caso). In tutto: Deriva da -6% a -16%, Fiocco da -6% a +14%, senza una crescita col numero di barche. Unica bocciatura: P1 nel Fiocco a 12 barche, +27% [-1, +71], che a 16, 20 e 24 non c'è (+13%, -1%, +16%): con 56 contatti di riferimento la fascia è troppo larga per decidere. Il giocatore parte entro 15 s un po' meno spesso a 20-24 barche (da -5 a -7 punti, soglia -10: non dimostrato). I turni da soli (6q) non cambiano niente di visibile.
+
+**Calcolo coi turni, PC di Ale** (0 pause del freno), Fiocco prima del via, media / uno su venti: Chromium 12 barche 4,1 / 7,8 ms, 24 barche 6,3 / 9,2; Firefox 8,4 / 14 e 10,8 / 16. T3 in media (8 ms) in Firefox col Fiocco non passa da 12 in su. Il disegno non è compreso: senza scheda video non si misura.
+
+**Disegnare meno** (`disegno_210.py`, 0 pause): rivali senza marinai da -5% a +6%, lo stesso disegno ripetuto da 0 a +7%: nessun risparmio visibile. Senza le barche fuori schermo da -7% a +2%.
+
 **Costanti nuove (ipotesi nostre):** 11,7 m a barca (la densità di oggi), posti a ±80% della mezza linea (come oggi), riquadro di nascita largo 11,7 m a barca.
