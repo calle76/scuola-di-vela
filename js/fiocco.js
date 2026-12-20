@@ -1,6 +1,6 @@
 // Scuola di vela, fiocco.js — La barca a due del livello Fiocco (solo nella versione di prova, 1.4.47): i numeri del 470 e il fiocco, sopra il motore della Deriva.
 // docs/PROPOSTA-FIOCCO-NEL-GIOCO.md (tappa F1) e docs/PROPOSTA-VOCE-193.md (banchi). Il motore e' quello della Deriva: stepFiocco mette per un passo i numeri della barca a due
-// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci, BOAT.hikeIn (1.4.51), BOAT.quotaRanda e BOAT.riduci (1.4.53), BOAT.passaPeso, BOAT.passaDa, BOAT.passaU, BOAT.passaR e BOAT.fuori (1.4.54), che senza
+// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci, BOAT.hikeIn (1.4.51), BOAT.quotaRanda e BOAT.riduci (1.4.53), BOAT.passaPeso, BOAT.passaDa, BOAT.passaU, BOAT.passaR e BOAT.fuori (1.4.54), BOAT.frenoVir (1.4.62), che senza
 // fiocco non fanno niente. Senza S.fiocco il gioco usa di qui solo luffBarca (l'angolo morto, uguale a BOAT.luffA0).
 // Presi dalla Deriva senza cambiarli (ipotesi dichiarate): stabilita' di forma (curva della Deriva per 275 kg), timone (braccio ed effetto della pala della Deriva; cambiano Izz e, dalla 1.4.54, la resistenza),
 // riduzione della randa col vento (V84, sui 9,1 m2).
@@ -25,6 +25,7 @@
       passaU: 1,        // m/s, 1.4.54: ... solo se la barca va avanti piu' di cosi': ferma nel vento restava sbilanciata e scuffiava (revisione indipendente)
       passaR: 25,       // gradi/s, 1.4.54: ... e solo se gira decisa: virando piano il peso restava 2 secondi dalla parte sbagliata e si scuffiava anche con 4 nodi (revisione indipendente; provati anche 5 e 15)
       fuori: [5, 15],   // gradi, 1.4.54: sbandando sottovento da 5 a 15 gradi l'equipaggio si sporge del tutto, anche se le vele spingono meno (prima guardava solo quelle e a 45 gradi rientrava). Ipotesi nostra, scelta dopo le prove di sperimentale/voce-200/
+      frenoVir: true,   // 1.4.62 (voce 200): in virata frenano anche la pala girata e la deriva che piega la rotta (js/motore.js). Nessuna costante nuova
       quotaRanda: 9.1 / 12.7, // 1.4.53: svergolare abbassa il centro velico solo per la quota della randa
       /* 1.4.53 (F2.0): equipaggio al limite e randa gia' piatta (0,6): non si svergola oltre quanto svergola la randa piatta, si riducono insieme tutte le forze delle due vele,
          come F4 (power-down) e ORC (area). S.pot = quota di forza rimasta; stesso ritardo dell'appiattimento. Quando la randa non e' piu' piatta la forza torna piena poco a poco (costante di 10 s: 0,15, ipotesi nostra):

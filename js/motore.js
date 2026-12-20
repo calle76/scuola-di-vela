@@ -192,13 +192,15 @@ function step(S, C, E, dt){
   const rud = pala ? 0 : C.tiller * BOAT.maxRudder; // con la pala la barra conta solo attraverso a2
   const app84 = V84.app[0] + (V84.app[1] - V84.app[0]) * Math.max(0, Math.min(1, (Math.abs(norm180(E.twd - S.h)) - V84.dw[0]) / (V84.dw[1] - V84.dw[0])));
   const res = (BOAT.hullF ? BOAT.hullF(S.u) : hullDrag(S.u, app84)) * /* 1.4.47: scafo della barca a due (js/fiocco.js) */ (S.u < 0 ? BOAT.backDrag : 1) +
-              (pala ? RUD2.dragK * S.u * S.u * Math.sin(Math.abs(a2) * D2R) ** 2 :
+              (pala ? (BOAT.frenoVir ? RUD2.dragK * (S.u * S.u + (S.r * D2R * RUD2.xR) ** 2) * Math.max(0, Math.sin(a2 * D2R) * Math.sin(C.tiller * RUD2.maxRudder * D2R)) : /* 1.4.62 (voce 200, solo la barca a due): la forza della pala tira indietro per il seno dell'angolo della barra; dritti e' uguale a prima; mai in avanti (limite nostro) */
+              RUD2.dragK * S.u * S.u * Math.sin(Math.abs(a2) * D2R) ** 2) :
               BOAT.rudderDragK * S.u * Math.abs(S.u) * Math.sin(Math.abs(rud) * D2R) ** 2);
   const heelDrag = 1 + Math.pow(Math.abs(S.heel || 0) / 30, 2) * 0.6;
   // 1.0.11: resistenza indotta, Delft (Day 2017, eq. 15) Ri = Fh² / (π·½ρ·V²·TE²), con u² + 0,4 come nello scarroccio: a bassa velocità la deriva non regge
   // la spinta laterale e la formula pura fermerebbe la barca (docs/archivio/PROPOSTA-BOLINA.md §3). TE costante: in Delft cala sbandando e cambia col Froude.
-  const Ri = BOAT.TE > 0 ? side * side * S.u * Math.abs(S.u) / (Math.PI * 0.5 * BOAT.rhoW * BOAT.TE * BOAT.TE * (S.u * S.u + rif84(S.u)) ** 2) : 0;
-  const RiC = Math.sign(Ri) * Math.min(Math.abs(Ri), V84.riMax * Math.abs(side)); /* 1.3.61: tetto della resistenza indotta (docs/PROPOSTA-BARCA-1-3-61.md) */
+  const latD = BOAT.frenoVir ? side + BOAT.mass * S.u * S.r * D2R * (awa >= 0 ? 1 : -1) : side; /* 1.4.62 (voce 200, solo la barca a due): la deriva regge anche la forza che piega la rotta, massa per velocita' per rotazione */
+  const Ri = BOAT.TE > 0 ? latD * latD * S.u * Math.abs(S.u) / (Math.PI * 0.5 * BOAT.rhoW * BOAT.TE * BOAT.TE * (S.u * S.u + rif84(S.u)) ** 2) : 0;
+  const RiC = Math.sign(Ri) * Math.min(Math.abs(Ri), V84.riMax * Math.abs(latD)); /* 1.3.61: tetto della resistenza indotta (docs/PROPOSTA-BARCA-1-3-61.md) */
   S.u += (drive - res * heelDrag - RiC) / BOAT.mass * dt;
   // 1.0.8: nessun tetto all'indietro (docs/archivio/PROPOSTA-RETROMARCIA.md): vela che sbatte contro la resistenza della tabella, la stessa della marcia avanti
   // scarroccio: la deriva resiste molto, meno a bassa velocità

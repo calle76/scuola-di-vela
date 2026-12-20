@@ -2,14 +2,14 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 20 dicembre 2026 (gioco pubblicato alla **1.4.61**, tag `v1.4.61`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 20 dicembre 2026 (gioco pubblicato alla **1.4.62**, tag `v1.4.62`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **20 dic, 1.4.61 (F2.2):** nella prova, regate del Fiocco coi rivali, sempre sei barche; F1-F5 passano, revisore passato. **Prossima: voce 200, velocità persa in virata dal Fiocco.** Il pannello (198) quando Ale può guardare le bozze.
+- **20 dic, 1.4.62 (voce 200):** il Fiocco in virata perde il 45-54% della velocità come il 470 vero (prima il 29-50%). 1.4.61 (F2.2): regate coi rivali, sempre sei barche. Revisore passato in tutte e due. **Prossima: voce 207, il rivale che per cedere orza addosso** (dalla regata di Ale del 20 dic); poi la 208, il pannello che non dice «stringi troppo» (Massimo). Il pannello (198) quando Ale può guardare le bozze.
 - **19 dic, tutte passate dal revisore indipendente:** **1.4.48** (195 B: chi scansa resta esonerato per tutta l'accostata; rovesci a metà accostata −95%), **1.4.49** (Fiocco: la barra che dice quanto è cazzato o lascato), **1.4.50** (rotta ottimale mai più lenta della barca, boe sempre girate dal lato giusto; un criterio non passato, dichiarato).
 - **114, parte delle boe: chiusa senza entrare** (19 dic). Dieci varianti, nessuna passa; l'ultima, con chi cede che rallenta: zig-zag −55%, ma contatti alla boa da 14 a 25 su 150 regate (soglia 16). La guida alla boa resta quella di prima (`PROPOSTA-VOCE-114-BOE.md`, in fondo: cosa servirebbe per riaprirla).
-- **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: in virata perde meno velocità del 470 vero; qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
+- **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
@@ -45,6 +45,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 181), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F223), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 185), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F223), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.

@@ -68,3 +68,22 @@ In più rispetto alla proposta: l'equipaggio si sporge anche in base allo sbanda
 | V9 | Strambata: secondi persi; vento da cui scuffia | riportati; entro 1 nodo da oggi |
 
 Riportato: se la virata con la barra in fretta (blu) perde più della rossa, come dice F4.
+
+## Esito (1.4.62, 20 dicembre 2026): A e B insieme, tutti i criteri passano
+
+| # | Risultato | |
+| --- | --- | --- |
+| V1 | 50 / 55 / 46%, media 50 (prima 60 / 71 / 50, media 60). A da sola 55, B da sola 54: servono insieme | sì |
+| V2 | 3,45 / 2,30 / 4,97 s | sì |
+| V3 | 20 su 20 | sì |
+| V4 | 0 scuffie e 0 non riuscite su 1296; anche nelle altre quattro griglie 0 scuffie su 5184 | sì |
+| V5 | tabella della rotta rifatta: identica | sì |
+| V6 | Deriva identica, e 170 regate su 170 | sì |
+| V7 | H1, H8, H9, K2-K4 passano; K1 no, 0,13 s (non passava già prima, 0,11) | sì |
+| V8 | 150 coppie, semi 271-300: arrivati 100%, scuffie 0 (Deriva 6), contatti 166 (Deriva 228; Fiocco di prima 180), distacco 12,9% (Deriva 11,2) | sì |
+| V9 | strambata 0,1-0,4 s persi (prima 0-0,1); scuffia dagli stessi venti | sì |
+
+- **Non torna ancora:** la virata in fretta (blu) perde meno della rossa, in F4 di più. Dopo la revisione si è visto che col freno della pala a 395 (il valore che nel motore la fa girare) invece di 184 si andrebbe più vicino, ma 184 ha una fonte e 395 è una taratura: resta 184.
+- **Corretto dopo la revisione:** nel banco la barra saltava in un passo appena arrivata la prua; la barca vecchia sembrava al 54% invece che al 60. Criteri e modello non sono cambiati.
+- **Effetti senza fonte, riportati:** strambata, resta l'84-86% della velocità (prima 93-94); due giri di penalità con 4 nodi circa 40 s invece di 30.
+- `fiocco_banco.js` segna G1 fuori a 90 e 100 gradi: uguale al centesimo nella 1.4.61, non viene da qui.

@@ -430,3 +430,17 @@ Secondo in tutte e quattro (166 s, 599 s, 1281 s, 1201 s). Nessun contatto: la g
 | 179 | **Fiocco a farfalla vicino a 150° di vento apparente** (revisore della 1.4.55): la farfalla si accende e si spegne a ogni istante e il fiocco salta da un lato all'altro (10 nodi, 163° dal vento). C'era già nella 1.4.54 | **Fatto nella 1.4.56:** a farfalla sopra 150°, torna sotto 145° |
 | 180 | **Posizione dei filetti del Fiocco** (Ale, 19 dic): sul fiocco vanno bene; quello della randa va più vicino alla balumina | **Fatto nella 1.4.57:** era sulla balumina ma in alto, e dall'alto cadeva a metà vela; ora parte vicino alla fine del boma |
 | 181 | **Ripasso 11, domanda 3** (Massimo, 19 dic, schermata): fra le risposte c'era «Il filetto sopravento», data per sbagliata; ma tenendo la stessa prua il filetto si agita appena arriva lo scarso | **Corretta nella 1.4.58:** aveva ragione. La domanda ora chiede di quanto si è scarsi; corretta anche la spiegazione |
+
+## 20 dicembre 2026: prima regata di Ale col Fiocco contro i rivali (1.4.61 prova, 8 nodi, quinto; `registrazioni/regata-20261220-0808-intera.txt`, commenti in fondo al file)
+
+| N | Cosa | Esito |
+| --- | --- | --- |
+| 182 | **«Cerco di scansarmi ma mi viene data la penalità e chi ha la precedenza non fa nulla per evitarmi»** (6 segni, 3 contatti, tutti a lui per la regola 11) | Fondata in 2 contatti su 3. A 613,9 s (Grigia) e 1062,4 s (Blu) il rivale è sottovento, il file lo segna «cede: Tu» da diversi secondi, e nell'ultimo secondo **orza verso Ale** a circa 3,4 m: da 328 a 312 gradi e da 30 a 55. Per cedere va addosso, poi la colpa va a chi sta sopravento. A 1314,5 s invece il rivale tiene la prua ed è Ale che gli va incontro (da 350 a 30 gradi). Da vedere anche la giuria: chi cambia rotta deve lasciare spazio (regola 16). **Riletto con `rivedi_regate.py`, il contatto di 1062,4 s va a Blu per la regola 16, non ad Ale;** gli altri due restano uguali. Voce 207 |
+| 183 | **«Gli avversari vanno sulle boe»** | Non ancora verificata sulla registrazione. Nelle 150 regate della voce 200 le boe girate dal lato sbagliato sono 13 col Fiocco e 4 con la Deriva. Voce 207 |
+| 184 | **In poppa i rivali tengono le vele meno lascate di come il pannello consiglia; cazzandole la velocità non cambia** | La seconda parte è vera, misurata a 8 nodi: a 150 gradi dal vento col boma da 24 a 77 gradi la velocità resta fra 3,99 e 4,03 nodi (la Deriva uguale). In poppa piena invece conta: 2,72 nodi cazzata, 3,61 lascata. Da decidere se il consiglio a 150 gradi va tolto. La prima parte non si vede dal file (la scotta dei rivali non è registrata); nella guida a quell'angolo la lascano: da guardare il disegno |
+
+## 20 dicembre 2026: regata di Massimo col Fiocco (1.4.61 prova, 8 nodi, quarto; `registrazioni/regata-20261220-0844-intera.txt`, commento riferito da Ale)
+
+| N | Cosa | Esito |
+| --- | --- | --- |
+| 185 | **«Nella seconda bolina ho perso velocità, l'avversario che marcavo andava più veloce e non capisco perché»** | Da 618 a 1006 s. **Stringeva troppo:** in media a 36 gradi dal vento e 3,3 nodi; Grigia a 48 gradi e 5,3 nodi, Viola a 50 e 5,2. Verso il vento 2,6 nodi contro 3,5 e 3,3 (senza lo scarroccio). Fra 843 e 873 s era a 28-30 gradi e 1,3-1,7 nodi. In più, in alcuni tratti Grigia aveva 10-11 nodi di vento e lui 7,7. **Il pannello non l'ha aiutato:** gli ha scritto quasi sempre «Filetti dritti: vele regolate», perché guarda le vele e non la rotta. Voce 208 |

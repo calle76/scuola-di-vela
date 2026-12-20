@@ -99,7 +99,7 @@ F2.0, poi la voce 200, poi F2.1 e F2.2. **Serve il via di Ale** sull'insieme; le
 | R5b | con la tabella della Deriva 315 su 400 | sì |
 
 - **Perché entra con R3b fuori:** non è la tabella. Nelle stesse 400 regate, tutto con la Deriva (tabella sua, barca a numeri sua), i casi sono 127: il limite è nella ricerca della rotta e c'era già. Si perdono circa 5 s per bolina (mediana). Con passo di 1 s invece di 1,5 resta (4 regate). La causa precisa non è provata; sospetto: per ogni spicchio si tiene solo il punto più lontano. Va nella voce 199.
-- **Costo delle manovre:** virata 0,5-1,5 s (mediana 0,6; la Deriva con lo stesso timoniere 1,0-1,5), strambata 0-0,1 s. Nella rotta contano 1 s tutte e due: ipotesi nostra, forse ottimista, perché nel gioco la virata costa poca velocità (voce 200) e il fiocco cambia lato subito. La Deriva resta a 2 s.
+- **Costo delle manovre:** virata 0,5-1,5 s (mediana 0,6; la Deriva con lo stesso timoniere 1,0-1,5), strambata 0-0,1 s. Nella rotta contano 1 s tutte e due: ipotesi nostra, forse ottimista, perché nel gioco la virata costa poca velocità (voce 200) e il fiocco cambia lato subito. La Deriva resta a 2 s. **Dalla 1.4.62:** virata 1,0-2,9 s (mediana 1,2), strambata 0,1-0,4; nella rotta resta 1 s, ottimista con 6-8 nodi.
 - **Revisione indipendente:** nessun errore grave. Chiedeva di provare che R3b non viene dalla tabella (fatto, qui sopra).
 - **Per la F2.2:** la tabella si sceglie dalla barca del giocatore (`S.fiocco`) e vale anche per i rivali (`vmgPoppa`, `layLee`, `rotLatiBarca`). Va bene se in regata sono tutti con la stessa barca; con barche miste va passata la barca. Se cambia il motore del Fiocco, rifare la tabella (`polare_tabella_fiocco.js --scrivi`).
 

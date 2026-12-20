@@ -488,3 +488,6 @@ Mettere i pulsanti della moviola su una riga ha allargato il riquadro fin sopra 
 
 ## Prima di misurare si rileggono le decisioni (20 dicembre 2026, 1.4.61)
 I rivali del Fiocco sono stati tarati con 4 barche, ma «sempre sei» era deciso dal 14 dicembre: la conferma è stata rifatta. **Applicato:** prima di scrivere le condizioni di una misura, `grep` delle decisioni su barche, vento e percorso. E prima del push della versione si lancia anche `node tests/controllo_testi.js`: qui il rosso l'ha trovato GitHub, a versione già pubblicata (`STATO.md` troppo lungo).
+
+## Il banco fa solo gesti che il gioco permette (20 dicembre 2026, 1.4.62)
+Nel banco della virata la barra, arrivata la prua, saltava in un passo: frenava la barca vecchia di 10 punti e faceva sembrare il difetto quasi risolto. L'ha visto il revisore. **Applicato:** nei banchi la barra si muove sempre alla velocità del gioco (1,6 al secondo), e il «prima» si confronta con una misura già scritta: se non torna, si cerca perché. E mai aspettare un processo con `pgrep -f` dentro un ciclo: trova sé stesso e non finisce (persi 10 minuti).

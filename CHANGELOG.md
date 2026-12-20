@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.62 — Fiocco (prova): in virata si perde più velocità (voce 200, 20 dicembre 2026)
+
+- **Il difetto:** virando, la barca a due teneva il 50-71% della velocità; il 470 vero, nelle virate misurate, il 42-53%.
+- **La causa:** due frenate mancavano. La pala girata tira indietro quanto è girata rispetto alla barca, e il gioco guardava solo l'angolo dell'acqua, che in virata cala; e la deriva piegava la rotta gratis. Ora ci sono tutte e due, senza costanti nuove e solo nella barca a due. La Deriva è identica.
+- **Misure (6,5 m/s, le tre virate di F4):** resta il 50 / 55 / 46% (prima 60 / 71 / 50); una virata costa 1,0-2,9 secondi (mediana 1,2, prima 0,6). 150 regate coi rivali, semi mai guardati: tutti arrivati, 0 scuffie (prima 2), 166 contatti (prima 180).
+- **Limiti:** la virata data in fretta perde ancora meno di quella accompagnata, nel 470 vero è il contrario. Rallentano anche la strambata e i giri di penalità (due giri con 4 nodi: circa 40 secondi invece di 30), e per questi non c'è una fonte.
+
 ## 1.4.61 — Fiocco (prova): regate contro i rivali con la barca a due (F2.2, 20 dicembre 2026)
 
 - **Nel menu del Fiocco, «Regata contro i rivali»:** lo stesso riquadro dell'allenamento (percorso, penalità, vento, giornata, rivali), sempre sei barche, tutte con randa e fiocco. Record a parte; non tocca Deriva, torneo e carriera.

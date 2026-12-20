@@ -61,8 +61,8 @@
 
   // ---- isocrone ----
   const ROT_TWA = []; for (let a = 30; a <= 180; a += 5) ROT_TWA.push(a); // multipli di 5: cadono sulle colonne della tabella (da 25°)
-  /* F2.1 (docs/PROPOSTA-FIOCCO-F2.md): tabella e costo delle manovre della barca in gara. Barca a due: virata 0,5-1,5 s, mediana 0,6 (tests/fisica/costo_manovre_fiocco.js), arrotondata
-     a 1 s, il minimo che usiamo gia' per la strambata (ipotesi nostra) */
+  /* F2.1 (docs/PROPOSTA-FIOCCO-F2.md): tabella e costo delle manovre della barca in gara. Barca a due dalla 1.4.62: virata 1,0-2,9 s, mediana 1,2 (tests/fisica/costo_manovre_fiocco.js), arrotondata
+     a 1 s (ipotesi nostra; con 6-8 nodi costa 2-3 s, quindi li' e' ottimista) */
   const T_VIR_F = 1, rotFiocco = () => !!(S && S.fiocco), rotTVir = () => rotFiocco() ? T_VIR_F : T_VIR;
   function rotRiga(tws){ // la polare (ROT_POL, js/rotta-dati.js; ROT_POL_F per la barca a due): velocità e scarroccio per ogni angolo di ROT_TWA con vento tws (m/s): interpolati solo sulla forza
     const P = rotFiocco() ? ROT_POL_F : ROT_POL, kn = Math.max(P.tws[0], Math.min(P.tws[P.tws.length - 1], tws * 1.9438)), i = Math.min(P.tws.length - 2, Math.floor(kn - P.tws[0])), f = kn - P.tws[i];

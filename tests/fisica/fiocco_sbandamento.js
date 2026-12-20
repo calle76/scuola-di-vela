@@ -3,11 +3,11 @@
 // riportate S2 (griglia severa), S3 e S4 (guardate nelle prime due stesure) e S5, mai guardata prima, accanto alla 1.4.53.
 // H8 (revisione indipendente): ferma o quasi nel vento, con e senza C, barra al centro e a meta': 0 scuffie e al piu' 5 gradi di sbandamento in piu' che senza passaDa; controprova senza passaU e con passaR 5.
 // H9 (revisione indipendente): virate piano, 3-10 nodi, barra dal 20 al 100%: 0 scuffie, sbandamento da -31 a 31 gradi (i 31 del criterio S3); controprova con passaR 5. H7: velocita' minima in virata (riportata; F4 42-53%).
-// "Senza la correzione" = i numeri della 1.4.53: senza passaPeso, passaDa e fuori, e col timone della Deriva (dragK 117).
+// "Senza la correzione" = i numeri della 1.4.53: senza passaPeso, passaDa, fuori e frenoVir (1.4.62), e col timone della Deriva (dragK 117).
 // Uso: node tests/fisica/fiocco_sbandamento.js [veloce]   (veloce: senza le griglie)
 const { carica } = require("../../sperimentale/oss-173/banco_virata.js"), V = require("../../sperimentale/oss-173/varianti.js"), DT = 1 / 240, KN = 1.943844;
 const sost = (a, b) => s => { if (s.split(a).length !== 2) throw Error("non trovato: " + a); return s.replace(a, () => b); };
-const M = carica(), prima = carica(s => sost("      fuori: [5, 15],", "      ")(sost("      passaDa: 12,", "      passaDa: 0,")(sost("      passaPeso: 0.8,", "      ")(sost("dragK: 184", "dragK: 117")(s)))));
+const M = carica(), prima = carica(s => sost("      fuori: [5, 15],", "      ")(sost("      passaDa: 12,", "      passaDa: 0,")(sost("      passaPeso: 0.8,", "      ")(sost("dragK: 184", "dragK: 117")(sost("      frenoVir: true,", "      ")(s))))));
 let male = 0; const esito = (n, ok, d) => { male += !ok; console.log(`${n}: ${d} -> ${ok ? "PASSA" : "NON PASSA"}`); };
 function manovra(m, kn, da, bar, sheet){ const poppa = da > 90, S = { x: 0, y: 0, h: -da, u: 2, vl: 0, r: 0, fiocco: true }, C = { sheet, tiller: 0, jib: .1 }, E = { twd: 0, tws: kn / KN }; let i = { awa: 45 }, v0, vm = 99, salto = 0, p, segno = 0, cambi = 0;
   for (let t = 0; t < 50; t += DT){ if (t < 30){ S.h = -da; S.r = 0; } else { v0 ??= S.u; const a = m.norm180(S.h), girato = poppa ? a > 0 && a < 160 : a > 40; C.tiller = girato ? 0 : poppa ? bar : -bar; if (girato && t > 34) break; }
