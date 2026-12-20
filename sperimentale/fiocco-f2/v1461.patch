@@ -104,21 +104,24 @@ index fa90f80..bc88659 100644
      $("movPos").value = Math.round(1000 * riv.pos / Math.max(0.1, rivDur()));
      $("movT").textContent = rivTempo(T) + (riv.tagliata ? " (tenuti gli ultimi 60 minuti)" : "");
 diff --git a/js/regate.js b/js/regate.js
-index 9d8f165..9065934 100644
+index 9d8f165..bd98042 100644
 --- a/js/regate.js
 +++ b/js/regate.js
-@@ -159,6 +159,10 @@
+@@ -159,6 +159,13 @@
    const CHAR_SPIEGA = { prudente: "prudente: si lancia verso la linea un secondo più tardi, per non partire in anticipo", normale: "normale, niente di particolare",
      aggressiva: "aggressiva di carattere, ma per ora parte come una normale" }; // 1.2.35: la scheda dei rivali (osservazione di Ale del 14 nov); 1.4.15 (voce 167 A): nel torneo l'aggressiva non punta più nessuno
  
 +  /* F2.2 (sperimentale/fiocco-f2/guida_bolina.js: la guida dei rivali sulle due barche a vento fermo). FIOCCO_UP: di bolina l'angolo migliore e' in media 2 gradi piu' largo (6-14 nodi).
 +     FIOCCO_FERMA: angolo dal vento per aspettare fermi; a 45-55 gradi, quelli della Deriva, col fiocco mollato la barca va ancora a 1-2 nodi. FIOCCO_PIANTA: la barca a due riparte
 +     da piu' stretta, la regola «piantata» comincia 10 gradi prima, quanto la differenza fra i due angoli morti (22 e 12) */
++  /* FIOCCO_CEDE: nodi sopra i quali, prima del via, si cede anche mentre si scivola a vele mollate (la barca a due scivola per 20-40 m, la Deriva per 10). FIOCCO_PIANO: nodi
++     oltre i quali in avvicinamento si molla la randa */
++  let FIOCCO_CEDE = 99, FIOCCO_PIANO = 99;
 +  const FIOCCO_UP = 2, FIOCCO_FERMA = 35, FIOCCO_PIANTA = 10, FIOCCO_ABBRIVO = 40; /* m dalla linea entro cui si simula dove ci si ferma (Deriva 20): arriva piu' veloce e scivola di piu' */
    function aiParams(level){
      const r = () => Math.random();
      return level === "esperti"
-@@ -237,8 +241,9 @@
+@@ -237,8 +244,9 @@
      mode = "race"; raceIdx = i; showCards("race"); regReset();
      if (i === "a") tor = allen; /* 1.3.51: l'allenamento, una regata del torneo da sola; il torneo salvato (progress.torneo) non si tocca */
      const rc = i === "t" || i === "a" ? torRc() : RACES[i], liv = es ? es.def.avversari || "nessuno" : rc.tor ? tor.liv : opt.aiLevel; // "t": la regata del torneo in corso (torneo dell'1b)
@@ -129,7 +132,7 @@ index 9d8f165..9065934 100644
      env.twd = wind === undefined ? rc.wind : wind; env.tws = rc.tws / KN;
      curMarks = [];
      const nAv = rc.tor ? tor.av.length : AV_N, flotta = FLEET_LOOK.slice(0, nAv); // 1.2.38: 5 avversari solo nel torneo a 6 barche
-@@ -248,6 +253,7 @@
+@@ -248,6 +256,7 @@
      if (es && es.def.linea){ const [dx, dy, a] = es.def.linea; spots[0] = { x: dx, y: dy, s: Math.sign(a), a: Math.abs(a) }; } // 1.2.2: si parte dietro la linea, in un punto dato
      const [px, py] = fromWF(spots[0].x, spots[0].y);
      freshState(px, py, norm360(env.twd + spots[0].s * (spots[0].a || 90)), 0.35);
@@ -137,7 +140,7 @@ index 9d8f165..9065934 100644
      S.cerchio = es && es.def.cerchio ? { x: px, y: py, r: es.def.cerchio } : null; /* 1.3.58 (voce 27) */
      if (es && es.def.linea){ S.u = es.def.linea[3]; ctl.sheet = 1; info = step(S, ctl, local, 0); } // 1.2.2 (C2): ferma, con la vela tutta lascata che sbatte
      CALI = CALI_FORZA !== null ? CALI_FORZA : !!rc.tor; /* 1.4.2 (voce 137, tappa 1): i cali nell'allenamento; 1.4.7 (par. 17, Ale 6 dic): anche nel torneo, coi rivali che non li evitano; valgono solo nelle regate lunghe (gustZona) */
-@@ -259,7 +265,7 @@
+@@ -259,7 +268,7 @@
      giornataSalti();
      if (es && es.def.salto){ setShifts("pers"); shiftSt.rate = es.def.salto; shiftSt.drift = 0; shiftDeg = stepShift(shiftSt, 0, Math.random); } /* 1.3.45 (voce 79): esercizio della lezione 11, vento persistente che gira a destra a def.salto gradi al secondo */
      const [pinX, pinY] = fromWF(-LINE_HALF, 0), [cbX, cbY] = fromWF(LINE_HALF, 0), [mX, mY] = fromWF(0, -up), [cX, cY] = fromWF(0, 0);
@@ -146,7 +149,7 @@ index 9d8f165..9065934 100644
            boats: [], contacts: {}, penList: [], signals: new Set(), doneAt: null };
      R.marks = [R.mark]; // le boe nell'ordine del giro, tutte da lasciare a sinistra; il bastone ne ha una
      if (tri){ const [m2x, m2y] = fromWF(-0.866 * up, -0.5 * up); R.marks.push({ x: m2x, y: m2y, out: norm360(env.twd - 90) }); } // a sinistra guardando il vento: i lati al lasco sono a 120° dal vento
-@@ -276,13 +282,14 @@
+@@ -276,13 +285,14 @@
      (liv === "nessuno" ? [] : flotta).forEach((look, k) => {
        const spot = spots[k + 1];
        const [x, y] = fromWF(spot.x, spot.y);
@@ -163,7 +166,7 @@ index 9d8f165..9065934 100644
        R.boats.push(b);
      });
      if (rc.tor && liv !== "nessuno"){ const m = marcaScelta(tor); R.marca = m + 1; if (m >= 0) R.boats[m + 1].marca = true; } /* 1.3.50: marcatura nell'ultima regata */
-@@ -413,7 +420,7 @@
+@@ -413,7 +423,7 @@
    const GIORNATA_T = { mare: ". Vento dal mare: gira poco e piano, con raffiche deboli", terra: ". Vento da terra: oscilla spesso, con raffiche forti", leggero: ". Vento leggero e ballerino: cambia direzione spesso, con cali lunghi",
      oggi: ", che gira: oscilla di una dozzina di gradi ogni quattro minuti circa", gira: ", che ruota sempre dalla stessa parte" };
    let SALTI_LENTI = true; /* voce 171; false: come fino alla 1.4.25 */
@@ -172,7 +175,7 @@ index 9d8f165..9065934 100644
    const guarda = () => MANOVRE && R.r1516;
    /* 1.4.2 (voce 137, tappa 1, docs/PROPOSTA-VENTO-SUL-CAMPO.md §13 e §3 bis): di bolina il rivale guarda le chiazze chiare entro VISTA metri (principiante 60, esperto 150;
       ipotesi nostre). Se sulla rotta di adesso c'e' un calo e sull'altra mura no, vira prima del tempo. Guarda solo le zone disegnate, mai il vento in un punto. CALI_RIV false: come prima */
-@@ -448,7 +455,7 @@
+@@ -448,7 +458,7 @@
       (più vicino alla boa) e a meno di MARCA_D, vira sulle mure del giocatore dopo MARCA_REAZ s (F116: virare quando vira lui), se la rotta nuova è libera; chi deve
       cedere cede come sempre (F115: senza rompere altre regole). Niente numeri a caso. MARCA_D (portata del cono d'ombra) e MARCA_REAZ: ipotesi nostre */
    let MARCA = true; /* false: com'era nella 1.3.49, solo per le misure (__sv.marca) */
@@ -181,7 +184,7 @@ index 9d8f165..9065934 100644
    function marcaScelta(T){ /* indice in T.av del rivale che marca, -1 se nessuno */
      if (!MARCA || !T || !T.ris.length || T.ris.length !== torN(T) - 1) return -1;
      const cl = torSerie(T.ris), ord = cl.map(x => x.i), tot = i => cl.find(x => x.i === i).tot;
-@@ -506,7 +513,7 @@
+@@ -506,7 +516,7 @@
    const k114 = (nome, b) => { const c = espB(b); if (nome === "PROF_MIN") return c ? ZONA_ESP[0] : 4; if (nome === "PROF_MAX") return c ? ZONA_ESP[1] : 9; const [a, z] = K114[nome]; return a + (z - a) * c; };
    function att114(b, w, twd){ /* da v114e: la zona e' un rettangolo davanti al proprio posto; ci si entra dall'angolo dietro a destra (guardando il vento) e si risale piano a dritta;
       nella meta' sinistra o vicino al bordo verso la linea si orza fino a fermarsi. Si rifa' l'entrata solo se spinta oltre 4 lunghezze. Ritorna { dest } o { h, ferma } */
@@ -190,7 +193,7 @@ index 9d8f165..9065934 100644
      const mezza = Math.min(k114("CORSIA", b) * passo, k114("CORSIA_MAX", b) * L) / 2, y0 = k114("PROF_MIN", b) * L, y1 = k114("PROF_MAX", b) * L;
      const cx = b.waitX + lat * ((y0 + y1) / 2 - 1.5 * L);
      const dentro = bx >= cx - mezza && bx <= cx + mezza && by >= y0 && by <= y1, lontana = bx < cx - mezza - 4 * L || bx > cx + mezza + 4 * L || by < y0 - 4 * L || by > y1 + 4 * L;
-@@ -517,14 +524,14 @@
+@@ -517,14 +527,14 @@
      return { h: twd + HOLD_S * (ferma ? 35 : 55), ferma };
    }
    function frena114(b, twd, side){ /* da v114e: chi deve cedere nella zona rallenta invece di girare; la prua per rallentare, o null (si gira come sempre) */
@@ -207,7 +210,7 @@ index 9d8f165..9065934 100644
    }
    const rP114 = (b, s, twd, yW) => { const [qx, qy] = fromWF(b.waitX, yW); return norm180(bearingTo(s, { x: qx, y: qy }) - twd); }; /* voce 114 passo 2: gradi dal vento del punto d'attesa vicino alla linea */
    function aiControl(b, dt){
-@@ -551,7 +558,7 @@
+@@ -551,7 +561,7 @@
      const [fx, fy] = toWF(s.x, s.y), fuori = R.t >= 0 && (Math.abs(fx) > LINE_HALF - 3 || (b.leg === 0 && fy > 0 && fx - Math.tan((ai.up + 4) * D2R) * fy < -(LINE_HALF - 2)));
      if (b.leg === 0 && !b.ocs && (R.t < 0 || b.goStart) && !fuori){ // chi è oltre la linea torna indietro con la logica generale, che punta la linea: tenendo la prua della partenza se ne andava di bolina e non partiva più
        const [bx, by] = toWF(s.x, s.y);
@@ -216,7 +219,7 @@ index 9d8f165..9065934 100644
        const lineAim = twd + HOLD_S * (ai.up + 4); // verso la linea in bolina larga
        const yW = 1.5 * L, yF = 6 * L; // il punto d'attesa (metà della fascia) e il punto dove si attende il proprio turno, abbastanza dietro perché la deriva non conti
        if (b.waitX === undefined) // attesa e ritrovo spostati di lato quanto la barca scivolerà (verso -x in coordinate del vento), così il taglio cade fra le boe
-@@ -589,7 +596,7 @@
+@@ -589,7 +599,7 @@
      const rel = norm180(brg - twd);
      b.boardT += dt;
      const marcava = b.marcaOn; b.marcaOn = false; /* 1.3.50: marcatura */
@@ -225,7 +228,15 @@ index 9d8f165..9065934 100644
      else if (pre){ desired = b.preDesired; }
      else if (Math.abs(rel) < ai.up + (LAY_MARG === null || b.leg < 1 ? 0 : layLee(w.tws, ai.up) + LAY_MARG)){ // solo dopo il via: l'avvicinamento alla linea resta com'era // bolina: bordi alternati (1.2.23: fino alla layline col proprio scarroccio)
        const near = Math.hypot(dest.x - s.x, dest.y - s.y) < 30;
-@@ -652,13 +659,13 @@
+@@ -642,6 +652,7 @@
+     // chi deve cedere si scosta (cedeAvv1b, qui sotto). Fino alla 1.0.78 la barca dell'1a aveva qui una regola 10 sua e uno scarto da qualsiasi barca davanti
+     if (R.giri && hold && b.gDebt > 0 && !b.ocs) hold = false; // 1.2.18 (docs/PROPOSTA-GIRI-AVVERSARI-GRUPPO.md §12, Ale): con un debito di giri non si aspetta fermi, anche a costo di rovinare la partenza
+     if (!hold){ const nd = cedeAvv1b(b, desired, twd, side, ai), fr = V114S && st === "attesa" && R.t < 0 && b.leg === 0 && !b.goStart && !b.ocs ? frena114(b, twd, side) : null; desired = fr !== null ? fr : nd; if (fr !== null && !b.poggia114) b.ferma114 = true; } /* voce 114 passo 2: in ATTESA chi cede rallenta */
++    if (R.fiocco && hold && pre && R.t < 0 && s.u * 1.944 > FIOCCO_CEDE) desired = cedeAvv1b(b, desired, twd, side, ai); /* F2.2: a vele mollate ma ancora in moto */
+     { const sa = staccaAvv(b); if (sa !== null){ desired = sa; hold = false; st = "stacco"; } } /* 1.3.88 (voce 108): dopo un contatto in colpa, prima ci si allontana */
+     b.ndCede = !hold && b.cedeA && R.t >= 0 ? desired : null; /* la rotta su cui sta cedendo: passaggioScafi la usa per prevedere questa barca */
+     if (R.giri && !hold){ const sp = giroSpazioAI(b, desired, twd, ai); if (sp !== null) desired = sp; } // 1.2.18: con un debito e il gruppo vicino, si scosta il minimo che basta per avere spazio
+@@ -652,13 +663,13 @@
      // la prua desiderata non deve mai finire nell'angolo morto (tranne durante una virata voluta)
      const dTwa = norm180(twd - desired);
      const wantsTack = !hold && Math.abs(rel) < ai.up && sgn(dTwa) !== side;
@@ -241,7 +252,15 @@ index 9d8f165..9065934 100644
      // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): chi comincia a prendere abbrivio continua fino a U_ABBRIVIO. Con la soglia sola (1,1 m/s) la barca dell'1b
      // poggiava, passava 1,1, orzava, rallentava sotto 1,1 e poggiava di nuovo, per minuti a 2,1 nodi: la sua virata riesce da circa 2,9 nodi (1.0.43)
      const vuoleVirare = gm === null && sgn(turn) === sgn(toWind) && Math.abs(toWind) < Math.abs(turn) && Math.abs(toWind) >= ironsA;
-@@ -692,7 +699,7 @@
+@@ -677,6 +688,7 @@
+     if ((hold && !abbrivio) || irons) sheet = 1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): per prendere abbrivio la vela si regola; con la vela che sbatte la barca dell'1b
+                                                   // non supera 2 nodi (sotto 1,1 m/s), non vira mai e scivolava al traverso per minuti, lontano dalla linea
+     if (V114S && ((b.ferma114 && !b.poggia114) || (b.att114 && s.u * 1.944 > k114("V_ATT", b)))) sheet = 1; /* voce 114 passo 2: in ARRIVO e ATTESA piano, e chi cede frena */
++    if (R.fiocco && st === "avvicinamento" && !hold && s.u * 1.944 > FIOCCO_PIANO) sheet = 1; /* F2.2 */
+     if (b.stacca && b.stacca.piano) sheet = 1; /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
+     if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata
+     if (s.heel > 22) sheet = Math.min(1, sheet + 0.2);
+@@ -692,7 +704,7 @@
      if (st.h === null){
        const h = norm360(s.h + (norm180(bearingTo(s, o.S) - s.h) >= 0 ? -ANG_STACCO : ANG_STACCO));
        st.piano = false;
@@ -250,7 +269,7 @@ index 9d8f165..9065934 100644
        if (!st.piano) for (const t of R.boats){
          if (t === b || t === o || t.fin !== null || t.dnf || t.S.capsized) continue;
          if (Math.hypot(t.S.x - s.x, t.S.y - s.y) < R_TERZA && Math.abs(norm180(bearingTo(s, t.S) - h)) < 45){ st.piano = true; break; } }
-@@ -732,7 +739,7 @@
+@@ -732,7 +744,7 @@
    let V114H = 1;
    const T_MIN_CEDO = [1.5, 3]; /* secondi: principiante, esperto */
    function esceHp(b, desired){
@@ -259,7 +278,7 @@ index 9d8f165..9065934 100644
      if (o.fin !== null || o.dnf || o.S.capsized || R.t - c.da > SCARTO_MAX || Math.hypot(o.S.x - s.x, o.S.y - s.y) > D_CEDE) return true;
      if (R.t - c.da < T_MIN_CEDO[espB(b)]) return false;
      return (R.t >= 0 && tackOf(b) !== tackOf(o) ? passaggioScafi(b, desired, o) : passaggio(b, desired, o)) >= 2 * L;
-@@ -743,7 +750,7 @@
+@@ -743,7 +755,7 @@
       R.esM (solo #collaudo): perche' finiscono le manovre ricordate. V114M 0: com'era nella 1.4.10 */
    let V114M = 1;
    function esceCm(b, desired){
@@ -268,7 +287,7 @@ index 9d8f165..9065934 100644
      const esci = m => { if (TOAST_LOG){ R.esM = R.esM || {}; R.esM[m] = (R.esM[m] || 0) + 1; } return true; };
      if (o.fin !== null || o.dnf || o.S.capsized) return esci("arrivata");
      if (Math.hypot(rx, ry) > D_CEDE) return esci("lontana");
-@@ -754,7 +761,7 @@
+@@ -754,7 +766,7 @@
      return (R.t >= 0 && tackOf(b) !== tackOf(o) ? passaggioScafi(b, desired, o) : passaggio(b, desired, o)) >= 2 * L ? esci("passata") : false;
    }
    function cedeAvv1b(b, desired, twd, side, ai){
@@ -277,7 +296,7 @@ index 9d8f165..9065934 100644
      if (b.virando) return desired; // a virata in corso la si finisce
      if (b.hp114 && (!V114H || esceHp(b, desired))) b.hp114 = null; /* 1.4.10 (voce 114) */
      if (b.cm && (!V114M || esceCm(b, desired))) b.cm = null; /* 1.4.11 */
-@@ -834,7 +841,7 @@
+@@ -834,7 +846,7 @@
      return min;
    }
    // 1.3.71 (voce 2, caso 81, docs/PROPOSTA-AVVERSARI-DERIVA.md §13.4-13.9): per chi cede. La barca gira dalla prua di adesso verso nd a ACCOSTA °/s (misurato sul
@@ -286,7 +305,7 @@ index 9d8f165..9065934 100644
    // si contava come già presa e si misurava fra i centri: a 2 s dall'incontro orzare e poggiare sembravano uguali (2,6-2,8 m fra i centri) e la barca orzava e urtava
    const ACCOSTA = 25, PASSO_ACC = 0.1; // °/s misurati (25-28 nel caso 81); 0,1 s ipotesi nostra. Orizzonte T_CEDE, come passaggio()
    function distSeg(ax, ay, bx, by, cx, cy, dx, dy){ // distanza fra i segmenti AB e CD (zero se si incrociano)
-@@ -844,7 +851,7 @@
+@@ -844,7 +856,7 @@
      return Math.min(pt(ax, ay, cx, cy, dx, dy), pt(bx, by, cx, cy, dx, dy), pt(cx, cy, ax, ay, bx, by), pt(dx, dy, ax, ay, bx, by));
    }
    function passaggioScafi(b, nd, solo){ /* solo (1.4.10): guarda solo quella barca */
@@ -295,7 +314,7 @@ index 9d8f165..9065934 100644
      let min = 1e9;
      for (const o of R.boats){
        if (o === b || o.fin !== null || o.dnf || o.S.capsized || (solo && o !== solo)) continue;
-@@ -863,7 +870,7 @@
+@@ -863,7 +875,7 @@
    /* 1.3.84 (voce 105, docs/PROPOSTA-VOCE-105.md): la distanza minima fra gli SCAFI di b e o entro T_CEDE s, tutte e due dritte con la prua di adesso;
       chi sta cedendo (ndCede) si prevede mentre gira verso la sua rotta, come in passaggioScafi. Sotto MARGINE_14: «l'altra non si tiene lontana» */
    function distScafi(b, o){
@@ -304,7 +323,7 @@ index 9d8f165..9065934 100644
      const P = pr(b), Q = pr(o); let min = 1e9;
      for (let t = 0; t <= T_CEDE; t += PASSO_ACC){
        const hp = t < P.tg ? P.h0 + P.gv * ACCOSTA * t : P.h, hq = t < Q.tg ? Q.h0 + Q.gv * ACCOSTA * t : Q.h;
-@@ -886,7 +893,7 @@
+@@ -886,7 +898,7 @@
      return clamp((boomT - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1);
    }
    // prua d'attesa rispetto al vento, a y metri dalla linea: a 55° arretra appena senza scivolare di lato, a 45° arretra di più (misure in docs/archivio/PROPOSTA-PARTENZE.md §2)
@@ -313,7 +332,7 @@ index 9d8f165..9065934 100644
  
    // 1.0.16: secondi per tagliare la linea partendo adesso (cazza e va verso la prua d), con lo stesso step(); null se non ci arriva entro tMax
    function startTime(b, d, w, tMax){
-@@ -896,7 +903,7 @@
+@@ -896,7 +908,7 @@
        if (toWF(s.x, s.y)[1] <= 0) return t;
        muoviTimone(c, s, d, ai, dt);
        c.sheet += (sheetFor(info, ai) - c.sheet) * Math.min(1, dt * 3);
@@ -322,7 +341,7 @@ index 9d8f165..9065934 100644
      }
      return null;
    }
-@@ -904,16 +911,16 @@
+@@ -904,16 +916,16 @@
    // 1.0.16: dove si fermerebbe lascando adesso (distanza dalla linea in coordinate del vento), con lo stesso step(); ricalcolata due volte al secondo
    function glideY(b, w){
      const by0 = toWF(b.S.x, b.S.y)[1];
@@ -343,7 +362,7 @@ index 9d8f165..9065934 100644
      }
      return b.glY = toWF(s.x, s.y)[1];
    }
-@@ -924,7 +931,7 @@
+@@ -924,7 +936,7 @@
        s.capT += dt; s.u = 0; b.st114 = "scuffiata";
        if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
        if (s.capT > RADD2.tAI){ // 1.0.32: raddrizzata lenta, al traverso del vento vero (coi salti, env.twd è il medio)
@@ -352,7 +371,7 @@ index 9d8f165..9065934 100644
          s.h = norm360(windAt(s.x, s.y).twd + s.capSide * RADD2.twa); b.ctl.sheet = 1;
        }
        return;
-@@ -932,11 +939,11 @@
+@@ -932,11 +944,11 @@
      aiControl(b, dt);
      const w = windAt(s.x, s.y);
      if (R.ombra) w.tws *= 1 - ombraSu(b); // 1.2.25: cono d'ombra
@@ -367,7 +386,7 @@ index 9d8f165..9065934 100644
    }
  
    // ---- svolgimento: i lati della regata ----
-@@ -982,7 +989,8 @@
+@@ -982,7 +994,8 @@
        o.push([u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]); } return o; };
      return [[0, -2.1], ...bez([0, -2.1], [0.55, -1.5], [0.72, -0.2], [0.68, 0.7]), [0.56, 2.1], [-0.56, 2.1], [-0.68, 0.7], ...bez([-0.68, 0.7], [-0.72, -0.2], [-0.55, -1.5], [0, -2.1])];
    })();
@@ -377,7 +396,7 @@ index 9d8f165..9065934 100644
    // separazione di due poligoni convessi (assi separatori): { pen, nx, ny } con pen = sovrapposizione minima sugli assi (positiva se si toccano, negativa: la distanza è almeno -pen)
    // e la normale da B ad A orientata dai centri (ax, ay) e (bx, by)
    function polySep(pa, pb, ax, ay, bx, by){
-@@ -1008,8 +1016,10 @@
+@@ -1008,8 +1021,10 @@
    // poi in linea retta fino a zero a 10 lunghezze (ipotesi nostra); di lato in linea retta fino a zero a una lunghezza (F75, Hooper).
    // OMB_H (altezza d'albero) e OMB_ALFA (incidenza da cui la vela fa ombra piena) sono ipotesi nostre. Più barche: vale la più forte (ipotesi nostra).
    let OMBRA = true; // false solo dalle misure (sv.ombra): il torneo com'era fino alla 1.2.24
@@ -389,7 +408,7 @@ index 9d8f165..9065934 100644
    function ombraAsse(d){ // quota di vento tolta sull'asse a d metri da chi copre
      if (d <= OMB_CURVA[0][0]) return OMB_CURVA[0][1];
      for (let k = 1; k < OMB_CURVA.length; k++) if (d <= OMB_CURVA[k][0]){ const [d0, v0] = OMB_CURVA[k - 1], [d1, v1] = OMB_CURVA[k]; return v0 + (v1 - v0) * (d - d0) / (d1 - d0); }
-@@ -1209,7 +1219,7 @@
+@@ -1209,7 +1224,7 @@
          if (chiCede(gK, gO).cede !== gO) return null; /* in quell'istante la precedenza non era di chi manovra: l'aveva presa da meno di T15 s */
        }
      }
@@ -398,7 +417,7 @@ index 9d8f165..9065934 100644
      const fa = [Math.sin(a.h * D2R), -Math.cos(a.h * D2R)], fb = [Math.sin(b.h * D2R), -Math.cos(b.h * D2R)];
      let bx = b.x, by = b.y, bh = b.h, giro = 0; /* 1.4.0 (140 C): se O girava verso K, O continua a girare col suo ritmo fino a G_MAX gradi in tutto (ipotesi nostra); senza, dritta come prima */
      for (let t = 0; t <= T15 + 1e-9; t += PASSO_ACC){
-@@ -1255,7 +1265,7 @@
+@@ -1255,7 +1270,7 @@
      const w = sH.filter(q => R.t - q[0] <= T15 + 1e-9); if (!w.length) return null;
      const h0 = w[0][3]; let c0 = w.find(q => Math.abs(norm180(q[3] - h0)) >= DH140); if (!c0) return null;
      if (V173) c0 = inizioVirata(w, H.S.h) || c0;
@@ -407,7 +426,7 @@ index 9d8f165..9065934 100644
      for (let t = Math.min(tr, R.t); t <= R.t + T_DOPO + 1e-9; t += PASSO_ACC){
        const h = t <= R.t ? statoA(sH, t) : (() => { const e = statoA(sH, R.t), f = [Math.sin(e.h * D2R), -Math.cos(e.h * D2R)], dt = t - R.t; return { x: e.x + f[0] * e.u * dt, y: e.y + f[1] * e.u * dt, h: e.h, u: e.u }; })();
        if (t > tr - 1e-9){
-@@ -1350,7 +1360,7 @@
+@@ -1350,7 +1365,7 @@
    // le regole 10-16 doveva cedere l'altra (navigare «nello spazio» non si giudica: basta il debito aperto). Le regole 21.1 e 21.2 restano sopra la 18.
    // Non fatte: 18.1(a)(2), 18.2(d), 18.2(e), 18.4, la regola 19, le boe della partenza e dell'arrivo. ZONA18_ESCE e BOL_MAX: ipotesi nostre.
    let R18 = true; /* false: com'era nella 1.3.48, solo per le misure (__sv.r18) */
@@ -416,7 +435,7 @@ index 9d8f165..9065934 100644
    const diBolina = b => Math.abs(norm180(windOf(b) - b.S.h)) <= BOL_MAX;
    const mureOpposteBolina = (A, B) => tackOf(A) !== tackOf(B) && diBolina(A) && diBolina(B);
    const boaDi = b => b.fin === null && !b.dnf && b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null; /* voce 176 B: al cancello la boa di ciascuno: fra boe diverse la 18 non vale (18.1(a)) */
-@@ -1442,7 +1452,7 @@
+@@ -1442,7 +1457,7 @@
    const GIRO_AI_CERCA = 45, GIRO_AI_SCARTI = [0, 20, 40, 60];
    const GIRO_AI_VIA = 3, GIRO_AI_STOP = 2, GIRO_AI_ERR = 12, GIRO_AI_LONTANO = 25, GIRO_AI_LARGA = 80, GIRO_AI_LENTA = 1.5; // lunghezze, lunghezze, gradi (anticipo sulla prua successiva), metri da boe e arrivo, gradi dal vento e m/s sotto i quali si poggia per prima: ipotesi nostre
    function giroLibero(b, lung){ // nessun'altra barca (ancora in regata, non scuffiata) entro lung lunghezze
@@ -425,7 +444,7 @@ index 9d8f165..9065934 100644
      return true;
    }
    function giroLontano(b){ // non vicino a una boa del percorso né, sull'ultimo lato, alla linea d'arrivo
-@@ -1457,7 +1467,7 @@
+@@ -1457,7 +1472,7 @@
      if (giroLibero(b, GIRO_AI_VIA) || !giroLontano(b)) return null;
      if (b.gCerca == null) b.gCerca = R.t;
      if (R.t - b.gCerca > GIRO_AI_CERCA) return null;
@@ -434,7 +453,7 @@ index 9d8f165..9065934 100644
      let best = null, bl = -1;
      for (const da of GIRO_AI_SCARTI) for (const dir of da ? [-lato, lato] : [1]){ // -lato: poggia
        const nd = desired + dir * da, t2 = norm180(twd - nd);
-@@ -1708,7 +1718,7 @@
+@@ -1708,7 +1723,7 @@
    function toccoSuono(key){ const T = R.toccoT || (R.toccoT = {}); if (!(R.t - (T[key] ?? -1e9) <= T_SEP_SUONO)) R.nTocchi = (R.nTocchi || 0) + 1; T[key] = R.t; R.toccoUlt = key; } /* 1.4.35 (voce 181): l'ultima coppia, per il lato del suono */
    function contInfo(key){ const I = R.contInfo || (R.contInfo = {}); return I[key] || (I[key] = { t: R.t, sep: 0 }); } /* voce 122: quando e' nato il contatto e quanto si sono staccati */
    function nuovoIncidente(key, A, B, d){ /* voce 122: il tocco di adesso e' un incidente nuovo? Allora il contatto vecchio si chiude e il giro lo conta come nuovo */
@@ -443,7 +462,7 @@ index 9d8f165..9065934 100644
      if (ci.sep < D_MIN || R.t - ci.t < T_ALLONTANA || !hullOverlap(A.S, B.S)) return false;
      delete R.contacts[key]; return true;
    }
-@@ -1722,7 +1732,7 @@
+@@ -1722,7 +1737,7 @@
        if (R.contacts[key]){
          if (d > 8) delete R.contacts[key];
          else {
@@ -452,7 +471,7 @@ index 9d8f165..9065934 100644
              const m = hullOverlap(A.S, B.S); if (m){ spinte++; toccoSuono(key); const p = m.pen / 2 + 0.02; A.S.x += m.nx * p; A.S.y += m.ny * p; B.S.x -= m.nx * p; B.S.y -= m.ny * p; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); } }
            /* 1.3.85 (voce 106): scafi separati di D_STACCO m: il contatto e' finito, il tocco dopo e' un contatto nuovo anche se le barche sono rimaste vicine */
            if (V106 && d <= 8){ const gap = -polySep(hullWorld(A.S), hullWorld(B.S), A.S.x, A.S.y, B.S.x, B.S.y).pen;
-@@ -1730,7 +1740,7 @@
+@@ -1730,7 +1745,7 @@
              else if (V122){ const ci = contInfo(key); if (gap > ci.sep) ci.sep = gap; } } /* 1.3.88 (voce 122): il distacco piu' grande dal contatto */
          }
          continue; } // stesso contatto finché non si separano
@@ -461,7 +480,7 @@ index 9d8f165..9065934 100644
        R.contacts[key] = simTime; (R.contInfo || (R.contInfo = {}))[key] = { t: R.t, sep: 0 }; if (TOAST_LOG && R.tocchi) R.tocchi.push([R.t, i, j]); if (TOAST_LOG) (R.contGiro = R.contGiro || {})[key] = g; /* voce 123: in quale giro di spinta e' nato (0 = dal moto, piu' di 0 = dalla spinta di un'altra coppia), solo #collaudo */ /* R.tocchi: per il banco (voce 106, solo #collaudo) */
        if (TOAST_LOG) (R.contLog = R.contLog || []).push({ t: R.t, i, j, vir: [A, B].map(x => x.virT === undefined ? 1e9 : R.t - x.virT), go: [A, B].map(x => x.tGo === undefined ? 1e9 : R.t - x.tGo), s114: [A, B].map(x => x.me ? null : x.st114 || null), c114: [A, B].map((x, k) => x.cedeA ? (x.cedeA === (k ? A : B) ? 2 : 1) : 0) }); // 1.3.11: per le misure (solo #collaudo)
        // mure di ciascuna col vento nel suo punto
-@@ -1810,7 +1820,7 @@
+@@ -1810,7 +1825,7 @@
      if ((R.need || 0) < 0 || (R.done || 0) < 0) invRotta("I6", bs[0], "giri dovuti " + R.need + ", fatti " + R.done);
      for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++){ /* I1: dopo la spinta di contacts() gli scafi non restano uno dentro l'altro */
        const A = bs[i], B = bs[j]; if (!invInGara(A) || !invInGara(B)) continue;
@@ -470,7 +489,7 @@ index 9d8f165..9065934 100644
        invConta("I1v"); const m = hullOverlap(A.S, B.S); if (m && m.pen > INV_PEN) invRotta("I1", A, "dentro " + B.name + " di " + m.pen.toFixed(3) + " m");
      }
    }
-@@ -2353,9 +2363,9 @@
+@@ -2353,9 +2368,9 @@
      el.href = u; el.download = "finale-" + a.codice + "-" + a.io + ".json"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
    function torRc(){
      const k = tor.ris.length, g = tor.regate[k];
@@ -482,7 +501,7 @@ index 9d8f165..9065934 100644
      torDnf() + (torGiri(tor, tor.ris.length) ? ". In questa regata un contatto con colpa costa due giri di penalità e toccare una boa un giro (regola 44.2); chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva"
        : ". Un contatto con colpa vale " + penPt() + " in più in questa regata invece dei 15 s (penalità sul punteggio, regola 44.3)") + ". Chi non arriva entro metà del tempo della prima, contato dal suo arrivo, non si classifica. " +
      (tor.lungo ? "Il vento ha anche i cali: chiazze più chiare e lisce dove il vento è più debole, che scendono col vento come le raffiche. Quanto è debole il vento in un calo (nel mezzo dal 10 al 20% in meno) è una nostra stima. I rivali non li evitano. " : "") +
-@@ -2483,7 +2493,7 @@
+@@ -2483,7 +2498,7 @@
    /* Un torneo di una regata che non entra in progress.torneo: stesso vento, cono, regole e rivali; si scelgono percorso, penalità, barche e livello. Salva solo il record del tempo per
       percorso e barche (4 chiavi ra.…) e progress.done.ra: niente storico dei rivali, meriti, stagione o punti di Deriva. Le scelte restano finché la pagina è aperta.
       1.3.55 (voce 83): allSel.chi = i nomi scelti dal giocatore; i posti che restano vanno ai sorteggiati (allen.sorte) */
@@ -491,7 +510,7 @@ index 9d8f165..9065934 100644
    const allSel = { tri: false, giri: false, sei: false, esp: false, chi: [], vento: "caso", giorn: "caso" };
    /* 1.4.40 (Ale, 14 dic 2026): nell'allenamento si scelgono la forza del vento e la giornata. «a caso» = come prima, nessun numero a caso in piu'; il vento leggero
       pesca 6-8 nodi solo quando lo si sceglie. Con una scelta diversa da «a caso» il tempo non vale per il record. Col vento leggero la giornata «mare» diventa «leggero» (giornataPesca) */
-@@ -2493,11 +2503,11 @@
+@@ -2493,11 +2508,11 @@
    const allScelto = () => allSel.vento !== "caso" || allSel.giorn !== "caso";
    const ALL_SCELTE_TUTTE = [["tri", "Percorso", "bastone", "triangolo"], ["giri", "Penalità", "sul punteggio", "giri"], ["sei", "Barche in acqua", "4", "6"], ["esp", "Rivali", "principianti", "esperti"]];
    const allScelte = () => MISTI === false ? ALL_SCELTE_TUTTE : ALL_SCELTE_TUTTE.slice(0, 3); /* 1.4.42 (voce 186): il livello non si sceglie più */
@@ -505,7 +524,7 @@ index 9d8f165..9065934 100644
    }
    function allScelti(T){ // mette in acqua i rivali scelti, senza toccare il vento: chi c'era già resta com'è (1.4.15: il carattere è della persona); senza scelte nessun numero a caso
      const n = T.sorte.length, v = [...T.av, ...T.sorte];
-@@ -2509,16 +2519,16 @@
+@@ -2509,16 +2524,16 @@
          return { nome, ai: c ? c.ai : aiTratti(lv || T.liv, rivaleTr(nome)), char: rivaleCar(nome), ...(lv ? { liv: lv } : {}) }; }); /* 1.4.15 (voce 167 A): il carattere è della persona, non del posto; 1.4.42: il livello del rivale resta suo finché resta in acqua */
      return T;
    }
@@ -526,7 +545,7 @@ index 9d8f165..9065934 100644
        <p>Vento di ${allen.regate[0].tws} nodi${allSel.vento === "caso" ? ", sorteggiato" : ""}. Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.map((a, i) => avNomeBarca(allen, i) + (a.liv ? " (" + (a.liv === "esperti" ? "esperto" : "principiante") + ")" : "")).join(", ")}.${allen.av.some(a => a.liv) ? " Esperti e principianti escono a sorte, come in una flotta vera." : ""}</p>
        <p class="tor-leg" id="allRec">${best ? "Il tuo record con questo percorso e queste barche: " + fmtTime(best) + "." : "Nessun record ancora con questo percorso e queste barche."} Un tempo con penalità sul punteggio${allScelto() ? ", o con vento o giornata scelti," : ""} non vale per il record.</p>
        <div class="row"><button class="primary" id="allGo">Corri la regata</button><button id="allScegli">Scegli i rivali</button><button id="torRivali">I rivali</button><button id="allMenu">Chiudi</button></div>`;
-@@ -2547,11 +2557,11 @@
+@@ -2547,11 +2562,11 @@
      (fuoco ? $("torBody").querySelector(`[data-chi="${fuoco}"]`) : $("allFatto")).focus();
    }
    function allArrivo(){ // il giocatore ha finito: risultato come nel torneo, e il record del tempo

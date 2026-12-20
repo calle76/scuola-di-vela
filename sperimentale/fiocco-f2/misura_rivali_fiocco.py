@@ -1,27 +1,31 @@
 # F2.2, criteri F2-F5 (docs/PROPOSTA-FIOCCO-F2.md): la stessa regata dell'allenamento (bastone lungo, raffiche, salti, cali, cono d'ombra; rivali misti) corsa due volte, con la Deriva
 # e con la barca a due: stesso seme, stesso vento, stessi rivali. Il giocatore lo guida il pilota dei collaudi; si contano i rivali. Una riga JSON per regata e barca.
 # F5: il rivale arrivato primo contro la rotta ottimale partita dal suo taglio della linea, con la tabella della barca in gara; distacco in per cento del tempo della rotta.
+# --solo-via: si ferma 30 s dopo il via (solo contatti e scuffie della partenza; gli stessi della regata intera, perche' la simulazione e' la stessa fin li').
+# --set NOME=numero,...: cambia le manopole della guida (variabili «let» di js/regate.js) prima della regata; un nome che non c'e' ferma la misura.
 # Uso: python sperimentale/fiocco-f2/misura_rivali_fiocco.py --semi 1-30 [--vento 6,8,10,12,14] [--barche deriva,fiocco] [--senza-rotta] [--giri] [--tri] [--sei]
 #      python sperimentale/fiocco-f2/misura_rivali_fiocco.py --leggi a.txt ...     (RADICE=copia del gioco, BROWSER=firefox)
 import asyncio, json, os, pathlib, statistics, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]; GIOCO = pathlib.Path(os.environ.get("RADICE", ROOT))
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
-CORSA = """([seme, tws, fio, tri, giri, sei, rotta]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.lungo = true; window.confirm = () => true;
+CORSA = """([seme, tws, fio, tri, giri, sei, rotta]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.lungo = true; window.confirm = () => true; MANOPOLE
   const semina = s => { Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
   const cd = document.getElementById('cdSel'); cd.value = '60'; cd.dispatchEvent(new Event('change'));
   semina(seme * 1013 + 5); allSel.tri = tri; allSel.giri = giri; allSel.sei = sei; allSel.chi = []; allFio = fio; allen = allNuovo(); Object.assign(allen.regate[0], { tri, giri, tws, wind: (seme % 8) * 45 });
   semina(seme * 7919 + tws); sv.simTime = 0; openItem(["r", "a"]); const R = sv.R, me = R.boats[0], riv = R.boats.slice(1);
   if (!!R.boats[1].S.fiocco !== fio || !!S.fiocco !== fio) throw new Error('barca sbagliata');
   const t0 = performance.now(), st = riv.map(() => ({ sc: 0, pre: 0, cap: false, dove: [] })); let passi = 0, via = null;
-  while (R.t < 2400 && R.boats.some(b => b.fin === null && !b.dnf)){ if (me.fin === null && !me.dnf) sv.pilota(dt); sv.run(dt, 1); passi++;
+  while (R.t < TMAX && R.boats.some(b => b.fin === null && !b.dnf)){ if (me.fin === null && !me.dnf) sv.pilota(dt); sv.run(dt, 1); passi++;
     if (via === null && R.t >= 0) via = riv.map(b => { const [x, y] = toWF(b.S.x, b.S.y); return [+x.toFixed(1), +y.toFixed(1), +(b.S.u * 1.944).toFixed(1)]; });
     riv.forEach((b, i) => { const q = st[i]; if (b.S.capsized && !q.cap){ q.sc++; if (R.t < 0) q.pre++; if (q.dove.length < 6) q.dove.push([+R.t.toFixed(0), b.leg, b.st114, b.virando ? 'virando' : Math.round(Math.abs(norm180(sv.windAt(b.S.x, b.S.y).twd - b.S.h)))]); } q.cap = b.S.capsized; }); }
   const ms = performance.now() - t0, L = R.contLog || [], fr = L.filter(c => c.i > 0), arr = riv.filter(b => b.fin !== null && !b.dsq);
   let primo = null; if (rotta && arr.length){ const b = arr.reduce((a, c) => c.fin < a.fin ? c : a), k = R.boats.indexOf(b), o = rot.barche[k]; rot.dt = undefined; const q = o && o.taglio ? rotCalcola(k) : null;
     if (q) primo = { liv: b.liv, vero: +(b.fin - (b.pen || 0) - o.taglio.t).toFixed(1), ott: +q.tempo.toFixed(1), lati: rotLatiBarca(k).map(x => [+x.vero.toFixed(1), +x.ott.toFixed(1)]) }; }
   return { n: riv.length, arr: arr.length, dnf: riv.filter(b => b.dnf).length, dsq: riv.filter(b => b.dsq).length, sc: st.reduce((a, q) => a + q.sc, 0), scPre: st.reduce((a, q) => a + q.pre, 0), dove: st.flatMap(q => q.dove), scMio: S.capsizes,
-    cont: L.length, contPre: L.filter(c => c.t < 0).length, contRiv: fr.length, contRivPre: fr.filter(c => c.t < 0).length, contBoa: L.filter(c => c.t >= 0 && c.dm < 20).length, regole: L.map(c => c.r),
+    cont: L.length, contPre: L.filter(c => c.t < 0).length, contRiv: fr.length, contRivPre: fr.filter(c => c.t < 0).length, contBoa: L.filter(c => c.t >= 0 && c.dm < 20).length, regole: L.map(c => c.r), pre: L.filter(c => c.t < 0).map(c => [+c.t.toFixed(0), c.i, c.j, c.r, c.s114, c.go.map(g => g < 1e8 ? 1 : 0), [c.i, c.j].map(k => k ? 0 : 1)]),
     taglio: riv.map(b => b.tLinea === undefined ? null : +b.tLinea.toFixed(1)), fuori: riv.filter(b => b.fuori).length, boeMale: riv.reduce((a, b) => a + (b.wrongMarks || 0), 0), via, fin: riv.map(b => b.fin === null ? null : +b.fin.toFixed(1)), mio: me.fin, primo, msPasso: +(ms / passi).toFixed(4) }; }"""
+SET = [c.split("=") for c in (arg("--set") or "").split(",") if c]
+CORSA = CORSA.replace("MANOPOLE", "".join(f"if (typeof {n} === 'undefined') throw new Error('manopola {n}'); {n} = {float(v)};" for n, v in SET)).replace("TMAX", "30" if "--solo-via" in sys.argv else "2400")
 async def corri(a, z):
     from playwright.async_api import async_playwright
     venti = [int(v) for v in arg("--vento", "6,8,10,12,14").split(",")]; barche = arg("--barche", "deriva,fiocco").split(","); op = [f in sys.argv for f in ("--tri", "--giri", "--sei")]
@@ -32,7 +36,7 @@ async def corri(a, z):
                 for b in barche:
                     q = await br.new_page(viewport={"width": 1360, "height": 650}); errs = []; q.on("pageerror", lambda e: errs.append(str(e))); q.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
                     await q.goto((GIOCO / "index.html").as_uri() + "#collaudo"); await q.wait_for_timeout(200)
-                    r = await q.evaluate(CORSA, [s, w, b == "fiocco", *op, "--senza-rotta" not in sys.argv]); await q.close(); print(json.dumps({"seme": s, "tws": w, "barca": b, **r, "errori": errs[:2]}), flush=True)
+                    r = await q.evaluate(CORSA, [s, w, b == "fiocco", *op, "--senza-rotta" not in sys.argv and "--solo-via" not in sys.argv]); await q.close(); print(json.dumps({"seme": s, "tws": w, "barca": b, **r, "errori": errs[:2]}), flush=True)
         await br.close()
 def leggi(righe, dettagli=True):
     X = [json.loads(l) for l in righe if l.startswith("{")]; D = {(x["seme"], x["tws"]): x for x in X if x["barca"] == "deriva"}; F = {(x["seme"], x["tws"]): x for x in X if x["barca"] == "fiocco"}
