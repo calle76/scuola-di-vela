@@ -42,3 +42,29 @@ Il solo cambio di segno non basta. Già provato nella revisione della 1.4.51, su
 H1 passa (0,3°). H2 passa per il Fiocco (0 su 1296). H5 passa: le strambate cominciano a scuffiare sempre a 11 nodi (3 su 60, prima 15). H7 non passa (50-69% contro 42-53%). H3, H4 e H6 riguardano la Deriva, che non è toccata.
 
 In più rispetto alla proposta: l'equipaggio si sporge anche in base allo sbandamento (5-15°), comincia a passare a 12° apparenti (solo sopra 1 m/s e girando oltre 25°/s, controlli H8 e H9), e il timone ha la resistenza di quello del 470 (F4). La prima stesura (sporgersi a 8-20°, timone della Deriva) faceva cadere G3 (16 su 20) e K3 (26 su 1296): prove in `sperimentale/voce-200/timone.js`.
+
+# Seguito: la velocità persa in virata dal Fiocco (20 dicembre 2026, via di Ale)
+
+**Da dove si parte** (1.4.61, `sperimentale/fiocco-collo/rotazione.js`, 6,5 m/s): nelle tre virate di F4 resta il 60% (rossa), 71% (blu) e 50% (verde) della velocità; nel 470 vero 43, 42 e 53% (fig. 5; nella fig. 6 44, 29 e 42%). La barca del gioco perde poco soprattutto quando la barra va in fretta: il contrario di F4.
+
+## Il modello più semplice: due frenate che mancano, nessuna costante nuova
+
+- **A, la pala.** Oggi frena con il quadrato dell'angolo fra pala e acqua, che mentre la barca gira cala molto. Ma la spinta dell'acqua è perpendicolare alla pala: tira indietro in proporzione a **quanto la pala è girata rispetto alla barca**. Quindi resistenza = forza della pala (angolo dell'acqua) × seno dell'angolo della barra. A barca dritta dà gli stessi numeri di oggi. F212 lo conferma: forza di lato 0,382 per radiante, resistenza 0,394 per radiante al quadrato, cioè forza × angolo. La pala non spinge mai in avanti (limite nostro: chi agita il timone non deve guadagnare).
+- **B, la curva.** Per piegare la rotta serve una forza di lato, massa × velocità × rotazione, e la dà la deriva. Oggi è gratis. Si somma alla forza di lato delle vele nella resistenza indotta che c'è già (stessa formula, stesso tetto del 15%).
+- Solo barca a due; la Deriva non cambia. Lo scarroccio in curva non si tocca (semplificazione dichiarata).
+
+## Criteri (soglie: attese nostre, scritte prima di provare)
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| V1 | Velocità rimasta nelle tre virate di F4 | ognuna 37-58% (42-53% ± 5 di lettura), media 42-53% |
+| V2 | Durata delle stesse virate | entro 1 s da F4 (3,4 / 2,9 / 5 s) |
+| V3 | G3, 20 virate col pilota | 20 su 20 |
+| V4 | Virate di S1 (1296): scuffie; non riuscite | al più 1%; non più di oggi + 1% |
+| V5 | Velocità a prua ferma: tabella della rotta rifatta | identica |
+| V6 | Deriva (`impronta1b`, `polare`, `raffiche_e_virate`) | identica |
+| V7 | H1, H8, H9 e K2-K4 | passano ancora |
+| V8 | Regate coi rivali, sei barche, 150 a coppie, semi mai guardati 271-300 | F2-F5 con le soglie di sempre |
+| V9 | Strambata: secondi persi; vento da cui scuffia | riportati; entro 1 nodo da oggi |
+
+Riportato: se la virata con la barra in fretta (blu) perde più della rossa, come dice F4.

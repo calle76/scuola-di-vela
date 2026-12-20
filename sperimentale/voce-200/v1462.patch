@@ -1,0 +1,56 @@
+diff --git a/js/fiocco.js b/js/fiocco.js
+index 88b9955..d46c3c6 100644
+--- a/js/fiocco.js
++++ b/js/fiocco.js
+@@ -1,6 +1,6 @@
+ // Scuola di vela, fiocco.js — La barca a due del livello Fiocco (solo nella versione di prova, 1.4.47): i numeri del 470 e il fiocco, sopra il motore della Deriva.
+ // docs/PROPOSTA-FIOCCO-NEL-GIOCO.md (tappa F1) e docs/PROPOSTA-VOCE-193.md (banchi). Il motore e' quello della Deriva: stepFiocco mette per un passo i numeri della barca a due
+-// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci, BOAT.hikeIn (1.4.51), BOAT.quotaRanda e BOAT.riduci (1.4.53), BOAT.passaPeso, BOAT.passaDa, BOAT.passaU, BOAT.passaR e BOAT.fuori (1.4.54), che senza
++// in BOAT e RUD2, passa il fiocco con l'aggancio C.fiocco e lo scafo con BOAT.hullF, poi rimette i numeri della Deriva. js/motore.js ha solo questi due agganci, BOAT.hikeIn (1.4.51), BOAT.quotaRanda e BOAT.riduci (1.4.53), BOAT.passaPeso, BOAT.passaDa, BOAT.passaU, BOAT.passaR e BOAT.fuori (1.4.54), BOAT.frenoVir (1.4.62), che senza
+ // fiocco non fanno niente. Senza S.fiocco il gioco usa di qui solo luffBarca (l'angolo morto, uguale a BOAT.luffA0).
+ // Presi dalla Deriva senza cambiarli (ipotesi dichiarate): stabilita' di forma (curva della Deriva per 275 kg), timone (braccio ed effetto della pala della Deriva; cambiano Izz e, dalla 1.4.54, la resistenza),
+ // riduzione della randa col vento (V84, sui 9,1 m2).
+@@ -25,6 +25,7 @@
+       passaU: 1,        // m/s, 1.4.54: ... solo se la barca va avanti piu' di cosi': ferma nel vento restava sbilanciata e scuffiava (revisione indipendente)
+       passaR: 25,       // gradi/s, 1.4.54: ... e solo se gira decisa: virando piano il peso restava 2 secondi dalla parte sbagliata e si scuffiava anche con 4 nodi (revisione indipendente; provati anche 5 e 15)
+       fuori: [5, 15],   // gradi, 1.4.54: sbandando sottovento da 5 a 15 gradi l'equipaggio si sporge del tutto, anche se le vele spingono meno (prima guardava solo quelle e a 45 gradi rientrava). Ipotesi nostra, scelta dopo le prove di sperimentale/voce-200/
++      frenoVir: true,   // 1.4.62 (voce 200): in virata frenano anche la pala girata e la deriva che piega la rotta (js/motore.js). Nessuna costante nuova
+       quotaRanda: 9.1 / 12.7, // 1.4.53: svergolare abbassa il centro velico solo per la quota della randa
+       /* 1.4.53 (F2.0): equipaggio al limite e randa gia' piatta (0,6): non si svergola oltre quanto svergola la randa piatta, si riducono insieme tutte le forze delle due vele,
+          come F4 (power-down) e ORC (area). S.pot = quota di forza rimasta; stesso ritardo dell'appiattimento. Quando la randa non e' piu' piatta la forza torna piena poco a poco (costante di 10 s: 0,15, ipotesi nostra):
+diff --git a/js/gioco.js b/js/gioco.js
+index 608a7a4..a2f02f8 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.61"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.62"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/motore.js b/js/motore.js
+index 7877a6a..c110c93 100644
+--- a/js/motore.js
++++ b/js/motore.js
+@@ -192,13 +192,15 @@ function step(S, C, E, dt){
+   const rud = pala ? 0 : C.tiller * BOAT.maxRudder; // con la pala la barra conta solo attraverso a2
+   const app84 = V84.app[0] + (V84.app[1] - V84.app[0]) * Math.max(0, Math.min(1, (Math.abs(norm180(E.twd - S.h)) - V84.dw[0]) / (V84.dw[1] - V84.dw[0])));
+   const res = (BOAT.hullF ? BOAT.hullF(S.u) : hullDrag(S.u, app84)) * /* 1.4.47: scafo della barca a due (js/fiocco.js) */ (S.u < 0 ? BOAT.backDrag : 1) +
+-              (pala ? RUD2.dragK * S.u * S.u * Math.sin(Math.abs(a2) * D2R) ** 2 :
++              (pala ? (BOAT.frenoVir ? RUD2.dragK * (S.u * S.u + (S.r * D2R * RUD2.xR) ** 2) * Math.max(0, Math.sin(a2 * D2R) * Math.sin(C.tiller * RUD2.maxRudder * D2R)) : /* 1.4.62 (voce 200, solo la barca a due): la forza della pala tira indietro per il seno dell'angolo della barra; dritti e' uguale a prima; mai in avanti (limite nostro) */
++              RUD2.dragK * S.u * S.u * Math.sin(Math.abs(a2) * D2R) ** 2) :
+               BOAT.rudderDragK * S.u * Math.abs(S.u) * Math.sin(Math.abs(rud) * D2R) ** 2);
+   const heelDrag = 1 + Math.pow(Math.abs(S.heel || 0) / 30, 2) * 0.6;
+   // 1.0.11: resistenza indotta, Delft (Day 2017, eq. 15) Ri = Fh² / (π·½ρ·V²·TE²), con u² + 0,4 come nello scarroccio: a bassa velocità la deriva non regge
+   // la spinta laterale e la formula pura fermerebbe la barca (docs/archivio/PROPOSTA-BOLINA.md §3). TE costante: in Delft cala sbandando e cambia col Froude.
+-  const Ri = BOAT.TE > 0 ? side * side * S.u * Math.abs(S.u) / (Math.PI * 0.5 * BOAT.rhoW * BOAT.TE * BOAT.TE * (S.u * S.u + rif84(S.u)) ** 2) : 0;
+-  const RiC = Math.sign(Ri) * Math.min(Math.abs(Ri), V84.riMax * Math.abs(side)); /* 1.3.61: tetto della resistenza indotta (docs/PROPOSTA-BARCA-1-3-61.md) */
++  const latD = BOAT.frenoVir ? side + BOAT.mass * S.u * S.r * D2R * (awa >= 0 ? 1 : -1) : side; /* 1.4.62 (voce 200, solo la barca a due): la deriva regge anche la forza che piega la rotta, massa per velocita' per rotazione */
++  const Ri = BOAT.TE > 0 ? latD * latD * S.u * Math.abs(S.u) / (Math.PI * 0.5 * BOAT.rhoW * BOAT.TE * BOAT.TE * (S.u * S.u + rif84(S.u)) ** 2) : 0;
++  const RiC = Math.sign(Ri) * Math.min(Math.abs(Ri), V84.riMax * Math.abs(latD)); /* 1.3.61: tetto della resistenza indotta (docs/PROPOSTA-BARCA-1-3-61.md) */
+   S.u += (drive - res * heelDrag - RiC) / BOAT.mass * dt;
+   // 1.0.8: nessun tetto all'indietro (docs/archivio/PROPOSTA-RETROMARCIA.md): vela che sbatte contro la resistenza della tabella, la stessa della marcia avanti
+   // scarroccio: la deriva resiste molto, meno a bassa velocità
