@@ -1,0 +1,493 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index a75cc8b..c98fb1d 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,21 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.63 — I rivali non ti vengono più addosso per cedere; vento istantaneo e istruzioni corte (voci 207, 208, 209, 20 dicembre 2026)
++
++- **Il rivale che per cedere girava verso di te (207, oss. 182 di Ale).** Con le stesse mure sceglieva la rotta guardando la distanza fra i centri, come se fosse già girato: attraversare la tua prua gli sembrava la via più larga. Ora conta il tempo per girare e lo spazio fra gli scafi. Vale per Deriva e Fiocco. 300 regate a coppie: contatti di quel tipo −79% col Fiocco, −42% con la Deriva; contatti in tutto +3% e −7%; boe girate dal lato sbagliato da 78 a 10.
++- **La giuria, stesso caso.** Per sapere se ti tenevi lontano guardava la rotta che il rivale aveva in mente, cioè quella addosso a te, e lo esonerava. Ora guarda solo le prue vere delle due barche. Il contatto di Ale delle 8:08 a 1062 s va al rivale per la regola 16; su 175 contatti veri cambiano 3 verdetti, tutti a favore del giocatore.
++- **Pannello del Fiocco (208, oss. 185 di Massimo):** con le vele a posto ma troppo stretti ora dice «Stringi troppo il vento: poggia un po' e vai più veloce» (sotto circa 37-41 gradi, secondo il vento). Nella Deriva non serve: avvisa già.
++- **Vento istantaneo (208, oss. 186):** la scritta sul mare dà i nodi che la barca sente adesso, con un decimale; prima era la media della regata, sempre uguale. La direzione resta quella media. Nella moviola è il vento dell'istante rivisto.
++- **Istruzioni prima della regata (209, oss. 187):** una riga per cosa, solo quello che c'è in quella regata. Calo e cono d'ombra sono ora nella lezione 8 e nel glossario.
++- **Revisione indipendente:** un difetto bloccante nella prima stesura della guida (chi cedeva affiancato restava fermo sulla prua), corretto prima delle misure; altri nel numero del vento e nei testi, corretti.
++- Collaudi nuovi: `collaudo_rivale_addosso.py`, `collaudo_vento_istruzioni.py`.
++- cambia al bit rispetto alla v1.4.57: coach
++- cambia al bit rispetto alla v1.4.38: regole_15_16
++- cambia al bit rispetto alla v1.4.38: regola18
++- cambia al bit rispetto alla v1.4.17: freccia
++- cambia al bit rispetto alla v1.4.60: storico_rivali
++
+ ## 1.4.62 — Fiocco (prova): in virata si perde più velocità (voce 200, 20 dicembre 2026)
+ 
+ - **Il difetto:** virando, la barca a due teneva il 50-71% della velocità; il 470 vero, nelle virate misurate, il 42-53%.
+diff --git a/index.html b/index.html
+index 83de7a6..994e98a 100644
+--- a/index.html
++++ b/index.html
+@@ -134,6 +134,7 @@ canvas:focus{outline:none}
+ .overlay.briefOv{top:50%;transform:translate(-50%,-50%);max-width:min(540px,90%);max-height:92%;overflow-y:auto;text-align:left;padding:18px 22px 20px}
+ .briefOv h2{margin:0 0 8px;font-size:1.5rem;line-height:1.15}
+ .briefOv p{font-family:"Source Serif 4",Georgia,serif;font-size:1.02rem;line-height:1.5}
++.briefOv #bText{white-space:pre-line;line-height:1.4}
+ .briefOv .opts-inline{margin:4px 0 12px;font-size:1rem}
+ .briefOv select{background:#fff;color:#1C2B45;border-color:#fff}
+ .briefOv .bNote{font-family:inherit;font-size:.92rem;opacity:.8;margin:0 0 12px}
+diff --git a/js/contenuti.js b/js/contenuti.js
+index f03369a..ac71340 100644
+--- a/js/contenuti.js
++++ b/js/contenuti.js
+@@ -217,7 +217,7 @@
+ 
+   const L6 = [
+     { title: "Raffiche e sbandamento", ...PAUSE, zoom: 0.8, env: { tws: 12, gusts: 1 }, hud: 3,
+-      text: ["Il vento non è mai costante. Le chiazze più scure e increspate sull'acqua sono <em>raffiche</em>: lì il vento è più forte e spesso gira di qualche grado. Viaggiano col vento, quindi le vedi arrivare da sopravento.",
++      text: ["Il vento non è mai costante. Le chiazze più scure e increspate sull'acqua sono <em>raffiche</em>: lì il vento è più forte e spesso gira di qualche grado. Viaggiano col vento, quindi le vedi arrivare da sopravento. Dove invece l'acqua è più chiara e liscia il vento è più debole: è un <em>calo</em>. Anche la vela di una barca sopravento ti toglie vento: quella zona è il suo <em>cono d'ombra</em>.",
+              "Più vento vuol dire più forza sulla vela, e la barca si inclina: è lo <em>sbandamento</em>, che vedi sull'indicatore in basso a sinistra. Il timoniere si sporge fuori bordo per contrastarlo, ma con un attimo di ritardo. Al traverso e al lasco, in raffica <em>poggia</em> anche un poco: orzare ti farebbe sbandare di più."] },
+     { title: "Assorbire una raffica", tiller: true, sheet: true, hud: 3, env: { tws: 12, gusts: 1 }, hintKind: "tt", bigGust: 0.45,
+       text: ["Naviga di bolina con la vela regolata e aspetta una raffica. Quando ci entri, <em>lasca</em> un poco per tenere lo sbandamento sotto i 20° (in questo gioco). Non stringere il vento: guadagni poco e perdi velocità. Passata la raffica, cazza di nuovo."],
+@@ -1021,8 +1021,10 @@
+     ["Boma", "L'asta orizzontale, fissata all'albero, che tiene il lato basso della randa.", "Lezione 1"],
+     ["Bordeggiare", "Risalire il vento a zig-zag, alternando tratti di bolina sulle due mure. Ogni tratto è un bordo.", "Lezione 5"],
+     ["Buono", "Di bolina, il vento è buono quando gira verso poppa: puoi orzare. Lo stesso salto che è scarso su una mura è buono sull'altra.", "Lezione 11"],
++    ["Calo", "Zona dove il vento è più debole: sull'acqua è una chiazza più chiara e liscia. Scende col vento come le raffiche. Nel gioco, nel mezzo di un calo, il vento è dal 10 al 20% più debole: è una nostra stima. I rivali non li evitano.", "Lezione 8"],
+     ["Cazzare", "Tirare una scotta: la vela si avvicina al centro della barca.", "Lezione 1"],
+     ["Cima", "A bordo le corde si chiamano cime.", "Lezione 1"],
++    ["Cono d'ombra", "La zona sottovento a una barca, dove la sua vela toglie vento alle altre: fino a circa metà quando si è vicinissimi, quasi niente a una decina di lunghezze. Nel gioco è un modello semplice, tratto da misure in galleria del vento su barche più grandi.", "Lezione 8"],
+     ["Deriva (barca)", "Piccola barca a vela senza cabina, con la lama di deriva mobile. È la barca su cui di solito si impara.", "Lezione 1"],
+     ["Deriva (lama)", "La lama che scende sotto lo scafo e riduce lo scivolamento di lato della barca, spinta dal vento.", "Lezione 1"],
+     ["Diritto di rotta", "La parola del regolamento per quella che qui chiamiamo precedenza: vedi Precedenza.", "Lezione 12"],
+diff --git a/js/disegno.js b/js/disegno.js
+index 34d64dd..b96b834 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -4,11 +4,20 @@
+   // PANNELLO
+   // ======================================================================
+   const POPPA_SUGG = 165; /* 1.3.70 (voce 96): da quanti gradi dal vento vero il pannello parla dello strapoggio; ipotesi nostra */
++  /* 1.4.63 (voce 208): vero se a questo angolo dal vento la barca guadagna verso il vento meno di STRINGE_SI volte il suo angolo migliore, secondo la sua polare e il vento di adesso; poi resta vero
++     fino a STRINGE_NO, per non lampeggiare. Mentre la barca gira (oltre 3 gradi al secondo, come i consigli delle lezioni) no: in virata si passa da qui. Le due quote sono ipotesi nostre */
++  const STRINGE_SI = 0.9, STRINGE_NO = 0.93; let stringeOn = false;
++  function stringeTroppo(twa){
++    if (twa > 50 || Math.abs(S.r) > 3) return stringeOn = false;
++    const r = rotRiga(local.tws), vmg = r.map(([v, lee], i) => v * Math.cos((ROT_TWA[i] + lee) * D2R)), x = Math.max(0, (twa - ROT_TWA[0]) / 5), i = Math.floor(x);
++    const q = (vmg[i] + (vmg[i + 1] - vmg[i]) * (x - i)) / Math.max(...vmg.slice(0, 10));
++    return stringeOn = q < (stringeOn ? STRINGE_NO : STRINGE_SI);
++  }
+   function panel(){
+     const st = curStep(), I = readI();
+     $("iSpd").textContent = (S.u * KN).toFixed(1) + " kn";
+     $("iAnd").textContent = S.capsized ? "—" : andName(I.twa);
+-    $("iTw").textContent = Math.round(I.twa) + "° · " + (local.tws * KN).toFixed(0) + " kn";
++    $("iTw").textContent = Math.round(I.twa) + "° · " + (local.tws * KN).toFixed(1) + " kn";
+     $("iAw").textContent = Math.round(Math.abs(info.awa)) + "° · " + (info.aws * KN).toFixed(1) + " kn";
+     $("iHdg").textContent = deg3(S.h);
+     const mk = mode === "free" ? curMarks[0] : goal(); // navigazione libera: boa 1, come prima della 0.19.2
+@@ -52,6 +61,9 @@
+     // a scotta tutta lascata «lasca» e «troppo cazzata» sarebbero consigli sbagliati, e in poppa i filetti non si usano.
+     if (I.tt === "lee" && I.sheet > 0.99){ cls = "good"; msg = "Vento da dietro: la vela è già tutta aperta. In poppa i filetti non servono."; }
+     if (S.fiocco && mode !== "lesson") [cls, msg] = consiglioFiocco(S, ctl, info, I); /* 1.4.55 (voce 201): nella barca a due si leggono i filetti delle due vele */
++    /* 1.4.63 (voce 208, oss. 185, Massimo): con le vele a posto ma troppo stretti si va piano e il pannello diceva «vele regolate» */
++    if (!S.fiocco || mode === "lesson" || cls === "bad" || S.collo) stringeOn = false; /* nella Deriva non serve: sotto 37-41 gradi dice gia' «troppo vicino al vento» */
++    else if (stringeTroppo(I.twa)){ cls = ""; msg = "Stringi troppo il vento: poggia un po' e vai più veloce."; }
+     /* 1.3.70 (voce 96, oss. 148): in poppa piena e oltre, fuori dalle lezioni, si dice come funziona lo strapoggio della 1.3.68 (Ale cazzava e strambava
+        senza volerlo), da POPPA_SUGG gradi dal vento vero */
+     /* 1.3.72 (oss. 149, regata di Ale del 27 nov alle 17:23): in strapoggio (boma dal lato da cui arriva il vento apparente) cazzare fa passare il boma ancora aperto, cioè
+@@ -834,7 +846,7 @@
+     ctx.restore();
+   }
+   function drawCompass(v){
+-    const r = 26, a = v.rot; ctx.save(); ctx.font = font(600, 14); const tw = ctx.measureText(windTesto()).width; ctx.restore(); // 1.0.70: la bussola sta in basso a destra, sopra la scritta del vento e al suo centro (era in alto a destra)
++    const r = 26, a = v.rot; ctx.save(); ctx.font = font(600, 14); const tw = windLargo(); ctx.restore(); // 1.0.70: la bussola sta in basso a destra, sopra la scritta del vento e al suo centro (era in alto a destra)
+     const cx = W - 16 - tw / 2, cy = H - 18 - 16 - r - 4;
+     ctx.save(); ctx.translate(cx, cy);
+     ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.beginPath(); ctx.arc(0, 0, r + 4, 0, Math.PI * 2); ctx.fill();
+@@ -875,7 +887,14 @@
+     ctx.restore();
+   }
+   // 1.0.38: vento e bussola nello stesso angolo (in alto a destra, sotto la bussola); la versione sul mare non c'è più (sta nel menu), l'angolo in alto a sinistra è libero; 1.0.48: riga più corta, senza «Vento reale» (check di Ale)
+-  const windTesto = () => card(env.twd) + " (" + deg3(env.twd) + "), " + (env.tws * KN).toFixed(0) + " nodi";
++  /* 1.4.63 (oss. 186, Ale e Massimo): i nodi sono quelli che la barca sente adesso, non piu' la media della regata, che restava fissa; la direzione resta quella media. Il numero si aggiorna al piu'
++     ogni mezzo secondo (ipotesi nostra: a ogni fotogramma l'ultima cifra non si legge) e con la virgola, come nel resto del testo. windLargo: larghezza fissa, se no la bussola sopra si sposterebbe a ogni cifra */
++  let ventoT = -1, ventoKn = 0, ventoS = null; /* ventoS: la barca a cui si riferisce il numero, nuova a ogni apertura */
++  function ventoOra(){
++    if (riv.on){ const m = rotVentoMoviola(S.x, S.y, S.h, S.u); return (m ? m.tw.tws : env.tws) * KN; } /* nella moviola il vento dell'istante che si rivede, come le frecce */
++    if (ventoS !== S || simTime < ventoT || simTime - ventoT >= 0.5){ ventoKn = (ventoS === S ? local : windAt(S.x, S.y)).tws * KN; ventoS = S; ventoT = simTime; } /* local: col cono d'ombra; appena aperta una regata e' ancora quello di prima */ return ventoKn; }
++  function windTesto(kn = ventoOra()){ return card(env.twd) + " (" + deg3(env.twd) + "), " + kn.toFixed(1).replace(".", ",") + " nodi"; }
++  const windLargo = () => ctx.measureText(windTesto(88.8)).width;
+   // ---- scarso / buono (1.3.42, voce 48, docs/PROPOSTA-AIUTO-SCARSO.md; Ale, 16 nov: «mentre faccio le regate come applico queste tattiche?») ----
+   // Aiuto disattivabile (⚙ «Scarso/buono», come la layline: «regate» non nel torneo, «anche torneo»): solo in regata col vento che gira, dopo il via, di bolina
+   // (35-75° dal vento, come la lezione 11). Il numero è quello della lezione (base.scarso, js/gioco.js): di quanti gradi il vento sulla barca è girato verso la prua
+@@ -897,7 +916,7 @@
+   function drawScarso(){
+     const sc = scarsoVisibile(); if (sc === null) return;
+     const [t, col] = scarsoTesto(sc), r = 26;
+-    ctx.save(); ctx.font = font(600, 14); const cx = W - 16 - ctx.measureText(windTesto()).width / 2, cy = H - 18 - 16 - r - 4;
++    ctx.save(); ctx.font = font(600, 14); const cx = W - 16 - windLargo() / 2, cy = H - 18 - 16 - r - 4;
+     ctx.fillStyle = col; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(t, cx, cy - r - 24);
+     ctx.restore();
+   }
+@@ -905,7 +924,7 @@
+   function drawWindBox(v){
+     ctx.save(); ctx.font = font(600, 14); ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+     const t = windTesto();
+-    ctx.fillText(t, W - 16, H - 8); /* 1.3.81: 10 px piu' in basso (Ale): con la N in basso la bussola toccava la scritta */ windX = W - 16 - ctx.measureText(t).width; // 1.0.70: il vento sta in basso a destra con la bussola sopra e la R a fianco, tutto in uno spazio raccolto, dove c'erano «Q vista» e «1 / 2 zoom» (tolte: sono comandi che si conoscono); «da» non c'è più, al suo posto la R rossa della registrazione (registratore.js)
++    ctx.fillText(t, W - 16, H - 8); /* 1.3.81: 10 px piu' in basso (Ale): con la N in basso la bussola toccava la scritta */ windX = W - 16 - windLargo(); // 1.0.70: il vento sta in basso a destra con la bussola sopra e la R a fianco, tutto in uno spazio raccolto, dove c'erano «Q vista» e «1 / 2 zoom» (tolte: sono comandi che si conoscono); «da» non c'è più, al suo posto la R rossa della registrazione (registratore.js)
+     ctx.restore();
+   }
+ 
+diff --git a/js/gioco.js b/js/gioco.js
+index a2f02f8..b58f856 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.62"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.63"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/regate.js b/js/regate.js
+index 77c5061..7768d23 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -308,18 +308,21 @@
+   }
+ 
+   // il testo che si legge prima della regata (dopo la creazione delle barche: dice i caratteri degli avversari)
++  /* 1.4.63 (voce 209, oss. 187, Ale: «metterei cosa trovo nella regata che sto per fare»): una riga per cosa, solo cio' che c'e' in questa regata. Bandiere, precedenze e partenza
++     le spiegano le lezioni, cali e cono d'ombra la lezione 8 e il glossario. Solo le due regate della Scuola, che si corrono prima delle lezioni sulle partenze, dicono anche come si parte */
+   function introRegata(rc, liv){
+-    let t = (rc.tor ? torBrief() + marcaRiga() : "") + "Vento da " + cardName(env.twd) + ", " + rc.tws + " nodi" + (rc.gusts ? " con raffiche" : "") +
+-      (giornata ? GIORNATA_T[giornata] : rc.tor ? (rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni " + (rc.lungo && SALTI_LENTI ? "quattro" : "due") + " minuti circa, oppure ruota sempre dalla stessa parte" : "") : rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni due minuti circa, oppure ruota sempre dalla stessa parte. Boa a 300 m" : "") +
+-      ". Partenza tra la barca giuria e la boa arancione, " + (rc.tri ? "girare la boa 1 e poi la boa 2, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : R.canc ? "percorso a bastone di due giri: boa gialla di bolina e boa di disimpegno, " + DISIMP_M + " m più a sinistra, tutte e due lasciandole a sinistra; poi giù al cancello, due boe vicino alla linea: si passa in mezzo e se ne gira una, quella che conviene (la boa di destra guardando il vento si lascia a sinistra, quella di sinistra a destra); di nuovo bolina e disimpegno, e si torna a tagliare la stessa linea" : R.dis ? "girare la boa gialla di bolina e poi la boa di disimpegno, " + DISIMP_M + " m più a sinistra, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : "girare la boa gialla di bolina lasciandola a sinistra e tornare a tagliare la stessa linea") + ". Allo scadere del conto alla rovescia devi essere dietro la linea: conviene aspettare vicino alla linea, quasi fermo con la vela lascata, e cazzare negli ultimi secondi per essere già veloce allo zero. Se tagli prima dello zero vieni richiamato: torna dietro la linea e riparti subito, senza attese." +
+-      (liv === "nessuno" ? " Sei da solo: dalla seconda regata gareggi contro il fantasma del tuo record."
+-        : rc.tor ? "" // 1.2.35: nel torneo i rivali si leggono nel pulsante «I rivali», non qui (Ale, 14 nov: «è un doppione»)
+-        : " Ogni avversario ha il suo carattere: " + R.boats.filter(b => !b.me).map(b => "la " + b.name + " è " + CHAR_TEXT[b.char]).join(", ") +
+-          ". Le posizioni dietro la linea cambiano a ogni partenza.") + centerNote();
+-    if (rc.segnali) t += " Sulla barca giuria le bandiere dicono a che punto è la partenza: la bandiera di classe è l'avviso, la P (blu con il quadrato bianco) è il preparatorio e si ammaina a un minuto dal via, la classe si ammaina alla partenza. Se qualcuno parte in anticipo sale la X (bianca con la croce blu) finché non è tornato dietro la linea; dopo il via c'è la bandiera blu, perché la linea è d'arrivo. I suoni della giuria accompagnano le bandiere, ma i tempi contano sulle bandiere (regola 26).";
+-    if (rc.precedenze) t += " Chi non lascia strada paga la penalità. Cede: con mure diverse, la barca mure a sinistra; con le stesse mure, se sono affiancate la sopravento, se non lo sono quella che sta dietro; e chi sta virando cede a tutte finché non è di nuovo di bolina.";
+-    if (rc.scuola === false && !rc.tor) t += " Qui valgono anche le regole 15 e 16: chi prende la precedenza con una sua manovra, o cambia rotta verso l'altra, deve lasciarle il tempo di scansarsi (lezione 24)."; // 1.3.10 (nel torneo il testo è già lungo: lo dice la lezione 24)
+-    return t;
++    const L = [], scuola = rc.scuola !== false && !rc.tor, riv = R.boats.filter(b => !b.me), gira = rc.shifts ? "oscilla di una dozzina di gradi ogni " + (rc.lungo && SALTI_LENTI ? "quattro" : "due") + " minuti circa, oppure gira sempre dalla stessa parte" : "";
++    const m = rc.tor ? marcaRiga() : ""; if (m) L.push(m.trim());
++    L.push("Vento: da " + cardName(env.twd) + ", " + rc.tws + " nodi" + (rc.gusts ? " in media, con raffiche" + (CALI && rc.lungo ? " e cali" : "") : "") + "; " + (giornata ? GIORNATA_T[giornata] : gira || "non gira") + ".");
++    L.push("Percorso: " + (rc.tri ? "triangolo, boa 1, boa 2 e arrivo" : R.canc ? "due giri: bolina, disimpegno (" + DISIMP_M + " m più a sinistra), cancello, bolina, disimpegno, arrivo" : R.dis ? "boa di bolina, boa di disimpegno e arrivo" : "boa di bolina" + (R.up !== MARK_UP ? " a " + R.up + " m" : "") + " e arrivo") +
++      " sulla linea di partenza. " + (rc.tri || R.canc || R.dis ? "Le boe si lasciano a sinistra" : "La boa si lascia a sinistra") + (R.canc ? "; al cancello passi in mezzo e giri quella che ti conviene" : "") + ".");
++    if (scuola) L.push("Partenza: allo zero devi essere dietro la linea, già pronto a cazzare. Se la tagli prima, torna dietro e riparti.");
++    if (riv.length || rc.giri) L.push("Penalità: per un contatto con colpa " + (rc.giri ? "due giri, per una boa toccata uno. Se arrivi senza averli fatti sei squalificato" : rc.tor ? penPt() + " in più sul punteggio" : "15 secondi") + ".");
++    if (rc.tor) L.push("Punti: 1 al primo, 2 al secondo e così via, " + torDnf() + " a chi non arriva entro metà del tempo della prima, contato dal suo arrivo.");
++    L.push(!riv.length ? "Rivali: nessuno. Dalla seconda regata gareggi contro il fantasma del tuo record." : "Rivali: " + riv.length + (rc.tor ? "" : ". " + riv.map(b => b.name + " " + CHAR_TEXT[b.char]).join(", ")) + ".");
++    if (riv.length && R.r1516) L.push("Regole: valgono anche la 15, la 16 e la 18 (lezioni 24 e 25)" + (R.ombra ? "; c'è il cono d'ombra delle vele" : "") + ".");
++    if (R.fiocco) L.push("Fiocco: E cazza, D lasca, F farfalla in poppa, C a collo.");
++    return L.join("\n");
+   }
+ 
+   // obiettivo attuale della barca: lo usano la freccia fuori schermo, il rilevamento del pannello e il tasto vista
+@@ -420,8 +423,8 @@
+     const kA = (D.A[0] + Math.random() * (D.A[1] - D.A[0])) / shiftSt.A, kH = (D.H[0] + Math.random() * (D.H[1] - D.H[0])) / shiftSt.H;
+     shiftSt.A *= kA; shiftSt.v0 *= kA; shiftSt.v1 *= kA; shiftSt.H *= kH; shiftSt.d *= kH; shiftSt.t *= kH; shiftDeg = stepShift(shiftSt, 0, Math.random);
+   }
+-  const GIORNATA_T = { mare: ". Vento dal mare: gira poco e piano, con raffiche deboli", terra: ". Vento da terra: oscilla spesso, con raffiche forti", leggero: ". Vento leggero e ballerino: cambia direzione spesso, con cali lunghi",
+-    oggi: ", che gira: oscilla di una dozzina di gradi ogni quattro minuti circa", gira: ", che ruota sempre dalla stessa parte" };
++  const GIORNATA_T = { mare: "viene dal mare, gira poco e piano, con raffiche deboli", terra: "viene da terra, oscilla spesso, con raffiche forti", leggero: "leggero e ballerino, cambia direzione spesso, con cali lunghi",
++    oggi: "oscilla di una dozzina di gradi ogni quattro minuti circa", gira: "gira sempre dalla stessa parte" };
+   let SALTI_LENTI = true; /* voce 171; false: come fino alla 1.4.25 */
+   let LB = BOAT.length, RINVIO_D = 2 * LB; /* LB (F2.2): lunghezza della barca in gara, la cambia misureBarca all'apertura della regata */
+   const guarda = () => MANOVRE && R.r1516;
+@@ -482,7 +485,7 @@
+     if (!R || !R.marca || !tor) return "";
+     const m = R.marca - 1, cl = torSerie(tor.ris), dav = cl.findIndex(x => x.i === R.marca) < cl.findIndex(x => x.i === 0);
+     return "Ultima regata: " + avNomeBarca(tor, m) + (dav ? " è davanti a te in classifica e potrebbe marcarti: se gli arrivi davanti lo passi." : " è dietro di te in classifica e potrebbe marcarti: se ti arriva davanti ti passa.") +
+-      " Di bolina, se ti è davanti e vicino, può mettersi fra te e la boa e virare quando viri tu: se puoi, stagli lontano. È lecito perché gli serve per la classifica (regola 2, caso 78 di World Sailing). ";
++      " Di bolina può mettersi fra te e la boa e virare quando viri tu: stagli lontano. È lecito, gli serve per la classifica (regola 2, caso 78). ";
+   }
+   const marcaFrase = () => !R || !R.marca || !tor ? "" : avNome(tor, R.marca - 1) + ", barca " + COLORI_BARCA[R.marca - 1] + ", potrebbe marcarti in quest'ultima regata: se di bolina ti si mette davanti e vira quando viri tu, cerca di stargli lontano.";
+   /* 1.4.16 (voce 167 B1, docs/PROPOSTA-VOCE-167.md §4 e §10): chi e' coperto reagisce. Solo dove c'e' il cono (R.ombra: torneo e allenamento), di bolina, dopo il via,
+@@ -718,6 +721,11 @@
+   /* 1.3.84 (voce 105, docs/PROPOSTA-VOCE-105.md): V105A la guida (chi ha la precedenza scansa all'ultimo solo se l'altra non si tiene lontana, regola 14),
+      V105B la giuria (regola 43.1(a) sulla 16). false = come fino alla 1.3.83. MARGINE_14: metri fra gli scafi, ipotesi nostra scelta sui semi di guardia */
+   let V105A = false, V105B = true, MARGINE_14 = 1; /* V105A spenta: criterio K2 non passato nella conferma (banco, semi 3001-4000: 15 -> 9 contatti con la 16 fra rivali), torna in proposta */
++  /* voce 207 (docs/PROPOSTA-VOCE-207.md, oss. 182). V207A, la guida: dopo lo sparo chi cede con le stesse mure non prende una rotta che, contando il tempo per girare, porta gli scafi
++     sotto una lunghezza (ipotesi nostra) e non piu' lontani di quanto sarebbero tenendo la prua; prima attraversava la prua dell'altra.
++     Girare dalla parte opposta all'altra barca e' sempre permesso: affiancati la poppa si sposta un po' verso l'altra e ogni rotta sembrava peggiore, la barca restava ferma sulla prua (revisione). V207B, la giuria: se l'altra si teneva lontana si
++     giudica con le prue vere delle due barche, non con le rotte che i rivali hanno in mente (il giocatore non ne ha: per lui il metro era un altro). false = come fino alla 1.4.62 */
++  let V207A = true, V207B = true;
+   const D_CEDE = 30, T_CEDE = 15, ULTIMO = 1.5; // ipotesi nostre: 30 m come la regola 10 degli avversari dell'1a; 15 s di preavviso
+   const PASSO_A = 56; // Deriva, §11: gradi dal vento per arrivare senza virare; ipotesi nostra
+   // PASSO_M: metri sopra la boa della rotta «sul bordo» (Deriva, §11); SOPRA_M: metri sopra la boa per contare «sopra» (docs/PROPOSTA-BOA-PIANTATA.md); ipotesi nostre
+@@ -811,19 +819,22 @@
+        aveva quando lo scarto è cominciato (dal traverso, partendo dalla bolina, poggiava al massimo a 110°) e li giudica con passaggioScafi. Solo fra mure diverse:
+        con le stesse mure le coppie dopo il via crescevano (28 -> 47 su 450 regate) */
+     const nuova = devo && R.t >= 0 && tackOf(b) !== tackOf(o);
++    let tieni = null; const addosso = nd => { const dn = norm180(nd - s.h); if (!V207A || !devo || nuova || R.t < 0 || Math.abs(dn) > 0.5 && (dn > 0) !== (relB >= 0)) return false;
++      const g = passaggioScafi(b, nd, o); if (g >= L) return false; if (tieni === null) tieni = passaggioScafi(b, s.h, o); return g <= tieni; };
+     for (const base of nuova ? [rotta, b.cedeH] : [rotta]) for (const da of devo ? SCARTI : SCARTI.slice(0, 3)) for (const dir of [prima, -prima]){
+       const nd = base + dir * da, t2 = norm180(twd - nd);
+       if (sgn(t2) !== lato || Math.abs(t2) < ai.up - 2 || Math.abs(t2) > 172) continue;
+       if (Math.abs(norm180(twd - rotta)) > 100 && Math.abs(t2) < 90) continue; // chi scende non torna verso la bolina per cedere (osservazione 80)
+       if (s.u < U_ABBRIVIO && Math.abs(t2) < ai.up + 10) continue; // lenta non orza: si pianterebbe (dalla misura: piantate al via)
+       if (boa){ const px = s.x + Math.sin(nd * D2R) * 25, py = s.y - Math.cos(nd * D2R) * 25; if (Math.hypot(px - boa.x, py - boa.y) < Math.hypot(s.x - boa.x, s.y - boa.y) - 10 && (px - boa.x) * boa.ox + (py - boa.y) * boa.oy < 0) continue; } // vicino alla boa non si taglia dalla parte interna
++      if (addosso(nd)) continue; /* voce 207 */
+       const lib = nuova ? passaggioScafi(b, nd) : passaggio(b, nd); /* 1.3.71: due lunghezze libere fra gli scafi, con l'accostata */
+       if (lib >= 2 * L){ if (V114H && !devo && !b.hp114 && lontano98) b.hp114 = { o, da: R.t }; if (V114M && devo && lontano98 && !b.cm) b.cm = { o, da: R.t }; return nd; } /* 1.4.10 e 1.4.11: comincia la memoria */
+       if (lib > meglio){ meglio = lib; scelta = nd; }
+     }
+     if (scelta !== null && V114H && !devo && !b.hp114 && lontano98) b.hp114 = { o, da: R.t };
+     if (scelta !== null && V114M && devo && lontano98 && !b.cm) b.cm = { o, da: R.t };
+-    return scelta === null ? desired : scelta;
++    return scelta === null ? (addosso(desired) ? s.h : desired) : scelta;
+   }
+   const GYBE_MIN = 10, SCARTO_MAX = 25; // secondi, ipotesi nostre
+   const FUORI_T = 15; // Deriva, fetta 4: secondi prima del via in cui si guarda dove si taglierà la linea; ipotesi nostra
+@@ -873,9 +884,9 @@
+   }
+ 
+   /* 1.3.84 (voce 105, docs/PROPOSTA-VOCE-105.md): la distanza minima fra gli SCAFI di b e o entro T_CEDE s, tutte e due dritte con la prua di adesso;
+-     chi sta cedendo (ndCede) si prevede mentre gira verso la sua rotta, come in passaggioScafi. Sotto MARGINE_14: «l'altra non si tiene lontana» */
+-  function distScafi(b, o){
+-    const h2 = LB / 2, pr = q => { const h = q.ndCede != null ? q.ndCede : q.S.h, dh = norm180(h - q.S.h); return { x: q.S.x, y: q.S.y, h0: q.S.h, h, gv: sgn(dh), tg: Math.abs(dh) / ACCOSTA, u: q.S.u }; };
++     chi sta cedendo (ndCede) si prevede mentre gira verso la sua rotta, come in passaggioScafi; con «dritta» no (voce 207 B: la giuria guarda le prue vere). Sotto MARGINE_14: «l'altra non si tiene lontana» */
++  function distScafi(b, o, dritta){ /* dritta (voce 207 B): tutte e due si prevedono con la prua che hanno */
++    const h2 = LB / 2, pr = q => { const h = q.ndCede != null && !dritta ? q.ndCede : q.S.h, dh = norm180(h - q.S.h); return { x: q.S.x, y: q.S.y, h0: q.S.h, h, gv: sgn(dh), tg: Math.abs(dh) / ACCOSTA, u: q.S.u }; };
+     const P = pr(b), Q = pr(o); let min = 1e9;
+     for (let t = 0; t <= T_CEDE; t += PASSO_ACC){
+       const hp = t < P.tg ? P.h0 + P.gv * ACCOSTA * t : P.h, hq = t < Q.tg ? Q.h0 + Q.gv * ACCOSTA * t : Q.h;
+@@ -1132,7 +1143,7 @@
+       else p.reg = base.regola;
+       /* 1.3.84 (voce 105, 43.1(a)): ogni PREC_PASSO s, per gli ultimi T15 + 1 s, la prua di chi ha la precedenza e se l'altra si teneva lontana da lei */
+       const q = R.prec[key];
+-      if (V105B && q && q.ha === ha && R.t - (q.m14t ?? -1e9) >= PREC_PASSO){ q.m14t = R.t; (q.m14 = q.m14 || []).push([R.t, ha.S.h, distScafi(ha, base.cede) >= MARGINE_14]); while (R.t - q.m14[0][0] > T15 + 1) q.m14.shift(); }
++      if (V105B && q && q.ha === ha && R.t - (q.m14t ?? -1e9) >= PREC_PASSO){ q.m14t = R.t; (q.m14 = q.m14 || []).push([R.t, ha.S.h, distScafi(ha, base.cede, V207B) >= MARGINE_14]); while (R.t - q.m14[0][0] > T15 + 1) q.m14.shift(); }
+     }
+   }
+   /* 1.3.84 (voce 105, F15 43.1(a)): la 16 non vale se, nel primo campione degli ultimi T15 s (quando chi ha la precedenza aveva la prua h0 con cui si giudica
+@@ -2370,11 +2381,6 @@
+     const k = tor.ris.length, g = tor.regate[k];
+     return { fiocco: !!tor.fio, title: tor.all ? (tor.fio ? "Fiocco: " : "Allenamento: ") + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), giorn: g.giorn, up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + latoLA2(g.tws) : LATO_BAS) : undefined, lungo: !!tor.lungo };
+   }
+-  const torBrief = () => (tor.all ? (tor.fio ? "Regata del Fiocco, tutti con la barca a due: E cazza e D lasca il fiocco, F farfalla in poppa, C a collo" : "Allenamento") + ", una regata come quelle del torneo (" + torFormato(tor, 0) + "). Punti come nel torneo: " : "Torneo, " + torNome(tor.ris.length) + ". Punti: ") + "1 al primo, 2 al secondo e così via; chi non arriva o si ritira ne prende " +
+-    torDnf() + (torGiri(tor, tor.ris.length) ? ". In questa regata un contatto con colpa costa due giri di penalità e toccare una boa un giro (regola 44.2); chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva"
+-      : ". Un contatto con colpa vale " + penPt() + " in più in questa regata invece dei 15 s (penalità sul punteggio, regola 44.3)") + ". Chi non arriva entro metà del tempo della prima, contato dal suo arrivo, non si classifica. " +
+-    (tor.lungo ? "Il vento ha anche i cali: chiazze più chiare e lisce dove il vento è più debole, che scendono col vento come le raffiche. Quanto è debole il vento in un calo (nel mezzo dal 10 al 20% in meno) è una nostra stima. I rivali non li evitano. " : "") +
+-    (OMBRA ? "Le vele si tolgono il vento: sottovento a un'altra barca, nel suo cono d'ombra, ne arriva meno, fino a circa metà quando è vicinissima, e l'effetto finisce a una decina di lunghezze. Di bolina conviene non restare sottovento e dietro a un'altra; in poppa chi sta dietro copre chi sta davanti. È un modello semplice, tratto da misure in galleria del vento su barche più grandi. " : "");
+   // punti di una regata, nell'ordine delle barche: r = [{ fin, pp }], fin = tempo d'arrivo o null (non arrivata o ritirata), pp = penalità
+   function torPunti(r){
+     const dnf = r.length + 1, pen = Math.round(2 * dnf) / 10; // A5.2; 44.3(c): 20% dei punti di chi non arriva, al decimo
+diff --git a/tests/arrivi_regate.py b/tests/arrivi_regate.py
+index 656ba47..db35268 100644
+--- a/tests/arrivi_regate.py
++++ b/tests/arrivi_regate.py
+@@ -38,7 +38,7 @@ TORNEO_RUN = """seme => {
+   document.getElementById("torGo").click();   // corre davvero la regata del torneo (fino al 27 ottobre era dentro il commento qui sopra)
+   const R = sv.R, me = R.boats[0];
+   while (R.t < 1500 && me.fin === null && !me.dnf){ sv.pilota(dt); sv.run(dt, 1); }
+-  const brief = R.brief;
++  const brief = document.getElementById("rTitle").textContent + "\n" + R.brief;   // 1.4.63: «Torneo, regata N di 4» sta solo nel titolo
+   document.getElementById("rTor").click();
+   const sch = %s;
+   return { brief, t: Math.round(R.t * 1000), boats: R.boats.map(sch), pen: R.penList, done: document.getElementById("rDoneText").textContent,
+diff --git a/tests/collaudo_aiuto_scarso.py b/tests/collaudo_aiuto_scarso.py
+index e92cfbb..0f12730 100644
+--- a/tests/collaudo_aiuto_scarso.py
++++ b/tests/collaudo_aiuto_scarso.py
+@@ -41,7 +41,7 @@ LEZ = """() => { const sv = __sv, dt = 1 / 60; sv.fast(0); __seed(77); const li
+   const v = conta("Vira sullo scarso"), r = conta("Riepilogo"); return [li, v[0], v[1], r[1], sv.salti()]; }"""
+ # rettangoli: scritta contro bussola (cerchio di fondo r + 4), «N» (a r + 9 dal centro, in qualunque verso) e scritta del vento
+ S4 = """() => { const sv = __sv, dt = 1 / 60; sv.fast(0); __seed(1530); sv.opt.scarso = "tutte"; sv.openItem(["r", 2]); const R = sv.R; let pegg = 1e9, n = 0;
+-  ctx.save(); ctx.font = font(600, 14); const tw = ctx.measureText(windTesto()).width, cx = W - 16 - tw / 2, cy = H - 18 - 16 - 26 - 4; ctx.restore();
++  ctx.save(); ctx.font = font(600, 14); const tw = windLargo(), cx = W - 16 - tw / 2, cy = H - 18 - 16 - 26 - 4; ctx.restore();
+   while (R.t < 400){ sv.pilota(dt); sv.run(dt, 1); if (R.t > 0 && Math.round(R.t * 60) % 30 === 0){ __scritte.length = 0; sv.draw(dt);
+     for (const s of __scritte){ n++; const basso = s.y + 4, alto = s.y - 14, sinistra = s.x - s.w / 2, destra = s.x + s.w / 2;
+       const daN = cy - 26 - 9 - 7, daFondo = cy - 30, venSu = H - 8 - 14;   /* 1.3.81: la scritta del vento sta 10 px più in basso */
+diff --git a/tests/collaudo_esame_nuove.py b/tests/collaudo_esame_nuove.py
+index 7ff277c..85fe437 100644
+--- a/tests/collaudo_esame_nuove.py
++++ b/tests/collaudo_esame_nuove.py
+@@ -45,12 +45,12 @@ async def main():
+             ctx, pg, errs = await pagina(b, (ROOT / "index.html").as_uri())
+             # 1.2.4: di base tutte le lezioni sono visibili (menu nuovo); G1 le nasconde apposta per confrontarsi con la 1.2.2
+             g0 = await pg.evaluate("() => ({ nasc: LESSONS.filter(L => L.nascosta).length, n: domandeEsame(), s: sogliaEsame(), gl: glossVisibili().length })")
+-            chk("G0 di base (1.2.4) nessuna lezione nascosta: esame da 34, ne servono 28, glossario di 79 voci (67 + «Abbattuta» della 1.2.12 + 6 di Deriva della 1.3.1 + «Spazio» della 1.3.10 + 3 parole del regolamento della 1.3.21 + «Zona (regola 18)» della 1.3.49)", g0 == {"nasc": 0, "n": 34, "s": 28, "gl": 79}, str(g0))
++            chk("G0 di base (1.2.4) nessuna lezione nascosta: esame da 34, ne servono 28, glossario di 81 voci (67 + «Calo» e «Cono d'ombra» della 1.4.63 + «Abbattuta» della 1.2.12 + 6 di Deriva della 1.3.1 + «Spazio» della 1.3.10 + 3 parole del regolamento della 1.3.21 + «Zona (regola 18)» della 1.3.49)", g0 == {"nasc": 0, "n": 34, "s": 28, "gl": 81}, str(g0))
+             await pg.evaluate("() => { LESSONS.forEach((L, i) => { if (i >= 6) L.nascosta = true; }); showMenu(); }")
+             nuovo_es, nuovo_gl = await pg.evaluate(ESTRAI), await pg.evaluate(GLOSS)
+             chk("G1 esame identico a RIF con le lezioni nuove nascoste (20 semi)", len(rif_es) == 20 and metro.tutti(len(x) == 20 for x in rif_es) and rif_es == nuovo_es, f"{len(rif_es)} estrazioni da {len(rif_es[0])} domande")
+             # dalla 1.2.12 c'è una voce in più, «Abbattuta» (lezione 6, quindi visibile anche qui): tolta quella, resta identico
+-            chk("G1 glossario identico a RIF più la sola «Abbattuta» (1.2.12), con le lezioni nuove nascoste", len(rif_gl) == 48 and "Abbattuta" not in rif_gl and len(nuovo_gl) == 49 and "Abbattuta" in nuovo_gl and [v for v in nuovo_gl if v != "Abbattuta"] == rif_gl, f"{len(rif_gl)} voci prima, {len(nuovo_gl)} ora")
++            chk("G1 glossario identico a RIF più «Abbattuta» (1.2.12), «Calo» e «Cono d'ombra» (1.4.63), con le lezioni nuove nascoste", len(rif_gl) == 48 and "Abbattuta" not in rif_gl and len(nuovo_gl) == 51 and "Abbattuta" in nuovo_gl and [v for v in nuovo_gl if v not in ("Abbattuta", "Calo", "Cono d'ombra")] == rif_gl, f"{len(rif_gl)} voci prima, {len(nuovo_gl)} ora")
+             chk("G1 pulsante dell'esame nel menu: 20 domande, ne servono 16", "20 domande, ne servono 16" in await pg.inner_text("#goEsame"))
+             # ---- G2: tutte visibili ----
+             await pg.evaluate(TUTTE); await pg.evaluate("() => showMenu()")
+@@ -84,8 +84,8 @@ async def main():
+             await pg.evaluate("() => document.getElementById('gloss').close()")
+             nuove_voci = ["Stallo della pala", "Spingere il boma", "Salto di vento", "Scarso", "Buono", "Lasciare strada", "Precedenza", "Sovrapposte", "Libera dietro, libera avanti",
+                           "Barca giuria", "Linea di partenza", "Avviso", "Preparatorio", "Bandiera di classe", "Partenza anticipata", "Richiamo individuale", "Giro di penalità",
+-                          "Partenza in velocità", "Partenza da fermi", "Abbattuta", "Zona (regola 18)"]
+-            chk("G4 glossario con tutte visibili: 48 + 19 voci + «Abbattuta» (1.2.12) + 7 di Deriva (1.3.1, 1.3.10) + 3 parole del regolamento (1.3.21) + «Zona (regola 18)» (1.3.49), le nuove ci sono, le vecchie nello stesso ordine", len(gl) == 79 and all(v in gl for v in nuove_voci) and [v for v in gl if v in rif_gl] == rif_gl, f"{len(gl)} voci")
++                          "Partenza in velocità", "Partenza da fermi", "Abbattuta", "Zona (regola 18)", "Calo", "Cono d'ombra"]
++            chk("G4 glossario con tutte visibili: 48 + 19 voci + «Abbattuta» (1.2.12) + «Calo» e «Cono d'ombra» (1.4.63) + 7 di Deriva (1.3.1, 1.3.10) + 3 parole del regolamento (1.3.21) + «Zona (regola 18)» (1.3.49), le nuove ci sono, le vecchie nello stesso ordine", len(gl) == 81 and all(v in gl for v in nuove_voci) and [v for v in gl if v in rif_gl] == rif_gl, f"{len(gl)} voci")
+             chk("G4 glossario intero a 1360x650: il riquadro sta dentro la finestra", g["top"] >= 0 and g["bottom"] <= g["H"] + 0.5, str(g))
+             # ---- ripasso di una lezione nuova, in carriera ----
+             rr = await pg.evaluate("""() => { modo = 'carriera'; progress.exam = { superato: false, voto: 3, n: 34, data: '2026-11-02', ripasso: [17] }; openQuiz(17);
+diff --git a/tests/collaudo_filetti_fiocco.py b/tests/collaudo_filetti_fiocco.py
+index 07c5c38..e70ea56 100644
+--- a/tests/collaudo_filetti_fiocco.py
++++ b/tests/collaudo_filetti_fiocco.py
+@@ -28,7 +28,7 @@ MISURA = """o => { const r = { n: 0, st: {}, vista: 0, alpha: 0, scuffia: false,
+   r.alpha /= r.n || 1; r.vista /= r.n || 1; r.jib = ctl.jib; r.auto = S.fioccoAuto; panel(); r.msg = document.getElementById("hint").textContent; const p = document.querySelector(".panel"); r.ecc = p.scrollHeight - p.clientHeight; return r; }"""
+ VIOLA = """o => { const c = document.getElementById("c"), g = c.getContext("2d"), out = []; naviga(o, () => { if (out.length >= 60) return; zoomQ = 4; /* colore: FILETTI.colore */ draw(1 / 60); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;
+   for (let i = 0; i < d.length; i += 4) if (d[i] > 190 && d[i + 1] < 70 && d[i + 2] > 130 && d[i + 2] < 190) n++; out.push([geo.fil.vista, n]); }); return out; }"""
+-FOTO = """async ([deriva, n]) => { const c = document.getElementById("c"), out = []; let k = 0; for (const kn of [6, 12]) for (const twa of [30, 45, 90, 140]) for (const sheet of [0, .4, 1]){ k = 0;
++FOTO = """async ([deriva, n]) => { if (typeof stringeTroppo === "function"){ windTesto = () => card(env.twd) + " (" + deg3(env.twd) + "), " + (env.tws * KN).toFixed(0) + " nodi"; } /* 1.4.63: il vento istantaneo, voluto, tolto per il confronto */ const c = document.getElementById("c"), out = []; let k = 0; for (const kn of [6, 12]) for (const twa of [30, 45, 90, 140]) for (const sheet of [0, .4, 1]){ k = 0;
+   naviga({ deriva, kn, twa, sheet, seme: 7 }, () => { if (k++ % 100 === 0){ draw(1 / 60); panel(); out.push(c.toDataURL() + document.getElementById("hint").textContent); } }); } const h = []; for (const u of out){ let x = 5381; for (let i = 0; i < u.length; i++) x = (x * 33 ^ u.charCodeAt(i)) >>> 0; h.push(x + ":" + u.length); } return h; }"""
+ DERIVA = """o => { const r = { n: 0, ok: 0, cambi: 0 }, c = CanvasRenderingContext2D.prototype, mt = c.moveTo, lt = c.lineTo, sk = c.stroke, rosso = colors["tt-port"], verde = colors["tt-stbd"]; let p = [], ult = null, L = [];
+   const prova = (S0 => document.createElement("canvas").getContext("2d"))(); const norm = x => { prova.strokeStyle = x; return prova.strokeStyle; }, R = norm(rosso), V = norm(verde);
+@@ -76,12 +76,12 @@ async def main():
+         rr = [await mis(kn=10, twa=163 * m, sheet=1, jib=.2, farf=1, testi=1) for m in (1, -1)]
+         chk(tutti([r["cambi"] <= 1 and r["n"] == 300 for r in rr], 2), f"B8 farfalla chiesta vicino a 150 gradi di vento apparente: cambi in 15 s {[r['cambi'] for r in rr]}")
+         CASI = {"ok": dict(kn=8, twa=60, alpha=19), "tutte e due sbagliate": dict(kn=8, twa=90, sheet=0, jib=0), "randa cazzata": dict(kn=8, twa=90, sheet=0), "randa lasca": dict(kn=8, twa=60, alpha=5),
+-            "poppa": dict(kn=8, twa=155, sheet=1), "poppa, fiocco cazzato": dict(kn=8, twa=155, sheet=1, jib=.2), "poppa, randa cazzata": dict(kn=8, twa=155, sheet=.5), "nel vento": dict(kn=8, twa=10, sheet=.1, u=1), "a collo, ferma nel vento": dict(kn=8, twa=10, sheet=.1, u=0, tasto="c"), "poppa piena, fiocco cazzato": dict(kn=8, twa=172, sheet=1, jib=.2)}
++            "poppa": dict(kn=8, twa=155, sheet=1), "poppa, fiocco cazzato": dict(kn=8, twa=155, sheet=1, jib=.2), "poppa, randa cazzata": dict(kn=8, twa=155, sheet=.5), "nel vento": dict(kn=8, twa=10, sheet=.1, u=1), "stringe troppo": dict(kn=8, twa=35), "bolina giusta": dict(kn=8, twa=46), "a collo, ferma nel vento": dict(kn=8, twa=10, sheet=.1, u=0, tasto="c"), "poppa piena, fiocco cazzato": dict(kn=8, twa=172, sheet=1, jib=.2)}
+         msg = {n: await mis(**o) for n, o in CASI.items()}; spec = {n: await mis(**{**o, "twa": -o["twa"]}) for n, o in CASI.items()}
+-        chk(tutti([msg[n]["msg"] == spec[n]["msg"] and spec[n]["dis"] == spec[n]["n"] == msg[n]["dis"] for n in CASI], 10), f"B6 stessi consigli e stessi filetti sull'altro bordo: {[n for n in CASI if msg[n]['msg'] != spec[n]['msg']]}")
++        chk(tutti([msg[n]["msg"] == spec[n]["msg"] and spec[n]["dis"] == spec[n]["n"] == msg[n]["dis"] for n in CASI], 12), f"B6 stessi consigli e stessi filetti sull'altro bordo: {[n for n in CASI if msg[n]['msg'] != spec[n]['msg']]}")
+         m2 = await pg.evaluate("consiglioFiocco({ ...S, collo: true, u: 1 }, ctl, { awa: -40, alpha: 15 }, { tt: 'ok', alpha: 15, sheet: .2 })[1]"); m3 = await pg.evaluate("consiglioFiocco({ ...S, collo: true, u: 0 }, ctl, { awa: -40, alpha: 15 }, { tt: 'ok', alpha: 15, sheet: .2 })[1]"); chk("lascia C" in m2 and "tieni C" in m3, f"B6 a collo fuori dal vento, in corsa {m2!r}, da ferma {m3!r}")
+         for n, testo in {"ok": "Filetti dritti", "tutte e due sbagliate": "Fiocco: si agita il filetto sottovento", "randa cazzata": "sparito dietro la vela", "randa lasca": "La randa sbatte", "poppa": "vele larghe", "poppa, fiocco cazzato": "lasca anche il fiocco",
+-                         "poppa, randa cazzata": "lasca la randa", "nel vento": "Troppo vicino al vento", "a collo, ferma nel vento": "tieni C", "poppa piena, fiocco cazzato": "lasca anche il fiocco"}.items(): chk(testo in msg[n]["msg"], f"B6 {n}: {msg[n]['msg']!r}")
++                         "poppa, randa cazzata": "lasca la randa", "nel vento": "Troppo vicino al vento", "stringe troppo": "Stringi troppo", "bolina giusta": "vele regolate", "a collo, ferma nel vento": "tieni C", "poppa piena, fiocco cazzato": "lasca anche il fiocco"}.items(): chk(testo in msg[n]["msg"], f"B6 {n}: {msg[n]['msg']!r}")
+         chk(all(msg[n]["st"] == {"dietro": 300} for n in msg if n.startswith("poppa")), "B6 in poppa i filetti del fiocco non si vedono")
+         ecc = max(x["ecc"] for x in list(msg.values()) + [c[3] for c in casi]); chk(ecc <= 0, f"B6 pannello a 1360x650, eccesso massimo {ecc} px")
+         con = [c[3] for c in casi if c[3]["nv"]]; chk(tutti([r["lont"] <= .25 for r in con], 270), f"B9 filetto della randa, distanza dalla fine del boma: al piu' {100 * max(r['lont'] for r in con):.0f}% del boma in {len(con)} casi")
+diff --git a/tests/collaudo_rivale_addosso.py b/tests/collaudo_rivale_addosso.py
+new file mode 100644
+index 0000000..edea8e5
+--- /dev/null
++++ b/tests/collaudo_rivale_addosso.py
+@@ -0,0 +1,39 @@
++# Il rivale che per cedere veniva addosso (1.4.63, voce 207, docs/PROPOSTA-VOCE-207.md; oss. 182, regata di Ale del 20/12/2026). Soglie scritte nella proposta; G3 aggiunta dopo la revisione.
++#  G1 scena vera di 613,9 s (Grigia) e G2 di 1062,4 s (Blu): le due barche rifanno le posizioni registrate (rivale_addosso_scene.json) fino a 6 s dal contatto, poi il rivale lo guida il gioco e Ale continua come
++#     nel file; 20 varianti (posizioni +-0,3 m, prue +-2 gradi). Il rivale gira verso Ale di almeno 10 gradi al piu' in un quarto dei casi di quando V207A e' spenta (controprova: almeno 5 su 20)
++#  G3 affiancate e parallele a 3 m, chi cede vuole andare via: dopo 6 s gli scafi sono ad almeno 5 m (la prima stesura restava ferma sulla prua, a 3 m)
++#  G4 la giuria sul contatto di 1062,4 s: con la rotta «in mente» di Blu la colpa e' di Blu per la 16; controprova, V207B spenta: Ale, 11
++# Uso: [BROWSER=firefox] python tests/collaudo_rivale_addosso.py
++import asyncio, json, os, pathlib, random, sys
++from playwright.async_api import async_playwright
++QUI = pathlib.Path(__file__).resolve().parent; U = (QUI.parent / "index.html").as_uri(); DATI = json.loads((QUI / "rivale_addosso_scene.json").read_text()); NV = 20; ko = 0
++def chk(ok, t):
++    global ko; print(("OK   " if ok else "NO   ") + t, flush=True); ko += not ok
++PULISCI = """const pulisci = (leg, w, kn) => { setGusts(0); setShifts(null); shiftDeg = 0; env.twd = w; env.tws = kn / KN; R.prec = {}; R.r16 = {}; R.zona = {}; R.contacts = {}; R.phase = "race"; R.boats.forEach((b, i) => { for (const k of ["storiaH", "storiaS", "sgV", "tackP", "tGybe"]) delete b[k];
++  b.leg = leg; b.fin = null; b.dnf = b.ocs = b.virando = b.manovra = false; b.cedeA = b.cm = b.hp114 = b.cedeDa = b.rottaU = b.ndCede = b.stacca = null; if (i > 1){ b.S.x = 5000 + 300 * i; b.S.y = 5000; b.S.u = 0; } }); };
++  const lib = (a, b) => -polySep(hullWorld(a), hullWorld(b), a.x, a.y, b.x, b.y).pen, sotto = r => { r.side = sgn(norm180(windAt(r.S.x, r.S.y).twd - r.S.h)) || 1; r.tackP = r.side; r.boardT = 0; Object.assign(r.S, { r: 0, vl: 0, heel: 5, boomSide: -r.side, capsized: false }); const m = R.boats[0]; r.cm = { o: m, da: R.t - 3 }; r.cedeA = m; r.cedeDa = R.t - 3; r.cedeH = r.S.h; r.info = passoBarca(r.S, r.ctl, windAt(r.S.x, r.S.y), 0); };"""
++SCENA = "([D, sc, A]) => {" + PULISCI + """ V207A = A; pulisci(D.leg, D.vento, D.nodi); const me = R.boats[0], r = R.boats[1], dt = 0.05, da = D.t - 6; let h0 = null, verso = 0, dmin = 1e9, n = 0;
++  const metti = (b, q, s) => Object.assign(b.S, { x: q[0] + s[0], y: q[1] + s[1], h: norm360(q[2] + s[2]), u: q[3] });
++  for (let k = 0; k <= 280; k++){ const t = D.t - 14 + k * dt, i = Math.min(139, Math.floor(k / 2)), f = k / 2 - i, mez = (a, b) => [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * norm180(b[2] - a[2]), a[3]]; R.t = t; simTime += dt; metti(me, mez(D.fot[i][1], D.fot[i + 1][1]), sc[0]);
++    if (t < da) metti(r, mez(D.fot[i][2], D.fot[i + 1][2]), sc[1]); else { if (h0 === null){ h0 = r.S.h; sotto(r); } stepAI(r, dt); n++; verso = Math.max(verso, norm180(r.S.h - h0) * Math.sign(norm180(bearingTo(r.S, me.S) - h0))); dmin = Math.min(dmin, lib(r.S, me.S)); }
++    aggiornaVirate(); aggiornaPrecedenze(); if (dmin <= 0) break; }
++  V207A = true; return { verso, dmin, n }; }"""
++PARALLELE = "([A, lato]) => {" + PULISCI + """ V207A = A; pulisci(1, 0, 10); R.t = 100; const me = R.boats[0], r = R.boats[1], dt = 0.05, h = lato * 90; Object.assign(me.S, { x: 0, y: 300, h: norm360(h), u: 2 }); Object.assign(r.S, { x: 0, y: 297, h: norm360(h), u: 2 }); sotto(r); const d0 = lib(r.S, me.S), vuole = norm360(h - lato * 20);
++  for (let k = 0; k < 120; k++){ R.t += dt; simTime += dt; const nd = cedeAvv1b(r, vuole, 0, r.side, r.ai), g = norm180(nd - r.S.h); r.S.h = norm360(r.S.h + Math.max(-ACCOSTA * dt, Math.min(ACCOSTA * dt, g))); for (const b of [me, r]){ b.S.x += Math.sin(b.S.h * D2R) * 2 * dt; b.S.y -= Math.cos(b.S.h * D2R) * 2 * dt; } }
++  V207A = true; return [d0, lib(r.S, me.S)]; }"""
++GIURIA = "([D, B]) => {" + PULISCI + """ V207B = B; pulisci(6, D.vento, D.nodi); const a = R.boats[0], b = R.boats[1]; D.fot.forEach((q, k) => { R.t = q[0]; [a, b].forEach((x, i) => Object.assign(x.S, { x: q[i + 1][0], y: q[i + 1][1], h: q[i + 1][2], u: q[i + 1][3] })); b.ndCede = D.fot[Math.min(140, k + 15)][2][2]; aggiornaVirate(); aggiornaPrecedenze(); });
++  const c = chiCede1516(a, b); V207B = true; return [c.cede.me ? "Ale" : "rivale", c.regola]; }"""
++async def main():
++    async with async_playwright() as p:
++        b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch(); pg = await b.new_page(viewport={"width": 1360, "height": 650}); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
++        await pg.goto(U + "?prova#collaudo"); await pg.wait_for_timeout(400); await pg.evaluate("() => { window.requestAnimationFrame = () => 0; __sv.fast(0); LUNGO = true; allSel.chi = []; allSel.tri = allSel.giri = false; allFio = true; allen = allNuovo(); Object.assign(allen.regate[0], { tri: false, giri: false, tws: 8, wind: 180 }); openItem(['r', 'a']); }")
++        for nome, D in zip(("G1", "G2"), DATI):
++            ris = {}
++            for A in (False, True):
++                r = []
++                for v in range(NV): j = random.Random(v); sc = [[j.uniform(-.3, .3), j.uniform(-.3, .3), j.uniform(-2, 2)] if v else [0, 0, 0] for _ in range(2)]; r.append(await pg.evaluate(SCENA, [D, sc, A]))
++                ris[A] = [sum(x["verso"] >= 10 for x in r), sum(x["dmin"] <= 0 for x in r), min(x["n"] for x in r)]
++            chk(ris[False][0] >= 5 and ris[False][2] > 0, f"{nome} {D['chi']}, controprova V207A spenta: gira verso Ale {ris[False][0]} su {NV}, contatti {ris[False][1]}"); chk(ris[True][0] <= ris[False][0] / 4 and ris[True][1] <= ris[False][1], f"{nome} {D['chi']}: gira verso Ale {ris[True][0]} su {NV}, contatti {ris[True][1]}")
++        for lato in (1, -1): r = await pg.evaluate(PARALLELE, [True, lato]); chk(r[0] < 3 and r[1] >= 5, f"G3 parallele, scafi da {r[0]:.1f} a {r[1]:.1f} m dopo 6 s")
++        s, c = [await pg.evaluate(GIURIA, [DATI[1], B]) for B in (False, True)]; chk(c == ["rivale", 16], f"G4 giuria: {c}"); chk(s == ["Ale", 11], f"G4 controprova, V207B spenta: {s}"); chk(not errs, f"errori {errs[:2]}"); await b.close()
++asyncio.run(main()); print("ESITO:", "OK" if not ko else f"FALLITO ({ko})"); sys.exit(1 if ko else 0)
+diff --git a/tests/collaudo_vento_istruzioni.py b/tests/collaudo_vento_istruzioni.py
+new file mode 100644
+index 0000000..e16e82a
+--- /dev/null
++++ b/tests/collaudo_vento_istruzioni.py
+@@ -0,0 +1,55 @@
++# Vento istantaneo sul mare, «stringi troppo», istruzioni corte (1.4.63, voci 208 e 209, osservazioni 185-187). Soglie scritte prima di provarlo.
++#  W1 regata del Fiocco e torneo, 200 s dopo il via: il numero di nodi scritto sul mare dista al piu' 0,06 (mezza cifra) dal vento sulla barca di al piu' mezzo secondo prima, e prende almeno 10 valori diversi;
++#     controprova: il vento medio, quello scritto fino alla 1.4.62, e' un valore solo; la bussola non si sposta (un solo centro)
++#     aprendo una seconda regata il numero e' gia' quello nuovo, e nella moviola e' quello dell'istante rivisto (revisione)
++#  W2 «stringi troppo»: barca tenuta ferma a un angolo, vento fermo, 6, 8 e 12 nodi, due barche e due bordi: a 33 gradi nel Fiocco c'e' (la Deriva li' dice gia' «Troppo vicino al vento»: visto alla prima prova, il 20 dicembre), a 46 no, e in 15 s non cambia mai; controprova: girando a 10 gradi al secondo a 33 gradi non c'e'
++#  W3 istruzioni di tutte le regate (4 della lista, torneo con le sue 4 regate, Fiocco bastone e triangolo): nessuno scorrimento a 1360x650 (1 px di arrotondamento ammesso, visto alla prima prova: i testi lunghi ne avevano 50), al piu' 9 righe, penalita' e percorso giusti per quella regata,
++#     le regole 15 e 16 solo dove valgono, comandi del fiocco solo nel Fiocco, nessuna spiegazione delle bandiere
++#  W4 pagina come la carica un giocatore (?prova, senza #collaudo): clic fino alla regata, istruzioni a righe, nessun eccesso nel pannello, nessun errore
++# Uso: [BROWSER=firefox] python tests/collaudo_vento_istruzioni.py
++import asyncio, os, pathlib, sys
++from metro import tutti
++from playwright.async_api import async_playwright
++U = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri(); ko = 0
++def chk(ok, t):
++    global ko; print(("OK   " if ok else "NO   ") + t, flush=True); ko += not ok
++SEME = "(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"
++APRI = "const apri = (fio, tri) => { allSel.tri = tri; allSel.giri = allSel.sei = false; allSel.chi = []; allFio = fio; allen = allNuovo(); allen.regate[0].tri = tri; openItem(['r', 'a']); };"
++W1 = "([fio, seme]) => {" + APRI + """ const sv = __sv, dt = 1 / 60; sv.fast(0); __seed(seme); apri(fio, false); const ft = ctx.fillText, scr = []; let mare = null;
++  ctx.fillText = function(t, ...a){ if (/ nodi$/.test(t)) mare = t; return ft.call(this, t, ...a); };
++  sv.draw(dt); /* come in gioco: si disegna appena aperta la regata */ let pegg = 0, n = 0; const val = new Set(), medi = new Set(), centri = new Set(), st = []; while (R.t < 200){ sv.pilota(dt); sv.run(dt, 1); st.push(local.tws * KN); if (st.length > 35) st.shift();
++    if (R.t > 0 && n++ % 20 === 0){ sv.draw(dt); const v = parseFloat(mare.match(/([0-9]+,[0-9]) nodi/)[1].replace(",", ".")); val.add(v); medi.add((env.tws * KN).toFixed(1)); ctx.save(); ctx.font = font(600, 14); centri.add(windLargo().toFixed(3)); ctx.restore(); pegg = Math.max(pegg, Math.min(...st.map(x => Math.abs(x - v)))); } }
++  ctx.fillText = ft; return { n: val.size, medi: medi.size, centri: centri.size, pegg, campioni: n }; }"""
++W2 = """([der, kn, twa, gira]) => { document.getElementById("menu").hidden = true; document.getElementById("game").hidden = false; resize(); __seed(1); startFree(!der); releaseKeys(); opt.autoSheet = false; setGusts(0); setShifts(null); env.twd = 0; env.tws = kn / KN; S.h = -twa; S.u = 2; S.boomSide = twa > 0 ? -1 : 1;
++  let si = 0, n = 0, cambi = 0, u = null; for (let i = 0; i < 2400; i++){ S.h = -twa; S.r = 0; ctl.tiller = 0; if (info) ctl.sheet = autoSheet(false); simulate(1 / 60, null); simTime += 1 / 60; if (i >= 1500 && i % 3 === 0){ if (gira) S.r = 10; panel(); const q = document.getElementById("hint").textContent.includes("Stringi troppo"); n++; si += q; cambi += u !== null && u !== q; u = q; } }
++  return { si, n, cambi, testo: document.getElementById("hint").textContent }; }"""
++LEGGI = "() => { const e = document.getElementById('briefOv'); return { scorre: e.scrollHeight - e.clientHeight, vis: !e.hidden, tit: document.getElementById('bTitle').textContent, testo: document.getElementById('bText').innerText, giri: R.giri, tri: !!R.tri, canc: !!R.canc, r1516: R.r1516, fio: !!R.fiocco, n: R.boats.length - 1 }; }"
++async def main():
++    async with async_playwright() as p:
++        b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch(); errs = []
++        async def pag(coda="?prova#collaudo"):
++            q = await b.new_page(viewport={"width": 1360, "height": 650}); q.on("pageerror", lambda e: errs.append(str(e))); await q.add_init_script(SEME); await q.goto(U + coda); await q.wait_for_function("typeof startFree === 'function' && document.getElementById('livSel')"); return q
++        for fio in (True, False):
++            q = await pag(); r = await q.evaluate(W1, [fio, 41]); await q.close()
++            chk(r["campioni"] >= 500 and r["n"] >= 10 and r["pegg"] <= 0.06 and r["centri"] == 1, f"W1 {'Fiocco' if fio else 'Deriva'}: {r['n']} valori diversi, scarto massimo {r['pegg']:.3f} nodi, posizioni della bussola {r['centri']}"); chk(r["medi"] == 1, f"W1 controprova, vento medio: {r['medi']} valore")
++        q = await pag(); casi = [(d, kn, m) for d in (True, False) for kn in (6, 8, 12) for m in (1, -1)]
++        st = [await q.evaluate(W2, [d, kn, 33 * m, 0]) for d, kn, m in casi]; la = [await q.evaluate(W2, [d, kn, 46 * m, 0]) for d, kn, m in casi]; gi = [await q.evaluate(W2, [False, 8, 33 * m, 1]) for m in (1, -1)]; await q.close()
++        chk(tutti([(r["si"] == r["n"] if not c[0] else "Troppo vicino al vento" in r["testo"]) and r["n"] == 300 for r, c in zip(st, casi)], 12), f"W2 a 33 gradi: fotogrammi con l'avviso {[r['si'] for r in st]} su 300; {st[0]['testo']!r}")
++        chk(tutti([r["si"] == 0 and r["n"] == 300 for r in la], 12), f"W2 a 46 gradi: {[r['si'] for r in la]}; {la[-1]['testo']!r}"); chk(tutti([r["si"] == 0 for r in gi], 2), f"W2 controprova, mentre gira: {[r['si'] for r in gi]}")
++        q = await pag(); r = await q.evaluate("() => {" + APRI + """ const sv = __sv, dt = 1 / 60; sv.fast(0); const leggi = () => { let mare = null; const ft = ctx.fillText; ctx.fillText = function(t, ...a){ if (/ nodi$/.test(t)) mare = t; return ft.call(this, t, ...a); }; sv.draw(dt); ctx.fillText = ft; return parseFloat(mare.match(/([0-9]+,[0-9]) nodi/)[1].replace(",", ".")); };
++            apri(true, false); allen.regate[0].tws = 14; openItem(["r", "a"]); const R = sv.R; while (R.t < 60){ sv.pilota(dt); sv.run(dt, 1); } const prima = leggi(); rivApri(); riv.playing = false; const mov = []; for (let k = 1; k < 12; k++){ riv.pos = k * 8; rivApplica(); const m = rotVentoMoviola(S.x, S.y, S.h, S.u); mov.push([leggi(), m ? m.tw.tws * KN : null]); } rivChiudi();
++            allen.regate[0].tws = 6; openItem(["r", "a"]); return { prima, dopo: leggi(), vero: windAt(S.x, S.y).tws * KN, mov }; }"""); await q.close()
++        chk(r["prima"] > 10 and abs(r["dopo"] - r["vero"]) <= .06 and r["dopo"] < 8, f"W1 seconda regata, prima di partire: scritto {r['dopo']}, vero {r['vero']:.2f} (nella regata di prima {r['prima']})")
++        mv = [x for x in r["mov"] if x[1] is not None]; chk(tutti([abs(x - y) <= .06 for x, y in mv], 8) and len({x for x, _ in mv}) >= 4, f"W1 moviola: scritto e vero nell'istante rivisto {[(x, round(y, 2)) for x, y in mv[:4]]}..., {len({x for x, _ in mv})} valori")
++        V = []
++        for js in [f"openItem(['r', {i}])" for i in range(4)] + [f"torApri(); const T = torBozza; T.ris = []; for (let k = 0; k < {k}; k++) T.ris.push(Array.from({{ length: T.av.length + 1 }}, (_, i) => ({{ fin: 300 + i, pp: 0 }}))); document.getElementById('torGo').click()" for k in range(4)] + ["apri(true, false)", "apri(true, true)", "apri(false, false)"]:
++            q = await pag(); await q.evaluate("() => {" + APRI + " LUNGO = true; __sv.skipBrief = false; window.confirm = () => true; " + js + "; }"); await q.wait_for_timeout(150); V.append(await q.evaluate(LEGGI)); await q.close()
++        chk(tutti([v["vis"] and v["scorre"] <= 1 and 4 <= len(v["testo"].split("\n")) <= 9 for v in V], 11), f"W3 scorrimento {[v['scorre'] for v in V]}, righe {[len(v['testo'].split(chr(10))) for v in V]}")
++        for v in V:
++            t = v["testo"]; ok = ("due giri, per una boa" in t) == bool(v["giri"]) and ("triangolo" in t) == v["tri"] and ("cancello" in t) == v["canc"] and ("la 15, la 16 e la 18" in t) == bool(v["r1516"]) and ("Fiocco: E cazza" in t) == v["fio"] and f"Rivali: {v['n']}" in t and "bandier" not in t and "undefined" not in t
++            chk(ok, f"W3 {v['tit']}: giri {v['giri']}, triangolo {v['tri']}, cancello {v['canc']}" + ("" if ok else "\n" + t))
++        chk({bool(v["giri"]) for v in V} == {v["tri"] for v in V} == {v["canc"] for v in V} == {v["fio"] for v in V} == {bool(v["r1516"]) for v in V} == {True, False}, "W3 visti tutti e due i casi di ogni cosa")
++        q = await pag("?prova"); await q.click("#livSel [data-v=fiocco]"); await q.click("#goAllF"); await q.click("#allGo"); await q.wait_for_timeout(300); v = await q.evaluate(LEGGI); (pathlib.Path(__file__).parent / "output").mkdir(exist_ok=True); await q.screenshot(path=str(pathlib.Path(__file__).parent / "output" / "istruzioni_fiocco.png"))
++        await q.click("#bGo"); await q.wait_for_timeout(800); e = await q.evaluate("() => { const p = document.querySelector('.panel'); return [p.scrollHeight - p.clientHeight, document.documentElement.scrollHeight - innerHeight]; }"); await q.screenshot(path=str(pathlib.Path(__file__).parent / "output" / "vento_mare.png"))
++        chk(v["vis"] and v["scorre"] <= 1 and v["fio"] and v["testo"].count("\n") >= 5 and max(e) <= 0 and not errs, f"W4 come un giocatore: scorrimento {v['scorre']}, pannello {e}, errori {errs[:2]}"); print(v["testo"]); await b.close()
++asyncio.run(main()); print("ESITO:", "OK" if not ko else f"FALLITO ({ko})"); sys.exit(1 if ko else 0)
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 30b4f20..71ae338 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -124,6 +124,8 @@ TESTS=(
+     "fiocco_consiglio.js|node|chiaro|0||fisica/fiocco_consiglio.js"
+     "fiocco_farfalla.js|node|chiaro|0||fisica/fiocco_farfalla.js"
+     "collaudo_filetti_fiocco.py|py|chiaro|0||collaudo_filetti_fiocco.py"
++    "collaudo_vento_istruzioni.py (vento istantaneo, stringi troppo, istruzioni corte, 1.4.63)|py|chiaro|0||collaudo_vento_istruzioni.py"
++    "collaudo_rivale_addosso.py (rivale che per cedere veniva addosso, voce 207, 1.4.63)|py|chiaro|0||collaudo_rivale_addosso.py"
+     "collaudo_moviola_via.py|py|chiaro|0||collaudo_moviola_via.py"
+     "collaudo_sei_barche.py --veloce|py|chiaro|1||collaudo_sei_barche.py"
+     "collaudo_nazionale.py|py|chiaro|1||collaudo_nazionale.py"
+diff --git a/tests/rivale_addosso_scene.json b/tests/rivale_addosso_scene.json
+new file mode 100644
+index 0000000..848fd65
+--- /dev/null
++++ b/tests/rivale_addosso_scene.json
+@@ -0,0 +1 @@
++[{"t":613.9,"chi":"Grigia","leg":3,"vento":174,"nodi":8.3,"fot":[[599.9,[-2.5,214.32,343.0,1.95],[0.12,210.12,323.22,1.8]],[600.0,[-2.58,214.14,343.0,1.95],[0.02,210.02,323.0,1.8]],[600.1,[-2.6,213.95,343.0,1.95],[-0.07,209.85,322.27,1.8]],[600.2,[-2.68,213.74,343.0,1.95],[-0.18,209.72,322.0,1.8]],[600.3,[-2.7,213.54,342.2,1.95],[-0.28,209.54,322.0,1.8]],[600.4,[-2.78,213.34,342.0,1.95],[-0.38,209.42,322.0,1.8]],[600.5,[-2.88,213.14,341.2,1.95],[-0.56,209.24,321.2,1.8]],[600.6,[-2.9,212.95,340.27,1.95],[-0.67,209.13,321.0,1.8]],[600.7,[-2.98,212.82,339.22,1.95],[-0.78,209.02,321.0,1.8]],[600.8,[-3.08,212.64,339.0,1.95],[-0.88,208.84,321.0,1.8]],[600.9,[-3.1,212.44,339.0,1.95],[-0.98,208.72,321.0,1.8]],[601.0,[-3.18,212.24,339.0,1.95],[-1.08,208.54,321.0,1.8]],[601.1,[-3.28,212.12,339.0,1.95],[-1.18,208.42,321.0,1.8]],[601.2,[-3.3,211.94,338.2,1.95],[-1.28,208.32,321.0,1.76]],[601.3,[-3.38,211.74,338.0,1.95],[-1.38,208.14,320.2,1.75]],[601.4,[-3.48,211.54,337.2,1.95],[-1.56,208.02,320.8,1.75]],[601.5,[-3.58,211.34,336.2,1.95],[-1.68,207.92,321.0,1.75]],[601.6,[-3.6,211.22,336.0,1.95],[-1.78,207.74,321.8,1.75]],[601.7,[-3.7,211.0,336.0,1.95],[-1.9,207.6,323.0,1.75]],[601.8,[-3.78,210.83,335.17,1.95],[-1.98,207.43,324.67,1.75]],[601.9,[-3.88,210.64,335.0,1.95],[-2.08,207.32,325.8,1.71]],[602.0,[-3.98,210.44,335.0,2.0],[-2.18,207.22,326.8,1.7]],[602.1,[-4.08,210.32,335.0,2.01],[-2.28,207.04,327.8,1.7]],[602.2,[-4.1,210.14,335.0,2.01],[-2.3,206.92,328.8,1.7]],[602.3,[-4.17,209.95,335.0,2.01],[-2.37,206.75,329.73,1.7]],[602.4,[-4.28,209.74,335.0,2.01],[-2.48,206.62,330.0,1.7]],[602.5,[-4.37,209.55,335.0,2.01],[-2.57,206.45,330.73,1.66]],[602.6,[-4.48,209.34,335.0,2.01],[-2.68,206.32,331.0,1.65]],[602.7,[-4.58,209.22,335.0,2.01],[-2.78,206.14,331.0,1.65]],[602.8,[-4.6,209.04,335.0,2.01],[-2.8,206.02,331.0,1.65]],[602.9,[-4.67,208.85,335.0,2.01],[-2.87,205.85,331.0,1.65]],[603.0,[-4.78,208.64,335.0,2.01],[-2.98,205.72,331.78,1.65]],[603.1,[-4.87,208.45,335.0,2.01],[-3.07,205.55,332.0,1.65]],[603.2,[-4.98,208.24,335.0,2.01],[-3.18,205.42,332.0,1.65]],[603.3,[-5.07,208.05,335.0,2.01],[-3.2,205.33,332.0,1.61]],[603.4,[-5.1,207.92,335.0,2.01],[-3.28,205.14,332.0,1.59]],[603.5,[-5.18,207.74,335.0,2.05],[-3.38,205.02,332.0,1.59]],[603.6,[-5.28,207.54,335.0,2.06],[-3.48,204.92,332.0,1.59]],[603.7,[-5.38,207.34,335.0,2.06],[-3.5,204.74,332.0,1.59]],[603.8,[-5.48,207.14,335.0,2.06],[-3.58,204.62,332.0,1.59]],[603.9,[-5.58,207.02,335.0,2.06],[-3.68,204.44,332.0,1.59]],[604.0,[-5.68,206.84,335.0,2.06],[-3.78,204.32,332.0,1.59]],[604.1,[-5.7,206.64,335.0,2.06],[-3.8,204.22,332.0,1.55]],[604.2,[-5.77,206.45,335.0,2.06],[-3.87,204.05,332.0,1.54]],[604.3,[-5.88,206.24,335.0,2.06],[-3.98,203.92,332.0,1.54]],[604.4,[-5.98,206.04,335.0,2.06],[-4.08,203.74,332.0,1.54]],[604.5,[-6.08,205.84,335.0,2.06],[-4.1,203.62,332.0,1.54]],[604.6,[-6.18,205.72,335.0,2.06],[-4.18,203.52,332.0,1.54]],[604.7,[-6.28,205.54,335.0,2.06],[-4.28,203.34,332.0,1.54]],[604.8,[-6.3,205.34,335.0,2.06],[-4.3,203.22,331.2,1.54]],[604.9,[-6.38,205.14,335.0,2.06],[-4.38,203.12,331.0,1.54]],[605.0,[-6.48,204.94,335.0,2.06],[-4.48,202.94,331.0,1.54]],[605.1,[-6.58,204.74,335.0,2.06],[-4.58,202.82,331.0,1.54]],[605.2,[-6.68,204.54,335.0,2.06],[-4.6,202.72,331.0,1.5]],[605.3,[-6.77,204.35,335.0,2.06],[-4.67,202.55,331.0,1.49]],[605.4,[-6.88,204.22,335.0,2.06],[-4.78,202.42,331.0,1.49]],[605.5,[-6.9,204.04,335.0,2.06],[-4.88,202.32,331.0,1.49]],[605.6,[-6.98,203.84,335.0,2.06],[-4.9,202.14,331.0,1.49]],[605.7,[-7.08,203.64,335.0,2.06],[-4.98,202.02,331.0,1.49]],[605.8,[-7.18,203.44,335.0,2.06],[-5.08,201.92,331.0,1.49]],[605.9,[-7.28,203.24,335.0,2.06],[-5.1,201.74,331.0,1.49]],[606.0,[-7.38,203.04,335.0,2.06],[-5.18,201.62,331.0,1.49]],[606.1,[-7.48,202.92,335.0,2.06],[-5.28,201.52,331.0,1.49]],[606.2,[-7.5,202.74,335.0,2.06],[-5.38,201.42,331.0,1.49]],[606.3,[-7.58,202.54,335.0,2.06],[-5.4,201.24,331.0,1.49]],[606.4,[-7.68,202.34,335.0,2.06],[-5.48,201.12,331.0,1.49]],[606.5,[-7.78,202.14,335.0,2.06],[-5.58,201.02,331.0,1.49]],[606.6,[-7.88,201.94,335.0,2.06],[-5.68,200.84,331.0,1.49]],[606.7,[-7.97,201.75,335.0,2.06],[-5.7,200.73,331.0,1.49]],[606.8,[-8.08,201.62,335.0,2.06],[-5.78,200.62,330.22,1.49]],[606.9,[-8.1,201.44,335.0,2.06],[-5.88,200.44,330.0,1.49]],[607.0,[-8.18,201.24,335.0,2.06],[-5.9,200.32,330.0,1.49]],[607.1,[-8.27,201.05,335.0,2.06],[-5.97,200.23,330.0,1.49]],[607.2,[-8.38,200.84,335.0,2.06],[-6.08,200.12,330.0,1.49]],[607.3,[-8.48,200.64,334.2,2.06],[-6.18,199.94,330.0,1.49]],[607.4,[-8.58,200.52,334.0,2.06],[-6.2,199.82,330.0,1.49]],[607.5,[-8.68,200.34,333.2,2.06],[-6.28,199.72,330.0,1.49]],[607.6,[-8.77,200.15,333.0,2.06],[-6.37,199.55,330.0,1.49]],[607.7,[-8.88,199.94,333.0,2.06],[-6.48,199.42,330.0,1.49]],[607.8,[-8.98,199.74,332.2,2.06],[-6.5,199.32,330.0,1.49]],[607.9,[-9.0,199.54,332.0,2.06],[-6.58,199.22,330.0,1.49]],[608.0,[-9.08,199.42,332.0,2.06],[-6.68,199.04,330.0,1.49]],[608.1,[-9.18,199.24,332.0,2.06],[-6.78,198.92,330.0,1.49]],[608.2,[-9.29,199.02,332.0,2.06],[-6.8,198.81,330.0,1.49]],[608.3,[-9.39,198.82,332.0,2.06],[-6.89,198.62,330.0,1.49]],[608.4,[-9.49,198.62,332.0,2.06],[-6.99,198.51,330.0,1.49]],[608.5,[-9.59,198.51,332.0,2.06],[-7.09,198.41,330.0,1.49]],[608.6,[-9.69,198.32,332.0,2.06],[-7.1,198.22,330.0,1.49]],[608.7,[-9.79,198.12,332.0,2.06],[-7.19,198.11,330.0,1.49]],[608.8,[-9.87,197.95,332.0,2.06],[-7.27,198.03,329.25,1.49]],[608.9,[-9.99,197.72,332.0,2.06],[-7.39,197.91,329.0,1.49]],[609.0,[-10.09,197.52,332.0,2.06],[-7.4,197.72,329.0,1.54]],[609.1,[-10.19,197.41,332.0,2.06],[-7.49,197.61,329.0,1.54]],[609.2,[-10.29,197.22,332.0,2.06],[-7.59,197.51,329.0,1.54]],[609.3,[-10.37,197.05,332.0,2.06],[-7.67,197.35,329.0,1.54]],[609.4,[-10.49,196.83,332.0,2.06],[-7.79,197.21,329.0,1.54]],[609.5,[-10.58,196.65,332.0,2.06],[-7.8,197.05,329.0,1.54]],[609.6,[-10.69,196.51,332.0,2.06],[-7.89,196.91,329.0,1.54]],[609.7,[-10.79,196.32,332.0,2.06],[-7.99,196.81,329.0,1.54]],[609.8,[-10.89,196.12,332.0,2.06],[-8.09,196.71,329.0,1.54]],[609.9,[-10.9,195.92,332.0,2.06],[-8.1,196.52,329.0,1.54]],[610.0,[-10.99,195.72,332.0,2.06],[-8.19,196.41,329.0,1.54]],[610.1,[-11.09,195.61,332.0,2.06],[-8.29,196.31,329.0,1.54]],[610.2,[-11.19,195.42,332.0,2.06],[-8.39,196.12,329.0,1.54]],[610.3,[-11.29,195.22,332.0,2.06],[-8.49,196.01,329.0,1.54]],[610.4,[-11.39,195.02,332.0,2.06],[-8.59,195.91,329.0,1.59]],[610.5,[-11.49,194.82,332.0,2.06],[-8.6,195.72,329.0,1.59]],[610.6,[-11.59,194.71,332.0,2.06],[-8.69,195.61,329.0,1.59]],[610.7,[-11.69,194.52,332.0,2.06],[-8.79,195.51,329.0,1.59]],[610.8,[-11.79,194.32,332.0,2.06],[-8.89,195.32,329.0,1.59]],[610.9,[-11.89,194.12,332.0,2.01],[-8.99,195.21,328.1,1.59]],[611.0,[-11.98,193.95,332.0,2.01],[-9.08,195.05,328.0,1.59]],[611.1,[-12.09,193.81,332.0,2.01],[-9.1,194.91,328.0,1.59]],[611.2,[-12.19,193.62,332.0,2.01],[-9.19,194.81,328.0,1.59]],[611.3,[-12.29,193.42,332.0,2.01],[-9.29,194.62,328.0,1.59]],[611.4,[-12.39,193.22,332.0,2.01],[-9.39,194.51,328.0,1.64]],[611.5,[-12.49,193.02,332.0,1.96],[-9.49,194.41,328.0,1.65]],[611.6,[-12.5,192.91,332.0,1.95],[-9.59,194.22,328.0,1.65]],[611.7,[-12.59,192.72,332.0,1.95],[-9.6,194.11,328.0,1.65]],[611.8,[-12.69,192.52,332.0,1.95],[-9.69,193.92,328.0,1.65]],[611.9,[-12.79,192.41,332.0,1.95],[-9.79,193.81,328.0,1.69]],[612.0,[-12.89,192.22,332.0,1.95],[-9.89,193.71,328.0,1.7]],[612.1,[-12.99,192.02,332.0,1.95],[-9.99,193.52,328.0,1.7]],[612.2,[-13.09,191.82,332.0,1.91],[-10.09,193.41,328.0,1.7]],[612.3,[-13.17,191.65,332.0,1.9],[-10.17,193.25,328.0,1.74]],[612.4,[-13.29,191.51,332.0,1.9],[-10.29,193.11,328.0,1.75]],[612.5,[-13.39,191.32,332.0,1.9],[-10.39,192.92,328.0,1.75]],[612.6,[-13.4,191.21,332.0,1.9],[-10.49,192.81,328.0,1.75]],[612.7,[-13.49,191.02,331.1,1.9],[-10.59,192.62,328.0,1.75]],[612.8,[-13.59,190.82,331.0,1.9],[-10.6,192.51,328.0,1.8]],[612.9,[-13.69,190.71,330.1,1.9],[-10.69,192.32,328.0,1.8]],[613.0,[-13.79,190.52,330.0,1.9],[-10.79,192.21,327.1,1.8]],[613.1,[-13.89,190.32,329.1,1.9],[-10.89,192.02,327.0,1.8]],[613.2,[-13.99,190.21,328.1,1.86],[-10.99,191.91,327.0,1.8]],[613.3,[-14.09,190.02,328.0,1.85],[-11.09,191.72,327.0,1.8]],[613.4,[-14.19,189.91,328.0,1.85],[-11.19,191.61,327.0,1.8]],[613.5,[-14.29,189.72,328.0,1.85],[-11.29,191.42,325.2,1.8]],[613.6,[-14.39,189.52,328.0,1.85],[-11.39,191.31,323.2,1.8]],[613.7,[-14.49,189.41,327.1,1.85],[-11.49,191.12,320.3,1.8]],[613.8,[-14.59,189.22,327.0,1.85],[-11.68,191.01,316.4,1.8]],[613.9,[-14.75,189.12,327.0,1.31],[-11.7,190.85,313.0,1.26]]]},{"t":1062.39,"chi":"Blu","leg":6,"vento":177,"nodi":9.8,"fot":[[1048.39,[63.6,542.77,11.58,2.35],[60.94,533.47,10.0,1.95]],[1048.49,[63.63,542.53,11.0,2.32],[61.0,533.27,10.0,1.95]],[1048.59,[63.7,542.33,11.0,2.32],[61.0,533.13,10.0,1.95]],[1048.69,[63.73,542.12,11.0,2.32],[61.02,532.92,10.0,1.95]],[1048.79,[63.8,541.87,11.0,2.32],[61.1,532.68,10.0,1.95]],[1048.89,[63.84,541.62,11.0,2.32],[61.1,532.52,10.0,1.95]],[1048.99,[63.9,541.42,11.0,2.32],[61.14,532.33,10.0,1.95]],[1049.09,[63.9,541.2,11.0,2.32],[61.2,532.1,10.0,1.95]],[1049.19,[63.94,540.98,11.0,2.32],[61.2,531.92,10.0,1.93]],[1049.29,[64.0,540.72,11.0,2.32],[61.24,531.76,10.0,1.9]],[1049.39,[64.04,540.47,11.0,2.32],[61.3,531.57,10.0,1.9]],[1049.49,[64.1,540.26,11.0,2.32],[61.3,531.36,10.0,1.9]],[1049.59,[64.15,540.05,11.0,2.32],[61.35,531.2,10.0,1.9]],[1049.69,[64.2,539.82,11.0,2.32],[61.4,531.02,10.0,1.9]],[1049.79,[64.23,539.62,11.0,2.32],[61.4,530.82,10.0,1.9]],[1049.89,[64.3,539.38,11.0,2.32],[61.42,530.58,10.0,1.9]],[1049.99,[64.34,539.17,11.0,2.29],[61.5,530.42,10.42,1.9]],[1050.09,[64.4,538.92,11.0,2.26],[61.5,530.26,11.0,1.9]],[1050.19,[64.4,538.7,11.0,2.26],[61.55,530.1,11.0,1.88]],[1050.29,[64.44,538.47,11.0,2.26],[61.6,529.92,11.0,1.85]],[1050.39,[64.5,538.22,11.0,2.26],[61.6,529.72,11.0,1.85]],[1050.49,[64.54,538.02,11.0,2.26],[61.64,529.52,11.0,1.85]],[1050.59,[64.6,537.82,11.0,2.26],[61.7,529.35,11.0,1.85]],[1050.69,[64.62,537.58,11.0,2.26],[61.7,529.18,11.0,1.85]],[1050.79,[64.7,537.37,11.0,2.26],[61.74,528.97,11.0,1.85]],[1050.89,[64.7,537.13,11.0,2.26],[61.8,528.77,11.0,1.85]],[1050.99,[64.74,536.93,11.0,2.26],[61.8,528.63,11.0,1.85]],[1051.09,[64.8,536.72,11.0,2.26],[61.83,528.45,11.0,1.85]],[1051.19,[64.82,536.48,11.0,2.26],[61.9,528.28,11.0,1.84]],[1051.29,[64.9,536.27,11.0,2.26],[61.9,528.07,11.0,1.8]],[1051.39,[64.94,536.02,11.0,2.26],[61.94,527.86,11.0,1.8]],[1051.49,[65.0,535.8,11.0,2.26],[62.0,527.7,11.0,1.8]],[1051.59,[65.04,535.57,11.0,2.26],[62.04,527.52,11.0,1.8]],[1051.69,[65.1,535.36,11.0,2.26],[62.1,527.36,11.0,1.8]],[1051.79,[65.1,535.15,11.0,2.26],[62.1,527.2,11.0,1.8]],[1051.89,[65.15,534.9,11.0,2.26],[62.1,527.0,11.0,1.8]],[1051.99,[65.2,534.7,11.0,2.26],[62.15,526.8,11.0,1.8]],[1052.09,[65.24,534.47,11.0,2.26],[62.2,526.62,11.0,1.8]],[1052.19,[65.3,534.23,11.0,2.26],[62.2,526.46,11.0,1.78]],[1052.29,[65.35,534.0,11.0,2.26],[62.25,526.3,11.0,1.75]],[1052.39,[65.4,533.82,11.0,2.26],[62.3,526.12,11.0,1.75]],[1052.49,[65.44,533.62,11.0,2.26],[62.34,525.96,11.0,1.75]],[1052.59,[65.5,533.37,11.0,2.26],[62.4,525.82,11.0,1.75]],[1052.69,[65.5,533.12,11.0,2.26],[62.4,525.62,11.0,1.75]],[1052.79,[65.54,532.92,11.0,2.26],[62.44,525.42,11.0,1.75]],[1052.89,[65.6,532.72,11.0,2.25],[62.5,525.25,11.0,1.75]],[1052.99,[65.63,532.47,11.0,2.21],[62.5,525.07,11.0,1.75]],[1053.09,[65.7,532.27,11.0,2.21],[62.54,524.92,11.42,1.75]],[1053.19,[65.74,532.06,11.0,2.21],[62.6,524.76,12.0,1.73]],[1053.29,[65.8,531.87,11.0,2.21],[62.6,524.62,12.0,1.7]],[1053.39,[65.83,531.62,11.0,2.21],[62.63,524.45,12.0,1.7]],[1053.49,[65.9,531.37,11.0,2.21],[62.7,524.27,12.0,1.7]],[1053.59,[65.9,531.17,11.42,2.21],[62.7,524.12,12.0,1.7]],[1053.69,[65.94,530.96,12.0,2.21],[62.74,523.92,12.0,1.7]],[1053.79,[66.0,530.77,12.0,2.21],[62.8,523.72,12.0,1.7]],[1053.89,[66.03,530.55,12.0,2.21],[62.8,523.57,12.0,1.7]],[1053.99,[66.1,530.34,12.0,2.21],[62.83,523.44,12.0,1.7]],[1054.09,[66.14,530.12,12.0,2.21],[62.9,523.22,12.0,1.7]],[1054.19,[66.2,529.92,12.0,2.21],[62.9,523.06,12.0,1.7]],[1054.29,[66.2,529.67,12.0,2.21],[62.94,522.92,12.0,1.68]],[1054.39,[66.24,529.42,12.0,2.21],[63.0,522.76,12.0,1.65]],[1054.49,[66.3,529.2,12.0,2.21],[63.0,522.6,12.0,1.65]],[1054.59,[66.35,529.0,12.0,2.21],[63.05,522.45,12.0,1.65]],[1054.69,[66.4,528.77,12.0,2.21],[63.1,522.32,12.0,1.65]],[1054.79,[66.43,528.54,12.0,2.21],[63.1,522.14,12.0,1.65]],[1054.89,[66.5,528.32,12.0,2.21],[63.14,521.96,12.0,1.65]],[1054.99,[66.5,528.09,12.0,2.21],[63.2,521.79,12.0,1.65]],[1055.09,[66.55,527.89,12.0,2.21],[63.2,521.59,12.0,1.65]],[1055.19,[66.6,527.72,12.0,2.21],[63.24,521.46,12.0,1.65]],[1055.29,[66.64,527.52,12.0,2.21],[63.3,521.32,12.38,1.65]],[1055.39,[66.7,527.27,12.0,2.21],[63.34,521.12,13.42,1.65]],[1055.49,[66.73,527.05,12.0,2.21],[63.4,520.97,14.55,1.65]],[1055.59,[66.8,526.86,12.0,2.21],[63.4,520.86,16.22,1.65]],[1055.69,[66.83,526.64,12.0,2.21],[63.43,520.67,17.6,1.65]],[1055.79,[66.9,526.42,11.62,2.21],[63.5,520.52,19.38,1.65]],[1055.89,[66.9,526.17,11.0,2.21],[63.54,520.36,20.42,1.65]],[1055.99,[66.93,525.93,11.0,2.21],[63.63,520.23,21.33,1.65]],[1056.09,[67.0,525.73,10.64,2.21],[63.7,520.06,22.73,1.65]],[1056.19,[67.04,525.52,9.62,2.21],[63.74,519.92,24.38,1.65]],[1056.29,[67.1,525.32,9.0,2.21],[63.84,519.76,26.25,1.65]],[1056.39,[67.1,525.12,8.73,2.21],[63.93,519.65,28.82,1.65]],[1056.49,[67.13,524.87,8.0,2.21],[64.0,519.47,31.57,1.65]],[1056.59,[67.2,524.68,8.0,2.21],[64.04,519.32,34.15,1.65]],[1056.69,[67.2,524.46,8.0,2.21],[64.12,519.18,36.44,1.65]],[1056.79,[67.23,524.22,8.0,2.21],[64.23,519.07,38.82,1.66]],[1056.89,[67.3,523.97,8.0,2.21],[64.33,518.97,41.29,1.7]],[1056.99,[67.3,523.8,8.0,2.21],[64.45,518.85,42.5,1.7]],[1057.09,[67.3,523.57,8.0,2.21],[64.58,518.72,43.42,1.7]],[1057.19,[67.33,523.34,8.3,2.21],[64.73,518.57,44.0,1.7]],[1057.29,[67.4,523.12,9.38,2.19],[64.84,518.46,44.0,1.7]],[1057.39,[67.44,522.88,10.77,2.16],[64.94,518.32,44.0,1.7]],[1057.49,[67.5,522.67,12.57,2.16],[65.03,518.17,44.0,1.7]],[1057.59,[67.54,522.52,15.67,2.16],[65.18,518.06,44.42,1.7]],[1057.69,[67.6,522.33,19.12,2.16],[65.34,517.96,45.0,1.7]],[1057.79,[67.64,522.12,21.83,2.14],[65.44,517.82,45.0,1.7]],[1057.89,[67.74,521.92,23.38,2.11],[65.54,517.66,44.62,1.7]],[1057.99,[67.84,521.72,24.0,2.13],[65.64,517.56,43.58,1.7]],[1058.09,[67.93,521.54,24.3,2.16],[65.73,517.47,42.7,1.7]],[1058.19,[68.0,521.33,25.0,2.16],[65.84,517.36,41.62,1.7]],[1058.29,[68.04,521.12,25.0,2.16],[65.98,517.22,40.17,1.7]],[1058.39,[68.14,520.92,25.0,2.18],[66.1,517.06,38.62,1.7]],[1058.49,[68.24,520.72,25.42,2.21],[66.18,516.92,37.58,1.7]],[1058.59,[68.33,520.55,26.55,2.21],[66.33,516.77,36.73,1.7]],[1058.69,[68.42,520.36,28.22,2.21],[66.42,516.68,35.78,1.7]],[1058.79,[68.53,520.14,29.3,2.21],[66.53,516.54,35.0,1.7]],[1058.89,[68.64,519.92,30.0,2.21],[66.6,516.36,34.62,1.7]],[1058.99,[68.78,519.72,30.0,2.23],[66.68,516.22,33.62,1.7]],[1059.09,[68.9,519.54,30.0,2.26],[66.8,516.07,33.0,1.7]],[1059.19,[68.98,519.32,30.42,2.26],[66.84,515.96,32.58,1.7]],[1059.29,[69.14,519.16,31.0,2.26],[66.94,515.86,32.0,1.7]],[1059.39,[69.24,518.97,31.0,2.26],[67.04,515.72,32.0,1.7]],[1059.49,[69.33,518.75,31.0,2.26],[67.13,515.55,31.73,1.68]],[1059.59,[69.43,518.57,31.0,2.28],[67.23,515.37,31.0,1.65]],[1059.69,[69.54,518.38,31.0,2.32],[67.34,515.26,31.0,1.65]],[1059.79,[69.64,518.16,31.0,2.32],[67.4,515.12,31.0,1.65]],[1059.89,[69.78,517.97,31.0,2.32],[67.44,514.96,30.58,1.65]],[1059.99,[69.94,517.76,31.0,2.32],[67.54,514.86,30.0,1.65]],[1060.09,[70.04,517.57,31.0,2.32],[67.64,514.72,30.0,1.65]],[1060.19,[70.14,517.36,31.0,2.32],[67.74,514.56,30.0,1.65]],[1060.29,[70.24,517.17,31.0,2.34],[67.84,514.42,30.0,1.65]],[1060.39,[70.35,516.95,31.0,2.37],[67.93,514.25,30.0,1.65]],[1060.49,[70.53,516.77,31.0,2.37],[68.0,514.07,30.0,1.65]],[1060.59,[70.64,516.57,31.0,2.37],[68.04,513.96,30.83,1.62]],[1060.69,[70.73,516.34,31.0,2.37],[68.13,513.84,32.3,1.59]],[1060.79,[70.83,516.14,31.0,2.37],[68.23,513.67,33.6,1.59]],[1060.89,[70.94,515.92,31.0,2.37],[68.34,513.56,36.13,1.59]],[1060.99,[71.09,515.71,31.0,2.37],[68.45,513.45,39.36,1.59]],[1061.09,[71.24,515.51,31.0,2.37],[68.54,513.36,42.33,1.59]],[1061.19,[71.35,515.31,31.0,2.37],[68.65,513.21,45.82,1.59]],[1061.29,[71.47,515.1,31.0,2.37],[68.77,513.07,49.33,1.59]],[1061.39,[71.6,514.87,31.0,2.37],[68.9,512.97,52.86,1.59]],[1061.49,[71.69,514.71,31.0,2.39],[68.99,512.85,56.82,1.59]],[1061.59,[71.84,514.51,31.0,2.42],[69.14,512.8,60.33,1.59]],[1061.69,[71.94,514.28,31.38,2.4],[69.28,512.76,64.31,1.59]],[1061.79,[72.03,514.07,32.29,2.37],[69.43,512.67,68.86,1.59]],[1061.89,[72.19,513.86,33.91,2.37],[69.59,512.6,72.82,1.62]],[1061.99,[72.33,513.63,36.33,2.37],[69.77,512.57,76.67,1.65]],[1062.09,[72.44,513.48,39.67,2.37],[69.92,512.5,80.44,1.63]],[1062.19,[72.65,513.35,43.36,2.37],[70.05,512.5,82.55,1.59]],[1062.29,[72.83,513.17,47.86,2.38],[70.23,512.5,84.29,1.59]],[1062.39,[72.99,513.1,52.27,2.0],[70.3,512.41,85.0,1.31]]]}]
+\ No newline at end of file
