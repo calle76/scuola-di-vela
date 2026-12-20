@@ -2,11 +2,11 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 20 dicembre 2026 (gioco pubblicato alla **1.4.63**, tag `v1.4.63`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 21 dicembre 2026 (gioco pubblicato alla **1.4.63**, tag `v1.4.63`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **20 dic sera, voce 210 (studio, gioco non toccato; tutto in `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche (Deriva confermata; Fiocco no, P5 a 12 e 16) con linea lunga 11,7 m a barca e conti a turno; il limite di una regata con una partenza sola sono le boe: già 8 barche non passano R2. Partenze a gruppi da 8: contatti quasi come oggi fino a 24, le scuffie in più erano dopo l'arrivo (difetto della misura). **Prossimo (Ale, 20 dic): studiare regate da 24 barche con una partenza sola**, partendo dalla proposta «giro di boa in fila» per i rivali.
+- **Voce 210 (studio, gioco non toccato; `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche con linea lunga 11,7 m a barca e conti a turno (Fiocco: P5 a 12 e 16 non passa); il limite di una partenza sola è il percorso (già 8 barche non passano R2). **21 dic: proposta per 24 barche, aspetta il via.** Più della metà dei contatti a 24 è entro 40 m dalle boe, ma anche togliendoli tutti 24 e 16 barche non passano R1 (+40% Deriva, +85% Fiocco a 24): servono insieme boe e acqua libera.
 - **20 dic, 1.4.63 (voci 207-209):** i rivali non girano più addosso a chi devono lasciar passare (contatti di quel tipo −57% Fiocco, −52% Deriva; in tutto −8% e −11%) e la giuria in quei casi dà ragione al giocatore; nodi di vento istantanei sul mare; istruzioni corte. 1.4.62 (200): virata del Fiocco come il 470 vero. 1.4.61: regate coi rivali, sempre sei barche. Il pannello (198) quando Ale può guardare le bozze.
 - **19 dic (revisore indipendente su tutte):** 1.4.48 chi scansa resta esonerato per tutta l'accostata; 1.4.49 barra della scotta; 1.4.50 rotta ottimale mai più lenta della barca.
 - **114, parte delle boe: chiusa senza entrare** (19 dic). Dieci varianti, nessuna passa; l'ultima, con chi cede che rallenta: zig-zag −55%, ma contatti alla boa da 14 a 25 su 150 regate (soglia 16). La guida alla boa resta quella di prima (`PROPOSTA-VOCE-114-BOE.md`, in fondo: cosa servirebbe per riaprirla).

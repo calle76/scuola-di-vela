@@ -145,4 +145,52 @@ Da 10 barche in su R1 e R2 (boe) non passano per nessuna delle due barche. Anche
 
 **Prossimo passo (scelto con Ale il 20 dicembre): giro di boa in fila.** Il giro di boa dei rivali è un pezzo a sé (`targetOf`, `js/regate.js`: tre punti, sotto la boa, oltre la boa, e uno per riprovare; uno spostamento `rOff` di pochi metri a barca): con 12-16 barche puntano tutte agli stessi punti. Idea: chi arriva all'esterno gira più largo, in base a quante barche ha dentro; chi ha una barca troppo vicina davanti alla boa rallenta e si mette in coda. Prima una proposta breve con criteri e soglie, poi la prova nella copia con una sola partenza. **Ale, 20 dicembre sera: «voglio partire alla prossima sessione studiando regate da 24»**: l'obiettivo è 24q (misurando anche 8q, 12q e 16q per vedere dove si ferma). Da sapere: con 16 barche i contatti crescono anche in bolina e in poppa (in tutto +122%, alle boe +330%), quindi le boe da sole potrebbero non bastare. Attenzione: la 114 «parte delle boe» (dieci varianti, nessuna passata) aveva già provato a cambiare la guida alla boa; rileggere `PROPOSTA-VOCE-114-BOE.md` in fondo prima di scrivere la proposta.
 
+## Regate da 24 barche con una partenza sola (21 dicembre 2026; fermata 1, nessun codice)
+
+**Ale, 20 dicembre sera:** «voglio partire alla prossima sessione studiando regate da 24». Obiettivo 24q; si misurano anche 12q e 16q per vedere dove si ferma.
+
+**Dove si toccano oggi, con 24 barche** (rilettura del giro 50651488744, 120 regate per caso, nessuna regata nuova). Contatti per barca a regata, Deriva / Fiocco:
+
+| | 6 barche | 16 barche | 24 barche |
+| --- | --- | --- | --- |
+| partenza (fino a 30 s dopo il via) | 0,32 / 0,18 | 0,37 / 0,19 | 0,28 / 0,19 |
+| entro 40 m da una boa (dopo 30 s) | 0,08 / 0,08 | 0,39 / 0,41 | **0,74 / 0,92** |
+| acqua libera (il resto) | 0,06 / 0,06 | 0,25 / 0,23 | **0,35 / 0,41** |
+| tutti | 0,46 / 0,33 | 1,01 / 0,83 | 1,37 / 1,52 |
+
+Con 24 barche, vicino alla prima boa ci sono da soli 0,43 / 0,57 contatti per barca: più della metà di quelli alle boe. Prevalgono la regola 10 (mure diverse), poi la 15 (chi prende la precedenza), poi la 16 e la 18. In acqua libera i contatti stanno nella prima bolina e nella poppa.
+
+**Cosa vuol dire, prima di provare qualunque cosa:** la soglia R1 (+25% sulle 6 barche) è 0,57 nella Deriva e 0,41 nel Fiocco. **Anche togliendo tutti i contatti vicino alle boe, con 24 barche si resterebbe a 0,64 e 0,60: R1 non passa** (+40% e +85%). Lo stesso a 16 (+37% e +31%). A 12 basterebbero le boe (senza boe +23% e −4%). Quindi «giro di boa in fila» da solo non può portare a 24: servono insieme le boe (−75% circa) e l'acqua libera (−70% circa). Con la storia della 114 (dieci varianti alla boa, nessuna passata) mi aspetto che 24 non passi; lo studio dice di quanto manca e quale pezzo pesa.
+
+**Il modello più semplice, tre pezzi separati** (nella copia, gioco non toccato; ognuno con la sua lettera, si sommano):
+
+| Lettera | Che cosa | Da dove viene |
+| --- | --- | --- |
+| `w` | **Chi è all'esterno gira più largo:** entro 40 m dalla boa lo spostamento dei punti di giro (`rOff`, oggi da 0 a 6 m a caso) cresce di 2,5 m per ogni barca che ha dentro di sé, verso la boa, entro 20 m (al più 6). Niente previsioni: solo dove si punta | regola 18 (F15): chi è all'esterno dà spazio a chi è dentro |
+| `c` | **Coda:** entro 40 m dalla boa, se una barca diretta alla stessa boa sta davanti entro 2 lunghezze e nel cono di ±30° della prua, si lasca per non avvicinarsi, mai sotto 1,2 m/s (la lezione della 114, variante i: chi si piantava veniva urtato) | regola 12 (F15): chi è libero dietro si tiene lontano |
+| `a` | **Acqua libera affollata:** quando nessuno scarto lascia 2 lunghezze libere (oggi si prende «il meno peggio»), chi cede rallenta come in `c` invece di accostare comunque; solo oltre 40 m da boe e linea | regole 14 e 16 (F15); è il «rallenta» che nella 114 i aveva tolto un quarto dei contatti in più |
+
+Costanti nuove, ipotesi nostre: 2,5 m per barca dentro, al più 6 barche, 20 m per contarle; ±30° e 2 lunghezze per la coda; 1,2 m/s (dalla 114). Non si tocca la decisione «chi cede»: è quello che la 114 aveva provato senza riuscirci.
+
+**Le misure:** regate intere nella copia, coi turni, linea in proporzione, percorso di oggi. Casi: 6f (riferimento), 24q, 24w, 24c, 24a, 24wca, 16q, 16wca, 12q, 12wca e **6wca** (dice quanto i tre pezzi cambiano le regate a 6, se un giorno entrassero nel gioco). Semi mai usati 212001-212040, venti 6, 10 e 14: 120 regate per caso e per barca, Deriva e Fiocco. Un giro mirato su GitHub (22 casi, sotto i 20 lavori insieme a pezzi). R4 conta solo le scuffie prima dell'arrivo (difetto trovato coi gruppi).
+
+**Criteri (scritti ora, prima di qualunque regata coi pezzi nuovi):**
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| E1 | `w` + `c` funzionano: contatti per barca entro 40 m dalle boe, 24wca contro 24q | almeno −50%, Deriva e Fiocco |
+| E2 | `a` funziona: contatti per barca in acqua libera, 24wca contro 24q | almeno −40% |
+| E3 | Non si rallenta troppo: arrivo mediano dei rivali, 24wca contro 24q | non oltre +3% |
+| E4 | Nessuno si pianta: rivali sotto 0,5 m/s per più di 10 s dopo il via, per 100 barche | non oltre +1 su 24q |
+| E5 | Con 6 barche (6wca contro 6f): contatti per barca in tutto | entro ±15% (con 120 regate si vede solo uno spostamento grosso) |
+| — | Un numero di barche **passa** solo con R1-R4 contro le 6 di oggi, come prima | soglie di sopra, non cambiate |
+
+Ogni pezzo da solo (24w, 24c, 24a) si legge come diagnosi, non si promuove. **Se E1 o E2 non passano** provo una variante sola per pezzo, sugli stessi semi, con la causa vista nelle scene (`traccia_boe.py`); se non passa neanche quella, si chiude e si dice quanto manca. **Se passano E1-E4 ma non R1 a 24**, si cerca il numero più alto che passa (16, 20) e si conferma su semi mai guardati (212101-212160).
+
+**Rischi:** il giro largo può portare le barche esterne sulla boa di disimpegno o fuori dal cancello (si guarda R4, boe dal lato sbagliato); la coda può allungare il giro più di E3; rallentare in acqua libera può creare file di barche ferme in bolina (E4); con 24 barche nell'ombra delle vele chi rallenta resta coperto e va più piano ancora: è vela vera, ma allunga le regate.
+
+**Una domanda per Ale (solo di gusto, non tecnica):** R1 chiede che ogni barca, con 24 in acqua, si tocchi al più un quarto di volte in più che con 6. Dal vero una flotta grande si tocca un po' di più, ma non so dire quanto (nessuna fonte trovata). La soglia resta questa; se un giorno volessi accettare di più con flotte grandi, va deciso prima di vedere i risultati del giro.
+
+**Modello:** Opus. **Aspetta il via di Ale.**
+
 **Costanti nuove (ipotesi nostre):** 11,7 m a barca (la densità di oggi), posti a ±80% della mezza linea (come oggi), riquadro di nascita largo 11,7 m a barca.
