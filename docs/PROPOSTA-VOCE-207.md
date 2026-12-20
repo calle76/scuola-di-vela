@@ -72,4 +72,4 @@ Se la Deriva non passa W5 o W6, A resta solo nel Fiocco.
 **Le altre tre cose.**
 - **Boe (183): fondata.** Nella regata del 20 dicembre tre passaggi dei rivali a meno di 0,9 m (il raggio della boa disegnata): Blu a 1007,2 s ci passa sopra, Viola a 0,6 m a 1308,3 s e a 0,9 m a 425,7 s. Per i rivali le boe non sono ostacoli: ci passano attraverso senza penalità. Voce 211.
 - **Vele dei rivali in poppa (184): non confermata.** Dal codice, oltre circa 102 gradi di vento apparente i rivali lascano tutta la randa, come consiglia il pannello.
-- **Da che parte scansarsi (188): non fatta.** Voce 212.
+- **Da che parte scansarsi (188): non si fa.** Ale voleva solo capire come funziona il semaforo (20 dicembre); la voce 212 è tolta.
