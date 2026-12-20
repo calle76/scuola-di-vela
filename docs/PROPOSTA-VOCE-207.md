@@ -17,6 +17,7 @@ Via di Ale il 20 dicembre 2026 («ok vai con 207, 208, 209»). Osservazioni 182,
 
 - **A, guida.** Dopo lo sparo, chi cede con le stesse mure scarta le rotte che, **contando il tempo per girare**, portano gli scafi più vicini di quanto lo sarebbero tenendo la prua, se sotto una lunghezza. La scelta fra le altre resta quella di prima. Se non ne resta nessuna, tiene la prua.
 - **B, giuria.** In quella prova chi ha la precedenza si prevede con la prua che ha, non con quella che ha in mente.
+- **Corretto dopo la revisione (20 dicembre, prima delle misure delle regate):** girare dalla parte opposta all'altra barca è sempre permesso. Nella prima stesura, con due barche affiancate sotto una lunghezza, ogni rotta sembrava peggiore (la poppa si sposta un po' verso l'altra) e chi cedeva restava fermo sulla prua. Le misure della prima stesura sono state fermate e non contano. Scena aggiunta: parallele a 3 m.
 - Costante nuova: una lunghezza di scafo (ipotesi nostra). Valgono per tutte e due le barche; con la Deriva si misura a parte.
 
 ## Criteri (soglie: attese nostre, scritte prima di provare)
