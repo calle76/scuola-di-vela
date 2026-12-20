@@ -191,6 +191,6 @@ Ogni pezzo da solo (24w, 24c, 24a) si legge come diagnosi, non si promuove. **Se
 
 **Una domanda per Ale (solo di gusto, non tecnica):** R1 chiede che ogni barca, con 24 in acqua, si tocchi al più un quarto di volte in più che con 6. Dal vero una flotta grande si tocca un po' di più, ma non so dire quanto (nessuna fonte trovata). La soglia resta questa; se un giorno volessi accettare di più con flotte grandi, va deciso prima di vedere i risultati del giro.
 
-**Modello:** Opus. **Aspetta il via di Ale.**
+**Modello:** Opus. **Via di Ale, 21 dicembre: «Non guardiamo soglie guardiamo i risultati».** Quindi per i 24 si riportano i numeri, senza promuovere né bocciare; le soglie restano scritte qui come confronto. Nella copia la coda si chiama `k` (la `c` era già la linea di 35 m). Nella misura R4 conta ora solo le scuffie prima dell'arrivo, per tutti i casi, 6f compreso; E4 è `ferme` (rivali sotto 0,5 m/s per 10 s, dopo 30 s dal via, prima dell'arrivo). Revisore indipendente (21 dic, prima del giro): niente che falsi le misure; E5 si legge **6wka contro 6q** (6f non ha i turni né la stessa linea), quindi si aggiunge 6q; si lasca e si conta «lenti» solo fuori dalla poppa piena; la coda non guarda le barche scuffiate.
 
 **Costanti nuove (ipotesi nostre):** 11,7 m a barca (la densità di oggi), posti a ±80% della mezza linea (come oggi), riquadro di nascita largo 11,7 m a barca.

@@ -4,22 +4,23 @@
 import asyncio, collections, importlib.util, json, os, pathlib, random, re, shutil, sys
 QUI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(QUI)); from copia import ROOT, copia, gruppi, linea
 # caso = numero di barche + lettere: f 70 m, c 35 m, t 70 m coi turni; p in proporzione, q coi turni; e, coi turni e combinabili: l lati lunghi, b doppia boa di bolina, g partenze a gruppi
-def pezzi(k): m = re.fullmatch(r"(\d+)([fcpt]|q|[lbg]+)", k); return int(m[1]), m[2]
+def pezzi(k): m = re.fullmatch(r"(\d+)([fcpt]|q|[lbgwka]+)", k); return int(m[1]), m[2]
 def taglie(k): n, l = pezzi(k); return gruppi(n) if "g" in l else [n]
 def lunga(k): n, l = pezzi(k); return linea(max(taglie(k)), {"f": "fissa", "t": "fissa a turni", "c": "corta"}.get(l, "in proporzione"))
-def fai(k): n, l = pezzi(k); return copia(n, lunga(k), 0 if l in "fcp" else TURNI, LUNGHI if "l" in l else 1, "b" in l, taglie(k))
+def fai(k): n, l = pezzi(k); return copia(n, lunga(k), 0 if l in "fcp" else TURNI, LUNGHI if "l" in l else 1, "b" in l, taglie(k), "".join(x for x in l if x in "wka"))
 LUNGHI = 1.5; TURNI = 200   # q, t: come p e f, coi conti dei rivali a turno (copia.py)
 sp = importlib.util.spec_from_file_location("mrf", ROOT / "sperimentale/fiocco-f2/misura_rivali_fiocco.py"); mrf = importlib.util.module_from_spec(sp); sp.loader.exec_module(mrf); arg = mrf.arg; J = mrf.CORSA
 def c(a, b):
     global J
     assert J.count(a) == 1, (a, J.count(a)); J = J.replace(a, b)
-c("cd.value = '60'", "cd.value = 'PREP'"); c("let passi = 0, via = null;", "const CC = [], DOVE = [], ANT = [], rit = b => b.rit || 0; let passi = 0, via = null, anticipo = null;")
+c("cd.value = '60'", "cd.value = 'PREP'"); c("let passi = 0, via = null;", "const CC = [], DOVE = [], ANT = [], rit = b => b.rit || 0; let passi = 0, via = null, anticipo = null; const FER = [], FERN = [];")
 c("sv.run(dt, 1); passi++;", """sv.run(dt, 1); passi++; { const L = R.contLog || []; while (CC.length < L.length){ const q = L[CC.length]; const a = rit(R.boats[q.i]), z = rit(R.boats[q.j]); CC.push([+(q.t - Math.max(a, z)).toFixed(1), q.i, q.j, q.r, Math.max(R.boats[q.i].leg, R.boats[q.j].leg), q.dm > 999 ? null : Math.round(q.dm), a === z ? 0 : 1]); } }
-    riv.forEach((b, i) => { if (ANT[i] === undefined && R.t - rit(b) >= 0.2){ ANT[i] = b.ocs ? 1 : 0; anticipo = (anticipo || 0) + ANT[i]; } });""")
-c("return { n: riv.length,", "return { mioT: me.tLinea === undefined ? null : +me.tLinea.toFixed(1), miaColpa: (R.contLog || []).filter(q => q.g === 0).length, rinvii: riv.reduce((a, b) => a + (b.rinvioVia || 0), 0), ripos: riv.reduce((a, b) => a + (b.riposN || 0), 0), cc: CC, anticipo, nomi: new Set(riv.map(b => b.name)).size, linea: Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y), n: riv.length,")
+    riv.forEach((b, i) => { if (ANT[i] === undefined && R.t - rit(b) >= 0.2){ ANT[i] = b.ocs ? 1 : 0; anticipo = (anticipo || 0) + ANT[i]; } if (R.t - rit(b) > 30 && b.fin === null && !b.dnf && !b.S.capsized && b.S.u < 0.5){ FER[i] = (FER[i] || 0) + dt; if (FER[i] >= 10 && FER[i] - dt < 10) FERN[i] = (FERN[i] || 0) + 1; } else FER[i] = 0; });""")
+c("return { n: riv.length,", "return { ferme: FERN.reduce((a, v) => a + (v || 0), 0), lenti: riv.reduce((a, b) => a + (b.lento210 || 0), 0), mioT: me.tLinea === undefined ? null : +me.tLinea.toFixed(1), miaColpa: (R.contLog || []).filter(q => q.g === 0).length, rinvii: riv.reduce((a, b) => a + (b.rinvioVia || 0), 0), ripos: riv.reduce((a, b) => a + (b.riposN || 0), 0), cc: CC, anticipo, nomi: new Set(riv.map(b => b.name)).size, linea: Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y), n: riv.length,")
 c("linea: Math.hypot", "giornata, up: +R.up.toFixed(1), fuoriPorta: riv.reduce((a, b) => a + (b.fuoriPorta || 0), 0), porta: [0, 1].map(k => riv.reduce((a, b) => a + (b.boePorta || []).filter(q => q === k).length, 0)), linea: Math.hypot")
 if "--solo-via" not in sys.argv: c("R.t < 2400", "R.t < 3600 + Math.max(...R.boats.map(b => b.rit || 0))")   # coi lati lunghi e 6 nodi 40 minuti possono non bastare; uguale per tutti i casi
 J = J.replace("PREP", arg("--prep", "60"))
+c("if (b.S.capsized && !q.cap){", "if (b.S.capsized && !q.cap && b.fin === null){")   # 21 dic: R4 conta solo le scuffie prima dell'arrivo
 c("q.dove.push([+R.t.toFixed(0),", "q.dove.push([+(R.t - rit(b)).toFixed(0), b.gruppo || 0,")   # dove: tempo dal proprio via e gruppo
 TOGLI = ("pre", "regole", "via", "fuori") if "--dove" in sys.argv else ("dove", "pre", "regole", "via", "fuori")
 async def corri(a, z):

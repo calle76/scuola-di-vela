@@ -8,10 +8,10 @@ NUOVI += [(f"Barca{k}", f"numero {k}", "#%02X%02X%02X" % tuple(int(255 * v) for 
 PORTA_W, PORTA_M, INTERVALLO, GRUPPO = 40, 120, 300, 8   # doppia boa di bolina larga come il cancello (10 lunghezze); la boa si sceglie a 120 m; 5 minuti fra un via e l'altro; gruppi di 8 al piu' (120 m e 8: ipotesi nostre)
 def gruppi(n): g = -(-n // GRUPPO); return [n // g + (k < n % g) for k in range(g)]
 def linea(n, tipo): return 70.0 if tipo in ("fissa", "fissa a turni") else 35.0 if tipo == "corta" else A_BARCA * n
-def copia(n, metri, turni=0, lato=1, porta=False, taglie=None):   # metri: la linea del gruppo piu' grande; porta: doppia boa di bolina; taglie: partenze a gruppi
+def copia(n, metri, turni=0, lato=1, porta=False, taglie=None, giro=""):   # metri: la linea del gruppo piu' grande; porta: doppia boa di bolina; taglie: partenze a gruppi; giro: lettere w, k, a (24 barche con una partenza sola)
     d = _copia(n, metri, turni, lato, max(taglie or [n]))
-    if porta or (taglie and len(taglie) > 1):
-        f = d / 'js' / 'regate.js'; s = f.read_text(encoding='utf8'); s = doppia(s) if porta else s; s = a_gruppi(s, taglie, metri) if taglie and len(taglie) > 1 else s; f.write_text(s, encoding='utf8')
+    if porta or (taglie and len(taglie) > 1) or giro:
+        f = d / 'js' / 'regate.js'; s = f.read_text(encoding='utf8'); s = doppia(s) if porta else s; s = a_gruppi(s, taglie, metri) if taglie and len(taglie) > 1 else s; s = in_fila(s, giro) if giro else s; f.write_text(s, encoding='utf8')
     return d
 def _copia(n, metri, turni, lato, m):   # lato: quante volte piu' lunga la bolina sopra il cancello (tutte e due le boline e la poppa)
     d = pathlib.Path(tempfile.mkdtemp(prefix=f"v210_{n}_")); shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
@@ -98,3 +98,25 @@ def a_gruppi(s, taglie, metri):
       if (b.rit && prevT - b.rit < 0 && ora(b) >= 0 && toWF(b.S.x, b.S.y)[1] <= 0){ b.ocs = true; errDi(b).ocs++; }
       if (!b.me) stepAI(b, dt); raceLegs(b); }""")
     return _c(_c(s, "    if (R.t < R.torLim) return;\n", ""), "for (const b of R.boats) if (b.fin === null && !b.dnf){ b.dnf = true; if (b.me) toast(\"Finestra", "for (const b of R.boats) if (b.fin === null && !b.dnf && ora(b) >= R.torLim){ b.dnf = true; if (b.me) toast(\"Finestra")
+# ---- 24 barche con una partenza sola (docs/PROPOSTA-VOCE-210.md, 21 dic). w: chi e' all'esterno gira piu' largo, W_M m per ogni barca dentro di se' (piu' vicina alla boa, entro W_R m), al piu' W_N;
+# k: coda, entro 40 m dalla boa chi ha davanti (+-K_A gradi, 2 lunghezze) una barca dello stesso lato piu' vicina alla boa lasca; a: in acqua libera chi cede e non trova uno scarto con 2 lunghezze libere lasca.
+# Si lasca solo sopra U_MIN m/s (dalla 114, variante i: chi si piantava veniva urtato). Niente numeri a caso: a pari seme le regate restano confrontabili. Costanti: ipotesi nostre.
+W_M, W_R, W_N, K_A, U_MIN = 2.5, 20, 6, 30, 1.2
+def in_fila(s, giro):
+    s = _c(s, "  function targetOf(b){", f"""  function rOffW(b){{ /* voce 210 w */
+    const m = mkOf(b); if (!m) return b.rOff; const db = Math.hypot(b.S.x - m.x, b.S.y - m.y); if (db >= 40) return b.rOff; let n = 0;
+    for (const o of R.boats) if (o !== b && o.fin === null && !o.dnf && o.leg === b.leg && Math.hypot(o.S.x - b.S.x, o.S.y - b.S.y) < {W_R} && Math.hypot(o.S.x - m.x, o.S.y - m.y) < db) n++;
+    return b.rOff + {W_M} * Math.min({W_N}, n); }}
+  function coda210(b){{ /* voce 210 k */
+    const m = mkOf(b); if (!m) return false; const db = Math.hypot(b.S.x - m.x, b.S.y - m.y); if (db >= 40) return false;
+    return R.boats.some(o => o !== b && o.fin === null && !o.dnf && !o.S.capsized && o.leg === b.leg && Math.hypot(o.S.x - b.S.x, o.S.y - b.S.y) < 2 * LB && Math.abs(norm180(bearingTo(b.S, o.S) - b.S.h)) <= {K_A} && Math.hypot(o.S.x - m.x, o.S.y - m.y) < db); }}
+  function targetOf(b){{""")
+    if "w" in giro:
+        i = s.index("  function targetOf(b){"); j = s.index("  // ---- guida degli avversari ----", i); t = s[i:j]; assert t.count("o = b.rOff") == 2; s = s[:i] + t.replace("o = b.rOff", "o = rOffW(b)") + s[j:]
+    if "a" in giro:
+        s = _c(s, "    let best = null, bt = 1e9;\n", "    let best = null, bt = 1e9; b.stretto = false;\n")
+        s = _c(s, "    return scelta === null ? (addosso(desired) ? s.h : desired) : scelta;", "    b.stretto = devo && R.t >= 0 && lontano98 && meglio < 2 * L; /* voce 210 a */\n    return scelta === null ? (addosso(desired) ? s.h : desired) : scelta;")
+        s = _c(s, "    const ai = b.ai;\n    let desired, hold = false;\n", "    const ai = b.ai; b.stretto = false;\n    let desired, hold = false;\n")
+    lenti = (["(b.stretto && !hold)"] if "a" in giro else []) + (["(b.leg >= 1 && coda210(b))"] if "k" in giro else [])
+    if lenti: s = _c(s, "    if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata", f"    if (s.u > {U_MIN} && A <= 158 && ({' || '.join(lenti)})){{ sheet = 1; b.lento210 = (b.lento210 || 0) + 1; }} /* voce 210 */\n    if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata")
+    return s
