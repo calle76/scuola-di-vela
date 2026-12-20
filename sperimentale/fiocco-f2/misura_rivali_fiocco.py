@@ -4,7 +4,7 @@
 # --solo-via: si ferma 30 s dopo il via (solo contatti e scuffie della partenza; gli stessi della regata intera, perche' la simulazione e' la stessa fin li').
 # --set NOME=numero,...: cambia le manopole della guida (variabili «let» di js/regate.js) prima della regata; un nome che non c'e' ferma la misura.
 # Uso: python sperimentale/fiocco-f2/misura_rivali_fiocco.py --semi 1-30 [--vento 6,8,10,12,14] [--barche deriva,fiocco] [--senza-rotta] [--giri] [--tri] [--sei]
-#      python sperimentale/fiocco-f2/misura_rivali_fiocco.py --leggi a.txt ...     (RADICE=copia del gioco, BROWSER=firefox)
+#      python sperimentale/fiocco-f2/misura_rivali_fiocco.py --leggi a.txt ...   --uguali vecchio.txt nuovo.txt (F1: le regate della Deriva sono identiche?)     (RADICE=copia del gioco, BROWSER=firefox)
 import asyncio, json, os, pathlib, statistics, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]; GIOCO = pathlib.Path(os.environ.get("RADICE", ROOT))
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
@@ -28,7 +28,7 @@ SET = [c.split("=") for c in (arg("--set") or "").split(",") if c]
 CORSA = CORSA.replace("MANOPOLE", "".join(f"if (typeof {n} === 'undefined') throw new Error('manopola {n}'); {n} = {float(v)};" for n, v in SET)).replace("TMAX", "30" if "--solo-via" in sys.argv else "2400")
 async def corri(a, z):
     from playwright.async_api import async_playwright
-    venti = [int(v) for v in arg("--vento", "6,8,10,12,14").split(",")]; barche = arg("--barche", "deriva,fiocco").split(","); op = [f in sys.argv for f in ("--tri", "--giri", "--sei")]
+    venti = [int(v) for v in arg("--vento", "6,8,10,12,14").split(",")]; barche = arg("--barche", "deriva,fiocco").split(",") if "FIOCCO_UP" in (GIOCO / "js/regate.js").read_text() else ["deriva"]; op = [f in sys.argv for f in ("--tri", "--giri", "--sei")]
     async with async_playwright() as p:
         br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
         for s in range(a, z + 1):
@@ -57,6 +57,8 @@ def leggi(righe, dettagli=True):
             print(f"{n}: taglio mediano {statistics.median(tg):.1f} s, mai partiti {sum(t is None for x in V for t in x['taglio'])}, fuori linea {sum(x['fuori'] for x in V)}, boe dal lato sbagliato {sum(x['boeMale'] for x in V)}, squalificati {sum(x['dsq'] for x in V)}, scuffie del pilota {sum(x['scMio'] for x in V)}, ms a passo {statistics.median(x['msPasso'] for x in V):.3f}, regole {dict(Counter(r for x in V for r in x['regole']))}, scuffie per stato e lato {dict(Counter((d[2], d[1]) for x in V for d in x['dove']).most_common(8))}, andatura {dict(Counter(d[3] if isinstance(d[3], str) else d[3] // 30 * 30 for x in V for d in x['dove']))}")
     return es
 if __name__ == "__main__":
-    if "--leggi" in sys.argv: leggi([l for f in sys.argv[sys.argv.index("--leggi") + 1:] for l in open(f)])
-    elif "FIOCCO_UP" not in (GIOCO / "js/regate.js").read_text(): print("gioco senza le regate del Fiocco: niente da misurare")
+    if "--uguali" in sys.argv:
+        i = sys.argv.index("--uguali"); V, N = ({(x["seme"], x["tws"]): {k: v for k, v in x.items() if k != "msPasso"} for x in map(json.loads, (l for l in open(f) if l.startswith("{"))) if x["barca"] == "deriva"} for f in sys.argv[i + 1:i + 3])
+        K = sorted(set(V) & set(N)); d = [k for k in K if V[k] != N[k]]; print(f"F1 Deriva, regate in tutti e due i file {len(K)} (solo in uno {len(set(V) ^ set(N))}), diverse {len(d)} {d[:5]}")
+    elif "--leggi" in sys.argv: leggi([l for f in sys.argv[sys.argv.index("--leggi") + 1:] for l in open(f)])
     else: asyncio.run(corri(*(int(x) for x in arg("--semi").split("-"))))

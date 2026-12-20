@@ -1,3 +1,20 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 005d36d..eb98b73 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,12 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.61 — Fiocco (prova): regate contro i rivali con la barca a due (F2.2, 20 dicembre 2026)
++
++- **Nel menu del Fiocco, «Regata contro i rivali»:** lo stesso riquadro dell'allenamento (percorso, penalità, barche, vento, giornata, rivali), tutti con randa e fiocco. Record a parte; non tocca Deriva, torneo e carriera.
++- **I rivali:** stessa guida della Deriva. Misure della barca da 4,7 m, bolina 2° più larga, poppa a farfalla, fiocco regolato da soli. Prima del via aspettano più stretti al vento (35°) col fiocco mollato, si avvicinano a 4 nodi e cedono anche mentre scivolano.
++- **Barca a due:** scafo e disegno lunghi 4,7 m (prima era disegnata come la Deriva); in virata non scuffia più fra 45 e 60° per il solo cambio di lato (voce 200); la moviola mostra anche il fiocco.
++
+ ## 1.4.60 — Schermata della rotta ottimale: due schede, linee e tratti da scegliere (voce 206, 19 dicembre 2026)
+ 
+ - **Chiesta da Ale:** le tre linee si coprivano e il riquadro col testo copriva più di metà della mappa.
 diff --git a/js/avvio.js b/js/avvio.js
 index 859cef7..bae7f81 100644
 --- a/js/avvio.js
@@ -39,9 +56,18 @@ index ccdede4..88b9955 100644
 +  function fioccoRivale(S, C, info){ if (!S.fiocco) return; S.farfalla = true; C.jib = C.sheet > 0.9 ? 1 : fioccoAuto(Math.abs(info ? info.awa : 60)); }
    const passoBarca = (S, C, E, dt) => S.fiocco ? stepFiocco(S, C, E, dt) : step(S, C, E, dt);
 diff --git a/js/gioco.js b/js/gioco.js
-index 31faeb3..64b74ad 100644
+index 31faeb3..5b2585a 100644
 --- a/js/gioco.js
 +++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.60"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.61"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
 @@ -436,9 +436,9 @@
      const sotto = LV === "fiocco" ? "Il terzo livello, in prova: una deriva a due, con randa e fiocco." : LV === "deriva" ? "Il secondo livello, con la stessa barca: gareggiare e rivedere le tue regate." // col selettore dei livelli la frase lunga andava a capo
        : "Un simulatore per imparare a governare una deriva. Segui l'ordine numerato" + (LV === null ? " della Scuola" : "") + ", oppure apri qualsiasi voce.";
@@ -104,7 +130,7 @@ index fa90f80..bc88659 100644
      $("movPos").value = Math.round(1000 * riv.pos / Math.max(0.1, rivDur()));
      $("movT").textContent = rivTempo(T) + (riv.tagliata ? " (tenuti gli ultimi 60 minuti)" : "");
 diff --git a/js/regate.js b/js/regate.js
-index 9d8f165..bd98042 100644
+index 9d8f165..01abefa 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -159,6 +159,13 @@
@@ -115,8 +141,8 @@ index 9d8f165..bd98042 100644
 +     FIOCCO_FERMA: angolo dal vento per aspettare fermi; a 45-55 gradi, quelli della Deriva, col fiocco mollato la barca va ancora a 1-2 nodi. FIOCCO_PIANTA: la barca a due riparte
 +     da piu' stretta, la regola «piantata» comincia 10 gradi prima, quanto la differenza fra i due angoli morti (22 e 12) */
 +  /* FIOCCO_CEDE: nodi sopra i quali, prima del via, si cede anche mentre si scivola a vele mollate (la barca a due scivola per 20-40 m, la Deriva per 10). FIOCCO_PIANO: nodi
-+     oltre i quali in avvicinamento si molla la randa */
-+  let FIOCCO_CEDE = 99, FIOCCO_PIANO = 99;
++     oltre i quali in avvicinamento si molla la randa. Ipotesi nostre, scelte fra cinque varianti sui semi 1-30: contatti prima del via in 150 regate 63 -> 18 (Deriva 37) */
++  let FIOCCO_CEDE = 1.5, FIOCCO_PIANO = 4;
 +  const FIOCCO_UP = 2, FIOCCO_FERMA = 35, FIOCCO_PIANTA = 10, FIOCCO_ABBRIVO = 40; /* m dalla linea entro cui si simula dove ci si ferma (Deriva 20): arriva piu' veloce e scivola di piu' */
    function aiParams(level){
      const r = () => Math.random();
@@ -586,3 +612,73 @@ index 7604d39..18e1471 100644
    /* 1.3.13 (docs/PROPOSTA-COACH-2.md): una finestra è «affollata» solo con almeno COA_AFF_S secondi affollati su COA_FIN, e i primi COA_AFF_VIA secondi dopo il taglio della linea non contano
       (al via le barche sono insieme per forza); la frase delle virate vicino alla boa esce da COA_VIR virate. Ipotesi nostre, scelte sui semi 2601-2605 */
    const COA_AFF_S = 20, COA_AFF_VIA = 15, COA_VIR = 3;
+diff --git a/tests/collaudo_regata_fiocco.py b/tests/collaudo_regata_fiocco.py
+new file mode 100644
+index 0000000..5bdd6a7
+--- /dev/null
++++ b/tests/collaudo_regata_fiocco.py
+@@ -0,0 +1,52 @@
++# Regate del Fiocco contro i rivali (F2.2, docs/PROPOSTA-FIOCCO-F2.md). Soglie scritte prima di provarlo.
++#  B1 pagina ?prova senza #collaudo, coi clic: menu Fiocco, riquadro, regata: tutte le barche a due, misure da 4,7 m, riquadro e pannello a 1360x650 senza eccesso, nessun errore;
++#     nella pagina senza ?prova il livello Fiocco non c'e'
++#  B2 tre regate intere col pilota (8, 10 e 14 nodi): arrivano tutti i rivali; al via almeno 8 rivali su 9 dietro la linea (prima della correzione dell'attesa erano 3 su 9 nelle prime prove);
++#     il record va in «rf.», mai in «ra.», e «allenamento fatto» di Deriva non cambia
++#  B3 nella stessa pagina, dopo il Fiocco, l'allenamento di Deriva torna a 4,2 m, senza fiocco; e viceversa
++#  B4 contatti: due barche in fila coi centri a 4,55 m si toccano col Fiocco e non con la Deriva (controprova); a 4,85 m non si toccano nemmeno col Fiocco
++#  B5 scuffia (voce 200): a -50 gradi, dopo il cambio di lato, la barca a due non e' scuffiata, a -61 e a +61 si'; la Deriva a -50 si' (controprova)
++#  B6 moviola: il fiocco dei rivali si muove con la registrazione, e chiudendola lo stato torna quello di prima
++# Uso: python tests/collaudo_regata_fiocco.py   (BROWSER=firefox)
++import asyncio, os, pathlib, sys
++from playwright.async_api import async_playwright
++ROOT = pathlib.Path(os.environ.get("RADICE", pathlib.Path(__file__).resolve().parent.parent)); U = (ROOT / "index.html").as_uri(); ko = 0
++def chk(ok, t):
++    global ko; print(("OK   " if ok else "NO   ") + t, flush=True); ko += not ok
++ECC = "() => { const p = document.querySelector('.panel'); return [document.documentElement.scrollHeight - innerHeight, p.scrollHeight - p.clientHeight, document.getElementById('torDlg').scrollHeight - document.getElementById('torDlg').clientHeight]; }"
++SEME = "let s = SEME; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };"
++MIS = "const hl = b => { const h = b.S.h * Math.PI / 180, q = hullWorld(b.S).map(([x, y]) => x * Math.sin(h) - y * Math.cos(h)); return +(Math.max(...q) - Math.min(...q)).toFixed(2); };"  # lunghezza lungo la prua
++APRI = "const apri = (fio, tws) => { allSel.tri = allSel.giri = allSel.sei = false; allSel.chi = []; allFio = fio; allen = allNuovo(); allen.regate[0].tws = tws; openItem(['r', 'a']); };"
++async def main():
++    async with async_playwright() as p:
++        b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
++        async def pag(coda):
++            q = await b.new_page(viewport={"width": 1360, "height": 650}); q.errs = []; q.on("pageerror", lambda e: q.errs.append(str(e))); await q.goto(U + coda); await q.wait_for_timeout(400); return q
++        q = await pag(""); chk(await q.locator("#livSel [data-v=deriva]").count() == 1 and await q.locator("#livSel [data-v=fiocco]").count() == 0, "B1 senza ?prova il livello Fiocco non c'e'"); await q.close()
++        q = await pag("?prova"); await q.click("#livSel [data-v=fiocco]"); e0 = await q.evaluate(ECC); await q.click("#goAllF"); e1 = await q.evaluate(ECC); tit = await q.inner_text("#torTitle"); await q.click("#allGo"); await q.wait_for_timeout(300)
++        e2 = await q.evaluate(ECC); await q.click("#bGo"); await q.wait_for_timeout(1200); e3 = await q.evaluate(ECC)
++        r = await q.evaluate("() => {" + MIS + " return { f: R.boats.map(x => !!x.S.fiocco), l: R.boats.map(hl), LB, z: ZONA18, jib: document.getElementById('ctlJib').hidden }; }")
++        chk(tit == "Regata del Fiocco" and len(r["f"]) == 4 and all(r["f"]) and all(abs(x - 4.7) < 0.02 for x in r["l"]) and r["LB"] == 4.7 and abs(r["z"] - 14.1) < 1e-6 and not r["jib"], f"B1 {tit}: {r}")
++        chk(max(e0[:2] + e1 + e2[:2] + e3[:2]) <= 0 and not q.errs, f"B1 eccesso in pixel menu {e0[:2]}, riquadro {e1}, istruzioni {e2[:2]}, regata {e3[:2]}; errori {q.errs[:2]}"); await q.close()
++        arr = dietro = n = 0; rec = []; err = []; mov = None
++        for k, w in enumerate((8, 10, 14)):
++            q = await pag("?prova#collaudo"); r = await q.evaluate("([seme, w]) => {" + SEME.replace("SEME", "seme") + APRI + """ const sv = __sv, dt = 1 / 60; sv.fast(0); const cd = document.getElementById('cdSel'); cd.value = '60'; cd.dispatchEvent(new Event('change'));
++              progress.best = {}; delete progress.done.ra; apri(true, w); const R = sv.R, riv = R.boats.slice(1); let d = null, g = 0; while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf)){ if (R.boats[0].fin === null) sv.pilota(dt); sv.run(dt, 1); if (d === null && R.t >= 0) d = riv.filter(b => !b.ocs && toWF(b.S.x, b.S.y)[1] > 0).length; }
++              return { arr: riv.filter(b => b.fin !== null).length, d, best: Object.keys(progress.best), ra: !!progress.done.ra, t: R.boats.map(b => b.fin && Math.round(b.fin)), mia: R.boats[0].pp || 0 }; }""", [301 + k, w])
++            arr += r["arr"]; dietro += r["d"]; rec.append(r); err += q.errs
++            if k == 2:
++                mov = await q.evaluate("""() => { const b = R.boats[1], prima = [b.S.jibAng, b.S.latoV, b.S.farfallaOn, S.jibAng]; rivApri(); riv.playing = false; const A = new Set(), L = new Set(), F = new Set(); let uguali = true;
++                  for (let i = 0; i < riv.all.length; i += 50){ riv.pos = riv.all[i].t - riv.all[0].t; rivApplica(); A.add(Math.round(b.S.jibAng)); L.add(b.S.latoV); F.add(b.S.farfallaOn); if (Math.abs(b.S.jibAng - riv.all[i].b[1][11]) > 1e-9) uguali = false; } rivChiudi();
++                  return { angoli: A.size, lati: L.size, farfalla: F.size, uguali, torna: JSON.stringify(prima) === JSON.stringify([b.S.jibAng, b.S.latoV, b.S.farfallaOn, S.jibAng]) }; }""")
++                d = await q.evaluate("() => {" + MIS + APRI + """ const una = () => ({ LB, z: +ZONA18.toFixed(1), f: R.boats.some(b => b.S.fiocco), l: hl(R.boats[1]) }); apri(false, 10); const a = una(); apri(true, 10); const c = una(); return [a, c]; }""")
++                tocchi = await q.evaluate("() => {" + APRI + """ const o = []; for (const [fio, d] of [[true, 4.55], [false, 4.55], [true, 4.85]]){ apri(fio, 10); R.t = 5; R.boats.forEach((b, i) => { b.S.x = 200 * i; b.S.y = 300; b.S.h = 0; }); const A = R.boats[1].S, B = R.boats[2].S; B.x = A.x; B.y = A.y + d; R.contacts = {}; contacts(); o.push(Object.keys(R.contacts).length); } return o; }""")
++                sc = await q.evaluate("""() => [[true, -50], [true, -61], [true, 61], [true, 50], [false, -50], [false, -40]].map(([f, h]) => scuffiaOra(f ? { fiocco: true, latoV: 1, heel: h } : { heel: h }))""")
++                err += q.errs
++            await q.close()
++        chk(arr == 9, f"B2 rivali arrivati {arr} su 9, tempi {[x['t'] for x in rec]}"); chk(dietro >= 8, f"B2 rivali dietro la linea al via {dietro} su 9 (almeno 8)")
++        puliti = [x for x in rec if not x["mia"]]; chk(all(not x["ra"] and not any(c.startswith("ra.") for c in x["best"]) for x in rec) and puliti and all(x["best"] == ["rf.b4"] for x in puliti), f"B2 record {[x['best'] for x in rec]}, regate senza penalita' {len(puliti)}")
++        chk(d[0] == {"LB": 4.2, "z": 12.6, "f": False, "l": 4.2} and d[1] == {"LB": 4.7, "z": 14.1, "f": True, "l": 4.7}, f"B3 Deriva dopo il Fiocco e ritorno: {d}")
++        chk(tocchi == [1, 0, 0], f"B4 contatti a 4,55 m Fiocco, 4,55 m Deriva, 4,85 m Fiocco: {tocchi}")
++        chk(sc == [False, True, True, False, True, False], f"B5 scuffia Fiocco a -50, -61, +61, +50, Deriva a -50, -40: {sc}")
++        chk(mov["angoli"] >= 5 and mov["lati"] >= 2 and mov["farfalla"] == 2 and mov["uguali"] and mov["torna"], f"B6 moviola {mov}"); chk(not err, f"errori di pagina {err[:2]}"); await b.close()
++asyncio.run(main()); print("ESITO:", "OK" if not ko else f"FALLITO ({ko})"); sys.exit(1 if ko else 0)
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 5baf1e6..30b4f20 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -222,6 +222,7 @@ TESTS=(
+     "collaudo_velista.py (il velista passa da un lato all'altro, 1.4.43)|py|chiaro|0||collaudo_velista.py"
+     "collaudo_rotta_lenta.py (rotta ottimale mai più lenta della barca, 1.4.50)|py|chiaro|0||collaudo_rotta_lenta.py"
+     "collaudo_rotta_fiocco.py (rotta ottimale e layline della barca a due, 1.4.58)|py|chiaro|0||collaudo_rotta_fiocco.py"
++    "collaudo_regata_fiocco.py (regate del Fiocco contro i rivali, 1.4.61)|py|chiaro|0||collaudo_regata_fiocco.py"
+     "collaudo_rotta_pulsante.py (pulsante Rotta ottimale col calcolo a pezzi, 1.4.59)|py|chiaro|0||collaudo_rotta_pulsante.py"
+     "collaudo_rotta_schermata.py (schede, linee e tratti della rotta ottimale, 1.4.60)|py|chiaro|0||collaudo_rotta_schermata.py"
+     "collaudo_layline.py (torneo lungo, voce 66c)|py|chiaro|1||collaudo_layline.py --lungo"
