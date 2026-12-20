@@ -29,7 +29,7 @@ Una copia del gioco fatta al momento dallo strumento (`sperimentale/voce-210/`),
 
 ## Le misure
 
-- **A. Partenze** (decide per prima): da 60 s prima del via a 30 s dopo. 1500 per caso (semi 210001-210300, cinque venti da 6 a 14 nodi), Deriva e Fiocco, 6, 8, 10, 12 barche, due linee. Alcune anche con 3 minuti di preparazione.
+- **A. Partenze** (decide per prima): da 60 s prima del via a 30 s dopo. 1500 per caso (semi 210001-210300, cinque venti da 6 a 14 nodi), Deriva e Fiocco, 6, 8, 10, 12 barche, due linee. **Con 3 minuti di preparazione, come parte il gioco, e con 60 s: devono passare tutte e due.**
 - **B. Regate intere:** 300 per caso (semi 210301-210360).
 - **C. Conferma** del numero di barche scelto contro le 6, su semi mai guardati (da 210501).
 - **D. Tempo di calcolo** sul PC di Ale: simulazione, disegno e pannello, Chromium e Firefox.
@@ -46,6 +46,7 @@ Una copia del gioco fatta al momento dallo strumento (`sperimentale/voce-210/`),
 | P3 | Rivali che tagliano la linea entro 15 s dal via | non oltre 5 punti in meno |
 | P4 | Rivali oltre la linea al via (partenza anticipata) | non oltre 3 punti in più |
 | P5 | Contatti del giocatore (pilota) fino a 30 s dopo il via | non oltre +25% |
+| P6 | Il giocatore (pilota) taglia la linea entro 15 s | non oltre 10 punti in meno |
 | R1 | Contatti per barca in tutta la regata | non oltre +25% |
 | R2 | Contatti per barca in bolina; alle boe (a meno di 20 m) | non oltre +25%; non oltre +50% (sono pochi) |
 | R3 | Rivali arrivati | almeno 98% |
@@ -59,10 +60,14 @@ Una copia del gioco fatta al momento dallo strumento (`sperimentale/voce-210/`),
 
 **Come si legge:** ogni percentuale ha la sua fascia al 95% (ricampionando i semi). *Passa* se tutta la fascia sta sotto la soglia; *non passa* se la stima sta sopra; in mezzo è *non dimostrato*. Con meno di 20 contatti nelle 6 barche il confronto non si giudica. Dalle 1500 regate della 207: con 1500 partenze l'errore sui contatti prima del via è circa 7% (Deriva) e 11% (Fiocco); con 300 regate quello sul totale è 10-14%, sulle boe oltre il 30%: lì si può vedere solo un peggioramento grosso.
 
-**Regola per scegliere:** il numero più alto che passa P1-P5, R1-R4 e T1-T3 con la linea in proporzione, per ciascuna barca. V1 e V2 non bocciano: dicono quanto lavoro servirebbe.
+**Regola per scegliere:** il numero più alto che passa P1-P6, R1-R4 e T1-T3 con la linea in proporzione, per ciascuna barca. V1 e V2 non bocciano: dicono quanto lavoro servirebbe.
+
+**Se non passa tutto:** un *non dimostrato* si misura con più semi, non si promuove. Se nessun numero passa tutto, si dice quale criterio lo ferma e di quanto. Se il numero scelto cade nella conferma C, si scrive «non confermato» e non si ripiega sul numero sotto senza una conferma sua.
 
 **Controprove:** (1) con 6 barche e 70 m la copia deve dare regate identiche al gioco; (2) con 6 barche su 35 m P1 o P2 devono peggiorare, se no il metro non vede l'affollamento; (3) il tempo dello stesso codice misurato due volte deve essere uguale, e con un costo aggiunto deve salire.
 
 **Che cosa può andare storto senza che i criteri lo vedano:** pochi contatti perché i rivali restano lontani dalla linea (lo guarda P3); barche ferme una accanto all'altra; una linea lunga col vento diverso ai due capi. Il pilota guida come un rivale: un giocatore vero può toccarsi di più o di meno.
+
+**Revisore indipendente (20 dicembre, sullo strumento, prima di vedere i risultati; i primi tre giri sono stati annullati e rifatti).** Corretti: una distanza rimasta ferma (`X_RIPOS`, da dove chi scivola verso la boa torna indietro), ora in proporzione alla linea; la preparazione di 3 minuti, che mancava fra i casi che decidono; la soglia dei 20 contatti, che ne chiedeva 60; gli esiti di R3 e R4; il tempo del giocatore alla linea (P6). Da sapere: i posti d'attesa dei rivali non restano a 14 m ma scendono a 12,4, 11,7 e 11,2 m, quindi con la linea in proporzione la partenza è comunque un po' più fitta di oggi; chi parte in anticipo conta sia in P4 sia in P3.
 
 **Costanti nuove (ipotesi nostre):** 11,7 m a barca (la densità di oggi), posti a ±80% della mezza linea (come oggi), riquadro di nascita largo 11,7 m a barca.

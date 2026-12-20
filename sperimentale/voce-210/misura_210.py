@@ -11,7 +11,7 @@ def c(a, b):
 c("cd.value = '60'", "cd.value = 'PREP'"); c("let passi = 0, via = null;", "const CC = [], DOVE = []; let passi = 0, via = null, anticipo = null;")
 c("sv.run(dt, 1); passi++;", """sv.run(dt, 1); passi++; { const L = R.contLog || []; while (CC.length < L.length){ const q = L[CC.length]; CC.push([+q.t.toFixed(1), q.i, q.j, q.r, Math.max(R.boats[q.i].leg, R.boats[q.j].leg), q.dm > 999 ? null : Math.round(q.dm)]); } }
     if (anticipo === null && R.t >= 0.2) anticipo = riv.filter(b => b.ocs).length;""")
-c("return { n: riv.length,", "return { cc: CC, anticipo, nomi: new Set(riv.map(b => b.name)).size, linea: Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y), n: riv.length,")
+c("return { n: riv.length,", "return { mioT: me.tLinea === undefined ? null : +me.tLinea.toFixed(1), miaColpa: (R.contLog || []).filter(q => q.g === 0).length, rinvii: riv.reduce((a, b) => a + (b.rinvioVia || 0), 0), ripos: riv.reduce((a, b) => a + (b.riposN || 0), 0), cc: CC, anticipo, nomi: new Set(riv.map(b => b.name)).size, linea: Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y), n: riv.length,")
 J = J.replace("PREP", arg("--prep", "60"))
 TOGLI = ("dove", "pre", "regole", "via", "fuori")
 async def corri(a, z):
@@ -57,13 +57,16 @@ def leggi(file):
         for q in casi:
             g = G[b, q]; V = list(g.values()); n = V[0]["n"] + 1; tg = [t if t is not None else 1e9 for x in V for t in x["taglio"]]; nr = len(tg)
             print(f"\n{b} {q}: {n} barche, linea {V[0]['linea']:.0f} m, {len(V)} regate | entro 15 s dal via {sum(t <= 15 for t in tg) / nr:.1%}, entro 30 s {sum(t <= 30 for t in tg) / nr:.1%}, taglio mediano {sorted(tg)[nr // 2]:.1f} s; anticipo {sum(x['anticipo'] or 0 for x in V) / nr:.1%} | arrivati {sum(x['arr'] for x in V) / nr:.1%}, scuffie {100 * sum(x['sc'] for x in V) / nr:.2f} e boe dal lato sbagliato {100 * sum(x['boeMale'] for x in V) / nr:.2f} ogni 100 barche, ms a passo {sorted(x['msPasso'] for x in V)[len(V) // 2]:.3f}")
-            if q != "6f":   # P3 e P4: differenza in punti contro le 6 barche, con la fascia
-                for nome, val, so in (("P3 entro 15 s dal via", lambda x: sum(t is not None and t <= 15 for t in x["taglio"]), -5), ("P4 in anticipo", lambda x: x["anticipo"] or 0, 3)):
+            print(f"   giocatore: parte entro 15 s {sum(x['mioT'] is not None and x['mioT'] <= 15 for x in V) / len(V):.1%}, contatti per colpa sua a regata {sum(x['miaColpa'] for x in V) / len(V):.3f}; partenze rimandate di mezzo secondo, a rivale {sum(x['rinvii'] for x in V) / nr:.2f}; tornati al ritrovo {100 * sum(x['ripos'] for x in V) / nr:.1f}%")
+            if q != "6f":   # P3, P4, P6, R3, R4: differenza contro le 6 barche, in punti (ogni 100 barche), con la fascia
+                intere = any(x["arr"] for x in rif.values()); R34 = [("R4 scuffie", lambda x: x["sc"], 2), ("R4 boe dal lato sbagliato", lambda x: x["boeMale"], 2)]
+                if intere: L3 = sorted(100 * sum(x["arr"] for s in L for w in venti for x in [g[s, w]]) / (len(L) * len(venti) * (n - 1)) for venti in [sorted({k[1] for k in g})] for L in B); e3 = 100 * sum(x["arr"] for x in V) / nr; print(f"   {'R3 arrivati':26} {e3:.1f}% [{L3[25]:.1f}, {L3[974]:.1f}]  {'passa' if L3[25] >= 98 else 'NON PASSA' if e3 < 98 else 'non dimostrato'}")
+                for nome, val, so in [("P3 entro 15 s dal via", lambda x: sum(t is not None and t <= 15 for t in x["taglio"]), -5), ("P4 in anticipo", lambda x: x["anticipo"] or 0, 3), ("P6 giocatore entro 15 s", lambda x: x["mioT"] is not None and x["mioT"] <= 15, -10)] + (R34 if intere else []):
                     def quote(g):
                         d = collections.Counter()
                         for (s, _), x in g.items(): d[s] += val(x)
                         return d
-                    a, z = quote(rif), quote(g); per = len(V) // len(semi); dif = lambda L: 100 * (sum(z[s] for s in L) / (len(L) * per * (n - 1)) - sum(a[s] for s in L) / (len(L) * per * 5)); r = sorted(dif(L) for L in B); e, lo, hi = dif(semi), r[25], r[974]
+                    a, z = quote(rif), quote(g); per = len(V) // len(semi); mio = "giocatore" in nome; dif = lambda L: 100 * (sum(z[s] for s in L) / (len(L) * per * (1 if mio else n - 1)) - sum(a[s] for s in L) / (len(L) * per * (1 if mio else 5))); r = sorted(dif(L) for L in B); e, lo, hi = dif(semi), r[25], r[974]
                     ok, no = (lo >= so, e < so) if so < 0 else (hi <= so, e > so); print(f"   {nome:26} {e:+.1f} punti [{lo:+.1f}, {hi:+.1f}]  {'passa' if ok else 'NON PASSA' if no else 'non dimostrato'}")
             for nome, fa in FASI.items():
                 mio = "giocatore" in nome
@@ -77,7 +80,7 @@ def leggi(file):
                     u = sum(a[s] for s in L); v = sum(z[s] for s in L)
                     if u: r.append(100 * (v / u - 1))
                 r.sort(); e = 100 * (tz / ta - 1) if ta else float("nan"); lo, hi = (r[int(.025 * len(r))], r[int(.975 * len(r))]) if r else (0, 0); so = SOGLIA.get(nome)
-                esito = "" if so is None or q == "6f" else "SENZA RIFERIMENTO" if ta < 20 or len(r) < 1000 else "passa" if hi <= so else "NON PASSA" if e > so else "non dimostrato"
+                esito = "" if so is None or q == "6f" else "SENZA RIFERIMENTO" if sum(fa(c, 6) for x in rif.values() for c in x["cc"]) < 20 or len(r) < 1000 else "passa" if hi <= so else "NON PASSA" if e > so else "non dimostrato"
                 print(f"   {nome:26} per barca a regata {tz / len(V):.3f} (contatti {sum(fa(c, n) for x in V for c in x['cc'])})" + ("" if q == "6f" else f"  {e:+.0f}% [{lo:+.0f}, {hi:+.0f}]  {esito}"))
 if __name__ == "__main__":
     if "--leggi" in sys.argv: leggi(sys.argv[sys.argv.index("--leggi") + 1:])
