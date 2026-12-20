@@ -128,4 +128,10 @@
     finally { for (const k in FI_SALVA_B){ if (FI_SALVA_B[k] === undefined) delete BOAT[k]; else BOAT[k] = FI_SALVA_B[k]; } Object.assign(RUD2, FI_SALVA_R); delete C.fiocco; }
   }
   const luffBarca = S => S && S.fiocco ? FIOCCO.barca.luffA0 : BOAT.luffA0;
+  // ---- regate (F2.2, docs/PROPOSTA-FIOCCO-F2.md): misure della barca in gara, scuffia, fiocco dei rivali ----
+  const lungB = S => S && S.fiocco ? FIOCCO.barca.length : BOAT.length; // m, lunghezza della barca di S
+  /* la barca a due in virata cambia lato sottovento e lo sbandamento cambia segno (1.4.54): il limite e' lo stesso dalle due parti, se no fra 45 e 60 gradi scuffiava solo per il cambio di segno. La Deriva resta a +60 e -45 */
+  const scuffiaOra = S => S.heel > BOAT.capsizeAt || S.heel < (S.latoV ? -BOAT.capsizeAt : -45);
+  /* il fiocco dei rivali: automatico come l'aiuto del giocatore, a farfalla quando il vento apparente lo permette; con la randa mollata del tutto (attesa, freno) si molla anche lui: con l'automatico la barca non si fermava */
+  function fioccoRivale(S, C, info){ if (!S.fiocco) return; S.farfalla = true; C.jib = C.sheet > 0.9 ? 1 : fioccoAuto(Math.abs(info ? info.awa : 60)); }
   const passoBarca = (S, C, E, dt) => S.fiocco ? stepFiocco(S, C, E, dt) : step(S, C, E, dt);

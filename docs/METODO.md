@@ -485,3 +485,6 @@ Dividere il calcolo della rotta per non bloccare la pagina ha aperto due casi nu
 
 ## Dopo un ritocco si riguarda l'immagine (19 dicembre 2026, 1.4.60)
 Mettere i pulsanti della moviola su una riga ha allargato il riquadro fin sopra uno strumento: tutti i collaudi erano verdi, l'ha mostrato la foto. **Applicato:** ogni ritocco di grafica, anche di una riga, si chiude con una foto nuova; e il difetto visto diventa un controllo.
+
+## Prima di misurare si rileggono le decisioni (20 dicembre 2026, 1.4.61)
+I rivali del Fiocco sono stati tarati con 4 barche, ma «sempre sei» era deciso dal 14 dicembre: la conferma è stata rifatta. **Applicato:** prima di scrivere le condizioni di una misura, `grep` delle decisioni su barche, vento e percorso.

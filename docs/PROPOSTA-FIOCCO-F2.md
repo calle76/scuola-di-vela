@@ -105,7 +105,7 @@ F2.0, poi la voce 200, poi F2.1 e F2.2. **Serve il via di Ale** sull'insieme; le
 
 ## F2.2: rivali con la barca a due (20 dicembre 2026)
 
-**Modello.** Dal menu del Fiocco si apre lo stesso riquadro dell'allenamento («Regata del Fiocco»), con percorso, penalità, barche, vento e rivali da scegliere; record a parte. La guida dei rivali è quella della Deriva. Cambia solo questo:
+**Modello.** Dal menu del Fiocco si apre lo stesso riquadro dell'allenamento («Regata del Fiocco»), con percorso, penalità, vento e rivali da scegliere (sempre sei barche); record a parte. La guida dei rivali è quella della Deriva. Cambia solo questo:
 
 | Cosa | Numero | Da dove |
 | --- | --- | --- |
@@ -116,6 +116,24 @@ F2.0, poi la voce 200, poi F2.1 e F2.2. **Serve il via di Ale** sull'insieme; le
 | Attesa del via | a 35° dal vento invece di 45-55° | a 55° col fiocco mollato va ancora a 1-2 nodi |
 | Regola «piantata nel vento» | 10° prima | differenza fra i due angoli morti (22° e 12°) |
 | Simulazione di dove ci si ferma | da 40 m dalla linea invece di 20 | arriva più veloce; ipotesi nostra |
+| Avvicinamento al via | 4 nodi al massimo (`FIOCCO_PIANO`) | scelto fra cinque varianti, semi 1-30 |
+| Precedenze prima del via | si cede anche a vele mollate, sopra 1,5 nodi (`FIOCCO_CEDE`) | come sopra |
 | Limite di scuffia in virata (voce 200) | 60° dai due lati | prima, fra 45 e 60°, scuffiava per il solo cambio di segno |
 
+**Sei barche (Ale, 20 dic 2026: «le regate a 4 non ci saranno più»).** Scritto prima di avere i risultati della conferma a 4 barche: le regate del Fiocco si corrono sempre in 6. La conferma che decide è quella a 6 barche, semi **241-270** (mai usati), stessi venti e stesse soglie F1-F5, Deriva e Fiocco tutte e due con 6 barche; quella a 4 (semi 201-230), già partita, si riporta e basta. Le manopole della partenza sono state scelte con 4 barche (semi 1-30).
+
 **Metro:** `sperimentale/fiocco-f2/misura_rivali_fiocco.py`: la stessa regata (seme, vento, rivali) con le due barche, bastone lungo, 4 barche, penalità sul punteggio; il giocatore è guidato dal pilota. **Semi scritti prima:** 1-30 per scegliere, 201-230 per confermare, ognuno a 6, 8, 10, 12 e 14 nodi (150 regate a coppie). Le soglie sono quelle di F1-F5, qui sopra. F4 conta tutti i contatti; quelli fra soli rivali si riportano. Prima di scrivere questa riga erano state viste solo poche regate dei semi 1-5 (per far funzionare la partenza).
+
+### Esito della F2.2: F1-F5 passano (1.4.61)
+
+| Prova (Deriva / Fiocco) | Arrivati (F2) | Scuffie (F3) | Contatti (F4) | Distacco dalla rotta (F5) |
+| --- | --- | --- | --- | --- |
+| Prima stesura, 4 barche, semi 1-30 | 100 / 100% | 7 / 3 | 98 / 129, **non passa** (+32%) | 11,3 / 11,7% |
+| Stesura finale, 4 barche, semi 201-230 | 100 / 100% | 2 / 4, proprio sul limite | 95 / 47 | 11,9 / 12,1% |
+| **Stesura finale, 6 barche, semi 241-270 (decide)** | 99,9 / 100% | 5 / 5 | 245 / 159 | 10,8 / 11,7% |
+| Triangolo, giri, 6 barche, semi 231-240 (50 regate) | 98,8 / 99,2% | 3 / 5 | 58 / 53 | non misurato |
+
+- **Taratura:** le due manopole dell'avvicinamento sono state scelte proprio sui contatti prima del via (63 -> 18 in 150 regate), quindi la prova di F4 sono solo i semi mai guardati.
+- **F1:** Deriva identica in 350 regate su 350 (semi 201-270), e `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` uguali al riferimento.
+- **Revisione indipendente:** niente di grave. Da qui la prova con triangolo e giri e il controllo della scuffia dai due lati. Lo scatto temuto a 35 gradi non avviene: 0 casi su 400 000 conti.
+- **Non ricalcolate per 4,7 m:** le distanze della guida scritte in metri (posti al via, raggio alla boa, distanza a cui si guarda chi cede). Restano quelle della Deriva.

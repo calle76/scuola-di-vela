@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.61 — Fiocco (prova): regate contro i rivali con la barca a due (F2.2, 20 dicembre 2026)
+
+- **Nel menu del Fiocco, «Regata contro i rivali»:** lo stesso riquadro dell'allenamento (percorso, penalità, vento, giornata, rivali), sempre sei barche, tutte con randa e fiocco. Record a parte; non tocca Deriva, torneo e carriera.
+- **I rivali:** stessa guida della Deriva. Misure della barca da 4,7 m, bolina 2° più larga, poppa a farfalla, fiocco regolato da soli. Prima del via aspettano più stretti al vento (35°) col fiocco mollato, si avvicinano a 4 nodi e cedono anche mentre scivolano.
+- **Barca a due:** scafo e disegno lunghi 4,7 m (prima era disegnata come la Deriva); in virata non scuffia più fra 45 e 60° per il solo cambio di lato (voce 200); la moviola mostra anche il fiocco.
+- **Misure (150 regate a coppie, sei barche, semi 241-270, Deriva / Fiocco):** arrivati 99,9 / 100%, scuffie 5 / 5, contatti 245 / 159, distacco dalla rotta ottimale 10,8 / 11,7%. Deriva identica in 350 regate su 350 (e 100 su 100 in Firefox). Collaudo nuovo: `collaudo_regata_fiocco.py`.
+
 ## 1.4.60 — Schermata della rotta ottimale: due schede, linee e tratti da scegliere (voce 206, 19 dicembre 2026)
 
 - **Chiesta da Ale:** le tre linee si coprivano e il riquadro col testo copriva più di metà della mappa.

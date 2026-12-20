@@ -2,10 +2,11 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 19 dicembre 2026 (gioco pubblicato alla **1.4.60**, tag `v1.4.60`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 20 dicembre 2026 (gioco pubblicato alla **1.4.61**, tag `v1.4.61`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
+- **20 dic, 1.4.61 (F2.2):** nella prova, regate del Fiocco coi rivali, sempre sei barche; F1-F5 passano, revisore passato. **Prossima: voce 200, velocità persa in virata dal Fiocco.** Il pannello (198) quando Ale può guardare le bozze.
 - **19 dic, tutte passate dal revisore indipendente:** **1.4.48** (195 B: chi scansa resta esonerato per tutta l'accostata; rovesci a metà accostata −95%), **1.4.49** (Fiocco: la barra che dice quanto è cazzato o lascato), **1.4.50** (rotta ottimale mai più lenta della barca, boe sempre girate dal lato giusto; un criterio non passato, dichiarato).
 - **114, parte delle boe: chiusa senza entrare** (19 dic). Dieci varianti, nessuna passa; l'ultima, con chi cede che rallenta: zig-zag −55%, ma contatti alla boa da 14 a 25 su 150 regate (soglia 16). La guida alla boa resta quella di prima (`PROPOSTA-VOCE-114-BOE.md`, in fondo: cosa servirebbe per riaprirla).
 - **Regate di Massimo del 18 dic:** quattro secondi posti, nessun contatto; da lì la 1.4.50 e l'oss. 172.

@@ -555,6 +555,7 @@
   function drawBoat(){
     const t = simTime;
     ctx.save(); ctx.translate(S.x, S.y); ctx.rotate(S.h * D2R);
+    if (S.fiocco){ const k = lungB(S) / BOAT.length; ctx.scale(k, k); } /* F2.2: la barca a due e' lunga 4,7 m: tutto il disegno in scala, come lo scafo dei contatti */
     if (S.capsized){ drawCapsized(t); ctx.restore(); return; }
     const wv = waveTilt(S.x, S.y, S.h, S.u);
     ctx.scale(1 + wv.heave, 1 + wv.heave); // sulla cresta la barca è un filo più vicina

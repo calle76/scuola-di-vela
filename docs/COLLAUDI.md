@@ -369,4 +369,6 @@ Fatto sulle uscite del giro su GitHub della 1.2.24, nei due browser, prima del c
 
 **19 dicembre 2026, `collaudo_rotta_pulsante.py` (1.4.59, voce 199):** pulsante «Rotta ottimale» e tasto V col calcolo un lato per volta: percentuale scritta, doppio clic, risultato identico al calcolo tutto di seguito, regata lasciata a metà calcolo (altra regata, lezione), errore nel calcolo. `collaudo_coach`, `collaudo_rotta_leggibile` e `collaudo_rotta_assoluta` ora aspettano che la rotta si apra.
 
+**20 dicembre 2026, `collaudo_regata_fiocco.py` (1.4.61, F2.2):** regate del Fiocco coi rivali: menu e riquadro coi clic senza `#collaudo`, sei barche da 4,7 m, tre regate intere, record a parte, Deriva che torna a 4,2 m, contatti, scuffia dai due lati, moviola. Verde anche in Firefox.
+
 **19 dicembre 2026, `collaudo_rotta_schermata.py` (1.4.60, voce 206):** schede, linee e tratti della rotta ottimale: colori contati sulla schermata vera, tratti dentro la mappa, tempi della tabella, eccesso 0 px nel caso peggiore, colonna che torna com'era da tutte le uscite, spazio dopo un clic, finestre larghe 1250, 1000 e 800. `--foto` salva le immagini in `tests/output/`.

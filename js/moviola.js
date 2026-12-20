@@ -93,7 +93,7 @@
       if (riv.nm !== null && n > riv.nm) riv.manT.push([t, (S.tacks || 0) > riv.nt ? "virata" : "strambata"]); riv.nm = n; riv.nt = S.tacks || 0;
       if (riv.leg !== null && me.leg > riv.leg && riv.leg >= 1) riv.boeT.push(t); riv.leg = me.leg; }
     riv.acc += dt; if (riv.acc < RIV_DT && !ultimo && riv.all.length) return; riv.acc = 0;
-    const fr = { t, b: R.boats.map(b => { const s = b.S; return [s.x, s.y, s.h, s.heel, s.u, s.dispBoom, s.boom, s.boomSide, s.capsized ? 1 : 0, s.hike || 0]; }) };
+    const fr = { t, b: R.boats.map(b => { const s = b.S; return [s.x, s.y, s.h, s.heel, s.u, s.dispBoom, s.boom, s.boomSide, s.capsized ? 1 : 0, s.hike || 0].concat(s.fiocco ? [s.latoV || 0, s.jibAng, !!s.farfallaOn, s.collo ? s.colloLato : 0] : []); }) }; /* F2.2: la barca a due ha anche il lato sottovento e il fiocco */
     if (R.ombra) fr.c = [me.cop || 0, me.copDa ? R.boats.indexOf(me.copDa) : -1]; // 1.3.3 (docs/PROPOSTA-COACH.md): quanto vento toglie il cono al giocatore, e chi; solo lettura
     riv.all.push(fr);
     if (riv.all.length > RIV_MAX_F){ riv.all.shift(); riv.tagliata = true; }
@@ -152,6 +152,7 @@
       const p = a.b[k], q = b.b[k], s = bt.S, n = f < 0.5 ? p : q;
       s.x = L(p[0], q[0]); s.y = L(p[1], q[1]); s.h = p[8] !== q[8] ? n[2] : norm360(p[2] + norm180(q[2] - p[2]) * f); s.heel = L(p[3], q[3]); s.u = L(p[4], q[4]); // 1.2.22: alla scuffiata e alla raddrizzata la prua cambia di colpo, non si mescola (collaudo_moviola V1, 9,84° con la 1.2.21). 1.3.10: sbandamento e velocità erano finiti dentro questo commento dalla 1.2.22 (tests/controllo_commenti.py)
       s.dispBoom = L(p[5], q[5]); s.boom = L(p[6], q[6]); s.boomSide = n[7]; s.capsized = !!n[8]; s.hike = n[9];
+      if (s.fiocco){ s.latoV = n[10]; s.jibAng = n[11]; s.farfallaOn = n[12]; s.collo = !!n[13]; s.colloLato = n[13]; }
     });
     $("movPos").value = Math.round(1000 * riv.pos / Math.max(0.1, rivDur()));
     $("movT").textContent = rivTempo(T) + (riv.tagliata ? " (tenuti gli ultimi 60 minuti)" : "");

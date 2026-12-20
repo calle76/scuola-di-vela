@@ -312,7 +312,8 @@
   // Il peso in secondi di clou e boa è una stima (metri divisi per la velocità media, o virate per T_VIR): serve solo a ordinare, le frasi dicono i metri.
   // Costanti, ipotesi nostre (proposta, §Costanti): COA_N frasi, finestra del clou COA_FIN s, coperto da COA_COP di vento tolto per almeno COA_COP_S s,
   // perdita minima COA_MIN s, affollato entro COA_AFF m (3 lunghezze), anticipo del salto COA_ANT s, ritardo minimo al via COA_VIA s.
-  const COA_RIPARTI = 10, COA_N = 3, COA_FIN = 60, COA_COP = 0.1, COA_COP_S = 10, COA_MIN = 5, COA_AFF = 3 * BOAT.length, COA_ANT = 5, COA_VIA = 3;
+  let COA_AFF = 3 * BOAT.length; /* F2.2: la cambia misureBarca (regate.js) */
+  const COA_RIPARTI = 10, COA_N = 3, COA_FIN = 60, COA_COP = 0.1, COA_COP_S = 10, COA_MIN = 5, COA_ANT = 5, COA_VIA = 3;
   /* 1.3.13 (docs/PROPOSTA-COACH-2.md): una finestra è «affollata» solo con almeno COA_AFF_S secondi affollati su COA_FIN, e i primi COA_AFF_VIA secondi dopo il taglio della linea non contano
      (al via le barche sono insieme per forza); la frase delle virate vicino alla boa esce da COA_VIR virate. Ipotesi nostre, scelte sui semi 2601-2605 */
   const COA_AFF_S = 20, COA_AFF_VIA = 15, COA_VIR = 3;
