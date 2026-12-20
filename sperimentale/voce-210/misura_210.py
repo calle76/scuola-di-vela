@@ -1,25 +1,30 @@
 # Voce 210, misure A (partenze: --solo-via) e B (regate intere). Stessa regata dell'allenamento di sperimentale/fiocco-f2/misura_rivali_fiocco.py, con N barche (copia.py).
 # Uso: misura_210.py --semi 210001-210010 --casi 6f,8f,8p,10f,10p,12f,12p [--solo-via] [--prep 180] [--barche deriva,fiocco] [--vento 6,8,10,12,14]      f = 70 m, p = in proporzione, c = 35 m (controprova)
 #      misura_210.py --leggi a.txt ...       --neutra (controprova 1: copia a 6 barche contro gioco vero)
-import asyncio, collections, importlib.util, json, os, pathlib, random, shutil, sys
-QUI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(QUI)); from copia import ROOT, copia, linea
-TIPI = {"f": "fissa", "p": "in proporzione", "c": "corta", "q": "in proporzione a turni", "t": "fissa a turni", "l": "in proporzione a turni, lati lunghi"}; LUNGHI = 1.5; TURNI = 200   # q, t: come p e f, coi conti dei rivali a turno (copia.py)
+import asyncio, collections, importlib.util, json, os, pathlib, random, re, shutil, sys
+QUI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(QUI)); from copia import ROOT, copia, gruppi, linea
+# caso = numero di barche + lettere: f 70 m, c 35 m, t 70 m coi turni; p in proporzione, q coi turni; e, coi turni e combinabili: l lati lunghi, b doppia boa di bolina, g partenze a gruppi
+def pezzi(k): m = re.fullmatch(r"(\d+)([fcpt]|q|[lbg]+)", k); return int(m[1]), m[2]
+def taglie(k): n, l = pezzi(k); return gruppi(n) if "g" in l else [n]
+def lunga(k): n, l = pezzi(k); return linea(max(taglie(k)), {"f": "fissa", "t": "fissa a turni", "c": "corta"}.get(l, "in proporzione"))
+def fai(k): n, l = pezzi(k); return copia(n, lunga(k), 0 if l in "fcp" else TURNI, LUNGHI if "l" in l else 1, "b" in l, taglie(k))
+LUNGHI = 1.5; TURNI = 200   # q, t: come p e f, coi conti dei rivali a turno (copia.py)
 sp = importlib.util.spec_from_file_location("mrf", ROOT / "sperimentale/fiocco-f2/misura_rivali_fiocco.py"); mrf = importlib.util.module_from_spec(sp); sp.loader.exec_module(mrf); arg = mrf.arg; J = mrf.CORSA
 def c(a, b):
     global J
     assert J.count(a) == 1, (a, J.count(a)); J = J.replace(a, b)
-c("cd.value = '60'", "cd.value = 'PREP'"); c("let passi = 0, via = null;", "const CC = [], DOVE = []; let passi = 0, via = null, anticipo = null;")
-c("sv.run(dt, 1); passi++;", """sv.run(dt, 1); passi++; { const L = R.contLog || []; while (CC.length < L.length){ const q = L[CC.length]; CC.push([+q.t.toFixed(1), q.i, q.j, q.r, Math.max(R.boats[q.i].leg, R.boats[q.j].leg), q.dm > 999 ? null : Math.round(q.dm)]); } }
-    if (anticipo === null && R.t >= 0.2) anticipo = riv.filter(b => b.ocs).length;""")
+c("cd.value = '60'", "cd.value = 'PREP'"); c("let passi = 0, via = null;", "const CC = [], DOVE = [], ANT = [], rit = b => b.rit || 0; let passi = 0, via = null, anticipo = null;")
+c("sv.run(dt, 1); passi++;", """sv.run(dt, 1); passi++; { const L = R.contLog || []; while (CC.length < L.length){ const q = L[CC.length]; const a = rit(R.boats[q.i]), z = rit(R.boats[q.j]); CC.push([+(q.t - Math.max(a, z)).toFixed(1), q.i, q.j, q.r, Math.max(R.boats[q.i].leg, R.boats[q.j].leg), q.dm > 999 ? null : Math.round(q.dm), a === z ? 0 : 1]); } }
+    riv.forEach((b, i) => { if (ANT[i] === undefined && R.t - rit(b) >= 0.2){ ANT[i] = b.ocs ? 1 : 0; anticipo = (anticipo || 0) + ANT[i]; } });""")
 c("return { n: riv.length,", "return { mioT: me.tLinea === undefined ? null : +me.tLinea.toFixed(1), miaColpa: (R.contLog || []).filter(q => q.g === 0).length, rinvii: riv.reduce((a, b) => a + (b.rinvioVia || 0), 0), ripos: riv.reduce((a, b) => a + (b.riposN || 0), 0), cc: CC, anticipo, nomi: new Set(riv.map(b => b.name)).size, linea: Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y), n: riv.length,")
-c("linea: Math.hypot", "up: +R.up.toFixed(1), linea: Math.hypot")
-if "--solo-via" not in sys.argv: c("R.t < 2400", "R.t < 3600")   # coi lati lunghi e 6 nodi 40 minuti possono non bastare; uguale per tutti i casi
+c("linea: Math.hypot", "giornata, up: +R.up.toFixed(1), fuoriPorta: riv.reduce((a, b) => a + (b.fuoriPorta || 0), 0), porta: [0, 1].map(k => riv.reduce((a, b) => a + (b.boePorta || []).filter(q => q === k).length, 0)), linea: Math.hypot")
+if "--solo-via" not in sys.argv: c("R.t < 2400", "R.t < 3600 + Math.max(...R.boats.map(b => b.rit || 0))")   # coi lati lunghi e 6 nodi 40 minuti possono non bastare; uguale per tutti i casi
 J = J.replace("PREP", arg("--prep", "60"))
 TOGLI = ("dove", "pre", "regole", "via", "fuori")
 async def corri(a, z):
     from playwright.async_api import async_playwright
     venti = [int(v) for v in arg("--vento", "6,8,10,12,14").split(",")]; barche = arg("--barche", "deriva,fiocco").split(","); neutra = "--neutra" in sys.argv
-    casi = ["6f"] if neutra else arg("--casi").split(","); D = {k: copia(int(k[:-1]), linea(int(k[:-1]), TIPI[k[-1]]), TURNI if k[-1] in "qtl" else 0, LUNGHI if k[-1] == "l" else 1) for k in casi}; diverse = fatte = 0
+    casi = ["6f"] if neutra else arg("--casi").split(","); D = {k: fai(k) for k in casi}; diverse = fatte = 0
     if neutra: D = {"vero": ROOT, **D}
     async with async_playwright() as p:
         br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
@@ -33,7 +38,7 @@ async def corri(a, z):
                         r = await q.evaluate(J, [s, w, b == "fiocco", False, False, True, False]); await q.close()
                         if neutra: U[k] = {x: v for x, v in r.items() if x != "msPasso"}
                         else:
-                            assert r["n"] == int(k[:-1]) - 1 == r["nomi"], (k, r["n"], r["nomi"]); assert abs(r["linea"] - linea(r["n"] + 1, TIPI[k[-1]])) < .01
+                            assert r["n"] == pezzi(k)[0] - 1 == r["nomi"], (k, r["n"], r["nomi"]); assert abs(r["linea"] - lunga(k)) < .01
                             print(json.dumps({"seme": s, "tws": w, "barca": b, "caso": k, **{x: v for x, v in r.items() if x not in TOGLI}, "errori": errs[:2]}), flush=True)
                     if neutra: fatte += 1; diverse += U["vero"] != U["6f"]
         await br.close()
@@ -41,7 +46,7 @@ async def corri(a, z):
         if k != "vero": shutil.rmtree(d)
     if neutra: print(f"controprova 1: {fatte} regate, diverse dal gioco vero {diverse}"); sys.exit(bool(diverse) or not fatte)
 # ---- lettura: per barca = 2 x contatti / barche; fascia ricampionando i semi (stessi semi nei due casi)
-FASI = {"prima del via": lambda q, n: q[0] < 0, "0-30 s": lambda q, n: 0 <= q[0] <= 30, "del giocatore fino a 30 s": lambda q, n: q[0] <= 30 and q[1] == 0, "tutti": lambda q, n: True,
+FASI = {"prima del via": lambda q, n: q[0] < 0, "0-30 s": lambda q, n: 0 <= q[0] <= 30, "del giocatore fino a 30 s": lambda q, n: q[0] <= 30 and q[1] == 0, "tutti": lambda q, n: True, "fra gruppi diversi": lambda q, n: len(q) > 6 and q[6] == 1,
         "bolina (dopo 30 s)": lambda q, n: q[0] > 30 and q[4] in (0, 1, 4) and not (q[5] is not None and q[5] < 20), "alle boe": lambda q, n: q[0] > 30 and q[5] is not None and q[5] < 20, "altri lati": lambda q, n: q[0] > 30 and q[4] not in (0, 1, 4) and not (q[5] is not None and q[5] < 20)}
 SOGLIA = {"prima del via": 25, "0-30 s": 25, "del giocatore fino a 30 s": 25, "tutti": 25, "bolina (dopo 30 s)": 25, "alle boe": 50}
 def leggi(file):
@@ -52,14 +57,16 @@ def leggi(file):
         g[k] = x
     print(f"regate {len(X)}, errori di pagina {sum(bool(x['errori']) for x in X)}"); rnd = random.Random(210)
     for b in sorted({k[0] for k in G}):
-        casi = sorted((k[1] for k in G if k[0] == b), key=lambda k: (int(k[:-1]), k[-1])); rif = G[b, "6f"]
+        casi = sorted((k[1] for k in G if k[0] == b), key=pezzi); rif = G[b, "6f"]
         for q in casi:
             if set(G[b, q]) != set(rif): raise SystemExit(f"{b} {q}: regate diverse da 6f ({len(G[b, q])} e {len(rif)})")
         semi = sorted({k[0] for k in rif}); B = [[rnd.choice(semi) for _ in semi] for _ in range(1000)]
         for q in casi:
             g = G[b, q]; V = list(g.values()); n = V[0]["n"] + 1; tg = [t if t is not None else 1e9 for x in V for t in x["taglio"]]; nr = len(tg)
             print(f"\n{b} {q}: {n} barche, linea {V[0]['linea']:.0f} m, {len(V)} regate | entro 15 s dal via {sum(t <= 15 for t in tg) / nr:.1%}, entro 30 s {sum(t <= 30 for t in tg) / nr:.1%}, taglio mediano {sorted(tg)[nr // 2]:.1f} s; anticipo {sum(x['anticipo'] or 0 for x in V) / nr:.1%} | arrivati {sum(x['arr'] for x in V) / nr:.1%}, scuffie {100 * sum(x['sc'] for x in V) / nr:.2f} e boe dal lato sbagliato {100 * sum(x['boeMale'] for x in V) / nr:.2f} ogni 100 barche, ms a passo {sorted(x['msPasso'] for x in V)[len(V) // 2]:.3f}")
-            print(f"   giocatore: parte entro 15 s {sum(x['mioT'] is not None and x['mioT'] <= 15 for x in V) / len(V):.1%}, contatti per colpa sua a regata {sum(x['miaColpa'] for x in V) / len(V):.3f}; partenze rimandate di mezzo secondo, a rivale {sum(x['rinvii'] for x in V) / nr:.2f}; tornati al ritrovo {100 * sum(x['ripos'] for x in V) / nr:.1f}%")
+            print(f"   giocatore: parte entro 15 s {sum(x['mioT'] is not None and x['mioT'] <= 15 for x in V) / len(V):.1%}, contatti per colpa sua a regata {sum(x['miaColpa'] for x in V) / len(V):.3f}; partenze rimandate di mezzo secondo, a rivale {sum(x['rinvii'] for x in V) / nr:.2f}; tornati al ritrovo {100 * sum(x['ripos'] for x in V) / nr:.1f}%" + (f"; doppia boa: {sum(x['porta'][0] for x in V)} a sinistra, {sum(x['porta'][1] for x in V)} a destra, girate senza passare in mezzo {sum(x['fuoriPorta'] for x in V)}, G1 {100 * sum(x['fuoriPorta'] for x in V) / sum(sum(x['porta']) for x in V):.1f}% {'passa' if sum(x['fuoriPorta'] for x in V) <= .02 * sum(sum(x['porta']) for x in V) else 'NON PASSA'}" if V[0].get("porta") and sum(V[0]["porta"]) else ""))
+            if "giornata" in V[0]:   # revisore: col vento che gira la linea dei gruppi dopo il primo resta storta; dal vero il comitato la riallineerebbe
+                pb = lambda W: sum(2 * len(x["cc"]) / n for x in W) / len(W) if W else float("nan"); gi = [x for x in V if x["giornata"] == "gira"]; no = [x for x in V if x["giornata"] != "gira"]; print(f"   contatti per barca in tutto: col vento che gira {pb(gi):.3f} ({len(gi)} regate), senza {pb(no):.3f} ({len(no)})")
             if q != "6f":   # P3, P4, P6, R3, R4: differenza contro le 6 barche, in punti (ogni 100 barche), con la fascia
                 intere = any(x["arr"] for x in rif.values()); R34 = [("R4 scuffie", lambda x: x["sc"], 2), ("R4 boe dal lato sbagliato", lambda x: x["boeMale"], 2)]
                 if intere: L3 = sorted(100 * sum(x["arr"] for s in L for w in venti for x in [g[s, w]]) / (len(L) * len(venti) * (n - 1)) for venti in [sorted({k[1] for k in g})] for L in B); e3 = 100 * sum(x["arr"] for x in V) / nr; print(f"   {'R3 arrivati':26} {e3:.1f}% [{L3[25]:.1f}, {L3[974]:.1f}]  {'passa' if L3[25] >= 98 else 'NON PASSA' if e3 < 98 else 'non dimostrato'}")

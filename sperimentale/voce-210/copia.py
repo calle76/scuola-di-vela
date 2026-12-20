@@ -1,12 +1,19 @@
 # Voce 210 (docs/PROPOSTA-VOCE-210.md): copia del gioco con N barche e una linea lunga LINEA metri. Il gioco vero non si tocca.
 # Ogni sostituzione deve trovare il suo testo una volta sola, se no si ferma. Con 6 barche e 70 m la copia gioca regate identiche al gioco.
-import colorsys, pathlib, shutil, tempfile
+import colorsys, pathlib, re, shutil, tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 A_BARCA = 70 / 6   # metri di linea a barca oggi
 NUOVI = [("Arancio", "arancione", "#E07A1F"), ("Gialla", "gialla", "#B89B00"), ("Rosa", "rosa", "#D6589A"), ("Turchese", "turchese", "#1BA3A8"), ("Marrone", "marrone", "#7A4A21"), ("Nera", "nera", "#15181B")]
-NUOVI += [(f"Barca{k}", f"numero {k}", "#%02X%02X%02X" % tuple(int(255 * v) for v in colorsys.hsv_to_rgb(k * .37 % 1, .8, .5))) for k in range(13, 25)]   # oltre le 12: colori qualunque, conta solo la partenza
+NUOVI += [(f"Barca{k}", f"numero {k}", "#%02X%02X%02X" % tuple(int(255 * v) for v in colorsys.hsv_to_rgb(k * .37 % 1, .8, .5))) for k in range(13, 33)]   # oltre le 12: colori qualunque, conta solo il traffico
+PORTA_W, PORTA_M, INTERVALLO, GRUPPO = 40, 120, 300, 8   # doppia boa di bolina larga come il cancello (10 lunghezze); la boa si sceglie a 120 m; 5 minuti fra un via e l'altro; gruppi di 8 al piu' (120 m e 8: ipotesi nostre)
+def gruppi(n): g = -(-n // GRUPPO); return [n // g + (k < n % g) for k in range(g)]
 def linea(n, tipo): return 70.0 if tipo in ("fissa", "fissa a turni") else 35.0 if tipo == "corta" else A_BARCA * n
-def copia(n, metri, turni=0, lato=1):   # lato: quante volte piu' lunga la bolina sopra il cancello (tutte e due le boline e la poppa)
+def copia(n, metri, turni=0, lato=1, porta=False, taglie=None):   # metri: la linea del gruppo piu' grande; porta: doppia boa di bolina; taglie: partenze a gruppi
+    d = _copia(n, metri, turni, lato, max(taglie or [n]))
+    if porta or (taglie and len(taglie) > 1):
+        f = d / 'js' / 'regate.js'; s = f.read_text(encoding='utf8'); s = doppia(s) if porta else s; s = a_gruppi(s, taglie, metri) if taglie and len(taglie) > 1 else s; f.write_text(s, encoding='utf8')
+    return d
+def _copia(n, metri, turni, lato, m):   # lato: quante volte piu' lunga la bolina sopra il cancello (tutte e due le boline e la poppa)
     d = pathlib.Path(tempfile.mkdtemp(prefix=f"v210_{n}_")); shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
     for x in ROOT.iterdir():   # caratteri e immagini, se ci sono
         if x.is_dir() and x.name in ("font", "fonts", "img", "immagini", "assets"): (d / x.name).symlink_to(x)
@@ -15,7 +22,7 @@ def copia(n, metri, turni=0, lato=1):   # lato: quante volte piu' lunga la bolin
         nonlocal s
         if s.count(a) != 1: raise SystemExit(f"sostituzione: {s.count(a)} volte: {a[:70]}")
         s = s.replace(a, b)
-    av, h, xh = n - 1, metri / 2, 35 * n / 6; passo = 0.8 * metri / (av - 1)
+    av, h, xh = n - 1, metri / 2, 35 * m / 6; passo = 0.8 * metri / (m - 2)
     c("const LINE_HALF = 35,", f"const LINE_HALF = {h!r},")
     c('sailor: "#555B63" }\n  ];', 'sailor: "#555B63" }' + "".join(f',\n    {{ name: "{a}", hull: "#E6E6E6", sail: "#EFEFEF", sailor: "{z}" }}' for a, _, z in NUOVI) + "\n  ];")
     c('"viola", "grigia"];', '"viola", "grigia", ' + ", ".join(f'"{b}"' for _, b, _ in NUOVI) + "];")
@@ -23,7 +30,7 @@ def copia(n, metri, turni=0, lato=1):   # lato: quante volte piu' lunga la bolin
     c("x: -35 + Math.floor(k / 2) * (70 / ", f"x: -{xh!r} + Math.floor(k / 2) * ({2 * xh!r} / ")
     c("nAv > 3 ? [-28, -14, 0, 14, 28].slice(0, nAv)", f"nAv > 3 ? Array.from({{ length: nAv }}, (_, k) => {-0.4 * metri!r} + k * {passo!r})")
     c("passo = nAv > 3 ? 14 : 24", f"passo = nAv > 3 ? {passo!r} : 24")
-    c("const pool = RIVALI_ZONALE.map(r => r[0]); return", "const pool = RIVALI_ZONALE.map(r => r[0]); if (n === 11) pool.push(RIVALI_NAZIONALE[Math.floor(Math.random() * 10)][0]); else if (n > 11) pool.push(...RIVALI_NAZIONALE.map(r => r[0])); if (n > 20) pool.push(...RIVALI_ZONALE.map(r => r[0] + ' 2')); return")
+    c("const pool = RIVALI_ZONALE.map(r => r[0]); return", "const pool = RIVALI_ZONALE.map(r => r[0]); if (n === 11) pool.push(RIVALI_NAZIONALE[Math.floor(Math.random() * 10)][0]); else if (n > 11) pool.push(...RIVALI_NAZIONALE.map(r => r[0])); if (n > 20) pool.push(...RIVALI_ZONALE.map(r => r[0] + ' 2')); if (n > 30) pool.push(...RIVALI_NAZIONALE.map(r => r[0] + ' 2')); return")
     c("let X_RIPOS = -25,", f"let X_RIPOS = {-25 * h / 35!r},")   # revisore, 20 dic: restava a -25 m anche con la linea lunga
     if n > 21:   # oltre 20 rivali i nomi finiscono: una seconda copia degli zonali, con le stesse doti
         c("  function rivaleTr(nome){\n", '  function rivaleTr(nome){ nome = nome.replace(/ 2$/, "");\n')
@@ -45,3 +52,49 @@ def copia(n, metri, turni=0, lato=1):   # lato: quante volte piu' lunga la bolin
         c("  function aiControl(b, dt){\n", "  function aiControl(b, dt){\n    turni();\n")
     if lato != 1: c("CANC_G + latoLA2(g.tws)", f"CANC_G + {lato!r} * latoLA2(g.tws)")
     c("allSel.sei || allFio ? 5 : AV_N", str(av)); f.write_text(s, encoding="utf8"); return d
+
+def _c(s, a, b):
+    if s.count(a) != 1: raise SystemExit(f"sostituzione: {s.count(a)} volte: {a[:70]}")
+    return s.replace(a, b)
+# ---- doppia boa di bolina: due boe in alto larghe PORTA_W; si passa in mezzo dal basso e se ne gira una (la sinistra a sinistra, la destra a dritta). Senza boa di disimpegno: i lati 2 e 5 si saltano.
+# La guida e' quella di oggi per la boa sinistra, specchiata per la destra. A PORTA_M metri ogni barca prende la boa del proprio lato del campo, o l'altra se sulla propria ce ne sono gia' due in piu'.
+def doppia(s):
+    s = _c(s, "    campoApri(); /* 1.4.12", f"""    if (R.canc){{ R.porta = [-1, 1].map(q => {{ const [x, y] = fromWF(q * {PORTA_W / 2}, -up); return {{ x, y, out: env.twd, sb: q > 0 }}; }}); }}
+    campoApri(); /* 1.4.12""")
+    s = _c(s, "  function mkOf(b){ const m = R.marks[b.leg - 1];", """  const suPorta = b => !!R.porta && (b.leg === 1 || b.leg === 4);
+  function portaScelta(b){ const wx = toWF(b.S.x, b.S.y)[0], k = wx > 0 ? 0 : 1, n = [0, 0]; for (const o of R.boats) if (o !== b && o.fin === null && !o.dnf && suPorta(o) && o.bk !== undefined) n[o.bk]++; return n[k] - n[1 - k] >= 2 ? 1 - k : k; }
+  function mkOf(b){ if (suPorta(b)) return R.porta[b.bk !== undefined ? b.bk : toWF(b.S.x, b.S.y)[0] > 0 ? 1 : 0]; const m = R.marks[b.leg - 1];""")
+    s = _c(s, "      const gm = R.marks[b.leg - 1];\n      if (gm.g){ /* voce 176 B: al cancello si punta", f"""      const gm = R.marks[b.leg - 1], bp = suPorta(b);
+      if (bp && b.bk === undefined){{ if (Math.hypot(b.S.x - gm.x, b.S.y - gm.y) < {PORTA_M}) b.bk = portaScelta(b); else return {{ x: gm.x, y: gm.y, kind: "mark" }}; }}
+      const sp = bp && b.bk ? -1 : 1, bx0 = bp ? (b.bk ? {PORTA_W / 2} : {-PORTA_W / 2}) : 0;
+      if (gm.g){{ /* voce 176 B: al cancello si punta""")
+    s = _c(s, "      const [wx, wy] = toWF(b.S.x, b.S.y), o = b.rOff, due = b.leg === 2", "      const [wx0, wy] = toWF(b.S.x, b.S.y), wx = sp * (wx0 - bx0), o = b.rOff, due = b.leg === 2")
+    s = _c(s, "wx > 0 && norm180(b.S.h - windOf(b)) < 0 &&", "wx > 0 && sp * norm180(b.S.h - windOf(b)) < 0 &&")
+    s = _c(s, "const hh = (windOf(b) - b.ai.up - 3) * D2R;", "const hh = (windOf(b) - sp * (b.ai.up + 3)) * D2R;")
+    a = 'b.p2 = true; } // 1.2.27'; i = s.index(a); t = 'const [x, y] = fromWF(P[b.rp || 0][0], P[b.rp || 0][1]);'; j = s.index(t, i); s = s[:j] + 'const [x, y] = fromWF(bx0 + sp * P[b.rp || 0][0], P[b.rp || 0][1]);' + s[j + len(t):]
+    s = _c(s, "      const k = roundCheck(b, s.x, s.y, R.marks[b.leg - 1]), ultima", f"""      const bp = suPorta(b), mB = bp ? mkOf(b) : R.marks[b.leg - 1]; let k = 0;
+      if (bp && prev > -R.up && wy <= -R.up && Math.abs(wx) < {PORTA_W / 2}) b.inPorta = true;
+      if (!bp) k = roundCheck(b, s.x, s.y, mB);
+      else if (b.bk !== undefined){{ if (mB.sb){{ b.rnd = -(b.rnd || 0); k = -roundCheck(b, s.x, s.y, mB); b.rnd = -b.rnd; }} else k = roundCheck(b, s.x, s.y, mB); }}
+      const ultima""")
+    s = _c(s, "        if (b.leg === 1) b.tBoa1 = R.t;", "        if (b.leg === 1) b.tBoa1 = R.t; if (bp){ b.boePorta = (b.boePorta || []).concat(b.bk); if (!b.inPorta) b.fuoriPorta = (b.fuoriPorta || 0) + 1; b.inPorta = false; b.bk = undefined; b.leg++; }")
+    return _c(s, "  function boaConta(out, k){ const m = R.marks[k];", "  function boaConta(out, k){ if (R.porta && k % 3 === 0){ out.push(['b0', R.porta[0], BOA_R], ['b1', R.porta[1], BOA_R]); return; } if (R.porta && k % 3 === 1) return; const m = R.marks[k];")
+# ---- partenze a gruppi: stessa linea (lunga per il gruppo piu' grande), un via ogni INTERVALLO secondi. Il tempo che conta per partire e' ora(b), quello del proprio gruppo; gli altri conti restano sul tempo della regata.
+# Fino a un minuto (R.cd) dal proprio via il gruppo sta fermo fuori dal campo (400 m sotto la linea per gruppo), poi compare ai posti di oggi: dal vero aspetterebbe fuori dalla zona di partenza. Il giocatore e' nel primo gruppo.
+def a_gruppi(s, taglie, metri):
+    s = _c(s, "const spots = startSpots(liv === \"nessuno\" ? 1 : 1 + nAv, cd);", f"const GR = {taglie!r}, GRK = GR.flatMap((z, g) => Array(z).fill(g)), spots = GR.flatMap(z => startSpots(z, cd));")
+    i = s.index("    const slots = (nAv > 3 ?"); j = s.index("\n", i)
+    s = s[:i] + f"    const slots = GR.flatMap((z, g) => {{ const q = g ? z : z - 1; return Array.from({{ length: q }}, (_, k) => {-0.4 * metri!r} + k * {0.8 * metri!r} / (q - 1)).sort(() => Math.random() - 0.5); }});" + s[j:]
+    s = _c(s, "      R.boats.push(b);\n    });", f"""      b.gruppo = GRK[k + 1]; b.rit = b.gruppo * {INTERVALLO}; if (b.rit){{ b.casa = [bs.x, bs.y]; [bs.x, bs.y] = fromWF(spot.x, spot.y + 400 * b.gruppo); }}
+      R.boats.push(b);
+    }});""")
+    s = _c(s, "  function targetOf(b){", "  const ora = b => R.t - (b.rit || 0); /* il tempo del proprio via */\n  function targetOf(b){")
+    def ore(s, da, a):
+        i = s.index(da); j = s.index(a, i); t = s[i:j]; t, n1 = re.subn(r"-R\.t\b", "-ora(b)", t); t, n2 = re.subn(r"(?<![-\w])R\.t (<|>=|>) (?=-?\d|-FUORI_T)", r"ora(b) \1 ", t); assert n1 + n2, da; return s[:i] + t + s[j:]
+    s = ore(s, "  function targetOf(b){", "  // avversari: tre punti"); s = ore(s, "  function aiControl(b, dt){", "  // prua d'attesa rispetto al vento"); s = ore(s, "  function raceLegs(b){", "  // ---- sagoma degli scafi")
+    s = _c(s, "b.tLinea = R.t;", "b.tLinea = ora(b);"); s = _c(s, "b.fin = R.t + b.pen;", "b.fin = ora(b) + b.pen;")
+    s = _c(s, "    for (const b of R.boats){ if (!b.me) stepAI(b, dt); raceLegs(b); }", """    for (const b of R.boats){
+      if (b.casa){ if (ora(b) < -R.cd) continue; [b.S.x, b.S.y] = b.casa; b.casa = null; b.prevWY = toWF(b.S.x, b.S.y)[1]; }
+      if (b.rit && prevT - b.rit < 0 && ora(b) >= 0 && toWF(b.S.x, b.S.y)[1] <= 0){ b.ocs = true; errDi(b).ocs++; }
+      if (!b.me) stepAI(b, dt); raceLegs(b); }""")
+    return _c(_c(s, "    if (R.t < R.torLim) return;\n", ""), "for (const b of R.boats) if (b.fin === null && !b.dnf){ b.dnf = true; if (b.me) toast(\"Finestra", "for (const b of R.boats) if (b.fin === null && !b.dnf && ora(b) >= R.torLim){ b.dnf = true; if (b.me) toast(\"Finestra")

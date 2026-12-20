@@ -85,6 +85,20 @@ Un seme solo, 3600 passi per caso; il freno termico ha fatto 4 pause e i massimi
 
 **Lati più lunghi (scritto il 20 dicembre, prima di vedere qualunque regata coi lati lunghi; nasce dalle regate intere, dove i contatti crescono alla prima boa e nella poppa).** Casi `8l, 10l, 12l, 16l`: come `q`, con la bolina sopra il cancello lunga 1,5 volte (720 m invece di 480; 540 e 660 a 6 e 7 nodi). 1,5 è un'ipotesi nostra: abbastanza da vedere un effetto, se c'è. Confronto coi lati di oggi (`8q, 12q`) sugli stessi semi, mai guardati: 210401-210440, venti 6, 10 e 14, 120 regate per caso. Il rimedio **funziona** se i contatti per barca alle boe e in tutta la regata scendono di almeno il 20% in `12l` contro `12q`, per tutte e due le barche; un numero di barche **passa** solo con gli stessi R1-R4 di prima, contro le 6 di oggi. Da sapere: una regata più lunga dà più tempo per toccarsi, quindi il totale può anche salire; la regata durerebbe circa una volta e mezza.
 
+**Soluzioni per il traffico (Ale, 20 dicembre: doppia boa di bolina, partenze a gruppi, ibride «se sono ufficiali», e il limite fino a 28-32 barche; scritto prima di vedere le regate che decidono).**
+
+| Lettera | Che cosa | Fonte |
+| --- | --- | --- |
+| `l` | Lati lunghi una volta e mezza | Politiche di World Sailing 2024, 5.1 (primo lato più lungo possibile); D. Rose, Sailing World, 10 maggio 2002 (più la flotta è grande, più lungo il primo lato) |
+| `g` | Partenze a gruppi di 8 al più, un via ogni 5 minuti, stessa linea | Manuale di World Sailing 2019, J.2 e J.4 (gruppi contro l'affollamento alla partenza e alle boe; al massimo quattro gruppi, detto per il trapezio); regola 26 (avviso 5 minuti prima del via). 8 a gruppo è un'ipotesi nostra |
+| `b` | Doppia boa di bolina, larga 40 m come il cancello; niente boa di disimpegno | Il regolamento definisce il cancello senza dire dove sta, ma **nel manuale e nelle politiche di World Sailing quello di bolina non l'abbiamo trovato**: possibile, non standard |
+
+Le lettere si sommano (`24bg`, `32lbg`). Nella copia i gruppi che aspettano stanno fermi fuori dal campo fino a un minuto dal loro via, e il giocatore è sempre nel primo gruppo: l'attesa vera non è simulata. I tempi di ogni barca contano dal proprio via.
+
+**Primo giro, per cercare la zona (corretto dopo il revisore, prima di lanciarlo):** semi mai guardati 210901-210912, venti 6, 10 e 14, 36 regate per caso e per barca. Casi: 6 e 8 di confronto, 16 e 24 con `b` e con `g`, 20 e 28 con `g`, 24 con `bg` e `lbg`, 32 con `g`, `bg` e `lbg`. Con cosi' poche regate si guardano solo R1, R3, R4 e **G1** (barche che girano la doppia boa senza passarci in mezzo: non oltre il 2% dei giri), come stima e non come promozione; alle boe conta il valore assoluto contro `16q`, `20q` e `24q` del giro 50651488744, non la percentuale. Chi sta sotto +25% in R1, o ci va vicino, si conferma su altri semi con almeno 120 regate per barca e tutte le soglie. Se piu' soluzioni passano si sceglie la piu' semplice: prima `g`, poi `b`, poi le somme.
+
+**Revisore indipendente (20 dicembre, sul codice delle soluzioni, prima del giro): nessun errore che falsi i conti.** Aggiunti: la giornata di vento nei risultati, perche' col vento che gira (una regata su quattro) i gruppi dopo il primo partono con la linea storta fino a 25 gradi, mentre dal vero il comitato la riallineerebbe: si leggono anche le regate senza quelle giornate; l'esito di G1; un tetto di tempo piu' lungo per i gruppi. Da sapere: con `b` manca la boa di disimpegno, quindi «alle boe» conta una boa in meno per giro e fa fede R1; a pari seme il vento puo' essere diverso fra un numero di barche e l'altro (rumore, non direzione).
+
 ## Risultati finora (20 dicembre, provvisori)
 
 **Partenze con 3 minuti, senza turni** (720 per caso; giro 50640623984 interrotto per liberare GitHub, tenuti i 144 semi completi in tutti i casi). Contatti per barca contro le 6 di oggi, fino a 30 s dopo il via, Deriva / Fiocco:
