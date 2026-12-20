@@ -38,7 +38,7 @@ TORNEO_RUN = """seme => {
   document.getElementById("torGo").click();   // corre davvero la regata del torneo (fino al 27 ottobre era dentro il commento qui sopra)
   const R = sv.R, me = R.boats[0];
   while (R.t < 1500 && me.fin === null && !me.dnf){ sv.pilota(dt); sv.run(dt, 1); }
-  const brief = R.brief;
+  const brief = document.getElementById("rTitle").textContent + "\n" + R.brief;   // 1.4.63: «Torneo, regata N di 4» sta solo nel titolo
   document.getElementById("rTor").click();
   const sch = %s;
   return { brief, t: Math.round(R.t * 1000), boats: R.boats.map(sch), pen: R.penList, done: document.getElementById("rDoneText").textContent,

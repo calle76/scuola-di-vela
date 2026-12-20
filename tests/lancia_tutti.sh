@@ -124,6 +124,8 @@ TESTS=(
     "fiocco_consiglio.js|node|chiaro|0||fisica/fiocco_consiglio.js"
     "fiocco_farfalla.js|node|chiaro|0||fisica/fiocco_farfalla.js"
     "collaudo_filetti_fiocco.py|py|chiaro|0||collaudo_filetti_fiocco.py"
+    "collaudo_vento_istruzioni.py (vento istantaneo, stringi troppo, istruzioni corte, 1.4.63)|py|chiaro|0||collaudo_vento_istruzioni.py"
+    "collaudo_rivale_addosso.py (rivale che per cedere veniva addosso, voce 207, 1.4.63)|py|chiaro|0||collaudo_rivale_addosso.py"
     "collaudo_moviola_via.py|py|chiaro|0||collaudo_moviola_via.py"
     "collaudo_sei_barche.py --veloce|py|chiaro|1||collaudo_sei_barche.py"
     "collaudo_nazionale.py|py|chiaro|1||collaudo_nazionale.py"

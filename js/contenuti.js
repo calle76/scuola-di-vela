@@ -217,7 +217,7 @@
 
   const L6 = [
     { title: "Raffiche e sbandamento", ...PAUSE, zoom: 0.8, env: { tws: 12, gusts: 1 }, hud: 3,
-      text: ["Il vento non è mai costante. Le chiazze più scure e increspate sull'acqua sono <em>raffiche</em>: lì il vento è più forte e spesso gira di qualche grado. Viaggiano col vento, quindi le vedi arrivare da sopravento.",
+      text: ["Il vento non è mai costante. Le chiazze più scure e increspate sull'acqua sono <em>raffiche</em>: lì il vento è più forte e spesso gira di qualche grado. Viaggiano col vento, quindi le vedi arrivare da sopravento. Dove l'acqua è più chiara e liscia c'è un <em>calo</em>: meno vento. Meno vento anche sottovento a un'altra barca, nel suo <em>cono d'ombra</em>.",
              "Più vento vuol dire più forza sulla vela, e la barca si inclina: è lo <em>sbandamento</em>, che vedi sull'indicatore in basso a sinistra. Il timoniere si sporge fuori bordo per contrastarlo, ma con un attimo di ritardo. Al traverso e al lasco, in raffica <em>poggia</em> anche un poco: orzare ti farebbe sbandare di più."] },
     { title: "Assorbire una raffica", tiller: true, sheet: true, hud: 3, env: { tws: 12, gusts: 1 }, hintKind: "tt", bigGust: 0.45,
       text: ["Naviga di bolina con la vela regolata e aspetta una raffica. Quando ci entri, <em>lasca</em> un poco per tenere lo sbandamento sotto i 20° (in questo gioco). Non stringere il vento: guadagni poco e perdi velocità. Passata la raffica, cazza di nuovo."],
@@ -1021,8 +1021,10 @@
     ["Boma", "L'asta orizzontale, fissata all'albero, che tiene il lato basso della randa.", "Lezione 1"],
     ["Bordeggiare", "Risalire il vento a zig-zag, alternando tratti di bolina sulle due mure. Ogni tratto è un bordo.", "Lezione 5"],
     ["Buono", "Di bolina, il vento è buono quando gira verso poppa: puoi orzare. Lo stesso salto che è scarso su una mura è buono sull'altra.", "Lezione 11"],
+    ["Calo", "Zona dove il vento è più debole: sull'acqua è una chiazza più chiara e liscia. Scende col vento come le raffiche. Nel gioco, nel mezzo di un calo, il vento è dal 10 al 20% più debole: è una nostra stima. I rivali non li evitano.", "Lezione 8"],
     ["Cazzare", "Tirare una scotta: la vela si avvicina al centro della barca.", "Lezione 1"],
     ["Cima", "A bordo le corde si chiamano cime.", "Lezione 1"],
+    ["Cono d'ombra", "La zona sottovento a una barca, dove la sua vela toglie vento alle altre: fino a circa metà quando si è vicinissimi, quasi niente a una decina di lunghezze. Nel gioco è un modello semplice, tratto da misure in galleria del vento su barche più grandi.", "Lezione 8"],
     ["Deriva (barca)", "Piccola barca a vela senza cabina, con la lama di deriva mobile. È la barca su cui di solito si impara.", "Lezione 1"],
     ["Deriva (lama)", "La lama che scende sotto lo scafo e riduce lo scivolamento di lato della barca, spinta dal vento.", "Lezione 1"],
     ["Diritto di rotta", "La parola del regolamento per quella che qui chiamiamo precedenza: vedi Precedenza.", "Lezione 12"],

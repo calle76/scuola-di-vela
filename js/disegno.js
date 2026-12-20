@@ -4,11 +4,20 @@
   // PANNELLO
   // ======================================================================
   const POPPA_SUGG = 165; /* 1.3.70 (voce 96): da quanti gradi dal vento vero il pannello parla dello strapoggio; ipotesi nostra */
+  /* 1.4.63 (voce 208): vero se a questo angolo dal vento la barca guadagna verso il vento meno di STRINGE_SI volte il suo angolo migliore, secondo la sua polare e il vento di adesso; poi resta vero
+     fino a STRINGE_NO, per non lampeggiare. Mentre la barca gira (oltre 3 gradi al secondo, come i consigli delle lezioni) no: in virata si passa da qui. Le due quote sono ipotesi nostre */
+  const STRINGE_SI = 0.9, STRINGE_NO = 0.93; let stringeOn = false;
+  function stringeTroppo(twa){
+    if (twa > 50 || Math.abs(S.r) > 3) return stringeOn = false;
+    const r = rotRiga(local.tws), vmg = r.map(([v, lee], i) => v * Math.cos((ROT_TWA[i] + lee) * D2R)), x = Math.max(0, (twa - ROT_TWA[0]) / 5), i = Math.floor(x);
+    const q = (vmg[i] + (vmg[i + 1] - vmg[i]) * (x - i)) / Math.max(...vmg.slice(0, 10));
+    return stringeOn = q < (stringeOn ? STRINGE_NO : STRINGE_SI);
+  }
   function panel(){
     const st = curStep(), I = readI();
     $("iSpd").textContent = (S.u * KN).toFixed(1) + " kn";
     $("iAnd").textContent = S.capsized ? "—" : andName(I.twa);
-    $("iTw").textContent = Math.round(I.twa) + "° · " + (local.tws * KN).toFixed(0) + " kn";
+    $("iTw").textContent = Math.round(I.twa) + "° · " + (local.tws * KN).toFixed(1) + " kn";
     $("iAw").textContent = Math.round(Math.abs(info.awa)) + "° · " + (info.aws * KN).toFixed(1) + " kn";
     $("iHdg").textContent = deg3(S.h);
     const mk = mode === "free" ? curMarks[0] : goal(); // navigazione libera: boa 1, come prima della 0.19.2
@@ -52,6 +61,9 @@
     // a scotta tutta lascata «lasca» e «troppo cazzata» sarebbero consigli sbagliati, e in poppa i filetti non si usano.
     if (I.tt === "lee" && I.sheet > 0.99){ cls = "good"; msg = "Vento da dietro: la vela è già tutta aperta. In poppa i filetti non servono."; }
     if (S.fiocco && mode !== "lesson") [cls, msg] = consiglioFiocco(S, ctl, info, I); /* 1.4.55 (voce 201): nella barca a due si leggono i filetti delle due vele */
+    /* 1.4.63 (voce 208, oss. 185, Massimo): con le vele a posto ma troppo stretti si va piano e il pannello diceva «vele regolate» */
+    if (!S.fiocco || mode === "lesson" || cls === "bad" || S.collo) stringeOn = false; /* nella Deriva non serve: sotto 37-41 gradi dice gia' «troppo vicino al vento» */
+    else if (stringeTroppo(I.twa)){ cls = ""; msg = "Stringi troppo il vento: poggia un po' e vai più veloce."; }
     /* 1.3.70 (voce 96, oss. 148): in poppa piena e oltre, fuori dalle lezioni, si dice come funziona lo strapoggio della 1.3.68 (Ale cazzava e strambava
        senza volerlo), da POPPA_SUGG gradi dal vento vero */
     /* 1.3.72 (oss. 149, regata di Ale del 27 nov alle 17:23): in strapoggio (boma dal lato da cui arriva il vento apparente) cazzare fa passare il boma ancora aperto, cioè
@@ -834,7 +846,7 @@
     ctx.restore();
   }
   function drawCompass(v){
-    const r = 26, a = v.rot; ctx.save(); ctx.font = font(600, 14); const tw = ctx.measureText(windTesto()).width; ctx.restore(); // 1.0.70: la bussola sta in basso a destra, sopra la scritta del vento e al suo centro (era in alto a destra)
+    const r = 26, a = v.rot; ctx.save(); ctx.font = font(600, 14); const tw = windLargo(); ctx.restore(); // 1.0.70: la bussola sta in basso a destra, sopra la scritta del vento e al suo centro (era in alto a destra)
     const cx = W - 16 - tw / 2, cy = H - 18 - 16 - r - 4;
     ctx.save(); ctx.translate(cx, cy);
     ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.beginPath(); ctx.arc(0, 0, r + 4, 0, Math.PI * 2); ctx.fill();
@@ -875,7 +887,14 @@
     ctx.restore();
   }
   // 1.0.38: vento e bussola nello stesso angolo (in alto a destra, sotto la bussola); la versione sul mare non c'è più (sta nel menu), l'angolo in alto a sinistra è libero; 1.0.48: riga più corta, senza «Vento reale» (check di Ale)
-  const windTesto = () => card(env.twd) + " (" + deg3(env.twd) + "), " + (env.tws * KN).toFixed(0) + " nodi";
+  /* 1.4.63 (oss. 186, Ale e Massimo): i nodi sono quelli che la barca sente adesso, non piu' la media della regata, che restava fissa; la direzione resta quella media. Il numero si aggiorna al piu'
+     ogni mezzo secondo (ipotesi nostra: a ogni fotogramma l'ultima cifra non si legge) e con la virgola, come nel resto del testo. windLargo: larghezza fissa, se no la bussola sopra si sposterebbe a ogni cifra */
+  let ventoT = -1, ventoKn = 0, ventoS = null; /* ventoS: la barca a cui si riferisce il numero, nuova a ogni apertura */
+  function ventoOra(){
+    if (riv.on){ const m = rotVentoMoviola(S.x, S.y, S.h, S.u); return (m ? m.tw.tws : env.tws) * KN; } /* nella moviola il vento dell'istante che si rivede, come le frecce */
+    if (ventoS !== S || simTime < ventoT || simTime - ventoT >= 0.5){ ventoKn = (ventoS === S ? local : windAt(S.x, S.y)).tws * KN; ventoS = S; ventoT = simTime; } /* local: col cono d'ombra; appena aperta una regata e' ancora quello di prima */ return ventoKn; }
+  function windTesto(kn = ventoOra()){ return card(env.twd) + " (" + deg3(env.twd) + "), " + kn.toFixed(1).replace(".", ",") + " nodi"; }
+  const windLargo = () => ctx.measureText(windTesto(88.8)).width;
   // ---- scarso / buono (1.3.42, voce 48, docs/PROPOSTA-AIUTO-SCARSO.md; Ale, 16 nov: «mentre faccio le regate come applico queste tattiche?») ----
   // Aiuto disattivabile (⚙ «Scarso/buono», come la layline: «regate» non nel torneo, «anche torneo»): solo in regata col vento che gira, dopo il via, di bolina
   // (35-75° dal vento, come la lezione 11). Il numero è quello della lezione (base.scarso, js/gioco.js): di quanti gradi il vento sulla barca è girato verso la prua
@@ -897,7 +916,7 @@
   function drawScarso(){
     const sc = scarsoVisibile(); if (sc === null) return;
     const [t, col] = scarsoTesto(sc), r = 26;
-    ctx.save(); ctx.font = font(600, 14); const cx = W - 16 - ctx.measureText(windTesto()).width / 2, cy = H - 18 - 16 - r - 4;
+    ctx.save(); ctx.font = font(600, 14); const cx = W - 16 - windLargo() / 2, cy = H - 18 - 16 - r - 4;
     ctx.fillStyle = col; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(t, cx, cy - r - 24);
     ctx.restore();
   }
@@ -905,7 +924,7 @@
   function drawWindBox(v){
     ctx.save(); ctx.font = font(600, 14); ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
     const t = windTesto();
-    ctx.fillText(t, W - 16, H - 8); /* 1.3.81: 10 px piu' in basso (Ale): con la N in basso la bussola toccava la scritta */ windX = W - 16 - ctx.measureText(t).width; // 1.0.70: il vento sta in basso a destra con la bussola sopra e la R a fianco, tutto in uno spazio raccolto, dove c'erano «Q vista» e «1 / 2 zoom» (tolte: sono comandi che si conoscono); «da» non c'è più, al suo posto la R rossa della registrazione (registratore.js)
+    ctx.fillText(t, W - 16, H - 8); /* 1.3.81: 10 px piu' in basso (Ale): con la N in basso la bussola toccava la scritta */ windX = W - 16 - windLargo(); // 1.0.70: il vento sta in basso a destra con la bussola sopra e la R a fianco, tutto in uno spazio raccolto, dove c'erano «Q vista» e «1 / 2 zoom» (tolte: sono comandi che si conoscono); «da» non c'è più, al suo posto la R rossa della registrazione (registratore.js)
     ctx.restore();
   }
 

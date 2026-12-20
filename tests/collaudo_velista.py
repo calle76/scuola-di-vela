@@ -13,7 +13,7 @@ BASE = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri()
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
 APRI = "([seme, kn]) => { const sv = __sv; sv.fast(0); __seed(seme); sv.simTime = 0; sv.openItem(['r', 2]); if (kn) env.tws = kn / KN; }"
-PASSI = """([acceso, maxT, quanti]) => { const sv = __sv, R = sv.R, dt = 1 / 60, st = new Map(), out = { vir: [], str: [], salto: 0, saltoDove: null, braccio: 0, scambi: [], interrotti: 0, barche: new Set(), t: 0, bol: 0, bolDentro: 0, hipB: [], hipP: [] };
+PASSI = """([acceso, maxT, quanti]) => { const sv = __sv, R = sv.R, dt = 1 / 60, st = new Map(), out = { vir: [], str: [], salto: 0, saltoDove: null, braccio: 0, scambi: [], interrotti: 0, tornati: [], barche: new Set(), t: 0, bol: 0, bolDentro: 0, hipB: [], hipP: [] };
   /* 1.4.45 (pezzo 2): mezza larghezza dello scafo disegnato all'altezza y (hullPath), stretta come la disegna lo sbandamento */
   const mezza = (y, heel) => (y >= 0.7 ? 0.68 - (y - 0.7) * 0.12 / 1.4 : 0.7) * (1 - Math.abs(Math.sin(Math.max(-40, Math.min(70, heel)) * Math.PI / 180)) * 0.35);
   sv.v194(acceso); let n = 0;
@@ -24,11 +24,11 @@ PASSI = """([acceso, maxT, quanti]) => { const sv = __sv, R = sv.R, dt = 1 / 60,
       out.barche.add(b.name);
       const s = Math.hypot(v.hx - k.hx, v.hy - k.hy); if (s > out.salto){ out.salto = s; out.saltoDove = [b.name, +R.t.toFixed(2)]; }
       out.braccio = Math.max(out.braccio, v.mano);
-      if (b.S.boomSide !== k.lato){ if (k.via) out.interrotti++; const a = Math.abs(norm180(env.twd - b.S.h)); k.via = { T: T - dt, tipo: a < 90 ? "vir" : "str" }; k.arr = null; }
+      if (b.S.boomSide !== k.lato){ if (k.via) out.interrotti++; else k.da = -k.lato; /* da: il lato dov'era seduto */ const a = Math.abs(norm180(env.twd - b.S.h)); k.via = { T: T - dt, tipo: a < 90 ? "vir" : "str" }; k.arr = null; }
       if (!k.via && v.c === -b.S.boomSide && v.hipY !== undefined){ const tw = Math.abs(norm180(env.twd - b.S.h));
         if (tw < 55){ out.bol++; if (Math.abs(v.hx) <= mezza(v.hy, (b.S.heel || 0) * b.S.boomSide) - 0.05) out.bolDentro++; if (out.hipB.length < 4000) out.hipB.push(v.hipY); }
         else if (tw > 150 && out.hipP.length < 4000) out.hipP.push(v.hipY); }
-      if (k.via && v.c === -b.S.boomSide){ out[k.via.tipo].push(+(T - k.via.T).toFixed(3)); k.via = null; k.arr = T; }
+      if (k.via && v.c === -b.S.boomSide){ const du = +(T - k.via.T).toFixed(3); if (v.c === k.da) out.tornati.push(du); else out[k.via.tipo].push(du); /* 20 dic 2026 (1.4.63): boma passato e tornato in 0,12 s col velista mai partito: non e' un passaggio */ k.via = null; k.arr = T; }
       if (v.m !== k.m && acceso){ out.scambi.push(k.arr === null || v.c !== -b.S.boomSide ? -1 : +(T - k.arr).toFixed(3)); }
       Object.assign(k, { T0: v.T, hx: v.hx, hy: v.hy, lato: b.S.boomSide, c: v.c, m: v.m }); } }
   out.t = n / 60; out.barche = [...out.barche]; sv.v194(true); return out; }"""
@@ -66,14 +66,15 @@ async def main():
             pg = await b.new_page(viewport={"width": vp[0], "height": vp[1]}); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.add_init_script(SEME)
             await pg.goto(BASE + h); await pg.wait_for_function("typeof S !== 'undefined' && !!S" if not h else "window.__sv"); return pg
         for kn in (6, 10, 14):
-            T = dict(vir=[], str=[], scambi=[], hipB=[], hipP=[]); salto = (0, None); braccio = 0; inter = 0; bol = [0, 0]
+            T = dict(vir=[], str=[], scambi=[], hipB=[], hipP=[]); salto = (0, None); braccio = 0; inter = 0; torn = []; bol = [0, 0]
             for seme in range(1, 13):
                 pg = await pagina(); await pg.evaluate(APRI, [seme, kn]); r = await pg.evaluate(PASSI, [True, 900, 20]); await pg.close()
                 for k in T: T[k] += r[k]
                 bol[0] += r["bol"]; bol[1] += r["bolDentro"]
-                salto = max(salto, (r["salto"], str(r["saltoDove"]) + f" seme {seme}"), key=lambda x: x[0]); braccio = max(braccio, r["braccio"]); inter += r["interrotti"]
+                salto = max(salto, (r["salto"], str(r["saltoDove"]) + f" seme {seme}"), key=lambda x: x[0]); braccio = max(braccio, r["braccio"]); inter += r["interrotti"]; torn += r["tornati"]
                 if len(T["vir"]) >= 20 and len(T["str"]) >= 20: break
-            print(f"-- {kn} nodi: {seme} regate, virate {len(T['vir'])}, strambate {len(T['str'])}, passaggi ricominciati {inter}")
+            print(f"-- {kn} nodi: {seme} regate, virate {len(T['vir'])}, strambate {len(T['str'])}, passaggi ricominciati {inter}, boma tornato indietro prima dell'arrivo (non contati) {torn}")
+            chk(len(torn) <= 0.1 * (len(T["vir"]) + len(T["str"])) and all(x <= 2.0 for x in torn), f"M1 {kn} nodi: boma tornato indietro {len(torn)} volte (al piu' il 10% dei passaggi, entro 2,0 s)")  # limite scelto il 20 dic 2026 DOPO aver visto 2-3 ritorni su 57-68 passaggi, fino a 1,2 s (velista richiamato a meta' strada); un velista che non parte mai non fa 20 virate e cade sopra
             for k, nome in (("vir", "virate"), ("str", "strambate")):
                 chk(metro.tutti((0.8 <= x <= 2.0 for x in T[k]), 20), f"M1 {kn} nodi {nome}: passaggio fra {min(T[k], default=0):.2f} e {max(T[k], default=0):.2f} s (0,8-2,0)")
             chk(0 < salto[0] <= 0.15, f"M1 {kn} nodi: la testa si sposta al piu' di {salto[0]*100:.1f} cm fra due fotogrammi (15) {salto[1]}")

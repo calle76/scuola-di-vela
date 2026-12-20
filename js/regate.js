@@ -308,18 +308,21 @@
   }
 
   // il testo che si legge prima della regata (dopo la creazione delle barche: dice i caratteri degli avversari)
+  /* 1.4.63 (voce 209, oss. 187, Ale: «metterei cosa trovo nella regata che sto per fare»): una riga per cosa, solo cio' che c'e' in questa regata. Bandiere, precedenze e partenza
+     le spiegano le lezioni, cali e cono d'ombra la lezione 8 e il glossario. Solo le due regate della Scuola, che si corrono prima delle lezioni sulle partenze, dicono anche come si parte */
   function introRegata(rc, liv){
-    let t = (rc.tor ? torBrief() + marcaRiga() : "") + "Vento da " + cardName(env.twd) + ", " + rc.tws + " nodi" + (rc.gusts ? " con raffiche" : "") +
-      (giornata ? GIORNATA_T[giornata] : rc.tor ? (rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni " + (rc.lungo && SALTI_LENTI ? "quattro" : "due") + " minuti circa, oppure ruota sempre dalla stessa parte" : "") : rc.shifts ? ", che gira: oscilla di una dozzina di gradi ogni due minuti circa, oppure ruota sempre dalla stessa parte. Boa a 300 m" : "") +
-      ". Partenza tra la barca giuria e la boa arancione, " + (rc.tri ? "girare la boa 1 e poi la boa 2, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : R.canc ? "percorso a bastone di due giri: boa gialla di bolina e boa di disimpegno, " + DISIMP_M + " m più a sinistra, tutte e due lasciandole a sinistra; poi giù al cancello, due boe vicino alla linea: si passa in mezzo e se ne gira una, quella che conviene (la boa di destra guardando il vento si lascia a sinistra, quella di sinistra a destra); di nuovo bolina e disimpegno, e si torna a tagliare la stessa linea" : R.dis ? "girare la boa gialla di bolina e poi la boa di disimpegno, " + DISIMP_M + " m più a sinistra, tutte e due lasciandole a sinistra, e tornare a tagliare la stessa linea" : "girare la boa gialla di bolina lasciandola a sinistra e tornare a tagliare la stessa linea") + ". Allo scadere del conto alla rovescia devi essere dietro la linea: conviene aspettare vicino alla linea, quasi fermo con la vela lascata, e cazzare negli ultimi secondi per essere già veloce allo zero. Se tagli prima dello zero vieni richiamato: torna dietro la linea e riparti subito, senza attese." +
-      (liv === "nessuno" ? " Sei da solo: dalla seconda regata gareggi contro il fantasma del tuo record."
-        : rc.tor ? "" // 1.2.35: nel torneo i rivali si leggono nel pulsante «I rivali», non qui (Ale, 14 nov: «è un doppione»)
-        : " Ogni avversario ha il suo carattere: " + R.boats.filter(b => !b.me).map(b => "la " + b.name + " è " + CHAR_TEXT[b.char]).join(", ") +
-          ". Le posizioni dietro la linea cambiano a ogni partenza.") + centerNote();
-    if (rc.segnali) t += " Sulla barca giuria le bandiere dicono a che punto è la partenza: la bandiera di classe è l'avviso, la P (blu con il quadrato bianco) è il preparatorio e si ammaina a un minuto dal via, la classe si ammaina alla partenza. Se qualcuno parte in anticipo sale la X (bianca con la croce blu) finché non è tornato dietro la linea; dopo il via c'è la bandiera blu, perché la linea è d'arrivo. I suoni della giuria accompagnano le bandiere, ma i tempi contano sulle bandiere (regola 26).";
-    if (rc.precedenze) t += " Chi non lascia strada paga la penalità. Cede: con mure diverse, la barca mure a sinistra; con le stesse mure, se sono affiancate la sopravento, se non lo sono quella che sta dietro; e chi sta virando cede a tutte finché non è di nuovo di bolina.";
-    if (rc.scuola === false && !rc.tor) t += " Qui valgono anche le regole 15 e 16: chi prende la precedenza con una sua manovra, o cambia rotta verso l'altra, deve lasciarle il tempo di scansarsi (lezione 24)."; // 1.3.10 (nel torneo il testo è già lungo: lo dice la lezione 24)
-    return t;
+    const L = [], scuola = rc.scuola !== false && !rc.tor, riv = R.boats.filter(b => !b.me), gira = rc.shifts ? "oscilla di una dozzina di gradi ogni " + (rc.lungo && SALTI_LENTI ? "quattro" : "due") + " minuti circa, oppure gira sempre dalla stessa parte" : "";
+    const m = rc.tor ? marcaRiga() : ""; if (m) L.push(m.trim());
+    L.push("Vento: da " + cardName(env.twd) + ", " + rc.tws + " nodi" + (rc.gusts ? " in media, con raffiche" + (CALI && rc.lungo ? " e cali" : "") : "") + "; " + (giornata ? GIORNATA_T[giornata] : gira || "non gira") + ".");
+    L.push("Percorso: " + (rc.tri ? "triangolo, boa 1, boa 2 e arrivo" : R.canc ? "due giri: bolina, disimpegno (" + DISIMP_M + " m più a sinistra), cancello, bolina, disimpegno, arrivo" : R.dis ? "boa di bolina, boa di disimpegno e arrivo" : "boa di bolina" + (R.up !== MARK_UP ? " a " + R.up + " m" : "") + " e arrivo") +
+      " sulla linea di partenza. " + (rc.tri || R.canc || R.dis ? "Le boe si lasciano a sinistra" : "La boa si lascia a sinistra") + (R.canc ? "; al cancello passi in mezzo e giri quella che ti conviene" : "") + ".");
+    if (scuola) L.push("Partenza: allo zero devi essere dietro la linea, già pronto a cazzare. Se la tagli prima, torna dietro e riparti.");
+    if (riv.length || rc.giri) L.push("Penalità: per un contatto con colpa " + (rc.giri ? "due giri, per una boa toccata uno. Se arrivi senza averli fatti sei squalificato" : rc.tor ? penPt() + " in più sul punteggio" : "15 secondi") + ".");
+    if (rc.tor) L.push("Punti: 1 al primo, 2 al secondo e così via, " + torDnf() + " a chi non arriva entro metà del tempo della prima, contato dal suo arrivo.");
+    L.push(!riv.length ? "Rivali: nessuno. Dalla seconda regata gareggi contro il fantasma del tuo record." : "Rivali: " + riv.length + (rc.tor ? "" : ". " + riv.map(b => b.name + " " + CHAR_TEXT[b.char]).join(", ")) + ".");
+    if (riv.length && R.r1516) L.push("Regole: valgono anche la 15, la 16 e la 18 (lezioni 24 e 25)" + (R.ombra ? "; c'è il cono d'ombra delle vele" : "") + ".");
+    if (R.fiocco) L.push("Fiocco: E cazza, D lasca, F farfalla in poppa, C a collo.");
+    return L.join("\n");
   }
 
   // obiettivo attuale della barca: lo usano la freccia fuori schermo, il rilevamento del pannello e il tasto vista
@@ -420,8 +423,8 @@
     const kA = (D.A[0] + Math.random() * (D.A[1] - D.A[0])) / shiftSt.A, kH = (D.H[0] + Math.random() * (D.H[1] - D.H[0])) / shiftSt.H;
     shiftSt.A *= kA; shiftSt.v0 *= kA; shiftSt.v1 *= kA; shiftSt.H *= kH; shiftSt.d *= kH; shiftSt.t *= kH; shiftDeg = stepShift(shiftSt, 0, Math.random);
   }
-  const GIORNATA_T = { mare: ". Vento dal mare: gira poco e piano, con raffiche deboli", terra: ". Vento da terra: oscilla spesso, con raffiche forti", leggero: ". Vento leggero e ballerino: cambia direzione spesso, con cali lunghi",
-    oggi: ", che gira: oscilla di una dozzina di gradi ogni quattro minuti circa", gira: ", che ruota sempre dalla stessa parte" };
+  const GIORNATA_T = { mare: "viene dal mare, gira poco e piano, con raffiche deboli", terra: "viene da terra, oscilla spesso, con raffiche forti", leggero: "leggero e ballerino, cambia direzione spesso, con cali lunghi",
+    oggi: "oscilla di una dozzina di gradi ogni quattro minuti circa", gira: "gira sempre dalla stessa parte" };
   let SALTI_LENTI = true; /* voce 171; false: come fino alla 1.4.25 */
   let LB = BOAT.length, RINVIO_D = 2 * LB; /* LB (F2.2): lunghezza della barca in gara, la cambia misureBarca all'apertura della regata */
   const guarda = () => MANOVRE && R.r1516;
@@ -482,7 +485,7 @@
     if (!R || !R.marca || !tor) return "";
     const m = R.marca - 1, cl = torSerie(tor.ris), dav = cl.findIndex(x => x.i === R.marca) < cl.findIndex(x => x.i === 0);
     return "Ultima regata: " + avNomeBarca(tor, m) + (dav ? " è davanti a te in classifica e potrebbe marcarti: se gli arrivi davanti lo passi." : " è dietro di te in classifica e potrebbe marcarti: se ti arriva davanti ti passa.") +
-      " Di bolina, se ti è davanti e vicino, può mettersi fra te e la boa e virare quando viri tu: se puoi, stagli lontano. È lecito perché gli serve per la classifica (regola 2, caso 78 di World Sailing). ";
+      " Di bolina può mettersi fra te e la boa e virare quando viri tu: stagli lontano. È lecito, gli serve per la classifica (regola 2, caso 78). ";
   }
   const marcaFrase = () => !R || !R.marca || !tor ? "" : avNome(tor, R.marca - 1) + ", barca " + COLORI_BARCA[R.marca - 1] + ", potrebbe marcarti in quest'ultima regata: se di bolina ti si mette davanti e vira quando viri tu, cerca di stargli lontano.";
   /* 1.4.16 (voce 167 B1, docs/PROPOSTA-VOCE-167.md §4 e §10): chi e' coperto reagisce. Solo dove c'e' il cono (R.ombra: torneo e allenamento), di bolina, dopo il via,
@@ -718,6 +721,11 @@
   /* 1.3.84 (voce 105, docs/PROPOSTA-VOCE-105.md): V105A la guida (chi ha la precedenza scansa all'ultimo solo se l'altra non si tiene lontana, regola 14),
      V105B la giuria (regola 43.1(a) sulla 16). false = come fino alla 1.3.83. MARGINE_14: metri fra gli scafi, ipotesi nostra scelta sui semi di guardia */
   let V105A = false, V105B = true, MARGINE_14 = 1; /* V105A spenta: criterio K2 non passato nella conferma (banco, semi 3001-4000: 15 -> 9 contatti con la 16 fra rivali), torna in proposta */
+  /* voce 207 (docs/PROPOSTA-VOCE-207.md, oss. 182). V207A, la guida: dopo lo sparo chi cede con le stesse mure non prende una rotta che, contando il tempo per girare, porta gli scafi
+     sotto una lunghezza (ipotesi nostra) e non piu' lontani di quanto sarebbero tenendo la prua; prima attraversava la prua dell'altra.
+     Girare dalla parte opposta all'altra barca e' sempre permesso: affiancati la poppa si sposta un po' verso l'altra e ogni rotta sembrava peggiore, la barca restava ferma sulla prua (revisione). V207B, la giuria: se l'altra si teneva lontana si
+     giudica con le prue vere delle due barche, non con le rotte che i rivali hanno in mente. false = come fino alla 1.4.62 */
+  let V207A = true, V207B = true;
   const D_CEDE = 30, T_CEDE = 15, ULTIMO = 1.5; // ipotesi nostre: 30 m come la regola 10 degli avversari dell'1a; 15 s di preavviso
   const PASSO_A = 56; // Deriva, §11: gradi dal vento per arrivare senza virare; ipotesi nostra
   // PASSO_M: metri sopra la boa della rotta «sul bordo» (Deriva, §11); SOPRA_M: metri sopra la boa per contare «sopra» (docs/PROPOSTA-BOA-PIANTATA.md); ipotesi nostre
@@ -811,19 +819,22 @@
        aveva quando lo scarto è cominciato (dal traverso, partendo dalla bolina, poggiava al massimo a 110°) e li giudica con passaggioScafi. Solo fra mure diverse:
        con le stesse mure le coppie dopo il via crescevano (28 -> 47 su 450 regate) */
     const nuova = devo && R.t >= 0 && tackOf(b) !== tackOf(o);
+    let tieni = null; const addosso = nd => { const dn = norm180(nd - s.h); if (!V207A || !devo || nuova || R.t < 0 || Math.abs(dn) > 0.5 && (dn > 0) !== (relB >= 0)) return false;
+      const g = passaggioScafi(b, nd, o); if (g >= L) return false; if (tieni === null) tieni = passaggioScafi(b, s.h, o); return g <= tieni; };
     for (const base of nuova ? [rotta, b.cedeH] : [rotta]) for (const da of devo ? SCARTI : SCARTI.slice(0, 3)) for (const dir of [prima, -prima]){
       const nd = base + dir * da, t2 = norm180(twd - nd);
       if (sgn(t2) !== lato || Math.abs(t2) < ai.up - 2 || Math.abs(t2) > 172) continue;
       if (Math.abs(norm180(twd - rotta)) > 100 && Math.abs(t2) < 90) continue; // chi scende non torna verso la bolina per cedere (osservazione 80)
       if (s.u < U_ABBRIVIO && Math.abs(t2) < ai.up + 10) continue; // lenta non orza: si pianterebbe (dalla misura: piantate al via)
       if (boa){ const px = s.x + Math.sin(nd * D2R) * 25, py = s.y - Math.cos(nd * D2R) * 25; if (Math.hypot(px - boa.x, py - boa.y) < Math.hypot(s.x - boa.x, s.y - boa.y) - 10 && (px - boa.x) * boa.ox + (py - boa.y) * boa.oy < 0) continue; } // vicino alla boa non si taglia dalla parte interna
+      if (addosso(nd)) continue; /* voce 207 */
       const lib = nuova ? passaggioScafi(b, nd) : passaggio(b, nd); /* 1.3.71: due lunghezze libere fra gli scafi, con l'accostata */
       if (lib >= 2 * L){ if (V114H && !devo && !b.hp114 && lontano98) b.hp114 = { o, da: R.t }; if (V114M && devo && lontano98 && !b.cm) b.cm = { o, da: R.t }; return nd; } /* 1.4.10 e 1.4.11: comincia la memoria */
       if (lib > meglio){ meglio = lib; scelta = nd; }
     }
     if (scelta !== null && V114H && !devo && !b.hp114 && lontano98) b.hp114 = { o, da: R.t };
     if (scelta !== null && V114M && devo && lontano98 && !b.cm) b.cm = { o, da: R.t };
-    return scelta === null ? desired : scelta;
+    return scelta === null ? (addosso(desired) ? s.h : desired) : scelta;
   }
   const GYBE_MIN = 10, SCARTO_MAX = 25; // secondi, ipotesi nostre
   const FUORI_T = 15; // Deriva, fetta 4: secondi prima del via in cui si guarda dove si taglierà la linea; ipotesi nostra
@@ -873,9 +884,9 @@
   }
 
   /* 1.3.84 (voce 105, docs/PROPOSTA-VOCE-105.md): la distanza minima fra gli SCAFI di b e o entro T_CEDE s, tutte e due dritte con la prua di adesso;
-     chi sta cedendo (ndCede) si prevede mentre gira verso la sua rotta, come in passaggioScafi. Sotto MARGINE_14: «l'altra non si tiene lontana» */
-  function distScafi(b, o){
-    const h2 = LB / 2, pr = q => { const h = q.ndCede != null ? q.ndCede : q.S.h, dh = norm180(h - q.S.h); return { x: q.S.x, y: q.S.y, h0: q.S.h, h, gv: sgn(dh), tg: Math.abs(dh) / ACCOSTA, u: q.S.u }; };
+     chi sta cedendo (ndCede) si prevede mentre gira verso la sua rotta, come in passaggioScafi; con «dritta» no (voce 207 B: la giuria guarda le prue vere). Sotto MARGINE_14: «l'altra non si tiene lontana» */
+  function distScafi(b, o, dritta){ /* dritta (voce 207 B): tutte e due si prevedono con la prua che hanno, come si vede da fuori. Limite (voce 213, caso ufficiale 92): chi sta gia' poggiando per passare dietro risulta ancora in rotta di collisione */
+    const h2 = LB / 2, pr = q => { const h = q.ndCede != null && !dritta ? q.ndCede : q.S.h, dh = norm180(h - q.S.h); return { x: q.S.x, y: q.S.y, h0: q.S.h, h, gv: sgn(dh), tg: Math.abs(dh) / ACCOSTA, u: q.S.u }; };
     const P = pr(b), Q = pr(o); let min = 1e9;
     for (let t = 0; t <= T_CEDE; t += PASSO_ACC){
       const hp = t < P.tg ? P.h0 + P.gv * ACCOSTA * t : P.h, hq = t < Q.tg ? Q.h0 + Q.gv * ACCOSTA * t : Q.h;
@@ -1132,7 +1143,7 @@
       else p.reg = base.regola;
       /* 1.3.84 (voce 105, 43.1(a)): ogni PREC_PASSO s, per gli ultimi T15 + 1 s, la prua di chi ha la precedenza e se l'altra si teneva lontana da lei */
       const q = R.prec[key];
-      if (V105B && q && q.ha === ha && R.t - (q.m14t ?? -1e9) >= PREC_PASSO){ q.m14t = R.t; (q.m14 = q.m14 || []).push([R.t, ha.S.h, distScafi(ha, base.cede) >= MARGINE_14]); while (R.t - q.m14[0][0] > T15 + 1) q.m14.shift(); }
+      if (V105B && q && q.ha === ha && R.t - (q.m14t ?? -1e9) >= PREC_PASSO){ q.m14t = R.t; (q.m14 = q.m14 || []).push([R.t, ha.S.h, distScafi(ha, base.cede, V207B) >= MARGINE_14]); while (R.t - q.m14[0][0] > T15 + 1) q.m14.shift(); }
     }
   }
   /* 1.3.84 (voce 105, F15 43.1(a)): la 16 non vale se, nel primo campione degli ultimi T15 s (quando chi ha la precedenza aveva la prua h0 con cui si giudica
@@ -2370,11 +2381,6 @@
     const k = tor.ris.length, g = tor.regate[k];
     return { fiocco: !!tor.fio, title: tor.all ? (tor.fio ? "Fiocco: " : "Allenamento: ") + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), giorn: g.giorn, up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + latoLA2(g.tws) : LATO_BAS) : undefined, lungo: !!tor.lungo };
   }
-  const torBrief = () => (tor.all ? (tor.fio ? "Regata del Fiocco, tutti con la barca a due: E cazza e D lasca il fiocco, F farfalla in poppa, C a collo" : "Allenamento") + ", una regata come quelle del torneo (" + torFormato(tor, 0) + "). Punti come nel torneo: " : "Torneo, " + torNome(tor.ris.length) + ". Punti: ") + "1 al primo, 2 al secondo e così via; chi non arriva o si ritira ne prende " +
-    torDnf() + (torGiri(tor, tor.ris.length) ? ". In questa regata un contatto con colpa costa due giri di penalità e toccare una boa un giro (regola 44.2); chi arriva senza averli fatti è squalificato e prende i punti di chi non arriva"
-      : ". Un contatto con colpa vale " + penPt() + " in più in questa regata invece dei 15 s (penalità sul punteggio, regola 44.3)") + ". Chi non arriva entro metà del tempo della prima, contato dal suo arrivo, non si classifica. " +
-    (tor.lungo ? "Il vento ha anche i cali: chiazze più chiare e lisce dove il vento è più debole, che scendono col vento come le raffiche. Quanto è debole il vento in un calo (nel mezzo dal 10 al 20% in meno) è una nostra stima. I rivali non li evitano. " : "") +
-    (OMBRA ? "Le vele si tolgono il vento: sottovento a un'altra barca, nel suo cono d'ombra, ne arriva meno, fino a circa metà quando è vicinissima, e l'effetto finisce a una decina di lunghezze. Di bolina conviene non restare sottovento e dietro a un'altra; in poppa chi sta dietro copre chi sta davanti. È un modello semplice, tratto da misure in galleria del vento su barche più grandi. " : "");
   // punti di una regata, nell'ordine delle barche: r = [{ fin, pp }], fin = tempo d'arrivo o null (non arrivata o ritirata), pp = penalità
   function torPunti(r){
     const dnf = r.length + 1, pen = Math.round(2 * dnf) / 10; // A5.2; 44.3(c): 20% dei punti di chi non arriva, al decimo

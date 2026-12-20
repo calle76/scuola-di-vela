@@ -6,6 +6,22 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.63 — I rivali non ti vengono più addosso per cedere; vento istantaneo e istruzioni corte (voci 207, 208, 209, 20 dicembre 2026)
+
+- **Il rivale che per cedere girava verso di te (207, oss. 182 di Ale).** Con le stesse mure sceglieva la rotta guardando la distanza fra i centri, come se fosse già girato: attraversare la tua prua gli sembrava la via più larga. Ora conta il tempo per girare e lo spazio fra gli scafi. Vale per tutte le barche, anche nella Scuola. Contatti di quel tipo: Fiocco 153 → 66 (−57%, 1500 regate), Deriva 54 → 26 (−52%, 300 regate). Contatti in tutto: Fiocco 1446 → 1329 (−8%), Deriva 501 → 446 (−11%). Una misura prima, di sole 150 regate, dava +12% nel Fiocco, oltre la soglia del 5%: era troppo piccola per vederla, ed è stata rifatta con la regola scritta prima.
+- **La giuria, stesso caso.** Per sapere se ti tenevi lontano guardava la rotta che il rivale aveva in mente, cioè quella addosso a te, e lo esonerava. Ora guarda solo le prue vere delle due barche. Il contatto di Ale delle 8:08 a 1062 s va al rivale per la regola 16; su 175 contatti veri cambiano 3 verdetti, tutti a favore del giocatore. **Limite (voce 213):** un rivale che sta già poggiando per passarti dietro risulta ancora in rotta di collisione; se tu gli giri addosso, la colpa può andare a lui. Per questo il caso ufficiale 92 passa da 16 a 0 giuste su 16, mentre il 146 va da 3 a 13 (per la guida); `casi_rif.json` aggiornato.
+- **Pannello del Fiocco (208, oss. 185 di Massimo):** con le vele a posto ma troppo stretti ora dice «Stringi troppo il vento: poggia un po' e vai più veloce» (si accende sotto circa 35-40 gradi, secondo il vento). Nella Deriva non serve: avvisa già.
+- **Vento istantaneo (208, oss. 186):** la scritta sul mare dà i nodi che la barca sente adesso, con un decimale; prima era la media della regata, sempre uguale. La direzione resta quella media. Nella moviola è il vento dell'istante rivisto.
+- **Istruzioni prima della regata (209, oss. 187):** una riga per cosa, solo quello che c'è in quella regata. Calo e cono d'ombra sono ora nella lezione 8 e nel glossario.
+- **Revisione indipendente:** un difetto bloccante nella prima stesura della guida (chi cedeva affiancato restava fermo sulla prua), corretto prima delle misure; altri nel numero del vento e nei testi, corretti.
+- **Altri tre revisori indipendenti (chiesti da Ale):** uno per la giuria, uno per la guida, uno per i collaudi. Hanno trovato il collaudo nuovo senza seme, testi che non corrispondevano al codice e la misura troppo piccola. Tutto corretto.
+- Collaudi nuovi: `collaudo_rivale_addosso.py`, `collaudo_vento_istruzioni.py`. **Cambiati dopo averli visti cadere:** `collaudo_velista.py` non conta come passaggio il boma che torna indietro prima che il velista arrivi (al più il 10% dei casi); `collaudo_riquadro_bandiere.py` conta a parte la scritta del vento, cambiata apposta. Fallimenti noti con numeri nuovi: contatti nei primi 25 s dopo la nascita in 15 regate su 200 (prima 12).
+- cambia al bit rispetto alla v1.4.57: coach
+- cambia al bit rispetto alla v1.4.38: regole_15_16
+- cambia al bit rispetto alla v1.4.38: regola18
+- cambia al bit rispetto alla v1.4.17: freccia
+- cambia al bit rispetto alla v1.4.60: storico_rivali
+
 ## 1.4.62 — Fiocco (prova): in virata si perde più velocità (voce 200, 20 dicembre 2026)
 
 - **Il difetto:** virando, la barca a due teneva il 50-71% della velocità; il 470 vero, nelle virate misurate, il 42-53%.

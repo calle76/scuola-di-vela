@@ -491,3 +491,9 @@ I rivali del Fiocco sono stati tarati con 4 barche, ma «sempre sei» era deciso
 
 ## Il banco fa solo gesti che il gioco permette (20 dicembre 2026, 1.4.62)
 Nel banco della virata la barra, arrivata la prua, saltava in un passo: frenava la barca vecchia di 10 punti e faceva sembrare il difetto quasi risolto. L'ha visto il revisore. **Applicato:** nei banchi la barra si muove sempre alla velocità del gioco (1,6 al secondo), e il «prima» si confronta con una misura già scritta: se non torna, si cerca perché. E mai aspettare un processo con `pgrep -f` dentro un ciclo: trova sé stesso e non finisce (persi 10 minuti).
+
+## Una correzione che vieta deve lasciare sempre una via d'uscita (20 dicembre 2026, 1.4.63)
+La prima stesura della 207 vietava al rivale le rotte «peggiori di adesso». Le due scene vere passavano, zero contatti su 80; ma con due barche affiancate tutte le rotte risultavano peggiori e il rivale restava fermo. L'ha trovato il revisore con una scena che io non avevo. **Applicato:** quando si aggiunge un divieto alla guida, la prima scena da scrivere è quella in cui la barca deve ancora poter fare la cosa giusta, prima di lanciare le misure grandi.
+
+## Prima di lanciare si controlla che la misura veda la soglia (20 dicembre 2026, 1.4.63)
+La soglia era +5% di contatti, ma 150 regate oscillano da sole di ±20%: lo stesso codice è sembrato neutro (+3%), poi da bocciare (+12%), e con 1500 regate migliora (−8%). **Applicato:** ogni criterio in percentuale dice quante regate servono, calcolate prima dalle regate già fatte, e il risultato si scrive sempre con la sua fascia. Se cambio idea due volte sulla stessa scelta, parte un revisore solo su quella domanda.
