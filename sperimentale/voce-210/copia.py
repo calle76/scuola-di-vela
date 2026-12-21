@@ -1,6 +1,7 @@
 # Voce 210 (docs/PROPOSTA-VOCE-210.md): copia del gioco con N barche e una linea lunga LINEA metri. Il gioco vero non si tocca.
 # Ogni sostituzione deve trovare il suo testo una volta sola, se no si ferma. Con 6 barche e 70 m la copia gioca regate identiche al gioco.
-import colorsys, pathlib, re, shutil, tempfile
+import colorsys, os, pathlib, re, shutil, subprocess, tempfile
+GIOCO = os.environ.get("V210_GIOCO", "v1.4.63")
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 A_BARCA = 70 / 6   # metri di linea a barca oggi
 NUOVI = [("Arancio", "arancione", "#E07A1F"), ("Gialla", "gialla", "#B89B00"), ("Rosa", "rosa", "#D6589A"), ("Turchese", "turchese", "#1BA3A8"), ("Marrone", "marrone", "#7A4A21"), ("Nera", "nera", "#15181B")]
@@ -14,7 +15,10 @@ def copia(n, metri, turni=0, lato=1, porta=False, taglie=None, giro=""):   # met
         f = d / 'js' / 'regate.js'; s = f.read_text(encoding='utf8'); s = doppia(s) if porta else s; s = a_gruppi(s, taglie, metri) if taglie and len(taglie) > 1 else s; s = in_fila(s, giro) if giro else s; f.write_text(s, encoding='utf8')
     return d
 def _copia(n, metri, turni, lato, m):   # lato: quante volte piu' lunga la bolina sopra il cancello (tutte e due le boline e la poppa)
-    d = pathlib.Path(tempfile.mkdtemp(prefix=f"v210_{n}_")); shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
+    d = pathlib.Path(tempfile.mkdtemp(prefix=f"v210_{n}_"))
+    # 21 dic: lo studio resta sulla versione GIOCO (1.4.63, prima dell'allenamento con piu' barche, che cambia i testi sostituiti qui); V210_GIOCO="" = il gioco del repo com'e'
+    if GIOCO: subprocess.run(f"git -C {ROOT} archive {GIOCO} index.html js | tar -x -C {d}", shell=True, check=True)
+    else: shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
     for x in ROOT.iterdir():   # caratteri e immagini, se ci sono
         if x.is_dir() and x.name in ("font", "fonts", "img", "immagini", "assets"): (d / x.name).symlink_to(x)
     f = d / "js" / "regate.js"; s = f.read_text(encoding="utf8")
