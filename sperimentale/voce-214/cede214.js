@@ -23,7 +23,7 @@
     return t0 !== 0 && sgn(t0) === sgn(t1) ? t0 - t1 : norm180(h - s.h); }
   function sim214(b, h, u, o, stop, T, fr){ /* fr: b frena (velocita' che cala da quella di adesso); o frena se ha pubblicato u214 */
     const s = b.S, h2 = LB / 2, dh = gira214(b, h), gv = sgn(dh), tg = Math.abs(dh) / ACCOSTA;
-    const ho = o.nd214 != null ? o.nd214 : o.ndCede != null ? o.ndCede : o.S.h, uo = o.S.u, ofr = o.u214 != null, dho = norm180(ho - o.S.h), tgo = Math.abs(dho) / ACCOSTA, gvo = sgn(dho);
+    const ho = o.nd214 != null ? o.nd214 : o.ndCede != null ? o.ndCede : o.S.h, uo = o.S.u, ofr = o.u214 != null, dho = GIRA214 ? gira214(o, ho) : norm180(ho - o.S.h), tgo = Math.abs(dho) / ACCOSTA, gvo = sgn(dho);
     let px = s.x, py = s.y, qx = o.S.x, qy = o.S.y, min = 1e9, tc = null, dav = false;
     for (let t = 0; t <= T + 1e-9; t += PASSO_ACC){
       const hh = t < tg ? s.h + gv * ACCOSTA * t : h, fx = Math.sin(hh * D2R), fy = -Math.cos(hh * D2R), hq = t < tgo ? o.S.h + gvo * ACCOSTA * t : ho, gx = Math.sin(hq * D2R), gy = -Math.cos(hq * D2R);
@@ -51,7 +51,7 @@
     const s = b.S, dh = gira214(b, h, true), gv = sgn(dh), tg = Math.abs(dh) / ACCOSTA, sg = m.sb ? -1 : 1; let px = s.x, py = s.y, pa = null;
     for (let t = 0; t <= T_CEDE + 1e-9; t += 0.5){
       const hh = t < tg ? s.h + gv * ACCOSTA * t : h;
-      if (Math.hypot(px - m.x, py - m.y) >= 1.5){ const a = sg * norm180(bearingTo(m, { x: px, y: py }) - m.out); if (pa !== null && Math.abs(a) <= 90 && Math.abs(pa) <= 90 && pa >= 0 && a < 0) return true; pa = a; }
+      if (Math.hypot(px - m.x, py - m.y) >= 1.5){ const a = sg * norm180(bearingTo(m, { x: px, y: py }) - m.out); if (pa !== null && Math.abs(a) <= 90 && Math.abs(pa) <= 90 && pa < 0 && a >= 0) return true; /* roundCheck: da pa >= 0 ad a < 0 e' il giro giusto (+1), il contrario e' il lato sbagliato (revisore, 21 dic: prima era rovesciato) */ pa = a; }
       px += Math.sin(hh * D2R) * u * 0.5; py -= Math.cos(hh * D2R) * u * 0.5;
     }
     return false;
