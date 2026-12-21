@@ -1,0 +1,86 @@
+# Voce 214: rivali che guardano tutte le barche insieme (fermata 1, 21 dicembre 2026; nessun codice)
+
+**Da dove nasce.** Voce 210: con 24 barche e una partenza sola i contatti per barca sono più del doppio di oggi anche col giro largo, la coda e il rallentare in acqua libera (`PROPOSTA-VOCE-210.md`, risultati del 21 dicembre). Restano soprattutto incroci fra mure diverse nella prima bolina e nella poppa. Ale, 21 dicembre: «Si con revisore», dopo la ricerca su come si risolve nei giochi e nella robotica (F224-F226).
+
+## Cosa fa oggi un rivale che deve evitare un'altra barca (`cedeAvv1b`, `js/regate.js`)
+
+1. Sceglie **una** barca, la più vicina nel tempo, e decide con la giuria se cede o tiene la rotta.
+2. Se cede, prova **quattro scarti fissi** (15, 28, 45, 60 gradi, da una parte o dall'altra). Il primo che lascia 2 lunghezze da tutte le barche vicine va bene; se nessuno, prende il meno peggio.
+3. **Cambia solo la prua**: la velocità non è una scelta (rallenta solo in casi a parte: attesa del via, stacco dopo un urto).
+4. La decisione si rifà a ogni passo; per tenerla ci sono memorie aggiunte una alla volta (1.4.10, 1.4.11, voce 207).
+
+Con 6 barche basta; con 12-24 il «meno peggio» diventa frequente e porta addosso a una terza barca.
+
+## Cosa dicono le fonti
+
+- **F224** (Kuwata e altri, 2011, barche autonome con le regole di precedenza in mare): ogni barca vicina toglie le velocità che portano all'urto, e lo fanno **tutte insieme**. Le regole diventano divieti in più: chi deve cedere non può passare dal lato sbagliato; chi ha la precedenza non ha divieti, ma evita comunque l'urto se l'altra non cede. Si sceglie **prua e velocità** su una griglia, col costo più basso fra «tempo al contatto» e «distanza dalla rotta voluta». Prima si guarda se il massimo avvicinamento è vicino e presto; una regola scattata resta per qualche passo. Limite dichiarato: provato con due o tre barche; un pianificatore locale può restare chiuso.
+- **F225** (ORCA): fra agenti uguali ciascuno fa metà della manovra. **Da noi non vale**: le regole di regata dicono chi si muove, e chi ha la precedenza tiene la rotta (regole 14-16).
+- **F226** (giochi di corse): evitamento a due distanze, da lontano (pianificare un passaggio) e da vicino (piccole correzioni); un margine perché l'avversario non cambi comportamento di continuo.
+
+## Cosa ha insegnato la 114 (dieci varianti alla boa, nessuna passata)
+
+- Cambiare idea a ogni passo produce zig-zag; tenere una decisione troppo a lungo, anche dopo una virata, produce urti.
+- Chi rallenta fino a piantarsi viene urtato (non sotto 1,2 m/s).
+- La previsione in linea retta sbaglia vicino alla boa, dove l'altra barca sta per girare.
+
+## Il modello più semplice plausibile
+
+**Una cosa sola cambia: come sceglie la rotta (e ora anche la velocità) chi deve evitare.** Chi cede resta quello che dice la giuria; la partenza fino al via, i punti del giro di boa (`targetOf`), le penalità e i giri restano come oggi.
+
+1. **Quando.** Dopo il via, per ogni rivale non in virata, non nei giri di penalità e non nello stacco. Prima si guarda se c'è bisogno (come F224): qualche barca entro 30 m (`D_CEDE`) con massimo avvicinamento fra i centri sotto 2 lunghezze entro 15 s (`T_CEDE`). Se no, rotta di oggi.
+2. **Le scelte.** Prue ogni 5 gradi entro ±90 dalla rotta voluta, **sulle stesse mure** (niente virate né abbattute: come oggi, il filtro `lato`), tolte quelle già vietate oggi (angolo morto, oltre 172 gradi, chi scende non torna verso la bolina, vicino alla boa non si taglia dalla parte interna, voce 207 «non girare addosso»). Per ogni prua due andature, **piena** e **frenata**, ma la frenata esiste solo dove il passo 0 dice che frena davvero (vedi il punto 7).
+3. **La previsione.** La propria barca accosta a 25 gradi al secondo (`ACCOSTA`, misurato) e poi va dritta, alla velocità della **polare** per quella prua e quel vento (`rotRiga`, `js/rotta.js`), non a quella di adesso: dalla bolina al traverso la velocità cambia molto. Frenata: la velocità misurata al passo 0, mai sotto 1,2 m/s. Le altre barche vanno dritte alla loro velocità; chi sta già evitando pubblica la prua **e la velocità** scelte (`ndCede` e una velocità nuova), e gli altri prevedono quelle. Distanza fra gli **scafi** (`passaggioScafi`). **Contatto previsto** = scafi a meno di 1 m (ipotesi nostra, margine sulla giuria); **τ** = fra quanti secondi; se nessun contatto entro 15 s, τ = 15. Per il calcolo: prima un conto veloce fra i centri per tutte le scelte, poi quello fra gli scafi per le 6 migliori, fermandosi appena una scelta risulta vietata.
+4. **Le regole come divieti** (adattato da F224 alle regole di regata, F15). Per sapere chi cede con le barche vicine si usa la giuria **senza scrivere niente** (una copia di `chiCede1516` che non tocca `R.r16`, o salvandolo e rimettendolo: oggi la funzione scrive la memoria della regola 16 che la giuria poi legge, e chiamarla per dieci barche cambierebbe la giuria). **Entro la zona della boa si usa anche la regola 18 come la vede la giuria** (`debito18`), che oggi la guida salta.
+   - Verso ogni barca a cui **deve cedere**: vietate le scelte che passano a meno di 2 lunghezze fra gli scafi; con mure diverse vietato anche **passarle davanti**: al momento del massimo avvicinamento il proprio centro sta avanti alla prua dell'altra (proiezione positiva sulla sua direzione) a meno di 3 lunghezze.
+   - Verso le barche a cui **non deve cedere**: nessun divieto finché il contatto previsto è oltre 3 s e lo scafo più vicino oltre 1,5 lunghezze (`ULTIMO`); dentro, diventano ostacoli (regola 14).
+   - **Chi ha la precedenza** non può scegliere una prua che avvicina il passaggio con una barca che deve tenersi lontana da lui (regola 16.1), né, se l'ha appena acquistata, una che la stringe (regola 15), salvo che serva a evitare un contatto entro 3 s.
+   - Chi ha la precedenza e non deve evitare nessuno tiene la rotta, come oggi.
+5. **Il costo**, fra le scelte permesse: 1/τ, più lo scarto dalla rotta voluta (1 ogni 90 gradi), più 0,2 se frenata. Con questi pesi un contatto previsto fra 15 s costa quanto 6 gradi di scarto, uno fra 3 s quanto 30 gradi: ipotesi nostra, si prova anche il peso 0,5 per la frenata. Se nessuna scelta è permessa: quella col τ più lungo, frenata se esiste.
+6. **Tenere la decisione** (F224, F226, lezione della 114): prua e andatura scelte restano 2 s, salvo che diventino un contatto entro 2 s **o che una delle due barche viri**; il «cedo a quella barca» resta finché quella barca è entro 30 m o una delle due vira.
+7. **Come si frena.** Oggi il rivale rallenta solo lascando tutta la vela, che di poppa e al lasco non toglie quasi niente. Il passo 0 misura sul motore, per bolina, traverso, lasco e poppa, quanto perde in 3 s una barca a 2, 3 e 4 m/s **lascando tutto e cazzando tutto**. Dove nessuna delle due toglie almeno 0,5 m/s in 3 s (ipotesi nostra), la scelta frenata non c'è.
+8. **Che cosa si spegne con `v`:** dentro la guida nuova le memorie 1.4.10 (`hp114`) e 1.4.11 (`cm`) non servono (le sostituisce il punto 6) e si spengono; `V105A` è già spenta nel gioco e resta così; la condizione `vic` della voce 98 (stesse mure, quasi parallele) resta come uno dei casi in cui c'è bisogno.
+
+**Da lontano (F226): non in questa prova.** Se la parte da vicino non basta, la prova dopo è l'arrivo alla layline della prima boa: virare sulla layline solo dove c'è un buco di almeno 3 lunghezze fra le barche mure a dritta, se no allungare il bordo. Si scrive solo dopo i risultati di questa.
+
+## Costanti nuove (ipotesi nostre)
+
+Prue ogni 5 gradi, ±90; contatto previsto sotto 1 m fra gli scafi; τ al più 15 s; 6 scelte verificate fra gli scafi; 3 lunghezze davanti con mure diverse; 3 s per chi ha la precedenza; decisione tenuta 2 s; pesi del costo 1/τ, 1 ogni 90 gradi, 0,2 (e 0,5) per la frenata; frenata utile solo se toglie 0,5 m/s in 3 s; velocità frenata misurata al passo 0, mai sotto 1,2 m/s.
+
+## Passi
+
+- **Passo 0 (sul PC, col freno):** misura della frenata sul motore (punto 7); nella copia della 210 una lettera nuova, `v`, combinabile con `w`, `k` e `a`. **Controprove:** (1) senza `v` regate identiche a `q`; (2) con `v` acceso ma soglia di bisogno impossibile, identiche a `q`; (3) **una scena costruita**: due barche verso la layline con mure diverse, chi ha le mure a sinistra deve passare di poppa con `v` (e la giuria non deve dare colpe); (4) la stessa con una terza barca sottovento a chi ha la precedenza: chi ha la precedenza non deve accostare verso di lei.
+- **Passo 1 (GitHub, un giro):** semi mai usati 214001-214040, venti 6, 10 e 14, Deriva e Fiocco, casi 6q, 6v, 12q, 12v, 24q, 24v, 24wkav e (dal giro della 210) 24wka sugli stessi semi: 120 regate per caso. Il lettore riporta per caso: contatti per barca (partenza, entro 40 m dalle boe, acqua libera, tutti), **zig-zag** (`R.zzR`, come nella 114), arrivo mediano dei rivali, ferme oltre 10 s, boe dal lato sbagliato (anche come regate con almeno una), scuffie prima dell'arrivo, colpe della giuria per regola (10, 11, 15, 16, 18). **Incroci ravvicinati** misurati dalle tracce e non dalla guida: ogni mezzo secondo, coppie con mure diverse i cui scafi passano a meno di 1 lunghezza, con chi passa davanti. **Il passo 1 non giudica le 6 barche:** con 120 regate i contatti a 6 sono troppo pochi; 6v serve solo a vedere un peggioramento grosso.
+- **Passo 2 (PC):** tempo di calcolo per fotogramma con 24 barche, Chromium e Firefox, **il caso peggiore** (il gruppo alla prima boa), non solo la media.
+- **Passo 3, conferma:** parte se nel passo 1, per tutte e due le barche, 24v ha almeno il 20% di contatti per barca in meno di 24q e 6v non ne ha più del 20% in più di 6q (attese nostre, scritte ora). Semi mai guardati 214101-214300: 200 semi per 3 venti, **600 regate per barca** (1200 in tutto), casi 6q, 6v, 12v, 24v; poi, se si pensa al gioco, i collaudi della giuria e dei rivali.
+
+## Come si leggono i risultati
+
+**Per 12 e 24 barche (decisione di Ale del 21 dicembre): si guardano i numeri, senza promuovere né bocciare.** La mia attesa, scritta prima: 24v contro 24q −50% di contatti per barca in tutto; 12v vicino alle 6 barche di oggi.
+
+**Perché un giorno entri nel gioco (6 barche) servono soglie, scritte ora, da leggere sulle 600 regate del passo 3** (errore sui contatti in tutto circa 10%):
+
+| # | Cosa, 6v contro 6q | Soglia |
+| --- | --- | --- |
+| G1 | Contatti per barca in tutto | stima non sopra 0%, fascia al 95% sotto +10% |
+| G2 | Zig-zag | non oltre +10% |
+| G3 | Arrivo mediano dei rivali | entro ±1% |
+| G4 | Ferme oltre 10 s; boe dal lato sbagliato (regate con almeno una) | non di più |
+| G5 | Tempo di calcolo con 6 barche, uno su venti, Firefox | non oltre +2 ms |
+| G6 | Collaudi della giuria e dei rivali (`avversari_deriva`, `avversari1b`, regole 15-16 e 18) | verdi come oggi |
+
+## Rischi
+
+- **Treni di barche lente:** se tutte frenano, la bolina diventa una fila ferma (lo vedono «ferme» e l'arrivo).
+- **Zig-zag fra due scelte vicine nel costo:** la decisione tenuta 2 s serve a questo; se non basta, lo dice lo zig-zag.
+- **Chi ha la precedenza agisce tardi:** se l'altra non cede (il giocatore, o un rivale che sbaglia la previsione) a 3 s può essere tardi; è la regola 14 di oggi, con meno margine.
+- **Calcolo:** a 24 barche, senza fermarsi alle scelte vietate, circa 13.000 distanze fra segmenti per rivale per fotogramma (conto del revisore): va misurato nel caso peggiore (passo 2) e, se serve, distribuito a turni come i conti della partenza.
+- **Vicino alla boa** la previsione in linea retta resta quella che ha fatto fallire la 114: lì il passo 1 dirà se basta guardare tutte le barche insieme.
+- **Il pilota** che fa da giocatore nelle misure guida come un rivale: un giocatore vero può comportarsi diversamente.
+
+## Revisione indipendente (21 dicembre, prima del via)
+
+Il revisore ha trovato cinque punti che cambiavano l'esito, tutti corretti sopra: la frenata in poppa che non frena (punto 7); la giuria chiamata per tutte le barche vicine, che avrebbe scritto la memoria della regola 16 (punto 4); la regola 18 assente nella guida (punto 4); chi ha la precedenza che poteva accostare verso una terza barca (punto 4); le memorie di oggi accese o spente senza dirlo (punto 8). Chiariti anche: velocità dalla polare e non quella di adesso, cosa vuol dire «passare davanti», contatto e τ, niente virate fra le scelte, decisione che si lascia se una delle due vira, condizione per la conferma e conto delle regate, il passo 1 che non giudica le 6 barche, calcolo nel caso peggiore, scene costruite per vedere che i divieti funzionano, il caso 24wkav alla pari con 24wka. Il metro degli incroci ravvicinati ora viene dalle tracce, non dalla guida (prima sarebbe stato zero per costruzione).
+
+**Ricerca in più (21 dicembre):** F227 (Qi e altri, 2019): barche a vela autonome che si evitano con le regole di regata, letto solo il riassunto. Non abbiamo trovato lavori che uniscano i «coni» di velocità all'angolo morto di una barca a vela: da noi l'angolo morto è già un filtro sulle scelte. Le varianti di ORCA con responsabilità diversa per ogni agente (chi non reagisce lascia tutta la manovra all'altro, come chi tiene la rotta da noi) sono in `LIBRERIA.md`, non lette.
+
+**Modello:** Opus. **Aspetta il via di Ale.**
