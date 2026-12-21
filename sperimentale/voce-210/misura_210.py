@@ -4,10 +4,10 @@
 import asyncio, collections, importlib.util, json, os, pathlib, random, re, shutil, sys
 QUI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(QUI)); from copia import ROOT, copia, gruppi, linea
 # caso = numero di barche + lettere: f 70 m, c 35 m, t 70 m coi turni; p in proporzione, q coi turni; e, coi turni e combinabili: l lati lunghi, b doppia boa di bolina, g partenze a gruppi
-def pezzi(k): m = re.fullmatch(r"(\d+)([fcpt]|q|[lbgwka]+)", k); return int(m[1]), m[2]
+def pezzi(k): m = re.fullmatch(r"(\d+)([fcpt]|q|[lbgwkav]+)", k); return int(m[1]), m[2]
 def taglie(k): n, l = pezzi(k); return gruppi(n) if "g" in l else [n]
 def lunga(k): n, l = pezzi(k); return linea(max(taglie(k)), {"f": "fissa", "t": "fissa a turni", "c": "corta"}.get(l, "in proporzione"))
-def fai(k): n, l = pezzi(k); return copia(n, lunga(k), 0 if l in "fcp" else TURNI, LUNGHI if "l" in l else 1, "b" in l, taglie(k), "".join(x for x in l if x in "wka"))
+def fai(k): n, l = pezzi(k); return copia(n, lunga(k), 0 if l in "fcp" else TURNI, LUNGHI if "l" in l else 1, "b" in l, taglie(k), "".join(x for x in l if x in "wkav"))
 LUNGHI = 1.5; TURNI = 200   # q, t: come p e f, coi conti dei rivali a turno (copia.py)
 sp = importlib.util.spec_from_file_location("mrf", ROOT / "sperimentale/fiocco-f2/misura_rivali_fiocco.py"); mrf = importlib.util.module_from_spec(sp); sp.loader.exec_module(mrf); arg = mrf.arg; J = mrf.CORSA
 def c(a, b):

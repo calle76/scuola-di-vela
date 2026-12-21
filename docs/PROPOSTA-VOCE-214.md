@@ -84,3 +84,30 @@ Il revisore ha trovato cinque punti che cambiavano l'esito, tutti corretti sopra
 **Ricerca in più (21 dicembre):** F227 (Qi e altri, 2019): barche a vela autonome che si evitano con le regole di regata, letto solo il riassunto. Non abbiamo trovato lavori che uniscano i «coni» di velocità all'angolo morto di una barca a vela: da noi l'angolo morto è già un filtro sulle scelte. Le varianti di ORCA con responsabilità diversa per ogni agente (chi non reagisce lascia tutta la manovra all'altro, come chi tiene la rotta da noi) sono in `LIBRERIA.md`, non lette.
 
 **Modello:** Opus. **Aspetta il via di Ale.**
+
+## Passo 0, fatto (21 dicembre, sul PC col freno; gioco non toccato)
+
+**Strumenti** (`sperimentale/voce-214/`): `cede214.js` (la guida nuova, che `sperimentale/voce-210/copia.py` inserisce nella copia con la lettera `v`; `misura_210.py` accetta `v`), `frenata.js` e `taglio.js` (banco della frenata), `scene_214.py` e `leggi_scene.py` (scene costruite). Uscite: `frenata.txt`, `taglio.txt`, `scene_finale.txt`.
+
+**Frenata (punto 7).** Lascare tutto toglie almeno 0,5 m/s in 3 s dalla bolina fino a circa 105-115 gradi dal vento (dal 21 al 52% della velocità), al lasco e in poppa quasi niente (0,00-0,04 m/s; a 125-130 gradi 0,01-0,37). Cazzare tutto frena meno di lascare ovunque, e in bolina fa accelerare. **La frenata c'è solo dove la tabella del banco dà almeno 0,5 m/s** (`FR_TAB`, interpolata su angolo e vento): per esempio Fiocco a 6 nodi solo fra 50 e 95 gradi. Nella previsione la barca che frena rallenta come misurato, u(t) = u0·exp(−t/5,9 s) (il 40% in 3 s), mai sotto 1,2 m/s; vale per sé e per le barche che frenano (lo pubblicano).
+
+**Controprove.** (1) Senza `v` la copia è quella della 210: nessuna riga cambia. (2) `v` acceso con la soglia di bisogno a zero: **12 coppie di regate su 12 identiche a `q`** (semi 214901-214903, venti 6 e 14, Deriva e Fiocco; 13 contatti nelle regate, quindi il confronto ha misurato qualcosa). (3) e (4): scene di 25 s, 30 per tipo, semi 214501-214530, `6q` contro `6v`:
+
+| Scena | Cosa conta | Oggi (`q`) | `v` |
+| --- | --- | --- | --- |
+| 3: B mure a sinistra, A mure a dritta | B attraversa la rotta di A dietro la poppa | 30 su 30 | 29 su 30 |
+| | contatti | 1 (colpa di B) | 0 |
+| 5: come la 3, più C sottovento ad A e libera dietro (deve tenersi lontana da A) | A poggia oltre 5 gradi (verso C) | 13 su 30, al più 18 | 3 su 30, al più 62 |
+| | contatti; B dietro la poppa di A | 0; 30 su 30 | 0; 27 su 30 |
+| 4: come la 3, più C sottovento e sovrapposta ad A (C ha la precedenza su A, regola 11) | B dietro la poppa di A | 29 su 30 | **18 su 30** |
+| | contatti; A poggia oltre 5 gradi | 2; 19 su 30 | 1; 17 su 30 |
+
+**La scena 5 è stata aggiunta dopo i primi risultati, e lo dico:** la scena 4, come l'avevo costruita, non era quella della proposta (C ha la precedenza su A per la regola 11, quindi A non è «chi ha la precedenza» verso di lei; l'ha notato il revisore). La 5 è quella del testo. La 4 resta, coi suoi numeri.
+
+**Come leggerle.** Scena 3: passa. Scena 5: A accosta verso C in 3 scene su 30 contro 13 di oggi; le 3 sono le partenze più strette (B a 10-13 m dall'incrocio), dove A scansa B entro 3 s, come la proposta permette; in quelle 3 B finisce davanti ad A senza contatto (oggi passa di poppa a 2 m). **Scena 4: peggio di oggi** (B davanti ad A 12 volte contro 1). Causa vista nelle tracce: A, sopravento a C a meno di 2 lunghezze e un po' convergente, deve tenersi lontana da lei; non può poggiare né orzare molto, e frena o poggia forte quando arriva B, così B si trova davanti ad A. Nella scena 4 la guida nuova trova **tutte le scelte vietate nel 57% delle decisioni** (797 su 1410; scena 3: 26%, scena 5: 32%). Le 2 lunghezze da chi va lasciata passare, quando si è già vicini e paralleli, sono strette.
+
+**Correzioni fatte durante il passo 0** (prima nelle scene, poi rimisurate): (a) le 6 scelte controllate fra gli scafi si cercavano fra le più vicine alla rotta, tutte vietate (passavano davanti): ora il conto veloce conosce anche il «passare davanti» e si scorre la lista finché ci sono 6 scelte permesse; (b) nel ripiego, a pari τ, vince la scelta che lascia più spazio a chi va lasciata passare, poi la frenata (prima vinceva la rotta voluta); (c) la frenata nella previsione era istantanea (0,7 della velocità subito) e B tornava su credendo di passare dietro: ora rallenta come misurato. Dal revisore: chi cede a chi si rifà a ogni decisione nuova (resta fermo solo «cedo a quella barca» della decisione tenuta, e si lascia se si apre un debito della 18); la giuria non viene toccata nemmeno in `R.prec[…].acc`; con i giri la regola 21 sopra la 18; la decisione tenuta si lascia cambiando lato; niente frenata sotto 1,2 m/s; «dietro la poppa» misurato dove B attraversa la rotta dell'altra, non al centro. **Da sapere leggendo il passo 1:** oggi la guida scrive la memoria della regola 16 che la giuria poi legge, con `v` no (salvo nel ripiego sulla guida di oggi): le colpe per la 16 fra `q` e `v` cambiano anche per questo.
+
+**Revisione indipendente del codice (21 dicembre):** tre punti gravi e sei minori, tutti corretti sopra (il terzo, i τ del ripiego calcolati a metà, è sparito con la correzione (a): il conto fra gli scafi non si ferma più al primo divieto).
+
+**Prossimo: passo 1** (giro su GitHub, 120 regate per caso), come scritto sopra, senza cambiare la guida: la scena 4 non era una controprova della proposta, e se il peggioramento conta nelle regate lo diranno i contatti e gli incroci ravvicinati del passo 1. Variante già pensata, solo se serve: verso chi va lasciata passare con le stesse mure, quasi paralleli, vietare le scelte che avvicinano invece di quelle che finiscono sotto 2 lunghezze in 15 s. Al misuratore mancano ancora le misure nuove del passo 1 (zig-zag, colpe per regola, incroci ravvicinati dalle tracce, ferme, arrivo mediano).

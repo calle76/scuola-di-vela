@@ -8,7 +8,7 @@ NUOVI += [(f"Barca{k}", f"numero {k}", "#%02X%02X%02X" % tuple(int(255 * v) for 
 PORTA_W, PORTA_M, INTERVALLO, GRUPPO = 40, 120, 300, 8   # doppia boa di bolina larga come il cancello (10 lunghezze); la boa si sceglie a 120 m; 5 minuti fra un via e l'altro; gruppi di 8 al piu' (120 m e 8: ipotesi nostre)
 def gruppi(n): g = -(-n // GRUPPO); return [n // g + (k < n % g) for k in range(g)]
 def linea(n, tipo): return 70.0 if tipo in ("fissa", "fissa a turni") else 35.0 if tipo == "corta" else A_BARCA * n
-def copia(n, metri, turni=0, lato=1, porta=False, taglie=None, giro=""):   # metri: la linea del gruppo piu' grande; porta: doppia boa di bolina; taglie: partenze a gruppi; giro: lettere w, k, a (24 barche con una partenza sola)
+def copia(n, metri, turni=0, lato=1, porta=False, taglie=None, giro=""):   # metri: la linea del gruppo piu' grande; porta: doppia boa di bolina; taglie: partenze a gruppi; giro: lettere w, k, a (24 barche con una partenza sola), v (voce 214)
     d = _copia(n, metri, turni, lato, max(taglie or [n]))
     if porta or (taglie and len(taglie) > 1) or giro:
         f = d / 'js' / 'regate.js'; s = f.read_text(encoding='utf8'); s = doppia(s) if porta else s; s = a_gruppi(s, taglie, metri) if taglie and len(taglie) > 1 else s; s = in_fila(s, giro) if giro else s; f.write_text(s, encoding='utf8')
@@ -119,4 +119,13 @@ def in_fila(s, giro):
         s = _c(s, "    const ai = b.ai;\n    let desired, hold = false;\n", "    const ai = b.ai; b.stretto = false;\n    let desired, hold = false;\n")
     lenti = (["(b.stretto && !hold)"] if "a" in giro else []) + (["(b.leg >= 1 && coda210(b))"] if "k" in giro else [])
     if lenti: s = _c(s, "    if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata", f"    if (s.u > {U_MIN} && A <= 158 && ({' || '.join(lenti)})){{ sheet = 1; b.lento210 = (b.lento210 || 0) + 1; }} /* voce 210 */\n    if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata")
+    if "v" in giro: s = v214(s)
     return s
+# ---- voce 214 (docs/PROPOSTA-VOCE-214.md): lettera v, rivali che guardano tutte le barche insieme (sperimentale/voce-214/cede214.js). V214_BIS (lunghezze, 0 = mai bisogno: controprova 2) e V214_PESOFR dall'ambiente
+def v214(s):
+    import os
+    j = (ROOT / "sperimentale/voce-214/cede214.js").read_text(encoding="utf8").replace("__BIS__", os.environ.get("V214_BIS", "2")).replace("__PESOFR__", os.environ.get("V214_PESOFR", "0.2"))
+    s = _c(s, "  function cedeAvv1b(b, desired, twd, side, ai){\n", j + "  function cedeAvv1b(b, desired, twd, side, ai){\n")
+    s = _c(s, "if (!hold){ const nd = cedeAvv1b(b, desired, twd, side, ai),", "if (!hold){ const nd = (R.t >= 0 && b.fin === null && !b.stacca && b.gCum == null ? cede214 : cedeAvv1b)(b, desired, twd, side, ai),")
+    s = _c(s, "let pre = false; b.att114 = false;", "b.frena214 = false; b.nd214 = null; b.u214 = null; let pre = false; b.att114 = false;")
+    return _c(s, "    if (b.stacca && b.stacca.piano) sheet = 1;", "    if (b.stacca && b.stacca.piano) sheet = 1;\n    if (b.frena214 && gm === null && s.u > UMIN214) sheet = 1; /* voce 214: frenata, solo fino a FR_ANG gradi dal vento */")
