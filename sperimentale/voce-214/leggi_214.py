@@ -17,7 +17,7 @@ def per_barca(V, f): n = V[0]["n"] + 1; return sum(2 * sum(1 for q in x["cc"] if
 def per_barca_x(V, f): n = V[0]["n"] + 1; return sum(f(x) / n for x in V) / len(V)
 def mediana(L): L = sorted(L); return L[len(L) // 2] if L else float("nan")
 rnd = random.Random(214)
-CONFRONTI = [("6v", "6q"), ("12v", "12q"), ("24v", "24q"), ("24wkav", "24wka"), ("24wka", "24q"), ("12v", "6q"), ("24v", "6q")]
+CONFRONTI = [("6v", "6q"), ("12v", "12q"), ("24v", "24q"), ("24wkav", "24wka"), ("24wka", "24q"), ("12v", "6q"), ("24v", "6q")] + [(v, r) for v in ("6vh", "6vs", "6vhs") for r in ("6q", "6v")]   # isteresi (21 dic)
 for b in sorted({k[0] for k in G}):
     casi = sorted((k[1] for k in G if k[0] == b), key=lambda c: (int("".join(ch for ch in c if ch.isdigit())), c))
     print(f"\n== {b}")

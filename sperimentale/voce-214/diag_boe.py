@@ -5,7 +5,7 @@
 import asyncio, json, pathlib, sys
 QUI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(QUI.parent / "voce-210"))
 SEMI = sys.argv[sys.argv.index("--semi") + 1] if "--semi" in sys.argv else None; ARG = [a for i, a in enumerate(sys.argv[1:], 1) if a != "--semi" and sys.argv[i - 1] != "--semi"]
-sys.argv = [sys.argv[0], "--casi", ARG[1]]
+sys.argv = [sys.argv[0], "--casi", ARG[1], "--prep", "180"]   # 3 minuti di preparazione, come la conferma (la prima versione girava con 60: regate diverse)
 import copia as C
 _v214 = C.v214
 def v214(s, giro=""):   # strumenti solo per questa diagnosi: memoria delle decisioni e registro delle boe sbagliate
