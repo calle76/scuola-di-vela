@@ -184,3 +184,33 @@ Boe dal lato sbagliato in tutto, a 6 barche: Deriva 13 → 32, Fiocco 71 → 78 
 - **Su questi semi gli zig-zag con la guida nuova sono meno, non di più:** Deriva 148 → 113, Fiocco 176 → 140. Da un seme all'altro si va da 31 a 6 (seme 214403) e da 7 a 19 (214404): 12 regate sono troppo poche per contraddire la conferma (600 regate, +14% e +10%), e il gioco della 1.4.64 non è uguale alla copia della conferma (niente lettere `w`, `k`, `a`), 10 nodi soli. Si riporta, non decide.
 - **Da dove vengono, con la guida nuova** (Deriva / Fiocco): **entra ed esce più volte** dallo stato «devo evitare» 71 / 93 su 113 / 140 (63% / 66%); la scelta nuova cambia lato 17 / 16; cambia barca da evitare 6 / 9; altro con decisioni nuove 15 / 17; senza nessuna decisione nuova 4 / 5.
 - Quindi il primo indiziato non è la decisione tenuta solo 2 s, ma **l'entrata e l'uscita**: il bisogno (`bisogno214`) si accende e si spegne attorno alla soglia di 2 lunghezze, e ogni volta la barca passa dalla prua scelta alla rotta voluta e ritorno. **Variante da provare** (scritta dopo aver visto i risultati): isteresi, cioè si esce solo quando il passaggio previsto supera 3 lunghezze (non 2) o dopo 3 s senza bisogno.
+
+## Variante con isteresi (21 dicembre, scritta dopo la conferma: lettere `h` e `s` della copia)
+
+Chi è nello stato «devo evitare» non ne esce appena il bisogno (passaggio previsto sotto 2 lunghezze entro 15 s) si spegne. Tre varianti, nel codice `ISH214` e `ISS214` di `cede214.js`: **`vh`** si resta finché il passaggio previsto è sotto **3 lunghezze**; **`vs`** si resta per **3 s** dall'ultimo istante con bisogno; **`vhs`** si esce solo quando lo dicono tutte e due. Mentre si resta, la scelta è la stessa di prima (prue, divieti, costo). Una virata azzera lo stato. 3 lunghezze e 3 s: ipotesi nostre. Non provata la combinazione più debole («esce appena una delle due lo dice»): sta fra `vs` e `vh`. **Controprova:** `6v` col codice nuovo dà la regata identica alla conferma (seme 214101, Fiocco, 6 nodi, tutti i campi).
+
+**Giro di scelta** (giri 50848439577 Deriva e 50848447051 Fiocco; i primi due, 50845561349 e 50845569198, caduti tutti: su GitHub mancava il tag del gioco 1.4.63, corretto in `copia.py`; semi nuovi 214601-214700, venti 6, 10 e 14, 3 minuti di preparazione, 300 regate per caso; casi 6q, 6v, 6vh, 6vs, 6vhs). **Come si sceglie, scritto prima dei risultati:** fra le tre, le varianti con zig-zag non oltre +10% su `6q` per tutte e due le barche e contatti per barca non oltre +5% su `6v`; fra queste, quella con meno zig-zag (somma delle due barche). Poi **conferma** con le soglie G1-G5 di sopra su semi mai guardati 214701-214900 (600 regate per barca), casi 6q e la variante scelta; G4 (boe dal lato sbagliato) si legge lì, dopo la parte sulle boe.
+
+**Risultati del giro di scelta** (300 regate per caso, 0 errori di pagina; uscite in `sperimentale/voce-214/isteresi/`), contro `6q`, Deriva / Fiocco, fascia al 95%:
+
+| Caso | Contatti per barca | Zig-zag | Arrivo mediano | Contatti contro `6v` | Regate con boa sbagliata (6q: 4 / 6) |
+| --- | --- | --- | --- | --- | --- |
+| `6v` | −13% / −19% | **+15% / +8%** | +0,3% / +0,3% | — | 6 / 12 |
+| `6vh` | −17% / −21% | −36% / −41% | +0,5% / +0,7% | −4% / −3% | 8 / 12 |
+| `6vs` | −17% / −18% | −11% / −17% | +0,6% / +1,0% | −5% / +1% | 9 / 11 |
+| `6vhs` | −17% / −24% | **−39% / −50%** | **+1,1% [+0,2, +1,7]** / +0,7% | −4% / −6% | 9 / 12 |
+
+**Scelta, con la regola scritta prima: `vhs`** (tutte e tre la rispettano; `vhs` ha meno zig-zag in somma, 2,32 per barca contro 2,58 di `vh`). **Da tenere d'occhio:** nella Deriva l'arrivo dei rivali di `vhs` è +1,1%, appena fuori da G3 (±1%); `vh` è +0,5%. Le boe dal lato sbagliato non cambiano con l'isteresi: nel Fiocco 11-12 regate contro 6 di oggi.
+
+## Boe dal lato sbagliato: cause (21 dicembre, `diag_boe.py`)
+
+Rigiocate su GitHub le 38 regate del Fiocco della conferma con almeno una boa sbagliata (in `6q` o in `6v`), con un registro a ogni boa sbagliata; tutte e 76 identiche alla conferma (la prima prova era con 1 minuto di preparazione invece di 3: regate diverse, errore mio, rifatta). Il «lato sbagliato» nel gioco (`roundCheck`): attraversare nel verso sbagliato la semiretta che parte dalla boa nella direzione d'uscita, a qualunque distanza.
+
+- Nelle 25 regate di `6v` con una boa sbagliata, **12** hanno una decisione della guida nuova nei 10 s prima, spesso con prue molto lontane dalla rotta voluta (−107, −110, −114, −125, −177 gradi) a 2-6 m dalla boa. Le altre 13 non c'entrano con la guida nuova (spesso il rivale sta virando), come le 14 di `6q`.
+- Due regate «a giri» (42 boe sbagliate in una di `6v`, 35 in una di `6q`): il rivale che gira a vuoto attorno alla boa, già visto nella 210, c'è anche con la guida di oggi.
+
+**Variante `o`** (scritta dopo questi risultati): fra le prue che la guida nuova valuta, si scartano quelle la cui rotta prevista (accostata e poi dritta, per 15 s) attraversa la semiretta della boa nel verso sbagliato; se non ne resta nessuna, guida di oggi. Per questo controllo la previsione gira senza passare col vento in prua (le scelte sono sulle stesse mure). **Variante `r`:** la stessa correzione del verso in cui si gira anche nella previsione dei contatti (`sim214`), che oggi gira sempre dalla parte più corta, anche passando col vento in prua: un difetto della guida nuova trovato guardando queste regate. Prova locale su 4 regate: `o` toglie la boa sbagliata in 2, una resta, una peggiora (da 1 a 5); `r` non cambia queste 3 regate. Troppo poche per decidere.
+
+## Conferma dell'isteresi e prima prova di `o` e `r` (21 dicembre)
+
+Semi mai guardati 214701-214900, venti 6, 10 e 14, 600 regate per caso e per barca; casi `6q`, `6vhs`, `6vhso`, `6vhsor`. **`vhs` si giudica con G1-G5** (soglie di sopra, scritte prima). **Per `o` e `r` questo giro è il primo**: se una passa G4 vale come scelta, e la conferma va fatta su altri semi (214901-215100).

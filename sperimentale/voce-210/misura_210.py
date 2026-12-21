@@ -4,10 +4,10 @@
 import asyncio, collections, importlib.util, json, os, pathlib, random, re, shutil, sys
 QUI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(QUI)); from copia import ROOT, copia, gruppi, linea
 # caso = numero di barche + lettere: f 70 m, c 35 m, t 70 m coi turni; p in proporzione, q coi turni; e, coi turni e combinabili: l lati lunghi, b doppia boa di bolina, g partenze a gruppi
-def pezzi(k): m = re.fullmatch(r"(\d+)([fcpt]|q|[lbgwkavhs]+)", k); return int(m[1]), m[2]
+def pezzi(k): m = re.fullmatch(r"(\d+)([fcpt]|q|[lbgwkavhsor]+)", k); return int(m[1]), m[2]
 def taglie(k): n, l = pezzi(k); return gruppi(n) if "g" in l else [n]
 def lunga(k): n, l = pezzi(k); return linea(max(taglie(k)), {"f": "fissa", "t": "fissa a turni", "c": "corta"}.get(l, "in proporzione"))
-def fai(k): n, l = pezzi(k); return copia(n, lunga(k), 0 if l in "fcp" else TURNI, LUNGHI if "l" in l else 1, "b" in l, taglie(k), "".join(x for x in l if x in "wkavhs"))
+def fai(k): n, l = pezzi(k); return copia(n, lunga(k), 0 if l in "fcp" else TURNI, LUNGHI if "l" in l else 1, "b" in l, taglie(k), "".join(x for x in l if x in "wkavhsor"))
 LUNGHI = 1.5; TURNI = 200   # q, t: come p e f, coi conti dei rivali a turno (copia.py)
 sp = importlib.util.spec_from_file_location("mrf", ROOT / "sperimentale/fiocco-f2/misura_rivali_fiocco.py"); mrf = importlib.util.module_from_spec(sp); sp.loader.exec_module(mrf); arg = mrf.arg; J = mrf.CORSA
 def c(a, b):
@@ -20,7 +20,7 @@ c("sv.run(dt, 1); passi++;", """sv.run(dt, 1); passi++; { const L = R.contLog ||
       if (INC[k]){ if (d > 3 * LBm) delete INC[k]; continue; } if (d >= 2 * LBm || tackOf(a) === tackOf(z)) continue;
       const [P, Q] = tackOf(a) === 1 ? [z, a] : [a, z], fx = Math.sin(Q.S.h * Math.PI / 180), fy = -Math.cos(Q.S.h * Math.PI / 180), lon = (P.S.x - Q.S.x) * fx + (P.S.y - Q.S.y) * fy; INC[k] = 1; INCR.push([+(R.t - rit(a)).toFixed(0), lon > LBm / 2 ? 1 : 0, P.me || Q.me ? 1 : 0]); } }
     riv.forEach((b, i) => { if (ANT[i] === undefined && R.t - rit(b) >= 0.2){ ANT[i] = b.ocs ? 1 : 0; anticipo = (anticipo || 0) + ANT[i]; } if (R.t - rit(b) > 30 && b.fin === null && !b.dnf && !b.S.capsized && b.S.u < 0.5){ FER[i] = (FER[i] || 0) + dt; if (FER[i] >= 10 && FER[i] - dt < 10) FERN[i] = (FERN[i] || 0) + 1; } else FER[i] = 0; });""")
-c("return { n: riv.length,", "return { zz: (R.zzR || []).filter(z => z[0] >= 0).length, inc: INCR, n214: [R.n214 || 0, R.n214v || 0, R.n214f || 0, R.n214t || 0, R.n214i || 0], ferme: FERN.reduce((a, v) => a + (v || 0), 0), lenti: riv.reduce((a, b) => a + (b.lento210 || 0), 0), mioT: me.tLinea === undefined ? null : +me.tLinea.toFixed(1), miaColpa: (R.contLog || []).filter(q => q.g === 0).length, rinvii: riv.reduce((a, b) => a + (b.rinvioVia || 0), 0), ripos: riv.reduce((a, b) => a + (b.riposN || 0), 0), cc: CC, anticipo, nomi: new Set(riv.map(b => b.name)).size, linea: Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y), n: riv.length,")
+c("return { n: riv.length,", "return { zz: (R.zzR || []).filter(z => z[0] >= 0).length, inc: INCR, n214: [R.n214 || 0, R.n214v || 0, R.n214f || 0, R.n214t || 0, R.n214i || 0, R.n214o || 0], ferme: FERN.reduce((a, v) => a + (v || 0), 0), lenti: riv.reduce((a, b) => a + (b.lento210 || 0), 0), mioT: me.tLinea === undefined ? null : +me.tLinea.toFixed(1), miaColpa: (R.contLog || []).filter(q => q.g === 0).length, rinvii: riv.reduce((a, b) => a + (b.rinvioVia || 0), 0), ripos: riv.reduce((a, b) => a + (b.riposN || 0), 0), cc: CC, anticipo, nomi: new Set(riv.map(b => b.name)).size, linea: Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y), n: riv.length,")
 c("linea: Math.hypot", "giornata, up: +R.up.toFixed(1), fuoriPorta: riv.reduce((a, b) => a + (b.fuoriPorta || 0), 0), porta: [0, 1].map(k => riv.reduce((a, b) => a + (b.boePorta || []).filter(q => q === k).length, 0)), linea: Math.hypot")
 if "--solo-via" not in sys.argv: c("R.t < 2400", "R.t < 3600 + Math.max(...R.boats.map(b => b.rit || 0))")   # coi lati lunghi e 6 nodi 40 minuti possono non bastare; uguale per tutti i casi
 J = J.replace("PREP", arg("--prep", "60"))
