@@ -1,0 +1,15 @@
+
+chromium, errori di pagina 0 []
+  fiocco 6q      simulazione: prima del via media 2.73 ms, uno su venti 6.90, massimo 23.4; dopo il via 0.59, 1.40, 23.1 | prima boa: nessun passo con 5 barche   (3600+36001 passi)
+  fiocco 6v      simulazione: prima del via media 2.80 ms, uno su venti 6.80, massimo 25.3; dopo il via 0.51, 0.70, 18.8 | prima boa: nessun passo con 5 barche   (3600+36001 passi)
+  fiocco 24q     simulazione: prima del via media 6.29 ms, uno su venti 9.00, massimo 32.4; dopo il via 5.06, 12.20, 34.9 | prima boa con 5 barche entro 40 m: media 8.74, uno su venti 16.30, massimo 34.9 (7132 passi)   (3600+36001 passi)
+  fiocco 24q bis simulazione: prima del via media 6.41 ms, uno su venti 9.10, massimo 26.1; dopo il via 5.13, 12.40, 2053.7 | prima boa con 5 barche entro 40 m: media 8.79, uno su venti 15.60, massimo 32.9 (7132 passi)   (3600+36001 passi)
+  fiocco 24v     simulazione: prima del via media 6.38 ms, uno su venti 9.00, massimo 31.7; dopo il via 2.88, 4.40, 105.7 | prima boa con 5 barche entro 40 m: media 3.48, uno su venti 6.90, massimo 29.1 (9928 passi)   (3600+36001 passi)
+
+firefox, errori di pagina 0 []
+  fiocco 6q      simulazione: prima del via media 4.68 ms, uno su venti 12.00, massimo 32.0; dopo il via 0.73, 2.00, 25.0 | prima boa: nessun passo con 5 barche   (3600+36001 passi)
+  fiocco 6v      simulazione: prima del via media 4.71 ms, uno su venti 12.00, massimo 31.0; dopo il via 0.74, 1.00, 25.0 | prima boa: nessun passo con 5 barche   (3600+36001 passi)
+  fiocco 24q     simulazione: prima del via media 10.36 ms, uno su venti 16.00, massimo 36.0; dopo il via 5.63, 11.00, 34.0 | prima boa con 5 barche entro 40 m: media 8.97, uno su venti 14.00, massimo 34.0 (5136 passi)   (3600+36001 passi)
+  fiocco 24q bis simulazione: prima del via media 10.56 ms, uno su venti 16.00, massimo 39.0; dopo il via 5.85, 11.00, 1046.0 | prima boa con 5 barche entro 40 m: media 9.08, uno su venti 14.00, massimo 30.0 (5136 passi)   (3600+36001 passi)
+  fiocco 24v     simulazione: prima del via media 10.49 ms, uno su venti 16.00, massimo 33.0; dopo il via 4.37, 7.00, 59.0 | prima boa con 5 barche entro 40 m: media 4.80, uno su venti 8.00, massimo 35.0 (9485 passi)   (3600+36001 passi)
+freno: 6 pause, picco 64 °C, uscita 0

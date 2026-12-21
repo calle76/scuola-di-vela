@@ -111,3 +111,18 @@ Il revisore ha trovato cinque punti che cambiavano l'esito, tutti corretti sopra
 **Revisione indipendente del codice (21 dicembre):** tre punti gravi e sei minori, tutti corretti sopra (il terzo, i τ del ripiego calcolati a metà, è sparito con la correzione (a): il conto fra gli scafi non si ferma più al primo divieto).
 
 **Prossimo: passo 1** (giro su GitHub, 120 regate per caso), come scritto sopra, senza cambiare la guida: la scena 4 non era una controprova della proposta, e se il peggioramento conta nelle regate lo diranno i contatti e gli incroci ravvicinati del passo 1. Variante già pensata, solo se serve: verso chi va lasciata passare con le stesse mure, quasi paralleli, vietare le scelte che avvicinano invece di quelle che finiscono sotto 2 lunghezze in 15 s. Al misuratore mancano ancora le misure nuove del passo 1 (zig-zag, colpe per regola, incroci ravvicinati dalle tracce, ferme, arrivo mediano).
+
+## Passo 2, fatto (21 dicembre, sul PC col freno)
+
+`sperimentale/voce-210/tempi_210.py --casi 24q,24v,6q,6v --semi 1 --fino 600` (opzione `--fino` aggiunta: si corre fino a 600 s per avere il gruppo alla prima boa; «prima boa» = passi con almeno 5 barche entro 40 m dalla prima boa). Fiocco, vento 10 nodi, un seme, solo simulazione. Il freno ha fatto 6 pause (picco 64 °C): **i massimi non valgono** (1046 e 2053 ms nelle ripetizioni di 24q sono le pause); medie e «uno su venti» sì. Uscita: `sperimentale/voce-214/tempi.txt`.
+
+| ms per passo dopo il via, media / uno su venti | Chromium | Firefox |
+| --- | --- | --- |
+| 6q | 0,59 / 1,40 | 0,73 / 2,0 |
+| 6v | 0,51 / 0,70 | 0,74 / 1,0 |
+| 24q | 5,06 / 12,2 | 5,63 / 11 |
+| 24v | 2,88 / 4,4 | 4,37 / 7 |
+| 24q, gruppo alla prima boa | 8,74 / 16,3 | 8,97 / 14 |
+| 24v, gruppo alla prima boa | 3,48 / 6,9 | 4,80 / 8 |
+
+**La guida nuova costa meno di quella di oggi, non di più.** G5 (6 barche, uno su venti, Firefox, non oltre +2 ms): 1,0 contro 2,0, dentro. Il conto del revisore (13.000 distanze a rivale) non si vede, perché la guida nuova lavora solo quando serve e tiene la decisione 2 s. Da notare: con `v` i passi col gruppo alla prima boa sono di più (9928 contro 7132 in Chromium): le barche ci restano più a lungo. Lo dirà il passo 1.
