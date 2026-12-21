@@ -1,7 +1,7 @@
   /* voce 214 (docs/PROPOSTA-VOCE-214.md; F224, F226, F15 regole 14-18): chi deve evitare sceglie prua e andatura guardando tutte le barche vicine; le regole sono divieti.
      Senza bisogno (nessuna barca entro D_CEDE m con i centri a meno di BIS214 lunghezze entro T_CEDE s, ne' una entro ULTIMO lunghezze che si avvicina) resta la guida di oggi (cedeAvv1b).
      Costanti: ipotesi nostre, scritte nella proposta; FR_TAB e FR_T dal banco sperimentale/voce-214/frenata.js e taglio.js */
-  const BIS214 = __BIS__, P214 = 5, A214 = 90, C214 = 1, N214 = 6, DAV214 = 3, ULT214 = 3, TIENI214 = 2, PESOFR214 = __PESOFR__, FR_T = 5.9, UMIN214 = 1.2; /* FR_T: chi lasca tutto perde il 40% della velocita' in 3 s (banco: dal 21 al 52%), u(t) = u0 exp(-t / FR_T), mai sotto UMIN214 */
+  const BIS214 = __BIS__, P214 = 5, A214 = 90, C214 = 1, N214 = 6, DAV214 = 3, ULT214 = 3, TIENI214 = 2, PESOFR214 = __PESOFR__, FR_T = 5.9, UMIN214 = 1.2, ISH214 = __ISH__, ISS214 = __ISS__, USC214 = 3, USCT214 = 3; /* ISH214, ISS214: isteresi (21 dic, scritta dopo la conferma: lettere h e s della copia); dentro lo stato «devo evitare» si resta finche' (h) il passaggio previsto e' sotto USC214 lunghezze, o (s) per USCT214 s dall'ultimo bisogno; con tutte e due si esce quando lo dicono tutte e due. FR_T: chi lasca tutto perde il 40% della velocita' in 3 s (banco: dal 21 al 52%), u(t) = u0 exp(-t / FR_T), mai sotto UMIN214 */
   function deve214(b, o){ /* chi cede fra b e o come la giuria (anche la 18 dentro la zona), senza scrivere la memoria della regola 16 */
     if (R.giri && (subordinata(b) || subordinata(o))) return chiCede(b, o).cede === b; /* regola 21 sopra la 18, come la giuria (revisore) */
     const z = debito18(b, o); if (z) return z.deve === b;
@@ -33,27 +33,29 @@
     }
     return { min, tc, dav };
   }
-  function bisogno214(b){
+  function bisogno214(b, K){ K = K === undefined ? BIS214 : K;
     const s = b.S, L = LB, vx = Math.sin(s.h * D2R) * s.u, vy = -Math.cos(s.h * D2R) * s.u;
     for (const o of R.boats){
       if (o === b || o.fin !== null || o.dnf || o.S.capsized) continue;
       const rx = o.S.x - s.x, ry = o.S.y - s.y, d = Math.hypot(rx, ry); if (d > D_CEDE) continue;
       const wx = Math.sin(o.S.h * D2R) * o.S.u - vx, wy = -Math.cos(o.S.h * D2R) * o.S.u - vy, w2 = wx * wx + wy * wy, t = w2 > 1e-6 ? Math.max(0, -(rx * wx + ry * wy) / w2) : 0;
-      if (t <= T_CEDE && Math.hypot(rx + wx * t, ry + wy * t) < BIS214 * L) return true;
-      if (BIS214 > 0 && d < ULTIMO * L && rx * wx + ry * wy < 0) return true; /* come la condizione «vic» della voce 98 */
+      if (t <= T_CEDE && Math.hypot(rx + wx * t, ry + wy * t) < K * L) return true;
+      if (K > 0 && d < ULTIMO * L && rx * wx + ry * wy < 0) return true; /* come la condizione «vic» della voce 98 */
     }
     return false;
   }
   function esci214(b){ b.d214 = null; b.nd214 = null; b.u214 = null; b.frena214 = false; } /* nd214, u214 e frena214 si azzerano anche a ogni passo, all'inizio di aiControl */
   function cede214(b, desired, twd, side, ai){
     const s = b.S, L = LB, w = windAt(s.x, s.y);
-    if (b.virando){ if (b.d214){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); }
+    if (b.virando){ b.t214 = null; if (b.d214){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); }
     const vic = R.boats.filter(o => o !== b && o.fin === null && !o.dnf && !o.S.capsized && Math.hypot(o.S.x - s.x, o.S.y - s.y) <= D_CEDE);
     /* decisione tenuta TIENI214 s, salvo contatto entro 2 s o cambio di mure di b o della barca a cui cedeva */
     const D = b.d214;
     if (D && R.t < D.fino && tackOf(b) === D.tb && b.leg === D.leg && !(D.o && (D.o.fin !== null || D.o.dnf || D.o.S.capsized || tackOf(D.o) !== D.to)) && !vic.some(o => sim214(b, D.h, D.u, o, C214, 2, D.fr).tc !== null)){
       b.frena214 = D.fr; b.nd214 = D.h; b.u214 = D.fr ? 1 : null; R.n214t = (R.n214t || 0) + 1; return D.h; }
-    if (!bisogno214(b)){ if (D || b.nd214 != null){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); }
+    const bis = bisogno214(b); if (bis) b.t214 = R.t;
+    const resta = !bis && b.t214 != null && ((ISH214 && bisogno214(b, USC214)) || (ISS214 && R.t - b.t214 < USCT214)); if (resta) R.n214i = (R.n214i || 0) + 1;
+    if (!bis && !resta){ b.t214 = null; if (D || b.nd214 != null){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); }
     b.hp114 = null; b.cm = null; b.cedeDa = null; b.rottaU = null;
     /* chi cede a chi: tenuto finche' l'altra resta entro D_CEDE m e nessuna delle due cambia mure */
     /* chi cede a chi: rifatto a ogni decisione nuova (revisore); resta fermo solo «cedo a quella barca» (la decisione di prima), finche' e' entro D_CEDE m, nessuna delle due cambia mure e non si apre un debito della 18 */

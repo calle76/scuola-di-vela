@@ -123,12 +123,12 @@ def in_fila(s, giro):
         s = _c(s, "    const ai = b.ai;\n    let desired, hold = false;\n", "    const ai = b.ai; b.stretto = false;\n    let desired, hold = false;\n")
     lenti = (["(b.stretto && !hold)"] if "a" in giro else []) + (["(b.leg >= 1 && coda210(b))"] if "k" in giro else [])
     if lenti: s = _c(s, "    if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata", f"    if (s.u > {U_MIN} && A <= 158 && ({' || '.join(lenti)})){{ sheet = 1; b.lento210 = (b.lento210 || 0) + 1; }} /* voce 210 */\n    if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata")
-    if "v" in giro: s = v214(s)
+    if "v" in giro: s = v214(s, giro)
     return s
 # ---- voce 214 (docs/PROPOSTA-VOCE-214.md): lettera v, rivali che guardano tutte le barche insieme (sperimentale/voce-214/cede214.js). V214_BIS (lunghezze, 0 = mai bisogno: controprova 2) e V214_PESOFR dall'ambiente
-def v214(s):
+def v214(s, giro=""):   # h, s: isteresi (21 dic)
     import os
-    j = (ROOT / "sperimentale/voce-214/cede214.js").read_text(encoding="utf8").replace("__BIS__", os.environ.get("V214_BIS", "2")).replace("__PESOFR__", os.environ.get("V214_PESOFR", "0.2"))
+    j = (ROOT / "sperimentale/voce-214/cede214.js").read_text(encoding="utf8").replace("__ISH__", str(int("h" in giro))).replace("__ISS__", str(int("s" in giro))).replace("__BIS__", os.environ.get("V214_BIS", "2")).replace("__PESOFR__", os.environ.get("V214_PESOFR", "0.2"))
     s = _c(s, "  function cedeAvv1b(b, desired, twd, side, ai){\n", j + "  function cedeAvv1b(b, desired, twd, side, ai){\n")
     s = _c(s, "if (!hold){ const nd = cedeAvv1b(b, desired, twd, side, ai),", "if (!hold){ const nd = (R.t >= 0 && b.fin === null && !b.stacca && b.gCum == null ? cede214 : cedeAvv1b)(b, desired, twd, side, ai),")
     s = _c(s, "let pre = false; b.att114 = false;", "b.frena214 = false; b.nd214 = null; b.u214 = null; let pre = false; b.att114 = false;")
