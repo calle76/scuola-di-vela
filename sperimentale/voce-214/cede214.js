@@ -1,7 +1,7 @@
   /* voce 214 (docs/PROPOSTA-VOCE-214.md; F224, F226, F15 regole 14-18): chi deve evitare sceglie prua e andatura guardando tutte le barche vicine; le regole sono divieti.
      Senza bisogno (nessuna barca entro D_CEDE m con i centri a meno di BIS214 lunghezze entro T_CEDE s, ne' una entro ULTIMO lunghezze che si avvicina) resta la guida di oggi (cedeAvv1b).
      Costanti: ipotesi nostre, scritte nella proposta; FR_TAB e FR_T dal banco sperimentale/voce-214/frenata.js e taglio.js */
-  const BIS214 = __BIS__, P214 = 5, A214 = 90, C214 = 1, N214 = 6, DAV214 = 3, ULT214 = 3, TIENI214 = 2, PESOFR214 = __PESOFR__, FR_T = 5.9, UMIN214 = 1.2, ISH214 = __ISH__, ISS214 = __ISS__, USC214 = 3, USCT214 = 3, LATO214 = __LATO__, GIRA214 = __GIRA__; /* ISH214, ISS214: isteresi (21 dic, scritta dopo la conferma: lettere h e s della copia); dentro lo stato «devo evitare» si resta finche' (h) il passaggio previsto e' sotto USC214 lunghezze, o (s) per USCT214 s dall'ultimo bisogno; con tutte e due si esce quando lo dicono tutte e due. FR_T: chi lasca tutto perde il 40% della velocita' in 3 s (banco: dal 21 al 52%), u(t) = u0 exp(-t / FR_T), mai sotto UMIN214 */
+  const BIS214 = __BIS__, P214 = 5, A214 = 90, C214 = 1, N214 = 6, DAV214 = 3, ULT214 = 3, TIENI214 = 2, PESOFR214 = __PESOFR__, FR_T = 5.9, UMIN214 = 1.2, ISH214 = __ISH__, ISS214 = __ISS__, USC214 = 3, USCT214 = 3, LATO214 = __LATO__, GIRA214 = __GIRA__, VIC214 = __VIC__, BOA214 = 20, DEVB214 = 45; /* VIC214 (21 dic, dopo la conferma): 1 = lettera z, entro BOA214 m dalla boa da girare scarti al piu' DEVB214 gradi dalla rotta; 2 = lettera y, entro BOA214 m guida di oggi */ /* ISH214, ISS214: isteresi (21 dic, scritta dopo la conferma: lettere h e s della copia); dentro lo stato «devo evitare» si resta finche' (h) il passaggio previsto e' sotto USC214 lunghezze, o (s) per USCT214 s dall'ultimo bisogno; con tutte e due si esce quando lo dicono tutte e due. FR_T: chi lasca tutto perde il 40% della velocita' in 3 s (banco: dal 21 al 52%), u(t) = u0 exp(-t / FR_T), mai sotto UMIN214 */
   function deve214(b, o){ /* chi cede fra b e o come la giuria (anche la 18 dentro la zona), senza scrivere la memoria della regola 16 */
     if (R.giri && (subordinata(b) || subordinata(o))) return chiCede(b, o).cede === b; /* regola 21 sopra la 18, come la giuria (revisore) */
     const z = debito18(b, o); if (z) return z.deve === b;
@@ -83,6 +83,8 @@
       const u = uPol(desired); if (!vic.some(o => ost(o, sim214(b, desired, u, o, -1, T_CEDE)))){ if (D || b.nd214 != null) esci214(b); b.cedeA = null; return desired; } }
     /* le scelte: prue ogni P214 gradi entro A214 dalla rotta voluta, sulle stesse mure, coi filtri di oggi */
     const mk = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null, boa = mk && mk.out !== undefined && Math.hypot(mk.x - s.x, mk.y - s.y) < 40 ? { x: mk.x, y: mk.y, ox: Math.sin(mk.out * D2R), oy: -Math.cos(mk.out * D2R) } : null;
+    const vB = (() => { const m = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null; return !!m && Math.hypot(m.x - s.x, m.y - s.y) < BOA214; })();
+    if (VIC214 === 2 && vB){ esci214(b); b.cedeA = null; return cedeAvv1b(b, desired, twd, side, ai); }
     const C = [], tieni207 = new Map(), mL = b.leg >= 1 && b.leg <= R.marks.length && !R.marks[b.leg - 1].g && R.marks[b.leg - 1].out !== undefined ? R.marks[b.leg - 1] : null;
     for (let k = -A214 / P214; k <= A214 / P214; k++){
       const h = norm360(rotta + k * P214), t2 = norm180(twd - h);
@@ -90,6 +92,7 @@
       if (Math.abs(norm180(twd - rotta)) > 100 && Math.abs(t2) < 90) continue; /* chi scende non torna verso la bolina */
       if (s.u < U_ABBRIVIO && Math.abs(t2) < ai.up + 10) continue; /* lenta non orza */
       if (boa){ const px = s.x + Math.sin(h * D2R) * 25, py = s.y - Math.cos(h * D2R) * 25; if (Math.hypot(px - boa.x, py - boa.y) < Math.hypot(s.x - boa.x, s.y - boa.y) - 10 && (px - boa.x) * boa.ox + (py - boa.y) * boa.oy < 0) continue; }
+      if (VIC214 === 1 && vB && Math.abs(k * P214) > DEVB214) continue;
       if (LATO214 && mL && storta214(b, h, uPol(h), mL)){ R.n214o = (R.n214o || 0) + 1; continue; }
       let ad = false; /* voce 207: con le stesse mure non si gira addosso a chi si deve lasciar passare */
       for (const o of devoA) if (tackOf(o) === tackOf(b)){ const dn = norm180(h - s.h), relB = norm180(bearingTo(s, o.S) - s.h); if (Math.abs(dn) > 0.5 && (dn > 0) === (relB >= 0)){ const g = sim214(b, h, uPol(h), o, -1, T_CEDE).min; if (g < L){ if (!tieni207.has(o)) tieni207.set(o, sim214(b, s.h, uPol(s.h), o, -1, T_CEDE).min); if (g <= tieni207.get(o)){ ad = true; break; } } } }

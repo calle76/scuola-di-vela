@@ -216,3 +216,25 @@ Rigiocate su GitHub le 38 regate del Fiocco della conferma con almeno una boa sb
 ## Conferma dell'isteresi e prima prova di `o` e `r` (21 dicembre)
 
 Semi mai guardati 214701-214900, venti 6, 10 e 14, 600 regate per caso e per barca; casi `6q`, `6vhs`, `6vhso`, `6vhsor`. **`vhs` si giudica con G1-G5** (soglie di sopra, scritte prima). **Per `o` e `r` questo giro è il primo**: se una passa G4 vale come scelta, e la conferma va fatta su altri semi (214901-215100).
+
+**Risultati** (giri 50864127983 Deriva e 50864135032 Fiocco, 600 regate per caso, 0 errori di pagina; uscite in `sperimentale/voce-214/conferma-isteresi/`). **`vhs` contro `6q`, soglie scritte prima**, Deriva / Fiocco:
+
+| # | Cosa | Deriva | Fiocco | Esito |
+| --- | --- | --- | --- | --- |
+| G1 | Contatti per barca | −21% [−24, −18] | −24% [−27, −20] | passa |
+| G2 | Zig-zag (non oltre +10%) | −46% [−49, −43] | −48% [−50, −45] | passa |
+| G3 | Arrivo mediano (entro ±1%) | +0,8% [+0,4, +1,4] | +0,7% [+0,2, +1,2] | passa (stima; la fascia arriva a +1,4%) |
+| G4 | Ferme oltre 10 s | 0 contro 0 | 0 contro 0 | passa |
+| G4 | Regate con almeno una boa sbagliata | **18 contro 9** | **37 contro 16** | **non passa** |
+| G5 | Tempo di calcolo | — | (passo 2) | passa |
+
+**L'isteresi risolve gli zig-zag** (da +14%/+10% a −46%/−48%) e tiene il calo dei contatti; **resta il difetto delle boe**, ora più grande (con l'isteresi si resta più a lungo nella guida nuova). `o`: Deriva 16 regate, Fiocco 32 (contro 18 e 37 di `vhs`): aiuta poco. **`r` dà regate identiche a `o`** in tutte e due le barche, e non è un caso: con le scelte sulle stesse mure la virata più corta non passa mai col vento in prua (|t0 − t1| < 180), quindi `gira214` non cambia niente; la mia lettura della regata 214183 era sbagliata, e il revisore non l'ha vista. `r` si toglie.
+
+**Cause in Deriva** (`vhso`, 25 regate rigiocate su GitHub, tutte identiche alla conferma, `conferma-isteresi/boe_deriva.txt`): delle 16 boe sbagliate, 4 con decisioni della guida nuova nei 10 s prima, sempre a circa 95 gradi dalla rotta voluta, a 4-8 m dalla boa (la barca si allontana e attraversa al ritorno, fuori dalla previsione di `o`); 5 in virata vicino alla boa; 6 senza la guida nuova; 2 regate «a giri» (33 e 34) come con la guida di oggi.
+
+## Varianti per la zona della boa (21 dicembre, scritte dopo la conferma)
+
+- **`z`**: entro 20 m dalla boa da girare la guida nuova sceglie al più 45 gradi dalla rotta (non 90).
+- **`y`**: entro 20 m dalla boa da girare torna la guida di oggi.
+
+20 m e 45 gradi: ipotesi nostre. **Giro di scelta** su semi nuovi 214901-215000 (300 regate per caso), casi `6q`, `6vhs`, `6vhsoz`, `6vhsoy`. **Come si sceglie, scritto prima:** passano le varianti con regate con boa sbagliata non più di `6q` in tutte e due le barche, contatti per barca non oltre +5% e zig-zag non oltre +10% su `6vhs`; fra queste, quella con meno regate con boa sbagliata. Poi conferma su 215001-215200 con G1-G5.
