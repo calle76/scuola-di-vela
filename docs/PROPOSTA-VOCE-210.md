@@ -193,4 +193,34 @@ Ogni pezzo da solo (24w, 24c, 24a) si legge come diagnosi, non si promuove. **Se
 
 **Modello:** Opus. **Via di Ale, 21 dicembre: «Non guardiamo soglie guardiamo i risultati».** Quindi per i 24 si riportano i numeri, senza promuovere né bocciare; le soglie restano scritte qui come confronto. Nella copia la coda si chiama `k` (la `c` era già la linea di 35 m). Nella misura R4 conta ora solo le scuffie prima dell'arrivo, per tutti i casi, 6f compreso; E4 è `ferme` (rivali sotto 0,5 m/s per 10 s, dopo 30 s dal via, prima dell'arrivo). Revisore indipendente (21 dic, prima del giro): niente che falsi le misure; E5 si legge **6wka contro 6q** (6f non ha i turni né la stessa linea), quindi si aggiunge 6q; si lasca e si conta «lenti» solo fuori dalla poppa piena; la coda non guarda le barche scuffiate.
 
+### Risultati con giro largo, coda e acqua libera (21 dicembre; giri 50690810340 Deriva e 50690813995 Fiocco, semi 212001-212040, venti 6, 10 e 14, 120 regate per caso, 0 errori di pagina)
+
+Come ha chiesto Ale, si riportano i numeri senza promuovere né bocciare. Lettore: `sperimentale/voce-210/leggi_24.py`. Contatti per barca a regata, Deriva / Fiocco:
+
+| Caso | partenza | entro 40 m da una boa | acqua libera | tutti | arrivo mediano |
+| --- | --- | --- | --- | --- | --- |
+| 6f (oggi) | 0,37 / 0,15 | 0,07 / 0,09 | 0,09 / 0,08 | 0,53 / 0,32 | 1145 / 1144 s |
+| 12q | 0,32 / 0,15 | 0,22 / 0,28 | 0,18 / 0,18 | 0,73 / 0,60 | 1171 / 1168 s |
+| 12wka | 0,33 / 0,14 | 0,15 / 0,18 | 0,16 / 0,14 | 0,64 / 0,46 | 1183 / 1173 s |
+| 16q | 0,30 / 0,20 | 0,34 / 0,53 | 0,23 / 0,23 | 0,87 / 0,96 | 1192 / 1204 s |
+| 16wka | 0,30 / 0,20 | 0,24 / 0,35 | 0,22 / 0,21 | 0,76 / 0,76 | 1197 / 1210 s |
+| 24q | 0,29 / 0,15 | 0,73 / 0,92 | 0,39 / 0,36 | 1,41 / 1,43 | 1200 / 1209 s |
+| 24wka | 0,29 / 0,15 | 0,46 / 0,61 | 0,41 / 0,34 | 1,15 / 1,10 | 1220 / 1231 s |
+
+**Contro lo stesso numero di barche senza i pezzi** (fascia al 95%), Deriva / Fiocco:
+- 24wka contro 24q: alle boe **−37% [−44, −29] / −33% [−40, −25]**; acqua libera +5% [−5, +15] / −6% [−20, +13]; tutti **−18% / −23%**; arrivo mediano +1,6% / +1,8%.
+- Pezzo per pezzo, alle boe: giro largo `w` −12% / −15%; coda `k` −4% / −1% (niente); acqua libera `a` −17% / −16% alle boe, ma in acqua libera +13% [+1, +27] / +6%.
+- 12wka e 16wka: alle boe da −31% a −36%; in tutto −12% e −13% Deriva, −24% e −21% Fiocco; arrivo da +0,4% a +1,0%.
+- Con 6 barche (6wka contro 6q): in tutto −8% [−17, +3] / −4% [−24, +16], arrivo −0,8% / +0,2%: con 6 barche non cambia niente di visibile. 6q contro 6f: −1% / −8%.
+
+**Contro le 6 barche di oggi**, contatti per barca in tutto: 12wka **+22% [−3, +54]** / +46%; 16wka +44% / +138%; 24wka **+119% / +247%** (24q era +168% / +350%).
+
+**Il resto:** barche ferme oltre 10 s al più 0,25 ogni 100 barche in tutti i casi; arrivati almeno 99,4%; scuffie prima dell'arrivo da 0 a 1,0 ogni 100 barche (Deriva 24wka 1,01 contro 0,76 di 24q). **Boe dal lato sbagliato:** il numero è dominato da poche regate in cui un rivale conta decine di giri sbagliati alla stessa boa (fino a 44 in una regata, anche in 6q: seme 212035, 10 nodi, vento che gira). Più leggibile è quante regate ne hanno almeno una: Deriva 24q 27, 24wka 22; Fiocco 24q 35, 24wka 26; 6f una sola per barca. **Il rivale che gira a vuoto attorno a una boa c'è già nel gioco di oggi** (6q è il gioco con la linea di 70,2 m e i conti a turno): da guardare a parte, non nasce dai pezzi nuovi.
+
+**Cosa dicono:**
+1. I tre pezzi insieme tolgono un terzo dei contatti alle boe e un quinto del totale, allungando la regata di meno del 2%. Con 6 barche non si vedono.
+2. **Con 24 barche e una partenza sola si resta a più del doppio dei contatti per barca di oggi** (Deriva 1,15 contro 0,53; Fiocco 1,10 contro 0,32). Con 12 barche la Deriva arriva vicino a oggi (+22%), il Fiocco no (+46%).
+3. **La coda non serve:** alle boe le barche non si urtano arrivando una dietro l'altra. Il giro largo funziona solo in parte. Rallentare in acqua libera sposta i contatti invece di toglierli.
+4. Quello che resta, alle boe e in acqua libera, è soprattutto la regola 10 (mure diverse) nella prima bolina e la poppa verso il cancello: barche che si incrociano, non barche in fila. **Prossima idea (non misurata):** guardare le scene dei contatti a 24wka con `traccia_boe.py` prima di provare altro; il pezzo che manca sembra il modo in cui chi ha le mure a sinistra passa dietro a una fila di barche mure a dritta sulla layline.
+
 **Costanti nuove (ipotesi nostre):** 11,7 m a barca (la densità di oggi), posti a ±80% della mezza linea (come oggi), riquadro di nascita largo 11,7 m a barca.
