@@ -7,8 +7,9 @@
 ## Dove siamo
 
 - **21 dic, 1.4.64: allenamento fino a 24 barche** (Deriva 4-24, Fiocco 6-24) e «Guida dei rivali: di oggi / guardano tutte (prova)», che non vale per il record. Con 24 barche molte fuori tempo (215).
-- **22 dic, 1.4.65:** la «guardano tutte» dell'allenamento diventa `vhsoy` (voluta da Ale); la registrazione scrive la guida. Nuova voce 216 (contatti per regata, giuria sui tocchi).
-- **21 dic sera, voce 214** (`PROPOSTA-VOCE-214.md`, in fondo): l'isteresi risolve gli zig-zag. Conferma di `vhsoy` (600 regate): contatti −19%/−20%, zig-zag −40%/−47%; regate con boa sbagliata Deriva 12 contro 16, Fiocco **23 contro 22** (G4 per una): decide Ale. Regata di Ale delle 19:54 riletta: M1 è la 114 A, M2 la 211.
+- **22 dic, 1.4.65:** la «guardano tutte» dell'allenamento diventa `vhsoy` (voluta da Ale); la registrazione scrive la guida.
+- **22 dic, voce 216: proposta scritta e rivista** (`PROPOSTA-VOCE-216.md`; bacheche 470, F228): giuria com'è; il passo A (misura dei tocchi) **aspetta il via**.
+- **21 dic sera, voce 214** (`PROPOSTA-VOCE-214.md`, in fondo): l'isteresi risolve gli zig-zag. Conferma di `vhsoy` (600 regate): contatti −19%/−20%, zig-zag −40%/−47%; regate con boa sbagliata Deriva 12 contro 16, Fiocco **23 contro 22** (G4 per una): decide Ale.
 - **Voce 210 (studio; `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso. Con 24 barche e una partenza sola, giro largo, coda e acqua libera: −1/3 di contatti alle boe, ma più del doppio per barca di oggi (12 barche: Deriva +22%, Fiocco +46%). Restano gli incroci fra mure diverse.
 - **20 dic, 1.4.63 (207-209):** i rivali non girano più addosso a chi devono lasciar passare (−57% Fiocco, −52% Deriva).
 - **114, parte delle boe: chiusa senza entrare** (19 dic). Dieci varianti, nessuna passa; l'ultima, con chi cede che rallenta: zig-zag −55%, ma contatti alla boa da 14 a 25 su 150 regate (soglia 16). La guida alla boa resta quella di prima (`PROPOSTA-VOCE-114-BOE.md`, in fondo: cosa servirebbe per riaprirla).
