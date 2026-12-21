@@ -60,6 +60,8 @@
   function cede214(b, desired, twd, side, ai){
     const s = b.S, L = LB, w = windAt(s.x, s.y);
     if (b.virando){ b.t214 = null; if (b.d214){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); }
+    if (VIC214 === 2){ const m = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null; /* lettera y: entro BOA214 m dalla boa da girare decide la guida di oggi, con le sue memorie intatte (revisore, 21 dic: prima il controllo veniva dopo l'azzeramento e dopo la decisione tenuta) */
+      if (m && Math.hypot(m.x - s.x, m.y - s.y) < BOA214){ R.n214y = (R.n214y || 0) + 1; b.t214 = null; if (b.d214){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); } }
     const vic = R.boats.filter(o => o !== b && o.fin === null && !o.dnf && !o.S.capsized && Math.hypot(o.S.x - s.x, o.S.y - s.y) <= D_CEDE);
     /* decisione tenuta TIENI214 s, salvo contatto entro 2 s o cambio di mure di b o della barca a cui cedeva */
     const D = b.d214;
@@ -84,7 +86,6 @@
     /* le scelte: prue ogni P214 gradi entro A214 dalla rotta voluta, sulle stesse mure, coi filtri di oggi */
     const mk = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null, boa = mk && mk.out !== undefined && Math.hypot(mk.x - s.x, mk.y - s.y) < 40 ? { x: mk.x, y: mk.y, ox: Math.sin(mk.out * D2R), oy: -Math.cos(mk.out * D2R) } : null;
     const vB = (() => { const m = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null; return !!m && Math.hypot(m.x - s.x, m.y - s.y) < BOA214; })();
-    if (VIC214 === 2 && vB){ esci214(b); b.cedeA = null; return cedeAvv1b(b, desired, twd, side, ai); }
     const C = [], tieni207 = new Map(), mL = b.leg >= 1 && b.leg <= R.marks.length && !R.marks[b.leg - 1].g && R.marks[b.leg - 1].out !== undefined ? R.marks[b.leg - 1] : null;
     for (let k = -A214 / P214; k <= A214 / P214; k++){
       const h = norm360(rotta + k * P214), t2 = norm180(twd - h);
