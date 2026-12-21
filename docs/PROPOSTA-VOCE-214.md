@@ -154,3 +154,25 @@ Alle boe (entro 40 m) il calo è il più grande: −73/−80% a 24 barche, −74
 Scelte della guida nuova con tutte le prue vietate: 37-46% delle decisioni; frenate 18-23%. Ferme oltre 10 s: zero o quasi in tutti i casi.
 
 **Condizione per il passo 3: presa**, per tutte e due le barche (24v −45% e −48%, serve −20% o meno; 6v −21% e −6%, serve non oltre +20%). Il passo 3 parte col codice di questo giro, senza ritocchi. Zig-zag e boe dal lato sbagliato si guardano lì (G2, G4); se una variante servirà, si scrive dopo.
+
+## Passo 3, conferma (21 dicembre; giri 50751257886 Deriva e 50751262684 Fiocco, semi mai guardati 214101-214300, venti 6, 10 e 14, 600 regate per caso, 0 errori di pagina)
+
+Nel Fiocco un pezzo (semi 214151-214160) si è interrotto a metà senza uscita né registro (macchina di GitHub caduta, non il codice): rilanciato da solo, verde, il giro letto per intero. Uscite in `sperimentale/voce-214/conferma/`. Codice uguale a quello del passo 1.
+
+**6 barche, `6v` contro `6q`, soglie scritte prima:**
+
+| # | Cosa | Deriva | Fiocco | Esito |
+| --- | --- | --- | --- | --- |
+| G1 | Contatti per barca in tutto (stima non sopra 0%, fascia sotto +10%) | −17% [−20, −14] | −17% [−21, −13] | passa tutte e due |
+| G2 | Zig-zag (non oltre +10%) | +14,1% [+8, +20] | +10,1% [+4, +17] | **non passa** tutte e due (il Fiocco di 0,1 punti) |
+| G3 | Arrivo mediano dei rivali (entro ±1%) | +0,3% | +0,1% | passa |
+| G4 | Ferme oltre 10 s (non di più) | 0,03 contro 0,03 ogni 100 barche | 0 contro 0 | passa |
+| G4 | Regate con almeno una boa dal lato sbagliato (non di più) | 9 contro 13 | **25 contro 14** | Deriva passa, **Fiocco no** |
+| G5 | Tempo di calcolo, 6 barche, Firefox, uno su venti (non oltre +2 ms) | — | 1,0 contro 2,0 ms (passo 2) | passa |
+| G6 | Collaudi della giuria e dei rivali | — | — | non lanciati: prima G2 e G4 |
+
+Boe dal lato sbagliato in tutto, a 6 barche: Deriva 13 → 32, Fiocco 71 → 78 (G4 conta le regate, come scritto; il totale della Deriva cresce lo stesso, e lo dico). Alle boe i contatti calano molto (−53% Deriva, −58% Fiocco), in partenza −14/−15%, in acqua libera −17% Deriva e +6% Fiocco (fasce larghe).
+
+**12 e 24 barche contro le 6 di oggi (si guardano i numeri):** Deriva 12v −8% [−14, −2], 24v +4% [−2, +11]; Fiocco 12v +8% [+1, +16], 24v +29% [+21, +39]. Boe dal lato sbagliato ogni 100 barche: Deriva 3,15 e 6,91, Fiocco 6,27 e 6,35 (oggi a 6 barche 0,43 e 2,37). Arrivo dei rivali +3,3/+3,6% a 12 barche, +8,8/+9,7% a 24.
+
+**Esito: la guida nuova non entra nel gioco così.** Toglie un sesto dei contatti con 6 barche, ma fa più zig-zag (tutte e due le barche) e, nel Fiocco, più regate con una boa dal lato sbagliato. **Prossimo:** cercare la causa dei due difetti nelle regate dove succedono (prima di scrivere qualunque variante), poi varianti dichiarate come scritte dopo questi risultati, provate su semi nuovi.
