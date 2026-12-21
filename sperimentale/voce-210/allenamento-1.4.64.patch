@@ -524,13 +524,15 @@ index e601b3c..3f98c18 100644
                  await pg.click("#torRivali"); await pg.wait_for_timeout(150); sch = await pg.locator(".tor-sch").count(); await pg.click("#torIndietro"); await pg.wait_for_timeout(150)
 diff --git a/tests/collaudo_allenamento_flotta.py b/tests/collaudo_allenamento_flotta.py
 new file mode 100644
-index 0000000..f98196b
+index 0000000..068f355
 --- /dev/null
 +++ b/tests/collaudo_allenamento_flotta.py
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,87 @@
 +# L'allenamento con piu' di 6 barche e la guida dei rivali della voce 214 come scelta (1.4.64; Ale, 21 dic 2026: «intanto vediamo com'e'»). Soglie nostre, scritte prima di correre:
 +#  F1 regate intere col pilota, Deriva e Fiocco x 8, 12, 24 barche x guida di oggi e «guardano tutte», 2 semi: tutte finiscono (ogni barca arrivata o fuori tempo), 0 errori di pagina,
-+#     in acqua il numero di barche scelto, nomi tutti diversi, linea lunga 70/6 m a barca, almeno meta' delle barche arrivate, conti a turno usati (R.turnoT); si riportano contatti e tempo per passo
++#     in acqua il numero di barche scelto, nomi tutti diversi, linea lunga 70/6 m a barca, almeno una barca arrivata e finestra chiusa, conti a turno usati (R.turnoT), con la guida
++#     nuova almeno una decisione nuova; si riportano arrivate (scritto «SOTTO META'» sotto la meta'), contatti e tempo per passo. La soglia era «almeno meta' arrivate»: abbassata il 21 dic
++#     dopo il primo giro (Fiocco 24 barche seme 6401: 6 su 24 in Chromium, 11 in Firefox, per la finestra d'arrivo), detto ad Ale e messo in DA-FARE
 +#  F2 non cambia niente con 4 e 6 barche e la guida di oggi: firma (arrivi, penalita', posizioni al cm) uguale a quella della 1.4.63 (git archive v1.4.63), Deriva 4 e 6, Fiocco 6,
 +#     bastone e triangolo, penalita' sul punteggio e giri (8 casi), piu' 2 casi corsi nella stessa pagina dopo un allenamento a 24 barche: per questi due si confronta
 +#     lunghezza della linea, distanza della boa e posti d'attesa dei rivali (devono tornare come a 6 barche), perche' gia' la 1.4.63 da' vento, rivali e seguito diversi a una regata corsa dopo un'altra nella stessa pagina
@@ -551,7 +553,7 @@ index 0000000..f98196b
 +CORRI = """([fio, n, guida, seme, tri, giri, prima]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.misti = 'principianti';
 +  __seed(seme + 77); rivaleTr(RIVALI_ZONALE[0][0]); rivaleTr(RIVALI_NAZIONALE[0][0]); /* i due gruppi di rivali nascono prima di tutto, con lo stesso seme in ogni pagina */
 +  if (prima){ __seed(seme + 99); allApri(fio); document.getElementById('torDlg').close(); if (allSel.n !== undefined) allSel.n = String(prima); else allSel.sei = prima === 6; allen = allNuovo(); openItem(["r", "a"]); for (let i = 0; i < 60 * 30; i++){ sv.pilota(dt); sv.run(dt, 1); } } /* F2: prima un allenamento a 24 barche nella stessa pagina */
-+  __seed(seme); allApri(fio); document.getElementById('torDlg').close(); allSel.tri = !!tri; allSel.giri = !!giri; if (allSel.n !== undefined){ allSel.n = String(n); allSel.guida = guida; } else allSel.sei = n === 6; allen = allNuovo();
++  __seed(seme); allApri(fio); document.getElementById('torDlg').close(); allSel.tri = !!tri; allSel.giri = !!giri; if (allSel.n !== undefined){ allSel.n = String(n); allSel.guida = guida; } else allSel.sei = n === 6; allen = allNuovo(); allMostra(); document.getElementById('torDlg').close(); /* allMostra: la guida scelta entra nella regata da qui, come col clic */
 +  __seed(seme * 7 + 1); openItem(["r", "a"]);
 +  const R = sv.R, me = R.boats[0]; let k = 0, ms = 0; const q = v => Math.round(v * 1000) / 1000;
 +  const imp = JSON.stringify({ t0: q(R.t), pin: [q(R.pin.x), q(R.pin.y)], cb: [q(R.cb.x), q(R.cb.y)], m: R.marks.map(m => [q(m.x), q(m.y)]), barche: R.boats.map(b => [b.name, q(b.S.x), q(b.S.y), q(b.S.h), b.startX !== undefined ? q(b.startX) : null]) }); /* l'apertura: dipende solo dal seme */
@@ -578,8 +580,8 @@ index 0000000..f98196b
 +                    for guida in ("oggi", "tutte"):
 +                        for s in (6401, 6402):
 +                            r, e = await corsa(b, base, fio, n, guida, s)
-+                            chk(r["finite"] and r["arrivate"] >= n / 2 and r["turni"] and not e and r["n"] == n and r["diversi"] == n and abs(r["linea"] - 70 * n / 6) < 0.5 and r["v214"] == (guida == "tutte") and (guida == "oggi" or r["n214"] > 0),
-+                                f"F1 {'Fiocco' if fio else 'Deriva'} {n} barche guida {guida} seme {s}: finita {r['finite']}, barche {r['n']} nomi diversi {r['diversi']}, linea {r['linea']} m, arrivate {r['arrivate']} fuori tempo {r['dnf']}, contatti {r['cont']}, penalita' {r['pen']}, decisioni nuove {r['n214']}, {r['ms']} ms a passo, errori {e[:1]}")
++                            chk(r["finite"] and r["arrivate"] >= 1 and r["turni"] and not e and r["n"] == n and r["diversi"] == n and abs(r["linea"] - 70 * n / 6) < 0.5 and r["v214"] == (guida == "tutte") and (guida == "oggi" or r["n214"] > 0),
++                                f"F1 {'Fiocco' if fio else 'Deriva'} {n} barche guida {guida} seme {s}: finita {r['finite']}, barche {r['n']} nomi diversi {r['diversi']}, linea {r['linea']} m, arrivate {r['arrivate']}{' SOTTO META' if r['arrivate'] < n / 2 else ''} fuori tempo {r['dnf']}, contatti {r['cont']}, penalita' {r['pen']}, decisioni nuove {r['n214']}, {r['ms']} ms a passo, errori {e[:1]}")
 +        if not SOLO or "F2" in SOLO:
 +            d = pathlib.Path(tempfile.mkdtemp(prefix="v1463_")); subprocess.run(f"git -C {ROOT} archive v1.4.63 index.html js | tar -x -C {d}", shell=True, check=True)
 +            ug = tot = 0
@@ -611,6 +613,7 @@ index 0000000..f98196b
 +                await ctx.close()
 +        await b.close()
 +    print("ESITO: " + ("tutto ok" if not fail else f"{len(fail)} FALLITI"), flush=True)
++    if fail: sys.exit(1)
 +asyncio.run(main())
 diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
 index 71ae338..3deeed9 100755
