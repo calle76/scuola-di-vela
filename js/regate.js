@@ -781,10 +781,10 @@
     if (rx * wx + ry * wy < 0) return false; /* ancora si avvicinano */
     return (R.t >= 0 && tackOf(b) !== tackOf(o) ? passaggioScafi(b, desired, o) : passaggio(b, desired, o)) >= 2 * L ? esci("passata") : false;
   }
-  /* 1.4.64, voce 214 (docs/PROPOSTA-VOCE-214.md; nel gioco solo se scelta nel menu' dell'allenamento, R.v214; la conferma non e' passata: zig-zag e boe dal lato sbagliato; F224, F226, F15 regole 14-18): chi deve evitare sceglie prua e andatura guardando tutte le barche vicine; le regole sono divieti.
+  /* 1.4.64, voce 214 (docs/PROPOSTA-VOCE-214.md; nel gioco solo se scelta nel menu' dell'allenamento, R.v214. 1.4.65: la variante «vhsoy» della proposta (isteresi h e s, niente prue che passano la boa dal lato sbagliato o, entro 20 m dalla boa la guida di oggi y; r e z spente, misurate e non scelte); F224, F226, F15 regole 14-18): chi deve evitare sceglie prua e andatura guardando tutte le barche vicine; le regole sono divieti.
      Senza bisogno (nessuna barca entro D_CEDE m con i centri a meno di BIS214 lunghezze entro T_CEDE s, ne' una entro ULTIMO lunghezze che si avvicina) resta la guida di oggi (cedeAvv1b).
      Costanti: ipotesi nostre, scritte nella proposta; FR_TAB e FR_T dal banco sperimentale/voce-214/frenata.js e taglio.js */
-  const BIS214 = 2, P214 = 5, A214 = 90, C214 = 1, N214 = 6, DAV214 = 3, ULT214 = 3, TIENI214 = 2, PESOFR214 = 0.2, FR_T = 5.9, UMIN214 = 1.2; /* FR_T: chi lasca tutto perde il 40% della velocita' in 3 s (banco: dal 21 al 52%), u(t) = u0 exp(-t / FR_T), mai sotto UMIN214 */
+  const BIS214 = 2, P214 = 5, A214 = 90, C214 = 1, N214 = 6, DAV214 = 3, ULT214 = 3, TIENI214 = 2, PESOFR214 = 0.2, FR_T = 5.9, UMIN214 = 1.2, ISH214 = 1, ISS214 = 1, USC214 = 3, USCT214 = 3, LATO214 = 1, GIRA214 = 0, VIC214 = 2, BOA214 = 20, DEVB214 = 45; /* VIC214 (21 dic, dopo la conferma): 1 = lettera z, entro BOA214 m dalla boa da girare scarti al piu' DEVB214 gradi dalla rotta; 2 = lettera y, entro BOA214 m guida di oggi */ /* ISH214, ISS214: isteresi (21 dic, scritta dopo la conferma: lettere h e s della copia); dentro lo stato «devo evitare» si resta finche' (h) il passaggio previsto e' sotto USC214 lunghezze, o (s) per USCT214 s dall'ultimo bisogno; con tutte e due si esce quando lo dicono tutte e due. FR_T: chi lasca tutto perde il 40% della velocita' in 3 s (banco: dal 21 al 52%), u(t) = u0 exp(-t / FR_T), mai sotto UMIN214 */
   function deve214(b, o){ /* chi cede fra b e o come la giuria (anche la 18 dentro la zona), senza scrivere la memoria della regola 16 */
     if (R.giri && (subordinata(b) || subordinata(o))) return chiCede(b, o).cede === b; /* regola 21 sopra la 18, come la giuria (revisore) */
     const z = debito18(b, o); if (z) return z.deve === b;
@@ -801,9 +801,12 @@
     const kn = Math.max(6, Math.min(14, tws * 1.9438)), i = Math.min(1, Math.floor((kn - 6) / 4)), f = (kn - 6 - 4 * i) / 4, j = Math.min(T[0].length - 2, Math.floor((a - 45) / 5)), g = (a - 45 - 5 * j) / 5;
     const v = k => T[k][j] * (1 - g) + T[k][j + 1] * g; return v(i) * (1 - f) + v(i + 1) * f >= FR_MIN; }
   const uFr = (u0, t) => Math.max(UMIN214, u0 * Math.exp(-t / FR_T));
+  function gira214(b, h, sempre){ /* di quanto gira la prua andando verso h senza passare col vento in prua ne' in poppa (le scelte sono sulle stesse mure); lettera r per sim214, sempre per storta214 (21 dic) */
+    const s = b.S; if (!(GIRA214 || sempre)) return norm180(h - s.h); const tw = windOf(b), t0 = norm180(tw - s.h), t1 = norm180(tw - h);
+    return t0 !== 0 && sgn(t0) === sgn(t1) ? t0 - t1 : norm180(h - s.h); }
   function sim214(b, h, u, o, stop, T, fr){ /* fr: b frena (velocita' che cala da quella di adesso); o frena se ha pubblicato u214 */
-    const s = b.S, h2 = LB / 2, dh = norm180(h - s.h), gv = sgn(dh), tg = Math.abs(dh) / ACCOSTA;
-    const ho = o.nd214 != null ? o.nd214 : o.ndCede != null ? o.ndCede : o.S.h, uo = o.S.u, ofr = o.u214 != null, dho = norm180(ho - o.S.h), tgo = Math.abs(dho) / ACCOSTA, gvo = sgn(dho);
+    const s = b.S, h2 = LB / 2, dh = gira214(b, h), gv = sgn(dh), tg = Math.abs(dh) / ACCOSTA;
+    const ho = o.nd214 != null ? o.nd214 : o.ndCede != null ? o.ndCede : o.S.h, uo = o.S.u, ofr = o.u214 != null, dho = GIRA214 ? gira214(o, ho) : norm180(ho - o.S.h), tgo = Math.abs(dho) / ACCOSTA, gvo = sgn(dho);
     let px = s.x, py = s.y, qx = o.S.x, qy = o.S.y, min = 1e9, tc = null, dav = false;
     for (let t = 0; t <= T + 1e-9; t += PASSO_ACC){
       const hh = t < tg ? s.h + gv * ACCOSTA * t : h, fx = Math.sin(hh * D2R), fy = -Math.cos(hh * D2R), hq = t < tgo ? o.S.h + gvo * ACCOSTA * t : ho, gx = Math.sin(hq * D2R), gy = -Math.cos(hq * D2R);
@@ -816,27 +819,40 @@
     }
     return { min, tc, dav };
   }
-  function bisogno214(b){
+  function bisogno214(b, K){ K = K === undefined ? BIS214 : K;
     const s = b.S, L = LB, vx = Math.sin(s.h * D2R) * s.u, vy = -Math.cos(s.h * D2R) * s.u;
     for (const o of R.boats){
       if (o === b || o.fin !== null || o.dnf || o.S.capsized) continue;
       const rx = o.S.x - s.x, ry = o.S.y - s.y, d = Math.hypot(rx, ry); if (d > D_CEDE) continue;
       const wx = Math.sin(o.S.h * D2R) * o.S.u - vx, wy = -Math.cos(o.S.h * D2R) * o.S.u - vy, w2 = wx * wx + wy * wy, t = w2 > 1e-6 ? Math.max(0, -(rx * wx + ry * wy) / w2) : 0;
-      if (t <= T_CEDE && Math.hypot(rx + wx * t, ry + wy * t) < BIS214 * L) return true;
-      if (BIS214 > 0 && d < ULTIMO * L && rx * wx + ry * wy < 0) return true; /* come la condizione «vic» della voce 98 */
+      if (t <= T_CEDE && Math.hypot(rx + wx * t, ry + wy * t) < K * L) return true;
+      if (K > 0 && d < ULTIMO * L && rx * wx + ry * wy < 0) return true; /* come la condizione «vic» della voce 98 */
+    }
+    return false;
+  }
+  function storta214(b, h, u, m){ /* lettera o (21 dic, dopo la conferma): la rotta prevista (accosta a ACCOSTA, poi dritta a u) attraversa entro T_CEDE s la semiretta d'uscita della boa nel verso sbagliato, come la conta roundCheck */
+    const s = b.S, dh = gira214(b, h, true), gv = sgn(dh), tg = Math.abs(dh) / ACCOSTA, sg = m.sb ? -1 : 1; let px = s.x, py = s.y, pa = null;
+    for (let t = 0; t <= T_CEDE + 1e-9; t += 0.5){
+      const hh = t < tg ? s.h + gv * ACCOSTA * t : h;
+      if (Math.hypot(px - m.x, py - m.y) >= 1.5){ const a = sg * norm180(bearingTo(m, { x: px, y: py }) - m.out); if (pa !== null && Math.abs(a) <= 90 && Math.abs(pa) <= 90 && pa < 0 && a >= 0) return true; /* roundCheck: da pa >= 0 ad a < 0 e' il giro giusto (+1), il contrario e' il lato sbagliato (revisore, 21 dic: prima era rovesciato) */ pa = a; }
+      px += Math.sin(hh * D2R) * u * 0.5; py -= Math.cos(hh * D2R) * u * 0.5;
     }
     return false;
   }
   function esci214(b){ b.d214 = null; b.nd214 = null; b.u214 = null; b.frena214 = false; } /* nd214, u214 e frena214 si azzerano anche a ogni passo, all'inizio di aiControl */
   function cede214(b, desired, twd, side, ai){
     const s = b.S, L = LB, w = windAt(s.x, s.y);
-    if (b.virando){ if (b.d214){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); }
+    if (b.virando){ b.t214 = null; if (b.d214){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); }
+    if (VIC214 === 2){ const m = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null; /* lettera y: entro BOA214 m dalla boa da girare decide la guida di oggi, con le sue memorie intatte (revisore, 21 dic: prima il controllo veniva dopo l'azzeramento e dopo la decisione tenuta) */
+      if (m && Math.hypot(m.x - s.x, m.y - s.y) < BOA214){ R.n214y = (R.n214y || 0) + 1; b.t214 = null; if (b.d214){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); } }
     const vic = R.boats.filter(o => o !== b && o.fin === null && !o.dnf && !o.S.capsized && Math.hypot(o.S.x - s.x, o.S.y - s.y) <= D_CEDE);
     /* decisione tenuta TIENI214 s, salvo contatto entro 2 s o cambio di mure di b o della barca a cui cedeva */
     const D = b.d214;
     if (D && R.t < D.fino && tackOf(b) === D.tb && b.leg === D.leg && !(D.o && (D.o.fin !== null || D.o.dnf || D.o.S.capsized || tackOf(D.o) !== D.to)) && !vic.some(o => sim214(b, D.h, D.u, o, C214, 2, D.fr).tc !== null)){
       b.frena214 = D.fr; b.nd214 = D.h; b.u214 = D.fr ? 1 : null; R.n214t = (R.n214t || 0) + 1; return D.h; }
-    if (!bisogno214(b)){ if (D || b.nd214 != null){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); }
+    const bis = bisogno214(b); if (bis) b.t214 = R.t;
+    const resta = !bis && b.t214 != null && ((ISH214 && bisogno214(b, USC214)) || (ISS214 && R.t - b.t214 < USCT214)); if (resta) R.n214i = (R.n214i || 0) + 1;
+    if (!bis && !resta){ b.t214 = null; if (D || b.nd214 != null){ esci214(b); b.cedeA = null; b.cedeDa = null; b.rottaU = null; } return cedeAvv1b(b, desired, twd, side, ai); }
     b.hp114 = null; b.cm = null; b.cedeDa = null; b.rottaU = null;
     /* chi cede a chi: tenuto finche' l'altra resta entro D_CEDE m e nessuna delle due cambia mure */
     /* chi cede a chi: rifatto a ogni decisione nuova (revisore); resta fermo solo «cedo a quella barca» (la decisione di prima), finche' e' entro D_CEDE m, nessuna delle due cambia mure e non si apre un debito della 18 */
@@ -852,13 +868,16 @@
       const u = uPol(desired); if (!vic.some(o => ost(o, sim214(b, desired, u, o, -1, T_CEDE)))){ if (D || b.nd214 != null) esci214(b); b.cedeA = null; return desired; } }
     /* le scelte: prue ogni P214 gradi entro A214 dalla rotta voluta, sulle stesse mure, coi filtri di oggi */
     const mk = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null, boa = mk && mk.out !== undefined && Math.hypot(mk.x - s.x, mk.y - s.y) < 40 ? { x: mk.x, y: mk.y, ox: Math.sin(mk.out * D2R), oy: -Math.cos(mk.out * D2R) } : null;
-    const C = [], tieni207 = new Map();
+    const vB = (() => { const m = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null; return !!m && Math.hypot(m.x - s.x, m.y - s.y) < BOA214; })();
+    const C = [], tieni207 = new Map(), mL = b.leg >= 1 && b.leg <= R.marks.length && !R.marks[b.leg - 1].g && R.marks[b.leg - 1].out !== undefined ? R.marks[b.leg - 1] : null;
     for (let k = -A214 / P214; k <= A214 / P214; k++){
       const h = norm360(rotta + k * P214), t2 = norm180(twd - h);
       if (sgn(t2) !== lato || Math.abs(t2) < ai.up - 2 || Math.abs(t2) > 172) continue;
       if (Math.abs(norm180(twd - rotta)) > 100 && Math.abs(t2) < 90) continue; /* chi scende non torna verso la bolina */
       if (s.u < U_ABBRIVIO && Math.abs(t2) < ai.up + 10) continue; /* lenta non orza */
       if (boa){ const px = s.x + Math.sin(h * D2R) * 25, py = s.y - Math.cos(h * D2R) * 25; if (Math.hypot(px - boa.x, py - boa.y) < Math.hypot(s.x - boa.x, s.y - boa.y) - 10 && (px - boa.x) * boa.ox + (py - boa.y) * boa.oy < 0) continue; }
+      if (VIC214 === 1 && vB && Math.abs(k * P214) > DEVB214) continue;
+      if (LATO214 && mL && storta214(b, h, uPol(h), mL)){ R.n214o = (R.n214o || 0) + 1; continue; }
       let ad = false; /* voce 207: con le stesse mure non si gira addosso a chi si deve lasciar passare */
       for (const o of devoA) if (tackOf(o) === tackOf(b)){ const dn = norm180(h - s.h), relB = norm180(bearingTo(s, o.S) - s.h); if (Math.abs(dn) > 0.5 && (dn > 0) === (relB >= 0)){ const g = sim214(b, h, uPol(h), o, -1, T_CEDE).min; if (g < L){ if (!tieni207.has(o)) tieni207.set(o, sim214(b, s.h, uPol(s.h), o, -1, T_CEDE).min); if (g <= tieni207.get(o)){ ad = true; break; } } } }
       if (ad) continue;

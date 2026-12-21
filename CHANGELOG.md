@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.65 — «Guardano tutte»: meno zig-zag, e vicino alla boa la guida di oggi (voce 214, 22 dicembre 2026)
+
+Ale: «Se è migliore mettila». Cambia solo la guida «guardano tutte (prova)» dell'allenamento; la guida di oggi e tutto il resto del gioco restano uguali.
+
+- **Isteresi (zig-zag).** Prima il rivale entrava e usciva di continuo dallo stato «devo evitare» attorno alle 2 lunghezze, e ogni volta passava dalla prua scelta alla rotta e ritorno: più zig-zag di oggi (+14% Deriva, +10% Fiocco). Ora entra sotto 2 lunghezze ed esce sopra 3, e resta ancora qualche secondo dopo l'ultimo bisogno.
+- **Boe dal lato sbagliato.** Vicino alla boa la guida nuova sceglieva prue a 95-120 gradi dalla rotta, e tornando la barca passava la boa dalla parte sbagliata. Ora scarta le prue che nei prossimi 15 s attraversano la boa nel verso sbagliato (non al cancello), ed **entro 20 m dalla boa da girare decide la guida di oggi** (anche al cancello).
+- **Misure** (`docs/PROPOSTA-VOCE-214.md`, in fondo; 600 regate per barca su semi mai guardati, 6 barche, contro la guida di oggi): contatti −19% Deriva, −20% Fiocco; zig-zag −40% e −47%; arrivo dei rivali +1,0% e +0,3%; regate con almeno una boa sbagliata 12 contro 16 e **23 contro 22**. **Con le soglie scritte prima non è dimostrata:** le boe del Fiocco non passano per una regata, nel Fiocco non era passato nemmeno il giro di scelta (10 contro 8, zig-zag +10% al limite), l'arrivo nella Deriva è sul limite (fascia fino a +1,5% contro ±1%), i collaudi della giuria e dei rivali (G6) non sono stati lanciati perché la guida di oggi non cambia. Detto ad Ale, che l'ha voluta lo stesso perché è meglio di quella della 1.4.64 (che aveva più zig-zag di oggi, +14%/+10%, e nel Fiocco più regate con una boa sbagliata, 25 contro 14; nella Deriva meno regate, 9 contro 13, ma più boe in tutto, 32 contro 13).
+- **Controprova** (`sperimentale/voce-214/controprova_gioco.py`, giri Misura 50924086864 e 50924092170, 4 semi, venti 6, 10 e 14, Deriva e Fiocco): con la 1.4.65 la «guardano tutte» dà regate identiche alla copia di studio misurata e la «di oggi» identiche alla copia senza lettere, 24 su 24; con la 1.4.64 la «guardano tutte» è diversa 12 su 12 (il confronto vede le differenze). La prima versione della controprova confrontava col caso della conferma, che fa i conti della partenza a turni anche con 6 barche (il gioco solo oltre 6): 0 su 12 anche con la guida di oggi, rifatta senza turni. `collaudo_allenamento_flotta.py` verde (giro 50921407840).
+- **Revisori indipendenti, tre volte:** trovati due errori miei prima che entrassero (il verso del «lato sbagliato» rovesciato; il ramo «vicino alla boa» che cancellava le memorie della guida di oggi), corretti e rimisurati.
+- **La registrazione dice la guida:** con «guardano tutte» la riga delle impostazioni ha `guida_rivali=tutte` (con la guida di oggi resta com'era). Nella regata di Ale del 21 dic, 19:54, non c'era: l'ha detto lui.
+- Detto chiaro: con più di 6 barche non è stata misurata in questa forma; le regate «a giri» attorno a una boa (decine di boe sbagliate in una regata) ci sono con tutte e due le guide (voci 210, 211).
+
 ## 1.4.64 — Allenamento fino a 24 barche, e la guida dei rivali che guarda tutte le barche come prova (21 dicembre 2026)
 
 Ale: «pubblica la possibilità di fare regate di allenamento sia deriva che fiocco con più barche di 6. Intanto vediamo com'è». Scelte sue: fino a 24 barche, guida dei rivali scelta nel menù.
