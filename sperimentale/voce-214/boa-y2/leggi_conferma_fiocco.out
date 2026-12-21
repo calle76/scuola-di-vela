@@ -1,0 +1,9 @@
+regate 1200, errori di pagina 0
+
+== fiocco
+caso    regate     partenza     boe 40 m acqua libera        tutti  zig-zag  incroci  davanti  arrivo  ferme scuffie boe male reg boe arrivati vietate frenate
+6q         600        0.612        0.075        0.063        0.750    2.446    1.458      68%  1144.7   0.00    0.07     2.37      22    99.9%       -       -
+        regola dei contatti: 10: 560, 11: 274, 12: 6, 13: 95, 15: 306, 16: 78, 18: 31
+6vhsoy     600        0.518        0.036        0.046        0.599    1.300    0.885      69%  1147.8   0.00    0.10     0.83      23    99.9%     29%     17%
+        regola dei contatti: 10: 495, 11: 229, 12: 2, 13: 70, 15: 219, 16: 47, 18: 17
+  6vhsoy contro 6q (600 regate): partenza -15% [-18, -13]; boe 40 m -53% [-67, -35]; acqua libera -27% [-45, -1]; tutti -20% [-24, -17]; zig-zag -47% [-50, -44]; incroci -39% [-43, -36]; arrivo +0.3% [-0.1, +0.8]

@@ -254,3 +254,19 @@ Semi mai guardati 214701-214900, venti 6, 10 e 14, 600 regate per caso e per bar
 **Revisione indipendente di `y` e `z` (21 dicembre): un errore grave, mio.** Nel ramo `y` la guida di oggi veniva chiamata **dopo** che la guida nuova le aveva cancellato le memorie (`rottaU`, `cedeDa`, `cedeA`) a ogni passo: chi aveva la precedenza poteva sommare gli scarti, chi cedeva perdeva la continuità. In più la decisione tenuta (2 s) e il caso «nessuno a cui cedere» decidevano ancora dentro i 20 m. **I numeri di `6vhsoy` qui sopra misurano quella versione e non valgono come scelta.** Corretto: il controllo della boa sta in cima alla guida nuova (subito dopo la virata), le memorie della guida di oggi restano intatte (si azzerano una volta sola entrando, se la guida nuova stava decidendo), e c'è un contatore (`R.n214y`, sesto numero di `n214`) per vedere che il ramo scatta davvero. Con lettere spente niente cambia (verificato dal revisore). Note: sull'ultimo lato (arrivo) `y` non vale; con `y` e `z` insieme vince `z`. La conferma appena lanciata (50889246956, 50889255089) è stata fermata.
 
 **Rifatti insieme:** scelta di `6vhsoy` corretta sui semi 214901-215000 (si confronta con `6q` e `6vhs` dello stesso giro, che non cambiano: le regate sono deterministiche) con la stessa regola scritta sopra; e conferma `6q`, `6vhsoy` sui semi 215001-215200, che vale solo se la scelta passa.
+
+**Risultati, `y` corretto** (giri 50889608834 e 50889622331 la scelta, 50889615208 e 50889628613 la conferma; 0 errori di pagina; `sperimentale/voce-214/boa-y2/`). Il ramo `y` scatta davvero ma poco: 206 passi in 300 regate nella Deriva, 139 nel Fiocco (vicino alla boa la guida dei rivali entra raramente nel punto in cui si cede).
+
+- **Scelta** (214901-215000, contro `6q` e `6vhs` dello stesso giro): Deriva passa (regate con boa sbagliata 4 contro 4; contatti +2%, zig-zag +8% su `vhs`); **Fiocco no: 10 contro 8** (zig-zag +10%, al limite). Con la regola scritta prima `y` non è scelta.
+- **Conferma** (215001-215200, 600 regate per barca), `6vhsoy` contro `6q`, solo come numeri:
+
+| # | Deriva | Fiocco |
+| --- | --- | --- |
+| G1 contatti per barca | −19% [−22, −16] | −20% [−24, −17] |
+| G2 zig-zag | −40% [−44, −37] | −47% [−50, −44] |
+| G3 arrivo dei rivali | +1,0% [+0,6, +1,5] (sul limite) | +0,3% [−0,1, +0,8] |
+| G4 ferme oltre 10 s | 0 contro 0,03 ogni 100 barche | 0 contro 0 |
+| G4 regate con boa sbagliata | 12 contro 16 | **23 contro 22** |
+| boe sbagliate in tutto, ogni 100 barche | 3,40 contro 0,57 (tre regate «a giri»: 10, 40, 43) | 0,83 contro 2,37 (due «a giri» in `6q`: 10, 40) |
+
+**Come lo leggo.** Su questi semi la differenza delle boe fra la guida di oggi e quella nuova è sparita (23 contro 22, 12 contro 16), mentre nella conferma di `vhs` (37 contro 16) e nella scelta (10 contro 8) c'era. Le regate «a giri» attorno a una boa ci sono con tutte e due le guide e pesano più di tutto il resto sul totale: sono la voce 211/210, non la 214. **Con le soglie scritte prima `vhsoy` non è dimostrata per il gioco** (G4 Fiocco: una regata in più; scelta del Fiocco non passata). G5 misurato solo per `v` (passo 2); G6 (collaudi della giuria e dei rivali) non lanciato. **Da decidere con Ale:** se basta questo per provarla nell'allenamento al posto della «guardano tutte» di oggi (che è `v`, senza isteresi), o se prima si guardano a mano le regate del Fiocco con `y` e una boa sbagliata.
