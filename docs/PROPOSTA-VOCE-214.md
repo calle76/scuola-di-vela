@@ -126,3 +126,31 @@ Il revisore ha trovato cinque punti che cambiavano l'esito, tutti corretti sopra
 | 24v, gruppo alla prima boa | 3,48 / 6,9 | 4,80 / 8 |
 
 **La guida nuova costa meno di quella di oggi, non di più.** G5 (6 barche, uno su venti, Firefox, non oltre +2 ms): 1,0 contro 2,0, dentro. Il conto del revisore (13.000 distanze a rivale) non si vede, perché la guida nuova lavora solo quando serve e tiene la decisione 2 s. Da notare: con `v` i passi col gruppo alla prima boa sono di più (9928 contro 7132 in Chromium): le barche ci restano più a lungo. Lo dirà il passo 1.
+
+## Passo 1, fatto (21 dicembre; giri 50730788296 Deriva e 50730791522 Fiocco, semi 214001-214040, venti 6, 10 e 14, 3 minuti di preparazione, 120 regate per caso, 0 errori di pagina)
+
+Lettore `sperimentale/voce-214/leggi_214.py`, uscite in `sperimentale/voce-214/giro1/`. Per 12 e 24 barche si guardano i numeri, senza promuovere né bocciare (Ale, 21 dicembre).
+
+**Contatti per barca a regata, in tutto**, Deriva / Fiocco (fra parentesi la fascia al 95%):
+
+| Confronto | Deriva | Fiocco |
+| --- | --- | --- |
+| 6v contro 6q | −21% [−29, −13] | −6% [−17, +6] |
+| 12v contro 12q | −31% [−36, −26] | −29% [−36, −23] |
+| 24v contro 24q | −45% [−48, −42] | −48% [−52, −43] |
+| 24wkav contro 24wka | −41% [−44, −37] | −38% [−41, −35] |
+| 12v contro le 6 di oggi (6q) | −11% [−24, +5] | +18% [+1, +41] |
+| 24v contro le 6 di oggi (6q) | +9% [−2, +24] | +58% [+31, +86] |
+
+Alle boe (entro 40 m) il calo è il più grande: −73/−80% a 24 barche, −74/−75% a 12. In acqua libera −33/−44% a 24. Alla partenza (fino a 30 s) −10/−18%. **La mia attesa (24v −50%) è quasi presa; 12v è vicino alle 6 barche di oggi nella Deriva, non nel Fiocco.**
+
+**Quello che peggiora:**
+- **Zig-zag** per barca: 6v +14% [+1, +30] Deriva, +11% [0, +23] Fiocco; 24v +19% / +10%; 24wkav +27% / +12%. G2 (non oltre +10% a 6 barche) rischia di non passare alla conferma.
+- **Boe dal lato sbagliato**, ogni 100 barche, oggi → `v`: Deriva 12 barche 0,45 → 1,06, 24 barche 1,88 → 4,24 (regate con almeno una: 25 → 31); Fiocco 12 barche 1,21 → 7,73 (14 → 21 regate), 24 barche 3,33 → 4,86 (35 → 48). A 6 barche no (Deriva 1 regata su 120 in tutti e due i casi, Fiocco 4 → 2).
+- **Arrivo mediano dei rivali** a 24 barche: +3,1% Deriva, +1,7% Fiocco; a 6 e 12 barche entro ±1% (G3 a 6 barche: +0,8% e +0,5%).
+- **Arrivati** a 24: 99,6% Deriva, 99,3% Fiocco (oggi 100% e 99,9%).
+- Incroci ravvicinati con mure diverse: −12/−16% a 12 e 24 barche; la parte in cui chi ha le mure a sinistra passa davanti resta circa uguale (60-70%).
+
+Scelte della guida nuova con tutte le prue vietate: 37-46% delle decisioni; frenate 18-23%. Ferme oltre 10 s: zero o quasi in tutti i casi.
+
+**Condizione per il passo 3: presa**, per tutte e due le barche (24v −45% e −48%, serve −20% o meno; 6v −21% e −6%, serve non oltre +20%). Il passo 3 parte col codice di questo giro, senza ritocchi. Zig-zag e boe dal lato sbagliato si guardano lì (G2, G4); se una variante servirà, si scrive dopo.
