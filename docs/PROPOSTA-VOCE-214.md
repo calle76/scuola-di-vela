@@ -238,3 +238,15 @@ Semi mai guardati 214701-214900, venti 6, 10 e 14, 600 regate per caso e per bar
 - **`y`**: entro 20 m dalla boa da girare torna la guida di oggi.
 
 20 m e 45 gradi: ipotesi nostre. **Giro di scelta** su semi nuovi 214901-215000 (300 regate per caso), casi `6q`, `6vhs`, `6vhsoz`, `6vhsoy`. **Come si sceglie, scritto prima:** passano le varianti con regate con boa sbagliata non più di `6q` in tutte e due le barche, contatti per barca non oltre +5% e zig-zag non oltre +10% su `6vhs`; fra queste, quella con meno regate con boa sbagliata. Poi conferma su 215001-215200 con G1-G5.
+
+**Risultati del giro di scelta** (giri 50881624582 Deriva e 50881631037 Fiocco, 300 regate per caso, 0 errori di pagina; `sperimentale/voce-214/boa-zy/`). Deriva / Fiocco:
+
+| Caso | Regate con boa sbagliata (6q: 4 / 8) | Contatti contro `6vhs` | Zig-zag contro `6vhs` | Contatti contro `6q` | Zig-zag contro `6q` | Arrivo contro `6q` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `6vhs` | 7 / 12 | — | — | −24% / −23% | −47% / −47% | +1,4% / +1,1% |
+| `6vhsoz` | **6** / 14 | +1% / 0% | −6% / −2% | −23% / −23% | −50% / −48% | +1,1% / +1,1% |
+| `6vhsoy` | **4 / 7** | +2% / +1% | +6% / +7% | −22% / −22% | −44% / −43% | +0,6% / +1,0% |
+
+**Scelta, con la regola scritta prima: `vhsoy`** (`z` non passa nella Deriva). Boe sbagliate ogni 100 barche con `y`: 0,27 e 0,47 (oggi 0,27 e 0,53). **Da tenere d'occhio per G3:** su questi semi l'arrivo di `vhs` è +1,4% nella Deriva; con `y` +0,6% e +1,0%.
+
+**Conferma** su semi mai guardati 215001-215200 (600 regate per barca), casi `6q` e `6vhsoy`, soglie G1-G5 di sopra.
