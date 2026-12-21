@@ -146,6 +146,7 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20261219-2106 | 1.4.54 | Massimo | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 3 | 0 | 10 | 5 | 1 | 0 | 1 | 0 |
 | 20261220-0808 | 1.4.61 | Calle76 | 3 | 3 | 2 | 1 | 0 | 0 | 0 | 18 | 0 | 24 | 8 | 3 | 0 | 10 | 2 |
 | 20261220-0844 | 1.4.61 | Massimo | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 18 | 6 | 0 | 1 | 6 | 0 |
+| 20261221-1954 | 1.4.64 | Calle76 | 11 | 10 | 9 | 0 | 1 | 0 | 1 | 205 | 3 | 172 | 115 | 8 | 3 | 41 | 1 |
 
 ## Verdetti diversi da guardare
 - **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
@@ -185,3 +186,4 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 - 20261212-1254: OGGI DIVERSO 20261212-1254 v1.4.30 t=  -6.64 Verde-Blu: registrato Verde 11 | oggi Verde 12
 - 20261216-2016: OGGI DIVERSO 20261216-2016 v1.4.43 t=-107.89 Rossa-Verde: registrato Verde 11 | oggi Verde 12
 - 20261220-0808: OGGI DIVERSO 20261220-0808 v1.4.61 t=1062.39 Tu-Blu: registrato Tu 11 | oggi Blu 16
+- 20261221-1954: OGGI DIVERSO 20261221-1954 v1.4.64 t= -72.91 Turchese-Nera: registrato Nera 11 | oggi Nera 12
