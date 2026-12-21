@@ -18,6 +18,19 @@ index 44f3dd3..2571a18 100644
  ## 1.4.63 — I rivali non ti vengono più addosso per cedere; vento istantaneo e istruzioni corte (voci 207, 208, 209, 20 dicembre 2026)
  
  - **Il rivale che per cedere girava verso di te (207, oss. 182 di Ale).** Con le stesse mure sceglieva la rotta guardando la distanza fra i centri, come se fosse già girato: attraversare la tua prua gli sembrava la via più larga. Ora conta il tempo per girare e lo spazio fra gli scafi. Vale per tutte le barche, anche nella Scuola. Contatti di quel tipo: Fiocco 153 → 66 (−57%, 1500 regate), Deriva 54 → 26 (−52%, 300 regate). Contatti in tutto: Fiocco 1446 → 1329 (−8%), Deriva 501 → 446 (−11%). Una misura prima, di sole 150 regate, dava +12% nel Fiocco, oltre la soglia del 5%: era troppo piccola per vederla, ed è stata rifatta con la regola scritta prima.
+diff --git a/index.html b/index.html
+index 994e98a..daaa912 100644
+--- a/index.html
++++ b/index.html
+@@ -222,7 +222,7 @@ table.tor th,table.tor td{padding:4px 8px;border-bottom:1px solid var(--line);te
+ table.tor th:nth-child(2),table.tor td:nth-child(2){text-align:left}
+ table.tor tr.me td{font-weight:700}
+ .tor-leg{font-size:.85rem;color:var(--ink-soft);margin:4px 0 0}
+-.all-riga{display:flex;align-items:center;margin:6px 0} .all-riga span{width:9em} .all-riga .seg{flex:1;max-width:280px} .all-riga .seg button{padding:4px 6px} .all-riga .seg button:disabled{opacity:.3;cursor:default}
++.all-riga{display:flex;align-items:center;margin:4px 0} /* 1.4.64: con le righe «Barche in acqua» e «Guida dei rivali» il riquadro del Fiocco sforava di 5 px in Firefox */ .all-riga span{width:9em} .all-riga .seg{flex:1;max-width:280px} .all-riga .seg button{padding:4px 6px} .all-riga .seg button:disabled{opacity:.3;cursor:default}
+ .all-chi{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:6px 0} .all-chi h3{margin:2px 0 4px;font-size:.95rem} .all-chi button{display:block;width:100%;margin:0 0 3px;padding:3px 8px;font:inherit;font-size:.88rem;text-align:left;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer} .all-chi button[aria-pressed="true"]{background:var(--ink);color:var(--panel)} .all-chi button:disabled{opacity:.45;cursor:default}
+ .tor-sei{margin-left:10px;white-space:nowrap} .tor-sei button{padding:2px 10px}
+ .st-circ{align-items:center;margin:4px 0 0} .st-circ button{padding:3px 12px} .st-circ button:disabled{opacity:.4;cursor:default}
 diff --git a/js/gioco.js b/js/gioco.js
 index b58f856..7bdb5e1 100644
 --- a/js/gioco.js
@@ -32,7 +45,7 @@ index b58f856..7bdb5e1 100644
    function freshState(x, y, h, sheet){
      const twa = norm180(env.twd - h);
 diff --git a/js/regate.js b/js/regate.js
-index d5a826b..0c55f7e 100644
+index d5a826b..bd2ba33 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -81,7 +81,7 @@
@@ -72,8 +85,9 @@ index d5a826b..0c55f7e 100644
    const MIX_CAR_NAZIONALE = ["aggressiva", "aggressiva", "prudente", "prudente", "prudente", "prudente", "normale", "normale", "normale", "normale"];
    const MIX_ZONALE = [0, 0, 0, 1, 1, 1, 1, 2, 2, 2], MIX_NAZIONALE = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2]; // per area: doti (0), medie (1), difetti (2)
 -  const COLORI_BARCA = ["rossa", "verde", "blu", "viola", "grigia"]; // come FLEET_LOOK
+-  const storiaDi = nome => ([...RIVALI_ZONALE, ...RIVALI_NAZIONALE].find(r => r[0] === nome) || [])[1] || "";
 +  const COLORI_BARCA = ["rossa", "verde", "blu", "viola", "grigia", "arancio", "gialla", "rosa", "turchese", "marrone", "nera", ...Array.from({ length: 12 }, (_, k) => "numero " + (k + 13))]; // come FLEET_LOOK
-   const storiaDi = nome => ([...RIVALI_ZONALE, ...RIVALI_NAZIONALE].find(r => r[0] === nome) || [])[1] || "";
++  const storiaDi = nome => ([...RIVALI_ZONALE, ...RIVALI_NAZIONALE].find(r => r[0] === nome.replace(/ 2$/, "")) || [])[1] || "";
    // il gruppo nasce tutto insieme e bilanciato (§15): per ogni area 3 doti, 4 medie e 3 difetti mescolati, così la flotta nel complesso è sempre la stessa
    // (sorteggiati uno per uno, la forza della flotta dipendeva da un solo sorteggio per tutta la carriera: arrivo +5 s sui semi 1503-1514)
 -  function rivaleTr(nome){
@@ -90,6 +104,15 @@ index d5a826b..0c55f7e 100644
    /* con un amico il carattere esce dal codice con un generatore suo (stRnd(seme, 2)): gli altri sorteggi del codice (tappe, venti, doti) non cambiano */
    function carAmico(S, nome){
      const naz = RIVALI_NAZIONALE.some(r => r[0] === nome), lista = naz ? RIVALI_NAZIONALE : RIVALI_ZONALE, rnd = stRnd(S.seme, naz ? 3 : 2), m = (naz ? MIX_CAR_NAZIONALE : MIX_CAR_ZONALE).slice();
+@@ -231,7 +236,7 @@
+   const carDi = (nome, S) => S && S.gruppo ? carAmico(S, nome) : rivaleCar(nome);
+   const escH = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+   const mioNome = () => nomeGet().trim() || "Tu"; // 1.2.33 (§13): vuoto vale «Tu»
+-  const cognome = n => n.split(" ").slice(-1)[0];
++  const cognome = n => / 2$/.test(n) ? n.split(" ").slice(-2).join(" ") : n.split(" ").slice(-1)[0]; /* 1.4.64: «Ferraresi 2», non «2» */
+   const avNome = (T, n) => (T.av[n] && T.av[n].nome) || FLEET_LOOK[n].name; // nei tornei salvati senza nomi restano i colori
+   const avNomeBarca = (T, n) => T.av[n] && T.av[n].nome ? T.av[n].nome + " (barca " + COLORI_BARCA[n] + ")" : "la " + FLEET_LOOK[n].name;
+   const laN = (b, M) => FLEET_LOOK.some(l => l.name === b.name) ? (M ? "La " : "la ") + b.name : b.name; // «la Rossa», ma «Marta Ferraresi»
 @@ -250,6 +255,7 @@
      env.twd = wind === undefined ? rc.wind : wind; env.tws = rc.tws / KN;
      curMarks = [];
@@ -107,7 +130,7 @@ index d5a826b..0c55f7e 100644
      R.marks = [R.mark]; // le boe nell'ordine del giro, tutte da lasciare a sinistra; il bastone ne ha una
      if (tri){ const [m2x, m2y] = fromWF(-0.866 * up, -0.5 * up); R.marks.push({ x: m2x, y: m2y, out: norm360(env.twd - 90) }); } // a sinistra guardando il vento: i lati al lasco sono a 120° dal vento
      if (!tri && rc.lungo && DISIMPEGNO && !es){ const [ox, oy] = fromWF(-DISIMP_M, -up); R.marks.push({ x: ox, y: oy, out: norm360(env.twd - 45) }); R.dis = true; }
-@@ -280,7 +286,7 @@
+@@ -280,14 +286,14 @@
      if (rc.tor) me.name = mioNome(); // 1.2.33
      R.boats.push(me);
      if (es && es.def.boa){ R.phase = "race"; me.leg = 1; }
@@ -116,6 +139,14 @@ index d5a826b..0c55f7e 100644
      const aggro = sorteggiaAggressiva(liv, nAv);
      (liv === "nessuno" ? [] : flotta).forEach((look, k) => {
        const spot = spots[k + 1];
+       const [x, y] = fromWF(spot.x, spot.y);
+       const bs = newBoat(x, y, norm360(env.twd + spot.s * 90)); if (fio) bs.fiocco = true;
+       Object.assign(bs, { hullColor: look.hull, sailColor: look.sail, sailorColor: look.sailor });
+-      const b = { me: false, name: look.name, sigla: look.name, S: bs, ctl: { sheet: 0.4, tiller: 0 }, info: null, wake: [], wakeT: 0, leg: 0, ocs: false, pen: 0, fin: null,
++      const b = { me: false, name: look.name, sigla: look.name.replace(/ /g, ""), /* 1.4.64: «Barca13», la registrazione separa i campi con gli spazi */ S: bs, ctl: { sheet: 0.4, tiller: 0 }, info: null, wake: [], wakeT: 0, leg: 0, ocs: false, pen: 0, fin: null,
+                   prevWY: spot.y, rOff: Math.random() * 6, ai: aiParams(liv), side: 1, boardT: 0, boardMax: 40, startX: slots[k] + (Math.random() - 0.5) * 6,
+                   char: carattere(k, aggro) };
+       if (rc.tor) Object.assign(b, { ai: { ...tor.av[k].ai }, char: tor.av[k].char, ...(tor.av[k].liv ? { liv: tor.av[k].liv } : {}), /* 1.4.42 (voce 186) */ name: avNome(tor, k), etich: tor.av[k].nome ? cognome(tor.av[k].nome) : look.name }); // nel torneo la flotta resta la stessa per tutta la serie; 1.2.33: col nome, in acqua il cognome
 @@ -519,7 +525,7 @@
    const k114 = (nome, b) => { const c = espB(b); if (nome === "PROF_MIN") return c ? ZONA_ESP[0] : 4; if (nome === "PROF_MAX") return c ? ZONA_ESP[1] : 9; const [a, z] = K114[nome]; return a + (z - a) * c; };
    function att114(b, w, twd){ /* da v114e: la zona e' un rettangolo davanti al proprio posto; ci si entra dall'angolo dietro a destra (guardando il vento) e si risale piano a dritta;
@@ -129,7 +160,7 @@ index d5a826b..0c55f7e 100644
    }
    const rP114 = (b, s, twd, yW) => { const [qx, qy] = fromWF(b.waitX, yW); return norm180(bearingTo(s, { x: qx, y: qy }) - twd); }; /* voce 114 passo 2: gradi dal vento del punto d'attesa vicino alla linea */
    function aiControl(b, dt){
-+    if (conTurni()) turni(); /* 1.4.64 */
++    if (conTurni()) turni(dt); /* 1.4.64 */
      const s = b.S, w = windAt(s.x, s.y), twd = w.twd, twa = norm180(twd - s.h), side = sgn(twa), A = Math.abs(twa);
      const ai = b.ai;
      let desired, hold = false;
@@ -318,9 +349,9 @@ index d5a826b..0c55f7e 100644
      return clamp((boomT - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1);
    }
 +  /* 1.4.64 (voce 210, docs/PROPOSTA-VOCE-210.md, «Conti a turno»): con piu' di 6 barche i conti prima del via (startTime, glideY) vanno in una fila, al piu' TURNI passi
-+     simulati per fotogramma, contati in passi e non in millisecondi, cosi' la regata non dipende dal computer. Con 6 barche o meno come prima. TURNI: ipotesi nostra */
-+  const TURNI = 200, conTurni = () => R.boats.length > 6;
-+  function turni(){ if (R.turnoT === R.t) return; R.turnoT = R.t; const q = R.fila || (R.fila = []); for (let n = TURNI; n > 0 && q.length;){ const r = q[0].g.next(); if (r.done){ const f = q.shift().f; f(r.value); } else n--; } }
++     simulati ogni 1/60 s di regata, contati in passi e non in millisecondi. Con 6 barche o meno come prima. TURNI: ipotesi nostra */
++  const TURNI = 200, conTurni = () => R.boats.length > 6; /* revisore: TURNI passi ogni 1/60 s di regata, non a fotogramma: su un computer lento il ritardo in secondi di regata resta lo stesso */
++  function turni(dt){ if (R.turnoT === R.t) return; R.turnoT = R.t; const q = R.fila || (R.fila = []); for (let n = Math.max(1, Math.round(TURNI * dt * 60)); n > 0 && q.length;){ const r = q[0].g.next(); if (r.done){ const f = q.shift().f; f(r.value); } else n--; } }
 +  function turnoVia(b, d, w, tMax){ if (b.viaJ === 2){ b.viaJ = 0; return true; } if (!b.viaJ){ b.viaJ = 1; (R.fila || (R.fila = [])).push({ g: startTimeG(b, d, w, tMax), f: v => { b.viaT = v; b.viaJ = 2; } }); } return false; }
 +  function* startTimeG(b, d, w, tMax){ /* startTime, un passo per volta */
 +    const s = Object.assign({}, b.S), c = { sheet: b.ctl.sheet, tiller: b.ctl.tiller }, ai = b.ai, dt = 1 / 20;
@@ -398,7 +429,8 @@ index d5a826b..0c55f7e 100644
 -  const allScelte = () => (MISTI === false ? ALL_SCELTE_TUTTE : ALL_SCELTE_TUTTE.slice(0, 3)).filter(r => !allFio || r[0] !== "sei"); /* col Fiocco sempre sei barche (Ale, 20 dic 2026) */ /* 1.4.42 (voce 186): il livello non si sceglie più */
 +  const allScelte = () => (MISTI === false ? ALL_SCELTE_TUTTE : ALL_SCELTE_TUTTE.slice(0, 3)).filter(r => r[0] !== "sei"); /* 1.4.64: le barche sono una riga di ALL_SCELTE2 */ /* col Fiocco sempre sei barche (Ale, 20 dic 2026) */ /* 1.4.42 (voce 186): il livello non si sceglie più */
    const allKey = (tri, nBarche, fio) => (fio ? "rf." : "ra.") + (tri ? "t" : "b") + nBarche;
-   const allRecord = () => [[false, 4], [false, 6], [true, 4], [true, 6]].filter(([t, n]) => progress.best[allKey(t, n)]).length;
+-  const allRecord = () => [[false, 4], [false, 6], [true, 4], [true, 6]].filter(([t, n]) => progress.best[allKey(t, n)]).length;
++  const allRecord = () => [false, true].flatMap(t => [4, 6, 8, 12, 16, 24].map(n => [t, n])).filter(([t, n]) => progress.best[allKey(t, n)]).length;
    function allNuovo(){ // nuovi rivali e nuovo vento; percorso e penalità si cambiano senza risorteggiare
 -    const T = torNuovo(null, allSel.sei || allFio ? 5 : AV_N, MISTI === false ? (allSel.esp ? "esperti" : "principianti") : "misti"); /* 1.4.42 (voce 186, Ale: «non una opzione, che sia così e basta») */
 +    const T = torNuovo(null, allNav(), MISTI === false ? (allSel.esp ? "esperti" : "principianti") : "misti"); /* 1.4.42 (voce 186, Ale: «non una opzione, che sia così e basta») */
@@ -424,8 +456,9 @@ index d5a826b..0c55f7e 100644
        <div class="row"><button class="primary" id="allGo">Corri la regata</button><button id="allScegli">Scegli i rivali</button><button id="torRivali">I rivali</button><button id="allMenu">Chiudi</button></div>`;
      $("torBody").querySelectorAll("[data-all]").forEach(b => b.onclick = () => { const k = b.dataset.all, v = b.dataset.v === "1"; if (allSel[k] === v) return;
        allSel[k] = v; if (k === "sei" || k === "esp") allen = allNuovo(); allMostra(); $("torBody").querySelector(`[data-all="${k}"][data-v="${+v}"]`).focus(); });
-     $("torBody").querySelectorAll("[data-all2]").forEach(b => b.onclick = () => { const k = b.getAttribute("data-all2"), v = b.dataset.v; if (allSel[k] === v) return;
+-    $("torBody").querySelectorAll("[data-all2]").forEach(b => b.onclick = () => { const k = b.getAttribute("data-all2"), v = b.dataset.v; if (allSel[k] === v) return;
 -      allSel[k] = v; allMostra(); $("torBody").querySelector(`[data-all2="${k}"][data-v="${v}"]`).focus(); });
++    $("torBody").querySelectorAll("[data-all2]").forEach(b => b.onclick = () => { const k = b.getAttribute("data-all2"), v = b.dataset.v; if ((k === "n" ? String(allNav() + 1) : allSel[k]) === v) return; /* 1.4.64: il pulsante gia' premuto non risorteggia */
 +      allSel[k] = v; if (k === "n"){ allSel.sei = +v >= 6; allen = allNuovo(); } allMostra(); $("torBody").querySelector(`[data-all2="${k}"][data-v="${v}"]`).focus(); }); /* 1.4.64: con un altro numero di barche nuovi rivali, come prima fra 4 e 6 */
      $("allScegli").onclick = () => allScegliMostra();
      $("torRivali").onclick = () => torSchedeMostra(allen, "");
@@ -449,9 +482,18 @@ index d5a826b..0c55f7e 100644
  
    // ---- schede dei rivali (1.2.30, docs/PROPOSTA-SCHEDA-RIVALI.md): solo fatti dei risultati del torneo, memoria solo mostrata ----
 diff --git a/tests/collaudo_allenamento.py b/tests/collaudo_allenamento.py
-index e601b3c..7ead801 100644
+index e601b3c..3f98c18 100644
 --- a/tests/collaudo_allenamento.py
 +++ b/tests/collaudo_allenamento.py
+@@ -68,7 +68,7 @@ async def a7(b):
+         if not bene: note.append((k, q, r))
+     chk("A7", ok == 40 and misti >= 10 and not errs, f"A7 S1 in acqua i rivali scelti, tratti, numero, vento e limite giusti: {ok} su 40 (scelta parziale {misti}); errori {errs[:1]}; note {note[:1]}")
+     # S6
+-    r = await pg.evaluate("""() => { Object.assign(allSel, { sei: true, chi: RIVALI_NAZIONALE.slice(0, 5).map(x => x[0]) }); allApri(); const a = allen.av.map(x => x.nome); document.querySelector('[data-all="sei"][data-v="0"]').click(); const b = allen.av.map(x => x.nome);
++    r = await pg.evaluate("""() => { Object.assign(allSel, { sei: true, chi: RIVALI_NAZIONALE.slice(0, 5).map(x => x[0]) }); allApri(); const a = allen.av.map(x => x.nome); document.querySelector('[data-all2="n"][data-v="4"]').click(); /* 1.4.64: la riga delle barche */ const b = allen.av.map(x => x.nome);
+       document.getElementById("allScegli").click(); const c = document.getElementById("allConta").textContent; document.querySelector(`[data-chi="${b[0]}"]`).click(); const d = allen.av.map(x => x.nome), chi = allSel.chi.slice(); document.getElementById("allSorte").click();
+       return { a, b, c, d, chi, e: allen.av.map(x => x.nome).join() === allen.sorte.map(x => x.nome).join(), n: allSel.chi.length }; }""")
+     chk("A7", r["b"] == r["a"][:3] and r["c"] == "3 di 3" and r["chi"] == r["b"][1:] and r["d"][:2] == r["chi"] and r["b"][0] not in r["d"] and r["e"] and r["n"] == 0, f"A7 S6 da 6 a 4 restano i primi tre, togliere e «Tutti a sorte»: {r}")
 @@ -103,7 +103,7 @@ async def a7(b):
      for h in (650, 768):
          ctx = await b.new_context(viewport={"width": 1360, "height": h}); pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
@@ -461,7 +503,17 @@ index e601b3c..7ead801 100644
          lunghi = await pg.evaluate("() => [...RIVALI_ZONALE, ...RIVALI_NAZIONALE].map(x => x[0]).sort((a, b) => b.length - a.length).slice(0, 5)")
          for x in lunghi[:4]: await pg.click(f"[data-chi='{x}']")
          await pg.focus(f"[data-chi='{lunghi[4]}']"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(150)   # l'ultimo con la tastiera
-@@ -235,7 +235,7 @@ async def main():
+@@ -145,7 +145,8 @@ async def main():
+             ctx, pg, errs = await pagina(b)
+             await pg.evaluate("([s, l, e]) => { __sv.fast(0); __sv.store = 'scuolaVelaSim.v1'; __sv.lungo = l; __sv.skipBrief = true; livello = 'deriva'; showMenu(); __seed(s); __sv.misti = e ? 'esperti' : 'principianti'; }", [5201 + c, LUNGO, esp])
+             await pg.evaluate("document.getElementById('goAll').click()")
+-            for k, v in (("tri", tri), ("giri", giri), ("sei", sei)): await pg.evaluate("([k, v]) => document.querySelector(`[data-all=\"${k}\"][data-v=\"${v}\"]`).click()", [k, int(v)])
++            for k, v in (("tri", tri), ("giri", giri), ): await pg.evaluate("([k, v]) => document.querySelector(`[data-all=\"${k}\"][data-v=\"${v}\"]`).click()", [k, int(v)])
++            await pg.evaluate("v => document.querySelector(`[data-all2=\"n\"][data-v=\"${v}\"]`).click()", "6" if sei else "4")  # 1.4.64: la riga delle barche
+             liv = await pg.evaluate("() => allen.liv")
+             # apertura e corsa in un solo evaluate
+             r = await pg.evaluate("""() => { document.getElementById("allGo").click(); const sv = __sv, R = sv.R, me = R.boats[0], dt = 1 / 60; let n = 0;
+@@ -235,7 +236,7 @@ async def main():
                  DLG = "() => { const d = document.getElementById('torDlg'), q = d.getBoundingClientRect(); return [d.scrollHeight - d.clientHeight, d.scrollWidth - d.clientWidth, Math.max(0, q.bottom - innerHeight), Math.max(0, -q.top)]; }"
                  e1 = await pg.evaluate(ECC); voci = await pg.evaluate("() => [...document.querySelectorAll('#menu [data-r]')].length"); st = await pg.inner_text("#goAll .state")
                  await pg.click("#goAll"); await pg.wait_for_timeout(200); peggio = await pg.evaluate(DLG)
@@ -472,14 +524,17 @@ index e601b3c..7ead801 100644
                  await pg.click("#torRivali"); await pg.wait_for_timeout(150); sch = await pg.locator(".tor-sch").count(); await pg.click("#torIndietro"); await pg.wait_for_timeout(150)
 diff --git a/tests/collaudo_allenamento_flotta.py b/tests/collaudo_allenamento_flotta.py
 new file mode 100644
-index 0000000..1a2864c
+index 0000000..f98196b
 --- /dev/null
 +++ b/tests/collaudo_allenamento_flotta.py
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,84 @@
 +# L'allenamento con piu' di 6 barche e la guida dei rivali della voce 214 come scelta (1.4.64; Ale, 21 dic 2026: «intanto vediamo com'e'»). Soglie nostre, scritte prima di correre:
 +#  F1 regate intere col pilota, Deriva e Fiocco x 8, 12, 24 barche x guida di oggi e «guardano tutte», 2 semi: tutte finiscono (ogni barca arrivata o fuori tempo), 0 errori di pagina,
-+#     in acqua il numero di barche scelto, nomi tutti diversi, linea lunga 70/6 m a barca; si riportano contatti, arrivate e tempo di calcolo per passo
-+#  F2 non cambia niente con 4 e 6 barche e la guida di oggi: firma (arrivi, penalita', posizioni al cm) uguale a quella della 1.4.63 (git archive v1.4.63), 4 casi x 2 semi
++#     in acqua il numero di barche scelto, nomi tutti diversi, linea lunga 70/6 m a barca, almeno meta' delle barche arrivate, conti a turno usati (R.turnoT); si riportano contatti e tempo per passo
++#  F2 non cambia niente con 4 e 6 barche e la guida di oggi: firma (arrivi, penalita', posizioni al cm) uguale a quella della 1.4.63 (git archive v1.4.63), Deriva 4 e 6, Fiocco 6,
++#     bastone e triangolo, penalita' sul punteggio e giri (8 casi), piu' 2 casi corsi nella stessa pagina dopo un allenamento a 24 barche: per questi due si confronta
++#     lunghezza della linea, distanza della boa e posti d'attesa dei rivali (devono tornare come a 6 barche), perche' gia' la 1.4.63 da' vento, rivali e seguito diversi a una regata corsa dopo un'altra nella stessa pagina
++#     (controprova del 21 dic: 1.4.63 pulita contro 1.4.63 dopo 6 barche diverse 2 su 2; 1.4.63 e 1.4.64 dopo 6 barche uguali al bit 2 su 2)
 +#  F3 menu' a 1360x650, pagina senza #collaudo, Deriva e Fiocco: 0 pixel di eccesso, con 24 barche anche l'elenco dei rivali e le schede; nel Fiocco il 4 spento
 +# Uso: python tests/collaudo_allenamento_flotta.py [F1 F2 F3]   (BROWSER=firefox per Firefox)
 +import asyncio, os, pathlib, subprocess, sys, tempfile, time
@@ -493,20 +548,25 @@ index 0000000..1a2864c
 +def chk(ok, testo):
 +    print(("ok      " if ok else "FALLITO ") + testo, flush=True)
 +    if not ok: fail.append(testo)
-+CORRI = """([fio, n, guida, seme]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); __seed(seme); sv.misti = 'principianti';
-+  allApri(fio); document.getElementById('torDlg').close(); if (allSel.n !== undefined){ allSel.n = String(n); allSel.guida = guida; } else allSel.sei = n === 6; allen = allNuovo();
++CORRI = """([fio, n, guida, seme, tri, giri, prima]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.misti = 'principianti';
++  __seed(seme + 77); rivaleTr(RIVALI_ZONALE[0][0]); rivaleTr(RIVALI_NAZIONALE[0][0]); /* i due gruppi di rivali nascono prima di tutto, con lo stesso seme in ogni pagina */
++  if (prima){ __seed(seme + 99); allApri(fio); document.getElementById('torDlg').close(); if (allSel.n !== undefined) allSel.n = String(prima); else allSel.sei = prima === 6; allen = allNuovo(); openItem(["r", "a"]); for (let i = 0; i < 60 * 30; i++){ sv.pilota(dt); sv.run(dt, 1); } } /* F2: prima un allenamento a 24 barche nella stessa pagina */
++  __seed(seme); allApri(fio); document.getElementById('torDlg').close(); allSel.tri = !!tri; allSel.giri = !!giri; if (allSel.n !== undefined){ allSel.n = String(n); allSel.guida = guida; } else allSel.sei = n === 6; allen = allNuovo();
 +  __seed(seme * 7 + 1); openItem(["r", "a"]);
-+  const R = sv.R, me = R.boats[0]; let k = 0, ms = 0; const t0 = performance.now();
++  const R = sv.R, me = R.boats[0]; let k = 0, ms = 0; const q = v => Math.round(v * 1000) / 1000;
++  const imp = JSON.stringify({ t0: q(R.t), pin: [q(R.pin.x), q(R.pin.y)], cb: [q(R.cb.x), q(R.cb.y)], m: R.marks.map(m => [q(m.x), q(m.y)]), barche: R.boats.map(b => [b.name, q(b.S.x), q(b.S.y), q(b.S.h), b.startX !== undefined ? q(b.startX) : null]) }); /* l'apertura: dipende solo dal seme */
++  const geo = JSON.stringify({ linea: q(Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y)), boa: q(Math.hypot(R.marks[0].x - (R.pin.x + R.cb.x) / 2, R.marks[0].y - (R.pin.y + R.cb.y) / 2)), attesa: R.boats.slice(1).map(b => q(b.startX)), lh: LINE_HALF }); /* le regole della linea, senza vento ne' nomi */ const t0 = performance.now();
 +  while (R.boats.some(b => b.fin === null && !b.dnf) && k++ < 60 * 1500){ if (me.fin === null) sv.pilota(dt); sv.run(dt, 1); }
 +  ms = (performance.now() - t0) / k;
 +  const nomi = R.boats.map(b => b.name), cont = Object.keys(R.contacts || {}).length;
 +  return { firma: R.boats.map(b => [b.fin, b.pp || 0, b.pen || 0, !!b.dnf, !!b.dsq, b.gFatti || 0, Math.round(b.S.x * 100), Math.round(b.S.y * 100)].join(",")).join("|"),
-+    n: R.boats.length, diversi: new Set(nomi).size, linea: Math.round(Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y) * 10) / 10, v214: !!R.v214, n214: R.n214 || 0,
++    imp, geo, n: R.boats.length, turni: R.turnoT !== undefined, diversi: new Set(nomi).size, linea: Math.round(Math.hypot(R.pin.x - R.cb.x, R.pin.y - R.cb.y) * 10) / 10, v214: !!R.v214, n214: R.n214 || 0,
 +    arrivate: R.boats.filter(b => b.fin !== null).length, dnf: R.boats.filter(b => b.dnf).length, finite: !R.boats.some(b => b.fin === null && !b.dnf), cont, pen: R.boats.reduce((a, b) => a + (b.pp || 0) + (b.gFatti || 0), 0), ms: Math.round(ms * 100) / 100 }; }"""
 +async def corsa(b, base, *a):
++    a = list(a) + [False, False, False][len(a) - 4:]
 +    ctx = await b.new_context(viewport={"width": 1360, "height": 650}); await ctx.add_init_script(SEME)
 +    pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
-+    await pg.goto(base + "#collaudo"); await pg.wait_for_timeout(300); r = await pg.evaluate(CORRI, list(a)); await ctx.close(); return r, errs
++    await pg.goto(base + "#collaudo"); await pg.wait_for_timeout(300); r = await pg.evaluate(CORRI, a); await ctx.close(); return r, errs
 +DLG = "() => { const d = document.getElementById('torDlg'); return [d.scrollHeight - d.clientHeight, d.scrollWidth - d.clientWidth, document.documentElement.scrollHeight - innerHeight, [...d.querySelectorAll('button')].filter(x => x.scrollWidth > x.clientWidth + 1).length]; }"
 +async def main():
 +    base = (ROOT / "index.html").as_uri()
@@ -518,17 +578,22 @@ index 0000000..1a2864c
 +                    for guida in ("oggi", "tutte"):
 +                        for s in (6401, 6402):
 +                            r, e = await corsa(b, base, fio, n, guida, s)
-+                            chk(r["finite"] and not e and r["n"] == n and r["diversi"] == n and abs(r["linea"] - 70 * n / 6) < 0.5 and r["v214"] == (guida == "tutte") and (guida == "oggi" or r["n214"] > 0),
++                            chk(r["finite"] and r["arrivate"] >= n / 2 and r["turni"] and not e and r["n"] == n and r["diversi"] == n and abs(r["linea"] - 70 * n / 6) < 0.5 and r["v214"] == (guida == "tutte") and (guida == "oggi" or r["n214"] > 0),
 +                                f"F1 {'Fiocco' if fio else 'Deriva'} {n} barche guida {guida} seme {s}: finita {r['finite']}, barche {r['n']} nomi diversi {r['diversi']}, linea {r['linea']} m, arrivate {r['arrivate']} fuori tempo {r['dnf']}, contatti {r['cont']}, penalita' {r['pen']}, decisioni nuove {r['n214']}, {r['ms']} ms a passo, errori {e[:1]}")
 +        if not SOLO or "F2" in SOLO:
 +            d = pathlib.Path(tempfile.mkdtemp(prefix="v1463_")); subprocess.run(f"git -C {ROOT} archive v1.4.63 index.html js | tar -x -C {d}", shell=True, check=True)
 +            ug = tot = 0
-+            for fio, n in ((False, 4), (False, 6), (True, 6), (True, 6)):
-+                for s in (6411, 6412):
-+                    r0, e0 = await corsa(b, (d / "index.html").as_uri(), fio, n, "oggi", s); r1, e1 = await corsa(b, base, fio, n, "oggi", s)
-+                    tot += 1; ug += r0["firma"] == r1["firma"] and not e0 and not e1
-+            msg = f"F2 4 e 6 barche, guida di oggi, uguali alla 1.4.63 al cm: {ug} su {tot}"
-+            if BR == "chromium": chk(ug == tot == 8, msg)
++            casi = [(False, 4, False, False, 6411), (False, 4, True, True, 6412), (False, 6, True, False, 6413), (False, 6, False, True, 6414),
++                    (True, 6, False, False, 6415), (True, 6, True, True, 6416), (True, 6, True, False, 6417), (False, 6, False, False, 6418)]
++            diversi = 0
++            for c in casi + [(False, 6, False, False, 6419), (True, 6, True, False, 6420)]:
++                fio, n, tri, giri, s = c; dopo = s >= 6419
++                r0, e0 = await corsa(b, (d / "index.html").as_uri(), fio, n, "oggi", s, tri, giri, False); r1, e1 = await corsa(b, base, fio, n, "oggi", s, tri, giri, 24 if dopo else 0)
++                tot += 1; ug += (r0["geo"] == r1["geo"] if dopo else r0["firma"] == r1["firma"]) and not e0 and not e1
++                if r0["firma"] != r1["firma"] or e0 or e1: print("   diverso", c, (e0 + e1)[:1], flush=True)
++                if s == 6411: r2, _ = await corsa(b, base, fio, n, "oggi", s + 50, tri, giri, False); diversi += r2["firma"] != r1["firma"]
++            msg = f"F2 4 e 6 barche, guida di oggi, uguali alla 1.4.63 al cm: {ug} su {tot} (i 2 dopo un allenamento a 24 barche nella stessa pagina: confrontate lunghezza della linea, distanza della boa e posti d'attesa, perche' gia' nella 1.4.63 una regata corsa dopo un'altra nella stessa pagina ha vento e rivali diversi); metro: altro seme diverso {diversi} su 1"
++            if BR == "chromium": chk(ug == tot == 10 and diversi == 1, msg)
 +            else: print("RIPORTATO (firefox, due pagine non sono identiche) " + msg, flush=True)
 +        if not SOLO or "F3" in SOLO:
 +            for fio in (False, True):
@@ -541,7 +606,7 @@ index 0000000..1a2864c
 +                await pg.click("#allScegli"); await pg.wait_for_timeout(150); e1 = await pg.evaluate(DLG); await pg.click("#allFatto")
 +                await pg.click("#torRivali"); await pg.wait_for_timeout(150); e2 = await pg.evaluate(DLG); await pg.click("#torIndietro")
 +                await pg.click("#allGo"); await pg.wait_for_timeout(800); nb = await pg.evaluate("() => [R.boats.length, !!R.v214]")
-+                chk(max(e0 + e1 + e2) <= 0 and quattro == fio and nb == [24, True] and "non vale per il record" in testo and not errs,
++                chk(max(e0 + e1 + e2) <= 0 and quattro == fio and nb == [24, True] and "guida dei rivali scelti" in testo and not errs,
 +                    f"F3 {'Fiocco' if fio else 'Deriva'} 1360x650: eccessi menu' {e0}, rivali {e1}, schede {e2}; 4 spento {quattro}; in acqua {nb}; errori {errs[:1]}")
 +                await ctx.close()
 +        await b.close()
