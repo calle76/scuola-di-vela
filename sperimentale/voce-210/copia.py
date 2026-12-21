@@ -17,6 +17,8 @@ def copia(n, metri, turni=0, lato=1, porta=False, taglie=None, giro=""):   # met
 def _copia(n, metri, turni, lato, m):   # lato: quante volte piu' lunga la bolina sopra il cancello (tutte e due le boline e la poppa)
     d = pathlib.Path(tempfile.mkdtemp(prefix=f"v210_{n}_"))
     # 21 dic: lo studio resta sulla versione GIOCO (1.4.63, prima dell'allenamento con piu' barche, che cambia i testi sostituiti qui); V210_GIOCO="" = il gioco del repo com'e'
+    if GIOCO and subprocess.run(["git", "-C", str(ROOT), "rev-parse", "-q", "--verify", GIOCO + "^{commit}"], capture_output=True).returncode:   # 21 dic: su GitHub la copia del repo non ha i tag
+        subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "--depth=1", "origin", "tag", GIOCO], check=True)
     if GIOCO: subprocess.run(f"git -C {ROOT} archive {GIOCO} index.html js | tar -x -C {d}", shell=True, check=True)
     else: shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
     for x in ROOT.iterdir():   # caratteri e immagini, se ci sono
