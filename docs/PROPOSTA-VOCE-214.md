@@ -176,3 +176,11 @@ Boe dal lato sbagliato in tutto, a 6 barche: Deriva 13 → 32, Fiocco 71 → 78 
 **12 e 24 barche contro le 6 di oggi (si guardano i numeri):** Deriva 12v −8% [−14, −2], 24v +4% [−2, +11]; Fiocco 12v +8% [+1, +16], 24v +29% [+21, +39]. Boe dal lato sbagliato ogni 100 barche: Deriva 3,15 e 6,91, Fiocco 6,27 e 6,35 (oggi a 6 barche 0,43 e 2,37). Arrivo dei rivali +3,3/+3,6% a 12 barche, +8,8/+9,7% a 24.
 
 **Esito: la guida nuova non entra nel gioco così.** Toglie un sesto dei contatti con 6 barche, ma fa più zig-zag (tutte e due le barche) e, nel Fiocco, più regate con una boa dal lato sbagliato. **Prossimo:** cercare la causa dei due difetti nelle regate dove succedono (prima di scrivere qualunque variante), poi varianti dichiarate come scritte dopo questi risultati, provate su semi nuovi.
+
+## Cause degli zig-zag, primo sguardo (21 dicembre, `sperimentale/voce-214/diag_zz.py`, gioco 1.4.64 con la guida scelta nel menù)
+
+12 semi nuovi (214401-214412), 10 nodi, 6 barche, la stessa regata con la guida di oggi e con quella nuova. A ogni zig-zag (metro della voce 114) si guardano le chiamate a `cede214` dei 12 s prima.
+
+- **Su questi semi gli zig-zag con la guida nuova sono meno, non di più:** Deriva 148 → 113, Fiocco 176 → 140. Da un seme all'altro si va da 31 a 6 (seme 214403) e da 7 a 19 (214404): 12 regate sono troppo poche per contraddire la conferma (600 regate, +14% e +10%), e il gioco della 1.4.64 non è uguale alla copia della conferma (niente lettere `w`, `k`, `a`), 10 nodi soli. Si riporta, non decide.
+- **Da dove vengono, con la guida nuova** (Deriva / Fiocco): **entra ed esce più volte** dallo stato «devo evitare» 71 / 93 su 113 / 140 (63% / 66%); la scelta nuova cambia lato 17 / 16; cambia barca da evitare 6 / 9; altro con decisioni nuove 15 / 17; senza nessuna decisione nuova 4 / 5.
+- Quindi il primo indiziato non è la decisione tenuta solo 2 s, ma **l'entrata e l'uscita**: il bisogno (`bisogno214`) si accende e si spegne attorno alla soglia di 2 lunghezze, e ogni volta la barca passa dalla prua scelta alla rotta voluta e ritorno. **Variante da provare** (scritta dopo aver visto i risultati): isteresi, cioè si esce solo quando il passaggio previsto supera 3 lunghezze (non 2) o dopo 3 s senza bisogno.

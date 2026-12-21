@@ -68,7 +68,7 @@ async def a7(b):
         if not bene: note.append((k, q, r))
     chk("A7", ok == 40 and misti >= 10 and not errs, f"A7 S1 in acqua i rivali scelti, tratti, numero, vento e limite giusti: {ok} su 40 (scelta parziale {misti}); errori {errs[:1]}; note {note[:1]}")
     # S6
-    r = await pg.evaluate("""() => { Object.assign(allSel, { sei: true, chi: RIVALI_NAZIONALE.slice(0, 5).map(x => x[0]) }); allApri(); const a = allen.av.map(x => x.nome); document.querySelector('[data-all="sei"][data-v="0"]').click(); const b = allen.av.map(x => x.nome);
+    r = await pg.evaluate("""() => { Object.assign(allSel, { sei: true, chi: RIVALI_NAZIONALE.slice(0, 5).map(x => x[0]) }); allApri(); const a = allen.av.map(x => x.nome); document.querySelector('[data-all2="n"][data-v="4"]').click(); /* 1.4.64: la riga delle barche */ const b = allen.av.map(x => x.nome);
       document.getElementById("allScegli").click(); const c = document.getElementById("allConta").textContent; document.querySelector(`[data-chi="${b[0]}"]`).click(); const d = allen.av.map(x => x.nome), chi = allSel.chi.slice(); document.getElementById("allSorte").click();
       return { a, b, c, d, chi, e: allen.av.map(x => x.nome).join() === allen.sorte.map(x => x.nome).join(), n: allSel.chi.length }; }""")
     chk("A7", r["b"] == r["a"][:3] and r["c"] == "3 di 3" and r["chi"] == r["b"][1:] and r["d"][:2] == r["chi"] and r["b"][0] not in r["d"] and r["e"] and r["n"] == 0, f"A7 S6 da 6 a 4 restano i primi tre, togliere e «Tutti a sorte»: {r}")
@@ -103,7 +103,7 @@ async def a7(b):
     for h in (650, 768):
         ctx = await b.new_context(viewport={"width": 1360, "height": h}); pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
         await pg.goto(BASE); await pg.evaluate("() => { localStorage.clear(); localStorage.setItem('scuolaVelaModo', 'libero'); localStorage.setItem('scuolaVelaLivello', 'deriva'); }"); await pg.reload(); await pg.wait_for_timeout(400); await pg.evaluate("document.fonts.ready")
-        await pg.click("#goAll"); await pg.click("[data-all='sei'][data-v='1']"); await pg.click("#allScegli"); await pg.wait_for_timeout(150); e0 = await pg.evaluate(DLG)
+        await pg.click("#goAll"); await pg.click("[data-all2='n'][data-v='6']"); await pg.click("#allScegli"); await pg.wait_for_timeout(150); e0 = await pg.evaluate(DLG)
         lunghi = await pg.evaluate("() => [...RIVALI_ZONALE, ...RIVALI_NAZIONALE].map(x => x[0]).sort((a, b) => b.length - a.length).slice(0, 5)")
         for x in lunghi[:4]: await pg.click(f"[data-chi='{x}']")
         await pg.focus(f"[data-chi='{lunghi[4]}']"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(150)   # l'ultimo con la tastiera
@@ -145,7 +145,8 @@ async def main():
             ctx, pg, errs = await pagina(b)
             await pg.evaluate("([s, l, e]) => { __sv.fast(0); __sv.store = 'scuolaVelaSim.v1'; __sv.lungo = l; __sv.skipBrief = true; livello = 'deriva'; showMenu(); __seed(s); __sv.misti = e ? 'esperti' : 'principianti'; }", [5201 + c, LUNGO, esp])
             await pg.evaluate("document.getElementById('goAll').click()")
-            for k, v in (("tri", tri), ("giri", giri), ("sei", sei)): await pg.evaluate("([k, v]) => document.querySelector(`[data-all=\"${k}\"][data-v=\"${v}\"]`).click()", [k, int(v)])
+            for k, v in (("tri", tri), ("giri", giri), ): await pg.evaluate("([k, v]) => document.querySelector(`[data-all=\"${k}\"][data-v=\"${v}\"]`).click()", [k, int(v)])
+            await pg.evaluate("v => document.querySelector(`[data-all2=\"n\"][data-v=\"${v}\"]`).click()", "6" if sei else "4")  # 1.4.64: la riga delle barche
             liv = await pg.evaluate("() => allen.liv")
             # apertura e corsa in un solo evaluate
             r = await pg.evaluate("""() => { document.getElementById("allGo").click(); const sv = __sv, R = sv.R, me = R.boats[0], dt = 1 / 60; let n = 0;
@@ -235,7 +236,7 @@ async def main():
                 DLG = "() => { const d = document.getElementById('torDlg'), q = d.getBoundingClientRect(); return [d.scrollHeight - d.clientHeight, d.scrollWidth - d.clientWidth, Math.max(0, q.bottom - innerHeight), Math.max(0, -q.top)]; }"
                 e1 = await pg.evaluate(ECC); voci = await pg.evaluate("() => [...document.querySelectorAll('#menu [data-r]')].length"); st = await pg.inner_text("#goAll .state")
                 await pg.click("#goAll"); await pg.wait_for_timeout(200); peggio = await pg.evaluate(DLG)
-                await pg.click("[data-all='tri'][data-v='1']"); await pg.click("[data-all='giri'][data-v='1']"); await pg.click("[data-all='sei'][data-v='1']"); await pg.wait_for_timeout(150)   # 1.4.42 (voce 186): il pulsante del livello non c'è più
+                await pg.click("[data-all='tri'][data-v='1']"); await pg.click("[data-all='giri'][data-v='1']"); await pg.click("[data-all2='n'][data-v='6']"); await pg.wait_for_timeout(150)   # 1.4.42 (voce 186): il pulsante del livello non c'è più
                 d2 = await pg.evaluate(DLG); rec = await pg.inner_text("#allRec")
                 nomi = await pg.evaluate("() => allen.av.map(a => a.nome).join()")
                 await pg.click("#torRivali"); await pg.wait_for_timeout(150); sch = await pg.locator(".tor-sch").count(); await pg.click("#torIndietro"); await pg.wait_for_timeout(150)
