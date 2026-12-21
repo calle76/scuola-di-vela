@@ -1,5 +1,5 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index f675dae..3aedcba 100644
+index f675dae..c9bc371 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
@@ -11,8 +11,8 @@ index f675dae..3aedcba 100644
 +Ale: «Se è migliore mettila». Cambia solo la guida «guardano tutte (prova)» dell'allenamento; la guida di oggi e tutto il resto del gioco restano uguali.
 +
 +- **Isteresi (zig-zag).** Prima il rivale entrava e usciva di continuo dallo stato «devo evitare» attorno alle 2 lunghezze, e ogni volta passava dalla prua scelta alla rotta e ritorno: più zig-zag di oggi (+14% Deriva, +10% Fiocco). Ora entra sotto 2 lunghezze ed esce sopra 3, e resta ancora qualche secondo dopo l'ultimo bisogno.
-+- **Boe dal lato sbagliato.** Vicino alla boa la guida nuova sceglieva prue a 95-120 gradi dalla rotta, e tornando la barca passava la boa dalla parte sbagliata. Ora scarta le prue che nei prossimi 15 s attraversano la boa nel verso sbagliato, ed **entro 20 m dalla boa da girare decide la guida di oggi**.
-+- **Misure** (`docs/PROPOSTA-VOCE-214.md`, in fondo; 600 regate per barca su semi mai guardati, 6 barche, contro la guida di oggi): contatti −19% Deriva, −20% Fiocco; zig-zag −40% e −47%; arrivo dei rivali +1,0% e +0,3%; regate con almeno una boa sbagliata 12 contro 16 e **23 contro 22**. Con le soglie scritte prima le boe del Fiocco non passano per una regata: detto ad Ale, che l'ha voluta lo stesso perché è meglio di quella della 1.4.64 (la 1.4.64 aveva più zig-zag e più boe sbagliate di oggi).
++- **Boe dal lato sbagliato.** Vicino alla boa la guida nuova sceglieva prue a 95-120 gradi dalla rotta, e tornando la barca passava la boa dalla parte sbagliata. Ora scarta le prue che nei prossimi 15 s attraversano la boa nel verso sbagliato (non al cancello), ed **entro 20 m dalla boa da girare decide la guida di oggi** (anche al cancello).
++- **Misure** (`docs/PROPOSTA-VOCE-214.md`, in fondo; 600 regate per barca su semi mai guardati, 6 barche, contro la guida di oggi): contatti −19% Deriva, −20% Fiocco; zig-zag −40% e −47%; arrivo dei rivali +1,0% e +0,3%; regate con almeno una boa sbagliata 12 contro 16 e **23 contro 22**. **Con le soglie scritte prima non è dimostrata:** le boe del Fiocco non passano per una regata, nel Fiocco non era passato nemmeno il giro di scelta (10 contro 8, zig-zag +10% al limite), l'arrivo nella Deriva è sul limite (fascia fino a +1,5% contro ±1%), i collaudi della giuria e dei rivali (G6) non sono stati lanciati perché la guida di oggi non cambia. Detto ad Ale, che l'ha voluta lo stesso perché è meglio di quella della 1.4.64 (che aveva più zig-zag di oggi, +14%/+10%, e nel Fiocco più regate con una boa sbagliata, 25 contro 14; nella Deriva meno regate, 9 contro 13, ma più boe in tutto, 32 contro 13).
 +- **Controprova:** la «guardano tutte» del gioco dà regate identiche a quelle misurate (`sperimentale/voce-214/controprova_gioco.py`), la «di oggi» identiche alla 1.4.64.
 +- **Revisori indipendenti, tre volte:** trovati due errori miei prima che entrassero (il verso del «lato sbagliato» rovesciato; il ramo «vicino alla boa» che cancellava le memorie della guida di oggi), corretti e rimisurati.
 +- **La registrazione dice la guida:** con «guardano tutte» la riga delle impostazioni ha `guida_rivali=tutte` (con la guida di oggi resta com'era). Nella regata di Ale del 21 dic, 19:54, non c'era: l'ha detto lui.
