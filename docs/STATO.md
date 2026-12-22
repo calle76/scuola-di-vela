@@ -8,7 +8,7 @@
 
 - **21 dic, 1.4.64: allenamento fino a 24 barche** (Deriva 4-24, Fiocco 6-24) e «Guida dei rivali: di oggi / guardano tutte (prova)», che non vale per il record. Con 24 barche molte fuori tempo (215).
 - **22 dic, 1.4.65:** la «guardano tutte» dell'allenamento diventa `vhsoy` (voluta da Ale); la registrazione scrive la guida.
-- **22 dic, 1.4.66 (voce 216):** Fiocco con 24 barche e «guardano tutte»: guida prima del via e frenata aiutata (dichiarata nel menù, mai vicino al giocatore): contatti fra rivali **−42,5%**. Deriva non confermata, resta com'è. Poi: voce 218 (proposta).
+- **22 dic, 1.4.66 (voce 216):** Fiocco con 24 barche e «guardano tutte»: guida prima del via e frenata aiutata (dichiarata nel menù, mai vicino al giocatore): contatti fra rivali **−42,5%**. Deriva non confermata, resta com'è. Poi: voce 218.
 - **21 dic sera, voce 214** (`PROPOSTA-VOCE-214.md`, in fondo): l'isteresi risolve gli zig-zag. Conferma di `vhsoy` (600 regate): contatti −19%/−20%, zig-zag −40%/−47%; regate con boa sbagliata Deriva 12 contro 16, Fiocco **23 contro 22** (G4 per una): decide Ale.
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso: più del doppio dei contatti per barca di oggi, soprattutto negli incroci fra mure diverse.
 - **20 dic, 1.4.63 (207-209):** i rivali non girano più addosso a chi devono lasciar passare (−57% Fiocco, −52% Deriva).
@@ -18,7 +18,7 @@
 
 ## Cosa aspetta Ale
 
-- **Il via** alla 191 P2 (arrivo di lato). Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
+- **Il via** alla 218 passo 0 e alla 191 P2 (arrivo di lato). Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
 - **Da giocare:** Fiocco, 24 barche, «guardano tutte», 3 minuti: i rivali che frenano sembrano naturali? (1.4.66)
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C5 (`DOMANDE-AL-VELISTA.md`).
@@ -50,6 +50,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 188), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F227), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 188), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F229), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.
