@@ -142,3 +142,10 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Controllo:** rifacendo la finestra senza mossa il contatto deve tornare allo stesso istante; se no il caso non conta. Almeno il 90% deve tornare identico, altrimenti la prova non vale.
 - **Semi** 218401-218410, venti 6, 10 e 14, base `sr`. **Buona se** almeno il 60% si risolve muovendo solo chi ha la colpa.
 - **Limite:** qui il giocatore (il pilota) rifà le stesse cose, cioè è previsto alla perfezione. In gara no.
+
+### 9.10 Dopo il revisore del pezzo S (scritto prima di vedere la conferma)
+- **`q`, correzione:** strambando si può prendere la precedenza, ma la regola 15 chiede di dare prima spazio; la guida non lo sapeva. Ora la barca a cui si cedeva conta ancora fra quelle da lasciar passare. Niente strambate a meno di 40 m dall'arrivo.
+- **Il rischio con `s` ha una spiegazione** (la strambata interrotta finisce verso la bolina), che `r` toglie: `sr` è la forma giusta.
+- **Da non citare:** il «cancello mancato» nelle nostre uscite è uno zero finto (i campi non esistono nel gioco). E il pilota annuncia la sua prua ai rivali come un rivale, un giocatore vero no.
+- **Confronto `srq` contro `sr`:** semi 218501-218530. `q` entra se i contatti in tutto non peggiorano oltre il 10% (è una correzione di regola, non deve guadagnare).
+- **Conferma finale:** essendo cambiato il codice, la versione che entra nel gioco si conferma intera su altri semi mai guardati.
