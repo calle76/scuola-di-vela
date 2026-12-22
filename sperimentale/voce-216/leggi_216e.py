@@ -22,7 +22,9 @@ for (b, caso, v0), rif in sorted(G.items()):
     for v in ("b5", "e1", "e2"):
         g = G.get((b, caso, v))
         if not g: continue
-        if set(g) != set(rif): print(f"  {v}: regate diverse dal riferimento"); continue
+        comuni = set(g) & set(G[b, caso, "0"])   # pezzi fermati a meta' dal limite di 4 ore: si confrontano solo le regate presenti in tutte e due
+        if len(comuni) < len(G[b, caso, "0"]) or len(comuni) < len(g): print(f"  {v}: regate in comune col riferimento {len(comuni)} (riferimento {len(G[b, caso, "0"])}, variante {len(g)})")
+        g = {k: g[k] for k in comuni}; rif = {k: G[b, caso, "0"][k] for k in comuni}; nr = len(comuni); semi = sorted({k[0] for k in comuni})
         rnd = random.Random(216); tutto = True
         def riga(nome, val, ok=None):
             global tutto
