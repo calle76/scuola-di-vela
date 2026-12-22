@@ -7,7 +7,8 @@ def righe(f):
     with (gzip.open(f, "rt", encoding="utf8") if f.endswith(".gz") else open(f, encoding="utf8")) as h:
         for l in h:
             if l.startswith("{"): yield json.loads(l)
-X = [x for f in sys.argv[1:] for x in righe(f)]
+FD = "--fascia-dopo" in sys.argv   # conferma di B4 (Ale, 22 dic): G-1 e boe sbagliate non passano solo se la fascia al 95% sta tutta sopra lo zero
+X = [x for f in sys.argv[1:] if not f.startswith("--") for x in righe(f)]
 G = collections.defaultdict(dict)
 for x in X:
     k = (x["seme"], x["tws"])
@@ -60,11 +61,18 @@ for b in ("deriva", "fiocco"):
                 m15 = lambda gg: 100 * sum(x["mioT"] is not None and x["mioT"] <= 15 for x in gg.values()) / len(gg); d = m15(g) - m15(rif)
                 riga("G-8 pilota parte entro 15 s (non meno di -3 punti)", f"{m15(rif):.1f} -> {m15(g):.1f} ({d:+.1f})", d >= -3)
             a, z = conta(rif, lambda c: c[0] >= 0 and riv(c)), conta(g, lambda c: c[0] >= 0 and riv(c)); e = rapporto(a, z)
-            riga("G-1 contatti fra rivali dopo il via (non oltre +10%)", f"{sum(a.values())} -> {sum(z.values())} ({e:+.1f}%)", e <= 10)
+            if FD:
+                lo, hi = fascia(a, z, semi, rnd); riga("G-1 contatti fra rivali dopo il via (fascia non tutta sopra 0)", f"{sum(a.values())} -> {sum(z.values())} ({e:+.1f}% [{lo:+.1f}, {hi:+.1f}])", lo <= 0)
+            else: riga("G-1 contatti fra rivali dopo il via (non oltre +10%)", f"{sum(a.values())} -> {sum(z.values())} ({e:+.1f}%)", e <= 10)
             ar = lambda gg: 100 * sum(x["arr"] for x in gg.values()) / (len(gg) * n); d = ar(g) - ar(rif)
             riga("G-5 rivali arrivati (non meno di -1 punto)", f"{ar(rif):.1f} -> {ar(g):.1f} ({d:+.1f})", d >= -1)
             bm = lambda gg: sum(x["boeMale"] > 0 for x in gg.values())
-            riga("G-5 regate con boe dal lato sbagliato (non oltre +2)", f"{bm(rif)} -> {bm(g)}", bm(g) <= bm(rif) + 2)
+            if FD:
+                dd = {k: (g[k]["boeMale"] > 0) - (rif[k]["boeMale"] > 0) for k in rif}; D = []
+                for _ in range(1000):
+                    L = [rnd.choice(semi) for _ in semi]; D.append(sum(dd[k] for sm in L for k in dd if k[0] == sm))
+                D.sort(); riga("G-5 regate con boe dal lato sbagliato (fascia non tutta sopra 0)", f"{bm(rif)} -> {bm(g)} [{D[25]:+d}, {D[974]:+d}]", D[25] <= 0)
+            else: riga("G-5 regate con boe dal lato sbagliato (non oltre +2)", f"{bm(rif)} -> {bm(g)}", bm(g) <= bm(rif) + 2)
             fe = lambda gg: sum(x["ferme"] for x in gg.values()); sc = lambda gg: sum(x["sc"] for x in gg.values())
             riga("G-7 rivali fermi oltre 10 s dopo il via (non oltre +5)", f"{fe(rif)} -> {fe(g)}", fe(g) <= fe(rif) + 5)
             riga("G-7 scuffie dei rivali (non oltre +5)", f"{sc(rif)} -> {sc(g)}", sc(g) <= sc(rif) + 5)

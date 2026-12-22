@@ -261,3 +261,12 @@ Le fasce di B4 comprendono lo zero. Quelle di B1 sono larghe quanto le sue, e in
 **Decisione di Ale (21-22 dicembre):** si guardano i risultati, si va avanti un passo alla volta.
 
 **Proposta, da approvare da Ale:** conferma di B4 sui semi mai guardati 216801-217000, con le guardie dopo il via lette sulla fascia. Il gioco non è toccato.
+
+**Conferma di B4: regola scritta prima del giro** (via di Ale del 22 dicembre)
+- **Semi mai guardati:** 216801-217000, venti 6, 10 e 14, 180 s, casi `6q` e `6vhsoy`, riferimento e B4 nello stesso giro.
+- **Criteri prima del via:** B-1, G-2, G-3, G-4 e G-8 come in §7, con le stesse soglie.
+- **Guardie dopo il via, cambiate su decisione di Ale e valide solo da questo giro:**
+  - G-1 (contatti fra rivali dopo il via) **non passa solo se la fascia al 95% sta tutta sopra lo zero**, cioè se il peggioramento è dimostrato;
+  - per le regate con boe dal lato sbagliato vale la stessa regola, sulla differenza fra le due varianti;
+  - le altre guardie restano come in §7.
+- **Lettore:** `leggi_216b.py --fascia-dopo`.
