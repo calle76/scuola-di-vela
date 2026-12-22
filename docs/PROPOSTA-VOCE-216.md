@@ -270,3 +270,27 @@ Le fasce di B4 comprendono lo zero. Quelle di B1 sono larghe quanto le sue, e in
   - per le regate con boe dal lato sbagliato vale la stessa regola, sulla differenza fra le due varianti;
   - le altre guardie restano come in §7.
 - **Lettore:** `leggi_216b.py --fascia-dopo`.
+
+### 9.1 Risultato del passo E (run 51023883075, 24 barche, semi 216801-216900, 2385 regate su 2400: un pezzo fermato dal limite di 4 ore, il giro risulta «cancelled»; 0 errori di pagina)
+
+| Contatti fra rivali, tutta la regata | Deriva | Fiocco |
+| --- | --- | --- |
+| riferimento (a regata) | 10,0 | 9,4 |
+| B5 (4 lunghezze prima del via) | **+28%** [+21, +34] | **+33%** [+25, +41] |
+| E1 (frenata d'emergenza) | **+32%** [+26, +40] | **+50%** [+43, +58] |
+| E2 (E1 + aiuto) | −7% [−12, −2] | **+55%** [+47, +63] |
+
+**Non passa niente, e tutte e tre le varianti peggiorano.**
+- **B5:** i contatti aumentano prima del via, del 48% nella Deriva e del 56% nel Fiocco. Più spazio di pericolo vuol dire più barche che si scansano nella folla.
+- **E1:** i contatti aumentano in tutte le fasi. Le colpe del pilota salgono del 24-27%, i rivali fermi dopo il via passano da 1 a 115 nella Deriva.
+- **E2:** prima del via la Deriva fa −37%. Dopo il via, però, i contatti salgono del 35-110%, le barche ferme sono migliaia, il tempo d'arrivo cresce del 2,6-3,6% e gli arrivati nel Fiocco calano di 2,6 punti.
+
+**Causa che si vede, dai contatti dopo il via:**
+- **E1:** i contatti con le stesse mure (regola 11) passano da 72 a 315 nella Deriva e da 56 a 357 nel Fiocco. La virata di 40° all'ultimo porta la barca addosso a quella accanto.
+- **E2:** gli urti sotto 0,3 m/s passano da 81 a 1002 nella Deriva e da 86 a 1309 nel Fiocco. Frenano anche le barche con la precedenza, e quelle ferme vengono colpite dalle altre.
+
+**Variante subito (regola «riprovare, non parcheggiare»; scritta prima del giro):**
+- **E3:** frena (vela mollata, nessuna virata) **solo chi deve cedere, e solo se l'altra barca gli sta davanti** (entro 100° dalla prua, ipotesi nostra). Chi ha la precedenza continua dritto.
+- **E4:** E3 più l'aiuto, sempre solo su chi cede.
+
+Soglie e guardie come E1 ed E2 (§9). Il riferimento si riusa da questo giro, perché le regate sono deterministiche.

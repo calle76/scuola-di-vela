@@ -66,12 +66,13 @@ EM216 = """  function vel216(S){ const h = S.h * D2R; return [Math.sin(h) * S.u 
     let p = null;
     for (const o of R.boats){ if (o === b || o.me || o.fin !== null || o.dnf || o.S.capsized) continue;
       if (Math.hypot(o.S.x - s.x, o.S.y - s.y) > 4 * L) continue;
+      if (__SOLO__ && !(b.cedeA === o && Math.abs(norm180(Math.atan2(o.S.x - s.x, -(o.S.y - s.y)) / D2R - s.h)) < 100)) continue;   /* e3/e4: frena solo chi cede, e solo se l'altra gli sta davanti */
       const d = dmin(o, vx, vy); if (d < D_EM * L && (!p || d < p.d)) p = { o, d }; }
     if (!p){ b.emH216 = null; return desired; }
     b.em216 = true; R.nEm216 = (R.nEm216 || 0) + 1; if (!prima) R.epEm216 = (R.epEm216 || 0) + 1;
     if (b.emH216 && b.emH216.o === p.o) return b.emH216.h === null ? desired : b.emH216.h;
     let h = null;
-    if (b.cedeA === p.o && s.u > 0.3){   /* chi ha la precedenza (o nessuno dei due cede, o barca quasi ferma) molla solo la vela */
+    if (!__SOLO__ && b.cedeA === p.o && s.u > 0.3){   /* chi ha la precedenza (o nessuno dei due cede, o barca quasi ferma) molla solo la vela */
       const ok = x => Math.abs(norm180(x - twd)) >= ai.up, prova = x => { const c = x * D2R; return dmin(p.o, Math.sin(c) * s.u, -Math.cos(c) * s.u); };
       const cand = [s.h + 40, s.h - 40].filter(ok); if (cand.length) h = cand.reduce((m, x) => prova(x) > prova(m) ? x : m);
       R.giraEm216 = (R.giraEm216 || 0) + 1; }
@@ -95,12 +96,12 @@ def variante(d, v, caso):
         c('fr = V114S && st === "attesa" && R.t < 0', f'fr = R.t >= {fino} && V114S && st === "attesa" && R.t < 0')   # voce 216 B2: frena114 tolto (b4: solo fino a -60 s)
     if v == "b5":
         c("(Math.hypot(rx + wx * t, ry + wy * t) > 2 * L && !(o === b.cedeA && t > 0))", "(Math.hypot(rx + wx * t, ry + wy * t) > (b.leg === 0 && R.t < 0 ? 4 : 2) * L && !(o === b.cedeA && t > 0)) /* voce 216 B5: 4 lunghezze prima del via */")
-    if v in ("e1", "e2"):
-        c("  function stepAI(b, dt){", EM216 + "  function stepAI(b, dt){")
+    if v in ("e1", "e2", "e3", "e4"):
+        c("  function stepAI(b, dt){", EM216.replace("__SOLO__", "true" if v in ("e3", "e4") else "false") + "  function stepAI(b, dt){")   # e3 = solo chi cede, l'altra davanti, senza virata; e4 = e3 + aiuto
         c("    muoviTimone(b.ctl, s, desired, ai, dt);", "    desired = em216(b, desired, twd, ai, gm); /* voce 216 E1 */\n    muoviTimone(b.ctl, s, desired, ai, dt);")
         c("    if (A > 158) sheet = Math.min(sheet, 0.42);", "    if (b.em216) sheet = 1; /* voce 216 E1 */\n    if (A > 158) sheet = Math.min(sheet, 0.42);")
         dopo = "for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }"
-        c(dopo, dopo + " if (b.em216){ R.tEm216 = (R.tEm216 || 0) + dt; if (Math.hypot(s.u, s.vl) < 0.3) R.fermoEm216 = (R.fermoEm216 || 0) + dt; b.emT216 = (b.emT216 || 0) + dt; R.maxEm216 = Math.max(R.maxEm216 || 0, b.emT216);" + (" { const k = Math.exp(-dt / 1); if (s.u > 0) s.u *= k; s.vl *= k; } /* voce 216 E2: aiuto del gioco, oltre la fisica (tau 1 s, ipotesi nostra), anche sullo scarroccio */" if v == "e2" else "") + " } else b.emT216 = 0;")
+        c(dopo, dopo + " if (b.em216){ R.tEm216 = (R.tEm216 || 0) + dt; if (Math.hypot(s.u, s.vl) < 0.3) R.fermoEm216 = (R.fermoEm216 || 0) + dt; b.emT216 = (b.emT216 || 0) + dt; R.maxEm216 = Math.max(R.maxEm216 || 0, b.emT216);" + (" { const k = Math.exp(-dt / 1); if (s.u > 0) s.u *= k; s.vl *= k; } /* voce 216 E2: aiuto del gioco, oltre la fisica (tau 1 s, ipotesi nostra), anche sullo scarroccio */" if v in ("e2", "e4") else "") + " } else b.emT216 = 0;")
     f.write_text(s, encoding="utf8")
 
 async def corri(a, z):
