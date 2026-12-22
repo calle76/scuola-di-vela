@@ -167,3 +167,97 @@ Semi **di scelta 216601-216800** (venti 6, 10 e 14: 600 regate per barca e per v
 - **Se entra, cambia il gioco in tutte le regate** (torneo compreso: la partenza è la stessa con le due guide): nuova versione, collaudi della partenza e dei rivali (`collaudo_partenze`, `avversari1b`, `avversari_deriva`), confronti al bit passati alla versione nuova, revisione indipendente prima.
 - **Il pilota automatico non cambia:** dei contatti prima del via il 30-40% resta col pilota; se calano anche quelli, va spiegato perché.
 - **Costo della misura su GitHub:** 3 varianti più il riferimento, 2 casi, 2 barche, 600 regate: circa 9600 regate per la scelta (circa 2 ore e mezza di GitHub), la metà o meno per la conferma.
+
+## 8. Passo B, giro di scelta (22 dicembre 2026, via di Ale)
+
+Semi 216601-216800, venti 6, 10 e 14 nodi, 180 s, casi `6q` e `6vhsoy`, 600 regate per barca, caso e variante (9600 in tutto, run 50984756631, nessun errore di pagina). Lettore `sperimentale/voce-216/leggi_216b.py`. **Controllo dello strumento:** prima del via `6q` e `6vhsoy` danno gli stessi contatti in 600 regate su 600, per tutte le varianti. Riferimento: contatti fra rivali prima del via 1,12 a regata (Deriva) e 0,98 (Fiocco); G-6 passa.
+
+| | B1 Deriva | B1 Fiocco | B2 Deriva | B2 Fiocco | B3 Deriva | B3 Fiocco |
+| --- | --- | --- | --- | --- | --- | --- |
+| **B-1** fra rivali prima del via (−40%, fascia sotto −20%) | −3,9% [−13, +8] ✗ | +9,8% [−3, +24] ✗ | −38,6% [−46, −31] ✗ | **−76,1%** ✓ | **−45,5%** ✓ | **−74,6%** ✓ |
+| G-2 col pilota prima del via | +1% | −2% | −51% | −69% | −47% | −70% |
+| G-3 entro 15 s (−3 punti) | −1,5 | −0,8 | **−5,4** ✗ | **−3,8** ✗ | **−5,8** ✗ | **−4,5** ✗ |
+| G-3 anticipate (+2 punti) | +0,4 | +0,3 | **+2,4** ✗ | **+4,1** ✗ | +1,5 | **+3,5** ✗ |
+| G-4 zig-zag prima del via | +1% | +2% | −9% | −21% | −8% | −14% |
+| G-8 pilota entro 15 s (−3 punti) | 0 | **−3,2** ✗ | −1,8 | **−3,7** ✗ | **−3,3** ✗ | −1,3 |
+| G-1 fra rivali dopo il via, `6q` / `6vhsoy` | +9% / **+17%** ✗ | −8% / **+26%** ✗ | +7% / **+21%** ✗ | −17% / −7% | −10% / **+11%** ✗ | −20% / **+13%** ✗ |
+| G-5 regate con boe sbagliate, `6q` / `6vhsoy` (+2) | 13→12 / 11→5 | **15→22** / **16→27** ✗ | 13→11 / **11→18** ✗ | **15→30** / **16→26** ✗ | 13→8 / 11→10 | 15→13 / **16→26** ✗ |
+| G-7 scuffie, `6q` / `6vhsoy` (+5) | **11→24** ✗ / 18→18 | 5→3 / 2→6 | 11→14 / 18→15 | 5→7 / 2→4 | 11→14 / **18→25** ✗ | 5→1 / 2→1 |
+
+Fermi, arrivati e tempi d'arrivo passano ovunque (tempo d'arrivo fra −0,4% e +0,3%); contatti per colpa del pilota sempre in calo (fino a −63%).
+
+**Nessuna variante passa tutto.** Come si legge:
+- **B1 non serve:** prima del via non cambia quasi niente (−4%, +10%).
+- **B2 e B3 tolgono quasi tutti i contatti dell'arrivo e dell'attesa** (B2, `6q`: Deriva da 349 a 65, Fiocco da 399 a 41) e la metà o più di quelli col pilota, **ma peggiorano le partenze**: anticipate Deriva da 123 a 196, Fiocco da 124 a 246; rivali oltre 30 s o mai partiti Deriva da 300 a 417, Fiocco da 455 a 599. Causa che si vede: senza il freno, chi cede nell'attesa si sposta e a −45 s non è più al suo posto.
+- **Le guardie dopo il via sono dentro il rumore, e lo dico senza cambiare le soglie:** B1, che prima del via non cambia quasi niente, sposta dopo il via i contatti fino a +26% e le regate con boe sbagliate da 16 a 27; le regate prendono strade diverse e con 100-130 contatti e 10-30 regate quelle soglie (valore stimato, senza fascia) possono fallire per caso. Se Ale vuole, si possono riscrivere con la fascia al 95%; la decisione è sua, e vale solo per il giro dopo.
+
+**La variante in più (B4, l'unica permessa dalla regola scritta):** come B2, ma solo fino a −60 s; poi torna il freno dell'attesa, così le barche hanno 15 s per rimettersi al loro posto prima dell'avvicinamento. «−60 s» è un'ipotesi nostra. Stessi semi di scelta (le regate senza variante sono deterministiche, si riusano).
+
+## 9. Passo E: frenata d'emergenza e aiuto del gioco (scritto il 22 dicembre prima delle misure; decisione di Ale in `DECISIONI.md`)
+
+**Perché:** Ale accetta un aiuto del gioco dichiarato, solo fra due rivali, dove la guida non arriva; prima però la manovra vera. Si misura a **24 barche** (il caso che interessa ad Ale), un passo alla volta, con i confronti.
+
+**Modelli (solo nella copia per le misure, `misura_216.py`):**
+- **E1, frenata d'emergenza vera.** Ogni rivale, a ogni passo, guarda gli altri rivali entro 4 lunghezze (mai il giocatore). Se prevede, andando dritti tutti e due, che i centri passino a meno di **1,2 lunghezze** entro **3 s**, **molla la vela**. Se è lui a dover cedere a quella barca (`cedeA`), gira anche di **40°** dalla parte che allontana di più. Chi ha la precedenza molla solo la vela (regola 14: anche lui deve evitare il contatto se può). La velocità cala solo quanto la fisica della barca permette. 1,2 lunghezze, 3 s e 40° sono ipotesi nostre.
+- **E2 = E1 + aiuto del gioco.** Mentre la frenata d'emergenza è attiva, il gioco toglie velocità oltre la fisica: la velocità si dimezza in circa 0,7 s (tempo caratteristico 1 s, ipotesi nostra). Nel gioco andrebbe dichiarato come semplificazione.
+- **B5:** lo spazio di pericolo prima del via a 4 lunghezze invece di 2 (B1 era 3), chiesto da Ale; da sola.
+
+**Misura:** caso `24vhsoy` (24 barche, guida «guardano tutte»), Deriva e Fiocco, venti 6, 10 e 14 nodi, 180 s di preparazione, semi 216801-216900 (300 regate per caso e variante); varianti 0, B5, E1, E2. Il tempo di frenata d'emergenza (secondi per regata, somma sulle barche) si registra, per vedere quanto la si usa.
+
+**Cosa ci aspettiamo (soglie nostre, scritte prima):** E1 contatti fra rivali in tutta la regata **almeno −30%**; E2 **almeno −70%** (fascia al 95% sui semi). Guardie per tutte e due: contatti col pilota non oltre +10%; rivali entro 15 s dal via non meno di −3 punti; arrivati non meno di −1 punto; tempo d'arrivo medio dei rivali non oltre +1% per E1 e **+2% per E2** (l'aiuto rallenta per costruzione); scuffie non oltre +5 su 300. Per la decisione del 21 dicembre sulle regate da 24 si guardano i risultati, non solo le soglie: se una guardia manca di poco lo si dice e decide Ale.
+
+**Rischio principale:** con E2 si potrebbero vedere barche che si fermano «per magia» nella folla; se passa, prima di qualsiasi versione si guarda in moviola una regata da 24, e la vede anche Ale.
+
+**Correzioni dopo il revisore (prima di qualsiasi misura):**
+- **E1** scatta solo fra barche che **si avvicinano** (almeno 0,2 m/s, ipotesi nostra). Prima scattava anche fra barche vicine che si allontanano.
+- La previsione usa la velocità vera, scarroccio compreso.
+- La prua di chi gira è **fissata al primo passo** e mai nell'angolo morto. Chi è quasi fermo (sotto 0,3 m/s) non gira.
+- Niente frenata durante i giri di penalità, né per chi è arrivato o fuori tempo.
+- **In poppa** la vela mollata resta a 0,42 come nel resto della guida, quindi E1 frena poco: è realistico, perché in poppa mollare non toglie spinta. Lo dico ora.
+- **E2** smorza anche lo scarroccio.
+- **Contatori nuovi:** episodi, secondi totali, durata massima di un episodio, secondi quasi fermi durante l'emergenza, quante volte chi cede gira.
+
+**Guardie in più, scritte ora:**
+- partenze anticipate non oltre +2 punti;
+- regate con boe sbagliate non oltre +2 su 300;
+- rivali oltre 30 s o mai partiti non oltre +3 punti;
+- fermi dopo il via non oltre +5;
+- partenza del pilota entro 15 s non meno di −3 punti;
+- colpe del pilota non oltre +10%;
+- **E2:** episodio più lungo non oltre 10 s nella mediana delle regate, sennò si vedrebbero «fermi magici».
+
+**Come si leggono:**
+- Il tempo d'arrivo si confronta **a coppie**: stessa regata e stessa barca arrivata in tutte e due le varianti.
+- La fascia al 95% si fa ricampionando i semi a coppie.
+- **La soglia di E1 (−30%) e quella di E2 (−70%) valgono sull'estremo della fascia più vicino allo zero.**
+
+### 8.1 Risultato di B4 (run 51011341379, stessi semi di scelta, 2400 regate nuove, 0 errori di pagina)
+
+**Prima del via B4 passa tutto, con tutte e due le barche.**
+- Contatti fra rivali prima del via: Deriva **−43,5%** [−50, −36], Fiocco **−70,0%** [−75, −65].
+- Contatti col pilota prima del via: −50% e −58%.
+- Rivali entro 15 s dal via: −2,8 e −1,8 punti. Partenze anticipate: +1,2 punti per tutte e due.
+- Zig-zag prima del via: −2% e −15%. Pilota entro 15 s dal via: +0,5 e −0,2 punti.
+- Colpe del pilota in tutta la regata: da −35% a −49%.
+
+**Dopo il via, come è scritto, B4 non passa.**
+
+| Guardia (dopo il via) | Deriva `6q` | Deriva `6vhsoy` | Fiocco `6q` | Fiocco `6vhsoy` |
+| --- | --- | --- | --- | --- |
+| G-1, contatti fra rivali (soglia +10%) | −5,8%: passa | **+10,1%** | −11,5%: passa | **+21,7%** |
+| G-5, regate con boe sbagliate (soglia +2) | 13 → 14: passa | 11 → 13: passa | **15 → 21** | **16 → 19** |
+
+Tutto il resto passa.
+
+**Contatti fra rivali dopo il via, con la fascia al 95% ricampionando i semi** (calcolata dopo, solo per informazione; le soglie non cambiano):
+
+| | Deriva `6q` | Deriva `6vhsoy` | Fiocco `6q` | Fiocco `6vhsoy` |
+| --- | --- | --- | --- | --- |
+| B4 | [−21, +11] | [−15, +48] | [−26, +6] | [−7, +59] |
+| B1, che prima del via non cambia quasi niente | [−8, +27] | [−8, +50] | [−23, +11] | **[+1, +61]** |
+
+Le fasce di B4 comprendono lo zero. Quelle di B1 sono larghe quanto le sue, e in un caso B1 «peggiora» con una fascia che sta tutta sopra lo zero. Queste guardie, con circa 120 contatti, non distinguono un effetto vero dal caso.
+
+**Decisione di Ale (21-22 dicembre):** si guardano i risultati, si va avanti un passo alla volta.
+
+**Proposta, da approvare da Ale:** conferma di B4 sui semi mai guardati 216801-217000, con le guardie dopo il via lette sulla fascia. Il gioco non è toccato.

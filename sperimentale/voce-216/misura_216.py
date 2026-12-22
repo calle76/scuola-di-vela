@@ -19,7 +19,7 @@ J = m210.J
 def cj(a, b):
     global J
     assert J.count(a) == 1, (a, J.count(a)); J = J.replace(a, b)
-cj("return { zz:", "return { zzPre: (R.zzR || []).filter(z => z[0] < 0).length, m216: (R.contLog || []).map(q => q.m216 ? Object.assign({}, q.m216, { s114: q.s114 || null, c114: q.c114 || null }) : null), zz:")
+cj("return { zz:", "return { em: Math.round(R.tEm216 || 0), nEm: R.nEm216 || 0, epEm: R.epEm216 || 0, giraEm: R.giraEm216 || 0, fermoEm: Math.round(R.fermoEm216 || 0), maxEm: Math.round(10 * (R.maxEm216 || 0)) / 10, zzPre: (R.zzR || []).filter(z => z[0] < 0).length, m216: (R.contLog || []).map(q => q.m216 ? Object.assign({}, q.m216, { s114: q.s114 || null, c114: q.c114 || null }) : null), zz:")
 
 AGGIUNTA = r"""
   /* voce 216, passo A (solo nella copia per le misure): legge e basta, niente proprieta' sugli oggetti del gioco */
@@ -54,6 +54,31 @@ def aggiungi(d):
     f.write_text(s, encoding="utf8")
 
 CHIAMA = "(R.t >= 0 && b.fin === null && !b.stacca && b.gCum == null ? cede214 : cedeAvv1b)(b, desired, twd, side, ai)"
+EM216 = """  function vel216(S){ const h = S.h * D2R; return [Math.sin(h) * S.u + Math.cos(h) * S.vl, -Math.cos(h) * S.u + Math.sin(h) * S.vl]; } /* voce 216: velocita' vera, scarroccio compreso */
+  function em216(b, desired, twd, ai, gm){ /* voce 216 E1: frenata d'emergenza fra due rivali (mai col giocatore) che SI AVVICINANO: contatto previsto entro T_EM s a meno di D_EM lunghezze fra i centri -> vela mollata;
+     chi cede a quella barca gira una volta di 40 gradi dalla parte che allontana (prua fissata al primo passo, mai nell'angolo morto). Non durante i giri di penalita', non per chi e' arrivato o fuori tempo */
+    const prima = b.em216; b.em216 = false;
+    if (b.me || b.fin !== null || b.dnf || b.S.capsized || gm !== null || (R.giri && b.gDebt > 0)){ b.emH216 = null; return desired; }
+    const s = b.S, L = LB, T_EM = 3, D_EM = 1.2, V_AVV = 0.2, [vx, vy] = vel216(s);
+    const dmin = (o, ux, uy) => { const rx = o.S.x - s.x, ry = o.S.y - s.y, [ox, oy] = vel216(o.S), wx = ox - ux, wy = oy - uy, w2 = wx * wx + wy * wy, r = Math.hypot(rx, ry);
+      if (-(rx * wx + ry * wy) / Math.max(r, 0.01) < V_AVV) return Infinity;   /* non si avvicinano (o troppo piano): niente emergenza */
+      const t = Math.min(T_EM, -(rx * wx + ry * wy) / w2); return Math.hypot(rx + wx * t, ry + wy * t); };
+    let p = null;
+    for (const o of R.boats){ if (o === b || o.me || o.fin !== null || o.dnf || o.S.capsized) continue;
+      if (Math.hypot(o.S.x - s.x, o.S.y - s.y) > 4 * L) continue;
+      const d = dmin(o, vx, vy); if (d < D_EM * L && (!p || d < p.d)) p = { o, d }; }
+    if (!p){ b.emH216 = null; return desired; }
+    b.em216 = true; R.nEm216 = (R.nEm216 || 0) + 1; if (!prima) R.epEm216 = (R.epEm216 || 0) + 1;
+    if (b.emH216 && b.emH216.o === p.o) return b.emH216.h === null ? desired : b.emH216.h;
+    let h = null;
+    if (b.cedeA === p.o && s.u > 0.3){   /* chi ha la precedenza (o nessuno dei due cede, o barca quasi ferma) molla solo la vela */
+      const ok = x => Math.abs(norm180(x - twd)) >= ai.up, prova = x => { const c = x * D2R; return dmin(p.o, Math.sin(c) * s.u, -Math.cos(c) * s.u); };
+      const cand = [s.h + 40, s.h - 40].filter(ok); if (cand.length) h = cand.reduce((m, x) => prova(x) > prova(m) ? x : m);
+      R.giraEm216 = (R.giraEm216 || 0) + 1; }
+    b.emH216 = { o: p.o, h }; return h === null ? desired : h;
+  }
+"""
+
 def variante(d, v, caso):
     f = d / "js" / "regate.js"; s = f.read_text(encoding="utf8")
     def c(a, b):
@@ -68,6 +93,14 @@ def variante(d, v, caso):
         fino = "-60" if v == "b4" else "0"   # b4: cede214 solo fino a -60 s, poi torna frena114 (15 s per rimettersi al posto prima dell'avvicinamento a -45 s; ipotesi nostra)
         c(CHIAMA, (f"(b.leg === 0 && R.t < {fino} && (st === 'arrivo' || st === 'attesa')" if prima else f"((R.t >= 0 || (b.leg === 0 && R.t < {fino} && (st === 'arrivo' || st === 'attesa')))") + " && b.fin === null && !b.stacca && b.gCum == null ? cede214 : cedeAvv1b)(b, desired, twd, side, ai) /* voce 216 B2/B4 */")
         c('fr = V114S && st === "attesa" && R.t < 0', f'fr = R.t >= {fino} && V114S && st === "attesa" && R.t < 0')   # voce 216 B2: frena114 tolto (b4: solo fino a -60 s)
+    if v == "b5":
+        c("(Math.hypot(rx + wx * t, ry + wy * t) > 2 * L && !(o === b.cedeA && t > 0))", "(Math.hypot(rx + wx * t, ry + wy * t) > (b.leg === 0 && R.t < 0 ? 4 : 2) * L && !(o === b.cedeA && t > 0)) /* voce 216 B5: 4 lunghezze prima del via */")
+    if v in ("e1", "e2"):
+        c("  function stepAI(b, dt){", EM216 + "  function stepAI(b, dt){")
+        c("    muoviTimone(b.ctl, s, desired, ai, dt);", "    desired = em216(b, desired, twd, ai, gm); /* voce 216 E1 */\n    muoviTimone(b.ctl, s, desired, ai, dt);")
+        c("    if (A > 158) sheet = Math.min(sheet, 0.42);", "    if (b.em216) sheet = 1; /* voce 216 E1 */\n    if (A > 158) sheet = Math.min(sheet, 0.42);")
+        dopo = "for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }"
+        c(dopo, dopo + " if (b.em216){ R.tEm216 = (R.tEm216 || 0) + dt; if (Math.hypot(s.u, s.vl) < 0.3) R.fermoEm216 = (R.fermoEm216 || 0) + dt; b.emT216 = (b.emT216 || 0) + dt; R.maxEm216 = Math.max(R.maxEm216 || 0, b.emT216);" + (" { const k = Math.exp(-dt / 1); if (s.u > 0) s.u *= k; s.vl *= k; } /* voce 216 E2: aiuto del gioco, oltre la fisica (tau 1 s, ipotesi nostra), anche sullo scarroccio */" if v == "e2" else "") + " } else b.emT216 = 0;")
     f.write_text(s, encoding="utf8")
 
 async def corri(a, z):
@@ -95,7 +128,7 @@ async def corri(a, z):
                         uguale = None
                         if a1: x, y = ({i: v for i, v in U[kk][0].items() if i not in ("m216", "msPasso")} for kk in (k, k + "-")); uguale = x == y
                         assert len(r["m216"]) == len(r["cc"]) or not r["cc"], ("m216 e cc", len(r["m216"]), len(r["cc"]))
-                        print(json.dumps({"seme": s, "tws": w, "barca": b, "caso": k.partition(":")[0], "var": k.partition(":")[2] or "0", "a1": uguale, **{c: r.get(c) for c in ("zz", "zzPre", "taglio", "anticipo", "ferme", "sc", "fin", "mioT", "miaColpa", "boeMale")}, "cc": r["cc"], "m216": [{i: v for i, v in m.items() if i != "t0"} if m else None for m in r["m216"]],
+                        print(json.dumps({"seme": s, "tws": w, "barca": b, "caso": k.partition(":")[0], "var": k.partition(":")[2] or "0", "a1": uguale, **{c: r.get(c) for c in ("em", "nEm", "epEm", "giraEm", "fermoEm", "maxEm", "zz", "zzPre", "taglio", "anticipo", "ferme", "sc", "fin", "mioT", "miaColpa", "boeMale")}, "cc": r["cc"], "m216": [{i: v for i, v in m.items() if i != "t0"} if m else None for m in r["m216"]],
                                           "n": r["n"], "arr": r["arr"], "errori": errs[:2]}), flush=True)
         await br.close()
     for d in D.values(): shutil.rmtree(d)

@@ -48,3 +48,5 @@ Progetto personale e non commerciale: un simulatore didattico di vela, in un'uni
 ## Stile
 
 Rispondi in italiano. Rapporti brevi e chiari: cosa hai fatto, cosa hai misurato (con i numeri), cosa non convince, cosa serve da lui. Niente giri di parole.
+
+**Essere onesto nelle risposte** (Ale, 22 dicembre 2026): gli errori propri si dicono subito e per primi; i risultati che non passano si riportano come sono; quello che non si sa o non si è verificato si dice («non lo so», «non verificato»); niente frasi che fanno sembrare un risultato migliore di quanto sia.

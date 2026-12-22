@@ -192,5 +192,6 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 - 20261220-0808: OGGI DIVERSO 20261220-0808 v1.4.61 t=1062.39 Tu-Blu: registrato Tu 11 | oggi Blu 16
 - 20261221-1954 (Fiocco, 24 barche, **guida «guardano tutte» della 1.4.64, senza isteresi**: lo dice Ale, il file non lo registra; spiega Z alto, circa 9 zig-zag per barca): stesso colpevole, cambia solo la regola. 20261221-1954: OGGI DIVERSO 20261221-1954 v1.4.64 t= -72.91 Turchese-Nera: registrato Nera 11 | oggi Nera 12
 - 20261221-2041: OGGI DIVERSO 20261221-2041 v1.4.54 t= -20.85 Verde-Blu: registrato Blu 11 | oggi Blu 12
+- 20261221-2137 (Fiocco, Massimo, 1.4.64, **guida «guardano tutte» della 1.4.64, senza isteresi**: lo dice Ale il 22 dic, il file non lo registra; 206 zig-zag, 4 contatti): nessun verdetto diverso.
 - 20261222-0036: OGGI DIVERSO 20261222-0036 v1.4.65 t=-103.61 Marrone-Barca20: registrato Marrone 16 | oggi Barca20 10
 - 20261222-0036: OGGI DIVERSO 20261222-0036 v1.4.65 t= 376.45 Rosa-Barca16: registrato Barca16 16 | oggi Rosa 10
