@@ -96,3 +96,9 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 ### 9.3 Dopo, un pezzo per volta
 1. **Ultimo minuto prima del via:** 447 contatti su 1750 (26%), il gruppo più grosso; lì B4 è spenta. Prima la causa, come in S0.
 2. **Boe:** 496 (28%). Il «regista» si prova qui, dove serve un accordo fra più barche, partendo da 8 s prima di contatti veri col motore vero. Si ferma se ne evita meno del 60% o se ne crea oltre il 10% di nuovi.
+
+### 9.4 Lavoro sul pezzo S (via di Ale per tutti i pezzi, 22 dicembre sera; scritto prima delle misure)
+- **Varianti:** `s` (la strambata entra fra le scelte) e `sr`. **`r`** corregge un difetto trovato scrivendo il codice: chi in poppa vuole già strambare e deve cedere misurava gli scarti dalla **bolina stretta** (`cede214`, `rotta`), cioè poteva orzare moltissimo invece di restare in poppa.
+- **Dopo la strambata** la guida tiene comunque le mure per 10 s (`GYBE_MIN`), quindi niente strambate a raffica.
+- **Semi di scelta:** 218001-218030 (90 regate per variante), Fiocco, 24 barche, venti 6, 10 e 14. Fra `s` e `sr` si sceglie quella con meno contatti in tutto fra quelle che passano S1.
+- **S0** si legge sulla variante «0» dello stesso giro, prima di guardare le altre.

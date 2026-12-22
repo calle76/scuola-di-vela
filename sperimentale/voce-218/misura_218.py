@@ -1,0 +1,52 @@
+# Voce 218 (docs/PROPOSTA-VOCE-218.md §9): varianti a confronto sugli stessi semi, nel gioco vero (allenamento a 24 barche, «guardano tutte», 180 s), in copie temporanee.
+# Copia = js/ e index.html del repo + PATCH (se js/ non ce l'ha gia'), poi le costanti della variante (VAR) cambiate nel testo, ognuna trovata una volta sola.
+# Per ogni contatto anche «x»: [t, i, j, regola, lato, m dalla boa, colpevole, stati, cede a, secondi dall'ultima virata, velocita', angolo dal vento, decisioni del colpevole negli ultimi 12 s
+#   ([secondi prima, scelte permesse sulle stesse mure, scelta permessa sull'altra, ha strambato, frena])]. Legge e basta: controprova --uguali di misura_gioco_216.py fra «0» e il gioco.
+# Uso: misura_218.py --semi A-B --var 0,s,sr [--casi fiocco:24:tutte] [--vento 6,10,14] [--patch file]      lettore: leggi_218.py
+import asyncio, json, os, pathlib, shutil, subprocess, sys, tempfile
+QUI = pathlib.Path(__file__).resolve().parent; ROOT = QUI.parents[1]; ARG = sys.argv[1:]
+def arg(n, d=None): return ARG[ARG.index(n) + 1] if n in ARG else d
+SPENTE = {"STR218 = true": "STR218 = false", "ROT218 = true": "ROT218 = false"}
+VAR = {"0": SPENTE, "s": {"ROT218 = true": "ROT218 = false"}, "sr": {}}
+PATCH = pathlib.Path(arg("--patch", str(QUI / "s.patch")))
+sys.path.insert(0, str(QUI.parent / "voce-210")); sys.argv = [sys.argv[0], "--casi", "6f", "--prep", "180"]
+import misura_210 as M
+M.c("allSel.sei = sei;", "allSel.sei = true; allSel.n = String(window.__N); allSel.guida = window.__G;")
+M.c("Object.assign(allen.regate[0], { tri, giri, tws,", "Object.assign(allen.regate[0], { v214: window.__G === 'tutte', tri, giri, tws,")
+M.c("return { zz:", "return { t216: Math.round(R.t216 || 0), n218: R.n218 || 0, v214: !!R.v214, zzPre: (R.zzR || []).filter(z => z[0] < 0).length, x: (R.contLog || []).map(q => q.x218), zz:")
+def copia(v):
+    d = pathlib.Path(tempfile.mkdtemp(prefix="v218_")); shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
+    for x in ROOT.iterdir():
+        if x.is_dir() and x.name in ("font", "fonts", "img", "immagini", "assets"): (d / x.name).symlink_to(x)
+    f = d / "js/regate.js"
+    if "STR218" not in f.read_text(encoding="utf8"): subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
+    s = f.read_text(encoding="utf8")
+    def c(a, b):
+        nonlocal s
+        if s.count(a) != 1: raise SystemExit(f"variante {v}: {s.count(a)} volte: {a[:70]}")
+        s = s.replace(a, b)
+    for a, b in VAR[v].items(): c(a, b)
+    a = "    b.d214 = { h: sc.h, fr: sc.fr, u: sc.u,"
+    c(a, "    { const L8 = b.lg218 = b.lg218 || []; L8.push([R.t, ok.filter(c => !c.str).length, ok.filter(c => c.str).length, sc.str ? 1 : 0, sc.fr ? 1 : 0]); while (R.t - L8[0][0] > 12) L8.shift(); }\n" + a)
+    a = "R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty),"
+    c(a, "R.contLog[R.contLog.length - 1], { x218: [+R.t.toFixed(1), i, j, cc.regola, Math.max(A.leg, B.leg), Math.round(Math.min(999, ...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 999; }))), R.boats.indexOf(guilty), [A, B].map(x => x.st114 || null), [A, B].map(x => x.cedeA ? R.boats.indexOf(x.cedeA) : -1), [A, B].map(x => x.virT === undefined ? 99 : Math.min(99, Math.round(R.t - x.virT))), [A, B].map(x => +x.S.u.toFixed(1)), [A, B].map(x => Math.round(norm180(windOf(x) - x.S.h))), ((guilty && guilty.lg218) || []).map(q => [+(R.t - q[0]).toFixed(1), ...q.slice(1)])], g: R.boats.indexOf(guilty),")
+    f.write_text(s, encoding="utf8"); return d
+async def main():
+    from playwright.async_api import async_playwright
+    a, z = map(int, arg("--semi").split("-")); vv = arg("--var", "0,s,sr").split(","); D = {v: copia(v) for v in vv}
+    async with async_playwright() as p:
+        br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
+        for s in range(a, z + 1):
+            for w in map(int, arg("--vento", "6,10,14").split(",")):
+                for k in arg("--casi", "fiocco:24:tutte").split(","):
+                    for v in vv:
+                        barca, n, guida = k.split(":"); errs = []
+                        q = await br.new_page(viewport={"width": 1360, "height": 650}); q.on("pageerror", lambda e: errs.append(str(e))); q.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+                        await q.goto((D[v] / "index.html").as_uri() + "#collaudo"); await q.wait_for_timeout(150)
+                        await q.evaluate(f"() => {{ window.__N = {int(n)}; window.__G = '{guida}'; }}")
+                        r = await q.evaluate(M.J, [s, w, barca == "fiocco", False, False, True, False]); await q.close()
+                        assert r["n"] == int(n) - 1 and r["v214"] == (guida == "tutte") and len(r["x"]) == len(r["cc"])
+                        print(json.dumps({"seme": s, "tws": w, "barca": barca, "caso": f"{n}:{guida}", "var": v, **{c: y for c, y in r.items() if c not in M.TOGLI}, "errori": errs[:2]}), flush=True)
+        await br.close()
+    for d in D.values(): shutil.rmtree(d)
+asyncio.run(main())
