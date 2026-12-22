@@ -426,3 +426,10 @@ Prima un'anteprima di 10 semi, poi il giro grande su quella che promette.
 - **Il resto del gioco identico al bit:** Deriva 24 «guardano tutte», Fiocco 24 «di oggi», Fiocco 16 e 6 «guardano tutte», 4 semi e venti 6, 10 e 14. Attesa: 48 su 48. Controprova: nel Fiocco a 24 «guardano tutte» le regate devono essere diverse.
 - **Limite noto:** con la preparazione di 1 minuto B4 non agisce (lavora fino a 60 s dal via); resta solo l'aiuto dopo il via. La misura vale per i 3 minuti.
 - **Dopo il revisore (stessa sera, primi giri 51152733887 e 51152760733 fermati senza leggerli):** l'aiuto è spento anche quando la barca a cui il rivale cede è il giocatore, a qualsiasi distanza (la decisione dura 2 s e lui poteva uscire dai 30 m nel frattempo). Lettore: `leggi_216e.py --fascia-boe`. Stessi semi e stesse soglie.
+
+### 10.1 Risultato (giri 51153319225 e 51153312364): passa tutto, entra nella 1.4.66
+
+- **Contatti fra rivali −42,5%** [−45,8, −38,9], da 3041 a 1750 su 300 regate. Prima del via −58%, primi 60 s −14% [−35, +14] (non dimostrato), entro 40 m da una boa −14% [−24, −2], resto −33%.
+- **Guardie:** contatti col pilota −15%, sue colpe −24%; rivali entro 15 s −0,9 punti, oltre 30 s +0,5; anticipate +0,5; pilota entro 15 s +7,7; arrivati uguali; tempo d'arrivo +0,53%; scuffie 5 → 3; fermi 0; regate con boe sbagliate 98 → 100 [−20, +24].
+- **Al bit:** 48 su 48 identiche fuori dal caso acceso, 12 su 12 diverse nel caso acceso.
+- I contatti col pilota calano meno che con la variante di studio (−15% contro −33% e −26%). I semi sono diversi e il pacchetto ora non agisce vicino a lui: quale delle due cose conti di più non è stato misurato.

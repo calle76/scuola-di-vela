@@ -661,7 +661,7 @@
       if (tk && !vicino && (sgn(dd) === tk ? Math.abs(dd) > 172 : R.t - (b.tGybe ?? -1e9) < GYBE_MIN || Math.abs(dd) > 172)) desired = twd - tk * 172; }
     // chi deve cedere si scosta (cedeAvv1b, qui sotto). Fino alla 1.0.78 la barca dell'1a aveva qui una regola 10 sua e uno scarto da qualsiasi barca davanti
     if (R.giri && hold && b.gDebt > 0 && !b.ocs) hold = false; // 1.2.18 (docs/PROPOSTA-GIRI-AVVERSARI-GRUPPO.md §12, Ale): con un debito di giri non si aspetta fermi, anche a costo di rovinare la partenza
-    if (!hold){ const nd = (R.v214 && R.t >= 0 && b.fin === null && !b.stacca && b.gCum == null ? cede214 : cedeAvv1b)(b, desired, twd, side, ai), fr = V114S && st === "attesa" && R.t < 0 && b.leg === 0 && !b.goStart && !b.ocs ? frena114(b, twd, side) : null; desired = fr !== null ? fr : nd; if (fr !== null && !b.poggia114) b.ferma114 = true; } /* voce 114 passo 2: in ATTESA chi cede rallenta */
+    if (!hold){ const nd = (R.v214 && (R.t >= 0 || (p216() && b.leg === 0 && R.t < VIA216 && (st === "arrivo" || st === "attesa"))) && b.fin === null && !b.stacca && b.gCum == null ? cede214 : cedeAvv1b)(b, desired, twd, side, ai), fr = !(p216() && R.t < VIA216) && V114S && st === "attesa" && R.t < 0 && b.leg === 0 && !b.goStart && !b.ocs ? frena114(b, twd, side) : null; desired = fr !== null ? fr : nd; if (fr !== null && !b.poggia114) b.ferma114 = true; } /* voce 114 passo 2: in ATTESA chi cede rallenta */
     if (R.fiocco && hold && pre && R.t < 0 && s.u * 1.944 > FIOCCO_CEDE) desired = cedeAvv1b(b, desired, twd, side, ai); /* F2.2: a vele mollate ma ancora in moto */
     { const sa = staccaAvv(b); if (sa !== null){ desired = sa; hold = false; st = "stacco"; } } /* 1.3.88 (voce 108): dopo un contatto in colpa, prima ci si allontana */
     b.ndCede = !hold && b.cedeA && R.t >= 0 ? desired : null; /* la rotta su cui sta cedendo: passaggioScafi la usa per prevedere questa barca */
@@ -839,6 +839,15 @@
     }
     return false;
   }
+  /* voce 216 (docs/PROPOSTA-VOCE-216.md; F228), «B4+F2d30»: solo dove e' stata misurata e confermata, cioe' Fiocco, 24 barche, «guardano tutte». Due pezzi:
+     B4: in arrivo e attesa, fino a VIA216 s dal via, chi cede usa cede214; poi torna la guida di oggi (frena114);
+     aiuto DICHIARATO, oltre la fisica: da DOPO216 s dopo il via la frenata che un rivale sta gia' facendo (frena214) rende di piu' (tempo caratteristico TAU216 s).
+     Mai quando c'e' di mezzo il giocatore (Ale, 22 dic): niente aiuto a chi lo ha entro D_CEDE m, cioe' nella distanza in cui la guida ne tiene conto. Costanti: ipotesi nostre */
+  const VIA216 = -60, DOPO216 = 30, TAU216 = 2, N216 = 24;
+  const p216 = () => !!(R.v214 && R.fiocco && R.boats.length === N216);
+  const conMe216 = b => R.boats.some(o => o.me && o.fin === null && !o.dnf && Math.hypot(o.S.x - b.S.x, o.S.y - b.S.y) <= D_CEDE);
+  function aiuto216(b, dt){ const s = b.S; if (b.me || b.fin !== null || R.t < DOPO216 || !b.frena214 || s.u <= UMIN214 || !p216() || (b.cedeA && b.cedeA.me) || conMe216(b)) return; /* cedeA: la decisione di frenare per il giocatore resta TIENI214 s anche se intanto esce dai D_CEDE m (revisore) */
+    const k = Math.exp(-dt / TAU216); s.u *= k; s.vl *= k; R.t216 = (R.t216 || 0) + dt; }
   function esci214(b){ b.d214 = null; b.nd214 = null; b.u214 = null; b.frena214 = false; } /* nd214, u214 e frena214 si azzerano anche a ogni passo, all'inizio di aiControl */
   function cede214(b, desired, twd, side, ai){
     const s = b.S, L = LB, w = windAt(s.x, s.y);
@@ -1138,6 +1147,7 @@
     const w = windAt(s.x, s.y);
     if (R.ombra) w.tws *= 1 - ombraSu(b); // 1.2.25: cono d'ombra
     for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }
+    aiuto216(b, dt); /* voce 216 */
     if (scuffiaOra(s)){ s.capsized = true; s.capAt = simTime; s.capSide = (s.heel > 0 ? 1 : -1) * (s.latoV || s.boomSide); s.heel = 0; s.u = 0; }
     s.dispBoom += (s.boomSide * s.boom - s.dispBoom) * Math.min(1, dt * 6);
     b.wakeT += dt;
@@ -2728,7 +2738,7 @@
       + ALL_SCELTE2.map(([k, nome, L]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${L.map(([v, t]) => `<button data-all2="${k}" data-v="${v}" aria-pressed="${(k === "n" ? String(allNav() + 1) : allSel[k]) === v}"${allNo(k, v) ? ` disabled title="${k === "n" ? ALL_NO_N : ALL_NO}"` : ""}>${t}</button>`).join("")}</div></div>`).join("");
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">${allen.fio ? "Regata del Fiocco" : "Allenamento"}</h2><span></span></div>
       <p>${allen.fio ? "Tutti con la barca a due. " : ""}Una regata sola, come quelle del torneo: stesso vento con raffiche e salti, vele che si tolgono il vento, stesse regole. Non entra in nessuna classifica.</p>${righe}
-      <p>Vento di ${allen.regate[0].tws} nodi${allSel.vento === "caso" ? ", sorteggiato" : ""}. Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.length > 5 ? allen.av.length + (allen.av.some(a => a.liv) ? ", " + allen.av.filter(a => a.liv === "esperti").length + " esperti e " + allen.av.filter(a => a.liv !== "esperti").length + " principianti" : "") + " (nomi e barche in «I rivali»)" /* 1.4.64: oltre 6 barche l'elenco non ci sta */ : allen.av.map((a, i) => avNomeBarca(allen, i) + (a.liv ? " (" + (a.liv === "esperti" ? "esperto" : "principiante") + ")" : "")).join(", ")}.${allen.av.some(a => a.liv) ? " Esperti e principianti escono a sorte, come in una flotta vera." : ""}</p>
+      <p>Vento di ${allen.regate[0].tws} nodi${allSel.vento === "caso" ? ", sorteggiato" : ""}. Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.length > 5 ? allen.av.length + (allen.av.some(a => a.liv) ? ", " + allen.av.filter(a => a.liv === "esperti").length + " esperti e " + allen.av.filter(a => a.liv !== "esperti").length + " principianti" : "") + " (nomi e barche in «I rivali»)" /* 1.4.64: oltre 6 barche l'elenco non ci sta */ : allen.av.map((a, i) => avNomeBarca(allen, i) + (a.liv ? " (" + (a.liv === "esperti" ? "esperto" : "principiante") + ")" : "")).join(", ")}.${allen.av.some(a => a.liv) ? " Esperti e principianti escono a sorte, come in una flotta vera." : ""}${allen.fio && allen.av.length + 1 === N216 && allSel.guida === "tutte" ? " Semplificazione: a più di 30 metri da te, un rivale che frena per evitare un altro rallenta più in fretta di una barca vera." : "" /* voce 216: aiuto dichiarato */}</p>
       <p class="tor-leg" id="allRec">${best ? "Il tuo record con questo percorso e queste barche: " + fmtTime(best) + "." : "Nessun record ancora con questo percorso e queste barche."} Un tempo con penalità sul punteggio${allScelto() ? ", o con vento, giornata o guida dei rivali scelti," : ""} non vale per il record.</p>
       <div class="row"><button class="primary" id="allGo">Corri la regata</button><button id="allScegli">Scegli i rivali</button><button id="torRivali">I rivali</button><button id="allMenu">Chiudi</button></div>`;
     $("torBody").querySelectorAll("[data-all]").forEach(b => b.onclick = () => { const k = b.dataset.all, v = b.dataset.v === "1"; if (allSel[k] === v) return;

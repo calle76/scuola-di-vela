@@ -2,13 +2,13 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 22 dicembre 2026 (gioco pubblicato alla **1.4.63**, tag `v1.4.63`; ultima versione **1.4.65**; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 22 dicembre 2026 (gioco pubblicato alla **1.4.63**, tag `v1.4.63`; ultima versione **1.4.66**; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **21 dic, 1.4.64: allenamento fino a 24 barche** (Deriva 4-24, Fiocco 6-24) e «Guida dei rivali: di oggi / guardano tutte (prova)», che non vale per il record. Con 24 barche molte fuori tempo (215).
 - **22 dic, 1.4.65:** la «guardano tutte» dell'allenamento diventa `vhsoy` (voluta da Ale); la registrazione scrive la guida.
-- **22 dic, voce 216:** 24 barche, B4 + frenata aiutata: **Fiocco confermato** (−42%), Deriva no. Poi: proposta, voce 218.
+- **22 dic, 1.4.66 (voce 216):** Fiocco con 24 barche e «guardano tutte»: guida prima del via e frenata aiutata (dichiarata nel menù, mai vicino al giocatore): contatti fra rivali **−42,5%**. Deriva non confermata, resta com'è. Poi: voce 218 (proposta).
 - **21 dic sera, voce 214** (`PROPOSTA-VOCE-214.md`, in fondo): l'isteresi risolve gli zig-zag. Conferma di `vhsoy` (600 regate): contatti −19%/−20%, zig-zag −40%/−47%; regate con boa sbagliata Deriva 12 contro 16, Fiocco **23 contro 22** (G4 per una): decide Ale.
 - **Voce 210 (studio; `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso. Con 24 barche e una partenza sola, giro largo, coda e acqua libera: −1/3 di contatti alle boe, ma più del doppio per barca di oggi (12 barche: Deriva +22%, Fiocco +46%). Restano gli incroci fra mure diverse.
 - **20 dic, 1.4.63 (207-209):** i rivali non girano più addosso a chi devono lasciar passare (−57% Fiocco, −52% Deriva).
@@ -19,6 +19,7 @@
 ## Cosa aspetta Ale
 
 - **Il via** alla 191 P2 (arrivo di lato). Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
+- **Da giocare:** Fiocco, 24 barche, «guardano tutte», 3 minuti: i rivali che frenano sembrano naturali? (1.4.66)
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C5 (`DOMANDE-AL-VELISTA.md`).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.

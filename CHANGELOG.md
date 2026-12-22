@@ -6,6 +6,22 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.66 — Fiocco con 24 barche: meno scontri fra i rivali (voce 216, 22 dicembre 2026)
+
+Ale: «metti le patch nel gioco». Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**; tutto il resto resta uguale.
+
+- **Prima del via (B4):** nell'attesa, fino a un minuto dal via, chi deve cedere sceglie prua e andatura guardando tutte le barche vicine, come fa già dopo il via. Poi torna la guida di oggi. Con la preparazione di 1 minuto questa parte non agisce.
+- **Aiuto dichiarato (F2d30), oltre la fisica:** da 30 s dopo il via, quando un rivale frena per evitare un altro, rallenta più in fretta di una barca vera (tempo caratteristico 2 s, ipotesi nostra). Il menù lo scrive come semplificazione. Mai quando c'è di mezzo il giocatore: spento se il rivale cede a lui o lo ha entro 30 m.
+- **Conferma sul gioco vero** (giro Misura 51153319225, semi mai guardati 217101-217200, 300 regate con e 300 senza, 3 minuti di preparazione, soglie scritte prima): contatti fra rivali **−42,5%** [−45,8, −38,9], da 10,1 a 5,8 a regata; prima del via −58%, primi 60 s −14% (non dimostrato), vicino alle boe −14%, resto −33%. Col pilota −15%. Partenze, arrivati, scuffie e fermi a posto; tempo d'arrivo +0,5%; regate con boe sbagliate 98 → 100.
+- **Il resto è identico al bit** (giro 51153312364): Deriva 24 e Fiocco 6 e 16 «guardano tutte», Fiocco 24 «di oggi», 48 regate su 48; nel caso acceso 12 su 12 diverse.
+- **Errore corretto prima di pubblicare:** la variante di studio aiutava la frenata anche quando il rivale cedeva al giocatore, contro la decisione di Ale. I numeri del §9 della proposta sono di quella variante; questi qui sopra no. Il revisore indipendente ha trovato un secondo buco della stessa regola (la decisione di frenare dura 2 s): corretto prima della conferma.
+- Detto chiaro: la Deriva resta com'è (non confermata); con 8-16 barche il pacchetto non è stato misurato ed è spento.
+- cambia al bit rispetto alla v1.4.57: coach
+- cambia al bit rispetto alla v1.4.38: regole_15_16
+- cambia al bit rispetto alla v1.4.38: regola18
+- cambia al bit rispetto alla v1.4.17: freccia
+- cambia al bit rispetto alla v1.4.60: storico_rivali
+
 ## 1.4.65 — «Guardano tutte»: meno zig-zag, e vicino alla boa la guida di oggi (voce 214, 22 dicembre 2026)
 
 Ale: «Se è migliore mettila». Cambia solo la guida «guardano tutte (prova)» dell'allenamento; la guida di oggi e tutto il resto del gioco restano uguali.
