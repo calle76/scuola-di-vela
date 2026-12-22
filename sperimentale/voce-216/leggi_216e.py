@@ -1,14 +1,15 @@
 # Voce 216, passo E (docs/PROPOSTA-VOCE-216.md §9, soglie scritte prima): legge misura_216.py --casi 24vhsoy --var b5,e1,e2.
 # E1: contatti fra rivali in tutta la regata, estremo della fascia al 95% vicino allo zero <= -30%; E2 <= -70%. B5 solo informazione.
 # Guardie del §9 e delle correzioni dopo il revisore. Contatti anche per fase: prima del via, primi 60 s, entro 40 m da una boa, resto.
-# Uso: leggi_216e.py file...
+# --fascia-boe (§10, decisione di Ale del 22 dic): le regate con boe sbagliate non passano solo se la fascia al 95% della differenza sta tutta sopra lo zero
+# Uso: leggi_216e.py [--fascia-boe] file...
 import collections, gzip, json, random, statistics, sys
 def righe(f):
     with (gzip.open(f, "rt", encoding="utf8") if f.endswith(".gz") else open(f, encoding="utf8")) as h:
         for l in h:
             if l.startswith("{"): yield json.loads(l)
 G = collections.defaultdict(dict)
-for f in sys.argv[1:]:
+for f in [a for a in sys.argv[1:] if a != '--fascia-boe']:
     for x in righe(f): G[x["barca"], x["caso"], x["var"]][(x["seme"], x["tws"])] = x
 riv = lambda c: 0 not in (c[1], c[2])
 FASI = (("prima del via", lambda c: c[0] < 0), ("primi 60 s", lambda c: 0 <= c[0] < 60), ("entro 40 m da una boa", lambda c: c[0] >= 60 and c[5] is not None and c[5] <= 40), ("resto", lambda c: c[0] >= 60 and (c[5] is None or c[5] > 40)))
@@ -38,7 +39,7 @@ for (b, caso, v0), rif in sorted(G.items()):
                 L = [rnd.choice(semi) for _ in semi]; u = sum(A[s] for s in L)
                 if u: r.append(100 * (sum(Z[s] for s in L) / u - 1))
             r.sort(); return r[25], r[974]
-        print(f"  -- {v} (emergenza: {sum(x.get('em') or 0 for x in g.values()) / nr:.0f} s-barca a regata, episodi {sum(x.get('epEm') or 0 for x in g.values()) / nr:.0f}, virate {sum(x.get('giraEm') or 0 for x in g.values()) / nr:.0f}, quasi fermi {sum(x.get('fermoEm') or 0 for x in g.values()) / nr:.0f} s; episodio piu' lungo, mediana {statistics.median([x.get('maxEm') or 0 for x in g.values()]):.1f} s)")
+        print(f"  -- {v} (emergenza: {sum(x.get('em') or x.get('t216') or 0 for x in g.values()) / nr:.0f} s-barca a regata, episodi {sum(x.get('epEm') or 0 for x in g.values()) / nr:.0f}, virate {sum(x.get('giraEm') or 0 for x in g.values()) / nr:.0f}, quasi fermi {sum(x.get('fermoEm') or 0 for x in g.values()) / nr:.0f} s; episodio piu' lungo, mediana {statistics.median([x.get('maxEm') or 0 for x in g.values()]):.1f} s)")
         a, z = tot(rif), tot(g); e = 100 * (sum(z.values()) / sum(a.values()) - 1); lo, hi = fascia(a, z)
         soglia = {"e1": -30, "e2": -70, "e3": -30, "e4": -70, "f4": -30, "f2": -30, "f2d": -30, "b4f2d": -30, "b4f2d30": -30}.get(v)
         riga("contatti fra rivali in tutta la regata" + (f" (fascia sotto {soglia}%)" if soglia else " (informazione)"), f"{sum(a.values())} -> {sum(z.values())} ({e:+.1f}% [{lo:+.1f}, {hi:+.1f}])", hi <= soglia if soglia else None)
@@ -66,7 +67,12 @@ for (b, caso, v0), rif in sorted(G.items()):
         riga(f"tempo d'arrivo dei rivali, a coppie (non oltre +{lim}%)", f"{e:+.2f}% su {len(cp)} coppie", e <= lim)
         sc = lambda gg: sum(x["sc"] for x in gg.values()); riga("scuffie dei rivali (non oltre +5)", f"{sc(rif)} -> {sc(g)}", sc(g) <= sc(rif) + 5)
         fe = lambda gg: sum(x["ferme"] for x in gg.values()); riga("rivali fermi dopo il via (non oltre +5)", f"{fe(rif)} -> {fe(g)}", fe(g) <= fe(rif) + 5)
-        bm = lambda gg: sum(x["boeMale"] > 0 for x in gg.values()); riga("regate con boe sbagliate (non oltre +2)", f"{bm(rif)} -> {bm(g)}", bm(g) <= bm(rif) + 2)
+        bm = lambda gg: sum(x["boeMale"] > 0 for x in gg.values()); 
+        if "--fascia-boe" in sys.argv:
+            D = collections.Counter()
+            for k in rif: D[k[0]] += (g[k]["boeMale"] > 0) - (rif[k]["boeMale"] > 0)
+            r = sorted(sum(D[rnd.choice(semi)] for _ in semi) for _ in range(1000)); riga("regate con boe sbagliate (fascia non tutta sopra lo zero)", f"{bm(rif)} -> {bm(g)} [{r[25]:+d}, {r[974]:+d}]", r[25] <= 0)
+        else: riga("regate con boe sbagliate (non oltre +2)", f"{bm(rif)} -> {bm(g)}", bm(g) <= bm(rif) + 2)
         if v in ("e2", "e4"):
             md = statistics.median([x.get("maxEm") or 0 for x in g.values()]); riga("episodio d'emergenza piu' lungo, mediana (non oltre 10 s)", f"{md:.1f} s", md <= 10)
         print(f"     => {b} {caso} {v}: {'TUTTO PASSA' if tutto else 'non passa'}")

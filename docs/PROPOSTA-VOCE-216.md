@@ -425,3 +425,4 @@ Prima un'anteprima di 10 semi, poi il giro grande su quella che promette.
 - **Soglie:** quelle del §9 (contatti fra rivali −30% sull'estremo della fascia, e le guardie). Boe sbagliate lette sulla fascia (decisione di Ale).
 - **Il resto del gioco identico al bit:** Deriva 24 «guardano tutte», Fiocco 24 «di oggi», Fiocco 16 e 6 «guardano tutte», 4 semi e venti 6, 10 e 14. Attesa: 48 su 48. Controprova: nel Fiocco a 24 «guardano tutte» le regate devono essere diverse.
 - **Limite noto:** con la preparazione di 1 minuto B4 non agisce (lavora fino a 60 s dal via); resta solo l'aiuto dopo il via. La misura vale per i 3 minuti.
+- **Dopo il revisore (stessa sera, primi giri 51152733887 e 51152760733 fermati senza leggerli):** l'aiuto è spento anche quando la barca a cui il rivale cede è il giocatore, a qualsiasi distanza (la decisione dura 2 s e lui poteva uscire dai 30 m nel frattempo). Lettore: `leggi_216e.py --fascia-boe`. Stessi semi e stesse soglie.
