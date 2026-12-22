@@ -17,6 +17,12 @@ Ale: «Se è migliore mettila». Cambia solo la guida «guardano tutte (prova)»
 - **Revisori indipendenti, tre volte:** trovati due errori miei prima che entrassero (il verso del «lato sbagliato» rovesciato; il ramo «vicino alla boa» che cancellava le memorie della guida di oggi), corretti e rimisurati.
 - **La registrazione dice la guida:** con «guardano tutte» la riga delle impostazioni ha `guida_rivali=tutte` (con la guida di oggi resta com'era). Nella regata di Ale del 21 dic, 19:54, non c'era: l'ha detto lui.
 - Detto chiaro: con più di 6 barche non è stata misurata in questa forma; le regate «a giri» attorno a una boa (decine di boe sbagliate in una regata) ci sono con tutte e due le guide (voci 210, 211).
+- **Cambi al bit riportati dalla 1.4.63** (22 dic, dopo il giro notturno rosso 51007417027): il controllo (`tests/noti.py`) legge solo la prima voce, e la 1.4.64 e la 1.4.65 non li avevano ripetuti; cinque collaudi risultavano «non dichiarati» con gli stessi riferimenti della 1.4.63. Nessun cambio nuovo del gioco.
+- cambia al bit rispetto alla v1.4.57: coach
+- cambia al bit rispetto alla v1.4.38: regole_15_16
+- cambia al bit rispetto alla v1.4.38: regola18
+- cambia al bit rispetto alla v1.4.17: freccia
+- cambia al bit rispetto alla v1.4.60: storico_rivali
 
 ## 1.4.64 — Allenamento fino a 24 barche, e la guida dei rivali che guarda tutte le barche come prova (21 dicembre 2026)
 
