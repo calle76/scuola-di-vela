@@ -1,5 +1,7 @@
 # Voce 218: rivali che decidono a turni, secondo la precedenza (fermata 1, 22 dicembre 2026; nessun codice)
 
+**Dopo il parere di quattro agenti (stessa sera) il piano è cambiato: vale il §9. I §4-§6 (annuncio e turni) restano come idea di partenza, non si costruiscono per primi.**
+
 Idea di Ale: nei gruppi di barche vicine decide prima chi ha la precedenza, poi chi deve cedere, conoscendo i piani già scelti.
 
 ## 1. Cosa resta dopo la 1.4.66
@@ -64,3 +66,33 @@ Fiocco, 24 barche, 300 regate della conferma (semi 217101-217200): 1750 contatti
 ## 8. Cosa serve da Ale
 
 Il via al passo 0 e, se dà ragione all'idea, al passo 1. Il gioco non si tocca fino alla conferma.
+
+## 9. Piano nuovo: prima la manovra che manca (22 dicembre, chiesto da Ale: «altri due, tre, quattro agenti»)
+
+Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, videogiochi di corse, investigatore scettico. Hanno solo letto; i loro modelli semplificati sono in `sperimentale/voce-218/` e **non sono il motore del gioco**.
+
+**Su cosa concordano tutti e quattro: la poppa.** Ricontrollato da Claude sul codice e sui dati (300 regate, 1.4.66, solo rivali):
+- Dopo il primo minuto e oltre 40 m dalle boe, i contatti di regola 10 sono **288 in poppa** e 98 in bolina; 208 dei 288 sono a 6 nodi.
+- In poppa chi deve cedere **non può strambare** (le scelte sono solo sulle stesse mure, `js/regate.js:884` e `989`) e **non può frenare** (`frenaUtile` è falsa oltre 130° dal vento, riga 800). Può quasi solo orzare, cioè girare verso l'altra.
+- L'aiuto della 1.4.66 lì non scatta, perché rinforza solo una frenata.
+
+**Annuncio e turni non toccano questa causa.** Nel modello dello scettico, poppa a 6 nodi: 48 contatti oggi, 49 con l'annuncio, 49 con annuncio e turni. Con la strambata, da 28,7 a 9,0 ogni 100 incroci (altri semi: da 33,8 a 9,1).
+
+**Su cosa non concordano:** quello dei videogiochi propone un «regista» unico che pianifica per tutti e stima −40% in totale; quello dei robot, con un modello suo, trova che il piano comune toglie quasi solo strambate superflue, non contatti. Nessuno promette zero.
+
+### 9.1 Pezzo S: strambare per cedere
+- **Quando:** guida `cede214`, dopo il via, rotta voluta oltre 130° dal vento, si deve cedere a una barca sulle mure opposte, oltre 40 m dalla boa, ultima strambata da almeno 4 s.
+- **Cosa:** fra le scelte entra una prua sull'altra mura, all'angolo di poppa della barca, con un costo fisso in più (come 15° di deviazione). Si giudica con gli stessi divieti contro tutte le vicine, ricalcolando chi cede sulle mure nuove. Le scelte di oggi restano.
+- **È una manovra vera, non un aiuto:** vale anche quando si cede al giocatore.
+- **Da sistemare nel codice:** `GYBE_MIN` (riga 661) e il lato tenuto (`b.side`, `boardT`) non devono riportare indietro la barca; scotta regolata prima della strambata (rischio di scuffia).
+- **Ipotesi nostre:** 130°, 40 m, 4 s, 15°. **Senza fonte diretta** che dica «in poppa mure a sinistra, stramba per cedere»: è dedotto da regola 10 e geometria. Domanda da aggiungere per il velista.
+
+### 9.2 Prove e criteri (scritti ora)
+- **S0, la causa:** nei contatti di regola 10 in poppa, chi cedeva aveva scelte permesse fra 10 e 3 s prima? **Se ne aveva in oltre metà dei casi, la causa è sbagliata e ci si ferma.**
+- **S1, anteprima:** Fiocco, 24 barche, 30 semi, venti 6, 10 e 14, contro la 1.4.66. **Si ferma** se i contatti di regola 10 in poppa calano meno del 25%, o l'arrivo peggiora oltre il 2%, o le scuffie crescono di oltre 3.
+- **S2, conferma:** 100 semi mai guardati. Regola 10 in poppa almeno −25% sull'estremo della fascia; contatti totali non in aumento (stima sotto zero); guardie del §6, zig-zag compreso.
+- **Quanto può dare:** circa **−8% in tutto** (due stime indipendenti). Anche azzerandoli tutti, quei contatti sono il 16% del totale: la vecchia soglia del −15% non vale per questo pezzo da solo, ed è cambiata qui prima di qualsiasi misura.
+
+### 9.3 Dopo, un pezzo per volta
+1. **Ultimo minuto prima del via:** 447 contatti su 1750 (26%), il gruppo più grosso; lì B4 è spenta. Prima la causa, come in S0.
+2. **Boe:** 496 (28%). Il «regista» si prova qui, dove serve un accordo fra più barche, partendo da 8 s prima di contatti veri col motore vero. Si ferma se ne evita meno del 60% o se ne crea oltre il 10% di nuovi.
