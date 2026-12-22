@@ -388,3 +388,26 @@ Prima un'anteprima di 10 semi, poi il giro grande su quella che promette.
 - **Cosa:** B4+F2d30 contro il riferimento, sui semi mai guardati **217001-217100**, 24 barche, Deriva e Fiocco, venti 6, 10 e 14, 180 s.
 - **Soglie del §9:** contatti fra rivali −30% sull'estremo della fascia.
 - **Boe sbagliate e contatti dopo il via:** lette sulla fascia (decisione di Ale).
+
+### 9.6 Conferma di B4+F2d30 (run 51117901551, semi mai guardati 217001-217100, 24 barche, 1200 regate, 0 errori di pagina)
+
+| | Deriva | Fiocco |
+| --- | --- | --- |
+| contatti fra rivali, tutta la regata (−30% sull'estremo) | −30,6% [−35,1, **−26,4**]: **non passa** | **−42,4%** [−46, −38]: passa |
+| prima del via | −39% | −57% |
+| primi 60 s | −14% | −19% |
+| entro 40 m da una boa | **−4%** [−20, +12] | −22% |
+| resto | −31% | −30% |
+| contatti col pilota | −31% | −33% |
+| colpe del pilota | −25% | −28% |
+| rivali entro 15 s dal via | −1,0 punti | −2,8 punti |
+| tempo d'arrivo, a coppie | +0,14% | +0,83% |
+| scuffie dei rivali (+5) | **65 → 75: non passa** | 13 → 11 |
+| regate con boe sbagliate | 89 → 79 | 100 → 110 (fascia −11/+31: con la regola sulla fascia passa; col valore secco +2 no) |
+
+- **Fiocco: confermato.** Tutte le guardie passano; le boe sbagliate passano con la regola decisa da Ale per le guardie dopo il via.
+- **Deriva: non confermato.**
+  - La stima (−30,6%) è sopra la soglia, ma l'estremo della fascia (−26,4%) no.
+  - Le scuffie salgono di 10 su 300 regate, contro un massimo di 5.
+  - Alle boe nella Deriva il pacchetto quasi non agisce (−4%, contro −22% nella scelta).
+- Fra scelta e conferma il Fiocco regge (−38,5% → −42,4%), la Deriva cala (−33,0% → −30,6%).
