@@ -516,3 +516,7 @@ Nella prima stesura della 216 ho messo accanto «contatti a regata» di una nost
 ## La prova di uno strumento usa un riferimento che non passa dalla stessa misura, su tutta la fascia (22 dicembre 2026, voce 216 passo A)
 
 Per la velocità d'urto avevo scritto «scene del banco con velocità nota, da ferme a 2 m/s»; il riferimento scritto ignorava lo scarroccio e non passava, quello che l'ha sostituito misurava di nuovo gli spostamenti dei centri, e le scene arrivavano solo a 0,24 m/s. Il revisore l'ha detto. **Da ora:** il riferimento di uno strumento si calcola per un'altra strada (qui: da velocità e prua), si prova su tutta la fascia che poi si legge, e se si cambia dopo aver visto il risultato si scrive «non verificato come era scritto», non «passa».
+
+## Una misura nuova riparte dalle condizioni di quella a cui si confronta (22 dicembre 2026, voce 216)
+
+Il passo A riusava lo strumento della 210 col suo valore predefinito (60 s di preparazione), mentre i numeri della 214 a cui lo confrontavo e le regate di Ale hanno 3 minuti: i contatti prima del via erano un terzo. L'ho visto solo preparando il passo B, e ho rifatto la serie. **Da ora:** prima di lanciare una misura che si confronta con un'altra, si elencano le opzioni della misura vecchia (preparazione, venti, casi, versione del gioco) e si scrivono nel comando.

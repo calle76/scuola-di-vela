@@ -116,4 +116,54 @@ Il via al passo A (solo misura, leggero). B e C si propongono con i numeri di A.
 - **Limiti dello strumento:** le posizioni si salvano a fine passo, dopo le spinte; un contatto che nasce dopo che un'altra coppia ha spinto una delle due barche conta la spinta come velocità, e una poppa che ruota dà velocità quasi zero (non registrato quale giro di spinta: da aggiungere se lo strumento si riusa). «Gira» è il cambio netto di prua in 3 s: chi gira di 40° e torna indietro dà 0.
 - **Strani, da guardare (16 su 1390 contatti nei semi da guardare):** 11 contatti nascono con gli scafi già sovrapposti di 0,3-1,5 m, 10 con 14 nodi, quasi tutti con la prua di chi aveva la precedenza girata di 60-70° in 3 s (ipotesi da verificare: una barca scuffiata, che la giuria non guarda, che si raddrizza addosso all'altra; o uno scafo che ruota in fretta: lo strumento misura solo lo spostamento dei centri). In 5 la velocità d'urto è di 5-7,6 m/s: 3 sono barche che si vengono incontro di prua con 14 nodi (velocità da prua e rotta uguale, plausibili); 2 hanno prue parallele e velocità da prua e rotta quasi zero, cioè un salto di posizione nello stesso passo (probabilmente la spinta di una terza barca); lì lo strumento sbaglia.
 
+**Errore mio, corretto (22 dic):** le due serie qui sopra giravano con **60 s di preparazione** (il valore predefinito dello strumento), mentre la 214 e le tue regate hanno 3 minuti. Rifatta la serie da guardare con 180 s (run 50968904444, 1800 regate, A1 1800 su 1800): contatti prima del via **1,79 a regata nella Deriva e 1,42 nel Fiocco** (come la 214: 1,90 e 1,37), dopo il via uguali (0,37 e 0,38). Velocità d'urto prima del via, mediana: Deriva 0,85 m/s, Fiocco 1,06 m/s (un po' più lenti); dopo il via 1,44 e 1,48. Tocchi lenti (sotto 3 cm e 0,1 m/s, con le negative): **Deriva 8,2%, Fiocco 5,1%**: ancora sotto il 10%, la chiusura del passo C regge.
+
 **Risposta ad Ale («capire quanto»):** una giuria che perdonasse i tocchi lenti toglierebbe 5-8 contatti su 100 nella Deriva e 1-3 su 100 nel Fiocco. I nostri contatti sono quasi tutti urti a 2-3 nodi, non sfioramenti: se sono troppi (il confronto con le regate vere non c'è, §2), il rimedio è che le barche non si vengano addosso, non una giuria più buona. **Il passo B (rivali prima del via) resta la strada**, con la proposta di dettaglio da scrivere: aspetta il via di Ale.
+
+## 7. Passo B — rivali prima del via: proposta di dettaglio (fermata 1, 22 dicembre 2026)
+
+### 7.1 Cosa dice la misura (180 s di preparazione, semi 216001-216300, 900 regate per barca, guida `vhsoy` dopo il via; prima del via la guida è la stessa con tutte e due le guide)
+
+| | Deriva | Fiocco |
+| --- | --- | --- |
+| Contatti prima del via a regata (di cui fra due rivali / col pilota) | 1,79 (**1,04** / 0,75) | 1,42 (**0,94** / 0,49) |
+| Fra rivali, quando: −180…−90 s / −90…−45 / −45…−15 / −15…0 | 314 / 157 / 263 / 203 | 310 / 283 / 168 / 82 |
+| Stati della guida (le due barche): attesa-attesa / arrivo-attesa / arrivo-arrivo / avvicinamento-avvicinamento | 219 / 169 / 72 / 352 | 351 / 154 / 71 / 170 |
+| Regole: 10 / 15 / 11 / 13 / 16 | 365 / 241 / 224 / 85 / 21 | 356 / 179 / 203 / 59 / 43 |
+| **Chi aveva la colpa, al momento del contatto, cedeva proprio all'altra barca** (`c114` = 2; a una terza: 90 e 55) | **540 su 935** (attesa 160, arrivo 136, avvicinamento 188, partenza 51) | **493 su 832** (attesa 256, arrivo 116, avvicinamento 77, partenza 38) |
+| Velocità d'urto mediana; angolo fra le prue mediano | 0,92 m/s; 92° | 1,04 m/s; 98° |
+| Contatti fra rivali a regata con 6 / 10 / 14 nodi | 0,68 / 1,15 / 1,30 | 0,52 / 0,85 / 1,44 |
+
+**Lettura:**
+- Il grosso è nell'**ATTESA e nell'ARRIVO** (da −180 a −45 s: Deriva metà, Fiocco sette su dieci), quasi tutti con **mure opposte** (regola 10 la più frequente, angolo mediano 97-116°): nella zona d'attesa, dove tutti dovrebbero stare a dritta, in più di metà dei contatti fra due barche in ATTESA una delle due è mure a sinistra (regola 10: Deriva 118 su 219, Fiocco 198 su 351).
+- Nell'**AVVICINAMENTO** (da −45 s) i contatti della Deriva fra due barche in avvicinamento sono fra prue poco aperte (angolo mediano 39°; dal −45 in poi, in tutti gli stati, 59°; regole 15, 11, 10, 13): il gruppo che scende verso la linea.
+- **In più di metà dei contatti (58-59%) chi ha la colpa, in quel passo, stava cedendo proprio all'altra barca**: il pericolo era visto, la manovra non è bastata. Da quanto tempo cedesse lo strumento non lo dice (manca `cedeDa`: da aggiungere). Come si cede dipende dallo stato: in ATTESA chi cede **frena** (`frena114`, solo lì); in ARRIVO e AVVICINAMENTO cambia rotta con la previsione di sempre (`cedeAvv1b`), che considera pericolosa solo una barca che passa a meno di 2 lunghezze. Nella Deriva i colpevoli che cedevano all'altra erano in attesa solo 160 volte su 540: il freno spiega una minoranza; nel Fiocco circa metà (256 su 493).
+- Più vento, più contatti (le barche vanno più forte e frenano peggio).
+
+### 7.2 Il modello più semplice plausibile: tre varianti, in un giro solo
+
+Tutte e tre toccano **solo la guida dei rivali prima del via** (ARRIVO e ATTESA, `R.t < 0`, prima dell'AVVICINAMENTO); dopo il via e nell'AVVICINAMENTO resta tutto com'è. Patch nella copia per le misure, come nella 214.
+- **B1 «vedere prima»:** solo con `b.leg === 0 && R.t < 0` (ARRIVO, ATTESA e AVVICINAMENTO), nel filtro della previsione di `cedeAvv1b` (oggi: barca pericolosa se al momento più vicino passa a meno di `2 * L`) la distanza diventa **3 lunghezze**; gli altri «2 * L» del codice (la libertà dello scarto e le altre righe) restano. Così si comincia a cedere prima. Costante nuova `R_ATT` = 3 lunghezze, **ipotesi nostra**. In ATTESA il modo di cedere resta il freno.
+- **B2 «la guida che guarda tutte anche nell'attesa»:** in ARRIVO e ATTESA chi cede usa `cede214` (la guida `vhsoy`: prova più prue e la frenata, sceglie quella che passa libera da tutte, con l'isteresi) al posto di `cedeAvv1b`; **in ATTESA `frena114` si toglie** (oggi prevale su qualunque scelta, riga 664: lasciandolo, B2 cambierebbe poco). Il rallentare lo fa `frena214`, che però si somma alla vela lascata di ATTESA (`ferma114`, `att114`): rischio di barche ferme, lo guardano G-3 e G-7. Nessuna costante nuova: quelle della 214.
+- **B3 = B1 + B2.**
+
+### 7.3 Criteri (attese nostre, scritte ora)
+
+Semi **di scelta 216601-216800** (venti 6, 10 e 14: 600 regate per barca e per variante) e **di conferma 216801-217000**, mai guardati; 6 barche, 180 s; casi `6q` (la guida del torneo) e `6vhsoy`. Prima del via i due casi hanno lo stesso codice: B-1, G-2, G-3 e G-4 si misurano su `6q` (sull'altro devono venire uguali: è un controllo dello strumento); G-1, G-5, G-7 e G-8 su tutti e due. Il riferimento è la copia senza variante sugli stessi semi. **Prima del giro, allo strumento si aggiungono:** zig-zag prima del via, `cedeDa` al contatto, rivali fermi, scuffie, tempi d'arrivo, partenza e contatti del pilota (molti ci sono già in `misura_210.py`). Passa una variante che rispetta **tutto, in tutte e due le barche**:
+- **B-1 (lo scopo):** contatti fra due rivali prima del via **−40% o più**, con l'intervallo al 95% (ricampionando i semi) tutto sotto −20%.
+- **G-1** contatti fra rivali dopo il via non oltre **+10%**; **G-2** contatti col pilota prima del via non oltre **+10%**;
+- **G-3** rivali che tagliano la linea entro 15 s dal via: non meno di **−3 punti** su 100; partenze anticipate non oltre **+2 punti** (più strette di P3 e P4 della 210, −5 e +3: lì si cambiava il numero di barche, qui si tocca proprio la partenza, quella che Ale chiamava «disastrosa»);
+- **G-4** zig-zag dei rivali prima del via non oltre **+10%** (da aggiungere allo strumento: oggi conta solo quelli dopo il via);
+- **G-5** rivali arrivati non meno di **−1 punto**; boe dal lato sbagliato non più del riferimento + 2 regate su 600;
+- **G-7** rivali fermi più di 10 s dopo il via e scuffie dei rivali: ciascuno non più del riferimento + 5 su 600 regate; tempo d'arrivo medio dei rivali non oltre **+1%**;
+- **G-8** pilota: parte entro 15 s non meno di −3 punti, contatti per colpa sua non oltre +10%;
+- **G-6** il metro deve vedere: almeno 300 contatti fra rivali prima del via nel riferimento di scelta, per barca (con 600 regate se ne attendono circa 600 e 560).
+
+**Come si sceglie, scritto prima:** fra quelle che passano sui semi di scelta, la più semplice (B1, poi B2, poi B3); si conferma sui semi di conferma con le stesse soglie, e vale solo se passa anche lì. **Se nessuna passa:** si guarda la causa che si vede nei numeri e si prova **una** variante in più nello stesso modo (regola «riprovare, non parcheggiare»), poi si riporta.
+
+### 7.4 Rischi e costo
+
+- **B2 non è mai stata provata con barche quasi ferme:** la guida `vhsoy` è fatta per barche in moto; nell'attesa può tenere le barche in giro e peggiorare le partenze (lo vede G-3).
+- **Se entra, cambia il gioco in tutte le regate** (torneo compreso: la partenza è la stessa con le due guide): nuova versione, collaudi della partenza e dei rivali (`collaudo_partenze`, `avversari1b`, `avversari_deriva`), confronti al bit passati alla versione nuova, revisione indipendente prima.
+- **Il pilota automatico non cambia:** dei contatti prima del via il 30-40% resta col pilota; se calano anche quelli, va spiegato perché.
+- **Costo della misura su GitHub:** 3 varianti più il riferimento, 2 casi, 2 barche, 600 regate: circa 9600 regate per la scelta (circa 2 ore e mezza di GitHub), la metà o meno per la conferma.
