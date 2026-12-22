@@ -346,3 +346,20 @@ Soglie e guardie come E1 ed E2 (§9). Il riferimento si riusa da questo giro, pe
 - **B4+F2d:** prima del via B4, dopo il via F2d.
 
 Prima un'anteprima di 10 semi, poi il giro grande su quella che promette.
+
+### 9.4 Anteprime di F2d e B4+F2d (10 semi, 30 regate per barca: solo indicazione)
+
+| Contatti fra rivali, tutta la regata | Deriva | Fiocco |
+| --- | --- | --- |
+| F2d | −10% [−22, +7] | −10% [−17, −3] |
+| **B4+F2d** | **−34%** [−42, −23] | **−41%** [−51, −31] |
+
+- **B4+F2d** fa calare i contatti in tutte le fasi: prima del via −33% e −45%, primi 60 s −61% e −50%, boe −22% e −31%, resto −39% e −36%.
+- Contatti col pilota nel Fiocco −48%; tempo d'arrivo +1,8%; nessun fermo.
+- **Difetto: le partenze dei rivali peggiorano.** Entro 15 s −4,2 e −4,6 punti; oltre 30 s +4,9 e +3,5. Lo fa anche F2d da sola (−4,3 punti nel Fiocco): la frenata aiutata subito dopo lo sparo rallenta chi sta partendo.
+
+**Giro grande (scritto prima):**
+- **Varianti:** B4+F2d e **B4+F2d30**, cioè l'aiuto solo da 30 s dopo il via (30 s è un'ipotesi nostra).
+- **Semi:** 216801-216900, contro il riferimento del passo E.
+- **Soglie del §9:** contatti fra rivali −30% sull'estremo della fascia, più le guardie.
+- **Conferma** su semi mai guardati (217001-217100) per la variante scelta.
