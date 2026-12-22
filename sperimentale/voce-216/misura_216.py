@@ -88,10 +88,10 @@ def variante(d, v, caso):
         s = s.replace(a, b)
     if v in ("b1", "b3"):
         c("(Math.hypot(rx + wx * t, ry + wy * t) > 2 * L && !(o === b.cedeA && t > 0))", "(Math.hypot(rx + wx * t, ry + wy * t) > (b.leg === 0 && R.t < 0 ? 3 : 2) * L && !(o === b.cedeA && t > 0)) /* voce 216 B1: R_ATT = 3 lunghezze prima del via */")
-    if v in ("b2", "b3", "b4"):
+    if v in ("b2", "b3", "b4", "b4f2d"):
         if CHIAMA not in s: s = m210.sys.modules["copia"].v214(s, "vhsoy"); prima = True   # 6q: la funzione cede214 entra, ma si usa solo prima del via
         else: prima = False
-        fino = "-60" if v == "b4" else "0"   # b4: cede214 solo fino a -60 s, poi torna frena114 (15 s per rimettersi al posto prima dell'avvicinamento a -45 s; ipotesi nostra)
+        fino = "-60" if v in ("b4", "b4f2d") else "0"   # b4: cede214 solo fino a -60 s, poi torna frena114 (15 s per rimettersi al posto prima dell'avvicinamento a -45 s; ipotesi nostra)
         c(CHIAMA, (f"(b.leg === 0 && R.t < {fino} && (st === 'arrivo' || st === 'attesa')" if prima else f"((R.t >= 0 || (b.leg === 0 && R.t < {fino} && (st === 'arrivo' || st === 'attesa')))") + " && b.fin === null && !b.stacca && b.gCum == null ? cede214 : cedeAvv1b)(b, desired, twd, side, ai) /* voce 216 B2/B4 */")
         c('fr = V114S && st === "attesa" && R.t < 0', f'fr = R.t >= {fino} && V114S && st === "attesa" && R.t < 0')   # voce 216 B2: frena114 tolto (b4: solo fino a -60 s)
     if v == "b5":
@@ -102,6 +102,9 @@ def variante(d, v, caso):
         c("    if (A > 158) sheet = Math.min(sheet, 0.42);", "    if (b.em216) sheet = 1; /* voce 216 E1 */\n    if (A > 158) sheet = Math.min(sheet, 0.42);")
         dopo = "for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }"
         c(dopo, dopo + " if (b.em216){ R.tEm216 = (R.tEm216 || 0) + dt; if (Math.hypot(s.u, s.vl) < 0.3) R.fermoEm216 = (R.fermoEm216 || 0) + dt; b.emT216 = (b.emT216 || 0) + dt; R.maxEm216 = Math.max(R.maxEm216 || 0, b.emT216);" + (" { const k = Math.exp(-dt / 1); if (s.u > 0) s.u *= k; s.vl *= k; } /* voce 216 E2: aiuto del gioco, oltre la fisica (tau 1 s, ipotesi nostra), anche sullo scarroccio */" if v in ("e2", "e4") else "") + " } else b.emT216 = 0;")
+    if v in ("f2d", "b4f2d"):   # voce 216 F dopo il via (22 dic): la frenata aiutata solo su frena214, cioe' dopo lo sparo; nell'attesa niente (prima del via peggiorava il Fiocco)
+        dopo = "for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }"
+        c(dopo, dopo + " if (!b.me && b.fin === null && R.t >= 0 && b.frena214 && s.u > UMIN214){ R.tEm216 = (R.tEm216 || 0) + dt; if (Math.hypot(s.u, s.vl) < 0.3) R.fermoEm216 = (R.fermoEm216 || 0) + dt; const k = Math.exp(-dt / 2); s.u *= k; s.vl *= k; } /* voce 216 F dopo il via */")
     if v in ("f4", "f2"):   # voce 216 F (Ale, 22 dic): nessun innesco nuovo; il gioco rende piu' efficace solo la frenata che il rivale fa gia' (chi cede: frena214 dopo il via, ferma114 nell'attesa). tau 4 s (poco) o 2 s, ipotesi nostre
         tau = v[1:]
         dopo = "for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }"

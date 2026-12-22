@@ -310,3 +310,39 @@ Soglie e guardie come E1 ed E2 (§9). Il riferimento si riusa da questo giro, pe
 - **Due potenze:** tau **4 s** (poco, quella che Ale spera) e **2 s**.
 - **Soglie:** contatti fra rivali −30% sull'estremo della fascia; guardie come §9.
 - **Prima anteprima:** 10 semi, come per E3 ed E4.
+
+### 8.2 Conferma di B4 (run 51026408966, semi mai guardati 216801-217000, 4800 regate, 0 errori di pagina; guardie dopo il via lette sulla fascia, come scritto prima)
+
+- **Fiocco: passa tutto**, in tutti e due i casi.
+  - Contatti fra rivali prima del via **−67,7%** [−73, −62].
+  - Col pilota prima del via −55%.
+  - Rivali entro 15 s dal via −0,1 punti; anticipate +1,7 punti.
+  - Colpe del pilota da −39% a −40%.
+- **Deriva: non passa per due soglie mancate di poco.**
+  - **B-1 −38,3%** [−46,5, −29,9]: la soglia era −40%. La fascia sta sotto −20%, quindi quella parte passa; la stima no.
+  - **Rivali entro 15 s dal via −3,3 punti:** la soglia era −3.
+  - Tutto il resto passa, compreso `6vhsoy`. Colpe del pilota da −26% a −34%.
+- **Nella scelta la Deriva aveva dato −43,5% e −2,8 punti.** Sui semi nuovi lo stesso effetto esce poco più debole.
+- **Da decidere (Ale):** B4 nel gioco solo per il Fiocco, oppure anche per la Deriva, dicendo che ha mancato due soglie di poco.
+
+### 9.3 Anteprime del passo F (10 semi, 30 regate da 24 barche per barca: solo indicazione)
+
+| Contatti fra rivali | Deriva tau 4 | Deriva tau 2 | Fiocco tau 4 | Fiocco tau 2 |
+| --- | --- | --- | --- | --- |
+| tutta la regata | −3% | **−19%** [−30, −4] | +15% | +13% |
+| prima del via | +8% | −2% | **+39%** | **+47%** |
+| primi 60 s | −52% | −43% | −64% | −57% |
+| entro 40 m da una boa | +6% | −28% | −10% | −22% |
+| resto | −27% | **−57%** [−75, −34] | −8% | **−34%** [−50, −12] |
+
+**Come si legge:**
+- **Dopo il via la frenata aiutata funziona**, soprattutto con tau 2 s.
+- **Prima del via peggiora il Fiocco:** nell'attesa le barche si fermano nella folla e vengono colpite.
+- Tempo d'arrivo da −0,3% a +2,0%, rivali fermi dopo il via 0-1.
+- **Pilota partito entro 15 s:** Deriva tau 2 −20 punti, Fiocco +13 e +20. Con 30 partenze per caso non si distingue dal rumore; da guardare nel giro grande.
+
+**Varianti successive (scritte prima del giro, stesse soglie del §9):**
+- **F2d:** la frenata aiutata con tau 2 s, **solo dopo il via**.
+- **B4+F2d:** prima del via B4, dopo il via F2d.
+
+Prima un'anteprima di 10 semi, poi il giro grande su quella che promette.
