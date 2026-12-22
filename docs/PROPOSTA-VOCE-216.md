@@ -87,3 +87,33 @@ Non una giuria più buona, ma un possibile difetto di misura: **se** il poligono
 ## 5. Cosa serve da Ale
 
 Il via al passo A (solo misura, leggero). B e C si propongono con i numeri di A.
+
+## 6. Passo A fatto (22 dicembre 2026, via di Ale)
+
+**Strumento:** `sperimentale/voce-216/misura_216.py` (copia della 210/214, 6 barche, guida `vhsoy`, venti 6, 10 e 14 nodi, Deriva e Fiocco), lettore `leggi_216.py`, validazione `banco_216.py`. Giri «Misura» su GitHub: semi da guardare 216001-216300 (run 50936224849) e di conferma 216301-216600 (run 50944600809), 1800 regate ciascuno, nessun errore di pagina.
+
+**Criteri dello strumento:**
+- **A1 passa:** 3600 regate su 3600 identiche alla copia senza l'aggiunta.
+- **A1b: non verificato come era scritto.** Il criterio chiedeva scene da ferme a 2 m/s; le 40 scene «struscio» del banco hanno velocità d'urto fra 0,16 e 0,24 m/s soltanto. Col primo riferimento scritto (u·sin dell'angolo di convergenza) **non passava** (scarto 0,12 m/s su tutte): ignorava lo scarroccio, diverso per le due barche. Il riferimento cambiato dopo (velocità media dalla traiettoria della scena, ultimo secondo) dà scarto massimo 0,032 m/s, ma **misura quasi la stessa cosa** (spostamenti dei centri, su un secondo invece che su un passo): controlla normale, segno e conti, non i difetti noti (spinte di terze barche, scafo che ruota). **Controllo in più, indipendente, su tutta la fascia degli urti veri:** la stessa velocità stimata da velocità e prua (`vu`, senza scarroccio) sta entro 0,05-0,07 m/s di mediana da `vn` (90% entro 0,19-0,32 m/s) sui contatti oltre 0,5 m/s di tutte e quattro le serie; la differenza è dello stesso ordine dello scarroccio. Basta per dire «urto lento o veloce», non per i centimetri al secondo. Nel farlo è venuto fuori che `tests/banco_tocchi.py` non partiva più dalla voce 104: corretto.
+- **A2 passa:** contatti misurati (guardare / conferma) Deriva 857 / 791, Fiocco 533 / 522; dopo il via 377 / 332 e 282 / 305.
+
+**Com'è fatto un nostro contatto** (A3; semi da guardare, fra parentesi la conferma; «10%-90%» = otto contatti su dieci stanno lì dentro):
+
+| | Deriva prima del via | Deriva dopo il via | Fiocco prima del via | Fiocco dopo il via |
+| --- | --- | --- | --- | --- |
+| Velocità d'urto, mediana (m/s) | 1,06 (0,99) | 1,41 (1,39) | 1,52 (1,50) | 1,55 (1,46) |
+| Velocità d'urto, 10%-90% | 0,12-2,86 | 0,31-2,61 | 0,43-2,98 | 0,65-2,85 |
+| Angolo fra le prue, mediana | 60° (57°) | 97° (98°) | 129° (123°) | 104° (99°) |
+| Prua girata da chi aveva la precedenza nei 3 s prima, mediana / 90% | 1,5° / 44° | 8° / 39° | 20° / 53° | 10° / 53° |
+| Secondi fino a 2 m di distacco, mediana / 90% | 4,4 / 11,4 | 3,4 / 11,1 | 2,9 / 5,6 | 3,8 / 12,8 |
+| Compenetrazione massima, mediana | 1,1 cm | 1,9 cm | 1,8 cm | 2,0 cm |
+
+- **Non sono sfioramenti lenti:** a metà dei contatti le barche si vengono addosso a più di 1-1,5 m/s (2-3 nodi), quasi sempre di traverso o di prua (angolo mediano 60-130°). Le barche «incollate» con la stessa prua ci sono, ma soprattutto nella Deriva prima del via (lì il 10% dei contatti ha prue entro 0,1°).
+- **La compenetrazione non dice niente:** per come il gioco separa gli scafi è sempre di 1-4 cm; conta la velocità.
+- **Tabella del passo C** (contatti con compenetrazione sotto 3 cm **e** velocità d'urto sotto la soglia; guardare / conferma): sotto 0,05 m/s Deriva 3,2% / 3,8%, Fiocco 2,1% / 1,9%; sotto **0,1 m/s (il valore proposto)** Deriva **6,3% / 8,2%**, Fiocco **2,6% / 2,7%**; sotto 0,2 m/s Deriva 10,9% / 13,4%, Fiocco 3,9% / 3,4%. **Queste percentuali contano anche le velocità d'urto negative** (26 e 32 contatti in cui i centri si allontanano: scafo che ruota o spinta, non tocchi lenti); tolte quelle, sotto 0,1 m/s restano Deriva 5,0% / 6,3%, Fiocco 0,9% / 1,1%.
+- **C5 decide (regola scritta prima: sotto il 10% il passo C non vale il codice):** col valore proposto tutte e quattro le misure stanno sotto il 10%, con le negative e senza. **Il passo C si chiude senza entrare.** Alzare la soglia a 0,2 m/s per farlo passare sarebbe scegliere la soglia dal risultato, e passerebbe comunque solo nella Deriva. Il passo C era comunque fermo: la fonte sulla forma dello scafo non l'abbiamo.
+- **Fra due rivali o col pilota:** dei contatti, 528 / 480 (Deriva) e 314 / 323 (Fiocco) sono fra due rivali, gli altri col pilota automatico; la velocità d'urto mediana è la stessa (Deriva 1,2-1,3 m/s, Fiocco 1,5-1,6 m/s).
+- **Limiti dello strumento:** le posizioni si salvano a fine passo, dopo le spinte; un contatto che nasce dopo che un'altra coppia ha spinto una delle due barche conta la spinta come velocità, e una poppa che ruota dà velocità quasi zero (non registrato quale giro di spinta: da aggiungere se lo strumento si riusa). «Gira» è il cambio netto di prua in 3 s: chi gira di 40° e torna indietro dà 0.
+- **Strani, da guardare (16 su 1390 contatti nei semi da guardare):** 11 contatti nascono con gli scafi già sovrapposti di 0,3-1,5 m, 10 con 14 nodi, quasi tutti con la prua di chi aveva la precedenza girata di 60-70° in 3 s (ipotesi da verificare: una barca scuffiata, che la giuria non guarda, che si raddrizza addosso all'altra; o uno scafo che ruota in fretta: lo strumento misura solo lo spostamento dei centri). In 5 la velocità d'urto è di 5-7,6 m/s: 3 sono barche che si vengono incontro di prua con 14 nodi (velocità da prua e rotta uguale, plausibili); 2 hanno prue parallele e velocità da prua e rotta quasi zero, cioè un salto di posizione nello stesso passo (probabilmente la spinta di una terza barca); lì lo strumento sbaglia.
+
+**Risposta ad Ale («capire quanto»):** una giuria che perdonasse i tocchi lenti toglierebbe 5-8 contatti su 100 nella Deriva e 1-3 su 100 nel Fiocco. I nostri contatti sono quasi tutti urti a 2-3 nodi, non sfioramenti: se sono troppi (il confronto con le regate vere non c'è, §2), il rimedio è che le barche non si vengano addosso, non una giuria più buona. **Il passo B (rivali prima del via) resta la strada**, con la proposta di dettaglio da scrivere: aspetta il via di Ale.

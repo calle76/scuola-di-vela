@@ -147,6 +147,10 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20261220-0808 | 1.4.61 | Calle76 | 3 | 3 | 2 | 1 | 0 | 0 | 0 | 18 | 0 | 24 | 8 | 3 | 0 | 10 | 2 |
 | 20261220-0844 | 1.4.61 | Massimo | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 18 | 6 | 0 | 1 | 6 | 0 |
 | 20261221-1954 | 1.4.64 | Calle76 | 11 | 10 | 9 | 0 | 1 | 0 | 1 | 205 | 3 | 172 | 115 | 8 | 3 | 41 | 1 |
+| 20261221-2041 | 1.4.54 | Massimo | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 15 | 0 | 13 | 3 | 1 | 0 | 3 | 0 |
+| 20261221-2058 | 1.4.54 | Massimo | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 5 | 0 | 8 | 1 | 1 | 0 | 0 | 0 |
+| 20261221-2137 | 1.4.64 | Massimo | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 206 | 0 | 128 | 120 | 4 | 0 | 21 | 0 |
+| 20261222-0036 | 1.4.65 | Calle76 | 11 | 11 | 9 | 2 | 0 | 0 | 0 | 131 | 0 | 169 | 162 | 6 | 5 | 37 | 0 |
 
 ## Verdetti diversi da guardare
 - **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
@@ -187,3 +191,6 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 - 20261216-2016: OGGI DIVERSO 20261216-2016 v1.4.43 t=-107.89 Rossa-Verde: registrato Verde 11 | oggi Verde 12
 - 20261220-0808: OGGI DIVERSO 20261220-0808 v1.4.61 t=1062.39 Tu-Blu: registrato Tu 11 | oggi Blu 16
 - 20261221-1954 (Fiocco, 24 barche, **guida «guardano tutte» della 1.4.64, senza isteresi**: lo dice Ale, il file non lo registra; spiega Z alto, circa 9 zig-zag per barca): stesso colpevole, cambia solo la regola. 20261221-1954: OGGI DIVERSO 20261221-1954 v1.4.64 t= -72.91 Turchese-Nera: registrato Nera 11 | oggi Nera 12
+- 20261221-2041: OGGI DIVERSO 20261221-2041 v1.4.54 t= -20.85 Verde-Blu: registrato Blu 11 | oggi Blu 12
+- 20261222-0036: OGGI DIVERSO 20261222-0036 v1.4.65 t=-103.61 Marrone-Barca20: registrato Marrone 16 | oggi Barca20 10
+- 20261222-0036: OGGI DIVERSO 20261222-0036 v1.4.65 t= 376.45 Rosa-Barca16: registrato Barca16 16 | oggi Rosa 10

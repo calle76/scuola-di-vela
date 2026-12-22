@@ -512,3 +512,7 @@ Due errori miei nella stessa sera, tutti e due trovati dal revisore: (1) il «la
 ## Un confronto fra flotte di grandezza diversa si fa per coppia o per barca (22 dicembre 2026, voce 216)
 
 Nella prima stesura della 216 ho messo accanto «contatti a regata» di una nostra regata a 6 barche e udienze per prova di flotte da 25-40 barche, e ne ho tratto che eravamo «nella fascia» del racconto di Ale; ho anche scritto a memoria che chi aveva toccato «aveva fatto i giri», mentre il verbale dice che si era ritirata. Il revisore li ha trovati tutti e due. **Da ora:** un conteggio fra flotte di grandezza diversa si riporta per coppia di barche e per barca, e se le due fonti non contano la stessa cosa (udienze contro contatti) si scrive che il confronto non regge; ogni fatto preso da un verbale si cita dal testo, non dal riassunto.
+
+## La prova di uno strumento usa un riferimento che non passa dalla stessa misura, su tutta la fascia (22 dicembre 2026, voce 216 passo A)
+
+Per la velocità d'urto avevo scritto «scene del banco con velocità nota, da ferme a 2 m/s»; il riferimento scritto ignorava lo scarroccio e non passava, quello che l'ha sostituito misurava di nuovo gli spostamenti dei centri, e le scene arrivavano solo a 0,24 m/s. Il revisore l'ha detto. **Da ora:** il riferimento di uno strumento si calcola per un'altra strada (qui: da velocità e prua), si prova su tutta la fascia che poi si legge, e se si cambia dopo aver visto il risultato si scrive «non verificato come era scritto», non «passa».
