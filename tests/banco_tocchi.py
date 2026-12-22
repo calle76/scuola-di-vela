@@ -23,7 +23,7 @@ SCENA7 = (T2.SCENA2
     .replace("sv.run(dt, 1);\n  }", "for (const q of P.barche) if (q.fisso){ const o = slot[q.k]; o.S.h = (twd + q.h + 360) % 360; o.S.r = 0; o.S.u = q.u; }\n    sv.run(dt, 1); { const A = slot.G, B = slot.B, g = -polySep(hullWorld(A.S), hullWorld(B.S), A.S.x, A.S.y, B.S.x, B.S.y).pen; if (g >= " + str(STACCO) + " && !window.__st){ window.__st = 1; (window.__stacchi = window.__stacchi || []).push(+(R.t - 120).toFixed(3)); } else if (g < " + str(STACCO) + ") window.__st = 0; }\n  }")
     .replace("if (P.v105 && sv.v105) sv.v105(...P.v105);", "if (P.v106 && sv.v106) sv.v106(...P.v106);")
     .replace("R.contacts = {}; R.contLog = [];", "R.contacts = {}; R.contactsU = {}; R.tocchi = []; R.contLog = [];")
-    .replace("return { rec, cont,", "return { stacchi: window.__stacchi || [], tocchi: (R.tocchi || []).filter(c => lab(c[1]) >= 0 && lab(c[2]) >= 0).map(c => +(c[0] - 120).toFixed(3)), rec, cont,"))
+    .replace(" rec, cont,", " stacchi: window.__stacchi || [], tocchi: (R.tocchi || []).filter(c => lab(c[1]) >= 0 && lab(c[2]) >= 0).map(c => +(c[0] - 120).toFixed(3)), rec, cont,"))
 assert SCENA7.count("gq.osc") == 3 and "q.fisso" in SCENA7 and "R.tocchi = []" in SCENA7 and "tocchi:" in SCENA7 and "sv.v106" in SCENA7
 
 # 29 nov (voce 106, dopo la prima guardia, dichiarato): periodo dell'ondeggiamento da 3-12 a 3-25 s: con T_NUOVO 10 la guardia non aveva episodi oltre 11 s (N2 con 0 casi)
