@@ -52,4 +52,4 @@ async def main():
                         print(json.dumps({"seme": s, "tws": w, "barca": barca, "caso": f"{n}:{guida}", "var": v, **{c: y for c, y in r.items() if c not in M.TOGLI}, "errori": errs[:2]}), flush=True)
         await br.close()
     for d in D.values(): shutil.rmtree(d)
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

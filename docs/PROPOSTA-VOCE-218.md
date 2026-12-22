@@ -136,3 +136,9 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - 6 s e 15 s: ipotesi nostre. Varianti `srv`, `src`, `srvc` contro `sr`.
 - **Anteprima:** semi 218301-218360, venti 6, 10 e 14 (180 partenze per variante), solo fino a 30 s dopo il via.
 - **Passa** se i contatti fra rivali prima del via calano almeno del 25% (stima) e restano le guardie: rivali entro 15 s non meno di −3 punti, oltre 30 s non oltre +3, anticipate non oltre +2, pilota entro 15 s non meno di −3. Poi regate intere e conferma su semi mai guardati.
+
+### 9.9 Prova del tornare indietro (`indietro.py`; scritta prima delle misure)
+- Per ogni contatto fra rivali oltre 30 s dal via (i primi 6 di ogni regata): si torna a 15, 10 e 6 s prima e si impone a una barca sola una mossa per 5 s (prua ±20°, ±40° o frenata). Risolto = quel contatto sparisce e fino a 8 s dopo non c'è nessuna coppia nuova.
+- **Controllo:** rifacendo la finestra senza mossa il contatto deve tornare allo stesso istante; se no il caso non conta. Almeno il 90% deve tornare identico, altrimenti la prova non vale.
+- **Semi** 218401-218410, venti 6, 10 e 14, base `sr`. **Buona se** almeno il 60% si risolve muovendo solo chi ha la colpa.
+- **Limite:** qui il giocatore (il pilota) rifà le stesse cose, cioè è previsto alla perfezione. In gara no.
