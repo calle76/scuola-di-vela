@@ -102,3 +102,30 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Dopo la strambata** la guida tiene comunque le mure per 10 s (`GYBE_MIN`), quindi niente strambate a raffica.
 - **Semi di scelta:** 218001-218030 (90 regate per variante), Fiocco, 24 barche, venti 6, 10 e 14. Fra `s` e `sr` si sceglie quella con meno contatti in tutto fra quelle che passano S1.
 - **S0** si legge sulla variante «0» dello stesso giro, prima di guardare le altre.
+
+### 9.5 Idea di Ale (22 dicembre, sera): i rivali corrono prima la loro regata
+«Gli avversari giocano prima la loro corsa e io gioco contro i loro fantasmi, che però possono reagire e impattare.» Due forme:
+- **Tutta prima:** regata dei soli rivali calcolata in anticipo; a ogni contatto si torna indietro di 10-15 s e si prova un'altra scelta. In gara seguono quella traccia e tornano alla guida viva quando il giocatore entra nella loro strada. Problema: chi devia non è più dove gli altri si aspettano, e lo scarto si allarga.
+- **Sempre un po' avanti:** il gioco corre in anticipo di 10-15 s una copia dei rivali col motore vero; se vede un contatto riprova con un'altra scelta, e rifà il conto quando il giocatore cambia rotta. Non ha il problema degli scarti; da misurare il calcolo.
+- **Prova comune a tutte e due, da fare con le boe (§9.3):** si torna a 10-15 s prima di contatti veri e si vede quanti si evitano cambiando la scelta di una barca sola, senza crearne altri. Stesse soglie: almeno 60% evitati, al più 10% di nuovi.
+
+### 9.6 S0 e S1: risultato (giro 51188052516, semi 218001-218030, 90 regate per variante; variante «0» identica al gioco 6 su 6)
+- **S0 passa:** dei 110 contatti di regola 10 in poppa, chi cedeva era sempre senza scelte permesse in 75, a volte in 30, mai in 5.
+- **S1, contro la 1.4.66:**
+
+| | `s` | `sr` |
+| --- | --- | --- |
+| regola 10 in poppa | **−74,5%** [−84, −63] | **−80,0%** [−87, −72] |
+| contatti fra rivali in tutto | **−23,7%** [−30, −17] | −19,2% [−26, −12] |
+| a 6 nodi | −46% | −39% |
+| zig-zag | −1,5% | −7,5% |
+| arrivo dei rivali, a coppie | +0,2% | −1,1% |
+| scuffie | 1 → 0 | 1 → 0 |
+| regate con boe sbagliate | **27 → 39** [+3%, +106%] | 27 → 23 |
+
+- **Scelta:** la regola del §9.4 dà `s`; ma il peggioramento delle boe con `s` ha la fascia tutta sopra lo zero, cioè non passerebbe la guardia della conferma. **Cambio dichiarato, prima del giro:** si confermano tutte e due (semi mai guardati 218101-218200, 300 regate per variante) coi criteri S2; se passano tutte e due entra quella con meno contatti in tutto, se ne passa una sola entra quella.
+
+### 9.7 Pezzo 2, la causa dell'ultimo minuto (stesse 90 regate, 125 contatti)
+- Regola 15 in 44, 10 in 32, 11 in 29, 13 in 12, 16 in 8.
+- **In 61 su 125 chi ha la colpa aveva cambiato mure da meno di 10 s**, e in 69 non stava cedendo a nessuno: si era appena messo vicino a un'altra barca.
+- In 63 su 125 tutte e due sono nello stato «avvicinamento».
