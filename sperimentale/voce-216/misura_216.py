@@ -3,7 +3,8 @@
 #   vn  velocità d'avvicinamento lungo la normale d'urto (m/s), dagli spostamenti veri dell'ultimo passo (positiva = si avvicinano)
 #   vu  la stessa stimata da velocità e prua (senza scarroccio): controllo di coerenza
 #   p0, pm  compenetrazione al primo tocco e massima prima di ogni spinta (m); ang  angolo fra le prue (gradi)
-#   gira  quanto ha girato la prua chi aveva la precedenza nei 3 s prima (gradi); t05, t2  secondi fino al distacco di 0,5 m e di D_STACCO (2 m); "nuovo" se il contatto rinasce prima (voce 122)
+#   gira  cambio netto di prua di chi aveva la precedenza nei 3 s prima (gradi; chi gira e torna dà 0); giro  in quale giro di spinta nasce (0 = dal moto);
+#   s114, c114  stato della guida dei rivali al contatto (dal gioco); t05, t2  secondi fino al distacco di 0,5 m e di D_STACCO (2 m); "nuovo" se il contatto rinasce prima (voce 122)
 # A1: ogni regata gira anche nella copia SENZA l'aggiunta; "a1" = risultati identici (tutto tranne m216 e msPasso).
 # Uso: misura_216.py --semi 216001-216010 [--casi 6vhsoy] [--barche deriva,fiocco] [--vento 6,10,14] [--senza-a1]     lettore: leggi_216.py
 import asyncio, importlib.util, json, os, pathlib, shutil, sys
@@ -14,21 +15,21 @@ J = m210.J
 def cj(a, b):
     global J
     assert J.count(a) == 1, (a, J.count(a)); J = J.replace(a, b)
-cj("return { zz:", "return { m216: (R.contLog || []).map(q => q.m216 || null), zz:")
+cj("return { zz:", "return { m216: (R.contLog || []).map(q => q.m216 ? Object.assign({}, q.m216, { s114: q.s114 || null, c114: q.c114 || null }) : null), zz:")
 
 AGGIUNTA = r"""
   /* voce 216, passo A (solo nella copia per le misure): legge e basta, niente proprieta' sugli oggetti del gioco */
   const P216 = new WeakMap(), M216 = {};
   const r3 = v => v === null || v === undefined ? null : Math.round(v * 1000) / 1000;
   function m216passo(){ if (!TOAST_LOG) return; for (const b of R.boats){ const H = (P216.get(b) || {}).h || []; H.push([R.t, b.S.h]); while (H.length && R.t - H[0][0] > 3.05) H.shift(); P216.set(b, { x: b.S.x, y: b.S.y, t: R.t, h: H }); } }
-  function m216nasce(key, A, B, mtv, guilty){
+  function m216nasce(key, A, B, mtv, guilty, giro){
     if (!R.contLog || !R.contLog.length) return; const q = R.contLog[R.contLog.length - 1]; const pa = P216.get(A), pb = P216.get(B); let vn = null;
     if (pa && pb && R.t > pa.t && R.t > pb.t){ const ax = (A.S.x - pa.x) / (R.t - pa.t), ay = (A.S.y - pa.y) / (R.t - pa.t), bx = (B.S.x - pb.x) / (R.t - pb.t), by = (B.S.y - pb.y) / (R.t - pb.t); vn = -((ax - bx) * mtv.nx + (ay - by) * mtv.ny); }
     const d = s => [Math.sin(s.h * D2R) * s.u, -Math.cos(s.h * D2R) * s.u], da = d(A.S), db = d(B.S), vu = -((da[0] - db[0]) * mtv.nx + (da[1] - db[1]) * mtv.ny);
     const dang = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180), row = guilty === A ? B : guilty === B ? A : null;
     let gira = null; if (row){ const H = (P216.get(row) || {}).h; if (H && H.length) gira = dang(row.S.h, H[0][1]); }
     if (M216[key] && M216[key].t2 === null) M216[key].t2 = "nuovo";
-    q.m216 = { vn: r3(vn), vu: r3(vu), p0: r3(mtv.pen), pm: r3(mtv.pen), ang: r3(dang(A.S.h, B.S.h)), gira: r3(gira), t05: null, t2: null, t0: R.t }; M216[key] = q.m216;
+    q.m216 = { vn: r3(vn), vu: r3(vu), p0: r3(mtv.pen), pm: r3(mtv.pen), ang: r3(dang(A.S.h, B.S.h)), gira: r3(gira), giro, t05: null, t2: null, t0: R.t }; M216[key] = q.m216;
   }
   function m216pen(key, p){ const m = M216[key]; if (m && p > m.pm) m.pm = r3(p); }
   function m216gap(key, gap){ const m = M216[key]; if (!m) return; if (gap >= 0.5 && m.t05 === null) m.t05 = r3(R.t - m.t0); if (gap >= D_STACCO){ m.t2 = r3(R.t - m.t0); delete M216[key]; } }
@@ -41,7 +42,7 @@ def aggiungi(d):
         s = s.replace(a, b)
     c("  function contacts(){\n", AGGIUNTA + "  function contacts(){\n")
     c("if (TOAST_LOG) R.giriSpinta = Math.max(R.giriSpinta || 0, g + 1); }", "if (TOAST_LOG) R.giriSpinta = Math.max(R.giriSpinta || 0, g + 1); } m216passo();")
-    c("(R.contColpa = R.contColpa || {})[key] = { g: guilty, r: cc.regola, e140c: !!cc.e140c };", "(R.contColpa = R.contColpa || {})[key] = { g: guilty, r: cc.regola, e140c: !!cc.e140c }; m216nasce(key, A, B, mtv, guilty);")
+    c("(R.contColpa = R.contColpa || {})[key] = { g: guilty, r: cc.regola, e140c: !!cc.e140c };", "(R.contColpa = R.contColpa || {})[key] = { g: guilty, r: cc.regola, e140c: !!cc.e140c }; m216nasce(key, A, B, mtv, guilty, g);")
     c("const m = hullOverlap(A.S, B.S); if (m){ spinte++;", "const m = hullOverlap(A.S, B.S); if (m){ m216pen(key, m.pen); spinte++;")
     c("if (gap >= D_STACCO) delete R.contacts[key];", "m216gap(key, gap); if (gap >= D_STACCO) delete R.contacts[key];")
     c("if (d > 8) delete R.contacts[key];", "if (d > 8){ m216gap(key, 99); delete R.contacts[key]; }")
