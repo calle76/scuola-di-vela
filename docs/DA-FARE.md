@@ -76,6 +76,7 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
+| 219 | **Gioco in 3D** (idea di Ale, 22 dic): modelli fatti con Blender, mostrati nella pagina da un motore 3D per browser (per esempio three.js); fisica, rivali e giuria restano, si rifà il disegno. Dubbi: fluidità con 24 barche, leggibilità rispetto alla vista dall'alto. Primo passo, se Ale vuole: una barca sola in `sperimentale/`. Ale: va bene anche per poche barche, o per un gioco d'altura a parte. Non iniziata | proposta da scrivere | Opus |
 | 128 | **Proclamazione** (pezzo 3; bacheca e momento decisivo fatti nella 1.3.92): proposta scritta, aspetta il via | `PROPOSTA-VOCE-128.md` | Sonnet |
 | 142 | **Schermate di festa**, suoni da migliorare, menu | `menu-bozze/` | Sonnet |
 | 58 | **Un volto per tutti i partecipanti** (immagini di Ale) | `PROPOSTA-SCHEDA-RIVALI.md` | — |

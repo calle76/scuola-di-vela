@@ -411,3 +411,17 @@ Prima un'anteprima di 10 semi, poi il giro grande su quella che promette.
   - Le scuffie salgono di 10 su 300 regate, contro un massimo di 5.
   - Alle boe nella Deriva il pacchetto quasi non agisce (−4%, contro −22% nella scelta).
 - Fra scelta e conferma il Fiocco regge (−38,5% → −42,4%), la Deriva cala (−33,0% → −30,6%).
+
+## 10. B4+F2d30 nel gioco, solo Fiocco (22 dicembre 2026, via di Ale: «metti le patch nel gioco»; scritto prima delle misure)
+
+**Dove si accende:** solo dove è stata confermata, cioè allenamento del **Fiocco con 24 barche e guida «guardano tutte»**. La Deriva resta com'è (non confermata, §9.6). Con 6-16 barche il pacchetto intero non è stato misurato: spento.
+
+**Differenza dalla variante misurata, trovata mettendola nel gioco:** la decisione di Ale dice «solo fra due rivali, mai quando c'è di mezzo il giocatore», ma `b4f2d30` aiutava la frenata anche quando il rivale cedeva al giocatore. I numeri del §9.5 e del §9.6 sono quindi di una variante che non rispettava quella regola. Nel gioco l'aiuto è spento per ogni rivale che ha il giocatore in gara entro 30 m (`D_CEDE`, la distanza in cui la guida ne tiene conto). Per questo si rimisura.
+
+**Dichiarazione nel gioco:** una frase nel menù dell'allenamento, solo quando il pacchetto è acceso.
+
+**Conferma sul gioco vero** (`misura_gioco_216.py`, patch `v1.4.66.patch`):
+- **Semi mai guardati** 217101-217200, venti 6, 10 e 14, 180 s, Fiocco, 24 barche, «guardano tutte»: 300 regate col gioco com'è e 300 con la patch.
+- **Soglie:** quelle del §9 (contatti fra rivali −30% sull'estremo della fascia, e le guardie). Boe sbagliate lette sulla fascia (decisione di Ale).
+- **Il resto del gioco identico al bit:** Deriva 24 «guardano tutte», Fiocco 24 «di oggi», Fiocco 16 e 6 «guardano tutte», 4 semi e venti 6, 10 e 14. Attesa: 48 su 48. Controprova: nel Fiocco a 24 «guardano tutte» le regate devono essere diverse.
+- **Limite noto:** con la preparazione di 1 minuto B4 non agisce (lavora fino a 60 s dal via); resta solo l'aiuto dopo il via. La misura vale per i 3 minuti.
