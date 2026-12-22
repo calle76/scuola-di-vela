@@ -2,14 +2,16 @@
 # Copia = js/ e index.html del repo + PATCH (se js/ non ce l'ha gia'), poi le costanti della variante (VAR) cambiate nel testo, ognuna trovata una volta sola.
 # Per ogni contatto anche «x»: [t, i, j, regola, lato, m dalla boa, colpevole, stati, cede a, secondi dall'ultima virata, velocita', angolo dal vento, decisioni del colpevole negli ultimi 12 s
 #   ([secondi prima, scelte permesse sulle stesse mure, scelta permessa sull'altra, ha strambato, frena])]. Legge e basta: controprova --uguali di misura_gioco_216.py fra «0» e il gioco.
-# Uso: misura_218.py --semi A-B --var 0,s,sr [--casi fiocco:24:tutte] [--vento 6,10,14] [--patch file]      lettore: leggi_218.py
+# Uso (lettere combinabili): misura_218.py --semi A-B --var 0,s,sr [--casi fiocco:24:tutte] [--vento 6,10,14] [--patch file]      lettore: leggi_218.py
 import asyncio, json, os, pathlib, shutil, subprocess, sys, tempfile
 QUI = pathlib.Path(__file__).resolve().parent; ROOT = QUI.parents[1]; ARG = sys.argv[1:]
 def arg(n, d=None): return ARG[ARG.index(n) + 1] if n in ARG else d
-SPENTE = {"STR218 = true": "STR218 = false", "ROT218 = true": "ROT218 = false"}
-VAR = {"0": SPENTE, "s": {"ROT218 = true": "ROT218 = false"}, "sr": {}}
+def spegni(*nomi): return {f"{n} = true": f"{n} = false" for n in nomi}
+# lettere: s strambata per cedere, r rotta di poppa (STR218, ROT218); v guarda prima di cambiare mure prima del via (VIR218); c cede214 in avvicinamento (AVV218). «0» = tutto spento
+LETT = {"s": "STR218", "r": "ROT218", "v": "VIR218", "c": "AVV218"}
+def costanti(v): return spegni(*(n for l, n in LETT.items() if v == "0" or l not in v))
 PATCH = pathlib.Path(arg("--patch", str(QUI / "s.patch")))
-sys.path.insert(0, str(QUI.parent / "voce-210")); sys.argv = [sys.argv[0], "--casi", "6f", "--prep", "180"]
+sys.path.insert(0, str(QUI.parent / "voce-210")); sys.argv = [sys.argv[0], "--casi", "6f", "--prep", "180"] + (["--solo-via"] if "--solo-via" in ARG else [])   # --solo-via: solo fino a 30 s dopo il via
 import misura_210 as M
 M.c("allSel.sei = sei;", "allSel.sei = true; allSel.n = String(window.__N); allSel.guida = window.__G;")
 M.c("Object.assign(allen.regate[0], { tri, giri, tws,", "Object.assign(allen.regate[0], { v214: window.__G === 'tutte', tri, giri, tws,")
@@ -25,7 +27,8 @@ def copia(v):
         nonlocal s
         if s.count(a) != 1: raise SystemExit(f"variante {v}: {s.count(a)} volte: {a[:70]}")
         s = s.replace(a, b)
-    for a, b in VAR[v].items(): c(a, b)
+    for a, b in costanti(v).items():
+        if a.split()[0] in s: c(a, b)   # una patch piu' vecchia puo' non avere tutte le costanti
     a = "    b.d214 = { h: sc.h, fr: sc.fr, u: sc.u,"
     c(a, "    { const L8 = b.lg218 = b.lg218 || []; L8.push([R.t, ok.filter(c => !c.str).length, ok.filter(c => c.str).length, sc.str ? 1 : 0, sc.fr ? 1 : 0]); while (R.t - L8[0][0] > 12) L8.shift(); }\n" + a)
     a = "R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty),"

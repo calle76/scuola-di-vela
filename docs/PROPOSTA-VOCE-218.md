@@ -129,3 +129,10 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - Regola 15 in 44, 10 in 32, 11 in 29, 13 in 12, 16 in 8.
 - **In 61 su 125 chi ha la colpa aveva cambiato mure da meno di 10 s**, e in 69 non stava cedendo a nessuno: si era appena messo vicino a un'altra barca.
 - In 63 su 125 tutte e due sono nello stato «avvicinamento».
+
+### 9.8 Pezzo P, prima del via (scritto prima delle misure)
+- **`v`, guardare prima di cambiare mure:** prima del via, se la rotta nuova passa a meno di 2 lunghezze da qualcuno, il rivale tiene il bordo e aspetta, al più 6 s. Oggi questo controllo c'è solo per le virate a tempo.
+- **`c`:** la guida `cede214` anche in «avvicinamento», fino a 15 s dal via (oggi B4 si ferma a 60 s).
+- 6 s e 15 s: ipotesi nostre. Varianti `srv`, `src`, `srvc` contro `sr`.
+- **Anteprima:** semi 218301-218360, venti 6, 10 e 14 (180 partenze per variante), solo fino a 30 s dopo il via.
+- **Passa** se i contatti fra rivali prima del via calano almeno del 25% (stima) e restano le guardie: rivali entro 15 s non meno di −3 punti, oltre 30 s non oltre +3, anticipate non oltre +2, pilota entro 15 s non meno di −3. Poi regate intere e conferma su semi mai guardati.
