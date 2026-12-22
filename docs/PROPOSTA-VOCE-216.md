@@ -363,3 +363,28 @@ Prima un'anteprima di 10 semi, poi il giro grande su quella che promette.
 - **Semi:** 216801-216900, contro il riferimento del passo E.
 - **Soglie del §9:** contatti fra rivali −30% sull'estremo della fascia, più le guardie.
 - **Conferma** su semi mai guardati (217001-217100) per la variante scelta.
+
+### 9.5 Giro grande di B4+F2d e B4+F2d30 (run 51088443221, 24 barche, semi 216801-216900, 1200 regate, 0 errori di pagina)
+
+| | Deriva B4+F2d | Deriva **B4+F2d30** | Fiocco B4+F2d | Fiocco **B4+F2d30** |
+| --- | --- | --- | --- | --- |
+| contatti fra rivali, tutta la regata | −33,4% [−37,4, −29,3] | **−33,0% [−36,5, −29,3]** | −40,9% [−44, −37] | **−38,5% [−42, −34,5]** |
+| prima del via | −37% | −37% | −51% | −51% |
+| primi 60 s | −28% | −15% | −51% | −30% |
+| entro 40 m da una boa | −22% | −22% | −16% | −17% |
+| resto | −32% | −34% | −37% | −29% |
+| contatti col pilota | −31% | −30% | −31% | −26% |
+| colpe del pilota | −31% | −30% | −36% | −32% |
+| rivali entro 15 s dal via | **−4,7** | −1,7 | **−9,2** | −2,7 |
+| rivali oltre 30 s o mai partiti | **+3,2** | +0,6 | **+7,4** | +1,0 |
+| tempo d'arrivo, a coppie | +0,15% | +0,16% | +0,81% | +0,44% |
+| regate con boe sbagliate | 75 → 89 | 75 → 78 | 106 → 114 | 106 → 110 |
+
+- **B4+F2d30 è la variante buona:** le partenze restano a posto, e il resto delle guardie passa (arrivati, scuffie, fermi, anticipate, pilota).
+- **Boe sbagliate:** col valore secco del §9 (+2) non passano. Con la regola decisa da Ale per le guardie dopo il via («dalla conferma di B4 in poi»: non passa solo un peggioramento dimostrato) passano, con fasce −19/+25 e −18/+26 su 300 regate. Va detto che quel valore secco era stato scritto nel §9 prima di quella decisione.
+- **Soglia principale:** Fiocco passa. **Deriva manca di 0,7 punti:** stima −33,0%, ma l'estremo della fascia è −29,3% contro −30%. Lo riporto com'è.
+
+**Conferma (scritta prima del giro):**
+- **Cosa:** B4+F2d30 contro il riferimento, sui semi mai guardati **217001-217100**, 24 barche, Deriva e Fiocco, venti 6, 10 e 14, 180 s.
+- **Soglie del §9:** contatti fra rivali −30% sull'estremo della fascia.
+- **Boe sbagliate e contatti dopo il via:** lette sulla fascia (decisione di Ale).
