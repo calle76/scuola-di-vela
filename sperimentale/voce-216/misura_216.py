@@ -102,6 +102,10 @@ def variante(d, v, caso):
         c("    if (A > 158) sheet = Math.min(sheet, 0.42);", "    if (b.em216) sheet = 1; /* voce 216 E1 */\n    if (A > 158) sheet = Math.min(sheet, 0.42);")
         dopo = "for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }"
         c(dopo, dopo + " if (b.em216){ R.tEm216 = (R.tEm216 || 0) + dt; if (Math.hypot(s.u, s.vl) < 0.3) R.fermoEm216 = (R.fermoEm216 || 0) + dt; b.emT216 = (b.emT216 || 0) + dt; R.maxEm216 = Math.max(R.maxEm216 || 0, b.emT216);" + (" { const k = Math.exp(-dt / 1); if (s.u > 0) s.u *= k; s.vl *= k; } /* voce 216 E2: aiuto del gioco, oltre la fisica (tau 1 s, ipotesi nostra), anche sullo scarroccio */" if v in ("e2", "e4") else "") + " } else b.emT216 = 0;")
+    if v in ("f4", "f2"):   # voce 216 F (Ale, 22 dic): nessun innesco nuovo; il gioco rende piu' efficace solo la frenata che il rivale fa gia' (chi cede: frena214 dopo il via, ferma114 nell'attesa). tau 4 s (poco) o 2 s, ipotesi nostre
+        tau = v[1:]
+        dopo = "for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }"
+        c(dopo, dopo + " if (!b.me && b.fin === null && ((b.frena214 && s.u > UMIN214) || (b.ferma114 && !b.poggia114))){ R.tEm216 = (R.tEm216 || 0) + dt; if (Math.hypot(s.u, s.vl) < 0.3) R.fermoEm216 = (R.fermoEm216 || 0) + dt; const k = Math.exp(-dt / " + tau + "); if (s.u > 0) s.u *= k; s.vl *= k; } /* voce 216 F: frenata aiutata */")
     f.write_text(s, encoding="utf8")
 
 async def corri(a, z):

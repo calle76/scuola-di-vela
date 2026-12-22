@@ -19,7 +19,7 @@ for (b, caso, v0), rif in sorted(G.items()):
     print(f"\n== {b} {caso}: {nr} regate, {n} rivali; errori di pagina {sum(bool(x['errori']) for x in rif.values())}")
     tot = lambda gg, f=lambda c: True: {k: sum(1 for c in x["cc"] if riv(c) and f(c)) for k, x in gg.items()}
     print(f"   riferimento: contatti fra rivali {sum(tot(rif).values()) / nr:.2f} a regata; col pilota {sum(len(x['cc']) - sum(tot({0: x}).values()) for x in rif.values()) / nr:.2f}")
-    for v in ("b5", "e1", "e2"):
+    for v in ("b5", "e1", "e2", "e3", "e4", "f4", "f2"):
         g = G.get((b, caso, v))
         if not g: continue
         comuni = set(g) & set(G[b, caso, "0"])   # pezzi fermati a meta' dal limite di 4 ore: si confrontano solo le regate presenti in tutte e due
@@ -40,7 +40,7 @@ for (b, caso, v0), rif in sorted(G.items()):
             r.sort(); return r[25], r[974]
         print(f"  -- {v} (emergenza: {sum(x.get('em') or 0 for x in g.values()) / nr:.0f} s-barca a regata, episodi {sum(x.get('epEm') or 0 for x in g.values()) / nr:.0f}, virate {sum(x.get('giraEm') or 0 for x in g.values()) / nr:.0f}, quasi fermi {sum(x.get('fermoEm') or 0 for x in g.values()) / nr:.0f} s; episodio piu' lungo, mediana {statistics.median([x.get('maxEm') or 0 for x in g.values()]):.1f} s)")
         a, z = tot(rif), tot(g); e = 100 * (sum(z.values()) / sum(a.values()) - 1); lo, hi = fascia(a, z)
-        soglia = {"e1": -30, "e2": -70}.get(v)
+        soglia = {"e1": -30, "e2": -70, "e3": -30, "e4": -70, "f4": -30, "f2": -30}.get(v)
         riga("contatti fra rivali in tutta la regata" + (f" (fascia sotto {soglia}%)" if soglia else " (informazione)"), f"{sum(a.values())} -> {sum(z.values())} ({e:+.1f}% [{lo:+.1f}, {hi:+.1f}])", hi <= soglia if soglia else None)
         for nome, f in FASI:
             a, z = tot(rif, f), tot(g, f)
@@ -62,11 +62,11 @@ for (b, caso, v0), rif in sorted(G.items()):
         ar = lambda gg: 100 * sum(x["arr"] for x in gg.values()) / (len(gg) * n); d = ar(g) - ar(rif)
         riga("rivali arrivati (non meno di -1 punto)", f"{ar(rif):.1f} -> {ar(g):.1f} ({d:+.1f})", d >= -1)
         cp = [(p, q) for k in rif for p, q in zip(rif[k]["fin"], g[k]["fin"]) if p is not None and q is not None]   # a coppie: stessa regata, stessa barca
-        e = 100 * (sum(q for p, q in cp) / sum(p for p, q in cp) - 1); lim = 1 if v == "e1" else 2
+        e = 100 * (sum(q for p, q in cp) / sum(p for p, q in cp) - 1); lim = 1 if v in ("e1", "e3") else 2
         riga(f"tempo d'arrivo dei rivali, a coppie (non oltre +{lim}%)", f"{e:+.2f}% su {len(cp)} coppie", e <= lim)
         sc = lambda gg: sum(x["sc"] for x in gg.values()); riga("scuffie dei rivali (non oltre +5)", f"{sc(rif)} -> {sc(g)}", sc(g) <= sc(rif) + 5)
         fe = lambda gg: sum(x["ferme"] for x in gg.values()); riga("rivali fermi dopo il via (non oltre +5)", f"{fe(rif)} -> {fe(g)}", fe(g) <= fe(rif) + 5)
         bm = lambda gg: sum(x["boeMale"] > 0 for x in gg.values()); riga("regate con boe sbagliate (non oltre +2)", f"{bm(rif)} -> {bm(g)}", bm(g) <= bm(rif) + 2)
-        if v == "e2":
+        if v in ("e2", "e4"):
             md = statistics.median([x.get("maxEm") or 0 for x in g.values()]); riga("episodio d'emergenza piu' lungo, mediana (non oltre 10 s)", f"{md:.1f} s", md <= 10)
         print(f"     => {b} {caso} {v}: {'TUTTO PASSA' if tutto else 'non passa'}")

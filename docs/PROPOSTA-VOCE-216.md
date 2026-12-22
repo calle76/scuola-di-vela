@@ -290,7 +290,23 @@ Le fasce di B4 comprendono lo zero. Quelle di B1 sono larghe quanto le sue, e in
 - **E2:** gli urti sotto 0,3 m/s passano da 81 a 1002 nella Deriva e da 86 a 1309 nel Fiocco. Frenano anche le barche con la precedenza, e quelle ferme vengono colpite dalle altre.
 
 **Variante subito (regola «riprovare, non parcheggiare»; scritta prima del giro):**
-- **E3:** frena (vela mollata, nessuna virata) **solo chi deve cedere, e solo se l'altra barca gli sta davanti** (entro 100° dalla prua, ipotesi nostra). Chi ha la precedenza continua dritto.
+- **E3:** frena (vela mollata, nessuna virata) **solo chi deve cedere, e solo se l'altra barca gli sta davanti** (entro 100° dalla prua, ipotesi nostra). Chi ha la precedenza non è toccato: tiene la rotta e si scansa all'ultimo come già fa la guida (regola 14: `cedeAvv1b`, entro 1,5 lunghezze; correzione del 22 dicembre, avevo scritto «continua dritto» senza controllare). Due anteprime fermate per questo errore e rilanciate col via di Ale (run 51075504005 ed E4 51075527124, 10 semi).
 - **E4:** E3 più l'aiuto, sempre solo su chi cede.
 
 Soglie e guardie come E1 ed E2 (§9). Il riferimento si riusa da questo giro, perché le regate sono deterministiche.
+
+### 9.2 Anteprime di E3 ed E4 (10 semi, 30 regate da 24 barche per barca: solo indicazione) e passo F
+
+| Contatti fra rivali | Deriva | Fiocco |
+| --- | --- | --- |
+| E3 (frena solo chi cede) | −2% [−13, +12] | +7% [−11, +27] |
+| E4 (E3 + aiuto, tau 1 s) | +6% [−7, +22] | +15% [−5, +37] |
+
+- **E3 non cambia niente.** La guida di oggi fa già frenare chi cede (`frena214`), quindi una frenata d'emergenza in più non aggiunge nulla.
+- **E4 peggiora in acqua libera** (+39% e +116%). L'aiuto con tau 1 s è troppo forte: le barche si fermano (138 e 150 rivali fermi dopo il via contro 0) e vengono colpite.
+
+**Passo F (chiarimento di Ale, scritto prima del giro):**
+- **Nessun innesco nuovo.** Il gioco rende più efficace solo la frenata che il rivale fa già quando cede: `frena214` dopo il via, `ferma114` nell'attesa.
+- **Due potenze:** tau **4 s** (poco, quella che Ale spera) e **2 s**.
+- **Soglie:** contatti fra rivali −30% sull'estremo della fascia; guardie come §9.
+- **Prima anteprima:** 10 semi, come per E3 ed E4.
