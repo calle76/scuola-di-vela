@@ -9,7 +9,7 @@
 #   ceDa  da quanti secondi il colpevole cedeva proprio all'altra barca (cedeDa di cedeAvv1b; null se non le cedeva o se cede con cede214)
 # Passo B (§7): --var b1,b2,b3 aggiunge per ogni caso le copie con le varianti (0 = senza), stessi semi; righe con "var".
 #   b1: prima del via (leg 0, t < 0) il filtro della previsione di cedeAvv1b passa da 2 a R_ATT = 3 lunghezze (ipotesi nostra)
-#   b2: in ARRIVO e ATTESA chi cede usa cede214 (guida vhsoy, lettere hsoy) e frena114 si toglie; b3 = b1 + b2
+#   b2: in ARRIVO e ATTESA chi cede usa cede214 (guida vhsoy, lettere hsoy) e frena114 si toglie; b3 = b1 + b2; b4 = b2 solo fino a -60 s (poi frena114)
 # Uso: misura_216.py --semi 216001-216010 [--casi 6vhsoy] [--barche deriva,fiocco] [--vento 6,10,14] [--senza-a1] [--var b1,b2,b3] [--prep 180]     lettore: leggi_216.py
 import asyncio, importlib.util, json, os, pathlib, shutil, sys
 QUI = pathlib.Path(__file__).resolve().parent; ROOT = QUI.parents[1]
@@ -62,18 +62,20 @@ def variante(d, v, caso):
         s = s.replace(a, b)
     if v in ("b1", "b3"):
         c("(Math.hypot(rx + wx * t, ry + wy * t) > 2 * L && !(o === b.cedeA && t > 0))", "(Math.hypot(rx + wx * t, ry + wy * t) > (b.leg === 0 && R.t < 0 ? 3 : 2) * L && !(o === b.cedeA && t > 0)) /* voce 216 B1: R_ATT = 3 lunghezze prima del via */")
-    if v in ("b2", "b3"):
+    if v in ("b2", "b3", "b4"):
         if CHIAMA not in s: s = m210.sys.modules["copia"].v214(s, "vhsoy"); prima = True   # 6q: la funzione cede214 entra, ma si usa solo prima del via
         else: prima = False
-        c(CHIAMA, ("(b.leg === 0 && R.t < 0 && (st === 'arrivo' || st === 'attesa')" if prima else "((R.t >= 0 || (b.leg === 0 && (st === 'arrivo' || st === 'attesa')))") + " && b.fin === null && !b.stacca && b.gCum == null ? cede214 : cedeAvv1b)(b, desired, twd, side, ai) /* voce 216 B2 */")
-        c('fr = V114S && st === "attesa" && R.t < 0', 'fr = false && V114S && st === "attesa" && R.t < 0')   # voce 216 B2: frena114 tolto
+        fino = "-60" if v == "b4" else "0"   # b4: cede214 solo fino a -60 s, poi torna frena114 (15 s per rimettersi al posto prima dell'avvicinamento a -45 s; ipotesi nostra)
+        c(CHIAMA, (f"(b.leg === 0 && R.t < {fino} && (st === 'arrivo' || st === 'attesa')" if prima else f"((R.t >= 0 || (b.leg === 0 && R.t < {fino} && (st === 'arrivo' || st === 'attesa')))") + " && b.fin === null && !b.stacca && b.gCum == null ? cede214 : cedeAvv1b)(b, desired, twd, side, ai) /* voce 216 B2/B4 */")
+        c('fr = V114S && st === "attesa" && R.t < 0', f'fr = R.t >= {fino} && V114S && st === "attesa" && R.t < 0')   # voce 216 B2: frena114 tolto (b4: solo fino a -60 s)
     f.write_text(s, encoding="utf8")
 
 async def corri(a, z):
     from playwright.async_api import async_playwright
     venti = [int(v) for v in arg("--vento", "6,10,14").split(",")]; barche = arg("--barche", "deriva,fiocco").split(","); casi = arg("--casi", "6vhsoy").split(",")
     a1 = "--senza-a1" not in sys.argv; D = {}
-    VAR = ["0"] + [v for v in (arg("--var") or "").split(",") if v]; casi = [k + ("" if v == "0" else ":" + v) for k in casi for v in VAR]
+    VAR = ([] if "--senza-zero" in sys.argv else ["0"]) + [v for v in (arg("--var") or "").split(",") if v]   # --senza-zero: il riferimento c'e' gia' (regate deterministiche)
+    casi = [k + ("" if v == "0" else ":" + v) for k in casi for v in VAR]
     for k in casi:
         base, _, v = k.partition(":"); D[k] = m210.fai(base); aggiungi(D[k])
         if v: variante(D[k], v, base)
