@@ -254,3 +254,10 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Giro 51262076647** (90 regate per variante), dopo i primi 60 s: `ad` 322 → 132 (**−59%**), scuffie 11 → 12; ma colpe del pilota 43 → 48 (+11,6%, limite 10%): **a rigore non passa**. `t` (strambata): regola 10 in poppa −81%, ma scuffie 11 → 26: **bocciata**. `adt`: scuffie 11 → 19: **bocciata**.
 - **Tre contatti su quattro rimasti sono prima del via** (550 su 728). Variante `e`: i pezzi prima del via del Fiocco (voci 216 B4 e 218 P) anche alla Deriva, senza l'aiuto alla frenata.
 - **Anteprima:** semi mai guardati 219801-219830, venti 6, 10 e 14, `srqvck`, `srqvckadl`, `srqvckadle`. `e` passa se i contatti prima del via calano almeno del 25% contro `srqvckadl`, con le guardie di partenza del §9.8 e scuffie al più +5; `adl` passa con le soglie del §9.19.
+
+### 9.26 Quante barche: esito della regola del §9.23
+- **Riferimento a 6 barche** (giro 51269019831, 90 regate per barca, guida di oggi), contatti fra rivali per rivale a regata: Fiocco 0,311 (limite 0,467), Deriva 0,347 (limite 0,520).
+- **Fiocco** (giro 51267934649, 90 regate per numero, stessi semi, `srqvckan`): 24 barche **0,140**, 20 0,140, 18 0,113, 16 0,114. **A 24 è pulita: resta 24.** Dopo il via 0,076 contro 0,104 delle 6 barche; prima del via 0,064 contro 0,207.
+- Scendere a 20 non toglie contatti in tutto (−0,2% [−17, +19]): meno dopo il via (−28%), di più prima (+33%).
+- **Limite:** misurata con «sempre avanti» prima del rimedio `l`, che non è nel gioco: da ricontrollare col codice che entra. La sola 1.4.67 (giro 51255702038, altri semi) sta a 1333 / 300 / 23 = 0,193, sotto il limite anche lei. La misura non dice nulla dei contatti col giocatore.
+- **Deriva a 24, solo indicazione** (giro 51262076647, altri semi): `ad` 728 / 90 / 23 = 0,352, sotto 0,520. Si decide col codice definitivo sugli stessi semi 219701-219730.
