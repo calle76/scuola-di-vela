@@ -181,3 +181,6 @@ File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati
 
 **Domanda nuova (14 dic 2026, allenamento col vento scelto; da mettere nella prossima pagina per il velista):**
 - C5 Col vento da terra leggero (6-8 nodi) le raffiche sono forti come col vento da terra medio, o con poco vento le raffiche da terra sono deboli anche loro? (Nel gioco «terra» ha raffiche più forti del 20% a ogni forza: ipotesi nostra.)
+
+**Domanda nuova (23 dic 2026, voce 218; da mettere nella prossima pagina per il velista):**
+- C6 In poppa, mure a sinistra, arriva una barca mure a dritta che ha la precedenza: di solito si stramba per lasciarla passare, si orza, o si rallenta? Da che cosa dipende?

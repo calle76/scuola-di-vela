@@ -6,6 +6,23 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.67 — Fiocco con 24 barche: i rivali strambano per cedere, e non virano addosso prima del via (voce 218, 23 dicembre 2026)
+
+Ale: «Si vai avanti con tutti i pezzi e le prove». Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**.
+
+- **Strambata (S):** in poppa chi doveva cedere poteva solo orzare, spesso verso l'altra barca: in 75 contatti su 110 non aveva nessuna scelta buona. Ora può anche strambare, se così lascia strada davvero. Mai a meno di 40 m dalla boa o dall'arrivo; dopo la strambata dà prima spazio alla barca a cui cedeva (regola 15).
+- **Prima del via (P):** se virando passerebbe a meno di 2 lunghezze da qualcuno, il rivale tiene il bordo, al più 6 s. Da 45 a 15 s dal via, chi si avvicina alla linea guarda tutte le barche vicine.
+- **Conferma** (giro Misura 51228281465, semi mai guardati 218901-219000, 300 regate per variante, 3 minuti di preparazione, soglie scritte prima): contatti fra rivali **−25,7%** [−31,5, −19,3], da 5,8 a 4,3 a regata; regola 10 in poppa −73%, ultimo minuto −39%. Col pilota −15% (non dimostrato). Zig-zag −9,5%, arrivo −1,2%.
+- **Guardie:** passano tutte, ma una **esattamente al limite**: il pilota che parte entro 15 s scende da 47,7% a 44,7% (−3,0 punti, limite −3). Regate con boe sbagliate 100 → 110 e scuffie 3 → 7: dentro il rumore, da tenere d'occhio.
+- **Vicino alle boe non cambia niente** (483 → 478): è il pezzo che resta.
+- **Il resto è identico al bit** (giro 51251572696): Deriva 24 e Fiocco 6 e 16 «guardano tutte», Fiocco 24 «di oggi», 48 regate su 48; nel caso acceso 12 su 12 diverse, e uguali al codice misurato (giro 51251584402, 12 su 12). Collaudo della flotta verde in Chromium e Firefox (giro 51251683175). Il giro completo dei collaudi non è ancora stato lanciato: si fa a fine blocco.
+- Eccezione dichiarata: nell'anteprima il pezzo P non passava a rigore (contatti prima del via +10,1% contro la versione senza correzioni, limite 10%); è andato lo stesso alla conferma, con la regola di scelta scritta prima (`docs/PROPOSTA-VOCE-218.md` §9.13).
+- cambia al bit rispetto alla v1.4.57: coach
+- cambia al bit rispetto alla v1.4.38: regole_15_16
+- cambia al bit rispetto alla v1.4.38: regola18
+- cambia al bit rispetto alla v1.4.17: freccia
+- cambia al bit rispetto alla v1.4.60: storico_rivali
+
 ## 1.4.66 — Fiocco con 24 barche: meno scontri fra i rivali (voce 216, 22 dicembre 2026)
 
 Ale: «metti le patch nel gioco». Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**; tutto il resto resta uguale.
