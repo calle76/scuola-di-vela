@@ -201,3 +201,9 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Dichiarato:** la copia conosce il prossimo salto di vento e la durata delle raffiche già in acqua. Del giocatore niente di nascosto.
 - **Prova 1, risultato:** `srqa` contro `srq`, semi mai guardati 219201-219230, stesse soglie del §9.15.
 - **Prova 2, identità:** variante `m` (la copia gira, la mossa non si applica) contro `srq`, semi 219231-219236, 18 regate intere: **18 su 18 identiche**, altrimenti ci si ferma.
+
+### 9.17 Conferma finale: entra `srqvck` (1.4.67)
+- **Giro 51228281465** (semi 218901-219000, 1.200 regate). `srq` contro la 1.4.66: contatti −15,6% [−20, −11], regola 10 in poppa −76,5%, guardie a posto: **S passa**.
+- **`srqvck` contro `srq`:** contatti prima del via 692 → 465 (−33%; ultimo minuto [−48, −29], prima di −60 s [−35, −2]). Guardie: il pilota entro 15 s fa **−3,0 punti, esattamente il limite**; le altre passano. Per la regola del §9.13 **entra**. `srqvc` avrebbe fatto −26%, con il pilota a −1,7.
+- Tutto insieme contro la 1.4.66: **−25,7%** [−31,5, −19,3]. Le boe non cambiano (483 → 478).
+- **Copia fantasma, identità** (giro 51243033403): con la copia che gira e le mosse non applicate, 18 regate intere su 18 identiche.
