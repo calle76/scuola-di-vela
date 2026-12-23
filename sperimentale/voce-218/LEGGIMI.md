@@ -6,3 +6,12 @@ Cinematica soltanto, **non il motore del gioco**: indicano, non misurano. Conclu
 - `robot_sim2.js`: poppa, 23 barche, guida reattiva contro piani prenotati.
 - `gioco_toy2.js`: «regista» unico contro guida singola.
 - `vela_d.js`: incroci già in rotta d'urto, con e senza cambio di mure.
+
+## Giri in corso il 23 dicembre 2026 e come si leggono
+Scaricare i pezzi (`gh run download ID -p 'misura-gioco-*' -D CARTELLA`), unirli in un file solo, poi:
+- **51277307164**, rimedio `l` sul Fiocco (§9.24): `leggi_218.py --rif srqvck FILE`; conta «contatti col pilota». L'ultimo campo di «x» dice da quanti secondi ciascuna barca aveva una mossa (999 = mai).
+- **51277321007**, Deriva (§9.25): `leggi_218.py --rif srqvck FILE` e `--rif srqvckadl FILE`.
+- **51267934649** (Fiocco 24, 20, 18, 16) e **51269019831** (6 barche, Fiocco e Deriva): `leggi_barche.py FILE1.txt FILE2.txt` (§9.22-§9.23). Il primo ha tutti i pezzi accesi con «sempre avanti» di prima del rimedio.
+
+Lettere delle varianti: s r q strambata, v c k prima del via (`srqvck` = 1.4.67), a «sempre avanti», l niente mosse vicino al giocatore, m copia muta, d «sempre avanti» alla Deriva, t strambata alla Deriva, e pezzi prima del via alla Deriva, n qualunque numero di barche.
+Patch: `v1.4.67.patch` (pubblicata), `g.patch` (prototipo di oggi, sulla 1.4.67). Le altre sono superate.

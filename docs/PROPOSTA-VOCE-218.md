@@ -247,7 +247,7 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Dove:** alla boa 54 → 82; per regola 16 6 → 21, regola 10 51 → 75; colpa del rivale 44 → 65, del pilota 49 → 62.
 - **Ipotesi:** la mossa si interrompe a 30 m dal giocatore e il rivale torna sulla sua rotta cambiando prua vicino a lui.
 - **Rimedio `l`:** niente mosse a un rivale con il giocatore entro 60 m; si scarta la mossa che nella copia lo porta entro 30 m dal giocatore.
-- **Il giro 51262787959 (§9.21) è stato fermato** a 24 regate a coppie: misurava il codice che si sta cambiando. Parziale, non usato per decidere: col pilota 17 → 13.
+- **Il giro 51262787959 (§9.21) è stato fermato**: misurava il codice che si sta cambiando. Aveva finito 73 regate a coppie: contatti fra rivali −21%, alla boa −51%, col pilota 39 → 37. L'aumento del 19% lì non si vede, ma sono poche regate: non lo smentisce e non si usa per decidere.
 - **Scelta:** Fiocco, semi già visti 219301-219360, `srqvck`, `srqvcka`, `srqvckal` (`g.patch`), registrando se il rivale aveva una mossa negli ultimi secondi. `l` va avanti se i contatti col pilota sono al più +10% e quelli fra rivali dopo i primi 60 s calano almeno del 40%. Poi conferma su 100 semi **mai guardati**, dove la guardia sul pilota decide.
 
 ### 9.25 Deriva: risultato a 24 barche, e i pezzi prima del via (soglie scritte prima)
