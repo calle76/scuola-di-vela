@@ -235,3 +235,9 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Metro:** contatti fra rivali **per rivale** a regata. In tutto calerebbero comunque, perché le barche sono meno.
 - **Salto significativo:** almeno −25% per rivale contro 24 barche, con la fascia al 95% tutta sotto zero. Se 20 lo fa, si propone 20. Se lo fanno solo 18 o 16, lo si dice ad Ale coi numeri.
 - **Da sapere:** oggi nel menù ci sono 16 e 24, non 18 e 20: andrebbero aggiunti. I pezzi della 1.4.66 e 1.4.67 nel gioco sono accesi solo a 24: per un altro numero serve la conferma a quel numero.
+
+### 9.23 Regola aggiornata: il numero più alto che resta pulito, per tutte e due le barche (Ale, 23 dic; scritto prima di leggere le misure del §9.22)
+- Ale: «Da 6 è già un salto enorme 18 barche… vorrei avere per entrambe le barche il numero più alto». Quindi si parte da 24 e si scende **solo se serve**, un gradino alla volta: 24, 20, 18, 16.
+- **Pulita** (scelta nostra): contatti fra rivali per rivale a regata al più **1,5 volte** quelli delle regate a 6 barche con la guida di oggi, stessi semi e venti. Vale il numero più alto che ci sta; se nessuno ci sta, si portano i numeri ad Ale.
+- Il salto del 25% del §9.22 resta come informazione, non decide più.
+- **Riferimento a 6 barche:** semi 219701-219730, venti 6, 10 e 14, Fiocco e Deriva, guida di oggi.
