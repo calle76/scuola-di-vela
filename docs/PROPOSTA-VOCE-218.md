@@ -156,3 +156,10 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Tornare indietro** (giro 51209480240, 72 contatti in 30 regate, replica identica 72 su 72): risolti muovendo solo chi ha la colpa 100% a 10 e 15 s, 97% a 6 s. **Quasi ogni mossa va bene** (una singola dall'86 al 95%): i contatti sono coincidenze fragili. Ma lì il futuro era noto alla perfezione.
 - **Prova onesta (`avanti.py`):** in regata intera, da 12 s dopo il via, ogni 2 s si corre 10 s avanti a passo grosso (1/20 s); giocatore previsto dritto, raffiche future non note; se due rivali si toccherebbero si cambia la mossa di uno (prima chi ha la colpa: ±20°, frenata, ±40°, per 5 s). Semi 218601-218610, venti 6, 10 e 14, con e senza.
 - **Buona se:** contatti fra rivali dopo i 12 s almeno −40% (stima); arrivo non oltre +2%; zig-zag non oltre +10%; boe sbagliate senza peggioramento dimostrato. Solo dopo si guarda come farla stare nel tempo di calcolo.
+
+### 9.12 `q` entra; correzioni del pezzo P dopo il secondo revisore (scritto prima delle misure)
+- **`srq` contro `sr`** (giro 51209494927, 90 regate): contatti −2,6% [−10, +5], guardie a posto: `q` entra. Contro la 1.4.66 `srq` fa −16,5% [−23, −10].
+- **`k`:** la prua tenuta durante il rinvio è quella dell'inizio; i 6 s non ripartono finché non si cambiano mure; fuori da `cede214` non resta la sua decisione vecchia.
+- **`p`:** in avvicinamento le previsioni non superano i 4 nodi a cui la vela viene mollata.
+- **Anteprima:** semi 218801-218860, solo partenze: `srq`, `srqvc`, `srqvck`, `srqvckp`. `k` entra se non peggiora i contatti prima del via oltre il 10% rispetto a `srqvc` (è una correzione); `p` solo se fa meglio di `srqvck`. Guardie del §9.8 contro `srq`.
+- **Lasciato com'è, dichiarato:** dopo la strambata chi ha preso la precedenza può continuare a cedere più dei 5 s della regola 15 (prudente, può costare tempo).
