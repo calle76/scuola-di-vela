@@ -23,7 +23,13 @@ for v in [k for k in G if k != RIF]:
     zz = pct("zig-zag", lambda x: x["zz"] + x["zzPre"])[0]; sc = pct("scuffie", lambda x: x["sc"])[1]
     tardi = punti("oltre 30 s", lambda x: sum(t is None or t > 30 for t in x["taglio"])); e15 = punti("entro 15 s", lambda x: sum(t is not None and t <= 15 for t in x["taglio"])); ant = punti("anticipate", lambda x: x["anticipo"] or 0)
     p15 = punti("pilota entro 15 s", lambda x: x["mioT"] is not None and x["mioT"] <= 15, 1); ms = lambda g: sorted(g[k]["msPasso"] for k in com)[N // 2]; print(f"  ms per passo, mediana {ms(B):.2f} -> {ms(V):.2f}")
+    reg = None; oc = lambda q: lambda x: sum(t > q for t in ([c.get("anticipata", 0) for _, c in x["rt"]] if "rt" in x else x["oc"]))   # §9.36: rivali dalla parte sbagliata per piu' di q secondi (causa_via.py, fino a 90 s)
+    if "i" in v and "i" not in RIF:
+        casi = sum(oc(30)(B[k]) for k in com); r30 = pct("anticipate, fuori oltre 30 s", oc(30))[0]; a30, z30 = per(oc(30)); su30 = sorted(100 * (sum(z30[s] for s in q) / max(1, sum(a30[s] for s in q)) - 1) for q in L)[974]; r60 = pct("anticipate, fuori oltre 60 s", oc(60))[1]; pct("anticipate, fuori oltre 85 s", oc(85))
+        intere = "rt" not in V[com[0]]   # conferma (§9.36): regate intere, regole piu' larghe sul rientro e guardie del §9.34
+        reg = [("base con almeno 60 casi", casi >= 60), ("fuori oltre 30 s", r30 <= -20 and su30 < 0 if intere else r30 <= -30), ("fuori oltre 60 s non di piu'", r60 <= 0), ("contatti fra rivali", tut <= 5), ("oltre 30 s", tardi <= (.5 if intere else .3)), ("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("colpe del pilota", col <= 10)] + ([("contatti col pilota", pil <= 10), ("pilota entro 15 s", p15 >= -3), ("zig-zag", zz <= 10), ("scuffie", sc <= 10)] if intere else [])
     g = "g" in v; w = "w" in v or "o" in v
-    reg = ([("prima del via almeno -25%", pre <= -25), ("oltre 30 s al piu' +0,5", tardi <= .5)] if g else []) + ([("oltre 30 s almeno -3 punti", tardi <= -3), ("fra rivali in tutto al piu' +5%", tut <= 5)] if w else [])
-    reg += [("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("pilota entro 15 s", p15 >= -3), ("contatti col pilota", pil <= 10), ("colpe del pilota", col <= 10), ("zig-zag", zz <= 10), ("scuffie", sc <= 5)]
+    if reg is None:
+        reg = ([("prima del via almeno -25%", pre <= -25), ("oltre 30 s al piu' +0,5", tardi <= .5)] if g else []) + ([("oltre 30 s almeno -3 punti", tardi <= -3), ("fra rivali in tutto al piu' +5%", tut <= 5)] if w else [])
+        reg += [("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("pilota entro 15 s", p15 >= -3), ("contatti col pilota", pil <= 10), ("colpe del pilota", col <= 10), ("zig-zag", zz <= 10), ("scuffie", sc <= 5)]
     print("  " + ("PASSA" if all(o for _, o in reg) else "NON PASSA: " + ", ".join(q for q, o in reg if not o)))
