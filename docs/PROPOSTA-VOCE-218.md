@@ -229,3 +229,9 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Corretto (`f.patch`):** la mossa finisce anche per chi si sta allontanando dopo un contatto o fa i giri di penalità; il freno ha due soglie (si ferma sopra 25 ms, riparte sotto 20); un errore nella copia si vede nella console.
 - **Dichiarato:** vicino all'angolo morto la prua annunciata può essere più stretta di quella tenuta; sotto circa 40 fotogrammi al secondo l'aiuto non c'è; il pilota delle misure annuncia la sua rotta ai rivali, una persona no.
 - **La conferma del §9.18 vale per il codice di prima.** Quella che decide è questa: semi mai guardati **219601-219700**, venti 6, 10 e 14, `srqvcka` con `f.patch` contro `srqvck`, stesse soglie del §9.18.
+
+### 9.22 Quante barche col Fiocco: 24, 20, 18 o 16? (Ale, 23 dic: «se con 20 c'è un salto significativo scegliamo 20»; scritto prima delle misure)
+- **Prova:** tutti i pezzi accesi a ogni numero di barche (`srqvckan`, `f.patch`), semi mai guardati 219701-219730, venti 6, 10 e 14, regate intere, stessi semi per tutti.
+- **Metro:** contatti fra rivali **per rivale** a regata. In tutto calerebbero comunque, perché le barche sono meno.
+- **Salto significativo:** almeno −25% per rivale contro 24 barche, con la fascia al 95% tutta sotto zero. Se 20 lo fa, si propone 20. Se lo fanno solo 18 o 16, lo si dice ad Ale coi numeri.
+- **Da sapere:** oggi nel menù ci sono 16 e 24, non 18 e 20: andrebbero aggiunti. I pezzi della 1.4.66 e 1.4.67 nel gioco sono accesi solo a 24: per un altro numero serve la conferma a quel numero.

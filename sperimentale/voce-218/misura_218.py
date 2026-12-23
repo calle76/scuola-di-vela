@@ -33,6 +33,8 @@ def copia(v):
     c(a, "    { const L8 = b.lg218 = b.lg218 || []; L8.push([R.t, ok.filter(c => !c.str).length, ok.filter(c => c.str).length, sc.str ? 1 : 0, sc.fr ? 1 : 0]); while (R.t - L8[0][0] > 12) L8.shift(); }\n" + a)
     a = "R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty),"
     c(a, "R.contLog[R.contLog.length - 1], { x218: [+R.t.toFixed(1), i, j, cc.regola, Math.max(A.leg, B.leg), Math.round(Math.min(999, ...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 999; }))), R.boats.indexOf(guilty), [A, B].map(x => x.st114 || null), [A, B].map(x => x.cedeA ? R.boats.indexOf(x.cedeA) : -1), [A, B].map(x => x.virT === undefined ? 99 : Math.min(99, Math.round(R.t - x.virT))), [A, B].map(x => +x.S.u.toFixed(1)), [A, B].map(x => Math.round(norm180(windOf(x) - x.S.h))), ((guilty && guilty.lg218) || []).map(q => [+(R.t - q[0]).toFixed(1), ...q.slice(1)])], g: R.boats.indexOf(guilty),")
+    if "n" in v:   # n: i pezzi valgono con qualunque numero di barche, non solo 24
+        assert s.count("R.boats.length === N216") == 2; s = s.replace("R.boats.length === N216", "R.boats.length >= 6")
     if "t" in v: c("DER_S218 = false", "DER_S218 = true")   # t: la strambata (s, r, q) anche alla Deriva
     f.write_text(s, encoding="utf8")
     g = d / "js/fantasmi.js"
