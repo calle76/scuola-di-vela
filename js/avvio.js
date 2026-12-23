@@ -23,6 +23,32 @@
     sesTick(dt);
     panelT -= dt; if (panelT <= 0){ panel(); panelT = 0.1; }
   }
+  // ---- preferenze salvate (1.4.70, oss. 193, Ale: «devo sempre reimpostare») ----
+  /* Impostazioni (⚙), preparazione delle regate, scelte dell'allenamento: si salvano a ogni cambio e tornano riaprendo la pagina. Restano fuori la scotta automatica (accesa
+     senza accorgersene toglierebbe i record), il livello degli avversari (deciderebbe in silenzio anche tornei e stagioni nuovi), il vento della navigazione libera e i rivali scelti per nome. Con #collaudo e #lab non si legge e non si scrive: si parte dai valori di sempre */
+  const PREF_KEY = "scuolaVelaPreferenze", PREF_SI = !LAB && location.hash !== "#collaudo";
+  const PREF_CASELLE = { showHint: "hint", showArrows: "arrows", showCono: "cono", showZona: "zona", showCoachReg: "coachReg", showDead: "dead", showSem: "sem", allInstr: "allInstr", showGhost: "ghost" };
+  const PREF_ELENCHI = { laySel: "layline", scarsoSel: "scarso", cdSel: "countdown" }, PREF_TASTI = { helmMode: "helm", viewMode: "view" };
+  const PREF_OPT = [...Object.values(PREF_CASELLE), ...Object.values(PREF_ELENCHI), ...Object.values(PREF_TASTI), "autoCenter", "autoCenterComp"], PREF_ALL = ["tri", "giri", "sei", "n", "guida", "vento", "giorn"];
+  const prefTesto = () => JSON.stringify({ opt: Object.fromEntries(PREF_OPT.map(k => [k, opt[k]])), all: Object.fromEntries(PREF_ALL.map(k => [k, allSel[k]])) });
+  function prefLeggi(){ /* ogni valore si controlla da solo: uno sconosciuto (versione vecchia, file rovinato) resta quello di sempre */
+    let p = null; try { p = JSON.parse(MEMORIA.getItem(PREF_KEY)); } catch(e){}
+    if (!p || typeof p !== "object") return;
+    const o = p.opt || {}, a = p.all || {}, bool = v => typeof v === "boolean";
+    for (const [id, k] of Object.entries(PREF_CASELLE)) if (bool(o[k])) $(id).checked = opt[k] = o[k];
+    for (const k of ["autoCenter", "autoCenterComp"]) if (bool(o[k])) opt[k] = o[k];
+    $("autoCenter").checked = opt[centerKey()];
+    for (const [id, k] of Object.entries(PREF_ELENCHI)) if ([...$(id).options].some(x => x.value === String(o[k]))){ $(id).value = String(o[k]); opt[k] = typeof opt[k] === "number" ? +o[k] : o[k]; }
+    for (const [id, k] of Object.entries(PREF_TASTI)){ const b = [...$(id).querySelectorAll("button")]; if (b.some(x => x.dataset.v === o[k])){ opt[k] = o[k]; b.forEach(x => x.setAttribute("aria-pressed", x.dataset.v === o[k])); } }
+    for (const k of ["tri", "giri", "sei"]) if (bool(a[k])) allSel[k] = a[k];
+    for (const [k, , L] of ALL_SCELTE2) if (L.some(([v]) => v === a[k])) allSel[k] = a[k];
+    if (allSel.vento === "leggero" && allSel.giorn === "mare") allSel.giorn = "caso"; /* combinazione che non esiste (allNo) */
+  }
+  if (PREF_SI) prefLeggi();
+  let prefUlt = prefTesto(); /* si scrive solo se qualcosa e' cambiato */
+  function prefSalva(){ if (!PREF_SI) return; const t = prefTesto(); if (t === prefUlt) return; prefUlt = t; try { MEMORIA.setItem(PREF_KEY, t); } catch(e){} }
+  for (const ev of ["change", "click"]) document.addEventListener(ev, prefSalva); /* dopo i gestori dei singoli comandi */
+  addEventListener("pagehide", prefSalva);
   env.twd = 0; freshState(0, 0, 90, 0.4);
   addEventListener("beforeunload", () => { if (mode === "race") torProvv(); }); // 1.3.53: il ritiro provvisorio, scritto prima della simulazione di pagehide
   addEventListener("pagehide", () => { if (mode === "race") torEsci(); }); // 1.0.50: pagina chiusa o ricaricata a metà regata del torneo = ritiro

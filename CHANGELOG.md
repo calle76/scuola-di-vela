@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.70 — Le preferenze restano salvate (oss. 193, 23 dicembre 2026)
+
+Richiesta di Ale: «devo sempre reimpostare». Fino alla 1.4.69 ricaricando la pagina ogni scelta tornava al valore di fabbrica; per questo il 23 dicembre due partenze sono state giocate con la guida «di oggi» credendo di avere «guardano tutte».
+
+- **Si salvano** (a ogni cambio, nel browser): tutte le caselle delle impostazioni, comprese fantasma e layline, scarso e buono, frecce della barra, vista, barra al centro; preparazione delle regate; percorso, penalità, numero di barche, guida dei rivali, vento e giornata dell'allenamento.
+- **Restano fuori:** la scotta automatica (accesa senza accorgersene toglierebbe i record), il livello degli avversari (deciderebbe in silenzio anche le stagioni nuove), il vento della navigazione libera, la registrazione fuori dalle regate e i rivali scelti per nome.
+- La versione di prova e il gioco pubblico hanno preferenze separate, come i salvataggi. Un valore sconosciuto si ignora. Con `#collaudo` e `#lab` si parte sempre dai valori di fabbrica.
+- **Da sapere:** «guardano tutte», vento o giornata scelti tolgono il record dell'allenamento finché non si rimettono «di oggi» e «a caso» (il riquadro lo dice): ora restano scelti anche dopo aver ricaricato. Chi ha già usato la versione di prova sceglie le preferenze lì una volta.
+- **Collaudi:** nuovo `tests/collaudo_preferenze.py`; `collaudo_ricarica.py` aggiornato (pretendeva che le scelte si perdessero).
+
 ## 1.4.69 — Deriva con 24 barche: i rivali si scansano prima; «guardano avanti» anche sui computer meno veloci (voce 218, 23 dicembre 2026)
 
 Cambia l'allenamento con **24 barche e guida «guardano tutte (prova)»**.

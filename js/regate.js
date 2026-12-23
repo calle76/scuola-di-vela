@@ -2727,7 +2727,7 @@
   }
   // ---- allenamento (1.3.51, voce 36, docs/PROPOSTA-ALLENAMENTO.md): una regata sola, fatta come una del torneo ----
   /* Un torneo di una regata che non entra in progress.torneo: stesso vento, cono, regole e rivali; si scelgono percorso, penalità, barche e livello. Salva solo il record del tempo per
-     percorso e barche (4 chiavi ra.…) e progress.done.ra: niente storico dei rivali, meriti, stagione o punti di Deriva. Le scelte restano finché la pagina è aperta.
+     percorso e barche (4 chiavi ra.…) e progress.done.ra: niente storico dei rivali, meriti, stagione o punti di Deriva. Dalla 1.4.70 le scelte si salvano (js/avvio.js), tranne i rivali scelti per nome.
      1.3.55 (voce 83): allSel.chi = i nomi scelti dal giocatore; i posti che restano vanno ai sorteggiati (allen.sorte) */
   let allen = null, allFio = false; /* allFio (F2.2): il riquadro aperto dal livello Fiocco, tutti con la barca a due; record a parte («rf.…»), niente progress.done.ra */
   const allSel = { tri: false, giri: false, sei: false, esp: false, chi: [], vento: "caso", giorn: "caso", n: null, guida: "oggi" }; /* n (1.4.64): barche in acqua scelte nel menu' («4»-«24»); null = come prima, 4 o 6 da «sei» */

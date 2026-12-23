@@ -147,6 +147,7 @@ TESTS=(
     "collaudo_carriera.py|py|chiaro|0||collaudo_carriera.py"
     "collaudo_libretto.py|py|chiaro|0||collaudo_libretto.py"
     "collaudo_menu_livelli.py|py|chiaro|0||collaudo_menu_livelli.py"
+    "collaudo_preferenze.py|py|chiaro|0||collaudo_preferenze.py"
     "collaudo_deriva_lezioni.py|py|chiaro|0||collaudo_deriva_lezioni.py"
     "collaudo_deriva_superata.py|py|chiaro|0||collaudo_deriva_superata.py"
     "collaudo_deriva_superata.py (regate lunghe)|py|chiaro|1||collaudo_deriva_superata.py --lungo"

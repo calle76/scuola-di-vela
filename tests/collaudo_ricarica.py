@@ -3,6 +3,7 @@
 # Il collaudo apre la pagina in una scheda nuova e legge lo stato di ogni casella e menu; in un'altra li cambia tutti, ricarica con F5 (reload) e confronta: devono essere uguali.
 # 1.2.6: «Suoni» (#suoniSel, 1.2.5) è l'unica scelta che il gioco ricorda apposta nel browser: dopo F5 deve mostrare il valore scelto prima
 # e quello in uso (suoniLiv), non quello di una pagina nuova. Gli altri controlli si confrontano con la pagina nuova come prima.
+# 1.4.70: ricordate anche le preferenze (js/avvio.js, collaudo_preferenze.py); restano come in una pagina nuova la scotta automatica, il livello degli avversari, il vento e la registrazione.
 # Uso: BROWSER=firefox python collaudo_ricarica.py [percorso di un index.html]   (senza percorso prova quello del progetto)
 import asyncio, os, pathlib, sys
 from playwright.async_api import async_playwright
@@ -14,7 +15,8 @@ PRIMA = """() => [...document.querySelectorAll('input, select')].filter(e => e.i
   return e.id; })"""
 DOPO = """() => [...document.querySelectorAll('input, select')].filter(e => e.id && e.type !== 'search').map(e => [e.id, e.type === 'checkbox' ? e.checked : e.value])"""   # lo stato di ogni controllo
 
-RICORDATI = {"suoniSel": "suoniLiv"}   # id del controllo -> variabile del gioco con il valore in uso
+RICORDATI = {"suoniSel": "suoniLiv", "laySel": "opt.layline", "scarsoSel": "opt.scarso", "cdSel": "String(opt.countdown)", "autoCenter": "opt[centerKey()]",
+    **{i: "opt." + k for i, k in {"showHint": "hint", "showArrows": "arrows", "showCono": "cono", "showZona": "zona", "showCoachReg": "coachReg", "showDead": "dead", "showSem": "sem", "allInstr": "allInstr", "showGhost": "ghost"}.items()}}   # id del controllo -> variabile del gioco con il valore in uso
 
 async def main():
     async with async_playwright() as p:
