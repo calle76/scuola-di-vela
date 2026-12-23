@@ -163,3 +163,18 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **`p`:** in avvicinamento le previsioni non superano i 4 nodi a cui la vela viene mollata.
 - **Anteprima:** semi 218801-218860, solo partenze: `srq`, `srqvc`, `srqvck`, `srqvckp`. `k` entra se non peggiora i contatti prima del via oltre il 10% rispetto a `srqvc` (è una correzione); `p` solo se fa meglio di `srqvck`. Guardie del §9.8 contro `srq`.
 - **Lasciato com'è, dichiarato:** dopo la strambata chi ha preso la precedenza può continuare a cedere più dei 5 s della regola 15 (prudente, può costare tempo).
+
+### 9.13 Risultati di `k` e di «sempre avanti», e conferma finale (regola scritta prima di lanciarla)
+- **Pezzo P** (giro 51223160108, 180 partenze per variante), contatti prima del via:
+
+| variante | contatti prima del via | esito a rigore |
+|---|---|---|
+| `srq` | 466 | riferimento |
+| `srqvc` | 287 (−38%) | **non passa**: pilota entro 15 s −4,4 punti (limite −3) |
+| `srqvck` | 316 (−32%) | guardie a posto, ma +10,1% contro `srqvc` (limite 10%): **fuori di un soffio** |
+| `srqvckp` | 324 | non meglio di `srqvck`: **`p` scartata** |
+
+- **Eccezione dichiarata:** nessuna delle due passa a rigore. Le differenze stanno nel rumore (fascia di `k` da −5% a +28% sul totale), quindi si decide sulla conferma, non qui.
+- **Conferma:** semi mai guardati 218901-219000, venti 6, 10 e 14, regate intere, varianti `0`, `srq`, `srqvc`, `srqvck`. Regola: `srq` entra se passa i criteri del §9.2 contro `0`. `srqvck` entra al suo posto se contro `srq` fa almeno −25% prima del via (estremo della fascia sotto zero) e passa le guardie del §9.8 e del §9.2; se non passa, si guarda `srqvc` con la stessa regola; se no resta `srq`.
+- **«Sempre avanti»** (giro 51220330713, 30 regate a coppie): contatti fra rivali da 12 s in poi 60 → 6, **−90%** [−98, −80]; alle boe 40 → 3; zig-zag +1,2%, arrivo +0,7%, boe sbagliate 8 regate e 8. **Tutte le soglie passano.** Trova in media 4,8 contatti a regata e ne risolve 4,6.
+- **Il costo:** sul PC di Ale 10 s avanti costano circa 1 s di calcolo e lo stato circa 150 ms: così com'è, ogni 2 s, la pagina andrebbe a scatti. Il peso dello stato è quasi tutto moviola e rotta (70 mila oggetti su 82 mila).
