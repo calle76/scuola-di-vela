@@ -241,3 +241,16 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Pulita** (scelta nostra): contatti fra rivali per rivale a regata al più **1,5 volte** quelli delle regate a 6 barche con la guida di oggi, stessi semi e venti. Vale il numero più alto che ci sta; se nessuno ci sta, si portano i numeri ad Ale.
 - Il salto del 25% del §9.22 resta come informazione, non decide più.
 - **Riferimento a 6 barche:** semi 219701-219730, venti 6, 10 e 14, Fiocco e Deriva, guida di oggi.
+
+### 9.24 «Sempre avanti» NON passa la conferma: più contatti col giocatore (scritto prima delle misure del rimedio)
+- **Conferma del Fiocco** (giro 51255702038, 300 regate, codice `a.patch`): contatti fra rivali dopo i primi 60 s 693 → 369, −47%; alla boa −51%; in tutto −25,5% [−30, −21]. **Ma i contatti col pilota salgono da 175 a 209, +19,4% [+5, +38]: guardia fallita (limite +10%), non entra.** Colpe del pilota 96 → 109 (+13,5%). L'anteprima su 90 regate (51 → 43) non l'aveva visto.
+- **Dove:** alla boa 54 → 82; per regola 16 6 → 21, regola 10 51 → 75; colpa del rivale 44 → 65, del pilota 49 → 62.
+- **Ipotesi:** la mossa si interrompe a 30 m dal giocatore e il rivale torna sulla sua rotta cambiando prua vicino a lui.
+- **Rimedio `l`:** niente mosse a un rivale con il giocatore entro 60 m; si scarta la mossa che nella copia lo porta entro 30 m dal giocatore.
+- **Il giro 51262787959 (§9.21) è stato fermato** a 24 regate a coppie: misurava il codice che si sta cambiando. Parziale, non usato per decidere: col pilota 17 → 13.
+- **Scelta:** Fiocco, semi già visti 219301-219360, `srqvck`, `srqvcka`, `srqvckal` (`g.patch`), registrando se il rivale aveva una mossa negli ultimi secondi. `l` va avanti se i contatti col pilota sono al più +10% e quelli fra rivali dopo i primi 60 s calano almeno del 40%. Poi conferma su 100 semi **mai guardati**, dove la guardia sul pilota decide.
+
+### 9.25 Deriva: risultato a 24 barche, e i pezzi prima del via (soglie scritte prima)
+- **Giro 51262076647** (90 regate per variante), dopo i primi 60 s: `ad` 322 → 132 (**−59%**), scuffie 11 → 12; ma colpe del pilota 43 → 48 (+11,6%, limite 10%): **a rigore non passa**. `t` (strambata): regola 10 in poppa −81%, ma scuffie 11 → 26: **bocciata**. `adt`: scuffie 11 → 19: **bocciata**.
+- **Tre contatti su quattro rimasti sono prima del via** (550 su 728). Variante `e`: i pezzi prima del via del Fiocco (voci 216 B4 e 218 P) anche alla Deriva, senza l'aiuto alla frenata.
+- **Anteprima:** semi mai guardati 219801-219830, venti 6, 10 e 14, `srqvck`, `srqvckadl`, `srqvckadle`. `e` passa se i contatti prima del via calano almeno del 25% contro `srqvckadl`, con le guardie di partenza del §9.8 e scuffie al più +5; `adl` passa con le soglie del §9.19.
