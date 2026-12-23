@@ -39,8 +39,8 @@ def copia(v):
     c(a, "R.contLog[R.contLog.length - 1], { x218: [+R.t.toFixed(1), i, j, cc.regola, Math.max(A.leg, B.leg), Math.round(Math.min(999, ...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 999; }))), R.boats.indexOf(guilty), [A, B].map(x => x.st114 || null), [A, B].map(x => x.cedeA ? R.boats.indexOf(x.cedeA) : -1), [A, B].map(x => x.virT === undefined ? 99 : Math.min(99, Math.round(R.t - x.virT))), [A, B].map(x => +x.S.u.toFixed(1)), [A, B].map(x => Math.round(norm180(windOf(x) - x.S.h))), ((guilty && guilty.lg218) || []).map(q => [+(R.t - q[0]).toFixed(1), ...q.slice(1)]), [A, B].map(x => x.m218 === undefined ? 999 : Math.round(R.t - x.m218))], g: R.boats.indexOf(guilty),")
     if "n" in v:   # n: i pezzi valgono con qualunque numero di barche, non solo 24
         assert s.count("R.boats.length === N216") == 2; s = s.replace("R.boats.length === N216", "R.boats.length >= 6")
-    if "e" in v: c("DER_P218 = false", "DER_P218 = true")   # e: i pezzi prima del via anche alla Deriva
-    if "t" in v: c("DER_S218 = false", "DER_S218 = true")   # t: la strambata (s, r, q) anche alla Deriva
+    for nome, l in (("DER_P218", "e"), ("DER_S218", "t")):   # e: i pezzi prima del via anche alla Deriva; t: la strambata (s, r, q) anche alla Deriva. Scritte sempre per intero: senza la lettera sono spente anche se nel gioco sono accese
+        s, k = re.subn(rf"\b{nome} = (true|false)\b", f"{nome} = {'true' if l in v else 'false'}", s); assert k == 1 or (k == 0 and l not in v), (nome, k)
     f.write_text(s, encoding="utf8")
     g = d / "js/fantasmi.js"
     if g.exists():   # ogni costante si scrive per intero, accesa o spenta: dalla 1.4.68 AVANTI218 e' accesa nel gioco e «senza a» deve spegnerla
