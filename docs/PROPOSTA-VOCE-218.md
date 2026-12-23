@@ -180,8 +180,16 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Il costo:** sul PC di Ale 10 s avanti costano circa 1 s di calcolo e lo stato circa 150 ms: così com'è, ogni 2 s, la pagina andrebbe a scatti. Il peso dello stato è quasi tutto moviola e rotta (70 mila oggetti su 82 mila).
 
 ### 9.14 «Sempre avanti» in versione economica (scritta prima delle misure)
-- **Modo `e`:** passo 1/10 s, uno sguardo di 10 s ogni 3 s (sul PC di Ale circa il 17% del tempo di calcolo, spezzettato nei fotogrammi). La mossa parte solo quando il calcolo sarebbe davvero finito: 1,7 s per lo sguardo e 0,85 s per ogni tentativo.
+- **Modo `e`:** passo 1/10 s, uno sguardo di 10 s ogni 3 s (sul PC di Ale circa il 24% del tempo di calcolo, 7,2 ms a passo misurati, spezzettato nei fotogrammi; la prima stima, 17%, era sbagliata). La mossa parte solo quando il calcolo sarebbe davvero finito: 1,7 s per lo sguardo e 0,85 s per ogni tentativo.
 - **Modo `v`:** lo stesso, già da 170 s prima del via.
 - **Semi** mai guardati 218621-218630, venti 6, 10 e 14, base `srq`, a coppie con `no`.
 - **`e` buona se** i contatti fra rivali da 12 s in poi calano almeno del 40% e passano le guardie del §9.11. **`v` buona se** in più quelli prima del via calano almeno del 25%, le partenze anticipate non salgono oltre 2 punti, chi parte entro 15 s non scende oltre 3 punti e chi parte oltre 30 s non sale oltre 3 punti.
 - **Se passa:** si costruisce nel gioco con una copia della sola gara (10 mila oggetti), non dello stato intero.
+
+### 9.15 «Sempre avanti» costruita nel gioco, spenta (`js/fantasmi.js`, lettera `a`; soglie scritte prima delle misure)
+- **Cos'è:** una copia della sola gara avanza di 1 passo da 1/10 s a fotogramma (2 durante i tentativi), fino a 10 s avanti, ogni 3 s, da 12 s dopo il via. Senza giuria, suoni, messaggi, record e registratore. Solo Fiocco, 24 barche, «guardano tutte».
+- **Col giocatore di mezzo non aiuta:** se il primo contatto previsto è col giocatore, non si tocca niente; una mossa che ne farebbe nascere uno col giocatore si scarta.
+- **Già controllato** (seme 218601, vento 10, 45 s dopo il via, un solo caso): con la copia che gira ma senza applicare le mosse, la gara vera resta identica al bit.
+- **Tempo per fotogramma sul PC di Ale** (senza il disegno, stesso caso, due prove insieme): mediana 2,9 → 3,9 ms, 90° percentile 4 → 11 ms, 99° 9 → 18 ms.
+- **Prova:** `srqa` contro `srq`, semi mai guardati 219101-219130, venti 6, 10 e 14, regate intere. **Passa se** i contatti dopo i primi 60 s (boa, poppa, bolina e resto) calano almeno del 40%, con tutte le guardie del §9.2. Se passa: conferma su altri 100 semi, con quello che sarà entrato di P.
+- **Alleggerimento dei conti** (`sim214`, `distScafi`): si salta la distanza fra gli scafi quando non può essere il minimo; stesso risultato al bit sul caso provato.
