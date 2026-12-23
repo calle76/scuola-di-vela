@@ -2,7 +2,7 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 23 dicembre 2026 (ultima versione **1.4.71**, tag `v1.4.71`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 23 dicembre 2026 (ultima versione **1.4.72**, tag `v1.4.72`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 

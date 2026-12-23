@@ -6,6 +6,10 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.72 — Menù del Fiocco: le barche sono da 6 a 24 (23 dicembre 2026)
+
+- **Scritta corretta** (Ale): sotto «Regata contro i rivali» c'era ancora «Sei barche», ma dalla 1.4.64 se ne scelgono da 6 a 24. Solo testo, il gioco non cambia.
+
 ## 1.4.71 — Fiocco con 24 barche: i rivali guardano avanti anche prima del via (voce 218, 23 dicembre 2026)
 
 Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**. Nasce dalle osservazioni 189-191 di Ale.
