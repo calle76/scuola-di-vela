@@ -6,10 +6,7 @@
 
 ## Dove siamo
 
-- **21-22 dic, 1.4.64-65:** allenamento fino a 24 barche, «guardano tutte» (`vhsoy`); non vale per il record. Molte fuori tempo (215).
-- **22 dic, 1.4.66 (voce 216):** Fiocco con 24 barche e «guardano tutte»: guida prima del via e frenata aiutata (dichiarata nel menù, mai vicino al giocatore): contatti fra rivali **−42,5%**. Deriva non confermata, resta com'è.
-- **23 dic, 1.4.67 e 1.4.68 (voce 218), stesso caso:** strambano per cedere e prima del via non virano addosso (**−25,7%**); poi **«sempre avanti»**, idea di Ale (`js/fantasmi.js`): altri **−26,9%**, alle boe −52% (300 regate, §9.29). Si spegne sopra 30 ms a fotogramma (Ale: 21).
-- **23 dic, 1.4.69: anche la Deriva con 24 barche**, contatti fra rivali **−61,1%** (§9.31). Poi numero di barche (§9.23), giro completo e mappa.
+- **21-23 dic, 1.4.64-69 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`, si spegne sopra 30 ms a fotogramma). Contatti fra rivali: Fiocco −42,5%, −25,7% e −26,9% nelle tre versioni, Deriva −61,1%. Molte fuori tempo (215). Poi numero di barche (§9.23), giro completo e mappa.
 - **23 dic, 1.4.70:** le preferenze e le scelte dell'allenamento restano salvate (oss. 193).
 - **In corso, Fiocco prima del via (oss. 189-190, §9.32-§9.34), gioco non toccato:** cause contate; «sempre avanti» anche prima del via fa −42/−46% di contatti nelle anteprime, ma a rigore non passa (colpe del pilota 23 → 26; ritardi al limite): decide la conferma, semi 220401-220500 (`leggi_via.py` e `leggi_218.py --rif srqvcka`). **Ritardi: nessun rimedio riuscito**; resta da provare chi cede dopo il lancio (36% dei ritardi).
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso (più del doppio dei contatti per barca).
