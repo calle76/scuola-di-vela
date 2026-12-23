@@ -324,3 +324,9 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Revisore** (prima della versione): nessun difetto che blocchi. Corretti: `AV_LARGO` vale solo per la Deriva (`largo218`), lo strumento scrive sempre tutte le costanti, collaudo aggiornato. **Dichiarato:** una mossa da 20 o 40 gradi in poppa può anche far strambare; è nel codice misurato, non si cambia.
 - **Freno:** sul PC di Ale (21 ms) «sempre avanti» non ripartiva più (oss. 189). Soglie da 25/20 a **30/25 ms**, ipotesi nostre. Nelle misure (1/60 s) non cambia niente; quanto toglie a 21 ms non è misurato.
 - **Controlli prima di pubblicare** (scritti ora): codice della versione identico al misurato (Deriva `srqvckadle`, Fiocco `srqvcka`); identici alla 1.4.68 Fiocco 24 «tutte» e «di oggi», Fiocco 16 «tutte», Deriva 24 «di oggi», Deriva 16 «tutte»; collaudi della flotta e di «sempre avanti» in Chromium e Firefox.
+
+### 9.32 Contatti e ritardi prima del via nel Fiocco (oss. 189-190): prima la causa (scritto prima di contare)
+- **Misura:** `causa_via.py`, codice della 1.4.69 (`srqvcka`), semi 219301-219360 (già visti: servono a capire, non a decidere), venti 6, 10 e 14: 180 partenze. Legge soltanto; controllo: contatti e tagli identici a `misura_218.py` sugli stessi semi.
+- **Contatti:** per ognuno una causa sola, la prima che vale: penalità o stacco in corso; cambio di mure negli ultimi 10 s; colpevole a vele mollate; cedeva proprio a quella da almeno 5 s; cedeva a un'altra; non cedeva a nessuno.
+- **Ritardi:** per chi taglia oltre 30 s, dove va il tempo dal via al taglio (cede, ferma, in moto, anticipata, giri).
+- **Regola:** il rimedio si scrive sulla causa più grossa. L'ipotesi dell'oss. 189 («cede a un'altra barca») vale solo se copre almeno un quarto dei contatti prima del via; altrimenti si lascia e si segue il conteggio.
