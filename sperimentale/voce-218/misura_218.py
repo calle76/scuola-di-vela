@@ -21,7 +21,7 @@ def copia(v):
     for x in ROOT.iterdir():
         if x.is_dir() and x.name in ("font", "fonts", "img", "immagini", "assets"): (d / x.name).symlink_to(x)
     f = d / "js/regate.js"
-    if "STR218" not in f.read_text(encoding="utf8"): subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
+    if "--patch" in ARG and "avanti218" not in f.read_text(encoding="utf8"): subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
     s = f.read_text(encoding="utf8")
     def c(a, b):
         nonlocal s
@@ -33,11 +33,13 @@ def copia(v):
     c(a, "    { const L8 = b.lg218 = b.lg218 || []; L8.push([R.t, ok.filter(c => !c.str).length, ok.filter(c => c.str).length, sc.str ? 1 : 0, sc.fr ? 1 : 0]); while (R.t - L8[0][0] > 12) L8.shift(); }\n" + a)
     a = "R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty),"
     c(a, "R.contLog[R.contLog.length - 1], { x218: [+R.t.toFixed(1), i, j, cc.regola, Math.max(A.leg, B.leg), Math.round(Math.min(999, ...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 999; }))), R.boats.indexOf(guilty), [A, B].map(x => x.st114 || null), [A, B].map(x => x.cedeA ? R.boats.indexOf(x.cedeA) : -1), [A, B].map(x => x.virT === undefined ? 99 : Math.min(99, Math.round(R.t - x.virT))), [A, B].map(x => +x.S.u.toFixed(1)), [A, B].map(x => Math.round(norm180(windOf(x) - x.S.h))), ((guilty && guilty.lg218) || []).map(q => [+(R.t - q[0]).toFixed(1), ...q.slice(1)])], g: R.boats.indexOf(guilty),")
+    if "t" in v: c("DER_S218 = false", "DER_S218 = true")   # t: la strambata (s, r, q) anche alla Deriva
     f.write_text(s, encoding="utf8")
     g = d / "js/fantasmi.js"
     if "a" in v or "m" in v:   # a: i rivali guardano avanti (AVANTI218, js/fantasmi.js); m: la copia gira ma la mossa non si applica (la gara deve restare identica)
         t = g.read_text(encoding="utf8"); assert t.count("AVANTI218 = false") == 1; t = t.replace("AVANTI218 = false", "AVANTI218 = true")
         if "m" in v: assert t.count("b.f218 = a.prova.f; a.risolti++;") == 1; t = t.replace("b.f218 = a.prova.f; a.risolti++;", "a.risolti++;")
+        if "d" in v: assert t.count("DER_A218 = false") == 1; t = t.replace("DER_A218 = false", "DER_A218 = true")   # d: con a o m, anche alla Deriva
         g.write_text(t, encoding="utf8")
     return d
 async def main():

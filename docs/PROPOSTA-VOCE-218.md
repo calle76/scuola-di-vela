@@ -213,3 +213,14 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Costruita nel gioco** (`srqa` contro `srq`, giro 51243048413, 90 regate): contatti dopo i primi 60 s 224 → 105, **−53%**; alla boa 156 → 63, −60% [−72, −41]; in tutto −24% [−31, −17]; zig-zag +0,3%, arrivo +0,2%, scuffie 0 → 2, boe sbagliate 32 → 29 regate, col pilota 51 → 43. **Passa.**
 - **Il costo si vede:** calcolo a passo 0,95 → 1,56 ms sui computer di GitHub. Sul PC di Ale, senza scheda video e col disegno (un caso solo, 14 s): fotogramma tipico Chromium 50 → 67 ms, Firefox 50 → 67 ms. Con la scheda video non è misurato. **Rimedio:** se i fotogrammi durano in media più di 25 ms la copia non parte; nelle misure (1/60 s) non cambia niente.
 - **Conferma:** semi mai guardati 219301-219400, venti 6, 10 e 14, `srqvcka` contro `srqvck`. **Entra (1.4.68) se** i contatti dopo i primi 60 s fanno almeno −40% (stima), il totale ha la fascia tutta sotto zero e passano le guardie del §9.2.
+
+### 9.19 La Deriva con 24 barche (Ale, 23 dic: «poi prova anche sulla Deriva»; soglie scritte prima delle misure)
+- **Riferimento:** la Deriva della 1.4.67, 24 barche, «guardano tutte» (guida `vhsoy`, senza aiuto alla frenata e senza i pezzi prima del via).
+- **Varianti:** `ad` «sempre avanti» (la stessa del Fiocco, in più scarta la mossa che fa scuffiare la barca), `t` la strambata per cedere, `adt` tutte e due.
+- **Anteprima:** semi mai guardati 219501-219530, venti 6, 10 e 14, regate intere, 3 minuti di preparazione.
+- **`ad` passa se** i contatti dopo i primi 60 s calano almeno del 40%; **`t` passa se** la regola 10 in poppa cala almeno del 25% e i contatti in tutto non salgono. **`adt`** va avanti al posto di `ad` solo se ha meno contatti in tutto e passa le guardie.
+- **Guardie** (§9.2), con attenzione alle **scuffie**: al più 5 in più su 90 regate, che è dove cadde il pacchetto della 216.
+- Chi passa va alla conferma su 100 semi mai guardati.
+
+### 9.20 Il freno per i computer lenti (`b.patch`)
+- La copia non parte se i fotogrammi durano in media più di 25 ms. Controllo: a 1/60 s le regate devono restare identiche a quelle della conferma del §9.18 (semi 219301-219302, 6 regate su 6).
