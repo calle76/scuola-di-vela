@@ -1,0 +1,70 @@
+diff -ru a/js/fantasmi.js b/js/fantasmi.js
+--- a/js/fantasmi.js	2026-12-23 17:43:16.122116072 +0100
++++ b/js/fantasmi.js	2026-12-23 17:43:16.150116672 +0100
+@@ -16,6 +16,7 @@
+   const AV_LARGO = true, AV_D1 = 60; /* solo Deriva (§9.31; sul Fiocco toglieva un terzo del guadagno, §9.27). m: nessuna mossa a un rivale con il giocatore entro AV_D1, ne' una mossa che nella copia lo porterebbe a meno di D_CEDE da lui */
+   const largo218 = () => AV_LARGO && !R.fiocco;
+   const avMe = (b, d) => { const o = R.boats[0]; return o.fin === null && !o.dnf && Math.hypot(o.S.x - b.S.x, o.S.y - b.S.y) <= d; };
++  const AV_PRE = true, AV_PRIMA = 10; /* §9.33, solo Fiocco: si guarda avanti anche prima del via, da AV_PRIMA s dopo l'inizio della preparazione */
+   let av218 = null;
+   // ---- la copia della gara ----
+   const AV_VUOTI = new Set(["wake", "hist", "zzH", "zzR", "contLog", "penList", "tocchi", "inv", "lg218"]); /* storie che la guida non legge: nella copia ripartono vuote */
+@@ -85,23 +86,24 @@
+   function avGuarda(dt){
+     if (!AVANTI218 || !(p216() || (DER_A218 && der218())) || R.phase === "done") { av218 = null; return; }
+     let a = av218;
+-    if (!a || a.R !== R) a = av218 = { R, prossimo: AV_DA, fase: "ferma", conti: 0, visti: 0, risolti: 0, tentativi: 0, sguardi: 0 };
++    if (!a || a.R !== R) a = av218 = { R, prossimo: AV_PRE && p216() && R.t < 0 ? R.t + AV_PRIMA : AV_DA, fase: "ferma", conti: 0, visti: 0, risolti: 0, tentativi: 0, sguardi: 0 };
+     if (a.fase === "spenta") return;
+     a.dtm = a.dtm === undefined ? dt : a.dtm + (dt - a.dtm) * Math.min(1, dt / 2);
+     a.lento = a.lento ? a.dtm > AV_VELOCE : a.dtm > AV_LENTO;
+     if (a.fase === "ferma"){ if (R.t < a.prossimo || a.lento) return;
+-      a.foto = avCopia(Object.assign(avMondo(), { seme: Math.floor(R.t * 1000) | 0 })); a.t0 = R.t; a.prossimo = R.t + AV_OGNI; a.fase = "copia"; return; }
++      a.foto = avCopia(Object.assign(avMondo(), { seme: Math.floor(R.t * 1000) | 0 })); if (AV_PRE && p216()){ const F = a.foto.R; F.fila = []; for (const b of F.boats){ if (b.viaJ === 1) b.viaJ = 0; b.glJ = 0; } } /* i conti a meta' (turni) non si copiano: nella copia ripartono */ a.t0 = R.t; a.prossimo = R.t + AV_OGNI; a.fase = "copia"; return; }
+     if (a.fase === "copia"){ a.m = avCopia(a.foto); a.prova = null; a.conti = 0; a.sguardi++; a.fase = "corre"; return; }
+     if (a.fase === "tenta"){ /* la prova dopo: la mossa comincia quando la prova sara' finita davvero */
+       const p = a.coda.shift(), da = R.t + AV_OLTRE / AV_PASSO / Math.min(AV_RITMO2, AV_MAX / dt) + 2 * dt + AV_MARG;
+       if (!p || a.lento || a.quando < da + 0.5){ a.fase = "ferma"; return; }
+-      a.m = avCopia(a.foto); a.prova = { i: p[0], boe: a.m.R.boats[p[0]].wrongMarks || 0, sc: a.m.R.boats[p[0]].S.capsized, f: avMossa(a.m.R.boats[p[0]], p[1], da, a.t0 + AV_OLTRE) }; a.m.R.boats[p[0]].f218 = Object.assign({}, a.prova.f); a.conti = 0; a.tentativi++; a.fase = "corre"; return; }
++      a.m = avCopia(a.foto); a.prova = { i: p[0], boe: a.m.R.boats[p[0]].wrongMarks || 0, ocs: a.m.R.boats[p[0]].ocs, sc: a.m.R.boats[p[0]].S.capsized, f: avMossa(a.m.R.boats[p[0]], p[1], da, a.t0 + AV_OLTRE) }; a.m.R.boats[p[0]].f218 = Object.assign({}, a.prova.f); a.conti = 0; a.tentativi++; a.fase = "corre"; return; }
+     a.conti += dt * (a.prova ? AV_RITMO2 : AV_RITMO);
+     const n = Math.min(AV_MAX, Math.floor(a.conti + 1e-9)); a.conti = Math.min(1, a.conti - n); if (!n) return;
+     const c = avDentro(a.m, () => { for (let k = 0; k < n && R.t < a.t0 + AV_OLTRE - 1e-6; k++){ const x = avPasso(AV_PASSO); if (x) return x; if (largo218() && a.prova && avMe(R.boats[a.prova.i], D_CEDE)) return { i: 0, j: a.prova.i, g: 0, t: R.t }; } return null; });
+     if (a.prova){ if (c) a.fase = "tenta";
+       else if (a.m.R.t >= a.t0 + AV_OLTRE - 1e-6){ const b = R.boats[a.prova.i]; if ((a.m.R.boats[a.prova.i].wrongMarks || 0) > a.prova.boe){ a.fase = "tenta"; return; } /* libera, ma sbaglia la boa */
+         if (!R.fiocco && !a.prova.sc && a.m.R.boats[a.prova.i].S.capsized){ a.fase = "tenta"; return; } /* Deriva: libera, ma scuffia */
++        if (AV_PRE && p216() && !a.prova.ocs && a.m.R.boats[a.prova.i].ocs){ a.fase = "tenta"; return; } /* libera, ma parte in anticipo */
+         a.fase = "ferma"; if (R.t <= a.prova.f.da && b.fin === null && !b.S.capsized){ b.f218 = a.prova.f; a.risolti++; } }
+       return; }
+     if (c){ if (c.i === 0 || c.j === 0){ a.fase = "ferma"; return; } /* col giocatore: l'aiuto non c'e' (decisione di Ale) */
+diff -ru a/js/regate.js b/js/regate.js
+--- a/js/regate.js	2026-12-23 17:43:16.122116072 +0100
++++ b/js/regate.js	2026-12-23 17:43:16.150116672 +0100
+@@ -350,7 +350,7 @@
+   }
+   function targetOf(b){
+     if (b.leg === 0 || b.ocs){
+-      if (b.ocs){ const [x, y] = fromWF(0, 20); return { x, y, kind: "line" }; }
++      if (b.ocs){ const [x, y] = fromWF(OCS_VIC && !b.me && p216() ? clamp(toWF(b.S.x, b.S.y)[0], -LINE_HALF + 10, LINE_HALF - 10) : 0, 20); return { x, y, kind: "line" }; }
+       if (!b.me && R.t >= 0){ // dopo il segnale: un punto oltre la linea, davanti alla barca
+         const bx = toWF(b.S.x, b.S.y)[0], [x, y] = fromWF(clamp(bx * 0.6, -LINE_HALF + 8, LINE_HALF - 8), -25); return { x, y, kind: "line" };
+       }
+@@ -578,7 +578,7 @@
+         b.waitX = clamp(b.startX + lat * yW, lat * yW - (LINE_HALF - 2), LINE_HALF - 2); // dentro gli estremi sia l'attesa sia il taglio
+       const far = -R.t > 45; st = b.goStart ? "partenza" : far ? "attesa" : "avvicinamento"; // l'avvicinamento comincia a 45 s dal via: più presto si aspetterebbe vicino alla linea per minuti, scivolando fuori dagli estremi
+       const [px, py] = far ? fromWF(b.waitX + lat * (yF - yW), yF) : fromWF(b.waitX, yW);
+-      if (!b.goStart && -R.t <= 30){ // quattro volte al secondo simula la propria partenza con step() e parte quando serve
++      if (!b.goStart && -R.t <= (VIA45 && p216() ? 45 : 30)){ // quattro volte al secondo simula la propria partenza con step() e parte quando serve
+         b.simT = (b.simT || 0) - dt;
+         if (b.simT <= 0 && (!conTurni() || turnoVia(b, lineAim, w, -R.t + 2))){ b.simT = 0.25; const T = conTurni() ? b.viaT : startTime(b, lineAim, w, -R.t + 2); /* 1.4.64: oltre 6 barche a turno */ // simula fin poco oltre lo zero: se non arriva in tempo, parte subito
+           if (T === null || -R.t <= T - ai.startM - (b.char === "prudente" ? 1 : 0)){
+@@ -864,6 +864,9 @@
+   /* voce 218 P: prima del via non si cambia mure addosso a un'altra barca (regole 13 e 15): se la rotta nuova passa a meno di 2 lunghezze da qualcuno si tiene il bordo, al piu' RINV218 s di fila.
+      AVV218: la guida cede214 anche in avvicinamento, fino a FINO218 s dal via */
+   const VIR218 = true, AVV218 = true, RINV218 = 6, FINO218 = -15;
++  /* voce 218 §9.33 (oss. 190). VIA45: la propria partenza si prova da 45 s dal via invece di 30, cosi' chi e' lontano si lancia prima. OCS_VIC: chi e' partito in anticipo torna dietro la
++     linea nel punto piu' vicino, non al centro della linea. Costanti: ipotesi nostre */
++  const VIA45 = true, OCS_VIC = true;
+   const COR218 = true; /* revisore: la prua tenuta e' quella dell'inizio del rinvio, i 6 s non ripartono finche' non si cambiano mure (o si esce dall'avvicinamento), e fuori da cede214 non resta la sua decisione vecchia */
+   function rinvia218(b, desired, twd, side, ai){
+     const cambia = sgn(norm180(twd - desired)) !== side;

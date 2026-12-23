@@ -330,3 +330,20 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Contatti:** per ognuno una causa sola, la prima che vale: penalità o stacco in corso; cambio di mure negli ultimi 10 s; colpevole a vele mollate; cedeva proprio a quella da almeno 5 s; cedeva a un'altra; non cedeva a nessuno.
 - **Ritardi:** per chi taglia oltre 30 s, dove va il tempo dal via al taglio (cede, ferma, in moto, anticipata, giri).
 - **Regola:** il rimedio si scrive sulla causa più grossa. L'ipotesi dell'oss. 189 («cede a un'altra barca») vale solo se copre almeno un quarto dei contatti prima del via; altrimenti si lascia e si segue il conteggio.
+
+### 9.33 Le cause contate, e tre rimedi (soglie scritte prima delle prove)
+- **Giri 51380944090 (180 partenze) e 51384107121 (60, stessi semi):** lo strumento non cambia la gara (18 e 60 partenze confrontate, tutte uguali).
+- **Contatti fra rivali prima del via, 329,** una causa sola: cedeva a un'altra 105 (32%); il colpevole aveva cambiato mure 75 (23%); non cedeva a nessuno 60 (18%); cedeva già a quella da almeno 5 s 48 (15%); penalità o stacco 15; a vele mollate 14; l'altra aveva cambiato mure 12.
+- **L'ipotesi dell'oss. 189 supera il quarto fissato, ma spiega solo una parte.** 163 contatti nascono con la guida nuova, che guarda già tutte le barche: in 151 di questi, nei 10 s prima, a volte o sempre non c'era **nessuna rotta permessa**. Lì non sbaglia barca: se ne accorge quando è già chiusa. Con la guida vecchia, in 95 su 166 non cedeva a nessuno.
+- **Partenze oltre 30 s: 688 su 4140 (16,6%;** a 6 nodi 23,8%). Una causa sola: lanciate dopo ma cedono per oltre 10 s 247 (36%); **partite in anticipo 215 (31%)**, e il 69% di chi anticipa ritarda; **lanciate appena si apre la finestra, a 28-30 s, 182 (26%)**: erano già lontane; altro 44.
+- **Nel codice:** chi anticipa punta il **centro della linea**, 20 m dietro, anche da 100 m di lato. E la propria partenza si prova solo da 30 s dal via.
+- **Rimedi, solo Fiocco a 24 barche (`x.patch`, spenti nel gioco):**
+  - `w`: la propria partenza si prova da 45 s dal via (quando comincia l'avvicinamento);
+  - `o`: chi ha anticipato torna dietro la linea nel punto più vicino;
+  - `g`: «sempre avanti» anche prima del via, da 10 s dopo l'inizio della preparazione; si scarta la mossa che fa anticipare. Il modo `v` del §9.18 era caduto su zig-zag (+12,1%, limite 10%) e contatti col pilota (17 → 27 in 30 regate), ma non aveva ancora il divieto di muoversi vicino al giocatore né i pezzi `v`, `c`, `k`.
+- **Anteprima:** semi mai guardati 220301-220360, venti 6, 10 e 14, fino a 30 s dopo il via, contro `srqvcka` (1.4.69): `srqvckaw`, `srqvckao`, `srqvckawo`, `srqvckag`, `srqvckawog`.
+- **`w`, `o`, `wo` passano se** oltre 30 s calano di almeno **3 punti** e i contatti fra rivali, in tutto fino a 30 s dopo il via, non salgono oltre il 5%.
+- **`g`, `wog` passano se** i contatti fra rivali prima del via calano almeno del **25%** e oltre 30 s **non salgono** (al più +0,5 punti). È il limite sui ritardi che mancava.
+- **Guardie per tutte:** entro 15 s al più −1 punto; anticipate al più +1 punto; pilota entro 15 s al più −3 punti; contatti e colpe del pilota al più +10%; zig-zag al più +10%; scuffie al più +5.
+- **Si sceglie** `wog` se passa tutte e due le regole; se no, il pezzo o la coppia che passa con meno ritardi. Poi conferma in regate intere su 100 semi mai guardati. Il tempo di calcolo si riporta: `g` lo aumenta prima del via.
+- **Prova di funzionamento** (una partenza, PC di Ale, prima dell'anteprima): coi pezzi spenti identica al gioco; calcolo per passo 4,7 ms senza `g`, **11,6 ms con `g`**. Se `g` passa, va alleggerito prima di entrare.
