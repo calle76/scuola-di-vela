@@ -51,4 +51,5 @@ for (b, k, v), g0 in sorted(G.items()):
     pc = lambda gg, f: 100 * sum(f(t) for x in gg.values() for t in x["taglio"]) / (N * n)
     for nome, f in (("rivali entro 15 s", lambda t: t is not None and t <= 15), ("oltre 30 s o mai partiti", lambda t: t is None or t > 30)): print(f"   {nome:34} {pc(R, f):.1f} -> {pc(g, f):.1f} ({pc(g, f) - pc(R, f):+.1f} punti)")
     for nome, f in (("anticipate %", lambda gg: 100 * sum(x["anticipo"] or 0 for x in gg.values()) / (N * n)), ("pilota entro 15 s %", lambda gg: 100 * sum(x["mioT"] is not None and x["mioT"] <= 15 for x in gg.values()) / N), ("arrivati %", lambda gg: 100 * sum(x["arr"] for x in gg.values()) / (N * n)), ("ms a passo, mediana", lambda gg: sorted(x["msPasso"] for x in gg.values())[N // 2])): print(f"   {nome:34} {f(R):.2f} -> {f(g):.2f} ({f(g) - f(R):+.2f})")
-    cp = [(p, q) for u in com for p, q in zip(R[u]["fin"], g[u]["fin"]) if p is not None and q is not None]; print(f"   {'arrivo rivali, a coppie':34} {100 * (sum(q for _, q in cp) / sum(p for p, _ in cp) - 1):+.2f}% su {len(cp)}")
+    cp = [(p, q) for u in com for p, q in zip(R[u]["fin"], g[u]["fin"]) if p is not None and q is not None]
+    if cp: print(f"   {'arrivo rivali, a coppie':34} {100 * (sum(q for _, q in cp) / sum(p for p, _ in cp) - 1):+.2f}% su {len(cp)}")

@@ -5,7 +5,7 @@
 import asyncio, collections as C, json, os, re, shutil, sys
 A = sys.argv[1:]
 def arg(n, d=None): return A[A.index(n) + 1] if n in A else d
-if "--leggi" in A:
+if __name__ == "__main__" and "--leggi" in A:
     X = [json.loads(l) for f in A[A.index("--leggi") + 1:] for l in open(f, encoding="utf8") if l.startswith("{")]; Y = [c for x in X for c in x["contatti"]]
     print(f"regate {len(X)}, contatti provati {len(Y)}, errori {sum(bool(x['errori']) for x in X)}, replica identica {sum(c['replica'] for c in Y)} su {len(Y)}")
     Y = [c for c in Y if c["replica"]]
@@ -17,7 +17,7 @@ if "--leggi" in A:
             for chi in ("colpevole", "altra", "una delle due"):
                 ok = [min((abs(p[3]) for p in c["prove"] if p[0] == ant and p[5] and (chi == "una delle due" or p[1] == chi)), default=None) for c in Z]; n = sum(o is not None for o in ok)
                 print(f"   {ant:4.0f} s prima, {chi:14}: risolti {n} su {len(Z)} ({100 * n / len(Z):.0f}%)")
-        P = [p for c in Z for p in c["prove"]]; print("   per mossa, risolti %:", {str(k): round(100 * sum(p[5] for p in P if (p[1], p[2]) == k) / sum((p[1], p[2]) == k for p in P)) for k in sorted({(p[1], p[2]) for p in P})})
+        P = [p for c in Z for p in c["prove"]]; print("   per mossa, risolti %:", {str(k): round(100 * sum(p[5] for p in P if (p[1], p[2]) == k) / sum((p[1], p[2]) == k for p in P)) for k in sorted({(p[1], p[2]) for p in P}, key=str)})
         print(f"   prove che creano coppie nuove: {100 * sum(p[4] > 0 for p in P) / len(P):.0f}%")
     m = sorted(x["msSalva"] for x in X); r = sorted(x["msPasso"] for x in X); print(f"salvare lo stato: mediana {m[len(m) // 2]:.1f} ms; un passo {r[len(r) // 2]:.2f} ms"); sys.exit()
 import misura_218 as Q
@@ -77,4 +77,4 @@ async def main():
                 r = await q.evaluate(JS, [s, w, N, int(arg("--max", "12")), float(arg("--fine", "3600"))]); await q.close(); print(json.dumps({"seme": s, "tws": w, **r, "errori": errs[:2]}), flush=True)
         await br.close()
     shutil.rmtree(d)
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())

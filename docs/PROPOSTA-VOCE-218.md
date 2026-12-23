@@ -149,3 +149,10 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Da non citare:** il «cancello mancato» nelle nostre uscite è uno zero finto (i campi non esistono nel gioco). E il pilota annuncia la sua prua ai rivali come un rivale, un giocatore vero no.
 - **Confronto `srq` contro `sr`:** semi 218501-218530. `q` entra se i contatti in tutto non peggiorano oltre il 10% (è una correzione di regola, non deve guadagnare).
 - **Conferma finale:** essendo cambiato il codice, la versione che entra nel gioco si conferma intera su altri semi mai guardati.
+
+### 9.11 Risultati e prova «sempre un po' avanti» (scritta prima delle misure)
+- **Pezzo S confermato** (giro 51196020179, semi 218101-218200, 300 regate): `sr` contro la 1.4.66, regola 10 in poppa **−76,7%** [−82, −71], contatti in tutto **−12,5%** [−16, −8], zig-zag −7%, arrivo −1,3%, tutte le guardie passano. Anche `s` passa (−14,3%); resta scelta `sr` per il motivo del §9.10 (cambio dichiarato rispetto alla regola del §9.4).
+- **Pezzo P, anteprima** (giro 51209466406, 180 partenze): contatti prima del via `srv` −26%, `src` −19%, **`srvc` −37%** (441 → 279); rivali entro 15 s −2,7 punti (limite −3), oltre 30 s +1,5, anticipate +0,6. `srv` e `srvc` passano; va avanti `srvc`, con `srv` di riserva.
+- **Tornare indietro** (giro 51209480240, 72 contatti in 30 regate, replica identica 72 su 72): risolti muovendo solo chi ha la colpa 100% a 10 e 15 s, 97% a 6 s. **Quasi ogni mossa va bene** (una singola dall'86 al 95%): i contatti sono coincidenze fragili. Ma lì il futuro era noto alla perfezione.
+- **Prova onesta (`avanti.py`):** in regata intera, da 12 s dopo il via, ogni 2 s si corre 10 s avanti a passo grosso (1/20 s); giocatore previsto dritto, raffiche future non note; se due rivali si toccherebbero si cambia la mossa di uno (prima chi ha la colpa: ±20°, frenata, ±40°, per 5 s). Semi 218601-218610, venti 6, 10 e 14, con e senza.
+- **Buona se:** contatti fra rivali dopo i 12 s almeno −40% (stima); arrivo non oltre +2%; zig-zag non oltre +10%; boe sbagliate senza peggioramento dimostrato. Solo dopo si guarda come farla stare nel tempo di calcolo.
