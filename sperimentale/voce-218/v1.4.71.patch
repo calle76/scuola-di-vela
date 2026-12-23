@@ -1,0 +1,99 @@
+diff -ru a/js/fantasmi.js b/js/fantasmi.js
+--- a/js/fantasmi.js	2026-12-23 21:18:52.697085007 +0100
++++ b/js/fantasmi.js	2026-12-23 21:18:52.737085850 +0100
+@@ -16,6 +16,8 @@
+   const AV_LARGO = true, AV_D1 = 60; /* solo Deriva (§9.31; sul Fiocco toglieva un terzo del guadagno, §9.27). m: nessuna mossa a un rivale con il giocatore entro AV_D1, ne' una mossa che nella copia lo porterebbe a meno di D_CEDE da lui */
+   const largo218 = () => AV_LARGO && !R.fiocco;
+   const avMe = (b, d) => { const o = R.boats[0]; return o.fin === null && !o.dnf && Math.hypot(o.S.x - b.S.x, o.S.y - b.S.y) <= d; };
++  const AV_PRE = true, AV_PRIMA = 10; /* dalla 1.4.71 (§9.34, confermata), solo Fiocco: si guarda avanti anche prima del via, da AV_PRIMA s dopo l'inizio della preparazione */
++  let avIn = false; /* si sta correndo nella copia */
+   let av218 = null;
+   // ---- la copia della gara ----
+   const AV_VUOTI = new Set(["wake", "hist", "zzH", "zzR", "contLog", "penList", "tocchi", "inv", "lg218"]); /* storie che la guida non legge: nella copia ripartono vuote */
+@@ -40,8 +42,8 @@
+   function avDentro(m, f){ /* fa girare f nella copia m; la gara vera torna com'era anche se f si rompe */
+     const vero = avMondo(), S0 = S, caso = Math.random; let x = m.seme;
+     Math.random = () => { x = (x + 0x6D2B79F5) | 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+-    try { avMetti(m); const r = f(); Object.assign(m, avMondo()); m.seme = x; return r; }
+-    finally { avMetti(vero); S = S0; Math.random = caso; }
++    try { avIn = true; avMetti(m); const r = f(); Object.assign(m, avMondo()); m.seme = x; return r; }
++    finally { avIn = false; avMetti(vero); S = S0; Math.random = caso; }
+   }
+   // ---- un passo della copia: come updateRace, senza giuria, penalita', suoni, messaggi, record e registratore ----
+   function avPasso(dt){
+@@ -85,23 +87,24 @@
+   function avGuarda(dt){
+     if (!AVANTI218 || !(p216() || (DER_A218 && der218())) || R.phase === "done") { av218 = null; return; }
+     let a = av218;
+-    if (!a || a.R !== R) a = av218 = { R, prossimo: AV_DA, fase: "ferma", conti: 0, visti: 0, risolti: 0, tentativi: 0, sguardi: 0 };
++    if (!a || a.R !== R) a = av218 = { R, prossimo: AV_PRE && p216() && R.t < 0 ? R.t + AV_PRIMA : AV_DA, fase: "ferma", conti: 0, visti: 0, risolti: 0, tentativi: 0, sguardi: 0 };
+     if (a.fase === "spenta") return;
+     a.dtm = a.dtm === undefined ? dt : a.dtm + (dt - a.dtm) * Math.min(1, dt / 2);
+     a.lento = a.lento ? a.dtm > AV_VELOCE : a.dtm > AV_LENTO;
+     if (a.fase === "ferma"){ if (R.t < a.prossimo || a.lento) return;
+-      a.foto = avCopia(Object.assign(avMondo(), { seme: Math.floor(R.t * 1000) | 0 })); a.t0 = R.t; a.prossimo = R.t + AV_OGNI; a.fase = "copia"; return; }
++      a.foto = avCopia(Object.assign(avMondo(), { seme: Math.floor(R.t * 1000) | 0 })); if (AV_PRE && p216()){ const F = a.foto.R; F.fila = []; for (const b of F.boats){ if (b.viaJ === 1) b.viaJ = 0; b.glJ = 0; } } /* i conti a meta' (turni) non si copiano: nella copia ripartono */ a.t0 = R.t; a.prossimo = R.t + AV_OGNI; a.fase = "copia"; return; }
+     if (a.fase === "copia"){ a.m = avCopia(a.foto); a.prova = null; a.conti = 0; a.sguardi++; a.fase = "corre"; return; }
+     if (a.fase === "tenta"){ /* la prova dopo: la mossa comincia quando la prova sara' finita davvero */
+       const p = a.coda.shift(), da = R.t + AV_OLTRE / AV_PASSO / Math.min(AV_RITMO2, AV_MAX / dt) + 2 * dt + AV_MARG;
+       if (!p || a.lento || a.quando < da + 0.5){ a.fase = "ferma"; return; }
+-      a.m = avCopia(a.foto); a.prova = { i: p[0], boe: a.m.R.boats[p[0]].wrongMarks || 0, sc: a.m.R.boats[p[0]].S.capsized, f: avMossa(a.m.R.boats[p[0]], p[1], da, a.t0 + AV_OLTRE) }; a.m.R.boats[p[0]].f218 = Object.assign({}, a.prova.f); a.conti = 0; a.tentativi++; a.fase = "corre"; return; }
++      a.m = avCopia(a.foto); a.prova = { i: p[0], boe: a.m.R.boats[p[0]].wrongMarks || 0, ocs: a.m.R.boats[p[0]].ocs, sc: a.m.R.boats[p[0]].S.capsized, f: avMossa(a.m.R.boats[p[0]], p[1], da, a.t0 + AV_OLTRE) }; a.m.R.boats[p[0]].f218 = Object.assign({}, a.prova.f); a.conti = 0; a.tentativi++; a.fase = "corre"; return; }
+     a.conti += dt * (a.prova ? AV_RITMO2 : AV_RITMO);
+     const n = Math.min(AV_MAX, Math.floor(a.conti + 1e-9)); a.conti = Math.min(1, a.conti - n); if (!n) return;
+     const c = avDentro(a.m, () => { for (let k = 0; k < n && R.t < a.t0 + AV_OLTRE - 1e-6; k++){ const x = avPasso(AV_PASSO); if (x) return x; if (largo218() && a.prova && avMe(R.boats[a.prova.i], D_CEDE)) return { i: 0, j: a.prova.i, g: 0, t: R.t }; } return null; });
+     if (a.prova){ if (c) a.fase = "tenta";
+       else if (a.m.R.t >= a.t0 + AV_OLTRE - 1e-6){ const b = R.boats[a.prova.i]; if ((a.m.R.boats[a.prova.i].wrongMarks || 0) > a.prova.boe){ a.fase = "tenta"; return; } /* libera, ma sbaglia la boa */
+         if (!R.fiocco && !a.prova.sc && a.m.R.boats[a.prova.i].S.capsized){ a.fase = "tenta"; return; } /* Deriva: libera, ma scuffia */
++        if (AV_PRE && p216() && !a.prova.ocs && a.m.R.boats[a.prova.i].ocs){ a.fase = "tenta"; return; } /* libera, ma parte in anticipo */
+         a.fase = "ferma"; if (R.t <= a.prova.f.da && b.fin === null && !b.S.capsized){ b.f218 = a.prova.f; a.risolti++; } }
+       return; }
+     if (c){ if (c.i === 0 || c.j === 0){ a.fase = "ferma"; return; } /* col giocatore: l'aiuto non c'e' (decisione di Ale) */
+diff -ru a/js/gioco.js b/js/gioco.js
+--- a/js/gioco.js	2026-12-23 21:18:52.697085007 +0100
++++ b/js/gioco.js	2026-12-23 21:18:52.741085934 +0100
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.70"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.71"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff -ru a/js/regate.js b/js/regate.js
+--- a/js/regate.js	2026-12-23 21:18:52.697085007 +0100
++++ b/js/regate.js	2026-12-23 21:18:52.737085850 +0100
+@@ -1103,9 +1103,10 @@
+   }
+   /* 1.4.64 (voce 210, docs/PROPOSTA-VOCE-210.md, «Conti a turno»): con piu' di 6 barche i conti prima del via (startTime, glideY) vanno in una fila, al piu' TURNI passi
+      simulati ogni 1/60 s di regata, contati in passi e non in millisecondi. Con 6 barche o meno come prima. TURNI: ipotesi nostra */
++  /* 1.4.71 (voce 218 §9.34): nella copia di js/fantasmi.js un terzo dei conti, e il tempo per arrivare alla linea resta quello gia' calcolato dalla gara */
+   const TURNI = 200, conTurni = () => R.boats.length > 6; /* revisore: TURNI passi ogni 1/60 s di regata, non a fotogramma: su un computer lento il ritardo in secondi di regata resta lo stesso */
+-  function turni(dt){ if (R.turnoT === R.t) return; R.turnoT = R.t; const q = R.fila || (R.fila = []); for (let n = Math.max(1, Math.round(TURNI * dt * 60)); n > 0 && q.length;){ const r = q[0].g.next(); if (r.done){ const f = q.shift().f; f(r.value); } else n--; } }
+-  function turnoVia(b, d, w, tMax){ if (b.viaJ === 2){ b.viaJ = 0; return true; } if (!b.viaJ){ b.viaJ = 1; (R.fila || (R.fila = [])).push({ g: startTimeG(b, d, w, tMax), f: v => { b.viaT = v; b.viaJ = 2; } }); } return false; }
++  function turni(dt){ if (R.turnoT === R.t) return; R.turnoT = R.t; const q = R.fila || (R.fila = []); for (let n = Math.max(1, Math.round(TURNI * dt * 60 / (AV_PRE && avIn ? 3 : 1))); n > 0 && q.length;){ const r = q[0].g.next(); if (r.done){ const f = q.shift().f; f(r.value); } else n--; } }
++  function turnoVia(b, d, w, tMax){ if (AV_PRE && avIn && b.viaT !== undefined) return true; if (b.viaJ === 2){ b.viaJ = 0; return true; } if (!b.viaJ){ b.viaJ = 1; (R.fila || (R.fila = [])).push({ g: startTimeG(b, d, w, tMax), f: v => { b.viaT = v; b.viaJ = 2; } }); } return false; }
+   function* startTimeG(b, d, w, tMax){ /* startTime, un passo per volta */
+     const s = Object.assign({}, b.S), c = { sheet: b.ctl.sheet, tiller: b.ctl.tiller }, ai = b.ai, dt = 1 / 20;
+     let info = b.info;
+--- a/CHANGELOG.md	2026-12-23 21:18:52.701085091 +0100
++++ b/CHANGELOG.md	2026-12-23 21:18:52.745086019 +0100
+@@ -6,6 +6,17 @@
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.71 — Fiocco con 24 barche: i rivali guardano avanti anche prima del via (voce 218, 23 dicembre 2026)
++
++Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**. Nasce dalle osservazioni 189-191 di Ale.
++
++- **Cosa cambia:** «guardano avanti» (`js/fantasmi.js`) parte 10 s dopo l'inizio della preparazione, non più 12 s dopo il via. Una mossa che farebbe partire in anticipo si scarta. Vicino al giocatore resta tutto come prima.
++- **Conferma** (giro Misura 51403879515, semi mai guardati 220401-220500, 300 regate, regole scritte prima): contatti fra rivali prima del via **−36,2%** [−43, −28], da 500 a 319; in tutto **−17,4%** [−24, −10]. Colpe del pilota 102 → 84, partenze oltre 30 s 17,2% → 17,1%, anticipate +0,3 punti, zig-zag −0,2%, arrivo −0,25%, scuffie 5 → 1.
++- **Non cambia:** i ritardi (uno ogni sei parte oltre 30 s). Nei primi 30 s dopo il via i contatti non calano (451 → 467) e alle boe sono 214 → 250: aumento non dimostrato [−5, +45], da tenere d'occhio.
++- **L'anteprima a rigore non era passata** (colpe del pilota 23 → 26, limite +10%): si è deciso sulla conferma, come dichiarato prima (§9.34).
++- **Costo:** nelle partenze il calcolo per passo circa raddoppia (1,60 → 3,06 ms sui computer di GitHub), sulla regata intera 1,63 → 1,83. Il freno resta: sopra 30 ms a fotogramma l'aiuto si spegne. Sul PC di Ale con questa versione non è misurato.
++- **Due rimedi bocciati** contro i ritardi, non entrati: lanciarsi da 45 s, rientrare nel punto più vicino dopo l'anticipo (§9.34).
++
+ ## 1.4.70 — Le preferenze restano salvate (oss. 193, 23 dicembre 2026)
+ 
+ Richiesta di Ale: «devo sempre reimpostare». Fino alla 1.4.69 ricaricando la pagina ogni scelta tornava al valore di fabbrica; per questo il 23 dicembre due partenze sono state giocate con la guida «di oggi» credendo di avere «guardano tutte».

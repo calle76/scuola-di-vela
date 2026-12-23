@@ -25,13 +25,15 @@ def copia(v):
     for x in ROOT.iterdir():
         if x.is_dir() and x.name in ("font", "fonts", "img", "immagini", "assets"): (d / x.name).symlink_to(x)
     f = d / "js/regate.js"
-    if "--patch" in ARG and ("VIA45" if "VIA45" in PATCH.read_text(encoding="utf8") else "avanti218") not in f.read_text(encoding="utf8"): subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
+    if "--patch" in ARG and "AV_PRE" in PATCH.read_text(encoding="utf8") and "VIA45" not in PATCH.read_text(encoding="utf8"):   # v1.4.71.patch: «sempre avanti» prima del via, copia gia' leggera
+        subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
+    elif "--patch" in ARG and ("VIA45" if "VIA45" in PATCH.read_text(encoding="utf8") else "avanti218") not in f.read_text(encoding="utf8"): subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
     s = f.read_text(encoding="utf8")
     def c(a, b):
         nonlocal s
         if s.count(a) != 1: raise SystemExit(f"variante {v}: {s.count(a)} volte: {a[:70]}")
         s = s.replace(a, b)
-    assert "VIA45" in s or not set(v) & set("wog"), "le lettere w, o, g vogliono --patch x.patch"
+    assert "VIA45" in s or not set(v) & set("wo"), "le lettere w, o, g vogliono --patch x.patch"
     for a, b in costanti(v).items():
         if a.split()[0] in s: c(a, b)   # una patch piu' vecchia puo' non avere tutte le costanti
     a = "    b.d214 = { h: sc.h, fr: sc.fr, u: sc.u,"
