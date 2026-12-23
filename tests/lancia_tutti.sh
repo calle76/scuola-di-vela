@@ -222,6 +222,7 @@ TESTS=(
     "collaudo_allenamento.py (allenamento, voce 36)|py|chiaro|1||collaudo_allenamento.py"
     "collaudo_allenamento_vento.py (vento e giornata scelti nell'allenamento, 1.4.40)|py|chiaro|0||collaudo_allenamento_vento.py"
     "collaudo_allenamento_flotta.py (allenamento fino a 24 barche e guida dei rivali scelta, 1.4.64)|py|chiaro|1||collaudo_allenamento_flotta.py"
+    "collaudo_avanti.py (i rivali guardano avanti, 1.4.68)|py|chiaro|1||collaudo_avanti.py"
     "collaudo_velista.py (il velista passa da un lato all'altro, 1.4.43)|py|chiaro|0||collaudo_velista.py"
     "collaudo_rotta_lenta.py (rotta ottimale mai più lenta della barca, 1.4.50)|py|chiaro|0||collaudo_rotta_lenta.py"
     "collaudo_rotta_fiocco.py (rotta ottimale e layline della barca a due, 1.4.58)|py|chiaro|0||collaudo_rotta_fiocco.py"

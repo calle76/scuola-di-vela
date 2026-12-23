@@ -17,7 +17,7 @@ const RADICE = process.env.RADICE ? path.resolve(process.env.RADICE) : QUI;
 // nomi già guardati e giusti (6 dic 2026): forti (sta in suoni-dati.js, escluso da B), rq (attributo data-rq scritto dentro un testo HTML),
 // nascosta e tocchi (li impostano solo i collaudi; il gioco li legge come facoltativi), webkitAudioContext (browser vecchi)
 const NOTI_OK_B = new Set(["forti", "rq", "nascosta", "tocchi", "webkitAudioContext"]);
-const NOTI_OK_C = new Set(["__sv"]);
+const NOTI_OK_C = new Set(["__sv", "m218"]); // m218 (js/fantasmi.js): lo legge sperimentale/voce-218/misura_218.py, che qui non si guarda
 
 const html = fs.readFileSync(path.join(RADICE, "index.html"), "utf8");
 const tutti = [...html.matchAll(/<script src="(js\/[^"]+)"><\/script>/g)].map(m => m[1]);
