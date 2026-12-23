@@ -52,7 +52,9 @@ def copia(v):
         metti("AVANTI218", "a" in v or "m" in v)   # a: i rivali guardano avanti; m: la copia gira ma la mossa non si applica (la gara deve restare identica)
         if "AV_LARGO" in t: metti("AV_LARGO", "l" in v)   # l: niente mosse vicino al giocatore
         if "AV_PRE" in t: metti("AV_PRE", "g" in v)
+        if "AV_VIAT" in t: metti("AV_VIAT", "h" in v); metti("AV_META", "j" in v)   # h, j: §9.34, con y.patch: copia piu' leggera prima del via
         else: assert "g" not in v
+        assert "AV_VIAT" in t or not set(v) & set("hj"), "h e j vogliono y.patch"
         metti("DER_A218", "d" in v)   # d: con a o m, anche alla Deriva
         if "m" in v: assert t.count("b.f218 = a.prova.f; a.risolti++;") == 1; t = t.replace("b.f218 = a.prova.f; a.risolti++;", "a.risolti++;")
         g.write_text(t, encoding="utf8")

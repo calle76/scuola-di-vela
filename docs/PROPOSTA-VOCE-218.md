@@ -347,3 +347,20 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Guardie per tutte:** entro 15 s al più −1 punto; anticipate al più +1 punto; pilota entro 15 s al più −3 punti; contatti e colpe del pilota al più +10%; zig-zag al più +10%; scuffie al più +5.
 - **Si sceglie** `wog` se passa tutte e due le regole; se no, il pezzo o la coppia che passa con meno ritardi. Poi conferma in regate intere su 100 semi mai guardati. Il tempo di calcolo si riporta: `g` lo aumenta prima del via.
 - **Prova di funzionamento** (una partenza, PC di Ale, prima dell'anteprima): coi pezzi spenti identica al gioco; calcolo per passo 4,7 ms senza `g`, **11,6 ms con `g`**. Se `g` passa, va alleggerito prima di entrare.
+
+### 9.34 Anteprima dei tre rimedi: i ritardi non calano, i contatti sì (e copia più leggera, regole scritte prima)
+- **Giro 51386164162** (180 partenze per variante, semi 220301-220360), contro `srqvcka`:
+
+| | prima del via (306) | oltre 30 s (17,4%) | entro 15 s | colpe del pilota (23) | esito |
+| --- | --- | --- | --- | --- | --- |
+| `w` | 308, +0,7% | +1,8 punti | −0,1 | 27, +17,4% | **non passa** |
+| `o` | 306, uguale | +0,1 | +0,4 | 23 | **non passa** |
+| `wo` | 308, +0,7% | +2,1 | −0,1 | 27, +17,4% | **non passa** |
+| `g` | **165, −46,1%** [−55, −36] | +0,5 | +0,3 | 26, **+13,0%** [−21, +63] | **non passa**, solo per le colpe del pilota |
+| `wog` | 170, −44,4% | +0,7 | −0,1 | 27, +17,4% | **non passa** |
+
+- **I ritardi restano com'erano.** `w` e `o` si abbandonano: lanciarsi prima non basta a chi poi deve cedere, e il rientro più vicino non fa tagliare entro 30 s (di quanto accorci il rientro non è misurato: la prova finisce a 30 s). Resta la causa più grossa, chi cede dopo il lancio (36%), non ancora provata.
+- **`g`, eccezione dichiarata:** a rigore non passa. Le colpe del pilota sono 3 in più su 23, i contatti col pilota calano (40 → 37), zig-zag −0,7%, anticipate +0,2. La soglia **non cambia**; con così pochi casi quella guardia si decide sulla conferma, in regate intere e su semi mai guardati. Se cade anche lì, `g` si abbandona.
+- **Il calcolo raddoppia:** 1,88 → 4,29 ms per passo. Due modi più leggeri (`y.patch`): `h` nella copia non rifà il tempo per arrivare alla linea, tiene quello già calcolato dalla gara; `j` fa un terzo dei conti a turno.
+- **Prova:** semi già visti 219301-219320, venti 6, 10 e 14, solo partenze: `srqvcka`, `srqvckag`, `srqvckagh`, `srqvckagj`, `srqvckaghj`. Va alla conferma la variante **più leggera** che tiene i contatti prima del via al più a +10% di `srqvckag` e almeno −25% contro `srqvcka`.
+- **Conferma** (semi mai guardati 220401-220500, venti 6, 10 e 14, regate intere) contro `srqvcka`. **Entra se:** contatti fra rivali prima del via almeno −25%, in tutto la fascia sotto zero; oltre 30 s al più +0,5 punti, entro 15 s al più −1, anticipate al più +1, pilota entro 15 s al più −3; contatti e colpe del pilota al più +10%; zig-zag al più +10%; arrivo al più +2%; scuffie al più +10; boe sbagliate senza peggioramento dimostrato. Non si rilancia con altri semi.
