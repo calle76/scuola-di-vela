@@ -24,7 +24,8 @@ if "--leggi" in A:
      dopo = lambda x, f=lambda c: True: sum(1 for c in x["c"] if c[0] >= 12 and c[1] and c[2] and f(c))
      riga("TUTTI I CONTATTI FRA RIVALI", lambda x: sum(1 for c in x["c"] if c[1] and c[2])); riga("  prima del via", lambda x: sum(1 for c in x["c"] if c[0] < 0 and c[1] and c[2])); riga("rivali partiti in anticipo", lambda x: x.get("ant", 0)); riga("rivali partiti entro 15 s", lambda x: sum(1 for t in x.get("via", []) if t is not None and t <= 15)); riga("rivali oltre 30 s o mai", lambda x: sum(1 for t in x.get("via", []) if t is None or t > 30)); riga("contatti fra rivali prima di 12 s", lambda x: sum(1 for c in x["c"] if c[0] < 12 and c[1] and c[2])); riga("CONTATTI FRA RIVALI da 12 s in poi", dopo); riga("  entro 40 m da una boa", lambda x: dopo(x, lambda c: c[5] <= 40)); riga("  altrove", lambda x: dopo(x, lambda c: c[5] > 40))
      riga("contatti col pilota", lambda x: sum(1 for c in x["c"] if not (c[1] and c[2]))); riga("zig-zag", lambda x: x["zz"]); riga("scuffie", lambda x: x["sc"]); riga("regate con boe sbagliate", lambda x: int(x["boe"] > 0)); riga("boe sbagliate", lambda x: x["boe"]); riga("arrivati", lambda x: x["arr"])
-     cp = [(p, q) for k in K for p, q in zip(R[k]["fin"], V[k]["fin"]) if p and q]; print(f"   arrivo a coppie {100 * (sum(q for _, q in cp) / sum(p for p, _ in cp) - 1):+.2f}% su {len(cp)}")
+     cp = [(p, q) for k in K for p, q in zip(R[k]["fin"], V[k]["fin"]) if p and q]
+     if cp: print(f"   arrivo a coppie {100 * (sum(q for _, q in cp) / sum(p for p, _ in cp) - 1):+.2f}% su {len(cp)}")
      for n in ("visti", "risolti", "tentativi", "guardate"): print(f"   {n} a regata: {sum(V[k][n] for k in K) / len(K):.1f}")
     sys.exit()
 import indietro as I
