@@ -153,6 +153,11 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20261222-0036 | 1.4.65 | Calle76 | 11 | 11 | 9 | 2 | 0 | 0 | 0 | 131 | 0 | 169 | 162 | 6 | 5 | 37 | 0 |
 | 20261223-1454 | 1.4.68 | Calle76 | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 42 | 0 | 101 | 58 | 5 | 0 | 28 | 0 |
 | 20261223-2214 | 1.4.71 | Calle76 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 45 | 0 | 82 | 50 | 1 | 0 | 29 | 0 |
+| 20261223-1541 | 1.4.70 | Lucio | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 114 | 0 | 154 | 177 | 1 | 0 | 46 | 0 |
+| 20261223-1953 | 1.4.69 | Calle76 | 11 | 11 | 7 | 0 | 4 | 0 | 0 | 56 | 0 | 107 | 28 | 11 | 0 | 15 | 0 |
+| 20261223-2000 | 1.4.69 | Calle76 | 8 | 8 | 7 | 1 | 0 | 0 | 0 | 48 | 2 | 112 | 27 | 5 | 3 | 22 | 7 |
+| 20261223-2009 | 1.4.69 | Calle76 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 47 | 0 | 93 | 57 | 2 | 0 | 38 | 1 |
+| 20261223-2016 | 1.4.69 | Calle76 | 3 | 3 | 2 | 1 | 0 | 0 | 0 | 41 | 0 | 81 | 51 | 3 | 0 | 26 | 0 |
 
 ## Verdetti diversi da guardare
 - **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
@@ -197,3 +202,9 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 - 20261221-2137 (Fiocco, Massimo, 1.4.64, **guida «guardano tutte» della 1.4.64, senza isteresi**: lo dice Ale il 22 dic, il file non lo registra; 206 zig-zag, 4 contatti): nessun verdetto diverso.
 - 20261222-0036: OGGI DIVERSO 20261222-0036 v1.4.65 t=-103.61 Marrone-Barca20: registrato Marrone 16 | oggi Barca20 10
 - 20261222-0036: OGGI DIVERSO 20261222-0036 v1.4.65 t= 376.45 Rosa-Barca16: registrato Barca16 16 | oggi Rosa 10
+- 20261223-1953: OGGI DIVERSO 20261223-1953 v1.4.69 t= -53.22 Barca15-Barca22: registrato Barca22 15 | oggi Barca22 12
+- 20261223-1953: OGGI DIVERSO 20261223-1953 v1.4.69 t= -22.13 Barca15-Barca22: registrato Barca22 16 | oggi Barca22 15
+- 20261223-1953: OGGI DIVERSO 20261223-1953 v1.4.69 t=   6.19 Blu-Barca14: registrato Blu 11 | oggi Blu 12
+- 20261223-1953: OGGI DIVERSO 20261223-1953 v1.4.69 t=  21.94 Arancio-Barca18: registrato Arancio 11 | oggi Arancio 12
+- 20261223-2000: OGGI DIVERSO 20261223-2000 v1.4.69 t= -40.29 Marrone-Nera: registrato Marrone 15 | oggi Nera 16
+- 20261223-2016: OGGI DIVERSO 20261223-2016 v1.4.69 t=   0.41 Rosa-Barca13: registrato Rosa 15 | oggi Barca13 15
