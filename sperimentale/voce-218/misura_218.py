@@ -10,7 +10,7 @@ def spegni(*nomi): return {f"{n} = true": f"{n} = false" for n in nomi}
 # lettere: s strambata per cedere, r rotta di poppa (STR218, ROT218); v guarda prima di cambiare mure prima del via (VIR218); c cede214 in avvicinamento (AVV218); q dopo la strambata vale la regola 15 (SP15). «0» = tutto spento
 LETT = {"s": "STR218", "r": "ROT218", "v": "VIR218", "c": "AVV218", "q": "SP15"}
 def costanti(v): return spegni(*(n for l, n in LETT.items() if v == "0" or l not in v))
-PATCH = pathlib.Path(arg("--patch", str(QUI / "s.patch")))
+PATCH = pathlib.Path(arg("--patch", str(QUI / "s.patch"))).resolve()
 sys.path.insert(0, str(QUI.parent / "voce-210")); sys.argv = [sys.argv[0], "--casi", "6f", "--prep", "180"] + (["--solo-via"] if "--solo-via" in ARG else [])   # --solo-via: solo fino a 30 s dopo il via
 import misura_210 as M
 M.c("allSel.sei = sei;", "allSel.sei = true; allSel.n = String(window.__N); allSel.guida = window.__G;")
