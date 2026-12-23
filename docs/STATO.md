@@ -6,11 +6,10 @@
 
 ## Dove siamo
 
-- **21 dic, 1.4.64:** allenamento fino a 24 barche; «guardano tutte (prova)» non vale per il record. Molte fuori tempo (215).
-- **22 dic, 1.4.65:** «guardano tutte» diventa `vhsoy`.
+- **21-22 dic, 1.4.64-65:** allenamento fino a 24 barche, «guardano tutte» (`vhsoy`); non vale per il record. Molte fuori tempo (215).
 - **22 dic, 1.4.66 (voce 216):** Fiocco con 24 barche e «guardano tutte»: guida prima del via e frenata aiutata (dichiarata nel menù, mai vicino al giocatore): contatti fra rivali **−42,5%**. Deriva non confermata, resta com'è.
 - **23 dic, 1.4.67 (voce 218):** stesso caso: strambano per cedere e prima del via non virano addosso: altri **−25,7%** (300 regate). **«Sempre avanti»** (idea di Ale): alle boe −51%, ma contatti col giocatore +19%: **non entra** per ora (§9.24, §9.27). Fiocco: 24 barche pulite (§9.26).
-- **IN CORSO (23 dic):** il rimedio `l` non passa (−30% fra rivali, serviva −40%) e la causa supposta era sbagliata (§9.27). Giri Misura: conferma nuova del Fiocco, semi 220001-220100 (numero in `sperimentale/voce-218/LEGGIMI.md`); Deriva 51277321007. In `js/` e `index.html` c'è il prototipo non committato (= `g.patch`, spento): non si committa finché non passa.
+- **IN CORSO (23 dic):** rimedio bocciato (−30% fra rivali, serviva −40%), causa supposta sbagliata (§9.27). Giri Misura e come si leggono: `sperimentale/voce-218/LEGGIMI.md`. In `js/` e `index.html` c'è il prototipo non committato (= `g.patch`, spento): non si committa finché non passa.
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso (più del doppio dei contatti per barca).
 - **20 dic, 1.4.63 (207-209):** i rivali non girano più addosso a chi devono lasciar passare (−57% Fiocco, −52% Deriva).
 - **114, parte delle boe: chiusa senza entrare** (19 dic), dieci varianti, nessuna passa (`PROPOSTA-VOCE-114-BOE.md`).

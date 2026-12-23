@@ -277,3 +277,21 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Prova nuova:** semi **mai guardati 220001-220100**, venti 6, 10 e 14, `srqvck` contro `srqvcka` con `g.patch` (senza `l` è il codice definitivo del §9.21). In più `vic`: rivali entro 30 m e 10 m dal pilota, ogni mezzo secondo da 60 s dopo il via.
 - **Entra solo se** passano tutte: (a) sui semi nuovi contatti e colpe del pilota al più +10%; (b) lo stesso **sommando la conferma fallita** (175 → 209 e 96 → 109), così non si riprova finché esce bene; (c) fra rivali dopo i primi 60 s almeno −40% e in tutto la fascia sotto zero; (d) le altre guardie del §9.2. Le 73 regate del giro fermato restano fuori, anche se erano favorevoli.
 - **Se non passa,** `vic` dice perché: se i rivali vicini crescono quanto i contatti è affollamento, e si portano i numeri ad Ale; altrimenti si guardano le scene. Non si rilancia con altri semi.
+
+### 9.28 Deriva: «sempre avanti» passa l'anteprima, i pezzi prima del via no per un decimo (prova nuova scritta prima di lanciarla)
+- **Giro 51277321007** (90 regate per variante, semi 219801-219830), contro la 1.4.67 (`srqvck`):
+
+| | `adl` | `adle` | soglia |
+| --- | --- | --- | --- |
+| Fra rivali, in tutto (932) | 757, −18,8% | 361, −61,3% | |
+| Prima del via (551) | 551 | 151, **−72,6%** [−77, −68] | almeno −25% |
+| Dopo i primi 60 s (331) | 159, **−52,0%** [−62, −40] | 170, −48,6% | almeno −40% |
+| Scuffie (15) | 19 | 15 | al più +5 |
+| Col pilota (107) / colpe (50) | 115 / 52 (+4,0%) | 63 / 31 | al più +10% |
+| Rivali sulla linea entro 15 s | uguale | **−3,1 punti** | al più −3 |
+| Oltre 30 s / anticipate | uguale | +1,3 / −1,2 punti | +3 / +2 |
+
+- **`adl` passa** e va alla conferma. **`e` a rigore non passa**: la guardia dei 15 s è superata di un decimo di punto. La soglia resta −3.
+- **Prova sulle sole partenze** (fino a 30 s dopo il via): `e` è fatto di tre pezzi, la guida nuova in arrivo e in attesa (sempre), `v` (aspetta a cambiare mure, fino a 6 s) e `c` (guida nuova in avvicinamento). Varianti `srqvcke` (tutto), `srqcke` (senza `v`), `srqvke` (senza `c`), `srqke` (senza tutti e due) contro `srqvck`. Semi mai guardati 220101-220160, venti 6, 10 e 14: 180 partenze per variante.
+- **Si sceglie** quella con meno contatti prima del via fra quelle che calano almeno del 25% e passano **tutte** le guardie del §9.8. Se nessuna passa, si conferma `adl` da solo.
+- **Poi la conferma** in regate intere su 100 semi mai guardati (220201-220300), dove le guardie decidono: né questa prova né l'anteprima bastano per entrare.
