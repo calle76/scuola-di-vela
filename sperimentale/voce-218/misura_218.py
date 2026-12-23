@@ -21,7 +21,7 @@ M.c("const CC = [], DOVE = [],", "const VIC = [0, 0, 0, 0], CC = [], DOVE = [],"
 M.c("if (passi % 30 === 0 && R.t > 30){ const B = R.boats,", "if (passi % 30 === 0 && R.t >= 60 && me.fin === null && !me.dnf){ VIC[0]++; for (const b of riv) if (b.fin === null && !b.dnf){ const d = Math.hypot(b.S.x - me.S.x, b.S.y - me.S.y); if (d <= 30){ VIC[1]++; if (b.m218 !== undefined && R.t - b.m218 <= 5) VIC[3]++; } if (d <= 10) VIC[2]++; } }\n    if (passi % 30 === 0 && R.t > 30){ const B = R.boats,")
 M.c("return { t216:", "return { vic: VIC, t216:")
 def copia(v):
-    d = pathlib.Path(tempfile.mkdtemp(prefix="v218_")); shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
+    d = pathlib.Path(tempfile.mkdtemp(prefix="v218_")); shutil.copy(ROOT / "index.html", d); shutil.copy(ROOT / "CHANGELOG.md", d); shutil.copytree(ROOT / "js", d / "js")
     for x in ROOT.iterdir():
         if x.is_dir() and x.name in ("font", "fonts", "img", "immagini", "assets"): (d / x.name).symlink_to(x)
     f = d / "js/regate.js"
@@ -55,7 +55,7 @@ def copia(v):
         if "AV_LARGO" in t: metti("AV_LARGO", "l" in v)   # l: niente mosse vicino al giocatore
         if "AV_PRE" in t: metti("AV_PRE", "g" in v)
         if "AV_VIAT" in t: metti("AV_VIAT", "h" in v); metti("AV_META", "j" in v)   # h, j: §9.34, con y.patch: copia piu' leggera prima del via
-        else: assert "g" not in v
+        else: assert "g" not in v or ("AV_PRE" in t and "VIA45" not in s), "g vuole y.patch o v1.4.71.patch"   # nella 1.4.71 h e j sono sempre accesi
         assert "AV_VIAT" in t or not set(v) & set("hj"), "h e j vogliono y.patch"
         metti("DER_A218", "d" in v)   # d: con a o m, anche alla Deriva
         if "m" in v: assert t.count("b.f218 = a.prova.f; a.risolti++;") == 1; t = t.replace("b.f218 = a.prova.f; a.risolti++;", "a.risolti++;")

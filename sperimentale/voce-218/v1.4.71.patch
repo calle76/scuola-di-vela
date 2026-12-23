@@ -78,8 +78,8 @@ diff -ru a/js/regate.js b/js/regate.js
      const s = Object.assign({}, b.S), c = { sheet: b.ctl.sheet, tiller: b.ctl.tiller }, ai = b.ai, dt = 1 / 20;
      let info = b.info;
 --- a/CHANGELOG.md	2026-12-23 21:18:52.701085091 +0100
-+++ b/CHANGELOG.md	2026-12-23 21:18:52.745086019 +0100
-@@ -6,6 +6,17 @@
++++ b/CHANGELOG.md	2026-12-23 21:22:06.245175934 +0100
+@@ -6,6 +6,18 @@
  
  **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
  
@@ -87,11 +87,12 @@ diff -ru a/js/regate.js b/js/regate.js
 +
 +Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**. Nasce dalle osservazioni 189-191 di Ale.
 +
-+- **Cosa cambia:** «guardano avanti» (`js/fantasmi.js`) parte 10 s dopo l'inizio della preparazione, non più 12 s dopo il via. Una mossa che farebbe partire in anticipo si scarta. Vicino al giocatore resta tutto come prima.
++- **Cosa cambia:** «guardano avanti» (`js/fantasmi.js`) parte 10 s dopo l'inizio della preparazione, non più 12 s dopo il via. Una mossa che farebbe partire in anticipo si scarta. Entro 30 m dal giocatore nessuna mossa.
 +- **Conferma** (giro Misura 51403879515, semi mai guardati 220401-220500, 300 regate, regole scritte prima): contatti fra rivali prima del via **−36,2%** [−43, −28], da 500 a 319; in tutto **−17,4%** [−24, −10]. Colpe del pilota 102 → 84, partenze oltre 30 s 17,2% → 17,1%, anticipate +0,3 punti, zig-zag −0,2%, arrivo −0,25%, scuffie 5 → 1.
-+- **Non cambia:** i ritardi (uno ogni sei parte oltre 30 s). Nei primi 30 s dopo il via i contatti non calano (451 → 467) e alle boe sono 214 → 250: aumento non dimostrato [−5, +45], da tenere d'occhio.
++- **Non cambia:** i ritardi (uno ogni sei parte oltre 30 s). Nei primi 30 s dopo il via i contatti non calano (451 → 467) e alle boe sono 214 → 250: aumento non dimostrato [−5, +45]; **boe sbagliate 478 → 592 (+24%)**, non dimostrato [−11, +78], ma è la seconda conferma in cui salgono: da tenere d'occhio.
 +- **L'anteprima a rigore non era passata** (colpe del pilota 23 → 26, limite +10%): si è deciso sulla conferma, come dichiarato prima (§9.34).
 +- **Costo:** nelle partenze il calcolo per passo circa raddoppia (1,60 → 3,06 ms sui computer di GitHub), sulla regata intera 1,63 → 1,83. Il freno resta: sopra 30 ms a fotogramma l'aiuto si spegne. Sul PC di Ale con questa versione non è misurato.
++- **Dichiarato:** misurata con 3 minuti di preparazione, sul bastone e senza giri; con 1 o 5 minuti, col triangolo e coi giri no. Il controllo sull'anticipo guarda solo la fine dei 10 s: chi va oltre la linea e rientra subito gli sfugge.
 +- **Due rimedi bocciati** contro i ritardi, non entrati: lanciarsi da 45 s, rientrare nel punto più vicino dopo l'anticipo (§9.34).
 +
  ## 1.4.70 — Le preferenze restano salvate (oss. 193, 23 dicembre 2026)
