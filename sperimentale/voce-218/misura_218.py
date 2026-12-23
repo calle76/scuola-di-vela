@@ -16,6 +16,10 @@ import misura_210 as M
 M.c("allSel.sei = sei;", "allSel.sei = true; allSel.n = String(window.__N); allSel.guida = window.__G;")
 M.c("Object.assign(allen.regate[0], { tri, giri, tws,", "Object.assign(allen.regate[0], { v214: window.__G === 'tutte', tri, giri, tws,")
 M.c("return { zz:", "return { t216: Math.round(R.t216 || 0), n218: R.n218 || 0, v214: !!R.v214, zzPre: (R.zzR || []).filter(z => z[0] < 0).length, x: (R.contLog || []).map(q => q.x218), zz:")
+# vic (§9.27): da 60 s dopo il via, ogni mezzo secondo e finche' il pilota corre: [campioni, rivali entro 30 m, entro 10 m, rivali entro 30 m con una mossa negli ultimi 5 s]
+M.c("const CC = [], DOVE = [],", "const VIC = [0, 0, 0, 0], CC = [], DOVE = [],")
+M.c("if (passi % 30 === 0 && R.t > 30){ const B = R.boats,", "if (passi % 30 === 0 && R.t >= 60 && me.fin === null && !me.dnf){ VIC[0]++; for (const b of riv) if (b.fin === null && !b.dnf){ const d = Math.hypot(b.S.x - me.S.x, b.S.y - me.S.y); if (d <= 30){ VIC[1]++; if (b.m218 !== undefined && R.t - b.m218 <= 5) VIC[3]++; } if (d <= 10) VIC[2]++; } }\n    if (passi % 30 === 0 && R.t > 30){ const B = R.boats,")
+M.c("return { t216:", "return { vic: VIC, t216:")
 def copia(v):
     d = pathlib.Path(tempfile.mkdtemp(prefix="v218_")); shutil.copy(ROOT / "index.html", d); shutil.copytree(ROOT / "js", d / "js")
     for x in ROOT.iterdir():

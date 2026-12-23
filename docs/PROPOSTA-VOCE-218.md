@@ -261,3 +261,19 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - Scendere a 20 non toglie contatti in tutto (−0,2% [−17, +19]): meno dopo il via (−28%), di più prima (+33%).
 - **Limite:** misurata con «sempre avanti» prima del rimedio `l`, che non è nel gioco: da ricontrollare col codice che entra. La sola 1.4.67 (giro 51255702038, altri semi) sta a 1333 / 300 / 23 = 0,193, sotto il limite anche lei. La misura non dice nulla dei contatti col giocatore.
 - **Deriva a 24, solo indicazione** (giro 51262076647, altri semi): `ad` 728 / 90 / 23 = 0,352, sotto 0,520. Si decide col codice definitivo sugli stessi semi 219701-219730.
+
+### 9.27 Il rimedio `l` non passa, e l'ipotesi del §9.24 era sbagliata (regole della prova nuova scritte prima di lanciarla)
+- **Esito** (giro 51277307164, 180 regate a coppie, semi già visti 219301-219360), contro `srqvck`:
+
+| | `a` senza rimedio | `l` col rimedio | soglia |
+| --- | --- | --- | --- |
+| Fra rivali, dopo i primi 60 s (425) | 226, −46,8% [−55, −37] | 297, **−30,1%** [−39, −20] | almeno −40% |
+| Col pilota (116) | 138, **+19,0%** [+3, +40] | 124, +6,9% [−6, +23] | al più +10% |
+| Colpe del pilota (66) | 75, +13,6% | 72, +9,1% | al più +10% |
+
+- **Nessuna delle due passa.** `l` si abbandona: costa un terzo del guadagno.
+- **L'ipotesi era sbagliata.** Dei 138 contatti col pilota di `a`, solo in 1 il rivale aveva una mossa nei 10 s prima e in 3 nei 20 s prima; dopo i primi 60 s, in 73 su 83 quel rivale non ne aveva mai avuta una. Il contatore funziona: fra rivali 35 contatti su 226 arrivano entro 5 s da una mossa.
+- **Restano due spiegazioni:** (1) effetto indiretto: meno contatti, meno penalità, più rivali attorno al giocatore alle boe; (2) caso. Queste 180 regate sono una parte delle 300 della conferma: il +19% di qui **non** è una seconda prova.
+- **Prova nuova:** semi **mai guardati 220001-220100**, venti 6, 10 e 14, `srqvck` contro `srqvcka` con `g.patch` (senza `l` è il codice definitivo del §9.21). In più `vic`: rivali entro 30 m e 10 m dal pilota, ogni mezzo secondo da 60 s dopo il via.
+- **Entra solo se** passano tutte: (a) sui semi nuovi contatti e colpe del pilota al più +10%; (b) lo stesso **sommando la conferma fallita** (175 → 209 e 96 → 109), così non si riprova finché esce bene; (c) fra rivali dopo i primi 60 s almeno −40% e in tutto la fascia sotto zero; (d) le altre guardie del §9.2. Le 73 regate del giro fermato restano fuori, anche se erano favorevoli.
+- **Se non passa,** `vic` dice perché: se i rivali vicini crescono quanto i contatti è affollamento, e si portano i numeri ad Ale; altrimenti si guardano le scene. Non si rilancia con altri semi.
