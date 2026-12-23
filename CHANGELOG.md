@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.68 — Fiocco con 24 barche: i rivali guardano avanti (voce 218, 23 dicembre 2026)
+
+Idea di Ale: i rivali corrono «sempre un po' avanti». Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**.
+
+- **Come funziona:** da 12 s dopo il via, ogni 3 s una copia della gara corre 10 s avanti. Se due rivali si toccherebbero, uno dei due cambia prua (20° o 40°) o frena, per al più 5 s. Il codice sta nel file nuovo `js/fantasmi.js`.
+- **Col giocatore non aiuta:** se il contatto previsto è col giocatore non si tocca niente, e una mossa finisce appena il giocatore è entro 30 m. Il giocatore si prevede dritto alla velocità che ha.
+- **Semplificazioni dichiarate:** la copia conosce il prossimo salto di vento e la durata delle raffiche già in acqua; uno skipper vero prevede a occhio.
+- **Conferma** (giro Misura 51309751239, semi mai guardati 220001-220100, 300 regate a coppie, regole scritte prima): contatti fra rivali **−26,9%** [−30, −23], da 4,5 a 3,3 a regata; dopo il primo minuto −47,5%, vicino alle boe **−51,8%**. Col pilota −13,2% (non dimostrato). Arrivo −0,3%, zig-zag −1,8%, scuffie 7 → 10, boe sbagliate 482 → 561 (non dimostrato).
+- **Una prima conferma era fallita:** +19,4% di contatti col pilota (175 → 209). La causa supposta era sbagliata e il rimedio è stato bocciato (§9.27). Sommando le due conferme il pilota fa +2,5%, entro il limite del 10% scritto prima.
+- **Costa calcolo:** da 0,99 a 1,63 ms per passo, **+65%**, oltre il +20% che la proposta chiedeva. Al suo posto c'è un freno: se i fotogrammi durano in media più di 25 ms l'aiuto si spegne e i rivali tornano alla guida della 1.4.67. Sul computer di Ale con la scheda video **non è misurato**: può darsi che lì resti spento.
+- **Controlli:** Deriva 24, Fiocco 6 e 16 «guardano tutte» e Fiocco 24 «di oggi» identici al bit alla 1.4.67, 48 regate su 48 (giro 51330588482); nel caso acceso 10 su 12 diverse (le altre due avevano 0 e 1 contatti da evitare), e identiche al codice misurato 12 su 12 (giro 51330594844). Collaudo della flotta verde in Chromium e Firefox (giro 51330582047). Il giro completo si fa a fine blocco.
+
 ## 1.4.67 — Fiocco con 24 barche: i rivali strambano per cedere, e non virano addosso prima del via (voce 218, 23 dicembre 2026)
 
 Ale: «Si vai avanti con tutti i pezzi e le prove». Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**.

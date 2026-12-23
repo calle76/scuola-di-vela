@@ -9,7 +9,7 @@ Cinematica soltanto, **non il motore del gioco**: indicano, non misurano. Conclu
 
 ## Giri in corso il 23 dicembre 2026 e come si leggono
 Scaricare i pezzi (`gh run download ID -p 'misura-gioco-*' -D CARTELLA`), unirli in un file solo, poi:
-- **Conferma della Deriva** (§9.30, semi 220201-220300, tre varianti): `leggi_conferma.py FILE --var srqvckadle` (le righe (a) e (b) lì valgono per il Fiocco: per la Deriva contano i numeri sopra) e `leggi_218.py --rif srqvck FILE`.
+- **51330648432**, conferma della Deriva (§9.30, semi 220201-220300, tre varianti): `leggi_conferma.py FILE --var srqvckadle` (le righe (a) e (b) lì valgono per il Fiocco: per la Deriva contano i numeri sopra) e `leggi_218.py --rif srqvck FILE`.
 - Già letti: **51309751239**, conferma del Fiocco (§9.29, `leggi_conferma.py`); `vic` = [campioni, rivali entro 30 m dal pilota, entro 10 m, entro 30 m con una mossa negli ultimi 5 s].
 - Già letto (§9.27): **51277307164**, rimedio `l`, bocciato. L'ultimo campo di «x» dice da quanti secondi ciascuna barca aveva una mossa (999 = mai).
 - Già letto (§9.30): **51313857919**, partenze della Deriva.

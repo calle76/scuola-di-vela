@@ -2,14 +2,14 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 23 dicembre 2026 (ultima versione **1.4.67**, tag `v1.4.67`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 23 dicembre 2026 (ultima versione **1.4.68**, tag `v1.4.68`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **21-22 dic, 1.4.64-65:** allenamento fino a 24 barche, «guardano tutte» (`vhsoy`); non vale per il record. Molte fuori tempo (215).
 - **22 dic, 1.4.66 (voce 216):** Fiocco con 24 barche e «guardano tutte»: guida prima del via e frenata aiutata (dichiarata nel menù, mai vicino al giocatore): contatti fra rivali **−42,5%**. Deriva non confermata, resta com'è.
-- **23 dic, 1.4.67 (voce 218):** stesso caso: strambano per cedere e prima del via non virano addosso: altri **−25,7%** (300 regate). **«Sempre avanti»** (idea di Ale): alle boe −51%, ma contatti col giocatore +19%: **non entra** per ora (§9.24, §9.27). Fiocco: 24 barche pulite (§9.26).
-- **IN CORSO (23 dic):** rimedio bocciato (−30% fra rivali, serviva −40%), causa supposta sbagliata (§9.27). Giri Misura e come si leggono: `sperimentale/voce-218/LEGGIMI.md`. In `js/` e `index.html` c'è il prototipo non committato (= `g.patch`, spento): non si committa finché non passa.
+- **23 dic, 1.4.67 e 1.4.68 (voce 218), stesso caso:** strambano per cedere e prima del via non virano addosso (**−25,7%**); poi **«sempre avanti»**, idea di Ale (`js/fantasmi.js`): altri **−26,9%**, alle boe −52% (300 regate, §9.29). Si spegne se i fotogrammi durano più di 25 ms.
+- **IN CORSO (23 dic): Deriva con 24 barche** (§9.30): conferma nel giro Misura 51330648432, regole scritte prima; come si legge: `sperimentale/voce-218/LEGGIMI.md`. Poi il numero di barche, e a fine blocco giro completo e mappa.
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso (più del doppio dei contatti per barca).
 - **20 dic, 1.4.63 (207-209):** i rivali non girano più addosso a chi devono lasciar passare (−57% Fiocco, −52% Deriva).
 - **114, parte delle boe: chiusa senza entrare** (19 dic), dieci varianti, nessuna passa (`PROPOSTA-VOCE-114-BOE.md`).
@@ -19,7 +19,7 @@
 ## Cosa aspetta Ale
 
 - **Il via** alla 191 P2 (arrivo di lato). Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
-- **Da giocare:** Fiocco, 24 barche, «guardano tutte», 3 minuti: i rivali che frenano sembrano naturali? (1.4.67) E la gara va liscia o a scatti?
+- **Da giocare:** Fiocco, 24 barche, «guardano tutte», 3 minuti (1.4.68): i rivali che frenano o cambiano rotta sembrano naturali? La gara va liscia o a scatti?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C5 (`DOMANDE-AL-VELISTA.md`).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.

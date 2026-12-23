@@ -662,8 +662,9 @@
     // chi deve cedere si scosta (cedeAvv1b, qui sotto). Fino alla 1.0.78 la barca dell'1a aveva qui una regola 10 sua e uno scarto da qualsiasi barca davanti
     if (R.giri && hold && b.gDebt > 0 && !b.ocs) hold = false; // 1.2.18 (docs/PROPOSTA-GIRI-AVVERSARI-GRUPPO.md §12, Ale): con un debito di giri non si aspetta fermi, anche a costo di rovinare la partenza
     if (VIR218 && !hold && !pre) desired = rinvia218(b, desired, twd, side, ai); /* voce 218 P */
-    if (!hold){ const nuova214 = R.v214 && (R.t >= 0 || (p216() && b.leg === 0 && R.t < VIA216 && (st === "arrivo" || st === "attesa")) || (AVV218 && p216() && b.leg === 0 && !pre && st === "avvicinamento" && R.t < FINO218)) && b.fin === null && !b.stacca && b.gCum == null; if (COR218 && !nuova214 && R.t < 0 && p216() && b.d214 !== undefined){ esci214(b); b.t214 = null; }
-      const nd = (nuova214 ? cede214 : cedeAvv1b)(b, desired, twd, side, ai), fr = !(p216() && R.t < VIA216) && V114S && st === "attesa" && R.t < 0 && b.leg === 0 && !b.goStart && !b.ocs ? frena114(b, twd, side) : null; desired = fr !== null ? fr : nd; if (fr !== null && !b.poggia114) b.ferma114 = true; } /* voce 114 passo 2: in ATTESA chi cede rallenta */
+    if (!hold){ const nuova214 = R.v214 && (R.t >= 0 || (via218() && b.leg === 0 && R.t < VIA216 && (st === "arrivo" || st === "attesa")) || (AVV218 && via218() && b.leg === 0 && !pre && st === "avvicinamento" && R.t < FINO218)) && b.fin === null && !b.stacca && b.gCum == null; if (COR218 && !nuova214 && R.t < 0 && via218() && b.d214 !== undefined){ esci214(b); b.t214 = null; }
+      const nd = (nuova214 ? cede214 : cedeAvv1b)(b, desired, twd, side, ai), fr = !(via218() && R.t < VIA216) && V114S && st === "attesa" && R.t < 0 && b.leg === 0 && !b.goStart && !b.ocs ? frena114(b, twd, side) : null; desired = fr !== null ? fr : nd; if (fr !== null && !b.poggia114) b.ferma114 = true; } /* voce 114 passo 2: in ATTESA chi cede rallenta */
+    if (b.f218){ const h218 = mossa218(b); if (h218 !== null){ desired = h218; b.frena214 = b.f218.m === "frena"; b.nd214 = desired; b.u214 = b.frena214 ? 1 : null; } } /* voce 218: la mossa trovata guardando avanti (js/fantasmi.js) */
     if (R.fiocco && hold && pre && R.t < 0 && s.u * 1.944 > FIOCCO_CEDE) desired = cedeAvv1b(b, desired, twd, side, ai); /* F2.2: a vele mollate ma ancora in moto */
     { const sa = staccaAvv(b); if (sa !== null){ desired = sa; hold = false; st = "stacco"; } } /* 1.3.88 (voce 108): dopo un contatto in colpa, prima ci si allontana */
     b.ndCede = !hold && b.cedeA && R.t >= 0 ? desired : null; /* la rotta su cui sta cedendo: passaggioScafi la usa per prevedere questa barca */
@@ -812,7 +813,7 @@
     let px = s.x, py = s.y, qx = o.S.x, qy = o.S.y, min = 1e9, tc = null, dav = false;
     for (let t = 0; t <= T + 1e-9; t += PASSO_ACC){
       const hh = t < tg ? s.h + gv * ACCOSTA * t : h, fx = Math.sin(hh * D2R), fy = -Math.cos(hh * D2R), hq = t < tgo ? o.S.h + gvo * ACCOSTA * t : ho, gx = Math.sin(hq * D2R), gy = -Math.cos(hq * D2R);
-      const d = distSeg(px - fx * h2, py - fy * h2, px + fx * h2, py + fy * h2, qx - gx * h2, qy - gy * h2, qx + gx * h2, qy + gy * h2);
+      const ox = px - qx, oy = py - qy, lim = (tc === null && min < C214 ? C214 : min) + LB + 1e-6, d = ox * ox + oy * oy > lim * lim ? 1e9 : distSeg(px - fx * h2, py - fy * h2, px + fx * h2, py + fy * h2, qx - gx * h2, qy - gy * h2, qx + gx * h2, qy + gy * h2); /* voce 218: fra i centri c'e' piu' del minimo trovato piu' una lunghezza: la distanza fra gli scafi non puo' scendere sotto, il conto si salta (stesso risultato) */
       if (d < C214 && tc === null) tc = t;
       if (d < min){ min = d; const ex = px - (qx + gx * h2), ey = py - (qy + gy * h2); dav = t > 0 && ex * gx + ey * gy > 0 && Math.hypot(ex, ey) < DAV214 * LB; }
       if (min < stop) break;
@@ -855,7 +856,11 @@
      STR218: fra le scelte entra una prua sull'altra mura, giudicata con gli stessi divieti e con chi cede ricalcolato sulle mure nuove. ROT218: chi in poppa vuole gia' strambare e deve cedere
      misura gli scarti dalla sua rotta di poppa, non dalla bolina stretta. Costanti: ipotesi nostre */
   const STR218 = true, ROT218 = true, POPPA218 = 130, MIN218 = 4, BOA218 = 40, DEV218 = 15;
-  const p218 = b => STR218 && p216() && R.t >= 0 && b.leg >= 1;
+  const DER_P218 = false; /* i pezzi prima del via (voci 216 B4 e 218 P) anche alla Deriva: da misurare */
+  const via218 = () => p216() || (DER_P218 && der218());
+  const DER_S218 = false; /* la strambata anche alla Deriva: da misurare */
+  const p218 = b => STR218 && (p216() || (DER_S218 && der218())) && R.t >= 0 && b.leg >= 1;
+  const der218 = () => !!(R && R.v214 && !R.fiocco && R.boats.length === N216);
   /* voce 218 P: prima del via non si cambia mure addosso a un'altra barca (regole 13 e 15): se la rotta nuova passa a meno di 2 lunghezze da qualcuno si tiene il bordo, al piu' RINV218 s di fila.
      AVV218: la guida cede214 anche in avvicinamento, fino a FINO218 s dal via */
   const VIR218 = true, AVV218 = true, RINV218 = 6, FINO218 = -15;
@@ -863,7 +868,7 @@
   function rinvia218(b, desired, twd, side, ai){
     const cambia = sgn(norm180(twd - desired)) !== side;
     if (COR218){ if (side !== b.rvS || R.t - (b.rvU ?? -1e9) > 0.5) b.rv218 = null; b.rvS = side; b.rvU = R.t; }
-    if (!VIR218 || !p216() || R.t >= 0 || b.leg !== 0 || b.goStart || b.virando || !side || !cambia || passaggio(b, desired) >= 2 * LB){ if (!COR218 && !cambia) b.rv218 = null; return desired; }
+    if (!VIR218 || !via218() || R.t >= 0 || b.leg !== 0 || b.goStart || b.virando || !side || !cambia || passaggio(b, desired) >= 2 * LB){ if (!COR218 && !cambia) b.rv218 = null; return desired; }
     if (b.rv218 == null){ b.rv218 = R.t; b.rvH = b.S.h; } if (R.t - b.rv218 > RINV218) return desired;
     const a = Math.abs(norm180(twd - (COR218 ? b.rvH : b.S.h))); R.n218r = (R.n218r || 0) + 1; return twd - side * Math.min(172, Math.max(ai.up, a)); }
   const SP15 = true; /* revisore: chi strambando prende la precedenza deve prima dare spazio (regola 15): quella barca conta ancora fra chi va lasciata passare; e niente strambate vicino all'arrivo */
@@ -1078,6 +1083,7 @@
     for (let t = 0; t <= T_CEDE; t += PASSO_ACC){
       const hp = t < P.tg ? P.h0 + P.gv * ACCOSTA * t : P.h, hq = t < Q.tg ? Q.h0 + Q.gv * ACCOSTA * t : Q.h;
       const fx = Math.sin(hp * D2R), fy = -Math.cos(hp * D2R), gx = Math.sin(hq * D2R), gy = -Math.cos(hq * D2R);
+      const ox = P.x - Q.x, oy = P.y - Q.y, lim = min + LB + 1e-6; if (!(ox * ox + oy * oy > lim * lim)) /* voce 218: come in sim214, il conto inutile si salta */
       min = Math.min(min, distSeg(P.x - fx * h2, P.y - fy * h2, P.x + fx * h2, P.y + fy * h2, Q.x - gx * h2, Q.y - gy * h2, Q.x + gx * h2, Q.y + gy * h2));
       if (min < MARGINE_14) return min;
       P.x += fx * P.u * PASSO_ACC; P.y += fy * P.u * PASSO_ACC; Q.x += gx * Q.u * PASSO_ACC; Q.y += gy * Q.u * PASSO_ACC;
@@ -2226,6 +2232,7 @@
     if (R.es) esControlla(me);
     if (R.pend && (R.boats.every(b => b.fin !== null) || R.t >= me.fin)) salvaPiazzamento(me);
     if (TOAST_LOG) invarianti(prevT); /* 1.3.86 (voce 116) */
+    avanti218(dt); /* voce 218 (js/fantasmi.js) */
   }
   function salvaArrivo(me){ // il giocatore ha tagliato l'arrivo: record, regata fatta, risultato a schermo
     R.phase = "done"; R.doneAt = R.t;
