@@ -224,3 +224,8 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 
 ### 9.20 Il freno per i computer lenti (`b.patch`)
 - La copia non parte se i fotogrammi durano in media più di 25 ms. Controllo: a 1/60 s le regate devono restare identiche a quelle della conferma del §9.18 (semi 219301-219302, 6 regate su 6).
+
+### 9.21 Dopo il quarto revisore: codice definitivo e conferma rifatta (scritto prima di leggere quella del §9.18)
+- **Corretto (`f.patch`):** la mossa finisce anche per chi si sta allontanando dopo un contatto o fa i giri di penalità; il freno ha due soglie (si ferma sopra 25 ms, riparte sotto 20); un errore nella copia si vede nella console.
+- **Dichiarato:** vicino all'angolo morto la prua annunciata può essere più stretta di quella tenuta; sotto circa 40 fotogrammi al secondo l'aiuto non c'è; il pilota delle misure annuncia la sua rotta ai rivali, una persona no.
+- **La conferma del §9.18 vale per il codice di prima.** Quella che decide è questa: semi mai guardati **219601-219700**, venti 6, 10 e 14, `srqvcka` con `f.patch` contro `srqvck`, stesse soglie del §9.18.
