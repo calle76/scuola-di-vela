@@ -178,3 +178,10 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Conferma:** semi mai guardati 218901-219000, venti 6, 10 e 14, regate intere, varianti `0`, `srq`, `srqvc`, `srqvck`. Regola: `srq` entra se passa i criteri del §9.2 contro `0`. `srqvck` entra al suo posto se contro `srq` fa almeno −25% prima del via (estremo della fascia sotto zero) e passa le guardie del §9.8 e del §9.2; se non passa, si guarda `srqvc` con la stessa regola; se no resta `srq`.
 - **«Sempre avanti»** (giro 51220330713, 30 regate a coppie): contatti fra rivali da 12 s in poi 60 → 6, **−90%** [−98, −80]; alle boe 40 → 3; zig-zag +1,2%, arrivo +0,7%, boe sbagliate 8 regate e 8. **Tutte le soglie passano.** Trova in media 4,8 contatti a regata e ne risolve 4,6.
 - **Il costo:** sul PC di Ale 10 s avanti costano circa 1 s di calcolo e lo stato circa 150 ms: così com'è, ogni 2 s, la pagina andrebbe a scatti. Il peso dello stato è quasi tutto moviola e rotta (70 mila oggetti su 82 mila).
+
+### 9.14 «Sempre avanti» in versione economica (scritta prima delle misure)
+- **Modo `e`:** passo 1/10 s, uno sguardo di 10 s ogni 3 s (sul PC di Ale circa il 17% del tempo di calcolo, spezzettato nei fotogrammi). La mossa parte solo quando il calcolo sarebbe davvero finito: 1,7 s per lo sguardo e 0,85 s per ogni tentativo.
+- **Modo `v`:** lo stesso, già da 170 s prima del via.
+- **Semi** mai guardati 218621-218630, venti 6, 10 e 14, base `srq`, a coppie con `no`.
+- **`e` buona se** i contatti fra rivali da 12 s in poi calano almeno del 40% e passano le guardie del §9.11. **`v` buona se** in più quelli prima del via calano almeno del 25%, le partenze anticipate non salgono oltre 2 punti, chi parte entro 15 s non scende oltre 3 punti e chi parte oltre 30 s non sale oltre 3 punti.
+- **Se passa:** si costruisce nel gioco con una copia della sola gara (10 mila oggetti), non dello stato intero.
