@@ -11,9 +11,9 @@
 - **22 dic, 1.4.66 (voce 216):** Fiocco con 24 barche e «guardano tutte»: guida prima del via e frenata aiutata (dichiarata nel menù, mai vicino al giocatore): contatti fra rivali **−42,5%**. Deriva non confermata, resta com'è.
 - **23 dic, 1.4.67 (voce 218):** stesso caso: strambano per cedere e prima del via non virano addosso: altri **−25,7%** (300 regate). **«Sempre avanti»** (idea di Ale): alle boe −51%, ma contatti col giocatore +19%: **non entra**, rimedio in prova (§9.24).
 - **IN CORSO (23 dic):** giri Misura 51277307164 (rimedio Fiocco), 51277321007 (Deriva), 51267934649 e 51269019831 (quante barche): si leggono con `sperimentale/voce-218/LEGGIMI.md`. In `js/` e `index.html` c'è il prototipo non committato (= `g.patch`, spento): non si committa finché non passa.
-- **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso: più del doppio dei contatti per barca di oggi, soprattutto negli incroci fra mure diverse.
+- **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso (più del doppio dei contatti per barca).
 - **20 dic, 1.4.63 (207-209):** i rivali non girano più addosso a chi devono lasciar passare (−57% Fiocco, −52% Deriva).
-- **114, parte delle boe: chiusa senza entrare** (19 dic), dieci varianti, nessuna passa (`PROPOSTA-VOCE-114-BOE.md`, in fondo: cosa servirebbe per riaprirla).
+- **114, parte delle boe: chiusa senza entrare** (19 dic), dieci varianti, nessuna passa (`PROPOSTA-VOCE-114-BOE.md`).
 - **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
