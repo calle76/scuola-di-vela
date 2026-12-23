@@ -3,7 +3,7 @@
 # Per ogni contatto anche «x»: [t, i, j, regola, lato, m dalla boa, colpevole, stati, cede a, secondi dall'ultima virata, velocita', angolo dal vento, decisioni del colpevole negli ultimi 12 s
 #   ([secondi prima, scelte permesse sulle stesse mure, scelta permessa sull'altra, ha strambato, frena])]. Legge e basta: controprova --uguali di misura_gioco_216.py fra «0» e il gioco.
 # Uso (lettere combinabili): misura_218.py --semi A-B --var 0,s,sr [--casi fiocco:24:tutte] [--vento 6,10,14] [--patch file]      lettore: leggi_218.py
-import asyncio, json, os, pathlib, shutil, subprocess, sys, tempfile
+import asyncio, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 QUI = pathlib.Path(__file__).resolve().parent; ROOT = QUI.parents[1]; ARG = sys.argv[1:]
 def arg(n, d=None): return ARG[ARG.index(n) + 1] if n in ARG else d
 def spegni(*nomi): return {f"{n} = true": f"{n} = false" for n in nomi}
@@ -43,12 +43,17 @@ def copia(v):
     if "t" in v: c("DER_S218 = false", "DER_S218 = true")   # t: la strambata (s, r, q) anche alla Deriva
     f.write_text(s, encoding="utf8")
     g = d / "js/fantasmi.js"
-    if "a" in v or "m" in v:   # a: i rivali guardano avanti (AVANTI218, js/fantasmi.js); m: la copia gira ma la mossa non si applica (la gara deve restare identica)
-        t = g.read_text(encoding="utf8"); assert t.count("AVANTI218 = false") == 1; t = t.replace("AVANTI218 = false", "AVANTI218 = true")
+    if g.exists():   # ogni costante si scrive per intero, accesa o spenta: dalla 1.4.68 AVANTI218 e' accesa nel gioco e «senza a» deve spegnerla
+        t = g.read_text(encoding="utf8")
+        def metti(nome, acceso):
+            nonlocal t
+            t, n = re.subn(rf"\b{nome} = (true|false)\b", f"{nome} = {'true' if acceso else 'false'}", t); assert n == 1, (nome, n)
+        metti("AVANTI218", "a" in v or "m" in v)   # a: i rivali guardano avanti; m: la copia gira ma la mossa non si applica (la gara deve restare identica)
+        if "AV_LARGO" in t: metti("AV_LARGO", "l" in v)   # l: niente mosse vicino al giocatore
+        metti("DER_A218", "d" in v)   # d: con a o m, anche alla Deriva
         if "m" in v: assert t.count("b.f218 = a.prova.f; a.risolti++;") == 1; t = t.replace("b.f218 = a.prova.f; a.risolti++;", "a.risolti++;")
-        if "l" not in v and "AV_LARGO = true" in t: t = t.replace("AV_LARGO = true", "AV_LARGO = false")   # l: niente mosse vicino al giocatore
-        if "d" in v: assert t.count("DER_A218 = false") == 1; t = t.replace("DER_A218 = false", "DER_A218 = true")   # d: con a o m, anche alla Deriva
         g.write_text(t, encoding="utf8")
+    else: assert not set(v) & set("amld"), "manca js/fantasmi.js"
     return d
 async def main():
     from playwright.async_api import async_playwright

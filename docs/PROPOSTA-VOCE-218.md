@@ -295,3 +295,24 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Prova sulle sole partenze** (fino a 30 s dopo il via): `e` è fatto di tre pezzi, la guida nuova in arrivo e in attesa (sempre), `v` (aspetta a cambiare mure, fino a 6 s) e `c` (guida nuova in avvicinamento). Varianti `srqvcke` (tutto), `srqcke` (senza `v`), `srqvke` (senza `c`), `srqke` (senza tutti e due) contro `srqvck`. Semi mai guardati 220101-220160, venti 6, 10 e 14: 180 partenze per variante.
 - **Si sceglie** quella con meno contatti prima del via fra quelle che calano almeno del 25% e passano **tutte** le guardie del §9.8. Se nessuna passa, si conferma `adl` da solo.
 - **Poi la conferma** in regate intere su 100 semi mai guardati (220201-220300), dove le guardie decidono: né questa prova né l'anteprima bastano per entrare.
+
+### 9.29 Fiocco: «sempre avanti» passa la conferma, entra nella 1.4.68
+- **Giro 51309751239** (semi mai guardati 220001-220100, 300 regate a coppie, regole del §9.27): **(a)** contatti col pilota 189 → 164, −13,2% [−27, +2], colpe 95 → 79; **(b)** sommando la conferma fallita +2,5% e −1,6%; **(c)** fra rivali dopo i primi 60 s 703 → 369, **−47,5%** [−53, −41], alla boa −51,8%, in tutto 1344 → 983, **−26,9%** [−30, −23]. **Passano tutte.**
+- **Perché il +19% di prima:** con ogni probabilità caso. I rivali entro 30 m dal pilota non crescono (−1,0% [−4, +2]), quindi l'affollamento non c'è, e sui semi nuovi il segno è opposto.
+- **Guardie:** zig-zag −1,8%, arrivo −0,3%, regate con boe sbagliate 108 → 104 (boe sbagliate 482 → 561, fascia [−13, +61]: non dimostrato), scuffie 7 → 10.
+- **Una guardia non è rispettata, ed era nota:** il §6 chiede al più +20% di tempo di calcolo per passo; qui è 0,99 → 1,63 ms, **+65%**. È la scelta dichiarata al §9.18: al suo posto c'è il freno, che spegne l'aiuto se i fotogrammi durano in media più di 25 ms.
+
+### 9.30 Deriva: quali pezzi prima del via, e conferma (regole scritte prima di lanciarla)
+- **Giro 51313857919** (180 partenze per variante, semi 220101-220160), contatti fra rivali prima del via contro `srqvck` (1131):
+
+| | prima del via | entro 15 s | oltre 30 s | anticipate | pilota entro 15 s | scuffie (6) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `srqvcke`, tutto | 365, **−67,7%** | −1,5 | +1,4 | −0,6 | −1,1 | 11 |
+| `srqcke` | 369, −67,4% | −2,5 | +2,7 | +0,3 | −0,6 | 6 |
+| `srqvke` | 546, −51,7% | −0,4 | −0,4 | −0,2 | +2,8 | 5 |
+| `srqke` | 667, −41,0% | −2,0 | +0,7 | +0,6 | **−6,1** | 9 |
+
+- **Per la regola del §9.28 va avanti `srqvcke`:** ha meno contatti e passa tutte le guardie del §9.8. Il −3,1 dell'anteprima qui è −1,5 [−3,5, +0,5]: è vicino al limite, decide la conferma. Le scuffie non erano fra quelle guardie: 6 → 11, da guardare.
+- **Conferma:** semi mai guardati 220201-220300, venti 6, 10 e 14, regate intere, `srqvck`, `srqvckadl`, `srqvckadle`.
+- **`srqvckadle` entra se** contro `srqvck`: prima del via almeno −25%; dopo i primi 60 s almeno −40%; in tutto la fascia sotto zero; partenze come al §9.8 (−3, +3, +2, −3 punti); contatti e colpe del pilota al più +10%; zig-zag al più +10%; arrivo al più +2%; boe sbagliate senza peggioramento dimostrato; **scuffie al più +10 su 300 regate** (scelta nostra, più stretta del +5 su 90 dell'anteprima). **Se cade su una guardia,** si guarda `srqvckadl` da solo con le stesse regole, tolte quelle di partenza che lì non cambiano. Non si rilancia con altri semi.
+- **Poi** il numero di barche (§9.23) sui semi 219701-219730 col codice che entra.
