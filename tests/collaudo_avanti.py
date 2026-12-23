@@ -3,15 +3,27 @@
 #  A2 il freno: stesso caso a passo 1/30 s (computer lento): 0 sguardi, la gara va avanti
 #  A3 spenta dove non e' confermata: Deriva 24 «di oggi», Deriva 16 «tutte», Fiocco 24 «di oggi»: av218 resta null fino a 20 s dopo il via (passo 1/30 s: dove e' accesa av218 nasce subito, anche col freno, vedi A2)
 #  A4 (1.4.71) prima del via, 60 s di preparazione, passo 1/60 s, fino a 1 s prima del via: Fiocco 24 «tutte» almeno 5 sguardi; Deriva 24 «tutte» nessuno (li' parte 12 s dopo il via)
-# Uso: python tests/collaudo_avanti.py [A1 A2 A3 A4]   (BROWSER=firefox per Firefox)
+#  A5 (1.4.73, oss. 192) chi e' oltre la linea e deve cedere torna indietro: 60 scene ferme (R.t = 40, b a 60 m oltre la linea sulle due mure, un'altra barca a 12-20 m che arriva di lato, le altre lontane), rotta voluta a 160 gradi dal vento
+#     sull'altra mura. Si guarda la prua di cede214 dove decide lei (d214): Fiocco 24 «tutte», in anticipo: mai sotto 90 gradi dal vento; le stesse scene non in anticipo: qualcuna sotto 90 (se no la prova non distingue); Deriva: in anticipo e no, uguali. Almeno 10 scene decise
+# RADICE=cartella: collauda una copia del gioco (mutante: la 1.4.72 deve fallire A5)
+# Uso: python tests/collaudo_avanti.py [A1 A2 A3 A4 A5]   (BROWSER=firefox per Firefox)
 import asyncio, os, pathlib, sys
 from playwright.async_api import async_playwright
-ROOT = pathlib.Path(__file__).resolve().parents[1]; BR = os.environ.get("BROWSER", "chromium"); fail = []; SOLO = [a for a in sys.argv[1:] if a in ("A1", "A2", "A3", "A4")] or ["A1", "A2", "A3", "A4"]
+ROOT = pathlib.Path(os.environ.get("RADICE") or pathlib.Path(__file__).resolve().parents[1]).resolve(); BR = os.environ.get("BROWSER", "chromium"); fail = []; SOLO = [a for a in sys.argv[1:] if a in ("A1", "A2", "A3", "A4", "A5")] or ["A1", "A2", "A3", "A4", "A5"]
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
 CORRI = """([fio, guida, seme, dt, fine, n]) => { const sv = __sv; sv.fast(0); const cd = [...document.querySelectorAll('select')].find(x => ['60', '180'].every(v => [...x.options].some(o => o.value === v))); cd.value = '60'; cd.dispatchEvent(new Event('change')); __seed(seme); allApri(fio); document.getElementById('torDlg').close(); allSel.n = String(n || 24); allSel.guida = guida; allen = allNuovo(); allMostra(); document.getElementById('torDlg').close();
   __seed(seme * 7 + 1); openItem(["r", "a"]); const R = sv.R, t0 = R.t; let k = 0; while (R.t < fine && k++ < 60 * 400){ sv.pilota(dt); sv.run(dt, 1); }
   const a = av218; return { n: R.boats.length, v214: !!R.v214, fiocco: !!R.fiocco, t0, t: R.t, av: a && { sguardi: a.sguardi, visti: a.visti, risolti: a.risolti, lento: !!a.lento, errore: a.errore || null } }; }"""
+SCENE = """(fio) => { const sv = __sv; sv.fast(0); __seed(6401); allApri(fio); document.getElementById('torDlg').close(); allSel.n = "24"; allSel.guida = "tutte"; allen = allNuovo(); allMostra(); document.getElementById('torDlg').close(); openItem(["r", "a"]);
+  const R = sv.R, B = R.boats, b = B[1], o = B[2], out = []; R.t = 40; for (const x of B){ x.leg = 1; x.ocs = false; x.goStart = false; x.virando = null; const [X, Y] = fromWF(900 + 60 * B.indexOf(x), 600); x.S.x = X; x.S.y = Y; }
+  const metti = (x, X, Y, h, u) => { const [a, c] = fromWF(X, Y); Object.assign(x.S, { x: a, y: c, h: norm360(h), u }); x.d214 = null; x.t214 = null; x.nd214 = null; x.u214 = null; x.cedeA = null; x.cedeDa = null; x.rottaU = null; x.leg = 1; x.virando = null; };
+  for (const lato of [1, -1]) for (const d of [12, 16, 20]) for (const k of [0, 1, 2, 3, 4]) for (const v of [2, 3]){ const q = [];
+    for (const ocs of [true, false]){ metti(b, 0, -60, env.twd - lato * 60, 2.5); const g = (env.twd - lato * 60 + lato * (k - 2) * 30) * Math.PI / 180;
+      metti(o, 0, 0, env.twd + lato * 50, v); o.S.x = b.S.x + Math.sin(g) * d; o.S.y = b.S.y - Math.cos(g) * d; b.leg = o.leg = 0; b.ocs = ocs;
+      const h = cede214(b, norm360(env.twd + lato * 160), env.twd, lato, b.ai); q.push(b.d214 ? Math.round(Math.abs(norm180(env.twd - h))) : null); }
+    out.push(q); }
+  return { n: B.length, fiocco: !!R.fiocco, v214: !!R.v214, out }; }"""
 def chk(ok, testo):
     print(("ok      " if ok else "FALLITO ") + testo, flush=True)
     if not ok: fail.append(testo)
@@ -38,6 +50,11 @@ async def main():
             av, errs, t = await corsa(fio, guida, 6401, 1 / 30, 20, n); chk(av is None and not errs, f"A3 {'Fiocco' if fio else 'Deriva'} {n} «{guida}», gara a {t} s: av218 = {av}, errori {errs[:1]}")
         for fio in (True, False) if "A4" in SOLO else ():
             av, errs, t = await corsa(fio, "tutte", 6401, 1 / 60, -1); chk((av["sguardi"] >= 5 if fio else av["sguardi"] == 0) and not av["errore"] and not errs, f"A4 {'Fiocco' if fio else 'Deriva'} prima del via, a {t} s: {av}, errori {errs[:1]}")
+        for fio in (True, False) if "A5" in SOLO else ():
+            ctx = await b.new_context(viewport={"width": 1360, "height": 650}); await ctx.add_init_script(SEME); pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+            await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(300); r = await pg.evaluate(SCENE, fio); await ctx.close(); assert r["n"] == 24 and r["fiocco"] == fio and r["v214"], r
+            D = [q for q in r["out"] if None not in q]; su = sum(q[0] < 90 for q in D); no = sum(q[1] < 90 for q in D); div = sum(q[0] != q[1] for q in D)
+            chk(len(D) >= 10 and not errs and (su == 0 and no > 0 if fio else div == 0), f"A5 {'Fiocco' if fio else 'Deriva'}: scene decise {len(D)} su {len(r['out'])}, di bolina in anticipo {su}, non in anticipo {no}, diverse {div}, errori {errs[:1]}")
         await b.close()
     print("ESITO: " + ("tutto ok" if not fail else f"{len(fail)} FALLITI"), flush=True)
     if fail: sys.exit(1)
