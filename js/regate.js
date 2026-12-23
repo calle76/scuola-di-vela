@@ -856,9 +856,9 @@
      STR218: fra le scelte entra una prua sull'altra mura, giudicata con gli stessi divieti e con chi cede ricalcolato sulle mure nuove. ROT218: chi in poppa vuole gia' strambare e deve cedere
      misura gli scarti dalla sua rotta di poppa, non dalla bolina stretta. Costanti: ipotesi nostre */
   const STR218 = true, ROT218 = true, POPPA218 = 130, MIN218 = 4, BOA218 = 40, DEV218 = 15;
-  const DER_P218 = false; /* i pezzi prima del via (voci 216 B4 e 218 P) anche alla Deriva: da misurare */
+  const DER_P218 = true; /* dalla 1.4.69: i pezzi prima del via (voci 216 B4 e 218 P) anche alla Deriva a 24 barche, senza l'aiuto alla frenata (docs/PROPOSTA-VOCE-218.md §9.31) */
   const via218 = () => p216() || (DER_P218 && der218());
-  const DER_S218 = false; /* la strambata anche alla Deriva: da misurare */
+  const DER_S218 = false; /* la strambata anche alla Deriva: bocciata, troppe scuffie (§9.25) */
   const p218 = b => STR218 && (p216() || (DER_S218 && der218())) && R.t >= 0 && b.leg >= 1;
   const der218 = () => !!(R && R.v214 && !R.fiocco && R.boats.length === N216);
   /* voce 218 P: prima del via non si cambia mure addosso a un'altra barca (regole 13 e 15): se la rotta nuova passa a meno di 2 lunghezze da qualcuno si tiene il bordo, al piu' RINV218 s di fila.

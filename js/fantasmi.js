@@ -1,4 +1,4 @@
-// Scuola di vela, fantasmi.js — I rivali guardano avanti (voce 218, idea di Ale): una copia della gara corre avanti di qualche secondo e, se due rivali si toccherebbero, uno dei due cambia mossa. Solo Fiocco, 24 barche, «guardano tutte» (la Deriva e' in prova, spenta).
+// Scuola di vela, fantasmi.js — I rivali guardano avanti (voce 218, idea di Ale): una copia della gara corre avanti di qualche secondo e, se due rivali si toccherebbero, uno dei due cambia mossa. Solo 24 barche, «guardano tutte»: Fiocco dalla 1.4.68, Deriva dalla 1.4.69.
   // ======================================================================
   // SEMPRE UN PO' AVANTI (docs/PROPOSTA-VOCE-218.md §9.5, §9.11, §9.14)
   // ======================================================================
@@ -7,13 +7,14 @@
      durata delle raffiche gia' in acqua sono quelli veri: i rivali li sanno per i secondi che guardano (semplificazione dichiarata, solo per non toccarsi fra loro).
      Si cambia la mossa solo per un contatto fra due rivali, mai per uno col giocatore; una mossa che ne farebbe nascere uno col giocatore si scarta.
      Semplificazione dichiarata: uno skipper vero prevede a occhio, non rifa' i conti di tutta la flotta. */
-  const AVANTI218 = true; /* dalla 1.4.68 (§9.27): solo dove p216() dice di si', cioe' Fiocco, 24 barche, «guardano tutte» */
-  const DER_A218 = false; /* anche alla Deriva a 24 barche: da misurare */
-  const AV_LENTO = 0.025, AV_VELOCE = 0.02; /* s: se in media i fotogrammi durano piu' di AV_LENTO la copia si ferma (il gioco prima di tutto), e riparte sotto AV_VELOCE; ipotesi nostre */
+  const AVANTI218 = true; /* dalla 1.4.68 (§9.29): solo dove p216() o der218() dicono di si' */
+  const DER_A218 = true; /* dalla 1.4.69 (§9.31) anche alla Deriva a 24 barche */
+  const AV_LENTO = 0.03, AV_VELOCE = 0.025; /* s: se in media i fotogrammi durano piu' di AV_LENTO la copia si ferma (il gioco prima di tutto), e riparte sotto AV_VELOCE; ipotesi nostre. Fino alla 1.4.68 erano 25 e 20 ms: sul PC di Ale (21 ms) dopo un rallentamento non ripartiva piu' (oss. 189) */
   const AV_PASSO = 1 / 10, AV_OLTRE = 10, AV_OGNI = 3, AV_TIENI = 5, AV_DA = 12; /* s; ipotesi nostre, misurate (§9.14) */
   const AV_RITMO = 60, AV_RITMO2 = 120, AV_MARG = 0.1, AV_MAX = 3; /* passi della copia al secondo: sguardo e tentativi; margine sulla fine del tentativo, s; al piu' tanti passi per fotogramma, cosi' un computer lento non rallenta ancora */
   const AV_MOSSE = [20, -20, "frena", 40, -40]; /* gradi sulla prua, o frenata */
-  const AV_LARGO = false, AV_D1 = 60; /* spento: sul Fiocco toglieva un terzo del guadagno (§9.27); resta per la prova della Deriva (§9.28). m: nessuna mossa a un rivale con il giocatore entro AV_D1, ne' una mossa che nella copia lo porterebbe a meno di D_CEDE da lui: interromperla li' vicino vuol dire cambiare rotta addosso al giocatore (regola 16) */
+  const AV_LARGO = true, AV_D1 = 60; /* solo Deriva (§9.31; sul Fiocco toglieva un terzo del guadagno, §9.27). m: nessuna mossa a un rivale con il giocatore entro AV_D1, ne' una mossa che nella copia lo porterebbe a meno di D_CEDE da lui */
+  const largo218 = () => AV_LARGO && !R.fiocco;
   const avMe = (b, d) => { const o = R.boats[0]; return o.fin === null && !o.dnf && Math.hypot(o.S.x - b.S.x, o.S.y - b.S.y) <= d; };
   let av218 = null;
   // ---- la copia della gara ----
@@ -97,13 +98,13 @@
       a.m = avCopia(a.foto); a.prova = { i: p[0], boe: a.m.R.boats[p[0]].wrongMarks || 0, sc: a.m.R.boats[p[0]].S.capsized, f: avMossa(a.m.R.boats[p[0]], p[1], da, a.t0 + AV_OLTRE) }; a.m.R.boats[p[0]].f218 = Object.assign({}, a.prova.f); a.conti = 0; a.tentativi++; a.fase = "corre"; return; }
     a.conti += dt * (a.prova ? AV_RITMO2 : AV_RITMO);
     const n = Math.min(AV_MAX, Math.floor(a.conti + 1e-9)); a.conti = Math.min(1, a.conti - n); if (!n) return;
-    const c = avDentro(a.m, () => { for (let k = 0; k < n && R.t < a.t0 + AV_OLTRE - 1e-6; k++){ const x = avPasso(AV_PASSO); if (x) return x; if (AV_LARGO && a.prova && avMe(R.boats[a.prova.i], D_CEDE)) return { i: 0, j: a.prova.i, g: 0, t: R.t }; } return null; });
+    const c = avDentro(a.m, () => { for (let k = 0; k < n && R.t < a.t0 + AV_OLTRE - 1e-6; k++){ const x = avPasso(AV_PASSO); if (x) return x; if (largo218() && a.prova && avMe(R.boats[a.prova.i], D_CEDE)) return { i: 0, j: a.prova.i, g: 0, t: R.t }; } return null; });
     if (a.prova){ if (c) a.fase = "tenta";
       else if (a.m.R.t >= a.t0 + AV_OLTRE - 1e-6){ const b = R.boats[a.prova.i]; if ((a.m.R.boats[a.prova.i].wrongMarks || 0) > a.prova.boe){ a.fase = "tenta"; return; } /* libera, ma sbaglia la boa */
         if (!R.fiocco && !a.prova.sc && a.m.R.boats[a.prova.i].S.capsized){ a.fase = "tenta"; return; } /* Deriva: libera, ma scuffia */
         a.fase = "ferma"; if (R.t <= a.prova.f.da && b.fin === null && !b.S.capsized){ b.f218 = a.prova.f; a.risolti++; } }
       return; }
     if (c){ if (c.i === 0 || c.j === 0){ a.fase = "ferma"; return; } /* col giocatore: l'aiuto non c'e' (decisione di Ale) */
-      a.visti++; a.quando = c.t; const g = c.g === c.j ? c.j : c.i, o = g === c.i ? c.j : c.i; a.coda = [g, o].filter(k => k > 0 && !R.boats[k].f218 && !(AV_LARGO && avMe(R.boats[k], AV_D1))).flatMap(i => AV_MOSSE.map(m => [i, m])); a.fase = "tenta"; return; }
+      a.visti++; a.quando = c.t; const g = c.g === c.j ? c.j : c.i, o = g === c.i ? c.j : c.i; a.coda = [g, o].filter(k => k > 0 && !R.boats[k].f218 && !(largo218() && avMe(R.boats[k], AV_D1))).flatMap(i => AV_MOSSE.map(m => [i, m])); a.fase = "tenta"; return; }
     if (a.m.R.t >= a.t0 + AV_OLTRE - 1e-6) a.fase = "ferma";
   }

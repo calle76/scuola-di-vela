@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.69 — Deriva con 24 barche: i rivali si scansano prima; «guardano avanti» anche sui computer meno veloci (voce 218, 23 dicembre 2026)
+
+Cambia l'allenamento con **24 barche e guida «guardano tutte (prova)»**.
+
+- **Deriva:** entrano i pezzi già accesi sul Fiocco. Prima del via chi deve cedere guarda tutte le barche vicine e non vira addosso a nessuno (al più 6 s di attesa); da 12 s dopo il via i rivali guardano avanti (`js/fantasmi.js`). Restano fuori la strambata per cedere (scuffie 11 → 26 nella prova) e l'aiuto alla frenata.
+- **Vicino al giocatore:** nella Deriva nessuna mossa a un rivale che ha il giocatore entro 60 m.
+- **Conferma** (giro Misura 51330648432, semi mai guardati 220201-220300, 300 regate, regole scritte prima): contatti fra rivali **−61,1%** [−64, −58], da 10,4 a 4,0 a regata; prima del via −70,5%, dopo il primo minuto −49,3%. Col pilota −54%. Scuffie 78 → 68, arrivo +0,1%, zig-zag −1,3%.
+- **Costo:** i rivali sulla linea entro 15 s scendono da 70,0% a 68,0%, quelli oltre 30 s salgono da 11,3% a 12,1%. Il calcolo per passo sale da 0,78 a 1,38 ms.
+- **Freno ritarato, anche per il Fiocco:** «guardano avanti» si spegneva sopra 25 ms per fotogramma e ripartiva solo sotto 20; sul PC di Ale (21 ms) restava spento per tutta la gara, quindi **lì la 1.4.68 non aveva effetto**. Ora 30 e 25 ms. Quanto toglie a 21 ms non è misurato; in una gara di prova ha visto 4 contatti e ne ha risolti 3.
+- **Dichiarato:** una mossa da 20 o 40 gradi in poppa può anche far strambare un rivale.
+- **Controlli:** identici al bit alla 1.4.68 Fiocco 24 «tutte» e «di oggi», Fiocco 16, Deriva 24 «di oggi» e Deriva 16, 60 regate su 60 (giro 51356913066); Deriva 24 «tutte» 12 su 12 diverse; identici al codice misurato 24 su 24 (giri 51356919399 e 51356927222). Collaudo della flotta verde in Chromium e Firefox (giro 51356906911), `collaudo_avanti.py` verde in Chromium sul PC. Il giro completo si fa a fine blocco.
+
 ## 1.4.68 — Fiocco con 24 barche: i rivali guardano avanti (voce 218, 23 dicembre 2026)
 
 Idea di Ale: i rivali corrono «sempre un po' avanti». Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**.
