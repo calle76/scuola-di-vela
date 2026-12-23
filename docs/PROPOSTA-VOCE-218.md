@@ -193,3 +193,11 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Tempo per fotogramma sul PC di Ale** (senza il disegno, stesso caso, due prove insieme): mediana 2,9 → 3,9 ms, 90° percentile 4 → 11 ms, 99° 9 → 18 ms.
 - **Prova:** `srqa` contro `srq`, semi mai guardati 219101-219130, venti 6, 10 e 14, regate intere. **Passa se** i contatti dopo i primi 60 s (boa, poppa, bolina e resto) calano almeno del 40%, con tutte le guardie del §9.2. Se passa: conferma su altri 100 semi, con quello che sarà entrato di P.
 - **Alleggerimento dei conti** (`sim214`, `distScafi`): si salta la distanza fra gli scafi quando non può essere il minimo; stesso risultato al bit sul caso provato.
+
+### 9.16 Dopo il terzo revisore: `js/fantasmi.js` corretto (scritto prima delle misure)
+- Il giro 51241944715 (§9.15) è stato **annullato prima di dare numeri**: misurava la versione con i difetti qui sotto.
+- **Difetto più serio:** durante la mossa il rivale non guardava più chi doveva evitare, giocatore compreso. Ora la mossa finisce appena il giocatore è entro 30 m, e il rivale torna alla guida normale.
+- **Altri corretti:** la prua si fissa quando la mossa comincia (prima era quella di qualche secondo prima); non comincia se la barca ha cambiato lato o mure o sta virando; non dura oltre i 10 s provati; non si sceglie chi ha già una mossa in corso; la frenata si annuncia; si scarta la mossa che fa sbagliare una boa; nella copia c'è la barca del comitato; al più 3 passi per fotogramma; un errore nella copia spegne l'aiuto, non il gioco.
+- **Dichiarato:** la copia conosce il prossimo salto di vento e la durata delle raffiche già in acqua. Del giocatore niente di nascosto.
+- **Prova 1, risultato:** `srqa` contro `srq`, semi mai guardati 219201-219230, stesse soglie del §9.15.
+- **Prova 2, identità:** variante `m` (la copia gira, la mossa non si applica) contro `srq`, semi 219231-219236, 18 regate intere: **18 su 18 identiche**, altrimenti ci si ferma.

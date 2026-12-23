@@ -35,8 +35,10 @@ def copia(v):
     c(a, "R.contLog[R.contLog.length - 1], { x218: [+R.t.toFixed(1), i, j, cc.regola, Math.max(A.leg, B.leg), Math.round(Math.min(999, ...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 999; }))), R.boats.indexOf(guilty), [A, B].map(x => x.st114 || null), [A, B].map(x => x.cedeA ? R.boats.indexOf(x.cedeA) : -1), [A, B].map(x => x.virT === undefined ? 99 : Math.min(99, Math.round(R.t - x.virT))), [A, B].map(x => +x.S.u.toFixed(1)), [A, B].map(x => Math.round(norm180(windOf(x) - x.S.h))), ((guilty && guilty.lg218) || []).map(q => [+(R.t - q[0]).toFixed(1), ...q.slice(1)])], g: R.boats.indexOf(guilty),")
     f.write_text(s, encoding="utf8")
     g = d / "js/fantasmi.js"
-    if "a" in v:   # a: i rivali guardano avanti (AVANTI218, js/fantasmi.js)
-        t = g.read_text(encoding="utf8"); assert t.count("AVANTI218 = false") == 1; g.write_text(t.replace("AVANTI218 = false", "AVANTI218 = true"), encoding="utf8")
+    if "a" in v or "m" in v:   # a: i rivali guardano avanti (AVANTI218, js/fantasmi.js); m: la copia gira ma la mossa non si applica (la gara deve restare identica)
+        t = g.read_text(encoding="utf8"); assert t.count("AVANTI218 = false") == 1; t = t.replace("AVANTI218 = false", "AVANTI218 = true")
+        if "m" in v: assert t.count("b.f218 = a.prova.f; a.risolti++;") == 1; t = t.replace("b.f218 = a.prova.f; a.risolti++;", "a.risolti++;")
+        g.write_text(t, encoding="utf8")
     return d
 async def main():
     from playwright.async_api import async_playwright
