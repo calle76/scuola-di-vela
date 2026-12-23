@@ -1103,9 +1103,10 @@
   }
   /* 1.4.64 (voce 210, docs/PROPOSTA-VOCE-210.md, «Conti a turno»): con piu' di 6 barche i conti prima del via (startTime, glideY) vanno in una fila, al piu' TURNI passi
      simulati ogni 1/60 s di regata, contati in passi e non in millisecondi. Con 6 barche o meno come prima. TURNI: ipotesi nostra */
+  /* 1.4.71 (voce 218 §9.34): nella copia di js/fantasmi.js un terzo dei conti, e il tempo per arrivare alla linea resta quello gia' calcolato dalla gara */
   const TURNI = 200, conTurni = () => R.boats.length > 6; /* revisore: TURNI passi ogni 1/60 s di regata, non a fotogramma: su un computer lento il ritardo in secondi di regata resta lo stesso */
-  function turni(dt){ if (R.turnoT === R.t) return; R.turnoT = R.t; const q = R.fila || (R.fila = []); for (let n = Math.max(1, Math.round(TURNI * dt * 60)); n > 0 && q.length;){ const r = q[0].g.next(); if (r.done){ const f = q.shift().f; f(r.value); } else n--; } }
-  function turnoVia(b, d, w, tMax){ if (b.viaJ === 2){ b.viaJ = 0; return true; } if (!b.viaJ){ b.viaJ = 1; (R.fila || (R.fila = [])).push({ g: startTimeG(b, d, w, tMax), f: v => { b.viaT = v; b.viaJ = 2; } }); } return false; }
+  function turni(dt){ if (R.turnoT === R.t) return; R.turnoT = R.t; const q = R.fila || (R.fila = []); for (let n = Math.max(1, Math.round(TURNI * dt * 60 / (AV_PRE && avIn ? 3 : 1))); n > 0 && q.length;){ const r = q[0].g.next(); if (r.done){ const f = q.shift().f; f(r.value); } else n--; } }
+  function turnoVia(b, d, w, tMax){ if (AV_PRE && avIn && b.viaT !== undefined) return true; if (b.viaJ === 2){ b.viaJ = 0; return true; } if (!b.viaJ){ b.viaJ = 1; (R.fila || (R.fila = [])).push({ g: startTimeG(b, d, w, tMax), f: v => { b.viaT = v; b.viaJ = 2; } }); } return false; }
   function* startTimeG(b, d, w, tMax){ /* startTime, un passo per volta */
     const s = Object.assign({}, b.S), c = { sheet: b.ctl.sheet, tiller: b.ctl.tiller }, ai = b.ai, dt = 1 / 20;
     let info = b.info;

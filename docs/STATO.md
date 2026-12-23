@@ -2,13 +2,13 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 23 dicembre 2026 (ultima versione **1.4.70**, tag `v1.4.70`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 23 dicembre 2026 (ultima versione **1.4.71**, tag `v1.4.71`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **21-23 dic, 1.4.64-69 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`, si spegne sopra 30 ms a fotogramma). Contatti fra rivali: Fiocco −42,5%, −25,7% e −26,9% nelle tre versioni, Deriva −61,1%. Molte fuori tempo (215). Poi numero di barche (§9.23), giro completo e mappa.
 - **23 dic, 1.4.70:** le preferenze e le scelte dell'allenamento restano salvate (oss. 193).
-- **In corso, Fiocco prima del via (oss. 189-190, §9.32-§9.34), gioco non toccato:** cause contate; «sempre avanti» anche prima del via fa −42/−46% di contatti nelle anteprime, ma a rigore non passa (colpe del pilota 23 → 26; ritardi al limite): decide la conferma, semi 220401-220500 (`leggi_via.py` e `leggi_218.py --rif srqvcka`). **Ritardi: nessun rimedio riuscito**; resta da provare chi cede dopo il lancio (36% dei ritardi).
+- **23 dic, 1.4.71 (voce 218, §9.35):** Fiocco 24 «guardano tutte», i rivali guardano avanti anche prima del via: contatti lì **−36,2%**, in tutto −17,4% (300 regate). Boe sbagliate 478 → 592, non dimostrato, da tenere d'occhio. **In corso (§9.36):** chi parte in anticipo e non torna (`i.patch`, semi 221301-360). **Ritardi: nessun rimedio riuscito.**
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso (più del doppio dei contatti per barca).
 - **20 dic, 1.4.63 (207-209):** i rivali non girano più addosso a chi devono lasciar passare (−57% Fiocco, −52% Deriva).
 - **114, parte delle boe: chiusa senza entrare** (19 dic), dieci varianti, nessuna passa (`PROPOSTA-VOCE-114-BOE.md`).

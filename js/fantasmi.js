@@ -16,6 +16,8 @@
   const AV_LARGO = true, AV_D1 = 60; /* solo Deriva (§9.31; sul Fiocco toglieva un terzo del guadagno, §9.27). m: nessuna mossa a un rivale con il giocatore entro AV_D1, ne' una mossa che nella copia lo porterebbe a meno di D_CEDE da lui */
   const largo218 = () => AV_LARGO && !R.fiocco;
   const avMe = (b, d) => { const o = R.boats[0]; return o.fin === null && !o.dnf && Math.hypot(o.S.x - b.S.x, o.S.y - b.S.y) <= d; };
+  const AV_PRE = true, AV_PRIMA = 10; /* dalla 1.4.71 (§9.34, confermata), solo Fiocco: si guarda avanti anche prima del via, da AV_PRIMA s dopo l'inizio della preparazione */
+  let avIn = false; /* si sta correndo nella copia */
   let av218 = null;
   // ---- la copia della gara ----
   const AV_VUOTI = new Set(["wake", "hist", "zzH", "zzR", "contLog", "penList", "tocchi", "inv", "lg218"]); /* storie che la guida non legge: nella copia ripartono vuote */
@@ -40,8 +42,8 @@
   function avDentro(m, f){ /* fa girare f nella copia m; la gara vera torna com'era anche se f si rompe */
     const vero = avMondo(), S0 = S, caso = Math.random; let x = m.seme;
     Math.random = () => { x = (x + 0x6D2B79F5) | 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    try { avMetti(m); const r = f(); Object.assign(m, avMondo()); m.seme = x; return r; }
-    finally { avMetti(vero); S = S0; Math.random = caso; }
+    try { avIn = true; avMetti(m); const r = f(); Object.assign(m, avMondo()); m.seme = x; return r; }
+    finally { avIn = false; avMetti(vero); S = S0; Math.random = caso; }
   }
   // ---- un passo della copia: come updateRace, senza giuria, penalita', suoni, messaggi, record e registratore ----
   function avPasso(dt){
@@ -85,23 +87,24 @@
   function avGuarda(dt){
     if (!AVANTI218 || !(p216() || (DER_A218 && der218())) || R.phase === "done") { av218 = null; return; }
     let a = av218;
-    if (!a || a.R !== R) a = av218 = { R, prossimo: AV_DA, fase: "ferma", conti: 0, visti: 0, risolti: 0, tentativi: 0, sguardi: 0 };
+    if (!a || a.R !== R) a = av218 = { R, prossimo: AV_PRE && p216() && R.t < 0 ? R.t + AV_PRIMA : AV_DA, fase: "ferma", conti: 0, visti: 0, risolti: 0, tentativi: 0, sguardi: 0 };
     if (a.fase === "spenta") return;
     a.dtm = a.dtm === undefined ? dt : a.dtm + (dt - a.dtm) * Math.min(1, dt / 2);
     a.lento = a.lento ? a.dtm > AV_VELOCE : a.dtm > AV_LENTO;
     if (a.fase === "ferma"){ if (R.t < a.prossimo || a.lento) return;
-      a.foto = avCopia(Object.assign(avMondo(), { seme: Math.floor(R.t * 1000) | 0 })); a.t0 = R.t; a.prossimo = R.t + AV_OGNI; a.fase = "copia"; return; }
+      a.foto = avCopia(Object.assign(avMondo(), { seme: Math.floor(R.t * 1000) | 0 })); if (AV_PRE && p216()){ const F = a.foto.R; F.fila = []; for (const b of F.boats){ if (b.viaJ === 1) b.viaJ = 0; b.glJ = 0; } } /* i conti a meta' (turni) non si copiano: nella copia ripartono */ a.t0 = R.t; a.prossimo = R.t + AV_OGNI; a.fase = "copia"; return; }
     if (a.fase === "copia"){ a.m = avCopia(a.foto); a.prova = null; a.conti = 0; a.sguardi++; a.fase = "corre"; return; }
     if (a.fase === "tenta"){ /* la prova dopo: la mossa comincia quando la prova sara' finita davvero */
       const p = a.coda.shift(), da = R.t + AV_OLTRE / AV_PASSO / Math.min(AV_RITMO2, AV_MAX / dt) + 2 * dt + AV_MARG;
       if (!p || a.lento || a.quando < da + 0.5){ a.fase = "ferma"; return; }
-      a.m = avCopia(a.foto); a.prova = { i: p[0], boe: a.m.R.boats[p[0]].wrongMarks || 0, sc: a.m.R.boats[p[0]].S.capsized, f: avMossa(a.m.R.boats[p[0]], p[1], da, a.t0 + AV_OLTRE) }; a.m.R.boats[p[0]].f218 = Object.assign({}, a.prova.f); a.conti = 0; a.tentativi++; a.fase = "corre"; return; }
+      a.m = avCopia(a.foto); a.prova = { i: p[0], boe: a.m.R.boats[p[0]].wrongMarks || 0, ocs: a.m.R.boats[p[0]].ocs, sc: a.m.R.boats[p[0]].S.capsized, f: avMossa(a.m.R.boats[p[0]], p[1], da, a.t0 + AV_OLTRE) }; a.m.R.boats[p[0]].f218 = Object.assign({}, a.prova.f); a.conti = 0; a.tentativi++; a.fase = "corre"; return; }
     a.conti += dt * (a.prova ? AV_RITMO2 : AV_RITMO);
     const n = Math.min(AV_MAX, Math.floor(a.conti + 1e-9)); a.conti = Math.min(1, a.conti - n); if (!n) return;
     const c = avDentro(a.m, () => { for (let k = 0; k < n && R.t < a.t0 + AV_OLTRE - 1e-6; k++){ const x = avPasso(AV_PASSO); if (x) return x; if (largo218() && a.prova && avMe(R.boats[a.prova.i], D_CEDE)) return { i: 0, j: a.prova.i, g: 0, t: R.t }; } return null; });
     if (a.prova){ if (c) a.fase = "tenta";
       else if (a.m.R.t >= a.t0 + AV_OLTRE - 1e-6){ const b = R.boats[a.prova.i]; if ((a.m.R.boats[a.prova.i].wrongMarks || 0) > a.prova.boe){ a.fase = "tenta"; return; } /* libera, ma sbaglia la boa */
         if (!R.fiocco && !a.prova.sc && a.m.R.boats[a.prova.i].S.capsized){ a.fase = "tenta"; return; } /* Deriva: libera, ma scuffia */
+        if (AV_PRE && p216() && !a.prova.ocs && a.m.R.boats[a.prova.i].ocs){ a.fase = "tenta"; return; } /* libera, ma parte in anticipo */
         a.fase = "ferma"; if (R.t <= a.prova.f.da && b.fin === null && !b.S.capsized){ b.f218 = a.prova.f; a.risolti++; } }
       return; }
     if (c){ if (c.i === 0 || c.j === 0){ a.fase = "ferma"; return; } /* col giocatore: l'aiuto non c'e' (decisione di Ale) */

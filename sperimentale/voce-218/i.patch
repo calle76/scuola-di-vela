@@ -1,0 +1,22 @@
+diff -ru a/js/regate.js b/js/regate.js
+--- a/js/regate.js	2026-12-23 21:22:06.481180935 +0100
++++ b/js/regate.js	2026-12-23 21:22:06.481180935 +0100
+@@ -864,6 +864,9 @@
+   /* voce 218 P: prima del via non si cambia mure addosso a un'altra barca (regole 13 e 15): se la rotta nuova passa a meno di 2 lunghezze da qualcuno si tiene il bordo, al piu' RINV218 s di fila.
+      AVV218: la guida cede214 anche in avvicinamento, fino a FINO218 s dal via */
+   const VIR218 = true, AVV218 = true, RINV218 = 6, FINO218 = -15;
++  /* voce 218 §9.36 (oss. 192): chi e' partito in anticipo, deve cedere e vuole tornare sull'altra mura misurava gli scarti dalla bolina stretta e si allontanava dalla linea; ora
++     dalla sua rotta di ritorno, girata sulle mure che ha */
++  const OCS218 = true;
+   const COR218 = true; /* revisore: la prua tenuta e' quella dell'inizio del rinvio, i 6 s non ripartono finche' non si cambiano mure (o si esce dall'avvicinamento), e fuori da cede214 non resta la sua decisione vecchia */
+   function rinvia218(b, desired, twd, side, ai){
+     const cambia = sgn(norm180(twd - desired)) !== side;
+@@ -892,7 +895,7 @@
+     const rel = new Map(), Dp = D && D.o && vic.includes(D.o) && tackOf(D.o) === D.to && tackOf(b) === D.tb && b.leg === D.leg && !!debito18(b, D.o) === D.z18 ? D.o : null;
+     for (const o of vic) rel.set(o, { deve: o === Dp ? true : deve214(b, o), ha: o === Dp ? false : deve214(o, b) }); /* ha: o deve tenersi lontana da b (regole 15 e 16 per b) */
+     const devoA = vic.filter(o => rel.get(o).deve);
+-    const lato = side, dd218 = norm180(twd - desired), rotta = sgn(dd218) === side ? desired : ROT218 && p218(b) && Math.abs(dd218) > POPPA218 ? twd - side * Math.min(172, Math.abs(dd218)) : twd - side * ai.up;
++    const lato = side, dd218 = norm180(twd - desired), rotta = sgn(dd218) === side ? desired : (ROT218 && p218(b) && Math.abs(dd218) > POPPA218) || (OCS218 && via218() && b.ocs && Math.abs(dd218) > 90) ? twd - side * Math.min(172, Math.abs(dd218)) : twd - side * ai.up;
+     const d0 = new Map(vic.map(o => [o, sim214(b, s.h, s.u, o, -1, 0).min])); /* distanza fra gli scafi adesso */
+     const uPol = h => Math.max(UMIN214, polU214(w.tws, norm180(twd - h)));
+     /* ostacolo: barca a cui b non deve cedere, con contatto entro ULT214 s o scafo gia' entro ULTIMO lunghezze */

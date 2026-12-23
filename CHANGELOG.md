@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.71 — Fiocco con 24 barche: i rivali guardano avanti anche prima del via (voce 218, 23 dicembre 2026)
+
+Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**. Nasce dalle osservazioni 189-191 di Ale.
+
+- **Cosa cambia:** «guardano avanti» (`js/fantasmi.js`) parte 10 s dopo l'inizio della preparazione, non più 12 s dopo il via. Una mossa che farebbe partire in anticipo si scarta. Entro 30 m dal giocatore nessuna mossa.
+- **Conferma** (giro Misura 51403879515, semi mai guardati 220401-220500, 300 regate, regole scritte prima): contatti fra rivali prima del via **−36,2%** [−43, −28], da 500 a 319; in tutto **−17,4%** [−24, −10]. Colpe del pilota 102 → 84, partenze oltre 30 s 17,2% → 17,1%, anticipate +0,3 punti, zig-zag −0,2%, arrivo −0,25%, scuffie 5 → 1.
+- **Non cambia:** i ritardi (uno ogni sei parte oltre 30 s). Nei primi 30 s dopo il via i contatti non calano (451 → 467) e alle boe sono 214 → 250: aumento non dimostrato [−5, +45]; **boe sbagliate 478 → 592 (+24%)**, non dimostrato [−11, +78], ma è la seconda conferma in cui salgono: da tenere d'occhio.
+- **L'anteprima a rigore non era passata** (colpe del pilota 23 → 26, limite +10%): si è deciso sulla conferma, come dichiarato prima (§9.34).
+- **Costo:** nelle partenze il calcolo per passo circa raddoppia (1,60 → 3,06 ms sui computer di GitHub), sulla regata intera 1,63 → 1,83. Il freno resta: sopra 30 ms a fotogramma l'aiuto si spegne. Sul PC di Ale con questa versione non è misurato.
+- **Dichiarato:** misurata con 3 minuti di preparazione, sul bastone e senza giri; con 1 o 5 minuti, col triangolo e coi giri no. Il controllo sull'anticipo guarda solo la fine dei 10 s: chi va oltre la linea e rientra subito gli sfugge.
+- **Due rimedi bocciati** contro i ritardi, non entrati: lanciarsi da 45 s, rientrare nel punto più vicino dopo l'anticipo (§9.34).
+
 ## 1.4.70 — Le preferenze restano salvate (oss. 193, 23 dicembre 2026)
 
 Richiesta di Ale: «devo sempre reimpostare». Fino alla 1.4.69 ricaricando la pagina ogni scelta tornava al valore di fabbrica; per questo il 23 dicembre due partenze sono state giocate con la guida «di oggi» credendo di avere «guardano tutte».
