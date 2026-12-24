@@ -1,0 +1,24 @@
+diff -ru a/js/regate.js b/js/regate.js
+--- a/js/regate.js	2026-12-24 06:40:41.900972615 +0100
++++ b/js/regate.js	2026-12-24 06:40:41.924973133 +0100
+@@ -576,7 +576,9 @@
+       const yW = 1.5 * L, yF = 6 * L; // il punto d'attesa (metà della fascia) e il punto dove si attende il proprio turno, abbastanza dietro perché la deriva non conti
+       if (b.waitX === undefined) // attesa e ritrovo spostati di lato quanto la barca scivolerà (verso -x in coordinate del vento), così il taglio cade fra le boe
+         b.waitX = clamp(b.startX + lat * yW, lat * yW - (LINE_HALF - 2), LINE_HALF - 2); // dentro gli estremi sia l'attesa sia il taglio
+-      const far = -R.t > 45; st = b.goStart ? "partenza" : far ? "attesa" : "avvicinamento"; // l'avvicinamento comincia a 45 s dal via: più presto si aspetterebbe vicino alla linea per minuti, scivolando fuori dagli estremi
++      if ((SCAG218 || SCAL218) && !b.me && p216() && !b.avv218 && R.t < 0 && -R.t <= 45 + SEC218){ /* chi e' partito per la linea non torna in attesa */
++        const q = clamp((by - k114("PROF_MIN", b) * L) / ((k114("PROF_MAX", b) - k114("PROF_MIN", b)) * L), 0, 1); if (-R.t <= 45 + SEC218 * (SCAL218 ? q : 1 - q)) b.avv218 = true; }
++      const far = -R.t > 45 && !b.avv218; st = b.goStart ? "partenza" : far ? "attesa" : "avvicinamento"; // l'avvicinamento comincia a 45 s dal via: più presto si aspetterebbe vicino alla linea per minuti, scivolando fuori dagli estremi
+       const [px, py] = far ? fromWF(b.waitX + lat * (yF - yW), yF) : fromWF(b.waitX, yW);
+       if (!b.goStart && -R.t <= 30){ // quattro volte al secondo simula la propria partenza con step() e parte quando serve
+         b.simT = (b.simT || 0) - dt;
+@@ -846,6 +848,9 @@
+      B4: in arrivo e attesa, fino a VIA216 s dal via, chi cede usa cede214; poi torna la guida di oggi (frena114);
+      aiuto DICHIARATO, oltre la fisica: da DOPO216 s dopo il via la frenata che un rivale sta gia' facendo (frena214) rende di piu' (tempo caratteristico TAU216 s).
+      Mai quando c'e' di mezzo il giocatore (Ale, 22 dic): niente aiuto a chi lo ha entro D_CEDE m, cioe' nella distanza in cui la guida ne tiene conto. Costanti: ipotesi nostre */
++  /* voce 218 §9.38 (oss. 191), solo Fiocco 24 «guardano tutte»: da -45 s le barche lasciavano tutte insieme la zona d'attesa. Ora si parte nell'arco di SEC218 s:
++     SCAG218 prima chi e' piu' vicino alla linea, SCAL218 prima chi e' piu' lontano. SEC218: ipotesi nostra */
++  const SCAG218 = true, SCAL218 = true, SEC218 = 12;
+   const VIA216 = -60, DOPO216 = 30, TAU216 = 2, N216 = 24;
+   const p216 = () => !!(R.v214 && R.fiocco && R.boats.length === N216);
+   const conMe216 = b => R.boats.some(o => o.me && o.fin === null && !o.dnf && Math.hypot(o.S.x - b.S.x, o.S.y - b.S.y) <= D_CEDE);

@@ -8,7 +8,7 @@ QUI = pathlib.Path(__file__).resolve().parent; ROOT = QUI.parents[1]; ARG = sys.
 def arg(n, d=None): return ARG[ARG.index(n) + 1] if n in ARG else d
 def spegni(*nomi): return {f"{n} = true": f"{n} = false" for n in nomi}
 # lettere: s strambata per cedere, r rotta di poppa (STR218, ROT218); v guarda prima di cambiare mure prima del via (VIR218); c cede214 in avvicinamento (AVV218); q dopo la strambata vale la regola 15 (SP15); k correzioni del secondo revisore (COR218); p velocita' prevista piano in avvicinamento (PIANO218). «0» = tutto spento
-LETT = {"s": "STR218", "r": "ROT218", "v": "VIR218", "c": "AVV218", "q": "SP15", "k": "COR218", "p": "PIANO218", "w": "VIA45", "o": "OCS_VIC", "i": "OCS218", "b": "DIS218"}   # w, o, g: §9.33, con x.patch: lancio da 45 s, rientro vicino dopo l'anticipo, «sempre avanti» anche prima del via
+LETT = {"s": "STR218", "r": "ROT218", "v": "VIR218", "c": "AVV218", "q": "SP15", "k": "COR218", "p": "PIANO218", "w": "VIA45", "o": "OCS_VIC", "i": "OCS218", "b": "DIS218", "u": "SCAG218", "f": "SCAL218"}   # w, o, g: §9.33, con x.patch: lancio da 45 s, rientro vicino dopo l'anticipo, «sempre avanti» anche prima del via
 def costanti(v): return spegni(*(n for l, n in LETT.items() if v == "0" or l not in v))
 PATCH = pathlib.Path(arg("--patch", str(QUI / "s.patch"))).resolve()
 sys.path.insert(0, str(QUI.parent / "voce-210")); sys.argv = [sys.argv[0], "--casi", "6f", "--prep", "180"] + (["--solo-via"] if "--solo-via" in ARG else [])   # --solo-via: solo fino a 30 s dopo il via
@@ -35,6 +35,8 @@ def copia(v):
     elif "--patch" in ARG and "DIS218 = true" in PATCH.read_text(encoding="utf8"):   # d.patch (§9.37), sopra la 1.4.73
         assert "OCS218 = true" in f.read_text(encoding="utf8"), "d.patch vuole il gioco dalla 1.4.73"
         if "DIS218" not in f.read_text(encoding="utf8"): subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
+    elif "--patch" in ARG and "SCAG218 = true" in PATCH.read_text(encoding="utf8"):   # u.patch (§9.38), sopra la 1.4.73
+        if "SCAG218" not in f.read_text(encoding="utf8"): subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
     elif "--patch" in ARG and ("VIA45" if "VIA45" in PATCH.read_text(encoding="utf8") else "avanti218") not in f.read_text(encoding="utf8"): subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
     s = f.read_text(encoding="utf8")
     def c(a, b):
@@ -43,6 +45,7 @@ def copia(v):
         s = s.replace(a, b)
     assert "OCS218" in s or "i" not in v, "la lettera i vuole i.patch"
     assert "DIS218" in s or "b" not in v, "la lettera b vuole d.patch"
+    assert "SCAG218" in s or not set(v) & set("uf"), "le lettere u e f vogliono u.patch"
     assert "VIA45" in s or not set(v) & set("wo"), "le lettere w, o, g vogliono --patch x.patch"
     for a, b in costanti(v).items():
         if a.split()[0] in s: c(a, b)   # una patch piu' vecchia puo' non avere tutte le costanti

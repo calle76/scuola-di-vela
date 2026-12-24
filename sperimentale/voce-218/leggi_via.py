@@ -28,6 +28,10 @@ for v in [k for k in G if k != RIF]:
         casi = sum(oc(30)(B[k]) for k in com); r30 = pct("anticipate, fuori oltre 30 s", oc(30))[0]; a30, z30 = per(oc(30)); su30 = sorted(100 * (sum(z30[s] for s in q) / max(1, sum(a30[s] for s in q)) - 1) for q in L)[974]; r60 = pct("anticipate, fuori oltre 60 s", oc(60))[1]; pct("anticipate, fuori oltre 85 s", oc(85))
         intere = "rt" not in V[com[0]]   # conferma (§9.36): regate intere, regole piu' larghe sul rientro e guardie del §9.34
         reg = [("base con almeno 60 casi", casi >= 60), ("fuori oltre 30 s", r30 <= -20 and su30 < 0 if intere else r30 <= -30), ("fuori oltre 60 s non di piu'", r60 <= 0), ("contatti fra rivali", tut <= 5), ("oltre 30 s", tardi <= (.5 if intere else .3)), ("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("colpe del pilota", col <= 10)] + ([("contatti col pilota", pil <= 10), ("pilota entro 15 s", p15 >= -3), ("zig-zag", zz <= 10), ("scuffie", sc <= 10)] if intere else [])
+    if set(v) & set("uf") and not set(RIF) & set("uf"):   # §9.38, avvicinamento scaglionato
+        buco = conta(lambda c: riv(c) and -60 <= c[0] < -40); nb = sum(buco(B[k]) for k in com); picco = pct("fra rivali da -60 a -40 s", buco)[0]
+        reg = [("base con almeno 40 contatti da -60 a -40 s", nb >= 40), ("da -60 a -40 s almeno -30%", picco <= -30), ("prima del via almeno -10%", pre <= -10), ("fra rivali in tutto non di piu'", tut <= 0), ("oltre 30 s al piu' +0,5", tardi <= .5),
+               ("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("pilota entro 15 s", p15 >= -3), ("contatti col pilota", pil <= 10), ("colpe del pilota", col <= 10), ("zig-zag", zz <= 10), ("scuffie", sc <= 5)]
     g = "g" in v; w = "w" in v or "o" in v
     if reg is None:
         reg = ([("prima del via almeno -25%", pre <= -25), ("oltre 30 s al piu' +0,5", tardi <= .5)] if g else []) + ([("oltre 30 s almeno -3 punti", tardi <= -3), ("fra rivali in tutto al piu' +5%", tut <= 5)] if w else [])
