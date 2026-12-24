@@ -94,3 +94,75 @@ Alla fine una tabella leggibile con i casi strani in cima e una risposta chiara:
 - **Con vento forte sono diverse:** di bolina la Deriva si ferma a 5,4-5,6 nodi, il Fiocco continua; al lasco il Fiocco plana di colpo.
 - **Simili per colpa nostra o dal vero?** Tutte e due le cose. Col vento debole anche la barca vera è poco più veloce (4,4% sul giro, con lo spinnaker). È nostro, invece, che il fiocco regolato male costi poco (§6): è la differenza che si dovrebbe sentire con le mani, e oggi manca.
 - **Limite:** prua ferma e regolazione migliore. Non dice quanto è diverso il timone, né come sbandano nelle raffiche.
+
+## 8. Correzione al §6: la quota da sola non basta (24 dicembre 2026)
+
+**Errore mio di ragionamento.** Nel §6 avevo scritto che, spostando spinta dalla randa al fiocco a totale invariato, sbagliare il fiocco si sentirebbe di più. Non è detto: nella teoria di F216 la somma dello scambio è zero **sempre**, quindi se il fiocco sbatte la randa si riprende quello che gli cedeva. Il numero che conta per chi gioca non è la quota, ma **quanta velocità si perde regolando male il fiocco**.
+
+Conto di quella perdita (`sperimentale/voce-219/fiocco_mollato.js`, bolina a 45°, fiocco tutto mollato):
+
+| Vento, nodi | Nel gioco | A mano, togliendo il 31% della spinta | A mano, togliendo il 48% |
+| --- | --- | --- | --- |
+| 6 | 7,2% | 16,3% | 25,5% |
+| 10 | 3,9% | 9,2% | 19,1% |
+| 14 | 2,4% (1,3% rifacendo la randa) | 12,0% | 19,2% |
+
+- **Nel gioco mollare il fiocco costa poco, anche meno di quanto dica la sua quota.** Il conto a mano però esagera: non sa che, rallentando, il vento apparente si allarga e la randa spinge di più, e che col vento forte senza fiocco la randa si può tenere più piena. Quanto pesi ciascuna cosa non l'ho separato.
+- **Quindi la causa del §6 resta un'ipotesi, non «trovata».** Prima di toccare il motore serve una fonte su quanto rallenta una deriva a due col fiocco mollato o senza fiocco (prove in acqua, polari con sola randa, tabelle ORC con e senza fiocco). È la prima cosa da cercare; F234 e F216 parlano di forze, non di velocità.
+
+## 9. La fonte che mancava: quanto si perde senza fiocco (F236, 24 dicembre 2026)
+
+Gli abbuoni di regata di US Sailing (Portsmouth, tabella VI) hanno due voci per una deriva a due portata da una persona sola: con tutte le vele e con la sola randa. Il rapporto fra le due è il costo del fiocco, a parità di barca e di peso (rapporto calcolato da noi):
+
+| Forza del vento | Tutte le vele | Sola randa | Tempo in più senza fiocco |
+| --- | --- | --- | --- |
+| 0-1 | 0,965 | 1,010 | 4,7% |
+| 2-3 (4-10 nodi) | 0,970 | 1,015 | 4,6% |
+| 4 (11-16 nodi) | 0,985 | 1,020 | 3,6% |
+| 5 e oltre | 1,000 | 1,025 | 2,5% |
+
+- **Il gioco è della stessa grandezza:** di bolina, col fiocco mollato, 7,2% a 6 nodi, 3,9% a 10, 2,4% a 14 (§8), e cala col vento come nella fonte.
+- **Quindi l'ipotesi del §6 cade: non risulta che nel gioco il fiocco conti troppo poco, e il motore qui non si tocca.** La divisione della forza fra le due vele può essere sbagliata (F234, F216), ma sulla velocità non si vede.
+- **Limiti:** la fonte vale per il giro intero, non per la sola bolina, e per tante classi insieme; sono abbuoni decisi da un comitato sui risultati delle regate, non misure. Fiocco tolto e fiocco che sbatte non sono la stessa cosa.
+- **Restano aperti** gli altri controlli non passati del §5: Fiocco più lento della Deriva in poppa (con poco vento anche sul giro), il fiocco lascato che fra 16 e 20 nodi fa andare più forte fino al 2,3% (A6), la Deriva che a 45° con 20 nodi rallenta.
+- **Lo spinnaker, dalla stessa tabella:** una barca nata per averlo e che non lo porta perde solo l'1,0% sul giro. L'attesa di B1 per il 470 **senza** spinnaker scende quindi da 4,4% a circa 3,4% con vento debole: il gioco (−0,8%) resta sotto.
+
+## 10. In poppa la scotta conta troppo poco: difetto trovato (dubbio di Ale, 24 dicembre 2026)
+
+Ale: «col vento in poppa regolare le vele fa poca differenza. Io metto tutto lasco ma vedo gli avversari che non lo sono mai». **Ha ragione su tutte e due le cose.**
+
+- **Nel gioco** (`sperimentale/voce-219/poppa_scotta.js`, Deriva, 10 nodi, 150° dal vento): da boma quasi al centro (15°) a tutto fuori la velocità sta fra 4,61 e 4,71 nodi. Il Fiocco uguale: 4,78-4,87.
+- **Causa** (`js/motore.js`): la portanza della vela in stallo non scende mai sotto un minimo (`CL`: 0,55, che diventa 0,49). Una vela di piatto al vento non ne ha più: la forza è perpendicolare alla vela, e a vela cazzata spinge quasi solo di lato. Con vento apparente a 135° e boma a 15° il gioco dà una spinta di 1,10; una piastra in stallo circa 0,37 (conto nostro). Vale per la randa di tutte e due le barche. È probabilmente anche la causa di A2.
+- **Contro la misura** (F124, galleria del vento, randa sola, barca dritta, vento debole, media delle tre regolazioni del vang), spinta rispetto a quella col boma a 80°:
+
+| Vento apparente | Boma a 60°: misura | Boma a 60°: gioco |
+| --- | --- | --- |
+| 150° | −12% | **+10%** |
+| 180° | −9% | −17% |
+
+  In galleria il meglio sta fra 80 e 90° a tutti gli angoli provati (150-190°): **tutto lasco è giusto**. Sotto i 60° F124 non misura: lì serve la piastra o un'altra fonte.
+- **I rivali:** in `js/regate.js`, oltre 158° (`if (A > 158) sheet = Math.min(sheet, 0.42)`, «abbattuta controllata»), non aprono il boma oltre circa 41°. È un vecchio aiuto per non strambare male, non una scelta di vela. A 180° nel gioco costa circa il 10-12% di velocità; col motore corretto costerebbe di più. Va tolto insieme alla correzione, tenendolo solo al momento della strambata.
+- **Rimedio da provare, proposta:** oltre lo stallo la portanza segue la piastra (zero a 90° d'incidenza, negativa oltre), tarata sulla spinta di F124 da 60 a 90° di boma. Soglie da scrivere prima della prova. Obbliga a rifare la tabella della rotta e tutte le misure dei rivali.
+- **Ordine cambiato (scelta di Claude):** si fa **dopo la conferma dei ritardi già partita e prima** del numero di barche e del giro completo della 218, che con la barca corretta andrebbero rifatti.
+
+## 11. Studio dedicato: tutte le regolazioni delle vele (chiesto da Ale il 24 dicembre 2026, da fare in una sessione nuova)
+
+Ale: «Non fidarti. Prova tutte le regolazioni delle vele. Io non conosco il comportamento che deve avere, ho solo sospetti.» Quindi il giudizio non si chiede a lui e non si dà a occhio: lo danno le fonti e le leggi fisiche, con attese scritte **prima** di guardare i numeri.
+
+**Perché il banco di oggi non basta.** `risposta_219.js` guarda la velocità finale, che nasconde gli errori (scafo ed equipaggio compensano), e quasi solo 20° attorno alla regolazione migliore. Il difetto della poppa era uscito come A2 e l'avevo messo fra i minori.
+
+**Passo 1, le forze, senza barca.** Per ogni vento apparente da 0 a 180° (ogni 5°) e ogni boma da 9 a 85° (ogni 5°): portanza, resistenza, spinta avanti e di lato della randa; lo stesso per il fiocco (8-80°, stesso lato e farfalla) e per le due vele insieme. Controlli da scrivere prima, con la loro fonte:
+- vela in stallo: forza quasi perpendicolare alla vela (piastra; `cnPiastra`, arXiv 2302.09602). È il controllo che oggi fallisce;
+- vela che sbatte: niente spinta avanti;
+- nessun salto fra una regolazione e la vicina;
+- valori contro F124 (150-190° apparenti, boma 60-120°, sbandamenti e vang), F120, F121, Flay 1992, tabelle ORC (F232) e F214 per il fiocco; dove manca una misura si scrive «nessuna fonte».
+
+**Passo 2, la barca.** Vento 4-22 nodi, da 30 a 180° dal vento, tutte le posizioni della randa e, per il Fiocco, tutte le coppie randa-fiocco: velocità, sbandamento, scarroccio, scuffia. Attese: una sola regolazione migliore; costo che cresce allontanandosi, con quanto deve costare preso da una fonte dove c'è; in poppa il meglio a boma 80-90°.
+
+**Passo 3, chi le usa.** Dove tengono la randa e il fiocco i rivali, la scotta automatica, il pilota, il consiglio del pannello e i filetti, contro il meglio del passo 2. Già noto: rivali fermi a 41° oltre 158° (`js/regate.js`). Le lezioni che insegnano la regolazione in poppa vanno rilette.
+
+**Passo 4, la prova al contrario.** Errori messi apposta in una copia (portanza minima in stallo, segno sbagliato, vela che spinge sbattendo): il banco deve trovarli tutti. Se ne perde uno, il banco non è finito.
+
+**Consegna:** una tabella leggibile con gli errori in ordine di peso, e per ognuno se c'è una fonte. Poi revisore indipendente, e solo dopo la proposta di correzione, con le soglie. **Nello studio il motore non si tocca.**
+
+**Già noto e da non rifare:** §5 (8 controlli su 19 non passano), §9 (senza fiocco si perde il giusto), §10 (poppa). Da ricontrollare, perché potrebbe avere la stessa causa: Fiocco più lento della Deriva in poppa.

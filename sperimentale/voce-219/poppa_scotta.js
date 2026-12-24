@@ -1,0 +1,8 @@
+// Voce 219 §10 (Ale, 24 dic): andando in poppa, quanto conta la scotta della randa? Velocita' (nodi) per angolo del boma, prua ferma, motore vero. Uso: node sperimentale/voce-219/poppa_scotta.js
+const fs = require("fs"), path = require("path"), J = n => fs.readFileSync(path.join(__dirname, "../../js", n), "utf8");
+const M = new Function(J("motore.js") + "\n" + J("fiocco.js") + "\nreturn { passoBarca, fioccoAuto, BOAT, FIOCCO };")(), KN = 1.943844, DT = 1 / 30, B = [15, 30, 45, 60, 70, 80, 90];
+function v(fio, kn, twa, boma, farf){ const bo = M.BOAT, S = { x: 0, y: 0, h: -twa, u: 1.5, vl: 0, r: 0, fiocco: fio, farfalla: farf }, C = { sheet: Math.min(1, Math.max(0, (boma - bo.minBoom) / (bo.maxBoom - bo.minBoom))), tiller: 0, jib: .3 }, E = { twd: 0, tws: kn / KN }; let i = { awa: twa }, s = 0, n = 0;
+  for (let t = 0; t < 60; t += DT){ S.h = -twa; S.r = 0; C.jib = M.fioccoAuto(Math.abs(i.awa)); i = M.passoBarca(S, C, E, DT); if (Math.abs(S.heel) > 60) return null; if (t > 45){ s += S.u * KN; n++; } } return s / n; }
+console.log("boma da", M.BOAT.minBoom, "a", M.BOAT.maxBoom, "gradi");
+for (const [nome, f, w] of [["Deriva", false, false], ["Fiocco, fiocco dallo stesso lato", true, false], ["Fiocco a farfalla", true, true]]) for (const kn of [6, 10, 14]){ console.log(`\n${nome}, ${kn} nodi. Boma: ${B.map(b => String(b).padStart(6)).join("")} | tutto lasco rispetto al meglio`);
+  for (const a of [110, 130, 150, 165, 180]){ const R = B.map(b => v(f, kn, a, b, w)), m = Math.max(...R.filter(x => x)); console.log(String(a).padStart(5) + " gradi dal vento  " + R.map(x => x ? x.toFixed(2).padStart(6) : "  scuf").join("") + ` | ${R[6] ? (100 * (R[6] / m - 1)).toFixed(1) + "%" : "scuffia"}`); } }

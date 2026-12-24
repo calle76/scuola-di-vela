@@ -2,7 +2,7 @@
 import collections as C, json, random, sys
 A = sys.argv[1:]; RIF = A[A.index("--rif") + 1] if "--rif" in A else "srqvcka"; G = C.defaultdict(dict)
 for l in open(A[0], encoding="utf8"):
-    if l.startswith("{"): x = json.loads(l); G[x["var"]][x["seme"], x["tws"]] = x
+    if l.startswith("{"): x = json.loads(l); assert (x["seme"], x["tws"]) not in G[x["var"]], "regata doppia"; G[x["var"]][x["seme"], x["tws"]] = x
 riv = lambda c: c[1] and c[2]; conta = lambda f: lambda x: sum(1 for c in x["x"] if c and f(c))
 for v in [k for k in G if k != RIF]:
     B, V = G[RIF], G[v]; com = sorted(set(B) & set(V)); semi = sorted({k[0] for k in com}); N = len(com); n = B[com[0]]["n"]
@@ -35,7 +35,7 @@ for v in [k for k in G if k != RIF]:
     if set(v) & set("xz") and not set(RIF) & set("xz"):   # §9.40, meno spazio a chi si cede fra il via e la linea
         nb = sum(sum(t is None or t > 30 for t in B[k]["taglio"]) for k in com); SEMI = range(221901, 222001) if "--conferma" in A else range(222001, 222061)   # revisore: semi, venti e campi vuoti controllati
         assert set(B) == set(V) == {(s, w) for s in SEMI for w in (6, 10, 14)} and not any(G2[k]["errori"] for G2 in (B, V) for k in com), "regate mancanti, di troppo o con errori"
-        assert all(len(G2[k]["taglio"]) == n and sum(t is not None for t in G2[k]["taglio"]) > n / 3 and len(G2[k]["x"]) == len(G2[k]["cc"]) for G2 in (B, V) for k in com), "campi vuoti"
+        assert all(len(G2[k]["taglio"]) == n and sum(t is not None for t in G2[k]["taglio"]) > n / 3 and len(G2[k]["x"]) == len(G2[k]["cc"]) and None not in G2[k]["x"] and G2[k]["barca"] == "fiocco" and G2[k]["caso"] == "24:tutte" for G2 in (B, V) for k in com), "campi vuoti"
         pil0 = sum(conta(lambda c: not riv(c))(B[k]) for k in com); col0 = sum(B[k]["miaColpa"] for k in com)
         reg = [("base: contatti col pilota almeno 20, colpe almeno 10", pil0 >= 20 and col0 >= 10), ("base con almeno 300 partenze oltre 30 s", nb >= 300), ("oltre 30 s almeno -3 punti", tardi <= -3), ("fra rivali in tutto al piu' +5%", tut <= 5),
                ("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("pilota entro 15 s", p15 >= -3), ("contatti col pilota", pil <= 10), ("colpe del pilota", col <= 10), ("zig-zag", zz <= 10), ("scuffie", sc <= 5)]
