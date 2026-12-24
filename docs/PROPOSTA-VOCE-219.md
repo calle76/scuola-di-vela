@@ -344,13 +344,14 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 | V6 | Fiocco regolato male: quanto rallenta; a 45° e 16 nodi il fiocco a 80° va 0,15 nodi più forte dell'automatico | serve una fonte sul fiocco da solo |
 | V7 | Poppa: fonte di J3 (randa e fiocco dallo stesso lato, 1,03); Fiocco più lento della Deriva | la 193 dice «letto da F214 fig. 10» (Tatano): rileggere la figura, poi decidere |
 | V8 | Mai provati: sotto 4 e sopra 22 nodi; farfalla col fiocco a mano; raffiche con le vele a mano; manovre | §19: venti da 2 a 30 nodi e farfalla provati; restano raffiche col timone e manovre. Onde alla voce 88 |
+| V10 | I rivali lascano troppo tardi in raffica | §20, in misura |
 | V9 | Ripartenza in poppa con la randa a ferro (a 180° e 8 nodi non arriva a 2 nodi in 60 s) | manca una misura per gli ultimi 10° |
 
 ## 18. V2: la randa del Fiocco vicino al vento (24 dicembre 2026; insieme alla scotta automatica, 1.4.76)
 
 - **Causa:** `V84.a1 = 19` è uno solo per le due barche; il Fiocco ha già il suo angolo morto (`luffA0` 12°) ma vale solo per il fiocco. La randa resta spenta fino a 19° e porta del tutto a 26.
 - **Banco** (`randa_angolo_morto.txt`, visto prima di scrivere le soglie): con 12-19° la forza a 20° apparenti va da 0,00/0,43 a **0,23/1,24** (spinta/lato; F212 0,19/1,25); a 25-40° cambia al più 0,05. La bolina migliore da 3 a 10 m/s è identica: sta a 26-34° apparenti.
-- **Modifica:** `a1` e `w1` presi dalla barca (Fiocco 12 e 7), Deriva invariata al bit.
+- **Modifica:** `a1` preso dalla barca (Fiocco 12; `w1` resta 7 per tutte e due), Deriva invariata al bit.
 - **Soglie:** J2 a 20° entro 0,10 e 0,15; bolina migliore entro 0,02 nodi; Deriva identica (`impronta1b`, `polare`); virate del Fiocco: velocità minima e tempo nella fascia dei banchi della 200, scuffie in virata non in aumento (stesso banco, raffiche a 16-22 nodi); barca ferma a 45° con le vele mollate: non va avanti; rivali: come §16.
 - **Rischi:** virando le vele si riempiono prima, più sbandamento all'uscita; chi stringe troppo perde meno di oggi, quindi l'errore «troppo stretto» si sente meno; filetti e testo «sgonfia» già a 12° (`luffBarca`), ora coerenti.
 
@@ -361,6 +362,7 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 - **Misura dei rivali, V2 da sola (giro 51657223783, 160 regate del Fiocco, semi 219481-520, `misura_v2.txt`): non passa.** Boe sbagliate **4 → 19** (limite: 8 in più); scuffie 10 → 15, contatti 153 → 161, fra rivali 87 → 99 (+13,8%, fascia −14/+50: da rifare); arrivo a 18 nodi +0,88%, oltre il limite di 0,5 (fascia −0,01/+1,71).
 - **Causa delle boe** (`boa_bloccata.py`): due rivali su 800, a 18 nodi, 11 e 7 giri in tondo sotto la boa di disimpegno, mai arrivati. È il difetto della 218, corretto nella 1.4.74 solo per 24 barche (`DIS218`): la vela nuova cambia soltanto chi ci capita. Acceso per tutto il Fiocco, le due regate finiscono (890 e 887 s), 0 boe sbagliate, le altre barche come prima.
 - **Regola della conferma, scritta prima** (V2 più il rimedio della boa, 320 regate nuove, semi 219521-600, stessi venti): valgono le soglie del §16 su queste regate; per contatti fra rivali e arrivo a 18 nodi vale il totale dei due giri. Nessun rivale che non arriva in più di oggi. Se non passa, V2 non entra e il rimedio della boa si misura da solo.
+- **Conferma (giro 51658844536, 320 regate, `misura_v2b.txt`): non passa per le scuffie.** 13 → 22 (limite 8 in più); nel totale 23 → 37, fascia +4/+161%: effetto vero, quasi tutto a 18 nodi, virando o stretti al vento vicino alle boe. Tutto il resto passa: boe sbagliate 26 → 15, contatti 304 → 326, fra rivali nel totale +8,6%, arrivo a 18 nodi nel totale +0,45%, arrivati 1599 → 1600. **V2 non entra finché i rivali non lascano meglio (§20).**
 
 ## 19. V8: venti e casi mai provati (attese scritte prima di misurare, 24 dicembre 2026)
 
@@ -382,3 +384,10 @@ Barca della patch 1.4.76, prua ferma. Le soglie sono attese nostre; fonti dirett
 - **E6 nella Deriva non è misurato:** 0 casi. A prua ferma una raffica del 35% non fa scuffiare nessuno fino a 20 nodi: in regata si scuffia perché la barca gira. Per provarlo serve il timone.
 - **Restano in V8:** raffiche a vele a mano **col timone**, orzate e poggiate. Il vento sopra i 25 nodi circa nel gioco non capita (prove fino a 15 nodi, raffiche forti fino a +65%).
 
+## 20. V10: i rivali lascano troppo tardi e tutto insieme (24 dicembre 2026)
+
+- **Causa:** `js/regate.js` apre la randa di 15° in un colpo quando lo sbandamento supera 22°. In virata e in poggiata con raffica è tardi.
+- **Banco** (`virate_rivali.txt`, 300 manovre per vento, raffiche 15-50%, errori dei rivali): da 15° di sbandamento, un grado e mezzo di boma in più per ogni grado (0,02 di scotta). Scuffie, oggi → nuova: Deriva in virata a 16-18-20 nodi 43 → 3, 163 → 46, 285 → 163; in poggiata a 18-20 nodi 111 → 0, 276 → 93; Fiocco a 22 nodi 191 → 5. Costo di bolina: Fiocco al più 0,3% fino a 18 nodi; Deriva 0,9% a 14, 2,1% a 16, 3,8% a 18.
+- **Realismo:** lascare man mano che la barca sbanda è quello che le lezioni già insegnano. Soglia e quantità sono numeri nostri.
+- **Misura:** stessi semi mai usati (219601-640), 160 regate per barca, 6-10-14-18 nodi. Versione A: 1.4.75 più lasco e rimedio della boa, due barche. Versione B: A più V2, solo Fiocco.
+- **Soglie, scritte prima.** A contro il gioco: scuffie della Deriva almeno −30%, del Fiocco non in aumento; contatti, boe sbagliate e strambate a boma aperto con la regola del §16; arrivo mediano non più lento dello 0,5% a 6, 10 e 14 nodi e dell'1% a 18. B contro A: scuffie e boe sbagliate al più 8 in più, contatti con la regola del §16, arrivo entro lo 0,5% a ogni vento (V2 corregge una forza: non deve far arrivare prima). Chi non passa non entra; si rifà una volta sola, dove il §16 lo prevede.
