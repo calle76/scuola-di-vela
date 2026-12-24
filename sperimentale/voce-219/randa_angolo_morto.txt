@@ -1,0 +1,11 @@
+a1 19, w1 7: spinta/lato (F212) 15°: -0.09/0.14 20°: -0.00/0.43 (0.19/1.25) 25°: 0.34/1.28 30°: 0.47/1.31 (0.405/1.47) 40°: 0.70/1.25 (0.625/1.51)
+   bolina | 3 m/s 3.89 n, verso il vento 2.53, angolo 49° (app. 26°) | 5 m/s 5.07 n, verso il vento 3.47, angolo 47° (app. 26°) | 6 m/s 5.79 n, verso il vento 3.80, angolo 49° (app. 28°) | 8 m/s 6.78 n, verso il vento 4.31, angolo 51° (app. 31°) | 10 m/s 7.42 n, verso il vento 4.57, angolo 52° (app. 34°)
+a1 16, w1 7: spinta/lato (F212) 15°: -0.09/0.14 20°: 0.14/0.90 (0.19/1.25) 25°: 0.35/1.33 30°: 0.47/1.31 (0.405/1.47) 40°: 0.70/1.25 (0.625/1.51)
+   bolina | 3 m/s 3.89 n, verso il vento 2.53, angolo 49° (app. 26°) | 5 m/s 5.07 n, verso il vento 3.47, angolo 47° (app. 26°) | 6 m/s 5.79 n, verso il vento 3.80, angolo 49° (app. 28°) | 8 m/s 6.78 n, verso il vento 4.31, angolo 51° (app. 31°) | 10 m/s 7.42 n, verso il vento 4.57, angolo 52° (app. 34°)
+a1 12, w1 7: spinta/lato (F212) 15°: -0.05/0.30 20°: 0.23/1.24 (0.19/1.25) 25°: 0.35/1.33 30°: 0.47/1.31 (0.405/1.47) 40°: 0.70/1.25 (0.625/1.51)
+   bolina | 3 m/s 3.89 n, verso il vento 2.53, angolo 49° (app. 26°) | 5 m/s 5.07 n, verso il vento 3.47, angolo 47° (app. 26°) | 6 m/s 5.79 n, verso il vento 3.80, angolo 49° (app. 28°) | 8 m/s 6.78 n, verso il vento 4.31, angolo 51° (app. 31°) | 10 m/s 7.42 n, verso il vento 4.57, angolo 52° (app. 34°)
+a1 10, w1 10: spinta/lato (F212) 15°: -0.04/0.34 20°: 0.23/1.24 (0.19/1.25) 25°: 0.35/1.33 30°: 0.47/1.31 (0.405/1.47) 40°: 0.70/1.25 (0.625/1.51)
+   bolina | 3 m/s 3.89 n, verso il vento 2.53, angolo 49° (app. 26°) | 5 m/s 5.07 n, verso il vento 3.47, angolo 47° (app. 26°) | 6 m/s 5.79 n, verso il vento 3.80, angolo 49° (app. 28°) | 8 m/s 6.78 n, verso il vento 4.31, angolo 51° (app. 31°) | 10 m/s 7.42 n, verso il vento 4.57, angolo 52° (app. 34°)
+a1 9, w1 14: spinta/lato (F212) 15°: -0.05/0.30 20°: 0.20/1.13 (0.19/1.25) 25°: 0.35/1.33 30°: 0.47/1.31 (0.405/1.47) 40°: 0.70/1.25 (0.625/1.51)
+   bolina | 3 m/s 3.89 n, verso il vento 2.53, angolo 49° (app. 26°) | 5 m/s 5.07 n, verso il vento 3.47, angolo 47° (app. 26°) | 6 m/s 5.79 n, verso il vento 3.80, angolo 49° (app. 28°) | 8 m/s 6.78 n, verso il vento 4.31, angolo 51° (app. 31°) | 10 m/s 7.42 n, verso il vento 4.57, angolo 52° (app. 34°)
+freno: 0 pause, picco 60 °C, uscita 0

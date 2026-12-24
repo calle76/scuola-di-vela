@@ -1,0 +1,10 @@
+// Riga 5 (V1): l'errore dei rivali (ai.trim, principianti da -6 a +6, esperti da -2 a +2) coi quattro passaggi: velocita' media 75-135 gradi rispetto a 17 senza errore, e scuffie con raffica. Uso: node incidenza_errori.js deriva|fiocco
+const { carica } = require("./vele_motore.js"), M = carica("nuovo"), b = M.BOAT, KN = 1.943844, DT = 1 / 30, fio = process.argv[2] === "fiocco";
+const RAMPE = [["17", 999, 1000], ["60-80", 60, 80], ["50-70", 50, 70], ["45-60", 45, 60]], ERR = [-6, -4, -2, 0, 2, 4, 6];
+function corri(kn, twa, r, e, raff){ const S = { x: 0, y: 0, h: -twa, u: 2, vl: 0, r: 0, fiocco: fio }, C = { sheet: 0, tiller: 0, jib: .3 }; let i = { awa: twa }, s = 0, n = 0;
+  for (let t = 0; t < 40; t += DT){ S.h = -twa; S.r = 0; const A = Math.abs(i.awa); let bb = Math.max(9, A - 17 - 3 * Math.min(1, Math.max(0, (A - r[1]) / (r[2] - r[1]))) + e); if (S.heel > 22) bb += 15.2;
+    C.sheet = Math.min(1, Math.max(0, (bb - b.minBoom) / (b.maxBoom - b.minBoom))); C.jib = M.fioccoAuto(A, S); i = M.passoBarca(S, C, { twd: 0, tws: kn / KN * (raff && t > 25 && t < 33 ? 1.25 : 1) }, DT); if (Math.abs(S.heel) > 60) return null; if (t > 33){ s += S.u * KN; n++; } } return s / n; }
+console.log(process.argv[2] + ": errore del boma " + ERR.join(" / ") + " (meno = piu' cazzato)"); const base = {};
+RAMPE.forEach(r => { const m = ERR.map(() => 0), sc = ERR.map(() => 0); let n = 0, g = 0; for (const twa of [75, 90, 105, 120, 135]) for (const kn of [6, 10, 14, 18]){ const k = twa + "-" + kn; if (!(k in base)) base[k] = corri(kn, twa, RAMPE[0], 0); n++; ERR.forEach((e, j) => m[j] += (corri(kn, twa, r, e) || 0) / base[k] - 1); }
+  for (const twa of [60, 75, 90, 105, 120]) for (const kn of [14, 18, 22]){ g++; ERR.forEach((e, j) => { if (corri(kn, twa, r, e, true) === null) sc[j]++; }); }
+  const p = m.map(x => 100 * x / n); console.log(`${r[0]}: ${p.map(x => x.toFixed(1)).join(" / ")}% | media principianti ${(p.reduce((a, x) => a + x) / 7).toFixed(1)}%, esperti ${((p[2] + p[3] + p[4]) / 3).toFixed(1)}% | scuffie ${sc.join("/")} su ${g}`); });

@@ -1,0 +1,10 @@
+deriva: errore del boma -6 / -4 / -2 / 0 / 2 / 4 / 6 (meno = piu' cazzato)
+17: 1.7 / 3.8 / 3.3 / 0.0 / -3.6 / -7.5 / -11.7% | media principianti -2.0%, esperti -0.1% | scuffie 0/0/0/0/0/0/0 su 15
+60-80: 0.1 / 2.7 / 3.8 / 2.6 / -0.9 / -4.7 / -8.4% | media principianti -0.7%, esperti 1.8% | scuffie 0/0/0/0/0/0/0 su 15
+50-70: -0.8 / 2.1 / 3.8 / 3.8 / 0.5 / -3.2 / -7.0% | media principianti -0.1%, esperti 2.7% | scuffie 0/0/0/0/0/0/0 su 15
+45-60: -1.7 / 1.5 / 3.4 / 4.4 / 1.2 / -2.3 / -6.0% | media principianti 0.1%, esperti 3.0% | scuffie 0/0/0/0/0/0/0 su 15
+fiocco: errore del boma -6 / -4 / -2 / 0 / 2 / 4 / 6 (meno = piu' cazzato)
+17: 0.2 / 1.8 / 1.8 / 0.0 / -2.2 / -4.2 / -6.5% | media principianti -1.3%, esperti -0.1% | scuffie 0/0/0/0/0/0/0 su 15
+60-80: -0.9 / 1.0 / 2.1 / 1.5 / -0.5 / -2.6 / -4.7% | media principianti -0.6%, esperti 1.0% | scuffie 0/0/0/0/0/0/0 su 15
+50-70: -1.5 / 0.6 / 2.0 / 2.2 / 0.2 / -1.8 / -3.9% | media principianti -0.3%, esperti 1.4% | scuffie 0/0/0/0/0/0/0 su 15
+45-60: -2.3 / 0.2 / 1.6 / 2.5 / 0.7 / -1.4 / -3.4% | media principianti -0.3%, esperti 1.6% | scuffie 0/0/0/0/0/0/0 su 15

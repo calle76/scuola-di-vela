@@ -106,3 +106,6 @@ ESITO chromium FALLITO (1)
 == collaudo_momenti.py guardia (40 regate) | firefox | D1b: dalla 1.4.48 (voce 195 B, giuria) «posti persi» non vince mai sui semi 9001-9040; prima vinceva in 1 regata su 40, quindi la guardia stava in piedi su un caso solo; la conferma 9041-9080 passa in tutti e due i browser (2 su 40 in Chromium). Soglia non cambiata (PROPOSTA-VOCE-195.md)
   NO  D1b ogni tipo vince almeno una volta: {'manovra': 20, 'salto': 10, 'guadagnati': 9}
 ESITO firefox FALLITO (1)
+== collaudo_regata_fiocco.py (regate del Fiocco contro i rivali, 1.4.61) | chromium | B2: 12 rivali arrivati su 15 invece di almeno 13 dalla 1.4.75 (voce 219, giro 51614789902): la finestra d'arrivo si chiude (primo molto veloce, 119 s) coi tre rimasti gia' nell'ultimo lato; Firefox 15 su 15, su 150 rivali con altri semi 146 arrivati e 0 bloccati. La soglia non cambia
+NO   B2 rivali arrivati 12 su 15, rimasti indietro prima dell'ultimo lato 0, tempi [[236, 209, None, 179, 208, 163], [195, 177, 184, 173, 219, 195], [168, 139, None, 165, 119, None]]
+ESITO: FALLITO (1)

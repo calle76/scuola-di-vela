@@ -1,0 +1,13 @@
+// V2 e V3 (§17): l'angolo a cui la randa del Fiocco comincia a portare (V84.a1, w1), oggi quello della Deriva. Forze contro F212 a 15-40 gradi e bolina migliore (randa e prua migliori, fiocco automatico). Motore in memoria, js/ non toccato. Uso: node randa_angolo_morto.js
+const fs = require("fs"), path = require("path"), J = n => fs.readFileSync(path.join(__dirname, "../../js", n), "utf8"), KN = 1.943844, DT = 1 / 20;
+const M0 = J("motore.js").split("(A - V.a1) / V.w1"); if (M0.length !== 2) throw new Error("vela84 cambiata");
+let M; const VAR = [[19, 7], [16, 7], [12, 7], [10, 10], [9, 14]], G = [15, 20, 25, 30, 40], X = [null, .19, null, .405, .625], Y = [null, 1.25, null, 1.47, 1.51];
+for (const [a1, w1] of VAR){ const src = J("fiocco.js"); M = new Function(M0.join(`(A - ${a1}) / ${w1}`) + "\n" + src + "\nreturn { BOAT, FIOCCO, passoBarca, fioccoAuto, vela84, forzeFiocco };")();
+  const b = Object.assign({}, M.BOAT, M.FIOCCO.barca), rho = M.BOAT.rho; let f = "";
+  G.forEach((A, i) => { let best = null; const a = A * Math.PI / 180, lf = Math.max(0, Math.min(1, (A - 12) / 7)); for (let bo = 9; bo <= Math.max(9, A - 2); bo += 1) for (let j = 8; j <= Math.max(8, A - 2); j += 2){ const [cl, cd] = M.vela84(A - bo, A, lf, 1, 0), q = .5 * rho * 9.1, S = { boomSide: 1, pot: 1 }, F = M.forzeFiocco(S, { jib: (j - 8) / 72 }, A, 1, 1, lf, q * cl, q * cd), L = q * cl + F.L, D = q * cd + F.D, k = .5 * rho * 12.7, x = (L * Math.sin(a) - D * Math.cos(a)) / k, y = (L * Math.cos(a) + D * Math.sin(a)) / k; if (!best || x > best[0]) best = [x, y]; }
+    f += ` ${A}°: ${best[0].toFixed(2)}/${best[1].toFixed(2)}${X[i] ? ` (${X[i]}/${Y[i]})` : ""}`; });
+  let v = ""; for (const ms of [3, 5, 6, 8, 10]){ let m = { w: 0 }; for (let twa = 30; twa <= 52; twa += 2) for (let bo = 9; bo <= 25; bo += 4){ const S = { x: 0, y: 0, h: -twa, u: 2, vl: 0, r: 0, fiocco: true }, C = { sheet: (bo - 9) / 76, tiller: 0, jib: 0 }; let I = { awa: twa }, su = 0, sv = 0, n = 0, ko = false;
+      for (let t = 0; t < 40 && !ko; t += DT){ S.h = -twa; S.r = 0; C.jib = M.fioccoAuto(Math.abs(I.awa), S); I = M.passoBarca(S, C, { twd: 0, tws: ms }, DT); ko = Math.abs(S.heel) > 60; if (t > 32){ su += S.u; sv += Math.abs(S.vl || 0); n++; } }
+      if (ko) continue; const u = su / n, l = Math.atan2(sv / n, u) * 180 / Math.PI, w = Math.hypot(u, sv / n) * Math.cos((twa + l) * Math.PI / 180) * KN; if (w > m.w) m = { w, u: u * KN, a: twa + l, ap: Math.abs(I.awa) }; }
+    v += ` | ${ms} m/s ${m.u.toFixed(2)} n, verso il vento ${m.w.toFixed(2)}, angolo ${m.a.toFixed(0)}° (app. ${m.ap.toFixed(0)}°)`; }
+  console.log(`a1 ${a1}, w1 ${w1}: spinta/lato (F212)${f}\n   bolina${v}`); }
