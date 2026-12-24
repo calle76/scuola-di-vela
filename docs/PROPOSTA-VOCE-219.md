@@ -345,6 +345,7 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 | V7 | Poppa: fonte di J3 (randa e fiocco dallo stesso lato, 1,03); Fiocco più lento della Deriva | la 193 dice «letto da F214 fig. 10» (Tatano): rileggere la figura, poi decidere |
 | V8 | Mai provati: sotto 4 e sopra 22 nodi; farfalla col fiocco a mano; raffiche con le vele a mano; manovre | §19: venti da 2 a 30 nodi e farfalla provati; restano raffiche col timone e manovre. Onde alla voce 88 |
 | V10 | I rivali lascano troppo tardi in raffica | §20, in misura |
+| V11 | **Strambata (dubbio di Ale, 24 dic): il colpo del boma c'è solo per il giocatore** (`js/gioco.js:1015`), i rivali non ce l'hanno: 0-2 scuffie su 4407 e 19825 strambate. Giocatore a boma aperto: 41° a 10 nodi, scuffia sempre da 14 (`strambata_scuffia.txt`). Inoltre col boma a 45° o meno non succede mai niente fino a 20 nodi, anche in raffica, e a 45° c'è uno scalino netto: tutto o niente | dopo V10: stesso colpo per tutti, poi una fonte sulla strambata col vento forte |
 | V9 | Ripartenza in poppa con la randa a ferro (a 180° e 8 nodi non arriva a 2 nodi in 60 s) | manca una misura per gli ultimi 10° |
 
 ## 18. V2: la randa del Fiocco vicino al vento (24 dicembre 2026; insieme alla scotta automatica, 1.4.76)
