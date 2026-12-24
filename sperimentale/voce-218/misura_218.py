@@ -8,7 +8,7 @@ QUI = pathlib.Path(__file__).resolve().parent; ROOT = QUI.parents[1]; ARG = sys.
 def arg(n, d=None): return ARG[ARG.index(n) + 1] if n in ARG else d
 def spegni(*nomi): return {f"{n} = true": f"{n} = false" for n in nomi}
 # lettere: s strambata per cedere, r rotta di poppa (STR218, ROT218); v guarda prima di cambiare mure prima del via (VIR218); c cede214 in avvicinamento (AVV218); q dopo la strambata vale la regola 15 (SP15); k correzioni del secondo revisore (COR218); p velocita' prevista piano in avvicinamento (PIANO218). «0» = tutto spento
-LETT = {"s": "STR218", "r": "ROT218", "v": "VIR218", "c": "AVV218", "q": "SP15", "k": "COR218", "p": "PIANO218", "w": "VIA45", "o": "OCS_VIC", "i": "OCS218"}   # w, o, g: §9.33, con x.patch: lancio da 45 s, rientro vicino dopo l'anticipo, «sempre avanti» anche prima del via
+LETT = {"s": "STR218", "r": "ROT218", "v": "VIR218", "c": "AVV218", "q": "SP15", "k": "COR218", "p": "PIANO218", "w": "VIA45", "o": "OCS_VIC", "i": "OCS218", "b": "DIS218"}   # w, o, g: §9.33, con x.patch: lancio da 45 s, rientro vicino dopo l'anticipo, «sempre avanti» anche prima del via
 def costanti(v): return spegni(*(n for l, n in LETT.items() if v == "0" or l not in v))
 PATCH = pathlib.Path(arg("--patch", str(QUI / "s.patch"))).resolve()
 sys.path.insert(0, str(QUI.parent / "voce-210")); sys.argv = [sys.argv[0], "--casi", "6f", "--prep", "180"] + (["--solo-via"] if "--solo-via" in ARG else [])   # --solo-via: solo fino a 30 s dopo il via
@@ -19,7 +19,10 @@ M.c("return { zz:", "return { t216: Math.round(R.t216 || 0), n218: R.n218 || 0, 
 # vic (§9.27): da 60 s dopo il via, ogni mezzo secondo e finche' il pilota corre: [campioni, rivali entro 30 m, entro 10 m, rivali entro 30 m con una mossa negli ultimi 5 s]
 M.c("const CC = [], DOVE = [],", "const VIC = [0, 0, 0, 0], OC = R.boats.map(() => 0), CC = [], DOVE = [],")
 M.c("if (passi % 30 === 0 && R.t > 30){ const B = R.boats,", "if (passi % 30 === 0 && R.t >= 60 && me.fin === null && !me.dnf){ VIC[0]++; for (const b of riv) if (b.fin === null && !b.dnf){ const d = Math.hypot(b.S.x - me.S.x, b.S.y - me.S.y); if (d <= 30){ VIC[1]++; if (b.m218 !== undefined && R.t - b.m218 <= 5) VIC[3]++; } if (d <= 10) VIC[2]++; } }\n    if (passi % 30 === 0 && R.t >= 0 && R.t < 180) R.boats.forEach((b, i) => { if (b.ocs) OC[i] += 0.5; });\n    if (passi % 30 === 0 && R.t > 30){ const B = R.boats,")
-M.c("return { t216:", "return { vic: VIC, oc: OC.slice(1), t216:")
+# lt (§9.37): per ogni rivale [lato, secondo in cui comincia, boe sbagliate fin li'], uno per lato, piu' una riga [99, fine, sbagliate] che chiude il conto anche di chi non finisce il lato (revisore)
+M.c("const VIC = [0, 0, 0, 0], OC", "const VIC = [0, 0, 0, 0], LT = R.boats.map(() => []), OC")
+M.c("if (passi % 30 === 0 && R.t >= 0 && R.t < 180)", "R.boats.forEach((b, i) => { const L = LT[i], u = L[L.length - 1], l = b.fin !== null ? 9 : b.leg; if (!u || u[0] !== l) L.push([l, +R.t.toFixed(1), b.wrongMarks || 0]); });\n    if (passi % 30 === 0 && R.t >= 0 && R.t < 180)")
+M.c("return { t216:", "LT.forEach((L, i) => L.push([99, +R.t.toFixed(1), R.boats[i].wrongMarks || 0])); return { vic: VIC, lt: LT.slice(1), oc: OC.slice(1), t216:")
 def copia(v):
     d = pathlib.Path(tempfile.mkdtemp(prefix="v218_")); shutil.copy(ROOT / "index.html", d); shutil.copy(ROOT / "CHANGELOG.md", d); shutil.copytree(ROOT / "js", d / "js")
     for x in ROOT.iterdir():
@@ -29,6 +32,9 @@ def copia(v):
         subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
     elif "--patch" in ARG and "OCS218 = true" in PATCH.read_text(encoding="utf8"):   # i.patch (§9.36), sopra la 1.4.71
         assert "AV_PRE" in (d / "js/fantasmi.js").read_text(encoding="utf8"), "i.patch vuole il gioco dalla 1.4.71"; subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
+    elif "--patch" in ARG and "DIS218 = true" in PATCH.read_text(encoding="utf8"):   # d.patch (§9.37), sopra la 1.4.73
+        assert "OCS218 = true" in f.read_text(encoding="utf8"), "d.patch vuole il gioco dalla 1.4.73"
+        if "DIS218" not in f.read_text(encoding="utf8"): subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
     elif "--patch" in ARG and ("VIA45" if "VIA45" in PATCH.read_text(encoding="utf8") else "avanti218") not in f.read_text(encoding="utf8"): subprocess.run(["patch", "-s", "-p1", "-d", str(d), "-i", str(PATCH)], check=True)
     s = f.read_text(encoding="utf8")
     def c(a, b):
@@ -36,6 +42,7 @@ def copia(v):
         if s.count(a) != 1: raise SystemExit(f"variante {v}: {s.count(a)} volte: {a[:70]}")
         s = s.replace(a, b)
     assert "OCS218" in s or "i" not in v, "la lettera i vuole i.patch"
+    assert "DIS218" in s or "b" not in v, "la lettera b vuole d.patch"
     assert "VIA45" in s or not set(v) & set("wo"), "le lettere w, o, g vogliono --patch x.patch"
     for a, b in costanti(v).items():
         if a.split()[0] in s: c(a, b)   # una patch piu' vecchia puo' non avere tutte le costanti
