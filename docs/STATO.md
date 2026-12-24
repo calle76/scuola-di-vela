@@ -8,7 +8,8 @@
 
 - **21-23 dic, 1.4.64-69 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`, si spegne sopra 30 ms a fotogramma). Contatti fra rivali molto calati (Deriva −61,1%). Molte fuori tempo (215).
 - **23 dic, 1.4.70:** le preferenze e le scelte dell'allenamento restano salvate (oss. 193).
-- **23-24 dic, 1.4.71, 1.4.73 e 1.4.74 (voce 218, §9.35-40):** Fiocco 24 «guardano tutte»: contatti prima del via **−36,2%**; chi parte in anticipo torna dietro la linea (oltre 30 s 193 → 45). boe sbagliate **567 → 91**, al disimpegno 475 → 0. **Ritardi: nessun rimedio riuscito,** uno in conferma (`e.patch`, §9.40, giro 51565734123, semi 221901-222000). Verdetti della giuria: casi sul filo. **219, difetto vero: in poppa la scotta conta quasi niente. Sessione dedicata chiesta da Ale: piano in `PROPOSTA-VOCE-219.md` §11, prima di numero di barche e giro completo.** Poi l'elenco della 218 in `DA-FARE.md`, col via di Ale, e a fine blocco pulizia e revisione critica, collaudi compresi.
+- **23-24 dic, 1.4.71, 1.4.73 e 1.4.74 (voce 218, §9.35-40):** Fiocco 24 «guardano tutte»: contatti prima del via **−36,2%**; chi parte in anticipo torna dietro la linea (oltre 30 s 193 → 45). boe sbagliate **567 → 91**, al disimpegno 475 → 0. **Ritardi: nessun rimedio riuscito,** uno in conferma (`e.patch`, §9.40, giro 51565734123, semi 221901-222000). Verdetti della giuria: casi sul filo. Poi l'elenco della 218 in `DA-FARE.md`, col via di Ale, e a fine blocco pulizia e revisione critica, collaudi compresi.
+- **24 dic, voce 219, studio di tutte le regolazioni fatto e rivisto (`PROPOSTA-VOCE-219.md` §13), gioco non toccato:** velocità massima quasi giusta, vele sbagliate no. In poppa la randa cazzata costa quasi niente (0,8% invece di 8-10% a 150°), dal traverso alla bolina larga troppo (70% invece di 31-36% a 75°); fiocco automatico troppo cazzato con vento forte (14% a 60°); rivali in poppa a 41° (16% a 180°). **Proposta di correzione pronta, §14: aspetta il via di Ale**, da fare prima di numero di barche e giro completo della 218.
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso.
 - **20 dic, 1.4.63 (207-209):** i rivali non girano più addosso a chi devono lasciar passare (−57% Fiocco, −52% Deriva).
 - **114, parte delle boe: chiusa senza entrare** (19 dic) (`PROPOSTA-VOCE-114-BOE.md`).
@@ -17,6 +18,7 @@
 
 ## Cosa aspetta Ale
 
+- **Il via alla correzione delle vele (219, `PROPOSTA-VOCE-219.md` §14).**
 - Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali che frenano o cambiano rotta sembrano naturali? La gara va liscia o a scatti?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.

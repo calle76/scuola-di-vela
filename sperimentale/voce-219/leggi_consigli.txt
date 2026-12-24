@@ -1,0 +1,22 @@
+gioco-deriva: 1796 posizioni
+  seguire il consiglio (4 gradi di boma) fa perdere piu' dell'1%, per angolo dal vento: {"60":1,"75":1,"150":4,"165":2,"scuffia":7} su {"45":67,"60":156,"75":189,"90":191,"105":193,"120":200,"135":200,"150":200,"165":200,"180":200}
+  dice «va bene» a piu' del 5% dal meglio: {"45":3,"60":2,"90":6,"105":7,"120":7,"135":1} su {"45":12,"60":15,"75":17,"90":26,"105":27,"120":29,"135":19,"150":10,"165":10,"180":10}
+riferimento-deriva: 1788 posizioni
+  seguire il consiglio (4 gradi di boma) fa perdere piu' dell'1%, per angolo dal vento: {"60":5,"75":2,"135":8,"150":3,"scuffia":6} su {"45":67,"60":154,"75":188,"90":191,"105":194,"120":196,"135":198,"150":200,"165":200,"180":200}
+  dice «va bene» a piu' del 5% dal meglio: {"45":3,"60":3,"75":2,"90":6,"105":7,"120":7} su {"45":12,"60":14,"75":17,"90":20,"105":22,"120":24,"135":14,"150":10,"165":10,"180":10}
+riferimento214-deriva: 1796 posizioni
+  seguire il consiglio (4 gradi di boma) fa perdere piu' dell'1%, per angolo dal vento: {"60":4,"75":1,"135":3,"150":2,"scuffia":6} su {"45":67,"60":154,"75":188,"90":192,"105":196,"120":199,"135":200,"150":200,"165":200,"180":200}
+  dice «va bene» a piu' del 5% dal meglio: {"45":3,"60":4,"75":2,"90":5,"105":7,"120":7} su {"45":12,"60":14,"75":15,"90":19,"105":22,"120":24,"135":17,"150":10,"165":10,"180":10}
+gioco-fiocco: 1964 posizioni
+  seguire il consiglio (4 gradi di boma) fa perdere piu' dell'1%, per angolo dal vento: {"165":1,"scuffia":6} su {"45":194,"60":187,"75":188,"90":195,"105":200,"120":200,"135":200,"150":200,"165":200,"180":200}
+  dice «va bene» a piu' del 5% dal meglio: {"45":2,"60":1,"75":1,"90":1,"105":2,"120":3,"135":3} su {"45":20,"60":19,"75":22,"90":28,"105":26,"120":27,"135":22,"150":10,"165":10,"180":10}
+
+gioco-deriva: scuffie della scotta automatica: 
+  90°: 4n auto 3.17 inc 17, meglio 3.23 inc 22 | 6n auto 4.23 inc 17, meglio 4.43 inc 20 | 8n auto 5.02 inc 17, meglio 5.24 inc 19 | 10n auto 5.88 inc 17, meglio 6.23 inc 21 | 12n auto 6.99 inc 17, meglio 7.78 inc 20 | 14n auto 8.75 inc 17, meglio 9.22 inc 19 | 16n auto 9.92 inc 17, meglio 10.45 inc 20 | 18n auto 11.14 inc 17, meglio 11.74 inc 20 | 20n auto 12.37 inc 17, meglio 13.04 inc 20 | 22n auto 13.60 inc 17, meglio 14.33 inc 20
+  105°: 4n auto 2.88 inc 17, meglio 3.03 inc 21 | 6n auto 4.02 inc 17, meglio 4.24 inc 20 | 8n auto 4.87 inc 17, meglio 5.09 inc 20 | 10n auto 5.70 inc 17, meglio 5.99 inc 21 | 12n auto 6.72 inc 17, meglio 7.22 inc 21 | 14n auto 8.24 inc 17, meglio 8.94 inc 19 | 16n auto 9.61 inc 17, meglio 10.23 inc 19 | 18n auto 10.82 inc 17, meglio 11.46 inc 19 | 20n auto 11.94 inc 17, meglio 12.74 inc 19 | 22n auto 13.14 inc 17, meglio 14.01 inc 19
+  120°: 4n auto 2.67 inc 17, meglio 2.83 inc 20 | 6n auto 3.76 inc 17, meglio 3.92 inc 19 | 8n auto 4.63 inc 17, meglio 4.79 inc 22 | 10n auto 5.37 inc 17, meglio 5.67 inc 21 | 12n auto 6.24 inc 17, meglio 6.61 inc 22 | 14n auto 7.37 inc 17, meglio 8.12 inc 20 | 16n auto 8.85 inc 17, meglio 9.40 inc 19 | 18n auto 9.99 inc 17, meglio 10.57 inc 19 | 20n auto 11.10 inc 17, meglio 11.75 inc 19 | 22n auto 12.21 inc 17, meglio 12.92 inc 19
+
+gioco-fiocco: scuffie della scotta automatica: 
+  90°: 4n auto 3.56 inc 17, meglio 3.60 inc 18 | 6n auto 4.82 inc 17, meglio 4.87 inc 21 | 8n auto 5.51 inc 17, meglio 5.60 inc 21 | 10n auto 6.32 inc 17, meglio 6.49 inc 19 | 12n auto 7.31 inc 17, meglio 7.61 inc 20 | 14n auto 9.17 inc 17, meglio 9.70 inc 22 | 16n auto 11.12 inc 17, meglio 11.08 inc 18 | 18n auto 11.71 inc 17, meglio 11.86 inc 11 | 20n auto 12.07 inc 17, meglio 12.26 inc 9 | 22n auto 12.41 inc 17, meglio 12.58 inc 11
+  105°: 4n auto 3.17 inc 17, meglio 3.25 inc 19 | 6n auto 4.44 inc 17, meglio 4.58 inc 21 | 8n auto 5.32 inc 17, meglio 5.44 inc 21 | 10n auto 6.13 inc 17, meglio 6.31 inc 20 | 12n auto 7.06 inc 17, meglio 7.34 inc 21 | 14n auto 8.38 inc 17, meglio 8.91 inc 19 | 16n auto 11.06 inc 17, meglio 11.78 inc 22 | 18n auto 13.20 inc 17, meglio 13.15 inc 19 | 20n auto 13.79 inc 17, meglio 13.81 inc 13 | 22n auto 14.34 inc 17, meglio 14.51 inc 10
+  120°: 4n auto 2.89 inc 17, meglio 2.99 inc 21 | 6n auto 4.09 inc 17, meglio 4.22 inc 20 | 8n auto 5.04 inc 17, meglio 5.14 inc 20 | 10n auto 5.76 inc 17, meglio 5.89 inc 19 | 12n auto 6.57 inc 17, meglio 6.81 inc 21 | 14n auto 7.50 inc 17, meglio 7.82 inc 21 | 16n auto 9.02 inc 17, meglio 9.66 inc 22 | 18n auto 11.50 inc 17, meglio 12.24 inc 21 | 20n auto 13.42 inc 17, meglio 14.17 inc 19 | 22n auto 15.48 inc 17, meglio 16.20 inc 22

@@ -166,3 +166,100 @@ Ale: «Non fidarti. Prova tutte le regolazioni delle vele. Io non conosco il com
 **Consegna:** una tabella leggibile con gli errori in ordine di peso, e per ognuno se c'è una fonte. Poi revisore indipendente, e solo dopo la proposta di correzione, con le soglie. **Nello studio il motore non si tocca.**
 
 **Già noto e da non rifare:** §5 (8 controlli su 19 non passano), §9 (senza fiocco si perde il giusto), §10 (poppa). Da ricontrollare, perché potrebbe avere la stessa causa: Fiocco più lento della Deriva in poppa.
+
+## 12. Studio dedicato: attese scritte prima di misurare (24 dicembre 2026)
+
+**Cosa sapevo già** scrivendole (quindi non sono scoperte): il §10, il codice di `js/motore.js` e `js/fiocco.js` letto, e un conto a mano (vento apparente 150°, boma 60°: spinta del gioco più alta di F124, forza di lato più bassa). Nessun banco nuovo lanciato. Le soglie sono **attese nostre**, le fonti sono accanto.
+
+**Due letture nuove di fonti già in casa:**
+- **F124, spinta e forza di lato insieme** (barca dritta, media dei tre vang, conto nostro): da 60 a 120° di boma e da 150 a 190° apparenti la forza totale resta fra 1,32 e 1,43 ed è **perpendicolare alla vela entro 5,4°**. Quindi la spinta va come il seno dell'angolo del boma.
+- **F214 fig. 9, randa da sola fino a 90° d'incidenza** (galleria, letta a occhio, ±0,03): portanza 0,97 con resistenza 0,65; 0,83 con 0,95; 0,67 con 1,10; 0,47 con 1,17; 0,27 con 1,23; **0 con 1,26**. È la misura che mancava sotto i 60° di boma. La figura non scrive l'incidenza punto per punto.
+
+**Passo 1, forze** (motore vero, barca ferma e dritta; coefficienti sulla tela 7,06 m² di F124 per la Deriva, 12,7 m² per le due vele)
+
+| # | Attesa | Passa se | Fonte |
+| --- | --- | --- | --- |
+| F1 | Vela in stallo: forza perpendicolare alla vela | incidenza 40-90°: scarto al più 10° in ogni caso | F124, F214 fig. 9 e 16, F146 |
+| F2 | Poppa, valori | 150-180° apparenti, boma 60, 70, 80°: spinta entro 10%, lato entro 0,15 | F124 |
+| F3 | Poppa, quanto conta il boma | spinta a 60 e 70° rispetto a 80°: entro 5 punti da F124 | F124 |
+| F4 | Curva portanza-resistenza oltre lo stallo | alle resistenze 0,65-1,26: portanza entro 0,15 | F214 fig. 9 |
+| F5 | Vela che sbatte non spinge avanti | boma libero, apparente fino a 90°: spinta al più 0,02; oltre 90° al più 0,25 | F109, F131 |
+| F6 | Nessun salto | 1° di boma o di vento: al più 0,15 | F214 (lo stallo vero fa circa 0,15 in 1°) |
+| F7 | Un solo massimo di spinta | risalite al più 0,03 | F124, F214 |
+| F8 | Dove sta il massimo | 40-100° apparenti: incidenza 15-30°; 150-180°: boma almeno 80° | F214, F128, F124 |
+| F9 | Bolina e traverso, valori | 30° (boma 9): spinta 0,38, lato 1,55; 60° (boma 35): 0,97 e 1,07; entro 20% | F128 fig. 23-24 |
+| J1 | Fiocco in stallo perpendicolare | come F1 | F214, F146 |
+| J2 | Due vele, scotte per la spinta massima | 20-100° apparenti: spinta entro 0,10, lato entro 0,15 | F212 |
+| J3 | Poppa a 160° | stesso lato 1,03 e farfalla 1,22, entro 12%; rapporto 1,05-1,35 | F214 fig. 10 |
+| J4 | Fiocco: nessun salto, un solo massimo | come F6 e F7 | F214 |
+
+J2 e J3 sono serviti in parte a tarare il Fiocco: se passano, valgono poco.
+
+**Passo 2, la barca** (prua ferma; 4-22 nodi; 45-180° dal vento). Il confronto è con la stessa barca a cui si cambia solo la vela in stallo con quella misurata («vela di riferimento»: F214 fig. 16 fino a 40° d'incidenza, fig. 9 oltre). **Quanta velocità si perde con la scotta sbagliata: nessuna fonte diretta**, la dà questo conto.
+
+| # | Attesa | Passa se | Fonte |
+| --- | --- | --- | --- |
+| B1 | In poppa il meglio è tutto fuori | 165-180° dal vento: a boma 85° si perde al più l'1% sul meglio | F124 |
+| B2 | In poppa cazzare costa | 150-180°, 6-14 nodi, boma 15°: almeno il 30% di velocità; boma 40°: almeno il 10% | seno del boma (F124), conto nostro |
+| B3 | Una sola regolazione migliore | risalite al più 0,05 nodi, almeno il 95% dei casi | F7 |
+| B4 | Costo dell'errore come la vela di riferimento | boma 20 e 40° più cazzato del meglio: entro 5 punti, in media e in almeno l'80% dei casi | conto su F214 |
+| B5 | Cazzare sbanda di più in poppa e al lasco | 120-150°, da 10 nodi: boma 40° sbanda più di 80° | F124 (lato) |
+| B6 | Fiocco sbagliato, dal traverso alla bolina | mai più veloce di 0,05 nodi | F236, solo il verso |
+
+**Passo 3, chi le usa:** velocità persa contro il meglio del passo 2. Rivali, scotta automatica, fiocco automatico: al più il 2% (attesa nostra). Consiglio del pannello: seguirlo non deve mai far perdere più dell'1%.
+
+**Passo 4, prova al contrario:** ogni errore messo apposta deve far fallire almeno un controllo **che oggi passa**; e la vela di riferimento deve far passare F1-F4, se no il controllo è impossibile e non vuol dire niente.
+
+## 13. Esito dello studio dedicato (24 dicembre 2026; motore non toccato)
+
+Banchi in `sperimentale/voce-219/`: `banco_forze_vele.js` (forze), `banco_barca_vele.js` con `leggi_barca.js` e `leggi_consigli.js` (barca e chi la usa), `prova_al_contrario.js`. Uscite nei `.txt`. Numeri già corretti dopo il revisore indipendente.
+
+**In breve: il sospetto di Ale è giusto. Con le vele regolate bene la barca va quasi alla velocità giusta; con le vele sbagliate no.** Il paragone è con due vele misurate in galleria, che non concordano fra loro: dove ci sono due numeri, sono i due riferimenti (F124, F214).
+
+| Peso | Errore | Quanto | Fonte |
+| --- | --- | --- | --- |
+| **1. Grave** | **Col vento da dietro la randa spinge nella direzione sbagliata.** Oltre lo stallo la portanza resta a 0,49 invece di scendere a zero e diventare negativa | A 150° dal vento, media da 4 a 22 nodi, randa cazzata di 20-40° oltre il giusto: si perde lo **0,8%** in media, dovrebbe essere il **10% o l'8%**. A 120° **apparenti** da 19 a 74° di boma la spinta cambia meno del 2%; con le vele misurate il meglio è a 69-72° | F124, F214, F146 |
+| **2. Grave** | **Dal traverso alla bolina larga è il contrario: la randa troppo cazzata frena troppo** | A 75° dal vento si perde il **70%** in media, dovrebbe essere il 36% o il 31%; a 90° il 44% invece del 30% o 26% | F214 fig. 9 e 16 |
+| **3. Grave** | **Fiocco automatico con vento forte: non si lasca** | A 20-22 nodi e 60° dal vento costa il **14%** (massimo 17%), a 45° il 6%. Fino a 18 nodi circa il 2% al massimo, in media | nessuna: confronto dentro il gioco |
+| **4. Medio** | **I rivali in poppa tengono la randa a 41°** oltre 158° dal vento | A 180° perdono il **16%** (Deriva) e il 12% (Fiocco), massimo 24%. Ma di solito scendono a 142-155°, dove la regola non scatta | confronto dentro il gioco |
+| **5. Medio** | **Rivali e scotta automatica tengono la randa 3° troppo aperta** (incidenza 17° invece di circa 20°) | A 90-120° dal vento costa il 5-6% alla Deriva, il 2-4% al Fiocco. La punta a 20° è stretta; in F214 il massimo sta a 26-27° | F214 |
+| **6. Medio** | **La randa del Fiocco si spegne con l'angolo morto della Deriva** (19-26° apparenti invece di 12-19°) | A 20° apparenti spinta 0 contro 0,19, lato 0,43 contro 1,25 | F212 |
+| **7. Minore** | La vela tutta mollata spinge un po' al traverso | 0,12 a 87° apparenti (circa il 9% della spinta piena) | F109, F131; scelta nota della 1.3.63 |
+| **8. Minore** | Vicino all'angolo morto la vela si spegne di colpo | 0,37 in un grado a 24° apparenti | nessuna; scelta della 1.3.61 |
+
+**Cosa va bene.**
+- **Velocità massima quasi giusta:** in media fra −1,0% e +2,6% rispetto alle vele misurate. A 165° il gioco è più veloce del 2,5%.
+- **Il consiglio del pannello:** seguirlo fa perdere più dell'1% in 8 posizioni su 1796 nella Deriva e in 1 su 1964 nel Fiocco; porta alla scuffia in 7 e in 6. In 26 e 13 casi dice «va bene» a più del 5% dal meglio, nella Deriva quasi sempre (20) fra 90 e 120°: è la punta stretta della riga 5.
+- La forma del fiocco in stallo e la farfalla.
+
+**Fiocco più lento della Deriva in poppa: non ha la stessa causa.** Con la vela misurata resta −1,4%, −4,2% e −4,9% a 150, 165 e 180° (oggi −1,1, −4,4, −4,7). Causa non trovata, nessuna fonte.
+
+**Attese non passate, per onestà.** Forze del gioco: non passano F1-F9, J2 e i nuovi F4b, F6b, F8b; passano J1, J3, J4 e F7b. Barca: passano B3 (95,0%, giusto sulla soglia) e B5; non passano B1, B2, B4, B6, né rivali e automatismi.
+- **Alcune mie attese erano sbagliate:** F4, F6, F7, F8 e B3 non le passano nemmeno le vele misurate; F9 usa un boma a 5° che il gioco non ha; le soglie di B2 (30 e 10%) le passa in parte solo F124. F1-F3 li passa F124, non F214. Quindi il giudizio sulle righe 1 e 2 si regge sul confronto con le due vele, non sul «passa / non passa».
+- **Controlli aggiunti dopo aver visto i numeri:** F4b, F6b, F7b, F8b.
+- **F5 oltre 90° apparenti non ha casi:** non misurato.
+- **J3 vale poco:** il revisore non trova in F214 un punto a 160° per randa e fiocco dallo stesso lato; l'1,03 forse viene dallo spinnaker. Da ricontrollare.
+
+**Prova al contrario:** trovati 12 errori su 12, ma non proprio come promesso: nove sono messi sulla vela di F124, non sul gioco, e «vela che spinge sbattendo» lo trova solo F7b, aggiunto dopo.
+
+**Errori miei corretti strada facendo:** la scotta automatica senza la sicurezza sullo sbandamento (scuffie finte); i consigli del Fiocco letti con le soglie della Deriva; la farfalla data al «meglio» e non all'automatica; l'incidenza di F214, che si ricava dalla fig. 11.
+
+**Limiti:** prua ferma, vento costante, niente raffiche, onde, strambate. Letture dai grafici a occhio (±0,03). Quanta velocità si perde con la scotta sbagliata non lo dice nessuna fonte: lo dice il nostro scafo con le forze misurate. Le medie della riga 2 comprendono barche quasi ferme.
+
+**Lezioni in poppa:** quelle rilette (3 e 5) dicono già «vela tutta aperta» e boma a 45° solo per strambare: restano giuste.
+
+## 14. Proposta di correzione (Fermata 1: aspetta il via)
+
+1. **Righe 1 e 2, una modifica sola in `vela84`:** oltre lo stallo portanza e resistenza dalle misure, a metà strada fra F124 e F214 (scelta di Claude: le due gallerie non concordano). Fino a 20° d'incidenza non cambia niente, quindi la bolina resta com'è.
+2. **Riga 4:** i 41° solo mentre il rivale stramba davvero.
+3. **Riga 3:** il fiocco automatico si lasca quando l'equipaggio è al limite.
+4. **Righe 5 e 6 dopo, a parte:** la 5 rende i rivali più veloci, la 6 tocca la bolina del Fiocco.
+
+**Soglie, scritte ora:**
+- 150-180° apparenti, boma 60-80°: spinta entro il 10% e lato entro 0,20 da F124;
+- randa cazzata di 20-40°: velocità persa dentro la fascia dei due riferimenti, più o meno 3 punti, a ogni angolo da 60 a 180°;
+- velocità massima cambiata al più del 3% in media a ogni angolo; a 45° identica;
+- nessuna scuffia nuova con le vele giuste fino a 20 nodi;
+- rivali a 180°: al più il 3% sotto il meglio, e strambate violente non in aumento (stessi semi, 6 barche).
+
+**Costo:** rifare `rotta-dati.js`, `impronta1b`, `polare`, i banchi del Fiocco e le misure dei rivali. **Rischio:** con la randa cazzata in poppa la barca sbanda di più; le strambate vanno riprovate.

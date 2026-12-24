@@ -1,0 +1,123 @@
+Variante: gioco
+F1  NON PASSA (398) scarto massimo 20.2° (apparente 105°, boma 15°); oltre 10° 101 casi su 398
+F2  NON PASSA (12) spinta: scarto massimo 27%; lato: 1.15
+F3  NON PASSA (12) scarto massimo 22 punti
+F4  NON PASSA (10) scarto massimo 0.62
+F4b  NON PASSA (6) a pari forza a 90°: scarto massimo 0.28
+F5  NON PASSA (83) spinta massima col boma libero 0.123 a 87°; oltre 90°: NESSUN CASO, non misurato
+F6  NON PASSA (10119) salto massimo 0.365 in 1° (apparente 24°, vela a 13°)
+F7  NON PASSA (10119) risalita massima 0.063 (apparente 117°, vela a 85°)
+F6b  NON PASSA (9974) da 30° in su: 0.154 (apparente 31°, vela a 20°)
+F7b  passa     (10119) risalita entro 0,10
+F8b  NON PASSA (9) AGGIUNTO, buco delle mie attese: boma migliore 105-145°: 85 85 85 30 35 40 45 50 55
+F8  NON PASSA (20) incidenza migliore 40-100°: da 20 a 20°; boma migliore 150-180°: da 60 a 85°
+F9  NON PASSA (4) gioco su misura: 128%, 93%, 90%, 89% (30° spinta, lato; 60° spinta, lato)
+J1  passa     (349) scarto massimo 0.0°
+J2  NON PASSA (9) scarto massimo: spinta 0.19, lato 0.82
+J3  passa     (2) stesso lato 1.01 (1,03), farfalla 1.23 (1,22), rapporto 1.22
+J4  passa     (9800) salto 0.101 (apparente 30°, vela a 27°); risalita 0.002 (apparente 113°, vela a 75°)
+F1: 40°: 6.5  50°: 1.8  60°: 0.4  70°: 5.2  80°: 11.6  90°: 19.7
+F2: 
+  150° boma 60: spinta 1.56 (misura 1.22), lato 0.27 (0.61), spinta su quella a 80° 110% (88%)
+  150° boma 70: spinta 1.47 (misura 1.33), lato 0.22 (0.37), spinta su quella a 80° 104% (96%)
+  150° boma 80: spinta 1.42 (misura 1.38), lato 0.12 (0.14), spinta su quella a 80° 100% (100%)
+  160° boma 60: spinta 1.55 (misura 1.26), lato -0.02 (0.62), spinta su quella a 80° 104% (90%)
+  160° boma 70: spinta 1.58 (misura 1.37), lato -0.01 (0.40), spinta su quella a 80° 106% (97%)
+  160° boma 80: spinta 1.49 (misura 1.41), lato -0.04 (0.14), spinta su quella a 80° 100% (100%)
+  170° boma 60: spinta 1.42 (misura 1.27), lato -0.30 (0.64), spinta su quella a 80° 92% (90%)
+  170° boma 70: spinta 1.52 (misura 1.35), lato -0.29 (0.39), spinta su quella a 80° 98% (96%)
+  170° boma 80: spinta 1.55 (misura 1.41), lato -0.28 (0.15), spinta su quella a 80° 100% (100%)
+  180° boma 60: spinta 1.20 (misura 1.28), lato -0.55 (0.61), spinta su quella a 80° 83% (91%)
+  180° boma 70: spinta 1.35 (misura 1.37), lato -0.55 (0.38), spinta su quella a 80° 93% (97%)
+  180° boma 80: spinta 1.45 (misura 1.41), lato -0.55 (0.16), spinta su quella a 80° 100% (100%)
+F4: 40°: portanza 0.95 resistenza 0.63; 50°: portanza 0.84 resistenza 0.94; 60°: portanza 0.68 resistenza 1.17; 70°: portanza 0.61 resistenza 1.29; 80°: portanza 0.55 resistenza 1.38; 90°: portanza 0.55 resistenza 1.48
+F8: 40°: 20  60°: 40  80°: 60  100°: 80  110°: 85  120°: 30  130°: 40  140°: 50  150°: 60  160°: 70  180°: 85
+J2: 20°: -0.00/0.43 (0.19/1.25)  30°: 0.47/1.31 (0.405/1.47)  40°: 0.70/1.22 (0.625/1.51)  50°: 0.84/1.48 (0.85/1.49)  60°: 0.96/1.44 (1.055/1.425)  70°: 1.09/1.27 (1.24/1.28)  80°: 1.21/1.05 (1.32/1.05)  90°: 1.28/0.81 (1.32/0.8)  100°: 1.31/0.62 (1.27/0.62)
+
+Variante: riferimento
+F1  passa     (398) scarto massimo 7.7° (apparente 55°, boma 15°); oltre 10° 0 casi su 398
+F2  passa     (12) spinta: scarto massimo 4%; lato: 0.04
+F3  passa     (12) scarto massimo 1 punti
+F4  NON PASSA (10) scarto massimo 0.67
+F4b  passa     (10) a pari forza a 90°: scarto massimo 0.07
+F5  NON PASSA (83) spinta massima col boma libero 0.123 a 87°; oltre 90°: NESSUN CASO, non misurato
+F6  NON PASSA (10119) salto massimo 0.365 in 1° (apparente 24°, vela a 13°)
+F7  NON PASSA (10119) risalita massima 0.096 (apparente 108°, vela a 64°)
+F6b  NON PASSA (9974) da 30° in su: 0.154 (apparente 31°, vela a 20°)
+F7b  passa     (10119) risalita entro 0,10
+F8b  passa     (9) AGGIUNTO, buco delle mie attese: boma migliore 105-145°: 85 66 67 72 70 74 71 76 80
+F8  NON PASSA (20) incidenza migliore 40-100°: da 20 a 20°; boma migliore 150-180°: da 78 a 85°
+F9  NON PASSA (4) gioco su misura: 126%, 92%, 83%, 87% (30° spinta, lato; 60° spinta, lato)
+J1  passa     (349) scarto massimo 0.0°
+J2  NON PASSA (9) scarto massimo: spinta 0.19, lato 0.82
+J3  NON PASSA (2) stesso lato 0.90 (1,03), farfalla 1.12 (1,22), rapporto 1.24
+J4  passa     (9800) salto 0.101 (apparente 30°, vela a 27°); risalita 0.002 (apparente 113°, vela a 75°)
+F1: 40°: 7.7  50°: 7.1  60°: 6.2  70°: 5.8  80°: 4.8  90°: 4.3
+F2: 
+  150° boma 60: spinta 1.27 (misura 1.22), lato 0.61 (0.61), spinta su quella a 80° 90% (88%)
+  150° boma 70: spinta 1.36 (misura 1.33), lato 0.37 (0.37), spinta su quella a 80° 96% (96%)
+  150° boma 80: spinta 1.42 (misura 1.38), lato 0.11 (0.14), spinta su quella a 80° 100% (100%)
+  160° boma 60: spinta 1.27 (misura 1.26), lato 0.62 (0.62), spinta su quella a 80° 90% (90%)
+  160° boma 70: spinta 1.36 (misura 1.37), lato 0.38 (0.40), spinta su quella a 80° 97% (97%)
+  160° boma 80: spinta 1.40 (misura 1.41), lato 0.13 (0.14), spinta su quella a 80° 100% (100%)
+  170° boma 60: spinta 1.27 (misura 1.27), lato 0.62 (0.64), spinta su quella a 80° 90% (90%)
+  170° boma 70: spinta 1.36 (misura 1.35), lato 0.39 (0.39), spinta su quella a 80° 96% (96%)
+  170° boma 80: spinta 1.40 (misura 1.41), lato 0.14 (0.15), spinta su quella a 80° 100% (100%)
+  180° boma 60: spinta 1.27 (misura 1.28), lato 0.62 (0.61), spinta su quella a 80° 90% (91%)
+  180° boma 70: spinta 1.36 (misura 1.37), lato 0.39 (0.38), spinta su quella a 80° 97% (97%)
+  180° boma 80: spinta 1.40 (misura 1.41), lato 0.15 (0.16), spinta su quella a 80° 100% (100%)
+F4: 40°: portanza 1.07 resistenza 0.67; 50°: portanza 1.00 resistenza 0.93; 60°: portanza 0.84 resistenza 1.14; 70°: portanza 0.62 resistenza 1.28; 80°: portanza 0.36 resistenza 1.36; 90°: portanza 0.11 resistenza 1.41
+F8: 40°: 20  60°: 40  80°: 60  100°: 80  110°: 66  120°: 72  130°: 74  140°: 76  150°: 85  160°: 85  180°: 83
+J2: 20°: -0.00/0.43 (0.19/1.25)  30°: 0.47/1.31 (0.405/1.47)  40°: 0.70/1.22 (0.625/1.51)  50°: 0.84/1.48 (0.85/1.49)  60°: 0.95/1.44 (1.055/1.425)  70°: 1.09/1.27 (1.24/1.28)  80°: 1.20/1.05 (1.32/1.05)  90°: 1.28/0.81 (1.32/0.8)  100°: 1.31/0.62 (1.27/0.62)
+
+Variante: riferimento214
+F1  NON PASSA (398) scarto massimo 13.3° (apparente 105°, boma 15°); oltre 10° 335 casi su 398
+F2  NON PASSA (12) spinta: scarto massimo 11%; lato: 0.24
+F3  NON PASSA (12) scarto massimo 6 punti
+F4  NON PASSA (10) scarto massimo 0.67
+F4b  passa     (8) a pari forza a 90°: scarto massimo 0.01
+F5  NON PASSA (83) spinta massima col boma libero 0.123 a 87°; oltre 90°: NESSUN CASO, non misurato
+F6  NON PASSA (10119) salto massimo 0.365 in 1° (apparente 24°, vela a 13°)
+F7  NON PASSA (10119) risalita massima 0.083 (apparente 108°, vela a 62°)
+F6b  NON PASSA (9974) da 30° in su: 0.154 (apparente 31°, vela a 20°)
+F7b  passa     (10119) risalita entro 0,10
+F8b  passa     (9) AGGIUNTO, buco delle mie attese: boma migliore 105-145°: 85 64 64 69 64 69 64 69 74
+F8  NON PASSA (20) incidenza migliore 40-100°: da 20 a 20°; boma migliore 150-180°: da 74 a 85°
+F9  NON PASSA (4) gioco su misura: 126%, 92%, 82%, 89% (30° spinta, lato; 60° spinta, lato)
+J1  passa     (349) scarto massimo 0.0°
+J2  NON PASSA (9) scarto massimo: spinta 0.19, lato 0.82
+J3  NON PASSA (2) stesso lato 0.90 (1,03), farfalla 1.12 (1,22), rapporto 1.24
+J4  passa     (9800) salto 0.101 (apparente 30°, vela a 27°); risalita 0.002 (apparente 113°, vela a 75°)
+F1: 40°: 8.5  50°: 10.2  60°: 11.8  70°: 12.3  80°: 12.8  90°: 13.3
+F2: 
+  150° boma 60: spinta 1.35 (misura 1.22), lato 0.40 (0.61), spinta su quella a 80° 94% (88%)
+  150° boma 70: spinta 1.40 (misura 1.33), lato 0.18 (0.37), spinta su quella a 80° 98% (96%)
+  150° boma 80: spinta 1.44 (misura 1.38), lato -0.06 (0.14), spinta su quella a 80° 100% (100%)
+  160° boma 60: spinta 1.36 (misura 1.26), lato 0.41 (0.62), spinta su quella a 80° 96% (90%)
+  160° boma 70: spinta 1.40 (misura 1.37), lato 0.16 (0.40), spinta su quella a 80° 99% (97%)
+  160° boma 80: spinta 1.41 (misura 1.41), lato -0.07 (0.14), spinta su quella a 80° 100% (100%)
+  170° boma 60: spinta 1.35 (misura 1.27), lato 0.40 (0.64), spinta su quella a 80° 96% (90%)
+  170° boma 70: spinta 1.41 (misura 1.35), lato 0.17 (0.39), spinta su quella a 80° 100% (96%)
+  170° boma 80: spinta 1.41 (misura 1.41), lato -0.08 (0.15), spinta su quella a 80° 100% (100%)
+  180° boma 60: spinta 1.35 (misura 1.28), lato 0.40 (0.61), spinta su quella a 80° 96% (91%)
+  180° boma 70: spinta 1.40 (misura 1.37), lato 0.16 (0.38), spinta su quella a 80° 99% (97%)
+  180° boma 80: spinta 1.41 (misura 1.41), lato -0.08 (0.16), spinta su quella a 80° 100% (100%)
+F4: 40°: portanza 1.08 resistenza 0.66; 50°: portanza 1.04 resistenza 0.87; 60°: portanza 0.93 resistenza 1.04; 70°: portanza 0.77 resistenza 1.22; 80°: portanza 0.55 resistenza 1.30; 90°: portanza 0.33 resistenza 1.37
+F8: 40°: 20  60°: 40  80°: 60  100°: 80  110°: 64  120°: 69  130°: 69  140°: 69  150°: 79  160°: 85  180°: 79
+J2: 20°: -0.00/0.43 (0.19/1.25)  30°: 0.47/1.31 (0.405/1.47)  40°: 0.70/1.22 (0.625/1.51)  50°: 0.84/1.48 (0.85/1.49)  60°: 0.95/1.44 (1.055/1.425)  70°: 1.09/1.27 (1.24/1.28)  80°: 1.20/1.05 (1.32/1.05)  90°: 1.28/0.81 (1.32/0.8)  100°: 1.31/0.62 (1.27/0.62)
+
+La vela di riferimento passa: F1 F2 F3 F4b F7b F8b J1 J4
+non passa: F4 F5 F6 F7 F6b F8 F9 J2 J3
+trovato  portanza che in stallo resta alta (1,0): F1 F2 F3 F4b F7b F8b
+trovato  segno sbagliato della portanza oltre 60 gradi: F1 F2 F3 F4b F7b
+trovato  vela che spinge sbattendo: F7b
+trovato  salto a 50 gradi d'incidenza: F1 F2 F4b
+trovato  forza in poppa piu' debole del 25%: F2 F4b
+trovato  boma fermo a 60 gradi: F2 F3
+trovato  forza di lato rovesciata in poppa: F1 F2
+trovato  stallo spostato a 35 gradi: F1 F2 F3 F4b F7b F8b
+trovato  bolina piu' forte del 40%: F1
+trovato  fiocco in stallo senza resistenza: J1 J4
+trovato  farfalla con forza doppia: J3
+trovato  fiocco che frena quando porta: J1 J4
+12 errori trovati su 12

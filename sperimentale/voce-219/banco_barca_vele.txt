@@ -1,0 +1,101 @@
+
+gioco-deriva
+  B1 NON PASSA (20) tutto fuori, perdita massima 3.7%
+  B2 NON PASSA (15) boma 13°: perdita da 2.0% a 31.5%, media 14.6%
+  B2 NON PASSA (15) boma 41°: perdita da 0.0% a 13.9%, media 5.1%
+  B3 passa     (100) una regolazione sola: 95.0%; risalita peggiore 0.09 nodi (18 nodi, 135°)
+   contro riferimento:
+  B4 NON PASSA (129) cazzando 20 e 40° oltre il meglio della vela di riferimento: scarto medio 2.1% (sotto 150° 7.3%, da 150° -3.9%), entro 5 punti 55.8%
+     perdita media gioco / riferimento per angolo dal vento: 60°: 29.7% / 17.9%   75°: 69.8% / 35.9%   90°: 44.4% / 29.8%   105°: 34.1% / 29.9%   120°: 21.1% / 17.7%   135°: 10.1% / 6.3%   150°: 0.8% / 10.3%   165°: 1.0% / 5.5%   180°: 8.6% / 6.3%
+     velocita' massima, gioco su riferimento: 45°: 0.0%  60°: -0.4%  75°: 0.1%  90°: 0.1%  105°: 0.6%  120°: 0.2%  135°: 0.3%  150°: -1.0%  165°: 2.6%  180°: 0.4%
+   contro riferimento214:
+  B4 NON PASSA (130) cazzando 20 e 40° oltre il meglio della vela di riferimento: scarto medio 5.3% (sotto 150° 11.1%, da 150° -1.6%), entro 5 punti 46.2%
+     perdita media gioco / riferimento per angolo dal vento: 60°: 46.4% / 19.4%   75°: 69.8% / 31.3%   90°: 44.4% / 25.7%   105°: 33.0% / 23.2%   120°: 21.1% / 14.2%   135°: 10.1% / 5.2%   150°: 0.8% / 8.0%   165°: 1.4% / 4.1%   180°: 12.6% / 7.4%
+     velocita' massima, gioco su riferimento: 45°: 0.0%  60°: 0.0%  75°: 2.2%  90°: 0.1%  105°: 0.6%  120°: 0.2%  135°: 0.2%  150°: -1.0%  165°: 2.5%  180°: 0.3%
+  B5 passa     (21) sbanda di piu' cazzata: 21 casi su 21
+     boma migliore a 10 nodi (e velocita'): 45°: 13 (5.16)  60°: 21 (6.14)  75°: 29 (6.49)  90°: 37 (6.23)  105°: 49 (5.99)  120°: 65 (5.67)  135°: 85 (5.19)  150°: 37 (4.72)  165°: 61 (4.62)  180°: 85 (4.47)
+  P3 NON PASSA (100) scotta automatica: perdita massima 10.1% (12 nodi, 90°), scuffie 0; media per angolo 45°: -0.6%  60°: -2.3%  75°: 0.7%  90°: 5.2%  105°: 5.8%  120°: 5.6%  135°: 1.3%  150°: 3.3%  165°: 2.8%  180°: 0.0%
+  P3 NON PASSA (100) rivale: perdita massima 23.8% (22 nodi, 180°), scuffie 0; media per angolo 45°: 1.4%  60°: 0.6%  75°: 0.7%  90°: 5.2%  105°: 5.8%  120°: 5.6%  135°: 1.3%  150°: 3.3%  165°: 2.8%  180°: 15.7%
+
+riferimento-deriva
+  B1 passa     (20) tutto fuori, perdita massima 0.0%
+  B2 passa     (15) boma 13°: perdita da 30.6% a 46.9%, media 37.8%
+  B2 NON PASSA (15) boma 41°: perdita da 7.9% a 12.7%, media 9.9%
+  B3 NON PASSA (100) una regolazione sola: 88.0%; risalita peggiore 0.54 nodi (18 nodi, 60°)
+  B5 passa     (21) sbanda di piu' cazzata: 21 casi su 21
+     boma migliore a 10 nodi (e velocita'): 45°: 13 (5.16)  60°: 21 (6.14)  75°: 29 (6.49)  90°: 37 (6.20)  105°: 49 (5.94)  120°: 65 (5.67)  135°: 85 (5.19)  150°: 73 (4.76)  165°: 85 (4.54)  180°: 85 (4.43)
+  P3 NON PASSA (100) scotta automatica: perdita massima 10.1% (12 nodi, 90°), scuffie 0; media per angolo 45°: -0.6%  60°: -2.0%  75°: 0.6%  90°: 5.1%  105°: 5.2%  120°: 5.4%  135°: 1.2%  150°: 1.3%  165°: 0.0%  180°: 0.0%
+  P3 NON PASSA (100) rivale: perdita massima 17.9% (20 nodi, 180°), scuffie 0; media per angolo 45°: 1.4%  60°: 0.9%  75°: 0.6%  90°: 5.1%  105°: 5.2%  120°: 5.4%  135°: 1.2%  150°: 1.3%  165°: 10.4%  180°: 13.6%
+
+riferimento214-deriva
+  B1 passa     (20) tutto fuori, perdita massima 0.9%
+  B2 NON PASSA (15) boma 13°: perdita da 19.6% a 38.4%, media 27.4%
+  B2 NON PASSA (15) boma 41°: perdita da 4.5% a 9.2%, media 6.5%
+  B3 NON PASSA (100) una regolazione sola: 88.0%; risalita peggiore 0.48 nodi (18 nodi, 60°)
+  B5 passa     (21) sbanda di piu' cazzata: 21 casi su 21
+     boma migliore a 10 nodi (e velocita'): 45°: 13 (5.16)  60°: 21 (6.14)  75°: 29 (6.49)  90°: 37 (6.20)  105°: 49 (5.93)  120°: 65 (5.67)  135°: 85 (5.19)  150°: 69 (4.76)  165°: 81 (4.54)  180°: 77 (4.43)
+  P3 NON PASSA (100) scotta automatica: perdita massima 10.1% (12 nodi, 90°), scuffie 0; media per angolo 45°: -0.6%  60°: -2.3%  75°: -1.5%  90°: 5.1%  105°: 5.2%  120°: 5.4%  135°: 1.2%  150°: 1.7%  165°: 0.3%  180°: 0.6%
+  P3 NON PASSA (100) rivale: perdita massima 13.3% (20 nodi, 180°), scuffie 0; media per angolo 45°: 1.4%  60°: 0.6%  75°: -1.5%  90°: 5.1%  105°: 5.2%  120°: 5.4%  135°: 1.2%  150°: 1.7%  165°: 6.6%  180°: 10.0%
+
+gioco-fiocco (fiocco automatico, a farfalla da 150°)
+  B1 NON PASSA (20) tutto fuori, perdita massima 3.5%
+  B2 NON PASSA (15) boma 13°: perdita da 1.3% a 25.1%, media 11.2%
+  B2 NON PASSA (15) boma 41°: perdita da 0.0% a 12.8%, media 4.3%
+  B3 passa     (100) una regolazione sola: 97.0%; risalita peggiore 0.11 nodi (22 nodi, 135°)
+   contro riferimento:
+  B4 NON PASSA (129) cazzando 20 e 40° oltre il meglio della vela di riferimento: scarto medio 0.5% (sotto 150° 3.3%, da 150° -2.7%), entro 5 punti 78.3%
+     perdita media gioco / riferimento per angolo dal vento: 75°: 26.8% / 24.3%   90°: 24.9% / 20.1%   105°: 21.3% / 17.6%   120°: 18.0% / 15.3%   135°: 9.5% / 6.4%   150°: 0.6% / 6.8%   165°: 0.9% / 4.4%   180°: 6.6% / 5.0%
+     velocita' massima, gioco su riferimento: 45°: 0.0%  60°: 0.0%  75°: 0.1%  90°: 0.2%  105°: 0.1%  120°: 0.5%  135°: 0.4%  150°: -0.7%  165°: 2.4%  180°: 0.6%
+   contro riferimento214:
+  B4 NON PASSA (129) cazzando 20 e 40° oltre il meglio della vela di riferimento: scarto medio 2.1% (sotto 150° 5.0%, da 150° -1.3%), entro 5 punti 69.0%
+     perdita media gioco / riferimento per angolo dal vento: 75°: 26.8% / 24.1%   90°: 24.0% / 18.7%   105°: 21.3% / 15.4%   120°: 18.0% / 12.6%   135°: 9.5% / 5.0%   150°: 0.6% / 5.9%   165°: 1.2% / 3.3%   180°: 9.4% / 5.9%
+     velocita' massima, gioco su riferimento: 45°: 0.0%  60°: 0.0%  75°: 0.1%  90°: 0.2%  105°: 0.1%  120°: 0.5%  135°: 0.4%  150°: -0.7%  165°: 2.2%  180°: 0.5%
+  B5 passa     (21) sbanda di piu' cazzata: 21 casi su 21
+     boma migliore a 10 nodi (e velocita'): 45°: 13 (5.37)  60°: 17 (6.31)  75°: 25 (6.72)  90°: 37 (6.49)  105°: 49 (6.31)  120°: 65 (5.89)  135°: 81 (5.34)  150°: 37 (4.88)  165°: 61 (4.60)  180°: 85 (4.39)
+  P3 NON PASSA (100) scotta automatica: perdita massima 6.7% (16 nodi, 120°), scuffie 0; media per angolo 45°: -1.2%  60°: -3.7%  75°: -0.3%  90°: 2.0%  105°: 2.7%  120°: 4.1%  135°: 2.3%  150°: 2.3%  165°: 2.4%  180°: 0.0%
+  P3 NON PASSA (100) rivale: perdita massima 15.4% (22 nodi, 180°), scuffie 0; media per angolo 45°: 0.2%  60°: -1.3%  75°: 2.8%  90°: 3.6%  105°: 2.7%  120°: 4.1%  135°: 2.3%  150°: 2.3%  165°: 2.6%  180°: 11.7%
+  P3f NON PASSA (70) fiocco automatico contro il meglio a mano (tutte le coppie, 45-135°): perdita massima 17.3% (22 nodi, 60°)
+     da 4 a 12 nodi: 45°: -0.3%  60°: -0.3%  75°: -0.9%  90°: -2.9%  105°: -0.6%  120°: -1.0%  135°: -0.9%
+     da 14 a 18 nodi: 45°: 2.1%  60°: 1.7%  75°: 0.2%  90°: -4.5%  105°: -3.7%  120°: -1.2%  135°: -3.0%
+     da 20 a 22 nodi: 45°: 6.0%  60°: 14.3%  75°: 4.6%  90°: 0.8%  105°: 0.0%  120°: -1.8%  135°: -0.8%
+  B6 NON PASSA (77) fiocco a ferro o mollato contro automatico, stessa randa: piu' veloce al piu' di 0.15 nodi (16 nodi, 45°, fiocco a 80°)
+     fiocco mollato, randa ferma, perdita media: 45°: 3.6%  60°: 4.8%  75°: 7.7%  90°: 11.3%
+     fiocco a ferro, randa ferma, perdita media: 45°: 3.7%  60°: 12.9%  75°: 18.9%  90°: 20.3%
+     incidenza migliore del fiocco, media per angolo: 45°: 9  60°: 9  75°: 10  90°: 13  105°: 16  120°: 17  135°: 23  150°: 49  165°: 140  180°: 172
+
+riferimento-fiocco (fiocco automatico, a farfalla da 150°)
+  B1 passa     (20) tutto fuori, perdita massima 0.0%
+  B2 NON PASSA (15) boma 13°: perdita da 16.4% a 33.7%, media 24.8%
+  B2 NON PASSA (15) boma 41°: perdita da 5.4% a 11.7%, media 7.7%
+  B3 NON PASSA (100) una regolazione sola: 94.0%; risalita peggiore 0.31 nodi (20 nodi, 135°)
+  B5 passa     (21) sbanda di piu' cazzata: 21 casi su 21
+     boma migliore a 10 nodi (e velocita'): 45°: 13 (5.37)  60°: 17 (6.31)  75°: 25 (6.72)  90°: 37 (6.49)  105°: 49 (6.31)  120°: 65 (5.89)  135°: 85 (5.33)  150°: 73 (4.90)  165°: 85 (4.51)  180°: 85 (4.35)
+
+riferimento214-fiocco (fiocco automatico, a farfalla da 150°)
+  B1 passa     (20) tutto fuori, perdita massima 0.8%
+  B2 NON PASSA (15) boma 13°: perdita da 10.9% a 28.5%, media 19.4%
+  B2 NON PASSA (15) boma 41°: perdita da 3.3% a 8.7%, media 5.2%
+  B3 NON PASSA (100) una regolazione sola: 94.0%; risalita peggiore 0.22 nodi (20 nodi, 135°)
+  B5 passa     (21) sbanda di piu' cazzata: 21 casi su 21
+     boma migliore a 10 nodi (e velocita'): 45°: 13 (5.37)  60°: 17 (6.31)  75°: 25 (6.72)  90°: 37 (6.49)  105°: 49 (6.31)  120°: 65 (5.89)  135°: 85 (5.33)  150°: 69 (4.90)  165°: 81 (4.52)  180°: 77 (4.35)
+
+Deriva, 10 nodi: velocita' per angolo del boma, gioco e riferimento
+  90 gioco        9°:3.06 21°:4.71 29°:5.37 41°:5.99 53°:4.96 61°:4.17 69°:3.12 81°:2.14 85°:2.14
+  90 riferimento  9°:3.95 21°:5.03 29°:5.44 41°:5.99 53°:4.96 61°:4.17 69°:3.12 81°:2.14 85°:2.14
+  90 riferimento214 9°:4.49 21°:5.09 29°:5.36 41°:5.99 53°:4.96 61°:4.17 69°:3.12 81°:2.14 85°:2.14
+ 120 gioco        9°:4.39 21°:4.46 29°:4.57 41°:4.86 53°:5.10 61°:5.47 69°:5.47 81°:4.69 85°:4.40
+ 120 riferimento  9°:3.22 21°:4.37 29°:4.78 41°:5.15 53°:5.24 61°:5.33 69°:5.47 81°:4.69 85°:4.40
+ 120 riferimento214 9°:4.09 21°:4.72 29°:4.97 41°:5.20 53°:5.23 61°:5.33 69°:5.47 81°:4.69 85°:4.40
+ 135 gioco        9°:4.68 21°:4.69 29°:4.66 41°:4.71 53°:4.77 61°:4.86 69°:4.85 81°:5.11 85°:5.19
+ 135 riferimento  9°:3.07 21°:4.02 29°:4.37 41°:4.77 53°:4.97 61°:5.03 69°:4.97 81°:5.02 85°:5.19
+ 135 riferimento214 9°:3.86 21°:4.40 29°:4.64 41°:4.89 53°:5.00 61°:5.04 69°:4.98 81°:5.03 85°:5.19
+ 150 gioco        9°:4.58 21°:4.67 29°:4.71 41°:4.72 53°:4.67 61°:4.67 69°:4.66 81°:4.64 85°:4.61
+ 150 riferimento  9°:2.87 21°:3.75 29°:4.07 41°:4.38 53°:4.60 61°:4.70 69°:4.75 81°:4.74 85°:4.72
+ 150 riferimento214 9°:3.58 21°:4.11 29°:4.32 41°:4.54 53°:4.69 61°:4.75 69°:4.76 81°:4.73 85°:4.70
+ 180 gioco        9°:3.11 21°:3.38 29°:3.60 41°:3.91 53°:4.16 61°:4.28 69°:4.37 81°:4.46 85°:4.47
+ 180 riferimento  9°:1.95 21°:3.04 29°:3.47 41°:3.92 53°:4.21 61°:4.33 69°:4.38 81°:4.42 85°:4.43
+ 180 riferimento214 9°:2.45 21°:3.33 29°:3.69 41°:4.07 53°:4.30 61°:4.39 69°:4.42 81°:4.43 85°:4.41
+
+Fiocco contro Deriva, migliore regolazione, media sui venti: gioco 45°: 16.2%  60°: 11.4%  75°: 2.1%  90°: 2.4%  105°: 7.1%  120°: 8.9%  135°: 2.6%  150°: -1.1%  165°: -4.4%  180°: -4.7%
+   riferimento 45°: 16.2%  60°: 11.0%  75°: 2.0%  90°: 2.3%  105°: 7.6%  120°: 8.5%  135°: 2.4%  150°: -1.4%  165°: -4.2%  180°: -4.9%
+   riferimento214 45°: 16.2%  60°: 11.4%  75°: 3.8%  90°: 2.3%  105°: 7.6%  120°: 8.5%  135°: 2.4%  150°: -1.4%  165°: -4.2%  180°: -4.9%
