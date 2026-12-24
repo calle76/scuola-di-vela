@@ -147,13 +147,21 @@ function forma84(h){ return Math.sign(h) * 9.81 * BOAT.mass * tab84(V84.gz, Math
    Prima, fra 45 e 65 gradi, la vela della barca dava meno forza (0,92 contro 1,32 a 90): al lasco, lascando un poco una vela troppo cazzata, la barca rallentava. */
 function cnPiastra(al){ const a = Math.min(90, al), cl = -0.44 * Math.exp(-0.47 * a) + 1.19 * Math.sin((1.74 * a + 20) * D2R), cd = 1.04 + Math.sin((1.72 * a - 70) * D2R);
   return (cl * Math.cos(a * D2R) + cd * Math.sin(a * D2R)) / 2.0423; }
+/* 1.4.75 (voce 219, docs/PROPOSTA-VOCE-219.md §13-14): la vela oltre lo stallo dalle misure in galleria del vento. Prima la portanza non scendeva mai sotto 0,49: col vento da dietro la vela cazzata
+   spingeva quasi come quella aperta, e dal traverso alla bolina larga frenava troppo. STALLO: [incidenza, portanza, resistenza] sulla tela del gioco, a meta' fra Magnander (F124) e Masuyama e Tatano (F214, fig. 9, 11 e 16):
+   le due gallerie non concordano sulla direzione della forza (circa 9 gradi), la via di mezzo e' una scelta nostra. Oltre 110 gradi la forza resta 1,25, girata di 8,75 gradi rispetto alla perpendicolare alla vela;
+   oltre 120 cala con la forma della piastra vista dalla balumina (cnPiastra) e negli ultimi 10 gradi va a zero (IPOTESI). Fra 24 e 30 gradi d'incidenza passaggio liscio dalla vela di prima: in F214 il massimo e' a 26-27 (prima prova da 20: toglieva portanza dove F214 la misura, e a 90-105 gradi dal vento la barca planava piu' tardi) */
+const STALLO = [[30,0.98,0.4],[35,0.95,0.47],[40,0.954,0.595],[45,0.954,0.705],[50,0.911,0.801],[55,0.854,0.892],[60,0.789,0.975],[65,0.712,1.055],[70,0.618,1.113],[75,0.514,1.154],[80,0.405,1.189],[85,0.297,1.215],[90,0.192,1.24],[95,0.081,1.246],[100,-0.03,1.255],[105,-0.135,1.243],[110,-0.244,1.229]];
+function stallo219(al){ if (al <= 110) return [tab84(STALLO, al, 1), tab84(STALLO, al, 2)]; const cn = 1.25 * Math.min(1, cnPiastra(180 - al) / cnPiastra(60)) * Math.min(1, (180 - al) / 10), d = (al - 8.75) * D2R; return [cn * Math.cos(d), cn * Math.sin(d)]; }
 function vela84(al, A, lf, fl, tw){ const V = V84, k0 = V.k0, t = liscio84((A - V.b1) / (V.b2 - V.b1)), r = Math.max(0, Math.min(1, (al - V.a0) / V.w)), be = Math.min(28, al + 7);
   const cl1 = (al <= 19 ? tab84(V.orc, be, 1) : CL(al) * 1.347 / 1.35) * r * fl * liscio84((A - V.a1) / V.w1);
   const cd1 = (al <= 19 ? tab84(V.orc, be, 2) : 0.033 + 1.15 * (Math.sin(al * D2R) ** 2 - Math.sin(19 * D2R) ** 2)) + V.par + cl1 * cl1 * ((1 + 8 * tw * tw) * V.ki + 0.005);
   const cd0 = CD(al) * k0 + (V.cdn - CD(90) * k0) * liscio84((al - 60) / 30), sb = al < 6 ? (V.fg + (0.2 * k0 - V.fg) * t) * (1 - al / 6) : 0;
   let cl2 = CL(al) * lf * k0, cd2 = cd0; /* 1.3.65 (voce 93): fra lo stallo e 90 gradi la forza normale non scende sotto cdn per la forma della piastra (cnPiastra) */
   if (al > 20 && al <= 90){ const cn = cl2 * Math.cos(al * D2R) + cd2 * Math.sin(al * D2R), mn = V.cdn * cnPiastra(al); if (cn > 1e-9 && cn < mn){ cl2 *= mn / cn; cd2 *= mn / cn; } }
-  return [cl1 * (1 - t) + cl2 * t, cd1 * (1 - t) + cd2 * t + sb]; }
+  const cl = cl1 * (1 - t) + cl2 * t, cd = cd1 * (1 - t) + cd2 * t + sb; if (al <= 24) return [cl, cd];
+  const w = liscio84((al - 24) / 6), R = stallo219(al); /* la vela appiattita (fl) porta meno anche in stallo, come prima: di bolina del tutto, col vento largo no */
+  return [cl * (1 - w) + R[0] * (fl * (1 - t) + t) * w, cd * (1 - w) + R[1] * w]; }
 
 // state: {x,y,h,u,r,boomSide,boom}  controls: {sheet 0..1, tiller -1..1 (+ = barra a dritta)}  env: {twd (da), tws m/s}
 function step(S, C, E, dt){

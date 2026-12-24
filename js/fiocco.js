@@ -89,7 +89,10 @@
     return { L: nc * (Y * Math.cos(a) + X * Math.sin(a)) + (1 - nc) * J.L, D: nc * (Y * Math.sin(a) - X * Math.cos(a) + 0.1 * qa * FIOCCO.area) + (1 - nc) * J.D };
   }
   /* il fiocco automatico (aiuto): la scotta che porta l'incidenza a FIOCCO.incAuto */
-  function fioccoAuto(A){ const F = FIOCCO; return Math.max(0, Math.min(1, (A - F.incAuto - F.jMin) / (F.jMax - F.jMin))); }
+  /* 1.4.75 (voce 219 §14): col vento forte si lasca. Quando la randa si appiattisce perche' l'equipaggio e' al limite (S.flat sotto 1) l'incidenza scende da 17 fino a 12,5 gradi (sotto 12 si agita il filetto);
+     se la barca sbanda oltre 12 gradi si lasca ancora, un grado per grado, come la sicurezza della scotta automatica. Numeri scelti sulle prove (sperimentale/voce-219/): prima a 20-22 nodi costava fino al 17%. Senza S resta 17 */
+  function fioccoAuto(A, S){ const F = FIOCCO, fl = S && S.flat !== undefined ? S.flat : 1, inc = S ? Math.max(2, Math.max(12.5, F.incAuto - 15 * (1 - fl)) - Math.max(0, Math.abs(S.heel || 0) - 12)) : F.incAuto;
+    return Math.max(0, Math.min(1, (A - inc - F.jMin) / (F.jMax - F.jMin))); }
 
   // ---- i filetti sulle due vele (1.4.55, voce 201, docs/archivio/PROPOSTA-VOCE-201.md) ----
   // Solo lettura per disegno e consigli: la fisica non li usa. Dove stanno e come si leggono: F66, F67, F222, F223 (barche in generale, non 470). Le soglie in gradi sono ipotesi nostre.
@@ -107,6 +110,8 @@
     if (I.tt === "flog") return ["bad", "Troppo vicino al vento: le vele sbattono. Poggia."];
     if (f === "dietro") return I.alpha > FILETTI.via && I.sheet <= 0.99 ? ["", "Vento da dietro: lasca la randa."]
       : !S.farfalla && C.jib < 0.9 ? ["", "Vento da dietro: lasca anche il fiocco (D). Qui i suoi filetti non servono."] : ["good", "Vento da dietro: vele larghe. Qui i filetti del fiocco non servono."];
+    /* 1.4.75 (revisione della voce 219): se e' l'automatico che lasca perche' la barca sbanda, dire «cazzalo» era il consiglio opposto */
+    if (f === "wind" && S.fioccoAuto && Math.abs(S.heel) > 12) return ["", "Barca sbandata: il fiocco automatico si sta lascando da solo."];
     if (f === "wind") return ["bad", C.jib < 0.02 ? "Fiocco: si agita il filetto sopravento. Poggia." : "Fiocco: si agita il filetto sopravento. Cazzalo (E), oppure poggia."];
     if (f === "lee") return ["bad", "Fiocco: si agita il filetto sottovento. Lascalo (D), oppure orza."];
     if (I.tt === "wind") return ["bad", "Il fiocco va bene. La randa sbatte: cazzala, oppure poggia."];
@@ -134,5 +139,5 @@
   /* la barca a due in virata cambia lato sottovento e lo sbandamento cambia segno (1.4.54): il limite e' lo stesso dalle due parti, se no fra 45 e 60 gradi scuffiava solo per il cambio di segno. La Deriva resta a +60 e -45 */
   const scuffiaOra = S => S.heel > BOAT.capsizeAt || S.heel < (S.latoV ? -BOAT.capsizeAt : -45);
   /* il fiocco dei rivali: automatico come l'aiuto del giocatore, a farfalla quando il vento apparente lo permette; con la randa mollata del tutto (attesa, freno) si molla anche lui: con l'automatico la barca non si fermava */
-  function fioccoRivale(S, C, info){ if (!S.fiocco) return; S.farfalla = true; C.jib = C.sheet > 0.9 ? 1 : fioccoAuto(Math.abs(info ? info.awa : 60)); }
+  function fioccoRivale(S, C, info){ if (!S.fiocco) return; S.farfalla = true; C.jib = C.sheet > 0.9 ? 1 : fioccoAuto(Math.abs(info ? info.awa : 60), S); }
   const passoBarca = (S, C, E, dt) => S.fiocco ? stepFiocco(S, C, E, dt) : step(S, C, E, dt);

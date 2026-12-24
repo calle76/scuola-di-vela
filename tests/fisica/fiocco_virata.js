@@ -7,12 +7,12 @@ const KN = 1.943844, D2R = Math.PI / 180;
 const scotta = A => Math.max(0, Math.min(1, (Math.max(M.BOAT.minBoom, A - 17) - M.BOAT.minBoom) / (M.BOAT.maxBoom - M.BOAT.minBoom))); // come autoSheet del gioco
 function virata(U, vel){ const twd = 0, S = { x: 0, y: 0, h: 45, u: 2, vl: 0, r: 0, fiocco: true }, C = { sheet: 0.2, tiller: 0, jib: 0.2 }, dt = 0.02; let info, t = 0;
   const pilota = h0 => { C.tiller = Math.max(-1, Math.min(1, M.norm180(S.h - h0) / 25 + S.r * 0.03)); };
-  for (; t < 60; t += dt){ pilota(45); info = M.stepFiocco(S, C, { twd, tws: U }, dt); C.sheet = scotta(Math.abs(info.awa)); C.jib = M.fioccoAuto(Math.abs(info.awa)); }
+  for (; t < 60; t += dt){ pilota(45); info = M.stepFiocco(S, C, { twd, tws: U }, dt); C.sheet = scotta(Math.abs(info.awa)); C.jib = M.fioccoAuto(Math.abs(info.awa), S); }
   const v0 = S.u; let vmin = v0, fase = 0, t90 = null, hMax = -999; /* hMax: la prua non deve mai passare da poppa (sarebbe una strambata) */
   for (t = 0; t < 40; t += dt){
     if (fase === 0){ C.tiller = Math.min(1, C.tiller + vel / 45 * dt); if (M.norm180(S.h) < -35) fase = 1; } /* barra verso sinistra: dal 45 al -45 (la barra a dritta orza qui: segno di prova) */
     else pilota(-45);
-    info = M.stepFiocco(S, C, { twd, tws: U }, dt); C.sheet = scotta(Math.abs(info.awa)); C.jib = M.fioccoAuto(Math.abs(info.awa));
+    info = M.stepFiocco(S, C, { twd, tws: U }, dt); C.sheet = scotta(Math.abs(info.awa)); C.jib = M.fioccoAuto(Math.abs(info.awa), S);
     vmin = Math.min(vmin, S.u); hMax = Math.max(hMax, Math.abs(M.norm180(S.h))); if (fase === 1 && t90 === null && S.u >= 0.9 * v0) t90 = t; if (Math.abs(S.heel) > 60) return { cap: true };
   }
   return { v0: v0 * KN, vmin: vmin * KN, t90, fine: S.h, hMax }; }

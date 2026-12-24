@@ -45,8 +45,9 @@ async def main():
                     # D2
                     attese = sorted([(f, n) for n, (f, _) in fin.items() if n != "Tu" and f is not None and f <= mf])
                     if attese:
-                        d2n += 1; atteso = f"a {round(mf - attese[-1][0])} s dalla {attese[-1][1]}"
-                        d2ok += atteso in r["testo"] and (len(attese) == 1 or f"a {round(mf - attese[0][0])} s dalla {attese[0][1]} (prima)" in r["testo"])
+                        d2n += 1; pari = lambda q, coda: any(abs(f - q) < 1e-6 and f"a {round(mf - f)} s dalla {n}{coda}" in r["testo"] for f, n in attese)   # 24 dic 2026: due rivali arrivati nello stesso istante, l'ordine fra loro e' libero
+                        giusto = pari(attese[-1][0], "") and (len(attese) == 1 or pari(attese[0][0], " (prima)")); d2ok += giusto
+                        if attese and not giusto: print(f"  D2 diverso, seme {seme} regata {reg} {liv}: attesi {[(round(mf - f, 3), n) for f, n in attese]}, testo {r['testo'][:300]!r}", flush=True)
                     # D3
                     for (t0, l0), (t1, l1) in zip(r["letture"], r["letture"][1:]):
                         a0, a1 = dict(l0), dict(l1); letture_tot += sum(v is not None for v in a1.values())

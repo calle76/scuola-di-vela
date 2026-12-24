@@ -6,6 +6,24 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.75 — In poppa la scotta conta (voce 219, 24 dicembre 2026)
+
+Cambiano **la vela di tutte e due le barche** oltre i 24° d'incidenza, i rivali in poppa e il fiocco automatico. Proposta, soglie ed esito: `docs/PROPOSTA-VOCE-219.md` §12-15.
+
+- **Causa:** oltre lo stallo la vela del gioco era una lastra piatta aggiustata a tratti (1.3.65): fra 145 e 175° la randa cazzata costava quasi niente, al traverso troppo.
+- **Rimedio:** portanza e resistenza oltre 30° d'incidenza a metà strada fra due gallerie del vento (F124 e F214, che fra loro non concordano: la media è una scelta nostra). Sotto i 24° niente cambia.
+- **Rivali:** in poppa piena tenevano sempre il boma sotto i 41°. Ora cazzano solo per strambare, tenendo la rotta finché il boma è rientrato.
+- **Fiocco automatico:** si lasca quando l'equipaggio è al limite e quando la barca sbanda oltre 12° (numeri scelti sulle prove).
+- **Cambiano di proposito** `rotta-dati.js`, `impronta1b.txt`, `polare.txt`, `raffiche_e_virate.txt`.
+- **Esito contro le soglie scritte prima** (§15): randa cazzata di 20-40° di troppo, perdita dentro la fascia delle due gallerie da 75 a 180° (a 165° Deriva 1,0 → 4,2%, al traverso 44 → 28%); velocità massima entro il 3% in media, identica a 45° fino a 20 nodi; rivali a 180° entro lo 0,3% dal meglio.
+- **Rivali** (giri Misura 51594904870, 51602326888, 51607215041; 6 barche, semi 219101-140, 219201-240 e 219301-380): strambate col boma aperto 599 → 4 (Deriva) e 1420 → 5 (Fiocco); scuffie del Fiocco **54 → 8**, della Deriva 326 → 283 e 623 → 631; contatti non in aumento; arrivo più svelto di circa l'1% nel Fiocco da 10 nodi in su, più lento del 2% a 6 nodi.
+- **Non passano:** il fiocco automatico a 22 nodi e 60° resta il **6,9%** sotto il meglio (era 17,3; soglia 3); la Deriva a 22 nodi e 75° scuffia ancora partendo piano col boma a 29°, e lì la velocità migliore cala da 11,8 a 9,7 nodi.
+- **Sgradito:** in poppa con la randa tutta cazzata la barca ferma riparte molto piano (a 180° e 8 nodi non arriva a 2 nodi in 60 s; prima 10 s).
+- **Dalla revisione indipendente:** il pannello diceva «Cazza il fiocco» mentre l'automatico lo lascava in raffica (16,7% del tempo, ora mai); la strambata di un rivale molto sbandato restava sospesa fino a 4 s.
+- **Collaudi cambiati, dichiarati:** filetti del Fiocco (in raffica conta come giusto il fiocco che si lasca), lezione 5 (tempo del tasto da 1,0 a 0,5 s, era sul filo), semi nuovi per `avanti`, `moviola_via` e `rotta_lenta`, la scena di `rivale_addosso` con la tabella di allora, due rivali arrivati insieme in `distacchi`.
+- **Fallimenti noti aggiornati** (giro completo 51614789902): sei barche 15 → 13 regate con contatto nei primi 25 s; esperti in anticipo più dei principianti con le raffiche (15,0% contro 8,3%, Firefox 16,7 contro 13,3, limite 30); lezioni col colpo lungo; nuovo: nella lezione della scuffia chi non lasca può scuffiare senza fare niente (2 su 100).
+- **Riferimenti al bit portati alla 1.4.75** (`regola18`, `regole_15_16`, `freccia`, `storico_rivali`, `scotta_automatica`, `riquadro_bandiere`, `coach`, `allenamento_flotta`): con la vela nuova nessuna regata può essere uguale a prima.
+
 ## 1.4.74 — Fiocco con 24 barche: i rivali non girano più in tondo alla boa di disimpegno (voce 218, 24 dicembre 2026)
 
 Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**.

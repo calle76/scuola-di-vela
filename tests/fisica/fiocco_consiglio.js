@@ -5,7 +5,7 @@
 const { carica } = require("../../sperimentale/oss-173/banco_virata.js"), KN = 1.943844, DT = 1 / 60;
 const M = carica(s => s + "\nreturn { consiglioFiocco, passoBarca, fioccoAuto };");
 function va(twa, kn, sheet){ const S = { x: 0, y: 0, h: -twa, u: 2, vl: 0, r: 0, fiocco: true }, C = { sheet, tiller: 0, jib: .3 }, E = { twd: 0, tws: kn / KN }; let i = { awa: twa * .7 }, v = 0, n = 0;
-  for (let t = 0; t < 50; t += DT){ S.h = -twa; S.r = 0; C.jib = M.fioccoAuto(Math.abs(i.awa)); i = M.passoBarca(S, C, E, DT); if (S.heel > 60) return null; if (t > 35){ v += S.u * KN; n++; } }
+  for (let t = 0; t < 50; t += DT){ S.h = -twa; S.r = 0; C.jib = M.fioccoAuto(Math.abs(i.awa), S); i = M.passoBarca(S, C, E, DT); if (S.heel > 60) return null; if (t > 35){ v += S.u * KN; n++; } }
   const A = Math.abs(i.awa), tt = A < M.luff ? "flog" : i.alpha < 8 ? "wind" : i.alpha > 27 ? "lee" : "ok";
   return { v: v / n, alpha: i.alpha, heel: S.heel, tt, testo: M.consiglioFiocco(S, C, i, { tt, alpha: i.alpha, sheet })[1] }; }
 M.luff = 15.5; // 12 gradi della barca a due piu' meta' dei 7 di BOAT.luffW, come ttState() in js/gioco.js

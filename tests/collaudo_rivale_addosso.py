@@ -4,7 +4,7 @@
 #  G3 affiancate e parallele a 3 m, chi cede vuole andare via: dopo 6 s gli scafi sono ad almeno 5 m (la prima stesura restava ferma sulla prua, a 3 m; passa anche con V207A spenta: difende solo da quel difetto). In G2 i contatti sono 0 anche senza V207A: li' conta solo se gira
 #  G4 la giuria sul contatto di 1062,4 s: con la rotta «in mente» di Blu la colpa e' di Blu per la 16; controprova, V207B spenta: Ale, 11
 # Uso: [BROWSER=firefox] python tests/collaudo_rivale_addosso.py
-import asyncio, json, os, pathlib, random, sys
+import asyncio, json, os, pathlib, random, subprocess, sys
 from playwright.async_api import async_playwright
 QUI = pathlib.Path(__file__).resolve().parent; U = (QUI.parent / "index.html").as_uri(); DATI = json.loads((QUI / "rivale_addosso_scene.json").read_text()); NV = 20; ko = 0
 SEME = "(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"
@@ -31,6 +31,8 @@ async def main():
     async with async_playwright() as p:
         b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch(); pg = await b.new_page(viewport={"width": 1360, "height": 650}); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.add_init_script(SEME); await pg.goto(U + "?prova#collaudo"); await pg.wait_for_timeout(400); await pg.evaluate("() => { window.requestAnimationFrame = () => 0; __sv.fast(0); }")
+        # 1.4.75 (voce 219): le due scene sono registrate con la barca di prima; con la tabella nuova l'angolo di poppa dei rivali cambia e la controprova girava a vuoto (0 e 2 su 20). Qui la tabella della 1.4.74
+        await pg.evaluate("t => { const V = new Function(t + '; return { ROT_POL, ROT_POL_F };')(); Object.assign(ROT_POL, V.ROT_POL); Object.assign(ROT_POL_F, V.ROT_POL_F); }", subprocess.run(["git", "-C", str(QUI.parent), "show", "v1.4.74:js/rotta-dati.js"], capture_output=True, text=True, check=True).stdout)
         for nome, D in zip(("G1", "G2"), DATI):
             ris = {}
             for A in (False, True):

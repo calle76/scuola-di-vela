@@ -28,6 +28,8 @@ Tutto il motore è nella funzione `step(S, C, E, dt)` di `index.html`: `S` è lo
 
 **B8 riscritto da Ale (26 nov):** ogni costante ha una fonte, oppure è tarata su una parte dei dati, controllata sul resto e dichiarata come taratura. **Limiti noti:** B2 (Binns 9 nodi a 60°: −5,1%, soglia ±5); la poppa resta del 20-30% sotto le misure prese con surf e S (voci 86-88); le strambate non costano niente (voce 85); con 18 nodi la barca riparte dalla virata più piano del vero se si lasca troppo.
 
+**Dalla 1.4.75 (voce 219): la vela oltre lo stallo.** Oltre 30° d'incidenza portanza e resistenza vengono dalla tabella `STALLO` di `js/motore.js`, a metà strada fra F124 e F214 (le due gallerie non concordano: la media è una scelta nostra); oltre 110° la forma della piastra F146 vista dalla balumina. Fra 24 e 30° passaggio liscio, sotto non cambia niente. Il pavimento della 1.3.65 resta nel codice ma conta solo in quel passaggio. Fiocco automatico: 17° meno 15 volte l'appiattimento della randa, mai sotto 12,5; un grado in meno per ogni grado di sbandamento oltre 12 (ipotesi nostre, scelte sulle prove). Esito e soglie non passate: `PROPOSTA-VOCE-219.md` §15.
+
 ## Il modello, passo per passo
 
 1. **Vento apparente.** Vettore del vento reale meno vettore della velocità della barca (avanzamento più scarroccio). Se ne ricavano l'angolo `awa` rispetto alla prua (positivo = da dritta) e l'intensità `aws`.

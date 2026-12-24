@@ -26,7 +26,7 @@ LAY = """() => { const T = [6, 8, 10, 12, 14, 16], f = v => { S.fiocco = v; retu
 VAI = """([kn, mura]) => { const tws = kn / 1.944, s = { x: 0, y: 0, h: 0, u: 2, vl: 0, r: 0, fiocco: true }, c = { sheet: 0.2, tiller: 0, jib: 0.2 }, dt = 1 / 60; S.fiocco = true; const a = rotLay(tws), r = rotRiga(tws); S.fiocco = undefined;
   let prua = 45, m = -1; ROT_TWA.forEach((t, n) => { if (t <= 90){ const v = r[n][0] * Math.cos((t + r[n][1]) * D2R); if (v > m){ m = v; prua = t; } } });
   s.h = -mura * prua; let i = { awa: prua }, x0 = null, y0 = null, dmin = 1e9, giri = 0; const E = { twd: 0, tws }, sc = A => clamp((Math.max(BOAT.minBoom, A - 17) - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1);
-  for (let t = 0; t < 200; t += dt){ c.tiller = clamp(norm180(s.h + mura * prua) / 25 + s.r * 0.03, -1, 1); i = passoBarca(s, c, E, dt); c.sheet = sc(Math.abs(i.awa)); c.jib = fioccoAuto(Math.abs(i.awa));
+  for (let t = 0; t < 200; t += dt){ c.tiller = clamp(norm180(s.h + mura * prua) / 25 + s.r * 0.03, -1, 1); i = passoBarca(s, c, E, dt); c.sheet = sc(Math.abs(i.awa)); c.jib = fioccoAuto(Math.abs(i.awa), s);
     if (t > 40){ if (x0 === null){ x0 = s.x + Math.sin(-mura * a * D2R) * 150; y0 = s.y - Math.cos(-mura * a * D2R) * 150; } dmin = Math.min(dmin, Math.hypot(s.x - x0, s.y - y0)); if (Math.sign(norm180(s.h)) !== -mura) giri++; } }
   return { a, prua, dmin, giri, heel: s.heel }; }"""
 async def main():

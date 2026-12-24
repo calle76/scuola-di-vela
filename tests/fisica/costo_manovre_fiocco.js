@@ -4,7 +4,7 @@ const fs = require("fs"), path = require("path"), J = n => fs.readFileSync(path.
 const { passoBarca, fioccoAuto, norm180, BOAT, RUD2_SICURA } = new Function(J("motore.js") + "\n" + J("fiocco.js") + "\nreturn { passoBarca, fioccoAuto, norm180, BOAT, RUD2_SICURA };")();
 const DT = 0.01, K = 1.6, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), sheetFor = a => clamp((Math.max(BOAT.minBoom, Math.abs(a) - 17) - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1);
 function corsa(kn, twa, manovra){ const E = { twd: 0, tws: kn / 1.944 }, S = { x: 0, y: 0, h: -twa, u: 2, vl: 0, r: 0, lv: 2, fiocco: true, farfalla: twa > 90 }; let info = { awa: twa }, til = 0, cap = false;
-  const tieni = h => { const e = norm180(h - S.h); til += clamp(clamp(-e / 25, -RUD2_SICURA, RUD2_SICURA) - til, -K * DT, K * DT); info = passoBarca(S, { sheet: sheetFor(info.awa), tiller: til, jib: fioccoAuto(Math.abs(info.awa)) }, E, DT); if (Math.abs(S.heel) > 60) cap = true; };
+  const tieni = h => { const e = norm180(h - S.h); til += clamp(clamp(-e / 25, -RUD2_SICURA, RUD2_SICURA) - til, -K * DT, K * DT); info = passoBarca(S, { sheet: sheetFor(info.awa), tiller: til, jib: fioccoAuto(Math.abs(info.awa), S) }, E, DT); if (Math.abs(S.heel) > 60) cap = true; };
   for (let t = 0; t < 40; t += DT) tieni(-twa); const y0 = S.y; for (let t = 0; t < 60; t += DT) tieni(manovra && t > 5 ? twa : -twa);
   return cap ? null : (S.y - y0) * (twa < 90 ? -1 : 1); }
 const R = { v: [], p: [] };

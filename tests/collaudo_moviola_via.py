@@ -6,7 +6,7 @@
 #      ancora in gara finiscono dalle posizioni vere.
 #   V3 con la moviola aperta, «Menu» e poi una lezione: la moviola è chiusa e nessun errore.
 #   V4 «Ricomincia»/«Cambia vento» (allenamento): come V1.
-#   Ognuno con la moviola («m») e con la rotta ottimale («r»). Uso: collaudo_moviola_via.py [semi=3]; RADICE=cartella per provare un'altra versione.
+#   Ognuno con la moviola («m») e con la rotta ottimale («r»). Uso: collaudo_moviola_via.py [semi=4; 24 dic, 1.4.75: era 3, in Firefox nessuna barca ancora in gara]; RADICE=cartella per provare un'altra versione.
 import asyncio, os, pathlib, sys
 from playwright.async_api import async_playwright
 QUI = pathlib.Path(__file__).resolve().parent
@@ -24,7 +24,7 @@ CORSA = """([seme, come, reg]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); __
 STATO = """() => ({ t: R ? R.t : null, on: riv.on, barra: !document.getElementById('movBar').hidden, err: !document.getElementById('errBox').hidden, txt: document.getElementById('errTxt').textContent,
   pos: R ? R.boats.map(b => [b.S.x, b.S.y]) : [], mode })"""
 async def main():
-    br = os.environ.get("BROWSER", "chromium"); n = int(sys.argv[1]) if len(sys.argv) > 1 else 3; ko = []; visti = {k: 0 for k in ("V1", "V2", "V2 in gara", "V3", "V4")}
+    br = os.environ.get("BROWSER", "chromium"); n = int(sys.argv[1]) if len(sys.argv) > 1 else 4; ko = []; visti = {k: 0 for k in ("V1", "V2", "V2 in gara", "V3", "V4")}
     def chk(c, m):
         if not c: ko.append(m); print("  NO ", m, flush=True)
     async with async_playwright() as p:

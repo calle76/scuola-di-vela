@@ -1,24 +1,24 @@
 andatura 6 nodi 45°: 917d406fe462e461
-andatura 6 nodi 90°: 29f1b79c1b73a408
-andatura 6 nodi 150°: 62468a2e7da11aa5
+andatura 6 nodi 90°: f11460ea25b19228
+andatura 6 nodi 150°: 38a479d6a3a1a677
 andatura 10 nodi 45°: 64bedd77d3a90a47
-andatura 10 nodi 90°: 4fac49a10a87adc2
-andatura 10 nodi 150°: f2be84c39e8f6470
-andatura 16 nodi 45°: 933ce98c28ddc98f
-andatura 16 nodi 90°: 976deba082b9d02d
-andatura 16 nodi 150°: cf8bb47857660b7e
+andatura 10 nodi 90°: 0af2c30ed6368ec1
+andatura 10 nodi 150°: 5680c83d77363cbd
+andatura 16 nodi 45°: 7c324eaf07ffa2a5
+andatura 16 nodi 90°: 93c37f375919967e
+andatura 16 nodi 150°: 31b365c763b7861c
 virata 6 nodi freccia: 433d6671b41b5405
 virata 6 nodi Maiusc: 0d02a75b7d08a49c
 virata 10 nodi freccia: ad00a8ec75997b43
 virata 10 nodi Maiusc: f76a5a198538a1e0
 virata 16 nodi freccia: 4b2fd8c190777c2e
 virata 16 nodi Maiusc: ffdc90bedb04e96d
-strambata 10 nodi: 77c55c99cecadf9b
-strambata 16 nodi: 56df6344816dd973
+strambata 10 nodi: 40c2268745c98511
+strambata 16 nodi: 940475de9bc59a44
 raffica 10→18 nodi: 3319657b56bb0c1b
 raffica 10→18 nodi lascando: f0fc4de241c58d50
-raffica 10→24 nodi: dc32563f71fcfe6e
-boma spinto 10 nodi: 346b51e977f31882
+raffica 10→24 nodi: dcc7baee88843b92
+boma spinto 10 nodi: cfcc8c3a44691360
 ferma nel vento 10 nodi: 1d7980e171ba1742
 indietro 10 nodi: 7a231869132e0a4d
 salti osc 10 nodi: 7d6364f359d1d5e1

@@ -2,21 +2,21 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 24 dicembre 2026 (ultima versione **1.4.74**, tag `v1.4.74`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 24 dicembre 2026 (ultima versione **1.4.75**, tag `v1.4.75`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **21-23 dic, 1.4.64-69 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`, si spegne sopra 30 ms a fotogramma). Contatti fra rivali molto calati (Deriva −61,1%). Molte fuori tempo (215).
+- **21-23 dic, 1.4.64-69 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`, si spegne sopra 30 ms a fotogramma). Contatti fra rivali molto calati (Deriva −61,1%).
 - **23 dic, 1.4.70:** le preferenze e le scelte dell'allenamento restano salvate (oss. 193).
-- **23-24 dic, 1.4.71, 1.4.73 e 1.4.74 (voce 218, §9.35-40):** Fiocco 24 «guardano tutte»: contatti prima del via **−36,2%**; chi parte in anticipo torna dietro la linea (oltre 30 s 193 → 45). boe sbagliate **567 → 91**, al disimpegno 475 → 0. **Ritardi: nessun rimedio riuscito,** uno in conferma (`e.patch`, §9.40, giro 51565734123, semi 221901-222000). Verdetti della giuria: casi sul filo. Poi l'elenco della 218 in `DA-FARE.md`, col via di Ale, e a fine blocco pulizia e revisione critica, collaudi compresi.
-- **24 dic, voce 219: studio delle regolazioni fatto e rivisto (`PROPOSTA-VOCE-219.md` §13), gioco non toccato.** A 150-165° la randa cazzata costa quasi niente, da 60 a 135° troppo; fiocco automatico e rivali in poppa regolati male. **Correzione proposta (§14), prima del punto 4 della 218.**
+- **23-24 dic, 1.4.71, 1.4.73 e 1.4.74 (voce 218, §9.35-40):** Fiocco 24 «guardano tutte»: contatti prima del via **−36,2%**; chi parte in anticipo torna dietro la linea (oltre 30 s 193 → 45). boe sbagliate **567 → 91**, al disimpegno 475 → 0. **Ritardi: nessun rimedio riuscito,** la conferma di `e.patch` (giro 51565734123, §9.40) è finita: **da leggere**. Verdetti della giuria: casi sul filo. Poi l'elenco della 218 in `DA-FARE.md`, col via di Ale, e a fine blocco pulizia e revisione critica, collaudi compresi.
+- **24 dic, 1.4.75 (voce 219, `PROPOSTA-VOCE-219.md` §15): in poppa la scotta conta.** Vela oltre lo stallo dalle gallerie del vento, rivali che cazzano solo per strambare, fiocco automatico che si lasca in raffica. Fuori soglia solo a 22 nodi. **Ora sessioni solo su vele e venti (Ale): elenco V1-V9, §17.**
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso.
 - **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
 
-- **Il via alla correzione delle vele (219, `PROPOSTA-VOCE-219.md` §14).**
+- **Da giocare (219):** in poppa e al lasco, randa cazzata e lascata: si sente?
 - Registri e allegati di GitHub: permesso dato il 18 dic (anche i server gemelli, `METODO.md`).
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali che frenano o cambiano rotta sembrano naturali? La gara va liscia o a scatti?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.

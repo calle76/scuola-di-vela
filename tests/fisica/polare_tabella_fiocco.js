@@ -6,7 +6,7 @@ const fs = require("fs"), path = require("path"), W = require("worker_threads"),
 const M = new Function(J("motore.js") + "\n" + J("fiocco.js") + "\nreturn { passoBarca, fioccoAuto };")();
 const TWS = [], TWA = []; for (let k = 4; k <= 20; k++) TWS.push(k); for (let a = 25; a <= 180; a += 5) TWA.push(a);
 function corsa(kn, twa, sheet, jib, farfalla){ const S = { x: 0, y: 0, h: 0, u: 1, vl: 0, r: 0, fiocco: true, farfalla }, C = { sheet, tiller: 0, jib: 0.3 }, E = { twd: twa, tws: kn / 1.944 }; let i = { awa: twa };
-  for (let t = 0; t < 60; t += 0.05){ S.h = 0; S.r = 0; C.jib = jib === null ? M.fioccoAuto(Math.abs(i.awa)) : jib; i = M.passoBarca(S, C, E, 0.05); if (S.heel > 60 || S.heel < -45) return null; }
+  for (let t = 0; t < 60; t += 0.05){ S.h = 0; S.r = 0; C.jib = jib === null ? M.fioccoAuto(Math.abs(i.awa), S) : jib; i = M.passoBarca(S, C, E, 0.05); if (S.heel > 60 || S.heel < -45) return null; }
   return { u: S.u, lee: Math.atan2(Math.abs(S.vl || 0), S.u) * R }; }
 function migliore(kn, twa){ let b = { u: 0, lee: 0 };
   for (let s = 0; s <= 1.0001; s += 0.04) for (const [j, f] of [null, 0, 0.2, 0.4, 0.6, 0.8, 1].map(j => [j, false]).concat(twa >= 140 ? [[null, true]] : [])){ const r = corsa(kn, twa, s, j, f); if (r && r.u > b.u) b = r; }

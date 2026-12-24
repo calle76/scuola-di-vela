@@ -700,6 +700,10 @@
        (prima: alla prua che aveva; seme 15 della Scuola nelle raffiche, Firefox: la Verde finiva in poppa lontano dalla linea e non partiva entro 60 s), mai nell'angolo morto */
     if (b.aggiraT > R.t){ const cand = [b.aggiraN + 90, b.aggiraN - 90, b.aggiraN].filter(h => Math.abs(norm180(twd - h)) >= ai.up), ref = b.leg === 0 && b.aggiraRef != null ? b.aggiraRef : desired; /* prima di partire (o tornando dopo una partenza anticipata) attorno alla giuria si va verso l'interno della linea: la Verde arrivava da fuori della linea, oltre la giuria, e ci sbatteva contro */
       desired = cand.length ? cand.reduce((m, h) => Math.abs(norm180(h - ref)) < Math.abs(norm180(m - ref)) ? h : m) : b.aggiraN; }
+    /* 1.4.75 (voce 219): i rivali cazzano solo per strambare. Prima il boma restava sotto i 41 gradi sempre, oltre 158 gradi dal vento, e in poppa piena perdevano il 12-16%.
+       Chi vuole passare sull'altro bordo di poppa prima cazza tenendo la rotta, e passa quando il boma e' rientrato (circa mezzo secondo); nei giri di penalita' tutto come prima */
+    const dStr = norm180(twd - desired), stramba = gm === null && A > 158 && s.boomSide === sgn(dStr) && Math.abs(dStr) + A > 180;
+    if (stramba && s.boom > 44) desired = twd + s.boomSide * Math.min(A, 172);
     muoviTimone(b.ctl, s, desired, ai, dt);
     let sheet = sheetFor(b.info, ai);
     if ((hold && !abbrivio) || irons) sheet = 1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): per prendere abbrivio la vela si regola; con la vela che sbatte la barca dell'1b
@@ -708,8 +712,8 @@
     if (R.fiocco && st === "avvicinamento" && !hold && s.u * 1.944 > FIOCCO_PIANO) sheet = 1; /* F2.2 */
     if (b.stacca && b.stacca.piano) sheet = 1;
     if (b.frena214 && gm === null && s.u > UMIN214) sheet = 1; /* 1.4.64 (voce 214): frenata, solo con la guida nuova */ /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
-    if (A > 158) sheet = Math.min(sheet, 0.42); // abbattuta controllata
-    if (s.heel > 22) sheet = Math.min(1, sheet + 0.2);
+    if (stramba || (gm !== null && A > 158)) sheet = Math.min(sheet, stramba && s.boom > 42 ? 0.3 : 0.42); /* abbattuta controllata: boma non oltre 41 gradi al passaggio (sopra i 45 la strambata e' violenta) */
+    if (s.heel > 22 && !stramba) sheet = Math.min(1, sheet + 0.2); /* 1.4.75: non mentre cazza per strambare: il boma restava a 47 gradi e la strambata sospesa fino a 4 s (revisione) */
     b.ctl.sheet += (sheet - b.ctl.sheet) * Math.min(1, dt * 3);
   }
 
