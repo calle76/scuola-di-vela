@@ -32,6 +32,10 @@ for v in [k for k in G if k != RIF]:
         buco = conta(lambda c: riv(c) and -60 <= c[0] < -40); nb = sum(buco(B[k]) for k in com); picco = pct("fra rivali da -60 a -40 s", buco)[0]
         reg = [("base con almeno 40 contatti da -60 a -40 s", nb >= 40), ("da -60 a -40 s almeno -30%", picco <= -30), ("prima del via almeno -10%", pre <= -10), ("fra rivali in tutto non di piu'", tut <= 0), ("oltre 30 s al piu' +0,5", tardi <= .5),
                ("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("pilota entro 15 s", p15 >= -3), ("contatti col pilota", pil <= 10), ("colpe del pilota", col <= 10), ("zig-zag", zz <= 10), ("scuffie", sc <= 5)]
+    if set(v) & set("xz") and not set(RIF) & set("xz"):   # §9.40, meno spazio a chi si cede fra il via e la linea
+        nb = sum(sum(t is None or t > 30 for t in B[k]["taglio"]) for k in com)
+        reg = [("base con almeno 300 partenze oltre 30 s", nb >= 300), ("oltre 30 s almeno -3 punti", tardi <= -3), ("fra rivali in tutto al piu' +5%", tut <= 5),
+               ("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("pilota entro 15 s", p15 >= -3), ("contatti col pilota", pil <= 10), ("colpe del pilota", col <= 10), ("zig-zag", zz <= 10), ("scuffie", sc <= 5)]
     g = "g" in v; w = "w" in v or "o" in v
     if reg is None:
         reg = ([("prima del via almeno -25%", pre <= -25), ("oltre 30 s al piu' +0,5", tardi <= .5)] if g else []) + ([("oltre 30 s almeno -3 punti", tardi <= -3), ("fra rivali in tutto al piu' +5%", tut <= 5)] if w else [])

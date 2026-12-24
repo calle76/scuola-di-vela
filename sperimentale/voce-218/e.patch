@@ -1,0 +1,40 @@
+--- a/js/regate.js	2026-12-24 08:59:28.341212039 +0100
++++ b/js/regate.js	2026-12-24 08:59:28.369212316 +0100
+@@ -827,13 +827,17 @@
+     }
+     return { min, tc, dav };
+   }
+-  function bisogno214(b, K){ K = K === undefined ? BIS214 : K;
++  /* voce 218 §9.40, solo Fiocco 24 «guardano tutte»: dal via al taglio della linea chi deve cedere lascia agli altri rivali meno spazio (1,5 lunghezze, o 1), non 2 come in mezzo al campo;
++     mai col giocatore, mai a chi e' partito in anticipo. Ipotesi nostra */
++  const MEZ218 = true, UNO218 = true;
++  const mar218 = (b, o) => (MEZ218 || UNO218) && p216() && R.t >= 0 && b.leg === 0 && !b.ocs && !o.me ? (UNO218 ? 1 : 1.5) : BIS214;
++  function bisogno214(b, K){ const piu = K === undefined ? 0 : K - BIS214;
+     const s = b.S, L = LB, vx = Math.sin(s.h * D2R) * s.u, vy = -Math.cos(s.h * D2R) * s.u;
+     for (const o of R.boats){
+       if (o === b || o.fin !== null || o.dnf || o.S.capsized) continue;
+       const rx = o.S.x - s.x, ry = o.S.y - s.y, d = Math.hypot(rx, ry); if (d > D_CEDE) continue;
+       const wx = Math.sin(o.S.h * D2R) * o.S.u - vx, wy = -Math.cos(o.S.h * D2R) * o.S.u - vy, w2 = wx * wx + wy * wy, t = w2 > 1e-6 ? Math.max(0, -(rx * wx + ry * wy) / w2) : 0;
+-      if (t <= T_CEDE && Math.hypot(rx + wx * t, ry + wy * t) < K * L) return true;
++      if (t <= T_CEDE && Math.hypot(rx + wx * t, ry + wy * t) < (mar218(b, o) + piu) * L) return true;
+       if (K > 0 && d < ULTIMO * L && rx * wx + ry * wy < 0) return true; /* come la condizione «vic» della voce 98 */
+     }
+     return false;
+@@ -938,7 +942,7 @@
+         const ho = o.nd214 != null ? o.nd214 : o.ndCede != null ? o.ndCede : o.S.h, uo = o.u214 != null ? uFr(o.S.u, 3) : o.S.u, rx = o.S.x - s.x, ry = o.S.y - s.y;
+         const wx = Math.sin(ho * D2R) * uo - vx, wy = -Math.cos(ho * D2R) * uo - vy, w2 = wx * wx + wy * wy, t = w2 > 1e-6 ? clamp(-(rx * wx + ry * wy) / w2, 0, T_CEDE) : 0, dm = Math.hypot(rx + wx * t, ry + wy * t), lim = L + C214;
+         let tt = null; if (Math.hypot(rx, ry) < lim) tt = 0; else if (dm < lim){ const a = w2, bq = 2 * (rx * wx + ry * wy), cq = rx * rx + ry * ry - lim * lim, dsc = bq * bq - 4 * a * cq; if (dsc >= 0) tt = (-bq - Math.sqrt(dsc)) / (2 * a); }
+-        const dev = relDi(c).get(o).deve; if (dev && dm < Math.min(2 * L, Math.hypot(rx, ry) - 0.05)) viet = true;
++        const dev = relDi(c).get(o).deve; if (dev && dm < Math.min(mar218(b, o) * L, Math.hypot(rx, ry) - 0.05)) viet = true;
+         if (dev && t > 0 && tackOf(o) !== muraDi(c)){ const gx = Math.sin(ho * D2R), gy = -Math.cos(ho * D2R), ex = -(rx + wx * t) - gx * LB / 2, ey = -(ry + wy * t) - gy * LB / 2; if (ex * gx + ey * gy > 0 && Math.hypot(ex, ey) < DAV214 * L) viet = true; } /* b davanti alla prua di o al momento piu' vicino */
+         if (tt !== null && (dev || d0.get(o) < ULTIMO * L || tt <= ULT214)) tf = Math.min(tf, tt);
+       }
+@@ -953,7 +957,7 @@
+       for (const o of vic){
+         const r0 = relDi(c).get(o), dz = d0.get(o), r = sim214(b, c.h, c.u, o, -1, T_CEDE, c.fr);
+         if (r0.deve){ if (r.tc !== null) tau = Math.min(tau, r.tc); const dv = tackOf(o) !== muraDi(c) && r.dav; marg = Math.min(marg, dv ? 0 : r.min);
+-          if (r.min < Math.min(2 * L, dz - 0.05) || dv) viet = true; }
++          if (r.min < Math.min(mar218(b, o) * L, dz - 0.05) || dv) viet = true; }
+         else { if (ost(o, r, relDi(c)) && r.tc !== null) tau = Math.min(tau, r.tc);
+           if (r0.ha && hold.tau > ULT214 && r.min < hold.min.get(o) - 0.05) viet = true; } /* regole 16.1 e 15: chi ha la precedenza non stringe chi deve stargli lontano, salvo contatto entro ULT214 s */
+       }

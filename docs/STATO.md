@@ -2,13 +2,13 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
 
-*Aggiornato: 24 dicembre 2026 (ultima versione **1.4.73**, tag `v1.4.73`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 24 dicembre 2026 (ultima versione **1.4.74**, tag `v1.4.74`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
 - **21-23 dic, 1.4.64-69 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`, si spegne sopra 30 ms a fotogramma). Contatti fra rivali: Fiocco −42,5%, −25,7% e −26,9% nelle tre versioni, Deriva −61,1%. Molte fuori tempo (215). Poi numero di barche (§9.23), giro completo e mappa.
 - **23 dic, 1.4.70:** le preferenze e le scelte dell'allenamento restano salvate (oss. 193).
-- **23-24 dic, 1.4.71 e 1.4.73 (voce 218, §9.35-36):** Fiocco 24 «guardano tutte»: contatti prima del via **−36,2%**; chi parte in anticipo torna dietro la linea (oltre 30 s 193 → 45). **Ritardi: nessun rimedio riuscito.** **Prossimo: boe sbagliate**, salite in tre conferme (mai dimostrato); poi l'elenco della 218 in `DA-FARE.md`, col via di Ale, e a fine blocco pulizia e revisione critica, collaudi compresi.
+- **23-24 dic, 1.4.71, 1.4.73 e 1.4.74 (voce 218, §9.35-40):** Fiocco 24 «guardano tutte»: contatti prima del via **−36,2%**; chi parte in anticipo torna dietro la linea (oltre 30 s 193 → 45). boe sbagliate **567 → 91**, al disimpegno 475 → 0. **Ritardi: nessun rimedio riuscito,** uno in prova (`e.patch`, semi 221801-860). Verdetti della giuria: casi sul filo. Poi l'elenco della 218 in `DA-FARE.md`, col via di Ale, e a fine blocco pulizia e revisione critica, collaudi compresi.
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso (più del doppio dei contatti per barca).
 - **20 dic, 1.4.63 (207-209):** i rivali non girano più addosso a chi devono lasciar passare (−57% Fiocco, −52% Deriva).
 - **114, parte delle boe: chiusa senza entrare** (19 dic), dieci varianti, nessuna passa (`PROPOSTA-VOCE-114-BOE.md`).

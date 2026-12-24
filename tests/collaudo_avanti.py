@@ -5,11 +5,12 @@
 #  A4 (1.4.71) prima del via, 60 s di preparazione, passo 1/60 s, fino a 1 s prima del via: Fiocco 24 «tutte» almeno 5 sguardi; Deriva 24 «tutte» nessuno (li' parte 12 s dopo il via)
 #  A5 (1.4.73, oss. 192) chi e' oltre la linea e deve cedere non sceglie la bolina (che poi rientri lo dice la misura, §9.36): 60 scene ferme (R.t = 40, b a 60 m oltre la linea sulle due mure, un'altra barca a 12-20 m che arriva di lato, le altre lontane), rotta voluta a 160 gradi dal vento
 #     sull'altra mura. Si guarda la prua di cede214 dove decide lei (d214): Fiocco 24 «tutte», in anticipo: mai sotto 90 gradi dal vento; le stesse scene non in anticipo: qualcuna sotto 90 (se no la prova non distingue); Deriva: in anticipo e no, uguali. Almeno 10 scene decise
-# RADICE=cartella: collauda una copia del gioco (mutante: la 1.4.72 deve fallire A5)
-# Uso: python tests/collaudo_avanti.py [A1 A2 A3 A4 A5]   (BROWSER=firefox per Firefox)
+#  A6 (1.4.74, boe sbagliate, §9.37) una barca sola attorno alla boa di disimpegno, Fiocco 24 «tutte», passo 1/30 s (li' «guardano avanti» e' spento dal freno), 10 partenze a 6 nodi e 10 a 14, sopra e sotto la boa, a destra e a sinistra: tutte la girano entro 90 s e nessuna passa dal lato sbagliato
+# RADICE=cartella: collauda una copia del gioco (mutanti: la 1.4.72 deve fallire A5, la 1.4.73 A6)
+# Uso: python tests/collaudo_avanti.py [A1 A2 A3 A4 A5 A6]   (BROWSER=firefox per Firefox)
 import asyncio, os, pathlib, sys
 from playwright.async_api import async_playwright
-ROOT = pathlib.Path(os.environ.get("RADICE") or pathlib.Path(__file__).resolve().parents[1]).resolve(); BR = os.environ.get("BROWSER", "chromium"); fail = []; SOLO = [a for a in sys.argv[1:] if a in ("A1", "A2", "A3", "A4", "A5")] or ["A1", "A2", "A3", "A4", "A5"]
+ROOT = pathlib.Path(os.environ.get("RADICE") or pathlib.Path(__file__).resolve().parents[1]).resolve(); BR = os.environ.get("BROWSER", "chromium"); fail = []; SOLO = [a for a in sys.argv[1:] if a in ("A1", "A2", "A3", "A4", "A5", "A6")] or ["A1", "A2", "A3", "A4", "A5", "A6"]
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
 CORRI = """([fio, guida, seme, dt, fine, n]) => { const sv = __sv; sv.fast(0); const cd = [...document.querySelectorAll('select')].find(x => ['60', '180'].every(v => [...x.options].some(o => o.value === v))); cd.value = '60'; cd.dispatchEvent(new Event('change')); __seed(seme); allApri(fio); document.getElementById('torDlg').close(); allSel.n = String(n || 24); allSel.guida = guida; allen = allNuovo(); allMostra(); document.getElementById('torDlg').close();
@@ -24,6 +25,14 @@ SCENE = """(fio) => { const sv = __sv; sv.fast(0); __seed(6401); allApri(fio); d
       const h = cede214(b, norm360(env.twd + lato * 160), env.twd, lato, b.ai); q.push(b.d214 ? Math.round(Math.abs(norm180(env.twd - h))) : null); }
     out.push(q); }
   return { n: B.length, fiocco: !!R.fiocco, v214: !!R.v214, out }; }"""
+BOA = """([tws, punti]) => { const sv = __sv, dt = 1 / 30, out = []; sv.fast(0); sv.lungo = true;
+  for (const [dx, dy] of punti){ __seed(77); allApri(true); document.getElementById('torDlg').close(); Object.assign(allSel, { n: "24", guida: "tutte", tri: false, giri: false, sei: true, chi: [] }); allen = allNuovo(); Object.assign(allen.regate[0], { v214: true, tri: false, giri: false, tws, wind: 0 }); openItem(["r", "a"]);
+    const R = sv.R, b = R.boats[1]; R.t = 200; R.phase = 'race'; R.boats.forEach((x, i) => { if (i > 1){ x.dnf = true; x.ocs = false; x.S.x += 5000 + 100 * i; } }); R.boats[0].S.x += 3000; R.boats[0].ocs = false; R.boats[0].leg = 1;
+    const [mx, my] = toWF(R.marks[1].x, R.marks[1].y), [x, y] = fromWF(mx + dx, my + dy); Object.assign(b.S, { x, y, h: norm360(windAt(x, y).twd + (dx < 0 ? 90 : -50)), u: 2, vl: 0, r: 0, heel: 0, heelRate: 0 });
+    Object.assign(b, { leg: 2, ocs: false, rnd: 0, rndA: undefined, rp: 0, p2: false, goStart: true, wrongMarks: 0, pen: 0, gDebt: 0, tLinea: 5, fin: null });
+    let f = null; while (R.t < 290 && f === null){ sv.run(dt, 1); if (b.leg !== 2) f = Math.round(R.t - 200); }
+    out.push({ da: [dx, dy], t: f, w: b.wrongMarks || 0, n: R.boats.length, si: p216() && !!R.dis }); }
+  return out; }"""
 def chk(ok, testo):
     print(("ok      " if ok else "FALLITO ") + testo, flush=True)
     if not ok: fail.append(testo)
@@ -55,6 +64,10 @@ async def main():
             await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(300); r = await pg.evaluate(SCENE, fio); await ctx.close(); assert r["n"] == 24 and r["fiocco"] == fio and r["v214"], r
             D = [q for q in r["out"] if None not in q]; su = sum(q[0] < 90 for q in D); no = sum(q[1] < 90 for q in D); div = sum(q[0] != q[1] for q in D)
             chk(len(D) >= 10 and not errs and (su == 0 and no > 0 if fio else div == 0), f"A5 {'Fiocco' if fio else 'Deriva'}: scene decise {len(D)} su {len(r['out'])}, di bolina in anticipo {su}, non in anticipo {no}, diverse {div}, errori {errs[:1]}")
+        for tws in (6, 14) if "A6" in SOLO else ():
+            ctx = await b.new_context(viewport={"width": 1360, "height": 650}); await ctx.add_init_script(SEME); pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
+            await pg.goto((ROOT / "index.html").as_uri() + "#collaudo"); await pg.wait_for_timeout(300); r = await pg.evaluate(BOA, [tws, [[x, y] for x in (-25, -10, 0, 10, 25) for y in (-6, 15)]]); await ctx.close(); assert len(r) == 10 and all(q["n"] == 24 and q["si"] for q in r), r
+            male = [(q["da"], q["t"], q["w"]) for q in r if q["w"] or q["t"] is None]; chk(not male and not errs, f"A6 {tws} nodi: {len(r)} partenze attorno alla boa di disimpegno, sbagliate o mai girate {len(male)} {male[:4]}, errori {errs[:1]}")
         await b.close()
     print("ESITO: " + ("tutto ok" if not fail else f"{len(fail)} FALLITI"), flush=True)
     if fail: sys.exit(1)

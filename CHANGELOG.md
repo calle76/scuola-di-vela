@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.74 — Fiocco con 24 barche: i rivali non girano più in tondo alla boa di disimpegno (voce 218, 24 dicembre 2026)
+
+Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**.
+
+- **Causa:** le boe sbagliate salivano da tre conferme. Contate una per una, il 90% era alla boa di disimpegno: chi ci finiva sotto, quasi sempre dopo aver ceduto, puntava subito il punto sopra la boa, controvento, e la passava dal lato sbagliato; poi riprovava uguale. 38 rivali facevano da soli il 72% del totale.
+- **Rimedio:** chi è sotto la boa va prima a destra, finché con un bordo solo ci passa sopra (`DIS218` in `targetOf`).
+- **Conferma** (giro Misura 51520125270, semi mai guardati 221601-221700, 300 regate, regole scritte prima, 15 su 15): boe sbagliate **567 → 91** (−84,0% [−90, −72]), alla boa di disimpegno **475 → 0**; rivali fermi su quel lato oltre 2 minuti 99 → 36. Contatti fra rivali 828 → 780, col pilota 147 → 145, colpe del pilota 89 → 90, zig-zag −0,5%, scuffie 10 → 11, arrivati 6808 → 6832, arrivo uguale.
+- **Non cambia:** alla boa di bolina le sbagliate restano (92 → 91).
+- **Sgradito:** in un caso raro (6 nodi, principiante che bordeggia largo, vento girato di 15°) la boa si gira in 115 s; e chi parte 2 m sopra la boa e 3 a sinistra sbaglia ancora, mettendoci più di prima.
+- **Dichiarato:** con la guida «di oggi» e nella Deriva il codice della boa è lo stesso di prima: lì non è misurato e non cambia.
+- **Collaudo:** A6 in `tests/collaudo_avanti.py`, che sulla 1.4.73 fallisce (10 partenze su 20).
+
 ## 1.4.73 — Fiocco con 24 barche: chi parte in anticipo torna dietro la linea (voce 218, 24 dicembre 2026)
 
 Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**. Nasce dall'osservazione 192 di Ale: Verde partita in anticipo e mai rientrata, con gli avvisi del richiamo sempre accesi.
