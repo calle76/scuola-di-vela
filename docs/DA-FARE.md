@@ -98,7 +98,7 @@
 | 43 | **Pilota «da giocatore»:** partenza sua senza contatti, quando serve al Coach | `PROPOSTA-PILOTA-GIOCATORE.md` §8-9 | — |
 | 31 | **Fonti F86-F102:** cono d'ombra in poppa forse troppo lungo; idee per bolina, lezioni, circuiti | `FONTI-PUBBLICHE.md` | — |
 | 136 | **Più lezioni sui salti di vento:** resta un'idea; se partisse, una cosa a parte dal gioco | `IDEA-LEZIONI-SALTI.md` | — |
-| 129 | **Livelli dopo il Fiocco (Gennaker, con dentro la Tattica):** **ricerca delle fonti anticipata** (Ale, 24 dic), un po' a ogni sessione, mentre girano le misure; prototipo della fisica dopo la 219 | `DECISIONI.md`, `DUBBI-E-RICERCHE.md` §6 | — |
+| 129 | **Livelli dopo il Fiocco (Gennaker, con dentro la Tattica):** **ricerca delle fonti anticipata** (Ale, 24 dic), un po' a ogni sessione, mentre girano le misure; **la barca può non essere da scuola, la vuole diversa da Deriva e Fiocco** (Ale, 24 dic: si parte dallo skiff veloce, F230); prototipo della fisica dopo la 219 | `DECISIONI.md`, `DUBBI-E-RICERCHE.md` §6 | — |
 | 143 | **Edizione 3D** (Ale, 1° dic), fuori dal piano: prima un prototipo piccolo in `sperimentale/` | — | Opus |
 
 ## Le fai tu, Ale
