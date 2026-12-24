@@ -71,3 +71,26 @@ Alla fine una tabella leggibile con i casi strani in cima e una risposta chiara:
 - **Spiega A6 e la somiglianza fra le due barche:** regolare male il fiocco costa poco, perché porta poco.
 - **Limiti:** F234 è un calcolo di chi vende vele, con un vento solo; l'angolo apparente è diverso di 4 gradi. Serve almeno un'altra fonte prima di toccare il motore.
 - **Rimedio possibile, da scrivere in una proposta:** spostare la spinta dalla randa al fiocco a **totale invariato** con le vele giuste. Così la velocità con le vele giuste, e quindi la tabella della rotta e i rivali, cambierebbe poco, ma sbagliare il fiocco si sentirebbe. Non risolve da solo B1 (Fiocco lento con poco vento): lì è il totale che manca.
+
+**Seconda fonte cercata lo stesso giorno: conferma il verso, non la misura.**
+- **A favore, F216 (tesi di Gerhardt, già in casa):** calcolo in due dimensioni e senza attrito su randa e fiocco da Coppa America, vento apparente 20°. Portanza letta dai grafici (fig. 8.9): fiocco circa 2,35, randa circa 0,95. Lo scambio c'è (fig. A.2): il fiocco è spinto in avanti (resistenza −0,245), la randa è frenata (+0,18), e **la somma fa zero**: il totale non cambia, come nel rimedio pensato qui sopra. Conto nostro con quei numeri: il fiocco darebbe il 83% della spinta col 42% della corda. È un caso estremo (niente attrito, fiocco grande), non un numero da copiare.
+- **A favore, solo a parole:** la stessa tesi cita Warner e Ober (1925), pressioni misurate in mare: il fiocco dà «una gran parte» della spinta. L'originale non l'abbiamo letto.
+- **Contro, F215/F232 (ORC 2026, tabelle 5.2 e 5.5):** coi coefficienti separati di randa e fiocco e le aree del 470 viene **il 30%** (conto nostro, a 23° e a 27°), cioè il nostro 31%. Quelle curve servono a far tornare la barca intera; non abbiamo trovato scritto che la divisione fra le due vele sia stata misurata.
+- **Quindi:** la quota vera è probabilmente più alta della tela, ma **quanto** lo dice solo F234 (48%). Nella proposta il numero sarà dichiarato come ipotesi con una fonte sola, e si proverà anche un valore di mezzo (40%).
+
+## 7. Quanto si assomigliano per chi gioca (24 dicembre 2026, le misure del §3; nessuna soglia)
+
+`sperimentale/voce-219/somiglianza.js` (vele giuste, prua ferma), `tests/fisica/costo_manovre.js` e `costo_manovre_fiocco.js`.
+
+| | Deriva | Fiocco |
+| --- | --- | --- |
+| Bolina (45°), 6 / 10 / 14 / 18 nodi di vento | 3,7 / 5,2 / 5,4 / 5,6 nodi | 3,9 / 5,4 / 6,4 / 6,8 nodi |
+| A 110°, 6 / 10 / 14 / 18 nodi | 4,1 / 6,0 / 8,6 / 11,2 | 4,5 / 6,2 / 8,5 / 13,6 |
+| Salto di velocità a 110° (la planata) | graduale, da 12 nodi | netto fra 14 e 16 nodi (+2,9 nodi) |
+| Secondi persi in una virata, 6 / 10 / 14 nodi | 1,5 / 1,0 / 1,2 | 2,9 / 1,2 / 1,0 |
+| Sbandamento con le vele giuste | 1-4° | 1-4° |
+
+- **Ale ha ragione fino a 10-12 nodi:** la velocità cambia di 0,2-0,4 nodi, la virata costa uguale (tranne a 6 nodi), lo sbandamento è lo stesso. Chi gioca con poco vento sente due barche quasi identiche.
+- **Con vento forte sono diverse:** di bolina la Deriva si ferma a 5,4-5,6 nodi, il Fiocco continua; al lasco il Fiocco plana di colpo.
+- **Simili per colpa nostra o dal vero?** Tutte e due le cose. Col vento debole anche la barca vera è poco più veloce (4,4% sul giro, con lo spinnaker). È nostro, invece, che il fiocco regolato male costi poco (§6): è la differenza che si dovrebbe sentire con le mani, e oggi manca.
+- **Limite:** prua ferma e regolazione migliore. Non dice quanto è diverso il timone, né come sbandano nelle raffiche.

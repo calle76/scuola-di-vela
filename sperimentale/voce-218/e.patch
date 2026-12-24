@@ -1,22 +1,21 @@
 --- a/js/regate.js	2026-12-24 08:59:28.341212039 +0100
-+++ b/js/regate.js	2026-12-24 08:59:28.369212316 +0100
++++ b/js/regate.js	2026-12-24 10:52:20.757531207 +0100
 @@ -827,13 +827,17 @@
      }
      return { min, tc, dav };
    }
--  function bisogno214(b, K){ K = K === undefined ? BIS214 : K;
 +  /* voce 218 §9.40, solo Fiocco 24 «guardano tutte»: dal via al taglio della linea chi deve cedere lascia agli altri rivali meno spazio (1,5 lunghezze, o 1), non 2 come in mezzo al campo;
 +     mai col giocatore, mai a chi e' partito in anticipo. Ipotesi nostra */
 +  const MEZ218 = true, UNO218 = true;
 +  const mar218 = (b, o) => (MEZ218 || UNO218) && p216() && R.t >= 0 && b.leg === 0 && !b.ocs && !o.me ? (UNO218 ? 1 : 1.5) : BIS214;
-+  function bisogno214(b, K){ const piu = K === undefined ? 0 : K - BIS214;
+   function bisogno214(b, K){ K = K === undefined ? BIS214 : K;
      const s = b.S, L = LB, vx = Math.sin(s.h * D2R) * s.u, vy = -Math.cos(s.h * D2R) * s.u;
      for (const o of R.boats){
        if (o === b || o.fin !== null || o.dnf || o.S.capsized) continue;
        const rx = o.S.x - s.x, ry = o.S.y - s.y, d = Math.hypot(rx, ry); if (d > D_CEDE) continue;
        const wx = Math.sin(o.S.h * D2R) * o.S.u - vx, wy = -Math.cos(o.S.h * D2R) * o.S.u - vy, w2 = wx * wx + wy * wy, t = w2 > 1e-6 ? Math.max(0, -(rx * wx + ry * wy) / w2) : 0;
 -      if (t <= T_CEDE && Math.hypot(rx + wx * t, ry + wy * t) < K * L) return true;
-+      if (t <= T_CEDE && Math.hypot(rx + wx * t, ry + wy * t) < (mar218(b, o) + piu) * L) return true;
++      if (t <= T_CEDE && Math.hypot(rx + wx * t, ry + wy * t) < (K + mar218(b, o) - BIS214) * L) return true;
        if (K > 0 && d < ULTIMO * L && rx * wx + ry * wy < 0) return true; /* come la condizione «vic» della voce 98 */
      }
      return false;

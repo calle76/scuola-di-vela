@@ -33,9 +33,23 @@ for v in [k for k in G if k != RIF]:
         reg = [("base con almeno 40 contatti da -60 a -40 s", nb >= 40), ("da -60 a -40 s almeno -30%", picco <= -30), ("prima del via almeno -10%", pre <= -10), ("fra rivali in tutto non di piu'", tut <= 0), ("oltre 30 s al piu' +0,5", tardi <= .5),
                ("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("pilota entro 15 s", p15 >= -3), ("contatti col pilota", pil <= 10), ("colpe del pilota", col <= 10), ("zig-zag", zz <= 10), ("scuffie", sc <= 5)]
     if set(v) & set("xz") and not set(RIF) & set("xz"):   # §9.40, meno spazio a chi si cede fra il via e la linea
-        nb = sum(sum(t is None or t > 30 for t in B[k]["taglio"]) for k in com)
-        reg = [("base con almeno 300 partenze oltre 30 s", nb >= 300), ("oltre 30 s almeno -3 punti", tardi <= -3), ("fra rivali in tutto al piu' +5%", tut <= 5),
+        nb = sum(sum(t is None or t > 30 for t in B[k]["taglio"]) for k in com); SEMI = range(221901, 222001) if "--conferma" in A else range(222001, 222061)   # revisore: semi, venti e campi vuoti controllati
+        assert set(B) == set(V) == {(s, w) for s in SEMI for w in (6, 10, 14)} and not any(G2[k]["errori"] for G2 in (B, V) for k in com), "regate mancanti, di troppo o con errori"
+        assert all(len(G2[k]["taglio"]) == n and sum(t is not None for t in G2[k]["taglio"]) > n / 3 and len(G2[k]["x"]) == len(G2[k]["cc"]) for G2 in (B, V) for k in com), "campi vuoti"
+        pil0 = sum(conta(lambda c: not riv(c))(B[k]) for k in com); col0 = sum(B[k]["miaColpa"] for k in com)
+        reg = [("base: contatti col pilota almeno 20, colpe almeno 10", pil0 >= 20 and col0 >= 10), ("base con almeno 300 partenze oltre 30 s", nb >= 300), ("oltre 30 s almeno -3 punti", tardi <= -3), ("fra rivali in tutto al piu' +5%", tut <= 5),
                ("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("pilota entro 15 s", p15 >= -3), ("contatti col pilota", pil <= 10), ("colpe del pilota", col <= 10), ("zig-zag", zz <= 10), ("scuffie", sc <= 5)]
+        if "--conferma" in A:   # §9.40, regate intere: regole scritte prima di lanciarla
+            def su(f):   # fascia al 95%, limite basso: sopra zero = peggioramento dimostrato
+                a, z = per(f); r = sorted(sum(z[s] for s in q) / max(1, sum(a[s] for s in q)) - 1 for q in L); return r[25], r[974], sum(a.values())
+            assert all(k in B[com[0]] for k in ("fin", "boeMale", "arr")) and N == 300, "conferma incompleta"
+            p60 = conta(lambda c: riv(c) and 0 <= c[0] < 60); boa = conta(lambda c: riv(c) and c[0] >= 60 and c[5] <= 40); dopo = conta(lambda c: riv(c) and c[0] >= 60)
+            pct("fra rivali, primi 60 s dopo il via", p60); pct("fra rivali, dopo i 60 s", dopo); pct("fra rivali entro 40 m da una boa, dopo i 60 s", boa); pct("boe sbagliate", lambda x: x["boeMale"]); arr = pct("arrivati", lambda x: x["arr"])[0]
+            fin = lambda G: (lambda K: sum(G[k]["fin"][i] for k, i in K) / len(K))([(k, i) for k in com for i in range(n) if B[k]["fin"][i] is not None and V[k]["fin"][i] is not None]); tf = 100 * (fin(V) / fin(B) - 1); print(f"  tempo d'arrivo, chi arriva in tutte e due: {tf:+.2f}%")
+            lt = sorted(100 * sum(sum(t is None or t > 30 for t in V[s, w]["taglio"]) - sum(t is None or t > 30 for t in B[s, w]["taglio"]) for s in q for w in {k[1] for k in com}) / (len(q) * N / len(semi) * n) for q in L)
+            reg = [reg[0], ("base con almeno 500 partenze oltre 30 s", nb >= 500), ("oltre 30 s almeno -3 punti, fascia sotto zero", tardi <= -3 and lt[974] < 0), ("fra rivali in tutto al piu' +5%", tut <= 5), ("primi 60 s: nessun peggioramento dimostrato, base almeno 50", su(p60)[0] <= 0 and su(p60)[2] >= 50),
+                   ("vicino alle boe: nessun peggioramento dimostrato, base almeno 50", su(boa)[0] <= 0 and su(boa)[2] >= 50), ("boe sbagliate: nessun peggioramento dimostrato", su(lambda x: x["boeMale"])[0] <= 0), ("arrivati non meno di -0,5%", arr >= -.5), ("arrivo al piu' +2%", tf <= 2),
+                   ("entro 15 s", e15 >= -1), ("anticipate", ant <= 1), ("pilota entro 15 s", p15 >= -3), ("contatti col pilota", pil <= 10), ("colpe del pilota", col <= 10), ("zig-zag", zz <= 10), ("scuffie", sc <= 10)]; [print("  " + ("ok       " if o else "NO       ") + q) for q, o in reg]
     g = "g" in v; w = "w" in v or "o" in v
     if reg is None:
         reg = ([("prima del via almeno -25%", pre <= -25), ("oltre 30 s al piu' +0,5", tardi <= .5)] if g else []) + ([("oltre 30 s almeno -3 punti", tardi <= -3), ("fra rivali in tutto al piu' +5%", tut <= 5)] if w else [])
