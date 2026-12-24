@@ -1,0 +1,18 @@
+deriva NESSUNA REGATA
+
+fiocco: 160 regate a coppie (gioco / patch), errori di pagina 0
+  strambate: 6530 / 6561  (+0.5%, fascia 95% da -1.8 a +2.6%)
+  strambate con boma oltre 45 gradi: 9 / 3  (-66.7%, fascia 95% da -100.0 a +0.0%)
+  strambate con sbandamento oltre 30 gradi: 18 / 18  (+0.0%, fascia 95% da -55.6 a +116.7%)
+  scuffie entro 5 s dalla strambata: 0 / 0
+  scuffie: 10 / 15  (+50.0%, fascia 95% da -10.0 a +180.0%)
+  contatti: 153 / 161  (+5.2%, fascia 95% da -15.2 a +31.1%)
+  contatti fra rivali: 87 / 99  (+13.8%, fascia 95% da -14.1 a +50.0%)
+  rivali arrivati: 800 / 798  (-0.2%, fascia 95% da -0.6 a +0.0%)
+  boe dal lato sbagliato: 4 / 19  (+375.0%, fascia 95% da -100.0 a +2600.0%)
+  secondi in poppa piena: 93701 / 95308  (+1.7%, fascia 95% da -3.5 a +7.4%)
+    di cui col boma sotto 45 gradi: 5149 / 5218  (+1.3%, fascia 95% da -1.1 a +3.6%)
+  6 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.05% (200 rivali); scuffie 0 / 0
+  10 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.25% (200 rivali); scuffie 0 / 0
+  14 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.08% (200 rivali); scuffie 0 / 0
+  18 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.88% (198 rivali); scuffie 10 / 15

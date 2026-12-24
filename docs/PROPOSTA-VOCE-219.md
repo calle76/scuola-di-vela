@@ -343,7 +343,7 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 | V5 | Deriva a 22 nodi e 75°: scuffia col boma a 29°; fiocco automatico a 22 nodi e 60° (6,9%) | dopo V1, che cambia la regolazione |
 | V6 | Fiocco regolato male: quanto rallenta; a 45° e 16 nodi il fiocco a 80° va 0,15 nodi più forte dell'automatico | serve una fonte sul fiocco da solo |
 | V7 | Poppa: fonte di J3 (randa e fiocco dallo stesso lato, 1,03); Fiocco più lento della Deriva | la 193 dice «letto da F214 fig. 10» (Tatano): rileggere la figura, poi decidere |
-| V8 | Mai provati: sotto 4 e sopra 22 nodi; farfalla col fiocco a mano; raffiche con le vele a mano; manovre | banco nuovo, attese prima. Le onde restano alla voce 88 |
+| V8 | Mai provati: sotto 4 e sopra 22 nodi; farfalla col fiocco a mano; raffiche con le vele a mano; manovre | §19: venti da 2 a 30 nodi e farfalla provati; restano raffiche col timone e manovre. Onde alla voce 88 |
 | V9 | Ripartenza in poppa con la randa a ferro (a 180° e 8 nodi non arriva a 2 nodi in 60 s) | manca una misura per gli ultimi 10° |
 
 ## 18. V2: la randa del Fiocco vicino al vento (24 dicembre 2026; insieme alla scotta automatica, 1.4.76)
@@ -358,4 +358,27 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 - Passano: J2 a 20°, bolina migliore uguale, Deriva identica al bit, virate (G3 20 su 20, minimo 2,96 → 3,06 nodi, tempo perso mediano 1,2 → 1,1 s), ferma a vele mollate come prima.
 - **Non passa «scuffie in virata non in aumento»:** con la scotta automatica 0 → 0 su 864, ma con **randa e fiocco tutti e due a ferro** in raffica il revisore trova 46 → 56 su 250 (13-20 nodi); col fiocco automatico no (3 → 3, 4 → 2, 1 → 0). Il mio banco lascava da solo e non poteva vederlo. Un angolo intermedio (14 o 16°) non aiuta. Si tiene 12°, perché è la forza misurata da F212, e si dichiara.
 - Rivali del Fiocco in raffica a 22 nodi: 143 → 151 scuffie su 264 virate, fino a 20 nodi pari. Da misurare in regata.
+- **Misura dei rivali, V2 da sola (giro 51657223783, 160 regate del Fiocco, semi 219481-520, `misura_v2.txt`): non passa.** Boe sbagliate **4 → 19** (limite: 8 in più); scuffie 10 → 15, contatti 153 → 161, fra rivali 87 → 99 (+13,8%, fascia −14/+50: da rifare); arrivo a 18 nodi +0,88%, oltre il limite di 0,5 (fascia −0,01/+1,71).
+- **Causa delle boe** (`boa_bloccata.py`): due rivali su 800, a 18 nodi, 11 e 7 giri in tondo sotto la boa di disimpegno, mai arrivati. È il difetto della 218, corretto nella 1.4.74 solo per 24 barche (`DIS218`): la vela nuova cambia soltanto chi ci capita. Acceso per tutto il Fiocco, le due regate finiscono (890 e 887 s), 0 boe sbagliate, le altre barche come prima.
+- **Regola della conferma, scritta prima** (V2 più il rimedio della boa, 320 regate nuove, semi 219521-600, stessi venti): valgono le soglie del §16 su queste regate; per contatti fra rivali e arrivo a 18 nodi vale il totale dei due giri. Nessun rivale che non arriva in più di oggi. Se non passa, V2 non entra e il rimedio della boa si misura da solo.
+
+## 19. V8: venti e casi mai provati (attese scritte prima di misurare, 24 dicembre 2026)
+
+Barca della patch 1.4.76, prua ferma. Le soglie sono attese nostre; fonti dirette non ne ho.
+
+| # | Attesa | Passa se |
+|---|---|---|
+| E1 | Vento debole, 2 e 3 nodi: la barca va in proporzione al vento | velocità divisa per il vento, contro quella a 6 nodi: fra 0,8 e 1,25, da 60 a 150° |
+| E2 | Vento forte, 24-30 nodi: niente numeri assurdi | fra 90 e 150° con le vele migliori la velocità non cala di oltre il 10% rispetto a 22 nodi e non supera 22 nodi; a 45° non cresce di oltre il 10% |
+| E3 | Vento forte: più si sale, più posizioni della randa fanno scuffiare | posizioni che scuffiano mai in calo di oltre 2 su 20 passando a un vento più forte |
+| E4 | Farfalla: la posizione della scotta del fiocco non conta (è sul tangone) | velocità uguale entro l'1% a 165-180° |
+| E5 | Raffica del 35% con le vele a mano ferme sul meglio: fino a 12 nodi di base non si scuffia | 0 scuffie |
+| E6 | Dove tenendo le vele ferme si scuffia, lascare la randa di 25° entro 1 s salva | almeno il 90% dei casi |
+| E7 | In raffica cazzare di 15° è peggio che stare fermi | scuffie non meno che tenendo ferme |
+
+**Esito** (`casi_mai_provati.txt`):
+- **Passano** E1 (2-3 nodi, le due barche), E3, E4, E5, E7; E2 nel Fiocco; E6 nel Fiocco, ma con 2 casi soli.
+- **E2 non passa nella Deriva:** a 90° e 30 nodi −16% rispetto a 22 nodi. Causa vista: le posizioni che andrebbero più forte scuffiano (13 su 20) e resta la randa molto aperta. Non si corregge: è quello che fa il vento troppo forte. A 45° la Deriva da 28 nodi quasi si ferma (2 nodi).
+- **E6 nella Deriva non è misurato:** 0 casi. A prua ferma una raffica del 35% non fa scuffiare nessuno fino a 20 nodi: in regata si scuffia perché la barca gira. Per provarlo serve il timone.
+- **Restano in V8:** raffiche a vele a mano **col timone**, orzate e poggiate. Il vento sopra i 25 nodi circa nel gioco non capita (prove fino a 15 nodi, raffiche forti fino a +65%).
 
