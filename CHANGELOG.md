@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.73 — Fiocco con 24 barche: chi parte in anticipo torna dietro la linea (voce 218, 24 dicembre 2026)
+
+Cambia solo l'allenamento del **Fiocco con 24 barche e guida «guardano tutte (prova)»**. Nasce dall'osservazione 192 di Ale: Verde partita in anticipo e mai rientrata, con gli avvisi del richiamo sempre accesi.
+
+- **Causa:** chi era oltre la linea e doveva cedere, se per tornare voleva l'altra mura, cercava le prue libere partendo dalla bolina stretta: si allontanava dalla linea finché aveva una barca accanto. Ora parte dalla sua rotta di ritorno, girata sulle mure che ha (`cede214`, `OCS218`). L'obbligo di cedere resta.
+- **Conferma** (giro Misura 51441557591, semi mai guardati 221401-221500, 300 regate, regole scritte prima): rivali dalla parte sbagliata oltre 30 s **193 → 45** (−76,7% [−83, −69]), oltre 60 s 82 → 6. Contatti fra rivali in tutto 765 → 758, col pilota 176 → 165, zig-zag +1,0%, scuffie 6 → 7, arrivo +0,04%.
+- **Non cambia:** i ritardi (oltre 30 s 16,4% → 16,1%, non dimostrato).
+- **Sgradito:** boe sbagliate 585 → 647 (+10,6%), non dimostrato [−12, +38], ma è la terza conferma di fila in cui salgono: è il prossimo lavoro. Contatti nei primi 60 s dopo il via 69 → 78, al limite [0, +29].
+- **Resta un angolo:** se accanto non c'è nessuna prua libera decide ancora la guida vecchia, che può tornare di bolina (visto dal revisore in una partenza forzata su due, per circa 1,7 s).
+- **Dichiarato:** nella Deriva a 24 barche non è misurato e resta tutto com'era.
+- **Collaudo:** A5 in `tests/collaudo_avanti.py`, che sulla 1.4.72 fallisce.
+
 ## 1.4.72 — Menù del Fiocco: le barche sono da 6 a 24 (23 dicembre 2026)
 
 - **Scritta corretta** (Ale): sotto «Regata contro i rivali» c'era ancora «Sei barche», ma dalla 1.4.64 se ne scelgono da 6 a 24. Solo testo, il gioco non cambia.

@@ -3,7 +3,7 @@
 #  A2 il freno: stesso caso a passo 1/30 s (computer lento): 0 sguardi, la gara va avanti
 #  A3 spenta dove non e' confermata: Deriva 24 «di oggi», Deriva 16 «tutte», Fiocco 24 «di oggi»: av218 resta null fino a 20 s dopo il via (passo 1/30 s: dove e' accesa av218 nasce subito, anche col freno, vedi A2)
 #  A4 (1.4.71) prima del via, 60 s di preparazione, passo 1/60 s, fino a 1 s prima del via: Fiocco 24 «tutte» almeno 5 sguardi; Deriva 24 «tutte» nessuno (li' parte 12 s dopo il via)
-#  A5 (1.4.73, oss. 192) chi e' oltre la linea e deve cedere torna indietro: 60 scene ferme (R.t = 40, b a 60 m oltre la linea sulle due mure, un'altra barca a 12-20 m che arriva di lato, le altre lontane), rotta voluta a 160 gradi dal vento
+#  A5 (1.4.73, oss. 192) chi e' oltre la linea e deve cedere non sceglie la bolina (che poi rientri lo dice la misura, §9.36): 60 scene ferme (R.t = 40, b a 60 m oltre la linea sulle due mure, un'altra barca a 12-20 m che arriva di lato, le altre lontane), rotta voluta a 160 gradi dal vento
 #     sull'altra mura. Si guarda la prua di cede214 dove decide lei (d214): Fiocco 24 «tutte», in anticipo: mai sotto 90 gradi dal vento; le stesse scene non in anticipo: qualcuna sotto 90 (se no la prova non distingue); Deriva: in anticipo e no, uguali. Almeno 10 scene decise
 # RADICE=cartella: collauda una copia del gioco (mutante: la 1.4.72 deve fallire A5)
 # Uso: python tests/collaudo_avanti.py [A1 A2 A3 A4 A5]   (BROWSER=firefox per Firefox)
