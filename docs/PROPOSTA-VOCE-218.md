@@ -409,3 +409,9 @@ Quattro agenti, senza vedersi: coordinamento di robot, regatante e giudice, vide
 - **Rimedio** (`u.patch`, solo Fiocco 24 «guardano tutte»): l'avvicinamento comincia fra −57 e −45 s, non per tutte a −45. `u`: prima chi è più vicino alla linea; `f`: prima chi è più lontano. I 12 s sono un'ipotesi nostra.
 - **Anteprima:** semi mai guardati 221701-221760, venti 6, 10 e 14, fino a 30 s dopo il via (180 partenze), `srqvckagiu` e `srqvckagif` contro `srqvckagi`.
 - **Passa se** (`leggi_via.py`): base di almeno 40 contatti fra −60 e −40 s; lì almeno −30%; prima del via almeno −10%; fra rivali in tutto non di più; oltre 30 s al più +0,5 punti; entro 15 s al più −1; anticipate al più +1; pilota entro 15 s al più −3; contatti e colpe del pilota al più +10%; zig-zag al più +10%; scuffie al più +5. Se passano tutte e due, quella con meno contatti prima del via. Poi conferma in regate intere su semi mai guardati.
+
+### 9.39 I due verdetti diversi della giuria (regate del 23 dicembre): casi sul filo
+- **Prova** (`verdetti_filo.py`, 375 riletture per contatto: vento da −2 a +2 gradi, una barca spostata fino a 10 cm, fine della scena anticipata fino a 0,2 s).
+- **Marrone-Nera** (2000, −40,29 s): in gara Marrone 15, riletta Nera 16. Il colpevole cambia per **5 cm**: 270 volte Nera 16, 105 Marrone 15.
+- **Rosa-Barca13** (2016, 0,41 s): in gara Rosa 15, riletta Barca13 15. Il colpevole cambia per **1 grado di vento**: 225 volte Barca13 15, 150 Rosa 12.
+- **Conclusione:** la differenza viene dagli arrotondamenti del file, non prova un errore della giuria; giuria non toccata. **Non spiegato:** «Rosa 15» non esce in nessuna rilettura (esce Rosa, ma per la 12).

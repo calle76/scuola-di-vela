@@ -53,3 +53,21 @@ Alla fine una tabella leggibile con i casi strani in cima e una risposta chiara:
 **Passano:** una sola regolazione migliore (A1), vele sbagliate che costano (A3: Deriva 32,5% in media, Fiocco 19,8%; la media della Deriva è alzata da casi in cui la barca va all'indietro, mediane 12-35%), tempo di risposta (A7: 6,4 e 5,1 s), andatura più veloce del Fiocco a 10-14 nodi (A8).
 
 **Prossimo passo, voce a parte:** 1 e 2 insieme (il fiocco di bolina), perché sono la stessa domanda: quanto spinge il fiocco in bolina, col vento debole e col vento forte; e perché in poppa il Fiocco è più lento. Prima le fonti, poi la proposta. Ogni ritocco cambia la barca e obbliga a rifare la tabella della rotta e le misure dei rivali: **dopo la 218**.
+
+## 6. Perché il fiocco si sente poco: la causa trovata (24 dicembre 2026)
+
+**Di bolina il fiocco del gioco spinge quanto la sua tela, e niente di più.** `sperimentale/voce-219/quota_fiocco.js`, motore vero, scotta migliore, fiocco automatico, contro il calcolo di WB-Sails per il 470 (F234):
+
+| 11,7 nodi (6 m/s), 42° dal vento | Gioco | F234 |
+| --- | --- | --- |
+| Vento apparente | 8,2 m/s a 27° | 8 m/s a 23° |
+| Spinta avanti, tutta | 21,7 kgf | 22,0 |
+| **Quota del fiocco** | **31%** | **48%** |
+| Forza di lato, tutta | 72,0 kgf | 84,0 |
+| Quota del fiocco | 31% | 34% |
+
+- **Il totale torna, la divisione no.** La randa gira il vento a favore del fiocco e il fiocco glielo toglie: nel motore le due vele sono sommate senza questo scambio, tarate sul totale.
+- **Nel gioco la quota è 31-32% da 6 a 12 nodi**, poi sale fino al 43% a 16 nodi, solo perché la randa si appiattisce.
+- **Spiega A6 e la somiglianza fra le due barche:** regolare male il fiocco costa poco, perché porta poco.
+- **Limiti:** F234 è un calcolo di chi vende vele, con un vento solo; l'angolo apparente è diverso di 4 gradi. Serve almeno un'altra fonte prima di toccare il motore.
+- **Rimedio possibile, da scrivere in una proposta:** spostare la spinta dalla randa al fiocco a **totale invariato** con le vele giuste. Così la velocità con le vele giuste, e quindi la tabella della rotta e i rivali, cambierebbe poco, ma sbagliare il fiocco si sentirebbe. Non risolve da solo B1 (Fiocco lento con poco vento): lì è il totale che manca.

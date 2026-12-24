@@ -206,5 +206,5 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 - 20261223-1953: OGGI DIVERSO 20261223-1953 v1.4.69 t= -22.13 Barca15-Barca22: registrato Barca22 16 | oggi Barca22 15
 - 20261223-1953: OGGI DIVERSO 20261223-1953 v1.4.69 t=   6.19 Blu-Barca14: registrato Blu 11 | oggi Blu 12
 - 20261223-1953: OGGI DIVERSO 20261223-1953 v1.4.69 t=  21.94 Arancio-Barca18: registrato Arancio 11 | oggi Arancio 12
-- 20261223-2000: OGGI DIVERSO 20261223-2000 v1.4.69 t= -40.29 Marrone-Nera: registrato Marrone 15 | oggi Nera 16
-- 20261223-2016: OGGI DIVERSO 20261223-2016 v1.4.69 t=   0.41 Rosa-Barca13: registrato Rosa 15 | oggi Barca13 15
+- 20261223-2000: OGGI DIVERSO 20261223-2000 v1.4.69 t= -40.29 Marrone-Nera: registrato Marrone 15 | oggi Nera 16. **Guardato il 24 dic: caso sul filo.** Affiancate quasi di prua, il lato cambia segno negli ultimi 2 s; con 5 cm di spostamento la rilettura dà il verdetto della gara (`verdetti_filo.py`: 72% Nera 16, 28% Marrone 15 su 375). Nessun difetto dimostrato.
+- 20261223-2016: OGGI DIVERSO 20261223-2016 v1.4.69 t=   0.41 Rosa-Barca13: registrato Rosa 15 | oggi Barca13 15. **Guardato il 24 dic: caso sul filo.** Rosa arriva da dietro, veloce il doppio, girando; con 1° di vento in più la colpa torna a Rosa (60% Barca13 15, 40% Rosa 12 su 375). **Non spiegato:** la regola 15 a carico di Rosa, come in gara, non esce mai nella rilettura.
