@@ -1,0 +1,34 @@
+
+deriva: 160 regate a coppie (gioco / patch), errori di pagina 0
+  strambate: 4407 / 4365  (-1.0%, fascia 95% da -4.6 a +2.7%)
+  strambate con boma oltre 45 gradi: 0 / 2
+  strambate con sbandamento oltre 30 gradi: 121 / 118  (-2.5%, fascia 95% da -18.0 a +18.1%)
+  scuffie entro 5 s dalla strambata: 0 / 2
+  scuffie: 288 / 255  (-11.5%, fascia 95% da -23.7 a +2.1%)
+  contatti: 235 / 275  (+17.0%, fascia 95% da -2.3 a +39.3%)
+  contatti fra rivali: 171 / 175  (+2.3%, fascia 95% da -16.6 a +25.2%)
+  rivali arrivati: 768 / 765  (-0.4%, fascia 95% da -1.4 a +0.5%)
+  boe dal lato sbagliato: 4 / 9  (+125.0%, fascia 95% da -55.6 a +1100.0%)
+  secondi in poppa piena: 183991 / 185108  (+0.6%, fascia 95% da -1.7 a +3.1%)
+    di cui col boma sotto 45 gradi: 4032 / 4013  (-0.5%, fascia 95% da -4.8 a +3.9%)
+  6 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.38% (200 rivali); scuffie 0 / 0
+  10 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana -0.23% (200 rivali); scuffie 0 / 0
+  14 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.44% (200 rivali); scuffie 11 / 5
+  18 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +1.04% (161 rivali); scuffie 277 / 250
+
+fiocco: 160 regate a coppie (gioco / patch), errori di pagina 0
+  strambate: 6627 / 6754  (+1.9%, fascia 95% da -0.4 a +4.4%)
+  strambate con boma oltre 45 gradi: 5 / 1  (-80.0%, fascia 95% da -100.0 a +0.0%)
+  strambate con sbandamento oltre 30 gradi: 38 / 18  (-52.6%, fascia 95% da -73.3 a -20.7%)
+  scuffie entro 5 s dalla strambata: 0 / 0
+  scuffie: 10 / 5  (-50.0%, fascia 95% da -90.9 a +55.6%)
+  contatti: 152 / 175  (+15.1%, fascia 95% da -5.8 a +40.9%)
+  contatti fra rivali: 97 / 104  (+7.2%, fascia 95% da -20.7 a +44.2%)
+  rivali arrivati: 800 / 800  (+0.0%, fascia 95% da +0.0 a +0.0%)
+  boe dal lato sbagliato: 6 / 5  (-16.7%, fascia 95% da -90.0 a +600.0%)
+  secondi in poppa piena: 99321 / 98644  (-0.7%, fascia 95% da -5.4 a +4.7%)
+    di cui col boma sotto 45 gradi: 5252 / 5403  (+2.9%, fascia 95% da +0.2 a +5.4%)
+  6 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +1.16% (200 rivali); scuffie 0 / 0
+  10 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana -0.35% (200 rivali); scuffie 0 / 0
+  14 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana -0.09% (200 rivali); scuffie 0 / 0
+  18 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana -0.40% (200 rivali); scuffie 10 / 5

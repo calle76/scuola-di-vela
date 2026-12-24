@@ -325,13 +325,18 @@ Oltre 20° si torna a perdere (a 21,5° quasi sempre peggio). Scuffie con raffic
 - **Limiti trovati dal revisore:** nei tornei l'errore dei rivali arriva a 9°, non a 6; fra 90 e 135° circa il 30% dei principianti diventa più lento (42% nel Fiocco a 90°).
 - **Soglie per i rivali, scritte prima di misurare** (160 regate a coppie per barca, 6 barche, 6-10-14-18 nodi, semi mai usati): scuffie, contatti, boe sbagliate e strambate a boma aperto **non passano** se la fascia al 95% sta tutta sopra lo zero. Se l'aumento è oltre il 10% ma la fascia tocca lo zero, si rifà su altrettante regate nuove e **vale il totale**: non passa se nel totale resta oltre il 10%. Dove i casi sono meno di 30 vale il numero: al più 8 in più. Tempo d'arrivo mediano: non più lento dello 0,5% a nessun vento, e nel complesso più svelto (se no non serve).
 
+**Esito di V1 (24 dicembre, sera; giri Misura 51652732555 e 51654692297, 360 regate a coppie per barca; `misura_v1.txt`, `misura_v1b.txt`):**
+- **Rivali: non passa, restano a 17°.** Tempo d'arrivo in tutto −0,10% (Deriva, fascia −0,38/+0,20) e −0,01% (Fiocco): nessun guadagno. Deriva a 18 nodi +1,04%, oltre il limite. Contatti 544 → 567 e 347 → 358, scuffie 297 → 260 e 10 → 5, boe sbagliate 8 → 13 e 11 → 14: dentro. Perché: l'errore dei rivali va nei due versi e nei percorsi a bastone il traverso si usa poco.
+- **Errore di Claude:** il primo giro è partito coi venti sbagliati (6-14 invece di 6-10-14-18); rifatto coi venti scritti su semi nuovi.
+- **Scotta automatica: si corregge,** perché non ha un errore suo: +3,7% di media nella Deriva e +2,2% nel Fiocco fra 60 e 135°, mai più lenta di oltre lo 0,1%.
+
 ## 17. Elenco da chiudere: vele e venti (Ale, 24 dicembre 2026: «sessioni solo per aggiustare queste vele e venti»)
 
 Si prende la prima riga aperta; una versione per ogni cambio della barca o della guida, soglie scritte prima. Ordine di Claude: prima ciò che è già misurato, poi ciò che cambia la barca, poi ciò che manca di misura.
 
 | # | Cosa | Stato |
 |---|---|---|
-| V1 | Randa di rivali e scotta automatica 3° troppo aperta | §16, soglie pronte |
+| V1 | Randa di rivali e scotta automatica 3° troppo aperta | automatica nella 1.4.76; rivali: provato, non serve (§16) |
 | V2 | Randa del Fiocco spenta fra 19 e 26° apparenti invece di 12-19 (F212) | §18, soglie pronte; la bolina migliore non si sposta |
 | V3 | Vicino all'angolo morto la vela si spegne di colpo (0,37 in un grado a 24°) | insieme a V2, stessa zona |
 | V4 | Vela tutta mollata al traverso: spinge 0,12 | fonti F109 e F131 |
@@ -341,10 +346,16 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 | V8 | Mai provati: sotto 4 e sopra 22 nodi; farfalla col fiocco a mano; raffiche con le vele a mano; manovre | banco nuovo, attese prima. Le onde restano alla voce 88 |
 | V9 | Ripartenza in poppa con la randa a ferro (a 180° e 8 nodi non arriva a 2 nodi in 60 s) | manca una misura per gli ultimi 10° |
 
-## 18. V2: la randa del Fiocco vicino al vento (proposta, 24 dicembre 2026; via già dato, versione a parte dopo V1)
+## 18. V2: la randa del Fiocco vicino al vento (24 dicembre 2026; insieme alla scotta automatica, 1.4.76)
 
 - **Causa:** `V84.a1 = 19` è uno solo per le due barche; il Fiocco ha già il suo angolo morto (`luffA0` 12°) ma vale solo per il fiocco. La randa resta spenta fino a 19° e porta del tutto a 26.
 - **Banco** (`randa_angolo_morto.txt`, visto prima di scrivere le soglie): con 12-19° la forza a 20° apparenti va da 0,00/0,43 a **0,23/1,24** (spinta/lato; F212 0,19/1,25); a 25-40° cambia al più 0,05. La bolina migliore da 3 a 10 m/s è identica: sta a 26-34° apparenti.
 - **Modifica:** `a1` e `w1` presi dalla barca (Fiocco 12 e 7), Deriva invariata al bit.
 - **Soglie:** J2 a 20° entro 0,10 e 0,15; bolina migliore entro 0,02 nodi; Deriva identica (`impronta1b`, `polare`); virate del Fiocco: velocità minima e tempo nella fascia dei banchi della 200, scuffie in virata non in aumento (stesso banco, raffiche a 16-22 nodi); barca ferma a 45° con le vele mollate: non va avanti; rivali: come §16.
 - **Rischi:** virando le vele si riempiono prima, più sbandamento all'uscita; chi stringe troppo perde meno di oggi, quindi l'errore «troppo stretto» si sente meno; filetti e testo «sgonfia» già a 12° (`luffBarca`), ora coerenti.
+
+**Banchi e revisione di V2 (24 dicembre, sera; codice ancora in una copia):**
+- Passano: J2 a 20°, bolina migliore uguale, Deriva identica al bit, virate (G3 20 su 20, minimo 2,96 → 3,06 nodi, tempo perso mediano 1,2 → 1,1 s), ferma a vele mollate come prima.
+- **Non passa «scuffie in virata non in aumento»:** con la scotta automatica 0 → 0 su 864, ma con **randa e fiocco tutti e due a ferro** in raffica il revisore trova 46 → 56 su 250 (13-20 nodi); col fiocco automatico no (3 → 3, 4 → 2, 1 → 0). Il mio banco lascava da solo e non poteva vederlo. Un angolo intermedio (14 o 16°) non aiuta. Si tiene 12°, perché è la forza misurata da F212, e si dichiara.
+- Rivali del Fiocco in raffica a 22 nodi: 143 → 151 scuffie su 264 virate, fino a 20 nodi pari. Da misurare in regata.
+
