@@ -1,5 +1,7 @@
 // Voce 219 §12: carica il motore vero (js/motore.js + js/fiocco.js, mai modificati) e, se chiesto, una copia in memoria con una modifica: la vela di riferimento o un errore messo apposta.
 const fs = require("fs"), path = require("path"), J = n => fs.readFileSync(path.join(__dirname, "../../js", n), "utf8");
+/* dalla 1.4.75 il gioco ha la vela nuova: lo studio (§13) e i riferimenti partono dalla 1.4.74, presa da git */
+const VECCHIO = require("child_process").execFileSync("git", ["show", "v1.4.74:js/motore.js"], { cwd: __dirname, encoding: "utf8", maxBuffer: 1e8 });
 const cambia = (s, a, b) => { if (s.split(a).length !== 2) throw new Error("testo da cambiare non trovato una volta sola: " + a); return s.replace(a, () => b); };
 /* Vela di riferimento. Coefficienti sulla tela del gioco (7,92 m2). Fino a 20 gradi d'incidenza quella del gioco; da 30 F214 fig. 16 e fig. 9 (letture a occhio).
    IPOTESI nostre: incidenza dei punti di fig. 9 = angolo della forza + inclinazione, che cala da 8 gradi (misurata a 40) a 4 (F124 a 90 e oltre); fra 20 e 30 gradi passaggio liscio;
@@ -33,9 +35,9 @@ const ERRORI = { /* si applicano sopra la vela di riferimento, che passa piu' co
   "farfalla con forza doppia": [no, f => cambia(f, "FK: 1.064", "FK: 2.128")],
   "fiocco che frena quando porta": [no, f => cambia(f, "return { L: qj * cl * lf * o,", "return { L: -qj * cl * lf * o,")],
 };
-const VARIANTI = { gioco: [no, no], riferimento: [m => conRif(m), no], riferimento214: [m => conRif(m, RIF2), no] };
+const VARIANTI = { gioco: [no, no], nuovo: [no, no], riferimento: [m => conRif(m), no], riferimento214: [m => conRif(m, RIF2), no] };
 const SUL_GIOCO = ["fiocco in stallo senza resistenza", "farfalla con forza doppia", "fiocco che frena quando porta"]; /* errori del fiocco: sopra il gioco, dove J3 passa */
 for (const k in ERRORI) VARIANTI[k] = [m => ERRORI[k][0](SUL_GIOCO.includes(k) ? m : conRif(m)), ERRORI[k][1]];
 function carica(nome = "gioco"){ const V = VARIANTI[nome]; if (!V) throw new Error("variante sconosciuta: " + nome);
-  return new Function(V[0](J("motore.js")) + "\n" + V[1](J("fiocco.js")) + "\nreturn { passoBarca, fioccoAuto, forzaFiocco, BOAT, FIOCCO, V84, cnPiastra };")(); }
+  return new Function(V[0](nome === "nuovo" ? J("motore.js") : VECCHIO) + "\n" + V[1](J("fiocco.js")) + "\nreturn { passoBarca, fioccoAuto, forzaFiocco, BOAT, FIOCCO, V84, cnPiastra };")(); }
 module.exports = { carica, VARIANTI, ERRORI, SUL_GIOCO };
