@@ -392,3 +392,9 @@ Barca della patch 1.4.76, prua ferma. Le soglie sono attese nostre; fonti dirett
 - **Realismo:** lascare man mano che la barca sbanda è quello che le lezioni già insegnano. Soglia e quantità sono numeri nostri.
 - **Misura:** stessi semi mai usati (219601-640), 160 regate per barca, 6-10-14-18 nodi. Versione A: 1.4.75 più lasco e rimedio della boa, due barche. Versione B: A più V2, solo Fiocco.
 - **Soglie, scritte prima.** A contro il gioco: scuffie della Deriva almeno −30%, del Fiocco non in aumento; contatti, boe sbagliate e strambate a boma aperto con la regola del §16; arrivo mediano non più lento dello 0,5% a 6, 10 e 14 nodi e dell'1% a 18. B contro A: scuffie e boe sbagliate al più 8 in più, contatti con la regola del §16, arrivo entro lo 0,5% a ogni vento (V2 corregge una forza: non deve far arrivare prima). Chi non passa non entra; si rifà una volta sola, dove il §16 lo prevede.
+
+**Primo esito (giri 51663200096 e 51663218238, `misura_v10.txt`):**
+- **A, Fiocco: passa tutto.** Scuffie 6 → 0, contatti 174 → 153, boe sbagliate 15 → 8.
+- **A, Deriva:** scuffie **284 → 77** (−73%), arrivati 753 → 799 su 800, arrivo a 18 nodi −1,64%, boe sbagliate 35 → 34. **Contatti fra rivali 164 → 192 (+17,1%, fascia −2,7/+42,7): da rifare** su 160 regate nuove (semi 219641-680), vale il totale. In tutto i contatti sono 272 → 288.
+- **B contro A (V2): non passa.** Arrivo a 18 nodi +0,68% (limite 0,5; nei due giri prima +0,88 e +0,27). Scuffie 0 → 2 e boe 8 → 9 dentro il limite; contatti fra rivali 85 → 96. **V2 resta fuori dalla 1.4.76.** Rigirata insieme alla conferma solo per avere più dati.
+
