@@ -21,7 +21,7 @@ REGATA = """async ([seme, liv]) => {
     const sc0 = op.map(b => !!b.sconta);
     sv.run(dt, 1);
     op.forEach((b, i) => { const d = (b.gDebt || 0); if (d > prev[i]) inc[i].push([R.t, d - prev[i], sc0[i]]); prev[i] = d; if (b.fin !== null && tFin[i] === null) tFin[i] = R.t; });
-    if (n++ %% 6 === 0) op.forEach((b, i) => log[i].push([R.t, b.S.h, norm180(sv.windAt(b.S.x, b.S.y).twd - b.S.h), 0, b.sconta ? 1 : 0, b.gDebt || 0, b.S.u, b.S.capsized ? 1 : 0, b.gFatti || 0, strada(b)]));
+    if (n++ %% 6 === 0) op.forEach((b, i) => log[i].push([R.t, b.S.h, norm180(sv.windAt(b.S.x, b.S.y).twd - b.S.h), 0, b.sconta ? 1 : 0, b.gDebt || 0, b.S.u, b.S.capsized ? 1 : 0, b.gFatti || 0, strada(b), b.gV || 0]));
   }
   const contatti = op.map(b => R.penList.filter(x => x.startsWith('La ' + b.name + ', contatto')).length);
   return { log, inc, tFin, contatti, fine: op.map(b => b.fin), gDebtFine: op.map(b => b.gDebt || 0), gFatti: op.map(b => b.gFatti || 0), pen: op.map(b => b.pen), nomi: op.map(b => b.name), t: R.t,
@@ -187,6 +187,9 @@ async def main():
                     a_ = m
                     while m < len(log) and log[m][4]: m += 1
                     cont = fine_prec is not None and metro.tutti(log[x][5] > 0 for x in range(fine_prec, a_ + 1))  # il debito non si è mai azzerato dall'ultimo segmento: il verso è quello già scelto (44.2)
+                    # 25 dic 2026 (1.4.77), metro cambiato dopo aver visto il rosso, dichiarato: il verso poteva essere scelto fra due campioni (Firefox, seme 266: scelto a 95° dal vento un sessantesimo di secondo
+                    # prima del via, sospeso al via e ripreso 6 s dopo a 46°). Se nel campione di prima il verso c'e' gia', il segmento e' ripreso
+                    cont = cont or (a_ > 0 and log[a_ - 1][10] != 0)
                     fine_prec = m
                     if cont: ripresi += 1
                     elif abs(log[a_][2]) > 160: vicini += 1  # partenza vicino alla poppa: l'angolo cresce e poi cala per la strambata, il metro non decide

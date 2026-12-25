@@ -6,6 +6,21 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.77 — Il colpo del boma vale anche per i rivali (voce 219, 25 dicembre 2026)
+
+Trovato da un dubbio di Ale («le scuffie non ci sono con la strambata?»). Proposta, soglie ed esito: `docs/PROPOSTA-VOCE-219.md` §21.
+
+- **Causa:** il colpo del boma nella strambata violenta stava solo nel codice del giocatore: un rivale che strambava a vela aperta a 14 nodi sbandava di 1°, il giocatore scuffiava sempre.
+- **Rimedio:** una funzione sola per tutti (`colpoBoma`); per i rivali la forza è quella media, senza caso.
+- **Giri di penalità:** i rivali li facevano strambando a vela aperta. Col colpo si rovesciavano di continuo (scuffie in gara 33 → almeno 367 in 80 regate). Ora cazzano prima, come nel resto della regata: due giri durano 1-2 s in più.
+- **Deriva, boa di disimpegno:** il rimedio delle versioni 1.4.74 e 1.4.76 vale anche qui: un rivale poteva girare in tondo sotto la boa senza arrivare.
+- **Esito** (giri Misura 51706688156 e 51706703029; Deriva, 6 barche, 320 regate, semi 219801-840): scuffie in gara 79 → 71, boe sbagliate 30 → 9, strambate a boma aperto 426 → 4, contatti fra rivali 320 → 325, arrivi uguali. Fiocco (giri 51703989523 e 51704005647, 240 regate): scuffie in gara 0 → 0, strambate a boma aperto 141 → 5.
+- **Sgradito:** nelle regate coi giri le boe sbagliate della Deriva sono 2 → 5: la riga scritta prima («non in aumento») presa alla lettera non passa.
+- **Trovato, ancora aperto:** i rivali muovono la scotta molto più in fretta del giocatore (V13).
+- **Collaudi** (giro completo 51706717821): riferimento al bit portato alla 1.4.77 per i quattro cambiati (`allenamento_flotta`, `coach`, `freccia`, `storico_rivali`); gli altri quattro sono uguali al bit e restano alla 1.4.76. `momenti` conferma fra i noti: sui suoi 40 semi «manovra» vince 29 volte (limite 28), ma su 80 regate nuove 31 su 79. `sei_barche` N2 da 7 a 5 regate con un contatto subito dopo la nascita. L'elenco noto di `pilota_lezioni` era rimasto alla 1.4.75: aggiornato, le lezioni sono identiche alla 1.4.76.
+- **`giri_avversari` G12, metro cambiato e dichiarato:** in Firefox un giro su 153 sembrava partito dal verso sbagliato (seme 266). Rifatto passo per passo: il rivale aveva scelto il verso giusto un sessantesimo di secondo prima del via, fra due campioni del collaudo. Ora un giro col verso già scelto conta fra quelli ripresi; tolto il vecchio caso noto di Firefox.
+- **Strumento nuovo, fuori dal gioco:** la mappa delle manovre (`sperimentale/manovre/`, proposta §22).
+
 ## 1.4.76 — I rivali lascano prima, la scotta automatica è più precisa (voce 219, 24 dicembre 2026)
 
 Cambiano **i rivali di tutte e due le barche** quando sbandano e **la scotta automatica** dal traverso in poi. La vela è quella della 1.4.75. Proposta, soglie ed esito: `docs/PROPOSTA-VOCE-219.md` §16-20.

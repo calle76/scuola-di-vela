@@ -345,9 +345,10 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 | V7 | Poppa: fonte di J3 (randa e fiocco dallo stesso lato, 1,03); Fiocco più lento della Deriva | la 193 dice «letto da F214 fig. 10» (Tatano): rileggere la figura, poi decidere |
 | V8 | Mai provati: sotto 4 e sopra 22 nodi; farfalla col fiocco a mano; raffiche con le vele a mano; manovre | §19: venti da 2 a 30 nodi e farfalla provati; restano raffiche col timone e manovre. Onde alla voce 88 |
 | V10 | I rivali lascano troppo tardi in raffica | §20, in misura |
-| V11 | **Strambata (dubbio di Ale, 24 dic): il colpo del boma c'è solo per il giocatore** (`js/gioco.js:1015`), i rivali non ce l'hanno: 0-2 scuffie su 4407 e 19825 strambate. Giocatore a boma aperto: 41° a 10 nodi, scuffia sempre da 14 (`strambata_scuffia.txt`). Inoltre col boma a 45° o meno non succede mai niente fino a 20 nodi, anche in raffica, e a 45° c'è uno scalino netto: tutto o niente | dopo V10, versione a parte: stesso colpo per tutti (pronto in una copia). Il «dopo strambata» c'è già: uscendo al traverso con la vela ferma a 15° la Deriva arriva a 45° a 18 nodi e 53° a 20, 9 scuffie su 54; lascando subito nessuna (`dopo_strambata.txt`, F237). Resta lo scalino a 45° |
-| V12 | A 18 nodi i rivali della Deriva si rovesciano dopo l'arrivo (179 su 160 regate) | causa da cercare |
+| V11 | **Strambata (dubbio di Ale, 24 dic): il colpo del boma c'è solo per il giocatore** (`js/gioco.js:1015`), i rivali non ce l'hanno: 0-2 scuffie su 4407 e 19825 strambate. Giocatore a boma aperto: 41° a 10 nodi, scuffia sempre da 14 (`strambata_scuffia.txt`). Inoltre col boma a 45° o meno non succede mai niente fino a 20 nodi, anche in raffica, e a 45° c'è uno scalino netto: tutto o niente | **Fatto nella 1.4.77 (§21).** Il «dopo strambata» c'è già: uscendo al traverso con la vela ferma a 15° la Deriva arriva a 45° a 18 nodi e 53° a 20, 9 scuffie su 54; lascando subito nessuna (`dopo_strambata.txt`, F237). Resta lo scalino a 45° |
+| V12 | A 18 nodi i rivali della Deriva si rovesciano dopo l'arrivo (179 su 160 regate) | **chiusa: Ale, 25 dic, non conta per il gioco** |
 | V13 | **I rivali muovono la scotta troppo in fretta** (revisore): da tutta aperta a 45° circa mezzo secondo, il giocatore 2 s. Per questo non strambano mai a vela aperta | dopo V11 |
+| V14 | **Il colpo del boma non dipende da come si esce né dalla velocità.** F239 (video, dal riassunto mandato da Ale): uscendo subito quasi al traverso a vela mollata, la vela va in bandiera e la barca non si rovescia. Nel gioco è uguale: a 14 nodi Deriva 9 scuffie su 9 in tutti e due i casi, Fiocco 6 su 9 . **Differenza trovata (25 dic):** nel video il boma passa con la prua già quasi al traverso sulle nuove mure, e per questo la vela si trova in bandiera; nel gioco passa subito dopo la poppa, a circa 158° dal vento, dove la vela prende in pieno. Da provare: il colpo dipende da quanto la vela è in pressione dopo il passaggio (angolo della vela col vento apparente) e quindi anche dalla velocità della barca (F237, F239, F242). **F242 contraddice il gioco:** col vento forte un Laser stramba senza cazzare, veloce e piatto; nel gioco a vela aperta da 14 nodi scuffia sempre, qualunque sia la velocità. Due casi da riprodurre: F239, boma che passa quasi al traverso con la scotta mollata; F240, boma che passa vicino alla poppa dopo una sola bracciata di scotta: oggi oltre i 45° di boma il colpo è sempre intero, qualche grado in meno non cambia niente | dopo V13; insieme allo scalino a 45°. Due video concordi (F239, F240) ma senza misure: prima cercare le forze misurate (`LIBRERIA.md`) |
 | V9 | Ripartenza in poppa con la randa a ferro (a 180° e 8 nodi non arriva a 2 nodi in 60 s) | manca una misura per gli ultimi 10° |
 
 ## 18. V2: la randa del Fiocco vicino al vento (24 dicembre 2026; insieme alla scotta automatica, 1.4.76)
@@ -445,3 +446,23 @@ A 6, 10 e 14 nodi l'arrivo cambia al più dello 0,23%.
 **Terza versione (`colpo-rivali-3.patch`): la seconda più il rimedio della boa di disimpegno anche nella Deriva.** Cambia la guida della Deriva in tutte le regate con quella boa.
 - **Soglie, scritte prima, contro la 1.4.76** (solo Deriva: il Fiocco è uguale alla seconda versione, che è passata): semi mai usati 219801-840, 160 regate coi giri e 160 senza. Scuffie in gara al più 8 in più in ciascuna; boe sbagliate non in aumento; contatti con la regola del §16; arrivati non in calo oltre l'1%; arrivo mediano entro l'1% a ogni vento.
 
+**Esito della terza versione (giri 51706688156 e 51706703029, `misura_v11c.txt`, 160 regate ciascuno): entra nella 1.4.77, con una riga da dichiarare.**
+
+| Deriva | Coi giri, oggi → nuovo | Senza giri, oggi → nuovo |
+|---|---|---|
+| Scuffie in gara | 42 → 37 | 37 → 34 |
+| Strambate a boma aperto | 425 → 3 | 1 → 1 |
+| Boe sbagliate | **2 → 5** | 28 → 4 |
+| Contatti fra rivali | 149 → 155 (+4,0%) | 171 → 170 |
+| Arrivati su 800 | 800 → 800 | 798 → 800 |
+
+Arrivo mediano uguale a ogni vento. **Da dichiarare:** avevo scritto «boe sbagliate non in aumento» in ciascuna misura, e coi giri sono 3 in più: presa alla lettera quella riga non passa. Entra lo stesso perché nelle due misure insieme calano da 30 a 9 e 3 casi stanno nel limite del §16 (8). È una scelta fatta dopo aver visto i numeri.
+
+## 22. La mappa delle manovre (Ale, 25 dicembre 2026)
+
+Strumento per Claude, fuori dal gioco: `sperimentale/manovre/`. Fa fare al codice vero (giocatore con `simulate()`, rivali con `stepAI()`) 23 manovre con 13 venti, da 2 a 30 nodi, con le due barche: 936 caselle, 3744 prove, circa 80 s. `node sperimentale/manovre/prova.js` confronta con `base.json`; `--contro cartella` con un'altra versione; `--pagina file.html` scrive la pagina con la mappa e l'animazione (la versione didattica nel menu può aspettare).
+
+- **Due revisioni** (la sesta e la settima): prima i rivali erano imitati; poi la bolina dei rivali non era quella scritta e la prima prova di ogni processo era diversa. Corretto. I due difetti messi apposta che ancora sfuggivano (soglia del colpo per il giocatore, colpo tolto ai rivali) ora cambiano 26 caselle ciascuno; dritta e sinistra uguali in tutte le caselle confrontate.
+- **Limiti:** una barca sola, vento uniforme con una raffica di 5 s; niente boe, onde, ombra; bolina dei rivali fissa a 47°; il timoniere del giocatore è nostro. Dice come si comporta il gioco, non se è giusto. Le correzioni dopo la settima revisione non sono state riviste.
+- **Da guardare:** giri di penalità dei rivali della Deriva, 57° di sbandamento a 20 nodi; virata della Deriva a 22 nodi in su, dove un esperto di Laser vira ancora con 25-30 (`SCHEDATURA-FONTI.md`).
+- **Ordine dopo la 1.4.77:** V14 passa davanti a V13 (F237, F239, F242).

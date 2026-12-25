@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.76"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.77"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -996,6 +996,8 @@
   // ======================================================================
   // SIMULAZIONE
   // ======================================================================
+  /* 1.4.77 (voce 219, V11): il colpo del boma in strambata, uno solo per giocatore e rivali (js/regate.js); prima i rivali non l'avevano. k: quanto forte, a caso per il giocatore, 1,05 (la media) per i rivali */
+  function colpoBoma(s, tws, k){ s.u *= 0.55; s.heelRate += GYBE_KICK * D2R * Math.pow(tws / (15 / KN), 1.6) * k; }
   let GYBE_KICK = 260; // gradi/s: circa 19° di sbandamento con 6 nodi, 45° con 10, scuffia con 15
   // 1.3.7: solo con #collaudo, ogni messaggio scritto si annota (al più gli ultimi 200): i collaudi non dipendono più dal guardare lo schermo a intervalli
   // (collaudo_registro in Firefox su GitHub: due volte su tre giri un «Contatto!» coperto da un altro messaggio prima di essere visto, voce 35)
@@ -1012,7 +1014,7 @@
     if (!passaBoma){ S.tacks++; S.boomRate = 3; toast("Virata: ora " + mure); }
     else {
       const sheetMax = BOAT.minBoom + ctl.sheet * (BOAT.maxBoom - BOAT.minBoom);
-      if (sheetMax > 45){ S.gybesV++; regAdd("gybesV"); S.gybeAt = simTime; S.u *= 0.55; S.heelRate += GYBE_KICK * D2R * Math.pow(local.tws / (15 / KN), 1.6) * (0.85 + Math.random() * 0.4); // colpo del boma in gradi/s (il motore usa radianti/s); più vento, colpo più forte
+      if (sheetMax > 45){ S.gybesV++; regAdd("gybesV"); S.gybeAt = simTime; colpoBoma(S, local.tws, 0.85 + Math.random() * 0.4); // colpo del boma in gradi/s (il motore usa radianti/s); più vento, colpo più forte
         S.shake = 0.5; S.boomRate = 22; toast("Strambata violenta!"); }
       else { S.gybesC++; S.boomRate = 8; toast("Strambata: ora " + mure); }
     }

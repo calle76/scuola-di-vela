@@ -393,9 +393,9 @@
       if (diretto){ b.rp = 1; b.diretto = true; }
       if (b.diretto && (b.rp !== 1 || wx < -3)) b.diretto = false;
       if (b.diretto){ const hh = (windOf(b) - b.ai.up - 3) * D2R; return { x: b.S.x + 30 * Math.sin(hh), y: b.S.y - 30 * Math.cos(hh), kind: "mark" }; } // la bolina col vento del posto
-      /* 1.4.74 (voce 218 §9.37), dalla 1.4.76 tutto il Fiocco: alla boa di disimpegno chi e' finito sotto, e di li' risalendo la lascerebbe dalla parte sbagliata, va prima a destra
+      /* 1.4.74 (voce 218 §9.37), dalla 1.4.76 tutto il Fiocco, dalla 1.4.77 anche la Deriva: alla boa di disimpegno chi e' finito sotto, e di li' risalendo la lascerebbe dalla parte sbagliata, va prima a destra
          finche' con un bordo solo passa sopra la boa; prima puntava subito il punto sopra, controvento, e girava in tondo passando a sinistra */
-      const dis = DIS218 && due && R.dis && b.S.fiocco, dx1 = wx - mx, dy1 = wy - my, tD = dis ? Math.tan((b.ai.up + 5) * D2R) : 0; /* 5 gradi: scarroccio e margine, ipotesi nostra */
+      const dis = DIS218 && due && R.dis, dx1 = wx - mx, dy1 = wy - my, tD = dis ? Math.tan((b.ai.up + 5) * D2R) : 0; /* 5 gradi: scarroccio e margine, ipotesi nostra */
       if (dis) P[2] = dx1 < 0 && dy1 < 5 ? [mx - 6, my + 12] : [mx + 15 * tD + 3, my + 8]; /* da sinistra e non ancora sotto: prima si scende, se no si passa sopra la boa nel verso sbagliato (revisore); 15 m: 8 sotto piu' 7 sopra la boa, a destra resta lontano dalla boa di bolina (50 m) */
       if (sopraDaSinistra || (dis && !b.rp && dx1 < (dy1 > 0 ? (dy1 + 2) * tD : dy1 > -3 ? 0 : -1e9))) b.rp = 2;
       else if (!b.rp && (near(0, 4) || sopra || sulBordo)) b.rp = 1;
@@ -701,8 +701,8 @@
     if (b.aggiraT > R.t){ const cand = [b.aggiraN + 90, b.aggiraN - 90, b.aggiraN].filter(h => Math.abs(norm180(twd - h)) >= ai.up), ref = b.leg === 0 && b.aggiraRef != null ? b.aggiraRef : desired; /* prima di partire (o tornando dopo una partenza anticipata) attorno alla giuria si va verso l'interno della linea: la Verde arrivava da fuori della linea, oltre la giuria, e ci sbatteva contro */
       desired = cand.length ? cand.reduce((m, h) => Math.abs(norm180(h - ref)) < Math.abs(norm180(m - ref)) ? h : m) : b.aggiraN; }
     /* 1.4.75 (voce 219): i rivali cazzano solo per strambare. Prima il boma restava sotto i 41 gradi sempre, oltre 158 gradi dal vento, e in poppa piena perdevano il 12-16%.
-       Chi vuole passare sull'altro bordo di poppa prima cazza tenendo la rotta, e passa quando il boma e' rientrato (circa mezzo secondo); nei giri di penalita' tutto come prima */
-    const dStr = norm180(twd - desired), stramba = gm === null && A > 158 && s.boomSide === sgn(dStr) && Math.abs(dStr) + A > 180;
+       Chi vuole passare sull'altro bordo di poppa prima cazza tenendo la rotta, e passa quando il boma e' rientrato (circa mezzo secondo); dalla 1.4.77 anche nei giri di penalita', dove strambavano a vela aperta */
+    const dStr = norm180(twd - desired), stramba = A > 158 && s.boomSide === sgn(dStr) && Math.abs(dStr) + A > 180;
     if (stramba && s.boom > 44) desired = twd + s.boomSide * Math.min(A, 172);
     muoviTimone(b.ctl, s, desired, ai, dt);
     let sheet = sheetFor(b.info, ai);
@@ -758,7 +758,7 @@
   let DOWN_E = 0; // 1.2.24: scelto sui semi 1131-1160 e confermato sui 1161-1190 (poppa persi 11,0 -> 6,5 s; PROPOSTA-AVVERSARI-ROTTA.md §6-7)
   function vmgPoppa(tws){ const r = rotRiga(tws); let best = -1, a = 170; ROT_TWA.forEach((t, n) => { if (t < 120) return; const v = r[n][0] * Math.cos((180 - t) * D2R); if (v > best){ best = v; a = t; } }); return a; }
   function layLee(tws, a){ const r = rotRiga(tws), x = Math.max(0, Math.min(r.length - 1.001, (a - 30) / 5)), i = Math.floor(x), f = x - i; return r[i][1] * (1 - f) + r[i + 1][1] * f; } // scarroccio in gradi con la prua a «a» gradi dal vento
-  const DIS218 = true; /* 1.4.74: sotto la boa di disimpegno (targetOf). 1.4.76: in tutte le regate del Fiocco, non solo con 24 barche: anche con 6 due rivali su 800 giravano in tondo e non arrivavano (voce 219 §18) */
+  const DIS218 = true; /* 1.4.74: sotto la boa di disimpegno (targetOf). 1.4.76: in tutte le regate del Fiocco, non solo con 24 barche: anche con 6 due rivali su 800 giravano in tondo e non arrivavano (voce 219 §18). 1.4.77: anche la Deriva (§21) */
   let V92 = true; /* voce 92: sopraDaSinistra dopo il punto 2 (targetOf) */
   const PASSO_SX = 3; // metri: da sinistra della boa la retta verso il punto 0 deve passare sotto la boa di tanto (PROPOSTA-DERIVA-SU-MAIN §6; prima usava PASSO_M)
   const U_ABBRIVIO = 1.6; // 1.1.1 (B1): m/s fino ai quali si prende abbrivio prima di virare (circa 3,1 nodi); ipotesi nostra
@@ -1189,7 +1189,8 @@
     aiControl(b, dt);
     const w = windAt(s.x, s.y);
     if (R.ombra) w.tws *= 1 - ombraSu(b); // 1.2.25: cono d'ombra
-    for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }
+    const latoB = s.boomSide; for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }
+    if (s.boomSide !== latoB && Math.abs(norm180(w.twd - s.h)) >= 90 && BOAT.minBoom + b.ctl.sheet * (BOAT.maxBoom - BOAT.minBoom) > 45) colpoBoma(s, w.tws, 1.05); /* V11: strambata violenta, come il giocatore (js/gioco.js, detectManeuvers) */
     aiuto216(b, dt); /* voce 216 */
     if (scuffiaOra(s)){ s.capsized = true; s.capAt = simTime; s.capSide = (s.heel > 0 ? 1 : -1) * (s.latoV || s.boomSide); s.heel = 0; s.u = 0; }
     s.dispBoom += (s.boomSide * s.boom - s.dispBoom) * Math.min(1, dt * 6);
