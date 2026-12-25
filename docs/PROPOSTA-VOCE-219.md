@@ -428,3 +428,11 @@ A 6, 10 e 14 nodi l'arrivo cambia al più dello 0,23%.
 - **Soglie, scritte prima:** scuffie in gara al più 8 in più per barca; contatti, boe sbagliate e arrivi come al §20 (A). Controprova: strambando a boma aperto a 14 nodi il rivale scuffia come il giocatore. Se le scuffie salgono nei giri di penalità, i rivali devono cazzare anche lì: non si toglie il colpo.
 - **Resta fuori:** lo scalino a 45° (tutto o niente). Nessuna misura trovata: è un'ipotesi del gioco, da dichiarare.
 
+**Primo esito di V11 (giri 51701554744 e 51701572351, `misura_v11.txt`): da solo il colpo non passa.**
+- Regate normali, 160 per barca: scuffie in gara Deriva 31 → 32, Fiocco 0 → 0; il resto quasi identico.
+- **Con i giri di penalità, 80 per barca: scuffie in gara Deriva 33 → 367, Fiocco 0 → 264**; arrivati su 400: 400 → 340 e 399 → 359. In tutto 54 → 3077 e 0 → 1893: i rivali girano a vela aperta (250 e 127 strambate col boma oltre 45° già oggi), si rovesciano, perdono il giro e lo rifanno. Era il caso previsto sopra.
+
+**Seconda versione (`colpo-rivali-2.patch`):** nei giri di penalità la stessa strambata controllata del resto della regata (cazzano e passano quando il boma è rientrato). Prova piccola, 1 seme a 14 e 18 nodi: a 18 nodi scuffie Deriva 53 → 1 (oggi 4), Fiocco 49 → 0.
+
+**Soglie, scritte prima della misura, contro la 1.4.76:** semi mai usati, giri di penalità 219721-740 (80 regate per barca), regate normali 219721-760 (160 per barca). Scuffie in gara al più 8 in più per barca in tutte e due le misure; coi giri le strambate a boma aperto almeno −80%, arrivati non meno dell'1%, contatti e boe sbagliate con la regola del §16, arrivo mediano entro l'1% a ogni vento.
+
