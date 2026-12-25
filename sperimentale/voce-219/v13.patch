@@ -1,0 +1,66 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -714,7 +714,8 @@
+     if (b.frena214 && gm === null && s.u > UMIN214) sheet = 1; /* 1.4.64 (voce 214): frenata, solo con la guida nuova */ /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
+     if (stramba || (gm !== null && A > 158)) sheet = Math.min(sheet, stramba && s.boom > 42 ? 0.3 : 0.42); /* abbattuta controllata: boma non oltre 41 gradi al passaggio (sopra i 45 la strambata e' violenta) */
+     if (s.heel > 15 && !stramba) sheet = Math.min(1, sheet + 0.02 * (s.heel - 15)); /* 1.4.76 (voce 219 §20): un grado e mezzo di boma per grado di sbandamento oltre 15; prima 15 gradi tutti insieme oltre 22, troppo tardi: in virata e in poggiata con raffica scuffiavano (sperimentale/voce-219/virate_rivali.txt). Numeri scelti sulle prove. 1.4.75: non mentre cazza per strambare: il boma restava a 47 gradi e la strambata sospesa fino a 4 s (revisione) */
+-    b.ctl.sheet += (sheet - b.ctl.sheet) * Math.min(1, dt * 3);
++    if (gm !== null && b.gPoggia && !stramba) sheet = Math.max(sheet, 0.4 * clamp((b.info ? b.info.aws * KN : 0) / 4 - 1, 0, 1)); /* voce 219 V13: nei giri la scotta si molla prima di poggiare */
++    muoviScotta(b.ctl, sheet, dt);
+   }
+ 
+   /* 1.3.88 (voce 108, docs/archivio/PROPOSTA-VOCE-122-108.md; F15 regole 14 e 44.2, F74): dopo un contatto in cui ha la colpa il rivale gira la prua di ANG_STACCO gradi
+@@ -1108,6 +1109,9 @@
+   function tillerFor(s, d, ai){ return clamp(norm180(s.h - d) / ai.gain + s.r * 0.02, -1, 1) * (s.u < 0 ? -1 : 1); }
+   // la barra segue la prua d con la prontezza dell'avversario; una sola legge per la regata e per le due simulazioni
+   function muoviTimone(c, s, d, ai, dt){ c.tiller += (tillerFor(s, d, ai) - c.tiller) * Math.min(1, dt * ai.react); }
++  /* voce 219 §24 (V13): i rivali muovono la scotta al piu' alla velocita' del giocatore (tasti, js/gioco.js); prima da tutta aperta a meta' in mezzo secondo */
++  const MANI_SCOTTA = 0.27;
++  function muoviScotta(c, a, dt){ c.sheet += clamp((a - c.sheet) * Math.min(1, dt * 3), -MANI_SCOTTA * dt, MANI_SCOTTA * dt); }
+   // scotta regolata sul vento apparente, con l'errore tipico di questo avversario
+   function sheetFor(info, ai){
+     const boomT = Math.max(BOAT.minBoom, Math.abs(info ? info.awa : 60) - 17 + ai.trim);
+@@ -1125,7 +1129,7 @@
+     for (let t = 0; t < tMax; t += dt){
+       yield; if (toWF(s.x, s.y)[1] <= 0) return t;
+       muoviTimone(c, s, d, ai, dt);
+-      c.sheet += (sheetFor(info, ai) - c.sheet) * Math.min(1, dt * 3);
++      muoviScotta(c, sheetFor(info, ai), dt);
+       for (let i = 0; i < 3; i++) { fioccoRivale(s, c, info); info = passoBarca(s, c, w, dt / 3); }
+     }
+     return null;
+@@ -1136,7 +1140,7 @@
+       yield; const y = toWF(s.x, s.y)[1];
+       if (y <= LB || s.u < 0.05) return y;
+       muoviTimone(c, s, w.twd + HOLD_S * holdAngle(y), ai, dt);
+-      c.sheet += (1 - c.sheet) * Math.min(1, dt * 3);
++      muoviScotta(c, 1, dt);
+       for (let i = 0; i < 3; i++){ fioccoRivale(s, c, inf); inf = passoBarca(s, c, w, dt / 3); }
+     }
+     return toWF(s.x, s.y)[1];
+@@ -1151,7 +1155,7 @@
+     for (let t = 0; t < tMax; t += dt){
+       if (toWF(s.x, s.y)[1] <= 0) return t;
+       muoviTimone(c, s, d, ai, dt);
+-      c.sheet += (sheetFor(info, ai) - c.sheet) * Math.min(1, dt * 3);
++      muoviScotta(c, sheetFor(info, ai), dt);
+       for (let i = 0; i < 3; i++) { fioccoRivale(s, c, info); info = passoBarca(s, c, w, dt / 3); }
+     }
+     return null;
+@@ -1169,7 +1173,7 @@
+       const y = toWF(s.x, s.y)[1];
+       if (y <= LB || s.u < 0.05) return b.glY = y; // si fermerebbe a meno di una lunghezza dalla linea, oppure è già ferma
+       muoviTimone(c, s, w.twd + HOLD_S * holdAngle(y), ai, dt); // le stesse prue dell'attesa
+-      c.sheet += (1 - c.sheet) * Math.min(1, dt * 3);           // vela tutta lascata, come in attesa
++      muoviScotta(c, 1, dt);           // vela tutta lascata, come in attesa
+       for (let i = 0; i < 3; i++){ fioccoRivale(s, c, inf); inf = passoBarca(s, c, w, dt / 3); }
+     }
+     return b.glY = toWF(s.x, s.y)[1];
+@@ -1750,6 +1754,7 @@
+     }
+     // la sequenza, nel senso del giro: prua a 'U' dal vento, dall'altra parte del vento 'U', 'D' (poppa larga), dall'altra parte 'D' passando dalla poppa; q = angolo dal vento visto nel verso del giro
+     const q = norm180(twd - s.h) * b.gV, U = ai.up, D = ai.down, x = q > D + GIRO_AI_ERR ? q - 360 : q;
++    b.gPoggia = x <= U + GIRO_AI_ERR && x > -D + GIRO_AI_ERR; /* voce 219 V13: dalla virata alla poggiata */
+     const t = x > U + GIRO_AI_ERR ? U : x > -U + GIRO_AI_ERR ? -U : x > -D + GIRO_AI_ERR ? -D : D - 360;
+     return twd - b.gV * t;
+   }

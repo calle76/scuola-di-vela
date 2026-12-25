@@ -503,3 +503,32 @@ Strumento per Claude, fuori dal gioco: `sperimentale/manovre/`. Fa fare al codic
 - B4 (regata, `misura.yml`): scuffie in gara e contatti fra rivali non oltre il 10% sopra la 1.4.77; si riporta quanti colpi prendono i rivali.
 
 **Esito della conferma** (`conferma_v14b.txt`): **B1 passa** (scuffie Deriva 18 e 18 su 36, Fiocco 15 e 15; a 9 nodi 32,9 → 30,2° e 29,3 → 27,8°). **B2 passa** (lenta 24 e 22, veloce 15 e 10). **B3 passa** (boma a 50, 60, 70, 85: 0, 0, 3, 18 Deriva; 0, 0, 3, 15 Fiocco). B4 in misura: semi 219901-940, 6-18 nodi, le due barche, senza e con i giri di penalità.
+
+**B4 passa** (`misura_v14.txt`, giri 51736492271 e 51736495885, 320 regate per barca): scuffie in gara Deriva 69 → 69, Fiocco 3 → 2; contatti fra rivali 355 → 356 e 168 → 169. **Quasi a vuoto:** strambate dei rivali a vela aperta solo 2 (Deriva) e 16 (Fiocco).
+
+**Difetto trovato prima di pubblicare** (giro 51736499672, `raddrizzata` rosso in un solo browser; ripetuto 60 volte: 14 fallimenti contro 0 della 1.4.77; trovato anche dal revisore). Chi si raddrizza dopo una scuffia sopravento cambia lato al boma da fermo, e il gioco lo contava come strambata a vela aperta. C'era già nella 1.4.77 (a 15 nodi il giocatore riscuffia); col vento apparente al posto del vero il colpo da fermi vale circa il doppio. Corretto: il boma va dal lato nuovo insieme alla prua. **La misura B4 è stata fatta senza questa correzione.** Patch da provare: `v14c.patch`.
+
+## 24. V13: le mani dei rivali veloci come quelle del giocatore (25 dicembre 2026, attese scritte prima delle misure)
+
+**Notato anche da Ale** guardando la mappa: con la stessa barca i rivali passano dove il giocatore scuffia. **Oggi:** la scotta dei rivali copre il 3 per uno al secondo di quello che manca (da aperta a metà in circa mezzo secondo), il giocatore 0,27 di corsa al secondo (2 s); la barra del rivale insegue con `react` da 3 a 5 al secondo, il giocatore la muove a 1,6 al secondo.
+
+**Modello più semplice:** gli stessi conti di oggi, ma con un tetto alla velocità: 0,27 per la scotta e 1,6 per la barra, gli stessi numeri del giocatore. Niente costanti nuove (poi la patch tocca solo la scotta, vedi «Seconda versione»). Vale anche nelle previsioni (`startTime`, `glideY`, `fantasmi.js`), se no i rivali si aspettano manovre che non sanno fare.
+
+**Attese** (mappa, poi regata 320 per barca, semi mai usati):
+- C1: tempo di virata dei rivali a 10-18 nodi più vicino a quello del giocatore (oggi 2,0 contro 3,2 s Deriva, 1,8 contro 2,7 Fiocco): distanza almeno dimezzata.
+- C2: scuffie in gara non oltre il 25% in più; contatti fra rivali non oltre il 5% in più; arrivati uguali entro 1%; boe sbagliate non oltre 5 in più per barca.
+- C3: strambate a vela aperta sotto il 2% delle strambate: chi cazza più piano deve aspettare che il boma rientri, e la regola c'è già.
+- C4: tempo d'arrivo entro il 2% (rivali un po' più lenti vanno bene, ma medaglie e record si basano su di loro).
+
+Se C2 non passa: prima solo la scotta, poi solo la barra, per sapere quale delle due conta. **Alternativa**, da chiedere ad Ale perché è gusto: scotta del giocatore più veloce.
+
+**Prima prova sulla mappa (3 varianti), e un errore di Claude trovato grazie ad Ale.** C1 **non passa**: con le mani del giocatore la virata dei rivali della Deriva a 14 nodi va da 2,0 a 2,2 s, non verso 3,2. La differenza veniva quasi tutta dal **pilota della mappa**, che per il giocatore non teneva la barra a fondo: corretto, 2,9 s; con la barra a 45° (Maiusc, come i rivali) 2,5 s. La C1 era quindi mal posta.
+La scotta invece conta sullo **sbandamento**: dando al giocatore la scotta dei rivali, virata della Deriva a 20 nodi 45 → 31°, con raffica a 14 nodi 41 → 29°. Dando ai rivali la scotta del giocatore: Deriva, virata con raffica a 18 nodi da 0 a 2 scuffie su 3, e **due giri di penalità da 18 nodi in su quasi sempre scuffia**. La barra da sola cambia poco. Quindi C2 è a rischio nei giri: prima di misurare in regata serve che i rivali nei giri aspettino la scotta.
+
+**Seconda versione** (`sperimentale/voce-219/v13.patch`, da applicare sopra la 1.4.78; provata solo sulla mappa). La barra resta com'è (da sola cambiava poco). Scotta dei rivali al più a 0,27 al secondo, anche nelle previsioni. **Nei giri di penalità la scotta si molla prima di poggiare:** le scuffie venivano dalla poggiata dopo la virata, con boma a 14-20°. Apertura almeno 0,40 della corsa, meno sotto gli 8 nodi di vento apparente e niente sotto 4. Scelta fra 0,25, 0,40 e 0,55, tutte senza scuffie: ipotesi nostra.
+
+- **Giri** (9 prove per casella, Deriva, scuffie): 18 nodi oggi 0, solo scotta lenta 6, con questa 0; 22 nodi 6, 9, 0. Durano di più: a 10 nodi 20,7 → 25,3 s, a 18 17,6 → 19,7 s.
+- **Mappa intera** (col 0,40 fisso, prima della correzione per il vento leggero): giocatore identico; rivali 23 voti peggiori e 9 migliori. Fino a 20 nodi peggiorano 7 caselle: orzata della Deriva a 18 e 20, virata con raffica della Deriva a 12 e 18 e del Fiocco a 16 e 18, giri del Fiocco a 4 (corretti dopo). La più seria: **Deriva, virata con raffica a 18 nodi, 2 scuffie su 3**.
+- C1 com'era scritta non passa (era mal posta, vedi sopra). Sbandamento in virata, Deriva a 20 nodi: tu 46°, rivali da 40° a 46°.
+- **Da misurare in regata, C2-C4, dopo la 1.4.78.** Le soglie restano quelle scritte sopra.
+- **Osservazioni del revisore da provare prima della regata:** la scotta si molla già durante la virata e può togliere abbrivio: provare a mollarla solo da quando la prua ha passato il vento; contare i contatti prima e dopo il via (frenare aprendo la vela ora richiede oltre 3 s) e in poppa; C3 si conta sulle strambate.

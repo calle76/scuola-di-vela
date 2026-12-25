@@ -1,0 +1,128 @@
+diff --git a/js/gioco.js b/js/gioco.js
+index 74beac8..dc469b3 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.77"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.78"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -997,7 +997,9 @@
+   // SIMULAZIONE
+   // ======================================================================
+   /* 1.4.77 (voce 219, V11): il colpo del boma in strambata, uno solo per giocatore e rivali (js/regate.js); prima i rivali non l'avevano. k: quanto forte, a caso per il giocatore, 1,05 (la media) per i rivali */
+-  function colpoBoma(s, tws, k){ s.u *= 0.55; s.heelRate += GYBE_KICK * D2R * Math.pow(tws / (15 / KN), 1.6) * k; }
++  function colpoBoma(s, aws, boma, k){ /* V14 (voce 219 §23): conta il vento apparente, cioe' anche la velocita' della barca, e quanto e' aperto il boma: da niente a 45 gradi a tutto col boma tutto fuori. Ipotesi nostre */
++    const g = clamp((boma - 45) / (BOAT.maxBoom - 45), 0, 1); s.u *= 1 - 0.45 * g; s.heelRate += GYBE_KICK * D2R * Math.pow(aws / GYBE_APP[s.fiocco ? 1 : 0] / (15 / KN), 1.6) * k * g; if (s === S && g >= 0.25) S.gybeAt = simTime; return g; }
++  const GYBE_APP = [0.62, 0.67]; /* Deriva e Fiocco: vento apparente diviso vero a 160 gradi con 12-14 nodi, alla velocita' normale delle nostre barche: li' il colpo a vela tutta aperta e' circa quello di prima */
+   let GYBE_KICK = 260; // gradi/s: circa 19° di sbandamento con 6 nodi, 45° con 10, scuffia con 15
+   // 1.3.7: solo con #collaudo, ogni messaggio scritto si annota (al più gli ultimi 200): i collaudi non dipendono più dal guardare lo schermo a intervalli
+   // (collaudo_registro in Firefox su GitHub: due volte su tre giri un «Contatto!» coperto da un altro messaggio prima di essere visto, voce 35)
+@@ -1014,7 +1016,7 @@
+     if (!passaBoma){ S.tacks++; S.boomRate = 3; toast("Virata: ora " + mure); }
+     else {
+       const sheetMax = BOAT.minBoom + ctl.sheet * (BOAT.maxBoom - BOAT.minBoom);
+-      if (sheetMax > 45){ S.gybesV++; regAdd("gybesV"); S.gybeAt = simTime; colpoBoma(S, local.tws, 0.85 + Math.random() * 0.4); // colpo del boma in gradi/s (il motore usa radianti/s); più vento, colpo più forte
++      if (sheetMax > 45 && colpoBoma(S, info.aws, sheetMax, 0.85 + Math.random() * 0.4) >= 0.25){ S.gybesV++; regAdd("gybesV"); // colpo del boma in gradi/s (il motore usa radianti/s); più vento, colpo più forte
+         S.shake = 0.5; S.boomRate = 22; toast("Strambata violenta!"); }
+       else { S.gybesC++; S.boomRate = 8; toast("Strambata: ora " + mure); }
+     }
+@@ -1064,7 +1066,7 @@
+           const side = S.capSide; // al traverso, ferma, vela tutta lascata (RADD2; fino alla 1.0.78 l'1a ripartiva a 60° con 0,3 m/s)
+           S.capsized = false; S.righting = 0; S.heel = 0; S.heelRate = 0; S.hike = 0.3; if (S.latoV) S.latoV = 0; S.u = 0;
+           S.h = norm360(local.twd + side * RADD2.twa); ctl.sheet = 1; ctl.tiller = 0;
+-          S.prevSide = sgn(norm180(local.twd - S.h));
++          S.prevSide = sgn(norm180(local.twd - S.h)); S.boomSide = S.prevBoom = side > 0 ? 1 : -1; /* 1.4.78: come i rivali (stepAI): raddrizzarsi non e' una strambata */
+         }
+       }
+     }
+diff --git a/js/regate.js b/js/regate.js
+index 8311e36..4e6a25b 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1182,7 +1182,7 @@
+       if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
+       if (s.capT > RADD2.tAI){ // 1.0.32: raddrizzata lenta, al traverso del vento vero (coi salti, env.twd è il medio)
+         s.capsized = false; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }
+-        s.h = norm360(windAt(s.x, s.y).twd + s.capSide * RADD2.twa); b.ctl.sheet = 1;
++        s.h = norm360(windAt(s.x, s.y).twd + s.capSide * RADD2.twa); b.ctl.sheet = 1; s.boomSide = s.capSide > 0 ? 1 : -1; /* 1.4.78: il boma va dal lato nuovo insieme alla prua; se no il passaggio contava come strambata a vela aperta e la barca appena dritta prendeva il colpo del boma (con la V14 riscuffiava 14 volte su 60) */
+       }
+       return;
+     }
+@@ -1190,7 +1190,7 @@
+     const w = windAt(s.x, s.y);
+     if (R.ombra) w.tws *= 1 - ombraSu(b); // 1.2.25: cono d'ombra
+     const latoB = s.boomSide; for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }
+-    if (s.boomSide !== latoB && Math.abs(norm180(w.twd - s.h)) >= 90 && BOAT.minBoom + b.ctl.sheet * (BOAT.maxBoom - BOAT.minBoom) > 45) colpoBoma(s, w.tws, 1.05); /* V11: strambata violenta, come il giocatore (js/gioco.js, detectManeuvers) */
++    if (s.boomSide !== latoB && Math.abs(norm180(w.twd - s.h)) >= 90 && BOAT.minBoom + b.ctl.sheet * (BOAT.maxBoom - BOAT.minBoom) > 45) colpoBoma(s, b.info.aws, BOAT.minBoom + b.ctl.sheet * (BOAT.maxBoom - BOAT.minBoom), 1.05); /* V11: strambata violenta, come il giocatore (js/gioco.js, detectManeuvers) */
+     aiuto216(b, dt); /* voce 216 */
+     if (scuffiaOra(s)){ s.capsized = true; s.capAt = simTime; s.capSide = (s.heel > 0 ? 1 : -1) * (s.latoV || s.boomSide); s.heel = 0; s.u = 0; }
+     s.dispBoom += (s.boomSide * s.boom - s.dispBoom) * Math.min(1, dt * 6);
+diff --git a/tests/collaudo_raddrizzata.py b/tests/collaudo_raddrizzata.py
+index 523f98f..16dab18 100644
+--- a/tests/collaudo_raddrizzata.py
++++ b/tests/collaudo_raddrizzata.py
+@@ -52,6 +52,14 @@ async def main():
+                     t2 = await pg.evaluate(ATTENDI, tc)
+                     print(f"  R3 livello {lv}, {kn} nodi, lato {lato:+d}: cazzata a {sh:.2f}, da ↑ a 2 nodi {t2 if t2 is None else round(t2, 1)} s")
+         print(f"casi misurati: {n}")
++        # R4 (1.4.78, voce 219): raddrizzarsi non e' una strambata. Dopo una scuffia sopravento il boma cambia lato insieme alla prua: prima contava come strambata a vela aperta
++        for lato in (1, -1):
++            for kn in (6, 10, 15):
++                r = await pg.evaluate("""([lato, kn]) => { const sv = __sv; sv.fast(0); sv.startMission(1, 0); const S = sv.S; for (let i = 0; i < 120; i++) sv.run(1 / 60, 1);
++                  env.tws = kn / 1.943844; const verso = S.boomSide; S.capsized = true; S.capSide = lato * verso; S.u = 0; S.heel = 90; S.righting = 0.01; const v = (S.gybesV || 0) + (S.gybesC || 0);
++                  let n = 0; while (S.capsized && n++ < 1200) sv.run(1 / 60, 1); let ri = false; for (let i = 0; i < 180; i++){ sv.run(1 / 60, 1); if (S.capsized) ri = true; }
++                  return { su: n < 1200, st: (S.gybesV || 0) + (S.gybesC || 0) - v, ri }; }""", [lato, kn])
++                check(r["su"] and r["st"] == 0 and not r["ri"], f"R4 scuffia {'sottovento' if lato > 0 else 'sopravento'}, {kn} nodi: raddrizzata {r['su']}, strambate contate {r['st']}, riscuffia {r['ri']}")
+         for regata, att, ang in ((2, 15, 90), (0, 15, 90)):  # 1.1.0: anche la regata 1 è della barca dell'1b (prima 5 s e 60°)
+             r = await pg.evaluate("""([i, att]) => { const sv = __sv; sv.fast(0); sv.openItem(['r', i]); const R = sv.R;
+               while (R.t < 20) sv.run(1 / 60, 1);
+diff --git a/tests/collaudo_suggerimento.py b/tests/collaudo_suggerimento.py
+index 34d51c0..49ec497 100644
+--- a/tests/collaudo_suggerimento.py
++++ b/tests/collaudo_suggerimento.py
+@@ -238,7 +238,7 @@ async def main():
+             for twa in (60, 100, 150):
+                 for lato in (1, -1):   # prova ripartita a ogni caso: girando da una mura all'altra la barca strambava e scuffiava
+                     await pg.evaluate("__sv.startMission(1, 0)"); await pg.wait_for_timeout(150)
+-                    await pg.evaluate("([twa,sh])=>{const S=__sv.S; S.h=(__sv.twd+twa+360)%360; __sv.ctl.sheet=sh; S.heel=40;}", [lato * twa, sh])
++                    await pg.evaluate("([twa,sh])=>{const S=__sv.S; S.h=(__sv.twd+twa+360)%360; S.prevBoom=S.boomSide=twa>0?1:-1; S.prevSide=-S.boomSide; __sv.ctl.sheet=sh; S.heel=40;}", [lato * twa, sh])  # 1.4.78: anche il boma dal lato nuovo, se no lo spostamento conta come una strambata (gia' prima: da 40 a 54 gradi) e col colpo nuovo scuffia
+                     await pg.wait_for_timeout(120)
+                     letto = await pg.evaluate("__sv.S.heel > 25 ? document.getElementById('hint').textContent : null")
+                     if letto is None: continue
+diff --git a/tests/fallimenti_noti.txt b/tests/fallimenti_noti.txt
+index d0fdd94..507b317 100644
+--- a/tests/fallimenti_noti.txt
++++ b/tests/fallimenti_noti.txt
+@@ -42,14 +42,14 @@ criteri della partenza: FALLITO; fuori criterio: ['(1) raffiche, 12 nodi: espert
+   NO  non partita: esperti 60 s seme 12 Rossa
+ ESITO: FALLITO (2 non partite)
+ 
+-== collaudo_pilota_lezioni.py (semi 1-100) | tutti | dieci casi dalla 1.4.76 (scotta automatica nuova; elenco aggiornato con la 1.4.77, giro 51706717821, identico riga per riga al giro 51666183424 della 1.4.76); prima: undici casi dalla 1.4.75 (voce 219, vela nuova, giro 51614789902); nuovo 6.3 «a mani ferme» 2 su 100: in quel passo arriva apposta una raffica forte e chi non lasca scuffia; 1.12 da 2 a 5, 3.5 da 4 a 6, 5.8 da 4 a 5, 6.3 da 4 a 6, in calo 1.11 e 2.5; prima: casi noti del pilota delle lezioni (docs/archivio/PROPOSTA-PILOTA-LEZIONI.md), dieci, identici in Chromium e Firefox nel giro completo della 1.4.17 (48177545748); voce 169 B (8-9 dic 2026): prima «da controllare» a mano (il primo elenco ne aveva 3: letti dalle sole ultime 4 righe dei registri)
+-  NO  - 1.11 La scotta: cazzare: già fatto dopo un colpo lungo 13 volte su 100
+-  NO  - 1.12 Troppo cazzata: già fatto dopo un colpo lungo 5 volte su 100
++== collaudo_pilota_lezioni.py (semi 1-100) | tutti | dieci casi, gli stessi, numeri della 1.4.78 (giro 51736499672, identici nei due browser): 1.11 da 13 a 14, 1.12 da 5 a 7, 5.8 da 3 a 4, 3.5 da 2 a 1; il colpo del boma nuovo; prima: dieci casi dalla 1.4.76 (scotta automatica nuova; elenco aggiornato con la 1.4.77, giro 51706717821, identico riga per riga al giro 51666183424 della 1.4.76); prima: undici casi dalla 1.4.75 (voce 219, vela nuova, giro 51614789902); nuovo 6.3 «a mani ferme» 2 su 100: in quel passo arriva apposta una raffica forte e chi non lasca scuffia; 1.12 da 2 a 5, 3.5 da 4 a 6, 5.8 da 4 a 5, 6.3 da 4 a 6, in calo 1.11 e 2.5; prima: casi noti del pilota delle lezioni (docs/archivio/PROPOSTA-PILOTA-LEZIONI.md), dieci, identici in Chromium e Firefox nel giro completo della 1.4.17 (48177545748); voce 169 B (8-9 dic 2026): prima «da controllare» a mano (il primo elenco ne aveva 3: letti dalle sole ultime 4 righe dei registri)
++  NO  - 1.11 La scotta: cazzare: già fatto dopo un colpo lungo 14 volte su 100
++  NO  - 1.12 Troppo cazzata: già fatto dopo un colpo lungo 7 volte su 100
+   NO  - 2.5 Barra sopravento: si poggia: già fatto dopo un colpo lungo 3 volte su 100
+   NO  - 2.6 Tenere la rotta: guidando non completato 1 volte su 100
+   NO  - 3.3 Traverso: già fatto dopo un colpo lungo 2 volte su 100
+-  NO  - 3.5 Poppa: già fatto dopo un colpo lungo 2 volte su 100
+-  NO  - 5.8 Strambata controllata: guidando non completato 3 volte su 100
++  NO  - 3.5 Poppa: già fatto dopo un colpo lungo 1 volte su 100
++  NO  - 5.8 Strambata controllata: guidando non completato 4 volte su 100
+   NO  - 6.2 Assorbire una raffica: guidando non completato 2 volte su 100
+   NO  - 6.3 La scuffia: si completa a mani ferme 2 volte su 100
+   NO  - 6.3 La scuffia: già fatto dopo un colpo lungo 6 volte su 100
+@@ -84,6 +84,7 @@ ESITO chromium FALLITO (1)
+ 
+ == collaudo_momenti.py conferma (40 regate) | chromium | D1a: «manovra» 29 su 40 sui semi 9081-9120 dalla 1.4.77 (giro 51706717821; 1.4.76: 19 su 39). Regola scritta prima di misurare: 80 regate nuove, semi 9121-9200, e il 70% sul totale: 60 su 119 (50%), da sole 13 su 39 e 18 su 40. Caso di quei semi; soglia non cambiata
+   NO  D1a nessun tipo oltre il 70%: {'guadagnati': 6, 'manovra': 29, 'salto': 4, 'persi': 1} su 40
++ESITO chromium FALLITO (1)
+ 
+ == collaudo_momenti.py guardia (40 regate) | firefox | D1b: dalla 1.4.48 (voce 195 B, giuria) «posti persi» non vince mai sui semi 9001-9040; prima vinceva in 1 regata su 40, quindi la guardia stava in piedi su un caso solo; la conferma 9041-9080 passa in tutti e due i browser (2 su 40 in Chromium). Soglia non cambiata (PROPOSTA-VOCE-195.md)
+   NO  D1b ogni tipo vince almeno una volta: {'manovra': 20, 'salto': 10, 'guadagnati': 9}
