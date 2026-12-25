@@ -347,6 +347,7 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 | V10 | I rivali lascano troppo tardi in raffica | §20, in misura |
 | V11 | **Strambata (dubbio di Ale, 24 dic): il colpo del boma c'è solo per il giocatore** (`js/gioco.js:1015`), i rivali non ce l'hanno: 0-2 scuffie su 4407 e 19825 strambate. Giocatore a boma aperto: 41° a 10 nodi, scuffia sempre da 14 (`strambata_scuffia.txt`). Inoltre col boma a 45° o meno non succede mai niente fino a 20 nodi, anche in raffica, e a 45° c'è uno scalino netto: tutto o niente | dopo V10, versione a parte: stesso colpo per tutti (pronto in una copia). Il «dopo strambata» c'è già: uscendo al traverso con la vela ferma a 15° la Deriva arriva a 45° a 18 nodi e 53° a 20, 9 scuffie su 54; lascando subito nessuna (`dopo_strambata.txt`, F237). Resta lo scalino a 45° |
 | V12 | A 18 nodi i rivali della Deriva si rovesciano dopo l'arrivo (179 su 160 regate) | causa da cercare |
+| V13 | **I rivali muovono la scotta troppo in fretta** (revisore): da tutta aperta a 45° circa mezzo secondo, il giocatore 2 s. Per questo non strambano mai a vela aperta | dopo V11 |
 | V9 | Ripartenza in poppa con la randa a ferro (a 180° e 8 nodi non arriva a 2 nodi in 60 s) | manca una misura per gli ultimi 10° |
 
 ## 18. V2: la randa del Fiocco vicino al vento (24 dicembre 2026; insieme alla scotta automatica, 1.4.76)
@@ -430,9 +431,17 @@ A 6, 10 e 14 nodi l'arrivo cambia al più dello 0,23%.
 
 **Primo esito di V11 (giri 51701554744 e 51701572351, `misura_v11.txt`): da solo il colpo non passa.**
 - Regate normali, 160 per barca: scuffie in gara Deriva 31 → 32, Fiocco 0 → 0; il resto quasi identico.
-- **Con i giri di penalità, 80 per barca: scuffie in gara Deriva 33 → 367, Fiocco 0 → 264**; arrivati su 400: 400 → 340 e 399 → 359. In tutto 54 → 3077 e 0 → 1893: i rivali girano a vela aperta (250 e 127 strambate col boma oltre 45° già oggi), si rovesciano, perdono il giro e lo rifanno. Era il caso previsto sopra.
+- **Con i giri di penalità, 80 per barca: scuffie in gara Deriva 33 → 367, Fiocco 0 → 264**; (**sono minimi:** lo strumento teneva il dettaglio di 6 scuffie per barca, l'ha visto il revisore; ora 200); arrivati su 400: 400 → 340 e 399 → 359. In tutto 54 → 3077 e 0 → 1893: i rivali girano a vela aperta (250 e 127 strambate col boma oltre 45° già oggi), si rovesciano, perdono il giro e lo rifanno. Era il caso previsto sopra.
 
 **Seconda versione (`colpo-rivali-2.patch`):** nei giri di penalità la stessa strambata controllata del resto della regata (cazzano e passano quando il boma è rientrato). Prova piccola, 1 seme a 14 e 18 nodi: a 18 nodi scuffie Deriva 53 → 1 (oggi 4), Fiocco 49 → 0.
 
 **Soglie, scritte prima della misura, contro la 1.4.76:** semi mai usati, giri di penalità 219721-740 (80 regate per barca), regate normali 219721-760 (160 per barca). Scuffie in gara al più 8 in più per barca in tutte e due le misure; coi giri le strambate a boma aperto almeno −80%, arrivati non meno dell'1%, contatti e boe sbagliate con la regola del §16, arrivo mediano entro l'1% a ogni vento.
+
+**Revisione di V11 (25 dicembre):** niente che blocchi. Condizione del colpo uguale a quella del giocatore in 302 casi su 302; giocatore identico in navigazione libera, numeri a caso compresi (6 prove, 18 strambate violente); nei giri nessun blocco su 72, 0 strambate a boma aperto, due giri durano 1-2 s in più. I rivali prendono sempre un colpo medio (1,05), il giocatore da 0,85 a 1,25. Trovato V13 (§17).
+
+**Esito della seconda versione (giri 51703989523 e 51704005647, `misura_v11b.txt`): non passa per le boe della Deriva coi giri di penalità, 1 → 15** (limite 8 in più). Il resto passa: scuffie in gara coi giri Deriva 25 → 28, Fiocco 0 → 0; regate normali 42 → 42 e 0 → 0; strambate a boma aperto coi giri 231 → 3 e 138 → 2; arrivati 399 → 398 e 399 → 400; arrivi uguali.
+- **Causa trovata:** 12 delle 15 sono di un solo rivale (seme 219725, 18 nodi) che gira in tondo sotto la boa di disimpegno: il difetto corretto nel Fiocco e lasciato aperto nella Deriva. Col rimedio esteso alla Deriva: 12 → 0, e arriva (997 s).
+
+**Terza versione (`colpo-rivali-3.patch`): la seconda più il rimedio della boa di disimpegno anche nella Deriva.** Cambia la guida della Deriva in tutte le regate con quella boa.
+- **Soglie, scritte prima, contro la 1.4.76** (solo Deriva: il Fiocco è uguale alla seconda versione, che è passata): semi mai usati 219801-840, 160 regate coi giri e 160 senza. Scuffie in gara al più 8 in più in ciascuna; boe sbagliate non in aumento; contatti con la regola del §16; arrivati non in calo oltre l'1%; arrivo mediano entro l'1% a ogni vento.
 

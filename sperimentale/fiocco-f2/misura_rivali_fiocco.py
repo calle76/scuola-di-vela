@@ -17,7 +17,7 @@ CORSA = """([seme, tws, fio, tri, giri, sei, rotta]) => { const sv = __sv, dt = 
   const t0 = performance.now(), st = riv.map(() => ({ sc: 0, pre: 0, cap: false, dove: [] })); let passi = 0, via = null;
   while (R.t < TMAX && R.boats.some(b => b.fin === null && !b.dnf)){ if (me.fin === null && !me.dnf) sv.pilota(dt); sv.run(dt, 1); passi++;
     if (via === null && R.t >= 0) via = riv.map(b => { const [x, y] = toWF(b.S.x, b.S.y); return [+x.toFixed(1), +y.toFixed(1), +(b.S.u * 1.944).toFixed(1)]; });
-    riv.forEach((b, i) => { const q = st[i]; if (b.S.capsized && !q.cap){ q.sc++; if (R.t < 0) q.pre++; if (q.dove.length < 6) q.dove.push([+R.t.toFixed(0), b.leg, b.st114, b.virando ? 'virando' : Math.round(Math.abs(norm180(sv.windAt(b.S.x, b.S.y).twd - b.S.h)))]); } q.cap = b.S.capsized; }); }
+    riv.forEach((b, i) => { const q = st[i]; if (b.S.capsized && !q.cap){ q.sc++; if (R.t < 0) q.pre++; if (q.dove.length < 200) q.dove.push([+R.t.toFixed(0), b.leg, b.st114, b.virando ? 'virando' : Math.round(Math.abs(norm180(sv.windAt(b.S.x, b.S.y).twd - b.S.h)))]); } q.cap = b.S.capsized; }); }
   const ms = performance.now() - t0, L = R.contLog || [], fr = L.filter(c => c.i > 0), arr = riv.filter(b => b.fin !== null && !b.dsq);
   let primo = null; if (rotta && arr.length){ const b = arr.reduce((a, c) => c.fin < a.fin ? c : a), k = R.boats.indexOf(b), o = rot.barche[k]; rot.dt = undefined; const q = o && o.taglio ? rotCalcola(k) : null;
     if (q) primo = { liv: b.liv, vero: +(b.fin - (b.pen || 0) - o.taglio.t).toFixed(1), ott: +q.tempo.toFixed(1), lati: rotLatiBarca(k).map(x => [+x.vero.toFixed(1), +x.ott.toFixed(1)]) }; }
