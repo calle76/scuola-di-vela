@@ -6,6 +6,21 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.76 — I rivali lascano prima, la scotta automatica è più precisa (voce 219, 24 dicembre 2026)
+
+Cambiano **i rivali di tutte e due le barche** quando sbandano e **la scotta automatica** dal traverso in poi. La vela è quella della 1.4.75. Proposta, soglie ed esito: `docs/PROPOSTA-VOCE-219.md` §16-20.
+
+- **Rivali, causa:** aprivano la randa di 15° in un colpo solo oltre i 22° di sbandamento: troppo tardi. **Rimedio:** cominciano da 15°, un grado e mezzo di boma per grado (numeri scelti sulle prove).
+- **Esito** (giri Misura 51663200096 e 51666141090; 6 barche, 320 regate per barca, semi 219601-680): scuffie **in gara** Deriva **217 → 71**, Fiocco 7 → 1; dopo l'arrivo Deriva 388 → 75; contatti fra rivali 347 → 356 e 207 → 194; arrivati Deriva 1513 → 1598 su 1600; a 18 nodi la Deriva arriva il 2,1% prima, il resto entro lo 0,4%.
+- **Scotta automatica:** 17° d'incidenza di bolina, 20° da 60° di vento apparente in poi (nel Fiocco non con la randa appiattita): fra 60 e 135° +3,7% Deriva e +2,2% Fiocco, mai peggio dello 0,1%. **Ai rivali non serve** (in regata −0,1%): restano a 17°.
+- **Fiocco, boa di disimpegno:** il rimedio della 1.4.74 vale ora in tutte le regate del Fiocco, non solo con 24 barche: due rivali su 800 giravano in tondo senza arrivare.
+- **Non entra:** la randa del Fiocco che prende forza da 12° (V2, F212): la prima volta i rivali scuffiavano di più, la seconda arrivavano lo 0,68% più tardi a 18 nodi (limite 0,5).
+- **Sgradito:** nella Deriva a 18 nodi la virata in raffica è più lenta (velocità minima 2,62 → 1,75 nodi, nessuna fallita).
+- **Difetti trovati, ancora aperti:** i rivali non prendono il colpo del boma in strambata (V11, dubbio di Ale); a 18 nodi si rovesciano ancora dopo l'arrivo (V12); la boa di disimpegno nella Deriva.
+- **Collaudi cambiati, dichiarati** (giro completo 51666183424; soglie uguali): semi nuovi per `avanti` (A1 Deriva) e per la conferma di `momenti`, dove coi rivali nuovi il caso da provare non capitava più; `registratore_barche` 24 regate invece di 20 (9 contatti, ne servono 10); `regata_fiocco` controlla il record solo nelle regate finite dal pilota, almeno due.
+- **Fallimenti noti aggiornati:** sei barche 13 → 7 regate con contatto nei primi 25 s; esperti in anticipo più dei principianti con le raffiche 16,7% contro 8,3% (Firefox 13,3 contro 8,3; limite 30); lezione della scotta col colpo lungo 12 → 13 su 100; tolto quello di `regata_fiocco`.
+- **Riferimenti al bit portati alla 1.4.76** (gli stessi otto collaudi della 1.4.75).
+
 ## 1.4.75 — In poppa la scotta conta (voce 219, 24 dicembre 2026)
 
 Cambiano **la vela di tutte e due le barche** oltre i 24° d'incidenza, i rivali in poppa e il fiocco automatico. Proposta, soglie ed esito: `docs/PROPOSTA-VOCE-219.md` §12-15.

@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.75"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.76"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -165,7 +165,7 @@
   // con la casella delle impostazioni (solo prove e navigazione libera) si aggiunge una lasca in funzione della sbandata, per non scuffiare in raffica.
   let AUTO_HEEL0 = 12, AUTO_K = 1.5; // ipotesi nostre: sbandata (gradi) da cui si lasca e gradi di boma per grado di sbandata in più
   function autoSheet(sicura){
-    const A = Math.abs(info.awa), lasca = sicura ? AUTO_K * Math.max(0, Math.abs(S.heel) - AUTO_HEEL0) : 0, target = Math.max(BOAT.minBoom, A - 17) + lasca;
+    const A = Math.abs(info.awa), lasca = sicura ? AUTO_K * Math.max(0, Math.abs(S.heel) - AUTO_HEEL0) : 0, target = bomaAuto(A, S) + lasca;
     return clamp((target - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1);
   }
   const autoSheetAttiva = () => opt.autoSheet && (mode === "mission" || mode === "free") && !S.capsized;

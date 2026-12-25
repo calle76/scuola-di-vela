@@ -393,9 +393,9 @@
       if (diretto){ b.rp = 1; b.diretto = true; }
       if (b.diretto && (b.rp !== 1 || wx < -3)) b.diretto = false;
       if (b.diretto){ const hh = (windOf(b) - b.ai.up - 3) * D2R; return { x: b.S.x + 30 * Math.sin(hh), y: b.S.y - 30 * Math.cos(hh), kind: "mark" }; } // la bolina col vento del posto
-      /* 1.4.74 (voce 218 §9.37), solo Fiocco 24 «guardano tutte»: alla boa di disimpegno chi e' finito sotto, e di li' risalendo la lascerebbe dalla parte sbagliata, va prima a destra
+      /* 1.4.74 (voce 218 §9.37), dalla 1.4.76 tutto il Fiocco: alla boa di disimpegno chi e' finito sotto, e di li' risalendo la lascerebbe dalla parte sbagliata, va prima a destra
          finche' con un bordo solo passa sopra la boa; prima puntava subito il punto sopra, controvento, e girava in tondo passando a sinistra */
-      const dis = DIS218 && due && R.dis && p216(), dx1 = wx - mx, dy1 = wy - my, tD = dis ? Math.tan((b.ai.up + 5) * D2R) : 0; /* 5 gradi: scarroccio e margine, ipotesi nostra */
+      const dis = DIS218 && due && R.dis && b.S.fiocco, dx1 = wx - mx, dy1 = wy - my, tD = dis ? Math.tan((b.ai.up + 5) * D2R) : 0; /* 5 gradi: scarroccio e margine, ipotesi nostra */
       if (dis) P[2] = dx1 < 0 && dy1 < 5 ? [mx - 6, my + 12] : [mx + 15 * tD + 3, my + 8]; /* da sinistra e non ancora sotto: prima si scende, se no si passa sopra la boa nel verso sbagliato (revisore); 15 m: 8 sotto piu' 7 sopra la boa, a destra resta lontano dalla boa di bolina (50 m) */
       if (sopraDaSinistra || (dis && !b.rp && dx1 < (dy1 > 0 ? (dy1 + 2) * tD : dy1 > -3 ? 0 : -1e9))) b.rp = 2;
       else if (!b.rp && (near(0, 4) || sopra || sulBordo)) b.rp = 1;
@@ -713,7 +713,7 @@
     if (b.stacca && b.stacca.piano) sheet = 1;
     if (b.frena214 && gm === null && s.u > UMIN214) sheet = 1; /* 1.4.64 (voce 214): frenata, solo con la guida nuova */ /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
     if (stramba || (gm !== null && A > 158)) sheet = Math.min(sheet, stramba && s.boom > 42 ? 0.3 : 0.42); /* abbattuta controllata: boma non oltre 41 gradi al passaggio (sopra i 45 la strambata e' violenta) */
-    if (s.heel > 22 && !stramba) sheet = Math.min(1, sheet + 0.2); /* 1.4.75: non mentre cazza per strambare: il boma restava a 47 gradi e la strambata sospesa fino a 4 s (revisione) */
+    if (s.heel > 15 && !stramba) sheet = Math.min(1, sheet + 0.02 * (s.heel - 15)); /* 1.4.76 (voce 219 §20): un grado e mezzo di boma per grado di sbandamento oltre 15; prima 15 gradi tutti insieme oltre 22, troppo tardi: in virata e in poggiata con raffica scuffiavano (sperimentale/voce-219/virate_rivali.txt). Numeri scelti sulle prove. 1.4.75: non mentre cazza per strambare: il boma restava a 47 gradi e la strambata sospesa fino a 4 s (revisione) */
     b.ctl.sheet += (sheet - b.ctl.sheet) * Math.min(1, dt * 3);
   }
 
@@ -758,7 +758,7 @@
   let DOWN_E = 0; // 1.2.24: scelto sui semi 1131-1160 e confermato sui 1161-1190 (poppa persi 11,0 -> 6,5 s; PROPOSTA-AVVERSARI-ROTTA.md §6-7)
   function vmgPoppa(tws){ const r = rotRiga(tws); let best = -1, a = 170; ROT_TWA.forEach((t, n) => { if (t < 120) return; const v = r[n][0] * Math.cos((180 - t) * D2R); if (v > best){ best = v; a = t; } }); return a; }
   function layLee(tws, a){ const r = rotRiga(tws), x = Math.max(0, Math.min(r.length - 1.001, (a - 30) / 5)), i = Math.floor(x), f = x - i; return r[i][1] * (1 - f) + r[i + 1][1] * f; } // scarroccio in gradi con la prua a «a» gradi dal vento
-  const DIS218 = true; /* 1.4.74: sotto la boa di disimpegno (targetOf) */
+  const DIS218 = true; /* 1.4.74: sotto la boa di disimpegno (targetOf). 1.4.76: in tutte le regate del Fiocco, non solo con 24 barche: anche con 6 due rivali su 800 giravano in tondo e non arrivavano (voce 219 §18) */
   let V92 = true; /* voce 92: sopraDaSinistra dopo il punto 2 (targetOf) */
   const PASSO_SX = 3; // metri: da sinistra della boa la retta verso il punto 0 deve passare sotto la boa di tanto (PROPOSTA-DERIVA-SU-MAIN §6; prima usava PASSO_M)
   const U_ABBRIVIO = 1.6; // 1.1.1 (B1): m/s fino ai quali si prende abbrivio prima di virare (circa 3,1 nodi); ipotesi nostra

@@ -9,7 +9,7 @@ import asyncio, pathlib, sys, os, subprocess, tempfile, statistics
 import metro   # controlli che cadono anche a zero casi (docs/PROPOSTA-TEST-DEI-TEST.md)
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-RIF = "v1.4.75"   # 24 dic 2026 (1.4.75, voce 219: cambia la vela di tutte e due le barche); prima v1.4.45: 18 dic 2026 (1.4.47): v1.4.45: i rivali misti della 1.4.44 cambiano 92 pixel attorno alla barca nella regata 2 (con v1.4.43 zero) (giro 50368027318); prima v1.3.82. 1.0.69 (c90725d, l'ultima senza riquadro) fino al 27 nov 2026; # 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
+RIF = "v1.4.76"   # 24 dic 2026 (1.4.75, voce 219: cambia la vela di tutte e due le barche); prima v1.4.45: 18 dic 2026 (1.4.47): v1.4.45: i rivali misti della 1.4.44 cambiano 92 pixel attorno alla barca nella regata 2 (con v1.4.43 zero) (giro 50368027318); prima v1.3.82. 1.0.69 (c90725d, l'ultima senza riquadro) fino al 27 nov 2026; # 27 nov 2026 (voce 92): dalla barca M (1.3.59-1.3.61) nessuna regata può essere identica a una versione di prima; riferimento la 1.3.61: ora è solo una guardia di non-regressione (la prova della funzione è stata fatta quando è nata)
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   window.__seed = v => { s = v; }; })();"""

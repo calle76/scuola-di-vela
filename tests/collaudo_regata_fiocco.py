@@ -45,7 +45,7 @@ async def main():
                 err += q.errs
             await q.close()
         chk(arr >= 13 and fermi == 0, f"B2 rivali arrivati {arr} su 15, rimasti indietro prima dell'ultimo lato {fermi}, tempi {[x['t'] for x in rec]}"); chk(dietro >= 13, f"B2 rivali dietro la linea al via {dietro} su 15 (almeno 13)")
-        puliti = [x for x in rec if not x["mia"]]; chk(all(not x["ra"] and not any(c.startswith("ra.") for c in x["best"]) for x in rec) and puliti and all(x["best"] == ["rf.b6"] for x in puliti), f"B2 record {[x['best'] for x in rec]}, regate senza penalita' {len(puliti)}")
+        puliti = [x for x in rec if not x["mia"] and x["t"][0] is not None]; chk(len(puliti) >= 2 and all(not x["ra"] and not any(c.startswith("ra.") for c in x["best"]) for x in rec) and all(x["best"] == ["rf.b6"] for x in puliti), f"B2 record {[x['best'] for x in rec]}, regate finite senza penalita' {len(puliti)} (almeno 2; 1.4.76: chi non arriva entro la finestra non ha record)")
         chk(d[0] == {"LB": 4.2, "z": 12.6, "f": False, "l": 4.2} and d[1] == {"LB": 4.7, "z": 14.1, "f": True, "l": 4.7}, f"B3 Deriva dopo il Fiocco e ritorno: {d}")
         chk(tocchi == [1, 0, 0], f"B4 contatti a 4,55 m Fiocco, 4,55 m Deriva, 4,85 m Fiocco: {tocchi}")
         chk(sc == [False, True, True, False, True, False, False, True], f"B5 scuffia Fiocco a -50, -61, +61, +50, Deriva a -50, -40, Fiocco dall'altro lato a -50, -61: {sc}")

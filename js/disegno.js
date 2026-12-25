@@ -53,7 +53,7 @@
     // ai bordi della banda il messaggio dice da che parte si guadagna velocità, senza il rosso di «troppo cazzata» dove cazzare o lascare un poco conviene ancora
     if (I.tt === "ok" || I.tt === "lee" && I.alpha <= 30){
       const pre = kind === "sail" ? "La vela è regolata, " : "I filetti sono dritti, ";
-      if (I.alpha < 16){ /* 1.4.56 (oss. 178): era 17, lo stesso angolo che tiene la scotta automatica, e il consiglio lampeggiava */ cls = ""; msg = pre + "ma cazzando un po' vai più veloce."; }
+      if (I.alpha < 16){ /* 1.4.56 (oss. 178): era 17, lo stesso angolo che teneva la scotta automatica (dalla 1.4.76 di bolina), e il consiglio lampeggiava */ cls = ""; msg = pre + "ma cazzando un po' vai più veloce."; }
       else if (I.alpha > 25 && I.sheet <= 0.99){ cls = ""; msg = pre + "ma lascando un po' vai più veloce."; }
       else if (I.alpha > 25){ cls = "good"; msg = "Vela tutta aperta: più di così non si può."; }
     }

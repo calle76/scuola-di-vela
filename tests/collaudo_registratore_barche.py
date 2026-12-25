@@ -165,7 +165,7 @@ async def main():
         async with async_playwright() as p:
             b = await getattr(p, __import__("os").environ.get("BROWSER", "chromium")).launch(); await costruiti(b, 10); await b.close()
         print('ESITO: ' + ('OK' if not errori else 'FALLITO ' + '; '.join(errori[:5]))); sys.exit(1 if errori else 0)
-    elenco = [(tipo, seme, "esperti" if seme % 2 else "principianti") for tipo in (0, 2) for seme in range(1, 8)] + [("t", seme, "esperti" if seme % 2 else "principianti") for seme in range(1, 7)]
+    elenco = [(tipo, seme, "esperti" if seme % 2 else "principianti") for tipo in (0, 2) for seme in range(1, 9)] + [("t", seme, "esperti" if seme % 2 else "principianti") for seme in range(1, 9)]   # 24 dic, 1.4.76: 24 regate invece di 20: coi rivali nuovi 9 contatti, ne servono 10 per dire valida la prova
     if VELOCE: elenco = [elenco[i] for i in (0, 7, 14, 1, 8, 15)]
     async with async_playwright() as p:
         b = await getattr(p, __import__("os").environ.get("BROWSER", "chromium")).launch()

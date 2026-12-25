@@ -345,7 +345,8 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 | V7 | Poppa: fonte di J3 (randa e fiocco dallo stesso lato, 1,03); Fiocco più lento della Deriva | la 193 dice «letto da F214 fig. 10» (Tatano): rileggere la figura, poi decidere |
 | V8 | Mai provati: sotto 4 e sopra 22 nodi; farfalla col fiocco a mano; raffiche con le vele a mano; manovre | §19: venti da 2 a 30 nodi e farfalla provati; restano raffiche col timone e manovre. Onde alla voce 88 |
 | V10 | I rivali lascano troppo tardi in raffica | §20, in misura |
-| V11 | **Strambata (dubbio di Ale, 24 dic): il colpo del boma c'è solo per il giocatore** (`js/gioco.js:1015`), i rivali non ce l'hanno: 0-2 scuffie su 4407 e 19825 strambate. Giocatore a boma aperto: 41° a 10 nodi, scuffia sempre da 14 (`strambata_scuffia.txt`). Inoltre col boma a 45° o meno non succede mai niente fino a 20 nodi, anche in raffica, e a 45° c'è uno scalino netto: tutto o niente | dopo V10: stesso colpo per tutti, poi una fonte sulla strambata col vento forte |
+| V11 | **Strambata (dubbio di Ale, 24 dic): il colpo del boma c'è solo per il giocatore** (`js/gioco.js:1015`), i rivali non ce l'hanno: 0-2 scuffie su 4407 e 19825 strambate. Giocatore a boma aperto: 41° a 10 nodi, scuffia sempre da 14 (`strambata_scuffia.txt`). Inoltre col boma a 45° o meno non succede mai niente fino a 20 nodi, anche in raffica, e a 45° c'è uno scalino netto: tutto o niente | dopo V10, versione a parte: stesso colpo per tutti (pronto in una copia). Il «dopo strambata» c'è già: uscendo al traverso con la vela ferma a 15° la Deriva arriva a 45° a 18 nodi e 53° a 20, 9 scuffie su 54; lascando subito nessuna (`dopo_strambata.txt`, F237). Resta lo scalino a 45° |
+| V12 | A 18 nodi i rivali della Deriva si rovesciano dopo l'arrivo (179 su 160 regate) | causa da cercare |
 | V9 | Ripartenza in poppa con la randa a ferro (a 180° e 8 nodi non arriva a 2 nodi in 60 s) | manca una misura per gli ultimi 10° |
 
 ## 18. V2: la randa del Fiocco vicino al vento (24 dicembre 2026; insieme alla scotta automatica, 1.4.76)
@@ -387,8 +388,8 @@ Barca della patch 1.4.76, prua ferma. Le soglie sono attese nostre; fonti dirett
 
 ## 20. V10: i rivali lascano troppo tardi e tutto insieme (24 dicembre 2026)
 
-- **Causa:** `js/regate.js` apre la randa di 15° in un colpo quando lo sbandamento supera 22°. In virata e in poggiata con raffica è tardi.
-- **Banco** (`virate_rivali.txt`, 300 manovre per vento, raffiche 15-50%, errori dei rivali): da 15° di sbandamento, un grado e mezzo di boma in più per ogni grado (0,02 di scotta). Scuffie, oggi → nuova: Deriva in virata a 16-18-20 nodi 43 → 3, 163 → 46, 285 → 163; in poggiata a 18-20 nodi 111 → 0, 276 → 93; Fiocco a 22 nodi 191 → 5. Costo di bolina: Fiocco al più 0,3% fino a 18 nodi; Deriva 0,9% a 14, 2,1% a 16, 3,8% a 18.
+- **Causa:** `js/regate.js` apre la randa di 15° in un colpo quando lo sbandamento supera 22°. In virata e in poggiata con raffica è tardi. (La regola nuova non lasca di più: fra 22 e 25° apre meno di prima; guadagna perché comincia da 15°.)
+- **Banco** (`virate_rivali.txt`, 300 manovre per vento, raffiche 15-50%, errori dei rivali): da 15° di sbandamento, un grado e mezzo di boma in più per ogni grado (0,02 di scotta). Scuffie, oggi → nuova: Deriva in virata a 16-18-20 nodi 43 → 3, 163 → 46, 285 → 163; in poggiata a 18-20 nodi 111 → 0, 276 → 93; Fiocco a 22 nodi 191 → 5. Costo nella stessa prova di virata con raffica (non di bolina, come avevo scritto): Fiocco al più 0,3% fino a 18 nodi; Deriva 0,9% a 14, 2,1% a 16, 3,8% a 18. Di bolina col vento costante il revisore trova zero. Tutti gli errori della scotta sono da principianti.
 - **Realismo:** lascare man mano che la barca sbanda è quello che le lezioni già insegnano. Soglia e quantità sono numeri nostri.
 - **Misura:** stessi semi mai usati (219601-640), 160 regate per barca, 6-10-14-18 nodi. Versione A: 1.4.75 più lasco e rimedio della boa, due barche. Versione B: A più V2, solo Fiocco.
 - **Soglie, scritte prima.** A contro il gioco: scuffie della Deriva almeno −30%, del Fiocco non in aumento; contatti, boe sbagliate e strambate a boma aperto con la regola del §16; arrivo mediano non più lento dello 0,5% a 6, 10 e 14 nodi e dell'1% a 18. B contro A: scuffie e boe sbagliate al più 8 in più, contatti con la regola del §16, arrivo entro lo 0,5% a ogni vento (V2 corregge una forza: non deve far arrivare prima). Chi non passa non entra; si rifà una volta sola, dove il §16 lo prevede.
@@ -397,4 +398,33 @@ Barca della patch 1.4.76, prua ferma. Le soglie sono attese nostre; fonti dirett
 - **A, Fiocco: passa tutto.** Scuffie 6 → 0, contatti 174 → 153, boe sbagliate 15 → 8.
 - **A, Deriva:** scuffie **284 → 77** (−73%), arrivati 753 → 799 su 800, arrivo a 18 nodi −1,64%, boe sbagliate 35 → 34. **Contatti fra rivali 164 → 192 (+17,1%, fascia −2,7/+42,7): da rifare** su 160 regate nuove (semi 219641-680), vale il totale. In tutto i contatti sono 272 → 288.
 - **B contro A (V2): non passa.** Arrivo a 18 nodi +0,68% (limite 0,5; nei due giri prima +0,88 e +0,27). Scuffie 0 → 2 e boe 8 → 9 dentro il limite; contatti fra rivali 85 → 96. **V2 resta fuori dalla 1.4.76.** Rigirata insieme alla conferma solo per avere più dati.
+
+**Revisione di V10 (24 dicembre, sera):**
+- **Errore di Claude: «284 → 77» comprende le barche già arrivate** (179 → 37). Scuffie **in gara 88 → 33** (−62%), virando 46 → 6; prima del via 16 → 7. La soglia (−30%) passa comunque. Lo stesso conto era sbagliato per V1 e V2; il verso non cambia (V2 in gara 10 → 16 e 5 → 9). Lo strumento ora li separa.
+- **Contatti fra rivali della Deriva:** l'aumento sta tutto a 18 nodi dopo il via (19 → 55); fino a 14 nodi 128 → 118. Motivo meccanico: a 18 nodi si ritiravano 46 rivali su 200, ora nessuno, quindi ci sono più barche e più vicine.
+- Nella Deriva la virata in raffica è più lenta a 18 nodi (minimo 2,62 → 1,75 nodi); nessuna fallisce.
+- **Nuovo, V12:** dopo l'arrivo a 18 nodi molti rivali della Deriva si rovesciano. Causa non cercata.
+
+**Conferma di V10 (giri 51666141090 e 51666162194, semi 219641-680; totale 320 regate per barca, `misura_v10b.txt`): PASSA, entra nella 1.4.76.**
+
+| Totale | Deriva, oggi → nuovo | Fiocco, oggi → nuovo |
+|---|---|---|
+| Scuffie in gara | 217 → 71 | 7 → 1 |
+| Scuffie dopo l'arrivo | 388 → 75 | 2 → 0 |
+| Contatti fra rivali | 347 → 356 (+2,6%) | 207 → 194 |
+| Boe sbagliate | 39 → 37 | 18 → 15 |
+| Arrivati su 1600 | 1513 → 1598 | 1599 → 1600 |
+| Arrivo a 18 nodi | −2,13% | +0,37% |
+
+A 6, 10 e 14 nodi l'arrivo cambia al più dello 0,23%.
+
+**V2 sopra V10, totale:** scuffie 1 → 6, boe 15 → 17, contatti fra rivali 194 → 185, arrivo entro 0,4% a ogni vento. Il totale starebbe nei limiti, ma il primo giro non era passato e avevo già scritto che restava fuori: **non entra nella 1.4.76**. Per farla entrare serve una prova nuova, con soglie scritte prima e semi mai usati, sopra la 1.4.76.
+
+## 21. V11: il colpo del boma in strambata anche ai rivali (24 dicembre 2026)
+
+- **Modifica:** una funzione sola (`colpoBoma`) per giocatore e rivali, con le regole del giocatore: scatta quando il boma passa col vento da dietro e la scotta lascia andare il boma oltre 45°; velocità × 0,55 e la stessa spinta di sbandamento. Ai rivali senza numeri a caso (forza media, 1,05), così il resto della regata non si sposta.
+- **Attesa:** effetto piccolo. Le strambate dei rivali a boma aperto sono 2 su 8633 nella Deriva e 13 su 13204 nel Fiocco (6 barche); in più i giri di penalità, dove il boma passa oltre i 45° (revisore).
+- **Misura:** contro la 1.4.76, 160 regate per barca, semi mai usati (219681-720), 6-10-14-18 nodi, più 80 con i giri di penalità.
+- **Soglie, scritte prima:** scuffie in gara al più 8 in più per barca; contatti, boe sbagliate e arrivi come al §20 (A). Controprova: strambando a boma aperto a 14 nodi il rivale scuffia come il giocatore. Se le scuffie salgono nei giri di penalità, i rivali devono cazzare anche lì: non si toglie il colpo.
+- **Resta fuori:** lo scalino a 45° (tutto o niente). Nessuna misura trovata: è un'ipotesi del gioco, da dichiarare.
 

@@ -116,7 +116,7 @@
     if (f === "lee") return ["bad", "Fiocco: si agita il filetto sottovento. Lascalo (D), oppure orza."];
     if (I.tt === "wind") return ["bad", "Il fiocco va bene. La randa sbatte: cazzala, oppure poggia."];
     if (I.tt === "lee") return ["bad", "Il fiocco va bene. Il filetto della randa è sparito dietro la vela: lascala."];
-    /* sotto 16 gradi cazzare fa guadagnare solo se l'equipaggio regge ancora (randa non appiattita): tests/fisica/fiocco_consiglio.js. La scotta automatica tiene 17: a 17 il testo lampeggiava (revisione) */
+    /* sotto 16 gradi cazzare fa guadagnare solo se l'equipaggio regge ancora (randa non appiattita): tests/fisica/fiocco_consiglio.js. La scotta automatica tiene 17 di bolina: a 17 il testo lampeggiava (revisione) */
     if (I.alpha < 16 && I.sheet > 0.01 && S.flat >= 0.9) return ["", "I filetti sono dritti, ma cazzando un po' la randa vai più veloce."];
     if (I.alpha > 24.5) return ["", "Il filetto della randa sparisce spesso: lascala un po'."];
     return ["good", "Filetti dritti: vele regolate."]; }

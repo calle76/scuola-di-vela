@@ -81,7 +81,7 @@ TESTS=(
     "collaudo_frecce_moviola.py (6 regate)|py|chiaro|0||collaudo_frecce_moviola.py 6"
     "collaudo_moviola_vento.py (10 regate)|py|chiaro|0||collaudo_moviola_vento.py 10"
     "collaudo_momenti.py guardia (40 regate)|py|chiaro|0||collaudo_momenti.py 9001 9040"
-    "collaudo_momenti.py conferma (40 regate)|py|chiaro|0||collaudo_momenti.py 9041 9080"
+    "collaudo_momenti.py conferma (40 regate)|py|chiaro|0||collaudo_momenti.py 9081 9120"
     "collaudo_registrazione.py (8 regate)|py|chiaro|0||collaudo_registrazione.py 8"
     "collaudo_giri.py (12 prove)|py|chiaro|0||collaudo_giri.py 12"
     "collaudo_boa.py (12 prove)|py|chiaro|0||collaudo_boa.py 12"

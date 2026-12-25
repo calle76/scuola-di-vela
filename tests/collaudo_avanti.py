@@ -46,7 +46,7 @@ async def main():
             assert r["n"] == (a[5] if len(a) > 5 else 24) and r["fiocco"] == a[0] and r["v214"] == (a[1] == "tutte") and -61 <= r["t0"] < 0 and r["t"] >= a[4], r   # la gara e' quella chiesta ed e' corsa davvero
             return r["av"], errs, round(r["t"])
         if "A1" in SOLO:
-            for fio, dt, semi, fine in ((True, 1 / 60, (6401, 6402, 6403), 75), (False, 1 / 60, (6406, 6411, 6413), 75), (True, 1 / 47, (6401, 6402, 6403), 200)):   # l'ordine dei semi: prima uno dove i contatti si vedono, per non correre a vuoto; 24 dic, 1.4.75: con la barca nuova Deriva 6401-6403 senza contatti, provati 6404-6415: 8 su 12 ne hanno
+            for fio, dt, semi, fine in ((True, 1 / 60, (6401, 6402, 6403), 75), (False, 1 / 60, (6405, 6412, 6407), 75), (True, 1 / 47, (6401, 6402, 6403), 200)):   # l'ordine dei semi: prima uno dove i contatti si vedono, per non correre a vuoto; 24 dic, 1.4.75: con la barca nuova Deriva 6401-6403 senza contatti, provati 6404-6415: 8 su 12 ne hanno; 25 dic, 1.4.76: di nuovo zero sui tre scelti, provati 12 semi (6404-6418): 6 con contatti, 4 con contatti risolti
                 nome = f"A1 {'Fiocco' if fio else 'Deriva'} a {dt * 1000:.0f} ms"; visti = risolti = 0
                 for i, seme in enumerate(semi):
                     av, errs, t = await corsa(fio, "tutte", seme, dt, fine); visti += av["visti"]; risolti += av["risolti"]

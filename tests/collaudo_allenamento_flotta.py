@@ -3,7 +3,7 @@
 #     in acqua il numero di barche scelto, nomi tutti diversi, linea lunga 70/6 m a barca, almeno una barca arrivata e finestra chiusa, conti a turno usati (R.turnoT), con la guida
 #     nuova almeno una decisione nuova; si riportano arrivate (scritto «SOTTO META'» sotto la meta'), contatti e tempo per passo. La soglia era «almeno meta' arrivate»: abbassata il 21 dic
 #     dopo il primo giro (Fiocco 24 barche seme 6401: 6 su 24 in Chromium, 11 in Firefox, per la finestra d'arrivo), detto ad Ale e messo in DA-FARE
-#  F2 non cambia niente con 4 e 6 barche e la guida di oggi: firma (arrivi, penalita', posizioni al cm) uguale a quella della 1.4.63 (git archive v1.4.75), Deriva 4 e 6, Fiocco 6,
+#  F2 non cambia niente con 4 e 6 barche e la guida di oggi: firma (arrivi, penalita', posizioni al cm) uguale a quella della 1.4.63 (git archive v1.4.76), Deriva 4 e 6, Fiocco 6,
 #     bastone e triangolo, penalita' sul punteggio e giri (8 casi), piu' 2 casi corsi nella stessa pagina dopo un allenamento a 24 barche: per questi due si confronta
 #     lunghezza della linea, distanza della boa e posti d'attesa dei rivali (devono tornare come a 6 barche), perche' gia' la 1.4.63 da' vento, rivali e seguito diversi a una regata corsa dopo un'altra nella stessa pagina
 #     (controprova del 21 dic: 1.4.63 pulita contro 1.4.63 dopo 6 barche diverse 2 su 2; 1.4.63 e 1.4.64 dopo 6 barche uguali al bit 2 su 2)
@@ -53,7 +53,7 @@ async def main():
                             chk(r["finite"] and r["arrivate"] >= 1 and r["turni"] and not e and r["n"] == n and r["diversi"] == n and abs(r["linea"] - 70 * n / 6) < 0.5 and r["v214"] == (guida == "tutte") and (guida == "oggi" or r["n214"] > 0),
                                 f"F1 {'Fiocco' if fio else 'Deriva'} {n} barche guida {guida} seme {s}: finita {r['finite']}, barche {r['n']} nomi diversi {r['diversi']}, linea {r['linea']} m, arrivate {r['arrivate']}{' SOTTO META' if r['arrivate'] < n / 2 else ''} fuori tempo {r['dnf']}, contatti {r['cont']}, penalita' {r['pen']}, decisioni nuove {r['n214']}, {r['ms']} ms a passo, errori {e[:1]}")
         if not SOLO or "F2" in SOLO:
-            d = pathlib.Path(tempfile.mkdtemp(prefix="v1463_")); subprocess.run(f"git -C {ROOT} archive v1.4.75 index.html js | tar -x -C {d}", shell=True, check=True)
+            d = pathlib.Path(tempfile.mkdtemp(prefix="v1463_")); subprocess.run(f"git -C {ROOT} archive v1.4.76 index.html js | tar -x -C {d}", shell=True, check=True)
             ug = tot = 0
             casi = [(False, 4, False, False, 6411), (False, 4, True, True, 6412), (False, 6, True, False, 6413), (False, 6, False, True, 6414),
                     (True, 6, False, False, 6415), (True, 6, True, True, 6416), (True, 6, True, False, 6417), (False, 6, False, False, 6418)]
@@ -64,7 +64,7 @@ async def main():
                 tot += 1; ug += (r0["geo"] == r1["geo"] if dopo else r0["firma"] == r1["firma"]) and not e0 and not e1
                 if r0["firma"] != r1["firma"] or e0 or e1: print("   diverso", c, (e0 + e1)[:1], flush=True)
                 if s == 6411: r2, _ = await corsa(b, base, fio, n, "oggi", s + 50, tri, giri, False); diversi += r2["firma"] != r1["firma"]
-            msg = f"F2 4 e 6 barche, guida di oggi, uguali alla 1.4.75 al cm: {ug} su {tot} (i 2 dopo un allenamento a 24 barche nella stessa pagina: confrontate lunghezza della linea, distanza della boa e posti d'attesa, perche' gia' nella 1.4.63 una regata corsa dopo un'altra nella stessa pagina ha vento e rivali diversi); metro: altro seme diverso {diversi} su 1"
+            msg = f"F2 4 e 6 barche, guida di oggi, uguali alla 1.4.76 al cm: {ug} su {tot} (i 2 dopo un allenamento a 24 barche nella stessa pagina: confrontate lunghezza della linea, distanza della boa e posti d'attesa, perche' gia' nella 1.4.63 una regata corsa dopo un'altra nella stessa pagina ha vento e rivali diversi); metro: altro seme diverso {diversi} su 1"
             if BR == "chromium": chk(ug == tot == 10 and diversi == 1, msg)
             else: print("RIPORTATO (firefox, due pagine non sono identiche) " + msg, flush=True)
         if not SOLO or "F3" in SOLO:
