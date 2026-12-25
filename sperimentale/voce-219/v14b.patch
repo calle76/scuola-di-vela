@@ -1,0 +1,33 @@
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -997,7 +997,9 @@
+   // SIMULAZIONE
+   // ======================================================================
+   /* 1.4.77 (voce 219, V11): il colpo del boma in strambata, uno solo per giocatore e rivali (js/regate.js); prima i rivali non l'avevano. k: quanto forte, a caso per il giocatore, 1,05 (la media) per i rivali */
+-  function colpoBoma(s, tws, k){ s.u *= 0.55; s.heelRate += GYBE_KICK * D2R * Math.pow(tws / (15 / KN), 1.6) * k; }
++  function colpoBoma(s, aws, boma, k){ /* V14 (voce 219 §23): conta il vento apparente, cioe' anche la velocita' della barca, e quanto e' aperto il boma: da niente a 45 gradi a tutto col boma tutto fuori. Ipotesi nostre */
++    const g = clamp((boma - 45) / (BOAT.maxBoom - 45), 0, 1); s.u *= 1 - 0.45 * g; s.heelRate += GYBE_KICK * D2R * Math.pow(aws / GYBE_APP[s.fiocco ? 1 : 0] / (15 / KN), 1.6) * k * g; if (s === S) S.gybeAt = simTime; return g; }
++  const GYBE_APP = [0.62, 0.67]; /* Deriva e Fiocco: vento apparente diviso vero a 160 gradi con 12-14 nodi, alla velocita' normale delle nostre barche: li' il colpo a vela tutta aperta e' circa quello di prima */
+   let GYBE_KICK = 260; // gradi/s: circa 19° di sbandamento con 6 nodi, 45° con 10, scuffia con 15
+   // 1.3.7: solo con #collaudo, ogni messaggio scritto si annota (al più gli ultimi 200): i collaudi non dipendono più dal guardare lo schermo a intervalli
+   // (collaudo_registro in Firefox su GitHub: due volte su tre giri un «Contatto!» coperto da un altro messaggio prima di essere visto, voce 35)
+@@ -1014,7 +1016,7 @@
+     if (!passaBoma){ S.tacks++; S.boomRate = 3; toast("Virata: ora " + mure); }
+     else {
+       const sheetMax = BOAT.minBoom + ctl.sheet * (BOAT.maxBoom - BOAT.minBoom);
+-      if (sheetMax > 45){ S.gybesV++; regAdd("gybesV"); S.gybeAt = simTime; colpoBoma(S, local.tws, 0.85 + Math.random() * 0.4); // colpo del boma in gradi/s (il motore usa radianti/s); più vento, colpo più forte
++      if (sheetMax > 45 && colpoBoma(S, info.aws, sheetMax, 0.85 + Math.random() * 0.4) >= 0.25){ S.gybesV++; regAdd("gybesV"); // colpo del boma in gradi/s (il motore usa radianti/s); più vento, colpo più forte
+         S.shake = 0.5; S.boomRate = 22; toast("Strambata violenta!"); }
+       else { S.gybesC++; S.boomRate = 8; toast("Strambata: ora " + mure); }
+     }
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1190,7 +1190,7 @@
+     const w = windAt(s.x, s.y);
+     if (R.ombra) w.tws *= 1 - ombraSu(b); // 1.2.25: cono d'ombra
+     const latoB = s.boomSide; for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }
+-    if (s.boomSide !== latoB && Math.abs(norm180(w.twd - s.h)) >= 90 && BOAT.minBoom + b.ctl.sheet * (BOAT.maxBoom - BOAT.minBoom) > 45) colpoBoma(s, w.tws, 1.05); /* V11: strambata violenta, come il giocatore (js/gioco.js, detectManeuvers) */
++    if (s.boomSide !== latoB && Math.abs(norm180(w.twd - s.h)) >= 90 && BOAT.minBoom + b.ctl.sheet * (BOAT.maxBoom - BOAT.minBoom) > 45) colpoBoma(s, b.info.aws, BOAT.minBoom + b.ctl.sheet * (BOAT.maxBoom - BOAT.minBoom), 1.05); /* V11: strambata violenta, come il giocatore (js/gioco.js, detectManeuvers) */
+     aiuto216(b, dt); /* voce 216 */
+     if (scuffiaOra(s)){ s.capsized = true; s.capAt = simTime; s.capSide = (s.heel > 0 ? 1 : -1) * (s.latoV || s.boomSide); s.heel = 0; s.u = 0; }
+     s.dispBoom += (s.boomSide * s.boom - s.dispBoom) * Math.min(1, dt * 6);

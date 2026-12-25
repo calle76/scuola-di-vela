@@ -466,3 +466,40 @@ Strumento per Claude, fuori dal gioco: `sperimentale/manovre/`. Fa fare al codic
 - **Limiti:** una barca sola, vento uniforme con una raffica di 5 s; niente boe, onde, ombra; bolina dei rivali fissa a 47°; il timoniere del giocatore è nostro. Dice come si comporta il gioco, non se è giusto. Le correzioni dopo la settima revisione non sono state riviste.
 - **Da guardare:** giri di penalità dei rivali della Deriva, 57° di sbandamento a 20 nodi; virata della Deriva a 22 nodi in su, dove un esperto di Laser vira ancora con 25-30 (`SCHEDATURA-FONTI.md`).
 - **Ordine dopo la 1.4.77:** V14 passa davanti a V13 (F237, F239, F242).
+
+## 23. V14: il colpo del boma dipende dalla velocità e da quanto è aperta la vela (25 dicembre 2026, attese scritte prima del codice)
+
+**Oggi:** oltre 45° di boma il colpo è intero, sotto non c'è; la forza dipende solo dal vento vero. **Le fonti:** più la barca va forte, meno la vela tira quando passa (F237, F239, F242); bastano alcuni gradi di scotta recuperati per una botta minore (F240); un Laser stramba col vento forte senza cazzare, se veloce (F242). Nessuna dà misure.
+
+**Modello più semplice:** `colpo = oggi x g`, con al posto del vento vero il **vento apparente diviso 0,59**, e `g = (boma - 45) / (massimo - 45)`, da 0 a 1; anche la perdita di velocità (oggi 45%) si moltiplica per `g`. Lo 0,59 non è una fonte: è il rapporto fra apparente e vero che le barche del gioco hanno a 160° alla loro velocità normale (velocità prima di strambare nella mappa: 4,6 nodi con 10, 6 con 14, 8,9 con 20), così chi stramba a velocità normale prende lo stesso colpo di oggi. Esponente 1,6 e forza 260 restano. «Strambata violenta» si dice e si conta con `g` da 0,25 in su (boma oltre 55°): ipotesi nostra.
+
+**Attese** (mappa delle manovre, 3 varianti, Deriva e Fiocco, 6-20 nodi; poi 9 varianti):
+
+| | Attesa |
+|---|---|
+| A1 | Strambata a vela aperta a velocità normale: sbandamento entro 6° da oggi dove non si scuffia, stessi voti fino a 20 nodi salvo una casella per barca |
+| A2 | Partendo lenti (metà velocità): sbandamento maggiore che a velocità normale a ogni vento da 6 a 10 nodi |
+| A3 | Partendo veloci (+25%, uscendo da una raffica): a 12 nodi scuffie meno che a velocità normale. **Riportato, non soglia:** quante ne restano a 14-18 (F242 vorrebbe poche) |
+| A4 | Boma a 50, 60, 70, 85°: sbandamento crescente senza scalini, a 10 nodi mai più di 15° fra un passo e il successivo |
+| A5 | Strambata controllata e tutte le altre manovre: identiche |
+| A6 | In regata (rivali): scuffie in gara e contatti non peggio di oggi oltre il 10%, perché strambano già a vela cazzata |
+
+**Resta fuori, dichiarato:** la strambata di salvataggio di F239, dove il boma passa quasi al traverso: nel gioco passa a circa 158° e servirebbe cambiare `BOOM_ISTERESI`. **Rischio:** le lezioni che chiedono una strambata violenta (5.7).
+
+**Prime misure** (prima patch, sostituita da `v14b.patch`; 9 varianti, 6-20 nodi). **Cambiato dopo aver visto i numeri, dichiarato:** lo 0,59 veniva dalle velocità della Deriva; col Fiocco, più lento in poppa, il colpo a velocità normale cresceva (10 nodi: 36 → 45°, A1 non passava). Ora è ricavato per ogni barca dalle sue velocità: 0,60 Deriva, 0,64 Fiocco.
+
+- **A1 passa:** a 10 nodi Deriva 40,7 → 41,4°, Fiocco 35,9 → 37,8°; a 12 nodi scuffie Deriva 6 → 6 su 9, Fiocco 3 → 4.
+- **A2 passa:** a metà velocità, a 10 nodi, 54° e 49° (oggi 41 e 36, come a velocità normale).
+- **A3 passa di poco:** veloce a 12 nodi, scuffie Deriva 4 contro 6, Fiocco 3 contro 4. **A 14 nodi la Deriva scuffia ancora 9 su 9 e il Fiocco 6 su 9; da 16 tutti:** F242 non è riprodotta.
+- **A4 non passa:** a 10 nodi Deriva 5, 14, 24, 41° col boma a 50, 60, 70, 85: l'ultimo passo è di 18° (Fiocco 16), limite 15. Lo scalino a 45° non c'è più.
+- **Da fare:** A5, revisione, lezione 5.7, poi A6 in regata.
+
+**Ottava revisione (25 dic): niente che blocchi nel codice.** Trovato: la taratura valeva solo a 8-10 nodi e a 14 il Fiocco a vela aperta passava da 6 a 9 scuffie su 9; la spinta di «lenta» e «veloce» quasi spariva prima del passaggio (+10% e −16%, non +25% e −50%), quindi A2 e A3 dicevano meno di quanto scritto; il messaggio di scuffia poteva sbagliare. A4: ogni 5° di boma i passi sono da 5 a 7°, non c'è uno scalino, ma la riga com'era scritta non passa. F242 non si raggiunge: in poppa le nostre barche fanno 8,6 nodi con 20, lontane dalla planata; resta fuori, dichiarata.
+
+**Seconda versione, cambiata dopo aver visto i numeri:** rapporti presi a 12-14 nodi, 0,62 Deriva e 0,67 Fiocco; spinta data a 172° dal vento. **Conferma, scritta prima, su venti mai provati (9, 11, 13, 15 nodi, 9 varianti, 36 prove per riga):**
+- B1: vela tutta aperta a velocità normale, scuffie entro 4 su 36 dalla 1.4.77 per ogni barca, e a 9 nodi sbandamento entro 5°.
+- B2: lenta, più scuffie che a velocità normale; veloce, meno; per tutte e due le barche.
+- B3: boma a 50, 60, 70, 85: scuffie che non calano mai aprendo.
+- B4 (regata, `misura.yml`): scuffie in gara e contatti fra rivali non oltre il 10% sopra la 1.4.77; si riporta quanti colpi prendono i rivali.
+
+**Esito della conferma** (`conferma_v14b.txt`): **B1 passa** (scuffie Deriva 18 e 18 su 36, Fiocco 15 e 15; a 9 nodi 32,9 → 30,2° e 29,3 → 27,8°). **B2 passa** (lenta 24 e 22, veloce 15 e 10). **B3 passa** (boma a 50, 60, 70, 85: 0, 0, 3, 18 Deriva; 0, 0, 3, 15 Fiocco). B4 in misura: semi 219901-940, 6-18 nodi, le due barche, senza e con i giri di penalità.
