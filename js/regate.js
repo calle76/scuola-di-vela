@@ -1182,7 +1182,7 @@
       if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
       if (s.capT > RADD2.tAI){ // 1.0.32: raddrizzata lenta, al traverso del vento vero (coi salti, env.twd è il medio)
         s.capsized = false; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }
-        s.h = norm360(windAt(s.x, s.y).twd + s.capSide * RADD2.twa); b.ctl.sheet = 1;
+        s.h = norm360(windAt(s.x, s.y).twd + s.capSide * RADD2.twa); b.ctl.sheet = 1; s.boomSide = s.capSide > 0 ? 1 : -1; /* 1.4.78: il boma va dal lato nuovo insieme alla prua; se no il passaggio contava come strambata a vela aperta e la barca appena dritta prendeva il colpo del boma (con la V14 riscuffiava 14 volte su 60) */
       }
       return;
     }
@@ -1190,7 +1190,7 @@
     const w = windAt(s.x, s.y);
     if (R.ombra) w.tws *= 1 - ombraSu(b); // 1.2.25: cono d'ombra
     const latoB = s.boomSide; for (let i = 0; i < 3; i++){ fioccoRivale(s, b.ctl, b.info); b.info = passoBarca(s, b.ctl, w, dt / 3); }
-    if (s.boomSide !== latoB && Math.abs(norm180(w.twd - s.h)) >= 90 && BOAT.minBoom + b.ctl.sheet * (BOAT.maxBoom - BOAT.minBoom) > 45) colpoBoma(s, w.tws, 1.05); /* V11: strambata violenta, come il giocatore (js/gioco.js, detectManeuvers) */
+    if (s.boomSide !== latoB && Math.abs(norm180(w.twd - s.h)) >= 90 && BOAT.minBoom + b.ctl.sheet * (BOAT.maxBoom - BOAT.minBoom) > 45) colpoBoma(s, b.info.aws, BOAT.minBoom + b.ctl.sheet * (BOAT.maxBoom - BOAT.minBoom), 1.05); /* V11: strambata violenta, come il giocatore (js/gioco.js, detectManeuvers) */
     aiuto216(b, dt); /* voce 216 */
     if (scuffiaOra(s)){ s.capsized = true; s.capAt = simTime; s.capSide = (s.heel > 0 ? 1 : -1) * (s.latoV || s.boomSide); s.heel = 0; s.u = 0; }
     s.dispBoom += (s.boomSide * s.boom - s.dispBoom) * Math.min(1, dt * 6);

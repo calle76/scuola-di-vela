@@ -52,6 +52,14 @@ async def main():
                     t2 = await pg.evaluate(ATTENDI, tc)
                     print(f"  R3 livello {lv}, {kn} nodi, lato {lato:+d}: cazzata a {sh:.2f}, da ↑ a 2 nodi {t2 if t2 is None else round(t2, 1)} s")
         print(f"casi misurati: {n}")
+        # R4 (1.4.78, voce 219): raddrizzarsi non e' una strambata. Dopo una scuffia sopravento il boma cambia lato insieme alla prua: prima contava come strambata a vela aperta
+        for lato in (1, -1):
+            for kn in (6, 10, 15):
+                r = await pg.evaluate("""([lato, kn]) => { const sv = __sv; sv.fast(0); sv.startMission(1, 0); const S = sv.S; for (let i = 0; i < 120; i++) sv.run(1 / 60, 1);
+                  env.tws = kn / 1.943844; const verso = S.boomSide; S.capsized = true; S.capSide = lato * verso; S.u = 0; S.heel = 90; S.righting = 0.01; const v = (S.gybesV || 0) + (S.gybesC || 0);
+                  let n = 0; while (S.capsized && n++ < 1200) sv.run(1 / 60, 1); let ri = false; for (let i = 0; i < 180; i++){ sv.run(1 / 60, 1); if (S.capsized) ri = true; }
+                  return { su: n < 1200, st: (S.gybesV || 0) + (S.gybesC || 0) - v, ri }; }""", [lato, kn])
+                check(r["su"] and r["st"] == 0 and not r["ri"], f"R4 scuffia {'sottovento' if lato > 0 else 'sopravento'}, {kn} nodi: raddrizzata {r['su']}, strambate contate {r['st']}, riscuffia {r['ri']}")
         for regata, att, ang in ((2, 15, 90), (0, 15, 90)):  # 1.1.0: anche la regata 1 è della barca dell'1b (prima 5 s e 60°)
             r = await pg.evaluate("""([i, att]) => { const sv = __sv; sv.fast(0); sv.openItem(['r', i]); const R = sv.R;
               while (R.t < 20) sv.run(1 / 60, 1);

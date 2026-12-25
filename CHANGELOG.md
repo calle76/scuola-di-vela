@@ -6,6 +6,21 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.78 — La strambata conta la velocità e quanto è chiusa la vela (voce 219, 25 dicembre 2026)
+
+Cambia **la strambata a vela aperta**, con tutte e due le barche. Proposta, attese ed esito: `docs/PROPOSTA-VOCE-219.md` §23. Fonti: F237, F239, F240, F242 (consigli di pratica, senza misure: i numeri sono ipotesi nostre).
+
+- **Prima:** oltre 45° di boma il colpo era sempre intero, sotto non c'era; contava solo il vento vero.
+- **Ora:** il colpo cresce da niente (45°) a tutto (vela tutta aperta) e conta il vento che la barca sente: chi stramba veloce ne prende meno, chi stramba lento di più. A velocità normale con la vela tutta aperta è circa come prima.
+- **«Strambata violenta»** si dice da circa 55° di boma in su, non più da 45.
+- **Esito** (9, 11, 13, 15 nodi, 36 strambate per riga, Deriva e Fiocco): scuffie a vela aperta 18 → 18 e 15 → 15; lenti 18 → 24 e 15 → 22; veloci 18 → 15 e 15 → 10; boma a 70° 21 → 3 e 15 → 3; a 50° 21 → 0 e 18 → 0. Tutte le altre manovre identiche.
+- **Rivali** (giri Misura 51736492271 e 51736495885, 320 regate per barca, semi 219901-940): scuffie in gara 69 → 69 Deriva e 3 → 2 Fiocco, contatti fra rivali 355 → 356 e 168 → 169. Misurato prima della correzione del raddrizzamento qui sotto. Prova quasi a vuoto: strambano a vela aperta 2 volte la Deriva e 16 il Fiocco.
+- **Corretto prima di pubblicare** (trovato ripetendo un collaudo rosso, e dal revisore): **chi si raddrizza dopo una scuffia sopravento non prende più il colpo del boma.** Il boma cambiava lato insieme alla prua e contava come strambata a vela aperta: succedeva già prima, col colpo nuovo la barca riscuffiava subito (rivali 14 volte su 60; ora 0 su 60). Vale anche per il giocatore. Controllo nuovo in `tests/collaudo_raddrizzata.py`.
+- La scuffia si dà alla strambata a vela aperta solo se la strambata era violenta.
+- **Non passa:** una riga scritta prima (fra 70 e 85° di boma lo sbandamento non deve salire di oltre 15°): a 10 nodi 16° nella Deriva (Fiocco 13,5°), a 11 nodi 22° e 19°.
+- **Mappa delle manovre pubblica**, rifatta a ogni versione: `sperimentale/manovre/` (controllo T6 in `tests/controllo_testi.js`). Il pilota della mappa ora tiene la barra a fondo.
+- **Resta fuori:** a 15 nodi a vela tutta aperta si scuffia quasi sempre anche da veloci (F242 dice che un esperto col Laser ci riesce, ma plana); la strambata di salvataggio col boma che passa quasi al traverso (F239).
+
 ## 1.4.77 — Il colpo del boma vale anche per i rivali (voce 219, 25 dicembre 2026)
 
 Trovato da un dubbio di Ale («le scuffie non ci sono con la strambata?»). Proposta, soglie ed esito: `docs/PROPOSTA-VOCE-219.md` §21.

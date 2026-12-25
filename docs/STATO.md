@@ -1,15 +1,15 @@
 # A che punto siamo
 
-**Da leggere per primo, in ogni sessione e in ogni chat.** Una pagina. **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Le cose da fare sono in `DA-FARE.md`.
+**Da leggere per primo, in ogni sessione e in ogni chat.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 25 dicembre 2026 (ultima versione **1.4.77**, tag `v1.4.77`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
+*Aggiornato: 25 dicembre 2026 (ultima versione **1.4.78**, tag `v1.4.78`; versione di prova con `?prova`). La pagina di prima del riordino: `archivio/STATO-28nov.md`.*
 
 ## Dove siamo
 
-- **21-23 dic, 1.4.64-69 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`, si spegne sopra 30 ms a fotogramma). Contatti fra rivali Deriva −61,1%.
+- **21-23 dic, 1.4.64-69 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`, si spegne sopra 30 ms a fotogramma). Deriva −61,1%.
 - **23 dic, 1.4.70:** le preferenze e le scelte dell'allenamento restano salvate (oss. 193).
 - **23-24 dic, 1.4.71, 1.4.73 e 1.4.74 (voce 218, §9.35-40):** Fiocco 24 «guardano tutte»: contatti prima del via **−36,2%**; chi parte in anticipo torna dietro la linea (oltre 30 s 193 → 45). Boe sbagliate **567 → 91**. **Ritardi: nessun rimedio riuscito,** la conferma di `e.patch` (giro 51565734123, §9.40) è finita: **da leggere**. Verdetti della giuria: casi sul filo. Poi l'elenco della 218 in `DA-FARE.md`, col via di Ale, e a fine blocco pulizia e revisione critica, collaudi compresi.
-- **24 dic, 1.4.75 (voce 219, `PROPOSTA-VOCE-219.md` §15): in poppa la scotta conta.** Vela oltre lo stallo dalle gallerie del vento, rivali che cazzano solo per strambare, fiocco automatico che si lasca in raffica. **1.4.76:** rivali che lascano prima (scuffie in gara Deriva 217 → 71), scotta automatica a 20° dal traverso. **Ora solo vele e venti (Ale): §17; 1.4.77: colpo del boma ai rivali. Poi V14, V13, V2-V9. Mappa manovre: §22.**
+- **24 dic, 1.4.75 (voce 219, `PROPOSTA-VOCE-219.md` §15): in poppa la scotta conta.** Vela oltre lo stallo dalle gallerie del vento, rivali che cazzano solo per strambare, fiocco automatico che si lasca in raffica. **1.4.76:** rivali che lascano prima (scuffie in gara Deriva 217 → 71), scotta automatica a 20° dal traverso. **Ora solo vele e venti (Ale), §17: 1.4.77-78 colpo del boma; ora V13 (§24), poi V8, V2-V9.** Mappa manovre (§22): online in `sperimentale/manovre/`.
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso.
 - **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
@@ -49,6 +49,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 196), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F243), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 196), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F247), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.

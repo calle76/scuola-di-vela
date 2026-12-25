@@ -238,7 +238,7 @@ async def main():
             for twa in (60, 100, 150):
                 for lato in (1, -1):   # prova ripartita a ogni caso: girando da una mura all'altra la barca strambava e scuffiava
                     await pg.evaluate("__sv.startMission(1, 0)"); await pg.wait_for_timeout(150)
-                    await pg.evaluate("([twa,sh])=>{const S=__sv.S; S.h=(__sv.twd+twa+360)%360; __sv.ctl.sheet=sh; S.heel=40;}", [lato * twa, sh])
+                    await pg.evaluate("([twa,sh])=>{const S=__sv.S; S.h=(__sv.twd+twa+360)%360; S.prevBoom=S.boomSide=twa>0?1:-1; S.prevSide=-S.boomSide; __sv.ctl.sheet=sh; S.heel=40;}", [lato * twa, sh])  # 1.4.78: anche il boma dal lato nuovo, se no lo spostamento conta come una strambata (gia' prima: da 40 a 54 gradi) e col colpo nuovo scuffia
                     await pg.wait_for_timeout(120)
                     letto = await pg.evaluate("__sv.S.heel > 25 ? document.getElementById('hint').textContent : null")
                     if letto is None: continue

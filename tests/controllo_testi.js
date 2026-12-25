@@ -3,6 +3,7 @@
 //  T2 numeri di versione del gioco (1.3.10, «versione 1.4») nei testi che legge il giocatore (Ale, 16 nov: si dice «dalle regate di Deriva in poi»);
 //  T3 marchi di classi, costruttori e federazioni nei testi che legge il giocatore (PROGETTO.md, principio 5);
 //  T4 docs/STATO.md più lungo di 7000 byte («una pagina, circa 6 KB», CLAUDE.md: 6 KB più un margine dichiarato del 10% circa);
+//  T6 la mappa delle manovre pubblica non e' della versione del gioco.
 //  T5 una versione del CHANGELOG.md senza il suo tag vX.Y.Z (dalla 0.18; eccezioni scritte sotto, con il motivo).
 // «Testi che legge il giocatore» = le stringhe e i modelli `…` dei file di js/ (letti con il parser di TypeScript: i commenti non contano)
 // e il testo di index.html fuori da <script> e <style>. I nomi propri della giuria ufficiale (World Sailing, il regolamento) non sono marchi di classi.
@@ -62,6 +63,13 @@ for (const v of versioni) {
   const [a, b] = v.split(".").map(Number); if (a === 0 && b < 18) continue;
   guardate++;
   if (!tag.has("v" + v) && !SENZA_TAG[v]) errori.push(`T5 CHANGELOG ${v}: manca il tag v${v}`);
+}
+
+// T6: la mappa delle manovre pubblica (sperimentale/manovre/index.html, GitHub Pages) deve essere della versione del gioco; si rifa' con node sperimentale/manovre/prova.js --accetta
+const MAPPA = path.join(RADICE, "sperimentale/manovre/index.html");
+if (RADICE === path.resolve(__dirname, "..")) {
+  const vm = fs.existsSync(MAPPA) ? (fs.readFileSync(MAPPA, "utf8").match(/"R":\[\{"versione":"([^"]+)"/) || [])[1] : null;
+  if (vm !== VERSIONE_GIOCO) errori.push(`T6 sperimentale/manovre/index.html: mappa della ${vm || "?"}, gioco ${VERSIONE_GIOCO}`);
 }
 
 console.log(`guardati: ${stringhe} testi in ${files.length} file js, ${righeHtml} righe di testo in index.html, STATO.md ${stato} byte, ${guardate} versioni del CHANGELOG (${tag.size} tag)`);

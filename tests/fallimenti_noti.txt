@@ -42,14 +42,14 @@ criteri della partenza: FALLITO; fuori criterio: ['(1) raffiche, 12 nodi: espert
   NO  non partita: esperti 60 s seme 12 Rossa
 ESITO: FALLITO (2 non partite)
 
-== collaudo_pilota_lezioni.py (semi 1-100) | tutti | dieci casi dalla 1.4.76 (scotta automatica nuova; elenco aggiornato con la 1.4.77, giro 51706717821, identico riga per riga al giro 51666183424 della 1.4.76); prima: undici casi dalla 1.4.75 (voce 219, vela nuova, giro 51614789902); nuovo 6.3 «a mani ferme» 2 su 100: in quel passo arriva apposta una raffica forte e chi non lasca scuffia; 1.12 da 2 a 5, 3.5 da 4 a 6, 5.8 da 4 a 5, 6.3 da 4 a 6, in calo 1.11 e 2.5; prima: casi noti del pilota delle lezioni (docs/archivio/PROPOSTA-PILOTA-LEZIONI.md), dieci, identici in Chromium e Firefox nel giro completo della 1.4.17 (48177545748); voce 169 B (8-9 dic 2026): prima «da controllare» a mano (il primo elenco ne aveva 3: letti dalle sole ultime 4 righe dei registri)
-  NO  - 1.11 La scotta: cazzare: già fatto dopo un colpo lungo 13 volte su 100
-  NO  - 1.12 Troppo cazzata: già fatto dopo un colpo lungo 5 volte su 100
+== collaudo_pilota_lezioni.py (semi 1-100) | tutti | dieci casi, gli stessi, numeri della 1.4.78 (giro 51736499672, identici nei due browser): 1.11 da 13 a 14, 1.12 da 5 a 7, 5.8 da 3 a 4, 3.5 da 2 a 1; il colpo del boma nuovo; prima: dieci casi dalla 1.4.76 (scotta automatica nuova; elenco aggiornato con la 1.4.77, giro 51706717821, identico riga per riga al giro 51666183424 della 1.4.76); prima: undici casi dalla 1.4.75 (voce 219, vela nuova, giro 51614789902); nuovo 6.3 «a mani ferme» 2 su 100: in quel passo arriva apposta una raffica forte e chi non lasca scuffia; 1.12 da 2 a 5, 3.5 da 4 a 6, 5.8 da 4 a 5, 6.3 da 4 a 6, in calo 1.11 e 2.5; prima: casi noti del pilota delle lezioni (docs/archivio/PROPOSTA-PILOTA-LEZIONI.md), dieci, identici in Chromium e Firefox nel giro completo della 1.4.17 (48177545748); voce 169 B (8-9 dic 2026): prima «da controllare» a mano (il primo elenco ne aveva 3: letti dalle sole ultime 4 righe dei registri)
+  NO  - 1.11 La scotta: cazzare: già fatto dopo un colpo lungo 14 volte su 100
+  NO  - 1.12 Troppo cazzata: già fatto dopo un colpo lungo 7 volte su 100
   NO  - 2.5 Barra sopravento: si poggia: già fatto dopo un colpo lungo 3 volte su 100
   NO  - 2.6 Tenere la rotta: guidando non completato 1 volte su 100
   NO  - 3.3 Traverso: già fatto dopo un colpo lungo 2 volte su 100
-  NO  - 3.5 Poppa: già fatto dopo un colpo lungo 2 volte su 100
-  NO  - 5.8 Strambata controllata: guidando non completato 3 volte su 100
+  NO  - 3.5 Poppa: già fatto dopo un colpo lungo 1 volte su 100
+  NO  - 5.8 Strambata controllata: guidando non completato 4 volte su 100
   NO  - 6.2 Assorbire una raffica: guidando non completato 2 volte su 100
   NO  - 6.3 La scuffia: si completa a mani ferme 2 volte su 100
   NO  - 6.3 La scuffia: già fatto dopo un colpo lungo 6 volte su 100
@@ -84,6 +84,7 @@ ESITO chromium FALLITO (1)
 
 == collaudo_momenti.py conferma (40 regate) | chromium | D1a: «manovra» 29 su 40 sui semi 9081-9120 dalla 1.4.77 (giro 51706717821; 1.4.76: 19 su 39). Regola scritta prima di misurare: 80 regate nuove, semi 9121-9200, e il 70% sul totale: 60 su 119 (50%), da sole 13 su 39 e 18 su 40. Caso di quei semi; soglia non cambiata
   NO  D1a nessun tipo oltre il 70%: {'guadagnati': 6, 'manovra': 29, 'salto': 4, 'persi': 1} su 40
+ESITO chromium FALLITO (1)
 
 == collaudo_momenti.py guardia (40 regate) | firefox | D1b: dalla 1.4.48 (voce 195 B, giuria) «posti persi» non vince mai sui semi 9001-9040; prima vinceva in 1 regata su 40, quindi la guardia stava in piedi su un caso solo; la conferma 9041-9080 passa in tutti e due i browser (2 su 40 in Chromium). Soglia non cambiata (PROPOSTA-VOCE-195.md)
   NO  D1b ogni tipo vince almeno una volta: {'manovra': 20, 'salto': 10, 'guadagnati': 9}
