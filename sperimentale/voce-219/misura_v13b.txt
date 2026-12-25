@@ -1,0 +1,229 @@
+Voce 219 V13, v13b.patch contro 1.4.78, semi 222101-140; giri GitHub 51772711553 (senza giri), 51772723962 (coi giri), 51772736438 (22 nodi coi giri)
+
+deriva: 320 regate, 40 semi
+  scuffie in gara: 87 -> 38  (-56.3%, fascia 95% da -73.8 a -34.6%)
+  contatti fra rivali: 349 -> 325  (-6.9%, fascia 95% da -19.3 a +6.4%)
+    prima del via: 144 -> 110  (-23.6%, fascia 95% da -43.0 a +0.0%)
+    dopo il via: 205 -> 215  (+4.9%, fascia 95% da -14.6 a +27.9%)
+  arrivati: 1599 -> 1597  (-0.1%, fascia 95% da -0.4 a +0.1%)
+  boe sbagliate: 15 -> 6  (-60.0%, fascia 95% da -88.5 a +22.2%)
+  strambate: 9289 -> 8912  (-4.1%, fascia 95% da -6.2 a -1.8%)
+    a vela aperta: 7 -> 0  (-100.0%, fascia 95% da -100.0 a -100.0%)
+  non partiti a 30 s: 172 -> 178  (+3.5%, fascia 95% da -16.3 a +30.6%)
+  tempo d'arrivo 6: +1.76% (400)
+  tempo d'arrivo 10: +0.42% (400)
+  tempo d'arrivo 14: +0.85% (400)
+  tempo d'arrivo 18: -0.07% (399)
+  tempo d'arrivo tutti: +0.68% (1599)
+
+fiocco: 320 regate, 40 semi
+  scuffie in gara: 1 -> 2  (+100.0%, fascia 95% da -100.0 a +300.0%)
+  contatti fra rivali: 172 -> 189  (+9.9%, fascia 95% da -17.2 a +42.6%)
+    prima del via: 54 -> 53  (-1.9%, fascia 95% da -44.1 a +69.4%)
+    dopo il via: 118 -> 136  (+15.3%, fascia 95% da -19.4 a +60.2%)
+  arrivati: 1600 -> 1599  (-0.1%, fascia 95% da -0.2 a +0.0%)
+  boe sbagliate: 14 -> 10  (-28.6%, fascia 95% da -76.2 a +140.0%)
+  strambate: 13389 -> 13062  (-2.4%, fascia 95% da -4.1 a -0.8%)
+    a vela aperta: 9 -> 2  (-77.8%, fascia 95% da -100.0 a -25.0%)
+  non partiti a 30 s: 148 -> 180  (+21.6%, fascia 95% da -8.5 a +63.4%)
+  tempo d'arrivo 6: +0.86% (400)
+  tempo d'arrivo 10: +0.68% (400)
+  tempo d'arrivo 14: +0.70% (400)
+  tempo d'arrivo 18: +0.76% (400)
+  tempo d'arrivo tutti: +0.77% (1600)
+
+######## senza
+
+deriva: 160 regate a coppie (gioco / patch), errori di pagina 0
+  strambate: 4388 / 4224  (-3.7%, fascia 95% da -6.5 a -0.9%)
+  strambate con boma oltre 45 gradi: 1 / 0  (-100.0%, fascia 95% da -100.0 a +0.0%)
+  strambate con sbandamento oltre 30 gradi: 91 / 71  (-22.0%, fascia 95% da -38.8 a -1.6%)
+  scuffie entro 5 s dalla strambata: 0 / 2
+  scuffie: 64 / 46  (-28.1%, fascia 95% da -50.8 a +5.7%)
+    senza dettaglio (non contate nelle due righe sotto): 0 / 0
+    di cui in gara, dal via all'arrivo: 32 / 20  (-37.5%, fascia 95% da -67.6 a +12.0%)
+    di cui dopo l'arrivo: 28 / 23  (-17.9%, fascia 95% da -55.3 a +39.1%)
+  contatti: 262 / 243  (-7.3%, fascia 95% da -22.6 a +11.3%)
+  contatti fra rivali: 170 / 169  (-0.6%, fascia 95% da -14.8 a +18.4%)
+    di cui prima del via: 73 / 56  (-23.3%, fascia 95% da -42.5 a +1.4%)
+    di cui dopo il via: 97 / 113  (+16.5%, fascia 95% da -9.8 a +53.3%)
+    di cui dopo il via, tutte e due in poppa (oltre 120 gradi): 14 / 12  (-14.3%, fascia 95% da -64.3 a +80.0%)
+  virate: 13339 / 13447  (+0.8%, fascia 95% da -0.4 a +1.9%)
+  virate con sbandamento oltre 30 gradi: 4714 / 905  (-80.8%, fascia 95% da -83.3 a -78.2%)
+  scuffie entro 5 s dalla virata: 31 / 7  (-77.4%, fascia 95% da -91.4 a -55.2%)
+  virate sotto 1 nodo dopo 3 s: 711 / 954  (+34.2%, fascia 95% da +23.7 a +46.2%)
+  non partiti a 30 s dal via: 78 / 89  (+14.1%, fascia 95% da -14.8 a +54.1%)
+  scuffie prima del via: 4 / 4  (+0.0%, fascia 95% da -83.3 a +400.0%)
+  squalificati: 0 / 0
+  penalita' scontate coi giri: 0 / 0
+  dalla penalita' ai giri finiti, gioco: nessuno
+  dalla penalita' ai giri finiti, patch: nessuno
+  rivali arrivati: 800 / 800  (+0.0%, fascia 95% da +0.0 a +0.0%)
+  boe dal lato sbagliato: 10 / 4  (-60.0%, fascia 95% da -93.8 a +100.0%)
+  secondi in poppa piena: 182130 / 177920  (-2.3%, fascia 95% da -4.8 a +0.4%)
+    di cui col boma sotto 45 gradi: 3952 / 4402  (+11.4%, fascia 95% da +7.6 a +15.7%)
+  6 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +2.19% (200 rivali); scuffie 0 / 0
+  10 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.03% (200 rivali); scuffie 0 / 0
+  14 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.72% (200 rivali); scuffie 0 / 0
+  18 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.85% (200 rivali); scuffie 64 / 46
+
+fiocco: 160 regate a coppie (gioco / patch), errori di pagina 0
+  strambate: 6538 / 6387  (-2.3%, fascia 95% da -4.3 a -0.3%)
+  strambate con boma oltre 45 gradi: 4 / 0  (-100.0%, fascia 95% da -100.0 a -100.0%)
+  strambate con sbandamento oltre 30 gradi: 13 / 13  (+0.0%, fascia 95% da -56.2 a +100.0%)
+  scuffie entro 5 s dalla strambata: 0 / 0
+  scuffie: 2 / 2  (+0.0%, fascia 95% da -100.0 a +200.0%)
+    senza dettaglio (non contate nelle due righe sotto): 0 / 0
+    di cui in gara, dal via all'arrivo: 1 / 1  (+0.0%, fascia 95% da -100.0 a +200.0%)
+    di cui dopo l'arrivo: 1 / 0  (-100.0%, fascia 95% da -100.0 a +0.0%)
+  contatti: 149 / 156  (+4.7%, fascia 95% da -19.2 a +31.1%)
+  contatti fra rivali: 87 / 93  (+6.9%, fascia 95% da -18.8 a +41.7%)
+    di cui prima del via: 27 / 26  (-3.7%, fascia 95% da -47.2 a +68.4%)
+    di cui dopo il via: 60 / 67  (+11.7%, fascia 95% da -24.6 a +65.1%)
+    di cui dopo il via, tutte e due in poppa (oltre 120 gradi): 6 / 4  (-33.3%, fascia 95% da -100.0 a +250.0%)
+  virate: 12754 / 12980  (+1.8%, fascia 95% da +0.2 a +3.3%)
+  virate con sbandamento oltre 30 gradi: 1065 / 202  (-81.0%, fascia 95% da -84.8 a -77.0%)
+  scuffie entro 5 s dalla virata: 1 / 1  (+0.0%, fascia 95% da -100.0 a +200.0%)
+  virate sotto 1 nodo dopo 3 s: 124 / 135  (+8.9%, fascia 95% da -14.3 a +36.6%)
+  non partiti a 30 s dal via: 73 / 84  (+15.1%, fascia 95% da -15.8 a +65.1%)
+  scuffie prima del via: 0 / 1
+  squalificati: 0 / 0
+  penalita' scontate coi giri: 0 / 0
+  dalla penalita' ai giri finiti, gioco: nessuno
+  dalla penalita' ai giri finiti, patch: nessuno
+  rivali arrivati: 800 / 800  (+0.0%, fascia 95% da +0.0 a +0.0%)
+  boe dal lato sbagliato: 5 / 4  (-20.0%, fascia 95% da -85.7 a +300.0%)
+  secondi in poppa piena: 93308 / 94292  (+1.1%, fascia 95% da -3.2 a +5.3%)
+    di cui col boma sotto 45 gradi: 5228 / 6191  (+18.4%, fascia 95% da +16.3 a +20.7%)
+  6 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.95% (200 rivali); scuffie 0 / 0
+  10 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.67% (200 rivali); scuffie 0 / 0
+  14 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.79% (200 rivali); scuffie 0 / 0
+  18 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.76% (200 rivali); scuffie 2 / 2
+######## giri
+
+deriva: 160 regate a coppie (gioco / patch), errori di pagina 0
+  strambate: 4901 / 4688  (-4.3%, fascia 95% da -7.2 a -1.4%)
+  strambate con boma oltre 45 gradi: 6 / 0  (-100.0%, fascia 95% da -100.0 a -100.0%)
+  strambate con sbandamento oltre 30 gradi: 265 / 127  (-52.1%, fascia 95% da -63.8 a -36.7%)
+  scuffie entro 5 s dalla strambata: 17 / 1  (-94.1%, fascia 95% da -100.0 a -78.6%)
+  scuffie: 90 / 56  (-37.8%, fascia 95% da -65.4 a +1.4%)
+    senza dettaglio (non contate nelle due righe sotto): 0 / 0
+    di cui in gara, dal via all'arrivo: 55 / 18  (-67.3%, fascia 95% da -84.9 a -40.4%)
+    di cui dopo l'arrivo: 31 / 36  (+16.1%, fascia 95% da -46.7 a +114.8%)
+  contatti: 269 / 229  (-14.9%, fascia 95% da -28.1 a +0.0%)
+  contatti fra rivali: 179 / 156  (-12.8%, fascia 95% da -28.7 a +7.1%)
+    di cui prima del via: 71 / 54  (-23.9%, fascia 95% da -42.9 a +2.0%)
+    di cui dopo il via: 108 / 102  (-5.6%, fascia 95% da -28.2 a +25.6%)
+    di cui dopo il via, tutte e due in poppa (oltre 120 gradi): 15 / 10  (-33.3%, fascia 95% da -66.7 a +20.0%)
+  virate: 13883 / 13923  (+0.3%, fascia 95% da -1.4 a +2.2%)
+  virate con sbandamento oltre 30 gradi: 5007 / 976  (-80.5%, fascia 95% da -82.9 a -78.1%)
+  scuffie entro 5 s dalla virata: 54 / 11  (-79.6%, fascia 95% da -92.7 a -62.5%)
+  virate sotto 1 nodo dopo 3 s: 774 / 990  (+27.9%, fascia 95% da +17.3 a +38.4%)
+  non partiti a 30 s dal via: 94 / 89  (-5.3%, fascia 95% da -28.2 a +25.0%)
+  scuffie prima del via: 4 / 3  (-25.0%, fascia 95% da -100.0 a +200.0%)
+  squalificati: 1 / 2  (+100.0%, fascia 95% da -100.0 a +300.0%)
+  penalita' scontate coi giri: 186 / 166  (-10.8%, fascia 95% da -23.3 a +4.0%)
+  dalla penalita' ai giri finiti, gioco: mediana 57.0 s (186)
+  dalla penalita' ai giri finiti, patch: mediana 59.0 s (166)
+  rivali arrivati: 799 / 797  (-0.3%, fascia 95% da -0.8 a +0.3%)
+  boe dal lato sbagliato: 5 / 2  (-60.0%, fascia 95% da -100.0 a +100.0%)
+  secondi in poppa piena: 182543 / 180011  (-1.4%, fascia 95% da -3.1 a +0.5%)
+    di cui col boma sotto 45 gradi: 4424 / 4872  (+10.1%, fascia 95% da +6.0 a +14.3%)
+  6 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +1.48% (200 rivali); scuffie 0 / 0
+  10 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.64% (200 rivali); scuffie 0 / 0
+  14 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +1.09% (200 rivali); scuffie 0 / 1
+  18 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana -0.67% (199 rivali); scuffie 90 / 55
+
+fiocco: 160 regate a coppie (gioco / patch), errori di pagina 0
+  strambate: 6851 / 6675  (-2.6%, fascia 95% da -4.7 a -0.3%)
+  strambate con boma oltre 45 gradi: 5 / 2  (-60.0%, fascia 95% da -100.0 a +50.0%)
+  strambate con sbandamento oltre 30 gradi: 46 / 13  (-71.7%, fascia 95% da -89.1 a -39.4%)
+  scuffie entro 5 s dalla strambata: 0 / 0
+  scuffie: 1 / 2  (+100.0%, fascia 95% da -100.0 a +300.0%)
+    senza dettaglio (non contate nelle due righe sotto): 0 / 0
+    di cui in gara, dal via all'arrivo: 0 / 1
+    di cui dopo l'arrivo: 1 / 0  (-100.0%, fascia 95% da -100.0 a +0.0%)
+  contatti: 141 / 156  (+10.6%, fascia 95% da -12.3 a +37.7%)
+  contatti fra rivali: 85 / 96  (+12.9%, fascia 95% da -19.2 a +54.4%)
+    di cui prima del via: 27 / 27  (+0.0%, fascia 95% da -43.3 a +68.2%)
+    di cui dopo il via: 58 / 69  (+19.0%, fascia 95% da -21.3 a +86.0%)
+    di cui dopo il via, tutte e due in poppa (oltre 120 gradi): 7 / 8  (+14.3%, fascia 95% da -66.7 a +300.0%)
+  virate: 12996 / 13325  (+2.5%, fascia 95% da +1.2 a +3.9%)
+  virate con sbandamento oltre 30 gradi: 1100 / 202  (-81.6%, fascia 95% da -85.1 a -78.2%)
+  scuffie entro 5 s dalla virata: 0 / 0
+  virate sotto 1 nodo dopo 3 s: 122 / 141  (+15.6%, fascia 95% da -9.2 a +43.9%)
+  non partiti a 30 s dal via: 75 / 96  (+28.0%, fascia 95% da -4.5 a +80.0%)
+  scuffie prima del via: 0 / 1
+  squalificati: 0 / 1
+  penalita' scontate coi giri: 102 / 115  (+12.7%, fascia 95% da -13.1 a +43.0%)
+  dalla penalita' ai giri finiti, gioco: mediana 50.7 s (102)
+  dalla penalita' ai giri finiti, patch: mediana 54.1 s (115)
+  rivali arrivati: 800 / 799  (-0.1%, fascia 95% da -0.4 a +0.0%)
+  boe dal lato sbagliato: 9 / 6  (-33.3%, fascia 95% da -87.5 a +200.0%)
+  secondi in poppa piena: 92462 / 96174  (+4.0%, fascia 95% da -1.4 a +9.6%)
+    di cui col boma sotto 45 gradi: 5503 / 6489  (+17.9%, fascia 95% da +15.3 a +20.7%)
+  6 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.71% (200 rivali); scuffie 0 / 0
+  10 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.88% (200 rivali); scuffie 0 / 0
+  14 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.26% (200 rivali); scuffie 0 / 0
+  18 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.76% (200 rivali); scuffie 1 / 2
+######## v22
+
+deriva: 40 regate a coppie (gioco / patch), errori di pagina 0
+  strambate: 1533 / 941  (-38.6%, fascia 95% da -47.2 a -27.8%)
+  strambate con boma oltre 45 gradi: 0 / 0
+  strambate con sbandamento oltre 30 gradi: 827 / 237  (-71.3%, fascia 95% da -79.3 a -59.2%)
+  scuffie entro 5 s dalla strambata: 467 / 42  (-91.0%, fascia 95% da -96.5 a -82.8%)
+  scuffie: 1097 / 351  (-68.0%, fascia 95% da -77.6 a -55.4%)
+    senza dettaglio (non contate nelle due righe sotto): 0 / 0
+    di cui in gara, dal via all'arrivo: 873 / 104  (-88.1%, fascia 95% da -93.2 a -81.0%)
+    di cui dopo l'arrivo: 176 / 227  (+29.0%, fascia 95% da -7.3 a +73.0%)
+  contatti: 97 / 94  (-3.1%, fascia 95% da -29.0 a +35.2%)
+  contatti fra rivali: 66 / 62  (-6.1%, fascia 95% da -33.3 a +36.5%)
+    di cui prima del via: 17 / 26  (+52.9%, fascia 95% da -20.8 a +210.0%)
+    di cui dopo il via: 49 / 36  (-26.5%, fascia 95% da -55.3 a +19.4%)
+    di cui dopo il via, tutte e due in poppa (oltre 120 gradi): 0 / 1
+  virate: 4921 / 4583  (-6.9%, fascia 95% da -12.1 a -1.1%)
+  virate con sbandamento oltre 30 gradi: 3902 / 1032  (-73.6%, fascia 95% da -76.1 a -70.7%)
+  scuffie entro 5 s dalla virata: 844 / 74  (-91.2%, fascia 95% da -95.7 a -84.6%)
+  virate sotto 1 nodo dopo 3 s: 2853 / 3370  (+18.1%, fascia 95% da +11.2 a +25.6%)
+  non partiti a 30 s dal via: 110 / 119  (+8.2%, fascia 95% da -7.3 a +28.9%)
+  scuffie prima del via: 49 / 20  (-59.2%, fascia 95% da -76.2 a -35.1%)
+  squalificati: 0 / 0
+  penalita' scontate coi giri: 62 / 67  (+8.1%, fascia 95% da -16.4 a +40.7%)
+  dalla penalita' ai giri finiti, gioco: mediana 178.4 s (62)
+  dalla penalita' ai giri finiti, patch: mediana 108.5 s (67)
+  rivali arrivati: 123 / 137  (+11.4%, fascia 95% da -2.1 a +27.1%)
+  boe dal lato sbagliato: 2 / 0  (-100.0%, fascia 95% da -100.0 a +0.0%)
+  secondi in poppa piena: 18737 / 19431  (+3.7%, fascia 95% da -3.8 a +11.2%)
+    di cui col boma sotto 45 gradi: 1019 / 709  (-30.4%, fascia 95% da -41.5 a -16.6%)
+  22 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana -0.70% (103 rivali); scuffie 1097 / 351
+
+fiocco: 40 regate a coppie (gioco / patch), errori di pagina 0
+  strambate: 1410 / 1335  (-5.3%, fascia 95% da -10.6 a +0.1%)
+  strambate con boma oltre 45 gradi: 0 / 0
+  strambate con sbandamento oltre 30 gradi: 165 / 182  (+10.3%, fascia 95% da -13.3 a +40.4%)
+  scuffie entro 5 s dalla strambata: 2 / 3  (+50.0%, fascia 95% da -100.0 a +400.0%)
+  scuffie: 33 / 57  (+72.7%, fascia 95% da +13.6 a +166.7%)
+    senza dettaglio (non contate nelle due righe sotto): 0 / 0
+    di cui in gara, dal via all'arrivo: 23 / 22  (-4.3%, fascia 95% da -48.6 a +75.0%)
+    di cui dopo l'arrivo: 2 / 6  (+200.0%, fascia 95% da -33.3 a +800.0%)
+  contatti: 83 / 88  (+6.0%, fascia 95% da -22.8 a +43.3%)
+  contatti fra rivali: 51 / 53  (+3.9%, fascia 95% da -25.5 a +48.6%)
+    di cui prima del via: 19 / 21  (+10.5%, fascia 95% da -39.1 a +110.0%)
+    di cui dopo il via: 32 / 32  (+0.0%, fascia 95% da -38.9 a +59.1%)
+    di cui dopo il via, tutte e due in poppa (oltre 120 gradi): 2 / 1  (-50.0%, fascia 95% da -100.0 a +200.0%)
+  virate: 3231 / 3270  (+1.2%, fascia 95% da -3.0 a +5.4%)
+  virate con sbandamento oltre 30 gradi: 2730 / 662  (-75.8%, fascia 95% da -77.9 a -73.6%)
+  scuffie entro 5 s dalla virata: 15 / 5  (-66.7%, fascia 95% da -94.4 a -8.3%)
+  virate sotto 1 nodo dopo 3 s: 183 / 212  (+15.8%, fascia 95% da -4.4 a +42.4%)
+  non partiti a 30 s dal via: 45 / 35  (-22.2%, fascia 95% da -43.9 a +8.3%)
+  scuffie prima del via: 10 / 29  (+190.0%, fascia 95% da +25.0 a +580.0%)
+  squalificati: 0 / 0
+  penalita' scontate coi giri: 60 / 57  (-5.0%, fascia 95% da -27.0 a +23.1%)
+  dalla penalita' ai giri finiti, gioco: mediana 51.5 s (60)
+  dalla penalita' ai giri finiti, patch: mediana 61.7 s (57)
+  rivali arrivati: 199 / 200  (+0.5%, fascia 95% da +0.0 a +1.5%)
+  boe dal lato sbagliato: 2 / 1  (-50.0%, fascia 95% da -100.0 a +100.0%)
+  secondi in poppa piena: 1874 / 3412  (+82.1%, fascia 95% da +64.7 a +103.0%)
+    di cui col boma sotto 45 gradi: 598 / 783  (+30.9%, fascia 95% da +22.1 a +41.0%)
+  22 nodi: tempo d'arrivo dei rivali, patch su gioco, mediana +0.12% (199 rivali); scuffie 33 / 57

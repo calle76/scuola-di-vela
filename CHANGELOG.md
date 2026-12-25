@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.79 — Pannello che non si sovrappone, volto del Coach che si riprova (25 dicembre 2026)
+
+Trovati da Ale in una regata della Deriva con 24 barche. La barca, i rivali e la giuria non cambiano.
+
+- **Scritte sovrapposte nel pannello:** con l'elenco di 24 barche il pannello è più lungo dello schermo e il riquadro dei suggerimenti veniva schiacciato a due righe; il testo di tre o quattro finiva sopra «Barra del timone». Ora il riquadro non si schiaccia.
+- **Quattro messaggi accorciati a due righe:** «by the lee», i due della poppa piena e la scuffia da strambata. Resta scritto «boma sotto 45°».
+- **Volto del Coach mancante in due messaggi:** **causa non trovata.** Un difetto possibile c'era: un'immagine non caricata non si riprovava più per tutta la sessione. Ma i messaggi col volto serio in quella regata erano sei, non due, quindi forse è altro. Ora le immagini si caricano a inizio regata, si riprova dopo 3 s, e il file della regata scrive `coach_volto_mancante` quando il volto non c'è.
+- **Resta:** con 12 e 24 barche il pannello è comunque più lungo di 650 pixel (29 e 290 in più, come prima): voce 198.
+- Collaudo nuovo: `tests/collaudo_pannello_flotta.py`; sulla 1.4.78 fallisce.
+
 ## 1.4.78 — La strambata conta la velocità e quanto è chiusa la vela (voce 219, 25 dicembre 2026)
 
 Cambia **la strambata a vela aperta**, con tutte e due le barche. Proposta, attese ed esito: `docs/PROPOSTA-VOCE-219.md` §23. Fonti: F237, F239, F240, F242 (consigli di pratica, senza misure: i numeri sono ipotesi nostre).

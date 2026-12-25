@@ -69,15 +69,15 @@
     /* 1.3.72 (oss. 149, regata di Ale del 27 nov alle 17:23): in strapoggio (boma dal lato da cui arriva il vento apparente) cazzare fa passare il boma ancora aperto, cioè
        strambata violenta (sheetMax sopra 45°, detectManeuvers): due scuffie. Il pannello lo riconosce e dice di non cazzare; per strambare: orza, cazza TUTTA, poi poggia */
     const strap = mode !== "lesson" && !S.capsized && !!S.boomSide && Math.abs(info.awa) >= 90 && Math.abs(info.awa) <= 175 && S.boomSide !== (info.awa >= 0 ? -1 : 1); /* da 5° oltre la poppa (il margine minimo del boma): a 180° esatti il lato del vento apparente oscilla */
-    if (strap){ cls = "bad"; msg = "Sei «by the lee» (oltre la poppa, vento dal lato del boma): non cazzare, il boma passerebbe di colpo. Per strambare: orza, cazza (boma sotto 45°), poi poggia."; /* 1.3.73: niente «strapoggio» (Ale: è il nome di un evento involontario); 1.3.74: «by the lee», il nome delle fonti (F109, F144; Ale: «chiamalo by the lee») */ }
+    if (strap){ cls = "bad"; msg = "Sei «by the lee»: non cazzare. Per strambare: orza, cazza (boma sotto 45°), poi poggia."; /* 1.3.73: niente «strapoggio» (Ale: è il nome di un evento involontario); 1.3.74: «by the lee», il nome delle fonti (F109, F144; Ale: «chiamalo by the lee») */ }
     else if (mode !== "lesson" && I.twa >= POPPA_SUGG && !(S.fiocco && !S.farfalla && ctl.jib < 0.9)){ /* 1.4.55: col fiocco cazzato in poppa prima si dice di lascarlo */
-      if (I.sheet > 0.99){ cls = "good"; msg = "Vela tutta aperta: puoi scendere fino a circa 15° oltre la poppa. Per strambare: cazza (boma sotto 45°), poi poggia."; }
-      else { cls = ""; msg = "In poppa lasca tutta la scotta: così puoi scendere un po' oltre la poppa. Per strambare: cazza (boma sotto 45°), poi poggia."; }
+      if (I.sheet > 0.99){ cls = "good"; msg = "Vela tutta aperta: puoi andare 15° oltre la poppa. Per strambare: boma sotto 45°, poi poggia."; }
+      else { cls = ""; msg = "In poppa lasca tutto: puoi scendere un po' oltre. Per strambare: cazza (boma sotto 45°), poi poggia."; }
     }
     const to = (env.twd + 180) * D2R, ahead = windAt(S.x - Math.sin(to) * 22, S.y + Math.cos(to) * 22);
     let back = false; // 0.20.2: «all'indietro» si mostra anche nei passi a suggerimenti spenti, se il passo dà la barra
     if (S.capsized && noRight){ cls = "good"; msg = "Hai scuffiato: la barca resta rovesciata. Premi Avanti: nel passo dopo la raddrizzi."; }
-    else if (S.capsized){ cls = "bad"; msg = S.righting ? "Stai raddrizzando la barca…" : (S.capCause === "gybe" ? "Hai scuffiato per una strambata con la vela aperta: il boma ha attraversato la barca di colpo. Premi Raddrizza (o A)." : "Hai scuffiato! Premi Raddrizza (o A)."); }
+    else if (S.capsized){ cls = "bad"; msg = S.righting ? "Stai raddrizzando la barca…" : (S.capCause === "gybe" ? "Hai scuffiato strambando a vela aperta: il boma è passato di colpo. Premi Raddrizza (o A)." : "Hai scuffiato! Premi Raddrizza (o A)."); }
     // 1.0.9: dal traverso in giù (oltre 75°, confine fra bolina larga e traverso) in raffica si poggia, non si orza (docs/archivio/PROPOSTA-RAFFICHE-PORTANTI.md)
     else if (S.pushing){ cls = ""; msg = "Boma spinto: la barca va all'indietro e la prua gira verso il boma. Al traverso molla Z, centra la barra e cazza."; }
     else if (S.stall){ cls = "bad"; msg = "La pala del timone è in stallo: l'acqua non la segue più e la barca frena. Muovi la barra più dolcemente."; }

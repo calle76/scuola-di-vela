@@ -443,7 +443,8 @@
   // senza numeri a caso: la regata è identica col Coach acceso o spento (P4). Ogni commento va nel file della regata come riga «C». Soglie: ipotesi nostre
   const CR_OGNI = 0.25, CR_BASE = 5, CR_LETTURA = 15, CR_DMIN = 8, CR_DMAX = 14, CR_MIN_VISTO = 4, CR_PAUSA = 30, CR_COP = 8, CR_SCARSO = 7, CR_SCARSO_T = 8, CR_BOA_LONTANA = 80, CR_DIST = 10, CR_W = 330;
   const crImg = {};
-  const crVolto = u => crImg[u] || (crImg[u] = Object.assign(new Image(), { src: "img/coach-" + u + ".jpg" }));
+  const crVolto = u => { const v = crImg[u]; if (v && !(v.complete && !v.naturalWidth && performance.now() - v.t0 > 3000)) return v; /* 1.4.79: un caricamento fallito si riprova dopo 3 s; prima il volto mancava per tutta la sessione */
+    return crImg[u] = Object.assign(new Image(), { t0: performance.now(), src: "img/coach-" + u + ".jpg" }); };
   const crNome = b => (FLEET_LOOK.some(l => l.name === b.name) ? "la " : "") + (b.etich || b.name);
   const crAttivo = () => !!(opt.coachReg && R && R.r1516 && !R.es);
   function crDi(umore, testo, forza){
@@ -457,7 +458,7 @@
   }
   function crAggiorna(dt){
     if (!crAttivo()) return;
-    const me = R.boats[0], c = R.cr || (R.cr = { ult: -1e9, cur: null, log: [], part: false, cop: 0, sc: 0, leg: 0, pos: null, need: R.need || 0, done: R.done || 0, pp: 0, pen: 0, vicino: false, sponsor: false });
+    const me = R.boats[0], c = R.cr || (R.cr = { ult: -1e9, cur: null, log: [], part: false, cop: 0, sc: 0, leg: 0, pos: null, need: R.need || 0, done: R.done || 0, pp: 0, pen: 0, vicino: false, sponsor: false }); if (c.log.length === 0 && !c.volti){ c.volti = true; ["contento", "serio", "arrabbiato"].forEach(crVolto); } /* 1.4.79: le immagini si caricano a inizio regata */
     if (c.coda && c.cur && R.t - c.cur.t0 >= CR_MIN_VISTO){ const q = c.coda; c.coda = null; if (me.ocs || !q.testo.startsWith("Sei partito prima")) crDi(q.umore, q.testo, true); } /* 1.4.25: se intanto è già tornato dietro la linea, il rimprovero in coda non serve più */
     if (me.fin !== null || me.dnf) return;
     /* 1.3.38 (voce 74, passo 2 a): lo storico dei rivali, una volta per regata da STO_T s; se il Coach ha appena parlato riprova, ma solo prima del via */
@@ -516,6 +517,7 @@
     const h = Math.max(F + 2 * pad, righe.length * 19 + 2 * pad), w = CR_W;
     rqSfondo(x, y, w, h, false);
     const im = crVolto(c.umore); if (im.complete && im.naturalWidth) ctx.drawImage(im, x + pad, y + pad, F, F);
+    else if (eta > 1 && !c.senza){ c.senza = true; if (typeof ses !== "undefined" && ses.on) sesLine("E " + sesT() + " coach_volto_mancante " + c.umore); } /* 1.4.79: per capire la segnalazione di Ale del 25 dicembre */
     ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
     righe.forEach((t, k) => ctx.fillText(t, x + 2 * pad + F, y + pad + 10 + k * 19));
     ctx.restore(); R.crRect = [x, y, w, h];

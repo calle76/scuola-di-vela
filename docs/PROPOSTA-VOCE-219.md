@@ -555,3 +555,18 @@ La scotta invece conta sullo **sbandamento**: dando al giocatore la scotta dei r
 **Misura in regata, scritta prima di lanciarla:** `v13b.patch` contro la 1.4.78, semi mai usati 222101-140, 6-10-14-18 nodi, le due barche, senza e con i giri di penalità: 320 regate per barca. Soglie C2-C4 qui sopra, invariate, sulle due misure insieme.
 - **Come si legge:** passa se il numero sta nella soglia e la fascia del 95% non la supera. Se il numero ci sta ma la fascia la supera, «non si sa»: si aggiungono una volta sola i semi 222141-180 e si decide sul totale, col solo numero, dichiarando la fascia. Se il numero supera la soglia, non passa.
 - **Solo riportati:** contatti prima del via, dopo e in poppa; sbandamento e velocità dopo ogni virata; non partiti a 30 s; tempo per scontare i giri; squalificati; e a parte 22 nodi coi giri, 40 regate per barca, stessi semi.
+
+**Esito, primi 40 semi** (`misura_v13b.txt`, giri 51772711553 e 51772723962, 320 regate per barca):
+
+| | Soglia | Deriva | Fiocco |
+|---|---|---|---|
+| Scuffie in gara | +25% | 87 → 38, **passa** | 1 → 2 (un caso) |
+| Contatti fra rivali | +5% | 349 → 325, −6,9% [−19, +6]: **non si sa** | 172 → 189, **+9,9%** [−17, +43]: **non passa** |
+| Boe sbagliate | +5 casi | 15 → 6, passa | 14 → 10, passa |
+| Arrivati | 1% | 1599 → 1597, passa | 1600 → 1599, passa |
+| C3, strambate a vela aperta | 2% | 0, passa | 2 su 13062, passa |
+| C4, tempo d'arrivo | 2% | +0,7% (a 6 nodi +1,8%), passa | +0,8%, passa |
+
+- **Riportati:** virate oltre 30° di sbandamento circa −80% per tutte e due; virate quasi ferme dopo 3 s più numerose nella Deriva (+34% senza giri, +28% coi giri); non partiti a 30 s Deriva 172 → 178, Fiocco 148 → 180.
+- **A 22 nodi coi giri** (40 regate): scuffie in gara Deriva 873 → 104, Fiocco 23 → 22; scuffie prima del via del Fiocco 10 → 29.
+- **Seguito, secondo la regola:** semi 222141-180 per decidere la Deriva. Il Fiocco non passa e non si ripesca con quei semi: se la Deriva passa, V13 entra solo lì.

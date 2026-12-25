@@ -190,6 +190,7 @@ TESTS=(
     "collaudo_strambata.py (6 nodi)|py|chiaro|0||collaudo_strambata.py 6 10"
     "collaudo_strambata.py (15 nodi)|py|chiaro|0||collaudo_strambata.py 15 10"
     "collaudo_suggerimento.py|py|chiaro|0||collaudo_suggerimento.py"
+    "collaudo_pannello_flotta.py|py|chiaro|0||collaudo_pannello_flotta.py"
     "collaudo_pannello.py (1360x650)|py|chiaro|0||collaudo_pannello.py 1360 650"
     "collaudo_pannello_lezioni.py|py|chiaro|0||collaudo_pannello_lezioni.py"
     "collaudo_esercizi_regata.py|py|chiaro|0||collaudo_esercizi_regata.py"

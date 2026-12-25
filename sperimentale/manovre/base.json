@@ -1,4 +1,4 @@
-{"versione":"1.4.78","varianti":3,"X":[{"m":"giri","kn":10,"barca":"deriva","chi":"rivale","prove":3,"prep":0,"sc":0,"no":0,"sband":19,"prima":5.9,"min":2.9,"fine":4,"sec":20.7,"tSc":null,"tBoma":2.9,"aBoma":176.9,"apre":41,"viol":0,"voto":"bene"},
+{"versione":"1.4.79","varianti":3,"X":[{"m":"giri","kn":10,"barca":"deriva","chi":"rivale","prove":3,"prep":0,"sc":0,"no":0,"sband":19,"prima":5.9,"min":2.9,"fine":4,"sec":20.7,"tSc":null,"tBoma":2.9,"aBoma":176.9,"apre":41,"viol":0,"voto":"bene"},
 {"m":"giri","kn":12,"barca":"deriva","chi":"rivale","prove":3,"prep":0,"sc":0,"no":0,"sband":27,"prima":7,"min":3,"fine":4.3,"sec":19.4,"tSc":null,"tBoma":2.6,"aBoma":176.5,"apre":41.1,"viol":0,"voto":"bene"},
 {"m":"giri","kn":14,"barca":"deriva","chi":"rivale","prove":3,"prep":0,"sc":0,"no":0,"sband":34.5,"prima":8.8,"min":3,"fine":4.1,"sec":18.6,"tSc":null,"tBoma":2.4,"aBoma":176.4,"apre":41.1,"viol":0,"voto":"bene"},
 {"m":"giri","kn":16,"barca":"deriva","chi":"rivale","prove":3,"prep":0,"sc":0,"no":0,"sband":41.8,"prima":9.9,"min":2.5,"fine":3.8,"sec":17.9,"tSc":null,"tBoma":2.2,"aBoma":176.5,"apre":41.2,"viol":0,"voto":"difficile"},
@@ -1037,4 +1037,4 @@
 {"m":"virata","kn":30,"barca":"fiocco","chi":"tu","prove":3,"prep":0,"sc":3,"no":0,"sband":60,"prima":5.2,"min":null,"fine":null,"sec":null,"tSc":5.5,"tBoma":null,"aBoma":null,"apre":null,"viol":0,"voto":"scuffia"},
 {"m":"virata","kn":4,"barca":"fiocco","chi":"tu","prove":3,"prep":0,"sc":0,"no":0,"sband":2.9,"prima":2.7,"min":1.6,"fine":2.3,"sec":4.6,"tSc":null,"tBoma":null,"aBoma":null,"apre":null,"viol":0,"voto":"bene"},
 {"m":"virata","kn":6,"barca":"fiocco","chi":"tu","prove":3,"prep":0,"sc":0,"no":0,"sband":23.8,"prima":3.8,"min":2.2,"fine":3.6,"sec":3.5,"tSc":null,"tBoma":null,"aBoma":null,"apre":null,"viol":0,"voto":"bene"},
-{"m":"virata","kn":8,"barca":"fiocco","chi":"tu","prove":3,"prep":0,"sc":0,"no":0,"sband":18.3,"prima":4.8,"min":2.8,"fine":4.7,"sec":2.9,"tSc":null,"tBoma":null,"aBoma":null,"apre":null,"viol":0,"voto":"bene"}],"data":"2026-12-25","impronta":"46590da9b1f5f3a9"}
+{"m":"virata","kn":8,"barca":"fiocco","chi":"tu","prove":3,"prep":0,"sc":0,"no":0,"sband":18.3,"prima":4.8,"min":2.8,"fine":4.7,"sec":2.9,"tSc":null,"tBoma":null,"aBoma":null,"apre":null,"viol":0,"voto":"bene"}],"data":"2026-12-25","impronta":"7aa37b8f5c1e3d7e"}
