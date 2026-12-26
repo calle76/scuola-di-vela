@@ -40,7 +40,7 @@ async def main():
             await pg.wait_for_timeout(1200); s = await pg.evaluate(STATO)
             d = max(((a[0] - q[0]) ** 2 + (a[1] - q[1]) ** 2) ** .5 for a, q in zip(nate["pos"], s["pos"]))
             visti[v] += 1; chk(not s["on"] and not s["barra"] and not s["err"] and s["t"] > nate["t"] and d < 15 and s["pos"] != vecchie, f"{v} {nome}: t {nate['t']} -> {s['t']}, spostate {d:.1f} m, {s['on']} {s['barra']} {s['txt']}")
-        for seme in range(1, n + 1):
+        for seme in [s for s in range(1, n + 2) if s != 3][:n]:   # 26 dic 2026 (1.4.80, voce 219): via il seme 3, li' il pilota con le mani lente e' ancora in poppa quando si chiude la finestra (75 s dopo il primo) e manca il caso da provare
             pg, f0 = await corsa(seme, "", True); base = f0["ris"]; await pg.close()
             for come in ("m", "r"):
                 pg, f = await corsa(seme, come, True); r = f; visti["V2"] += 1; visti["V2 in gara"] += f["inGara"] > 0

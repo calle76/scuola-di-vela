@@ -91,11 +91,12 @@ async def main():
         tot3 = sum(len(r["con"]) for r in K3)
         chk("K3 debito estinto: non si sconta più e valgono di nuovo le regole 10-13 in tutte le %d posizioni" % tot3, metro.tutti(not r["sconta"] and r["done"] >= r["need"] for r in K3) and metro.tutti(10 <= c["regola"] <= 13 for r in K3 for c in r["con"]), "estinti %d su %d" % (sum(1 for r in K3 if r["done"] >= r["need"]), len(K3)))
         # ---- K4 ----
-        K4t = [await pg.evaluate(CONTATTO, [lato, 400 + k]) for lato in (1.2, -1.2) for k in range(1, 6)]
+        K4t = [await pg.evaluate(CONTATTO, [lato, 400 + k]) for lato in (1.2, -1.2) for k in range(1, 11)]   # 26 dic 2026 (1.4.80, voce 219): 20 prove invece di 10, in Firefox i casi validi erano scesi a 6; il minimo resta 8; il debito si conta per contatto: nel seme 407 il giocatore tocca due barche insieme
         # 6 dic 2026 (1.4.4, oss. 163): fuori i casi in cui anche l'avversaria spostata accanto diventa subordinata (21.1: si trova oltre la linea): fra due barche
-        # subordinate la 21 non vale e la colpa è delle regole 10-13, giustamente (seme 404 dalla 1.4.4). Restano da contare e devono essere almeno 8 su 10.
+        # subordinate la 21 non vale e la colpa è delle regole 10-13, giustamente (seme 404 dalla 1.4.4). Restano da contare e devono essere almeno 8 (su 20 dalla 1.4.80, prima su 10).
         K4 = [r for r in K4t if not r["altra"]]
-        chk("K4 contatto vero mentre il giocatore sconta: debito +2 e la regola 21.2 nel motivo (%d casi validi su %d, di cui con colpa 21.2 %d)" % (len(K4), len(K4t), sum(1 for r in K4 if any("regola 21.2" in v for v in r["voci"]))), metro.tutti(r["scont"] for r in K4) and metro.tutti(r["inc"] == 2 and any("regola 21.2" in v for v in r["voci"]) for r in K4 if r["voci"]) and sum(1 for r in K4 if r["voci"]) >= 8, "incrementi: %s" % sorted({r["inc"] for r in K4}))
+        mie = lambda r: [v for v in r["voci"] if v.startswith("Tu,") or "con te" in v]   # solo i contatti del giocatore (nel seme 407 la Rossa tocca anche la Verde)
+        chk("K4 contatto vero mentre il giocatore sconta: debito +2 per ogni contatto e la regola 21.2 nel motivo (%d casi validi su %d, di cui con colpa 21.2 %d)" % (len(K4), len(K4t), sum(1 for r in K4 if any("regola 21.2" in v for v in r["voci"]))), metro.tutti(r["scont"] for r in K4) and metro.tutti(r["inc"] == 2 * len(mie(r)) and all("regola 21.2" in v for v in mie(r)) for r in K4 if mie(r)) and sum(1 for r in K4 if mie(r)) >= 8, "incrementi: %s" % sorted({r["inc"] for r in K4}))
         # ---- M (21.1) ----
         M = {q: [await pg.evaluate(CASO21_1, [q, 500 + k]) for k in range(1, 4)] for q in ("ai", "entrambe", "io", "sconta_e_ocs")}
         ok = metro.tutti(c["cede"] == "ai" and c["regola"] == 21.1 for r in M["ai"] for c in r["con"])

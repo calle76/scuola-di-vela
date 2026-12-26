@@ -714,7 +714,8 @@
     if (b.frena214 && gm === null && s.u > UMIN214) sheet = 1; /* 1.4.64 (voce 214): frenata, solo con la guida nuova */ /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
     if (stramba || (gm !== null && A > 158)) sheet = Math.min(sheet, stramba && s.boom > 42 ? 0.3 : 0.42); /* abbattuta controllata: boma non oltre 41 gradi al passaggio (sopra i 45 la strambata e' violenta) */
     if (s.heel > 15 && !stramba) sheet = Math.min(1, sheet + 0.02 * (s.heel - 15)); /* 1.4.76 (voce 219 §20): un grado e mezzo di boma per grado di sbandamento oltre 15; prima 15 gradi tutti insieme oltre 22, troppo tardi: in virata e in poggiata con raffica scuffiavano (sperimentale/voce-219/virate_rivali.txt). Numeri scelti sulle prove. 1.4.75: non mentre cazza per strambare: il boma restava a 47 gradi e la strambata sospesa fino a 4 s (revisione) */
-    b.ctl.sheet += (sheet - b.ctl.sheet) * Math.min(1, dt * 3);
+    if (mollaUscita(b, twd) && !stramba) sheet = Math.max(sheet, MOLLA_AP * clamp((b.info ? b.info.aws * KN : 0) / 4 - 1, 0, 1)); /* voce 219 V13: molla in uscita di virata */
+    muoviScotta(b.ctl, sheet, dt);
   }
 
   /* 1.3.88 (voce 108, docs/archivio/PROPOSTA-VOCE-122-108.md; F15 regole 14 e 44.2, F74): dopo un contatto in cui ha la colpa il rivale gira la prua di ANG_STACCO gradi
@@ -1108,6 +1109,22 @@
   function tillerFor(s, d, ai){ return clamp(norm180(s.h - d) / ai.gain + s.r * 0.02, -1, 1) * (s.u < 0 ? -1 : 1); }
   // la barra segue la prua d con la prontezza dell'avversario; una sola legge per la regata e per le due simulazioni
   function muoviTimone(c, s, d, ai, dt){ c.tiller += (tillerFor(s, d, ai) - c.tiller) * Math.min(1, dt * ai.react); }
+  /* voce 219 §24 (V13): i rivali muovono la scotta al piu' alla velocita' del giocatore (tasti, js/gioco.js); prima da tutta aperta a meta' in mezzo secondo */
+  const MANI_SCOTTA = 0.27;
+  /* voce 219 §24 (V13 b; F243-F247): in uscita di virata la scotta si molla quando la prua ha passato il vento e si ricazza quando la barca torna dritta. true = scotta mollata.
+     Come nella prova (a) sul giocatore: finche' lo sbandamento, salito oltre MOLLA_SB gradi, non torna sotto; al piu' MOLLA_T s. Ipotesi nostre, scelte sulla mappa delle manovre */
+  const MOLLA_AP = 0.25, MOLLA_SB = 15, MOLLA_T = 3;
+  function mollaUscita(b, twd){
+    if (R.fiocco) return false; /* come muoviScotta: solo la Deriva */
+    const s = b.S, q = norm180(twd - s.h), mu = sgn(q), sb = s.heel; /* col segno: appena passata la prua la Deriva sbanda ancora dal lato vecchio (negativo) */
+    if (mu && b.mMu && mu !== b.mMu && Math.abs(q) < 90 && s.u > 0){ b.mT = R.t; b.mSu = false; }
+    if (mu) b.mMu = mu;
+    if (b.mT == null) return false;
+    if (sb > MOLLA_SB) b.mSu = true;
+    if ((b.mSu && sb < MOLLA_SB) || R.t - b.mT > MOLLA_T){ b.mT = null; return false; }
+    return true;
+  }
+  function muoviScotta(c, a, dt){ const d = (a - c.sheet) * Math.min(1, dt * 3); c.sheet += R.fiocco ? d : clamp(d, -MANI_SCOTTA * dt, MANI_SCOTTA * dt); } /* solo la Deriva: col Fiocco non ha passato la soglia dei contatti fra rivali (338 -> 387 in 640 regate, limite +5%, fascia da -5 a +38%) */
   // scotta regolata sul vento apparente, con l'errore tipico di questo avversario
   function sheetFor(info, ai){
     const boomT = Math.max(BOAT.minBoom, Math.abs(info ? info.awa : 60) - 17 + ai.trim);
@@ -1125,7 +1142,7 @@
     for (let t = 0; t < tMax; t += dt){
       yield; if (toWF(s.x, s.y)[1] <= 0) return t;
       muoviTimone(c, s, d, ai, dt);
-      c.sheet += (sheetFor(info, ai) - c.sheet) * Math.min(1, dt * 3);
+      muoviScotta(c, sheetFor(info, ai), dt);
       for (let i = 0; i < 3; i++) { fioccoRivale(s, c, info); info = passoBarca(s, c, w, dt / 3); }
     }
     return null;
@@ -1136,7 +1153,7 @@
       yield; const y = toWF(s.x, s.y)[1];
       if (y <= LB || s.u < 0.05) return y;
       muoviTimone(c, s, w.twd + HOLD_S * holdAngle(y), ai, dt);
-      c.sheet += (1 - c.sheet) * Math.min(1, dt * 3);
+      muoviScotta(c, 1, dt);
       for (let i = 0; i < 3; i++){ fioccoRivale(s, c, inf); inf = passoBarca(s, c, w, dt / 3); }
     }
     return toWF(s.x, s.y)[1];
@@ -1151,7 +1168,7 @@
     for (let t = 0; t < tMax; t += dt){
       if (toWF(s.x, s.y)[1] <= 0) return t;
       muoviTimone(c, s, d, ai, dt);
-      c.sheet += (sheetFor(info, ai) - c.sheet) * Math.min(1, dt * 3);
+      muoviScotta(c, sheetFor(info, ai), dt);
       for (let i = 0; i < 3; i++) { fioccoRivale(s, c, info); info = passoBarca(s, c, w, dt / 3); }
     }
     return null;
@@ -1169,7 +1186,7 @@
       const y = toWF(s.x, s.y)[1];
       if (y <= LB || s.u < 0.05) return b.glY = y; // si fermerebbe a meno di una lunghezza dalla linea, oppure è già ferma
       muoviTimone(c, s, w.twd + HOLD_S * holdAngle(y), ai, dt); // le stesse prue dell'attesa
-      c.sheet += (1 - c.sheet) * Math.min(1, dt * 3);           // vela tutta lascata, come in attesa
+      muoviScotta(c, 1, dt);           // vela tutta lascata, come in attesa
       for (let i = 0; i < 3; i++){ fioccoRivale(s, c, inf); inf = passoBarca(s, c, w, dt / 3); }
     }
     return b.glY = toWF(s.x, s.y)[1];
@@ -1178,7 +1195,7 @@
   function stepAI(b, dt){
     const s = b.S;
     if (s.capsized){
-      s.capT += dt; s.u = 0; b.st114 = "scuffiata";
+      s.capT += dt; s.u = 0; b.st114 = "scuffiata"; b.mT = null; b.mMu = 0; /* V13: raddrizzarsi non e' una virata */
       if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
       if (s.capT > RADD2.tAI){ // 1.0.32: raddrizzata lenta, al traverso del vento vero (coi salti, env.twd è il medio)
         s.capsized = false; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }

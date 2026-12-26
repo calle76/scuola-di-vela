@@ -13,6 +13,7 @@ import asyncio, os, pathlib, subprocess, sys, tempfile, time
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BR = os.environ.get("BROWSER", "chromium")
+RIF = "v1.4.78"   # F2; 25 dic 2026, colpo del boma V14; prima v1.4.77
 SOLO = [a for a in sys.argv[1:] if a in ("F1", "F2", "F3")]
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
@@ -53,20 +54,24 @@ async def main():
                             chk(r["finite"] and r["arrivate"] >= 1 and r["turni"] and not e and r["n"] == n and r["diversi"] == n and abs(r["linea"] - 70 * n / 6) < 0.5 and r["v214"] == (guida == "tutte") and (guida == "oggi" or r["n214"] > 0),
                                 f"F1 {'Fiocco' if fio else 'Deriva'} {n} barche guida {guida} seme {s}: finita {r['finite']}, barche {r['n']} nomi diversi {r['diversi']}, linea {r['linea']} m, arrivate {r['arrivate']}{' SOTTO META' if r['arrivate'] < n / 2 else ''} fuori tempo {r['dnf']}, contatti {r['cont']}, penalita' {r['pen']}, decisioni nuove {r['n214']}, {r['ms']} ms a passo, errori {e[:1]}")
         if not SOLO or "F2" in SOLO:
-            d = pathlib.Path(tempfile.mkdtemp(prefix="v1463_")); subprocess.run(f"git -C {ROOT} archive v1.4.78 index.html js | tar -x -C {d}", shell=True, check=True)
-            ug = tot = 0
+            d = pathlib.Path(tempfile.mkdtemp(prefix="v1463_")); subprocess.run(f"git -C {ROOT} archive {RIF} index.html js | tar -x -C {d}", shell=True, check=True)
+            ug = {False: 0, True: 0}; tot = {False: 0, True: 0}; geo = 0; err2 = []   # 26 dic 2026 (1.4.80): al bit, Deriva e Fiocco contati separati; geometria, errori e metro in un controllo a se'
             casi = [(False, 4, False, False, 6411), (False, 4, True, True, 6412), (False, 6, True, False, 6413), (False, 6, False, True, 6414),
                     (True, 6, False, False, 6415), (True, 6, True, True, 6416), (True, 6, True, False, 6417), (False, 6, False, False, 6418)]
             diversi = 0
             for c in casi + [(False, 6, False, False, 6419), (True, 6, True, False, 6420)]:
                 fio, n, tri, giri, s = c; dopo = s >= 6419
                 r0, e0 = await corsa(b, (d / "index.html").as_uri(), fio, n, "oggi", s, tri, giri, False); r1, e1 = await corsa(b, base, fio, n, "oggi", s, tri, giri, 24 if dopo else 0)
-                tot += 1; ug += (r0["geo"] == r1["geo"] if dopo else r0["firma"] == r1["firma"]) and not e0 and not e1
-                if r0["firma"] != r1["firma"] or e0 or e1: print("   diverso", c, (e0 + e1)[:1], flush=True)
+                err2 += (e0 + e1)[:1]
+                if dopo: geo += r0["geo"] == r1["geo"]
+                else: tot[fio] += 1; ug[fio] += r0["firma"] == r1["firma"]
+                if (not dopo and r0["firma"] != r1["firma"]) or e0 or e1: print("   diverso", c, (e0 + e1)[:1], flush=True)
                 if s == 6411: r2, _ = await corsa(b, base, fio, n, "oggi", s + 50, tri, giri, False); diversi += r2["firma"] != r1["firma"]
-            msg = f"F2 4 e 6 barche, guida di oggi, uguali alla 1.4.78 al cm: {ug} su {tot} (i 2 dopo un allenamento a 24 barche nella stessa pagina: confrontate lunghezza della linea, distanza della boa e posti d'attesa, perche' gia' nella 1.4.63 una regata corsa dopo un'altra nella stessa pagina ha vento e rivali diversi); metro: altro seme diverso {diversi} su 1"
-            if BR == "chromium": chk(ug == tot == 10 and diversi == 1, msg)
-            else: print("RIPORTATO (firefox, due pagine non sono identiche) " + msg, flush=True)
+            M = [(f"[al bit] F2 {'Fiocco' if fio else 'Deriva'}, 4 e 6 barche, guida di oggi, uguali alla {RIF} al cm: {ug[fio]} su {tot[fio]}", ug[fio] == tot[fio] == (3 if fio else 5)) for fio in (False, True)]
+            M.append((f"F2 dopo un allenamento a 24 barche nella stessa pagina: linea, distanza della boa e posti d'attesa uguali {geo} su 2 (le regate no: gia' nella 1.4.63 una regata corsa dopo un'altra ha vento e rivali diversi); errori {err2[:1]}; metro: altro seme diverso {diversi} su 1", geo == 2 and not err2 and diversi == 1))
+            for msg, ok in M:
+                if BR == "chromium": chk(ok, msg)
+                else: print("RIPORTATO (firefox, due pagine non sono identiche) " + msg, flush=True)
         if not SOLO or "F3" in SOLO:
             for fio in (False, True):
                 ctx = await b.new_context(viewport={"width": 1360, "height": 650}); pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))

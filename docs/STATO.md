@@ -2,20 +2,19 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 25 dicembre 2026 (ultima versione **1.4.79**, tag `v1.4.79`; versione di prova con `?prova`).*
+*Aggiornato: 26 dicembre 2026 (ultima versione **1.4.80**, tag `v1.4.80`; versione di prova con `?prova`).*
 
 ## Dove siamo
 
 - **21-23 dic, 1.4.64-69 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`, si spegne sopra 30 ms a fotogramma). Deriva −61,1%.
 - **23-24 dic, 1.4.71, 1.4.73 e 1.4.74 (voce 218, §9.35-40):** Fiocco 24 «guardano tutte»: contatti prima del via **−36,2%**; chi parte in anticipo torna dietro la linea (oltre 30 s 193 → 45). Boe sbagliate **567 → 91**. **Ritardi: nessun rimedio riuscito,** la conferma di `e.patch` (giro 51565734123, §9.40) è finita: **da leggere**. Verdetti della giuria: casi sul filo. Poi l'elenco della 218 in `DA-FARE.md`, col via di Ale, e a fine blocco pulizia e revisione critica, collaudi compresi.
-- **24 dic, 1.4.75 (voce 219, `PROPOSTA-VOCE-219.md` §15): in poppa la scotta conta.** Vela oltre lo stallo dalle gallerie del vento, rivali che cazzano solo per strambare, fiocco automatico che si lasca in raffica. **1.4.76:** rivali che lascano prima (scuffie in gara Deriva 217 → 71), scotta automatica a 20° dal traverso. **Ora solo vele e venti (Ale), §17: 1.4.77-78 colpo del boma; ora V13 (§24): Fiocco bocciato, Deriva in attesa del secondo gruppo di semi; poi V8, V2-V9.** **1.4.79:** pannello che non si sovrappone (oss. 197-200). Mappa manovre (§22): online in `sperimentale/manovre/`.
+- **24 dic, 1.4.75 (voce 219, `PROPOSTA-VOCE-219.md` §15): in poppa la scotta conta.** Vela oltre lo stallo dalle gallerie del vento, rivali che cazzano solo per strambare, fiocco automatico che si lasca in raffica. **1.4.76:** rivali che lascano prima (scuffie in gara Deriva 217 → 71), scotta automatica a 20° dal traverso. **Ora solo vele e venti (Ale), §17: 1.4.77-78 colpo del boma; 1.4.80 V13 (§24): i rivali della Deriva hanno le mani del giocatore (scuffie in gara 182 → 70); nel Fiocco bocciato, spento. Poi V8, V2-V9.** **1.4.79:** pannello (oss. 197-203). Mappa manovre (§22): online in `sperimentale/manovre/`.
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso.
 - **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
 
-- **Da giocare (219):** in poppa e al lasco, randa cazzata e lascata: si sente?
 - Registri e allegati di GitHub: permesso dato il 18 dic (`METODO.md`).
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.

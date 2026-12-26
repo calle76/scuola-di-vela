@@ -96,7 +96,7 @@ async def main():
                     else:
                         sto = [rnd.choice([0, 1, 2, 3, 4, 5]) for _ in range(3)]
                         if rnd.random() < 0.3: v = rnd.choice([2, 3, 4]); i, j = rnd.sample(range(3), 2); sto[i] = sto[j] = v
-                    r = await pg.evaluate(CORRI, [sto, -100 if cd == 180 else -20, True])   # 22 nov, dopo il primo giro: a -140 la frase ritardata da un contatto con colpa a -162 non era ancora uscita (4 casi)
+                    r = await pg.evaluate(CORRI, [sto, -80 if cd == 180 else -20, True])   # 22 nov, dopo il primo giro: a -140 la frase ritardata da un contatto con colpa a -162 non era ancora uscita (4 casi); 26 dic 2026 (1.4.80): da -100 a -80, due contatti con colpa a -151,6 e -126,5 la spostano dopo i -100 (1 caso, sessione 10)
                     att = attesa(r["nomi"], dict(zip(r["nomi"], sto)))
                     vals = [x for x in sto if x >= 2]
                     if vals and vals.count(max(vals)) > 1: parita += 1

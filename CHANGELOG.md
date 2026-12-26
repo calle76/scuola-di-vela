@@ -6,6 +6,23 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.80 — Nella Deriva i rivali hanno le mani del giocatore (voce 219, 25 dicembre 2026)
+
+Cambiano **i rivali della Deriva**. Il Fiocco, la barca del giocatore e la giuria restano identici. Proposta, soglie ed esito: `docs/PROPOSTA-VOCE-219.md` §24. Fonti: F243-F247 (consigli di pratica: i numeri sono ipotesi nostre).
+
+- **Prima:** i rivali aprivano la scotta da chiusa a metà in mezzo secondo, il giocatore in due. **Ora** la muovono alla stessa velocità, anche nelle previsioni della partenza.
+- **In uscita di virata mollano la scotta:** ad almeno un quarto della corsa da quando la prua ha passato il vento, finché la barca torna dritta, al più 3 s. Anche nei giri di penalità.
+- **Esito** (640 regate, 6-18 nodi, metà coi giri, semi 222101-180): scuffie in gara **182 → 70**, contatti fra rivali 706 → 641 (−9,2%, fascia da −19,6 a +2,9%), boe sbagliate 26 → 7, arrivati 3198 → 3196, tempo d'arrivo +0,85% (a 6 nodi +1,6%). La fascia dei contatti comprende lo zero: si può dire che non aumentano oltre il 5%, non che diminuiscono. A 22 nodi coi giri (40 regate) scuffie in gara 873 → 104; dopo l'arrivo 176 → 227 e contatti prima del via 17 → 26, tutti e due con la fascia che comprende lo zero.
+- **Dove è misurato:** allenamento a 6 barche, percorso lungo, contro la 1.4.78. La modifica vale anche per la Scuola, i tornei e le 24 barche: lì solo prove più piccole del revisore (80 regate della Scuola: contatti 31 → 33, tempo +0,7%; 18 partenze a 24 barche: contatti 29 → 23, non partiti 21 → 20). **Da tenere d'occhio:** a 18 nodi con 24 barche i rivali in anticipo passano da 3 a 11 su 6 partenze.
+- **Segni sgraditi:** strambano circa 1,5 s più tardi; dopo la virata restano quasi fermi più spesso (+31%, contato solo sulle prime 320 regate); orzando dal lasco a 18-20 nodi sbandano 7° in più. Nella mappa delle manovre 7 caselle passano a un voto peggiore (orzata a 18, 20 e 30 nodi; il resto oltre i 20) e 11 a uno migliore.
+- **Fiocco: non passa.** Contatti fra rivali 338 → 387 (+14,5%, limite 5%, fascia da −5,2 a +37,7%) su 640 regate: non passa la regola scritta prima, anche se l'aumento non è dimostrato. Resta com'era.
+- Collaudi: cambiati i semi dove il caso da provare era sparito, senza toccare le soglie (`moviola_via` senza il seme 3; `regola21` K4 20 prove invece di 10, minimo sempre 8, e debito contato per ogni contatto; `avanti` A1 e `rotta_lenta` semi nuovi; `storico_frase` guarda fino a 80 s dal via invece di 100; `allenamento_flotta` F2 conta Deriva e Fiocco separati).
+- **Partenze anticipate** (Scuola, 240 per caso, semi 21-100): esperti dal 2,5% al 4,6% col bastone e dal 5,8% al 6,7% con le raffiche, dentro la regola scritta prima (al più +5 punti e sotto il 20%).
+- **Barche che non partono:** 35 → 40 su 14400 (due browser, semi 21-220), dentro la regola scritta prima (al più +25% e +10).
+- cambia al bit rispetto alla v1.4.78: allenamento_flotta
+- cambia al bit rispetto alla v1.4.77: coach, freccia, storico_rivali
+- cambia al bit rispetto alla v1.4.76: regola18, regole_15_16
+
 ## 1.4.79 — Pannello che non si sovrappone, volto del Coach che si riprova (25 dicembre 2026)
 
 Trovati da Ale in una regata della Deriva con 24 barche. La barca, i rivali e la giuria non cambiano.
