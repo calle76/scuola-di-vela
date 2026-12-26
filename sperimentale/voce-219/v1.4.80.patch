@@ -1,8 +1,8 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index dd93e12..c88fe95 100644
+index dd93e12..d5aaef4 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+@@ -6,6 +6,22 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
  
  **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
  
@@ -12,10 +12,15 @@ index dd93e12..c88fe95 100644
 +
 +- **Prima:** i rivali aprivano la scotta da chiusa a metà in mezzo secondo, il giocatore in due. **Ora** la muovono alla stessa velocità, anche nelle previsioni della partenza.
 +- **In uscita di virata mollano la scotta:** ad almeno un quarto della corsa da quando la prua ha passato il vento, finché la barca torna dritta, al più 3 s. Anche nei giri di penalità.
-+- **Esito** (640 regate, 6-18 nodi, metà coi giri, semi 222101-180): scuffie in gara **182 → 70**, contatti fra rivali 706 → 641 (−9,2%, fascia da −19,6 a +2,9%), boe sbagliate 26 → 7, arrivati 3198 → 3196, tempo d'arrivo +0,85%. A 22 nodi coi giri (40 regate) scuffie in gara 873 → 104.
-+- **Segni sgraditi:** strambano circa 1,5 s più tardi; dopo la virata restano quasi fermi più spesso (circa +30%); orzando dal lasco a 18-20 nodi sbandano 7° in più.
-+- **Fiocco: non passa.** Contatti fra rivali 338 → 387 (+14,5%, limite 5%) su 640 regate: resta com'era.
-+- Cambiano i confronti al bit delle regate della Deriva coi rivali.
++- **Esito** (640 regate, 6-18 nodi, metà coi giri, semi 222101-180): scuffie in gara **182 → 70**, contatti fra rivali 706 → 641 (−9,2%, fascia da −19,6 a +2,9%), boe sbagliate 26 → 7, arrivati 3198 → 3196, tempo d'arrivo +0,85% (a 6 nodi +1,6%). La fascia dei contatti comprende lo zero: si può dire che non aumentano oltre il 5%, non che diminuiscono. A 22 nodi coi giri (40 regate) scuffie in gara 873 → 104; dopo l'arrivo 176 → 227 e contatti prima del via 17 → 26, tutti e due con la fascia che comprende lo zero.
++- **Dove è misurato:** allenamento a 6 barche, percorso lungo, contro la 1.4.78. La modifica vale anche per la Scuola, i tornei e le 24 barche: lì solo prove più piccole del revisore (80 regate della Scuola: contatti 31 → 33, tempo +0,7%; 18 partenze a 24 barche: contatti 29 → 23, non partiti 21 → 20). **Da tenere d'occhio:** a 18 nodi con 24 barche i rivali in anticipo passano da 3 a 11 su 6 partenze.
++- **Segni sgraditi:** strambano circa 1,5 s più tardi; dopo la virata restano quasi fermi più spesso (+31%, contato solo sulle prime 320 regate); orzando dal lasco a 18-20 nodi sbandano 7° in più.
++- **Fiocco: non passa.** Contatti fra rivali 338 → 387 (+14,5%, limite 5%, fascia da −5,2 a +37,7%) su 640 regate: non passa la regola scritta prima, anche se l'aumento non è dimostrato. Resta com'era.
++- Collaudi: cambiati i semi dove il caso da provare era sparito, senza toccare le soglie (`moviola_via` senza il seme 3; `regola21` K4 20 prove invece di 10, minimo sempre 8, e debito contato per ogni contatto; `avanti` A1 e `rotta_lenta` semi nuovi).
++- **Barche che non partono:** 35 → 40 su 14400 (due browser, semi 21-220), dentro la regola scritta prima (al più +25% e +10).
++- cambia al bit rispetto alla v1.4.78: allenamento_flotta
++- cambia al bit rispetto alla v1.4.77: coach, freccia, storico_rivali
++- cambia al bit rispetto alla v1.4.76: regola18, regole_15_16
 +
  ## 1.4.79 — Pannello che non si sovrappone, volto del Coach che si riprova (25 dicembre 2026)
  
@@ -34,7 +39,7 @@ index 29f23c2..b51b0cc 100644
    function freshState(x, y, h, sheet){
      const twa = norm180(env.twd - h);
 diff --git a/js/regate.js b/js/regate.js
-index 4e6a25b..a8f6c44 100644
+index 4e6a25b..4342ff9 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -714,7 +714,8 @@
@@ -66,7 +71,7 @@ index 4e6a25b..a8f6c44 100644
 +    if ((b.mSu && sb < MOLLA_SB) || R.t - b.mT > MOLLA_T){ b.mT = null; return false; }
 +    return true;
 +  }
-+  function muoviScotta(c, a, dt){ const d = (a - c.sheet) * Math.min(1, dt * 3); c.sheet += R.fiocco ? d : clamp(d, -MANI_SCOTTA * dt, MANI_SCOTTA * dt); } /* solo la Deriva: col Fiocco i contatti fra rivali salivano (338 -> 387 in 640 regate) */
++  function muoviScotta(c, a, dt){ const d = (a - c.sheet) * Math.min(1, dt * 3); c.sheet += R.fiocco ? d : clamp(d, -MANI_SCOTTA * dt, MANI_SCOTTA * dt); } /* solo la Deriva: col Fiocco non ha passato la soglia dei contatti fra rivali (338 -> 387 in 640 regate, limite +5%, fascia da -5 a +38%) */
    // scotta regolata sul vento apparente, con l'errore tipico di questo avversario
    function sheetFor(info, ai){
      const boomT = Math.max(BOAT.minBoom, Math.abs(info ? info.awa : 60) - 17 + ai.trim);
@@ -115,3 +120,147 @@ index 4e6a25b..a8f6c44 100644
        if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
        if (s.capT > RADD2.tAI){ // 1.0.32: raddrizzata lenta, al traverso del vento vero (coi salti, env.twd è il medio)
          s.capsized = false; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }
+diff --git a/tests/collaudo_avanti.py b/tests/collaudo_avanti.py
+index 3333515..8b59f68 100644
+--- a/tests/collaudo_avanti.py
++++ b/tests/collaudo_avanti.py
+@@ -46,7 +46,7 @@ async def main():
+             assert r["n"] == (a[5] if len(a) > 5 else 24) and r["fiocco"] == a[0] and r["v214"] == (a[1] == "tutte") and -61 <= r["t0"] < 0 and r["t"] >= a[4], r   # la gara e' quella chiesta ed e' corsa davvero
+             return r["av"], errs, round(r["t"])
+         if "A1" in SOLO:
+-            for fio, dt, semi, fine in ((True, 1 / 60, (6401, 6402, 6403), 75), (False, 1 / 60, (6405, 6412, 6407), 75), (True, 1 / 47, (6401, 6402, 6403), 200)):   # l'ordine dei semi: prima uno dove i contatti si vedono, per non correre a vuoto; 24 dic, 1.4.75: con la barca nuova Deriva 6401-6403 senza contatti, provati 6404-6415: 8 su 12 ne hanno; 25 dic, 1.4.76: di nuovo zero sui tre scelti, provati 12 semi (6404-6418): 6 con contatti, 4 con contatti risolti
++            for fio, dt, semi, fine in ((True, 1 / 60, (6401, 6402, 6403), 75), (False, 1 / 60, (6434, 6433, 6436), 75), (True, 1 / 47, (6401, 6402, 6403), 200)):   # l'ordine dei semi: prima uno dove i contatti si vedono, per non correre a vuoto; 24 dic, 1.4.75: con la barca nuova Deriva 6401-6403 senza contatti, provati 6404-6415: 8 su 12 ne hanno; 25 dic, 1.4.76: di nuovo zero sui tre scelti, provati 12 semi (6404-6418): 6 con contatti, 4 con contatti risolti; 26 dic, 1.4.80: Deriva 6405, 6412, 6407 senza mosse tentate; al loro posto 6434 (risolve nei due browser), 6433 e 6436; cercati 6431-6438 in Firefox (6 su 8 con contatti, 5 risolti)
+                 nome = f"A1 {'Fiocco' if fio else 'Deriva'} a {dt * 1000:.0f} ms"; visti = risolti = 0
+                 for i, seme in enumerate(semi):
+                     av, errs, t = await corsa(fio, "tutte", seme, dt, fine); visti += av["visti"]; risolti += av["risolti"]
+diff --git a/tests/collaudo_moviola_via.py b/tests/collaudo_moviola_via.py
+index 6e6b251..ff55d1c 100644
+--- a/tests/collaudo_moviola_via.py
++++ b/tests/collaudo_moviola_via.py
+@@ -40,7 +40,7 @@ async def main():
+             await pg.wait_for_timeout(1200); s = await pg.evaluate(STATO)
+             d = max(((a[0] - q[0]) ** 2 + (a[1] - q[1]) ** 2) ** .5 for a, q in zip(nate["pos"], s["pos"]))
+             visti[v] += 1; chk(not s["on"] and not s["barra"] and not s["err"] and s["t"] > nate["t"] and d < 15 and s["pos"] != vecchie, f"{v} {nome}: t {nate['t']} -> {s['t']}, spostate {d:.1f} m, {s['on']} {s['barra']} {s['txt']}")
+-        for seme in range(1, n + 1):
++        for seme in [s for s in range(1, n + 2) if s != 3][:n]:   # 26 dic 2026 (1.4.80, voce 219): via il seme 3, li' il pilota con le mani lente e' ancora in poppa quando si chiude la finestra (75 s dopo il primo) e manca il caso da provare
+             pg, f0 = await corsa(seme, "", True); base = f0["ris"]; await pg.close()
+             for come in ("m", "r"):
+                 pg, f = await corsa(seme, come, True); r = f; visti["V2"] += 1; visti["V2 in gara"] += f["inGara"] > 0
+diff --git a/tests/collaudo_regola21.py b/tests/collaudo_regola21.py
+index 21e3a4a..c5f03fb 100644
+--- a/tests/collaudo_regola21.py
++++ b/tests/collaudo_regola21.py
+@@ -91,11 +91,12 @@ async def main():
+         tot3 = sum(len(r["con"]) for r in K3)
+         chk("K3 debito estinto: non si sconta più e valgono di nuovo le regole 10-13 in tutte le %d posizioni" % tot3, metro.tutti(not r["sconta"] and r["done"] >= r["need"] for r in K3) and metro.tutti(10 <= c["regola"] <= 13 for r in K3 for c in r["con"]), "estinti %d su %d" % (sum(1 for r in K3 if r["done"] >= r["need"]), len(K3)))
+         # ---- K4 ----
+-        K4t = [await pg.evaluate(CONTATTO, [lato, 400 + k]) for lato in (1.2, -1.2) for k in range(1, 6)]
++        K4t = [await pg.evaluate(CONTATTO, [lato, 400 + k]) for lato in (1.2, -1.2) for k in range(1, 11)]   # 26 dic 2026 (1.4.80, voce 219): 20 prove invece di 10, in Firefox i casi validi erano scesi a 6; il minimo resta 8; il debito si conta per contatto: nel seme 407 il giocatore tocca due barche insieme
+         # 6 dic 2026 (1.4.4, oss. 163): fuori i casi in cui anche l'avversaria spostata accanto diventa subordinata (21.1: si trova oltre la linea): fra due barche
+-        # subordinate la 21 non vale e la colpa è delle regole 10-13, giustamente (seme 404 dalla 1.4.4). Restano da contare e devono essere almeno 8 su 10.
++        # subordinate la 21 non vale e la colpa è delle regole 10-13, giustamente (seme 404 dalla 1.4.4). Restano da contare e devono essere almeno 8 (su 20 dalla 1.4.80, prima su 10).
+         K4 = [r for r in K4t if not r["altra"]]
+-        chk("K4 contatto vero mentre il giocatore sconta: debito +2 e la regola 21.2 nel motivo (%d casi validi su %d, di cui con colpa 21.2 %d)" % (len(K4), len(K4t), sum(1 for r in K4 if any("regola 21.2" in v for v in r["voci"]))), metro.tutti(r["scont"] for r in K4) and metro.tutti(r["inc"] == 2 and any("regola 21.2" in v for v in r["voci"]) for r in K4 if r["voci"]) and sum(1 for r in K4 if r["voci"]) >= 8, "incrementi: %s" % sorted({r["inc"] for r in K4}))
++        mie = lambda r: [v for v in r["voci"] if v.startswith("Tu,") or "con te" in v]   # solo i contatti del giocatore (nel seme 407 la Rossa tocca anche la Verde)
++        chk("K4 contatto vero mentre il giocatore sconta: debito +2 per ogni contatto e la regola 21.2 nel motivo (%d casi validi su %d, di cui con colpa 21.2 %d)" % (len(K4), len(K4t), sum(1 for r in K4 if any("regola 21.2" in v for v in r["voci"]))), metro.tutti(r["scont"] for r in K4) and metro.tutti(r["inc"] == 2 * len(mie(r)) and all("regola 21.2" in v for v in mie(r)) for r in K4 if mie(r)) and sum(1 for r in K4 if mie(r)) >= 8, "incrementi: %s" % sorted({r["inc"] for r in K4}))
+         # ---- M (21.1) ----
+         M = {q: [await pg.evaluate(CASO21_1, [q, 500 + k]) for k in range(1, 4)] for q in ("ai", "entrambe", "io", "sconta_e_ocs")}
+         ok = metro.tutti(c["cede"] == "ai" and c["regola"] == 21.1 for r in M["ai"] for c in r["con"])
+diff --git a/tests/collaudo_rotta_lenta.py b/tests/collaudo_rotta_lenta.py
+index 65fff3f..582b965 100644
+--- a/tests/collaudo_rotta_lenta.py
++++ b/tests/collaudo_rotta_lenta.py
+@@ -3,7 +3,7 @@
+ # almeno 1 caso sbagliato (in Firefox le stesse regate vanno diversamente: 1 caso contro 6) (altrimenti il collaudo non misura niente); L3 mai piu' lenta di 15 s della rotta di prima (soglia scelta DOPO aver visto i 5-15 s della misura: il criterio V3 della proposta, 5 s, non e' passato; i casi 14 e 101 sono fra i peggiori); L5 boe girate dal lato giusto; L4 nessun errore di pagina. (BROWSER=firefox)
+ import json, os, pathlib, subprocess, sys
+ ROOT = pathlib.Path(__file__).resolve().parent.parent; X = []
+-for s, w, k in ((5, 7, 0), (24, 6, 0), (10, 7, 2), (14, 6, 0), (101, 7, 2)):   # 24 dic 2026 (1.4.75, voce 219): 5 a 7 nodi e 24 a 6 al posto di 5 e 25 a 6: con la barca nuova la controprova in Firefox girava a vuoto (cercati i semi 1-30)
++for s, w, k in ((20, 7, 2), (24, 6, 0), (10, 7, 2), (14, 6, 0), (101, 7, 2)):   # 24 dic 2026 (1.4.75, voce 219): 5 a 7 nodi e 24 a 6 al posto di 5 e 25 a 6: con la barca nuova la controprova in Firefox girava a vuoto (cercati i semi 1-30); 26 dic 2026 (1.4.80): 20 a 7 nodi (salti) al posto di 5 a 7, di nuovo a vuoto in Firefox; cercate 120 regate per browser (semi 1-30, giri 51925395842 e 51925405262): casi in 5 in Chromium (fra cui 24 a 6) e in 2 in Firefox (fra cui 20 a 7)
+     o = subprocess.run([sys.executable, str(ROOT / "sperimentale/rotta-lenta/misura_rotta_lenta.py"), "--semi", f"{s}-{s}", "--vento", str(w), "--k", str(k)], capture_output=True, text=True, env={**os.environ, "RADICE": str(ROOT)})
+     if o.returncode: print(o.stderr[-800:]); sys.exit("ESITO: FALLITO (misura uscita con errore)")
+     X += [json.loads(l) for l in o.stdout.splitlines() if l.startswith("{")]
+diff --git a/tests/fallimenti_noti.txt b/tests/fallimenti_noti.txt
+index 507b317..75dbf7a 100644
+--- a/tests/fallimenti_noti.txt
++++ b/tests/fallimenti_noti.txt
+@@ -34,12 +34,18 @@ E2 passo di simulazione
+ == collaudo_partenze.py | chromium | criterio (1) (1.4.76, voce 219, giro 51666183424): raffiche, esperti 16,7% contro 8,3%, sotto il limite del 30%; prima: criterio (1) dalla 1.4.75 (giro 51614789902): solo raffiche, esperti 15,0% contro 8,3%, sotto il limite del 30%; prima: criterio (1): dalla 1.4.13 (voce 114, partenza a stati) esperti con un po' più richiami dei principianti (1,7% contro 0,0% e 10,0% contro 5,0%), tutti sotto i limiti del 20% e del 30%; stessa natura del noto in Firefox. Accettato da Ale l'8 dic
+ criteri della partenza: FALLITO; fuori criterio: ['(1) raffiche, 12 nodi: esperti 16.7% più dei principianti 8.3%']
+ 
+-== collaudo_partenze.py | firefox | criterio (1) (1.4.76, voce 219, giro 51666183424): raffiche, esperti 13,3% contro 8,3%; prima, dalla 1.4.75: 16,7% contro 13,3%, sotto il limite del 30%; stessa natura del noto in Chromium
+-criteri della partenza: FALLITO; fuori criterio: ['(1) raffiche, 12 nodi: esperti 13.3% più dei principianti 8.3%']
++== collaudo_partenze.py | firefox | criterio (1) (1.4.80, voce 219 V13, giro 51778865865): bastone, esperti 5,0% contro 3,3% (3 partenze contro 2 su 60), sotto il limite del 20%; prima (1.4.76, voce 219, giro 51666183424): raffiche, esperti 13,3% contro 8,3%; prima, dalla 1.4.75: 16,7% contro 13,3%, sotto il limite del 30%; stessa natura del noto in Chromium
++criteri della partenza: FALLITO; fuori criterio: ['(1) bastone, 10 nodi: esperti 5.0% più dei principianti 3.3%']
+ 
+-== collaudo_non_partite.py (salti) | firefox | dalla 1.4.75 (giro 51614789902) ancora due barche, il seme 11 ora fra i principianti; prima: dalla 1.4.25 due barche (anche seme 11): su 1080 partenze 5 invece di 4, una in piu' non e' un aumento vero; prima: dalla 1.4.13 (voce 114, partenza a stati): regata 2, esperti, 60 s, seme 12, la Rossa affiancata a 2-5 m alla barca del giocatore (che nel collaudo va dritta a 6 nodi) scarta per 40 s e finisce 120 m oltre lo spillo; coppia che si tiene (S8), da riprendere nelle boe della 114. Accettato da Ale l'8 dic
++== collaudo_non_partite.py (salti) | firefox | dalla 1.4.80 (voce 219 V13, giro 51778865865) tre barche, in più il seme 1; su 14400 barche coi semi 21-220 le non partite sono 35 con la 1.4.79 e 40 con la 1.4.80 (regola scritta prima: al più +25% e +10; PROPOSTA-VOCE-219 §24); prima: dalla 1.4.75 (giro 51614789902) ancora due barche, il seme 11 ora fra i principianti; prima: dalla 1.4.25 due barche (anche seme 11): su 1080 partenze 5 invece di 4, una in piu' non e' un aumento vero; prima: dalla 1.4.13 (voce 114, partenza a stati): regata 2, esperti, 60 s, seme 12, la Rossa affiancata a 2-5 m alla barca del giocatore (che nel collaudo va dritta a 6 nodi) scarta per 40 s e finisce 120 m oltre lo spillo; coppia che si tiene (S8), da riprendere nelle boe della 114. Accettato da Ale l'8 dic
+   NO  non partita: principianti 60 s seme 11 Rossa
+   NO  non partita: esperti 60 s seme 12 Rossa
++  NO  non partita: esperti 300 s seme 1 Rossa
++ESITO: FALLITO (3 non partite)
++
++== collaudo_non_partite.py (giri) | chromium | dalla 1.4.80 (voce 219 V13, giro 51778865865) la Blu del seme 6, con 180 e con 300 s di partenza; su 14400 barche coi semi 21-220 le non partite sono 35 con la 1.4.79 e 40 con la 1.4.80 (regola scritta prima: al più +25% e +10; PROPOSTA-VOCE-219 §24)
++  NO  non partita: esperti 180 s seme 6 Blu
++  NO  non partita: esperti 300 s seme 6 Blu
+ ESITO: FALLITO (2 non partite)
+ 
+ == collaudo_pilota_lezioni.py (semi 1-100) | tutti | dieci casi, gli stessi, numeri della 1.4.78 (giro 51736499672, identici nei due browser): 1.11 da 13 a 14, 1.12 da 5 a 7, 5.8 da 3 a 4, 3.5 da 2 a 1; il colpo del boma nuovo; prima: dieci casi dalla 1.4.76 (scotta automatica nuova; elenco aggiornato con la 1.4.77, giro 51706717821, identico riga per riga al giro 51666183424 della 1.4.76); prima: undici casi dalla 1.4.75 (voce 219, vela nuova, giro 51614789902); nuovo 6.3 «a mani ferme» 2 su 100: in quel passo arriva apposta una raffica forte e chi non lasca scuffia; 1.12 da 2 a 5, 3.5 da 4 a 6, 5.8 da 4 a 5, 6.3 da 4 a 6, in calo 1.11 e 2.5; prima: casi noti del pilota delle lezioni (docs/archivio/PROPOSTA-PILOTA-LEZIONI.md), dieci, identici in Chromium e Firefox nel giro completo della 1.4.17 (48177545748); voce 169 B (8-9 dic 2026): prima «da controllare» a mano (il primo elenco ne aveva 3: letti dalle sole ultime 4 righe dei registri)
+@@ -54,19 +60,29 @@ ESITO: FALLITO (2 non partite)
+   NO  - 6.3 La scuffia: si completa a mani ferme 2 volte su 100
+   NO  - 6.3 La scuffia: già fatto dopo un colpo lungo 6 volte su 100
+ 
+-== collaudo_sei_barche.py --veloce | chromium | N2: 5 regate su 200 (1.4.77, voce 219 V11, giro 51706717821); prima: N2: 7 regate su 200 (1.4.76, voce 219, giro 51666183424), i rivali lascano prima; prima: N2: 13 regate su 200 dalla 1.4.75 (voce 219, vela nuova, giro 51614789902); prima: N2: 15 regate su 200 dalla 1.4.63 (voce 207, giro 50615121566, elenco uguale nei due browser; 4 barche 5, 6 barche 10); prima: un contatto nei primi 25 s dopo la nascita in 12 regate su 200 dalla 1.4.48 (13 contatti; giuria, voce 195 B: 4 barche 4 regate come prima, 6 barche da 5 a 8; giro 50436498432, elenco uguale nei due browser); 9 dalla 1.4.34 (cancello: le regate lunghe del torneo sono diverse; 13 dalla 1.4.25, prima 6; elenco nuovo uguale in Chromium e Firefox, giro 49067049262): la regola nuova della partenza agisce dagli ultimi 30 s, dopo questi contatti, e nella prima regata di ogni torneo l'elenco e' uguale; nelle altre cambiano i numeri a caso (giro 48801970638); criterio non passato dalla nascita, 1.2.38 chiusa così da Ale (CHANGELOG 1.2.38); elenco stabile dal 9 dic 2026 (pagina nuova per torneo, seme e corsa nello stesso evaluate, PROPOSTA-SEI-BARCHE-N2.md): uguale in due giri su PC e nei giri GitHub 48376003373 e 48375869666, Chromium e Firefox
+-  NO  N2 torneo 1 (6 barche) regata 1: 1 contatti nei primi 25 s
+-  NO  N2 torneo 10 (6 barche) regata 3: 1 contatti nei primi 25 s
+-  NO  N2 torneo 20 (6 barche) regata 3: 1 contatti nei primi 25 s
+-  NO  N2 torneo 22 (6 barche) regata 2: 1 contatti nei primi 25 s
+-  NO  N2 torneo 24 (6 barche) regata 1: 1 contatti nei primi 25 s
+-
+-== collaudo_sei_barche.py --veloce | firefox | N2: 5 regate su 200 (1.4.77, voce 219 V11, giro 51706717821); prima: N2: 7 regate su 200 (1.4.76, voce 219, giro 51666183424), i rivali lascano prima; prima: N2: 13 regate su 200 dalla 1.4.75 (voce 219, vela nuova, giro 51614789902); prima: N2: 15 regate su 200 dalla 1.4.63 (voce 207, giro 50615121566, elenco uguale nei due browser; 4 barche 5, 6 barche 10); prima: un contatto nei primi 25 s dopo la nascita in 12 regate su 200 dalla 1.4.48 (13 contatti; giuria, voce 195 B: 4 barche 4 regate come prima, 6 barche da 5 a 8; giro 50436498432, elenco uguale nei due browser); 9 dalla 1.4.34 (cancello: le regate lunghe del torneo sono diverse; 13 dalla 1.4.25, prima 6; elenco nuovo uguale in Chromium e Firefox, giro 49067049262): la regola nuova della partenza agisce dagli ultimi 30 s, dopo questi contatti, e nella prima regata di ogni torneo l'elenco e' uguale; nelle altre cambiano i numeri a caso (giro 48801970638); criterio non passato dalla nascita, 1.2.38 chiusa così da Ale (CHANGELOG 1.2.38); elenco stabile dal 9 dic 2026 (pagina nuova per torneo, seme e corsa nello stesso evaluate, PROPOSTA-SEI-BARCHE-N2.md): uguale in due giri su PC e nei giri GitHub 48376003373 e 48375869666, Chromium e Firefox
+-  NO  N2 torneo 1 (6 barche) regata 1: 1 contatti nei primi 25 s
+-  NO  N2 torneo 10 (6 barche) regata 3: 1 contatti nei primi 25 s
+-  NO  N2 torneo 20 (6 barche) regata 3: 1 contatti nei primi 25 s
+-  NO  N2 torneo 22 (6 barche) regata 2: 1 contatti nei primi 25 s
+-  NO  N2 torneo 24 (6 barche) regata 1: 1 contatti nei primi 25 s
++== collaudo_sei_barche.py --veloce | chromium | N2: 10 regate su 200 (1.4.80, voce 219 V13, giro 51778865865, elenco uguale nei due browser); su 400 partenze nuove a 6 barche i contatti non aumentano (26 con la 1.4.79, 17 con la 1.4.80, solo Chromium, LETTURA-GIRO-1480); prima: N2: 5 regate su 200 (1.4.77, voce 219 V11, giro 51706717821); prima: N2: 7 regate su 200 (1.4.76, voce 219, giro 51666183424), i rivali lascano prima; prima: N2: 13 regate su 200 dalla 1.4.75 (voce 219, vela nuova, giro 51614789902); prima: N2: 15 regate su 200 dalla 1.4.63 (voce 207, giro 50615121566, elenco uguale nei due browser; 4 barche 5, 6 barche 10); prima: un contatto nei primi 25 s dopo la nascita in 12 regate su 200 dalla 1.4.48 (13 contatti; giuria, voce 195 B: 4 barche 4 regate come prima, 6 barche da 5 a 8; giro 50436498432, elenco uguale nei due browser); 9 dalla 1.4.34 (cancello: le regate lunghe del torneo sono diverse; 13 dalla 1.4.25, prima 6; elenco nuovo uguale in Chromium e Firefox, giro 49067049262): la regola nuova della partenza agisce dagli ultimi 30 s, dopo questi contatti, e nella prima regata di ogni torneo l'elenco e' uguale; nelle altre cambiano i numeri a caso (giro 48801970638); criterio non passato dalla nascita, 1.2.38 chiusa così da Ale (CHANGELOG 1.2.38); elenco stabile dal 9 dic 2026 (pagina nuova per torneo, seme e corsa nello stesso evaluate, PROPOSTA-SEI-BARCHE-N2.md): uguale in due giri su PC e nei giri GitHub 48376003373 e 48375869666, Chromium e Firefox
++  NO  N2 torneo 1 (6 barche) regata 2: 1 contatti nei primi 25 s
++  NO  N2 torneo 5 (6 barche) regata 3: 1 contatti nei primi 25 s
++  NO  N2 torneo 11 (6 barche) regata 2: 1 contatti nei primi 25 s
++  NO  N2 torneo 14 (4 barche) regata 3: 1 contatti nei primi 25 s
++  NO  N2 torneo 15 (6 barche) regata 1: 1 contatti nei primi 25 s
++  NO  N2 torneo 20 (4 barche) regata 3: 1 contatti nei primi 25 s
++  NO  N2 torneo 21 (6 barche) regata 2: 1 contatti nei primi 25 s
++  NO  N2 torneo 21 (6 barche) regata 3: 1 contatti nei primi 25 s
++  NO  N2 torneo 21 (6 barche) regata 4: 1 contatti nei primi 25 s
++  NO  N2 torneo 22 (6 barche) regata 1: 1 contatti nei primi 25 s
++
++== collaudo_sei_barche.py --veloce | firefox | N2: 10 regate su 200 (1.4.80, voce 219 V13, giro 51778865865, elenco uguale nei due browser); su 400 partenze nuove a 6 barche i contatti non aumentano (26 con la 1.4.79, 17 con la 1.4.80, solo Chromium, LETTURA-GIRO-1480); prima: N2: 5 regate su 200 (1.4.77, voce 219 V11, giro 51706717821); prima: N2: 7 regate su 200 (1.4.76, voce 219, giro 51666183424), i rivali lascano prima; prima: N2: 13 regate su 200 dalla 1.4.75 (voce 219, vela nuova, giro 51614789902); prima: N2: 15 regate su 200 dalla 1.4.63 (voce 207, giro 50615121566, elenco uguale nei due browser; 4 barche 5, 6 barche 10); prima: un contatto nei primi 25 s dopo la nascita in 12 regate su 200 dalla 1.4.48 (13 contatti; giuria, voce 195 B: 4 barche 4 regate come prima, 6 barche da 5 a 8; giro 50436498432, elenco uguale nei due browser); 9 dalla 1.4.34 (cancello: le regate lunghe del torneo sono diverse; 13 dalla 1.4.25, prima 6; elenco nuovo uguale in Chromium e Firefox, giro 49067049262): la regola nuova della partenza agisce dagli ultimi 30 s, dopo questi contatti, e nella prima regata di ogni torneo l'elenco e' uguale; nelle altre cambiano i numeri a caso (giro 48801970638); criterio non passato dalla nascita, 1.2.38 chiusa così da Ale (CHANGELOG 1.2.38); elenco stabile dal 9 dic 2026 (pagina nuova per torneo, seme e corsa nello stesso evaluate, PROPOSTA-SEI-BARCHE-N2.md): uguale in due giri su PC e nei giri GitHub 48376003373 e 48375869666, Chromium e Firefox
++  NO  N2 torneo 1 (6 barche) regata 2: 1 contatti nei primi 25 s
++  NO  N2 torneo 5 (6 barche) regata 3: 1 contatti nei primi 25 s
++  NO  N2 torneo 11 (6 barche) regata 2: 1 contatti nei primi 25 s
++  NO  N2 torneo 14 (4 barche) regata 3: 1 contatti nei primi 25 s
++  NO  N2 torneo 15 (6 barche) regata 1: 1 contatti nei primi 25 s
++  NO  N2 torneo 20 (4 barche) regata 3: 1 contatti nei primi 25 s
++  NO  N2 torneo 21 (6 barche) regata 2: 1 contatti nei primi 25 s
++  NO  N2 torneo 21 (6 barche) regata 3: 1 contatti nei primi 25 s
++  NO  N2 torneo 21 (6 barche) regata 4: 1 contatti nei primi 25 s
++  NO  N2 torneo 22 (6 barche) regata 1: 1 contatti nei primi 25 s
+ 
+ ~~ collaudo_sei_barche.py --veloce | tutti | N4: tempo di calcolo con 6 barche contro 4 misurato con l'orologio (1,84 e 2,08 contro 1,8 nel giro della 1.4.17, su GitHub)
+ N4 
+@@ -77,15 +93,3 @@ C1: NO
+ ~~ collaudo_suoni_stereo.py (suoni stereo e nuovi, voce 181) | tutti | N1: costo del passo con l'orologio (+6% sul PC, +7% Chromium e +17% Firefox su GitHub, dove l'orologio va a scatti di 0,017 ms); M3: serie di onde 8,8-9,7 dB contro la fascia 3-8, ma il mare di prima da solo misura già 8,0-8,5 (1.4.35, PROPOSTA-VOCE-181.md, detto nel CHANGELOG)
+ N1 passo mediano
+ M3 serie di onde
+-
+-== collaudo_momenti.py guardia (40 regate) | chromium | D1b: (1.4.63, voce 207: stesso fallimento, numeri nuovi perché i rivali guidano diversamente, giro 50615121566) dalla 1.4.48 (voce 195 B, giuria) «posti persi» non vince mai sui semi 9001-9040; prima vinceva in 1 regata su 40, quindi la guardia stava in piedi su un caso solo; la conferma 9041-9080 passa in tutti e due i browser (2 su 40 in Chromium). Soglia non cambiata (PROPOSTA-VOCE-195.md)
+-  NO  D1b ogni tipo vince almeno una volta: {'manovra': 24, 'salto': 11, 'guadagnati': 3}
+-ESITO chromium FALLITO (1)
+-
+-== collaudo_momenti.py conferma (40 regate) | chromium | D1a: «manovra» 29 su 40 sui semi 9081-9120 dalla 1.4.77 (giro 51706717821; 1.4.76: 19 su 39). Regola scritta prima di misurare: 80 regate nuove, semi 9121-9200, e il 70% sul totale: 60 su 119 (50%), da sole 13 su 39 e 18 su 40. Caso di quei semi; soglia non cambiata
+-  NO  D1a nessun tipo oltre il 70%: {'guadagnati': 6, 'manovra': 29, 'salto': 4, 'persi': 1} su 40
+-ESITO chromium FALLITO (1)
+-
+-== collaudo_momenti.py guardia (40 regate) | firefox | D1b: dalla 1.4.48 (voce 195 B, giuria) «posti persi» non vince mai sui semi 9001-9040; prima vinceva in 1 regata su 40, quindi la guardia stava in piedi su un caso solo; la conferma 9041-9080 passa in tutti e due i browser (2 su 40 in Chromium). Soglia non cambiata (PROPOSTA-VOCE-195.md)
+-  NO  D1b ogni tipo vince almeno una volta: {'manovra': 20, 'salto': 10, 'guadagnati': 9}
+-ESITO firefox FALLITO (1)
