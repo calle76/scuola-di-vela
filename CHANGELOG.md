@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.84 — I rivali finiscono i giri di penalità anche con 2-3 nodi (voce 222, 26 dicembre 2026)
+
+La barca non cambia, cambia solo la guida dei rivali quando sono molto lenti: quasi sempre con pochissimo vento.
+
+- **Giri di penalità (oss. 207, trovata da Ale):** con 2 nodi il rivale cominciava il giro, rallentava vicino al vento, lo lasciava e ricominciava, per sempre; nel Fiocco anche con 3. Ora lo lascia solo se è quasi ferma (0,3 m/s, prima 0,6): i due giri finiscono sempre, in 64-73 secondi con 2 nodi e 46-51 con 3.
+- **Errore della 1.4.83, corretto:** «12 su 12, in 10-14 secondi» valeva per un solo momento di partenza. Con 3 nodi il rivale della Deriva a volte virava dopo 29 secondi (9 volte su 36), perché ogni piccolo aumento di velocità faceva ripartire l'attesa. Ora 10-15 secondi in tutte le prove con la barca già in moto; partendo da ferma, con 2-3 nodi, ne servono 37-49.
+- **In regata** (640 regate a coppie su semi mai usati, da 6 a 18 nodi): tutte le soglie scritte prima passano. Scuffie totali della Deriva 139 e 139, del Fiocco 7 e 8. Come per la 1.4.83, dice che non fa danni, non che le regate migliorano.
+- **Mappa delle manovre:** il pilota di prova ora apre tutta la vela quando si pianta, poggia e inverte la barra andando indietro, come i rivali. Le sue scuffie in virata con 22-25 nodi erano un difetto suo (trovato dal revisore), non della barca.
+- Controlli fissi: nuovo `tests/fisica/giri_poco_vento.js`; `virata_poco_vento.js` prova 18 virate per vento invece di 3.
+
 ## 1.4.83 — I rivali virano anche con 2-3 nodi; il fiocco si gonfia dalla parte giusta (voce 222, 26 dicembre 2026)
 
 Tutti e due i difetti li ha trovati Ale, guardando la mappa delle manovre e una regata del Fiocco. La barca non cambia.

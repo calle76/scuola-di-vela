@@ -71,6 +71,7 @@ TESTS=(
     "raffiche_e_virate.js|node|chiaro|0||fisica/confronta.js raffiche_e_virate.js"
     "impronta1b.js|node|chiaro|0||fisica/impronta1b.js"
     "virata_poco_vento.js (i rivali virano anche con 2-3 nodi, voce 222, 1.4.83)|node|chiaro|0||fisica/virata_poco_vento.js"
+    "giri_poco_vento.js (i rivali finiscono i giri di penalità anche con 2-3 nodi, voce 222, 1.4.84)|node|chiaro|0||fisica/giri_poco_vento.js"
     "collaudo_schermate.py|py|chiaro|0||collaudo_schermate.py"
     "collaudo_riquadro_regata.py|py|chiaro|0||collaudo_riquadro_regata.py"
     "collaudo_moto_mare.py|py|chiaro|0||collaudo_moto_mare.py"

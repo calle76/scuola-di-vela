@@ -767,7 +767,7 @@
   const DIS218 = true; /* 1.4.74: sotto la boa di disimpegno (targetOf). 1.4.76: in tutte le regate del Fiocco, non solo con 24 barche: anche con 6 due rivali su 800 giravano in tondo e non arrivavano (voce 219 §18). 1.4.77: anche la Deriva (§21) */
   let V92 = true; /* voce 92: sopraDaSinistra dopo il punto 2 (targetOf) */
   const PASSO_SX = 3; // metri: da sinistra della boa la retta verso il punto 0 deve passare sotto la boa di tanto (PROPOSTA-DERIVA-SU-MAIN §6; prima usava PASSO_M)
-  const ABB_ATTESA = 4, ABB_CRESCE = 0.02; /* voce 222: secondi senza guadagnare 0,02 m/s dopo i quali si vira comunque; ipotesi nostre */
+  const ABB_ATTESA = 4, ABB_CRESCE = 0.04; /* voce 222: secondi senza guadagnare 0,04 m/s dopo i quali si vira comunque; ipotesi nostre. Fino alla 1.4.83 0,02: a 3 nodi la Deriva guadagnava un filo alla volta e virava dopo 29 s */
   const U_ABBRIVIO = 1.6; // 1.1.1 (B1): m/s fino ai quali si prende abbrivio prima di virare (circa 3,1 nodi); ipotesi nostra
   const V_AVV = 0.1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, A): m/s di avvicinamento sotto i quali, con gli scafi a più di una lunghezza, l'altra barca non è un pericolo; ipotesi nostra, scelta sui semi 1-20 (con 0,3: contatti +25%), confermata sui semi 21-40
   /* 1.4.10 (voce 114, docs/PROPOSTA-VOCE-114.md, «Soglie per zona»; F15 regole 14 e 16.1, F181 COLREG 8 e 17): chi ha la precedenza e ha cominciato a scansare
@@ -1753,6 +1753,7 @@
     }
     return best;
   }
+  const GIRO_AI_FERMA = 0.3; /* m/s; fino alla 1.4.83 era 0,6, e con 2-3 nodi il giro non finiva mai (voce 222, oss. 207); ipotesi nostra */
   function giroAI(b, dt, twd, ai){ // la prua voluta per i giri, o null se la barca non sta girando
     const s = b.S;
     if (!(b.gDebt > 0) || b.fin !== null || b.dnf || (R.t >= 0 && b.leg < 1) || b.ocs){ if (b.gCum != null){ b.gCum = null; b.sconta = false; } return null; }
@@ -1763,7 +1764,7 @@
       b.gCum = 0; b.gH = s.h; b.gTk = 0; b.gGy = 0; b.gS = sgn(norm180(twd - s.h)); b.sconta = true;
     } else if (!giroLibero(b, GIRO_AI_STOP)){ b.gCum = null; b.sconta = false; return null; }
     b.gCum += norm180(s.h - b.gH) * b.gV; b.gH = s.h;
-    if (s.u < 0.6) return null; // 1.0.68: quasi ferma il timone non governa: la guida normale la fa ripartire, poi il giro riprende (visto in collaudo: 26 s fermi a 44° dal vento)
+    if (s.u < GIRO_AI_FERMA) return null; // 1.0.68: quasi ferma il timone non governa: la guida normale la fa ripartire, poi il giro riprende (visto in collaudo: 26 s fermi a 44° dal vento)
     const sg = sgn(norm180(twd - s.h)); // gli avversari non hanno i contatori di virate e strambate del giocatore: si contano qui, dal cambio di mura (con il vento davanti: virata, dietro: strambata)
     if (sg !== 0 && b.gS !== 0 && sg !== b.gS){ if (Math.abs(norm180(twd - s.h)) < 90) b.gTk++; else b.gGy++; }
     if (sg !== 0) b.gS = sg;
