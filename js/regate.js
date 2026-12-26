@@ -165,7 +165,7 @@
     aggressiva: "aggressiva di carattere, ma per ora parte come una normale" }; // 1.2.35: la scheda dei rivali (osservazione di Ale del 14 nov); 1.4.15 (voce 167 A): nel torneo l'aggressiva non punta più nessuno
 
   /* F2.2 (sperimentale/fiocco-f2/guida_bolina.js: la guida dei rivali sulle due barche a vento fermo). FIOCCO_UP: di bolina l'angolo migliore e' in media 2 gradi piu' largo (6-14 nodi).
-     Dalla 1.4.81 si aspetta fermi agli stessi angoli della Deriva (prima FIOCCO_FERMA, 35 gradi: il fiocco mollato portava ancora e a 45-55 la barca andava a 1-2 nodi, voce 219 §27-28). FIOCCO_PIANTA: la barca a due riparte
+     Dalla 1.4.81 si chiedono gli stessi angoli d'attesa della Deriva (la prua vera resta almeno ai.up - 2, qui 2 gradi piu' larga) (prima FIOCCO_FERMA, 35 gradi: il fiocco mollato portava ancora e a 45-55 la barca andava a 1-2 nodi, voce 219 §27-28). FIOCCO_PIANTA: la barca a due riparte
      da piu' stretta, la regola «piantata» comincia 10 gradi prima, quanto la differenza fra i due angoli morti (22 e 12) */
   /* FIOCCO_CEDE: nodi sopra i quali, prima del via, si cede anche mentre si scivola a vele mollate (la barca a due scivola per 20-40 m, la Deriva per 10). FIOCCO_PIANO: nodi
      oltre i quali in avvicinamento si molla la randa. Ipotesi nostre, scelte fra cinque varianti sui semi 1-30: contatti prima del via in 150 regate 63 -> 18 (Deriva 37) */

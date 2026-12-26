@@ -561,3 +561,4 @@ Il passo A riusava lo strumento della 210 col suo valore predefinito (60 s di pr
 - **Tolto un difetto, si cercano le costanti nate per aggirarlo** (V15, trovato dal revisore): l'angolo d'attesa dei rivali del Fiocco compensava il fiocco che spingeva da mollato.
 - **Un numero che somiglia alla fonte non basta: la fonte deve parlare dello stesso caso** (V15): «senza fiocco» non è «fiocco che sbatte», e la somiglianza ha nascosto il difetto due giorni.
 - **Per provare una copia del gioco, copie vere e non collegamenti** (26 dic): un collegamento a `sperimentale/` faceva leggere il gioco del repository. **E una misura per volta:** due insieme, PC a 92 °C.
+- **Le modifiche fatte su consiglio del revisore si fanno rivedere anche loro, prima di uscire** (1.4.81-82, 26 dic): saltato, e in moviola c'era un difetto. **Prima del push girano tutti e otto i controlli veloci,** anche `controllo_testi.js` e `controllo_nomi.js`.

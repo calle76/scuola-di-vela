@@ -686,7 +686,7 @@ La scotta invece conta sullo **sbandamento**: dando al giocatore la scotta dei r
 | tempo d'arrivo in tutto | −0,26% | +0,08% | +1,09% |
 | tempo a 6, 10, 14, 18 nodi | **−1,36**, +0,04, −0,13, +0,31% | +0,31, +0,54, −0,17, −0,38% | +2,14, +0,75, +0,91, +1,02% |
 
-- **A non passa** (a 6 nodi 1,36%, limite 1%). **A2 passa tutte le soglie**, anche le due della partenza: è la versione che entra. Le fasce comprendono lo zero: si può dire che non peggiora oltre i limiti, non che i contatti calano.
+- **A non passa** (a 6 nodi 1,36%, limite 1%). **A2 passa tutte le soglie**, anche le due della partenza: è la versione che entra. I valori stanno nelle soglie, ma la fascia dei contatti arriva a +14% (limite +10%): un peggioramento oltre il limite non è escluso, e un calo non è dimostrato. **Revisione dopo l'uscita:** trovato lo sbattere del fiocco sbagliato in moviola, corretto nella 1.4.82; i commenti di `FIOCCO_CEDE` e `FIOCCO_ABBRIVO` parlano di scivolate misurate prima di V15, da rimisurare.
 - A e A2 hanno semi diversi: il meglio di A2 nella partenza va nel verso previsto dal revisore, ma non è un confronto diretto.
 - **B non passa** (contatti +6,2%, limite 5%): per la regola scritta prima, **V13 nel Fiocco si chiude**. Resta scritto che B usava le tabelle di frenata vecchie, sbagliate con le mani lente (lo diceva il revisore prima dell'esito): riaprirla vuol dire una proposta nuova con le tabelle rifatte.
 - **Condizione della mappa (§26) non passata per una casella** (virata con raffica a 20 nodi, giocatore). Scelta di Claude, dichiarata: A2 entra lo stesso, perché le scuffie sono 0 su 54 prima e dopo, a 12 e 14 nodi si sbanda meno e a 18 e 20 circa 4° in più. Non è una soglia passata.

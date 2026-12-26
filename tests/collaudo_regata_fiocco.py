@@ -7,7 +7,7 @@
 #  B3 nella stessa pagina, dopo il Fiocco, l'allenamento di Deriva torna a 4,2 m, senza fiocco; e viceversa
 #  B4 contatti: due barche in fila coi centri a 4,55 m si toccano col Fiocco e non con la Deriva (controprova); a 4,85 m non si toccano nemmeno col Fiocco
 #  B5 scuffia (voce 200): a -50 gradi, dopo il cambio di lato, la barca a due non e' scuffiata, a -61 e a +61 si'; la Deriva a -50 si' (controprova)
-#  B6 moviola: il fiocco dei rivali si muove con la registrazione, e chiudendola lo stato torna quello di prima
+#  B6 moviola: il fiocco dei rivali si muove con la registrazione, sbatte quando sbatteva in regata (1.4.82; al piu' il 2% di istanti diversi, mescolati fra due fotogrammi), e chiudendola lo stato torna quello di prima
 # Uso: python tests/collaudo_regata_fiocco.py   (BROWSER=firefox)
 import asyncio, os, pathlib, sys
 from playwright.async_api import async_playwright
@@ -32,13 +32,13 @@ async def main():
         arr = dietro = fermi = 0; rec = []; err = []; mov = None
         for k, w in enumerate((8, 10, 14)):
             q = await pag("?prova#collaudo"); r = await q.evaluate("([seme, w]) => {" + SEME.replace("SEME", "seme") + APRI + """ const sv = __sv, dt = 1 / 60; sv.fast(0); const cd = document.getElementById('cdSel'); cd.value = '60'; cd.dispatchEvent(new Event('change'));
-              progress.best = {}; delete progress.done.ra; apri(true, w); const R = sv.R, riv = R.boats.slice(1); let d = null, g = 0; while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf)){ if (R.boats[0].fin === null) sv.pilota(dt); sv.run(dt, 1); if (d === null && R.t >= 0) d = riv.filter(b => !b.ocs && toWF(b.S.x, b.S.y)[1] > 0).length; }
-              return { arr: riv.filter(b => b.fin !== null).length, fermi: riv.filter(b => b.fin === null && b.leg <= R.marks.length).length, d, best: Object.keys(progress.best), ra: !!progress.done.ra, t: R.boats.map(b => b.fin && Math.round(b.fin)), mia: R.boats[0].pp || 0 }; }""", [301 + k, w])
+              progress.best = {}; delete progress.done.ra; apri(true, w); const R = sv.R, rivali = R.boats.slice(1), sb = window.__sb = []; let d = null, g = 0, ult = null; while (R.t < 1500 && R.boats.some(b => b.fin === null && !b.dnf)){ if (R.boats[0].fin === null) sv.pilota(dt); sv.run(dt, 1); const f = riv.all[riv.all.length - 1]; if (f && f !== ult){ ult = f; sb.push([f, R.boats.map(b => !!b.S.jibSbatte)]); } if (d === null && R.t >= 0) d = rivali.filter(b => !b.ocs && toWF(b.S.x, b.S.y)[1] > 0).length; }
+              return { arr: rivali.filter(b => b.fin !== null).length, fermi: rivali.filter(b => b.fin === null && b.leg <= R.marks.length).length, d, best: Object.keys(progress.best), ra: !!progress.done.ra, t: R.boats.map(b => b.fin && Math.round(b.fin)), mia: R.boats[0].pp || 0 }; }""", [301 + k, w])
             arr += r["arr"]; fermi += r["fermi"]; dietro += r["d"]; rec.append(r); err += q.errs
             if k == 2:
-                mov = await q.evaluate("""() => { const b = R.boats[1], prima = [b.S.jibAng, b.S.latoV, b.S.farfallaOn, S.jibAng]; rivApri(); riv.playing = false; const A = new Set(), L = new Set(), F = new Set(); let uguali = true;
-                  for (let i = 0; i < riv.all.length; i += 50){ riv.pos = riv.all[i].t - riv.all[0].t; rivApplica(); A.add(Math.round(b.S.jibAng)); L.add(b.S.latoV); F.add(b.S.farfallaOn); if (Math.abs(b.S.jibAng - riv.all[i].b[1][11]) > 1e-9) uguali = false; } rivChiudi();
-                  return { angoli: A.size, lati: L.size, farfalla: F.size, uguali, torna: JSON.stringify(prima) === JSON.stringify([b.S.jibAng, b.S.latoV, b.S.farfallaOn, S.jibAng]) }; }""")
+                mov = await q.evaluate("""() => { const b = R.boats[1], st = () => R.boats.map(b => !!b.S.jibSbatte), prima = [b.S.jibAng, b.S.latoV, b.S.farfallaOn, S.jibAng, st()]; let sbSi = 0, sbNo = 0, sbErr = 0; rivApri(); riv.playing = false; const A = new Set(), L = new Set(), F = new Set(); let uguali = true;
+                  for (let i = 0; i < riv.all.length; i += 50){ riv.pos = riv.all[i].t - riv.all[0].t; rivApplica(); A.add(Math.round(b.S.jibAng)); L.add(b.S.latoV); F.add(b.S.farfallaOn); if (Math.abs(b.S.jibAng - riv.all[i].b[1][11]) > 1e-9) uguali = false; } for (const [f, v] of __sb){ if (!riv.all.includes(f)) continue; riv.pos = f.t - riv.all[0].t; rivApplica(); st().forEach((x, i) => { v[i] ? sbSi++ : sbNo++; sbErr += x !== v[i]; }); } rivChiudi();
+                  return { angoli: A.size, lati: L.size, farfalla: F.size, uguali, sbSi, sbNo, sbErr, torna: JSON.stringify(prima) === JSON.stringify([b.S.jibAng, b.S.latoV, b.S.farfallaOn, S.jibAng, st()]) }; }""")
                 d = await q.evaluate("() => {" + MIS + APRI + """ const una = () => ({ LB, z: +ZONA18.toFixed(1), f: R.boats.some(b => b.S.fiocco), l: hl(R.boats[1]) }); apri(false, 10); const a = una(); apri(true, 10); const c = una(); return [a, c]; }""")
                 tocchi = await q.evaluate("() => {" + APRI + """ const o = []; for (const [fio, d] of [[true, 4.55], [false, 4.55], [true, 4.85]]){ apri(fio, 10); R.t = 5; R.boats.forEach((b, i) => { b.S.x = 200 * i; b.S.y = 300; b.S.h = 0; }); const A = R.boats[1].S, B = R.boats[2].S; B.x = A.x; B.y = A.y + d; R.contacts = {}; contacts(); o.push(Object.keys(R.contacts).length); } return o; }""")
                 sc = await q.evaluate("""() => [[true, -50], [true, -61], [true, 61], [true, 50], [false, -50], [false, -40], [true, -50, -1], [true, -61, -1]].map(([f, h, l]) => scuffiaOra(f ? { fiocco: true, latoV: l || 1, heel: h } : { heel: h }))""")
@@ -49,5 +49,5 @@ async def main():
         chk(d[0] == {"LB": 4.2, "z": 12.6, "f": False, "l": 4.2} and d[1] == {"LB": 4.7, "z": 14.1, "f": True, "l": 4.7}, f"B3 Deriva dopo il Fiocco e ritorno: {d}")
         chk(tocchi == [1, 0, 0], f"B4 contatti a 4,55 m Fiocco, 4,55 m Deriva, 4,85 m Fiocco: {tocchi}")
         chk(sc == [False, True, True, False, True, False, False, True], f"B5 scuffia Fiocco a -50, -61, +61, +50, Deriva a -50, -40, Fiocco dall'altro lato a -50, -61: {sc}")
-        chk(mov["angoli"] >= 5 and mov["lati"] >= 2 and mov["farfalla"] == 2 and mov["uguali"] and mov["torna"], f"B6 moviola {mov}"); chk(not err, f"errori di pagina {err[:2]}"); await b.close()
+        chk(mov["angoli"] >= 5 and mov["lati"] >= 2 and mov["farfalla"] == 2 and mov["uguali"] and mov["torna"] and mov["sbSi"] >= 20 and mov["sbNo"] >= 20 and mov["sbErr"] <= 0.02 * mov["sbSi"], f"B6 moviola {mov}"); chk(not err, f"errori di pagina {err[:2]}"); await b.close()
 asyncio.run(main()); print("ESITO:", "OK" if not ko else f"FALLITO ({ko})"); sys.exit(1 if ko else 0)
