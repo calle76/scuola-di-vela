@@ -8,7 +8,9 @@ for i, d in enumerate(sys.argv[1:]):
 F = {"scuffie in gara": lambda x: sum(d[0] >= 0 and d[2] != "arrivata" for d in x["dove"]), "contatti fra rivali": lambda x: x["contRiv"], "  prima del via": lambda x: sum(c[1] > 0 and c[0] < 0 for c in x["ct"]), "  dopo il via": lambda x: sum(c[1] > 0 and c[0] >= 0 for c in x["ct"]),
      "arrivati": lambda x: x["arr"], "boe sbagliate": lambda x: x["boeMale"], "strambate": lambda x: len(x["str"]), "  a vela aperta": lambda x: sum(s[2] > 45 for s in x["str"]), "non partiti a 30 s": lambda x: sum(t is None or t > 30 for t in x["taglio"])}
 for b in ("deriva", "fiocco"):
-    K = sorted(k for k in set(X[0]) & set(X[1]) if k[0] == b); semi = sorted({k[1] for k in K}); print(f"\n{b}: {len(K)} regate, {len(semi)} semi")
+    K = sorted(k for k in set(X[0]) & set(X[1]) if k[0] == b); semi = sorted({k[1] for k in K})
+    if not K: print(f"\n{b}: nessuna regata"); continue
+    print(f"\n{b}: {len(K)} regate, {len(semi)} semi")
     for n, f in F.items():
         S = [{s: sum(f(m[k]) for k in K if k[1] == s) for s in semi} for m in X]; a, c = (sum(q.values()) for q in S); rnd = random.Random(219); D = []
         for _ in range(4000):

@@ -1,0 +1,14 @@
+--- a/js/fiocco.js
++++ b/js/fiocco.js
+@@ -70,9 +70,9 @@
+     const F = FIOCCO, qj = 0.5 * BOAT.rho * F.area * aws * aws * ch;
+     S.farfallaOn = !!(S.farfalla && A > (S.farfallaOn ? 145 : 150)); /* 1.4.56 (oss. 179): torna dall'altro lato sotto 145, ipotesi nostra; con un angolo solo saltava a ogni istante (misurato: bastano 148) */
+     if (S.farfallaOn){ S.jibAng = 90; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
+-    const ang = Math.min(F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), Math.max(0, A - 2));
++    const sc = F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), ang = Math.min(sc, Math.max(0, A - 2)); /* 1.4.81 (voce 219 §27): il fiocco si disegna al piu' a 2 gradi dal vento, ma se la scotta lo lascerebbe andare oltre sbatte e non porta (fino a 1.4.80 portava ancora meta' della forza) */
+     S.jibAng = ang;
+-    const [cl, cd] = fiCurva(A - ang), o = fiOmbra(A);
++    const sb = Math.max(0, Math.min(1, (sc - A) / 5)), [cl, cd0] = fiCurva(Math.min(A - ang, A - sc)), cd = cd0 * (1 - sb) + 0.1 * sb, o = fiOmbra(A);
+     return { L: qj * cl * lf * o, D: qj * (cd * lf + 0.1 * (1 - lf)) * o }; // vento troppo stretto: il fiocco sbatte come la randa (stesso lf); 0,1 ipotesi nostra
+   }
+   /* 1.4.53: le due vele insieme: fiocco, piu' la forza di lato che manca (in proporzione alla spinta che le vele danno davvero: lascate o troppo cazzate ne danno meno), per la quota S.pot */

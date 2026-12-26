@@ -1,0 +1,9 @@
+stesso lato 90°: gioco 1.27, F214 1.23 (letto a occhio, +-0,03), 3%  passa
+stesso lato 105°: gioco 1.27, F214 1.17 (letto a occhio, +-0,03), 9%  passa
+stesso lato 120°: gioco 1.18, F214 1.16 (letto a occhio, +-0,03), 2%  passa
+stesso lato 135°: gioco 1.25, F214 1.02 (letto a occhio, +-0,03), 22%  NON PASSA
+farfalla 150°: gioco 0.91, F214 1.2 (letto a occhio, +-0,03), -24%  NON PASSA
+farfalla 165°: gioco 1.11, F214 1.22 (letto a occhio, +-0,03), -9%  passa
+farfalla 180°: gioco 1.09, F214 1.24 (letto a occhio, +-0,03), -12%  NON PASSA
+Deriva, vele tutte mollate, spinta/lato: 45° -0.06/0.23  60° 0.02/0.24  75° 0.08/0.22  87° 0.12/0.20  90° 0.33/0.11  100° 1.03/0.04  110° 1.28/-0.05  120° 1.19/-0.08
+Fiocco, vele tutte mollate, spinta/lato: 45° 0.05/0.27  60° 0.12/0.31  75° 0.18/0.28  87° 0.34/0.31  90° 0.53/0.32  100° 1.10/0.49  110° 1.16/0.33  120° 1.09/0.20

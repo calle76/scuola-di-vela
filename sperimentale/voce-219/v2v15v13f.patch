@@ -1,0 +1,52 @@
+--- a/js/motore.js
++++ b/js/motore.js
+@@ -158,7 +158,7 @@
+    conviene lascare: i 3 gradi in piu' spariscono fra S.flat 1 e 0,8. 45, 60 e 0,8 sono scelte nostre (sperimentale/voce-219/incidenza_passaggio.txt e incidenza_limite.txt) */
+ const incRanda = (A, S) => 17 + 3 * Math.min(1, Math.max(0, (A - 45) / 15)) * (S.fiocco && S.flat !== undefined ? Math.min(1, Math.max(0, (S.flat - 0.8) / 0.2)) : 1), bomaAuto = (A, S) => Math.max(BOAT.minBoom, A - incRanda(A, S));
+ function vela84(al, A, lf, fl, tw){ const V = V84, k0 = V.k0, t = liscio84((A - V.b1) / (V.b2 - V.b1)), r = Math.max(0, Math.min(1, (al - V.a0) / V.w)), be = Math.min(28, al + 7);
+-  const cl1 = (al <= 19 ? tab84(V.orc, be, 1) : CL(al) * 1.347 / 1.35) * r * fl * liscio84((A - V.a1) / V.w1);
++  const cl1 = (al <= 19 ? tab84(V.orc, be, 1) : CL(al) * 1.347 / 1.35) * r * fl * liscio84((A - (BOAT.a1 || V.a1)) / V.w1);
+   const cd1 = (al <= 19 ? tab84(V.orc, be, 2) : 0.033 + 1.15 * (Math.sin(al * D2R) ** 2 - Math.sin(19 * D2R) ** 2)) + V.par + cl1 * cl1 * ((1 + 8 * tw * tw) * V.ki + 0.005);
+   const cd0 = CD(al) * k0 + (V.cdn - CD(90) * k0) * liscio84((al - 60) / 30), sb = al < 6 ? (V.fg + (0.2 * k0 - V.fg) * t) * (1 - al / 6) : 0;
+   let cl2 = CL(al) * lf * k0, cd2 = cd0; /* 1.3.65 (voce 93): fra lo stallo e 90 gradi la forza normale non scende sotto cdn per la forma della piastra (cnPiastra) */
+--- a/js/fiocco.js
++++ b/js/fiocco.js
+@@ -17,6 +17,7 @@
+       sailorMass: 130,  // kg, la parte del peso che si sporge (ipotesi nostra) ...
+       hikeArm: 1.69,    // m, ... con questo braccio: 130 · 9,81 · 1,69 = 2155 N·m, i 220 kgf·m col trapezio di F4 fig. 4 (il prodiere al trapezio, automatico)
+       luffA0: 12,       // gradi di vento apparente sotto cui le vele si sgonfiano: F212 da' spinta positiva gia' a 20 gradi (0,19; -0,04 a 10). La Deriva: 22
++      a1: 12,           // gradi di vento apparente da cui la randa comincia a portare (tutta da a1 + V84.w1 = 19): prima valeva quello della Deriva, 19, e a 20 gradi la randa era quasi spenta (forza di lato 0,43; F212 1,25). Voce 219 §18
+       rollI: 450,       // kg·m², inerzia di rollio: quella della Deriva in proporzione alla massa (ipotesi nostra)
+       rollDamp: 900,    // smorzamento del rollio: quello della Deriva in proporzione all'inerzia, 520 · 450 / 260 (ipotesi nostra). 1.4.51: prima era rimasto 520
+       hikeIn: 0.45,     // s, il peso rientra in fretta quando le vele si svuotano (in virata); per uscire resta 0,9 come la Deriva. Ipotesi nostra, 1.4.51 (oss. 173)
+@@ -70,9 +71,9 @@
+     const F = FIOCCO, qj = 0.5 * BOAT.rho * F.area * aws * aws * ch;
+     S.farfallaOn = !!(S.farfalla && A > (S.farfallaOn ? 145 : 150)); /* 1.4.56 (oss. 179): torna dall'altro lato sotto 145, ipotesi nostra; con un angolo solo saltava a ogni istante (misurato: bastano 148) */
+     if (S.farfallaOn){ S.jibAng = 90; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
+-    const ang = Math.min(F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), Math.max(0, A - 2));
++    const sc = F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), ang = Math.min(sc, Math.max(0, A - 2)); /* 1.4.81 (voce 219 §27): il fiocco si disegna al piu' a 2 gradi dal vento, ma se la scotta lo lascerebbe andare oltre sbatte e non porta (fino a 1.4.80 portava ancora meta' della forza) */
+     S.jibAng = ang;
+-    const [cl, cd] = fiCurva(A - ang), o = fiOmbra(A);
++    const sb = Math.max(0, Math.min(1, (sc - A) / 5)), [cl, cd0] = fiCurva(Math.min(A - ang, A - sc)), cd = cd0 * (1 - sb) + 0.1 * sb, o = fiOmbra(A);
+     return { L: qj * cl * lf * o, D: qj * (cd * lf + 0.1 * (1 - lf)) * o }; // vento troppo stretto: il fiocco sbatte come la randa (stesso lf); 0,1 ipotesi nostra
+   }
+   /* 1.4.53: le due vele insieme: fiocco, piu' la forza di lato che manca (in proporzione alla spinta che le vele danno davvero: lascate o troppo cazzate ne danno meno), per la quota S.pot */
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1115,7 +1115,6 @@
+      Come nella prova (a) sul giocatore: finche' lo sbandamento, salito oltre MOLLA_SB gradi, non torna sotto; al piu' MOLLA_T s. Ipotesi nostre, scelte sulla mappa delle manovre */
+   const MOLLA_AP = 0.25, MOLLA_SB = 15, MOLLA_T = 3;
+   function mollaUscita(b, twd){
+-    if (R.fiocco) return false; /* come muoviScotta: solo la Deriva */
+     const s = b.S, q = norm180(twd - s.h), mu = sgn(q), sb = s.heel; /* col segno: appena passata la prua la Deriva sbanda ancora dal lato vecchio (negativo) */
+     if (mu && b.mMu && mu !== b.mMu && Math.abs(q) < 90 && s.u > 0){ b.mT = R.t; b.mSu = false; }
+     if (mu) b.mMu = mu;
+@@ -1124,7 +1123,7 @@
+     if ((b.mSu && sb < MOLLA_SB) || R.t - b.mT > MOLLA_T){ b.mT = null; return false; }
+     return true;
+   }
+-  function muoviScotta(c, a, dt){ const d = (a - c.sheet) * Math.min(1, dt * 3); c.sheet += R.fiocco ? d : clamp(d, -MANI_SCOTTA * dt, MANI_SCOTTA * dt); } /* solo la Deriva: col Fiocco non ha passato la soglia dei contatti fra rivali (338 -> 387 in 640 regate, limite +5%, fascia da -5 a +38%) */
++  function muoviScotta(c, a, dt){ const d = (a - c.sheet) * Math.min(1, dt * 3); c.sheet += clamp(d, -MANI_SCOTTA * dt, MANI_SCOTTA * dt); } /* solo la Deriva: col Fiocco non ha passato la soglia dei contatti fra rivali (338 -> 387 in 640 regate, limite +5%, fascia da -5 a +38%) */
+   // scotta regolata sul vento apparente, con l'errore tipico di questo avversario
+   function sheetFor(info, ai){
+     const boomT = Math.max(BOAT.minBoom, Math.abs(info ? info.awa : 60) - 17 + ai.trim);

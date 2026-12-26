@@ -1,0 +1,18 @@
+
+deriva: nessuna regata
+
+fiocco: 320 regate, 40 semi
+  scuffie in gara: 2 -> 4  (+100.0%, fascia 95% da -50.0 a +500.0%)
+  contatti fra rivali: 187 -> 199  (+6.4%, fascia 95% da -18.0 a +36.5%)
+    prima del via: 55 -> 69  (+25.5%, fascia 95% da -17.6 a +95.1%)
+    dopo il via: 132 -> 130  (-1.5%, fascia 95% da -29.4 a +35.4%)
+  arrivati: 1600 -> 1600  (+0.0%, fascia 95% da +0.0 a +0.0%)
+  boe sbagliate: 15 -> 6  (-60.0%, fascia 95% da -86.4 a -14.3%)
+  strambate: 13283 -> 13435  (+1.1%, fascia 95% da -1.0 a +3.4%)
+    a vela aperta: 12 -> 10  (-16.7%, fascia 95% da -66.7 a +120.0%)
+  non partiti a 30 s: 180 -> 167  (-7.2%, fascia 95% da -20.7 a +11.4%)
+  tempo d'arrivo 6: +0.56% (400)
+  tempo d'arrivo 10: -0.31% (400)
+  tempo d'arrivo 14: +0.40% (400)
+  tempo d'arrivo 18: +0.69% (400)
+  tempo d'arrivo tutti: +0.36% (1600)
