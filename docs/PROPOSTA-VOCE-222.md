@@ -312,3 +312,13 @@ Patch `sperimentale/voce-222/giri-piano.patch`: `GIRO_AI_FERMA` da 0,6 a 0,3 m/s
 2. **Rivale più svelto in ogni strambata** (1,2 s contro 2,9 a 12 nodi): sono le mani più veloci del §16.5.
 3. **Raffica al traverso da 22 nodi:** il pilota arriva a 49-60°, il rivale a 38-41°. Forse ancora le mani: non provato.
 4. Vele mollate: come la Deriva (2,3 nodi con 10, 4,0 con 18 dopo 20 s).
+
+**Esito del §17 (26 dicembre 2026, giro 52000665755, semi 222701-740, 320 regate a coppie coi giri): le soglie passano tutte.** Deriva: scuffie in gara 19 → 25 (limite 8 in più), contatti fra rivali 166 → 171, prima del via 60 → 61, non partiti 77 → 79, boe 3 → 5, arrivati 800 → 797 (-0,4%), penalità scontate 180 → 182, dalla penalità ai giri 61,6 → 58,2 s. Fiocco: 4 → 4, 90 → 91, 30 → 30, 85 → 85, 13 → 12, 800 → 800, 111 → 111, 49,5 → 49,2 s. Squalificati 0, tempi mediani uguali. **Non piace:** nella Deriva a 18 nodi le scuffie totali vanno da 48 a 63 (dopo l'arrivo 28 → 37; fascia da -2 a +78%): non era fra le soglie, si riguarda nel §19.
+
+## 19. Correzione della 1.4.83 e misura nuova (26 dicembre 2026, prima dei numeri)
+
+**Errore nostro nella 1.4.83:** i «10-14 s» a 2-3 nodi valevano per un solo momento di partenza. Coi momenti diversi del §18, a 3 nodi il rivale della Deriva vira anche dopo 29 s (9 volte su 36): la velocità cresce di un filo alla volta e ogni 0,02 m/s in più fanno ripartire l'attesa. **Correzione:** `ABB_CRESCE` da 0,02 a 0,04 m/s (0,06 e 0,08 danno gli stessi numeri): 0 su 36, il resto del banco uguale. Il controllo `virata_poco_vento.js` prova ora 18 virate per vento; nuovo `giri_poco_vento.js`. La 1.4.83 li fallisce entrambi.
+
+**Errore di metodo:** il commit della mappa (ebe257d) è partito col controllo rosso, perché il comando guardava l'uscita di `tail` e non quella del controllo.
+
+**Misura:** `sperimentale/voce-222/v1484.patch` (le due correzioni insieme) contro la 1.4.83, semi mai usati 222801-840, regate normali e coi giri, stessi venti e barche. **Soglie:** quelle del §17 per barca, sommando normali e giri (tempi per tipo di regata). **In più, scritta dopo aver visto 48 → 63 e quindi più severa:** scuffie totali per barca, la fascia al 95% non deve stare tutta sopra lo zero, né nelle regate coi giri né in quelle normali. Se un numero non passa e la fascia tocca lo zero, si aggiungono una volta 222841-880 e vale il totale.
