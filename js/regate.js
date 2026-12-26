@@ -690,11 +690,16 @@
     // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): chi comincia a prendere abbrivio continua fino a U_ABBRIVIO. Con la soglia sola (1,1 m/s) la barca dell'1b
     // poggiava, passava 1,1, orzava, rallentava sotto 1,1 e poggiava di nuovo, per minuti a 2,1 nodi: la sua virata riesce da circa 2,9 nodi (1.0.43)
     const vuoleVirare = gm === null && sgn(turn) === sgn(toWind) && Math.abs(toWind) < Math.abs(turn) && Math.abs(toWind) >= ironsA;
-    if (!vuoleVirare || s.u >= U_ABBRIVIO) b.abbrivio = false; else if (s.u < 1.1) b.abbrivio = true;
+    /* voce 222 (oss. 205): con 2-3 nodi di vento U_ABBRIVIO non si raggiunge mai e il rivale restava al traverso per sempre: se la velocita' non cresce piu' vira comunque */
+    if (b.viraPiano && (gm !== null || side !== b.viraPiano.lato || R.t - b.viraPiano.t > 15)){ b.viraPiano = null; b.abbT = b.abbMax = 0; } /* passato il vento, giri, o 15 s senza riuscirci: si ricomincia prendendo abbrivio */
+    if (!vuoleVirare || s.u >= U_ABBRIVIO) b.abbT = b.abbMax = 0;
+    else if (b.abbrivio){ if (s.u > (b.abbMax || 0) + ABB_CRESCE){ b.abbMax = s.u; b.abbT = 0; } else b.abbT = (b.abbT || 0) + dt; }
+    if (vuoleVirare && !b.viraPiano && b.abbT >= ABB_ATTESA) b.viraPiano = { lato: side, t: R.t }; /* virata lenta voluta: la soglia della «piantata» scende finche' passa il vento, al piu' 15 s */
+    if (!vuoleVirare || s.u >= U_ABBRIVIO || b.viraPiano) b.abbrivio = false; else if (s.u < 1.1) b.abbrivio = true;
     const abbrivio = !!b.abbrivio;
     if (abbrivio) desired = twd - side * 95;
     // piantata nell'angolo morto: poggia e lascia sbattere la vela finché riparte
-    const irons = A < ironsA && s.u < 0.6; // 44°: tra 40° e 44° una barca ferma restava sospesa senza ripartire; in partenza resta 40° (con 44° poggia troppo presto vicino alla linea), salvo chi torna dietro la linea dopo una partenza anticipata
+    const irons = A < ironsA && s.u < (b.viraPiano ? 0.2 : 0.6); // 44°: tra 40° e 44° una barca ferma restava sospesa senza ripartire; in partenza resta 40° (con 44° poggia troppo presto vicino alla linea), salvo chi torna dietro la linea dopo una partenza anticipata
     if (irons && gm === null) desired = twd - side * 80;
     /* 1.3.76: a contatto con la barca del comitato le gira attorno (giuriaOstacolo). 1.3.77: fra i due versi del bordo e l'allontanarsi dritto prende la direzione piu' vicina alla rotta che vuole
        (prima: alla prua che aveva; seme 15 della Scuola nelle raffiche, Firefox: la Verde finiva in poppa lontano dalla linea e non partiva entro 60 s), mai nell'angolo morto */
@@ -762,6 +767,7 @@
   const DIS218 = true; /* 1.4.74: sotto la boa di disimpegno (targetOf). 1.4.76: in tutte le regate del Fiocco, non solo con 24 barche: anche con 6 due rivali su 800 giravano in tondo e non arrivavano (voce 219 §18). 1.4.77: anche la Deriva (§21) */
   let V92 = true; /* voce 92: sopraDaSinistra dopo il punto 2 (targetOf) */
   const PASSO_SX = 3; // metri: da sinistra della boa la retta verso il punto 0 deve passare sotto la boa di tanto (PROPOSTA-DERIVA-SU-MAIN §6; prima usava PASSO_M)
+  const ABB_ATTESA = 4, ABB_CRESCE = 0.02; /* voce 222: secondi senza guadagnare 0,02 m/s dopo i quali si vira comunque; ipotesi nostre */
   const U_ABBRIVIO = 1.6; // 1.1.1 (B1): m/s fino ai quali si prende abbrivio prima di virare (circa 3,1 nodi); ipotesi nostra
   const V_AVV = 0.1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, A): m/s di avvicinamento sotto i quali, con gli scafi a più di una lunghezza, l'altra barca non è un pericolo; ipotesi nostra, scelta sui semi 1-20 (con 0,3: contatti +25%), confermata sui semi 21-40
   /* 1.4.10 (voce 114, docs/PROPOSTA-VOCE-114.md, «Soglie per zona»; F15 regole 14 e 16.1, F181 COLREG 8 e 17): chi ha la precedenza e ha cominciato a scansare
@@ -1195,7 +1201,7 @@
   function stepAI(b, dt){
     const s = b.S;
     if (s.capsized){
-      s.capT += dt; s.u = 0; b.st114 = "scuffiata"; b.mT = null; b.mMu = 0; /* V13: raddrizzarsi non e' una virata */
+      s.capT += dt; s.u = 0; b.st114 = "scuffiata"; b.mT = null; b.mMu = 0; b.viraPiano = null; b.abbT = b.abbMax = 0; /* V13: raddrizzarsi non e' una virata */
       if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
       if (s.capT > RADD2.tAI){ // 1.0.32: raddrizzata lenta, al traverso del vento vero (coi salti, env.twd è il medio)
         s.capsized = false; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }

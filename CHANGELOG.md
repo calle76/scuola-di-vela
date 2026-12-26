@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.83 — I rivali virano anche con 2-3 nodi; il fiocco si gonfia dalla parte giusta (voce 222, 26 dicembre 2026)
+
+Tutti e due i difetti li ha trovati Ale, guardando la mappa delle manovre e una regata del Fiocco. La barca non cambia.
+
+- **Rivali con 2-3 nodi di vento (oss. 205):** prima di virare prendevano velocità al traverso fino a una soglia che con così poco vento non si raggiunge mai, e non viravano: 0 volte su 12, il giocatore 12 su 12. Ora, se per 4 secondi la velocità non cresce più, virano comunque; se in 15 secondi non passano il vento, riprendono velocità e riprovano. 12 su 12, in 10-14 secondi (il giocatore 5-9).
+- **In regata** (semi mai usati, almeno 6 nodi: la regola scatta di rado, 59 regate cambiate su 640): nessuna soglia peggiora oltre i limiti scritti prima. Nel Fiocco i contatti prima del via, sul primo gruppo di semi, erano 9 in più (limite 8); coi semi aggiunti, previsti prima, 147 e 152. La misura dice che non fa danni, non che le regate migliorano.
+- **La prima stesura aveva un errore grave,** trovato dal revisore: il limite di 15 secondi si riaccendeva da solo. Corretto e misurato di nuovo. Controllo fisso nuovo: `tests/fisica/virata_poco_vento.js`.
+- **Disegno del fiocco (oss. 206):** con le vele a sinistra la pancia andava verso il vento, dalla 1.4.47. Anche col fiocco tenuto a collo, sui due lati. Collaudo nuovo: `tests/collaudo_pancia_fiocco.py`.
+- cambia al bit rispetto alla v1.4.80: freccia, regola18, regole_15_16, storico_rivali
+
 ## 1.4.82 — In moviola il fiocco sbatte quando sbatteva davvero (voce 219, 26 dicembre 2026)
 
 Trovato dal revisore rileggendo la 1.4.81 dopo l'uscita. La barca, i rivali e la giuria non cambiano.

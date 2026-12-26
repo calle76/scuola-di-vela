@@ -184,3 +184,25 @@ File: `fonti-pdf/risposte-velista-20261211-1218.pdf` (gli accenti erano rovinati
 
 **Domanda nuova (23 dic 2026, voce 218; da mettere nella prossima pagina per il velista):**
 - C6 In poppa, mure a sinistra, arriva una barca mure a dritta che ha la precedenza: di solito si stramba per lasciarla passare, si orza, o si rallenta? Da che cosa dipende?
+
+**Domande nuove (26 dic 2026, voce 222, giro della mappa delle manovre; Ale le porta a Massimo). Deriva a una vela; prima la risposta, poi il numero del gioco (`docs/PROPOSTA-VOCE-222.md` §16):**
+
+1. Al traverso, scotta tutta mollata: la barca si ferma, o continua a camminare? Quanti nodi, con 10 e con 18 di vento?
+2. Strambata con la vela tutta aperta, senza recuperare la scotta: da quanti nodi di vento finisci in acqua quasi sempre?
+3. Se la strambata parte male, orzare subito al traverso ti salva o peggiora?
+4. Con 25-30 nodi riesci ancora a virare? E ad allontanarti dal vento partendo dalla bolina?
+5. Con 2-3 nodi, quasi ferma: come fai a virare, e quanto ci metti più o meno?
+
+## Risposte del 26 dicembre 2026 (F248), domande della voce 222
+
+Portate da Ale; barca non indicata, parla sia di derive sia di cabinati. **Una fonte, non un verdetto.** Il gioco non è cambiato.
+
+| Domanda | Risposta, in breve | Il gioco | Confronto |
+|---|---|---|---|
+| 1. Scotta mollata al traverso | Con ogni barca non si ferma subito, ha abbrivio e rallenta; si raddrizza perché la randa scarica | Deriva, 10 nodi: da 6,2 a 3,4 nodi in 5 s, 2,5 in 12 s, 2,3 in 20 s; sbandamento quasi zero dopo 3 s | **Concorda.** Quanto cammini alla fine non l'ha detto: resta aperto |
+| 2. Strambata a vela aperta | Di solito non si scuffia subito: gran botta sull'albero, oppure straorza, barca al traverso, sbandata e scuffia. Nessun nodo preciso; a lui è successo «credo» da 10 | Da 12 nodi scuffia 6 volte su 9, ma **mezzo secondo dopo il passaggio del boma e ancora a 145 gradi dal vento**, senza straorza; a 10 sbanda 49 gradi e si raddrizza | **I nodi sono vicini, la sequenza no:** nel gioco si rovescia di colpo. I danni all'albero nel gioco non ci sono |
+| 3. Orzare subito salva? | Domanda senza senso: strambata fatta male vuol dire botta o straorza | Non cambia niente (6 su 9 e 6 su 9) | Concorda; domanda chiusa |
+| 4. Virare con 25-30 nodi | Con le derive non si esce, non si resta dritti; coi cabinati e i terzaroli sì | La mappa arriva a 30 nodi | Le caselle da 25 nodi in su contano poco: priorità bassa |
+| 5. Virare con 2-3 nodi | Deriva: pianissimo, virata critica, può non riuscire; si aiuta col fiocco a collo. 3-5 s «indicativi», mai misurati | Giocatore 12 su 12 in 5-9 s; rivali, dalla 1.4.83, 12 su 12 in 10-14 s | **Il gioco è forse troppo facile:** da noi riesce sempre. Il fiocco a collo c'è (tasto C) |
+
+**Da fare:** la sequenza straorza-traverso-scuffia si confronta con le fonti scritte prima di proporre qualcosa (`PROPOSTA-VOCE-222.md` §16.9).

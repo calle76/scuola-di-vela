@@ -2,13 +2,13 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 26 dicembre 2026 (ultima versione **1.4.82**, tag `v1.4.82`; versione di prova con `?prova`).*
+*Aggiornato: 26 dicembre 2026 (ultima versione **1.4.83**, tag `v1.4.83`; versione di prova con `?prova`).*
 
 ## Dove siamo
 
 - **21-23 dic, 1.4.64-69 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`, si spegne sopra 30 ms a fotogramma). Deriva −61,1%.
-- **23-24 dic, 1.4.71, 1.4.73 e 1.4.74 (voce 218, §9.35-40):** Fiocco 24 «guardano tutte»: contatti prima del via **−36,2%**; chi parte in anticipo torna dietro la linea (oltre 30 s 193 → 45). Boe sbagliate **567 → 91**. **Ritardi: nessun rimedio riuscito,** la conferma di `e.patch` (giro 51565734123, §9.40) è finita: **da leggere**. Verdetti della giuria: casi sul filo. Poi l'elenco della 218 in `DA-FARE.md`, col via di Ale, e a fine blocco pulizia e revisione critica, collaudi compresi.
-- **24-26 dic, 1.4.75-81 (voce 219, vele e venti, `PROPOSTA-VOCE-219.md`): elenco V1-V9 chiuso.** Poppa, colpo del boma, rivali della Deriva con le mani del giocatore (1.4.80); nel Fiocco il fiocco mollato non spinge più e l'attesa dei rivali è rifatta (1.4.81, §25-28; non misurata con 24 barche). **ORA: manovre, voce 222: tutti i gruppi misurati** (`PROPOSTA-VOCE-222.md` §12-15): nessuna barca «sbagliata», molti dubbi. **Difetto da correggere:** i rivali non virano con 2-3 nodi (oss. 205). **Poi la 218 dai ritardi, dall'oss. 204;** poi tattica (217) e stagioni (221).
+- **23-24 dic, 1.4.71, 1.4.73 e 1.4.74 (voce 218, §9.35-40):** Fiocco 24 «guardano tutte»: contatti prima del via **−36,2%**; chi parte in anticipo torna dietro la linea (oltre 30 s 193 → 45). Boe sbagliate **567 → 91**. **Ritardi: nessun rimedio riuscito,** la conferma di `e.patch` (giro 51565734123, §9.40) è finita: **da leggere**. Poi l'elenco della 218 in `DA-FARE.md`, col via di Ale, e a fine blocco pulizia e revisione critica, collaudi compresi.
+- **24-26 dic, 1.4.75-81 (voce 219, vele e venti, `PROPOSTA-VOCE-219.md`): elenco V1-V9 chiuso.** Poppa, colpo del boma, rivali della Deriva con le mani del giocatore (1.4.80); nel Fiocco il fiocco mollato non spinge più e l'attesa dei rivali è rifatta (1.4.81, §25-28; non misurata con 24 barche). **ORA: manovre, voce 222** (`PROPOSTA-VOCE-222.md`): misurate tutte, nessuna barca «sbagliata», molti dubbi. 1.4.83: i rivali virano con 2-3 nodi, fiocco disegnato giusto. **In corso, §16:** giri di penalità con 2-3 nodi, pilota di prova da rifare (da 22 nodi non è affidabile), poi le righe del Fiocco. **Poi la 218 dai ritardi, dall'oss. 204;** poi tattica (217) e stagioni (221).
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso.
 - **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
@@ -18,7 +18,7 @@
 - Registri e allegati di GitHub: permesso dato il 18 dic (`METODO.md`).
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
-- **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C5 (`DOMANDE-AL-VELISTA.md`).
+- **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C6 (`DOMANDE-AL-VELISTA.md`).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.
 - **Regate di Ale e Lucio:** a ogni regata nuova Claude rilegge giuria e rivali (`tests/rivedi_regate.py`, `STATISTICHE-REGATE.md`). **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 26 dic). **Lucio:** oss. 135 e lezione 11.
 
@@ -47,6 +47,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 205), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F247), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 207), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F248), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.

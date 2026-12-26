@@ -167,6 +167,9 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20261225-2017 | 1.4.79 | ? | 2 | 2 | 1 | 1 | 0 | 0 | 0 | 58 | 0 | 83 | 92 | 2 | 0 | 12 | 0 |
 | 20261226-0730 | 1.4.79 | ? | 4 | 4 | 3 | 1 | 0 | 0 | 0 | 108 | 0 | 109 | 123 | 4 | 0 | 28 | 0 |
 | 20261226-1203 | 1.4.80 | Calle76 | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 107 | 0 | 121 | 152 | 4 | 1 | 31 | 0 |
+| 20261226-1747 | 1.4.64 | Massimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 3 | 1 | 0 | 0 | 2 | 0 |
+| 20261226-1807 | 1.4.82 | Massimo | 6 | 6 | 5 | 1 | 0 | 0 | 0 | 119 | 0 | 146 | 181 | 6 | 0 | 30 | 0 |
+| 20261226-1816 | 1.4.82 | Calle76 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 86 | 0 | 90 | 137 | 1 | 0 | 20 | 0 |
 
 ## Verdetti diversi da guardare
 - **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
@@ -222,3 +225,4 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 - 20261225-1102: OGGI DIVERSO 20261225-1102 v1.4.78 t= 421.76 Gialla-Marrone: registrato Gialla 16 | oggi Marrone 10
 - 20261225-2017: OGGI DIVERSO 20261225-2017 v1.4.79 t=   4.12 Rossa-Turchese: registrato Rossa 10 | oggi Turchese 16
 - 20261226-0730: OGGI DIVERSO 20261226-0730 v1.4.79 t= 318.60 Blu-Barca16: registrato Barca16 16 | oggi Blu 10
+- 20261226-1807: OGGI DIVERSO 20261226-1807 v1.4.82 t= 469.38 Barca18-Barca24: registrato Barca24 16 | oggi Barca18 10

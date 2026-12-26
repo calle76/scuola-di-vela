@@ -1,0 +1,13 @@
+// I rivali virano anche con 2-3 nodi (1.4.83, voce 222 §15, oss. 205): prima prendevano abbrivio al traverso per sempre. Codice vero del gioco (sperimentale/manovre/manovre.js), 40 s, tre varianti.
+//   V1 2 e 3 nodi, Deriva e Fiocco: il rivale vira 3 volte su 3, entro 20 s; V2 da 4 a 12 nodi vira 3 su 3 e la virata lenta voluta (b.viraPiano) non scatta mai
+//   V3 barca tenuta a forza a 0,4 m/s a 60 gradi dal vento per 60 s: la soglia bassa si accende, ma mai per piu' di 15 s di fila, e fra una volta e l'altra la barca riprova a prendere abbrivio per almeno 3 s (il revisore: nella prima stesura restava accesa 56 s su 60)
+// Uso: node virata_poco_vento.js [cartella del gioco]; esce con 1 se qualcosa non va (la 1.4.82 deve dare V1 e V3 sbagliati)
+const path = require("path"), M = require("../../sperimentale/manovre/manovre.js"), N = M(path.resolve(process.argv[2] || path.join(__dirname, "../.."))), V = { ...M.ELENCO[0], fine: 40 };
+N.corri(M.ELENCO[0], 10, false, "rivale", M.VAR[0], {}); let male = 0; const chk = (ok, t) => { if (!ok) male++; console.log((ok ? "OK   " : "MALE ") + t); };
+N.w(`(() => { const v = aiControl; globalThis.__vp = { n: 0, max: 0, volte: 0, ora: 0, pausa: 0, pausaMin: 99, fermo: 0, t: 0 }; aiControl = (b, dt) => { const q = __vp; if (q.fermo && R.t > 200.02){ b.S.u = .4; b.S.h = norm360(b.S.boomSide > 0 ? 60 : -60); b.S.r = 0; } v(b, dt); q.t += dt;
+  if (b.viraPiano){ q.n++; if (!q.ora){ q.volte++; if (q.volte > 1) q.pausaMin = Math.min(q.pausaMin, q.pausa); } q.ora += dt; q.max = Math.max(q.max, q.ora); q.pausa = 0; } else { q.ora = 0; q.pausa += dt; } }; })()`);
+const azzera = f => Object.assign(globalThis.__vp, { n: 0, max: 0, volte: 0, ora: 0, pausa: 0, pausaMin: 99, fermo: f, t: 0 });
+for (const f of [false, true]){ const nome = f ? "Fiocco" : "Deriva";
+  for (const kn of [2, 3, 4, 6, 8, 12]){ azzera(0); const q = M.VAR.slice(0, 3).map(v => N.corri(V, kn, f, "rivale", v, {})), s = q.map(r => r.fatta); chk(s.every(x => x !== null && x <= 20) && (kn < 4 || !__vp.n), `${kn < 4 ? "V1" : "V2"} ${nome} ${kn} nodi: virate ${s.filter(x => x !== null).length} su 3, secondi ${s.map(x => x === null ? "-" : x.toFixed(1)).join(" ")}, passi con la soglia bassa ${__vp.n}`); }
+  azzera(1); N.corri({ ...V, fine: 60 }, 3, f, "rivale", M.VAR[0], {}); const q = __vp; chk(q.volte >= 2 && q.max <= 15.1 && q.pausaMin >= 3, `V3 ${nome}, barca tenuta ferma ${q.t.toFixed(0)} s: soglia bassa accesa ${q.volte} volte, al piu' ${q.max.toFixed(1)} s di fila, pausa piu' corta ${q.pausaMin === 99 ? "-" : q.pausaMin.toFixed(1)} s`); }
+console.log("ESITO:", male ? "FALLISCE (" + male + ")" : "OK"); process.exitCode = male ? 1 : 0;

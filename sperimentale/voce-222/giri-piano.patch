@@ -1,0 +1,19 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1753,6 +1753,7 @@
+     }
+     return best;
+   }
++  const GIRO_AI_FERMA = 0.3; /* m/s; fino alla 1.4.83 era 0,6, e con 2-3 nodi il giro non finiva mai (voce 222, oss. 207); ipotesi nostra */
+   function giroAI(b, dt, twd, ai){ // la prua voluta per i giri, o null se la barca non sta girando
+     const s = b.S;
+     if (!(b.gDebt > 0) || b.fin !== null || b.dnf || (R.t >= 0 && b.leg < 1) || b.ocs){ if (b.gCum != null){ b.gCum = null; b.sconta = false; } return null; }
+@@ -1763,7 +1764,7 @@
+       b.gCum = 0; b.gH = s.h; b.gTk = 0; b.gGy = 0; b.gS = sgn(norm180(twd - s.h)); b.sconta = true;
+     } else if (!giroLibero(b, GIRO_AI_STOP)){ b.gCum = null; b.sconta = false; return null; }
+     b.gCum += norm180(s.h - b.gH) * b.gV; b.gH = s.h;
+-    if (s.u < 0.6) return null; // 1.0.68: quasi ferma il timone non governa: la guida normale la fa ripartire, poi il giro riprende (visto in collaudo: 26 s fermi a 44° dal vento)
++    if (s.u < GIRO_AI_FERMA) return null; // 1.0.68: quasi ferma il timone non governa: la guida normale la fa ripartire, poi il giro riprende (visto in collaudo: 26 s fermi a 44° dal vento)
+     const sg = sgn(norm180(twd - s.h)); // gli avversari non hanno i contatori di virate e strambate del giocatore: si contano qui, dal cambio di mura (con il vento davanti: virata, dietro: strambata)
+     if (sg !== 0 && b.gS !== 0 && sg !== b.gS){ if (Math.abs(norm180(twd - s.h)) < 90) b.gTk++; else b.gGy++; }
+     if (sg !== 0) b.gS = sg;
