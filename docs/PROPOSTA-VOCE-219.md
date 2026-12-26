@@ -672,3 +672,21 @@ La scotta invece conta sullo **sbandamento**: dando al giocatore la scotta dei r
 **Variante A2, regola scritta prima di misurarla e prima di vedere l'esito di A** (`v2v15attesa.patch`). Banco `guida_bolina.js attesa`: con V15 il Fiocco a vele mollate va quasi come la Deriva (10 nodi: a 45° −0,9 e −0,9; a 60° 0,1 e 0,5). Perciò i rivali del Fiocco aspettano agli stessi angoli della Deriva (45, 55, 62°) e `FIOCCO_FERMA` sparisce. Dentro anche il fiocco disegnato che sbatte quando è mollato e i due commenti. `FIOCCO_ABBRIVO`, `FIOCCO_CEDE` e `FIOCCO_PIANO` restano (l'abbrivio più lungo del vero fa solo simulare da più lontano).
 **Misura:** semi nuovi 222401-440, stessi venti, senza e coi giri, contro la 1.4.80. Soglie del §26, più una per la partenza: contatti prima del via al più +10% o al più 8 casi in più, non partiti a 30 s al più +10% o 8 in più. Si leggono anche A e A2 una accanto all'altra per queste due righe.
 **Scelta:** A2 è la candidata, perché è quella coerente. Se A2 non passa e A sì, entra A. Se nessuna passa, entra V2 da sola. Una sola aggiunta di 40 semi (222441-480), solo se il numero che non passa ha la fascia che tocca lo zero.
+
+**Esiti in regata (26 dic, Fiocco, 320 regate per versione ciascuna; giri 51953543355, 51953553105, 51953562659, 51953572251, 51954970351, 51954979464).** Fra parentesi la fascia del 95%.
+
+| | A contro 1.4.80 | A2 contro 1.4.80 | B contro A |
+|---|---|---|---|
+| scuffie in gara | 3 → 6 | 1 → 2 | 6 → 3 |
+| contatti fra rivali | 220 → 208, −5,5% (−27/+21) | 208 → 180, −13,5% (−34/+14) | 208 → 221, **+6,2%** (−15/+36) |
+| di cui prima del via | 67 → 81, +21% (−17/+75) | 66 → 50, −24% (−52/+16) | 81 → 75 |
+| non partiti a 30 s | 181 → 178 | 174 → 141, −19% (−36/+2) | 178 → 188 |
+| boe sbagliate | 14 → 18 | 16 → 15 | 18 → 14 |
+| arrivati su 1600 | uguali | 1600 → 1599 | uguali |
+| tempo d'arrivo in tutto | −0,26% | +0,08% | +1,09% |
+| tempo a 6, 10, 14, 18 nodi | **−1,36**, +0,04, −0,13, +0,31% | +0,31, +0,54, −0,17, −0,38% | +2,14, +0,75, +0,91, +1,02% |
+
+- **A non passa** (a 6 nodi 1,36%, limite 1%). **A2 passa tutte le soglie**, anche le due della partenza: è la versione che entra. Le fasce comprendono lo zero: si può dire che non peggiora oltre i limiti, non che i contatti calano.
+- A e A2 hanno semi diversi: il meglio di A2 nella partenza va nel verso previsto dal revisore, ma non è un confronto diretto.
+- **B non passa** (contatti +6,2%, limite 5%): per la regola scritta prima, **V13 nel Fiocco si chiude**. Resta scritto che B usava le tabelle di frenata vecchie, sbagliate con le mani lente (lo diceva il revisore prima dell'esito): riaprirla vuol dire una proposta nuova con le tabelle rifatte.
+- **Condizione della mappa (§26) non passata per una casella** (virata con raffica a 20 nodi, giocatore). Scelta di Claude, dichiarata: A2 entra lo stesso, perché le scuffie sono 0 su 54 prima e dopo, a 12 e 14 nodi si sbanda meno e a 18 e 20 circa 4° in più. Non è una soglia passata.
