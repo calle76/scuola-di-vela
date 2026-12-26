@@ -1,0 +1,3 @@
+// Voce 222 §15 (oss. 205): virata con poco vento, giocatore e rivale, 40 s. Uso: node virata_2nodi.js [cartella del gioco]
+const path = require("path"), M = require("../manovre/manovre.js"), N = M(path.resolve(process.argv[2] || path.join(__dirname, "../.."))), V = { ...M.ELENCO[0], fine: 40 }; N.corri(M.ELENCO[0], 10, false, "rivale", M.VAR[0], {});
+for (const f of [false, true]) for (const kn of [2, 3, 4, 6]) for (const c of ["tu", "rivale"]){ const q = M.VAR.slice(0, 3).map(v => N.corri(V, kn, f, c, v, {})); console.log(`${f ? "Fiocco" : "Deriva"} ${kn} nodi ${c}: virate ${q.filter(r => r.fatta !== null).length} su 3, secondi ${q.map(r => r.fatta === null ? "-" : r.fatta.toFixed(1)).join(" ")}`); }

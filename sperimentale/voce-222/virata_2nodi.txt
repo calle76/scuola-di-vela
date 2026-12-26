@@ -1,0 +1,16 @@
+Deriva 2 nodi tu: virate 3 su 3, secondi 8.0 8.3 8.8
+Deriva 2 nodi rivale: virate 0 su 3, secondi - - -
+Deriva 3 nodi tu: virate 3 su 3, secondi 5.8 6.0 6.6
+Deriva 3 nodi rivale: virate 0 su 3, secondi - - -
+Deriva 4 nodi tu: virate 3 su 3, secondi 4.6 4.8 5.3
+Deriva 4 nodi rivale: virate 3 su 3, secondi 3.6 3.6 4.1
+Deriva 6 nodi tu: virate 3 su 3, secondi 3.4 3.6 4.1
+Deriva 6 nodi rivale: virate 3 su 3, secondi 2.7 2.7 3.2
+Fiocco 2 nodi tu: virate 3 su 3, secondi 7.0 7.3 7.8
+Fiocco 2 nodi rivale: virate 0 su 3, secondi - - -
+Fiocco 3 nodi tu: virate 3 su 3, secondi 5.5 5.7 6.2
+Fiocco 3 nodi rivale: virate 0 su 3, secondi - - -
+Fiocco 4 nodi tu: virate 3 su 3, secondi 4.4 4.6 5.1
+Fiocco 4 nodi rivale: virate 3 su 3, secondi 3.5 3.5 3.9
+Fiocco 6 nodi tu: virate 3 su 3, secondi 3.2 3.5 4.0
+Fiocco 6 nodi rivale: virate 3 su 3, secondi 2.5 2.5 3.0

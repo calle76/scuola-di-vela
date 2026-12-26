@@ -1,0 +1,40 @@
+versione 1.4.82, venti 6.5 8.5 10.5 12.5 14.5 16.5 18.5, 9 prove per vento
+
+DERIVA                       scuffie    6.5  8.5 10.5 12.5 14.5 16.5 18.5 | vel. al boma/prima  boma s  gradi  scuffia dopo il boma s (min-med-max)  lato boma | 6,5 e 8,5: sband., vel. minima/prima
+vela tutta aperta             34/63      0    0    0    7    9    9    9 | 0.97  1.2  158  0.2-0.3-0.9  34/34 | 21  0.53
+senza la spinta                0/63      0    0    0    0    0    0    0 | 0.97  1.2  158  -  0/0 | 0  0.53
+barra dolce 10                33/63      0    0    0    6    9    9    9 | 0.98  3.1  159  0.2-0.3-0.7  33/33 | 21  0.54
+boma 70                       18/63      0    0    0    0    2    7    9 | 0.97  1.1  166  0.3-0.5-1.0  18/18 | 13  0.69
+boma 60                        0/63      0    0    0    0    0    0    0 | 0.97  1.0  170  -  0/0 | 8  0.80
+boma 50                        0/63      0    0    0    0    0    0    0 | 0.97  0.9  174  -  0/0 | 3  0.91
+recupero a 70 girando         19/63      0    0    0    0    3    7    9 | 0.97  1.1  165  0.3-0.5-0.8  19/19 | 13  0.69
+boma 70, lasca subito         17/63      0    0    0    0    2    6    9 | 0.97  1.1  166  0.3-0.5-0.8  17/17 | 13  0.69
+boma 70, lasca dopo 0,7 s     18/63      0    0    0    0    2    7    9 | 0.97  1.1  166  0.3-0.5-1.0  18/18 | 13  0.69
+subito al traverso            34/63      0    0    0    7    9    9    9 | 0.97  1.2  158  0.2-0.3-0.8  34/34 | 21  0.53
+veloce (x1,25 al boma)        24/63      0    0    0    0    6    9    9 | 1.21  1.1  162  0.2-0.4-0.7  24/24 | 14  0.66
+lenta (x0,5 al boma)          47/63      0    2    9    9    9    9    9 | 0.48  2.0  152  0.1-0.2-0.8  47/47 | 38  0.27
+dolce e veloce (x1,25)        24/63      0    0    0    0    6    9    9 | 1.22  2.5  163  0.2-0.4-0.7  24/24 | 14  0.67
+rivali, scotta forzata        36/63      0    0    0    9    9    9    9 | 0.96  1.0  158  0.2-0.3-0.5  0/36 | 27  0.52
+rapporto di velocita' al boma, veloce su normale: 1.25
+A2: riuscite 12 su 18
+
+FIOCCO                       scuffie    6.5  8.5 10.5 12.5 14.5 16.5 18.5 | vel. al boma/prima  boma s  gradi  scuffia dopo il boma s (min-med-max)  lato boma | 6,5 e 8,5: sband., vel. minima/prima
+vela tutta aperta             31/63      0    0    0    4    9    9    9 | 0.89  1.3  157  0.1-0.3-0.6  31/31 | 21  0.48
+senza la spinta                0/63      0    0    0    0    0    0    0 | 0.89  1.3  157  -  0/0 | 1  0.48
+barra dolce 10                29/63      0    0    0    3    8    9    9 | 0.97  3.3  158  0.2-0.3-0.6  29/29 | 21  0.52
+boma 70                       14/63      0    0    0    0    0    5    9 | 0.89  1.1  164  0.3-0.4-0.6  14/14 | 12  0.63
+boma 60                        0/63      0    0    0    0    0    0    0 | 0.90  1.0  169  -  0/0 | 8  0.73
+boma 50                        0/63      0    0    0    0    0    0    0 | 0.91  0.9  174  -  0/0 | 3  0.82
+recupero a 70 girando         14/63      0    0    0    0    0    5    9 | 0.89  1.1  164  0.3-0.4-0.6  14/14 | 12  0.63
+boma 70, lasca subito         14/63      0    0    0    0    0    5    9 | 0.89  1.1  164  0.3-0.4-0.6  14/14 | 12  0.63
+boma 70, lasca dopo 0,7 s     14/63      0    0    0    0    0    5    9 | 0.89  1.1  164  0.3-0.4-0.6  14/14 | 12  0.63
+subito al traverso            32/63      0    0    0    5    9    9    9 | 0.88  1.3  157  0.2-0.3-0.7  32/32 | 21  0.48
+veloce (x1,25 al boma)        24/63      0    0    0    0    6    9    9 | 1.11  1.1  160  0.2-0.3-0.6  24/24 | 16  0.59
+lenta (x0,5 al boma)          42/63      0    0    6    9    9    9    9 | 0.44  2.0  151  0.1-0.2-0.6  42/42 | 31  0.24
+dolce e veloce (x1,25)        21/63      0    0    0    0    4    8    9 | 1.21  2.6  162  0.2-0.4-0.7  21/21 | 13  0.65
+rivali, scotta forzata        33/63      0    0    0    6    9    9    9 | 0.85  1.0  156  0.2-0.3-0.6  0/33 | 26  0.45
+rapporto di velocita' al boma, veloce su normale: 1.25
+A2: riuscite 14 su 18
+
+94 s
+freno: 14 pause, picco 71 °C, uscita 0

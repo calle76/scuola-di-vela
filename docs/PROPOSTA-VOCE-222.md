@@ -131,3 +131,115 @@ Conteggi, tabella del §3, righe di codice e gruppi: ricontati, giusti. **Errori
 3. **Grave:** confrontavo F237 (vela **cazzata**, al traverso) con la strambata a vela **aperta**. Nel suo caso il gioco concorda nel verso.
 4. **Medi:** strumento da allargare, 9 prove che ne valgono 3, venti fuori fascia, schede senza attesa: sistemati ai §1 e §6.
 5. **Secondo passaggio, sulla versione corretta:** la conclusione del §5 andava oltre i numeri; l'attesa sulla barca lenta era già vista (tolta); mancavano le condizioni della prova di F237. Corretti; queste ultime correzioni non sono state riviste.
+
+## 12. Esito del gruppo A (26 dicembre 2026, via di Ale; `sperimentale/voce-222/gruppo_a.txt`)
+
+Codice 1.4.82, gioco non toccato. Le opzioni nuove dello strumento sono spente nella mappa: `prova.js` dà «NIENTE È CAMBIATO» su 1040 caselle. Scuffie su 63 prove:
+
+| Prova | Deriva | Fiocco |
+|---|---|---|
+| Tutta aperta | 34 | 31 |
+| Senza la spinta | 0 | 0 |
+| Barra dolce | 33 | 29 |
+| Boma a 70 / 60 / 50° | 18 / 0 / 0 | 14 / 0 / 0 |
+| Recupero a 70° girando | 19 | 14 |
+| Boma a 70°, lasca subito / dopo 0,7 s | 17 / 18 | 14 / 14 |
+| Subito al traverso | 34 | 32 |
+| Veloce (+25% al boma) | 24 | 24 |
+| Lenta (metà velocità al boma) | 47 | 42 |
+| Dolce e veloce | 24 | 21 |
+| Rivali, scotta forzata | 36 | 33 |
+
+- **A1, veloce: Deriva passa (−29%), Fiocco non passa (−23%, soglia 25%).**
+- **A2, veloce e dolce a 12,5 e 14,5 nodi: passa**, riuscite 12 e 14 su 18. **Avevo previsto di no per la Deriva: sbagliato.** Ma a 14,5 nodi la Deriva riesce solo 3 volte su 9, e da 16,5 quasi mai nessuna delle due barche (1 su 36). La velocità in più è **imposta dallo strumento** fino al passaggio del boma: dice che cosa farebbe il colpo, non che in gioco ci si arrivi.
+- **A3, strumento: passa**, ogni riga entro 2 dalle prove del revisore.
+- **A4, riportati:** la scuffia arriva da 0,1 a 1,0 s dopo il passaggio, sempre dal lato nuovo del boma (è la costruzione della spinta, non una scoperta; per i rivali il lato non è misurato). A vela tutta aperta il boma passa dopo 1,2-1,3 s (barra dolce 3,1-3,3) e la scuffia di solito 0,3 s dopo; a 6,5 e 8,5 nodi si sbanda di 21° e la velocità si dimezza.
+
+| Scheda | Verdetto | Perché |
+|---|---|---|
+| Tutta aperta | **dubbio** | nessuna fonte dà i nodi; da 16,5 nodi non riesce quasi neanche veloce e dolce, F242 dice che un esperto ci riesce (nodi non detti, Laser che plana, girando col peso: il nostro timoniere non lo sposta) |
+| 50, 60, 70° | **dubbio** | il verso è quello di F240, video non visto; quanto, nessuna fonte |
+| Lenta, veloce | **dubbio** | il verso è messo apposta nella formula; quanto, nessuna fonte. A1 non passa nel Fiocco, ma il 25% è una soglia nostra |
+| Subito al traverso | **dubbio** | F239 dice poco rischio (video non visto); nel gioco è come la vela tutta aperta |
+| Scotta forzata (rivali) | **senza fonte** | controllo interno: come il giocatore |
+
+**Nessuna scheda è «sbagliato», nessuna «giusto».** Manca una fonte sui nodi e sul tempo dopo il boma; il velista può darne una (§7). Le due tracce passo per passo del §1 non le ho guardate: servono solo per dire «sbagliato». Revisione fatta: niente di grave, cinque correzioni di testo, applicate.
+
+## 13. Gruppi B-G: attese, scritte tutte insieme prima dei numeri nuovi (26 dicembre 2026)
+
+Stessi 7 venti, da 6,5 a 18,5. Tre timonieri (dolce, medio, brusco); con le raffiche anche tre momenti d'arrivo, quindi 9 prove. Senza raffica 9 prove sarebbero copie: se ne fanno 3. Soglie nostre, salvo i numeri delle fonti. Valori: mediana.
+
+**Già visto prima di scrivere:** la mappa (voti, tempi e velocità del gruppo B), `STUDIO-BARCA.md` (virata della Deriva di novembre: minima 42-55%, persi circa 3 m a 10 nodi), 219 §25 e §28 (raffiche e orzate).
+
+| # | Attesa | Passa se | Fonte |
+|---|---|---|---|
+| B1 | Boma a 15°, uscita al traverso, scotta **tenuta**: quasi certa la scuffia o la barca che si traversa | a 16,5 e 18,5 nodi almeno metà delle prove scuffia | F237 (nodi non detti) |
+| B2 | Stessa uscita, **lascando** appena passa il boma, alla velocità delle mani | a 14,5-18,5 nodi sbandamento massimo almeno il 25% in meno | F237 |
+| C1 | Virata, Fiocco: velocità minima | fra 29 e 53% dell'entrata, a 12,5 e 14,5 nodi | F4, 470 misurato |
+| C2 | Virata, Fiocco: da 40° a 40° | fra 2,9 e 5 s, a 12,5 e 14,5 nodi | F4 |
+| C3 | Virata, Fiocco: torna al 90% | fra 8 e 12 s dall'inizio, a 12,5 e 14,5 nodi | F4 (circa 10 s) |
+| C4 | Virata, Deriva, 18 nodi: torna all'80% dell'entrata | fra 1,5 e 3,7 s dopo la prua al vento | F137, velista d'élite |
+| C5 | Virata, Deriva, 18 nodi: 5 s dopo la prua al vento | almeno l'80% dell'entrata (misurato 92%) | F137 |
+| C6 | Virata, Deriva, 11 nodi: metri persi verso il vento | fra 2,2 e 6,6 (misurato 4,4, virata piatta) | F109 |
+| E1 | Poggiata a scotta ferma: più lenta ad arrivare sulla rotta che lascando | da 12,5 nodi, almeno il 90% dei casi | F38 (dice «carica il timone», non i secondi) |
+
+**Solo riportati, senza fonte coi numeri:** strambata controllata (velocità persa), virata lenta (metà velocità in entrata, barra a 10°), raffiche con la scotta e col fiocco fermi, orzate, fiocco tutto aperto o tutto cazzato in poggiata e in orzata, partenze da fermo (secondi per arrivare al 90% della velocità finale), vele mollate, due giri di penalità.
+**Gruppo D:** il verso è già misurato nella 219 §28; qui si aggiunge solo il fiocco fermo.
+**Mi aspetto che non passino** B1, C2 (la barca gira in fretta) e C4-C5 (un velista d'élite contro il nostro timoniere).
+
+## 14. Esito dei gruppi B-G (26 dicembre 2026; `gruppi_bg.txt`, `virata_470.txt`)
+
+Mappa ricontrollata dopo le ultime aggiunte allo strumento: «NIENTE È CAMBIATO». Fino a 18,5 nodi si scuffia in 2 prove sole: virata della Deriva con raffica a 16,5 nodi, giocatore.
+
+| # | Deriva | Fiocco |
+|---|---|---|
+| B1, boma a 15° tenuto al traverso: scuffia almeno metà | | **non passa**, 0 su 6 per barca (sbanda di 19-30° la Deriva, 13-17° il Fiocco) |
+| B2, lascando si sbanda almeno il 25% in meno | **passa** (11 → 5, 19 → 7, 30 → 10°) | **non passa** (11 → 9, 13 → 12, 17 → 15°) |
+| C1, velocità minima 29-53% | | **non passa**, 59 e 58% |
+| C2, da 40 a 40° in 2,9-5 s | | **sul filo, non deciso**: 2,8 s con lettura ogni 0,2; rivali 2,0, non passano |
+| C3, 90% dopo 8-12 s | | **non passa**, 6,2 e 5,8 s |
+| C4, 80% entro 3,7 s dalla prua al vento | **non passa**, 6,8 s; rivali 4,8 | |
+| C5, dopo 5 s almeno l'80% | **non passa**, 55%; **rivali passano**, 87% | |
+| C6, metri persi 2,2-6,6 | **non passa per poco**, 2,1; rivali 2,9, passano | |
+| E1, scotta ferma più lenta | passa, 12 su 12 | passa, 12 su 12; ma sono al più 0,2 s (Deriva) e 0,1 (Fiocco) |
+
+**Chi guida la prova, controllato:**
+- **Fiocco (C1-C3):** ho ridato la virata con la barra del 470 misurato (gioco contro 470):
+
+| Barra | Velocità minima | Da 40 a 40° | 90% |
+|---|---|---|---|
+| 45° a 14°/s | 53-56 contro 43-44% | 2,6-3,2 contro 3,4 s | 4,8-7,6 contro circa 10 s |
+| 45° a 35°/s | 57-59 contro 29-42% | 1,8-2,2 contro 2,9 s | 4,8-6,2 contro circa 10 s |
+| 30° a 8°/s | 47-50 contro 42-53%: **dentro** | 3,6-4,0 contro 5 s | 6,4-7,2 contro circa 10 s |
+
+  **La ripartenza è svelta con tutte e tre**, quindi non è solo la guida. La fonte però ha una o due virate per caso, lette da un grafico (±1 s), su un'altra barca.
+- **Deriva a 18 nodi (C4, C5):** C5 dipende dal vento: a 18 non passa (55%), a 14,5 passa (83%), e il vento di F137 sta probabilmente fra 14 e 18 (`RICERCA-K.md` §15). C4 non passa comunque (4,8 s a 14,5). I rivali lascano in uscita e girano il timone in altro modo; quale delle due cose conti non l'ho separato. Il revisore ha provato a far lascare il giocatore, senza ricazzare: non riparte meglio.
+- **Metri persi (C6):** contati dall'inizio della virata a 15 s dopo la prua al vento; F109 parte 15 s prima.
+- **Barra a 10° in virata:** la barca si pianta o quasi. È una prova mia troppo dolce (il 470 usa almeno 25-30°), non dice niente sul gioco.
+
+**Verdetti**
+
+| Scheda | Verdetto | Nota |
+|---|---|---|
+| Strambata controllata, con raffica, al traverso | **dubbio** | nessuna scuffia; costa fino al 21% di velocità (rivali del Fiocco). F237 dice «quasi certa» la scuffia **o la traversata** a vela cazzata, senza nodi; nel gioco la scuffia non c'è fino a 18,5. La traversata non è misurata: il nostro timoniere tiene la rotta |
+| Virata, Fiocco | **dubbio, verso chiaro** | riparte presto anche con la barra vera (C3); è un'altra barca (470) e i casi sono pochi |
+| Virata, Deriva | **dubbio** | i rivali stanno con F137 e F109 tranne C4; il giocatore senza lascare no |
+| Virata con raffica | **senza fonte** | |
+| Virata dei rivali con 2-3 nodi | **difetto della guida**, non della barca | §15 |
+| Raffica di bolina e al traverso, lascando | **giusto nel verso** | F81, F82; misura della 219 §28, già vista (31 su 31 e 37 su 37): qui nessuna attesa nuova |
+| Raffica al lasco | **dubbio** | 219 §28: 1 e 5 casi soli |
+| Poggiata e orzata, anche a scotta ferma | **senza fonte** | F38 non dà secondi: E1 passa ma conta poco |
+| Partenze da fermo, vele mollate, due giri | **senza fonte** | 90% della velocità in 2,4-13,8 s; mollate, dopo 25 s ancora 1,5-4,1 nodi; giri 16-30 s |
+
+**Pochi casi:** senza raffica le prove sono 3 per vento e cambia solo il timoniere: meno di 10 per attesa, quindi al più «dubbio».
+
+**Fiocco regolato male** (18,5 nodi): in poggiata cazzato si arriva a 7,9 nodi invece di 9,8, aperto non cambia (9,7); in orzata cazzato 6,3 e aperto 6,5 invece di 6,9. Lasciato fermo in raffica di bolina sbanda fino a 30° invece di 23.
+
+**Revisione dei §14-15:** sei punti, nessuno grave da rifare; applicati.
+
+## 15. Difetto trovato da Ale: con 2-3 nodi i rivali non virano (26 dicembre 2026)
+
+**Visto da Ale nella mappa:** a 2 nodi giocatore e rivale girano da lati opposti. **Misurato** (3 prove per caso, 40 s, Deriva e Fiocco, 2 e 3 nodi): il giocatore vira in 5,5-8,8 s; il rivale poggia a 95° e resta lì, 0 virate su 12 (`virata_2nodi.txt`).
+**Causa** (`js/regate.js:693`): sotto 1,1 m/s (2,1 nodi) il rivale che deve virare prende abbrivio, e smette solo a `U_ABBRIVIO` = 1,6 m/s (3,1 nodi). Con quel vento non ci arriva mai. La soglia è un'ipotesi nostra. **Provato dal revisore:** senza questa regola i rivali virano in 4,3-6,2 s; abbassare soltanto la soglia a 1,1 non basta (1 virata su 12).
+**Correzione da proporre a parte, coi suoi criteri:** virare comunque quando la velocità non cresce più.
+**Errore mio:** la casella «non riesce» era nella mappa dal 25 dicembre e nel §3 non l'ho segnalata.

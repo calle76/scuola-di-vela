@@ -1,0 +1,25 @@
+470 misurato: minima/entrata rosso 0,43-0,44, blu 0,42 e 0,29, verde 0,53 e 0,42; da bolina a bolina 3,4 / 2,9 / 5 s; 90% dopo circa 10 s
+Fiocco 12 nodi, tastiera (35 gradi, 72 al s): minima 0.60 0.60 0.58; da 40 a 40 s 2.20 2.80 3.60; 90% s 5.80 6.40 7.20; sband. 14 15 17
+Fiocco 13 nodi, tastiera (35 gradi, 72 al s): minima 0.59 0.59 0.58; da 40 a 40 s 2.20 2.80 3.60; 90% s 5.40 6.00 6.80; sband. 15 16 17
+Fiocco 13.5 nodi, tastiera (35 gradi, 72 al s): minima 0.59 0.59 0.57; da 40 a 40 s 2.20 2.80 3.60; 90% s 5.20 6.00 6.80; sband. 16 17 18
+Fiocco 12 nodi, rosso: 45 gradi, 14 al s: minima 0.55 0.56 0.55; da 40 a 40 s 2.60 2.80 3.20; 90% s 5.00 5.20 7.60; sband. 17 18 20
+Fiocco 13 nodi, rosso: 45 gradi, 14 al s: minima 0.54 0.54 0.54; da 40 a 40 s 2.60 2.80 3.20; 90% s 4.80 5.20 7.40; sband. 18 19 22
+Fiocco 13.5 nodi, rosso: 45 gradi, 14 al s: minima 0.53 0.54 0.53; da 40 a 40 s 2.60 2.80 3.20; 90% s 4.80 5.20 7.40; sband. 19 20 23
+Fiocco 12 nodi, blu: 45 gradi, 35 al s: minima 0.58 0.59 0.59; da 40 a 40 s 1.80 2.20 2.20; 90% s 5.00 6.00 6.20; sband. 13 13 13
+Fiocco 13 nodi, blu: 45 gradi, 35 al s: minima 0.57 0.58 0.58; da 40 a 40 s 1.80 2.20 2.20; 90% s 4.80 5.60 5.80; sband. 15 15 15
+Fiocco 13.5 nodi, blu: 45 gradi, 35 al s: minima 0.57 0.58 0.58; da 40 a 40 s 1.80 2.20 2.20; 90% s 4.80 5.60 5.80; sband. 17 17 17
+Fiocco 12 nodi, verde: 30 gradi, 8 al s: minima 0.50 0.50 0.50; da 40 a 40 s 3.60 3.80 4.00; 90% s 6.40 6.60 7.20; sband. 21 21 21
+Fiocco 13 nodi, verde: 30 gradi, 8 al s: minima 0.48 0.48 0.48; da 40 a 40 s 3.60 3.60 4.00; 90% s 6.40 6.40 7.20; sband. 23 23 23
+Fiocco 13.5 nodi, verde: 30 gradi, 8 al s: minima 0.47 0.47 0.47; da 40 a 40 s 3.60 3.60 4.00; 90% s 6.40 6.40 7.00; sband. 23 23 23
+Deriva 12 nodi, tastiera (35 gradi, 72 al s): minima 0.56 0.56 0.53; da 40 a 40 s 2.80 3.60 4.60; 90% s 6.20 6.80 7.60; sband. 26 26 25
+Deriva 13 nodi, tastiera (35 gradi, 72 al s): minima 0.55 0.54 0.51; da 40 a 40 s 2.80 3.60 4.60; 90% s 6.60 7.00 7.80; sband. 28 29 28
+Deriva 13.5 nodi, tastiera (35 gradi, 72 al s): minima 0.54 0.53 0.50; da 40 a 40 s 2.80 3.60 4.60; 90% s 6.60 7.00 8.00; sband. 29 30 29
+Deriva 12 nodi, rosso: 45 gradi, 14 al s: minima 0.50 0.50 0.49; da 40 a 40 s 3.20 3.40 5.20; 90% s 5.80 6.40 8.60; sband. 26 26 25
+Deriva 13 nodi, rosso: 45 gradi, 14 al s: minima 0.49 0.48 0.46; da 40 a 40 s 3.20 3.40 5.40; 90% s 6.00 6.80 9.00; sband. 29 29 27
+Deriva 13.5 nodi, rosso: 45 gradi, 14 al s: minima 0.47 0.47 0.45; da 40 a 40 s 3.20 3.40 5.40; 90% s 6.00 7.20 9.20; sband. 30 31 28
+Deriva 12 nodi, blu: 45 gradi, 35 al s: minima 0.60 0.58 0.58; da 40 a 40 s 2.20 3.20 3.60; 90% s 5.60 6.60 7.00; sband. 24 26 26
+Deriva 13 nodi, blu: 45 gradi, 35 al s: minima 0.59 0.57 0.57; da 40 a 40 s 2.20 3.40 3.60; 90% s 5.80 6.80 7.20; sband. 26 28 28
+Deriva 13.5 nodi, blu: 45 gradi, 35 al s: minima 0.58 0.56 0.56; da 40 a 40 s 2.20 3.40 3.60; 90% s 6.00 7.00 7.20; sband. 27 29 29
+Deriva 12 nodi, verde: 30 gradi, 8 al s: minima 0.40 0.40 0.40; da 40 a 40 s 4.60 4.80 5.40; 90% s 8.00 8.40 9.80; sband. 22 22 22
+Deriva 13 nodi, verde: 30 gradi, 8 al s: minima 0.37 0.37 0.37; da 40 a 40 s 4.80 5.00 6.40; 90% s 8.20 9.00 10.60; sband. 25 25 24
+Deriva 13.5 nodi, verde: 30 gradi, 8 al s: minima 0.35 0.35 0.35; da 40 a 40 s 5.00 5.20 7.20; 90% s 8.40 9.40 10.80; sband. 27 26 25
