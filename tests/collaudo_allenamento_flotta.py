@@ -13,7 +13,7 @@ import asyncio, os, pathlib, subprocess, sys, tempfile, time
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BR = os.environ.get("BROWSER", "chromium")
-RIF = "v1.4.78"   # F2; 25 dic 2026, colpo del boma V14; prima v1.4.77
+RIF = "v1.4.80"   # 26 dic 2026 (1.4.80, voce 219 V13: i rivali della Deriva con le mani del giocatore); prima v1.4.78: F2; 25 dic 2026, colpo del boma V14; prima v1.4.77
 SOLO = [a for a in sys.argv[1:] if a in ("F1", "F2", "F3")]
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
