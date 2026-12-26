@@ -337,19 +337,19 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 | # | Cosa | Stato |
 |---|---|---|
 | V1 | Randa di rivali e scotta automatica 3° troppo aperta | automatica nella 1.4.76; rivali: provato, non serve (§16) |
-| V2 | Randa del Fiocco spenta fra 19 e 26° apparenti invece di 12-19 (F212) | §18, soglie pronte; la bolina migliore non si sposta |
-| V3 | Vicino all'angolo morto la vela si spegne di colpo (0,37 in un grado a 24°) | insieme a V2, stessa zona |
-| V4 | Vela tutta mollata al traverso: spinge 0,12 | fonti F109 e F131 |
-| V5 | Deriva a 22 nodi e 75°: scuffia col boma a 29°; fiocco automatico a 22 nodi e 60° (6,9%) | dopo V1, che cambia la regolazione |
-| V6 | Fiocco regolato male: quanto rallenta; a 45° e 16 nodi il fiocco a 80° va 0,15 nodi più forte dell'automatico | serve una fonte sul fiocco da solo |
-| V7 | Poppa: fonte di J3 (randa e fiocco dallo stesso lato, 1,03); Fiocco più lento della Deriva | la 193 dice «letto da F214 fig. 10» (Tatano): rileggere la figura, poi decidere |
-| V8 | Mai provati: sotto 4 e sopra 22 nodi; farfalla col fiocco a mano; raffiche con le vele a mano; manovre | §19: venti da 2 a 30 nodi e farfalla provati; restano raffiche col timone e manovre. Onde alla voce 88 |
+| V2 | Randa del Fiocco spenta fra 19 e 26° apparenti invece di 12-19 (F212) | **in regata passa (§26, 26 dic)**; una casella della mappa peggiora a 20 nodi; entra con la prossima versione del Fiocco |
+| V3 | Vicino all'angolo morto la vela si spegne di colpo (0,37 in un grado a 24°) | **chiusa senza cambiare (§28):** nessuna fonte per la Deriva; nel Fiocco cambia con V2 |
+| V4 | Vela tutta mollata al traverso: spinge 0,12 | Deriva: resta 0,12, semplificazione dichiarata. Fiocco: **difetto trovato, V15 (§27)**, in misura |
+| V5 | Deriva a 22 nodi e 75°: scuffia col boma a 29°; fiocco automatico a 22 nodi e 60° (6,9%) | **chiusa (§28):** la Deriva non scuffia più col boma migliore; fiocco automatico giusto fino a 20 nodi, a 22 perde l'8-11% |
+| V6 | Fiocco regolato male: quanto rallenta; a 45° e 16 nodi il fiocco a 80° va 0,15 nodi più forte dell'automatico | **chiusa (§28):** misurata, nessuna fonte diretta |
+| V7 | Poppa: fonte di J3 (randa e fiocco dallo stesso lato, 1,03); Fiocco più lento della Deriva | **chiusa (§28):** l'1,03 era un punto dello spinnaker |
+| V8 | Mai provati: sotto 4 e sopra 22 nodi; farfalla col fiocco a mano; raffiche con le vele a mano; manovre | **chiusa (§25, §28)** raffiche col timone, orzate e poggiate; onde alla voce 88 |
 | V10 | I rivali lascano troppo tardi in raffica | §20, in misura |
 | V11 | **Strambata (dubbio di Ale, 24 dic): il colpo del boma c'è solo per il giocatore** (`js/gioco.js:1015`), i rivali non ce l'hanno: 0-2 scuffie su 4407 e 19825 strambate. Giocatore a boma aperto: 41° a 10 nodi, scuffia sempre da 14 (`strambata_scuffia.txt`). Inoltre col boma a 45° o meno non succede mai niente fino a 20 nodi, anche in raffica, e a 45° c'è uno scalino netto: tutto o niente | **Fatto nella 1.4.77 (§21).** Il «dopo strambata» c'è già: uscendo al traverso con la vela ferma a 15° la Deriva arriva a 45° a 18 nodi e 53° a 20, 9 scuffie su 54; lascando subito nessuna (`dopo_strambata.txt`, F237). Resta lo scalino a 45° |
 | V12 | A 18 nodi i rivali della Deriva si rovesciano dopo l'arrivo (179 su 160 regate) | **chiusa: Ale, 25 dic, non conta per il gioco** |
 | V13 | **I rivali muovono la scotta troppo in fretta** (revisore): da tutta aperta a 45° circa mezzo secondo, il giocatore 2 s. Per questo non strambano mai a vela aperta | dopo V11 |
 | V14 | **Il colpo del boma non dipende da come si esce né dalla velocità.** F239 (video, dal riassunto mandato da Ale): uscendo subito quasi al traverso a vela mollata, la vela va in bandiera e la barca non si rovescia. Nel gioco è uguale: a 14 nodi Deriva 9 scuffie su 9 in tutti e due i casi, Fiocco 6 su 9 . **Differenza trovata (25 dic):** nel video il boma passa con la prua già quasi al traverso sulle nuove mure, e per questo la vela si trova in bandiera; nel gioco passa subito dopo la poppa, a circa 158° dal vento, dove la vela prende in pieno. Da provare: il colpo dipende da quanto la vela è in pressione dopo il passaggio (angolo della vela col vento apparente) e quindi anche dalla velocità della barca (F237, F239, F242). **F242 contraddice il gioco:** col vento forte un Laser stramba senza cazzare, veloce e piatto; nel gioco a vela aperta da 14 nodi scuffia sempre, qualunque sia la velocità. Due casi da riprodurre: F239, boma che passa quasi al traverso con la scotta mollata; F240, boma che passa vicino alla poppa dopo una sola bracciata di scotta: oggi oltre i 45° di boma il colpo è sempre intero, qualche grado in meno non cambia niente | dopo V13; insieme allo scalino a 45°. Due video concordi (F239, F240) ma senza misure: prima cercare le forze misurate (`LIBRERIA.md`) |
-| V9 | Ripartenza in poppa con la randa a ferro (a 180° e 8 nodi non arriva a 2 nodi in 60 s) | manca una misura per gli ultimi 10° |
+| V9 | Ripartenza in poppa con la randa a ferro (a 180° e 8 nodi non arriva a 2 nodi in 60 s) | **chiusa senza cambiare (§28):** nessun difetto visto, non verificato con misure |
 
 ## 18. V2: la randa del Fiocco vicino al vento (24 dicembre 2026; insieme alla scotta automatica, 1.4.76)
 
@@ -638,3 +638,37 @@ La scotta invece conta sullo **sbandamento**: dando al giocatore la scotta dei r
 **Misura in regata, regola scritta prima di lanciarla.** Fiocco, semi nuovi 222301-340, 6-10-14-18 nodi, senza e coi giri, 320 regate per versione.
 - **A = V2 più V15 contro la 1.4.80:** stesse soglie del §26 (scuffie e boe sbagliate al più +8, contatti fra rivali al più +10%, arrivati al più −3, tempo ±0,5% in tutto e ±1% a ogni vento). Se non passa, entra V2 da sola, già passata, e V15 si guarda a parte.
 - **B = A più V13 anche nel Fiocco, contro A:** le soglie del §24 (scuffie +25% o al più 8 casi, contatti fra rivali +5%, arrivati 1%, boe +5, strambate a vela aperta sotto il 2%, tempo 2%). Una sola aggiunta di semi (222341-380), solo se il numero sta nella soglia e la fascia la supera, come al §24. Se non passa, V13 nel Fiocco si chiude.
+
+**Mappa delle manovre con V2 e V15 (26 dic): la condizione del §26 «nessun voto peggiore fino a 20 nodi» NON passa, per una casella.** Fiocco, giocatore, virata con raffica a 20 nodi: da «bene» a «difficile» (sbandamento 30 → 37°, il voto cambia a 35). Rifatta con tutte e 9 le prove, mediana senza → con: 12 nodi 25 → 21°, 14 25 → 19°, 16 26 → 26°, 18 25 → 29°, 20 29 → 33°, 22 31 → 26°. Zero scuffie su 54 prima e dopo. Viene da V2; V15 qui non cambia niente. Le altre caselle cambiate fino a 20 nodi sono soprattutto «vele mollate», cioè la correzione voluta.
+
+## 28. Esiti di V3-V9 e revisione indipendente (26 dicembre 2026)
+
+**V8, seconda misura** (`raffiche_timone2.txt`, 70 casi per barca, raffica in rampa):
+
+| # | Deriva | Fiocco |
+|---|---|---|
+| S1 lascare raddrizza | passa, 31 su 31 | passa, 37 su 37 |
+| S2 cazzare non aiuta | **non passa**, 50 su 70 | **non passa**, 47 su 70 |
+| S3 davanti al traverso orzare di 15° sbanda meno | **non passa**, 12 su 19 (tutti i no a 75°) | passa, 26 su 26 |
+| S4 dietro il traverso poggiare sbanda meno | passa, ma **1 caso**: quasi non misurato | passa, 5 casi |
+| S5 a 12 nodi chi lasca non scuffia | passa, 14 | passa, 14 |
+| S6 lascando si salva chi scuffierebbe | **non misurato**, 0 scuffie | **non misurato**, 0 scuffie |
+
+- **S2, non è un difetto dimostrato.** Si parte già a 17-20° d'incidenza: 15° in più mandano la vela in stallo, e in più la barca rallenta. **La mia prima spiegazione era sbagliata per tre quarti:** allargando la punta della vela a 26°, come in F214, i casi giusti salgono solo da 50 a 55. Con la velocità bloccata il revisore arriva a 63 su 70 (Deriva) e 58 (Fiocco).
+- **S3, attesa mal posta:** orzando di soli 15° la vela resta piena. Orzando di 25° orzare sbanda meno che poggiare in 9 casi su 10 (prova del revisore, fatta dopo aver visto i numeri). In parole semplici: orzare poco non basta, bisogna far sventare la vela.
+
+**V5.** Deriva, 22 nodi e 75°: il boma migliore ora è 45° e non scuffia da nessuna delle tre partenze. Fiocco automatico contro il meglio a mano (`fiocco_a_mano.txt`): fino a 20 nodi perde al più l'1,3%; a 22 nodi perde l'8,2% a 45° e l'11,2% a 60°. Lascando da 8° di sbandamento invece che da 12 andrebbe a posto (`fiocco_auto_regole.txt`), ma lo usano anche i rivali e a 22 nodi costanti non si gareggia: non si cambia.
+**V6.** Col boma giusto, 10 nodi e 60°: fiocco troppo cazzato (8°) −7%, tutto lasco −7%; a 90° −15% e −10%. Con V15 il lato «lasco» costerà di più. L'altra metà della riga (a 45° e 16 nodi il fiocco lasco più veloce dell'automatico) resta: 6,78 contro 6,70 nodi, l'1,1%.
+**V7.** F214 fig. 10 riletta e confermata dal revisore: cerchi vuoti randa e fiocco, **pieni randa e spinnaker**, quadrati farfalla. A 160° dallo stesso lato non c'è nessun punto col fiocco. **L'1,03 della voce 193, e quindi J3 «stesso lato», non vale.** Dove il confronto c'è (`poppa_f214.txt`): 90-120° entro il 9%; a 135° il gioco dà 1,25 contro circa 1,01-1,02 (**+22%, un punto solo**); farfalla 165° −9%, 180° −12%. A 135° la misura fa pensare che la randa copra già tutto il fiocco, nel gioco succede a 150: un punto solo contro ORC, che non lo copre mai. Non si cambia, si dichiara.
+**V9.** In poppa con la randa a ferro, 8 nodi: Deriva 1,8 nodi, Fiocco 1,4. Stesso ordine di grandezza del solo vento su scafo e velista (1,7-2,0, conto a mano con un'ipotesi nostra), ma sono due cose diverse: nessun difetto visto, non verificato.
+**V3.** Per la Deriva nessuna fonte dice quanto in fretta si spegne la vela; il valore viene dalla taratura della 1.3.61.
+
+**Revisione di V15 (nessun errore di calcolo, W1 e W4 passano), cose da sistemare:**
+1. **L'attesa dei rivali era tarata sul difetto.** `FIOCCO_FERMA` 35° serviva perché a 45-55° il Fiocco mollato scivolava ancora. Con V15 a 35° **indietreggia**: a 10 nodi da −0,08 a −1,37, a 16 da −0,24 a −2,31. Sta fermo a circa 60°. Anche `FIOCCO_ABBRIVO`, `FIOCCO_CEDE` e `FIOCCO_PIANO` nascono da lì.
+2. **Disegno:** un fiocco mollato resta disegnato gonfio; deve sbattere.
+3. **V13 nel Fiocco (misura B):** `FR_TAB` e `FR_T` prevedono frenate più forti di quelle vere con le mani lente (6 nodi 0,48 contro 0,34 m/s, 14 nodi 1,30 contro 0,86). Se B non passa, non basta per chiudere V13.
+4. Tabella della rotta del Fiocco sotto i 40° e due commenti (`fiocco.js` riga 67, `regate.js` riga 167).
+
+**Variante A2, regola scritta prima di misurarla e prima di vedere l'esito di A** (`v2v15attesa.patch`). Banco `guida_bolina.js attesa`: con V15 il Fiocco a vele mollate va quasi come la Deriva (10 nodi: a 45° −0,9 e −0,9; a 60° 0,1 e 0,5). Perciò i rivali del Fiocco aspettano agli stessi angoli della Deriva (45, 55, 62°) e `FIOCCO_FERMA` sparisce. Dentro anche il fiocco disegnato che sbatte quando è mollato e i due commenti. `FIOCCO_ABBRIVO`, `FIOCCO_CEDE` e `FIOCCO_PIANO` restano (l'abbrivio più lungo del vero fa solo simulare da più lontano).
+**Misura:** semi nuovi 222401-440, stessi venti, senza e coi giri, contro la 1.4.80. Soglie del §26, più una per la partenza: contatti prima del via al più +10% o al più 8 casi in più, non partiti a 30 s al più +10% o 8 in più. Si leggono anche A e A2 una accanto all'altra per queste due righe.
+**Scelta:** A2 è la candidata, perché è quella coerente. Se A2 non passa e A sì, entra A. Se nessuna passa, entra V2 da sola. Una sola aggiunta di 40 semi (222441-480), solo se il numero che non passa ha la fascia che tocca lo zero.
