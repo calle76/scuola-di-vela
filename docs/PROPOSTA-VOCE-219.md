@@ -578,3 +578,48 @@ La scotta invece conta sullo **sbandamento**: dando al giocatore la scotta dei r
 - **Esito (26 dic): passa.** 35 non partite senza la patch, 40 con (+5, +14%) su 14400 barche per versione. Giri 51922911826 e 51922858019 senza, 51922921774 e 51922869699 con. Il giro notturno della 1.4.79 non è stato usato per questo conto.
 - **Partenze anticipate degli esperti (`partenze`, criterio 1), regola scritta prima di misurare.** Coi semi 1-20 in Chromium, bastone: esperti 11,7%, principianti 1,7% (7 e 1 partenze su 60); in Firefox 5,0% e 3,3%. Semi nuovi 21-100, Chromium, 240 partenze per regata e livello, con e senza patch. **Passa** se gli esperti con la patch restano sotto il limite di sempre (20%) in tutte e due le regate e salgono al più di 5 punti rispetto a senza patch; se no la 1.4.80 non esce e si guarda l'avvicinamento alla linea.
 - **Esito (26 dic, giro 51932344813): passa.** Esperti senza → con patch: bastone 2,5% → 4,6%, raffiche 5,8% → 6,7%. Principianti: 4,2% → 3,3% e 6,7% → 5,0%. Con la patch gli esperti anticipano un po' più dei principianti, senza patch un po' meno: sono poche partenze (11 contro 8, 16 contro 12).
+
+## 25. V8, seconda parte: raffiche col timone, orzate e poggiate (26 dicembre 2026, attese scritte prima di misurare)
+
+**Come:** codice vero del giocatore, dalla mappa delle manovre (§22), gioco 1.4.80 non toccato. Raffica del 35% per 5 s; il timoniere reagisce dopo 0,7 s (ipotesi nostra) e muove scotta e barra alla velocità delle mani. Rotte 45, 60, 75, 90, 120, 135, 150° dal vento; 8-20 nodi ogni 2; tre timonieri (dolce, medio, brusco); le due barche. Sette reazioni: niente; lasca di 25°; cazza di 15°; orza di 15°; poggia di 15°; orza e lasca; poggia e lasca. Si confronta lo sbandamento massimo (scuffia = 60°), mediana dei tre timonieri. Soglie nostre, fonti solo per il verso.
+**Cosa sapevo già:** il §19 (a prua ferma quasi nessuna scuffia). La mappa ha già raffiche a rotta tenuta, orzate e poggiate: i suoi numeri non li ho riguardati prima di scrivere.
+
+| # | Attesa | Passa se | Fonte |
+|---|---|---|---|
+| R1 | Lascare raddrizza | dove senza far niente si sbanda oltre 15°: meno sbandamento in almeno il 95% dei casi, scuffie mai di più | F81, F82, F1 |
+| R2 | Cazzare non aiuta | sbandamento non più basso di oltre 1° in almeno il 95% dei casi | F1 |
+| R3 | Davanti al traverso (45-75°) orzare sbanda meno che poggiare | almeno il 90% dei casi oltre 15° | F22 |
+| R4 | Dietro il traverso (120-150°) poggiare sbanda meno che orzare | almeno il 90% dei casi oltre 15° | F18, F20, F22 |
+| R5 | Fino a 12 nodi chi lasca non scuffia | 0 scuffie | nostra |
+| R6 | Dove senza far niente si scuffia, lascare più il timone giusto (orza fino a 75°, poggia da 90°) salva | almeno il 90%; con meno di 10 casi «non misurato» | F81, F22 |
+| R7 | Poggiata 45 → 135° a scotta ferma: sbanda di più che lascando | da 10 nodi, almeno il 90% dei casi | F38 |
+| R8 | Orzata 135 → 45° a scotta ferma: alla fine più lenta che cazzando | almeno il 95% dei casi senza scuffia | nostra (vela che sbatte) |
+
+**Solo riportati:** al traverso (90°) orzare contro poggiare, dove le fonti non concordano; orzata brusca contro dolce; Fiocco con la scotta del fiocco ferma contro l'automatica.
+**Se un'attesa non passa:** prima si guarda chi guida la prova, poi il gioco.
+
+**Esito della prima misura** (`raffiche_timone.txt`; una correzione al conto R7 e una alla raffica servono, vedi sotto):
+
+| # | Deriva | Fiocco |
+|---|---|---|
+| R1 | passa, 21 su 21 | **non passa**, 19 su 22 (sotto 1° di differenza) |
+| R2 | **non passa**, 46 su 49 (1° in meno a 75°) | passa, 48 su 49 |
+| R3 | **non passa**, 8 su 18 | **non passa**, 6 su 16 |
+| R4 | non misurato (0 casi) | passa, ma 2 casi |
+| R5 | passa, 21 | passa, 21 |
+| R6 | non misurato (0 scuffie) | non misurato (0 scuffie) |
+| R7 | **non passa**, 0 su 6 | **non passa**, 0 su 6 |
+| R8 | passa, 7 | passa, 7 |
+
+- **La prova era sbagliata, non (per ora) il gioco. Errori di Claude:** (1) la raffica saliva di colpo: a 14 nodi il massimo arriva a 1,2 s, mezzo secondo dopo la prima mossa, quindi tutte le reazioni danno lo stesso numero. Nel gioco una raffica sale in circa 2-3,5 s (raggio 9-20 m, `spawnGust`, conto nostro). (2) R7 contava anche lo sbandamento **sopravento**: lascando la barca si inclina di 10° sopravento, non sottovento. E F38 dice che poggiare sbandati carica il timone, non che si sbanda di più: la fonte non reggeva l'attesa.
+- **Visto e tenuto da parte:** nel Fiocco, in raffica, lasciare ferma la scotta del fiocco invece di farla muovere all'automatico fa sbandare molto di più: a 75° e 14 nodi 50 contro 34°, a 90° e 16 nodi 59 contro 40°.
+
+**Seconda misura, attese scritte prima di lanciarla.** Raffica che sale in 3 s, resta 5 s, scende in 3; forza 35% e 60%; 12-20 nodi ogni 2; stesse rotte, reazioni e timonieri. Si conta solo lo sbandamento **sottovento**. Le soglie di R1-R6 restano uguali e si chiamano S1-S6. S3 e S4 contano le coppie in cui almeno una delle due supera 15°. R7 non si rifà; R8 è chiusa.
+
+## 26. V2 riprovata sopra la 1.4.80 (26 dicembre 2026, regola scritta prima di misurare)
+
+**Perché ora:** V2 era fuori «finché i rivali non lascano meglio». Con V10 è successo, e sul totale di allora (§20) sarebbe stata nei limiti, ma quel totale comprendeva un giro già bocciato. Serve una prova nuova, su semi mai usati. La modifica è la stessa (`v2-1480.patch`: randa del Fiocco che porta da 12° apparenti, Deriva invariata).
+**Misura:** solo Fiocco, 6-10-14-18 nodi, semi 222201-222240, senza e coi giri di penalità: 320 regate per versione. Si decide sulle due insieme.
+**Passa se tutte:** scuffie in gara al più 8 in più; boe sbagliate al più 8 in più; contatti fra rivali al più +10%; arrivati al più 3 in meno su 1600; tempo d'arrivo mediano entro lo 0,5% in tutto ed entro l'1% a ogni vento (V2 corregge una forza, non deve cambiare le gare).
+**Come si legge:** decide il numero, la fascia del 95% si dichiara. Una sola aggiunta (semi 222241-280, vale il totale), e solo se l'unica cosa che non passa sono i contatti con la fascia che tocca lo zero. Se non passa, V2 si chiude: resta la differenza con F212, scritta fra le semplificazioni.
+**Prima di entrare nel gioco:** mappa delle manovre senza voti peggiori fino a 20 nodi, virate del Fiocco nella fascia della voce 200, Deriva identica al bit.

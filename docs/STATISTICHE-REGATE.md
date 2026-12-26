@@ -166,6 +166,7 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20261225-1906 | 1.4.79 | ? | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 79 | 0 | 147 | 99 | 2 | 1 | 39 | 1 |
 | 20261225-2017 | 1.4.79 | ? | 2 | 2 | 1 | 1 | 0 | 0 | 0 | 58 | 0 | 83 | 92 | 2 | 0 | 12 | 0 |
 | 20261226-0730 | 1.4.79 | ? | 4 | 4 | 3 | 1 | 0 | 0 | 0 | 108 | 0 | 109 | 123 | 4 | 0 | 28 | 0 |
+| 20261226-1203 | 1.4.80 | Calle76 | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 107 | 0 | 121 | 152 | 4 | 1 | 31 | 0 |
 
 ## Verdetti diversi da guardare
 - **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
