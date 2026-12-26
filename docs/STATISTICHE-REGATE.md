@@ -158,6 +158,14 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20261223-2000 | 1.4.69 | Calle76 | 8 | 8 | 7 | 1 | 0 | 0 | 0 | 48 | 2 | 112 | 27 | 5 | 3 | 22 | 7 |
 | 20261223-2009 | 1.4.69 | Calle76 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 47 | 0 | 93 | 57 | 2 | 0 | 38 | 1 |
 | 20261223-2016 | 1.4.69 | Calle76 | 3 | 3 | 2 | 1 | 0 | 0 | 0 | 41 | 0 | 81 | 51 | 3 | 0 | 26 | 0 |
+| 20261206-0040 | 1.4.2 | ? | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 12 | 0 | 17 | 13 | 4 | 1 | 3 | 0 |
+| 20261224-0026 | 1.4.73 | LucioDodicesimo | 20 | 20 | 20 | 0 | 0 | 0 | 0 | 171 | 0 | 271 | 85 | 15 | 5 | 36 | 0 |
+| 20261224-1029 | 1.4.74 | Callle76 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 107 | 0 | 153 | 137 | 1 | 0 | 35 | 0 |
+| 20261225-1102 | 1.4.78 | ? | 9 | 9 | 7 | 1 | 1 | 0 | 0 | 148 | 0 | 201 | 189 | 6 | 3 | 80 | 2 |
+| 20261225-1155 | 1.4.78 | ? | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 115 | 0 | 134 | 150 | 2 | 0 | 40 | 0 |
+| 20261225-1906 | 1.4.79 | ? | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 79 | 0 | 147 | 99 | 2 | 1 | 39 | 1 |
+| 20261225-2017 | 1.4.79 | ? | 2 | 2 | 1 | 1 | 0 | 0 | 0 | 58 | 0 | 83 | 92 | 2 | 0 | 12 | 0 |
+| 20261226-0730 | 1.4.79 | ? | 4 | 4 | 3 | 1 | 0 | 0 | 0 | 108 | 0 | 109 | 123 | 4 | 0 | 28 | 0 |
 
 ## Verdetti diversi da guardare
 - **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
@@ -208,3 +216,8 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 - 20261223-1953: OGGI DIVERSO 20261223-1953 v1.4.69 t=  21.94 Arancio-Barca18: registrato Arancio 11 | oggi Arancio 12
 - 20261223-2000: OGGI DIVERSO 20261223-2000 v1.4.69 t= -40.29 Marrone-Nera: registrato Marrone 15 | oggi Nera 16. **Guardato il 24 dic: caso sul filo.** Affiancate quasi di prua, il lato cambia segno negli ultimi 2 s; con 5 cm di spostamento la rilettura dà il verdetto della gara (`verdetti_filo.py`: 72% Nera 16, 28% Marrone 15 su 375). Nessun difetto dimostrato.
 - 20261223-2016: OGGI DIVERSO 20261223-2016 v1.4.69 t=   0.41 Rosa-Barca13: registrato Rosa 15 | oggi Barca13 15. **Guardato il 24 dic: caso sul filo.** Rosa arriva da dietro, veloce il doppio, girando; con 1° di vento in più la colpa torna a Rosa (60% Barca13 15, 40% Rosa 12 su 375). **Non spiegato:** la regola 15 a carico di Rosa, come in gara, non esce mai nella rilettura.
+- 20261224-1029: OGGI DIVERSO 20261224-1029 v1.4.74 t= 567.54 Barca20-Barca22: registrato Barca22 10 | oggi Barca20 16
+- 20261225-1102: OGGI DIVERSO 20261225-1102 v1.4.78 t= -44.74 Marrone-Barca24: registrato Marrone 15 | oggi Marrone 12
+- 20261225-1102: OGGI DIVERSO 20261225-1102 v1.4.78 t= 421.76 Gialla-Marrone: registrato Gialla 16 | oggi Marrone 10
+- 20261225-2017: OGGI DIVERSO 20261225-2017 v1.4.79 t=   4.12 Rossa-Turchese: registrato Rossa 10 | oggi Turchese 16
+- 20261226-0730: OGGI DIVERSO 20261226-0730 v1.4.79 t= 318.60 Blu-Barca16: registrato Barca16 16 | oggi Blu 10
