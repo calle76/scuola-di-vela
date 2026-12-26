@@ -1,0 +1,205 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 7fc1534..2edc49e 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,15 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.83 — I rivali virano anche con 2-3 nodi; il fiocco si gonfia dalla parte giusta (voce 222, 26 dicembre 2026)
++
++Tutti e due i difetti li ha trovati Ale, guardando la mappa delle manovre e una regata del Fiocco. La barca non cambia.
++
++- **Rivali con 2-3 nodi di vento (oss. 205):** prima di virare prendevano velocità al traverso fino a una soglia che con così poco vento non si raggiunge mai, e non viravano: 0 volte su 12, il giocatore 12 su 12. Ora, se per 4 secondi la velocità non cresce più, virano comunque; se in 15 secondi non passano il vento, riprendono velocità e riprovano. 12 su 12, in 10-14 secondi (il giocatore 5-9).
++- **In regata** (semi mai usati, almeno 6 nodi: la regola scatta di rado, 59 regate cambiate su 640): nessuna soglia peggiora oltre i limiti scritti prima. Nel Fiocco i contatti prima del via, sul primo gruppo di semi, erano 9 in più (limite 8); coi semi aggiunti, previsti prima, 147 e 152. La misura dice che non fa danni, non che le regate migliorano.
++- **La prima stesura aveva un errore grave,** trovato dal revisore: il limite di 15 secondi si riaccendeva da solo. Corretto e misurato di nuovo. Controllo fisso nuovo: `tests/fisica/virata_poco_vento.js`.
++- **Disegno del fiocco (oss. 206):** con le vele a sinistra la pancia andava verso il vento, dalla 1.4.47. Anche col fiocco tenuto a collo, sui due lati. Collaudo nuovo: `tests/collaudo_pancia_fiocco.py`.
++
+ ## 1.4.82 — In moviola il fiocco sbatte quando sbatteva davvero (voce 219, 26 dicembre 2026)
+ 
+ Trovato dal revisore rileggendo la 1.4.81 dopo l'uscita. La barca, i rivali e la giuria non cambiano.
+diff --git a/js/disegno.js b/js/disegno.js
+index ac55eb2..f2ecb48 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -683,7 +683,7 @@
+     if (S.fiocco && S.jibAng !== undefined){ /* 1.4.47 (livello Fiocco, prova): il fiocco visto dall'alto, dalla prua alla testa d'albero; a farfalla dall'altro lato.
+        Disegno semplice, scelte nostre: base di 1,4 m, pancia in proporzione al carico come la randa */
+       const js = S.farfallaOn ? -bs : S.collo ? S.colloLato : bs, ja = S.jibAng * D2R, tkY = -2.0, cx = js * Math.sin(ja) * 1.4, cy = tkY + Math.cos(ja) * 1.4;
+-      const jn = [Math.cos(ja) * js, -Math.sin(ja) * js], pj = (0.12 + 0.25 * load) * (st === "flog" || S.jibSbatte ? Math.sin(t * 26) : 1); /* 1.4.81: sbatte anche mollato */
++      const sp = S.collo && !S.farfallaOn ? -1 : 1, jn = [Math.cos(ja) * js * sp, -Math.sin(ja) * sp] /* la pancia va sottovento: in avanti, ma a collo (tenuto dal lato del vento) verso l'albero. Fino alla 1.4.82 con le vele a sinistra andava verso il vento (Ale, oss. 206) */, pj = (0.12 + 0.25 * load) * (st === "flog" || S.jibSbatte ? Math.sin(t * 26) : 1); /* 1.4.81: sbatte anche mollato */
+       const jhx = hx * 0.85, jhy = mastY - 0.15 + hy * 0.85;
+       ctx.fillStyle = S.sailColor || colors.sail; ctx.strokeStyle = "rgba(60,70,80,.6)"; ctx.lineWidth = 0.04;
+       ctx.beginPath(); ctx.moveTo(0, tkY); ctx.quadraticCurveTo(cx / 2 + jn[0] * pj, (tkY + cy) / 2 + jn[1] * pj, cx, cy);
+diff --git a/js/gioco.js b/js/gioco.js
+index a056c1e..0ff1cdf 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.82"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.83"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/regate.js b/js/regate.js
+index 0518c83..61d017a 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -690,11 +690,16 @@
+     // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): chi comincia a prendere abbrivio continua fino a U_ABBRIVIO. Con la soglia sola (1,1 m/s) la barca dell'1b
+     // poggiava, passava 1,1, orzava, rallentava sotto 1,1 e poggiava di nuovo, per minuti a 2,1 nodi: la sua virata riesce da circa 2,9 nodi (1.0.43)
+     const vuoleVirare = gm === null && sgn(turn) === sgn(toWind) && Math.abs(toWind) < Math.abs(turn) && Math.abs(toWind) >= ironsA;
+-    if (!vuoleVirare || s.u >= U_ABBRIVIO) b.abbrivio = false; else if (s.u < 1.1) b.abbrivio = true;
++    /* voce 222 (oss. 205): con 2-3 nodi di vento U_ABBRIVIO non si raggiunge mai e il rivale restava al traverso per sempre: se la velocita' non cresce piu' vira comunque */
++    if (b.viraPiano && (gm !== null || side !== b.viraPiano.lato || R.t - b.viraPiano.t > 15)){ b.viraPiano = null; b.abbT = b.abbMax = 0; } /* passato il vento, giri, o 15 s senza riuscirci: si ricomincia prendendo abbrivio */
++    if (!vuoleVirare || s.u >= U_ABBRIVIO) b.abbT = b.abbMax = 0;
++    else if (b.abbrivio){ if (s.u > (b.abbMax || 0) + ABB_CRESCE){ b.abbMax = s.u; b.abbT = 0; } else b.abbT = (b.abbT || 0) + dt; }
++    if (vuoleVirare && !b.viraPiano && b.abbT >= ABB_ATTESA) b.viraPiano = { lato: side, t: R.t }; /* virata lenta voluta: la soglia della «piantata» scende finche' passa il vento, al piu' 15 s */
++    if (!vuoleVirare || s.u >= U_ABBRIVIO || b.viraPiano) b.abbrivio = false; else if (s.u < 1.1) b.abbrivio = true;
+     const abbrivio = !!b.abbrivio;
+     if (abbrivio) desired = twd - side * 95;
+     // piantata nell'angolo morto: poggia e lascia sbattere la vela finché riparte
+-    const irons = A < ironsA && s.u < 0.6; // 44°: tra 40° e 44° una barca ferma restava sospesa senza ripartire; in partenza resta 40° (con 44° poggia troppo presto vicino alla linea), salvo chi torna dietro la linea dopo una partenza anticipata
++    const irons = A < ironsA && s.u < (b.viraPiano ? 0.2 : 0.6); // 44°: tra 40° e 44° una barca ferma restava sospesa senza ripartire; in partenza resta 40° (con 44° poggia troppo presto vicino alla linea), salvo chi torna dietro la linea dopo una partenza anticipata
+     if (irons && gm === null) desired = twd - side * 80;
+     /* 1.3.76: a contatto con la barca del comitato le gira attorno (giuriaOstacolo). 1.3.77: fra i due versi del bordo e l'allontanarsi dritto prende la direzione piu' vicina alla rotta che vuole
+        (prima: alla prua che aveva; seme 15 della Scuola nelle raffiche, Firefox: la Verde finiva in poppa lontano dalla linea e non partiva entro 60 s), mai nell'angolo morto */
+@@ -762,6 +767,7 @@
+   const DIS218 = true; /* 1.4.74: sotto la boa di disimpegno (targetOf). 1.4.76: in tutte le regate del Fiocco, non solo con 24 barche: anche con 6 due rivali su 800 giravano in tondo e non arrivavano (voce 219 §18). 1.4.77: anche la Deriva (§21) */
+   let V92 = true; /* voce 92: sopraDaSinistra dopo il punto 2 (targetOf) */
+   const PASSO_SX = 3; // metri: da sinistra della boa la retta verso il punto 0 deve passare sotto la boa di tanto (PROPOSTA-DERIVA-SU-MAIN §6; prima usava PASSO_M)
++  const ABB_ATTESA = 4, ABB_CRESCE = 0.02; /* voce 222: secondi senza guadagnare 0,02 m/s dopo i quali si vira comunque; ipotesi nostre */
+   const U_ABBRIVIO = 1.6; // 1.1.1 (B1): m/s fino ai quali si prende abbrivio prima di virare (circa 3,1 nodi); ipotesi nostra
+   const V_AVV = 0.1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, A): m/s di avvicinamento sotto i quali, con gli scafi a più di una lunghezza, l'altra barca non è un pericolo; ipotesi nostra, scelta sui semi 1-20 (con 0,3: contatti +25%), confermata sui semi 21-40
+   /* 1.4.10 (voce 114, docs/PROPOSTA-VOCE-114.md, «Soglie per zona»; F15 regole 14 e 16.1, F181 COLREG 8 e 17): chi ha la precedenza e ha cominciato a scansare
+@@ -1195,7 +1201,7 @@
+   function stepAI(b, dt){
+     const s = b.S;
+     if (s.capsized){
+-      s.capT += dt; s.u = 0; b.st114 = "scuffiata"; b.mT = null; b.mMu = 0; /* V13: raddrizzarsi non e' una virata */
++      s.capT += dt; s.u = 0; b.st114 = "scuffiata"; b.mT = null; b.mMu = 0; b.viraPiano = null; b.abbT = b.abbMax = 0; /* V13: raddrizzarsi non e' una virata */
+       if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
+       if (s.capT > RADD2.tAI){ // 1.0.32: raddrizzata lenta, al traverso del vento vero (coi salti, env.twd è il medio)
+         s.capsized = false; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }
+diff --git a/sperimentale/manovre/manovre.js b/sperimentale/manovre/manovre.js
+index a0eb95e..edd5751 100644
+--- a/sperimentale/manovre/manovre.js
++++ b/sperimentale/manovre/manovre.js
+@@ -44,12 +44,12 @@ const conta = t => /function colpoBoma\(/.test(t) ? t.replace(/function colpoBom
+ module.exports = dir => { globalThis.__colpi = globalThis.__colpiTu = 0; const w = carica(dir, (f, t) => { if (f === "base.js" || f === "gioco.js") t = t.replace("const windAt =", "let windAt ="); if (f === "gioco.js") t = conta(t);
+     return f === "regate.js" ? forzabile(una(t, "    // la prua desiderata non deve mai finire nell'angolo morto", "    if (b.__des !== undefined){ desired = b.__des; hold = false; st = \"rotta\"; }\n    // la prua desiderata non deve mai finire nell'angolo morto", f)) : t; });
+   const corri = w(`(() => { const VW = windAt, VI = applyInput, VG = updateGusts, DT = 1 / 60, cl = (x, a, b) => Math.max(a, Math.min(b, x)), caso = Math.random;
+-  return (m, kn, fio, chi, v, o) => { const z = o.specchio ? -1 : 1, me = chi === "tu", giro = m.da !== m.a, T = [], PRE = m.fermo ? 0 : 20, FINE = m.fine ? m.fine : m.penalita ? 60 : m.fermo || m.molla ? 25 : 15, tws = kn / KN; let V = tws, s, c, b, passata = !m.giro, C0 = 0, lato = 0, lato0 = 0, t = -PRE, boma = null, sc = null, tFatta = null, tiene = 0, hMax = 0, hSotto = 0, uMin = 99, u0 = 0, uP, bP = 0, viol = 0, muti = 0, spinto = false, velT = 0, uB = null;
++  return (m, kn, fio, chi, v, o) => { const z = o.specchio ? -1 : 1, me = chi === "tu", giro = m.da !== m.a, T = [], PRE = m.fermo ? 0 : 20, FINE = m.fine ? m.fine : m.penalita ? 60 : m.fermo || m.molla ? 25 : 15, tws = kn / KN; let V = tws, s, c, b, passata = !m.giro, C0 = 0, lato = 0, lato0 = 0, t = -PRE, boma = null, sc = null, tFatta = null, tiene = 0, hMax = 0, hSotto = 0, uMin = 99, u0 = 0, uP, bP = 0, viol = 0, muti = 0, spinto = false, velT = 0, uB = null, tMolla = 0, tRipresa = 0;
+     let q0 = 5; Math.random = () => (q0 = q0 * 16807 % 2147483647) / 2147483647; windAt = () => ({ twd: 0, tws: V, k: 0 }); updateGusts = () => {};
+     const apri = q => cl((q - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1), dal = () => norm180(-s.h), sg = Math.sign(m.da);
+     try { if (me){ freeEnv.tws = Math.max(1, kn); freeEnv.gusts = 0; freeEnv.twd = 0; opt.autoSheet = false; startFree(fio); s = S; c = ctl; Math.random = () => (v.k - .85) / .4;
+         applyInput = () => { const dopo = t >= 0, agito = t >= (m.ritardo || 0) /* finche' non reagisce: scotta ferma e rotta di prima (§25) */, reg = dopo ? (agito ? m.dopo : "ferma") : t > -6 || typeof m.prima !== "number" ? m.prima : "auto", b = dopo && typeof m.prima === "number" && m.giro && !passata ? apri(m.recupero !== undefined ? m.recupero : m.prima) : m.lascaDopo !== undefined && boma && t >= boma[0] + m.lascaDopo ? 1 : m.recupero !== undefined && dopo ? apri(m.recupero) : reg === "ferma" ? C0 : reg && reg.gradi !== undefined ? cl(C0 + reg.gradi / (BOAT.maxBoom - BOAT.minBoom), 0, 1) : typeof reg === "number" ? apri(reg) : autoSheet(true);
+-          c.sheet += cl(b - c.sheet, -.27 * DT, .27 * DT); const q = dal() * z; if (dopo && m.giro && !passata && Math.sign(q) === -sg && (m.giro > 0 ? Math.abs(q) > 3 : Math.abs(q) < 177)) passata = true;
++          if (m.esceMolle && dopo && m.giro > 0){ const q = dal() * z; if (!tMolla && Math.sign(q) === -sg && Math.abs(q) > 3) tMolla = t; if (tMolla && !tRipresa && (t - tMolla > 3.5 || t - tMolla > 1.2 && Math.abs(q) > 38 && Math.abs(s.heel) < 12 && Math.abs(s.heelRate) * 57.3 < 15)) tRipresa = t; } const bb = tMolla && !tRipresa ? apri(m.esceMolle) : b; c.sheet += cl(bb - c.sheet, -.27 * DT, .27 * DT); const q = dal() * z; if (dopo && m.giro && !passata && Math.sign(q) === -sg && (m.giro > 0 ? Math.abs(q) > 3 : Math.abs(q) < 177)) passata = true;
+           const d = dopo && m.giro && !passata ? -90 * sg * z * m.giro /* barra a fondo finche' la prua passa il vento, come chi tiene premuto il tasto; con 30 (fino al 25 dic) virava piu' piano dei rivali e sembrava un difetto del gioco; vale anche per le strambate */ : norm180(s.h + (agito && dopo ? m.a : m.da) * z), BM = m.barra ? m.barra / 45 : RUD2_SICURA, VB = m.barraVel ? m.barraVel / 45 : 1.6, vuole = cl(d / v.gain + s.r * .02, -BM, BM); c.tiller += cl(vuole - c.tiller, -VB * DT, VB * DT); c.push = false; if (fio){ c.collo = false; s.farfalla = false; s.fioccoAuto = !((m.molla || m.fioccoFermo || m.fioccoA !== undefined) && dopo); if (m.molla && dopo) c.jib = 1; else if (m.fioccoA !== undefined && dopo) c.jib += cl(m.fioccoA - c.jib, -.27 * DT, .27 * DT); else if (!(m.fioccoFermo && dopo)) c.jib = fioccoAuto(Math.abs(info.awa), s); } }; }
+       else { const sv = __sv; sv.fast(0); sv.lungo = true; allSel.tri = false; allSel.giri = true; allSel.sei = true; allSel.n = "6"; allSel.chi = []; allFio = fio; allen = allNuovo(); Object.assign(allen.regate[0], { tri: false, giri: true, tws: 5, wind: 0 }); openItem(["r", "a"]); b = R.boats[1]; s = b.S; c = b.ctl; if (!!s.fiocco !== fio) throw new Error("barca sbagliata");
+         R.t = 200; R.phase = "race"; R.boats.forEach((x, i) => { if (i !== 1){ x.S.x += 5000 + 300 * i; x.dnf = true; } }); b.leg = 1; b.ocs = false; b.goStart = true; b.gDebt = 0; b.gCum = null; b.fin = null; b.cedeA = null; b.abbrivio = false; Object.assign(b.ai, { gain: v.ai[0], react: v.ai[1], trim: v.ai[2], up: ${UP} }); }
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index c58accb..481126d 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -70,6 +70,7 @@ TESTS=(
+     "polare.js|node|chiaro|0||fisica/confronta.js polare.js"
+     "raffiche_e_virate.js|node|chiaro|0||fisica/confronta.js raffiche_e_virate.js"
+     "impronta1b.js|node|chiaro|0||fisica/impronta1b.js"
++    "virata_poco_vento.js (i rivali virano anche con 2-3 nodi, voce 222, 1.4.83)|node|chiaro|0||fisica/virata_poco_vento.js"
+     "collaudo_schermate.py|py|chiaro|0||collaudo_schermate.py"
+     "collaudo_riquadro_regata.py|py|chiaro|0||collaudo_riquadro_regata.py"
+     "collaudo_moto_mare.py|py|chiaro|0||collaudo_moto_mare.py"
+@@ -124,6 +125,7 @@ TESTS=(
+     "fiocco_consiglio.js|node|chiaro|0||fisica/fiocco_consiglio.js"
+     "fiocco_farfalla.js|node|chiaro|0||fisica/fiocco_farfalla.js"
+     "collaudo_filetti_fiocco.py|py|chiaro|0||collaudo_filetti_fiocco.py"
++    "collaudo_pancia_fiocco.py (il fiocco si gonfia dalla parte giusta, oss. 206, 1.4.83)|py|chiaro|0||collaudo_pancia_fiocco.py"
+     "collaudo_vento_istruzioni.py (vento istantaneo, stringi troppo, istruzioni corte, 1.4.63)|py|chiaro|0||collaudo_vento_istruzioni.py"
+     "collaudo_rivale_addosso.py (rivale che per cedere veniva addosso, voce 207, 1.4.63)|py|chiaro|0||collaudo_rivale_addosso.py"
+     "collaudo_moviola_via.py|py|chiaro|0||collaudo_moviola_via.py"
+diff --git a/tests/collaudo_pancia_fiocco.py b/tests/collaudo_pancia_fiocco.py
+new file mode 100644
+index 0000000..23b2aab
+--- /dev/null
++++ b/tests/collaudo_pancia_fiocco.py
+@@ -0,0 +1,55 @@
++# Il fiocco si gonfia dalla parte giusta sui due bordi (1.4.83, oss. 206, trovato da Ale): con le vele a sinistra la pancia andava verso il vento.
++#   P1 per 60, 90, 120 e 160 gradi dal vento, sui due bordi: la pancia del fiocco sta dalla stessa parte della pancia della randa (prodotto scalare delle due direzioni > 0) e il fiocco e' sottovento
++#   P2 il disegno su un bordo e' lo specchio dell'altro, entro 1 cm; P3 controprova: con la riga della 1.4.82 P1 e P2 falliscono sulle vele a sinistra e basta
++#   P4 a farfalla (160 gradi) la pancia va in avanti; a collo (45 gradi, tenuto dal lato del vento) va sottovento, verso l'albero; sui due bordi; controprova: con la 1.4.82 sbagliano
++# Uso: [BROWSER=firefox] python tests/collaudo_pancia_fiocco.py [--foto file.png]
++import asyncio, os, pathlib, shutil, sys, tempfile
++from playwright.async_api import async_playwright
++ROOT = pathlib.Path(__file__).resolve().parent.parent
++GIUSTA, VECCHIA = "jn = [Math.cos(ja) * js * sp, -Math.sin(ja) * sp]", "jn = [Math.cos(ja) * js, -Math.sin(ja) * js]"
++MISURA = """([twa, foto, modo]) => { document.getElementById("menu").hidden = true; document.getElementById("game").hidden = false; resize(); freeEnv.tws = 12; freeEnv.gusts = 0; freeEnv.twd = 0; opt.autoSheet = true; startFree(true);
++  S.h = norm360(local.twd - twa); S.u = 2; S.boomSide = twa > 0 ? -1 : 1;
++  for (let i = 0; i < 1500; i++){ S.h = norm360(local.twd - twa); S.r = 0; ctl.tiller = 0; simulate(1 / 60, null); simTime += 1 / 60; if (S.capsized) return { scuffia: true }; } S.heel = 0; S.farfallaOn = modo === 'farfalla'; if (modo === 'collo'){ S.collo = true; S.colloLato = -S.boomSide; S.jibAng = 25; S.jibSbatte = false; } else S.collo = false; if (modo === 'farfalla') S.jibAng = 90;
++  const c = CanvasRenderingContext2D.prototype, q = c.quadraticCurveTo, m = c.moveTo, L = []; let p = null; c.moveTo = function(x, y){ p = [x, y]; return m.call(this, x, y); }; c.quadraticCurveTo = function(a, b, x, y){ L.push([p, [a, b], [x, y]]); p = [x, y]; return q.call(this, a, b, x, y); };
++  try { drawBoat(); } finally { c.quadraticCurveTo = q; c.moveTo = m; } const pancia = l => [l[1][0] - (l[0][0] + l[2][0]) / 2, l[1][1] - (l[0][1] + l[2][1]) / 2], vic = (a, b) => a && Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.02;
++  const j = L.find(l => vic(l[0], [0, -2])), r = L.find(l => vic(l[0], [0, -0.95])); if (!j || !r) return { manca: [!!j, !!r] }; let img = null; if (foto){ zoomQ = 4; draw(1 / 60); const C = document.getElementById("c"); img = C.toDataURL(); }
++  return { j: pancia(j), clew: j[2], r: pancia(r), lato: S.boomSide, jib: S.jibAng, img }; }"""
++async def corri(b, dir, foto):
++    out = {}
++    for a, modo in ((60, ""), (90, ""), (120, ""), (160, ""), (160.5, "farfalla"), (45, "collo")):
++        for s in (1, -1):
++            g = await b.new_page(viewport={"width": 1000, "height": 650}); err = []; g.on("pageerror", lambda e: err.append(str(e))); await g.goto((dir / "index.html").as_uri() + "?prova#collaudo"); await g.wait_for_timeout(200)
++            out[a * s] = await g.evaluate(MISURA, [a * s, foto, modo]); out[a * s]["err"] = err; await g.close()
++    return out
++def giudica(o):
++    p1, p2 = [], []
++    for k, x in o.items():
++        if abs(k) in (45, 160.5): continue
++        if "j" not in x or x["err"]: p1.append((k, x)); continue
++        if x["j"][0] * x["r"][0] + x["j"][1] * x["r"][1] <= 0 or x["clew"][0] * x["lato"] <= 0: p1.append(k)
++    for a in (60, 90, 120, 160):
++        x, y = o[a], o[-a]
++        if "j" not in x or "j" not in y or max(abs(x["j"][0] + y["j"][0]), abs(x["j"][1] - y["j"][1]), abs(x["clew"][0] + y["clew"][0]), abs(x["clew"][1] - y["clew"][1])) > 0.01: p2.append(a)
++    return p1, p2
++def speciali(o):
++    # farfalla: pancia in avanti (y negativa: la prua e' in su); collo: bugna sopravento, pancia sottovento (dal lato del boma)
++    f = [k for k in (160.5, -160.5) if "j" not in o[k] or o[k]["err"] or o[k]["j"][1] >= -0.02 or o[k]["clew"][0] * o[k]["lato"] >= 0]
++    return f + [k for k in (45, -45) if "j" not in o[k] or o[k]["err"] or o[k]["j"][0] * o[k]["lato"] <= 0.02 or o[k]["clew"][0] * o[k]["lato"] >= 0]
++async def main():
++    src = (ROOT / "js/disegno.js").read_text(); assert src.count(GIUSTA) == 1, "la riga e' cambiata: aggiornare il collaudo"
++    foto = "--foto" in sys.argv; ok = True
++    with tempfile.TemporaryDirectory() as t:
++        v = pathlib.Path(t); shutil.copy(ROOT / "index.html", v); shutil.copytree(ROOT / "js", v / "js"); (v / "js/disegno.js").write_text(src.replace(GIUSTA, VECCHIA))
++        async with async_playwright() as p:
++            b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch(); nuovo, vecchio = await asyncio.gather(corri(b, ROOT, foto), corri(b, v, foto))
++            p1, p2 = giudica(nuovo); q1, q2 = giudica(vecchio); print("P1 pancia dalla parte della randa e sottovento:", "OK, 8 casi" if not p1 else f"FALLISCE {p1}"); print("P2 i due bordi sono lo specchio:", "OK, 4 andature" if not p2 else f"FALLISCE {p2}")
++            sinistra = [k for k, x in vecchio.items() if x.get("lato") == -1]; contro = bool(q1) and bool(q2) and all(k in sinistra for k in q1); print("P3 controprova con la 1.4.82:", f"OK, sbagliati {q1}, specchio rotto {q2}" if contro else f"FALLISCE {q1} {q2}")
++            s1, s2 = speciali(nuovo), speciali(vecchio); print("P4 a farfalla e a collo:", "OK, 4 casi" if not s1 else f"FALLISCE {s1} { {k: nuovo[k] for k in s1} }"[:600]); print("P4 controprova con la 1.4.82:", f"OK, sbagliati {s2}" if s2 else "FALLISCE")
++            ok = not p1 and not p2 and contro and not s1 and bool(s2)
++            if foto:
++                g = await b.new_page(viewport={"width": 1240, "height": 900}); h = "<style>body{margin:8px;font:600 18px sans-serif}td{text-align:center}div{width:290px;height:380px;overflow:hidden;position:relative}img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}</style><table>"
++                for nome, o in (("PRIMA", vecchio), ("ORA", nuovo)): h += "<tr>" + "".join(f"<td>{nome}, vele a {'sinistra' if o[k]['lato'] < 0 else 'destra'}, {abs(k)} gradi<div><img src='{o[k]['img']}'></div></td>" for k in (160, -160, 45, -45)) + "</tr>"
++                await g.set_content(h); await g.screenshot(path=sys.argv[sys.argv.index("--foto") + 1])
++            await b.close()
++    print("ESITO:", "OK" if ok else "FALLISCE"); sys.exit(0 if ok else 1)
++asyncio.run(main())
+diff --git a/tests/fisica/virata_poco_vento.js b/tests/fisica/virata_poco_vento.js
+new file mode 100644
+index 0000000..a73c586
+--- /dev/null
++++ b/tests/fisica/virata_poco_vento.js
+@@ -0,0 +1,13 @@
++// I rivali virano anche con 2-3 nodi (1.4.83, voce 222 §15, oss. 205): prima prendevano abbrivio al traverso per sempre. Codice vero del gioco (sperimentale/manovre/manovre.js), 40 s, tre varianti.
++//   V1 2 e 3 nodi, Deriva e Fiocco: il rivale vira 3 volte su 3, entro 20 s; V2 da 4 a 12 nodi vira 3 su 3 e la virata lenta voluta (b.viraPiano) non scatta mai
++//   V3 barca tenuta a forza a 0,4 m/s a 60 gradi dal vento per 60 s: la soglia bassa si accende, ma mai per piu' di 15 s di fila, e fra una volta e l'altra la barca riprova a prendere abbrivio per almeno 3 s (il revisore: nella prima stesura restava accesa 56 s su 60)
++// Uso: node virata_poco_vento.js [cartella del gioco]; esce con 1 se qualcosa non va (la 1.4.82 deve dare V1 e V3 sbagliati)
++const path = require("path"), M = require("../../sperimentale/manovre/manovre.js"), N = M(path.resolve(process.argv[2] || path.join(__dirname, "../.."))), V = { ...M.ELENCO[0], fine: 40 };
++N.corri(M.ELENCO[0], 10, false, "rivale", M.VAR[0], {}); let male = 0; const chk = (ok, t) => { if (!ok) male++; console.log((ok ? "OK   " : "MALE ") + t); };
++N.w(`(() => { const v = aiControl; globalThis.__vp = { n: 0, max: 0, volte: 0, ora: 0, pausa: 0, pausaMin: 99, fermo: 0, t: 0 }; aiControl = (b, dt) => { const q = __vp; if (q.fermo && R.t > 200.02){ b.S.u = .4; b.S.h = norm360(b.S.boomSide > 0 ? 60 : -60); b.S.r = 0; } v(b, dt); q.t += dt;
++  if (b.viraPiano){ q.n++; if (!q.ora){ q.volte++; if (q.volte > 1) q.pausaMin = Math.min(q.pausaMin, q.pausa); } q.ora += dt; q.max = Math.max(q.max, q.ora); q.pausa = 0; } else { q.ora = 0; q.pausa += dt; } }; })()`);
++const azzera = f => Object.assign(globalThis.__vp, { n: 0, max: 0, volte: 0, ora: 0, pausa: 0, pausaMin: 99, fermo: f, t: 0 });
++for (const f of [false, true]){ const nome = f ? "Fiocco" : "Deriva";
++  for (const kn of [2, 3, 4, 6, 8, 12]){ azzera(0); const q = M.VAR.slice(0, 3).map(v => N.corri(V, kn, f, "rivale", v, {})), s = q.map(r => r.fatta); chk(s.every(x => x !== null && x <= 20) && (kn < 4 || !__vp.n), `${kn < 4 ? "V1" : "V2"} ${nome} ${kn} nodi: virate ${s.filter(x => x !== null).length} su 3, secondi ${s.map(x => x === null ? "-" : x.toFixed(1)).join(" ")}, passi con la soglia bassa ${__vp.n}`); }
++  azzera(1); N.corri({ ...V, fine: 60 }, 3, f, "rivale", M.VAR[0], {}); const q = __vp; chk(q.volte >= 2 && q.max <= 15.1 && q.pausaMin >= 3, `V3 ${nome}, barca tenuta ferma ${q.t.toFixed(0)} s: soglia bassa accesa ${q.volte} volte, al piu' ${q.max.toFixed(1)} s di fila, pausa piu' corta ${q.pausaMin === 99 ? "-" : q.pausaMin.toFixed(1)} s`); }
++console.log("ESITO:", male ? "FALLISCE (" + male + ")" : "OK"); process.exitCode = male ? 1 : 0;

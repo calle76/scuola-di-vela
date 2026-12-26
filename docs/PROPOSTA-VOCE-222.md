@@ -279,3 +279,5 @@ Tempo mediano +0,00% a ogni vento. **Limite:** la regola ha cambiato solo 43 reg
 | Arrivati su 1600 | 1597 / 1597 | 1599 / 1600 |
 
 Tempo mediano +0,00% a ogni vento. Contando separate le regate normali (33 / 37) e coi giri (30 / 35) passerebbero tutte e due; la soglia però era scritta «per barca», quindi vale la somma. Le fasce toccano lo zero: come scritto prima, si aggiungono una volta sola i semi 222641-680, solo Fiocco, e vale il totale dei due gruppi.
+
+**Coi semi aggiunti (giri 51992570675 e 51992584116, Fiocco, 222601-680, 640 regate per versione): passa.** Contatti prima del via 147 / 152 (+3,4%; il secondo gruppo da solo 84 / 80), contatti fra rivali 376 / 390 (+3,7%), scuffie in gara 10 / 11, non partiti 352 / 350, boe 28 / 29, arrivati 3197 / 3198 su 3200. Tutte le soglie passano per le due barche: la patch corretta va nella 1.4.83.
