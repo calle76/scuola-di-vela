@@ -17,6 +17,7 @@
       sailorMass: 130,  // kg, la parte del peso che si sporge (ipotesi nostra) ...
       hikeArm: 1.69,    // m, ... con questo braccio: 130 · 9,81 · 1,69 = 2155 N·m, i 220 kgf·m col trapezio di F4 fig. 4 (il prodiere al trapezio, automatico)
       luffA0: 12,       // gradi di vento apparente sotto cui le vele si sgonfiano: F212 da' spinta positiva gia' a 20 gradi (0,19; -0,04 a 10). La Deriva: 22
+      a1: 12,           // gradi di vento apparente da cui la randa comincia a portare (tutta da a1 + V84.w1 = 19): prima valeva quello della Deriva, 19, e a 20 gradi la randa era quasi spenta (forza di lato 0,43; F212 1,25). Voce 219 §18
       rollI: 450,       // kg·m², inerzia di rollio: quella della Deriva in proporzione alla massa (ipotesi nostra)
       rollDamp: 900,    // smorzamento del rollio: quello della Deriva in proporzione all'inerzia, 520 · 450 / 260 (ipotesi nostra). 1.4.51: prima era rimasto 520
       hikeIn: 0.45,     // s, il peso rientra in fretta quando le vele si svuotano (in virata); per uscire resta 0,9 come la Deriva. Ipotesi nostra, 1.4.51 (oss. 173)
@@ -64,15 +65,15 @@
     const LU = F.JL[F.JL.length - 1], DU = F.JD[F.JD.length - 1], CNu = Math.hypot(LU, DU), x = Math.min(a, 90), CN = CNu + (F.CN90 - CNu) * (x - aU) / (90 - aU);
     return [CN * Math.cos(x * D2R), CN * Math.sin(x * D2R)]; }
   /* ombra della randa sul fiocco: comincia a 135 gradi apparenti come in ORC §5.6.2 e copre tutto il fiocco da 150 (ipotesi nostra: su una deriva il fiocco
-     sta tutto nella scia della randa aperta; F214 a 160 gradi: col fiocco dallo stesso lato spinge la sola randa). Con la forma di ORC fino a 180 la farfalla guadagnava il 2,5% */
+     sta tutto nella scia della randa aperta. L'ultima misura con randa e fiocco dallo stesso lato, F214 fig. 10, e' a 135 gradi e li' spinge gia' circa quanto la sola randa: un punto solo). Con la forma di ORC fino a 180 la farfalla guadagnava il 2,5% */
   const fiOmbra = A => A <= 135 ? 1 : Math.max(0, 1 - (A - 135) / 15);
   function fioccoNormale(S, C, A, aws, ch, lf){
     const F = FIOCCO, qj = 0.5 * BOAT.rho * F.area * aws * aws * ch;
     S.farfallaOn = !!(S.farfalla && A > (S.farfallaOn ? 145 : 150)); /* 1.4.56 (oss. 179): torna dall'altro lato sotto 145, ipotesi nostra; con un angolo solo saltava a ogni istante (misurato: bastano 148) */
-    if (S.farfallaOn){ S.jibAng = 90; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
-    const ang = Math.min(F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), Math.max(0, A - 2));
-    S.jibAng = ang;
-    const [cl, cd] = fiCurva(A - ang), o = fiOmbra(A);
+    if (S.farfallaOn){ S.jibAng = 90; S.jibSbatte = false; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
+    const sc = F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), ang = Math.min(sc, Math.max(0, A - 2)); /* 1.4.81 (voce 219 §27): il fiocco si disegna al piu' a 2 gradi dal vento, ma se la scotta lo lascerebbe andare oltre sbatte e non porta (fino a 1.4.80 portava ancora meta' della forza) */
+    S.jibAng = ang; S.jibSbatte = sc > A; /* js/disegno.js: la scotta lo lascia andare oltre il vento */
+    const sb = Math.max(0, Math.min(1, (sc - A) / 5)), [cl, cd0] = fiCurva(Math.min(A - ang, A - sc)), cd = cd0 * (1 - sb) + 0.1 * sb, o = fiOmbra(A);
     return { L: qj * cl * lf * o, D: qj * (cd * lf + 0.1 * (1 - lf)) * o }; // vento troppo stretto: il fiocco sbatte come la randa (stesso lf); 0,1 ipotesi nostra
   }
   /* 1.4.53: le due vele insieme: fiocco, piu' la forza di lato che manca (in proporzione alla spinta che le vele danno davvero: lascate o troppo cazzate ne danno meno), per la quota S.pot */
@@ -85,7 +86,7 @@
     const J = fioccoNormale(S, C, A, aws, ch, lf); if (!nc) return J;
     /* a collo il fiocco sbatterebbe (0,1 di resistenza, come sopra), piu' la differenza misurata in F216; fra 60 e 90 gradi torna poco a poco quello normale */
     const K = FIOCCO.K, qa = 0.5 * BOAT.rho * aws * aws * ch, qs = qa * K.S, a = A * D2R, X = (fiInterp(A, K.A, K.X) - K.kX * Math.sin(Math.max(0, A - 20) * D2R)) * qs, Y = fiInterp(A, K.A, K.Y) * qs;
-    if (S.collo) S.jibAng = 25; S.colloN = nc * fiInterp(A, K.A, K.N) * qs * K.L;
+    if (S.collo){ S.jibAng = 25; S.jibSbatte = false; } S.colloN = nc * fiInterp(A, K.A, K.N) * qs * K.L;
     return { L: nc * (Y * Math.cos(a) + X * Math.sin(a)) + (1 - nc) * J.L, D: nc * (Y * Math.sin(a) - X * Math.cos(a) + 0.1 * qa * FIOCCO.area) + (1 - nc) * J.D };
   }
   /* il fiocco automatico (aiuto): la scotta che porta l'incidenza a FIOCCO.incAuto */

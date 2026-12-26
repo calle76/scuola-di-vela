@@ -158,7 +158,7 @@ function stallo219(al){ if (al <= 110) return [tab84(STALLO, al, 1), tab84(STALL
    conviene lascare: i 3 gradi in piu' spariscono fra S.flat 1 e 0,8. 45, 60 e 0,8 sono scelte nostre (sperimentale/voce-219/incidenza_passaggio.txt e incidenza_limite.txt) */
 const incRanda = (A, S) => 17 + 3 * Math.min(1, Math.max(0, (A - 45) / 15)) * (S.fiocco && S.flat !== undefined ? Math.min(1, Math.max(0, (S.flat - 0.8) / 0.2)) : 1), bomaAuto = (A, S) => Math.max(BOAT.minBoom, A - incRanda(A, S));
 function vela84(al, A, lf, fl, tw){ const V = V84, k0 = V.k0, t = liscio84((A - V.b1) / (V.b2 - V.b1)), r = Math.max(0, Math.min(1, (al - V.a0) / V.w)), be = Math.min(28, al + 7);
-  const cl1 = (al <= 19 ? tab84(V.orc, be, 1) : CL(al) * 1.347 / 1.35) * r * fl * liscio84((A - V.a1) / V.w1);
+  const cl1 = (al <= 19 ? tab84(V.orc, be, 1) : CL(al) * 1.347 / 1.35) * r * fl * liscio84((A - (BOAT.a1 || V.a1)) / V.w1);
   const cd1 = (al <= 19 ? tab84(V.orc, be, 2) : 0.033 + 1.15 * (Math.sin(al * D2R) ** 2 - Math.sin(19 * D2R) ** 2)) + V.par + cl1 * cl1 * ((1 + 8 * tw * tw) * V.ki + 0.005);
   const cd0 = CD(al) * k0 + (V.cdn - CD(90) * k0) * liscio84((al - 60) / 30), sb = al < 6 ? (V.fg + (0.2 * k0 - V.fg) * t) * (1 - al / 6) : 0;
   let cl2 = CL(al) * lf * k0, cd2 = cd0; /* 1.3.65 (voce 93): fra lo stallo e 90 gradi la forza normale non scende sotto cdn per la forma della piastra (cnPiastra) */

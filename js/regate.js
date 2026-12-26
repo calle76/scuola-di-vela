@@ -165,12 +165,12 @@
     aggressiva: "aggressiva di carattere, ma per ora parte come una normale" }; // 1.2.35: la scheda dei rivali (osservazione di Ale del 14 nov); 1.4.15 (voce 167 A): nel torneo l'aggressiva non punta più nessuno
 
   /* F2.2 (sperimentale/fiocco-f2/guida_bolina.js: la guida dei rivali sulle due barche a vento fermo). FIOCCO_UP: di bolina l'angolo migliore e' in media 2 gradi piu' largo (6-14 nodi).
-     FIOCCO_FERMA: angolo dal vento per aspettare fermi; a 45-55 gradi, quelli della Deriva, col fiocco mollato la barca va ancora a 1-2 nodi. FIOCCO_PIANTA: la barca a due riparte
+     Dalla 1.4.81 si aspetta fermi agli stessi angoli della Deriva (prima FIOCCO_FERMA, 35 gradi: il fiocco mollato portava ancora e a 45-55 la barca andava a 1-2 nodi, voce 219 §27-28). FIOCCO_PIANTA: la barca a due riparte
      da piu' stretta, la regola «piantata» comincia 10 gradi prima, quanto la differenza fra i due angoli morti (22 e 12) */
   /* FIOCCO_CEDE: nodi sopra i quali, prima del via, si cede anche mentre si scivola a vele mollate (la barca a due scivola per 20-40 m, la Deriva per 10). FIOCCO_PIANO: nodi
      oltre i quali in avvicinamento si molla la randa. Ipotesi nostre, scelte fra cinque varianti sui semi 1-30: contatti prima del via in 150 regate 63 -> 18 (Deriva 37) */
   let FIOCCO_CEDE = 1.5, FIOCCO_PIANO = 4;
-  const FIOCCO_UP = 2, FIOCCO_FERMA = 35, FIOCCO_PIANTA = 10, FIOCCO_ABBRIVO = 40; /* m dalla linea entro cui si simula dove ci si ferma (Deriva 20): arriva piu' veloce e scivola di piu' */
+  const FIOCCO_UP = 2, FIOCCO_PIANTA = 10, FIOCCO_ABBRIVO = 40; /* m dalla linea entro cui si simula dove ci si ferma (Deriva 20): arriva piu' veloce e scivola di piu' */
   function aiParams(level){
     const r = () => Math.random();
     return level === "esperti"
@@ -547,7 +547,7 @@
     if (!f || f.o !== o) b.fr114 = { o, fino: R.t + k114("T_ISTERESI", b), d };
     else { if (R.t > f.fino && d > f.d + 0.2){ b.fr114 = null; return null; } f.d = Math.max(f.d, d); }
     b.poggia114 = Math.abs(s.u) * 1.944 < 0.6; if (b.poggia114) return twd + HOLD_S * 80;
-    return twd - side * (R.fiocco ? FIOCCO_FERMA : 45);
+    return twd - side * 45;
   }
   const rP114 = (b, s, twd, yW) => { const [qx, qy] = fromWF(b.waitX, yW); return norm180(bearingTo(s, { x: qx, y: qy }) - twd); }; /* voce 114 passo 2: gradi dal vento del punto d'attesa vicino alla linea */
   function aiControl(b, dt){
@@ -613,7 +613,7 @@
     const rel = norm180(brg - twd);
     b.boardT += dt;
     const marcava = b.marcaOn; b.marcaOn = false; /* 1.3.50: marcatura */
-    if (hold){ desired = twd + (pre ? HOLD_S * b.holdA : R.fiocco ? FIOCCO_FERMA : 62); } // in attesa: quasi di bolina con la vela che sbatte, la barca resta quasi ferma
+    if (hold){ desired = twd + (pre ? HOLD_S * b.holdA : 62); } // in attesa: quasi di bolina con la vela che sbatte, la barca resta quasi ferma
     else if (pre){ desired = b.preDesired; }
     else if (Math.abs(rel) < ai.up + (LAY_MARG === null || b.leg < 1 ? 0 : layLee(w.tws, ai.up) + LAY_MARG)){ // solo dopo il via: l'avvicinamento alla linea resta com'era // bolina: bordi alternati (1.2.23: fino alla layline col proprio scarroccio)
       const near = Math.hypot(dest.x - s.x, dest.y - s.y) < 30;
@@ -680,7 +680,7 @@
     // la prua desiderata non deve mai finire nell'angolo morto (tranne durante una virata voluta)
     const dTwa = norm180(twd - desired);
     const wantsTack = !hold && Math.abs(rel) < ai.up && sgn(dTwa) !== side;
-    if (gm === null && !wantsTack && Math.abs(dTwa) < (R.fiocco && (hold || b.ferma114) ? FIOCCO_FERMA : ai.up - 2)) desired = twd - (sgn(dTwa) || side) * (ai.up - 2);
+    if (gm === null && !wantsTack && Math.abs(dTwa) < ai.up - 2) desired = twd - (sgn(dTwa) || side) * (ai.up - 2);
     // se per arrivare alla rotta voluta bisogna attraversare il vento e manca velocità: prima poggia e prendi abbrivio
     const turn = norm180(desired - s.h), toWind = norm180(twd - s.h);
     // (vale solo prima di iniziare: a virata in corso la velocità cala per forza, e non va interrotta)
@@ -1159,7 +1159,7 @@
     return toWF(s.x, s.y)[1];
   }
   // prua d'attesa rispetto al vento, a y metri dalla linea: a 55° arretra appena senza scivolare di lato, a 45° arretra di più (misure in docs/archivio/PROPOSTA-PARTENZE.md §2)
-  function holdAngle(y){ return R.fiocco ? FIOCCO_FERMA : y < 0.5 * LB ? 45 : 55; }
+  function holdAngle(y){ return y < 0.5 * LB ? 45 : 55; }
 
   // 1.0.16: secondi per tagliare la linea partendo adesso (cazza e va verso la prua d), con lo stesso step(); null se non ci arriva entro tMax
   function startTime(b, d, w, tMax){

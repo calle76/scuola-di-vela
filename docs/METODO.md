@@ -556,3 +556,8 @@ Il passo A riusava lo strumento della 210 col suo valore predefinito (60 s di pr
 - **Lo sbandamento si legge col segno** (1.4.80, 26 dic): in uscita di virata la barca pende ancora dal lato vecchio; col valore assoluto la regola si spegneva dopo un secondo. L'ha trovato il revisore, non le mie misure.
 - **Un caso noto che peggiora si misura su semi mai guardati, con e senza la modifica, e con la regola scritta prima** (1.4.80): «11,7% di anticipi» su 60 partenze era 4,6% su 240. Un rosso si spiega col caso preciso (registro del Coach, voci della giuria) prima di toccare il collaudo.
 - **Sul PC di Ale al più 4 processi, e i collaudi a orologio vero da soli** (25 dic): con 5 insieme 71 °C e più lento; `pannello` falliva solo in compagnia. **Due giri GitHub con la stessa patch e lo stesso `solo` si annullano** (cambiare una parola in `solo`).
+- **Una raffica di prova sale in 3 secondi, non di colpo** (voce 219 V8, 26 dic): col gradino il picco di sbandamento arrivava prima di ogni reazione e la misura non diceva niente.
+- **Prima di usare un punto letto da un grafico si legge la legenda dei simboli** (V7): l'1,03 «del fiocco» era dello spinnaker.
+- **Tolto un difetto, si cercano le costanti nate per aggirarlo** (V15, trovato dal revisore): l'angolo d'attesa dei rivali del Fiocco compensava il fiocco che spingeva da mollato.
+- **Un numero che somiglia alla fonte non basta: la fonte deve parlare dello stesso caso** (V15): «senza fiocco» non è «fiocco che sbatte», e la somiglianza ha nascosto il difetto due giorni.
+- **Per provare una copia del gioco, copie vere e non collegamenti** (26 dic): un collegamento a `sperimentale/` faceva leggere il gioco del repository. **E una misura per volta:** due insieme, PC a 92 °C.

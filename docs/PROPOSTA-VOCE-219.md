@@ -337,9 +337,9 @@ Si prende la prima riga aperta; una versione per ogni cambio della barca o della
 | # | Cosa | Stato |
 |---|---|---|
 | V1 | Randa di rivali e scotta automatica 3° troppo aperta | automatica nella 1.4.76; rivali: provato, non serve (§16) |
-| V2 | Randa del Fiocco spenta fra 19 e 26° apparenti invece di 12-19 (F212) | **in regata passa (§26, 26 dic)**; una casella della mappa peggiora a 20 nodi; entra con la prossima versione del Fiocco |
+| V2 | Randa del Fiocco spenta fra 19 e 26° apparenti invece di 12-19 (F212) | **nel gioco nella 1.4.81 (§26-28)**; una casella della mappa peggiora a 20 nodi |
 | V3 | Vicino all'angolo morto la vela si spegne di colpo (0,37 in un grado a 24°) | **chiusa senza cambiare (§28):** nessuna fonte per la Deriva; nel Fiocco cambia con V2 |
-| V4 | Vela tutta mollata al traverso: spinge 0,12 | Deriva: resta 0,12, semplificazione dichiarata. Fiocco: **difetto trovato, V15 (§27)**, in misura |
+| V4 | Vela tutta mollata al traverso: spinge 0,12 | Deriva: resta 0,12, semplificazione dichiarata. Fiocco: **difetto trovato e corretto, V15, 1.4.81 (§27-28)**; al traverso solo ridotto |
 | V5 | Deriva a 22 nodi e 75°: scuffia col boma a 29°; fiocco automatico a 22 nodi e 60° (6,9%) | **chiusa (§28):** la Deriva non scuffia più col boma migliore; fiocco automatico giusto fino a 20 nodi, a 22 perde l'8-11% |
 | V6 | Fiocco regolato male: quanto rallenta; a 45° e 16 nodi il fiocco a 80° va 0,15 nodi più forte dell'automatico | **chiusa (§28):** misurata, nessuna fonte diretta |
 | V7 | Poppa: fonte di J3 (randa e fiocco dallo stesso lato, 1,03); Fiocco più lento della Deriva | **chiusa (§28):** l'1,03 era un punto dello spinnaker |

@@ -6,6 +6,21 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.81 — Nel Fiocco il fiocco mollato non spinge più (voce 219, 26 dicembre 2026)
+
+Cambiano **la barca del Fiocco** e i suoi rivali. La Deriva e la giuria restano identiche. Proposta, soglie ed esiti: `docs/PROPOSTA-VOCE-219.md` §25-28.
+
+- **Il fiocco mollato spingeva ancora:** il suo angolo si fermava a 2 gradi dal vento, dove la vela porta già. Ora la forza segue la scotta: oltre il vento la vela sbatte e fa solo resistenza. A vele mollate, 60 gradi dal vento e 10 nodi, dopo un minuto la barca va a 0 nodi invece di 2,1. Di bolina il fiocco mollato costa il 18, 9 e 10% di velocità a 6, 10 e 14 nodi (prima 7, 4 e 2%): nessuna fonte per questi numeri. Al traverso l'errore è solo ridotto (3,3 → 2,3 nodi a 10 nodi), perché il fiocco non si apre oltre 80 gradi.
+- **Si vede:** il fiocco mollato ora sbatte anche nel disegno.
+- **La randa del Fiocco porta un po' più vicino al vento** (da 12 gradi apparenti; F212).
+- **I rivali del Fiocco aspettano il via** agli stessi angoli della Deriva: l'angolo più stretto di prima serviva solo a compensare quel difetto.
+- **Esito** (Fiocco, 320 regate, 6 barche, 6-18 nodi, metà coi giri, semi 222401-440): scuffie in gara 1 → 2, contatti fra rivali 208 → 180 (−13,5%, fascia da −34 a +14%), prima del via 66 → 50, non partiti a 30 s 174 → 141, boe sbagliate 16 → 15, arrivati 1600 → 1599, tempo d'arrivo +0,08%. Le fasce comprendono lo zero: si può dire che non peggiora, non che migliora. **Non misurato con 24 barche.**
+- **Una condizione scritta prima non è passata:** nella mappa delle manovre la virata del giocatore con raffica a 20 nodi passa da «bene» a «difficile» (circa 4 gradi di sbandamento in più a 18-20 nodi, 0 scuffie su 54 prove). Entra lo stesso, per scelta dichiarata.
+- **Tabelle dei rivali del Fiocco non rifatte** (rotta sotto i 40 gradi, frenata): la frenata vera ora è più forte di quella prevista, dalla parte prudente.
+- **Fuori:** le mani del giocatore ai rivali del Fiocco (contatti +6,2%, limite 5%).
+- Collaudi: giro completo 51957260548 con la patch, un solo rosso, il confronto al bit del Fiocco qui sotto. `fiocco_banco` e `fiocco_sbandamento` non sono arrivati in fondo nel tempo dato; quello che hanno stampato passa come prima (`fiocco_banco` G1 non passava già).
+- cambia al bit rispetto alla v1.4.80: allenamento_flotta
+
 ## 1.4.80 — Nella Deriva i rivali hanno le mani del giocatore (voce 219, 25 dicembre 2026)
 
 Cambiano **i rivali della Deriva**. Il Fiocco, la barca del giocatore e la giuria restano identici. Proposta, soglie ed esito: `docs/PROPOSTA-VOCE-219.md` §24. Fonti: F243-F247 (consigli di pratica: i numeri sono ipotesi nostre).
