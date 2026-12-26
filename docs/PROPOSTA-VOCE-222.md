@@ -332,3 +332,97 @@ Patch `sperimentale/voce-222/giri-piano.patch`: `GIRO_AI_FERMA` da 0,6 a 0,3 m/s
 **Altri rilievi:** `giri_poco_vento.js` non era in nessuna lista, aggiunto. Da ferma, il rivale vira in 37-49 s con 2-3 nodi e in 25-38 con 4: il pilota, che non prende abbrivio, con 2-3 nodi non ci riesce mai; si lascia così. Il primo revisore ha visto, a 25 nodi nei giri, 3 casi su 72 passare da «mai finito» a scuffia; il secondo, con altre 72 prove, nessuna differenza: non confermato.
 
 **Mappa, giri di penalità:** sotto i 4 nodi la prova dura 90 s invece di 60: con 2 nodi i giri finiscono in 64-73 s e la casella restava «non riesce» solo per il tempo.
+
+## 21. Proposta: i due dubbi del Fiocco (26 dicembre 2026, da approvare; gioco non toccato)
+
+Due correzioni separate, una per volta: prima l'equipaggio, poi le mani. La Deriva non cambia in nessuna delle due.
+
+### A. L'equipaggio in virata
+
+**Che cosa succede** (`peso_virata.js`, 9 prove per vento, `peso_virata.txt`). Peso: 1 tutto fuori sul bordo vecchio, 0 al centro, −0,5 mezzo fuori dall'altra parte. Sbandamento: + verso il lato sottovento vecchio, − dall'altra parte. Pilota:
+
+| nodi | parte prima del vento | peso all'inizio | peso quando passa il vento | sbandamento massimo |
+|---|---|---|---|---|
+| 5 | 0,75 s | 0,19 | −0,23 | +20° |
+| 6 | 0,63 s | 0,28 | **−0,50** | **+23°** |
+| 8 | 0,50 s | 0,48 | −0,50 | +17° |
+| 10 | 0,43 s | 0,69 | −0,50 | −14° |
+| 12 | 0,37 s | 0,95 | −0,23 | −15° |
+| 16 | 0,33 s | 1,00 | −0,03 | −22° |
+| 20 | 0,30 s | 1,00 | +0,09 | −28° |
+
+I rivali uguale: +22° a 5 nodi, −13° a 12.
+
+**Rettifica al §18.1.** Il solo tempo non basta a spiegarlo: con poco vento i due sono già quasi al centro, eppure il codice li sposta lo stesso fino a mezzo peso oltre. Partendo a 6 nodi 0,33 s prima, come a 14, arriverebbero comunque a −0,5. **Controprova su una copia:** senza la partenza anticipata a 6 nodi si resta entro 7°. Toglierla del tutto però non si può: serve contro le scuffie in raffica (voce 200).
+
+**Fonte sul lato:** F109 (misure in acqua, Laser) descrive la virata rollata: un po' di sbandamento sottovento all'inizio, poi la barca si inclina molto, oltre 60° con poco vento, **dal lato opposto** a quello del gioco. È una barca singola e lì il rollio è voluto: dice il verso, non quanto. Quando debba partire un equipaggio di due non lo dice nessuna fonte che abbiamo.
+
+**Modello più semplice, nessuna costante nuova:** l'equipaggio parte in tempo per essere **al centro quando passa il vento**, e lì aspetta. Il tempo che gli serve lo dà il numero che c'è già (`passaPeso`, 0,8 s da un bordo all'altro): da tutto fuori 0,4 s, a 6 nodi 0,11 s. Parte quando «angolo dal vento diviso velocità di rotazione» scende sotto quel tempo, e mai prima dei 12° di oggi. Sparisce il «mezzo peso oltre». `passaU` e `passaR` restano per prudenza: con la regola nuova i casi per cui erano nati non scuffiano più neanche senza (revisore).
+**Dal vento di 14 nodi in su mi aspetto quasi niente di diverso:** lì il limite dei 12° arriva prima.
+
+| # | Passa se | Oggi |
+|---|---|---|
+| E1 | a 5, 6, 7 e 8 nodi, pilota e rivali, lo sbandamento massimo di ogni prova è al più 12° | fino a 23° |
+| E2 | a 10-20 nodi sbandamento massimo (mediana) entro 3° da oggi | 14-15° a 10-12 |
+| E3 | scuffie nelle cinque griglie S1-S5: in nessuna più di oggi | 0, 6, 0, 1, 17: 24 su 6480 |
+| E4 | H1, H8, H9, G3 20 su 20, K2-K4: passano. Le controprove di H8 e H9 si fanno con la regola vecchia, e devono ancora scuffiare | passano; controprove 16 e 28 scuffie |
+| E5 | tempo di virata entro 0,2 s, velocità minima entro 0,3 nodi, a ogni vento da 5 a 20 | 3,4 s e 2,4 nodi a 6 |
+| E6 | virate di F4: velocità rimasta entro 2 punti da oggi, ognuna | 54 / 57 / 49%, media 53: V1 **non passa già oggi** (alla 1.4.62 50 / 55 / 46) |
+| E7 | Deriva identica; tabella della rotta del Fiocco identica | — |
+| E8 | mappa: nessun voto peggiore fino a 20 nodi | — |
+| E9 | regate, Fiocco, 6-10-14-18 nodi, normali e coi giri, semi nuovi 222901-940, 320 per versione: scuffie in gara al più +8, boe sbagliate al più +8, contatti fra rivali al più +10%, arrivati al più −3, tempo entro 0,5% in tutto e 1% a ogni vento (soglie del 219 §26) | — |
+
+E9: una sola aggiunta (222941-980, vale il totale), solo se non passano i soli contatti e la fascia tocca lo zero. Anche se l'effetto vero fosse zero, E9 boccerebbe per caso circa una volta su cinque.
+
+**Soglie cambiate dopo aver visto dei numeri, e perché.** Il revisore ha provato A su una copia. Due mie soglie erano sbagliate: E3 chiedeva zero scuffie quando oggi sono 24, ed E6 usava i numeri della 1.4.62. Le ho rifatte come «non peggio di oggi». E2 è stata stretta (20° era troppo largo), E4 precisata.
+**Quindi il banco di A è già visto, non è più una prova:** sbandamento massimo a 6 nodi da 23 a 7° (pilota) e da 18 a 6° (rivali), caso peggiore fra 5 e 8 nodi 9,4°; dai 14 nodi in su uguale; griglie identiche a oggi; tempi e velocità minima entro 0,1; G3 e K2-K4 passano; mappa delle virate senza voti cambiati. **Restano da vedere davvero E7, il resto di E8 e soprattutto E9.**
+Togliere del tutto l'anticipo, invece, porta le scuffie nelle griglie da 24 a 129: serve, e A lo conserva.
+
+### B. Le mani dei rivali del Fiocco
+
+**Oggi:** strambata controllata, il boma passa dopo 1,2 s (rivali) e 2,9 s (pilota) a 12 nodi; Deriva 2,7 e 2,9. Il giocatore muove la scotta a 0,27 della corsa al secondo, i rivali del Fiocco coprono il triplo al secondo di quello che manca.
+
+**Non è la prima volta.** Le mani lente nel Fiocco non sono passate due volte, sempre per i contatti fra rivali: 338 → 387 (+14,5%) e 208 → 221 (+6,2%, limite 5%). Per regola la voce è chiusa: riaprirla vuole un fatto nuovo.
+
+**Fatto nuovo 1: la frenata si allungava per colpa del fiocco, non della randa** (`frena_mani.js`, `frena_mani.txt`). Nel codice il fiocco dei rivali si molla solo quando la randa è già aperta oltre 0,9. Con le mani lente vuol dire 3 s dopo, e intanto tira. Metri per scendere sotto 1,2 m/s, di bolina (45°):
+
+| nodi | oggi | B, mani lente come provate | **D, fiocco lento ma mollato insieme alla randa** |
+|---|---|---|---|
+| 6 | 8,0 | 10,5 | 8,7 |
+| 10 | 10,6 | 14,4 | 11,5 |
+| 14 | 10,4 | 15,3 | 11,4 |
+| 18 | 9,4 | 14,8 | 10,1 |
+
+A 60° è uguale nel verso (14 nodi: 16,1, 21,3 e 17,3 m). D usa per il fiocco la stessa velocità dei tasti E e D del giocatore. Il banco prova solo la frenata a rotta tenuta, non la ripartenza.
+
+**Fatto nuovo 2: la spiegazione scritta nel 219 §28 era sbagliata.** Lì si dava la colpa anche alle tabelle di frenata vecchie (`FR_TAB`, `FR_T`). Quelle le usa solo la guida «guardano tutte», che in quelle misure era spenta: non c'entravano. **Che la frenata lunga sia la causa dei contatti resta un'ipotesi.**
+
+**Modello più semplice, nessuna costante nuova:** `muoviScotta` vale anche per il Fiocco (0,27 al secondo), con la mollata in uscita di virata già usata dalla Deriva; quando la scotta **voluta** supera 0,9 il fiocco comincia ad aprirsi subito, a 0,27 al secondo, senza aspettare la randa. Sono gli stessi casi di oggi (attesa, barca piantata, frenate, forte sbandamento): cambia solo che si guarda la scotta voluta e non quella raggiunta. Quando il rivale smette di mollare, il fiocco torna subito automatico, come oggi. Vale anche nelle previsioni (`startTime`, `glideY` e le due a turno), se no i rivali contano su frenate che non fanno; `fantasmi.js` copia già tutta la gara.
+
+| # | Passa se |
+|---|---|
+| M1 | strambata controllata a 6-18 nodi: il boma passa entro 0,5 s dal pilota |
+| M2 | mappa: nessuna scuffia nuova fino a 20 nodi; gli altri voti peggiori si riportano |
+| M3 | regate: scuffie in gara al più +25% o +8 casi; boe sbagliate al più +5; arrivati entro 1%; tempo entro 2%; strambate a vela aperta sotto il 2% (soglie del 219 §24) |
+| M4 | **contatti fra rivali: numero al più +5%, e fascia del 95% tutta sotto +20%** (la seconda condizione aggiunge poco: decide il numero) |
+| M5 | contatti prima del via al più +10% o +8 casi; non partiti a 30 s al più +10% o +8 |
+| M6 | 24 barche con «guardano tutte»: contatti al più +10%, arrivati entro 1% |
+
+**Misura M3-M5:** Fiocco, stessi venti, normali e coi giri, contro la versione che esce da A, semi nuovi 223001-160: **1280 regate per versione**, quattro volte l'ultima. Con 320 la fascia era larga da −15 a +36%: non distingueva un +5% da niente. Con 1280 mi aspetto circa ±14. **Nessuna aggiunta di semi.** Anche se il vero effetto fosse zero, M4 boccerebbe per caso circa una volta su quattro: lo so prima e lo accetto.
+**M6:** 40 regate a coppie, semi 223201-240. Qui le tabelle di frenata si usano davvero e con D la frenata di bolina è circa 1 m più lunga: prima della misura si rifanno col banco, stesso metodo. Se passa tutto tranne M6, le mani lente entrano solo con la guida normale.
+**Se M4 non passa, le mani restano come oggi e si chiude:** la differenza si scrive fra le semplificazioni.
+
+### Rischi
+
+- **A cambia la barca anche per il giocatore**, solo in virata e soprattutto sotto i 12 nodi.
+- **D rende il fiocco dei rivali un numero con memoria:** nelle previsioni oggi si ricalcola a ogni passo, va copiato in tutte. Dimenticarne una non dà errore: serve un controllo apposta.
+- Il fiocco automatico, dei rivali e del giocatore, resta istantaneo quando si ricazza: non è tutta parità.
+- Controlli al bit dei rivali del Fiocco da spostare alla versione nuova, una volta per correzione.
+
+### Revisione (26 dicembre 2026, agente a contesto pulito)
+
+Due errori gravi, tutti e due nelle soglie di A (E3; E4 ed E6): corretti, e i numeri di oggi ricontrollati da me (griglie e `freno.js oggi`). Punti medi e piccoli su B, M6 e bocciature per caso: applicati. Confermati: numeri delle tabelle, segno dello sbandamento, uso di F109, `FR_TAB` estraneo alle misure della 219. Il testo corretto non è stato rivisto una seconda volta.
+
+### Che cosa serve da Ale
+
+Il via ad A e a B. Si fanno in quest'ordine, due versioni separate.

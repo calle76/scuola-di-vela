@@ -1,0 +1,64 @@
+ 6 nodi  45 gradi | oggi                                   | da 2.01 m/s, persi in 3 s 0.54 | fiocco tutto mollato a 0.7 s | sotto 1,2 m/s dopo 5.1 s, 8.0 m
+ 6 nodi  45 gradi | B: mani lente, fiocco dopo la randa    | da 2.01 m/s, persi in 3 s 0.34 | fiocco tutto mollato a 3.3 s | sotto 1,2 m/s dopo 6.5 s, 10.5 m
+ 6 nodi  45 gradi | C: mani lente, fiocco mollato subito   | da 2.01 m/s, persi in 3 s 0.52 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo 5.3 s, 8.3 m
+ 6 nodi  45 gradi | D: mani lente, fiocco lento insieme    | da 2.01 m/s, persi in 3 s 0.48 | fiocco tutto mollato a 3.6 s | sotto 1,2 m/s dopo 5.5 s, 8.7 m
+ 6 nodi  60 gradi | oggi                                   | da 2.40 m/s, persi in 3 s 0.68 | fiocco tutto mollato a 0.7 s | sotto 1,2 m/s dopo 7.1 s, 12.0 m
+ 6 nodi  60 gradi | B: mani lente, fiocco dopo la randa    | da 2.40 m/s, persi in 3 s 0.43 | fiocco tutto mollato a 3.0 s | sotto 1,2 m/s dopo 8.3 s, 14.8 m
+ 6 nodi  60 gradi | C: mani lente, fiocco mollato subito   | da 2.40 m/s, persi in 3 s 0.66 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo 7.2 s, 12.3 m
+ 6 nodi  60 gradi | D: mani lente, fiocco lento insieme    | da 2.40 m/s, persi in 3 s 0.62 | fiocco tutto mollato a 3.3 s | sotto 1,2 m/s dopo 7.4 s, 12.8 m
+ 6 nodi  90 gradi | oggi                                   | da 2.48 m/s, persi in 3 s 0.65 | fiocco tutto mollato a 0.6 s | sotto 1,2 m/s dopo 9.5 s, 16.1 m
+ 6 nodi  90 gradi | B: mani lente, fiocco dopo la randa    | da 2.48 m/s, persi in 3 s 0.48 | fiocco tutto mollato a 2.1 s | sotto 1,2 m/s dopo 10.4 s, 18.2 m
+ 6 nodi  90 gradi | C: mani lente, fiocco mollato subito   | da 2.48 m/s, persi in 3 s 0.63 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo 9.6 s, 16.2 m
+ 6 nodi  90 gradi | D: mani lente, fiocco lento insieme    | da 2.48 m/s, persi in 3 s 0.60 | fiocco tutto mollato a 2.4 s | sotto 1,2 m/s dopo 9.8 s, 16.8 m
+ 6 nodi 120 gradi | oggi                                   | da 2.11 m/s, persi in 3 s 0.36 | fiocco tutto mollato a 0.4 s | sotto 1,2 m/s dopo mai in 20 s
+ 6 nodi 120 gradi | B: mani lente, fiocco dopo la randa    | da 2.11 m/s, persi in 3 s 0.33 | fiocco tutto mollato a 0.8 s | sotto 1,2 m/s dopo mai in 20 s
+ 6 nodi 120 gradi | C: mani lente, fiocco mollato subito   | da 2.11 m/s, persi in 3 s 0.36 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo mai in 20 s
+ 6 nodi 120 gradi | D: mani lente, fiocco lento insieme    | da 2.11 m/s, persi in 3 s 0.34 | fiocco tutto mollato a 1.0 s | sotto 1,2 m/s dopo mai in 20 s
+10 nodi  45 gradi | oggi                                   | da 2.77 m/s, persi in 3 s 1.04 | fiocco tutto mollato a 0.7 s | sotto 1,2 m/s dopo 5.7 s, 10.6 m
+10 nodi  45 gradi | B: mani lente, fiocco dopo la randa    | da 2.77 m/s, persi in 3 s 0.62 | fiocco tutto mollato a 3.2 s | sotto 1,2 m/s dopo 7.3 s, 14.4 m
+10 nodi  45 gradi | C: mani lente, fiocco mollato subito   | da 2.77 m/s, persi in 3 s 1.01 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo 5.8 s, 11.0 m
+10 nodi  45 gradi | D: mani lente, fiocco lento insieme    | da 2.77 m/s, persi in 3 s 0.96 | fiocco tutto mollato a 3.5 s | sotto 1,2 m/s dopo 6.0 s, 11.5 m
+10 nodi  60 gradi | oggi                                   | da 3.25 m/s, persi in 3 s 1.29 | fiocco tutto mollato a 0.7 s | sotto 1,2 m/s dopo 7.7 s, 14.8 m
+10 nodi  60 gradi | B: mani lente, fiocco dopo la randa    | da 3.25 m/s, persi in 3 s 0.84 | fiocco tutto mollato a 2.8 s | sotto 1,2 m/s dopo 9.1 s, 18.8 m
+10 nodi  60 gradi | C: mani lente, fiocco mollato subito   | da 3.25 m/s, persi in 3 s 1.25 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo 7.8 s, 15.2 m
+10 nodi  60 gradi | D: mani lente, fiocco lento insieme    | da 3.25 m/s, persi in 3 s 1.20 | fiocco tutto mollato a 3.1 s | sotto 1,2 m/s dopo 8.0 s, 15.8 m
+10 nodi  90 gradi | oggi                                   | da 3.25 m/s, persi in 3 s 1.12 | fiocco tutto mollato a 0.6 s | sotto 1,2 m/s dopo 16.5 s, 27.9 m
+10 nodi  90 gradi | B: mani lente, fiocco dopo la randa    | da 3.25 m/s, persi in 3 s 0.90 | fiocco tutto mollato a 1.8 s | sotto 1,2 m/s dopo 17.4 s, 30.6 m
+10 nodi  90 gradi | C: mani lente, fiocco mollato subito   | da 3.25 m/s, persi in 3 s 1.11 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo 16.6 s, 28.1 m
+10 nodi  90 gradi | D: mani lente, fiocco lento insieme    | da 3.25 m/s, persi in 3 s 1.05 | fiocco tutto mollato a 2.0 s | sotto 1,2 m/s dopo 16.9 s, 28.9 m
+10 nodi 120 gradi | oggi                                   | da 2.96 m/s, persi in 3 s 0.45 | fiocco tutto mollato a 0.3 s | sotto 1,2 m/s dopo mai in 20 s
+10 nodi 120 gradi | B: mani lente, fiocco dopo la randa    | da 2.96 m/s, persi in 3 s 0.44 | fiocco tutto mollato a 0.5 s | sotto 1,2 m/s dopo mai in 20 s
+10 nodi 120 gradi | C: mani lente, fiocco mollato subito   | da 2.96 m/s, persi in 3 s 0.44 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo mai in 20 s
+10 nodi 120 gradi | D: mani lente, fiocco lento insieme    | da 2.96 m/s, persi in 3 s 0.44 | fiocco tutto mollato a 0.6 s | sotto 1,2 m/s dopo mai in 20 s
+14 nodi  45 gradi | oggi                                   | da 3.31 m/s, persi in 3 s 1.56 | fiocco tutto mollato a 0.7 s | sotto 1,2 m/s dopo 5.1 s, 10.4 m
+14 nodi  45 gradi | B: mani lente, fiocco dopo la randa    | da 3.31 m/s, persi in 3 s 0.88 | fiocco tutto mollato a 3.1 s | sotto 1,2 m/s dopo 6.8 s, 15.3 m
+14 nodi  45 gradi | C: mani lente, fiocco mollato subito   | da 3.31 m/s, persi in 3 s 1.52 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo 5.2 s, 10.8 m
+14 nodi  45 gradi | D: mani lente, fiocco lento insieme    | da 3.31 m/s, persi in 3 s 1.47 | fiocco tutto mollato a 3.4 s | sotto 1,2 m/s dopo 5.3 s, 11.4 m
+14 nodi  60 gradi | oggi                                   | da 4.25 m/s, persi in 3 s 2.14 | fiocco tutto mollato a 0.7 s | sotto 1,2 m/s dopo 7.5 s, 16.1 m
+14 nodi  60 gradi | B: mani lente, fiocco dopo la randa    | da 4.25 m/s, persi in 3 s 1.48 | fiocco tutto mollato a 2.8 s | sotto 1,2 m/s dopo 9.0 s, 21.3 m
+14 nodi  60 gradi | C: mani lente, fiocco mollato subito   | da 4.25 m/s, persi in 3 s 2.10 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo 7.6 s, 16.7 m
+14 nodi  60 gradi | D: mani lente, fiocco lento insieme    | da 4.25 m/s, persi in 3 s 2.05 | fiocco tutto mollato a 3.0 s | sotto 1,2 m/s dopo 7.8 s, 17.3 m
+14 nodi  90 gradi | oggi                                   | da 4.72 m/s, persi in 3 s 2.27 | fiocco tutto mollato a 0.6 s | sotto 1,2 m/s dopo mai in 20 s
+14 nodi  90 gradi | B: mani lente, fiocco dopo la randa    | da 4.72 m/s, persi in 3 s 1.93 | fiocco tutto mollato a 1.9 s | sotto 1,2 m/s dopo mai in 20 s
+14 nodi  90 gradi | C: mani lente, fiocco mollato subito   | da 4.72 m/s, persi in 3 s 2.25 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo mai in 20 s
+14 nodi  90 gradi | D: mani lente, fiocco lento insieme    | da 4.72 m/s, persi in 3 s 2.16 | fiocco tutto mollato a 2.1 s | sotto 1,2 m/s dopo mai in 20 s
+14 nodi 120 gradi | oggi                                   | da 3.86 m/s, persi in 3 s 0.60 | fiocco tutto mollato a 0.2 s | sotto 1,2 m/s dopo mai in 20 s
+14 nodi 120 gradi | B: mani lente, fiocco dopo la randa    | da 3.86 m/s, persi in 3 s 0.60 | fiocco tutto mollato a 0.3 s | sotto 1,2 m/s dopo mai in 20 s
+14 nodi 120 gradi | C: mani lente, fiocco mollato subito   | da 3.86 m/s, persi in 3 s 0.60 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo mai in 20 s
+14 nodi 120 gradi | D: mani lente, fiocco lento insieme    | da 3.86 m/s, persi in 3 s 0.60 | fiocco tutto mollato a 0.5 s | sotto 1,2 m/s dopo mai in 20 s
+18 nodi  45 gradi | oggi                                   | da 3.52 m/s, persi in 3 s 1.87 | fiocco tutto mollato a 0.7 s | sotto 1,2 m/s dopo 4.3 s, 9.4 m
+18 nodi  45 gradi | B: mani lente, fiocco dopo la randa    | da 3.52 m/s, persi in 3 s 0.93 | fiocco tutto mollato a 3.0 s | sotto 1,2 m/s dopo 6.2 s, 14.8 m
+18 nodi  45 gradi | C: mani lente, fiocco mollato subito   | da 3.52 m/s, persi in 3 s 1.84 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo 4.4 s, 9.7 m
+18 nodi  45 gradi | D: mani lente, fiocco lento insieme    | da 3.52 m/s, persi in 3 s 1.79 | fiocco tutto mollato a 3.1 s | sotto 1,2 m/s dopo 4.5 s, 10.1 m
+18 nodi  60 gradi | oggi                                   | da 4.78 m/s, persi in 3 s 2.62 | fiocco tutto mollato a 0.7 s | sotto 1,2 m/s dopo 7.0 s, 16.2 m
+18 nodi  60 gradi | B: mani lente, fiocco dopo la randa    | da 4.78 m/s, persi in 3 s 1.79 | fiocco tutto mollato a 2.7 s | sotto 1,2 m/s dopo 8.5 s, 22.1 m
+18 nodi  60 gradi | C: mani lente, fiocco mollato subito   | da 4.78 m/s, persi in 3 s 2.59 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo 7.0 s, 16.6 m
+18 nodi  60 gradi | D: mani lente, fiocco lento insieme    | da 4.78 m/s, persi in 3 s 2.55 | fiocco tutto mollato a 2.7 s | sotto 1,2 m/s dopo 7.2 s, 17.2 m
+18 nodi  90 gradi | oggi                                   | da 6.05 m/s, persi in 3 s 3.32 | fiocco tutto mollato a 0.6 s | sotto 1,2 m/s dopo mai in 20 s
+18 nodi  90 gradi | B: mani lente, fiocco dopo la randa    | da 6.05 m/s, persi in 3 s 2.76 | fiocco tutto mollato a 1.9 s | sotto 1,2 m/s dopo mai in 20 s
+18 nodi  90 gradi | C: mani lente, fiocco mollato subito   | da 6.05 m/s, persi in 3 s 3.27 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo mai in 20 s
+18 nodi  90 gradi | D: mani lente, fiocco lento insieme    | da 6.05 m/s, persi in 3 s 3.21 | fiocco tutto mollato a 1.9 s | sotto 1,2 m/s dopo mai in 20 s
+18 nodi 120 gradi | oggi                                   | da 5.92 m/s, persi in 3 s 1.74 | fiocco tutto mollato a 0.3 s | sotto 1,2 m/s dopo mai in 20 s
+18 nodi 120 gradi | B: mani lente, fiocco dopo la randa    | da 5.92 m/s, persi in 3 s 1.71 | fiocco tutto mollato a 0.7 s | sotto 1,2 m/s dopo mai in 20 s
+18 nodi 120 gradi | C: mani lente, fiocco mollato subito   | da 5.92 m/s, persi in 3 s 1.72 | fiocco tutto mollato a 0.0 s | sotto 1,2 m/s dopo mai in 20 s
+18 nodi 120 gradi | D: mani lente, fiocco lento insieme    | da 5.92 m/s, persi in 3 s 1.72 | fiocco tutto mollato a 0.8 s | sotto 1,2 m/s dopo mai in 20 s
