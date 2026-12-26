@@ -266,3 +266,16 @@ Tempo mediano +0,00% a ogni vento. **Limite:** la regola ha cambiato solo 43 reg
 
 **Il revisore ha trovato un errore grave nella patch appena misurata (26 dicembre 2026):** il limite di 15 s si riaccendeva da solo al passo dopo, quindi un rivale fermo teneva la soglia bassa quasi sempre; inoltre i contatori restavano vecchi dopo un abbrivio riuscito, una scuffia o i giri. **Corretto:** scaduti i 15 s (o passato il vento, o cominciati i giri, o dopo una scuffia) tutto si azzera e la barca riprende abbrivio prima di riprovare. Controllo fisso nuovo, `tests/fisica/virata_poco_vento.js`: la versione di adesso passa, la prima stesura e la 1.4.82 falliscono. Virate a 2-3 nodi: 12 su 12, tempi uguali a prima.
 **La misura in regata si rifà**, perché il codice è cambiato: stesse soglie di sopra, semi nuovi 222601-640 (aggiunta, se serve, 222641-680). La tabella di sopra vale solo per la prima stesura.
+
+**Esito della patch corretta (26 dicembre 2026, giri 51989533112 e 51989548270, semi 222601-640, 640 regate per versione): una soglia non passa, si aggiungono i semi.** Regate cambiate 59 su 640. Gioco / corretto, regate normali e coi giri sommate:
+
+| | Deriva | Fiocco |
+|---|---|---|
+| Scuffie in gara | 39 / 40 | 8 / 9 |
+| Contatti fra rivali | 310 / 312 | 174 / 187 (+7,5%) |
+| **di cui prima del via** | 100 / 100 | **63 / 72 (+14%, 9 in più): non passa** (limite +10% o 8 casi) |
+| Non partiti a 30 s | 181 / 175 | 171 / 174 |
+| Boe dal lato sbagliato | 8 / 8 | 11 / 13 |
+| Arrivati su 1600 | 1597 / 1597 | 1599 / 1600 |
+
+Tempo mediano +0,00% a ogni vento. Contando separate le regate normali (33 / 37) e coi giri (30 / 35) passerebbero tutte e due; la soglia però era scritta «per barca», quindi vale la somma. Le fasce toccano lo zero: come scritto prima, si aggiungono una volta sola i semi 222641-680, solo Fiocco, e vale il totale dei due gruppi.
