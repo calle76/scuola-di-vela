@@ -249,3 +249,20 @@ Mappa ricontrollata dopo le ultime aggiunte allo strumento: «NIENTE È CAMBIATO
 **Modello:** il rivale prende abbrivio come prima, ma se per 4 s non guadagna almeno 0,02 m/s vira comunque; durante quella virata la soglia della barca «piantata» scende da 0,6 a 0,2 m/s finché passa il vento, al più per 15 s. Quattro costanti, **ipotesi nostre**. La prima stesura, senza la seconda parte, a 2 nodi virava 1 volta su 6.
 **Banco:** 2 e 3 nodi, 12 virate su 12 (10,5-13,8 s; il giocatore 5,5-8,8, perché il rivale prima prova a prendere velocità). Mappa intera: cambiano 5 caselle su 1040, tutte a 2 nodi; nessun voto peggiora.
 **Soglie in regata, scritte prima di misurare:** contro la 1.4.82, semi mai usati 222501-540, 6 barche, 6-10-14-18 nodi, Deriva e Fiocco, regate normali e coi giri di penalità. Per barca: scuffie in gara al più 8 in più; contatti fra rivali, contatti prima del via, non partiti a 30 s e boe sbagliate al più +10% o al più 8 casi in più; arrivati non meno dell'1%; tempo mediano entro l'1% a ogni vento. Si aggiungono semi (222541-580) una volta sola, se il numero che non passa ha la fascia che tocca lo zero; vale il totale. **Mi aspetto differenze piccole:** da 6 nodi in su la regola nuova dovrebbe scattare di rado. Se le regate risultano tutte identiche, la misura non ha provato la regola e si dice.
+
+**Esito in regata (26 dicembre 2026, GitHub, giri 51986284535 e 51986296230; 640 regate per versione, semi 222501-540): tutte le soglie passano, senza semi aggiunti.** Gioco / corretto:
+
+| | Deriva | Fiocco | Deriva coi giri | Fiocco coi giri |
+|---|---|---|---|---|
+| Regate cambiate | 4 su 160 | 16 su 160 | 5 su 160 | 18 su 160 |
+| Scuffie in gara | 19 / 19 | 0 / 0 | 17 / 16 | 1 / 1 |
+| Contatti fra rivali | 175 / 175 | 84 / 90 | 186 / 188 | 93 / 95 |
+| di cui prima del via | 66 / 65 | 30 / 31 | 71 / 70 | 27 / 28 |
+| Non partiti a 30 s | 99 / 101 | 82 / 80 | 105 / 107 | 84 / 81 |
+| Boe dal lato sbagliato | 4 / 4 | 6 / 5 | 4 / 5 | 4 / 6 |
+| Arrivati su 800 | 800 / 800 | 800 / 800 | 799 / 800 | 799 / 799 |
+
+Tempo mediano +0,00% a ogni vento. **Limite:** la regola ha cambiato solo 43 regate su 640 (24 a 6 nodi), quindi la misura dice che non fa danni, non che in regata migliori qualcosa. I contatti del Fiocco salgono un poco (177 / 185 in tutto), entro la soglia; la fascia tocca lo zero.
+
+**Il revisore ha trovato un errore grave nella patch appena misurata (26 dicembre 2026):** il limite di 15 s si riaccendeva da solo al passo dopo, quindi un rivale fermo teneva la soglia bassa quasi sempre; inoltre i contatori restavano vecchi dopo un abbrivio riuscito, una scuffia o i giri. **Corretto:** scaduti i 15 s (o passato il vento, o cominciati i giri, o dopo una scuffia) tutto si azzera e la barca riprende abbrivio prima di riprovare. Controllo fisso nuovo, `tests/fisica/virata_poco_vento.js`: la versione di adesso passa, la prima stesura e la 1.4.82 falliscono. Virate a 2-3 nodi: 12 su 12, tempi uguali a prima.
+**La misura in regata si rifà**, perché il codice è cambiato: stesse soglie di sopra, semi nuovi 222601-640 (aggiunta, se serve, 222641-680). La tabella di sopra vale solo per la prima stesura.
