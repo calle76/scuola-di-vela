@@ -182,9 +182,9 @@ Il testo e i finali sono in `DIALOGHI-CARRIERA.md`, storia 21.
 - **Scelta:** lo sponsor rinnova, ma con un obiettivo più alto. Firmi?
 - **Si chiude:** ce la fai per un soffio; oppure perdi il posto e te ne vai a testa alta.
 
-**20. Chi ha studiato le tue regate.** *Nasce se* è almeno la seconda carriera e hai un titolo.
-- **Scelta:** un giovane corre copiando le tue vecchie regate. Fai qualcosa che non hai mai fatto, o resti fedele a te?
-- **Si chiude:** lo sorprendi; oppure ti batte con la tua stessa mossa.
+**20. Chi ha preso il tuo titolo.** *Nasce se* è almeno la seconda carriera e un titolo che era tuo l'ha vinto un altro. *(Prima era «Chi ha studiato le tue regate»: il gioco non può sapere se un rivale ti copia.)*
+- **Scelta:** torni a riprenderlo, o ne cerchi uno nuovo?
+- **Si chiude:** titolo ripreso; oppure è ancora suo.
 
 ### Le storie di Ale
 

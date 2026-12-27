@@ -24,7 +24,7 @@
 | 3. Il rivale dei contatti | seconda stesura, da leggere |
 | 15. Per un punto | seconda stesura, da leggere |
 | 21. Fallo per me | seconda stesura, da leggere |
-| le altre 22 | solo l'abbozzo |
+| le altre 22, più la chiamata a metà stagione | prima stesura, da leggere |
 
 ---
 
@@ -160,9 +160,361 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 
 ---
 
+# Le altre 22 storie
+
+*Stesse regole. Dove non è scritto altro, la richiesta è nel riquadro d'inverno della finestra della stagione e la chiusura a fine stagione dopo. Ogni storia dice da quale barca può nascere: con **Deriva** si può già provare.*
+
+## I rivali
+
+### 1. Il rivale che diventa compagno
+**Fiocco e Gennaker, o dalla Deriva verso il Fiocco. Nasce se** corri due stagioni di fila contro lo stesso rivale sulla stessa barca.
+
+> «{rivale} ti ha battuto {n} volte, tu {m}. L'anno prossimo va sul Fiocco e cerca qualcuno per la barca. Ha chiesto di te.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Corriamo insieme** | Lasci la tua barca a fine stagione. Obiettivo: la finale. |
+| **No, restiamo avversari** | Resti dove sei. |
+
+- *Insieme, finale raggiunta:* «In finale con {rivale}. Due anni fa vi toglievate i punti.»
+- *Insieme, niente finale:* «{posto}° insieme. Da soli, l'anno scorso, {posto_vecchio}° tu e {posto_rivale}° {rivale}.»
+- *Avevi rifiutato:* «{rivale} ha chiuso {posto_rivale}° sul Fiocco, con un'altra persona a bordo.»
+
+### 2. Il rivale ritrovato
+**Tutte. Nasce se** è almeno la seconda carriera e un vecchio rivale è fra gli ultimi 6 del campionato.
+
+> «{rivale} è {posto_rivale}°. Nella carriera scorsa ti arrivava davanti. Mi ha chiesto se gli fai vedere una tua regata.» *(«le» secondo il rivale)*
+
+| Bottone | Sotto |
+| --- | --- |
+| **Sì, la migliore** | Non perdi niente. |
+| **No** | Non perdi niente. |
+
+- *Hai detto sì, e risale:* «{rivale}: da {posto_vecchio}° a {posto_rivale}°. Dice che è merito della tua regata.»
+- *Hai detto sì, e non risale:* «{rivale} ha chiuso {posto_rivale}° e smette. Mi ha detto di ringraziarti.»
+- *Hai detto no:* «{rivale} ha chiuso {posto_rivale}°. Non ha più chiesto.»
+
+### 4. L'ultimo anno di un vecchio rivale
+**Deriva. Nasce se** un rivale incontrato in almeno due stagioni sta per smettere. È la regata extra dell'anno.
+
+> «{rivale} smette a fine stagione. Prima vorrebbe una regata con chi conosce. Lo stesso giorno c'è la tappa.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Ci sono** | Salti una regata della tappa: vale come un ultimo posto. |
+| **Corro la tappa** | Non perdi niente. |
+
+- *Hai corso:* «{rivale} ha finito qui: {posto_rivale}°, tu {posto}°. In tutto vi siete incontrati {n} volte.»
+- *Non hai corso:* «{rivale} ha smesso. Vi siete incontrati {n} volte.»
+
+## Il circolo
+
+### 5. Il favore al circolo
+**Fiocco e Gennaker. Nasce** prima di una tappa. È la regata extra dell'anno.
+
+> «Al circolo manca una barca in Deriva, lo stesso giorno della tappa. Hanno chiesto a me, e io chiedo a te.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Vado** | Salti una regata della tappa: vale come un ultimo posto. Ora siete {posto}°; in finale vanno i primi 6. |
+| **Non posso** | Il circolo chiederà a un altro. |
+
+- *Subito dopo:* «{posto}° in Deriva. Il circolo ringrazia.»
+- *Un anno o una carriera dopo, solo a volte, se resti senza posto:* «Il circolo ha una barca libera. Si ricordano di quella volta: è tua, se la vuoi.»
+- *Avevi rifiutato, e resti senza posto:* «Il circolo ha una barca, ma l'hanno promessa a chi andò quella volta.»
+
+### 6. La barca vecchia
+**Deriva e Fiocco. Nasce da** una stagione chiusa dal 7° posto in giù.
+
+> «Il circolo ha una barca ferma da anni. Va come le altre, ma nessuno sponsor e nessuna squadra: solo noi due.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **La prendo** | Obiettivo leggero: meglio del {posto}° di quest'anno. |
+| **Cerco un'offerta** | Scegli fra le altre proposte. |
+
+- *Meglio di prima:* «{posto}° con la barca vecchia. L'anno scorso {posto_vecchio}° con quella buona.»
+- *Non meglio:* «{posto}°. La barca non c'entra: va come le altre.»
+
+### 7. Il giovane che chiede consigli
+**Tutte. Nasce da** una finale. È la porta verso lo scenario del maestro.
+
+> «{giovane} l'anno prossimo entra nel campionato. Ti ha visto in finale e vuole un consiglio solo. Quale gli dai?» *(«le» secondo il nome)*
+
+| Bottone | Sotto |
+| --- | --- |
+| **La partenza** | L'anno prossimo ve la giocate. |
+| **I salti di vento** | L'anno prossimo ve la giocate. |
+| **Nessuno: siamo avversari** | L'anno prossimo ve la giocate. |
+
+- *Ti arriva davanti:* «{giovane} {posto_giovane}°, tu {posto}°. Sul tuo consiglio, {tema}, ti ha preso {s} secondi.» *(solo se misurati)*
+- *Ti arriva dietro:* «{giovane} {posto_giovane}°, tu {posto}°. Per ora.»
+- *Nessun consiglio:* «{giovane} {posto_giovane}°. Ha fatto da sé.»
+
+### 8. Il ritorno a casa
+**Deriva e Fiocco. Nasce se** torni su una barca più bassa.
+
+> «Di nuovo su questa barca. L'ultima volta avevi chiuso {posto_vecchio}°. Cosa cerchi quest'anno?»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Per vincere** | Obiettivo: il titolo. |
+| **Per riprendere fiato** | Obiettivo: finire la stagione senza ritiri. |
+
+- *Titolo:* «Titolo. L'altra volta, qui, {posto_vecchio}°.»
+- *Obiettivo raggiunto:* «Obiettivo raggiunto. Adesso arrivano le offerte da sopra.»
+- *Mancato:* «{posto}°. Anche qui sono cresciuti tutti.»
+
+## Le squadre
+
+### 9. La squadra che chiude
+**Fiocco e Gennaker. Nasce dalla** sfortuna.
+
+> «La squadra chiude: finiti i soldi, i risultati non c'entrano. {compagno} resta a terra come te.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Cerchiamo insieme** | Arrivano solo offerte per due: meno, ma con chi conosci. |
+| **Ognuno per sé** | Arrivano tutte le offerte per te. |
+
+- *Insieme:* «{posto}° con {compagno}. L'anno scorso, prima della chiusura, {posto_vecchio}°.»
+- *Separati:* «Tu {posto}°, {compagno} {posto_compagno}°.»
+
+### 10. La squadra lasciata
+**Fiocco e Gennaker. Nasce da** un cambio di squadra, uno o due anni dopo. Arriva come proposta scritta.
+
+> *Proposta: «{squadra} ti rivuole a bordo. Obiettivo: {obiettivo_più_alto}.»*
+> «L'obiettivo è più duro di quello di prima. Non hanno dimenticato che hai cambiato squadra.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Torno** | Obiettivo più alto di prima. |
+| **No** | Resti con le altre offerte. |
+
+- *Raggiunto:* «Obiettivo raggiunto. Con {squadra} siete pari.»
+- *Mancato:* «Obiettivo mancato. {squadra} non rinnova.»
+
+### 11. Sicura o aspetto
+**Tutte. Nasce da** un piazzamento nei primi 9.
+
+> *Proposta: «{squadra_a}: {barca}, {ruolo}. Risposta adesso.»*
+> «Forse arriva qualcosa di meglio da {squadra_b}. Forse no: non lo so nemmeno io.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Accetto questa** | Posto sicuro. Non saprai cosa offriva {squadra_b}. |
+| **Aspetto** | Questa la perdi. Se {squadra_b} non chiama, resta il circolo. |
+
+- *Aspetti, e arriva:* «{squadra_b} ha chiamato. Ti è andata bene.»
+- *Aspetti, e non arriva:* «Non hanno chiamato. {squadra_a} ha già preso un altro.»
+
+### 12. Un giorno a prua
+**Deriva. Nasce** prima di una tappa. È la regata extra dell'anno.
+
+> «A una barca del Fiocco manca il prodiere, lo stesso giorno della tappa. Ti fanno provare.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Provo** | Salti una regata della tappa: vale come un ultimo posto. |
+| **Corro la tappa** | Non perdi niente. |
+
+- *1° o 2°:* «{posto}° alla prima volta sul Fiocco. L'anno prossimo un posto c'è.»
+- *3° o 4°:* «{posto}°. Se ne ricorderanno, forse.»
+- *5° o 6°:* «{posto}°. Adesso sai com'è il Fiocco.»
+
+### Chiamata a metà stagione *(non è fra le 25: è la sostituzione già decisa, e rara)*
+**Deriva e Fiocco. Nasce** dopo la 1ª tappa, se hai i requisiti di `CARRIERA.md` §4.
+
+> *Proposta: «{squadra} resta senza timoniere. Subentri da adesso, coi suoi punti: {posto_squadra}ª in classifica.»*
+> «È una barca più grande. Ma qui sei a metà di una stagione.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Vado** | Lasci la stagione: per circa due anni meno offerte, su tutte le barche. |
+| **Finisco qui** | Non perdi niente. |
+
+- *Vai:* «{posto}ª barca lassù. Quella che hai lasciato ha chiuso senza di te.»
+- *Resti:* «Stagione finita: {posto}°. {squadra} ha chiuso {posto_squadra}ª con un altro al timone.»
+
+## In barca con qualcuno
+
+### 13. Il compagno che vuole il timone
+**Fiocco e Gennaker. Nasce se** sei al timone. È la regata extra dell'anno.
+
+> «{compagno} vorrebbe timonare una volta, in una regata fuori stagione. Tu andresti a prua.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Va bene** | Salti una regata della tappa. Corri da prodiere: conta nel tuo curriculum. |
+| **No, timono io** | Non perdi niente. |
+
+- *Va bene:* «{posto}° con {compagno} al timone. Con te al timone, quest'anno, in media {media}°.»
+- *No, l'anno dopo, solo a volte:* «{compagno} va a timonare un'altra barca. Ti serve un altro prodiere.»
+
+### 14. Il vecchio compagno, avversario
+**Fiocco e Gennaker. Nasce se** è almeno la seconda carriera e chi correva con te è su un'altra barca.
+
+> «{compagno} quest'anno è su un'altra barca, nello stesso campionato. Avete corso insieme {n} stagioni.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Voglio stare davanti** | Obiettivo in più: arrivare davanti a {compagno}. |
+| **È una barca come le altre** | Nessun obiettivo in più. |
+
+- *Davanti:* «Tu {posto}°, {compagno} {posto_compagno}°.» *Con l'obiettivo:* «Obiettivo raggiunto.»
+- *Dietro:* «{compagno} {posto_compagno}°, tu {posto}°. Insieme avevate fatto {posto_insieme}°.»
+
+## Vincere e perdere
+
+### 16. Il titolo da difendere
+**Tutte. Nasce da** un titolo.
+
+> «Hai il titolo. Qui l'anno prossimo devi difenderlo. Oppure sali, e ricominci.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Lo difendo** | Stessa barca. Obiettivo: ancora il titolo. |
+| **Salgo** | Un'altra barca, se hai un'offerta. Il titolo resta tuo, nell'albo. |
+
+- *Rivinto:* «Due titoli di fila.»
+- *Perso:* «Il titolo è di {vincitore}. Tu {posto}°.»
+- *Su un'altra barca:* «Lassù {posto}°. Il tuo vecchio titolo l'ha vinto {vincitore}.»
+
+### 17. La stagione nera
+**Tutte. Nasce da** un 13° posto o peggio. Ha la precedenza sulle altre.
+
+> «{posto}° su 18. Il guaio più grosso è {motivo_più_frequente}. Un altro anno così e perdi la barca.» *(l'ultima frase solo se è vera: `CARRIERA.md` §4)*
+
+| Bottone | Sotto |
+| --- | --- |
+| **Resto e ci lavoro** | Obiettivo: metà dei secondi persi per {motivo_più_frequente}. |
+| **Scendo di una barca** | Stagione più facile, se c'è una barca sotto. |
+
+- *Meglio:* «Da {posto_vecchio}° a {posto}°. {motivo_più_frequente}: da {s_vecchi} a {s} secondi a regata.»
+- *Non meglio:* «{posto}°. {motivo_più_frequente} costa ancora {s} secondi a regata. Si riparte da lì.»
+
+### 18. La regata che nessuno si aspettava
+**Tutte. Nasce da** un 1° o 2° posto nella regata extra.
+
+> «{posto}° in quella regata, e adesso ti cercano. Le altre tue regate, in media, le hai finite {media}°.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Prendo l'offerta** | {barca} l'anno prossimo. Obiettivo: {obiettivo}. |
+| **Resto dove sono** | L'offerta scade. |
+
+- *Obiettivo raggiunto:* «Obiettivo raggiunto. Non era un caso.»
+- *Mancato:* «{posto}°. Una regata sola dice poco.»
+
+## Da lontano
+
+### 19. Lo sponsor troppo presto
+**Gennaker. Nasce da** una stagione fuori dalla finale.
+
+> *Proposta: «{sponsor} rinnova. Obiettivo: la finale.»*
+> «Quest'anno hai chiuso {posto}°. Ti chiedono {salto} posti in più.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Firmo** | Se manchi la finale, il contratto finisce. |
+| **Non firmo** | Lasci il Gennaker, con la reputazione di adesso. |
+
+- *Finale:* «Finale raggiunta. {sponsor} rinnova.»
+- *Niente finale:* «{posto}°, contratto finito. L'anno prima eri {posto_vecchio}°.»
+
+### 20. Chi ha preso il tuo titolo
+*(era «Chi ha studiato le tue regate»: il gioco non può sapere se un rivale ti copia, quindi si lega a un fatto vero)*
+**Tutte. Nasce se** è almeno la seconda carriera e un titolo che era tuo l'ha vinto un altro.
+
+> «Il titolo {barca} che era tuo adesso è di {vincitore}. Corre ancora lì.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Vado a riprenderlo** | Torni su quella barca. Obiettivo: il titolo. |
+| **Ne voglio uno nuovo** | Scegli fra le altre offerte. |
+
+- *Ripreso:* «Titolo ripreso. {vincitore} {posto_vincitore}°.»
+- *Non ripreso:* «{posto}°. Il titolo è ancora di {vincitore}.» *(o di chi l'ha vinto)*
+
+## Le idee di Ale
+
+### 22. Regata di beneficenza
+**Tutte. Nasce** in una stagione senza altre regate extra. Non fa saltare niente e non dà punti.
+
+> «C'è una regata di beneficenza, fuori classifica. Si corre in due, e il compagno lo scegli tu.» *In Deriva:* «...e scegli tu chi invitare accanto a te sulla linea.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **{rivale_vero}** | Il rivale con cui hai più conti aperti. |
+| **{giovane}** | È al primo anno. |
+| **{persona_del_litigio}** | *Solo se c'è stato il litigio (storia 25).* |
+
+- *Rivale:* «{posto}°. Con {rivale}, per una volta, nessun contatto.» *(solo se è vero)*
+- *Giovane:* «{posto}° e {posto_giovane}°. Per {giovane} era la prima regata con te.»
+- *Litigio:* «{posto}° insieme. Se vuoi, l'anno prossimo la barca per due c'è.»
+
+### 23. Il provino di nascosto
+**Fiocco e Gennaker. Nasce da** un piazzamento nei primi 9. È la regata extra dell'anno.
+
+> *Proposta: «{squadra_b} vuole provarti in una regata. Chiede di non dirlo alla tua squadra.»*
+> «Decidi tu. Io non ho visto niente.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Vado e non lo dico** | Salti una regata della tappa. Se {squadra} lo scopre, a fine anno non ti riprende. |
+| **Lo dico a {squadra}** | Il provino salta. {squadra} può apprezzare, oppure no. |
+| **Rifiuto** | Non perdi niente. |
+
+- *Non scoperto, 1° o 2°:* «{posto}°. {squadra_b} ti vuole l'anno prossimo, e {squadra} non sa niente.»
+- *Non scoperto, peggio:* «{posto}°. {squadra_b} non ti prende, e {squadra} non sa niente.»
+- *Scoperto:* «{squadra} l'ha saputo. A fine anno il tuo posto va a un altro.»
+- *Detto, bene:* «{squadra} ha apprezzato: rinnovo con un obiettivo più facile.»
+- *Detto, male:* «{squadra} non l'ha presa bene. Il rinnovo non è più sicuro.»
+
+### 24. La vela da provare
+**Fiocco. Nasce da** una finale o da una reputazione «buona». Regata libera, senza punti e senza saltare niente.
+
+*Trucco onesto: la vela nel gioco è **identica** a quella di sempre. La verità è «non cambia niente», e chi guarda i tempi può accorgersene.*
+
+> *Proposta: «{sponsor} ti chiede di provare un fiocco nuovo in una regata libera e di dire com'è.»*
+
+*Dopo la regata, con la valutazione di sempre:* «Hai corso col fiocco nuovo: {velocità} nodi di media in bolina, con quello di sempre {velocità_solita}. Cosa scrivi?»
+
+| Bottone | Sotto |
+| --- | --- |
+| **È uguale a quella di prima** | {sponsor} non sarà contento. |
+| **È più veloce** | {sponsor} mette il tuo nome sulla pubblicità. |
+
+- *Uguale, solo a volte, uno o due anni dopo:* «Un altro sponsor cerca chi dice le cose come stanno. Ha fatto il tuo nome.»
+- *Più veloce, l'anno dopo:* «Chi ha comprato quella vela dice che non cambia niente. Il nome sulla pubblicità è il tuo.»
+
+### 25. Il litigio
+**Fiocco e Gennaker. Nasce se** la stagione va peggio dell'obiettivo, dopo una finale persa, o quando uno vuole salire e l'altro no.
+
+> «Tu e {compagno} avete litigato: {causa}. Così non arrivate a fine stagione.»
+
+*{causa}, un fatto vero:* «le {n} penalità» · «la finale persa per {distacco}» · «la proposta del Gennaker».
+
+| Bottone | Sotto |
+| --- | --- |
+| **Chiedo scusa** | Restate insieme. |
+| **Aspetto** | Può passare, oppure no. |
+| **Ci separiamo** | A fine stagione cerchi un'altra persona, o un'altra barca. |
+
+- *Scusa:* «Prima del litigio {media_prima}° di media, dopo {media_dopo}°.»
+- *Aspetti, e passa:* «Con {compagno} è passata. Non ne avete più parlato.»
+- *Aspetti, e non passa:* «{compagno} l'anno prossimo corre con un altro. L'ho saputo dalla classifica degli iscritti.»
+- *Separati, l'anno dopo:* «Tu {posto}°, {compagno} {posto_compagno}°.» *Apre la 14 e la 22.*
+
+---
+
 # Da sistemare prima del gioco
 
 - La stagione di oggi nel gioco è diversa da quella decisa: il prezzo della 21 va scritto con le sue regole.
 - La regatina della 21 è una regata vera, con rivali più deboli, da preparare. Per «Ha mollato» si corre per un giorno al posto di un altro: in Deriva è una barca con un altro nome.
 - Oggi la bacheca non ha coppe per le regate extra.
 - Rivali uomini o donne: «lui / lei» va scelto dal nome.
+- **Storie che si possono provare già in Deriva, senza Fiocco né Gennaker:** 2, 3, 4, 6, 7, 11, 15, 16, 17, 18, 21, 22. Le altre aspettano le barche a due.
+- **Dati che il gioco deve ricordare** e che oggi non sono verificati uno per uno: incontri con ogni rivale, secondi persi per motivo su tutta la stagione (storia 17), media dei piazzamenti prima e dopo un fatto (storia 25).
+- **La beneficenza e la vela (22, 24)** qui non fanno saltare niente e non danno punti. Vanno contate o no come regata extra dell'anno? Nelle idee c'era scritto di sì.
+- **Il provino scoperto (23)** toglie il rinnovo: è una regola nuova.
