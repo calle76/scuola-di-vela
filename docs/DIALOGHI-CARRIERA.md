@@ -239,7 +239,7 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 - *Non meglio:* «{posto}°. La barca non c'entra: va come le altre.»
 
 ### 7. Il giovane che chiede consigli
-**Tutte. Nasce da** una finale. È la porta verso lo scenario del maestro.
+**Tutte. Nasce da** una finale.
 
 > «{giovane} l'anno prossimo entra nel campionato. Ti ha visto in finale e chiede una regata di allenamento con te.»
 
@@ -602,6 +602,70 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 
 - *Riuscito:* «{posto}°. La prova su {barca} è tua.»
 - *Non riuscito:* «{posto}°. Niente prove, quest'anno.»
+
+---
+
+# Il finale (dopo la terza carriera)
+
+**Regola [Ale, 27 dic]:** «l'ultimo saluto deve dare soddisfazione comunque». Vale per chi ha vinto tutto e per chi non ha vinto niente. Il testo è una proposta di Claude, da leggere.
+
+**Come:** niente complimenti finti. Il gioco cerca nei dati salvati le cose migliori **vere** e mostra quelle. Quello che è andato male non si nasconde, ma non chiude mai il discorso.
+
+## 1. L'ultima regata
+
+Una regata normale coi rivali storici, fuori classifica. Dopo, la valutazione di sempre. Poi il finale, una schermata per passo.
+
+## 2. Com'eri, come sei
+
+> «Questa è la tua prima regata con me. Questa è l'ultima.»
+
+Due colonne, solo le righe in cui sei migliorato (almeno una, al massimo tre):
+
+| | Prima stagione | Ultima stagione |
+| --- | --- | --- |
+| Ritardo al via, in media | {s} s | {s} s |
+| Distacco dalla rotta ottimale, in media | {s} s | {s} s |
+| Contatti con colpa a stagione | {n} | {n} |
+| Piazzamento medio | {n}° | {n}° |
+
+*Se non è migliorata nessuna:* si passa al punto 3, senza dirlo.
+
+## 3. La tua regata più bella
+
+> «Se dovessi farne vedere una sola, farei vedere questa.»
+
+La migliore per posti recuperati, distacco dalla rotta ottimale o piazzamento. **Si rivede nella moviola,** se la registrazione è stata tenuta; altrimenti il racconto coi numeri.
+
+## 4. I tre fogli
+
+Gli obiettivi dei tre colloqui, uno per volta.
+
+- *Raggiunto:* «"{obiettivo}." Fatto, {anno}ª stagione.»
+- *Sfiorato:* «"{obiettivo}." {posto}° in finale. A {distacco}.»
+- *Lontano:* «"{obiettivo}." Non è andata. Però quell'anno hai fatto questo: {fatto_migliore}.»
+
+## 5. Chi hai incontrato
+
+Una riga per i due o tre rivali veri: «{rivale}: {n} regate insieme, {a} volte davanti tu, {b} volte davanti {rivale}.» E una riga per ogni favore fatto, comprese le storie chiuse bene.
+
+## 6. L'ultima riga del Maestro
+
+Una sola, scelta dal fatto più forte della carriera:
+
+| Se | Dice |
+| --- | --- |
+| Tutti e tre i titoli | «Tre barche, tre titoli. Io non ho più niente da insegnarti.» |
+| Almeno un titolo | «{barca}, {anno}ª stagione. Quella coppa la spolvero io.» |
+| Finali, nessun titolo | «{n} finali. In finale non ci si arriva per caso.» |
+| Nessuna finale | «{n} regate, e le hai finite quasi tutte. Tanti smettono prima.» *(solo se è vero)* |
+| Gli hai fatto il favore (storia 21) | *in più:* «E quella volta l'hai corsa per me. Grazie.» |
+
+Poi l'albo col tuo nome, la musica della festa e un pulsante: **Salva la tua storia**.
+
+## Da controllare prima del gioco
+
+- Quali di questi dati il gioco conserva già per tutte le stagioni, e quali vanno salvati **dalla prima regata**: se mancano dall'inizio, alla fine non si recuperano.
+- La registrazione della regata più bella: quanto spazio occupa nel salvataggio.
 
 ---
 

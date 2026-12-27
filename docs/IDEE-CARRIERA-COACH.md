@@ -13,7 +13,7 @@
 4. **Fra una stagione e l'altra c'è l'inverno,** con una storia fra 25. [idea di Ale, forma proposta]
 5. **Un Coach solo, il Maestro,** più curato, con un passato suo. [Ale]
 6. **Una manovra da rifare o una domanda, e nemmeno sempre.** [Ale]
-7. **«E adesso?»:** il maestro coi suoi allievi, l'altura; ogni scenario con la sua porta. [Ale]
+7. **Dopo la terza carriera la storia finisce, e finisce bene per tutti.** Niente scenari dopo, per ora. [Ale]
 
 ## 2. Le parole di Ale
 
@@ -24,7 +24,7 @@
 - **Le scelte:** «Il difficile è rinunciare ad una probabile finale sul fiocco per una regata in deriva... ma se il gioco esplicita che ogni scelta è importante e non così scontata... può essere utile allo sviluppo della narrazione.»
 - **Il Coach:** «Era un atleta non realizzato, ora vorrebbe riscattarsi così, da coach. Mi chiede di vincere qualcosa di facile, ma potrebbe far rinunciare a te qualcosa di più grosso. Niente di poetico, forse patetico. [...] 4 passati diversi da cui vorrebbe riscattarsi, e io sono il suo mezzo. Potremmo fallire, rifiutare, avere questa proposta alla prima, seconda, terza carriera... o non sapere mai la sua storia.»
 - **Mai forzare:** «Io non forzerei mai una trama.»
-- **Dopo:** «Diventa maestro: prendi un circolo e fallo vincere, ritorna a navigare sulle derive e porta i tuoi ragazzi in alto. Diventa organizzatore: decidi con un menù il prossimo torneo. C'è già l'idea della barca d'altura in 3D.»
+- **Dopo:** «Diventa maestro: prendi un circolo e fallo vincere, ritorna a navigare sulle derive e porta i tuoi ragazzi in alto. Diventa organizzatore: decidi con un menù il prossimo torneo. C'è già l'idea della barca d'altura in 3D.» *(Messo da parte lo stesso giorno: §7.)*
 
 ## 3. Da una carriera all'altra
 
@@ -35,8 +35,8 @@
 - **Pagina «cosa ti manca» [proposta]:** titoli vinti e da vincere, per barca e per ruolo.
 - **I rivali crescono anche fra una carriera e l'altra [Ale],** in base ai tuoi risultati e non uguale per tutti [proposta].
 - **Dopo la terza carriera (12 stagioni) la storia finisce [Ale, 27 dic: «il gioco debba per forza finire»].** Dopo la prima e la seconda il saluto è un arrivederci; dopo la terza è l'addio.
-- **Il finale [proposta]:** il Maestro rilegge i tre obiettivi dei tre colloqui e l'albo intero, e ti saluta. Deve essere un bel finale anche per chi non ha vinto tutto: dopo tre carriere il bravo ha tutti e tre i titoli circa una volta su due, il medio quasi mai.
-- **Dopo l'addio [proposta]:** gli scenari (§7), il gioco libero, oppure una persona nuova, da zero, con un Maestro che può avere un altro passato.
+- **Il finale deve dare soddisfazione comunque [Ale],** anche a chi non ha vinto: si regge su quello che hai fatto davvero, non sulle coppe. Testo proposto in `DIALOGHI-CARRIERA.md`, «Il finale».
+- **Dopo la fine non si prevede niente [Ale]:** prima si gioca questo, poi spunti nuovi da registrazioni e commenti.
 
 ## 4. L'inverno [proposta]
 
@@ -129,7 +129,7 @@ Il testo e i finali sono in `DIALOGHI-CARRIERA.md`, storia 21.
 
 **7. Il giovane che chiede consigli.** *Nasce da* una finale.
 - **Scelta:** ti chiede una regata di allenamento. Accetti?
-- **Si chiude:** ti batte in una regata importante, o diventa il tuo prodiere. È il primo passo verso lo scenario del maestro.
+- **Si chiude:** ti batte in una regata importante, o diventa il tuo prodiere.
 
 **8. Il ritorno a casa.** *Nasce se* scendi di barca.
 - **Scelta:** al circolo c'è chi ti aspetta e chi pensa che sei tornato perché non ce l'hai fatta. Rispondi, o lasci parlare le regate?
@@ -220,19 +220,11 @@ Il testo e i finali sono in `DIALOGHI-CARRIERA.md`, storia 21.
 - **21, 22 e 24** contano come la regata extra dell'anno, che è una sola.
 - Molte storie si chiudono con «lo ritrovi l'anno dopo»: nei dialoghi vanno variate.
 
-## 7. «E adesso?»: gli scenari dopo
+## 7. Dopo la fine: niente, per ora
 
-**Il maestro.** Il Coach diventi tu.
-- Corri in Deriva **insieme** ai tuoi allievi [Ale].
-- Sono 2-3, con difetti diversi. Dopo la regata guardi un loro momento e scegli su cosa farli lavorare: se hai visto bene, crescono [proposta].
-- L'obiettivo è del circolo. Il più bravo sale di barca, e nella carriera dopo può essere rivale o compagno [proposta].
-- **Da verificare sulle fonti:** cosa permettono le regole fra barche dello stesso circolo. Fino ad allora, nessun aiuto in acqua.
+**Ale, 27 dic:** «Diventare maestro? Non so, ci sto ripensando: dinamiche completamente diverse, per rivedere tutto da capo. [...] Ora non prevederei nulla. Facciamo bene questo: che funzioni, che diverta e finisca bene.»
 
-**L'altura in 3D.** Quasi un altro gioco: va avanti come prototipo (voce 220), la carriera non la aspetta.
-
-**L'organizzatore.** Da solo è un menu: meglio dentro il maestro, o nel torneo con gli amici [proposta].
-
-**Le porte [proposta]:** maestro con un titolo in Deriva e una carriera finita; altura con un titolo sul Gennaker. Il Maestro lo propone quando ti resta poco da vincere. Da dire se nel gioco libero ci sono comunque.
+Messi da parte: il maestro coi suoi allievi, l'organizzatore, le porte. L'altura in 3D resta una voce a sé (220), slegata dalla carriera.
 
 ## 8. Cosa tenere e cosa togliere [proposta]
 
@@ -271,7 +263,7 @@ Tre carriere di fila da 4 stagioni, 1800 giocatori simulati (bravi e medi, tre m
 | completare una cosa vuol dire rinunciare ad altre | vuol dire rimandarle |
 | la fortuna non porta una stagione intera all'inizio | vale per chi ha appena il brevetto; chi porta esperienza può partire più in alto |
 
-**Ancora da decidere:** le proposte dei §3, 4 e 8; le porte (§7); quanto crescono i rivali.
+**Ancora da decidere:** le proposte dei §3, 4 e 8; quanto crescono i rivali.
 
 **Come provarla:** non nel prototipo di carta. Ale (27 dic): «l'abbiamo già usato... fuori dal contesto dice poco». Si prova **nel gioco, fra regate vere**: un inverno solo, fra due stagioni di Deriva, con 2 o 3 storie, nella versione di prova (`?prova`) [proposta].
 
