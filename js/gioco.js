@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.85"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.86"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -998,9 +998,9 @@
   // ======================================================================
   /* 1.4.77 (voce 219, V11): il colpo del boma in strambata, uno solo per giocatore e rivali (js/regate.js); prima i rivali non l'avevano. k: quanto forte, a caso per il giocatore, 1,05 (la media) per i rivali */
   function colpoBoma(s, aws, boma, k){ /* V14 (voce 219 §23): conta il vento apparente, cioe' anche la velocita' della barca, e quanto e' aperto il boma: da niente a 45 gradi a tutto col boma tutto fuori. Ipotesi nostre */
-    const g = clamp((boma - 45) / (BOAT.maxBoom - 45), 0, 1); s.u *= 1 - 0.45 * g; s.heelRate += GYBE_KICK * D2R * Math.pow(aws / GYBE_APP[s.fiocco ? 1 : 0] / (15 / KN), 1.6) * k * g; if (s === S && g >= 0.25) S.gybeAt = simTime; return g; }
+    const g = clamp((boma - 45) / (BOAT.maxBoom - 45), 0, 1); if (!s.fiocco){ s.strT = STRAMBATA.T; s.strG = g; } /* 1.4.86: solo la Deriva */ s.u *= 1 - 0.45 * g; s.heelRate += GYBE_KICK * (s.fiocco ? 1 : STRAMBATA.spinta) * D2R * Math.pow(aws / GYBE_APP[s.fiocco ? 1 : 0] / (15 / KN), 1.6) * k * g; if (s === S && g >= 0.25) S.gybeAt = simTime; return g; }
   const GYBE_APP = [0.62, 0.67]; /* Deriva e Fiocco: vento apparente diviso vero a 160 gradi con 12-14 nodi, alla velocita' normale delle nostre barche: li' il colpo a vela tutta aperta e' circa quello di prima */
-  let GYBE_KICK = 260; // gradi/s: circa 19° di sbandamento con 6 nodi, 45° con 10, scuffia con 15
+  let GYBE_KICK = 260; // gradi/s, ipotesi nostra. Fiocco: scuffia da 12 nodi. Deriva, dalla 1.4.86: un quarto (STRAMBATA.spinta in js/motore.js), circa 9° di sbandamento con 10 nodi e 13° con 12, scuffia da 16-20 secondo la manovra (voce 222 §24)
   // 1.3.7: solo con #collaudo, ogni messaggio scritto si annota (al più gli ultimi 200): i collaudi non dipendono più dal guardare lo schermo a intervalli
   // (collaudo_registro in Firefox su GitHub: due volte su tre giri un «Contatto!» coperto da un altro messaggio prima di essere visto, voce 35)
   const TOAST_LOG = /^#collaudo/.test(location.hash) ? [] : null;
@@ -1064,7 +1064,7 @@
         S.righting += dt;
         if (S.righting > RADD2.t){
           const side = S.capSide; // al traverso, ferma, vela tutta lascata (RADD2; fino alla 1.0.78 l'1a ripartiva a 60° con 0,3 m/s)
-          S.capsized = false; S.righting = 0; S.heel = 0; S.heelRate = 0; S.hike = 0.3; if (S.latoV) S.latoV = 0; S.u = 0;
+          S.capsized = false; S.strT = 0; S.righting = 0; S.heel = 0; S.heelRate = 0; S.hike = 0.3; if (S.latoV) S.latoV = 0; S.u = 0;
           S.h = norm360(local.twd + side * RADD2.twa); ctl.sheet = 1; ctl.tiller = 0;
           S.prevSide = sgn(norm180(local.twd - S.h)); S.boomSide = S.prevBoom = side > 0 ? 1 : -1; /* 1.4.78: come i rivali (stepAI): raddrizzarsi non e' una strambata */
         }

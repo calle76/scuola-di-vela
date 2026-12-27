@@ -6,6 +6,19 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.86 — Nella Deriva la strambata a vela aperta non rovescia più di colpo (voce 222, 27 dicembre 2026)
+
+Cambia **solo la Deriva**, la tua e quella dei rivali, e solo dopo una strambata col boma oltre 45°. Il Fiocco resta identico alla 1.4.85.
+
+- **Difetto:** il colpo del boma era una spinta istantanea che a 12 nodi valeva 3-4 secondi di tutta la forza della vela: scuffia dopo 0,2-0,7 s, già a 12 nodi. Un velista (F249) dice che con 10-12 nodi non ci si rovescia. Ora la spinta è un quarto; per 5 s il boma può toccare l'acqua e chi orza si inclina in fuori. Quattro numeri nuovi, tutti ipotesi nostre.
+- **Che cosa si vede:** a 12 nodi si sbanda di circa 13° e non si scuffia; si scuffia da 16-17 nodi orzando forte, da 18-19 correggendo. **In navigazione libera, che arriva a 15 nodi, questa strambata non rovescia più la Deriva.** La barca rallenta come prima.
+- **Conferma sui venti 15, 17, 19 e 21, mai guardati prima:** S1 passa (chi orza scuffia a 102° dal vento, limite 110); **S3 passa per un soffio** (13 scuffie per chi corregge contro 27, limite la metà); S4-S7 passano. **S2 non passa:** la scuffia arriva 1,1 s dopo il boma, la soglia era 2; non bloccava, scritto prima.
+- **Perché non nel Fiocco:** chi orza scuffia 7 volte su 36, il minimo per giudicare era 8. S1 e S3 «non misurati»: la regola scritta prima dice che allora entra solo nella Deriva. Il Fiocco continua a scuffiare da 12 nodi.
+- **In regata** (320 a coppie, semi nuovi): tutto identico, perché i rivali non strambano mai a vela aperta. Quindi «non misurato», non «passa».
+- **Resta semplificato:** il timone risponde sempre e la barca non fa la straorza da sola, mentre F249 dice che succede.
+- Testi: il fine passo della «Strambata violenta» (a 10 nodi ora la barca sbanda di 7-9°, prima 29-34) e la «Poppa».
+- Controlli: `collaudo_strambata.py` a 15 nodi ora vuole nessuna scuffia e 15-60° di sbandamento; controprova riscritta (quella di prima cercava codice che non c'è più). Il pilota delle lezioni a volte poggiava dalla parte sbagliata nella strambata controllata: corretto, 100 su 100 con questa versione e con la 1.4.85 (prima 96).
+
 ## 1.4.85 — Nel Fiocco l'equipaggio non passa più troppo presto in virata (voce 222, 27 dicembre 2026)
 
 Cambia **la barca del Fiocco**, la tua e quella dei rivali, solo in virata e soprattutto con meno di 12 nodi. La Deriva resta identica.

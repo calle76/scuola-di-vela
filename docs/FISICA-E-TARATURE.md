@@ -98,7 +98,7 @@ Tutto il motore è nella funzione `step(S, C, E, dt)` di `index.html`: `S` è lo
 | `jit` | ±10% | Ogni mezza oscillazione diversa di tanto in ampiezza e durata |
 | `persRate`, `persMax`, `persAmp` | 10-20° per 200 s, 25°, 3-5° | Salto persistente (una regata su tre): rotazione dalla stessa parte dal via, fino a 25°, più una piccola oscillazione. **Ipotesi**, nessun numero nelle fonti |
 
-Altre costanti nel codice di gioco: colpo della strambata con vela aperta `GYBE_KICK = 260 °/s`, scalato con (vento / 15 nodi)^1,6 e con una variazione casuale tra −15% e +25%; soglia della strambata «violenta»: boma aperto oltre 45°.
+Altre costanti nel codice di gioco: colpo della strambata con vela aperta `GYBE_KICK = 260 °/s`, scalato con (vento / 15 nodi)^1,6 e con una variazione casuale tra −15% e +25%; soglia della strambata «violenta»: boma aperto oltre 45°. **Dalla 1.4.86, solo nella Deriva** (`STRAMBATA` in `js/motore.js`): un quarto di quel colpo; poi per 5 s il boma può toccare l'acqua (altezza / lunghezza 0,25) e chi orza si inclina in fuori (peso a 0,7 m sopra la deriva). Quattro ipotesi nostre. Semplificazioni: il timone risponde sempre e la straorza spontanea non c'è, mentre un velista (F249) dice che c'è; la scuffia arriva circa 1 s dopo il boma (`PROPOSTA-VOCE-222.md` §24).
 
 ## Risultati delle tarature
 

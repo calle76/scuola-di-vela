@@ -1204,7 +1204,7 @@
       s.capT += dt; s.u = 0; b.st114 = "scuffiata"; b.mT = null; b.mMu = 0; b.viraPiano = null; b.abbT = b.abbMax = 0; /* V13: raddrizzarsi non e' una virata */
       if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
       if (s.capT > RADD2.tAI){ // 1.0.32: raddrizzata lenta, al traverso del vento vero (coi salti, env.twd è il medio)
-        s.capsized = false; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }
+        s.capsized = false; s.strT = 0; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }
         s.h = norm360(windAt(s.x, s.y).twd + s.capSide * RADD2.twa); b.ctl.sheet = 1; s.boomSide = s.capSide > 0 ? 1 : -1; /* 1.4.78: il boma va dal lato nuovo insieme alla prua; se no il passaggio contava come strambata a vela aperta e la barca appena dritta prendeva il colpo del boma (con la V14 riscuffiava 14 volte su 60) */
       }
       return;

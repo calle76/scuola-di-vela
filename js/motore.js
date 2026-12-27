@@ -167,6 +167,9 @@ function vela84(al, A, lf, fl, tw){ const V = V84, k0 = V.k0, t = liscio84((A - 
   const w = liscio84((al - 24) / 6), R = stallo219(al); /* la vela appiattita (fl) porta meno anche in stallo, come prima: di bolina del tutto, col vento largo no */
   return [cl * (1 - w) + R[0] * (fl * (1 - t) + t) * w, cd * (1 - w) + R[1] * w]; }
 
+/* 1.4.86 (voce 222, docs/PROPOSTA-VOCE-222.md §24), solo la Deriva: nel Fiocco le prove non bastavano. spinta: quota del colpo di prima (GYBE_KICK), che con 12 nodi valeva 3-4 secondi di tutta la forza della vela. Dopo una strambata a vela aperta, per T secondi e in proporzione a quanto era aperto il boma (S.strT, S.strG: li scrive colpoBoma in js/gioco.js).
+   acqua: altezza del boma sull'acqua diviso la sua lunghezza; cent: altezza in metri del peso sopra la deriva. Stime nostre, nessuna misurata */
+const STRAMBATA = { spinta: 0.25, T: 5, acqua: 0.25, cent: 0.7 };
 // state: {x,y,h,u,r,boomSide,boom}  controls: {sheet 0..1, tiller -1..1 (+ = barra a dritta)}  env: {twd (da), tws m/s}
 function step(S, C, E, dt){
   const h = S.h * D2R;
@@ -182,7 +185,9 @@ function step(S, C, E, dt){
   const A = Math.abs(awa);
   // boma: limitato dalla scotta, il vento lo spinge sottovento
   const sheetMax = BOAT.minBoom + C.sheet * (BOAT.maxBoom - BOAT.minBoom); // anche cazzata a ferro la randa non sta a 0°
-  const boom = Math.min(sheetMax, Math.max(0, A - 2));
+  const dopoColpo = S.strT > 0; if (dopoColpo) S.strT -= dt; /* 1.4.86 (voce 222 §24): i secondi dopo una strambata a vela aperta */
+  const inAcqua = dopoColpo ? Math.asin(Math.min(1, STRAMBATA.acqua / Math.max(1e-6, Math.tan(Math.min(89, Math.max(0, S.heel)) * D2R)))) / D2R : 90; /* a barca sbandata la punta del boma tocca l'acqua: la vela non si apre oltre e non si scarica */
+  const boom = Math.min(sheetMax, dopoColpo ? 90 - (90 - inAcqua) * S.strG : 90, Math.max(0, A - 2));
   const alpha = A - boom;
   const ch = Math.cos((S.heel || 0) * D2R);
   const q = 0.5 * BOAT.rho * BOAT.sailArea * aws * aws * ch; // la vela inclinata prende meno vento
@@ -240,7 +245,8 @@ function step(S, C, E, dt){
   else if (BOAT.passaPeso && S.hike < 0) S.hike = Math.min(0, S.hike + dt * 2 / BOAT.passaPeso); /* 1.4.54: l'equipaggio passa di la' */
   else S.hike += (hikeTarget - S.hike) * Math.min(1, dt / (BOAT.hikeIn && hikeTarget < S.hike ? BOAT.hikeIn : 0.9)); // il timoniere reagisce con un certo ritardo; hikeIn (1.4.51): rientro piu' svelto, solo la barca a due (js/fiocco.js)
   const mRight = rmMax * S.hike * Math.cos(phi) + forma84(S.heel);
-  const acc = (mHeel - mRight) / BOAT.rollI - BOAT.rollDamp / BOAT.rollI * S.heelRate;
+  const mCurva = dopoColpo ? BOAT.mass * S.u * S.r * D2R * (awa >= 0 ? 1 : -1) * STRAMBATA.cent * S.strG * Math.cos(phi) : 0; /* 1.4.86: chi orza di colpo si inclina in fuori (forza centrifuga) */
+  const acc = (mHeel + mCurva - mRight) / BOAT.rollI - BOAT.rollDamp / BOAT.rollI * S.heelRate;
   S.heelRate += acc * dt;
   S.heel += S.heelRate / D2R * dt;
   if (pala){ // la forza della pala (che stalla oltre stallA) contro lo smorzamento dello scafo

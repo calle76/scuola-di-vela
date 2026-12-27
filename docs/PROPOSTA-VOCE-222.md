@@ -652,4 +652,25 @@ F è il modello E con due pezzi in più, nei 5 s dopo la strambata a vela aperta
 
 **Criteri:** quelli di E nel §24, con la stessa regola finale e i venti 15, 17, 19 e 21 ancora mai guardati. Due note: S2 (almeno 2 s) non ha più appoggio ma già non bloccava, resta solo riportato; S3 (chi corregge si salva di più) non va d'accordo con F249, che dice che la straorza non si controlla: resta com'è, perché in E la straorza non c'è. S9 misura poco: la lezione conta le strambate violente, non quanto sbanda la barca; quello che serve è rileggerne il testo.
 
-**Che cosa serve da Ale:** il via a E, oppure no. Questo testo corretto non è stato riletto dal revisore; i conti sì, i suoi e i miei coincidono.
+**Via di Ale il 27 dicembre 2026.**
+
+### 24 ter. Esito: modello E nel gioco, solo nella Deriva (1.4.86)
+
+Conferma in `strambata_conferma.txt` (venti 15, 17, 19, 21, aperti una volta sola; prima controllato sui venti pari che il gioco desse i numeri della copia) e `strambata_uguali.txt`.
+
+| # | Deriva | Fiocco |
+|---|---|---|
+| S1 | passa, 101,6° (27 scuffie) | non misurato: 7 scuffie, minimo 8 (104°) |
+| S1b, riportato | barra al centro: 7 su 36, a 143° | 0 su 36 |
+| S2 | **non passa**, 1,1 s | non misurato |
+| S3 | **passa per un soffio:** 13 contro 27 | non misurato: 2 contro 7 |
+| S4 | passa, 768 tracce identiche (2 prove su 9, 6 venti) | passa |
+| S5 | passa | scuffie non misurate; a 50° passa |
+| S6 | passa, 13 contro 15 | non misurato |
+| S7 | passa, 6 su 6, anche contro la 1.4.85 | non serve |
+| S8 | **non misurato:** 0 strambate a vela aperta in 320 regate, tutto identico (giri 52090282390 e 52090285586, semi 223301-340) | non lanciato |
+| S9 | lezione completata 100 su 100; testo riletto e cambiato | uguale |
+
+**Regola finale applicata:** nel Fiocco S1 e S3 sono tutti e due non misurati, quindi E entra solo nella Deriva. Manca una scuffia sola al minimo: la regola resta quella. Il Fiocco continua a scuffiare da 12 nodi, contro F249, che nomina proprio il 420.
+
+**Errori miei trovati dal revisore:** la prova di S7 poggiava invece di orzare (rifatta); non avevo aggiornato `collaudo_strambata.py`.

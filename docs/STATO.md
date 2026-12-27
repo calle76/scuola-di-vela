@@ -2,20 +2,20 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 27 dicembre 2026 (ultima versione **1.4.85**, tag `v1.4.85`; versione di prova con `?prova`).*
+*Aggiornato: 27 dicembre 2026 (ultima versione **1.4.86**, tag `v1.4.86`; versione di prova con `?prova`).*
 
 ## Dove siamo
 
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, nessun rimedio riuscito;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **24-26 dic, 1.4.75-81 (voce 219): vele e venti, elenco chiuso** (attesa dei rivali del Fiocco non misurata con 24 barche).
-- **ORA: manovre, voce 222** (`PROPOSTA-VOCE-222.md` §16, §18, §20, §22-23). **Giro riga per riga fatto per le due barche; Fiocco il 27 dic (§22-23): giusto 4, dubbio 14, sbagliato 0, senza fonte 9.** 1.4.83-84: i rivali virano e finiscono i giri con 2-3 nodi, fiocco disegnato giusto; pilota di prova corretto. 1.4.85: l'equipaggio del Fiocco non passa più troppo presto (§21). Mani svelte dei rivali del Fiocco: **chiuso, restano** (Ale, 27 dic: riducono gli scontri). **Strambata a vela aperta: il velista ha risposto (F249); la straorza vera non si riproduce, proposto il modello E, colpo più piccolo (§24 bis). PROSSIMO: la farfalla nella mappa (oss. 208, solo strumento).** **Dopo:** 218 dai ritardi, dall'oss. 204; tattica (217), stagioni (221).
+- **ORA: manovre, voce 222** (`PROPOSTA-VOCE-222.md` §16, §18, §20, §22-23). **Giro riga per riga fatto per le due barche; Fiocco il 27 dic (§22-23): giusto 4, dubbio 14, sbagliato 0, senza fonte 9.** 1.4.83-84: i rivali virano e finiscono i giri con 2-3 nodi, fiocco disegnato giusto; pilota di prova corretto. 1.4.85: l'equipaggio del Fiocco non passa più troppo presto (§21). Mani svelte dei rivali del Fiocco: **chiuso, restano** (Ale, 27 dic: riducono gli scontri). **1.4.86: strambata a vela aperta, colpo più piccolo, solo Deriva (§24 ter); nel Fiocco prove insufficienti. PROSSIMO: la farfalla nella mappa (oss. 208, solo strumento).** **Dopo:** 218 dai ritardi, dall'oss. 204; tattica (217), stagioni (221).
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso.
 - **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
 
-- **Voce 222 §24 bis, strambata a vela aperta:** via al modello E? Si scuffia da 16-20 nodi invece che da 12; la straorza resta fuori.
+- **Voce 222 §24 ter:** anche nel Fiocco il colpo del boma più piccolo? Serve una prova nuova.
 - Registri e allegati di GitHub: permesso dato il 18 dic (`METODO.md`).
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.

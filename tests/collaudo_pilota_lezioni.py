@@ -286,8 +286,8 @@ function* strambaBene(C){                                                // «in
   for (const w of g){ yield w; t += w; if (twaV(C) >= 166 || t > 30) break; }
   suTutti();
   yield* tieni(C, cazzaK(), () => sv.S.boom <= 43, 20);                  // «boma a 45° o meno» (valore sotto il cursore)
-  const l0 = lato(), k = poggiaK();
-  yield* tieni(C, k, () => lato() !== l0, 30);
+  const b0 = __sv.S.boomSide, k = b0 < 0 ? "ArrowRight" : "ArrowLeft";   // 1.4.86: il lato lo dice il boma. Prima lo diceva il vento: se cazzando la prua passava la poppa di 1-3 gradi, il pilota «poggiava» dalla parte sbagliata e tornava indietro senza strambare
+  yield* tieni(C, k, () => __sv.S.boomSide !== b0, 30);
   centra();
   yield* guida(C, { twa: 125, centra: true, regola: true, resta: true }); // «lasca e regola: i filetti tornano dritti quando orzi fino al lasco»
 }
