@@ -739,3 +739,38 @@ Fasce: poco 2-4, uso 6-20, forte 22-30 nodi; i criteri valgono per 6-20, il rest
 
 **Mi aspetto che non passi:** W7 (nel gioco il fiocco cambia lato insieme al boma). **Incerti:** W2 a 6 nodi, R3.
 **Nessuna correzione al gioco**, qualunque cosa esca.
+
+### 25 bis. Esito (27 dicembre 2026, barca 1.4.87, gioco non toccato)
+
+`farfalla.txt` (4420 prove), `farfalla_uguali.txt`, mappa rifatta (1092 caselle). **Le 9 prove di una casella a rotta ferma danno quasi sempre lo stesso numero:** nelle righe nuove 72 prove sono in pratica 8 casi, uno per vento.
+
+| # | Esito |
+|---|---|
+| W1 | passa, 8 venti su 8 |
+| W2 | passa: da +4,0% (12 nodi) a +6,6% (20) |
+| W3 | la farfalla si mette in un istante: nel gioco non c'è il tempo della manovra |
+| W4, W5 | passano: tolta, entro lo 0,4%; nessuno sbandamento in più |
+| W6 | passa: 0 scuffie e 0 non riuscite su 72, pilota e rivale (anche a 22-30 nodi) |
+| W7 | **non passa, come atteso: fiocco e boma cambiano lato nello stesso istante.** Le fonti dicono prima il fiocco (F91) o fiocco rimesso dopo (F250) |
+| W8 | velocità minima 88-90% di quella prima, con e senza farfalla (87-89): strambare a farfalla non costa niente in più |
+| R1 | strambata controllata e «poi al traverso» passano. **Con raffica non passa a 20 nodi:** con la farfalla sbanda 19,4° invece di 21,8 (di meno, non di più). Nessuna scuffia |
+| R2, R5, R6, R7 | **non misurati:** dalla 1.4.87 a vela aperta fino a 20 nodi non si scuffia quasi più (al più 3 su 63 per riga). Lo sbandamento con e senza farfalla differisce di 3° al massimo, e cresce con l'apertura del boma (a 20 nodi 14, 18, 23, 41°) |
+| R3 | non misurato: 0 scuffie da 8 a 20 nodi |
+| R4 | passa: 0 scuffie a 10 e 12 nodi (F249) |
+| R8 | passa: partenza in poppa più veloce, 8 su 8 (a 12 nodi 5,05 contro 4,87) |
+| P1 | passa: pilota e rivale uguali allo 0,0%; senza farfalla il pilota era del 3,5-6,2% più lento |
+| P2 | passa: 897 caselle identiche, tutta la Deriva compresa; cambiano solo le righe in poppa del pilota |
+| D1 | 0 fotogrammi sbagliati su 417 mila, **ma vale poco: il lato è calcolato con la stessa regola che si controlla.** Vale di più l'immagine, guardata sui due bordi: fiocco opposto al boma, pancia in avanti |
+
+**Che cosa ho sbagliato.** (1) Mi aspettavo che partendo da 160° la farfalla non ci fosse: nella mappa da 12 a 25 nodi c'è già. La mia prima spiegazione («col vento più forte la barca va meno, in proporzione») era **falsa**, l'ha trovato il revisore: **dipende da come la prova lancia la barca.** Parte a 1,5 m/s, cioè lenta: il vento apparente supera i 150° e la farfalla si apre; poi resta, perché si chiude solo sotto i 145. Lanciata alla velocità giusta (`farfalla_lancio.txt`, 3 prove per casella) prima della manovra non c'è mai. (2) Il lettore dava «passa» a R5 e R7, e in quasi tutte le R2, con zero scuffie: corretto in «non misurato» dopo aver visto i numeri, cioè più severo del §25.
+
+**Quanto conta il lancio.** Nelle righe da 160°, da 12 a 25 nodi, la velocità «prima» della mappa è più alta fino a 0,9 nodi. Lo sbandamento cambia di 3° al massimo; le scuffie del pilota sono uguali, quelle del rivale con la scotta forzata a 22 nodi passano da 0 a 2 su 3. Fino a 20 nodi nessuna scuffia, nei due modi. Le righe nuove, a 170°, non ne dipendono: chi mette la farfalla parte senza, chi la tiene ce l'ha comunque. La mappa resta lanciata come prima, per non cambiare tutte le righe: **è un limite dichiarato**.
+
+**Da sapere.** A 160° con lo stesso vento la barca ha due velocità possibili, con e senza farfalla (a 20 nodi 8,1 e 7,5), secondo com'è arrivata lì: è la regola 145-150 del gioco (1.4.56). Per questo da 20 a 25 nodi il pilota, che strambando va oltre la rotta e la perde, nella mappa finisce più piano del rivale; col lancio giusto succede solo a 22 e 25.
+**Il pilota è alla pari sulla farfalla, non in tutto.** Con la scotta oltre 0,9 il rivale molla anche il fiocco, il pilota no: nel gioco il fiocco automatico del giocatore fa così (`js/gioco.js`), quindi resta. Pesa soprattutto su «subito al traverso»: con la regola del rivale finirebbe a 3,2 nodi invece di 5,8 (14 di vento; misura del revisore).
+**Da 22 nodi:** a vela aperta il pilota scuffia 3, 8 e 9 volte su 9 (22, 25, 30 nodi), senza farfalla 4, 9 e 9.
+
+**Verdetti:** mettere la farfalla **dubbio**. Il verso concorda con F91 e F251 solo col vento medio, e quanto si guadagna viene dalla nostra ipotesi sull'ombra. **Agli estremi le fonti dicono altro:** col vento forte tenere il fiocco sottovento è «altrettanto veloce» (F91), e qui la farfalla dà +6,6% a 20 nodi e circa +9-10% a 22-25; con poco vento è spesso troppo lenta (F250), e qui dà +6,5% a 6 nodi. Toglierla **senza fonte**. Strambata a farfalla **dubbio** e non «sbagliato», anche se W7 non passa: le due fonti descrivono due modi diversi, i 0,5 s sono nostri e i casi veri sono 8, meno dei 10 del §1. Le righe vecchie in poppa restano come al §23, tranne quelle a vela aperta, dove fino a 20 nodi la scuffia immediata non c'è più (1.4.87).
+**Difetto possibile del gioco, da decidere:** la farfalla non costa tempo né a metterla né a strambarla, per te e per i rivali. Nessuna fonte dà i secondi: domanda per il velista.
+
+**Revisione (27 dicembre 2026, agente a contesto pulito, numeri rifatti dal grezzo con uno script suo).** Un errore grave, il lancio, corretto e ricontrollato da me; tre medi (avvertenze delle fonti taciute, regola del fiocco del pilota, verdetto della strambata non motivato), scritti qui sopra; piccoli corretti nella pagina e nel confronto. Tutti i numeri rifatti tornano. Provato che la casella diventa «non riesce» se la farfalla non parte: 3 su 3. Il testo corretto non è stato rivisto una seconda volta. Se la mappa mostrerà il fiocco a collo, la sua pancia andrà girata (oggi non capita).

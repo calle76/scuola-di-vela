@@ -1,0 +1,19 @@
+prima 1040 caselle (1.4.87), dopo 1092 (1.4.87): identiche 897, diverse 143, nuove 52; con filmato 1092
+Deriva: identiche 520, diverse 0, nuove 0
+  diversa: fiocco, tu, strambata, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  diversa: fiocco, tu, strambata-raf, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  diversa: fiocco, tu, strambata-viol, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  diversa: fiocco, tu, strambata-50, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  diversa: fiocco, tu, strambata-60, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  diversa: fiocco, tu, strambata-70, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  diversa: fiocco, tu, strambata-lenta, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  diversa: fiocco, tu, strambata-veloce, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  diversa: fiocco, tu, strambata-salva, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  diversa: fiocco, tu, strambata-orza, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  diversa: fiocco, tu, parte-poppa, nodi 4 8 12 16 20 25 2 6 10 14 18 22 30
+  nuova: fiocco, rivale, strambata-farf
+  nuova: fiocco, tu, farfalla-metti
+  nuova: fiocco, tu, farfalla-togli
+  nuova: fiocco, tu, strambata-farf
+colonna del fiocco: 1977 campioni diversi, al massimo di 1 gradi (contano anche le caselle diverse, fino al primo scarto grande)
+P2   PASSA  righe cambiate fuori da quelle in poppa del Fiocco: nessuna

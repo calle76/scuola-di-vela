@@ -8,7 +8,7 @@
 
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, nessun rimedio riuscito;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **24-26 dic, 1.4.75-81 (voce 219): vele e venti, elenco chiuso** (attesa dei rivali del Fiocco non misurata con 24 barche).
-- **ORA: manovre, voce 222** (`PROPOSTA-VOCE-222.md` §16, §18, §20, §22-23). **Giro riga per riga fatto per le due barche; Fiocco il 27 dic (§22-23): giusto 4, dubbio 14, sbagliato 0, senza fonte 9.** 1.4.83-84: i rivali virano e finiscono i giri con 2-3 nodi, fiocco disegnato giusto; pilota di prova corretto. 1.4.85: l'equipaggio del Fiocco non passa più troppo presto (§21). Mani svelte dei rivali del Fiocco: **chiuso, restano** (Ale, 27 dic: riducono gli scontri). **1.4.86-87: strambata a vela aperta, colpo più piccolo nelle due barche (§24 ter e quater). PROSSIMO: la farfalla nella mappa (oss. 208, solo strumento).** **Dopo:** 218 dai ritardi, dall'oss. 204; tattica (217), stagioni (221).
+- **ORA: manovre, voce 222** (`PROPOSTA-VOCE-222.md` §16, §18, §20, §22-23). **Giro riga per riga fatto per le due barche; Fiocco il 27 dic (§22-23): giusto 4, dubbio 14, sbagliato 0, senza fonte 9.** 1.4.83-84: i rivali virano e finiscono i giri con 2-3 nodi, fiocco disegnato giusto; pilota di prova corretto. 1.4.85: l'equipaggio del Fiocco non passa più troppo presto (§21). Mani svelte dei rivali del Fiocco: **chiuso, restano** (Ale, 27 dic: riducono gli scontri). **1.4.86-87: strambata a vela aperta, colpo più piccolo nelle due barche (§24 ter e quater).** Farfalla nella mappa: fatta (§25 bis, solo strumento); nel gioco si mette e si stramba in un istante, da chiedere al velista. **PROSSIMO: virata a 2-3 nodi e virata che riparte presto (222, punti 3-4).** **Dopo:** 218 dai ritardi, dall'oss. 204; tattica (217), stagioni (221).
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso.
 - **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
@@ -18,7 +18,7 @@
 - Registri e allegati di GitHub: permesso dato il 18 dic (`METODO.md`).
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
-- **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C6 (`DOMANDE-AL-VELISTA.md`).
+- **Da fare:** 12 volti dei quattro Coach, quando vuoi. **Velista:** domande C1-C6, e G1-G2 sulla farfalla (`DOMANDE-AL-VELISTA.md`).
 - **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.
 - **Regate di Ale e Lucio:** a ogni regata nuova Claude rilegge giuria e rivali (`tests/rivedi_regate.py`, `STATISTICHE-REGATE.md`). **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 26 dic). **Lucio:** oss. 135 e lezione 11.
 
@@ -47,6 +47,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 208), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F249), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 209), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F251), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.

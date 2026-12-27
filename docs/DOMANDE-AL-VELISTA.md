@@ -225,3 +225,8 @@ Portate da Ale: due righe scritte e un vocale trascritto che le spiega. **Una fo
 **Altre cose dette:** la straorza dopo la strambata non è matematica, e può venire anche al traverso con una raffica. Dipende da barca, scafo, vele e albero. Il rischio che sente di più è la botta su stralli e albero (disalberare), non la scuffia. A lui la straorza è successa con 40-50 nodi veri; parla dei cabinati. Con spinnaker o gennaker il rischio cresce. Una barca troppo orziera di bolina col vento forte ha il timone duro e perde: con una mano di terzaroli andavano quanto barche a vela piena.
 
 **Da non tirare troppo:** «non risponde» è detto della straorza già partita, non di ogni strambata a vela aperta. Il 420 è la barca nominata più vicina al nostro Fiocco; una deriva con la sola randa non è nominata.
+
+## Domande nuove del 27 dicembre 2026, da fare (voce 222 §25, la farfalla)
+
+- **G1.** Su una deriva a due col vento in poppa, quanti secondi ci vogliono per mettere il fiocco a farfalla? Si usa l'asta o lo tiene il prodiere a mano? Intanto la barca rallenta?
+- **G2.** Strambando a farfalla: si sposta prima il fiocco e poi passa la randa, oppure si stramba, si raddrizza la barca e si rimette il fiocco? Per quanti secondi il fiocco non tira? (Nel gioco oggi cambiano lato tutti e due nello stesso istante.)
