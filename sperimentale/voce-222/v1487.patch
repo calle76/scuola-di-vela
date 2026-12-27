@@ -1,0 +1,38 @@
+diff --git a/js/gioco.js b/js/gioco.js
+index 0719452..d86012a 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.86"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.87"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -998,9 +998,9 @@
+   // ======================================================================
+   /* 1.4.77 (voce 219, V11): il colpo del boma in strambata, uno solo per giocatore e rivali (js/regate.js); prima i rivali non l'avevano. k: quanto forte, a caso per il giocatore, 1,05 (la media) per i rivali */
+   function colpoBoma(s, aws, boma, k){ /* V14 (voce 219 §23): conta il vento apparente, cioe' anche la velocita' della barca, e quanto e' aperto il boma: da niente a 45 gradi a tutto col boma tutto fuori. Ipotesi nostre */
+-    const g = clamp((boma - 45) / (BOAT.maxBoom - 45), 0, 1); if (!s.fiocco){ s.strT = STRAMBATA.T; s.strG = g; } /* 1.4.86: solo la Deriva */ s.u *= 1 - 0.45 * g; s.heelRate += GYBE_KICK * (s.fiocco ? 1 : STRAMBATA.spinta) * D2R * Math.pow(aws / GYBE_APP[s.fiocco ? 1 : 0] / (15 / KN), 1.6) * k * g; if (s === S && g >= 0.25) S.gybeAt = simTime; return g; }
++    const g = clamp((boma - 45) / (BOAT.maxBoom - 45), 0, 1); s.strT = STRAMBATA.T; s.strG = g; /* 1.4.86 la Deriva, 1.4.87 anche il Fiocco */ s.u *= 1 - 0.45 * g; s.heelRate += GYBE_KICK * STRAMBATA.spinta * D2R * Math.pow(aws / GYBE_APP[s.fiocco ? 1 : 0] / (15 / KN), 1.6) * k * g; if (s === S && g >= 0.25) S.gybeAt = simTime; return g; }
+   const GYBE_APP = [0.62, 0.67]; /* Deriva e Fiocco: vento apparente diviso vero a 160 gradi con 12-14 nodi, alla velocita' normale delle nostre barche: li' il colpo a vela tutta aperta e' circa quello di prima */
+-  let GYBE_KICK = 260; // gradi/s, ipotesi nostra. Fiocco: scuffia da 12 nodi. Deriva, dalla 1.4.86: un quarto (STRAMBATA.spinta in js/motore.js), circa 9° di sbandamento con 10 nodi e 13° con 12, scuffia da 16-20 secondo la manovra (voce 222 §24)
++  let GYBE_KICK = 260; // gradi/s, ipotesi nostra; dalla 1.4.86 (Deriva) e 1.4.87 (Fiocco) se ne usa un quarto (STRAMBATA.spinta in js/motore.js): circa 9° di sbandamento con 10 nodi e 13° con 12; scuffia da 16-19 nella Deriva e da 20-22 nel Fiocco, secondo la manovra (voce 222 §24)
+   // 1.3.7: solo con #collaudo, ogni messaggio scritto si annota (al più gli ultimi 200): i collaudi non dipendono più dal guardare lo schermo a intervalli
+   // (collaudo_registro in Firefox su GitHub: due volte su tre giri un «Contatto!» coperto da un altro messaggio prima di essere visto, voce 35)
+   const TOAST_LOG = /^#collaudo/.test(location.hash) ? [] : null;
+diff --git a/js/motore.js b/js/motore.js
+index 7ce5919..2904038 100644
+--- a/js/motore.js
++++ b/js/motore.js
+@@ -167,7 +167,7 @@ function vela84(al, A, lf, fl, tw){ const V = V84, k0 = V.k0, t = liscio84((A -
+   const w = liscio84((al - 24) / 6), R = stallo219(al); /* la vela appiattita (fl) porta meno anche in stallo, come prima: di bolina del tutto, col vento largo no */
+   return [cl * (1 - w) + R[0] * (fl * (1 - t) + t) * w, cd * (1 - w) + R[1] * w]; }
+ 
+-/* 1.4.86 (voce 222, docs/PROPOSTA-VOCE-222.md §24), solo la Deriva: nel Fiocco le prove non bastavano. spinta: quota del colpo di prima (GYBE_KICK), che con 12 nodi valeva 3-4 secondi di tutta la forza della vela. Dopo una strambata a vela aperta, per T secondi e in proporzione a quanto era aperto il boma (S.strT, S.strG: li scrive colpoBoma in js/gioco.js).
++/* 1.4.86 (voce 222, docs/PROPOSTA-VOCE-222.md §24; dalla 1.4.87 anche nel Fiocco). spinta: quota del colpo di prima (GYBE_KICK), che con 12 nodi valeva 3-4 secondi di tutta la forza della vela. Dopo una strambata a vela aperta, per T secondi e in proporzione a quanto era aperto il boma (S.strT, S.strG: li scrive colpoBoma in js/gioco.js).
+    acqua: altezza del boma sull'acqua diviso la sua lunghezza; cent: altezza in metri del peso sopra la deriva. Stime nostre, nessuna misurata */
+ const STRAMBATA = { spinta: 0.25, T: 5, acqua: 0.25, cent: 0.7 };
+ // state: {x,y,h,u,r,boomSide,boom}  controls: {sheet 0..1, tiller -1..1 (+ = barra a dritta)}  env: {twd (da), tws m/s}

@@ -1,0 +1,14 @@
+E      strambata-viol verso 60 (tu): 10: 0/18 [10°] | 11: 0/18 [12°] | 12: 0/18 [14°] | 13: 0/18 [16°] || 0/72, boma passato 72, scuffie prima del boma 0
+E      strambata-viol (tu): 10: 0/18 [9°] | 11: 0/18 [11°] | 12: 0/18 [13°] | 13: 0/18 [15°] || 0/72, boma passato 72, scuffie prima del boma 0
+1.4.86 strambata-viol verso 60 (tu): 10: 0/18 [39°] | 11: 0/18 [49°] | 12: 9/18 (0.6 s, 135°) | 13: 9/18 (0.4 s, 141°) || 18/72, 0.6 s, 140.9°, boma passato 72, scuffie prima del boma 0
+1.4.86 strambata-viol (tu): 10: 0/18 [38°] | 11: 0/18 [48°] | 12: 9/18 (0.6 s, 141°) | 13: 9/18 (0.4 s, 145°) || 18/72, 0.6 s, 142.1°, boma passato 72, scuffie prima del boma 0
+Q1 passa (E 0, 1.4.86 36 su 144)
+E      strambata-viol verso 60 (tu): 19.5: 0/18 [55°] | 20.5: 9/18 (0.9 s, 105°) | 21.5: 18/18 (1.0 s, 115°) | 22.5: 18/18 (0.8 s, 119°) || 45/72, 0.8 s, 107.5°, boma passato 72, scuffie prima del boma 0
+E      strambata-viol (tu): 19.5: 0/18 [42°] | 20.5: 0/18 [49°] | 21.5: 3/18 (0.9 s, 130°) | 22.5: 9/18 (0.8 s, 135°) || 12/72, 0.8 s, 135.0°, boma passato 72, scuffie prima del boma 0
+E      strambata-50 (tu): 19.5: 0/18 [13°] | 20.5: 0/18 [14°] | 21.5: 0/18 [16°] | 22.5: 0/18 [17°] || 0/72, boma passato 72, scuffie prima del boma 0
+E      strambata-60 (tu): 19.5: 0/18 [17°] | 20.5: 0/18 [19°] | 21.5: 0/18 [21°] | 22.5: 0/18 [23°] || 0/72, boma passato 72, scuffie prima del boma 0
+E      strambata-70 (tu): 19.5: 0/18 [24°] | 20.5: 0/18 [26°] | 21.5: 0/18 [30°] | 22.5: 0/18 [33°] || 0/72, boma passato 72, scuffie prima del boma 0
+E      strambata-forz (rivale): 19.5: 0/18 [40°] | 20.5: 0/18 [46°] | 21.5: 0/18 [52°] | 22.5: 6/18 (1.1 s, 127°) || 6/72, 1.1 s, 127.1°, boma passato 72, scuffie prima del boma 0
+1.4.86 strambata-50 (tu): 19.5: 0/18 [21°] | 20.5: 0/18 [23°] | 21.5: 0/18 [26°] | 22.5: 0/18 [29°] || 0/72, boma passato 72, scuffie prima del boma 0
+1.4.86 strambata-viol (tu): 19.5: 18/18 (0.2 s, 150°) | 20.5: 18/18 (0.2 s, 151°) | 21.5: 18/18 (0.2 s, 150°) | 22.5: 18/18 (0.1 s, 151°) || 72/72, 0.1 s, 150.3°, boma passato 72, scuffie prima del boma 0
+Q2 passa (107.5°, 45 scuffie) | Q3 passa (12 contro 45) | S5 scuffie non misurato, a 50° passa (-8.0°) | S6 passa (tu 12, rivale 6)

@@ -1,0 +1,6 @@
+Fiocco orza: 19.5: 0/12 20.5: 7/12 21.5: 12/12 22.5: 12/12 || 31/48, mediana 109.7°
+Fiocco corregge: 19.5: 0/12 20.5: 0/12 21.5: 2/12 22.5: 6/12 || 8/48, mediana 133.6°
+  corregge contro orza: 8 contro 31 (limite la meta')
+Deriva orza: 15: 0/12 17: 12/12 19: 12/12 21: 12/12 || 36/48, mediana 101.7°
+Deriva corregge: 15: 0/12 17: 0/12 19: 4/12 21: 12/12 || 16/48, mediana 130.7°
+  corregge contro orza: 16 contro 36 (limite la meta')

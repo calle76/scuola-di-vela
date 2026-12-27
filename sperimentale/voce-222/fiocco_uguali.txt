@@ -1,0 +1,14 @@
+Deriva giocatore 12: ok, uguale alla versione vecchia: si, timer 0, sbandamento 2, prua alla fine a 17 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Deriva giocatore 16: ok, uguale alla versione vecchia: si, timer 0, sbandamento 5, prua alla fine a 19 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Deriva giocatore 20: ok, uguale alla versione vecchia: si, timer 0, sbandamento 9, prua alla fine a 26 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Deriva rivale 12: ok, uguale alla versione vecchia: si, timer 0, sbandamento 2, prua alla fine a 60 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Deriva rivale 16: ok, uguale alla versione vecchia: si, timer 0, sbandamento 5, prua alla fine a 60 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Deriva rivale 20: ok, uguale alla versione vecchia: si, timer 0, sbandamento 10, prua alla fine a 60 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Fiocco giocatore 12: ok, uguale alla versione vecchia: si, timer 0, sbandamento 6, prua alla fine a 1 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Fiocco giocatore 16: ok, uguale alla versione vecchia: si, timer 0, sbandamento 14, prua alla fine a 2 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Fiocco giocatore 20: ok, uguale alla versione vecchia: si, timer 0, sbandamento 31, prua alla fine a 6 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Fiocco rivale 12: ok, uguale alla versione vecchia: si, timer 0, sbandamento 7, prua alla fine a 60 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Fiocco rivale 16: ok, uguale alla versione vecchia: si, timer 0, sbandamento 17, prua alla fine a 60 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+Fiocco rivale 20: ok, uguale alla versione vecchia: si, timer 0, sbandamento 26, prua alla fine a 60 gradi dal vento; controprova (timer rimasto): diversa, la prova vede
+S7: passa (12 prove)
+S4: passa, tracce identiche 768, diverse 0, escluse perche' il boma e' passato oltre 45 gradi 0
