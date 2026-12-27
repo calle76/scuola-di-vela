@@ -25,7 +25,7 @@
     : mode === "race" ? "regata «" + $("rTitle").textContent + "»" : mode === "free" ? "navigazione libera" : "menu";
   const sesKeys = () => [...keys, ...semHeld].filter(k => SES_KEY[k]);
   const sesDlg = () => ({ impostazioni: $("setDlg").open, glossario: $("gloss").open, quiz: $("quiz").open, istruzioni: briefing });
-  const sesHint = () => mode !== "menu" && !$("hint").hidden && $("hint").textContent !== "—" ? $("hint").textContent : "";
+  const sesHint = () => mode !== "menu" && !$("hint").hidden && $("hint").textContent !== "—" ? $("hint").dataset.intero || $("hint").textContent : "";
   function sesBase(){ // fotografa lo stato attuale, senza eventi
     const L = ses.L = { mode: null, S, step: null, done: stepDone, sim: simTime, reg, regV: Object.assign({}, reg), toast: S && S.toast, keys: sesKeys(), dlg: sesDlg(),
       set: sesSet(), hint: "", cand: "", candT: 0, rule: "", err: "", leg: null, fin: S && S.finished, cap: S && S.capsized, righting: S && S.righting };

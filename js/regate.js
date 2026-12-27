@@ -1683,7 +1683,9 @@
   const GIRO_GRADI = 360, GIRO_VERSO = 20, GIRO_SOSTA = 8, GIRO_AVANZA = 20, GIRO_INIZIO = 120; // ipotesi nostre: isteresi del verso (disturbo delle onde), secondi senza girare dopo i quali il giro
     // riparte (1.2.16, sopra la sosta di 6-7 s del giro piantato di Ale), gradi da girare in GIRO_SOSTA s perché la prua «avanzi» (20: con 5 la barca a barra al centro, che scivola di 0,5-2°/s, sembrava girare; cambiato dopo la prima misura, Ale 8 nov), ripiego per giro non fatto degli avversari, gradi da cui si sta scontando (regola 21.2, 1.0.66)
   function giroVia(G = R){ const S = G.boats[0].S; G.giro = { h: S.h, v: 0, cum: 0, pk: 0, anc: 0, tA: G.t, tk: S.tacks, gy: S.gybesC + S.gybesV }; }
-  function giriMsg(G = R){ const m = G.need - G.done; G.lastRule = m <= 0 ? "Penalità scontata: i giri sono fatti." : "Penalità: " + (m === 1 ? "ti manca un giro" : "devi fare " + m + " giri") + ", nello stesso verso, ciascuno con una virata e una strambata, senza fermarti."; }
+  const giriCorti = m => (m === 1 ? "un giro" : m + " giri") + " (virata + strambata)"; /* 1.4.91: per la colonna stretta */
+  const corta = testo => { R.lastCorta = { per: R.lastRule, testo }; };
+  function giriMsg(G = R){ const m = G.need - G.done; G.lastRule = m <= 0 ? "Penalità scontata: i giri sono fatti." : "Penalità: " + (m === 1 ? "ti manca un giro" : "devi fare " + m + " giri") + ", nello stesso verso, ciascuno con una virata e una strambata, senza fermarti."; if (G === R) corta(m <= 0 ? "Penalità scontata." : "Penalità: " + giriCorti(m)); }
   function giriDebito(n, G = R){ G.need += n === undefined ? 2 : n; giroVia(G); giriMsg(G); } // il giro riparte a ogni colpa: i giri contano dopo l'infrazione, non prima
   function giriPenalita(G = R){ // 1.3.2: G è lo stato dei giri, R nelle regate, quello della prova dei giri nelle prove (gioco.js)
     const me = G.boats[0], S = me.S, g = G.giro;
@@ -1863,7 +1865,7 @@
         const nome = key === "pin" ? "la boa dello spillo" : key === "cb" ? "la barca del comitato" : "la boa";
         R.rqMotivo = "toccata " + nome;
         R.penList.push("Tu, hai toccato " + nome + ": un giro di penalità (regola 31).");
-        R.lastRule = "Hai toccato " + nome + " (regola 31): un giro di penalità, con una virata e una strambata. " + (R.need - R.done === 1 ? "Ti manca un giro." : "Ti mancano " + (R.need - R.done) + " giri.");
+        R.lastRule = "Hai toccato " + nome + " (regola 31): un giro di penalità, con una virata e una strambata. " + (R.need - R.done === 1 ? "Ti manca un giro." : "Ti mancano " + (R.need - R.done) + " giri."); corta("Boa toccata: " + giriCorti(R.need - R.done));
         toast("Hai toccato " + nome + "! Un giro di penalità");
         rivMark("Boa toccata a " + rivTempo(R.t) + ". " + R.penList[R.penList.length - 1], true);
       }
@@ -2041,7 +2043,7 @@
       if (!A.me && !B.me && !guilty.me) toast("Contatto fra " + A.name + " e " + B.name + ": penalità " + (FLEET_LOOK.some(l => l.name === guilty.name) ? "alla " : "a ") + guilty.name); // 1.2.38: «alla Pietro Gallo» dalla 1.2.33
       if (!A.me && !B.me && guilty.me){ regAdd("contactsPen"); R.rqMotivo = "contatto fra " + laN(A) + " e " + laN(B); /* 140 C: il giocatore e' la terza barca che ha costretto */
         const pz = R.punti ? "+" + penPt() : R.giri ? "due giri" : "+15 s"; toast("Contatto fra " + A.name + " e " + B.name + ": penalità a te, " + pz);
-        R.lastRule = "Contatto fra " + A.name + " e " + B.name + ": tu " + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri ? ". Penalità: due giri nello stesso verso." : ". Penalità di 15 secondi."); }
+        R.lastRule = "Contatto fra " + A.name + " e " + B.name + ": tu " + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri ? ". Penalità: due giri nello stesso verso." : ". Penalità di 15 secondi."); contattoCorto(guilty, "Contatto fra altre due"); }
       if (A.me || B.me){
         regAdd("contacts"); if (guilty.me) regAdd("contactsPen");
         const other = A.me ? B : A;
@@ -2050,8 +2052,8 @@
           if (guilty.me) R.rqMotivo = "contatto con " + laN(other); // 1.2.35: con i nomi diceva «con la Lucia Pavan»
           const pz = R.punti ? "+" + penPt() : R.giri ? "due giri" : "+15 s";
           toast(esame ? "Verdetto: " + (guilty.me ? "penalità a te, " + pz : "penalità a " + guilty.name) : guilty.me ? "Contatto! Penalità " + pz : "Contatto: penalità a " + guilty.name); /* 1.4.0: other.name era il colpevole solo con due barche */
-          R.lastRule = (guilty.me ? "Contatto con " + other.name + ": tu " : "Contatto: " + guilty.name + " ") + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri && guilty.me ? ". Penalità: due giri nello stesso verso, ciascuno con una virata e una strambata." : R.giri ? ". Penalità alla " + guilty.name + ": due giri." : ". Penalità di 15 secondi."); };
-        if (esame){ toast("Contatto con " + other.name + ": la giuria esamina…"); R.lastRule = "Contatto con " + other.name + ": la giuria rivede gli ultimi secondi."; R.esameFino = R.t + T_GIURIA; (R.esami = R.esami || []).push({ t: R.t + T_GIURIA, f: verdetto }); }
+          R.lastRule = (guilty.me ? "Contatto con " + other.name + ": tu " : "Contatto: " + guilty.name + " ") + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri && guilty.me ? ". Penalità: due giri nello stesso verso, ciascuno con una virata e una strambata." : R.giri ? ". Penalità alla " + guilty.name + ": due giri." : ". Penalità di 15 secondi."); contattoCorto(guilty); };
+        if (esame){ toast("Contatto con " + other.name + ": la giuria esamina…"); R.lastRule = "Contatto con " + other.name + ": la giuria rivede gli ultimi secondi."; corta("Contatto: la giuria esamina"); R.esameFino = R.t + T_GIURIA; (R.esami = R.esami || []).push({ t: R.t + T_GIURIA, f: verdetto }); }
         else verdetto();
       }
     }
@@ -2412,10 +2414,29 @@
     const rank = ranking();
     const gap = b => { const s = distacco(b); if (s === null) return ""; const r = Math.round(s); return " · " + (r > 0 ? r + " s avanti" : r < 0 ? -r + " s dietro" : "alla pari"); }; // 1.0.33; 1.0.54: in parole invece del segno (check di Ale)
     $("standings").innerHTML = rank.map(b => `<li class="${b.me ? "me" : ""}"><b>${escH(b.name)}</b> <span>${legName(b)}${b.pen ? " · " + b.pen / 15 + " penalità (+" + b.pen + " s)" : ""}${b.pp ? " · " + b.pp + " penalità (+" + b.pp + " pt)" : ""}${gap(b)}</span></li>`).join("");
-    stringi($("standings"));
+    stringi($("standings")); clsCorta(rank);
     $("rRule").hidden = !R.lastRule; $("rRule").textContent = R.lastRule || "";
     finShow();
   }
+  /* 1.4.91 (voce 198, Ale 27 dic): la classifica della colonna stretta: i primi tre, poi io coi tre davanti e i tre dietro, al massimo 10 righe; solo cognomi (l'iniziale se due rivali hanno lo stesso) e distacchi.
+     La classifica intera (#standings) e la frase intera (#rRule) restano compilate: le usano la schermata finale, il registratore e i collaudi */
+  const CLS_CIMA = 3, CLS_VICINI = 3;
+  const clsNome = n => /^\d+$/.test(cognome(n)) ? n : cognome(n); /* come sul mare; «numero 17» resta intero */
+  const clsRighe = (n, k) => { const r = []; for (let i = 0; i < n; i++) if (i < CLS_CIMA || Math.abs(i - k) <= CLS_VICINI) r.push(i); return r; };
+  function clsStato(b){
+    if (b.dsq) return "squalif."; if (b.fin !== null) return fmtTime(Math.round(b.fin)); if (b.dnf) return b.me && b.ret ? "ritirata" : "non arriv.";
+    if (b.S.capsized) return "scuffiata"; if (b.ocs) return "anticipo"; if (b.leg >= 1 && b.leg <= R.marks.length && b.rnd < 0) return "boa sbagl.";
+    const s = distacco(b); if (s === null) return ""; const r = Math.round(s); return r > 0 ? r + " s avanti" : r < 0 ? -r + " s dietro" : "alla pari";
+  }
+  function clsCorta(rank){
+    const cg = rank.map(b => b.me ? "Tu" : clsNome(b.name)); let pr = -1;
+    $("cls").innerHTML = clsRighe(rank.length, rank.findIndex(b => b.me)).map(i => { const b = rank[i], salto = i > pr + 1; pr = i;
+      const nome = !b.me && cg.filter(x => x === cg[i]).length > 1 ? b.name[0] + ". " + cg[i] : cg[i], p = (b.pp ? "+" + b.pp + "p" : "") + (b.pen ? "+" + b.pen + "s" : "");
+      return `<li class="${b.me ? "me" : ""}${salto ? " salto" : ""}" title="${escH(b.name)}"><i>${i + 1}</i><b>${escH(nome)}${p ? ` <em>${p}</em>` : ""}</b><span>${clsStato(b)}</span></li>`; }).join("");
+    const c = R.lastCorta && R.lastCorta.per === R.lastRule ? R.lastCorta.testo : R.lastRule || ""; $("rCorta").hidden = !c; $("rCorta").textContent = c;
+  }
+  /* dei contatti si dice solo chi ha colpa: il perche' arriva a fine regata (penList) */
+  function contattoCorto(g, cosa = "Contatto"){ const c = clsNome(g.name); corta(cosa + ": colpa " + (g.me ? "tua" : (FLEET_LOOK.some(l => l.name === g.name) ? "della " : "di ") + c) + (g.me && R.giri ? ", " + giriCorti(2) : "")); }
   // 1.2.41: una riga che non sta in una riga (nome intero del rivale, arrivo, penalità e distacco) scende di uno, due o (1.3.58) tre gradini di carattere invece di andare a capo (scelta di Ale, 15 nov 2026; collaudo_distacchi_testo D3)
   function stringi(ol){
     if (ol.hidden || !ol.offsetParent) return;

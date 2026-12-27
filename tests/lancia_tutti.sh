@@ -228,6 +228,7 @@ TESTS=(
     "collaudo_allenamento.py (allenamento, voce 36)|py|chiaro|1||collaudo_allenamento.py"
     "collaudo_allenamento_vento.py (vento e giornata scelti nell'allenamento, 1.4.40)|py|chiaro|0||collaudo_allenamento_vento.py"
     "collaudo_allenamento_flotta.py (allenamento fino a 24 barche e guida dei rivali scelta, 1.4.64)|py|chiaro|1||collaudo_allenamento_flotta.py"
+    "collaudo_colonna_stretta.py (la colonna di destra stretta, voce 198, 1.4.91)|py|chiaro|1||collaudo_colonna_stretta.py"
     "collaudo_protesta.py (la protesta, voce 223, 1.4.89)|py|chiaro|1||collaudo_protesta.py"
     "collaudo_diario.py (il diario della carriera, voce 141, 1.4.90)|py|chiaro|1||collaudo_diario.py"
     "collaudo_avanti.py (i rivali guardano avanti, 1.4.68)|py|chiaro|1||collaudo_avanti.py"

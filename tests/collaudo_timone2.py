@@ -97,7 +97,7 @@ async def main():
         vis = await pg.is_visible("#boatLv"); check(not vis, "senza #collaudo: nelle impostazioni la scelta «Barca» non c'è più (1.1.0)")
         await pg.evaluate("document.getElementById('setDlg').close()")
         await pg.keyboard.down("ArrowRight"); await pg.wait_for_timeout(500); await pg.keyboard.up("ArrowRight")
-        txt = await pg.text_content("#vTil"); check("dritta" in txt, f"senza #collaudo, livello 2: la barra si muove ({txt.strip()})")
+        txt = await pg.evaluate("document.getElementById('vTil').dataset.intero"); check("dritta" in txt, f"senza #collaudo, livello 2: la barra si muove ({txt.strip()})")
         check(not errori, f"nessun errore della pagina ({errori[:2]})")
         await b.close()
     print("ESITO: " + ("OK" if not falliti else f"FALLITO ({len(falliti)})"))

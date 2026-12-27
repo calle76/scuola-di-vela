@@ -2,16 +2,16 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 27 dicembre 2026 (ultima versione **1.4.90**, tag `v1.4.90`; versione di prova con `?prova`).*
+*Aggiornato: 27 dicembre 2026 (ultima versione **1.4.91**, tag `v1.4.91`; versione di prova con `?prova`).*
 
 ## Dove siamo
 
-- **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). **Prossima: 198, colonna di destra a 260 px**, bozza fatta.
+- **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). **1.4.91: colonna di destra a 260 px** (198).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, nessun rimedio riuscito;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, tranne la farfalla** (`PROPOSTA-VOCE-222.md` §22-28). 1.4.83-87: rivali che virano e finiscono i giri con 2-3 nodi, equipaggio del Fiocco in virata, colpo della strambata più piccolo. Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
 - **1.4.88: tabelle dei rivali del Fiocco rifatte (219 §29).** 24 barche: contatti 146 → 139, ma boe sbagliate 9 → 15 e contatti prima del via 53 → 70 (nella 218); a 6 barche niente cambia. **ORA:** 3D (220, `sperimentale/altura-3d/`): mare liscio da Ale (58 fps); aspetto Lucio e Massimo. **Dopo:** carriera e Coach, decise il 27 dic (`IDEE-CARRIERA-COACH.md`): 1.4.90 il diario (`?prova`), ora l'inverno di prova; previsione della frenata con `aiuto216`; ritardi (218), dall'oss. 204; tattica (217), stagioni (221). Le modifiche contro gli scontri si tengono. **Regate rilette il 27 dic:** oss. 210-212.
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso.
-- **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
+- **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); F2.3 è la 198; resta F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
@@ -19,7 +19,7 @@
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Velista:** domande C1-C6, e G1-G2 sulla farfalla (`DOMANDE-AL-VELISTA.md`).
-- **Pannello stretto (198):** via dato, in corso in un'altra chat.
+- **Da guardare:** il pannello stretto in regata (198).
 - **Da giocare:** la protesta (allenamento, riga «Protesta»): P e G.
 - **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.
 - **Regate di Ale e Lucio:** a ogni regata nuova Claude rilegge giuria e rivali (`tests/rivedi_regate.py`, `STATISTICHE-REGATE.md`). **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 26 dic). **Lucio:** oss. 135 e lezione 11.

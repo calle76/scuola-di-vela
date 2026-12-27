@@ -27,13 +27,14 @@
     $("iHeel").textContent = S.capsized ? "scuffia" : Math.round(Math.abs(S.heel)) + "°";
     $("iLee").textContent = Math.abs(info.leeway || 0).toFixed(0) + "°";
     const t = ctl.tiller;
-    $("vTil").textContent = Math.abs(t) < 0.03 ? "al centro" : (t < 0 ? "a sinistra " : "a dritta ") + Math.round(Math.abs(t) * 100) + "%";
-    $("vSh").textContent = "boma a " + Math.round(S.boom) + "°";
+    const tp = Math.round(Math.abs(t) * 100) + "%"; Math.abs(t) < 0.03 ? doppio("vTil", "al centro", "centro") : doppio("vTil", (t < 0 ? "a sinistra " : "a dritta ") + tp, (t < 0 ? "sin. " : "dr. ") + tp);
+    doppio("vSh", "boma a " + Math.round(S.boom) + "°", Math.round(S.boom) + "°");
     if (!dragTiller) $("tiller").value = Math.round(ctl.tiller * 100);
     $("sheet").value = Math.round(ctl.sheet * 100);
     $("ctlJib").hidden = !S.fiocco; /* 1.4.49 (Ale, 19 dic): la barra del fiocco, solo con la barca a due */
     if (S.fiocco){ $("jib").value = Math.round(ctl.jib * 100);
-      $("vJib").textContent = S.farfallaOn ? "a farfalla" : S.collo && !S.capsized ? "a collo" : (S.fioccoAuto ? "automatico" : "a mano") + (S.jibAng === undefined ? "" : " · " + Math.round(S.jibAng) + "°"); }
+      const jg = S.jibAng === undefined ? "" : Math.round(S.jibAng) + "°", js = S.farfallaOn ? "a farfalla" : S.collo && !S.capsized ? "a collo" : "";
+      doppio("vJib", js || (S.fioccoAuto ? "automatico" : "a mano") + (jg && " · " + jg), js.replace("a f", "f") || (S.fioccoAuto ? "auto " : "") + (jg || "a mano")); }
     /* lezione 6, «La scuffia»: niente raddrizzamento finché non si passa al passo dopo. 1.3.39 (Ale, 22 nov: scuffia sulla linea d'arrivo, il riquadro restava sopra il resoconto): a regata finita per il giocatore non serve */
     const noRight = !!(st && st.noRight) || !!(mode === "race" && R && R.boats[0] && (R.boats[0].fin !== null || R.boats[0].dnf));
     $("rightBtn").hidden = !S.capsized || S.righting > 0 || noRight;
@@ -108,7 +109,7 @@
     // 1.0.2: a passo completato il suggerimento ripete quello che dice il testo di fine passo, e a 1360x650 il pannello non ci sta:
     // si nasconde, tranne se la barca è rovesciata, sbanda oltre 25° o arretra, o se il passo ha i pulsanti Cazza e Lasca (spostarli sotto il puntatore è il difetto della 0.18.1)
     if (mode === "lesson" && stepDone && !(st.sem && st.sem.length) && !S.capsized && S.heel <= 25 && !back) $("hint").hidden = true;
-    $("hint").className = "hint " + cls; $("hint").textContent = msg;
+    $("hint").className = "hint " + cls; doppio("hint", msg, consiglioCorto(msg));
     if (mode === "race") racePanel();
     if (mode === "mission" || mode === "race") regShow($("stErr"), mode === "race");
     if (mode === "lesson"){ $("lErr").hidden = !!st.pause; regShow($("lErr")); }
@@ -131,6 +132,41 @@
   }
   readColors();
   try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors); } catch(e){}
+  // ---- consigli corti per la colonna stretta (1.4.91, voce 198, Ale: «stringi i consigli») ----
+  /* al massimo due righe a 260 px; nelle lezioni e nelle prove resta la frase intera. collaudo_colonna_stretta.py P6: ogni consiglio lungo del gioco deve avere qui la sua frase corta */
+  const CONS_CORTI = {
+    "I filetti sono dritti, ma cazzando un po' vai più veloce.": "Cazza un po': vai più veloce.",
+    "I filetti sono dritti, ma lascando un po' vai più veloce.": "Lasca un po': vai più veloce.",
+    "I filetti sono dritti, ma cazzando un po' la randa vai più veloce.": "Cazza un po' la randa: vai più veloce.",
+    "Vento da dietro: la vela è già tutta aperta. In poppa i filetti non servono.": "Vento da dietro: la vela è già tutta aperta.",
+    "Stringi troppo il vento: poggia un po' e vai più veloce.": "Stringi troppo: poggia un po' e vai più veloce.",
+    "Sei «by the lee»: non cazzare. Per strambare: orza, cazza (boma sotto 45°), poi poggia.": "«By the lee»: non cazzare. Per strambare prima orza.",
+    "Vela tutta aperta: puoi andare 15° oltre la poppa. Per strambare: boma sotto 45°, poi poggia.": "Vela tutta aperta. Per strambare: boma sotto 45°, poi poggia.",
+    "In poppa lasca tutto: puoi scendere un po' oltre. Per strambare: cazza (boma sotto 45°), poi poggia.": "In poppa lasca tutto. Per strambare: boma sotto 45°, poi poggia.",
+    "Hai scuffiato strambando a vela aperta: il boma è passato di colpo. Premi Raddrizza (o A).": "Scuffia: strambata a vela aperta. Premi Raddrizza (o A).",
+    "Boma spinto: la barca va all'indietro e la prua gira verso il boma. Al traverso molla Z, centra la barra e cazza.": "Boma spinto. Al traverso molla Z, centra la barra e cazza.",
+    "La pala del timone è in stallo: l'acqua non la segue più e la barca frena. Muovi la barra più dolcemente.": "Timone in stallo: muovi la barra più dolcemente.",
+    "Sbandi troppo e la vela è già tutta lasca: prova a orzare un poco.": "Sbandi troppo, vela già lasca: orza un poco.",
+    "Sbandi troppo e la vela è già tutta lasca: poggia un poco.": "Sbandi troppo, vela già lasca: poggia un poco.",
+    "La barca sbanda verso di te: il vento è calato. Cazza un po' o poggia.": "Il vento è calato: cazza un po' o poggia.",
+    "All'indietro la barra funziona al contrario: spostala verso il boma, poi centrala e cazza.": "Arretri: barra verso il boma, poi centrala e cazza.",
+    "Stai andando all'indietro, ma la prua è fuori dall'angolo morto: centra la barra e cazza.": "Arretri: centra la barra e cazza.",
+    "Ora vai avanti piano: barra al centro, cazza e lascia prendere velocità.": "Ora avanzi piano: barra al centro e cazza.",
+    "Raffica in arrivo: sfruttala per accelerare. Se sbandi troppo, lasca o orza un poco.": "Raffica in arrivo. Se sbandi troppo, lasca o orza un poco.",
+    "Raffica in arrivo: sfruttala per accelerare. Se sbandi troppo, poggia e lasca un poco.": "Raffica in arrivo. Se sbandi troppo, poggia e lasca un poco.",
+    "Raffica in arrivo: sfruttala per accelerare. Se poggi troppo rischi la strambata.": "Raffica in arrivo. Se poggi troppo rischi la strambata.",
+    "Vento da dietro: lasca anche il fiocco (D). Qui i suoi filetti non servono.": "Vento da dietro: lasca anche il fiocco (D).",
+    "Vento da dietro: vele larghe. Qui i filetti del fiocco non servono.": "Vento da dietro: vele larghe.",
+    "Barca sbandata: il fiocco automatico si sta lascando da solo.": "Barca sbandata: il fiocco si lasca da solo.",
+    "Fiocco: si agita il filetto sopravento. Poggia.": "Fiocco, filetto sopravento: poggia.",
+    "Fiocco: si agita il filetto sopravento. Cazzalo (E), oppure poggia.": "Fiocco, filetto sopravento: cazzalo (E) o poggia.",
+    "Fiocco: si agita il filetto sottovento. Lascalo (D), oppure orza.": "Fiocco, filetto sottovento: lascalo (D) o orza.",
+    "Il fiocco va bene. La randa sbatte: cazzala, oppure poggia.": "La randa sbatte: cazzala, oppure poggia.",
+    "Il fiocco va bene. Il filetto della randa è sparito dietro la vela: lascala.": "Il filetto della randa è sparito: lascala."
+  };
+  const consiglioCorto = m => CONS_CORTI[m] || m;
+  /* nella colonna stretta si vede il testo corto; quello intero resta in dataset.intero per il registratore e i collaudi */
+  function doppio(id, lungo, corto){ const e = $(id); e.textContent = colStretta ? corto : lungo; e.dataset.intero = lungo; }
   function resize(){ const r = canvas.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
   addEventListener("resize", resize);
   const hash = (i, j, k) => { let n = i * 374761393 + j * 668265263 + k * 2147483647; n = (n ^ (n >> 13)) * 1274126177; return ((n ^ (n >> 16)) >>> 0) / 4294967295; };

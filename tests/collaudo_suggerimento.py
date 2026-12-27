@@ -48,7 +48,7 @@ ATTREZZI = """()=>{ const sv=__sv, T={};
  T.lato=()=>((sv.twd-sv.S.h)%360+540)%360-180; T.ta=()=>Math.abs(T.lato());
  T.tasto=(t,k)=>dispatchEvent(new KeyboardEvent(t,{key:k}));
  T.su=()=>{ for(const k of ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"]) T.tasto("keyup",k); };
- T.hint=()=>{ const el=document.getElementById("hint"); return el.hidden?"":el.textContent; };
+ T.hint=()=>{ const el=document.getElementById("hint"); return el.hidden?"":(el.dataset.intero||el.textContent); };
  T.r2=x=>x===null?null:+x.toFixed(2);
  T.prova=(seme,dove,twa,kn,sh)=>{
   (s=>{Math.random=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}})(seme);
@@ -166,7 +166,7 @@ async def leggi(pg, twa, sheet):
     await pg.evaluate("__sv.run(1/60, 600)")   # 10 s a passi fissi: niente dipende dalla velocita del computer
     await pg.wait_for_timeout(250)             # il pannello si aggiorna 10 volte al secondo
     I = await pg.evaluate("(()=>{const i=__sv.readI();return{twa:i.twa,tt:i.tt,sheet:i.sheet,boom:Math.round(__sv.S.boom)}})()")
-    return I, (await pg.inner_text("#hint")).strip()
+    return I, (await pg.evaluate("document.getElementById('hint').dataset.intero")).strip()
 
 async def main():
     async with async_playwright() as p:
@@ -240,7 +240,7 @@ async def main():
                     await pg.evaluate("__sv.startMission(1, 0)"); await pg.wait_for_timeout(150)
                     await pg.evaluate("([twa,sh])=>{const S=__sv.S; S.h=(__sv.twd+twa+360)%360; S.prevBoom=S.boomSide=twa>0?1:-1; S.prevSide=-S.boomSide; __sv.ctl.sheet=sh; S.heel=40;}", [lato * twa, sh])  # 1.4.78: anche il boma dal lato nuovo, se no lo spostamento conta come una strambata (gia' prima: da 40 a 54 gradi) e col colpo nuovo scuffia
                     await pg.wait_for_timeout(120)
-                    letto = await pg.evaluate("__sv.S.heel > 25 ? document.getElementById('hint').textContent : null")
+                    letto = await pg.evaluate("__sv.S.heel > 25 ? (document.getElementById('hint').dataset.intero || document.getElementById('hint').textContent) : null")
                     if letto is None: continue
                     n_sb += 1
                     if letto != SBT[(twa < 75, sh)]: sbagliati.append(f"sbandamento, scotta {sh} a twa {lato * twa}: «{letto}»")
@@ -261,7 +261,7 @@ async def main():
           Math.random = vero; if (!G.length) return [null, []];
           const g = G[0], to = (sv.twd + 180) * Math.PI / 180, S = sv.S;   // la barca dopo startMission: è un oggetto nuovo
           return [seme, casi.map(([f, twa]) => { S.x = g[0] + Math.sin(to) * 22; S.y = g[1] - Math.cos(to) * 22; S.h = (sv.twd + twa + 360) % 360;
-            S.heel = 0; S.heelRate = 0; S.u = 2; S.indietro = 0; sv.ctl.sheet = 0.5; sv.run(1 / 60, 1); sv.panel(); return document.getElementById('hint').textContent; })]; }""", CASI_RAF)
+            S.heel = 0; S.heelRate = 0; S.u = 2; S.indietro = 0; sv.ctl.sheet = 0.5; sv.run(1 / 60, 1); sv.panel(); return (document.getElementById('hint').dataset.intero || document.getElementById('hint').textContent); })]; }""", CASI_RAF)
         print(f"raffica in arrivo: seme della prova 5 {seme_raf}", flush=True)
         n_raf = 0
         for (fascia, twa), letto in zip(CASI_RAF, letti_raf):
@@ -321,7 +321,7 @@ async def main():
             await pg.click("#c")
             await pg.evaluate("()=>{const S=__sv.S; S.h=(__sv.twd-38+360)%360; S.u=-1/1.944; S.vl=0; S.r=0; S.heel=0; S.heelRate=0; __sv.ctl.tiller=0;}")
             await pg.wait_for_timeout(300)
-            r = await pg.evaluate("({u:__sv.S.u, vis:!document.getElementById('hint').hidden, txt:document.getElementById('hint').textContent})")
+            r = await pg.evaluate("({u:__sv.S.u, vis:!document.getElementById('hint').hidden, txt:(document.getElementById('hint').dataset.intero || document.getElementById('hint').textContent)})")
             if r["u"] >= -0.05: sbagliati.append(f"lezione {li} «{titolo}»: la barca non arretra più ({r['u']:.2f} m/s), caso non misurato"); continue
             n_passi += 1
             if r["vis"] != atteso or (atteso and r["txt"] != INDIETRO):   # 38° dal vento: primo testo

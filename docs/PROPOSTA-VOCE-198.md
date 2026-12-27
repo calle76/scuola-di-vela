@@ -26,3 +26,12 @@ Scelte mie: penalità «+1p» accanto al cognome; «Istruzioni» nella riga degl
 | P5 | La spiegazione intera del contatto | c'è a fine regata, per ogni contatto |
 
 **Rischi:** le lezioni hanno testi lunghi, a 260 px potrebbero non starci (se no, la colonna si stringe solo in regata); con la vista più larga si vede più mare, e la mappa si centra in un altro punto.
+
+## Esito (1.4.91, 27 dicembre 2026)
+
+Via di Ale: «Ok», poi «Stringi i consigli piuttosto». P1-P5 passano, in Chromium e in Firefox; aggiunto P6 (consigli in due righe, con gli stessi verbi di manovra della frase intera).
+
+- **Cambiato rispetto ai criteri:** lezioni, prove e rotta ottimale restano a 390 punti (P3 si legge così); sotto gli 860 punti di finestra la colonna sta sotto il mare, come prima. In navigazione libera è stretta.
+- **P5:** 22 contatti veri del giocatore, 22 giusti. La prima misura dava 17 sbagliati su 22: il collaudo leggeva prima del verdetto, e la frase dell'attesa era ancora lunga. Corretti tutti e due.
+- **Non provato:** come si gioca davvero col mare più largo: lo dice Ale.
+- **Secondo tempo (198b):** il timer e le altre cose del mare dentro la colonna.

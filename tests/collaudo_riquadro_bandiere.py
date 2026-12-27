@@ -67,7 +67,7 @@ ALTRE = """async ([n, seme0]) => {
   return out;
 }"""
 SCHERMATA = """async ([idx, seme]) => {
-  const sv = __sv, dt = 1 / 60; const lv = document.getElementById('aiLevel'); lv.value = 'nessuno'; lv.dispatchEvent(new Event('change')); __seed(seme); sv.simTime = 0; sv.fast(0); sv.openItem(["r", idx]);
+  const sv = __sv, dt = 1 / 60; const lv = document.getElementById('aiLevel'); lv.value = 'nessuno'; lv.dispatchEvent(new Event('change')); __seed(seme); sv.simTime = 0; sv.fast(0); sv.openItem(["r", idx]); if (typeof colonna === "function") colonna(false); /* 1.4.91: in regata il mare e' piu' largo; il confronto col riferimento si fa a colonna larga */
   const R = sv.R; while (R.t < -30){ sv.ctl.tiller = 0; sv.run(dt, 1); }
   sv.S.x = R.cb.x + 7; sv.S.y = R.cb.y + 9; sv.S.u = 0; sv.draw(0.016);
   return document.querySelector('canvas').toDataURL();

@@ -571,7 +571,7 @@
     if (rot.res.ass === undefined){ if (rot.largo) rotLargo(false); /* la percentuale sta nella colonna */ rotAssChiedi(); }
   }
   function rotPannello(on){ /* apre e chiude la colonna della rotta; chiusa, quella del gioco torna com'era */
-    $("rotPan").hidden = !on; document.querySelector(".panel").classList.toggle("rotta", on); $("movBar").classList.toggle("rotta", on); rot.tracce = null;
+    $("rotPan").hidden = !on; document.querySelector(".panel").classList.toggle("rotta", on); colonna(!on && mode === "race"); /* 1.4.91 */ $("movBar").classList.toggle("rotta", on); rot.tracce = null;
     if (on){ rot.tratto = -1; rot.vis = { tu: true, ott: true, ass: false, fili: false, lay: false }; rotScheda("ott"); }
   }
   function rotScheda(k){ rot.vista = k; rot.vis.ott = k === "ott"; rot.vis.ass = k === "ass";

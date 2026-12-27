@@ -6,6 +6,19 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.91 — La colonna di destra stretta in regata (voce 198, 27 dicembre 2026)
+
+Descritta da Ale, bozze approvate lo stesso giorno (`PROPOSTA-VOCE-198.md`). In regata e in navigazione libera la colonna passa da 390 a **260 punti** e il mare da 970 a **1100** (a 1360x650). Nelle lezioni, nelle prove e nella rotta ottimale resta larga; sotto gli 860 punti di finestra la pagina è quella di prima.
+
+- **Classifica corta:** solo cognomi, i primi tre e poi tu con i tre davanti e i tre dietro, coi distacchi in secondi; al massimo dieci righe.
+- **Contatti:** in acqua si legge solo di chi è la colpa; la spiegazione resta nell'elenco di fine regata. Le penalità dicono sempre quanti giri e come si fanno.
+- **Consigli accorciati** (richiesta di Ale): al massimo due righe. La frase intera resta nel file della registrazione.
+- **Barre più corte**, numeri senza parole («kn», «sin.», «dr.»). La barra del fiocco tiene «cazzata / lascata», perché il fiocco non ha lezioni.
+- **La barca non cambia:** 6 regate su 6 identiche alla versione di prima.
+- **Collaudo nuovo** `collaudo_colonna_stretta.py` (P1-P6). Una revisione separata ha trovato la pagina rotta sotto gli 860 punti, quattro casi di testo che usciva e consigli accorciati male: corretti.
+- **Un controllo corretto, non il gioco:** nella moviola il tasto ↑ salta apposta i segni a meno di mezzo secondo; `collaudo_moviola.py` (V5) pretendeva che tornasse indietro anche con due segni attaccati, ed era rosso almeno dalla 1.4.88.
+- **Giro completo su GitHub** (52167644563): i soli rossi erano tre collaudi: la moviola (sopra), le immagini della Deriva in `collaudo_filetti_fiocco` (confrontate con una versione dal mare più stretto: ora a pari larghezza) e `collaudo_partenze`, che dà gli stessi numeri anche senza questa modifica (voce dei fallimenti noti aggiornata).
+
 ## 1.4.90 — Il diario della carriera, solo nella versione di prova (voce 141, 27 dicembre 2026)
 
 Primo dei tre pezzi dell'inverno di prova (`PROPOSTA-INVERNO-DI-PROVA.md`). **Non si vede niente:** serve alle storie e al finale, che verranno dopo. Senza `?prova` il gioco e i salvataggi sono quelli della 1.4.89.

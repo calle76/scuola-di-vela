@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.90"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.91"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -592,7 +592,11 @@
   // la barra che torna al centro ha due impostazioni: lezioni e navigazione libera (attiva), prove e regate (spenta: un regatante tiene la barra ferma)
   const centerKey = () => mode === "mission" || mode === "race" ? "autoCenterComp" : "autoCenter";
   const centerNote = () => opt.autoCenterComp ? "" : " La barra resta dove la lasci: la riporta al centro la barra spaziatrice (si può cambiare nelle impostazioni, pulsante ⚙).";
+  /* 1.4.91 (voce 198): la colonna di destra stretta in regata e in navigazione libera; larga nelle lezioni, nelle prove e con la rotta ottimale aperta, che hanno testi lunghi */
+  let colStretta = false;
+  function colonna(on){ if (on === colStretta) return; colStretta = on; $("game").classList.toggle("stretto", on); resize(); }
   function showCards(which){
+    colonna(which === "race" || which === "free");
     $("autoCenter").checked = opt[centerKey()];
     $("lesson").hidden = which !== "lesson"; $("mission").hidden = which !== "mission"; $("free").hidden = which !== "free"; $("race").hidden = which !== "race";
     $("done").hidden = true; $("mRow").hidden = which !== "mission"; $("freeOpts").hidden = which !== "free";

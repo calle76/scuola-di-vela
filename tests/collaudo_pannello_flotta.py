@@ -11,7 +11,7 @@ MSG = lambda inizio: next(m for m in re.findall(r'msg = [^;]*?"(' + inizio + r'[
 TESTI = ["Vela regolata.", MSG("Sei «by the lee»"), MSG("Vela tutta aperta"), MSG("In poppa lasca"), re.search(r'"(Hai scuffiato strambando|Hai scuffiato per una strambata con la vela aperta)([^"]*)"', (GIOCO / "js" / "disegno.js").read_text(encoding="utf8")).group(0).strip('"'),
   "riga di prova " * 10, "parola lunga di prova " * 11]
 APRI = """n => { __sv.fast(0); allApri(false); document.getElementById('torDlg').close(); allSel.n = String(n); allen = allNuovo(); openItem(["r", "a"]); __sv.run(1 / 60, 5); return __sv.R.boats.length; }"""
-MISURA = """T => { const h = document.getElementById('hint'); h.hidden = false; return T.map(t => { h.textContent = t; const r = h.getBoundingClientRect(), altri = [...h.parentElement.children].filter(e => e !== h && e.getBoundingClientRect().height > 0);
+MISURA = """T => { const h = document.getElementById('hint'); h.hidden = false; return T.map(t => { h.textContent = typeof consiglioCorto === "function" ? consiglioCorto(t) : t; /* 1.4.91: in regata il gioco scrive la frase corta */ const r = h.getBoundingClientRect(), altri = [...h.parentElement.children].filter(e => e !== h && e.getBoundingClientRect().height > 0);
   const g = document.createRange(); g.selectNodeContents(h); const q = g.getBoundingClientRect(); return { fuori: Math.round(q.bottom - r.bottom), altri: altri.length, sopra: Math.max(...altri.map(e => { const a = e.getBoundingClientRect(); return Math.round(Math.min(a.bottom, Math.max(r.bottom, q.bottom)) - Math.max(a.top, r.top)); })), righe: Math.round(q.height / parseFloat(getComputedStyle(h).lineHeight)) }; }); }"""
 fail, n = [], 0
 def chk(ok, t):

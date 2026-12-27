@@ -133,14 +133,16 @@ async def main():
         e.append(bool(dopo) and abs(p[3]["t"] - max(dopo[0] - 10, s["t"] - s["pos"])) < 0.15)   # ↓ al primo segno dopo, 10 s prima
         dopo2 = [g for g in s["segni"] if g - 10 > p[3]["t"] + 0.05]
         e.append((not dopo2 and abs(p[4]["t"] - p[3]["t"]) < 0.15) or (bool(dopo2) and abs(p[4]["t"] - (dopo2[0] - 10)) < 0.15))  # ↓ di nuovo
-        e.append(p[5]["t"] < p[4]["t"] - 0.4 or not dopo2)          # ↑ torna indietro di un segno
+        prima = [g for g in s["segni"] if g - 10 < p[4]["t"] - 0.5]   # 27 dic 2026: la regola del gioco: ↑ salta i segni a meno di 0,5 s (nel seme 1 due segni a 40,0 e 40,2 s: prima il controllo pretendeva di tornare indietro comunque)
+        r["su"] = bool(prima)
+        e.append(abs(p[5]["t"] - max(prima[-1] - 10, s["t"] - s["pos"])) < 0.15 if prima else -0.01 <= p[5]["t"] - p[4]["t"] < 0.3)   # ↑ al segno prima; se non ce n'e', resta dov'e'
         e.append(p[6]["speed"] == 4 and p[7]["speed"] == 8 and p[8]["speed"] == 1 and p[9]["speed"] == 0.5 and p[10]["speed"] == 0.25)
         e.append(abs(p[11]["pos"]) < 0.1)                            # R: inizio (il tempo può scorrere di qualche passo)
         e.append(p[12]["playing"] != p[11]["playing"])               # spazio: pausa / riprendi
         return all(e), e
     tk = [tasti_ok(r) for r in nuovo]
     chk("V5 tasti veri: → e ← di 5 s, ↓ e ↑ ai segni (10 s prima), 4 5 1 2 3 velocità 4× 8× 1× ½× ¼×, R all'inizio, spazio pausa, Esc chiude (%d regate)" % n,
-        metro.tutti((ok for ok, _ in tk), minimo=n) and metro.tutti((r["chiusa"] for r in nuovo), minimo=n), str([e for ok, e in tk if not ok][:1]))
+        metro.tutti((ok for ok, _ in tk), minimo=n) and metro.tutti((r["chiusa"] for r in nuovo), minimo=n) and 2 * sum(r["su"] for r in nuovo) >= n, "regate in cui ↑ aveva un segno prima: %d; " % sum(r["su"] for r in nuovo) + str([e for ok, e in tk if not ok][:1]))
     chk("V6 uscita pulita: stato e scie identici, schermata finale di nuovo visibile, barra nascosta", metro.tutti((r["stessoStato"] and r["stesseScie"] and r["finOvDiNuovo"] and r["barraNascosta"] for r in nuovo), minimo=n))
     chk("V8 al più 36.000 copie (60 minuti): riempita con 37.000 si ferma a %d e lo dice" % tetto["copie"], tetto["copie"] == 36000 and tetto["tagliata"])
     bm = [r["barraMis"] for r in nuovo]
