@@ -729,6 +729,23 @@ La scotta invece conta sullo **sbandamento**: dando al giocatore la scotta dei r
 
 - **T1 passa:** scarto mediano 0,09%, 95% entro 1,12% (la vecchia 6,47%, non passava). R6 passa. **T2 passa.**
 - **T3 non misurato:** 0 regate diverse su 320 (giri 52114225686 e 52114235181). La patch era applicata: a 6 barche i rivali leggono la tabella solo in poppa, dove non è cambiata. **Errore mio al §29:** la layline dei rivali non viene dalla tabella (`LAY_MARG` è spento); la usano la rotta ottimale e il Coach.
-- **T3 bis e T4 in corso** (giri 52116503556 e 52116499775). Finché non sono letti il gioco non si tocca.
+- **T3 bis non misurato:** 0 regate diverse su 120 (giro 52116503556).
+- **Primo T4 non valido, errore mio** (giro 52116499775): la variante `srqvckib` spegneva «i rivali guardano avanti», che nel gioco è acceso, sia nel gioco sia nella patch. 60 regate diverse su 60; scuffie, boe, tempi e contatti nell'insieme **non letti** (visto solo il riassunto della regata 223501 a 6 nodi). **Si rifà con `srqvckibalged`**, confrontata riga per riga col gioco: cambiano solo due righe di registrazione. Stessi semi (223501-520), venti e soglie. Finché non è letto il gioco non si tocca.
 
 **Regola di Ale (27 dicembre 2026): le modifiche introdotte per ridurre gli scontri si tengono.** Quindi `aiuto216` (la frenata aiutata, 24 barche nel Fiocco) e le mani svelte restano. Se si riprende la previsione della frenata, si corregge la previsione, non l'aiuto.
+
+**T4 rifatto, passa** (giro 52118862704, lettore `leggi_t4.py` scritto prima dei numeri; 58 regate diverse su 60; gioco / patch):
+
+| | Gioco | Patch | Fascia 95% | Soglia | |
+|---|---|---|---|---|---|
+| Contatti fra rivali | 146 | 139 (−4,8%) | −23 / +16% | +10% | passa |
+| Boe sbagliate | 9 | 15 | +7 / +250% | +8 casi | passa |
+| Scuffie | 0 | 0 | | +8 casi | passa, senza casi |
+| Arrivati | 1369 | 1373 | −0,3 / +1,0% | −1% | passa |
+| Tempo mediano | | −0,06% | | 1% | passa |
+
+**Non convince:** le boe sbagliate salgono e la fascia non tocca lo zero (la soglia era in casi, larga); i contatti prima del via passano da 53 a 70 (0 / +77%), compensati da meno contatti dopo (93 → 69). I secondi di frenata aiutata scendono del 7%. Da riguardare nella 218.
+
+**Il limite dei 212 contatti** (semi 222901-940, 6 barche) non è stato rilanciato: con 6 barche 440 regate su 440 sono identiche, perché lì i rivali non leggono i numeri cambiati.
+
+**Esito: entra nella 1.4.88.**

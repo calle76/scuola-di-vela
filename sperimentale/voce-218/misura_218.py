@@ -10,6 +10,7 @@ def spegni(*nomi): return {f"{n} = true": f"{n} = false" for n in nomi}
 # lettere: s strambata per cedere, r rotta di poppa (STR218, ROT218); v guarda prima di cambiare mure prima del via (VIR218); c cede214 in avvicinamento (AVV218); q dopo la strambata vale la regola 15 (SP15); k correzioni del secondo revisore (COR218); p velocita' prevista piano in avvicinamento (PIANO218). «0» = tutto spento
 LETT = {"s": "STR218", "r": "ROT218", "v": "VIR218", "c": "AVV218", "q": "SP15", "k": "COR218", "p": "PIANO218", "w": "VIA45", "o": "OCS_VIC", "i": "OCS218", "b": "DIS218", "u": "SCAG218", "f": "SCAL218", "x": "MEZ218", "z": "UNO218"}   # x, z: §9.40, con e.patch: spazio a chi si cede fra il via e la linea, 1,5 o 1 lunghezza
 #   # w, o, g: §9.33, con x.patch: lancio da 45 s, rientro vicino dopo l'anticipo, «sempre avanti» anche prima del via
+GIOCO = "srqvckibalged"   # --var gioco: tutte le costanti come nel gioco (confrontata riga per riga con js/ alla 1.4.88: cambiano solo due righe di registrazione). Scrivere le lettere a mano spegne quelle dimenticate: voce 219 §29 ter
 def costanti(v): return spegni(*(n for l, n in LETT.items() if v == "0" or l not in v))
 PATCH = pathlib.Path(arg("--patch", str(QUI / "s.patch"))).resolve()
 sys.path.insert(0, str(QUI.parent / "voce-210")); sys.argv = [sys.argv[0], "--casi", "6f", "--prep", "180"] + (["--solo-via"] if "--solo-via" in ARG else [])   # --solo-via: solo fino a 30 s dopo il via
@@ -82,7 +83,7 @@ def copia(v):
     return d
 async def main():
     from playwright.async_api import async_playwright
-    a, z = map(int, arg("--semi").split("-")); vv = arg("--var", "0,s,sr").split(","); D = {v: copia(v) for v in vv}
+    a, z = map(int, arg("--semi").split("-")); vv = [GIOCO if v == "gioco" else v for v in arg("--var", "0,s,sr").split(",")]; D = {v: copia(v) for v in vv}
     async with async_playwright() as p:
         br = await getattr(p, os.environ.get("BROWSER", "chromium")).launch()
         for s in range(a, z + 1):

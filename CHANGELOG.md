@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.88 — Le tabelle dei rivali del Fiocco rifatte sulla barca di oggi (voce 219, 27 dicembre 2026)
+
+Cambia **solo il Fiocco**: due tabelle di numeri, nessuna regola nuova. La fisica e la Deriva restano identiche. Criteri scritti prima (`PROPOSTA-VOCE-219.md` §29, 29 bis e 29 ter).
+
+- **Frenata dei rivali** (`FR_TAB.fiocco`, solo 24 barche con «guardano tutte»): era misurata sulla barca di prima. I rivali veri frenano del 10-20% di più; ora frenano anche dove prima credevano inutile, quasi solo con 6 nodi (da 45 a 108° dal vento, prima da 47 a 98°).
+- **Rotta** (`ROT_POL_F`, usata dalla rotta ottimale e dal Coach): cambia sotto i 40° dal vento, dove non si naviga, e intorno a 10 nodi (9,7-10,2), dove la layline passa da 49,5 a 45,2°. Verifica su 120 punti: 95% entro 1,12% (prima 6,47%, limite 6).
+- **24 barche, 60 regate a coppie** (58 diverse, semi 223501-520, 6-10-14 nodi): contatti fra rivali 146 → 139 (−4,8%, fascia da −23 a +16: in pratica uguali), scuffie 0 → 0, arrivati 1369 → 1373, tempo −0,06%. Tutte le soglie passano.
+- **Che cosa non convince:** boe sbagliate 9 → 15 (soglia +8; la fascia non tocca lo zero) e contatti prima del via 53 → 70 (soglia solo sul totale). Da riguardare nella 218.
+- **6 barche:** 440 regate su 440 identiche: lì i rivali non usano questi numeri, quindi «non misurato», non «passa».
+
 ## 1.4.87 — Anche nel Fiocco la strambata a vela aperta non rovescia più di colpo (voce 222, 27 dicembre 2026)
 
 Cambia **solo il Fiocco**, il tuo e quello dei rivali, e solo dopo una strambata col boma oltre 45°. Stessi numeri della 1.4.86, nessun ritocco. La Deriva resta identica.
