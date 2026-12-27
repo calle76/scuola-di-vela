@@ -104,7 +104,7 @@ Pochi minuti, una schermata per passo, si può saltare.
 
 ## 6. Le 25 storie
 
-*Abbozzi, prima dei dialoghi. Le ultime cinque sono idee di Ale, sviluppate da Claude.*
+*Abbozzi. I dialoghi scritti sono in `DIALOGHI-CARRIERA.md`. Le ultime cinque sono idee di Ale, sviluppate da Claude.*
 
 ### I rivali
 
