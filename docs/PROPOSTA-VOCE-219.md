@@ -724,3 +724,11 @@ La scotta invece conta sullo **sbandamento**: dando al giocatore la scotta dei r
 - **Regola:** entra se nessuna soglia è superata. Se T3, T3 bis e T4 sono «non misurato», entra lo stesso come correzione di coerenza, detto così.
 
 **Deriva, trovato e non toccato:** con le mani lente vere la sua tabella di frenata è troppo forte dell'11-13%. La frase del §29 «rifatta dà gli stessi numeri» vale solo aprendo la scotta di colpo. Voce a parte.
+
+### 29 ter. Esiti (27 dicembre 2026)
+
+- **T1 passa:** scarto mediano 0,09%, 95% entro 1,12% (la vecchia 6,47%, non passava). R6 passa. **T2 passa.**
+- **T3 non misurato:** 0 regate diverse su 320 (giri 52114225686 e 52114235181). La patch era applicata: a 6 barche i rivali leggono la tabella solo in poppa, dove non è cambiata. **Errore mio al §29:** la layline dei rivali non viene dalla tabella (`LAY_MARG` è spento); la usano la rotta ottimale e il Coach.
+- **T3 bis e T4 in corso** (giri 52116503556 e 52116499775). Finché non sono letti il gioco non si tocca.
+
+**Regola di Ale (27 dicembre 2026): le modifiche introdotte per ridurre gli scontri si tengono.** Quindi `aiuto216` (la frenata aiutata, 24 barche nel Fiocco) e le mani svelte restano. Se si riprende la previsione della frenata, si corregge la previsione, non l'aiuto.
