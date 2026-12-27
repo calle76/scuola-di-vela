@@ -1,6 +1,6 @@
 # Un inverno di prova: il diario e tre storie (voce 141, fermata 1)
 
-*27 dicembre 2026. Solo proposta, nessun codice. Si costruisce nella versione di prova (`?prova`), in Deriva, dopo che la versione in corso (protesta, voce 223) è chiusa: tocca gli stessi file.*
+*27 dicembre 2026. Via di Ale lo stesso giorno; nessun codice ancora. Si costruisce nella versione di prova (`?prova`), in Deriva, dopo che la versione in corso (protesta, voce 223) è chiusa: tocca gli stessi file.*
 
 **A cosa serve:** sapere se le storie **divertono**. Sulla carta e nelle simulazioni non si vede.
 
