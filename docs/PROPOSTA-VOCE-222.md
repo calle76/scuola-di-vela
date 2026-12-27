@@ -378,7 +378,9 @@ E9: una sola aggiunta (222941-980, vale il totale), solo se non passano i soli c
 **Quindi il banco di A è già visto, non è più una prova:** sbandamento massimo a 6 nodi da 23 a 7° (pilota) e da 18 a 6° (rivali), caso peggiore fra 5 e 8 nodi 9,4°; dai 14 nodi in su uguale; griglie identiche a oggi; tempi e velocità minima entro 0,1; G3 e K2-K4 passano; mappa delle virate senza voti cambiati. **Restano da vedere davvero E7, il resto di E8 e soprattutto E9.**
 Togliere del tutto l'anticipo, invece, porta le scuffie nelle griglie da 24 a 129: serve, e A lo conserva.
 
-### B. Le mani dei rivali del Fiocco
+### B. Le mani dei rivali del Fiocco — CHIUSA (27 dicembre 2026, decisione di Ale: resta com'è)
+
+**Non si fa e non si ripropone.** Ale: gli avversari possono avere una guida diversa dal giocatore, se serve a ridurre gli scontri. Le mani svelte sono rimaste solo nel Fiocco proprio per questo: con quelle lente i contatti fra rivali salivano (+14,5% e +6,2%, limite 5%). È una semplificazione dichiarata. Quello che segue resta come storia; le misure M1-M6 non sono state fatte.
 
 **Oggi:** strambata controllata, il boma passa dopo 1,2 s (rivali) e 2,9 s (pilota) a 12 nodi; Deriva 2,7 e 2,9. Il giocatore muove la scotta a 0,27 della corsa al secondo, i rivali del Fiocco coprono il triplo al secondo di quello che manca.
 
@@ -425,4 +427,4 @@ Due errori gravi, tutti e due nelle soglie di A (E3; E4 ed E6): corretti, e i nu
 
 ### Che cosa serve da Ale
 
-Il via ad A e a B. Si fanno in quest'ordine, due versioni separate.
+**Aggiornato il 27 dicembre:** B è chiusa. Resta il via ad A (equipaggio in virata), che non riguarda gli scontri: vale anche per la barca del giocatore. Le misure di A si confrontano con la 1.4.84.

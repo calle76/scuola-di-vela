@@ -495,6 +495,7 @@ Cercati in `js/contenuti.js` (testi visibili: lezioni, quiz d'esame, glossario) 
 - **Deciso da Ale (27 nov, sera):** si chiama «by the lee», il nome delle fonti (1.3.74), spiegato fra parentesi nel pannello.
 - **Limite del motore (revisore della voce 180, 12 dic 2026):** le forze della vela sono simmetriche rispetto alla poppa (usano il valore assoluto dell'angolo del vento apparente). Le fonti (Magnander) arrivano a 190° apparenti; il gioco tiene la barca in by the lee fino a circa 35° oltre la poppa, e oltre i 190° quelle forze sono un'ipotesi nostra senza fonte.
 - **Semplificazioni del Fiocco e della Deriva (voce 219 §28, 26 dic 2026):** randa e fiocco dallo stesso lato a 135° spingono il 22% più di F214 (un punto solo); farfalla a 180° il 12% meno; il fiocco mollato al traverso porta ancora un po' (si ferma a 80°) e il suo costo di bolina non ha fonte; a 22 nodi il fiocco automatico perde l'8-11%; in poppa con la randa a ferro nessuna misura.
+- **Mani dei rivali del Fiocco (voce 222 §21 B, 27 dic 2026):** muovono le vele più in fretta di quanto possa il giocatore (a 12 nodi, in strambata, il boma passa dopo 1,2 s contro 2,9). Semplificazione voluta: serve a ridurre gli scontri fra rivali. Decisa da Ale, non si riapre.
 
 ## Risposte di un velista (F182, 11 dicembre 2026)
 
