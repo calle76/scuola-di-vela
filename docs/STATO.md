@@ -10,6 +10,7 @@
 - **24-26 dic, 1.4.75-81 (voce 219): vele e venti, elenco chiuso** (attesa dei rivali del Fiocco non misurata con 24 barche).
 - **Manovre, voce 222: chiusa, tranne la farfalla** (`PROPOSTA-VOCE-222.md` §22-28). 1.4.83-87: rivali che virano e finiscono i giri con 2-3 nodi, equipaggio del Fiocco in virata, colpo della strambata più piccolo. **Due virate studiate, gioco non toccato (§26-28):** a 2-3 nodi nessuna prova che sia troppo facile; il Fiocco non riparte troppo presto, ma con la barra veloce rallenta troppo poco (58% contro 34-45%).
 - **1.4.88: tabelle dei rivali del Fiocco rifatte (219 §29).** 24 barche: contatti 146 → 139, ma boe sbagliate 9 → 15 e contatti prima del via 53 → 70 (nella 218); a 6 barche niente cambia. **ORA:** 3D (220, `sperimentale/altura-3d/`): mare liscio da Ale (58 fps); aspetto Lucio e Massimo. **Dopo:** carriera e Coach, decise il 27 dic (`IDEE-CARRIERA-COACH.md`): tre dialoghi in bozza, poi proposta; previsione della frenata con `aiuto216`; ritardi (218), dall'oss. 204; tattica (217), stagioni (221). Le modifiche contro gli scontri si tengono (Ale).
+- **Tre regate rilette il 27 dic (oss. 210-212):** una barca manca la prima boa perché lei e un'altra cedono a vicenda (218); il gioco non dice niente se un rivale deve scansarsi per il giocatore.
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche; il limite è il percorso.
 - **Fiocco nella prova** (`?prova`), storia nel `CHANGELOG.md` dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); restano F2.3 (il pannello, 198) e F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Proposta pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
@@ -20,6 +21,7 @@
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Velista:** domande C1-C6, e G1-G2 sulla farfalla (`DOMANDE-AL-VELISTA.md`).
+- **Da decidere:** un avviso quando un rivale con la precedenza deve scansarsi per il giocatore, anche senza contatto? (oss. 210)
 - **Carriera aperta (185):** decisa in `CARRIERA.md`, prototipo in `sperimentale/carriera-185/`; la prova resta un cantiere.
 - **Regate di Ale e Lucio:** a ogni regata nuova Claude rilegge giuria e rivali (`tests/rivedi_regate.py`, `STATISTICHE-REGATE.md`). **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 26 dic). **Lucio:** oss. 135 e lezione 11.
 
@@ -48,6 +50,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 209), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F251), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 212), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F251), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.

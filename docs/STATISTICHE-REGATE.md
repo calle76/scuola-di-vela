@@ -170,6 +170,9 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20261226-1747 | 1.4.64 | Massimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 3 | 1 | 0 | 0 | 2 | 0 |
 | 20261226-1807 | 1.4.82 | Massimo | 6 | 6 | 5 | 1 | 0 | 0 | 0 | 119 | 0 | 146 | 181 | 6 | 0 | 30 | 0 |
 | 20261226-1816 | 1.4.82 | Calle76 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 86 | 0 | 90 | 137 | 1 | 0 | 20 | 0 |
+| 20261226-2359 | 1.4.85 | LucioDodicesimo | 23 | 22 | 18 | 2 | 2 | 0 | 1 | 145 | 2 | 188 | 50 | 21 | 2 | 29 | 0 |
+| 20261227-0017 | 1.4.85 | LucioDodicesimo | 25 | 24 | 20 | 4 | 0 | 0 | 1 | 122 | 0 | 182 | 120 | 22 | 3 | 16 | 0 |
+| 20261227-1715 | 1.4.88 | Calle76 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 74 | 0 | 105 | 104 | 3 | 0 | 15 | 0 |
 
 ## Verdetti diversi da guardare
 - **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
@@ -226,3 +229,11 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 - 20261225-2017: OGGI DIVERSO 20261225-2017 v1.4.79 t=   4.12 Rossa-Turchese: registrato Rossa 10 | oggi Turchese 16
 - 20261226-0730: OGGI DIVERSO 20261226-0730 v1.4.79 t= 318.60 Blu-Barca16: registrato Barca16 16 | oggi Blu 10
 - 20261226-1807: OGGI DIVERSO 20261226-1807 v1.4.82 t= 469.38 Barca18-Barca24: registrato Barca24 16 | oggi Barca18 10
+- 20261226-2359: OGGI DIVERSO 20261226-2359 v1.4.85 t=-143.80 Grigia-Barca17: registrato Grigia 16 | oggi Barca17 10
+- 20261226-2359: OGGI DIVERSO 20261226-2359 v1.4.85 t=-103.48 Barca14-Barca15: registrato Barca15 11 | oggi Barca15 12
+- 20261226-2359: OGGI DIVERSO 20261226-2359 v1.4.85 t= -36.55 Rossa-Blu: registrato Blu 15 | oggi Blu 12
+- 20261226-2359: OGGI DIVERSO 20261226-2359 v1.4.85 t= 383.95 Rossa-Barca24: registrato Marrone 11 | oggi Rossa 16
+- 20261227-0017: OGGI DIVERSO 20261227-0017 v1.4.85 t= 303.70 Viola-Barca18: registrato Barca18 15 | oggi Viola 15
+- 20261227-0017: OGGI DIVERSO 20261227-0017 v1.4.85 t= 316.43 Viola-Turchese: registrato Viola 16 | oggi Turchese 10
+- 20261227-0017: OGGI DIVERSO 20261227-0017 v1.4.85 t= 333.47 Turchese-Nera: registrato Nera 16 | oggi Turchese 12
+- 20261227-0017: OGGI DIVERSO 20261227-0017 v1.4.85 t= 340.25 Grigia-Arancio: registrato Arancio 10 | oggi Grigia 15
