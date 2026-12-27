@@ -328,5 +328,6 @@
 3. Le battute sono abbastanza corte per chi vuole tornare in barca?
 
 **Da sistemare prima del gioco:**
-- Il prezzo della 21.2 vale per la stagione decisa (3 tappe da 2 regate, uno scarto). Nel gioco di oggi la stagione è fatta in un altro modo: il testo va adattato lì.
-- La regatina della 21 va corsa davvero, con rivali più deboli: è una regata in più da preparare.
+- Il prezzo della 21.2 riguarda **la stagione che stai correndo in quel momento** (Ale, 27 dic). I numeri scritti (una regata saltata, lo scarto bruciato) sono quelli della stagione decisa, 3 tappe da 2; se la stagione cambia, cambia il testo.
+- La regatina della 21 **è la regata extra di quell'anno**: ce n'è una a stagione, creata per quella stagione (Ale, 27 dic). Se il Maestro te la chiede, quell'anno non ne arrivano altre.
+- Diversa, e rara, è la proposta diretta di lasciare la stagione per un'altra più appetibile: è la sostituzione già decisa (`CARRIERA.md` §4), e costa una mollata. Il dialogo è da scrivere.
