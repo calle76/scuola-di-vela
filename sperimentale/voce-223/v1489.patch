@@ -67,7 +67,7 @@ index 9057a20..b494e5e 100644
        if (e.target.tagName === "SELECT") return;
        e.preventDefault(); keys.add(k);
 diff --git a/js/regate.js b/js/regate.js
-index 233af78..6cfaf76 100644
+index 233af78..129d401 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -275,7 +275,7 @@
@@ -92,7 +92,7 @@ index 233af78..6cfaf76 100644
          Object.assign(R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty), r: cc.regola, g0: R.boats.indexOf(c0.cede), r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }
        const why = motivoContatto(cc, guilty);
 -      if (R.punti) guilty.pp = (guilty.pp || 0) + 1; else if (R.giri){ if (guilty.me) giriDebito(); else guilty.gDebt = (guilty.gDebt || 0) + 2; } else guilty.pen += 15; // torneo: penalità sul punteggio (F15 44.3), non sul tempo; regata dei giri (1.0.61): il giocatore deve due giri
-+      const prot = !!R.prot && (A.me || B.me || guilty.me); if (prot) R.contColpa[key].prot = true; /* 1.4.89 (voce 223): la penalita' aspetta la protesta */
++      const prot = !!R.prot && (A.me || B.me); if (prot) R.contColpa[key].prot = true; /* 1.4.89 (voce 223): la penalita' aspetta la protesta */
 +      if (prot); else if (R.punti) guilty.pp = (guilty.pp || 0) + 1; else if (R.giri){ if (guilty.me) giriDebito(); else guilty.gDebt = (guilty.gDebt || 0) + 2; } else guilty.pen += 15; // torneo: penalità sul punteggio (F15 44.3), non sul tempo; regata dei giri (1.0.61): il giocatore deve due giri
        const esame = V140E && (A.me || B.me); /* 1.3.97 (voce 140 A): col giocatore il verdetto si mostra dopo T_GIURIA s; la penalita' conta subito */
        for (const o of [A, B]){ o.S.u *= 0.6; }
@@ -101,7 +101,7 @@ index 233af78..6cfaf76 100644
        // 1.0.49 (docs/PROPOSTA-AVVERSARI-1B.md, punto C): ogni penalità col motivo, per l'elenco a fine regata, e un messaggio quando si toccano due avversari
        const altra = cc.e140c ? cc.e140c.k : guilty === A ? B : A; /* 140 C: la terza barca si stacca da quella che ha costretto */
        if (V108 && !guilty.me) guilty.stacca = { o: altra, fino: R.t + T_STACCO, h: null }; /* 1.3.88 (voce 108): il rivale in colpa si allontana (staccaAvv) */
-+      if (prot){ if (A.me || B.me) regAdd("contacts"); rivMark("Contatto a " + rivTempo(R.t) + " fra " + (A.me ? "te" : laN(A)) + " e " + (B.me ? "te" : laN(B)) + ".", true); protContatto(A, B, cc, guilty, why); continue; }
++      if (prot){ regAdd("contacts"); rivMark("Contatto a " + rivTempo(R.t) + " fra " + (A.me ? "te" : laN(A)) + " e " + (B.me ? "te" : laN(B)) + ".", true); protContatto(A, B, cc, guilty, why); continue; }
        R.penList.push((guilty.me ? "Tu" : laN(guilty, true)) + (cc.e140c ? ", contatto fra " + (A.me ? "te" : laN(A)) + " e " + (B.me ? "te" : laN(B)) : ", contatto con " + (altra.me ? "te" : laN(altra))) + ": " + why + ".");
        rivMark("Contatto a " + rivTempo(R.t) + ". " + R.penList[R.penList.length - 1], true);
        if (!A.me && !B.me && !guilty.me) toast("Contatto fra " + A.name + " e " + B.name + ": penalità " + (FLEET_LOOK.some(l => l.name === guilty.name) ? "alla " : "a ") + guilty.name); // 1.2.38: «alla Pietro Gallo» dalla 1.2.33
@@ -121,7 +121,7 @@ index 233af78..6cfaf76 100644
      if (f.X) righe.push([me.ocs ? "X: torna dietro la linea" : "X: richiamo per altre barche", "#FFD447", 700, 14]);
      if (deb && R.esameFino > R.t) righe.push(["La giuria esamina il contatto…", "#FFFFFF", 700, 14]); /* 1.3.97 (voce 140 A) */
      else if (deb){
-@@ -2263,7 +2268,9 @@
+@@ -2263,10 +2268,12 @@
        const p = b.fin === null ? strada(b) : null; if (p !== null) (b.hist = b.hist || []).push([R.t, p]); }
      recSample(R.t, dt);
      const me = R.boats[0];
@@ -129,8 +129,13 @@ index 233af78..6cfaf76 100644
      if (R.tor) torFinestra();
 +    if (R.prot && (me.fin !== null || me.dnf)) protArrivo(); /* prima del risultato: la squalifica della giuria */
      rivCapture(R.t, dt); /* 1.4.24: dopo la finestra d'arrivo; prima, a chi restava fuori dalla finestra mancava il momento decisivo */
-     if (R.tor && (me.fin !== null || me.dnf) && R.phase !== "done"){ R.phase = "done"; R.doneAt = R.t; R.all ? allArrivo() : torArrivo(); }
-     if (me.fin !== null && R.phase !== "done") salvaArrivo(me);
+-    if (R.tor && (me.fin !== null || me.dnf) && R.phase !== "done"){ R.phase = "done"; R.doneAt = R.t; R.all ? allArrivo() : torArrivo(); }
+-    if (me.fin !== null && R.phase !== "done") salvaArrivo(me);
++    if (R.tor && (me.fin !== null || me.dnf) && R.phase !== "done" && !protAspetta()){ R.phase = "done"; R.doneAt = R.t; R.all ? allArrivo() : torArrivo(); }
++    if (me.fin !== null && R.phase !== "done" && !protAspetta()) salvaArrivo(me);
+     if (R.es) esControlla(me);
+     if (R.pend && (R.boats.every(b => b.fin !== null) || R.t >= me.fin)) salvaPiazzamento(me);
+     if (TOAST_LOG) invarianti(prevT); /* 1.3.86 (voce 116) */
 @@ -2392,7 +2399,7 @@
      return ", a " + s(dav) + (prima.length === 1 ? " (prima)" : ", a " + s(prima[0]) + " (prima)");
    }
@@ -162,7 +167,7 @@ index 233af78..6cfaf76 100644
    const allNb = () => allSel.n ? +allSel.n : allSel.sei || allFio ? 6 : 4, allNav = () => (allFio ? Math.max(6, allNb()) : allNb()) - 1;
 -  const ALL_SCELTE2 = [["n", "Barche in acqua", [["4", "4"], ["6", "6"], ["8", "8"], ["12", "12"], ["16", "16"], ["24", "24"]]], ["guida", "Guida dei rivali", [["oggi", "di oggi"], ["tutte", "guardano tutte (prova)"]]], ["vento", "Vento", [["caso", "a caso"], ["leggero", "leggero"], ["10", "10 nodi"], ["12", "12 nodi"]]], ["giorn", "Giornata", [["caso", "a caso"], ["oggi", "oscilla"], ["gira", "gira"], ["mare", "mare"], ["terra", "terra"]]]];
 +  const ALL_SCELTE2 = [["n", "Barche in acqua", [["4", "4"], ["6", "6"], ["8", "8"], ["12", "12"], ["16", "16"], ["24", "24"]]], ["guida", "Guida dei rivali", [["oggi", "di oggi"], ["tutte", "guardano tutte (prova)"]]], ["prot", "Protesta", [["no", "spenta"], ["si", "accesa (prova)"]]], ["vento", "Vento", [["caso", "a caso"], ["leggero", "leggero"], ["10", "10 nodi"], ["12", "12 nodi"]]], ["giorn", "Giornata", [["caso", "a caso"], ["oggi", "oscilla"], ["gira", "gira"], ["mare", "mare"], ["terra", "terra"]]]];
-+  const ALL_PROT = "Dopo un contatto decidi tu: P per protestare, G per accettare la penalità. Chi ha torto e non l'accetta è squalificato dalla giuria all'arrivo. Un rivale costretto a scansarsi può protestare contro di te."; /* 1.4.89 (voce 223) */
++  const ALL_PROT = "Dopo un contatto decidi tu: P per protestare, G per accettare la penalità. Chi ha torto e non l'accetta è squalificato dalla giuria all'arrivo. Un rivale costretto a scansarsi può protestare contro di te. Semplificazioni: niente udienza, chi ha ragione contro di te protesta sempre, e un rivale che ha torto accetta subito."; /* 1.4.89 (voce 223) */
    const ALL_NO_N = "Il Fiocco ha almeno 6 barche in acqua";
    const ALL_NO = "Col vento leggero la giornata di mare non c'è: il vento leggero ha la sua giornata, che cambia direzione spesso";
    const allNo = (k, v) => (k === "n" && v === "4" && allFio) || (k === "giorn" && v === "mare" && allSel.vento === "leggero") || (k === "vento" && v === "leggero" && allSel.giorn === "mare"); /* 1.4.41 (Ale, 14 dic): le combinazioni che non esistono non si scelgono */
@@ -232,6 +237,19 @@ index 02bd232..5208fd8 100644
      "#   dopo l'arrivo del giocatore (dalla 1.3.46) le righe continuano fino all'arrivo di tutti o per " + REG_DOPO + " s; si chiude prima se esci, apri la rotta ottimale o scarichi;",
      "#   E giro_penalita fatti/dovuti   un giro di penalità riconosciuto (regata dei giri, 1.0.61); la riga Q «penalità scontata» chiude il debito; «verso_opposto» (1.0.74): giro nel verso opposto, il conto della penalità in corso ricomincia",
      "#   E bandiere elenco   le bandiere della partenza sulla barca giuria a ogni cambio (regata dei giri, 1.0.65): classe, P, X, blu, o «nessuna»",
+diff --git a/js/rotta.js b/js/rotta.js
+index d47d36b..0ec912e 100644
+--- a/js/rotta.js
++++ b/js/rotta.js
+@@ -472,7 +472,7 @@
+     // penalità: sempre (forza), anche prima del via
+     if ((R.need || 0) > c.need){ crDi("arrabbiato", "Penalità: fai i giri subito, lontano dalle altre barche, ognuno con una virata e una strambata (lezione 20).", true); }
+     if ((R.done || 0) > c.done && (R.done || 0) >= (R.need || 0) && (R.need || 0) > 0){ crDi("contento", "Giri fatti: ora riparti e riprendi velocità.", true); }
+-    if ((me.pp || 0) > c.pp) crDi("arrabbiato", "Contatto con colpa: " + penPt() + " in più. Ripassa chi ha la precedenza (lezioni 12-15).", true);
++    if ((me.pp || 0) > c.pp) if (R.prot) crDi("serio", "Penalità accettata: " + penPt() + " in più.", true); else crDi("arrabbiato", "Contatto con colpa: " + penPt() + " in più. Ripassa chi ha la precedenza (lezioni 12-15).", true);
+     if ((me.pen || 0) > c.pen) crDi("arrabbiato", "Contatto con colpa: " + Math.round(me.pen - c.pen) + " s di penalità. Ripassa chi ha la precedenza (lezioni 12-15).", true);
+     c.need = R.need || 0; c.done = R.done || 0; c.pp = me.pp || 0; c.pen = me.pen || 0;
+     if (!c.part && R.t >= 0){
 diff --git a/sperimentale/voce-223/conta_incroci.py b/sperimentale/voce-223/conta_incroci.py
 index c9f9c6c..ee06991 100644
 --- a/sperimentale/voce-223/conta_incroci.py
@@ -286,7 +304,7 @@ index 386af02..314fe4b 100755
      "collaudo_rotta_lenta.py (rotta ottimale mai più lenta della barca, 1.4.50)|py|chiaro|0||collaudo_rotta_lenta.py"
 diff --git a/js/protesta.js b/js/protesta.js
 new file mode 100644
-index 0000000..c73d369
+index 0000000..782c40c
 --- /dev/null
 +++ b/js/protesta.js
 @@ -0,0 +1,99 @@
@@ -295,7 +313,7 @@ index 0000000..c73d369
 +  // PROTESTA
 +  // ======================================================================
 +  /* docs/PROPOSTA-VOCE-223.md; F15 60.1, 60.2, 60.5(c), 44.1; Case Book, Casi 50 e 88 (parafrasati). Fra rivali resta l'arbitro automatico di contacts().
-+     Un «fatto» e' un contatto del giocatore, o un incrocio netto di regola 10 senza contatto in cui un rivale mure a dritta ha dovuto girare per lui. A ogni contatto la domanda e'
++     Un «fatto» e' un contatto fra il giocatore e un rivale (se fra due rivali la colpa e' del giocatore vale l'arbitro di sempre: chiederlo direbbe gia' la risposta), o un incrocio netto di regola 10 senza contatto in cui un rivale mure a dritta ha dovuto girare per lui. A ogni contatto la domanda e'
 +     la stessa, chiunque abbia torto: P protesto, G accetto la penalita', o niente. All'arrivo la giuria (chiCede1516, la stessa di sempre, al momento del contatto) decide:
 +       torto del giocatore e penalita' non accettata: squalifica (60.5(c)); accettata: chiuso; torto del rivale: penalizzato solo se il giocatore ha protestato.
 +     Semplificazioni dichiarate: il rivale che ha ragione protesta sempre; quello che ha torto, se il giocatore protesta, accetta subito la penalita'; niente bandiera, modulo, udienza e testimoni.
@@ -307,37 +325,35 @@ index 0000000..c73d369
 +  const protAperta = () => R && R.prot && R.prot.coda.length ? R.prot.coda[0] : null;
 +  const protPen = () => R.punti ? "+" + penPt() : "due giri";
 +  // ---- i fatti ----
-+  function protFatto(f){ // f = { tipo, con (la barca), altra (nei contatti fra due rivali), torto, gu (chi ha torto), why, regola }
-+    const P = R.prot, v = P.fatti.find(x => x.con === f.con && R.t - x.tu <= PR_FUSI);
-+    if (v){ // lo stesso incidente: resta il primo giudizio, ma un incrocio ancora da decidere che finisce in un contatto diventa quel contatto
-+      v.tu = R.t;
-+      if (v.tipo === "incrocio" && !v.scelta && f.tipo === "contatto"){ Object.assign(v, f); v.fino = R.t + PR_SCELTA; P.log.push("contatto " + f.con.name); }
++  function protFatto(f){ // f = { tipo, con (la barca), torto, gu (chi ha torto), why, regola }
++    const P = R.prot, v = P.fatti.find(x => x.con === f.con && x.gu === f.gu && R.t - x.t <= PR_FUSI);
++    if (v){ // lo stesso incidente (stessa barca, stesso colpevole, entro PR_FUSI s dal primo): resta il primo giudizio, ma un incrocio ancora da decidere che finisce in un contatto diventa quel contatto
++      if (v.tipo === "incrocio" && !v.scelta && f.tipo === "contatto"){ Object.assign(v, f); v.fino = P.coda[0] === v ? R.t + PR_SCELTA : null; P.log.push("contatto " + f.con.name); }
 +      return;
 +    }
-+    Object.assign(f, { t: R.t, tu: R.t, fino: null, scelta: null }); P.fatti.push(f); P.coda.push(f); P.log.push(f.tipo + " " + f.con.name);
++    Object.assign(f, { t: R.t, fino: null, scelta: null }); P.fatti.push(f); P.coda.push(f); P.log.push(f.tipo + " " + f.con.name);
 +    toast(f.tipo === "incrocio" ? f.con.name + ": «Protesto!»" : "Contatto " + protChi(f));
 +  }
-+  const protChi = f => f.altra ? "fra " + laN(f.con) + " e " + laN(f.altra) : "con " + laN(f.con);
++  const protChi = f => "con " + laN(f.con);
 +  function protContatto(A, B, cc, guilty, why){ // da contattiGiro: il fatto resta in sospeso, nessuna penalita' adesso
-+    const con = A.me ? B : B.me ? A : A;
-+    for (const b of [A, B]) if (!b.me) R.prot.tocchi[R.boats.indexOf(b)] = R.t;
-+    protFatto({ tipo: "contatto", con, altra: A.me || B.me ? null : B, torto: !!guilty.me, gu: guilty, why, regola: cc.regola });
++    const con = A.me ? B : A; R.prot.tocchi[R.boats.indexOf(con)] = R.t;
++    protFatto({ tipo: "contatto", con, torto: !!guilty.me, gu: guilty, why, regola: cc.regola });
 +  }
 +  // ---- la scelta del giocatore ----
 +  function protTasto(k){ const f = protAperta(); if (f && f.fino !== null && !(k === "p" && f.tipo === "incrocio")) protScegli(k === "p" ? "protesta" : "accetta"); }
 +  function protScegli(s, zitto){
 +    const P = R.prot, f = P.coda.shift(), me = R.boats[0]; f.scelta = s; P.log.push("scelta " + s + " " + f.con.name);
 +    if (s === "accetta"){
-+      if (R.punti) me.pp = (me.pp || 0) + 1; else if (R.giri){ R.rqMotivo = "contatto " + protChi(f); if (f.tipo === "incrocio") R.rqMotivo = "incrocio con " + laN(f.con); giriDebito(); }
++      if (R.punti) me.pp = (me.pp || 0) + 1; else if (R.giri){ R.rqMotivo = "contatto " + protChi(f); if (f.tipo === "incrocio") R.rqMotivo = "incrocio con " + laN(f.con); giriDebito(); if (me.fin !== null) me.dsq = true; /* gia' arrivato: i giri non si possono piu' fare, come sempre nel gioco */ }
 +      regAdd("contactsPen"); if (!zitto) toast("Penalità accettata: " + protPen());
 +    } else if (s === "protesta" && !f.torto){
-+      const g = f.gu; if (R.punti) g.pp = (g.pp || 0) + 1; else if (g.fin === null) g.gDebt = (g.gDebt || 0) + 2;
-+      if (!zitto) toast(laN(g, true) + " accetta la penalità");
++      const g = f.gu; if (R.punti) g.pp = (g.pp || 0) + 1; else if (g.fin === null) g.gDebt = (g.gDebt || 0) + 2; else g.dsq = true;
++      if (!zitto) toast(laN(g, true) + (R.giri && !R.punti && g.fin !== null ? " è già arrivata senza fare i giri: squalificata" : " accetta la penalità"));
 +    } else if (!zitto) toast(s === "protesta" ? "Protesta fatta: decide la giuria all'arrivo" : f.torto ? laN(f.con, true) + " protesta: decide la giuria all'arrivo" : "Nessuna protesta");
 +  }
 +  function protAggiorna(){ // a ogni passo della gara
-+    const me = R.boats[0]; if (me.fin !== null || me.dnf) return;
-+    protIncroci(); const f = protAperta(); if (!f) return;
++    const me = R.boats[0]; if (me.dnf || R.prot.chiusa) return;
++    if (me.fin === null) protIncroci(); const f = protAperta(); if (!f) return;
 +    if (f.fino === null) f.fino = R.t + PR_SCELTA;
 +    if (R.t >= f.fino) protScegli("niente");
 +  }
@@ -348,8 +364,9 @@ index 0000000..c73d369
 +      : [["Contatto " + protChi(f) + ": chi ha torto?", "#FFD447", 700, 14], ["P: protesto", c, 600, 13], ["G: accetto la penalità (" + protPen() + ")", c, 600, 13], [s, c, 600, 12]];
 +  }
 +  // ---- la giuria all'arrivo ----
++  const protAspetta = () => !!R.prot && !R.prot.chiusa && !R.boats[0].dnf && R.prot.coda.length > 0; /* arrivato con una scelta aperta: il risultato aspetta, i PR_SCELTA s valgono anche dopo il traguardo */
 +  function protArrivo(){
-+    const P = R.prot, me = R.boats[0]; if (P.chiusa) return; P.chiusa = true;
++    const P = R.prot, me = R.boats[0]; if (P.chiusa || protAspetta()) return; P.chiusa = true;
 +    while (P.coda.length) protScegli("niente", true);
 +    for (const f of P.fatti){
 +      const sq = f.torto && f.scelta !== "accetta"; if (sq && me.fin !== null){ me.dsq = true; me.dsqProt = true; }
@@ -374,7 +391,8 @@ index 0000000..c73d369
 +    const h0 = P.h[0].q[P.h[0].q.length - 1], pronto = tackOf(me) < 0 && Math.abs(norm180(windOf(me) - me.S.h)) > PR_AM && !me.ocs && !me.S.capsized;
 +    for (let i = 1; i < R.boats.length; i++){
 +      const D = R.boats[i], H = P.h[i], h = H.q[H.q.length - 1]; let e = P.inc[i];
-+      if (e && !e.fatto){ e.gD = Math.max(e.gD, Math.abs(h - e.hD)); e.gP = Math.max(e.gP, Math.abs(h0 - e.hP)); }
++      if (e && !e.fatto){ e.gD = Math.max(e.gD, Math.abs(h - e.hD)); e.gP = Math.max(e.gP, Math.abs(h0 - e.hP));
++        if (D.virando || D.stacca || D.gDebt > 0 || D.gCum != null || D.sconta || (D.cedeA && !D.cedeA.me)) e.suo = true; } /* gira per motivi suoi (vira, sconta, si stacca o cede a un'altra): non protesta. Nel dubbio il gioco tace */
 +      const d = Math.hypot(D.S.x - me.S.x, D.S.y - me.S.y);
 +      if (pronto && d < PR_VICINE && H.da > T15 && H.q.length > n5 && Math.abs(h - H.q[0]) < PR_DRITTA && !(e && e.fatto && R.t - e.tl < PR_FUSI) && !R.marks.some(m => [me, D].some(b => Math.hypot(b.S.x - m.x, b.S.y - m.y) < PR_BOA))){
 +        const c = chiCede(me, D);
@@ -384,17 +402,17 @@ index 0000000..c73d369
 +      }
 +      if (e && !e.fatto && R.t > e.tl + e.tc + 1){
 +        e.fatto = true;
-+        if (e.gD >= G16 && e.gP < G16 && !(P.tocchi[i] >= e.t0 - 0.5) && D.fin === null && !D.dnf)
-+          protFatto({ tipo: "incrocio", con: D, altra: null, torto: true, gu: me, why: "eri mure a sinistra e dovevi lasciare strada a chi era mure a dritta, che ha dovuto cambiare rotta (regola 10)", regola: 10 });
++        if (!e.suo && e.gD >= G16 && e.gP < G16 && !(P.tocchi[i] >= e.t0 - 0.5) && D.fin === null && !D.dnf)
++          protFatto({ tipo: "incrocio", con: D, torto: true, gu: me, why: "eri mure a sinistra e dovevi lasciare strada a chi era mure a dritta, che ha dovuto cambiare rotta (regola 10)", regola: 10 });
 +      }
 +    }
 +  }
 diff --git a/tests/collaudo_protesta.py b/tests/collaudo_protesta.py
 new file mode 100644
-index 0000000..133fa1c
+index 0000000..282e2cd
 --- /dev/null
 +++ b/tests/collaudo_protesta.py
-@@ -0,0 +1,163 @@
+@@ -0,0 +1,195 @@
 +# La protesta (voce 223, js/protesta.js, 1.4.89; docs/PROPOSTA-VOCE-223.md §4). Criteri e soglie della proposta, scritti prima del codice.
 +#  R1 spenta, il gioco e' identico alla versione prima (RIF): firma al cm di 20 regate intere a semi fissi, Deriva e Fiocco, 6 barche; metro: con un altro seme la firma cambia. In Firefox solo riportato
 +#  R2 scene costruite, 20 piccoli spostamenti ciascuna (fino a 0,3 m e 1 grado): che fatto nasce e di chi e' il torto. Il Caso 88 (chi ha torto si scansa all'ultimo) per il regolamento e' un torto,
@@ -402,14 +420,15 @@ index 0000000..133fa1c
 +#  R3 gli incroci del gioco sono gli stessi dello strumento indipendente (sperimentale/voce-223/conta_incroci.py). R3a: regate col pilota, tracce date a tutti e due; R3b: registrazioni vere (non su GitHub: sono fuori da git)
 +#  R5 ogni fatto finisce, mai due penalita' per lo stesso: 3 scelte x (torto, ragione) x (punti, giri) x (contatto, incrocio), coi tasti veri, piu' le regate di R3a
 +#  R6 riquadro in acqua (nome piu' lungo, col debito di giri aperto) e finestra dell'allenamento a 1360x650: 0 pixel di eccesso, pagina senza #collaudo per la finestra
-+# Uso: python tests/collaudo_protesta.py [R1 R2 R3a R3b R5 R6]   (BROWSER=firefox per Firefox; senza argomenti tutte tranne R3b)
++#  R7 difetti trovati dal revisore il 27 dic: contatti con torti diversi entro 10 s, strisciata lunga, coda, scadenza, testi e semaforo uguali chiunque abbia torto, arrivo con la scelta aperta, rivale che gira per motivi suoi
++# Uso: python tests/collaudo_protesta.py [R1 R2 R3a R3b R5 R6 R7]   (BROWSER=firefox per Firefox; senza argomenti tutte tranne R3b)
 +import asyncio, json, math, os, pathlib, subprocess, sys, tempfile
 +from playwright.async_api import async_playwright
 +ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "sperimentale" / "voce-223"))
 +import conta_incroci as CI
 +from multiprocessing import Pool
 +BR, RIF = os.environ.get("BROWSER", "chromium"), "v1.4.88"
-+PARTI = ("R1", "R2", "R3a", "R3b", "R5", "R6"); SOLO = [a for a in sys.argv[1:] if a in PARTI] or [p for p in PARTI if p != "R3b"]
++PARTI = ("R1", "R2", "R3a", "R3b", "R5", "R6", "R7"); SOLO = [a for a in sys.argv[1:] if a in PARTI] or [p for p in PARTI if p != "R3b"]
 +SEMI = range(7300, 7300 + int(os.environ.get("REGATE", "6")))   # R3a: quante regate (40 nel giro di misura)
 +SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
 +  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
@@ -423,6 +442,7 @@ index 0000000..133fa1c
 +  allen = allNuovo(); allMostra(); document.getElementById('torDlg').close(); __seed(seme * 7 + 1); openItem(['r', 'a']); if (briefing) hideBrief(); return R.boats.length; }"""
 +CORRI = """(traccia) => { const sv = __sv, dt = 1 / 60, me = R.boats[0], righe = []; let k = 0; const ct = {}; const nomi = b => b.me ? 'Tu' : COLORI_BARCA[R.boats.indexOf(b) - 1];
 +  while ((traccia ? me.fin === null && !me.dnf : R.boats.some(b => b.fin === null && !b.dnf)) && k++ < 60 * 1500){ if (me.fin === null) sv.pilota(dt); sv.run(dt, 1);
++    if (traccia){ const f = protAperta(); if (f && f.fino !== null && f.fino - R.t < 8 && !f.provato){ f.provato = true; const q = ["p", "g", ""][Math.floor(f.t * 10) % 3]; if (q) dispatchEvent(new KeyboardEvent("keydown", { key: q })); } }
 +    if (traccia && k % 6 === 0) for (const b of R.boats){ const tw = norm180(windOf(b) - b.S.h), c = [b.S.x, b.S.y, b.S.h, b.S.u * KN];
 +      righe.push(b.me ? `S ${R.t} ${c.join(' ')} 0 ${tw} 10 0 10 0 0 ${b.S.capsized ? 'SC' : 'BS'}` : `B ${R.t} ${nomi(b)} ${c.join(' ')} ${tw} ${b.leg} ${b.fin !== null ? 'arr' : b.dnf ? 'dnf' : b.ocs ? 'ocs' : b.S.capsized ? 'scuf' : '-'}`); }
 +    for (const q in R.contacts) if (ct[q] !== R.contacts[q]){ ct[q] = R.contacts[q]; const [i, j] = q.split('-'); righe.push(`E ${R.t} contatto_barche ${nomi(R.boats[i])} ${nomi(R.boats[j])}`); } }
@@ -435,6 +455,7 @@ index 0000000..133fa1c
 +  R.marks.forEach(m => { m.x = 9000; m.y = 9000; }); if (boa){ R.marks[0].x = boa[0]; R.marks[0].y = boa[1]; }
 +  const pos = (f, S) => { S.capsized = false; };
 +  for (const b of [me, D]){ b.S.capsized = false; b.virando = false; b.sgV = undefined; b.storiaH = []; b.storiaS = []; b.tkP = undefined; b.virP = undefined; }
++  if (Df.motivo) new Function("D", "R", Df.motivo)(D, R); else { D.cedeA = null; D.stacca = null; D.gDebt = 0; }
 +  const passo = (b, F, t) => { let q = F[0]; for (const x of F) if (x[0] <= t) q = x; const g = F.indexOf(q), pr = g ? F[g - 1][1] : q[1], k = Math.min(1, (t - q[0]) / (q[2] || 0.6)); b.S.h = norm360(pr + (q[1] - pr) * (g ? k : 1)); b.S.u = 3; };
 +  me.S.x = Pf.x; me.S.y = Pf.y; D.S.x = Df.x; D.S.y = Df.y; let premuto = false;
 +  for (let t = 0; t < durata; t += dt){ R.t += dt; for (const [b, F] of [[me, Pf], [D, Df]]){ passo(b, F.h, t); const h = b.S.h * D2R; b.S.x += Math.sin(h) * b.S.u * dt; b.S.y -= Math.cos(h) * b.S.u * dt; }
@@ -446,6 +467,7 @@ index 0000000..133fa1c
 +    """prua h (vento da nord), passa per l'incrocio a t0 se va dritta; giri = [(t, prua nuova, secondi)]"""
 +    r = math.radians(h); return dict(x=incrocio[0] - math.sin(r) * 3 * t0, y=incrocio[1] + math.cos(r) * 3 * t0, h=[[0, h, 0]] + [list(g) for g in giri])
 +O = (0, -9000)   # lontano dalla linea
++MOTIVI = {"sconta i suoi giri": "D.gDebt = 2", "cede a un'altra barca": "D.cedeA = R.boats[2]", "si stacca da un contatto": "D.stacca = { o: R.boats[2], fino: 1e9 }"}
 +def scene(d, a):
 +    X = (O[0] + d[0], O[1] + d[1]); P = lambda **k: barca(45 + a, X, 12, k.get("g", ())); D = lambda **k: barca(315, O, k.get("t", 12), k.get("g", ()))
 +    return {
@@ -462,6 +484,20 @@ index 0000000..133fa1c
 +async def pagina(b, base, seme=True):
 +    ctx = await b.new_context(viewport={"width": 1360, "height": 650}); await ctx.add_init_script(SEME) if seme else None
 +    pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); await pg.goto(base); await pg.wait_for_timeout(300); return ctx, pg, errs
++R7 = """(giri) => { const me = R.boats[0], D = R.boats[1], E = R.boats[2], out = {}, U = [];
++  const nuovo = () => { R.prot = protNuovo(); R.boats.forEach(b => { b.pp = 0; b.gDebt = 0; b.fin = null; b.dnf = false; b.dsq = false; b.dsqProt = false; }); R.need = R.done = R.base = 0; R.penList = []; R.t = 100; R.phase = 'race'; };
++  const F = (con, torto) => protFatto({ tipo: 'contatto', con, torto, gu: torto ? me : con, why: 'x', regola: 10 }), avanza = s => { for (let k = 0; k < s * 60; k++){ R.t += 1 / 60; protAggiorna(); } }, tasto = k => dispatchEvent(new KeyboardEvent('keydown', { key: k }));
++  const st = () => ({ n: R.prot.fatti.length, scelte: R.prot.fatti.map(f => f.scelta), io: giri ? R.need / 2 : me.pp, lei: giri ? D.gDebt / 2 : D.pp, dsq: !!me.dsq });
++  nuovo(); F(D, false); avanza(1); tasto('p'); avanza(4); F(D, true); avanza(1); tasto('g'); out.torti_diversi = st();
++  nuovo(); F(D, true); avanza(5); F(D, false); avanza(.1); tasto('g'); avanza(.1); const c = R.prot.coda[0]; out.coda_resta = Math.round(c.fino - R.t); tasto('p'); out.torti_diversi2 = st();
++  nuovo(); for (let i = 0; i < 5; i++){ F(D, true); avanza(.1); tasto('g'); avanza(8.9); } out.strisciata = st();
++  nuovo(); F(D, true); avanza(9.8); out.prima = R.prot.coda.length; avanza(.4); out.scaduta = [R.prot.coda.length, R.prot.fatti[0].scelta, me.fin];
++  const T0 = toast; D.S.x = me.S.x + 5; D.S.y = me.S.y; D.S.capsized = me.S.capsized = false; nuovo(); R.semUntil = 1e9; semaforo(); out.semVivo = R.sem !== null; for (const t of [true, false]){ nuovo(); const m = []; toast = x => m.push(x); F(D, t); avanza(.1); semaforo(); out.semSpento = R.sem === null && out.semSpento !== false; U.push(JSON.stringify([m, protRighe(), R.sem])); } toast = T0; out.uguali = U[0] === U[1] && U[0].length > 40; out.testo = U[0].slice(0, 200);
++  nuovo(); D.fin = 90; F(D, false); avanza(.1); tasto('p'); out.arrivata = [D.pp, D.gDebt, !!D.dsq];
++  return out; }"""
++ARRIVO = """(tasto) => { const me = R.boats[0], D = R.boats[1]; let k = 0; while (R.t < 20 && k++ < 15000){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } R.prot = protNuovo(); R.need = R.done = 0; me.pp = 0; me.ocs = false;
++  protFatto({ tipo: 'contatto', con: D, torto: true, gu: me, why: 'x', regola: 10 }); __sv.run(1 / 60, 60); me.leg = 9; me.fin = R.t; __sv.run(1 / 60, 60); const a = R.phase, d = !!me.dsq; if (tasto) dispatchEvent(new KeyboardEvent('keydown', { key: tasto })); __sv.run(1 / 60, 60); const b = R.phase; __sv.run(1 / 60, 60 * 9);
++  return { dopo1s: a, dsq1s: d, dopo2s: b, fine: R.phase, dsq: !!me.dsq, pp: me.pp || 0, pen: R.penList.filter(x => /hai accettato la penalità|non hai fatto niente/.test(x)).length }; }"""
 +async def scena(b, base, giri, sc, chiave=None, dopo=False):
 +    ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 6, giri, 7001, True, "oggi"]); await pg.evaluate("() => { env.twd = 0; setGusts(0); shiftSt = null; shiftDeg = 0; }")
 +    out = []
@@ -500,6 +536,20 @@ index 0000000..133fa1c
 +                        io = x["prima"]["need"] / 2 if giri else x["pp"]; lei = x["dg"] / 2 if giri else x["dpp"]
 +                        ok = len(x["fatti"]) == 1 and x["fatti"][0][0] == nome.split(",")[0] and x["fatti"][0][3] == sc and x["coda"] == 0 and x["dsq"] == att["dsq"] and io == att["io"] and lei == att["lei"] and len(x["pen"]) == 1 and not e
 +                        chk(ok, f"R5 {'giri' if giri else 'punti'}, {nome}, tasto {tasto}: {x['fatti']} squalifica {x['dsq']}, penalita' mie {io:g} sue {lei:g} | {x['pen'][0] if x['pen'] else 'NESSUNA RIGA'} {e[:1] or ''}")
++        if "R7" in SOLO:
++            for giri in (False, True):
++                ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 6, giri, 7001, True, "oggi"]); r = await pg.evaluate(R7, giri); await ctx.close(); g = "giri" if giri else "punti"
++                chk(r["torti_diversi"] == dict(n=2, scelte=["protesta", "accetta"], io=1, lei=1, dsq=False) and r["torti_diversi2"] == dict(n=2, scelte=["accetta", "protesta"], io=1, lei=1, dsq=False), f"R7 {g}, torti diversi entro 10 s, due fatti: {r['torti_diversi']} {r['torti_diversi2']}")
++                chk(r["coda_resta"] == 10 and r["strisciata"]["n"] == r["strisciata"]["io"] == 3, f"R7 {g}, chi e' in coda ha i suoi 10 s ({r['coda_resta']}); 5 tocchi in 36 s: {r['strisciata']['n']} fatti")
++                chk(r["prima"] == 1 and r["scaduta"] == [0, "niente", None], f"R7 {g}, la scelta scade a 10 s, prima dell'arrivo: {r['prima']} {r['scaduta']}")
++                chk(r["uguali"] and r["semVivo"] and r["semSpento"], f"R7 {g}, messaggio e riquadro uguali chiunque abbia torto, semaforo acceso prima ({r['semVivo']}) e spento durante ({r['semSpento']}): {r['testo']}")
++                chk(r["arrivata"] == ([0, 0, True] if giri else [1, 0, False]) and not e, f"R7 {g}, rivale gia' arrivata: {r['arrivata']} {e[:1] or ''}")
++            for tasto in ("g", None):
++                ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 6, False, 7001, True, "oggi"]); r = await pg.evaluate(ARRIVO, tasto); await ctx.close()
++                chk(r["dopo1s"] == "race" and not r["dsq1s"] and r["dopo2s"] == ("done" if tasto else "race") and r["fine"] == "done" and r["dsq"] == (not tasto) and r["pp"] == (1 if tasto else 0) and r["pen"] == 1 and not e, f"R7 arrivo con la scelta aperta, tasto {tasto}: {r} {e[:1] or ''}")
++            S = scene((0, 0), 0)["Caso 50, si sarebbero toccate e D poggia di 40 gradi"]
++            for nome, js in MOTIVI.items():
++                x, e = await scena(b, base, False, [(S[0], dict(S[1], motivo=js), S[2], S[3])]); chk(x[0]["fatti"] == [] and not e, f"R7 il rivale {nome}: nessuna protesta {x[0]['fatti']} {e[:1] or ''}")
 +        for parte in ("R3a", "R3b"):
 +            if parte not in SOLO: continue
 +            veri = strum = comuni = nf = finiti = 0; diff = []; er = []; inv = []
