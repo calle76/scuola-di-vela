@@ -1,0 +1,36 @@
+   20261221-2137 {'t': 106.4, 'P': 'Tu', 'D': 'Turchese', 'tipo': 'NETTO', 'boa': False, 'giraD': 51, 'giraP': 5, 'minimo': 2.7, 'tmin': 109.4, 'twaP': -61, 'twaD': 48}
+   20261227-0017 {'t': 195.6, 'P': 'Tu', 'D': 'Grigia', 'tipo': 'NETTO', 'boa': False, 'giraD': 26, 'giraP': 6, 'minimo': 2.4, 'tmin': 199.2, 'twaP': -49, 'twaD': 51}
+
+== 4 barche, 23 regate
+Tu a sinistra: NETTI in acqua aperta 0, a regata media 0.00, massimo 0, regate con almeno uno 0
+     aperto {'P si scansa': 4, 'contatto': 1}
+     boa {}
+Tu a dritta: NETTI in acqua aperta 0, a regata media 0.00, massimo 0, regate con almeno uno 0
+     aperto {'P si scansa': 6, 'contatto': 2}
+     boa {'P si scansa': 2, 'contatto': 1}
+fra rivali: NETTI in acqua aperta 0, a regata media 0.00, massimo 0, regate con almeno uno 0
+     aperto {'P si scansa': 10, 'contatto': 3}
+     boa {'P si scansa': 1}
+
+== 6 barche, 31 regate
+Tu a sinistra: NETTI in acqua aperta 0, a regata media 0.00, massimo 0, regate con almeno uno 0
+     aperto {'P si scansa': 5, 'contatto': 2}
+     boa {'P si scansa': 1}
+Tu a dritta: NETTI in acqua aperta 0, a regata media 0.00, massimo 0, regate con almeno uno 0
+     aperto {'P si scansa': 6, 'contatto': 4}
+     boa {'P si scansa': 2}
+fra rivali: NETTI in acqua aperta 2, a regata media 0.06, massimo 1, regate con almeno uno 2
+     aperto {'NETTO': 2, 'P si scansa': 31, 'contatto': 6}
+     boa {'P si scansa': 7}
+
+== 24 barche, 23 regate
+Tu a sinistra: NETTI in acqua aperta 2, a regata media 0.09, massimo 1, regate con almeno uno 2
+     aperto {'NETTO': 2, 'P si scansa': 19, 'contatto': 1}
+     boa {}
+Tu a dritta: NETTI in acqua aperta 0, a regata media 0.00, massimo 0, regate con almeno uno 0
+     aperto {'P si scansa': 22}
+     boa {'P si scansa': 7}
+fra rivali: NETTI in acqua aperta 16, a regata media 0.70, massimo 3, regate con almeno uno 12
+     aperto {'NETTO': 16, 'P si scansa': 754, 'contatto': 39, 'nessuna gira': 5}
+     boa {'P si scansa': 82, 'contatto': 9}
+freno: 0 pause, picco 49 °C, uscita 0

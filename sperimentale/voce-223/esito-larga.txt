@@ -1,0 +1,47 @@
+   20261206-0040 {'t': 557.8, 'P': 'Tu', 'D': 'Blu', 'tipo': 'NETTO', 'boa': False, 'giraD': 16, 'giraP': 52, 'minimo': 0.4, 'tmin': 563.2, 'twaP': -174, 'twaD': 158}
+   20261207-2009 {'t': 6.4, 'P': 'Tu', 'D': 'Blu', 'tipo': 'NETTO', 'boa': False, 'giraD': 32, 'giraP': 1, 'minimo': 0.1, 'tmin': 6.4, 'twaP': -47, 'twaD': 87}
+   20261207-2009 {'t': 7.2, 'P': 'Tu', 'D': 'Grigia', 'tipo': 'NETTO', 'boa': False, 'giraD': 18, 'giraP': 11, 'minimo': 1.9, 'tmin': 11.8, 'twaP': -47, 'twaD': 41}
+   20261213-0815 {'t': 10.0, 'P': 'Tu', 'D': 'Viola', 'tipo': 'NETTO', 'boa': False, 'giraD': 45, 'giraP': 2, 'minimo': 1.1, 'tmin': 10.6, 'twaP': -46, 'twaD': 12}
+   20261218-2153 {'t': 67.6, 'P': 'Tu', 'D': 'Verde', 'tipo': 'NETTO', 'boa': False, 'giraD': 27, 'giraP': 2, 'minimo': 1.6, 'tmin': 68.2, 'twaP': -40, 'twaD': 51}
+   20261219-2106 {'t': 187.0, 'P': 'Tu', 'D': 'Verde', 'tipo': 'NETTO', 'boa': False, 'giraD': 23, 'giraP': 8, 'minimo': 2.4, 'tmin': 191.2, 'twaP': -56, 'twaD': 50}
+   20261219-2106 {'t': 266.6, 'P': 'Tu', 'D': 'Verde', 'tipo': 'NETTO', 'boa': False, 'giraD': 28, 'giraP': 5, 'minimo': 2.1, 'tmin': 269.8, 'twaP': -58, 'twaD': 50}
+   20261221-1954 {'t': 622.4, 'P': 'Blu', 'D': 'Tu', 'tipo': 'NETTO', 'boa': False, 'giraD': 54, 'giraP': 17, 'minimo': 10.6, 'tmin': 630.4, 'twaP': -145, 'twaD': 130}
+   20261221-2137 {'t': 108.2, 'P': 'Tu', 'D': 'Turchese', 'tipo': 'NETTO', 'boa': False, 'giraD': 52, 'giraP': 5, 'minimo': 2.7, 'tmin': 109.4, 'twaP': -59, 'twaD': 47}
+   20261227-0017 {'t': 100.8, 'P': 'Grigia', 'D': 'Tu', 'tipo': 'NETTO', 'boa': False, 'giraD': 91, 'giraP': 158, 'minimo': 25.5, 'tmin': 103.4, 'twaP': -110, 'twaD': 36}
+   20261227-0017 {'t': 197.0, 'P': 'Tu', 'D': 'Grigia', 'tipo': 'NETTO', 'boa': False, 'giraD': 26, 'giraP': 6, 'minimo': 2.4, 'tmin': 199.2, 'twaP': -46, 'twaD': 51}
+   20261227-1715 {'t': 9.2, 'P': 'Tu', 'D': 'Nera', 'tipo': 'NETTO', 'boa': False, 'giraD': 15, 'giraP': 21, 'minimo': 1.9, 'tmin': 14.2, 'twaP': -56, 'twaD': 55}
+   20261227-1715 {'t': 19.8, 'P': 'Tu', 'D': 'Barca22', 'tipo': 'NETTO', 'boa': False, 'giraD': 20, 'giraP': 14, 'minimo': 3.1, 'tmin': 23.6, 'twaP': -78, 'twaD': 77}
+
+== 4 barche, 23 regate
+Tu a sinistra: NETTI in acqua aperta 3, a regata media 0.13, massimo 2, regate con almeno uno 2
+     aperto {'NETTO': 3, 'P si scansa': 4, 'contatto': 1}
+     boa {}
+Tu a dritta: NETTI in acqua aperta 0, a regata media 0.00, massimo 0, regate con almeno uno 0
+     aperto {'P si scansa': 7, 'contatto': 2, 'nessuna gira': 1}
+     boa {'P si scansa': 2, 'contatto': 1}
+fra rivali: NETTI in acqua aperta 1, a regata media 0.04, massimo 1, regate con almeno uno 1
+     aperto {'NETTO': 1, 'P si scansa': 11, 'contatto': 3}
+     boa {'P si scansa': 2}
+
+== 6 barche, 31 regate
+Tu a sinistra: NETTI in acqua aperta 4, a regata media 0.13, massimo 2, regate con almeno uno 3
+     aperto {'NETTO': 4, 'P si scansa': 6, 'contatto': 2, 'nessuna gira': 1}
+     boa {'P si scansa': 1}
+Tu a dritta: NETTI in acqua aperta 0, a regata media 0.00, massimo 0, regate con almeno uno 0
+     aperto {'P si scansa': 8, 'contatto': 4}
+     boa {'P si scansa': 3}
+fra rivali: NETTI in acqua aperta 9, a regata media 0.29, massimo 3, regate con almeno uno 7
+     aperto {'NETTO': 9, 'P si scansa': 39, 'contatto': 6}
+     boa {'NETTO': 2, 'P si scansa': 8}
+
+== 24 barche, 23 regate
+Tu a sinistra: NETTI in acqua aperta 4, a regata media 0.17, massimo 2, regate con almeno uno 3
+     aperto {'NETTO': 4, 'P si scansa': 18, 'contatto': 1}
+     boa {'P si scansa': 1}
+Tu a dritta: NETTI in acqua aperta 2, a regata media 0.09, massimo 1, regate con almeno uno 2
+     aperto {'NETTO': 2, 'P si scansa': 28}
+     boa {'P si scansa': 6}
+fra rivali: NETTI in acqua aperta 151, a regata media 6.57, massimo 14, regate con almeno uno 22
+     aperto {'NETTO': 151, 'P si scansa': 843, 'contatto': 47, 'nessuna gira': 11}
+     boa {'NETTO': 33, 'P si scansa': 87, 'contatto': 9, 'nessuna gira': 2}
+freno: 0 pause, picco 58 °C, uscita 0
