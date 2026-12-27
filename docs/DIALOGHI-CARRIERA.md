@@ -26,6 +26,7 @@
 | 15. Per un punto | seconda stesura, da leggere |
 | 21. Fallo per me | seconda stesura, da leggere |
 | le altre 22, più la chiamata a metà stagione | prima stesura, da leggere |
+| 26-31, durante la stagione | idee tenute da Ale, testi da leggere |
 
 ---
 
@@ -508,6 +509,99 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 - *Aspetti, e passa:* «Con {compagno} è passata. Non ne avete più parlato.»
 - *Aspetti, e non passa:* «{compagno} l'anno prossimo corre con un altro. L'ho saputo dalla classifica degli iscritti.»
 - *Separati, l'anno dopo:* «Tu {posto}°, {compagno} {posto_compagno}°.» *Apre la 14 e la 22.*
+
+---
+
+# Sei storie durante la stagione (27 dic, tenute tutte da Ale)
+
+*Arrivano prima di una tappa. Servono perché d'inverno una storia c'è sempre, mentre in stagione finivano (`sperimentale/carriera-storie/ESITO.md`). Al massimo una proposta a stagione, regata extra compresa.*
+
+### 26. La barca in prestito
+**Tutte. Nasce se** un rivale vicino in classifica resta senza barca.
+
+> «{rivale} ha rotto la barca e chiede in prestito la nostra di riserva. In classifica è a {distacco} da te.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Gliela presto** | Corre la tappa, e può passarti. |
+| **No** | Salta la tappa: due regate da ultimo posto per {rivale}. |
+
+- *Prestata:* «{rivale} ha chiuso {posto_rivale}°, tu {posto}°. Con la nostra barca.» *Un anno o una carriera dopo, a volte:* «{rivale} ha un posto libero e ha fatto il tuo nome.»
+- *Non prestata:* «{rivale} ha chiuso {posto_rivale}°, tu {posto}°. Quella tappa l'ha guardata da terra.»
+
+### 27. La promessa pubblica
+**Tutte. Nasce se** a metà stagione sei fra i primi 6.
+
+> «Il giornale del porto chiede se punti al titolo. Lo faccio scrivere?»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Sì, scrivilo** | Se vinci, offerte migliori. Se non vinci, peggiori. |
+| **No** | Non cambia niente. |
+
+- *Titolo:* «L'avevi detto e l'hai fatto. Hanno chiamato in tre.» *(il numero vero delle offerte)*
+- *Niente titolo:* «{posto}°. Il giornale aveva scritto un'altra cosa.»
+
+### 28. Il favore sporco
+**Tutte. Nasce** prima dell'ultima tappa.
+
+> *Proposta: «{squadra} ti offre un posto per l'anno prossimo. In cambio, in questa tappa ostacola {rivale}, che le contende il titolo.»*
+> «Aiutare un'altra barca per accordo è vietato. Se la giuria lo scopre, squalifica che non si scarta. Decidi tu.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Accetto** | Un posto l'anno prossimo. Se si scopre: squalifica che resta nel punteggio, e il posto sparisce. |
+| **Rifiuto** | Non perdi niente. |
+
+- *Accetti, non scoperto:* «Il posto con {squadra} c'è. Io non ho altro da dire.»
+- *Accetti, scoperto:* «Squalifica per te e per {squadra}: regola 2, correttezza. E il posto non c'è più.» *Le offerte calano come dopo una mollata.*
+- *Rifiuti, a volte:* «{altro} ha accettato quel favore. Squalifica.»
+
+**La regola (controllata il 27 dic sul testo ufficiale).** World Sailing, *Case Book 2025-2028*, **Caso 78**, risposta 1(d): se due barche si accordano per usare tattiche che favoriscono una delle due, **tutte e due rompono la regola 2**, forse la 69.1(a), e quella aiutata rompe anche la **41** (aiuto esterno). Regola 2 (F15): la pena è una squalifica **non scartabile**. Per la 69 la giuria può arrivare a escludere dalla manifestazione.
+
+**Cosa invece è lecito**, stesso caso, risposta 1(a): ostacolare un avversario se c'è una ragionevole possibilità che serva alla **propria** classifica finale in quella manifestazione, e senza rompere apposta altre regole. È la marcatura che i rivali fanno già. Farlo per farsi prendere altrove (1b, 1c) è vietato, anche senza accordo.
+
+**Nel gioco:** in acqua non cambia niente e non si chiede al giocatore di ostacolare davvero. La storia non deve premiare di più chi bara.
+
+### 29. Lo sponsor alla fiera
+**Gennaker. Nasce** prima di una tappa. Prende il posto della regata extra.
+
+> *Proposta: «{sponsor} ti vuole allo stand, lo stesso giorno della tappa.»*
+
+| Bottone | Sotto |
+| --- | --- |
+| **Vado** | Salti una regata: vale come un ultimo posto. Il rinnovo è sicuro. |
+| **Corro la tappa** | Il rinnovo dipende dall'obiettivo. |
+
+- *Vai:* «{sponsor} rinnova. Quella regata ti è costata {punti_persi}.»
+- *Corri, obiettivo raggiunto:* «Obiettivo raggiunto: {sponsor} rinnova lo stesso.»
+- *Corri, obiettivo mancato:* «Obiettivo mancato. {sponsor} non rinnova.»
+
+### 30. Il matrimonio
+**Fiocco e Gennaker. Nasce** prima di una tappa. Prende il posto della regata extra.
+
+> «Si sposa {compagno}, lo stesso giorno della tappa. Vorrebbe che ci fossi.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Ci vado** | Salti una regata: vale come un ultimo posto. |
+| **Corro la tappa** | Corri con un sostituto, più debole. |
+
+- *Vai:* «Una regata in meno. {compagno} resta con te anche l'anno prossimo.»
+- *Corri:* «{posto}° col sostituto.» *A fine anno, a volte:* «{compagno} l'anno prossimo corre con altri.»
+
+### 31. Doppio o niente
+**Deriva e Fiocco. Nasce** prima di una tappa.
+
+> «Il circolo ti paga una prova su {barca} se nella prossima regata arrivi nei primi due. Se no, quest'anno niente prove.»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Ci sto** | Primi due: prova su {barca}. Altrimenti, nessuna prova quest'anno. |
+| **No** | Non cambia niente. |
+
+- *Riuscito:* «{posto}°. La prova su {barca} è tua.»
+- *Non riuscito:* «{posto}°. Niente prove, quest'anno.»
 
 ---
 

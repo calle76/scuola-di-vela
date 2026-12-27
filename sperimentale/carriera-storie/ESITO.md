@@ -43,3 +43,14 @@ Taratura scelta sui semi 1-150: rivali **+5 per titolo** vinto nella carriera (p
 ## Limiti
 
 Talento, frequenze ed effetti delle storie sono ipotesi di Claude. Il giocatore simulato non impara, se non con l'esperienza del modello. Non misura se una storia piace. Flotta da 18 in gruppi da 6: con 24 barche (voce 221) va rifatta.
+
+## Seconda prova: con le sei storie durante la stagione (26-31)
+
+Criterio scritto prima: **G10**, stagioni senza una storia in corsa nella 3ª carriera al massimo 55%. Il minimo possibile è 40%, perché una proposta arriva in 6 stagioni su 10 [ipotesi]. In più **G11**: accettare il favore sporco non deve convenire. Il favore scoperto (35% [ipotesi]) è una squalifica non scartabile. Gli altri criteri restano.
+
+### Esito (conferma su semi 5301-5600, mai guardati; `conferma-5301-5600.txt`)
+
+- **G10 passa:** stagioni senza storia in corsa 40 / 41 / 43% nelle tre carriere (prima 44 / 61 / 80%), uguale per bravo e medio. Le storie già viste restano all'1%.
+- **G11 passa:** barare non conviene. Finale quest'anno 72% contro 88% di chi rifiuta (bravo), 47% contro 61% (medio); barca sopra l'anno dopo 28% contro 38% e 28% contro 29%. Sui semi 1-150 il medio che accettava saliva più spesso (33% contro 21%): non si è ripetuto, ma con 370 casi per gruppo il conto resta grossolano. Provate anche 50% e 65% di essere scoperti: si tiene 35%.
+- **Ancora non passano:** il medio con almeno 2 offerte diverse (75%, soglia 80%) e i percorsi di chi sceglie a caso (89% e 77%, soglia 90%).
+- **Le scelte pesano ancora poco sui titoli** (sempre sì 0,95 e 0,27; sempre no 0,95 e 0,29): le storie nuove non hanno cambiato questo.
