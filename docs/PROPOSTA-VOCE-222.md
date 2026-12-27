@@ -674,3 +674,22 @@ Conferma in `strambata_conferma.txt` (venti 15, 17, 19, 21, aperti una volta sol
 **Regola finale applicata:** nel Fiocco S1 e S3 sono tutti e due non misurati, quindi E entra solo nella Deriva. Manca una scuffia sola al minimo: la regola resta quella. Il Fiocco continua a scuffiare da 12 nodi, contro F249, che nomina proprio il 420.
 
 **Errori miei trovati dal revisore:** la prova di S7 poggiava invece di orzare (rifatta); non avevo aggiornato `collaudo_strambata.py`.
+
+### 24 quater. Prova nuova per il Fiocco: criteri scritti prima dei numeri (27 dicembre 2026, via di Ale)
+
+Stesso modello E, stessi numeri della Deriva (spinta un quarto, 5 s, 0,25, 0,7 m), su una copia del gioco. Nessun ritocco per il Fiocco.
+
+**Perché si può rifare:** la prima conferma non è andata male, aveva pochi casi (7 scuffie, minimo 8). **Che cosa so già:** coi venti da 12 a 21 nodi, chi orza scuffia 3 volte su 9 a 20 e 7 su 9 a 21, a 104-109° dal vento; chi corregge 2 su 9 a 21. Quindi non è una prova alla cieca: sono nuovi i venti e i timonieri.
+
+**Prove:** 19,5, 20,5, 21,5 e 22,5 nodi, **mai guardati**; 18 timonieri nuovi (prontezza, momento e forza del colpo diversi dai 9 di prima): 72 prove per riga.
+
+| # | Passa se | Mi aspetto |
+|---|---|---|
+| Q1 | a 10, 11, 12 e 13 nodi nessuna scuffia, chi orza e chi corregge (F249: 420, 10-12 nodi); la 1.4.86 nelle stesse prove deve scuffiare almeno 8 volte, se no la prova non vede | passa |
+| Q2 | chi orza: angolo dal vento alla scuffia, mediana, al più 110° (soglia di S1); minimo 16 scuffie, il doppio di prima perché le prove sono il doppio | al limite |
+| Q3 | chi corregge scuffia al più la metà di chi orza (S3); stesso minimo | incerto: a 22,5 nodi possono scuffiare quasi tutti |
+| Q4 | S4, tutte le altre manovre identiche; S7, raddrizzata | passa |
+| Q5 | S5 (più il boma è aperto, più si scuffia; a 50° al più 5° sopra oggi) e S6 (rivale e giocatore entro 12 su 72): passano o «non misurati» sotto 16 scuffie | S6 incerto |
+| Q6 | 320 regate a coppie, semi 223341-380, soglie di S8 | identiche, «non misurato» |
+
+**Regola finale:** E entra nel Fiocco se passano Q1, Q2, Q3 e Q4, e se Q5 e Q6 passano o sono «non misurati». Se Q2 o Q3 non passano **o restano «non misurati»**, non entra e **non faccio una terza prova**. Il tempo fra boma e scuffia si riporta (S2 non ha più appoggio).
