@@ -855,15 +855,15 @@ R4-R8 restano, con queste precisazioni: a 2-4 nodi (R6) contano anche le entrate
 
 ## 28. Esito delle due virate (27 dicembre 2026, barca 1.4.87, gioco non toccato)
 
-### Virata con 2-3 nodi (`virata_lenta.txt`): non è troppo facile, si chiude
+### Virata con 2-3 nodi (`virata_lenta.txt`): nessuna prova che sia troppo facile, si chiude
 
 | # | Esito |
 |---|---|
-| P1 | passa: la Deriva perde 1,72 m con 3,2 nodi (barra dolce 3,39), il Laser misurato 0,67. Il gioco è semmai **più severo** del vero |
+| P1 | passa: la Deriva perde 1,72 m con 3,2 nodi (barra dolce 3,39), il Laser misurato 0,67. A 3,2 nodi il gioco costa **più** del vero; nello stesso file, a 11 nodi, costa meno della metà (1,91 m contro 4,39): differenza già nota dalla voce 73 |
 | P2 | passa: 8,8 e 6,5 s (Deriva, 2 e 3 nodi), 8,6 e 6,2 (Fiocco); il velista diceva 3-5 |
 | P3 | passa: con 2 nodi e barra dolce si vira solo a velocità piena; al 25% di velocità non si riesce, tranne il Fiocco a 3 nodi con la barra a fondo |
 
-**Causa del «riesce sempre»:** la mappa parte ogni volta a velocità piena, con barra a fondo e vento costante. Con la barra a fondo si vira anche a metà velocità, sempre. Onde e buchi di vento, che nella realtà fermano la barca, nel gioco a 2-3 nodi non sono provati. La riga 1e del §23 va letta così: chiedeva un fallimento a una prova fatta bene.
+**Causa del «riesce sempre»:** la mappa parte ogni volta a velocità piena, con barra a fondo e vento costante. Con la barra a fondo si vira sempre, da metà velocità in su (12 su 12). P1 e P2 erano già visti (§26). Onde (non ci sono nel gioco) e buchi di vento a 2-3 nodi **non sono provati**: il caso del velista può essere quello. La riga 1e del §23 va letta così: chiedeva un fallimento a una prova fatta bene.
 
 ### Virata del Fiocco e 470 (`vele_tardi.txt`): nessuna variante passa, il gioco resta com'è
 
@@ -872,12 +872,14 @@ Otto varianti (J e V, T 1, 1,5, 2 e 2,5 s), 12,2 e 13,2 nodi, tre barre.
 | | Oggi | J (fiocco), 2,5 s | V (fiocco e randa), 2 s | V, 2,5 s | Soglia |
 |---|---|---|---|---|---|
 | R1' blu: dall'80% al minimo | 0,85 s | 0,90 | 1,20 | 1,35 | 1,0-2,5 |
-| R2' blu: velocità minima | 58% | 57-58 | 57-58 | **56-57** | 34-56 |
+| R2' blu: velocità minima | 58% | 57-58 | 57-58 | **56,4 e 57,0** | 34-56 |
 | R3' blu: 90% dal vento | 4,6-4,9 s | 4,8-4,9 | 4,9-5,1 | 5,2-5,4 | 4,9-10,2 |
-| R4 persi, media delle tre | 2,05 s | 2,10 | 2,07 | 2,20 | 1,7-2,5 |
+| R4 persi, media delle tre | 2,05 s | 2,10 | 2,11 | 2,20 | 1,7-2,5 |
 
 - **R2' non passa mai a tutti e due i venti**, quindi per la regola non entra niente. R5-R8 non lanciati. Non provo T più lunghi: sarebbe scegliere la costante per far passare la prova.
 - V a 2,5 s manca di un punto solo. Ma un ritardo di 2,5 s su tutte e due le vele non ha nessuna fonte.
-- **Il fiocco passato a mano, da solo, non conta quasi niente:** al più 0,1 s.
-- **Che cosa resta vero:** «riparte troppo presto» era in buona parte un errore nostro di lettura e di banco (§27). La strada persa sta nella fascia del 470. Resta che con la barra veloce la barca rallenta troppo poco (58% contro 34-45%): il freno manca **mentre si gira**, non quando si riparte. È il limite noto della voce 200 (freno della pala 184, che ha una fonte, contro 395, che è una taratura).
+- **Il fiocco passato a mano, da solo, con questo modello conta poco:** al più 0,2 s sul 90%.
+- **Che cosa resta vero:** «riparte troppo presto» era in buona parte un errore nostro di lettura e di banco (§27). La strada persa sta nella fascia del 470. Resta che con la barra veloce la barca rallenta troppo poco (58% contro 34-45%): l'ipotesi più probabile, **non dimostrata**, è che manchi freno mentre si gira. Indizio del revisore, su una copia e visto dopo: col freno della pala a 395 invece di 184 la blu scende al 51-52% e R1'-R4 passano (R1' proprio sul bordo). Ma 184 ha una fonte e 395 è una taratura (voce 200): non si cambia qui. Anche un ritardo delle vele di 4 s la porterebbe al 55%, uscendo però da R4.
 - **Verdetto della riga 1 del §23:** resta «dubbio», ma non più «verso chiaro».
+
+**Revisione dell'esito (27 dicembre 2026, agente a contesto pulito):** numeri rifatti con un banco suo (32 caselle su 32), regola finale applicata giusta. Quattro frasi erano dette troppo forte: corrette qui sopra.

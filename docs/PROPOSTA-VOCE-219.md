@@ -710,3 +710,17 @@ La scotta invece conta sullo **sbandamento**: dando al giocatore la scotta dei r
 **Che cosa mi aspetto:** effetto piccolo. È una correzione di coerenza, non un miglioramento promesso.
 
 **Visto dopo i criteri, prima delle regate (27 dicembre 2026):** T2 passa. **La tabella della rotta era quasi giusta:** da 40° in su 483 numeri su 493 sono uguali (scarto mediano 0, massimo 4,7%), cambia sotto i 40°, dove si va più svelti del previsto fino a due volte ma nessuno naviga. La vecchia non passava R2 solo per quegli angoli (95% entro 6,47%, limite 6; mediana 0,13%). Quindi mi aspetto regate quasi tutte uguali: se T3 e T4 risultano identiche, «passa» vuol dire solo «non fa danni». Patch: `sperimentale/voce-219/tabelle.patch`.
+
+### 29 bis. Revisione, prima di leggere qualunque regata (27 dicembre 2026, agente a contesto pulito)
+
+**Errore grave mio: `FR_T` 6,8 si toglie, resta 5,9.** Con 24 barche i rivali del Fiocco frenano con un aiuto (`aiuto216`, tempo 2 s) che il mio banco non aveva: lì la frenata vera è molto più svelta sia di 5,9 sia di 6,8, e 6,8 sbaglia di più (3,03 m contro 2,78 in 3 s). Anche senza aiuto non è meglio (0,77 contro 0,66 m), e una costante sola mescola venti diversi (9,4 / 6,5 / 4,6 s a 6, 10, 14 nodi). **Aperto:** la previsione della frenata nel Fiocco a 24 barche dovrebbe contare l'aiuto; proposta a parte. Il giro T4 lanciato con quella patch (52114244396) è stato fermato senza leggerlo.
+
+**Patch nuova:** `tabelle2.patch`, solo (a) e (b). `FR_TAB` decide solo se frenare vale la pena (almeno 0,5 m/s): cambia quasi solo a 6 nodi, dove si frena da 45 a 108° invece che da 47 a 98°. Con 6 barche e la guida di oggi `FR_TAB` non si usa: **T3, già in corso, vale anche per la patch nuova.**
+
+**Criteri precisati:**
+- T3 e T4: si riporta quante regate sono diverse; **sotto 20 regate diverse, «non misurato»** e non «passa».
+- **T3 bis**, perché la layline salta di 4,3° solo fra 9,7 e 10,2 nodi: 9, 10 e 11 nodi, 6 barche, normali, semi 223601-640 (120 regate), stesse soglie di T3.
+- T4: stesse soglie, semi e venti; «+10% o 8 casi» vuol dire il più largo dei due; fascia al 95% ricampionando i semi, come le altre misure.
+- **Regola:** entra se nessuna soglia è superata. Se T3, T3 bis e T4 sono «non misurato», entra lo stesso come correzione di coerenza, detto così.
+
+**Deriva, trovato e non toccato:** con le mani lente vere la sua tabella di frenata è troppo forte dell'11-13%. La frase del §29 «rifatta dà gli stessi numeri» vale solo aprendo la scotta di colpo. Voce a parte.
