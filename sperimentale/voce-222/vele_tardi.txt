@@ -1,0 +1,56 @@
+== J 1
+F rosso 12.2           100  90  66  56  62  72  81  89  93  96  98  99 100 100 | min 55% a 0.7; 90% a 5.3; dal min 4.6; persi 2.01 s; da 80% al min 1.25
+F rosso 13.2           100  90  65  54  61  71  82  90  94  97  98 100 100 100 | min 53% a 0.7; 90% a 5.1; dal min 4.4; persi 1.99 s; da 80% al min 1.30
+F blu 12.2             100  98  67  60  67  76  85  91  95  97  98  99 100 100 | min 58% a 0.5; 90% a 4.9; dal min 4.4; persi 1.69 s; da 80% al min 0.85
+F blu 13.2             100  98  67  59  66  77  86  92  96  98  99 100 100 100 | min 58% a 0.5; 90% a 4.6; dal min 4.1; persi 1.63 s; da 80% al min 0.90
+F verde 12.2            97  83  62  50  55  64  74  84  90  94  97  99 100 100 | min 50% a 0.9; 90% a 6.0; dal min 5.1; persi 2.52 s; da 80% al min 1.75
+F verde 13.2            97  83  61  49  54  63  75  85  92  96  98  99 100 100 | min 49% a 0.9; 90% a 5.7; dal min 4.8; persi 2.50 s; da 80% al min 1.80
+== J 1.5
+F rosso 12.2           100  90  66  55  62  71  81  89  93  96  98  99 100 100 | min 55% a 0.7; 90% a 5.3; dal min 4.6; persi 2.02 s; da 80% al min 1.30
+F rosso 13.2           100  90  65  54  61  71  82  89  94  97  98 100 100 100 | min 53% a 0.7; 90% a 5.2; dal min 4.5; persi 2.01 s; da 80% al min 1.30
+F blu 12.2             100  98  67  60  67  76  85  91  95  97  98  99 100 100 | min 58% a 0.5; 90% a 4.8; dal min 4.3; persi 1.70 s; da 80% al min 0.90
+F blu 13.2             100  98  67  59  66  76  86  92  96  98  99 100 100 100 | min 57% a 0.5; 90% a 4.7; dal min 4.2; persi 1.65 s; da 80% al min 0.90
+F verde 12.2            97  83  62  50  55  63  74  84  90  94  97  99 100 100 | min 50% a 0.9; 90% a 6.0; dal min 5.1; persi 2.52 s; da 80% al min 1.80
+F verde 13.2            97  83  61  48  54  63  75  85  92  96  98  99 100 100 | min 48% a 1.0; 90% a 5.8; dal min 4.8; persi 2.52 s; da 80% al min 1.85
+== J 2
+F rosso 12.2           100  90  66  55  62  71  81  88  93  96  98  99 100 100 | min 55% a 0.7; 90% a 5.3; dal min 4.6; persi 2.03 s; da 80% al min 1.30
+F rosso 13.2           100  90  65  54  61  71  81  89  94  97  98 100 100 100 | min 53% a 0.7; 90% a 5.2; dal min 4.5; persi 2.02 s; da 80% al min 1.30
+F blu 12.2             100  98  67  59  67  76  85  91  94  97  98  99 100 100 | min 58% a 0.5; 90% a 4.9; dal min 4.4; persi 1.70 s; da 80% al min 0.90
+F blu 13.2             100  98  67  59  66  76  85  92  95  98  99 100 100 100 | min 57% a 0.5; 90% a 4.7; dal min 4.2; persi 1.67 s; da 80% al min 0.90
+F verde 12.2            97  83  62  50  55  63  74  84  90  94  97  99 100 100 | min 50% a 0.9; 90% a 6.0; dal min 5.1; persi 2.54 s; da 80% al min 1.80
+F verde 13.2            97  83  61  48  54  63  74  85  91  95  98  99 100 100 | min 48% a 1.0; 90% a 5.8; dal min 4.8; persi 2.53 s; da 80% al min 1.85
+== J 2.5
+F rosso 12.2           100  90  66  55  61  71  81  88  93  96  98  99 100 100 | min 55% a 0.7; 90% a 5.3; dal min 4.6; persi 2.04 s; da 80% al min 1.30
+F rosso 13.2           100  90  65  54  60  71  81  89  94  97  98 100 100 100 | min 53% a 0.7; 90% a 5.2; dal min 4.5; persi 2.03 s; da 80% al min 1.30
+F blu 12.2             100  98  67  59  66  76  84  91  94  97  98  99 100 100 | min 58% a 0.5; 90% a 4.9; dal min 4.4; persi 1.71 s; da 80% al min 0.90
+F blu 13.2             100  98  67  59  66  76  85  91  95  98  99 100 100 100 | min 57% a 0.5; 90% a 4.8; dal min 4.3; persi 1.68 s; da 80% al min 0.90
+F verde 12.2            97  83  62  50  55  63  74  83  90  94  97  99 100 100 | min 50% a 0.9; 90% a 6.0; dal min 5.1; persi 2.56 s; da 80% al min 1.80
+F verde 13.2            97  83  61  48  53  62  74  84  91  95  98  99 100 100 | min 48% a 1.0; 90% a 5.9; dal min 4.9; persi 2.55 s; da 80% al min 1.85
+== V 1
+F rosso 12.2           100  90  66  57  63  72  82  89  93  96  98  99 100 100 | min 56% a 0.7; 90% a 5.2; dal min 4.5; persi 1.96 s; da 80% al min 1.30
+F rosso 13.2           100  90  65  55  62  72  83  90  95  97  99 100 100 100 | min 55% a 0.7; 90% a 5.1; dal min 4.4; persi 1.94 s; da 80% al min 1.30
+F blu 12.2             100  98  67  60  68  76  85  91  95  97  98  99 100 100 | min 59% a 0.6; 90% a 4.8; dal min 4.2; persi 1.66 s; da 80% al min 0.95
+F blu 13.2             100  98  67  60  67  77  86  92  96  98  99 100 100 100 | min 58% a 0.6; 90% a 4.6; dal min 4.0; persi 1.60 s; da 80% al min 0.95
+F verde 12.2            97  83  62  52  57  65  76  85  91  95  97  99 100 100 | min 52% a 0.9; 90% a 5.8; dal min 4.9; persi 2.44 s; da 80% al min 1.80
+F verde 13.2            97  83  61  50  56  64  76  86  92  96  98  99 100 100 | min 50% a 0.9; 90% a 5.6; dal min 4.7; persi 2.43 s; da 80% al min 1.80
+== V 1.5
+F rosso 12.2           100  90  66  56  63  71  81  89  93  96  98  99 100 100 | min 56% a 0.8; 90% a 5.3; dal min 4.5; persi 2.00 s; da 80% al min 1.40
+F rosso 13.2           100  90  65  55  62  71  82  90  94  97  98 100 100 100 | min 54% a 0.8; 90% a 5.1; dal min 4.3; persi 1.97 s; da 80% al min 1.40
+F blu 12.2             100  98  67  59  66  75  84  90  94  97  98  99 100 100 | min 58% a 0.7; 90% a 4.9; dal min 4.2; persi 1.72 s; da 80% al min 1.10
+F blu 13.2             100  98  67  58  67  76  85  92  96  98  99 100 100 100 | min 58% a 0.7; 90% a 4.7; dal min 4.0; persi 1.66 s; da 80% al min 1.10
+F verde 12.2            97  83  62  52  57  65  75  85  91  95  97  99 100 100 | min 52% a 1.0; 90% a 5.9; dal min 4.9; persi 2.45 s; da 80% al min 1.85
+F verde 13.2            97  83  61  50  56  64  76  86  92  96  98  99 100 100 | min 50% a 1.0; 90% a 5.7; dal min 4.7; persi 2.44 s; da 80% al min 1.85
+== V 2
+F rosso 12.2           100  90  66  55  61  70  80  88  93  96  98  99 100 100 | min 55% a 1.0; 90% a 5.5; dal min 4.5; persi 2.07 s; da 80% al min 1.55
+F rosso 13.2           100  90  65  54  60  70  81  89  94  97  98 100 100 100 | min 54% a 0.9; 90% a 5.2; dal min 4.3; persi 2.04 s; da 80% al min 1.55
+F blu 12.2             100  98  67  58  64  73  83  89  94  96  98  99 100 100 | min 58% a 0.8; 90% a 5.1; dal min 4.3; persi 1.81 s; da 80% al min 1.20
+F blu 13.2             100  98  67  57  65  74  84  91  95  97  99 100 100 100 | min 57% a 0.8; 90% a 4.9; dal min 4.1; persi 1.74 s; da 80% al min 1.20
+F verde 12.2            97  83  62  51  56  64  75  84  90  94  97  99 100 100 | min 51% a 1.1; 90% a 6.0; dal min 4.9; persi 2.49 s; da 80% al min 1.95
+F verde 13.2            97  83  61  50  54  63  75  85  92  96  98  99 100 100 | min 50% a 1.1; 90% a 5.8; dal min 4.7; persi 2.49 s; da 80% al min 1.95
+== V 2.5
+F rosso 12.2           100  90  66  55  59  68  78  86  92  95  97  99 100 100 | min 55% a 1.1; 90% a 5.6; dal min 4.5; persi 2.17 s; da 80% al min 1.70
+F rosso 13.2           100  90  65  53  58  68  79  87  93  96  98  99 100 100 | min 53% a 1.0; 90% a 5.4; dal min 4.4; persi 2.13 s; da 80% al min 1.65
+F blu 12.2             100  98  67  57  62  71  80  88  93  96  98  99 100 100 | min 57% a 1.0; 90% a 5.4; dal min 4.4; persi 1.92 s; da 80% al min 1.35
+F blu 13.2             100  98  67  56  62  72  82  89  94  97  98 100 100 100 | min 56% a 1.0; 90% a 5.2; dal min 4.2; persi 1.85 s; da 80% al min 1.35
+F verde 12.2            97  83  62  51  54  63  73  83  90  94  96  99 100 100 | min 51% a 1.2; 90% a 6.1; dal min 4.9; persi 2.56 s; da 80% al min 2.05
+F verde 13.2            97  83  61  49  53  62  73  84  91  95  97  99 100 100 | min 49% a 1.2; 90% a 6.0; dal min 4.8; persi 2.57 s; da 80% al min 2.05

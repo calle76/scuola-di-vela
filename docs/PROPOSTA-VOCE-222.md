@@ -774,3 +774,110 @@ Fasce: poco 2-4, uso 6-20, forte 22-30 nodi; i criteri valgono per 6-20, il rest
 **Difetto possibile del gioco, da decidere:** la farfalla non costa tempo né a metterla né a strambarla, per te e per i rivali. Nessuna fonte dà i secondi: domanda per il velista.
 
 **Revisione (27 dicembre 2026, agente a contesto pulito, numeri rifatti dal grezzo con uno script suo).** Un errore grave, il lancio, corretto e ricontrollato da me; tre medi (avvertenze delle fonti taciute, regola del fiocco del pilota, verdetto della strambata non motivato), scritti qui sopra; piccoli corretti nella pagina e nel confronto. Tutti i numeri rifatti tornano. Provato che la casella diventa «non riesce» se la farfalla non parte: 3 su 3. Il testo corretto non è stato rivisto una seconda volta. Se la mappa mostrerà il fiocco a collo, la sua pancia andrà girata (oggi non capita).
+
+## 26. Virata con 2-3 nodi, forse troppo facile: attese scritte prima dei numeri (27 dicembre 2026, via di Ale; gioco non toccato)
+
+**Già visto:** §15 (il giocatore vira in 5,5-8,8 s, 12 su 12), §22 (9 su 9 a 2 nodi). Con una barca vecchia (prima della 1.3.59) la Deriva perdeva 2,2-2,7 m con 3,2 nodi contro 0,67 di F109 (voce 73): quindi mi aspetto che P1 passi.
+
+**Causa possibile, dal codice:** sotto 0,5 m/s la prua gira in proporzione alla velocità (`turnLen`); vale però solo per chi entra lento, perché a 2-3 nodi la barca entra a 0,8-1,1 m/s. Soprattutto, la mappa fa partire ogni virata a velocità piena, con vento costante e senza onde. «Riesce sempre» può quindi venire dalla prova e non dalla barca.
+
+**Le due fonti non dicono la stessa cosa.** F248 (un velista): «critica, può non riuscire», 3-5 s indicativi. F109 (Laser misurato in acqua con 3,2 nodi): le virate riescono e quella piatta costa solo 0,67 m. La misura pesa di più del parere, ma sono virate di prova fatte bene.
+
+| # | Che cosa | Passa (non è troppo facile) se | Fonte |
+|---|---|---|---|
+| P1 | Metri persi, 3,2 nodi, Deriva, da 15 s prima a 15 s dopo il vento in prua, contro andare dritti | almeno 0,2 m (0,67 meno mezzo metro nostro) | F109 |
+| P2 | Da 40 a 40° con 2 e 3 nodi, barra della tastiera, due barche | non meno di 3 s | F248 |
+| P3 | Dipende da come la si fa: entrata al 100, 75, 50, 25% della velocità, barra a fondo (35°) o dolce (15°), 2 e 3 nodi, due barche; una prova per caso (niente è casuale) | in ognuna delle quattro coppie vento-barca: a velocità piena e barra a fondo riesce, almeno 1 delle altre 7 no | F248 («può»); la griglia è nostra |
+
+**Riesce** = la prua passa il vento entro 20 s senza andare all'indietro. **Regola finale:** se passano tutti e tre il gioco non si tocca. Se P1 o P2 non passano, si propone una correzione. Se non passa solo P3, la virata lenta è troppo facile e si propone una correzione per quella.
+
+**Revisione prima dei numeri (agente a contesto pulito).** Corretti: il banco `virata_lenta.js` sbagliava il conto dei metri; P3 era ambiguo. Le virate si provano con la barra data a mano, non col pilota della mappa, che quasi fermo poggia da solo. **P1 e P2 sono controlli a un lato solo, non prove nuove**, e il revisore, provando il banco, ha già visto i numeri: P1-P3 non sono più alla cieca. P3 è facile da passare: basta un «no» quasi da fermi.
+
+## 27. Virata del Fiocco e 470: la causa, e criteri scritti prima di provare la correzione (27 dicembre 2026, via di Ale)
+
+### Errori nostri trovati cercando la causa
+
+1. **«8-12 s» è una lettura troppo stretta di F4.** Le curve di velocità lette ora punto per punto (`leggi_f4.py`) danno, dall'inizio della virata al 90%: 10,5 / 12,6 / 9,5 s (fig. 5) e 7,0 / 8,7 / 9,2 (fig. 6). Dal minimo al 90%: 7,1 / 8,7 / 3,3 e 3,6 / 3,3 / 3,1. Lo stesso equipaggio su un bordo riparte due volte più in fretta che sull'altro, e l'autore avverte che prima e dopo la virata le condizioni cambiano.
+2. **Il nostro banco poggiava troppo.** Con la barra «rossa» e «verde» tornava al centro piano come era andata, e la barca finiva a 60-76° dal vento, dove corre: il 90% arrivava finto. Nel 470 la barra torna in circa 1 s. Aggiunto `barraTorna` (50°/s, letto dalla fig. 5). I numeri 1a-1c del §23 e la tabella «barra» del §14 per rosso e verde valgono poco.
+3. L'inizio della virata non è lo stesso nei due casi: si conta **dal vento in prua**.
+
+### Confronto rifatto (`virata_curve.js`, 12,2 e 13,2 nodi)
+
+| Dal vento in prua | 470, sei virate | Gioco: rosso, blu, verde |
+|---|---|---|
+| Velocità minima | 34-56% (45, 45, 56, 34, 43, 44) | 54, 57-59, 49-51% |
+| **Quando arriva il minimo** | **1,3-2,5 s** | **0,6, 0,4, 0,7-0,8 s** |
+| 90% | 4,9-10,2 s (mediana 5,7) | 5,0-5,2, 4,6-4,8, 5,8-5,9 s |
+| Secondi persi in tutto (velocità che manca, fino a 12 s dopo) | 1,3-3,1 (media 2,1) | 2,0, 1,6-1,7, 2,5 |
+
+**Quindi «riparte troppo presto» è vero solo a metà.** La strada persa è nella fascia vera e dal minimo la barca non accelera più in fretta del 470. Nel 470 il minimo arriva più tardi rispetto al vento in prua (rettifica nella revisione, sotto).
+
+**Causa possibile nel codice:** appena il vento apparente supera i 12-19° dall'altra parte, randa e fiocco riprendono a portare (`luffA0`, `a1`, `fioccoNormale`), e il fiocco automatico è già cazzato sul lato nuovo nello stesso istante. In barca il prodiere molla una scotta, cambia lato e cazza l'altra.
+
+### Modello più semplice
+
+Dopo il passaggio del vento in prua la forza della vela risale da zero a piena in **T** secondi, in modo lineare; intanto la vela sbatte (la resistenza che c'è già). **Una sola costante, ipotesi nostra: nessuna fonte dà i secondi.** Due varianti: **J** solo il fiocco (quello che si passa a mano), **V** anche la randa. Non vale col fiocco a collo, né in strambata.
+
+**Scelta:** T fra 1, 1,5, 2 e 2,5 s. Si prende la prima che passa R1-R4 a 12,2 e 13,2 nodi, prima J e poi V, T dal più piccolo. **Conferma** a 11,8, 12,7 e 13,6 nodi, mai guardati, una volta sola.
+
+| # | Passa se | Oggi |
+|---|---|---|
+| R1 | minimo fra 1,3 e 2,5 s dopo il vento in prua, ognuna delle tre barre a ogni vento | no, mai |
+| R2 | velocità minima 34-56%, ognuna | no con la blu (57-59) |
+| R3 | 90% fra 4,9 e 10,2 s dopo il vento in prua, ognuna | no con la blu (4,6-4,8) |
+| R4 | secondi persi 1,3-3,1 ognuna, media delle tre barre 1,7-2,5 | sì (media 2,1) |
+| R5 | metri persi (F106, §22 1d): da 10 a 20 nodi dentro le stesse fasce; a 6 nodi, già fuori, al più 0,2 lunghezze in più | sì da 10 a 14, a 16-20 sul margine |
+| R6 | scuffie nelle griglie S1-S5 non più di oggi (24); G3 20 su 20; H8-H10, K2-K4 passano; virate a 2-4 nodi riuscite quante oggi | — |
+| R7 | mappa: nessun voto peggiore fino a 20 nodi; Deriva identica | — |
+| R8 | regate Fiocco a coppie, 6-10-14-18 nodi, normali e coi giri, semi nuovi 223401-440: soglie di E9 (§21); in più, sui semi 222901-940, contatti fra rivali al più 212 (§21) | — |
+
+**Regola finale:** entra solo se passano tutti. R8 si lancia solo se passano R1-R7. Aggiunta di semi una volta, come E9. **R4 passa già oggi:** è un vincolo a non rovinare, e il rischio vero è proprio lì, perché ogni ritardo aggiunge strada persa.
+**Limite:** sei virate, una barca, un equipaggio; il vento in prua letto a occhio (±0,3 s); R1 a 1,3 s dipende da una virata sola.
+
+### Revisione, prima di provare la correzione (27 dicembre 2026, agente a contesto pulito): criteri cambiati
+
+**La causa scritta sopra non è dimostrata, e R1 com'era non va usato.**
+- **Ritardo del GPS.** F4, nella parte sull'alta velocità (fig. 36), dice che la velocità misurata arriva in ritardo per l'uscita del GPS e risponde 2-3 s dopo anche per l'inerzia della barca. Per le fig. 5-6 non lo dice, ma lo strumento è probabilmente lo stesso (**non verificato**). Infatti la curva del 470 è in ritardo di circa 0,7 s sul gioco **già prima** del vento in prua, uguale con le tre barre: un ritardo delle vele, che comincia dopo, non può spiegarlo. Spostando il gioco di 1 s il minimo cade nella fascia senza toccare la barca.
+- **Confronto che non dipende dal ritardo:** secondi da quando la velocità scende sotto l'80% fino al minimo. 470: 1,5 / 1,25 / 2,5 / 1,0 / 2,35 / 2,15. Gioco: rosso 1,25, verde 1,75-1,8 (dentro), **blu 0,85 (fuori di poco)**.
+- **Resta una differenza che un ritardo non spiega:** con la barra veloce (blu) la velocità scende solo al 57-59%, nel 470 al 45 e 34%. Il 34 è una punta di pochi decimi: senza, 44. È il difetto già noto dalla voce 200.
+- Nel momento del minimo le vele danno meno della metà del cambio di forza: il resto è pala, deriva e scafo che smettono di frenare.
+- **Quanto si poggia dopo conta moltissimo:** uscendo a 59-72° il 90% arriva in 2,3-2,8 s. La prua d'uscita del banco resta 45°.
+
+**La correzione si prova lo stesso su una copia** (via di Ale), con questi criteri al posto di R1-R3, scritti prima di provarla:
+
+| # | Passa se | Oggi |
+|---|---|---|
+| R1' | dall'80% in discesa al minimo 1,0-2,5 s, ognuna delle tre barre | rosso e verde sì, blu no |
+| R2' | velocità minima 34-56%, ognuna | blu no |
+| R3' | 90% fra 4,9 e 10,2 s dal vento in prua, ognuna, **con ritardo aggiunto di 0, 0,5 e 1 s**. Se l'esito cambia col ritardo: «non deciso» | blu: no con 0, sì con 0,5 e 1: non deciso |
+
+R4-R8 restano, con queste precisazioni: a 2-4 nodi (R6) contano anche le entrate al 75 e 50% di velocità e i secondi, al più +10%; la conferma a 11,8, 12,7 e 13,6 nodi è solo un **controllo di continuità**, non una prova indipendente; in R8 il limite di 212 lascia 4 contatti di margine e può bocciare per caso quasi una volta su due. **Regola finale:** «non deciso» vale «non passa»: il gioco non si tocca.
+
+## 28. Esito delle due virate (27 dicembre 2026, barca 1.4.87, gioco non toccato)
+
+### Virata con 2-3 nodi (`virata_lenta.txt`): non è troppo facile, si chiude
+
+| # | Esito |
+|---|---|
+| P1 | passa: la Deriva perde 1,72 m con 3,2 nodi (barra dolce 3,39), il Laser misurato 0,67. Il gioco è semmai **più severo** del vero |
+| P2 | passa: 8,8 e 6,5 s (Deriva, 2 e 3 nodi), 8,6 e 6,2 (Fiocco); il velista diceva 3-5 |
+| P3 | passa: con 2 nodi e barra dolce si vira solo a velocità piena; al 25% di velocità non si riesce, tranne il Fiocco a 3 nodi con la barra a fondo |
+
+**Causa del «riesce sempre»:** la mappa parte ogni volta a velocità piena, con barra a fondo e vento costante. Con la barra a fondo si vira anche a metà velocità, sempre. Onde e buchi di vento, che nella realtà fermano la barca, nel gioco a 2-3 nodi non sono provati. La riga 1e del §23 va letta così: chiedeva un fallimento a una prova fatta bene.
+
+### Virata del Fiocco e 470 (`vele_tardi.txt`): nessuna variante passa, il gioco resta com'è
+
+Otto varianti (J e V, T 1, 1,5, 2 e 2,5 s), 12,2 e 13,2 nodi, tre barre.
+
+| | Oggi | J (fiocco), 2,5 s | V (fiocco e randa), 2 s | V, 2,5 s | Soglia |
+|---|---|---|---|---|---|
+| R1' blu: dall'80% al minimo | 0,85 s | 0,90 | 1,20 | 1,35 | 1,0-2,5 |
+| R2' blu: velocità minima | 58% | 57-58 | 57-58 | **56-57** | 34-56 |
+| R3' blu: 90% dal vento | 4,6-4,9 s | 4,8-4,9 | 4,9-5,1 | 5,2-5,4 | 4,9-10,2 |
+| R4 persi, media delle tre | 2,05 s | 2,10 | 2,07 | 2,20 | 1,7-2,5 |
+
+- **R2' non passa mai a tutti e due i venti**, quindi per la regola non entra niente. R5-R8 non lanciati. Non provo T più lunghi: sarebbe scegliere la costante per far passare la prova.
+- V a 2,5 s manca di un punto solo. Ma un ritardo di 2,5 s su tutte e due le vele non ha nessuna fonte.
+- **Il fiocco passato a mano, da solo, non conta quasi niente:** al più 0,1 s.
+- **Che cosa resta vero:** «riparte troppo presto» era in buona parte un errore nostro di lettura e di banco (§27). La strada persa sta nella fascia del 470. Resta che con la barra veloce la barca rallenta troppo poco (58% contro 34-45%): il freno manca **mentre si gira**, non quando si riparte. È il limite noto della voce 200 (freno della pala 184, che ha una fonte, contro 395, che è una taratura).
+- **Verdetto della riga 1 del §23:** resta «dubbio», ma non più «verso chiaro».

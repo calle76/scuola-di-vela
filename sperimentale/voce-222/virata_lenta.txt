@@ -1,0 +1,16 @@
+P1: metri persi verso il vento, 3,2 nodi, da 15 s prima a 15 s dopo il vento in prua (F109, virata piatta: 0,67; 11 nodi 4,39)
+  Deriva 3.2 nodi, barra 35: persi 1.72 m (velocita' 2.16 nodi, minima 66%)
+  Deriva 3.2 nodi, barra 15: persi 3.39 m (velocita' 2.16 nodi, minima 48%)
+  Deriva 11 nodi, barra 35: persi 1.91 m (velocita' 5.24 nodi, minima 58%)
+  Deriva 11 nodi, barra 15: persi 5.11 m (velocita' 5.24 nodi, minima 37%)
+  Fiocco 3.2 nodi, barra 35: persi 2.16 m (velocita' 2.13 nodi, minima 64%)
+  Fiocco 3.2 nodi, barra 15: persi 2.68 m (velocita' 2.13 nodi, minima 54%)
+P2, P3: velocita' d'entrata x barra; secondi da 40 a 40 gradi, o «no» (vento in prua entro 20 s senza andare indietro)
+  Deriva 2 nodi, barra 35: 100% 8.8 s (vento a 4.7, minima 65%); 75% 9.4 s (vento a 5.7, minima 49%); 50% 13.6 s (vento a 9.3, minima 30%); 25% NO
+  Deriva 2 nodi, barra 15: 100% 14.5 s (vento a 10.5, minima 51%); 75% NO; 50% NO; 25% NO
+  Deriva 3 nodi, barra 35: 100% 6.5 s (vento a 3.3, minima 66%); 75% 8.3 s (vento a 4.2, minima 50%); 50% 9.3 s (vento a 5.5, minima 34%); 25% NO
+  Deriva 3 nodi, barra 15: 100% 12.2 s (vento a 7.3, minima 48%); 75% 13.4 s (vento a 9.3, minima 36%); 50% 17.4 s (vento a 13.3, minima 23%); 25% NO
+  Fiocco 2 nodi, barra 35: 100% 8.6 s (vento a 4.9, minima 65%); 75% 9.4 s (vento a 5.3, minima 52%); 50% 15.4 s (vento a 11.2, minima 29%); 25% NO
+  Fiocco 2 nodi, barra 15: 100% 14.6 s (vento a 10.6, minima 56%); 75% NO; 50% NO; 25% NO
+  Fiocco 3 nodi, barra 35: 100% 6.2 s (vento a 3.2, minima 64%); 75% 7.8 s (vento a 4.0, minima 49%); 50% 9.3 s (vento a 5.5, minima 34%); 25% 15.5 s (vento a 11.3, minima 15%)
+  Fiocco 3 nodi, barra 15: 100% 10.8 s (vento a 6.8, minima 54%); 75% 13.0 s (vento a 8.8, minima 42%); 50% 15.9 s (vento a 12.0, minima 29%); 25% NO

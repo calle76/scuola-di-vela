@@ -690,3 +690,23 @@ La scotta invece conta sullo **sbandamento**: dando al giocatore la scotta dei r
 - A e A2 hanno semi diversi: il meglio di A2 nella partenza va nel verso previsto dal revisore, ma non è un confronto diretto.
 - **B non passa** (contatti +6,2%, limite 5%): per la regola scritta prima, **V13 nel Fiocco si chiude**. Resta scritto che B usava le tabelle di frenata vecchie, sbagliate con le mani lente (lo diceva il revisore prima dell'esito): riaprirla vuol dire una proposta nuova con le tabelle rifatte.
 - **Condizione della mappa (§26) non passata per una casella** (virata con raffica a 20 nodi, giocatore). Scelta di Claude, dichiarata: A2 entra lo stesso, perché le scuffie sono 0 su 54 prima e dopo, a 12 e 14 nodi si sbanda meno e a 18 e 20 circa 4° in più. Non è una soglia passata.
+
+## 29. Tabelle di rotta e di frenata dei rivali del Fiocco da rifare: criteri scritti prima (27 dicembre 2026, via di Ale; gioco non toccato)
+
+**Difetto.** `ROT_POL_F` (`js/rotta-dati.js`: velocità e scarroccio per rotta ottimale, layline, poppa e previsioni dei rivali) è del 24 dicembre; dopo sono cambiate le vele del Fiocco (V2, V15). La frenata (`FR_TAB`, `FR_T`) è del 21 dicembre. La Deriva rifatta dà gli stessi numeri: non si tocca.
+
+**Già visto prima di scrivere:** la frenata nuova del Fiocco (`frenata_rivali.js`, con le mani vere dei rivali): a 45° e 6 / 10 / 14 nodi 0,53 / 1,04 / 1,55 m/s persi in 3 s, in tabella 0,48 / 0,91 / 1,30. Quota persa mediana 36%, cioè `FR_T` 6,8 s invece di 5,9. **Rettifica al §28:** là si diceva che le tabelle prevedono frenate troppo forti; valeva per le mani lente, bocciate. Con le mani di oggi la frenata vera è più forte della tabella. La tabella della rotta nuova non è ancora stata vista.
+
+**Correzione, nessuna costante a mano:** (a) `ROT_POL_F` rifatta con `polare_tabella_fiocco.js --scrivi`; (b) `FR_TAB.fiocco` dal banco; (c) `FR_T` 6,8 per il Fiocco, 5,9 per la Deriva. (b) e (c) contano solo con «guardano tutte».
+
+| # | Passa se |
+|---|---|
+| T1 | `--verifica` della tabella nuova: R2 (mediana 2%, 95% entro 6%) e R6 (layline entro 3°) passano; si riporta la vecchia |
+| T2 | Deriva identica: `ROT_POL` e `FR_TAB.deriva` uguali carattere per carattere, `impronta1b`, `polare`, `raffiche_e_virate` uguali |
+| T3 | Regate a 6 barche, Fiocco, a coppie, 6-10-14-18 nodi, normali e coi giri, semi nuovi 223501-540 (320 regate): scuffie in gara e boe sbagliate al più +8, contatti fra rivali al più +10%, arrivati al più −3, tempo entro 0,5% in tutto e 1% a ogni vento |
+| T4 | 24 barche, Fiocco, «guardano tutte», 6-10-14 nodi, semi nuovi 223501-520 (60 regate): contatti fra rivali al più +10%, boe sbagliate e scuffie al più +10% o 8 casi, arrivati non meno dell'1%, tempo mediano entro l'1% |
+
+**Regola:** entra se passano tutti. Un'aggiunta sola (223541-580 per T3, 223521-540 per T4, vale il totale), solo se non passano i contatti e la fascia tocca lo zero. T4 misura anche per la prima volta le 24 barche col Fiocco dopo la 1.4.81. **Differenza da E9:** il limite dei 212 contatti sui semi 222901-940 (§21 della 222) vale anche qui e si misura se T3 passa.
+**Che cosa mi aspetto:** effetto piccolo. È una correzione di coerenza, non un miglioramento promesso.
+
+**Visto dopo i criteri, prima delle regate (27 dicembre 2026):** T2 passa. **La tabella della rotta era quasi giusta:** da 40° in su 483 numeri su 493 sono uguali (scarto mediano 0, massimo 4,7%), cambia sotto i 40°, dove si va più svelti del previsto fino a due volte ma nessuno naviga. La vecchia non passava R2 solo per quegli angoli (95% entro 6,47%, limite 6; mediana 0,13%). Quindi mi aspetto regate quasi tutte uguali: se T3 e T4 risultano identiche, «passa» vuol dire solo «non fa danni». Patch: `sperimentale/voce-219/tabelle.patch`.
