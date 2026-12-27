@@ -307,7 +307,7 @@ Patch `sperimentale/voce-222/giri-piano.patch`: `GIRO_AI_FERMA` da 0,6 a 0,3 m/s
 
 **Effetto:** 57 caselle su 1040 cambiano colore: 41 peggio, 16 meglio, quasi tutte per la regola nuova del giallo. Deriva, pilota e rivale ora quasi uguali fino a 18 nodi: virata a 12 nodi 19° e 19° (prima 26°), a 18 nodi 24° e 25° (prima 43°); strambata controllata, passaggio della vela a 2,9 e 2,7 s. **Rettifica (§20):** le scuffie del pilota in virata da 22 nodi venivano da due regole mancanti nel pilota, non dalla barra a fondo.
 
-**Fiocco, dubbi:**
+**Fiocco, dubbi** (non è il giro riga per riga, che resta da fare: Ale, 27 dic)**:**
 1. **Virata con 5-7 nodi: piega più che con 12** (23° contro 15°, rivale 18° e 13°). L'equipaggio comincia a passare 12° prima del vento (`passaDa`); a 6 nodi la barca gira piano, i due arrivano di là prima della prua e la rovesciano verso il lato nuovo. Non scuffia. Da valutare: far partire il passaggio in base al tempo e non all'angolo.
 2. **Rivale più svelto in ogni strambata** (1,2 s contro 2,9 a 12 nodi): sono le mani più veloci del §16.5.
 3. **Raffica al traverso da 22 nodi:** il pilota arriva a 49-60°, il rivale a 38-41°. Forse ancora le mani: non provato.
@@ -377,6 +377,10 @@ E9: una sola aggiunta (222941-980, vale il totale), solo se non passano i soli c
 **Soglie cambiate dopo aver visto dei numeri, e perché.** Il revisore ha provato A su una copia. Due mie soglie erano sbagliate: E3 chiedeva zero scuffie quando oggi sono 24, ed E6 usava i numeri della 1.4.62. Le ho rifatte come «non peggio di oggi». E2 è stata stretta (20° era troppo largo), E4 precisata.
 **Quindi il banco di A è già visto, non è più una prova:** sbandamento massimo a 6 nodi da 23 a 7° (pilota) e da 18 a 6° (rivali), caso peggiore fra 5 e 8 nodi 9,4°; dai 14 nodi in su uguale; griglie identiche a oggi; tempi e velocità minima entro 0,1; G3 e K2-K4 passano; mappa delle virate senza voti cambiati. **Restano da vedere davvero E7, il resto di E8 e soprattutto E9.**
 Togliere del tutto l'anticipo, invece, porta le scuffie nelle griglie da 24 a 129: serve, e A lo conserva.
+
+**Esito di E9 (27 dicembre, giri 52039857456 e 52039860695, 320 regate a coppie): passa.** Scuffie in gara 7 → 2, boe 18 → 20, contatti fra rivali 193 → 208 (+7,8%, fascia da −11 a +28%), arrivati 1600 → 1599, non partiti 212 → 194, tempo +0,12% (−0,12, −0,16, +0,17, +0,41%).
+
+**Gli scontri si sommano da una versione all'altra? (domanda di Ale, 27 dicembre).** La soglia confronta solo con la versione prima: cinque +5% di fila passerebbero tutti e farebbero +28%. **Misura aggiunta, soglia scritta prima dei numeri:** stesse regate di E9 con la 1.4.74 (prima della vela nuova) e la 1.4.80 (`ritorno-1474.patch`, `ritorno-1480.patch`). Contatti fra rivali della versione con A **al più +10% rispetto a ognuna delle due**. Se non passa, A non entra senza una decisione di Ale.
 
 ### B. Le mani dei rivali del Fiocco — CHIUSA (27 dicembre 2026, decisione di Ale: resta com'è)
 

@@ -1,0 +1,211 @@
+diff --git a/js/disegno.js b/js/disegno.js
+index f2ecb48..afb5f60 100644
+--- a/js/disegno.js
++++ b/js/disegno.js
+@@ -683,7 +683,7 @@
+     if (S.fiocco && S.jibAng !== undefined){ /* 1.4.47 (livello Fiocco, prova): il fiocco visto dall'alto, dalla prua alla testa d'albero; a farfalla dall'altro lato.
+        Disegno semplice, scelte nostre: base di 1,4 m, pancia in proporzione al carico come la randa */
+       const js = S.farfallaOn ? -bs : S.collo ? S.colloLato : bs, ja = S.jibAng * D2R, tkY = -2.0, cx = js * Math.sin(ja) * 1.4, cy = tkY + Math.cos(ja) * 1.4;
+-      const sp = S.collo && !S.farfallaOn ? -1 : 1, jn = [Math.cos(ja) * js * sp, -Math.sin(ja) * sp] /* la pancia va sottovento: in avanti, ma a collo (tenuto dal lato del vento) verso l'albero. Fino alla 1.4.82 con le vele a sinistra andava verso il vento (Ale, oss. 206) */, pj = (0.12 + 0.25 * load) * (st === "flog" || S.jibSbatte ? Math.sin(t * 26) : 1); /* 1.4.81: sbatte anche mollato */
++      const jn = [Math.cos(ja) * js, -Math.sin(ja) * js], pj = (0.12 + 0.25 * load) * (st === "flog" ? Math.sin(t * 26) : 1);
+       const jhx = hx * 0.85, jhy = mastY - 0.15 + hy * 0.85;
+       ctx.fillStyle = S.sailColor || colors.sail; ctx.strokeStyle = "rgba(60,70,80,.6)"; ctx.lineWidth = 0.04;
+       ctx.beginPath(); ctx.moveTo(0, tkY); ctx.quadraticCurveTo(cx / 2 + jn[0] * pj, (tkY + cy) / 2 + jn[1] * pj, cx, cy);
+diff --git a/js/fiocco.js b/js/fiocco.js
+index b446a57..f673d1f 100644
+--- a/js/fiocco.js
++++ b/js/fiocco.js
+@@ -17,7 +17,6 @@
+       sailorMass: 130,  // kg, la parte del peso che si sporge (ipotesi nostra) ...
+       hikeArm: 1.69,    // m, ... con questo braccio: 130 · 9,81 · 1,69 = 2155 N·m, i 220 kgf·m col trapezio di F4 fig. 4 (il prodiere al trapezio, automatico)
+       luffA0: 12,       // gradi di vento apparente sotto cui le vele si sgonfiano: F212 da' spinta positiva gia' a 20 gradi (0,19; -0,04 a 10). La Deriva: 22
+-      a1: 12,           // gradi di vento apparente da cui la randa comincia a portare (tutta da a1 + V84.w1 = 19): prima valeva quello della Deriva, 19, e a 20 gradi la randa era quasi spenta (forza di lato 0,43; F212 1,25). Voce 219 §18
+       rollI: 450,       // kg·m², inerzia di rollio: quella della Deriva in proporzione alla massa (ipotesi nostra)
+       rollDamp: 900,    // smorzamento del rollio: quello della Deriva in proporzione all'inerzia, 520 · 450 / 260 (ipotesi nostra). 1.4.51: prima era rimasto 520
+       hikeIn: 0.45,     // s, il peso rientra in fretta quando le vele si svuotano (in virata); per uscire resta 0,9 come la Deriva. Ipotesi nostra, 1.4.51 (oss. 173)
+@@ -65,15 +64,15 @@
+     const LU = F.JL[F.JL.length - 1], DU = F.JD[F.JD.length - 1], CNu = Math.hypot(LU, DU), x = Math.min(a, 90), CN = CNu + (F.CN90 - CNu) * (x - aU) / (90 - aU);
+     return [CN * Math.cos(x * D2R), CN * Math.sin(x * D2R)]; }
+   /* ombra della randa sul fiocco: comincia a 135 gradi apparenti come in ORC §5.6.2 e copre tutto il fiocco da 150 (ipotesi nostra: su una deriva il fiocco
+-     sta tutto nella scia della randa aperta. L'ultima misura con randa e fiocco dallo stesso lato, F214 fig. 10, e' a 135 gradi e li' spinge gia' circa quanto la sola randa: un punto solo). Con la forma di ORC fino a 180 la farfalla guadagnava il 2,5% */
++     sta tutto nella scia della randa aperta; F214 a 160 gradi: col fiocco dallo stesso lato spinge la sola randa). Con la forma di ORC fino a 180 la farfalla guadagnava il 2,5% */
+   const fiOmbra = A => A <= 135 ? 1 : Math.max(0, 1 - (A - 135) / 15);
+   function fioccoNormale(S, C, A, aws, ch, lf){
+     const F = FIOCCO, qj = 0.5 * BOAT.rho * F.area * aws * aws * ch;
+     S.farfallaOn = !!(S.farfalla && A > (S.farfallaOn ? 145 : 150)); /* 1.4.56 (oss. 179): torna dall'altro lato sotto 145, ipotesi nostra; con un angolo solo saltava a ogni istante (misurato: bastano 148) */
+-    if (S.farfallaOn){ S.jibAng = 90; S.jibSbatte = false; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
+-    const sc = F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), ang = Math.min(sc, Math.max(0, A - 2)); /* 1.4.81 (voce 219 §27): il fiocco si disegna al piu' a 2 gradi dal vento, ma se la scotta lo lascerebbe andare oltre sbatte e non porta (fino a 1.4.80 portava ancora meta' della forza) */
+-    S.jibAng = ang; S.jibSbatte = sc > A; /* js/disegno.js: la scotta lo lascia andare oltre il vento */
+-    const sb = Math.max(0, Math.min(1, (sc - A) / 5)), [cl, cd0] = fiCurva(Math.min(A - ang, A - sc)), cd = cd0 * (1 - sb) + 0.1 * sb, o = fiOmbra(A);
++    if (S.farfallaOn){ S.jibAng = 90; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
++    const ang = Math.min(F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), Math.max(0, A - 2));
++    S.jibAng = ang;
++    const [cl, cd] = fiCurva(A - ang), o = fiOmbra(A);
+     return { L: qj * cl * lf * o, D: qj * (cd * lf + 0.1 * (1 - lf)) * o }; // vento troppo stretto: il fiocco sbatte come la randa (stesso lf); 0,1 ipotesi nostra
+   }
+   /* 1.4.53: le due vele insieme: fiocco, piu' la forza di lato che manca (in proporzione alla spinta che le vele danno davvero: lascate o troppo cazzate ne danno meno), per la quota S.pot */
+@@ -86,7 +85,7 @@
+     const J = fioccoNormale(S, C, A, aws, ch, lf); if (!nc) return J;
+     /* a collo il fiocco sbatterebbe (0,1 di resistenza, come sopra), piu' la differenza misurata in F216; fra 60 e 90 gradi torna poco a poco quello normale */
+     const K = FIOCCO.K, qa = 0.5 * BOAT.rho * aws * aws * ch, qs = qa * K.S, a = A * D2R, X = (fiInterp(A, K.A, K.X) - K.kX * Math.sin(Math.max(0, A - 20) * D2R)) * qs, Y = fiInterp(A, K.A, K.Y) * qs;
+-    if (S.collo){ S.jibAng = 25; S.jibSbatte = false; } S.colloN = nc * fiInterp(A, K.A, K.N) * qs * K.L;
++    if (S.collo) S.jibAng = 25; S.colloN = nc * fiInterp(A, K.A, K.N) * qs * K.L;
+     return { L: nc * (Y * Math.cos(a) + X * Math.sin(a)) + (1 - nc) * J.L, D: nc * (Y * Math.sin(a) - X * Math.cos(a) + 0.1 * qa * FIOCCO.area) + (1 - nc) * J.D };
+   }
+   /* il fiocco automatico (aiuto): la scotta che porta l'incidenza a FIOCCO.incAuto */
+diff --git a/js/gioco.js b/js/gioco.js
+index 3b35a88..b51b0cc 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.84"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.80"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/motore.js b/js/motore.js
+index f7855be..7e9e57e 100644
+--- a/js/motore.js
++++ b/js/motore.js
+@@ -158,7 +158,7 @@ function stallo219(al){ if (al <= 110) return [tab84(STALLO, al, 1), tab84(STALL
+    conviene lascare: i 3 gradi in piu' spariscono fra S.flat 1 e 0,8. 45, 60 e 0,8 sono scelte nostre (sperimentale/voce-219/incidenza_passaggio.txt e incidenza_limite.txt) */
+ const incRanda = (A, S) => 17 + 3 * Math.min(1, Math.max(0, (A - 45) / 15)) * (S.fiocco && S.flat !== undefined ? Math.min(1, Math.max(0, (S.flat - 0.8) / 0.2)) : 1), bomaAuto = (A, S) => Math.max(BOAT.minBoom, A - incRanda(A, S));
+ function vela84(al, A, lf, fl, tw){ const V = V84, k0 = V.k0, t = liscio84((A - V.b1) / (V.b2 - V.b1)), r = Math.max(0, Math.min(1, (al - V.a0) / V.w)), be = Math.min(28, al + 7);
+-  const cl1 = (al <= 19 ? tab84(V.orc, be, 1) : CL(al) * 1.347 / 1.35) * r * fl * liscio84((A - (BOAT.a1 || V.a1)) / V.w1);
++  const cl1 = (al <= 19 ? tab84(V.orc, be, 1) : CL(al) * 1.347 / 1.35) * r * fl * liscio84((A - V.a1) / V.w1);
+   const cd1 = (al <= 19 ? tab84(V.orc, be, 2) : 0.033 + 1.15 * (Math.sin(al * D2R) ** 2 - Math.sin(19 * D2R) ** 2)) + V.par + cl1 * cl1 * ((1 + 8 * tw * tw) * V.ki + 0.005);
+   const cd0 = CD(al) * k0 + (V.cdn - CD(90) * k0) * liscio84((al - 60) / 30), sb = al < 6 ? (V.fg + (0.2 * k0 - V.fg) * t) * (1 - al / 6) : 0;
+   let cl2 = CL(al) * lf * k0, cd2 = cd0; /* 1.3.65 (voce 93): fra lo stallo e 90 gradi la forza normale non scende sotto cdn per la forma della piastra (cnPiastra) */
+diff --git a/js/moviola.js b/js/moviola.js
+index f84d092..bc88659 100644
+--- a/js/moviola.js
++++ b/js/moviola.js
+@@ -93,7 +93,7 @@
+       if (riv.nm !== null && n > riv.nm) riv.manT.push([t, (S.tacks || 0) > riv.nt ? "virata" : "strambata"]); riv.nm = n; riv.nt = S.tacks || 0;
+       if (riv.leg !== null && me.leg > riv.leg && riv.leg >= 1) riv.boeT.push(t); riv.leg = me.leg; }
+     riv.acc += dt; if (riv.acc < RIV_DT && !ultimo && riv.all.length) return; riv.acc = 0;
+-    const fr = { t, b: R.boats.map(b => { const s = b.S; return [s.x, s.y, s.h, s.heel, s.u, s.dispBoom, s.boom, s.boomSide, s.capsized ? 1 : 0, s.hike || 0].concat(s.fiocco ? [s.latoV || 0, s.jibAng, !!s.farfallaOn, s.collo ? s.colloLato : 0, !!s.jibSbatte] : []); }) }; /* F2.2: la barca a due ha anche il lato sottovento e il fiocco */
++    const fr = { t, b: R.boats.map(b => { const s = b.S; return [s.x, s.y, s.h, s.heel, s.u, s.dispBoom, s.boom, s.boomSide, s.capsized ? 1 : 0, s.hike || 0].concat(s.fiocco ? [s.latoV || 0, s.jibAng, !!s.farfallaOn, s.collo ? s.colloLato : 0] : []); }) }; /* F2.2: la barca a due ha anche il lato sottovento e il fiocco */
+     if (R.ombra) fr.c = [me.cop || 0, me.copDa ? R.boats.indexOf(me.copDa) : -1]; // 1.3.3 (docs/PROPOSTA-COACH.md): quanto vento toglie il cono al giocatore, e chi; solo lettura
+     riv.all.push(fr);
+     if (riv.all.length > RIV_MAX_F){ riv.all.shift(); riv.tagliata = true; }
+@@ -152,7 +152,7 @@
+       const p = a.b[k], q = b.b[k], s = bt.S, n = f < 0.5 ? p : q;
+       s.x = L(p[0], q[0]); s.y = L(p[1], q[1]); s.h = p[8] !== q[8] ? n[2] : norm360(p[2] + norm180(q[2] - p[2]) * f); s.heel = L(p[3], q[3]); s.u = L(p[4], q[4]); // 1.2.22: alla scuffiata e alla raddrizzata la prua cambia di colpo, non si mescola (collaudo_moviola V1, 9,84° con la 1.2.21). 1.3.10: sbandamento e velocità erano finiti dentro questo commento dalla 1.2.22 (tests/controllo_commenti.py)
+       s.dispBoom = L(p[5], q[5]); s.boom = L(p[6], q[6]); s.boomSide = n[7]; s.capsized = !!n[8]; s.hike = n[9];
+-      if (s.fiocco){ s.latoV = n[10]; s.jibAng = n[11]; s.farfallaOn = n[12]; s.collo = !!n[13]; s.colloLato = n[13]; s.jibSbatte = n[14]; }
++      if (s.fiocco){ s.latoV = n[10]; s.jibAng = n[11]; s.farfallaOn = n[12]; s.collo = !!n[13]; s.colloLato = n[13]; }
+     });
+     $("movPos").value = Math.round(1000 * riv.pos / Math.max(0.1, rivDur()));
+     $("movT").textContent = rivTempo(T) + (riv.tagliata ? " (tenuti gli ultimi 60 minuti)" : "");
+diff --git a/js/regate.js b/js/regate.js
+index 28069cf..4342ff9 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -165,12 +165,12 @@
+     aggressiva: "aggressiva di carattere, ma per ora parte come una normale" }; // 1.2.35: la scheda dei rivali (osservazione di Ale del 14 nov); 1.4.15 (voce 167 A): nel torneo l'aggressiva non punta più nessuno
+ 
+   /* F2.2 (sperimentale/fiocco-f2/guida_bolina.js: la guida dei rivali sulle due barche a vento fermo). FIOCCO_UP: di bolina l'angolo migliore e' in media 2 gradi piu' largo (6-14 nodi).
+-     Dalla 1.4.81 si chiedono gli stessi angoli d'attesa della Deriva (la prua vera resta almeno ai.up - 2, qui 2 gradi piu' larga) (prima FIOCCO_FERMA, 35 gradi: il fiocco mollato portava ancora e a 45-55 la barca andava a 1-2 nodi, voce 219 §27-28). FIOCCO_PIANTA: la barca a due riparte
++     FIOCCO_FERMA: angolo dal vento per aspettare fermi; a 45-55 gradi, quelli della Deriva, col fiocco mollato la barca va ancora a 1-2 nodi. FIOCCO_PIANTA: la barca a due riparte
+      da piu' stretta, la regola «piantata» comincia 10 gradi prima, quanto la differenza fra i due angoli morti (22 e 12) */
+   /* FIOCCO_CEDE: nodi sopra i quali, prima del via, si cede anche mentre si scivola a vele mollate (la barca a due scivola per 20-40 m, la Deriva per 10). FIOCCO_PIANO: nodi
+      oltre i quali in avvicinamento si molla la randa. Ipotesi nostre, scelte fra cinque varianti sui semi 1-30: contatti prima del via in 150 regate 63 -> 18 (Deriva 37) */
+   let FIOCCO_CEDE = 1.5, FIOCCO_PIANO = 4;
+-  const FIOCCO_UP = 2, FIOCCO_PIANTA = 10, FIOCCO_ABBRIVO = 40; /* m dalla linea entro cui si simula dove ci si ferma (Deriva 20): arriva piu' veloce e scivola di piu' */
++  const FIOCCO_UP = 2, FIOCCO_FERMA = 35, FIOCCO_PIANTA = 10, FIOCCO_ABBRIVO = 40; /* m dalla linea entro cui si simula dove ci si ferma (Deriva 20): arriva piu' veloce e scivola di piu' */
+   function aiParams(level){
+     const r = () => Math.random();
+     return level === "esperti"
+@@ -547,7 +547,7 @@
+     if (!f || f.o !== o) b.fr114 = { o, fino: R.t + k114("T_ISTERESI", b), d };
+     else { if (R.t > f.fino && d > f.d + 0.2){ b.fr114 = null; return null; } f.d = Math.max(f.d, d); }
+     b.poggia114 = Math.abs(s.u) * 1.944 < 0.6; if (b.poggia114) return twd + HOLD_S * 80;
+-    return twd - side * 45;
++    return twd - side * (R.fiocco ? FIOCCO_FERMA : 45);
+   }
+   const rP114 = (b, s, twd, yW) => { const [qx, qy] = fromWF(b.waitX, yW); return norm180(bearingTo(s, { x: qx, y: qy }) - twd); }; /* voce 114 passo 2: gradi dal vento del punto d'attesa vicino alla linea */
+   function aiControl(b, dt){
+@@ -613,7 +613,7 @@
+     const rel = norm180(brg - twd);
+     b.boardT += dt;
+     const marcava = b.marcaOn; b.marcaOn = false; /* 1.3.50: marcatura */
+-    if (hold){ desired = twd + (pre ? HOLD_S * b.holdA : 62); } // in attesa: quasi di bolina con la vela che sbatte, la barca resta quasi ferma
++    if (hold){ desired = twd + (pre ? HOLD_S * b.holdA : R.fiocco ? FIOCCO_FERMA : 62); } // in attesa: quasi di bolina con la vela che sbatte, la barca resta quasi ferma
+     else if (pre){ desired = b.preDesired; }
+     else if (Math.abs(rel) < ai.up + (LAY_MARG === null || b.leg < 1 ? 0 : layLee(w.tws, ai.up) + LAY_MARG)){ // solo dopo il via: l'avvicinamento alla linea resta com'era // bolina: bordi alternati (1.2.23: fino alla layline col proprio scarroccio)
+       const near = Math.hypot(dest.x - s.x, dest.y - s.y) < 30;
+@@ -680,7 +680,7 @@
+     // la prua desiderata non deve mai finire nell'angolo morto (tranne durante una virata voluta)
+     const dTwa = norm180(twd - desired);
+     const wantsTack = !hold && Math.abs(rel) < ai.up && sgn(dTwa) !== side;
+-    if (gm === null && !wantsTack && Math.abs(dTwa) < ai.up - 2) desired = twd - (sgn(dTwa) || side) * (ai.up - 2);
++    if (gm === null && !wantsTack && Math.abs(dTwa) < (R.fiocco && (hold || b.ferma114) ? FIOCCO_FERMA : ai.up - 2)) desired = twd - (sgn(dTwa) || side) * (ai.up - 2);
+     // se per arrivare alla rotta voluta bisogna attraversare il vento e manca velocità: prima poggia e prendi abbrivio
+     const turn = norm180(desired - s.h), toWind = norm180(twd - s.h);
+     // (vale solo prima di iniziare: a virata in corso la velocità cala per forza, e non va interrotta)
+@@ -690,16 +690,11 @@
+     // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, B1): chi comincia a prendere abbrivio continua fino a U_ABBRIVIO. Con la soglia sola (1,1 m/s) la barca dell'1b
+     // poggiava, passava 1,1, orzava, rallentava sotto 1,1 e poggiava di nuovo, per minuti a 2,1 nodi: la sua virata riesce da circa 2,9 nodi (1.0.43)
+     const vuoleVirare = gm === null && sgn(turn) === sgn(toWind) && Math.abs(toWind) < Math.abs(turn) && Math.abs(toWind) >= ironsA;
+-    /* voce 222 (oss. 205): con 2-3 nodi di vento U_ABBRIVIO non si raggiunge mai e il rivale restava al traverso per sempre: se la velocita' non cresce piu' vira comunque */
+-    if (b.viraPiano && (gm !== null || side !== b.viraPiano.lato || R.t - b.viraPiano.t > 15)){ b.viraPiano = null; b.abbT = b.abbMax = 0; } /* passato il vento, giri, o 15 s senza riuscirci: si ricomincia prendendo abbrivio */
+-    if (!vuoleVirare || s.u >= U_ABBRIVIO) b.abbT = b.abbMax = 0;
+-    else if (b.abbrivio){ if (s.u > (b.abbMax || 0) + ABB_CRESCE){ b.abbMax = s.u; b.abbT = 0; } else b.abbT = (b.abbT || 0) + dt; }
+-    if (vuoleVirare && !b.viraPiano && b.abbT >= ABB_ATTESA) b.viraPiano = { lato: side, t: R.t }; /* virata lenta voluta: la soglia della «piantata» scende finche' passa il vento, al piu' 15 s */
+-    if (!vuoleVirare || s.u >= U_ABBRIVIO || b.viraPiano) b.abbrivio = false; else if (s.u < 1.1) b.abbrivio = true;
++    if (!vuoleVirare || s.u >= U_ABBRIVIO) b.abbrivio = false; else if (s.u < 1.1) b.abbrivio = true;
+     const abbrivio = !!b.abbrivio;
+     if (abbrivio) desired = twd - side * 95;
+     // piantata nell'angolo morto: poggia e lascia sbattere la vela finché riparte
+-    const irons = A < ironsA && s.u < (b.viraPiano ? 0.2 : 0.6); // 44°: tra 40° e 44° una barca ferma restava sospesa senza ripartire; in partenza resta 40° (con 44° poggia troppo presto vicino alla linea), salvo chi torna dietro la linea dopo una partenza anticipata
++    const irons = A < ironsA && s.u < 0.6; // 44°: tra 40° e 44° una barca ferma restava sospesa senza ripartire; in partenza resta 40° (con 44° poggia troppo presto vicino alla linea), salvo chi torna dietro la linea dopo una partenza anticipata
+     if (irons && gm === null) desired = twd - side * 80;
+     /* 1.3.76: a contatto con la barca del comitato le gira attorno (giuriaOstacolo). 1.3.77: fra i due versi del bordo e l'allontanarsi dritto prende la direzione piu' vicina alla rotta che vuole
+        (prima: alla prua che aveva; seme 15 della Scuola nelle raffiche, Firefox: la Verde finiva in poppa lontano dalla linea e non partiva entro 60 s), mai nell'angolo morto */
+@@ -767,7 +762,6 @@
+   const DIS218 = true; /* 1.4.74: sotto la boa di disimpegno (targetOf). 1.4.76: in tutte le regate del Fiocco, non solo con 24 barche: anche con 6 due rivali su 800 giravano in tondo e non arrivavano (voce 219 §18). 1.4.77: anche la Deriva (§21) */
+   let V92 = true; /* voce 92: sopraDaSinistra dopo il punto 2 (targetOf) */
+   const PASSO_SX = 3; // metri: da sinistra della boa la retta verso il punto 0 deve passare sotto la boa di tanto (PROPOSTA-DERIVA-SU-MAIN §6; prima usava PASSO_M)
+-  const ABB_ATTESA = 4, ABB_CRESCE = 0.04; /* voce 222: secondi senza guadagnare 0,04 m/s dopo i quali si vira comunque; ipotesi nostre. Fino alla 1.4.83 0,02: a 3 nodi la Deriva guadagnava un filo alla volta e virava dopo 29 s */
+   const U_ABBRIVIO = 1.6; // 1.1.1 (B1): m/s fino ai quali si prende abbrivio prima di virare (circa 3,1 nodi); ipotesi nostra
+   const V_AVV = 0.1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, A): m/s di avvicinamento sotto i quali, con gli scafi a più di una lunghezza, l'altra barca non è un pericolo; ipotesi nostra, scelta sui semi 1-20 (con 0,3: contatti +25%), confermata sui semi 21-40
+   /* 1.4.10 (voce 114, docs/PROPOSTA-VOCE-114.md, «Soglie per zona»; F15 regole 14 e 16.1, F181 COLREG 8 e 17): chi ha la precedenza e ha cominciato a scansare
+@@ -1165,7 +1159,7 @@
+     return toWF(s.x, s.y)[1];
+   }
+   // prua d'attesa rispetto al vento, a y metri dalla linea: a 55° arretra appena senza scivolare di lato, a 45° arretra di più (misure in docs/archivio/PROPOSTA-PARTENZE.md §2)
+-  function holdAngle(y){ return y < 0.5 * LB ? 45 : 55; }
++  function holdAngle(y){ return R.fiocco ? FIOCCO_FERMA : y < 0.5 * LB ? 45 : 55; }
+ 
+   // 1.0.16: secondi per tagliare la linea partendo adesso (cazza e va verso la prua d), con lo stesso step(); null se non ci arriva entro tMax
+   function startTime(b, d, w, tMax){
+@@ -1201,7 +1195,7 @@
+   function stepAI(b, dt){
+     const s = b.S;
+     if (s.capsized){
+-      s.capT += dt; s.u = 0; b.st114 = "scuffiata"; b.mT = null; b.mMu = 0; b.viraPiano = null; b.abbT = b.abbMax = 0; /* V13: raddrizzarsi non e' una virata */
++      s.capT += dt; s.u = 0; b.st114 = "scuffiata"; b.mT = null; b.mMu = 0; /* V13: raddrizzarsi non e' una virata */
+       if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
+       if (s.capT > RADD2.tAI){ // 1.0.32: raddrizzata lenta, al traverso del vento vero (coi salti, env.twd è il medio)
+         s.capsized = false; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }
+@@ -1753,7 +1747,6 @@
+     }
+     return best;
+   }
+-  const GIRO_AI_FERMA = 0.3; /* m/s; fino alla 1.4.83 era 0,6, e con 2-3 nodi il giro non finiva mai (voce 222, oss. 207); ipotesi nostra */
+   function giroAI(b, dt, twd, ai){ // la prua voluta per i giri, o null se la barca non sta girando
+     const s = b.S;
+     if (!(b.gDebt > 0) || b.fin !== null || b.dnf || (R.t >= 0 && b.leg < 1) || b.ocs){ if (b.gCum != null){ b.gCum = null; b.sconta = false; } return null; }
+@@ -1764,7 +1757,7 @@
+       b.gCum = 0; b.gH = s.h; b.gTk = 0; b.gGy = 0; b.gS = sgn(norm180(twd - s.h)); b.sconta = true;
+     } else if (!giroLibero(b, GIRO_AI_STOP)){ b.gCum = null; b.sconta = false; return null; }
+     b.gCum += norm180(s.h - b.gH) * b.gV; b.gH = s.h;
+-    if (s.u < GIRO_AI_FERMA) return null; // 1.0.68: quasi ferma il timone non governa: la guida normale la fa ripartire, poi il giro riprende (visto in collaudo: 26 s fermi a 44° dal vento)
++    if (s.u < 0.6) return null; // 1.0.68: quasi ferma il timone non governa: la guida normale la fa ripartire, poi il giro riprende (visto in collaudo: 26 s fermi a 44° dal vento)
+     const sg = sgn(norm180(twd - s.h)); // gli avversari non hanno i contatori di virate e strambate del giocatore: si contano qui, dal cambio di mura (con il vento davanti: virata, dietro: strambata)
+     if (sg !== 0 && b.gS !== 0 && sg !== b.gS){ if (Math.abs(norm180(twd - s.h)) < 90) b.gTk++; else b.gGy++; }
+     if (sg !== 0) b.gS = sg;
