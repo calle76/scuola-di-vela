@@ -706,3 +706,36 @@ Stesso modello E, stessi numeri della Deriva (spinta un quarto, 5 s, 0,25, 0,7 m
 | Q6 | **non misurato:** 6 strambate col boma appena oltre 45° in 320 regate; scuffie in gara 6 e 6, contatti fra rivali 230 e 230, arrivati 1600 e 1600 (giri 52098674011 e 52098677139) |
 
 **Limite della prova, visto dopo:** prontezza e momento del timoniere cambiano l'angolo di 1-2°, conta solo la forza del colpo. I «18 timonieri» sono 2 casi per vento, e le 45 scuffie 5 casi: anche il minimo di 16 garantiva poco. Con 12 forze (`fiocco_forze.txt`, controllo aggiunto dopo) la mediana è 109,7° e Q3 fa 8 contro 31; il revisore ha 110,7° con 6 forze (non passerebbe) e 109,0° con 16. Da 22 nodi l'angolo supera 110°, da 23 Q3 non vale più. Lo stesso limite vale per la conferma della Deriva, che con 12 forze dà 101,7° e 16 contro 36.
+
+## 25. La farfalla nella mappa (oss. 208): attese scritte prima dei numeri (27 dicembre 2026, via di Ale; solo strumento, gioco non toccato)
+
+Barca 1.4.87, solo Fiocco. **Righe nuove**, tutte a 170° dal vento vero: mettere la farfalla, toglierla (solo il pilota: il rivale la tiene sempre pronta), strambata a farfalla da 170 a −170° (tutti e due). 170 e non 160: nel gioco la farfalla parte oltre 150° di vento **apparente**, e a 160 dal vento vero, con una barca a circa metà della velocità del vento, l'apparente dovrebbe stare verso i 140 (conto a mano). Venti gradi in tutto sono anche la strambata di F250. **Pilota:** farfalla sempre pronta, come `fioccoRivale` nel gioco. **Voto:** se la farfalla non è come la riga la vuole, prima e alla fine, la casella è «non riesce», così una farfalla mai partita non passa per buona.
+
+**Già noto prima di scrivere, quindi non è una conferma:** a 160° apparenti la farfalla dà +13% di spinta e +5% di velocità, deciso quasi tutto dalla nostra ipotesi sull'ombra (`PROPOSTA-FIOCCO-NEL-GIOCO.md`, G5); l'angolo migliore in poppa è 165-175° a farfalla (F2); farfalla −9/−12% contro F214 (219). Nel codice la farfalla scatta in un istante, senza tempo per montarla. Nessun numero delle righe nuove visto.
+
+Fasce: poco 2-4, uso 6-20, forte 22-30 nodi; i criteri valgono per 6-20, il resto si riporta. 9 prove per casella. Ogni riga in poppa si fa due volte, **le stesse prove con la farfalla e senza** (`sperimentale/voce-222/farfalla.js`): i numeri del §23 sono della 1.4.85 e non servono da confronto.
+
+| # | Che cosa | Che cosa ci si aspetta | Passa se | Fonte |
+|---|---|---|---|---|
+| W1 | Mettere la farfalla a 170° | la barca accelera | velocità finale più alta di prima in 8 venti su 8 | F91 («salta su»), F251 (verso, modellino) |
+| W2 | | di quanto | fra +2 e +16% da 6 a 14 nodi (radice del rapporto di spinta 1,05-1,35) | F214 e ORC: **la barca è costruita lì, non può diventare «giusto»** |
+| W3 | | quanto ci mette | solo riportato: chi la mette fa quattro gesti e per un momento poggia; nessuna fonte dà secondi | F91 |
+| W4 | Toglierla | torna alla velocità di chi non l'aveva | entro il 2% della velocità senza, 8 su 8 | controllo interno |
+| W5 | Tenerla | non fa sbandare di più | sbandamento massimo al più 1° sopra la barca senza farfalla, 8 su 8 | F91 («stabilità» col tangone), senza numeri |
+| W6 | Strambata a farfalla | si fa anche col vento forte | nessuna scuffia e nessuna non riuscita da 6 a 20 nodi, pilota e rivale | F250: 420, FJ e Snipe a farfalla anche col vento forte; nodi della strambata non detti |
+| W7 | | il fiocco: o si sposta prima della randa e resta pieno (F91), o la farfalla si rimette dopo, con la barca di nuovo piatta (F250, barche piccole) | fra il boma che passa e il fiocco dal lato nuovo passano almeno 0,5 s, prima o dopo (soglia nostra) | F91, F250: due modi diversi |
+| W8 | | quanta velocità si perde | solo riportato, contro la stessa strambata senza farfalla | nessuna |
+| R1 | Strambata controllata, da 160° (righe 3, 4, 13) | la farfalla entra solo mentre passa la poppa: quasi niente cambia | nessuna scuffia da 6 a 20 nodi; sbandamento entro 2° dalla stessa prova senza farfalla, 8 su 8 | verso: nessuna; §23 |
+| R2 | A vela aperta e le sue varianti (5-10, 12) | comanda il colpo della randa: il fiocco conta poco | scuffie entro 3 su 63 (8-20 nodi) dalla stessa riga senza farfalla | nessuna |
+| R3 | | la barca arriva verso il traverso, poi la scuffia | mediana al più 110° (come S1); con meno di 10 scuffie «non misurato» | F248, F249 |
+| R4 | | con 10-12 nodi non ci si rovescia | 0 scuffie a 10 e 12 nodi | F249 |
+| R5 | Boma a 50, 60, 70° | meno è aperta, meno scuffie | 50 ≤ 60 ≤ 70 ≤ aperta, 7 su 7 | F240, video non visto |
+| R6 | Aperta, lenta e veloce | lenta non meno scuffie, veloce non di più | sulle somme 8-20 nodi; sotto 10 scuffie «non misurato» | F237, F242 |
+| R7 | Scotta forzata (11) | rivale come il pilota | entro 9 scuffie su 63 | controllo interno |
+| R8 | Partenza da fermo in poppa (25) | con la farfalla finisce più veloce | 8 su 8 | F91, come W1 |
+| P1 | Pilota alla pari | stessa farfalla e stessa velocità del rivale | partenza in poppa: velocità finale entro il 3%, farfalla alla fine uguale, 8 su 8 | controllo interno |
+| P2 | Il resto non cambia | la farfalla non c'entra | righe di bolina, al traverso, raffica al lasco e **tutta la Deriva**: identiche alla mappa di prima | controllo interno |
+| D1 | Disegno | farfalla dal lato opposto al boma, se no dallo stesso; pancia in avanti; uguale dai due lati | ogni fotogramma delle righe in poppa, e fotografie guardate | F91, oss. 206 e 208 |
+
+**Mi aspetto che non passi:** W7 (nel gioco il fiocco cambia lato insieme al boma). **Incerti:** W2 a 6 nodi, R3.
+**Nessuna correzione al gioco**, qualunque cosa esca.
