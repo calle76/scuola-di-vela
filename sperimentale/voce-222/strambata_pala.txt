@@ -1,0 +1,10 @@
+strambata-viol, E
+  Fiocco | 16: 0/9 sband. 23°, fino a 125°, al traverso 0, di queste scuffiano 0 | 18: 0/9 sband. 32°, fino a 125°, al traverso 0, di queste scuffiano 0 | 20: 0/9 sband. 43°, fino a 125°, al traverso 0, di queste scuffiano 0
+  Deriva | 16: 0/9 sband. 34°, fino a 123°, al traverso 0, di queste scuffiano 0 | 18: 1/9 dopo 1.4 s a 125°, al traverso 2, di queste scuffiano 0 | 20: 6/9 dopo 1.1 s a 131°, al traverso 3, di queste scuffiano 0
+strambata-viol, F con la leva, la pala perde anche il freno
+  Fiocco | 16: 0/9 sband. 23°, fino a 124°, al traverso 1, di queste scuffiano 0 | 18: 0/9 sband. 33°, fino a 52°, al traverso 7, di queste scuffiano 0 | 20: 1/9 dopo 0.9 s a 104°, al traverso 8, di queste scuffiano 0
+  Deriva | 16: 0/9 sband. 41°, fino a 24°, al traverso 9, di queste scuffiano 0 | 18: 4/9 dopo 1.4 s a 106°, al traverso 6, di queste scuffiano 1 | 20: 9/9 dopo 1.0 s a 112°, al traverso 0, di queste scuffiano 0
+strambata-viol, F con la leva, la pala frena sempre
+  Fiocco | 16: 0/9 sband. 23°, fino a 124°, al traverso 0, di queste scuffiano 0 | 18: 0/9 sband. 31°, fino a 124°, al traverso 0, di queste scuffiano 0 | 20: 0/9 sband. 42°, fino a 124°, al traverso 0, di queste scuffiano 0
+  Deriva | 16: 0/9 sband. 34°, fino a 118°, al traverso 2, di queste scuffiano 0 | 18: 0/9 sband. 47°, fino a 53°, al traverso 9, di queste scuffiano 0 | 20: 6/9 dopo 1.1 s a 135°, al traverso 3, di queste scuffiano 0
+righe 6 su 6

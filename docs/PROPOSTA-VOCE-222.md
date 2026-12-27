@@ -624,4 +624,32 @@ Strambata controllata: uguale a oggi a 12, 16, 18 e 20 nodi. **Un pezzo tolto al
 
 Scuffie 0,8-1,4 s dopo il boma. È la sequenza descritta da F249, anche se il timoniere corregge. **Ma la straorza esce perché spegniamo il timone: resta un'ipotesi con una fonte sola, non una prova.**
 
-**Consiglio nuovo: quarta stesura, E più il timone che cede.** Da sistemare rispetto alla prima: il timone cede solo quando la straorza è partita (barca sbandata e vela aperta), non a ogni strambata, perché «non è matematica»; torna a poco a poco; niente salto a 45° di boma; niente effetti dopo la raddrizzata. Conferma sempre su 15, 17, 19 e 21 nodi, mai guardati. Il gioco non è toccato.
+**Provato poi il timone che cede: vedi §24 bis. Non basta, si torna al modello E.**
+
+### 24 bis. Il timone che cede (modello F): provato su una copia e non proposto (27 dicembre 2026; gioco non toccato)
+
+F è il modello E con due pezzi in più, nei 5 s dopo la strambata a vela aperta: il timone perde presa quando la barca è sbandata (da niente a 15° a tutto a 30°), e la randa tutta fuori fa orzare (braccio 1,2 m). Che il timone non risponda e che la randa porti all'orza lo dice F249; **che dipenda dallo sbandamento, i gradi, i secondi e il braccio sono ipotesi nostre.**
+
+**Errori miei nella prima versione di questo paragrafo, trovati dal revisore.** Avevo scritto «c'è la sequenza di F249», ed era falso. E non avevo scritto che, quando il timone cede, nel modello sparisce anche il freno della pala alla rotazione: lo stesso difetto della prima stesura bocciata.
+
+**Conti rifatti** (`strambata_prova.js 16,18,20 pala`, `strambata_pala.txt`; 9 prove, il pilota corregge verso 125°; scuffie con angolo dal vento mediano; fra parentesi quante prove arrivano al traverso e, di queste, quante scuffiano):
+
+| nodi | 16 | 18 | 20 |
+|---|---|---|---|
+| Deriva E | 0 (0, 0) | 1 a 125° (2, 0) | 6 a 131° (3, 0) |
+| Deriva F, la pala non frena più | 0 (9, 0) | 4 a 106° (6, **1**) | 9 a 112° (0, 0) |
+| Deriva F, la pala frena | 0 (2, 0) | 0 (9, 0) | 6 a 135° (3, 0) |
+| Fiocco E | 0 (0, 0) | 0 (0, 0) | 0 (0, 0) |
+| Fiocco F, la pala non frena più | 0 (1, 0) | 0 (7, 0) | 1 a 104° (8, 0) |
+| Fiocco F, la pala frena | 0 (0, 0) | 0 (0, 0) | 0 (0, 0) |
+
+- **La barca può orzare da sola, ma non scuffia al traverso:** in F 1 scuffia su 14 arriva dopo il traverso. Chi ci arriva di solito si salva e continua a orzare. F249 dice il contrario: è al traverso che la vela prende di più.
+- Le scuffie vicino al traverso dipendono dal togliere il freno della pala, e «duro e non risponde» non dice questo.
+- Quanto orza il Fiocco a 18 nodi dipende molto dai gradi scelti: fino a 121°, 65° o 50° dal vento (`strambata_cede.txt`).
+- A 12 e 14 nodi nessuna scuffia per nessuna versione.
+
+**Consiglio: il modello E, senza la straorza.** Corregge le due cose che ora hanno un appoggio: la spinta troppo grande (conto nostro) e le scuffie a 12 nodi (F249: con 10-12 non ci si rovescia). Aggiunge meno ipotesi. **Resta sbagliato, e andrebbe scritto fra le semplificazioni:** il timone risponde sempre, la straorza spontanea non c'è, e quando la Deriva scuffia a 20 nodi lo fa a 131° e non al traverso.
+
+**Criteri:** quelli di E nel §24, con la stessa regola finale e i venti 15, 17, 19 e 21 ancora mai guardati. Due note: S2 (almeno 2 s) non ha più appoggio ma già non bloccava, resta solo riportato; S3 (chi corregge si salva di più) non va d'accordo con F249, che dice che la straorza non si controlla: resta com'è, perché in E la straorza non c'è. S9 misura poco: la lezione conta le strambate violente, non quanto sbanda la barca; quello che serve è rileggerne il testo.
+
+**Che cosa serve da Ale:** il via a E, oppure no. Questo testo corretto non è stato riletto dal revisore; i conti sì, i suoi e i miei coincidono.
