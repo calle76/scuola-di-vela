@@ -2,6 +2,8 @@
 
 **Riscritta il 13 dicembre 2026, notte, con Ale (voce 185, carriera aperta); §1, §2, §5-7 e §9 rifatti il 14 dicembre sera (il gioco momento per momento, `DECISIONI.md`).** Sostituisce la pagina del 28 novembre, che è in `archivio/CARRIERA-28nov.md`. Vale per Deriva, Fiocco e Gennaker (la Tattica sta dentro il Gennaker). **Sulla carriera vale questa pagina**, per il resto `IL-GIOCO.md`. Il perché di ogni scelta è in `PROPOSTA-CARRIERA-APERTA.md` §9-22 e in `DECISIONI.md`; i numeri vengono dalle simulazioni in `sperimentale/carriera-185/` (`corto.js`, `aperta.js`).
 
+**Aggiornata il 27 dicembre 2026 (§1, §5, §6, §9, §10) con le decisioni nuove di Ale.** Le storie, l'inverno, il passato del Maestro e le proposte ancora aperte sono in `IDEE-CARRIERA-COACH.md`.
+
 Accanto a ogni cosa:
 - **[deciso]**: l'ha deciso Ale;
 - **[proposta]**: l'ha proposta Claude e aspetta un sì;
@@ -10,9 +12,13 @@ Accanto a ogni cosa:
 
 ## 1. Il principio [deciso]
 
-La carriera è **diversa a ogni partita**. Non c'è un percorso giusto: accetti qualcosa, rifiuti altro, e la carriera si costruisce da sé. Essere bravi dà più scelte; volere completare una cosa vuol dire rinunciare ad altre. Chi non vince resta in Deriva. Salire o scendere, se si è bravi, è questione di gusto e di occasioni. A fine anno c'è il riassunto.
+La carriera è **diversa a ogni partita**. Non c'è un percorso giusto: accetti qualcosa, rifiuti altro, e la carriera si costruisce da sé. Essere bravi dà più scelte; volere completare una cosa vuol dire rimandarne altre, anche a una carriera dopo (27 dic). Chi non vince resta in Deriva. Salire o scendere, se si è bravi, è questione di gusto e di occasioni. A fine anno c'è il riassunto.
 
-**La carriera dura 5-6 anni** (14 dic sera): al 5° anno si tirano le somme col Coach; il 6° è l'anno dell'obiettivo, scelto fra due o tre che il Coach propone dalla tua storia (chi vuole si ferma prima); poi il **saluto**: una regata normale coi rivali storici, l'obiettivo detto raggiunto o mancato, i saluti dei Coach che hai avuto, il nome nell'albo, il curriculum da salvare in un file.
+**La carriera dura 4 stagioni** (27 dic, «per ora»). Comincia con un **colloquio** col Maestro: mostri il brevetto o la carriera precedente e dici a cosa punti. Finisce col **saluto**: una regata normale coi rivali storici, l'obiettivo detto raggiunto o mancato, il nome nell'albo, la carriera da salvare in un file.
+
+**Le carriere si legano** (27 dic): sei la stessa persona, che gioca a tappe. Chi ha appena il brevetto parte dalla Deriva; chi porta una carriera può partire da una barca più alta, secondo il curriculum. I rivali crescono anche fra una carriera e l'altra. Da quale barca, cosa resta e quanto crescono: [proposta], `IDEE-CARRIERA-COACH.md` §3.
+
+**Fra una stagione e l'altra** (27 dic): storie con scelte che contano, 25 abbozzate. La forma, «l'inverno», è una [proposta]: `IDEE-CARRIERA-COACH.md` §4 e §6.
 
 ## 2. L'anno [deciso]
 
@@ -22,11 +28,11 @@ La carriera è **diversa a ogni partita**. Non c'è un percorso giusto: accetti 
 | **Stagione** | **una sola all'anno**, su una barca e in un ruolo. Campionato unico da **18, te compreso** (niente zonale e nazionale), **3 tappe da 2 regate** (una al giorno); a ogni tappa 3 gruppi da 6, rimescolati |
 | **Punti** | il posto fra le 6 barche in acqua (1° 1 punto); **uno scarto** sulle 6 regate (F15 A2.1); vince chi ne ha meno. Pari merito: F15 A8.1 (risultati migliori, senza lo scarto), poi A8.2 (ultima regata, poi indietro); se restano pari, sorteggio (nella simulazione 1 volta su 28 800 stagioni senza taratura, 0 con la taratura). Regata non corsa: 7 punti (semplificazione nostra: F15 A5.2 darebbe le barche iscritte alla serie più una, cioè 19) |
 | **Finale** | i primi 6 del campionato, **3 regate**, tutti in acqua. Si conquista solo con la classifica; sempre 6, i pari merito si sciolgono |
-| **Fra una regata e l'altra** | il Coach propone la manovra da rifare e/o la domanda su un contatto (§6). L'allenamento sta fuori dalla carriera |
+| **Fra una regata e l'altra** | il Coach propone a volte la manovra da rifare o una domanda (§6). L'allenamento sta fuori dalla carriera |
 | **Regata extra** [deciso, 14 dic sera] | **al massimo una all'anno**, da 6 barche, ognuna con un perché (`sperimentale/carriera-185/PROPOSTA-SINGOLE.md`). **Prezzo, sempre:** fa saltare **una regata** della tappa (7 punti), che di solito diventa lo scarto: lo scarto si brucia. **Porta** (prova sulla barca sopra) e **fortuna** (la stessa, per un caso del mondo): 1°-2° l'anno dopo il posto lassù è tuo; 3°-4° offerte da lassù più probabili; 5°-6° niente [soglie ipotesi]. **Albo:** trofeo sulla barca della stagione, nell'altro ruolo. **Verso il basso:** la squadra te lo chiede o il Coach te lo consiglia (§4). Prima della prima regata su una barca mai provata, una lezione breve (§3). **Rifiutare:** un'occasione (porta, fortuna, albo) costa l'occasione; un favore (squadra, sponsor, circolo) costa la loro gratitudine; non è mollare. Nel gioco le regate extra in Deriva arrivano insieme al Fiocco (ordine dei lavori, Ale 14 dic: meno codice ora); la simulazione le conta già, anche in Deriva e al primo anno |
 | **Regate lunghe** | restano quelle del gioco (Ale: «quelle rimangono») |
 
-Il conto: **6-9 regate all'anno** (6 di tappa, di cui una può diventare la regata extra, più 3 di finale), 36-54 in una carriera; con regate lunghe da circa 15-17 minuti, 1½-2½ ore a stagione. **Misurato con la simulazione** (14 dic sera, `sperimentale/carriera-185/PROPOSTA-SEMPRE-SEI.md`, rivali in media 3 punti più deboli [ipotesi]): un bravo che vuole salire arriva al Gennaker nell'89% dei casi (di solito al 5° anno), in finale lassù nell'85%, col titolo lassù nel 33%; titolo nelle prime 3 stagioni su una barca: Deriva 59%, Fiocco 59%, Gennaker 52%. Il 6° posto è un pari merito una stagione su tre, e la regola A8 lo scioglie sempre.
+Il conto: **6-9 regate all'anno** (6 di tappa, di cui una può diventare la regata extra, più 3 di finale), 24-36 in una carriera; con regate lunghe da circa 15-17 minuti, 1½-2½ ore a stagione. **Misurato con la simulazione, con 6 anni** (con 4 stagioni i numeri sono in `IDEE-CARRIERA-COACH.md` §9; 14 dic sera, `sperimentale/carriera-185/PROPOSTA-SEMPRE-SEI.md`, rivali in media 3 punti più deboli [ipotesi]): un bravo che vuole salire arriva al Gennaker nell'89% dei casi (di solito al 5° anno), in finale lassù nell'85%, col titolo lassù nel 33%; titolo nelle prime 3 stagioni su una barca: Deriva 59%, Fiocco 59%, Gennaker 52%. Il 6° posto è un pari merito una stagione su tre, e la regola A8 lo scioglie sempre.
 
 ## 3. Le barche e i ruoli [deciso]
 
@@ -57,19 +63,19 @@ Quattro valori (la Costanza si toglie), mostrati **a fasce** (scarsa, discreta, 
 | **Preparazione** | lezioni, quiz, medaglie, la domanda e la manovra del Coach |
 | **Affidabilità** | le mollate (§4) |
 
-**Peso:** i Risultati fanno il 70% di ogni offerta; il 30% lo decide il Coach di chi ti prende: l'Esigente guarda la Correttezza, il Maestro e l'Entusiasta la Preparazione, l'Ambizioso solo i Risultati. L'Affidabilità resta un cancello per tutti (§4). [ipotesi: pesi da provare nella carta] Le voci danno strade diverse, non sostituiscono il vincere.
+**Peso:** i Risultati fanno il 70% di ogni offerta; il 30% lo decideva il carattere del Coach di chi ti prende; col Coach unico (27 dic) è **da ripensare**: può passare a chi ti prende [proposta]. L'Affidabilità resta un cancello per tutti (§4). [ipotesi: pesi da provare nella carta] Le voci danno strade diverse, non sostituiscono il vincere.
 
-**Obiettivi dell'anno:** uno solo gruppo, quelli di chi ti ha preso, detti dal suo Coach. Raggiunti: rinnovo volentieri e offerte migliori; mancati: conferma meno sicura (la barca si perde solo come in §4). **Favori:** se la squadra, lo sponsor o il circolo ti chiedono una regata e la corri, ti restano grati (ti tengono anche dopo una stagione così così); se rifiuti, perdi quella gratitudine.
+**Obiettivi dell'anno:** un solo gruppo, quelli di chi ti ha preso. Raggiunti: rinnovo volentieri e offerte migliori; mancati: conferma meno sicura (la barca si perde solo come in §4). **Favori:** se la squadra, lo sponsor o il circolo ti chiedono una regata e la corri, ti restano grati (ti tengono anche dopo una stagione così così); se rifiuti, perdi quella gratitudine.
 
-## 6. Il Coach [deciso, 14 dic sera; dalla voce 141]
+## 6. Il Coach [deciso, 27 dic; prima 14 dic sera, voce 141]
 
-- **Quattro Coach:** il Maestro (il circolo), l'Esigente, l'Ambizioso, l'Entusiasta (`PROPOSTA-COACH-PERSONALITA.md`; il Metodico si toglie). Ognuno ha il suo volto: 12 immagini (contento, serio, arrabbiato), le fa Ale; finché una manca, il volto di oggi.
-- **Il Coach lo porta chi ti prende:** si cambia barca o squadra, si cambia Coach. Se torni dove sei già stato, ritrovi lo stesso Coach, che si ricorda di te.
-- **Consigli dal suo carattere, partendo dai tuoi numeri**, anche di carriera: fermo in Deriva da tre anni, l'Ambizioso ti spinge a provare il Fiocco; salito in fretta, il Maestro ti dice di vincere prima una stagione dove sei. Nelle regate decisive (ultima tappa vicino al 6° posto, finale) ti dice **chi marcare**, coi conti dello scarto e dei pari merito; è un consiglio, la moviola dice se è servito.
-- **Gli obiettivi dell'anno li dà il Coach, a modo suo:** l'Esigente li decide, l'Entusiasta ti fa scegliere fra tre, il Maestro propone, l'Ambizioso alza l'asticella. Gli obiettivi devono essere **raggiungibili e misurati su di te**, per esempio «meno penalità dell'anno scorso», mai «una stagione senza penalità». I numeri si fissano quando si potranno misurare in regata.
+- **Un Coach solo, il Maestro,** più curato: ti segue su tutte le barche e da una carriera all'altra. Le immagini sono le tre di oggi (contento, serio, arrabbiato).
+- **Il suo passato:** uno di quattro, sorteggiato quando nasce la persona e poi fisso; si scopre un po' alla volta, non si dice mai apertamente. Dà una piega ai consigli sulle scelte di carriera. Può chiederti una regata per sé, in una carriera qualunque o mai. Sulle regole e sulla vela non sbaglia mai [proposta]. Dettagli: `IDEE-CARRIERA-COACH.md` §5.
+- **Consigli dai tuoi numeri,** anche di carriera. Nelle regate decisive (ultima tappa vicino al 6° posto, finale) ti dice **chi marcare**, coi conti dello scarto e dei pari merito; è un consiglio, la moviola dice se è servito.
+- **Gli obiettivi dell'anno li dà chi ti prende.** Gli obiettivi devono essere **raggiungibili e misurati su di te**, per esempio «meno penalità dell'anno scorso», mai «una stagione senza penalità». I numeri si fissano quando si potranno misurare in regata.
 - **La domanda non è mai su una cosa già spiegata** (Ale, 14 dic sera: «la colpa è sempre spiegata durante e subito dopo la regata»): verte su contatti fra due rivali, su quasi-contatti senza colpa (chi aveva la precedenza, cosa potevi fare) o, sul tuo contatto, su come evitarlo e non su chi ha colpa. Interruttore «Spiegazioni delle colpe: subito / dopo, col Coach» (principio 3): con «dopo» la regata non spiega e il Coach chiede anche sui tuoi contatti, prima di dare la risposta.
 - **La manovra da riprovare** nasce anche da dove potevi fare meglio, non solo dagli errori (Ale, 14 dic sera): il momento in cui hai perso di più («dove hai perso» della rotta ottimale: virata in ritardo, layline superata, partenza in seconda fila, boa larga), riproposto in una situazione nuova dello stesso tipo, con il confronto finale (secondi o posti guadagnati).
-- **A fine regata** (anche fra le due regate di una tappa) propone al massimo **una domanda** su un contatto («perché Rossi è stato punito?»), solo sui tipi che il banco delle precedenze ha verificato, e **una manovra da riprovare**: una situazione nuova dello stesso tipo, non una copia. Sono facoltative. Conta la quota di riuscite, non il numero.
+- **Dopo una regata: una domanda o una manovra da riprovare, mai tutte e due, e nemmeno sempre** (27 dic). La domanda («perché Rossi è stato punito?»), solo sui tipi che il banco delle precedenze ha verificato; la manovra è una situazione nuova dello stesso tipo, non una copia. Sono facoltative. Conta la quota di riuscite, non il numero.
 
 ## 7. I rivali [deciso]
 
@@ -97,12 +103,12 @@ Nel gioco finito: la carriera e, per ogni barca aperta, l'**Allenamento** (regat
 | trofei come tornei da 4 regate | al massimo una regata extra all'anno (porta, fortuna, albo, verso il basso), che costa una regata e lo scarto |
 | uno sponsor per livello, scala a 4 gradini, lo sponsor decide il livello | sponsor solo sul Gennaker; si appartiene a una barca; offerte di circoli, squadre e sponsor |
 | curriculum a quattro valori | Risultati, Correttezza, Preparazione, Affidabilità, con pesi |
-| un Coach (l'Esigente) [nel gioco] | quattro Coach coi loro volti, il Coach di chi ti prende |
-| carriera senza fine | 5-6 anni, poi l'obiettivo e il saluto |
+| un Coach (l'Esigente) [nel gioco] | un Coach solo, il Maestro, col suo passato |
+| carriera senza fine | 4 stagioni, poi il saluto; la carriera dopo riparte da lì |
 
 ## 10. Ancora da decidere
 
-0. **Prima di tutto, un prototipo di carta** (Ale, 13 dic notte: «Ok»; **fatto il 13 dic** e giocato da Ale quattro volte: `sperimentale/carriera-185/carta.html`; da lì calendario della stagione, finale in vista, regate singole con un perché): una pagina in `sperimentale/` senza regate. Ogni anno le offerte con le cause, la scelta, i risultati dai numeri di `corto.js`; dieci anni in un quarto d'ora, da giocare per Ale (e Lucio). Serve a capire se le scelte sono interessanti prima del codice vero. Resta con le regole di prima (Ale, 14 dic sera: «giocare così non dà il senso del gioco vero»); le regole nuove le misura la simulazione.
+0. **Prima di tutto, un prototipo di carta** (Ale, 13 dic notte: «Ok»; **fatto il 13 dic** e giocato da Ale quattro volte: `sperimentale/carriera-185/carta.html`; da lì calendario della stagione, finale in vista, regate singole con un perché): una pagina in `sperimentale/` senza regate. Ogni anno le offerte con le cause, la scelta, i risultati dai numeri di `corto.js`; dieci anni in un quarto d'ora, da giocare per Ale (e Lucio). **Non si usa più** (Ale, 27 dic: «fuori dal contesto dice poco»): le scelte si provano nel gioco, fra regate vere. Resta con le regole di prima (Ale, 14 dic sera: «giocare così non dà il senso del gioco vero»); le regole nuove le misura la simulazione.
 1. Come portare tutto questo nel gioco, e in che ordine. Proposta di Claude: prima la Deriva con l'anno nuovo (stagione corta, regate singole, curriculum, Coach); poi il Fiocco con il prodiere; poi il Gennaker con le onde (voce 88) e gli sponsor. Ogni passo ha la sua proposta e le due fermate.
 2. Le voci del piano del 28 novembre ancora aperte (banco delle precedenze, regola 18 dei rivali, domanda del Coach, storia, manovra da riprovare): restano, nell'ordine di `DA-FARE.md`.
 3. Le richieste degli sponsor del Gennaker, quando il Gennaker entra nel gioco.

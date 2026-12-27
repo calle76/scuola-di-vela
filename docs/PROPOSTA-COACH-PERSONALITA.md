@@ -2,6 +2,8 @@
 
 *Fermata 1, 1° dicembre 2026 (Opus), riscritta lo stesso giorno. Nata dalla regata di Ale delle 8:53: «ho vinto, ok qualche errore, ma il Coach è arrabbiato». Idea di Ale: «tre personalità di coach: uno permissivo, uno più contento dei successi, uno più scontento degli errori»; poi: «più legato allo sponsor, alla storia; se individui altre personalità mettile; la mia proposta è sempre da rivalutare: conosci il codice e sai dove ci si può spingere». Collegata alle voci 69 (espressioni), 103 (carriera: profili degli sponsor, curriculum), 74 e 101 (storia dei rivali). Nessun codice finché non c'è il via.*
 
+**Superata il 27 dicembre 2026:** il Coach è uno solo, il Maestro (`CARRIERA.md` §6, `IDEE-CARRIERA-COACH.md`).
+
 ## 1. Com'è oggi
 
 - **Il Coach** (`js/rotta.js`): a fine regata, nella moviola, al massimo 3 frasi con i numeri misurati e un volto; in regata (Deriva) circa 15 commenti, ognuno col suo volto (`crDi`). Volto di fine regata: **arrabbiato** con una penalità, una partenza anticipata o una scuffia, anche se hai vinto; **contento** col primo posto, il record o una regata quasi perfetta, se non c'è niente da arrabbiato; **serio** negli altri casi. Tre immagini di Ale (`img/coach-*.jpg`).

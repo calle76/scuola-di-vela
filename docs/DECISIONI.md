@@ -443,3 +443,11 @@ Da prendere **prima** di cominciare il livello a cui servono.
 - **27 dicembre 2026 (vale in generale):** Ale: le modifiche introdotte per ridurre gli scontri **si tengono**. Vale anche per la frenata aiutata dei rivali del Fiocco con 24 barche (`aiuto216`): se la previsione della frenata non la conta, si corregge la previsione, non l'aiuto (`PROPOSTA-VOCE-219.md` §29 ter).
 - **27 dicembre 2026 (due virate, voce 222 §28):** il gioco non cambia: nessuna prova che a 2-3 nodi sia troppo facile, e nessuna delle otto varianti per il Fiocco passa i criteri scritti prima.
 - **27 dicembre 2026 (1.4.88):** Ale: la versione si tiene così, «se serve ci torniamo su». Su 60 regate a 24 barche col Fiocco i contatti fra rivali sono 139 contro 146, ma prima del via 70 contro 53 e le boe sbagliate 15 contro 9: non si sa se è un caso, la seconda misura non è stata fatta. Costo per tornare indietro: basso, la riga `FR_TAB.fiocco` in `js/regate.js`.
+- **27 dicembre 2026 (carriera e Coach, idee nuove di Ale; `IDEE-CARRIERA-COACH.md`):**
+  - **Una carriera dura 4 stagioni** (Ale: «per ora 4»); l'obiettivo si dice al Maestro nel colloquio iniziale. Supera «5-6 anni, l'obiettivo al 5° per il 6°» (14 dic). Costo: basso, è solo nei documenti.
+  - **Le carriere si legano:** la persona è la stessa e gioca a tappe; una carriera salvata fa partire la successiva da una barca più alta, secondo il curriculum. Quello che non fai non è perso, è rimandato. Chi ha appena il brevetto parte dalla Deriva. I rivali crescono anche fra una carriera e l'altra.
+  - **Un Coach solo, il Maestro, più curato.** Supera i quattro Coach portati da chi ti prende e le 12 immagini (14 dic). Ha uno di quattro passati, sorteggiato una volta e fisso, che si scopre un po' alla volta; può chiederti una regata per sé in una carriera qualunque, o mai (Ale: «non forzerei mai una trama»).
+  - **Una manovra da rifare o una domanda, e nemmeno sempre.** Supera «al massimo una domanda e una manovra» dopo ogni regata.
+  - **Fra una stagione e l'altra, storie** con scelte che contano: elenco di 25, letto da Ale; la forma («l'inverno») è una proposta di Claude.
+  - **Dopo:** scenari nuovi, ognuno con la sua porta; il primo è il maestro, che corre insieme ai suoi allievi.
+  - **La carriera non si prova più sulla carta** (Ale: «fuori dal contesto dice poco»).
