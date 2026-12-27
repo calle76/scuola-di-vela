@@ -2700,16 +2700,17 @@
     R.torOk = true;
     if (tor.amico){ const a = tor.amico, k = tor.ris.length, me = R.boats[0], fine = me.fin !== null ? me.fin + 2 : Infinity; /* voce 126: chi corre primo tiene la sua rotta, chi corre secondo la finestra d'arrivo */
       if (a.primo[k] === a.io) a.mieTr[k] = rec.samples.filter(x => x[0] <= fine); else a.lim[k] = R.torLim ?? null; }
-    delete tor.provv; torRegistra(R.boats.map(b => torRiga(b)));
+    delete tor.provv; torRegistra(R.boats.map(b => torRiga(b)), R);
   }
   /* il risultato di una barca. 1.2.30 (scheda dei rivali): l e b = secondi alla linea e alla boa 1, x = fuori linea, c = contatti col giocatore; dsq: squalificata per i giri non fatti (fin null: punti di chi non arriva); g: giri di penalità del giocatore */
   const torRiga = (b, fin = b.fin !== null && !b.dsq && b.fin <= R.torLim ? Math.round(b.fin * 10) / 10 : null) => Object.assign({ fin, pp: b.pp || 0 },
       b.dsq ? { dsq: true } : {}, b.me && R.need ? { g: R.need } : {},
       b.tLinea !== undefined ? { l: Math.round(b.tLinea * 100) / 100 } : {}, b.tBoa1 !== undefined ? { b: Math.round(b.tBoa1 * 100) / 100 } : {},
       b.fuori ? { x: true } : {}, b.toccate ? { c: b.toccate } : {}, !b.me && b.err && Object.values(b.err).some(v => v) ? { e: Object.assign({}, b.err) } : {}); /* e (1.4.1): i contatori degli errori del rivale */
-  function torRegistra(r){ /* il risultato entra nel torneo, una volta per regata */
+  function torRegistra(r, G){ /* il risultato entra nel torneo, una volta per regata; G: la regata in acqua, se c'è (non dopo una chiusura di colpo) */
     tor.ris.push(r);
     stoAgg(tor, tor.ris.length - 1); /* 1.3.37: lo storico dei rivali */
+    diaScrivi(tor, tor.ris.length - 1, G); /* 1.4.90: il diario (diario.js), solo nella prova; prima di torFine */
     if (tor.amico) progress.finAmicoFile = finFile(tor); /* voce 126: il file per l'amico resta anche a finale chiusa */
     if (tor.ris.length === torN(tor) && !finAttende(tor)) torFine(); /* voce 126: la finale con l'amico si chiude quando tutte le regate valgono */
     saveProgress();
@@ -2974,6 +2975,7 @@
     if ($("torN6")) $("torN6").onclick = () => { if (T.av.length !== 5){ torBozza = torNuovo(null, 5); torMostra(nota); } };
     if ($("torGo")) $("torGo").onclick = () => { if (!tor){ tor = progress.torneo = T; saveProgress(); } torBozza = null; chiudi(); openItem(["r", "t"]); };
     if ($("torRit")) $("torRit").onclick = () => { if (!confirm(inSt ? "Ritirarti dalla tappa? Nel circuito sei ultimo di questa tappa." : T.finale && finAttesa() ? "Ritirarti dalla finale? Sei 6° e la finale la vince uno degli altri cinque; poi arrivano le offerte degli sponsor." : T.finale && modo === "carriera" ? "Ritirarti dalla finale? Il diritto si chiude." : "Ritirarti dal torneo? Il torneo non conta: niente punti e niente piazzamento.")) return;
+      diaLascia(T); /* 1.4.90: il diario */
       if (T.finale && finAttesa()){ finNumeri(T.av.map(a => a.nome), FIN_POSTI); finChiudiSp(); } /* 1.3.83: lasciata vale 6° */
       if (T.finale && modo === "carriera") delete progress.finale; // 1.3.7
       delete progress.torneo; tor = null; if (inSt) stChiudiTappa(null); saveProgress(); chiudi(); showMenu(); };

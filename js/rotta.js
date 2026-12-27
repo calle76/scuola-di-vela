@@ -541,6 +541,7 @@
     rotPiano(rotCalcolaG(0), (n, di) => { b.textContent = `Sto calcolando… ${Math.round(100 * n / di)}%`; }, ott => { chiudi(); if (!rot.res) rotSalva(ott); rotApri(); }, chiudi);
   }
   function rotSalva(ott){ rot.res = ott ? { ott, sp: rotSpiega(ott) } : { ott: null, testo: "La rotta ottimale non si può calcolare per questa regata (manca il taglio della linea o l'arrivo)." };
+    diaRotta(ott); /* 1.4.90: il diario */
     if (ott){ rot.res.testo = rotTesto(ott, rot.res.sp); rot.res.coach = coaFrasi(ott, rot.res.sp);
       regCoach(R, rot.res.coach, rot.res.coach.length ? coaUmore(rot.res.coach, coaBravo()) : "nessuno", rot.res.testo); } } /* 1.3.14: le frasi del Coach nel file della regata */
   function rotApri(){

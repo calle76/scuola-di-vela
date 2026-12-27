@@ -580,3 +580,5 @@ Il passo A riusava lo strumento della 210 col suo valore predefinito (60 s di pr
 **27 dicembre 2026 (1.4.88).** Un giro di 60 regate buttato: le lettere della variante, scritte a mano, spegnevano «i rivali guardano avanti» sia nel gioco sia nella patch. **Applicato:** `misura_218.py --var gioco`, e prima di lanciare si confronta la copia col gioco riga per riga.
 
 **27 dicembre 2026 (1.4.89, voce 223).** Il collaudo scritto da chi scrive il codice era verde con sette difetti dentro: quattro varianti rotte su otto passavano. **Applicato:** le varianti rotte si provano prima di mandare il giro lungo su GitHub. E le bozze del pannello erano sparite: **una bozza si salva nel progetto prima di mostrarla.**
+
+**27 dicembre 2026 (1.4.90, voce 141).** Il diario non salvava i punti di penalità, e il collaudo era verde: chi scrive il codice aveva dimenticato lo stesso campo in tutti e due. **Applicato:** quando si copia un dato da una riga già esistente, il collaudo parte dall'elenco dei campi di quella riga, non dalla memoria. E non si tocca il codice mentre un collaudo lungo lo sta leggendo: un giro buttato.

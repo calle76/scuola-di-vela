@@ -6,6 +6,15 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.90 — Il diario della carriera, solo nella versione di prova (voce 141, 27 dicembre 2026)
+
+Primo dei tre pezzi dell'inverno di prova (`PROPOSTA-INVERNO-DI-PROVA.md`). **Non si vede niente:** serve alle storie e al finale, che verranno dopo. Senza `?prova` il gioco e i salvataggi sono quelli della 1.4.89.
+
+- **Prima** i dati di ogni regata si perdevano quando cominciava il torneo dopo. **Ora**, in carriera nella prova, resta una riga per regata: stagione, tappa, posto, secondi alla linea, fuori linea, giri e punti di penalità, squalifica o ritiro, contatti con nome e colpa, distacco dalla rotta ottimale se la si è aperta. Anche la tappa lasciata lascia una riga.
+- File nuovo `js/diario.js`; il diario sta nel salvataggio della carriera (`progress.diario`).
+- **Trovato dalla revisione e corretto prima di pubblicare:** nelle prime due regate di un torneo la colpa costa punti e non giri, e il diario non li scriveva: quelle regate sembravano pulite. Mancava anche la differenza fra ritiro e fuori tempo massimo.
+- **Limite:** le regate corse prima di questa versione non ci sono, e il distacco dalla rotta ottimale manca se non la si apre.
+
 ## 1.4.89 — La protesta, nell'allenamento e spenta all'inizio (voce 223, 27 dicembre 2026)
 
 Idea di Ale. Riga nuova «Protesta» nella finestra dell'allenamento; spenta, il gioco è identico alla 1.4.88 (20 regate su 20 al cm, Deriva e Fiocco). Torneo e carriera non toccati.
