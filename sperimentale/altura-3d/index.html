@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Prova di mare in 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d2230; color: #eef4f6; font: 15px/1.45 system-ui, "Segoe UI", Ubuntu, sans-serif; }
+  #campo { display: block; width: 100vw; height: 100vh; cursor: grab; } #campo:active { cursor: grabbing; }
+  [hidden] { display: none !important; }
+  #carica { position: fixed; inset: 0; display: grid; place-items: center; font-size: 20px; }
+  .barra { position: fixed; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 8px 12px; background: rgba(8, 26, 38, .72); border-radius: 8px; }
+  .gruppo { display: flex; gap: 4px; align-items: center; } .gruppo span { margin-right: 4px; color: #b9ccd4; }
+  button { font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 5px; padding: 4px 10px; cursor: pointer; }
+  button:hover { background: rgba(255, 255, 255, .12); } button:focus-visible { outline: 2px solid #ffd27a; }
+  button.su { background: rgba(255, 255, 255, .2); } button.forte { background: #ffd27a; color: #14232c; font-weight: 600; } button.forte:hover { background: #ffe0a0; }
+  #avviso, #conto { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); max-width: 80vw; padding: 8px 14px; background: rgba(8, 26, 38, .85); border-radius: 8px; }
+  #avviso { background: #7a2f1d; }
+  #esito { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(820px, 90vw); padding: 18px 20px; background: #0e2836; border-radius: 10px; box-sizing: border-box; }
+  #esito h2 { margin: 0 0 6px; font-size: 21px; } #esito p { margin: 0 0 10px; color: #c9d8de; }
+  #testo { width: 100%; height: 300px; box-sizing: border-box; font: 13px/1.45 ui-monospace, monospace; background: #081a25; color: #eef4f6; border: 1px solid #31505f; border-radius: 6px; padding: 10px; resize: none; }
+  #esito .piede { display: flex; gap: 8px; margin-top: 10px; }
+  body.misura .barra, body.pulito .barra, body:not(.pronto) .barra { display: none; }
+</style>
+</head>
+<body>
+<canvas id="campo"></canvas>
+<div id="carica">Sto preparando il mare…</div>
+<div id="avviso" hidden></div>
+<div id="conto" hidden></div>
+<div class="barra">
+  <button id="misura" class="forte" title="Tre giri da un minuto, poi un testo da mandare ad Ale">Misura (3 minuti)</button>
+  <div class="gruppo"><span>Sole</span><button data-sole="mattina"></button><button data-sole="mezzogiorno"></button><button data-sole="tramonto"></button></div>
+  <div class="gruppo"><span>Qualità</span><button data-qualita="bassa">Bassa</button><button data-qualita="media">Media</button><button data-qualita="alta">Alta</button></div>
+  <button id="gira" title="Tasto G">Giro automatico</button>
+  <span class="gruppo"><span>Trascina per girare, rotella per avvicinarti, H nasconde la barra</span></span>
+</div>
+<div id="esito" hidden>
+  <h2 id="titoloEsito"></h2>
+  <p>Copia questo testo e mandalo ad Ale. Non contiene il tuo nome: solo tempi, scheda video e browser.</p>
+  <textarea id="testo" readonly></textarea>
+  <div class="piede"><button id="copia" class="forte">Copia il testo</button><button id="chiudi">Chiudi</button></div>
+</div>
+<script src="altura.js"></script>
+</body>
+</html>
