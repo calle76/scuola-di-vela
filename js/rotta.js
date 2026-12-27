@@ -472,7 +472,7 @@
     // penalità: sempre (forza), anche prima del via
     if ((R.need || 0) > c.need){ crDi("arrabbiato", "Penalità: fai i giri subito, lontano dalle altre barche, ognuno con una virata e una strambata (lezione 20).", true); }
     if ((R.done || 0) > c.done && (R.done || 0) >= (R.need || 0) && (R.need || 0) > 0){ crDi("contento", "Giri fatti: ora riparti e riprendi velocità.", true); }
-    if ((me.pp || 0) > c.pp) crDi("arrabbiato", "Contatto con colpa: " + penPt() + " in più. Ripassa chi ha la precedenza (lezioni 12-15).", true);
+    if ((me.pp || 0) > c.pp) if (R.prot) crDi("serio", "Penalità accettata: " + penPt() + " in più.", true); else crDi("arrabbiato", "Contatto con colpa: " + penPt() + " in più. Ripassa chi ha la precedenza (lezioni 12-15).", true);
     if ((me.pen || 0) > c.pen) crDi("arrabbiato", "Contatto con colpa: " + Math.round(me.pen - c.pen) + " s di penalità. Ripassa chi ha la precedenza (lezioni 12-15).", true);
     c.need = R.need || 0; c.done = R.done || 0; c.pp = me.pp || 0; c.pen = me.pen || 0;
     if (!c.part && R.t >= 0){

@@ -29,7 +29,7 @@
   const PREF_KEY = "scuolaVelaPreferenze", PREF_SI = !LAB && location.hash !== "#collaudo";
   const PREF_CASELLE = { showHint: "hint", showArrows: "arrows", showCono: "cono", showZona: "zona", showCoachReg: "coachReg", showDead: "dead", showSem: "sem", allInstr: "allInstr", showGhost: "ghost" };
   const PREF_ELENCHI = { laySel: "layline", scarsoSel: "scarso", cdSel: "countdown" }, PREF_TASTI = { helmMode: "helm", viewMode: "view" };
-  const PREF_OPT = [...Object.values(PREF_CASELLE), ...Object.values(PREF_ELENCHI), ...Object.values(PREF_TASTI), "autoCenter", "autoCenterComp"], PREF_ALL = ["tri", "giri", "sei", "n", "guida", "vento", "giorn"];
+  const PREF_OPT = [...Object.values(PREF_CASELLE), ...Object.values(PREF_ELENCHI), ...Object.values(PREF_TASTI), "autoCenter", "autoCenterComp"], PREF_ALL = ["tri", "giri", "sei", "n", "guida", "prot", "vento", "giorn"];
   const prefTesto = () => JSON.stringify({ opt: Object.fromEntries(PREF_OPT.map(k => [k, opt[k]])), all: Object.fromEntries(PREF_ALL.map(k => [k, allSel[k]])) });
   function prefLeggi(){ /* ogni valore si controlla da solo: uno sconosciuto (versione vecchia, file rovinato) resta quello di sempre */
     let p = null; try { p = JSON.parse(MEMORIA.getItem(PREF_KEY)); } catch(e){}

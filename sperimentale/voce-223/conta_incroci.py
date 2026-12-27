@@ -33,7 +33,7 @@ def leggi(righe):
         except (ValueError, IndexError): pass
     return d, cont, lati
 
-def conta(righe):
+def conta(righe, boe_note=None):   # boe_note: le posizioni vere, se si conoscono (collaudo_protesta.py); altrimenti dai cambi di lato
     d, cont, lati = leggi(righe)
     if len(d) < 2: return None
     tmax = max(v[-1][0] for v in d.values()); n = int(tmax / DT); N = {}; s = int(STAB / DT); uno = int(1 / DT)
@@ -50,7 +50,7 @@ def conta(righe):
     P = collections.defaultdict(list)
     for t, x, l in lati:
         if x in N and t < tmax: P[l].append(N[x][min(int(t / DT), n - 1)][:2])
-    boe = [(statistics.median(z[0] for z in v), statistics.median(z[1] for z in v)) for v in P.values()]
+    boe = [(statistics.median(z[0] for z in v), statistics.median(z[1] for z in v)) for v in P.values()] if boe_note is None else boe_note
     out = []; cand = collections.defaultdict(list); passi = [DT * (i + 1) for i in range(int(ORIZ / DT + .5))]
     for k in range(n):
         dd = [(x, q[k]) for x, q in N.items() if q[k][7]]; pp = [(x, q[k]) for x, q in N.items() if q[k][6] and q[k][5] < -AM]
@@ -79,7 +79,7 @@ def conta(righe):
                 tD = next((z for z in range(k0, e + 1) if abs(b[z][2] - b[k0][2]) >= GIRO), 1e9); tP = next((z for z in range(k0, e + 1) if abs(a[z][2] - a[k0][2]) >= GIRO), 1e9)
                 if tD < 1e9 and tD < tP: tipo = "NETTO"   # = LARGO
             out.append(dict(t=round(t, 1), P=p, D=D, tipo=tipo, boa=boa, giraD=round(giraD), giraP=round(giraP), minimo=round(q[0], 1), tmin=round(q[1] * DT, 1), twaP=round(a[k][5]), twaD=round(b[k][5])))
-    return len(N), out, float(tmax)
+    return len(N), out, float(tmax), boe
 
 def uno_file(f):
     try: r = conta(open(f, errors="ignore"))
@@ -111,7 +111,7 @@ if __name__ == "__main__":
         for f, r in pool.imap(uno_file, F, chunksize=1):
             nome = pathlib.Path(f).name[7:20]
             if r is None or isinstance(r, str): print(nome, r or "senza avversari"); continue
-            n, out, tm = r; cl = 24 if n > 12 else n; reg[cl] += 1; c = collections.Counter()
+            n, out, tm, _ = r; cl = 24 if n > 12 else n; reg[cl] += 1; c = collections.Counter()
             for x in out:
                 chi = "Tu a sinistra" if x["P"] == "Tu" else "Tu a dritta" if x["D"] == "Tu" else "fra rivali"
                 tot[cl][(chi, "boa" if x["boa"] else "aperto", x["tipo"])] += 1

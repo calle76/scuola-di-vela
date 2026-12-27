@@ -21,7 +21,7 @@
   let av218 = null;
   // ---- la copia della gara ----
   const AV_VUOTI = new Set(["wake", "hist", "zzH", "zzR", "contLog", "penList", "tocchi", "inv", "lg218"]); /* storie che la guida non legge: nella copia ripartono vuote */
-  const AV_STESSI = new Set(["tor", "es", "all"]); /* non si copiano: la gara non li cambia */
+  const AV_STESSI = new Set(["tor", "es", "all", "prot"]); /* non si copiano: la gara non li cambia */
   function avCopia(radice){
     const M = new Map();
     const c = o => {

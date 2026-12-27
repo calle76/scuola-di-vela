@@ -19,7 +19,7 @@
   const sesTyping = () => { const a = document.activeElement; return !!a && (a.tagName === "TEXTAREA" || a.isContentEditable || (a.tagName === "INPUT" && !["checkbox", "radio", "range", "button"].includes(a.type))); };
   const sesSet = () => "frecce=" + opt.helm + " vista=" + opt.view + " barra_al_centro=" + (opt.autoCenter ? "sì" : "no") + " barra_al_centro_prove=" + (opt.autoCenterComp ? "sì" : "no") +
     " scotta_automatica=" + (opt.autoSheet ? "sì" : "no") + " suggerimenti=" + (opt.hint ? "sì" : "no") + " frecce_vento=" + (opt.arrows ? "sì" : "no") + " rosa_angolo_morto=" + (opt.dead ? "sì" : "no") + " tutti_strumenti=" + (opt.allInstr ? "sì" : "no") + " layline=" + opt.layline + " scarso_buono=" + opt.scarso + " semaforo=" + (opt.sem ? "sì" : "no") + " cono=" + (opt.cono ? "sì" : "no") + " zona=" + (opt.zona ? "sì" : "no") +
-    " fantasma=" + (opt.ghost ? "sì" : "no") + " vento=" + Math.round(env.twd) + "° " + Math.round(env.tws * KN) + "kn raffiche=" + gustLevel + " avversari=" + (mode === "race" && R && R.liv ? R.liv : opt.aiLevel) + /* 1.3.54: il livello della regata, non quello del menu */ (mode === "race" && R && R.v214 ? " guida_rivali=tutte" : "") + /* 1.4.65: la guida «guardano tutte» dell'allenamento (voce 214); con la guida di oggi la riga resta com'era */ " preparazione=" + opt.countdown + "s" + (LAB ? labSet() : "");
+    " fantasma=" + (opt.ghost ? "sì" : "no") + " vento=" + Math.round(env.twd) + "° " + Math.round(env.tws * KN) + "kn raffiche=" + gustLevel + " avversari=" + (mode === "race" && R && R.liv ? R.liv : opt.aiLevel) + /* 1.3.54: il livello della regata, non quello del menu */ (mode === "race" && R && R.v214 ? " guida_rivali=tutte" : "") + (mode === "race" && R && R.prot ? " protesta=sì" : "") + /* 1.4.65: la guida «guardano tutte» dell'allenamento (voce 214); con la guida di oggi la riga resta com'era */ " preparazione=" + opt.countdown + "s" + (LAB ? labSet() : "");
   const sesMode = () => mode + (mode === "lesson" ? lessonIdx : mode === "mission" ? missionIdx : mode === "race" ? raceIdx : "");
   const sesModeName = () => mode === "lesson" ? "lezione " + (lessonIdx + 1) + " «" + LESSONS[lessonIdx].title + "»" : mode === "mission" ? "«" + $("mTitle").textContent + "»"
     : mode === "race" ? "regata «" + $("rTitle").textContent + "»" : mode === "free" ? "navigazione libera" : "menu";
@@ -77,6 +77,7 @@
     if (R.marca){ const b = R.boats[R.marca], on = !!b.marcaOn, prima = L.marcaR === R && L.marca; /* 1.3.50 (voce 74): la marcatura comincia e finisce */
       if (on !== !!prima) sesEv(on ? "marca" : "marca_fine", regNome(b)); L.marcaR = R; L.marca = on; }
     L.ct = Object.assign({}, R.contacts);
+    if (R.prot){ if (L.prR !== R){ L.prR = R; L.prN = 0; } for (; L.prN < R.prot.log.length; L.prN++) sesEv("protesta", R.prot.log[L.prN]); } /* 1.4.89 (voce 223) */
     for (; L.pl < R.penList.length; L.pl++) sesLine("Q " + sesT() + " " + R.penList[L.pl]);
     const vs = Math.floor(R.t + 1e-6), conV = riga && (vs !== L.vs || L.vsR !== R); if (conV){ L.vs = vs; L.vsR = R; } /* 1.3.57: righe V, una al secondo */
     if (riga) for (const b of R.boats){
@@ -277,6 +278,7 @@
     "#   E momento_decisivo n tipo peso t testo   (dalla 1.4.6) all'arrivo del giocatore, i momenti scelti per la moviola: n 1 il decisivo, poi gli altri; tipo guadagnati|persi|salto|manovra, peso in metri sulla flotta (0: solo posti), t l'istante del segno;",
     "#   E semaforo rosso|giallo|verde|spento nome   (dalla 1.3.46) il colore del semaforo del giocatore e la barca con cui è calcolato, a ogni cambio dell'uno o dell'altra, anche se sullo schermo è spento (semaforo=sì|no nelle impostazioni);",
     "#   contatto_barche nome1 nome2 colpa nome regola N   (dalla 1.3.46) chi ha preso la penalità del contatto e per quale regola;",
+    "#   protesta contatto|incrocio nome · scelta accetta|protesta|niente nome · giuria nome torto nome regola N scelta S [squalifica]   (dalla 1.4.89, solo con protesta=sì: la penalità del giocatore arriva solo se l'accetta);",
     "#   dopo l'arrivo del giocatore (dalla 1.3.46) le righe continuano fino all'arrivo di tutti o per " + REG_DOPO + " s; si chiude prima se esci, apri la rotta ottimale o scarichi;",
     "#   E giro_penalita fatti/dovuti   un giro di penalità riconosciuto (regata dei giri, 1.0.61); la riga Q «penalità scontata» chiude il debito; «verso_opposto» (1.0.74): giro nel verso opposto, il conto della penalità in corso ricomincia",
     "#   E bandiere elenco   le bandiere della partenza sulla barca giuria a ogni cambio (regata dei giri, 1.0.65): classe, P, X, blu, o «nessuna»",

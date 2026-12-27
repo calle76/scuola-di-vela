@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.89 — La protesta, nell'allenamento e spenta all'inizio (voce 223, 27 dicembre 2026)
+
+Idea di Ale. Riga nuova «Protesta» nella finestra dell'allenamento; spenta, il gioco è identico alla 1.4.88 (20 regate su 20 al cm, Deriva e Fiocco). Torneo e carriera non toccati.
+
+- **Dopo un contatto decide il giocatore**, in 10 s: **P** protesto, **G** accetto la penalità, o niente. La domanda è la stessa chiunque abbia torto. All'arrivo la giuria dice chi aveva ragione: torto non accettato = squalifica (regola 60.5); torto del rivale = penalizzato solo se si è protestato.
+- **Un rivale mure a dritta costretto a girare** dal giocatore mure a sinistra grida «Protesto!»: G per accettare, se no decide la giuria.
+- File nuovo `js/protesta.js`; il registratore scrive scelte e verdetti.
+- **Limiti:** chi ha torto e si scansa all'ultimo non viene visto (Caso 88); se il rivale vira, sconta o cede a un'altra barca, il gioco tace. Gli incroci sono rari: 2 nelle regate registrate, nessuno in 240 regate col pilota, quindi questa parte è provata soprattutto su scene costruite.
+- **Trovati dalla revisione e corretti prima di pubblicare:** due contatti con torti diversi entro 10 s diventavano uno; il contatto fra due rivali rivelava la risposta; falso «Protesto!» quando il rivale girava per motivi suoi; squalifica senza i 10 s arrivando subito dopo un contatto.
+
 ## 1.4.88 — Le tabelle dei rivali del Fiocco rifatte sulla barca di oggi (voce 219, 27 dicembre 2026)
 
 Cambia **solo il Fiocco**: due tabelle di numeri, nessuna regola nuova. La fisica e la Deriva restano identiche. Criteri scritti prima (`PROPOSTA-VOCE-219.md` §29, 29 bis e 29 ter).

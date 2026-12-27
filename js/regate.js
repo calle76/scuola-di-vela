@@ -275,7 +275,7 @@
     if (es && es.def.salto){ setShifts("pers"); shiftSt.rate = es.def.salto; shiftSt.drift = 0; shiftDeg = stepShift(shiftSt, 0, Math.random); } /* 1.3.45 (voce 79): esercizio della lezione 11, vento persistente che gira a destra a def.salto gradi al secondo */
     const [pinX, pinY] = fromWF(-LINE_HALF, 0), [cbX, cbY] = fromWF(LINE_HALF, 0), [mX, mY] = fromWF(0, -up), [cX, cY] = fromWF(0, 0);
     R = { cd, t: -cd, phase: "pre", es: es || null, liv, /* 1.3.54: il livello vero, per la registrazione */ up, tri, tor: !!rc.tor, all: !!rc.all, fiocco: fio, r1516: !es && (!!rc.tor || rc.scuola === false), prec: {}, /* r1516 (1.3.10): regole 15 e 16, solo nelle regate di Deriva */ ombra: OMBRA && !!rc.tor, punti: !!rc.tor && !rc.giri, rotta: !es && (!!rc.tor || rc.scuola === false), giri: !!rc.giri, segnali: !!rc.segnali, need: 0, done: 0, base: 0, giro: null, giroDir: 0, pin: { x: pinX, y: pinY }, cb: { x: cbX, y: cbY }, mark: { x: mX, y: mY, out: env.twd }, center: { x: cX, y: cY },
-          boats: [], contacts: {}, penList: [], signals: new Set(), doneAt: null, v214: !!(rc.all && rc.v214) };
+          boats: [], contacts: {}, penList: [], signals: new Set(), doneAt: null, v214: !!(rc.all && rc.v214) }; if (rc.all && rc.prot) R.prot = protNuovo(); /* 1.4.89 (voce 223) */
     R.marks = [R.mark]; // le boe nell'ordine del giro, tutte da lasciare a sinistra; il bastone ne ha una
     if (tri){ const [m2x, m2y] = fromWF(-0.866 * up, -0.5 * up); R.marks.push({ x: m2x, y: m2y, out: norm360(env.twd - 90) }); } // a sinistra guardando il vento: i lati al lasco sono a 120° dal vento
     if (!tri && rc.lungo && DISIMPEGNO && !es){ const [ox, oy] = fromWF(-DISIMP_M, -up); R.marks.push({ x: ox, y: oy, out: norm360(env.twd - 45) }); R.dis = true; }
@@ -1938,6 +1938,7 @@
     R.semNome = best ? best.name : null; // per i collaudi: con quale barca è calcolato il colore
     R.semB = best; /* 1.3.46 (voce 55): la barca del semaforo, per il registratore */
     R.sem = best && !me.S.capsized && me.fin === null && !me.dnf && R.t <= (R.semUntil || -1) && bd < SEM_OFF ? semColore(me, best) : null;
+    if (R.prot && protAperta()) R.sem = null; /* 1.4.89 (voce 223): mentre si decide, il semaforo non suggerisce */
   }
   // 1.3.10: il colore segue chi prenderebbe la penalità (chiCede1516): rosso = tua e la precedenza è dell'altra; giallo = tua anche se la precedenza è tua
   // (regole 15 e 16); verde = dell'altra (anche quando le 10-13 ti farebbero cedere, ma l'altra ha appena preso la precedenza con una sua manovra: regola 15)
@@ -2025,7 +2026,8 @@
       if (R.contLog){ const z = R18; R18 = false; let c0 = chiCede1516(A, B); { const n = R.n140c, c3 = esonero140c(A, B, c0); R.n140c = n; if (c3) c0 = c3; } R18 = z; /* 1.3.49: per collaudo_regola18 (solo #collaudo): colpa con e senza la regola 18, distanza dalla boa; 1.4.4 (oss. 163): anche la 140 C, come la colpa vera */
         Object.assign(R.contLog[R.contLog.length - 1], { g: R.boats.indexOf(guilty), r: cc.regola, g0: R.boats.indexOf(c0.cede), r0: c0.regola, dm: Math.min(...[A, B].map(x => { const mk = boaDi(x); return mk ? Math.hypot(x.S.x - mk.x, x.S.y - mk.y) : 1e9; })) }); }
       const why = motivoContatto(cc, guilty);
-      if (R.punti) guilty.pp = (guilty.pp || 0) + 1; else if (R.giri){ if (guilty.me) giriDebito(); else guilty.gDebt = (guilty.gDebt || 0) + 2; } else guilty.pen += 15; // torneo: penalità sul punteggio (F15 44.3), non sul tempo; regata dei giri (1.0.61): il giocatore deve due giri
+      const prot = !!R.prot && (A.me || B.me); if (prot) R.contColpa[key].prot = true; /* 1.4.89 (voce 223): la penalita' aspetta la protesta */
+      if (prot); else if (R.punti) guilty.pp = (guilty.pp || 0) + 1; else if (R.giri){ if (guilty.me) giriDebito(); else guilty.gDebt = (guilty.gDebt || 0) + 2; } else guilty.pen += 15; // torneo: penalità sul punteggio (F15 44.3), non sul tempo; regata dei giri (1.0.61): il giocatore deve due giri
       const esame = V140E && (A.me || B.me); /* 1.3.97 (voce 140 A): col giocatore il verdetto si mostra dopo T_GIURIA s; la penalita' conta subito */
       for (const o of [A, B]){ o.S.u *= 0.6; }
       const dx = mtv.nx, dy = mtv.ny, push = mtv.pen / 2 + 0.15; // si separano di 0,3 m fra gli scafi
@@ -2033,6 +2035,7 @@
       // 1.0.49 (docs/PROPOSTA-AVVERSARI-1B.md, punto C): ogni penalità col motivo, per l'elenco a fine regata, e un messaggio quando si toccano due avversari
       const altra = cc.e140c ? cc.e140c.k : guilty === A ? B : A; /* 140 C: la terza barca si stacca da quella che ha costretto */
       if (V108 && !guilty.me) guilty.stacca = { o: altra, fino: R.t + T_STACCO, h: null }; /* 1.3.88 (voce 108): il rivale in colpa si allontana (staccaAvv) */
+      if (prot){ regAdd("contacts"); rivMark("Contatto a " + rivTempo(R.t) + " fra " + (A.me ? "te" : laN(A)) + " e " + (B.me ? "te" : laN(B)) + ".", true); protContatto(A, B, cc, guilty, why); continue; }
       R.penList.push((guilty.me ? "Tu" : laN(guilty, true)) + (cc.e140c ? ", contatto fra " + (A.me ? "te" : laN(A)) + " e " + (B.me ? "te" : laN(B)) : ", contatto con " + (altra.me ? "te" : laN(altra))) + ": " + why + ".");
       rivMark("Contatto a " + rivTempo(R.t) + ". " + R.penList[R.penList.length - 1], true);
       if (!A.me && !B.me && !guilty.me) toast("Contatto fra " + A.name + " e " + B.name + ": penalità " + (FLEET_LOOK.some(l => l.name === guilty.name) ? "alla " : "a ") + guilty.name); // 1.2.38: «alla Pietro Gallo» dalla 1.2.33
@@ -2071,6 +2074,7 @@
     for (const key of Object.keys(R.contacts || {})){
       if (key in pr.k && pr.k[key] === R.contacts[key]) continue;
       invConta("I2"); const [i, j] = key.split("-").map(Number), c = R.contColpa && R.contColpa[key];
+      if (c && c.prot) continue; /* 1.4.89 (voce 223): la penalita' la decide la protesta, non il contatto */
       if (!c || (c.g !== R.boats[i] && c.g !== R.boats[j] && !c.e140c)){ invRotta("I2", R.boats[i], "colpevole fuori dalla coppia " + key); continue; } /* 1.4.0 (voce 140 C): fuori dalla coppia solo la terza barca che ha costretto */
       if (!INV_REGOLE.includes(c.r)) invRotta("I2", c.g, "regola " + c.r);
       atteso[R.boats.indexOf(c.g)]++;
@@ -2157,6 +2161,7 @@
     const me = R.boats[0], f = R.segnali ? bandiereR() : {}, flag = ["classe", "P", "X", "blu"].filter(k => f[k]), righe = []; /* senza R.segnali (torneo coi giri) solo la parte delle penalità */
     const recente = R.rqT != null && R.t - R.rqT < RQ_PERM, deb = R.need > R.done, scont = R.rqScont != null && R.t - R.rqScont < RQ_SCONTATA;
     const oltre = R.segnali && opt.hint && R.t < 0 && me.fin === null && toWF(me.S.x, me.S.y)[1] <= 0;
+    if (R.prot) righe.push(...protRighe()); /* 1.4.89 (voce 223) */
     if (f.X) righe.push([me.ocs ? "X: torna dietro la linea" : "X: richiamo per altre barche", "#FFD447", 700, 14]);
     if (deb && R.esameFino > R.t) righe.push(["La giuria esamina il contatto…", "#FFFFFF", 700, 14]); /* 1.3.97 (voce 140 A) */
     else if (deb){
@@ -2263,10 +2268,12 @@
       const p = b.fin === null ? strada(b) : null; if (p !== null) (b.hist = b.hist || []).push([R.t, p]); }
     recSample(R.t, dt);
     const me = R.boats[0];
+    if (R.prot) protAggiorna();
     if (R.tor) torFinestra();
+    if (R.prot && (me.fin !== null || me.dnf)) protArrivo(); /* prima del risultato: la squalifica della giuria */
     rivCapture(R.t, dt); /* 1.4.24: dopo la finestra d'arrivo; prima, a chi restava fuori dalla finestra mancava il momento decisivo */
-    if (R.tor && (me.fin !== null || me.dnf) && R.phase !== "done"){ R.phase = "done"; R.doneAt = R.t; R.all ? allArrivo() : torArrivo(); }
-    if (me.fin !== null && R.phase !== "done") salvaArrivo(me);
+    if (R.tor && (me.fin !== null || me.dnf) && R.phase !== "done" && !protAspetta()){ R.phase = "done"; R.doneAt = R.t; R.all ? allArrivo() : torArrivo(); }
+    if (me.fin !== null && R.phase !== "done" && !protAspetta()) salvaArrivo(me);
     if (R.es) esControlla(me);
     if (R.pend && (R.boats.every(b => b.fin !== null) || R.t >= me.fin)) salvaPiazzamento(me);
     if (TOAST_LOG) invarianti(prevT); /* 1.3.86 (voce 116) */
@@ -2392,7 +2399,7 @@
     return ", a " + s(dav) + (prima.length === 1 ? " (prima)" : ", a " + s(prima[0]) + " (prima)");
   }
   function legName(b){
-    if (b.dsq) return "squalificata: giri non fatti";
+    if (b.dsq) return b.dsqProt ? "squalificata dalla giuria" : "squalificata: giri non fatti";
     if (b.fin !== null) return "arrivata · " + fmtTime(Math.round(b.fin));
     if (b.dnf) return b.me && b.ret ? "ritirata" : "non arrivata";
     if (b.S.capsized) return "scuffiata!";
@@ -2642,7 +2649,7 @@
     el.href = u; el.download = "finale-" + a.codice + "-" + a.io + ".json"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
   function torRc(){
     const k = tor.ris.length, g = tor.regate[k];
-    return { fiocco: !!tor.fio, title: tor.all ? (tor.fio ? "Fiocco: " : "Allenamento: ") + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), giorn: g.giorn, up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + latoLA2(g.tws) : LATO_BAS) : undefined, lungo: !!tor.lungo, v214: !!g.v214 }; /* 1.4.64: la guida nuova, se scelta nell'allenamento */
+    return { fiocco: !!tor.fio, title: tor.all ? (tor.fio ? "Fiocco: " : "Allenamento: ") + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), giorn: g.giorn, up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + latoLA2(g.tws) : LATO_BAS) : undefined, lungo: !!tor.lungo, v214: !!g.v214, prot: !!g.prot }; /* 1.4.64: la guida nuova, se scelta nell'allenamento */
   }
   // punti di una regata, nell'ordine delle barche: r = [{ fin, pp }], fin = tempo d'arrivo o null (non arrivata o ritirata), pp = penalità
   function torPunti(r){
@@ -2768,17 +2775,18 @@
      percorso e barche (4 chiavi ra.…) e progress.done.ra: niente storico dei rivali, meriti, stagione o punti di Deriva. Dalla 1.4.70 le scelte si salvano (js/avvio.js), tranne i rivali scelti per nome.
      1.3.55 (voce 83): allSel.chi = i nomi scelti dal giocatore; i posti che restano vanno ai sorteggiati (allen.sorte) */
   let allen = null, allFio = false; /* allFio (F2.2): il riquadro aperto dal livello Fiocco, tutti con la barca a due; record a parte («rf.…»), niente progress.done.ra */
-  const allSel = { tri: false, giri: false, sei: false, esp: false, chi: [], vento: "caso", giorn: "caso", n: null, guida: "oggi" }; /* n (1.4.64): barche in acqua scelte nel menu' («4»-«24»); null = come prima, 4 o 6 da «sei» */
+  const allSel = { tri: false, giri: false, sei: false, esp: false, chi: [], vento: "caso", giorn: "caso", n: null, guida: "oggi", prot: "no" }; /* n (1.4.64): barche in acqua scelte nel menu' («4»-«24»); null = come prima, 4 o 6 da «sei» */
   /* 1.4.40 (Ale, 14 dic 2026): nell'allenamento si scelgono la forza del vento e la giornata. «a caso» = come prima, nessun numero a caso in piu'; il vento leggero
      pesca 6-8 nodi solo quando lo si sceglie. Con una scelta diversa da «a caso» il tempo non vale per il record. Col vento leggero la giornata «mare» diventa «leggero» (giornataPesca) */
   /* 1.4.64 (Ale, 21 dic 2026: «la possibilità di fare regate di allenamento sia deriva che fiocco con più barche di 6, intanto vediamo com'è»): barche in acqua fino a 24
      (col Fiocco da 6) e la guida dei rivali della voce 214 come scelta, «guardano tutte», che non vale per il record (la sua conferma non è passata: docs/PROPOSTA-VOCE-214.md) */
   const allNb = () => allSel.n ? +allSel.n : allSel.sei || allFio ? 6 : 4, allNav = () => (allFio ? Math.max(6, allNb()) : allNb()) - 1;
-  const ALL_SCELTE2 = [["n", "Barche in acqua", [["4", "4"], ["6", "6"], ["8", "8"], ["12", "12"], ["16", "16"], ["24", "24"]]], ["guida", "Guida dei rivali", [["oggi", "di oggi"], ["tutte", "guardano tutte (prova)"]]], ["vento", "Vento", [["caso", "a caso"], ["leggero", "leggero"], ["10", "10 nodi"], ["12", "12 nodi"]]], ["giorn", "Giornata", [["caso", "a caso"], ["oggi", "oscilla"], ["gira", "gira"], ["mare", "mare"], ["terra", "terra"]]]];
+  const ALL_SCELTE2 = [["n", "Barche in acqua", [["4", "4"], ["6", "6"], ["8", "8"], ["12", "12"], ["16", "16"], ["24", "24"]]], ["guida", "Guida dei rivali", [["oggi", "di oggi"], ["tutte", "guardano tutte (prova)"]]], ["prot", "Protesta", [["no", "spenta"], ["si", "accesa (prova)"]]], ["vento", "Vento", [["caso", "a caso"], ["leggero", "leggero"], ["10", "10 nodi"], ["12", "12 nodi"]]], ["giorn", "Giornata", [["caso", "a caso"], ["oggi", "oscilla"], ["gira", "gira"], ["mare", "mare"], ["terra", "terra"]]]];
+  const ALL_PROT = "Dopo un contatto decidi tu: P per protestare, G per accettare la penalità. Chi ha torto e non l'accetta è squalificato dalla giuria all'arrivo. Un rivale costretto a scansarsi può protestare contro di te. Semplificazioni: niente udienza, chi ha ragione contro di te protesta sempre, e un rivale che ha torto accetta subito."; /* 1.4.89 (voce 223) */
   const ALL_NO_N = "Il Fiocco ha almeno 6 barche in acqua";
   const ALL_NO = "Col vento leggero la giornata di mare non c'è: il vento leggero ha la sua giornata, che cambia direzione spesso";
   const allNo = (k, v) => (k === "n" && v === "4" && allFio) || (k === "giorn" && v === "mare" && allSel.vento === "leggero") || (k === "vento" && v === "leggero" && allSel.giorn === "mare"); /* 1.4.41 (Ale, 14 dic): le combinazioni che non esistono non si scelgono */
-  const allScelto = () => allSel.vento !== "caso" || allSel.giorn !== "caso" || allSel.guida !== "oggi";
+  const allScelto = () => allSel.vento !== "caso" || allSel.giorn !== "caso" || allSel.guida !== "oggi" || allSel.prot === "si";
   const ALL_SCELTE_TUTTE = [["tri", "Percorso", "bastone", "triangolo"], ["giri", "Penalità", "sul punteggio", "giri"], ["sei", "Barche in acqua", "4", "6"], ["esp", "Rivali", "principianti", "esperti"]];
   const allScelte = () => (MISTI === false ? ALL_SCELTE_TUTTE : ALL_SCELTE_TUTTE.slice(0, 3)).filter(r => r[0] !== "sei"); /* 1.4.64: le barche sono una riga di ALL_SCELTE2 */ /* col Fiocco sempre sei barche (Ale, 20 dic 2026) */ /* 1.4.42 (voce 186): il livello non si sceglie più */
   const allKey = (tri, nBarche, fio) => (fio ? "rf." : "ra.") + (tri ? "t" : "b") + nBarche;
@@ -2801,14 +2809,14 @@
   function allMostra(){
     if (allSel.vento === "leggero" && !allen.twsL) allen.twsL = 6 + Math.floor(Math.random() * 3);
     if (allSel.vento === "caso" && allSel.giorn === "mare" && allen.tws0 <= 8 && !allen.twsM) allen.twsM = Math.random() < 0.5 ? 10 : 12; /* 1.4.41 (Ale): «mare» col vento leggero non esiste, il sorteggio lo evita */
-    Object.assign(allen.regate[0], { tri: allSel.tri, giri: allSel.giri, tws: allSel.vento === "caso" ? (allSel.giorn === "mare" && allen.tws0 <= 8 ? allen.twsM : allen.tws0) : allSel.vento === "leggero" ? allen.twsL : +allSel.vento, giorn: allSel.giorn === "caso" ? undefined : allSel.giorn, scelto: allScelto(), v214: allSel.guida === "tutte" });
+    Object.assign(allen.regate[0], { tri: allSel.tri, giri: allSel.giri, tws: allSel.vento === "caso" ? (allSel.giorn === "mare" && allen.tws0 <= 8 ? allen.twsM : allen.tws0) : allSel.vento === "leggero" ? allen.twsL : +allSel.vento, giorn: allSel.giorn === "caso" ? undefined : allSel.giorn, scelto: allScelto(), v214: allSel.guida === "tutte", prot: allSel.prot === "si" });
     const best = progress.best[allKey(allSel.tri, allen.av.length + 1, allen.fio)], chiudi = () => $("torDlg").close();
     const righe = allScelte().map(([k, nome, a, b]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${[a, b].map((t, j) => `<button data-all="${k}" data-v="${j}" aria-pressed="${allSel[k] === !!j}">${t}</button>`).join("")}</div></div>`).join("")
-      + ALL_SCELTE2.map(([k, nome, L]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${L.map(([v, t]) => `<button data-all2="${k}" data-v="${v}" aria-pressed="${(k === "n" ? String(allNav() + 1) : allSel[k]) === v}"${allNo(k, v) ? ` disabled title="${k === "n" ? ALL_NO_N : ALL_NO}"` : ""}>${t}</button>`).join("")}</div></div>`).join("");
+      + ALL_SCELTE2.map(([k, nome, L]) => `<div class="all-riga"${k === "prot" ? ` title="${ALL_PROT}"` : ""}><span>${nome}</span><div class="seg">${L.map(([v, t]) => `<button data-all2="${k}" data-v="${v}" aria-pressed="${(k === "n" ? String(allNav() + 1) : allSel[k]) === v}"${allNo(k, v) ? ` disabled title="${k === "n" ? ALL_NO_N : ALL_NO}"` : ""}>${t}</button>`).join("")}</div></div>`).join("");
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">${allen.fio ? "Regata del Fiocco" : "Allenamento"}</h2><span></span></div>
-      <p>${allen.fio ? "Tutti con la barca a due. " : ""}Una regata sola, come quelle del torneo: stesso vento con raffiche e salti, vele che si tolgono il vento, stesse regole. Non entra in nessuna classifica.</p>${righe}
+      <p>${allen.fio ? "Tutti con la barca a due. " : ""}Una regata sola, come quelle del torneo: stesso vento, stesse regole. Non entra in nessuna classifica.</p>${righe}
       <p>Vento di ${allen.regate[0].tws} nodi${allSel.vento === "caso" ? ", sorteggiato" : ""}. Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.length > 5 ? allen.av.length + (allen.av.some(a => a.liv) ? ", " + allen.av.filter(a => a.liv === "esperti").length + " esperti e " + allen.av.filter(a => a.liv !== "esperti").length + " principianti" : "") + " (nomi e barche in «I rivali»)" /* 1.4.64: oltre 6 barche l'elenco non ci sta */ : allen.av.map((a, i) => avNomeBarca(allen, i) + (a.liv ? " (" + (a.liv === "esperti" ? "esperto" : "principiante") + ")" : "")).join(", ")}.${allen.av.some(a => a.liv) ? " Esperti e principianti escono a sorte, come in una flotta vera." : ""}${allen.fio && allen.av.length + 1 === N216 && allSel.guida === "tutte" ? " Semplificazione: a più di 30 metri da te, un rivale che frena per evitare un altro rallenta più in fretta di una barca vera." : "" /* voce 216: aiuto dichiarato */}</p>
-      <p class="tor-leg" id="allRec">${best ? "Il tuo record con questo percorso e queste barche: " + fmtTime(best) + "." : "Nessun record ancora con questo percorso e queste barche."} Un tempo con penalità sul punteggio${allScelto() ? ", o con vento, giornata o guida dei rivali scelti," : ""} non vale per il record.</p>
+      <p class="tor-leg" id="allRec">${best ? "Il tuo record con questo percorso e queste barche: " + fmtTime(best) + "." : "Nessun record ancora con questo percorso e queste barche."} Un tempo con penalità sul punteggio${allScelto() ? ", o con vento, giornata o guida dei rivali scelti o la protesta accesa," : ""} non vale per il record.</p>
       <div class="row"><button class="primary" id="allGo">Corri la regata</button><button id="allScegli">Scegli i rivali</button><button id="torRivali">I rivali</button><button id="allMenu">Chiudi</button></div>`;
     $("torBody").querySelectorAll("[data-all]").forEach(b => b.onclick = () => { const k = b.dataset.all, v = b.dataset.v === "1"; if (allSel[k] === v) return;
       allSel[k] = v; if (k === "sei" || k === "esp") allen = allNuovo(); allMostra(); $("torBody").querySelector(`[data-all="${k}"][data-v="${+v}"]`).focus(); });
@@ -2841,10 +2849,10 @@
     if (nuovo) progress.best[bk] = tot;
     R.recNuovo = nuovo && !!prev; if (!R.fiocco) progress.done.ra = true; saveProgress();
     $("rDone").hidden = false; $("hint").hidden = true;
-    $("rDoneText").textContent = me.dsq ? "Squalificato: non hai fatto i giri di penalità (regole 44.2 e 60.5)." + pt + " Il tempo non vale per il record."
+    $("rDoneText").textContent = me.dsq ? (me.dsqProt ? "Squalificato dalla giuria: avevi torto e non hai accettato la penalità (regola 60.5)." : "Squalificato: non hai fatto i giri di penalità (regole 44.2 e 60.5).") + pt + " Il tempo non vale per il record."
       : me.fin === null ? "Non sei arrivato entro la finestra d'arrivo." + pt
       : (1 + R.boats.filter(b => !b.me && b.fin !== null && !b.dsq && b.fin < me.fin).length) + "° su " + n + " in " + fmtTime(tot) + "." + (me.pp ? " Penalità sul punteggio: +" + fmtPt(me.pp) + "." : R.need ? " Giri di penalità fatti: " + R.need + "." : "") + pt
-        + (me.pp ? " Con una penalità sul punteggio il tempo non vale per il record." : scelto ? " Con vento, giornata o guida dei rivali scelti il tempo non vale per il record." : nuovo && prev ? " Nuovo record!" : prev ? " Record: " + fmtTime(prev) + "." : "");
+        + (me.pp ? " Con una penalità sul punteggio il tempo non vale per il record." : scelto ? " Con vento, giornata o guida dei rivali scelti o la protesta accesa il tempo non vale per il record." : nuovo && prev ? " Nuovo record!" : prev ? " Record: " + fmtTime(prev) + "." : "");
   }
 
   // ---- schede dei rivali (1.2.30, docs/PROPOSTA-SCHEDA-RIVALI.md): solo fatti dei risultati del torneo, memoria solo mostrata ----

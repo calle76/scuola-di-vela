@@ -68,3 +68,18 @@ Proteste fra rivali; incroci di regola 11 o alla boa (troppo dubbi senza contatt
 ## 7. Da decidere (Ale)
 
 Il via alla versione A: protesta su contatti e incroci del giocatore, prima solo nell'allenamento e spenta.
+
+## 8. Esito: 1.4.89 (27 dicembre 2026, via di Ale)
+
+**Cambiato rispetto alla proposta:** due tasti (P protesto, G accetto) uguali a ogni contatto: con uno solo il gioco avrebbe rivelato chi aveva torto. I contatti fra due rivali con colpa del giocatore restano all'arbitro automatico, per lo stesso motivo.
+
+| # | Esito |
+| --- | --- |
+| R1 | passa: 20 su 20 al cm (anche in Firefox) |
+| R2 | passa: 9 scene, 20 su 20. Il Caso 88 è solo «il gioco tace»: **non** è riconosciuto |
+| R3 | **prova debole.** 0 in più, ma gli incroci stretti veri sono 2 (21 e 27 dic, tutti e due trovati): ne volevamo almeno 5. In 240 regate col pilota nessuno. **Definizione cambiata dopo aver visto i risultati:** se il rivale vira non si conta (2 casi: 17 nov, seme 7445); prima il gioco ne taceva 2 che lo strumento contava |
+| R4 | 0 ingiuste, ma su 2 casi soli; il revisore ne aveva costruite 3, corrette |
+| R5 | passa: 497 contatti in 240 regate (245 prima delle correzioni, 252 dopo), tutti chiusi, nessuna squalifica sbagliata |
+| R6 | passa: 0 px, Chromium e Firefox |
+
+**Revisione indipendente:** 7 difetti, corretti tutti tranne uno piccolo (con giri non fatti e giuria insieme, il testo finale cita solo la giuria; l'elenco ha tutte e due). Restano dubbi: il rivale che ha torto si allontana subito, e chi conosce il gioco potrebbe capirlo.
