@@ -1,13 +1,37 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 7b2a449..604f44b 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.91 — La colonna di destra stretta in regata (voce 198, 27 dicembre 2026)
++
++Descritta da Ale, bozze approvate lo stesso giorno (`PROPOSTA-VOCE-198.md`). In regata e in navigazione libera la colonna passa da 390 a **260 punti** e il mare da 970 a **1100** (a 1360x650). Nelle lezioni, nelle prove e nella rotta ottimale resta larga; sotto gli 860 punti di finestra la pagina è quella di prima.
++
++- **Classifica corta:** solo cognomi, i primi tre e poi tu con i tre davanti e i tre dietro, coi distacchi in secondi; al massimo dieci righe.
++- **Contatti:** in acqua si legge solo di chi è la colpa; la spiegazione resta nell'elenco di fine regata. Le penalità dicono sempre quanti giri e come si fanno.
++- **Consigli accorciati** (richiesta di Ale): al massimo due righe. La frase intera resta nel file della registrazione.
++- **Barre più corte**, numeri senza parole («kn», «sin.», «dr.»). La barra del fiocco tiene «cazzata / lascata», perché il fiocco non ha lezioni.
++- **La barca non cambia:** 6 regate su 6 identiche alla versione di prima.
++- **Collaudo nuovo** `collaudo_colonna_stretta.py` (P1-P6). Una revisione separata ha trovato la pagina rotta sotto gli 860 punti, quattro casi di testo che usciva e consigli accorciati male: corretti.
++- **Trovato per strada, non di questa versione:** nella moviola il controllo del tasto ↑ (V5 di `collaudo_moviola.py`) è rosso almeno dalla 1.4.88.
++
+ ## 1.4.90 — Il diario della carriera, solo nella versione di prova (voce 141, 27 dicembre 2026)
+ 
+ Primo dei tre pezzi dell'inverno di prova (`PROPOSTA-INVERNO-DI-PROVA.md`). **Non si vede niente:** serve alle storie e al finale, che verranno dopo. Senza `?prova` il gioco e i salvataggi sono quelli della 1.4.89.
 diff --git a/index.html b/index.html
-index 8983d7d..754a3de 100644
+index c9241e5..e53201d 100644
 --- a/index.html
 +++ b/index.html
-@@ -87,6 +87,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
+@@ -87,6 +87,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
  
  /* ---- gioco ---- */
  .layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;height:100vh;height:100dvh}
 +/* 1.4.91 (voce 198, docs/PROPOSTA-VOCE-198.md): in regata e in navigazione libera la colonna di destra e' larga 260 px invece di 390 (la classe la mette colonna() in js/gioco.js); classifica corta e frase corta dei contatti (clsCorta e contattoCorto in js/regate.js) */
 +.cls{display:none}
++@media (min-width:861px){ /* sotto, la colonna va sotto il mare come nelle lezioni */
 +.layout.stretto{grid-template-columns:minmax(0,1fr) 260px} .stretto .panel{padding-left:12px;padding-right:12px}
 +.stretto #standings,.stretto #rRule{display:none} .stretto .cls{display:block;list-style:none;margin:0;padding:0;font-size:.94rem;line-height:1.3}
 +.cls li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:5px;padding:1px 4px;border-radius:4px;white-space:nowrap} .cls i{font-style:normal;color:var(--ink-soft);text-align:right} .cls b{overflow:hidden;text-overflow:ellipsis} .cls span{color:var(--ink-soft);font-size:.88rem} .cls em{font-style:normal;font-weight:600;font-size:.8rem;color:var(--warn)}
@@ -16,12 +40,14 @@ index 8983d7d..754a3de 100644
 +.stretto .instr{grid-template-columns:1fr 1fr;gap:3px 8px} .stretto .instr b{font-size:1.02rem} .stretto .instr span{font-size:.74rem}
 +.stretto .hint{font-size:.88rem;line-height:1.2;padding:4px 8px;min-height:calc(2.4em + 8px)}
 +.stretto .ctl{display:grid;grid-template-columns:52px minmax(0,1fr) 66px;align-items:center;gap:6px} .stretto .ctl[hidden]{display:none} .stretto .ctl label{display:contents} .stretto .ctl label span{grid-column:1;grid-row:1;font-size:0} .stretto .ctl label span::before{content:attr(data-b);font-size:.9rem} .stretto .ctl label b{grid-column:3;grid-row:1;text-align:right;font-size:.82rem;white-space:nowrap}
-+.stretto .ctl input[type=range]{grid-column:2;grid-row:1;height:18px;min-width:0} .stretto .ctl + .ctl{margin-top:2px} .stretto .ends,.stretto .keys{display:none!important}
++.stretto .ctl input[type=range]{grid-column:2;grid-row:1;height:18px;min-width:0} .stretto .ctl + .ctl{margin-top:2px} .stretto .ends,.stretto .keys{display:none!important} .stretto .panel #ctlJib .ends{display:flex!important;grid-column:2;grid-row:2;font-size:.7rem;line-height:1;margin-top:-7px} /* il fiocco non ha lezioni: si deve leggere da che parte e' cazzato (1.4.49) */
 +.stretto .panel .row{gap:5px} .stretto .panel .row button{padding:3px 6px;font-size:.84rem} .stretto .topbar .where{font-size:.88rem}
++.stretto .panel:has(#rDone:not([hidden])) #direct{display:none} /* a regata finita (moviola) le barre non servono */
++}
  .layout.largo{grid-template-columns:minmax(0,1fr)} .layout.largo > .panel{display:none} /* 1.2.32: rotta ottimale con la mappa larga */
  .layout.largo .movBar #movTit,.layout.largo .movBar .movKeys{display:none} .layout.largo .overlay.movBar{width:max-content;max-width:94%;padding:8px 14px} .layout.largo .movBar .finBtns{flex-wrap:nowrap} .layout.largo .movBar .finBtns button{white-space:nowrap} /* 1.2.41: con B anche il commento e la riga dei tasti si tolgono, i pulsanti su una riga: la mappa prende quasi tutta l'altezza (Ale, 15 nov 2026) */
  .stage{position:relative;background:var(--sea-a);min-height:0}
-@@ -432,16 +444,17 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
+@@ -432,16 +447,17 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
        <div class="row"><button class="primary" id="mNext">Prosegui</button></div>
      </section>
  
@@ -41,7 +67,7 @@ index 8983d7d..754a3de 100644
  
      <section class="card" id="free" hidden>
        <h2>Navigazione libera</h2>
-@@ -469,17 +482,17 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
+@@ -469,17 +485,17 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
  
      <div id="direct">
        <section class="ctl" id="ctlTiller">
@@ -63,36 +89,37 @@ index 8983d7d..754a3de 100644
          <div class="ends"><span>cazzata</span><span>lascata</span></div>
        </section>
 diff --git a/js/disegno.js b/js/disegno.js
-index f2ecb48..63a498c 100644
+index f2ecb48..f4488b8 100644
 --- a/js/disegno.js
 +++ b/js/disegno.js
-@@ -27,13 +27,13 @@
+@@ -27,13 +27,14 @@
      $("iHeel").textContent = S.capsized ? "scuffia" : Math.round(Math.abs(S.heel)) + "°";
      $("iLee").textContent = Math.abs(info.leeway || 0).toFixed(0) + "°";
      const t = ctl.tiller;
 -    $("vTil").textContent = Math.abs(t) < 0.03 ? "al centro" : (t < 0 ? "a sinistra " : "a dritta ") + Math.round(Math.abs(t) * 100) + "%";
 -    $("vSh").textContent = "boma a " + Math.round(S.boom) + "°";
-+    $("vTil").textContent = Math.abs(t) < 0.03 ? colStretta ? "centro" : "al centro" : (colStretta ? (t < 0 ? "sin. " : "dr. ") : t < 0 ? "a sinistra " : "a dritta ") + Math.round(Math.abs(t) * 100) + "%";
-+    $("vSh").textContent = (colStretta ? "" : "boma a ") + Math.round(S.boom) + "°";
++    const tp = Math.round(Math.abs(t) * 100) + "%"; Math.abs(t) < 0.03 ? doppio("vTil", "al centro", "centro") : doppio("vTil", (t < 0 ? "a sinistra " : "a dritta ") + tp, (t < 0 ? "sin. " : "dr. ") + tp);
++    doppio("vSh", "boma a " + Math.round(S.boom) + "°", Math.round(S.boom) + "°");
      if (!dragTiller) $("tiller").value = Math.round(ctl.tiller * 100);
      $("sheet").value = Math.round(ctl.sheet * 100);
      $("ctlJib").hidden = !S.fiocco; /* 1.4.49 (Ale, 19 dic): la barra del fiocco, solo con la barca a due */
      if (S.fiocco){ $("jib").value = Math.round(ctl.jib * 100);
 -      $("vJib").textContent = S.farfallaOn ? "a farfalla" : S.collo && !S.capsized ? "a collo" : (S.fioccoAuto ? "automatico" : "a mano") + (S.jibAng === undefined ? "" : " · " + Math.round(S.jibAng) + "°"); }
-+      $("vJib").textContent = S.farfallaOn ? "a farfalla" : S.collo && !S.capsized ? "a collo" : (S.fioccoAuto ? (colStretta ? "auto" : "automatico") : (colStretta ? "" : "a mano")) + (S.jibAng === undefined ? "" : (colStretta ? " " : " · ") + Math.round(S.jibAng) + "°"); }
++      const jg = S.jibAng === undefined ? "" : Math.round(S.jibAng) + "°", js = S.farfallaOn ? "a farfalla" : S.collo && !S.capsized ? "a collo" : "";
++      doppio("vJib", js || (S.fioccoAuto ? "automatico" : "a mano") + (jg && " · " + jg), js.replace("a f", "f") || (S.fioccoAuto ? "auto " : "") + (jg || "a mano")); }
      /* lezione 6, «La scuffia»: niente raddrizzamento finché non si passa al passo dopo. 1.3.39 (Ale, 22 nov: scuffia sulla linea d'arrivo, il riquadro restava sopra il resoconto): a regata finita per il giocatore non serve */
      const noRight = !!(st && st.noRight) || !!(mode === "race" && R && R.boats[0] && (R.boats[0].fin !== null || R.boats[0].dnf));
      $("rightBtn").hidden = !S.capsized || S.righting > 0 || noRight;
-@@ -108,7 +108,7 @@
+@@ -108,7 +109,7 @@
      // 1.0.2: a passo completato il suggerimento ripete quello che dice il testo di fine passo, e a 1360x650 il pannello non ci sta:
      // si nasconde, tranne se la barca è rovesciata, sbanda oltre 25° o arretra, o se il passo ha i pulsanti Cazza e Lasca (spostarli sotto il puntatore è il difetto della 0.18.1)
      if (mode === "lesson" && stepDone && !(st.sem && st.sem.length) && !S.capsized && S.heel <= 25 && !back) $("hint").hidden = true;
 -    $("hint").className = "hint " + cls; $("hint").textContent = msg;
-+    $("hint").className = "hint " + cls; $("hint").textContent = colStretta ? consiglioCorto(msg) : msg;
++    $("hint").className = "hint " + cls; doppio("hint", msg, consiglioCorto(msg));
      if (mode === "race") racePanel();
      if (mode === "mission" || mode === "race") regShow($("stErr"), mode === "race");
      if (mode === "lesson"){ $("lErr").hidden = !!st.pause; regShow($("lErr")); }
-@@ -131,6 +131,39 @@
+@@ -131,6 +132,41 @@
    }
    readColors();
    try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors); } catch(e){}
@@ -102,9 +129,9 @@ index f2ecb48..63a498c 100644
 +    "I filetti sono dritti, ma cazzando un po' vai più veloce.": "Cazza un po': vai più veloce.",
 +    "I filetti sono dritti, ma lascando un po' vai più veloce.": "Lasca un po': vai più veloce.",
 +    "I filetti sono dritti, ma cazzando un po' la randa vai più veloce.": "Cazza un po' la randa: vai più veloce.",
-+    "Vento da dietro: la vela è già tutta aperta. In poppa i filetti non servono.": "Vento da dietro: vela tutta aperta.",
++    "Vento da dietro: la vela è già tutta aperta. In poppa i filetti non servono.": "Vento da dietro: la vela è già tutta aperta.",
 +    "Stringi troppo il vento: poggia un po' e vai più veloce.": "Stringi troppo: poggia un po' e vai più veloce.",
-+    "Sei «by the lee»: non cazzare. Per strambare: orza, cazza (boma sotto 45°), poi poggia.": "«By the lee»: orza prima di cazzare, poi poggia per strambare.",
++    "Sei «by the lee»: non cazzare. Per strambare: orza, cazza (boma sotto 45°), poi poggia.": "«By the lee»: non cazzare. Per strambare prima orza.",
 +    "Vela tutta aperta: puoi andare 15° oltre la poppa. Per strambare: boma sotto 45°, poi poggia.": "Vela tutta aperta. Per strambare: boma sotto 45°, poi poggia.",
 +    "In poppa lasca tutto: puoi scendere un po' oltre. Per strambare: cazza (boma sotto 45°), poi poggia.": "In poppa lasca tutto. Per strambare: boma sotto 45°, poi poggia.",
 +    "Hai scuffiato strambando a vela aperta: il boma è passato di colpo. Premi Raddrizza (o A).": "Scuffia: strambata a vela aperta. Premi Raddrizza (o A).",
@@ -113,9 +140,9 @@ index f2ecb48..63a498c 100644
 +    "Sbandi troppo e la vela è già tutta lasca: prova a orzare un poco.": "Sbandi troppo, vela già lasca: orza un poco.",
 +    "Sbandi troppo e la vela è già tutta lasca: poggia un poco.": "Sbandi troppo, vela già lasca: poggia un poco.",
 +    "La barca sbanda verso di te: il vento è calato. Cazza un po' o poggia.": "Il vento è calato: cazza un po' o poggia.",
-+    "All'indietro la barra funziona al contrario: spostala verso il boma, poi centrala e cazza.": "Vai all'indietro: barra verso il boma, poi centrala e cazza.",
-+    "Stai andando all'indietro, ma la prua è fuori dall'angolo morto: centra la barra e cazza.": "Vai all'indietro: centra la barra e cazza.",
-+    "Ora vai avanti piano: barra al centro, cazza e lascia prendere velocità.": "Vai avanti piano: barra al centro e cazza.",
++    "All'indietro la barra funziona al contrario: spostala verso il boma, poi centrala e cazza.": "Arretri: barra verso il boma, poi centrala e cazza.",
++    "Stai andando all'indietro, ma la prua è fuori dall'angolo morto: centra la barra e cazza.": "Arretri: centra la barra e cazza.",
++    "Ora vai avanti piano: barra al centro, cazza e lascia prendere velocità.": "Ora avanzi piano: barra al centro e cazza.",
 +    "Raffica in arrivo: sfruttala per accelerare. Se sbandi troppo, lasca o orza un poco.": "Raffica in arrivo. Se sbandi troppo, lasca o orza un poco.",
 +    "Raffica in arrivo: sfruttala per accelerare. Se sbandi troppo, poggia e lasca un poco.": "Raffica in arrivo. Se sbandi troppo, poggia e lasca un poco.",
 +    "Raffica in arrivo: sfruttala per accelerare. Se poggi troppo rischi la strambata.": "Raffica in arrivo. Se poggi troppo rischi la strambata.",
@@ -129,18 +156,20 @@ index f2ecb48..63a498c 100644
 +    "Il fiocco va bene. Il filetto della randa è sparito dietro la vela: lascala.": "Il filetto della randa è sparito: lascala."
 +  };
 +  const consiglioCorto = m => CONS_CORTI[m] || m;
++  /* nella colonna stretta si vede il testo corto; quello intero resta in dataset.intero per il registratore e i collaudi */
++  function doppio(id, lungo, corto){ const e = $(id); e.textContent = colStretta ? corto : lungo; e.dataset.intero = lungo; }
    function resize(){ const r = canvas.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
    addEventListener("resize", resize);
    const hash = (i, j, k) => { let n = i * 374761393 + j * 668265263 + k * 2147483647; n = (n ^ (n >> 13)) * 1274126177; return ((n ^ (n >> 16)) >>> 0) / 4294967295; };
 diff --git a/js/gioco.js b/js/gioco.js
-index b494e5e..b367c29 100644
+index e958d77..b951657 100644
 --- a/js/gioco.js
 +++ b/js/gioco.js
 @@ -14,7 +14,7 @@
    let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
    let allowSem = [], allowTiller = false, allowSheet = false;
    const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
--  const VERSIONE = "1.4.89"; // sola fonte: menu, mare e registratore la leggono da qui
+-  const VERSIONE = "1.4.90"; // sola fonte: menu, mare e registratore la leggono da qui
 +  const VERSIONE = "1.4.91"; // sola fonte: menu, mare e registratore la leggono da qui
  
    function freshState(x, y, h, sheet){
@@ -151,35 +180,57 @@ index b494e5e..b367c29 100644
    const centerNote = () => opt.autoCenterComp ? "" : " La barra resta dove la lasci: la riporta al centro la barra spaziatrice (si può cambiare nelle impostazioni, pulsante ⚙).";
 +  /* 1.4.91 (voce 198): la colonna di destra stretta in regata e in navigazione libera; larga nelle lezioni, nelle prove e con la rotta ottimale aperta, che hanno testi lunghi */
 +  let colStretta = false;
-+  function colonna(on){ if (on === colStretta) return; colStretta = on; $("game").classList.toggle("stretto", on); dispatchEvent(new Event("resize")); }
++  function colonna(on){ if (on === colStretta) return; colStretta = on; $("game").classList.toggle("stretto", on); resize(); }
    function showCards(which){
 +    colonna(which === "race" || which === "free");
      $("autoCenter").checked = opt[centerKey()];
      $("lesson").hidden = which !== "lesson"; $("mission").hidden = which !== "mission"; $("free").hidden = which !== "free"; $("race").hidden = which !== "race";
      $("done").hidden = true; $("mRow").hidden = which !== "mission"; $("freeOpts").hidden = which !== "free";
 diff --git a/js/regate.js b/js/regate.js
-index 129d401..ef84371 100644
+index 17feed1..a67210d 100644
 --- a/js/regate.js
 +++ b/js/regate.js
-@@ -2041,7 +2041,7 @@
+@@ -1683,7 +1683,9 @@
+   const GIRO_GRADI = 360, GIRO_VERSO = 20, GIRO_SOSTA = 8, GIRO_AVANZA = 20, GIRO_INIZIO = 120; // ipotesi nostre: isteresi del verso (disturbo delle onde), secondi senza girare dopo i quali il giro
+     // riparte (1.2.16, sopra la sosta di 6-7 s del giro piantato di Ale), gradi da girare in GIRO_SOSTA s perché la prua «avanzi» (20: con 5 la barca a barra al centro, che scivola di 0,5-2°/s, sembrava girare; cambiato dopo la prima misura, Ale 8 nov), ripiego per giro non fatto degli avversari, gradi da cui si sta scontando (regola 21.2, 1.0.66)
+   function giroVia(G = R){ const S = G.boats[0].S; G.giro = { h: S.h, v: 0, cum: 0, pk: 0, anc: 0, tA: G.t, tk: S.tacks, gy: S.gybesC + S.gybesV }; }
+-  function giriMsg(G = R){ const m = G.need - G.done; G.lastRule = m <= 0 ? "Penalità scontata: i giri sono fatti." : "Penalità: " + (m === 1 ? "ti manca un giro" : "devi fare " + m + " giri") + ", nello stesso verso, ciascuno con una virata e una strambata, senza fermarti."; }
++  const giriCorti = m => (m === 1 ? "un giro" : m + " giri") + " (virata + strambata)"; /* 1.4.91: per la colonna stretta */
++  const corta = testo => { R.lastCorta = { per: R.lastRule, testo }; };
++  function giriMsg(G = R){ const m = G.need - G.done; G.lastRule = m <= 0 ? "Penalità scontata: i giri sono fatti." : "Penalità: " + (m === 1 ? "ti manca un giro" : "devi fare " + m + " giri") + ", nello stesso verso, ciascuno con una virata e una strambata, senza fermarti."; if (G === R) corta(m <= 0 ? "Penalità scontata." : "Penalità: " + giriCorti(m)); }
+   function giriDebito(n, G = R){ G.need += n === undefined ? 2 : n; giroVia(G); giriMsg(G); } // il giro riparte a ogni colpa: i giri contano dopo l'infrazione, non prima
+   function giriPenalita(G = R){ // 1.3.2: G è lo stato dei giri, R nelle regate, quello della prova dei giri nelle prove (gioco.js)
+     const me = G.boats[0], S = me.S, g = G.giro;
+@@ -1863,7 +1865,7 @@
+         const nome = key === "pin" ? "la boa dello spillo" : key === "cb" ? "la barca del comitato" : "la boa";
+         R.rqMotivo = "toccata " + nome;
+         R.penList.push("Tu, hai toccato " + nome + ": un giro di penalità (regola 31).");
+-        R.lastRule = "Hai toccato " + nome + " (regola 31): un giro di penalità, con una virata e una strambata. " + (R.need - R.done === 1 ? "Ti manca un giro." : "Ti mancano " + (R.need - R.done) + " giri.");
++        R.lastRule = "Hai toccato " + nome + " (regola 31): un giro di penalità, con una virata e una strambata. " + (R.need - R.done === 1 ? "Ti manca un giro." : "Ti mancano " + (R.need - R.done) + " giri."); corta("Boa toccata: " + giriCorti(R.need - R.done));
+         toast("Hai toccato " + nome + "! Un giro di penalità");
+         rivMark("Boa toccata a " + rivTempo(R.t) + ". " + R.penList[R.penList.length - 1], true);
+       }
+@@ -2041,7 +2043,7 @@
        if (!A.me && !B.me && !guilty.me) toast("Contatto fra " + A.name + " e " + B.name + ": penalità " + (FLEET_LOOK.some(l => l.name === guilty.name) ? "alla " : "a ") + guilty.name); // 1.2.38: «alla Pietro Gallo» dalla 1.2.33
        if (!A.me && !B.me && guilty.me){ regAdd("contactsPen"); R.rqMotivo = "contatto fra " + laN(A) + " e " + laN(B); /* 140 C: il giocatore e' la terza barca che ha costretto */
          const pz = R.punti ? "+" + penPt() : R.giri ? "due giri" : "+15 s"; toast("Contatto fra " + A.name + " e " + B.name + ": penalità a te, " + pz);
 -        R.lastRule = "Contatto fra " + A.name + " e " + B.name + ": tu " + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri ? ". Penalità: due giri nello stesso verso." : ". Penalità di 15 secondi."); }
-+        R.lastRule = "Contatto fra " + A.name + " e " + B.name + ": tu " + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri ? ". Penalità: due giri nello stesso verso." : ". Penalità di 15 secondi."); contattoCorto(guilty); }
++        R.lastRule = "Contatto fra " + A.name + " e " + B.name + ": tu " + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri ? ". Penalità: due giri nello stesso verso." : ". Penalità di 15 secondi."); contattoCorto(guilty, "Contatto fra altre due"); }
        if (A.me || B.me){
          regAdd("contacts"); if (guilty.me) regAdd("contactsPen");
          const other = A.me ? B : A;
-@@ -2050,7 +2050,7 @@
+@@ -2050,8 +2052,8 @@
            if (guilty.me) R.rqMotivo = "contatto con " + laN(other); // 1.2.35: con i nomi diceva «con la Lucia Pavan»
            const pz = R.punti ? "+" + penPt() : R.giri ? "due giri" : "+15 s";
            toast(esame ? "Verdetto: " + (guilty.me ? "penalità a te, " + pz : "penalità a " + guilty.name) : guilty.me ? "Contatto! Penalità " + pz : "Contatto: penalità a " + guilty.name); /* 1.4.0: other.name era il colpevole solo con due barche */
 -          R.lastRule = (guilty.me ? "Contatto con " + other.name + ": tu " : "Contatto: " + guilty.name + " ") + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri && guilty.me ? ". Penalità: due giri nello stesso verso, ciascuno con una virata e una strambata." : R.giri ? ". Penalità alla " + guilty.name + ": due giri." : ". Penalità di 15 secondi."); };
+-        if (esame){ toast("Contatto con " + other.name + ": la giuria esamina…"); R.lastRule = "Contatto con " + other.name + ": la giuria rivede gli ultimi secondi."; R.esameFino = R.t + T_GIURIA; (R.esami = R.esami || []).push({ t: R.t + T_GIURIA, f: verdetto }); }
 +          R.lastRule = (guilty.me ? "Contatto con " + other.name + ": tu " : "Contatto: " + guilty.name + " ") + why + (R.punti ? ". Penalità di " + penPt() + " sul punteggio della regata." : R.giri && guilty.me ? ". Penalità: due giri nello stesso verso, ciascuno con una virata e una strambata." : R.giri ? ". Penalità alla " + guilty.name + ": due giri." : ". Penalità di 15 secondi."); contattoCorto(guilty); };
-         if (esame){ toast("Contatto con " + other.name + ": la giuria esamina…"); R.lastRule = "Contatto con " + other.name + ": la giuria rivede gli ultimi secondi."; R.esameFino = R.t + T_GIURIA; (R.esami = R.esami || []).push({ t: R.t + T_GIURIA, f: verdetto }); }
++        if (esame){ toast("Contatto con " + other.name + ": la giuria esamina…"); R.lastRule = "Contatto con " + other.name + ": la giuria rivede gli ultimi secondi."; corta("Contatto: la giuria esamina"); R.esameFino = R.t + T_GIURIA; (R.esami = R.esami || []).push({ t: R.t + T_GIURIA, f: verdetto }); }
          else verdetto();
        }
-@@ -2412,10 +2412,29 @@
+     }
+@@ -2412,10 +2414,29 @@
      const rank = ranking();
      const gap = b => { const s = distacco(b); if (s === null) return ""; const r = Math.round(s); return " · " + (r > 0 ? r + " s avanti" : r < 0 ? -r + " s dietro" : "alla pari"); }; // 1.0.33; 1.0.54: in parole invece del segno (check di Ale)
      $("standings").innerHTML = rank.map(b => `<li class="${b.me ? "me" : ""}"><b>${escH(b.name)}</b> <span>${legName(b)}${b.pen ? " · " + b.pen / 15 + " penalità (+" + b.pen + " s)" : ""}${b.pp ? " · " + b.pp + " penalità (+" + b.pp + " pt)" : ""}${gap(b)}</span></li>`).join("");
@@ -206,15 +257,28 @@ index 129d401..ef84371 100644
 +    const c = R.lastCorta && R.lastCorta.per === R.lastRule ? R.lastCorta.testo : R.lastRule || ""; $("rCorta").hidden = !c; $("rCorta").textContent = c;
 +  }
 +  /* dei contatti si dice solo chi ha colpa: il perche' arriva a fine regata (penList) */
-+  function contattoCorto(g){ const c = clsNome(g.name); R.lastCorta = { per: R.lastRule, testo: "Contatto: colpa " + (g.me ? "tua" : (FLEET_LOOK.some(l => l.name === g.name) ? "della " : "di ") + c) }; }
++  function contattoCorto(g, cosa = "Contatto"){ const c = clsNome(g.name); corta(cosa + ": colpa " + (g.me ? "tua" : (FLEET_LOOK.some(l => l.name === g.name) ? "della " : "di ") + c) + (g.me && R.giri ? ", " + giriCorti(2) : "")); }
    // 1.2.41: una riga che non sta in una riga (nome intero del rivale, arrivo, penalità e distacco) scende di uno, due o (1.3.58) tre gradini di carattere invece di andare a capo (scelta di Ale, 15 nov 2026; collaudo_distacchi_testo D3)
    function stringi(ol){
      if (ol.hidden || !ol.offsetParent) return;
+diff --git a/js/registratore.js b/js/registratore.js
+index 5208fd8..eef95bb 100644
+--- a/js/registratore.js
++++ b/js/registratore.js
+@@ -25,7 +25,7 @@
+     : mode === "race" ? "regata «" + $("rTitle").textContent + "»" : mode === "free" ? "navigazione libera" : "menu";
+   const sesKeys = () => [...keys, ...semHeld].filter(k => SES_KEY[k]);
+   const sesDlg = () => ({ impostazioni: $("setDlg").open, glossario: $("gloss").open, quiz: $("quiz").open, istruzioni: briefing });
+-  const sesHint = () => mode !== "menu" && !$("hint").hidden && $("hint").textContent !== "—" ? $("hint").textContent : "";
++  const sesHint = () => mode !== "menu" && !$("hint").hidden && $("hint").textContent !== "—" ? $("hint").dataset.intero || $("hint").textContent : "";
+   function sesBase(){ // fotografa lo stato attuale, senza eventi
+     const L = ses.L = { mode: null, S, step: null, done: stepDone, sim: simTime, reg, regV: Object.assign({}, reg), toast: S && S.toast, keys: sesKeys(), dlg: sesDlg(),
+       set: sesSet(), hint: "", cand: "", candT: 0, rule: "", err: "", leg: null, fin: S && S.finished, cap: S && S.capsized, righting: S && S.righting };
 diff --git a/js/rotta.js b/js/rotta.js
-index 0ec912e..20c34bf 100644
+index b293be9..8245e9c 100644
 --- a/js/rotta.js
 +++ b/js/rotta.js
-@@ -570,7 +570,7 @@
+@@ -571,7 +571,7 @@
      if (rot.res.ass === undefined){ if (rot.largo) rotLargo(false); /* la percentuale sta nella colonna */ rotAssChiedi(); }
    }
    function rotPannello(on){ /* apre e chiude la colonna della rotta; chiusa, quella del gioco torna com'era */
@@ -223,12 +287,159 @@ index 0ec912e..20c34bf 100644
      if (on){ rot.tratto = -1; rot.vis = { tu: true, ott: true, ass: false, fili: false, lay: false }; rotScheda("ott"); }
    }
    function rotScheda(k){ rot.vista = k; rot.vis.ott = k === "ott"; rot.vis.ass = k === "ass";
+diff --git a/tests/collaudo_filetti_fiocco.py b/tests/collaudo_filetti_fiocco.py
+index 86337b0..d44332e 100644
+--- a/tests/collaudo_filetti_fiocco.py
++++ b/tests/collaudo_filetti_fiocco.py
+@@ -23,16 +23,16 @@ MISURA = """o => { const r = { n: 0, st: {}, vista: 0, alpha: 0, scuffia: false,
+   r.scuffia = !naviga(o, () => { window.__n = []; drawBoat(); const f = geo.fil, j = __n.filter(a => a[6] !== FILETTI.colore), v = __n.filter(a => a[6] === FILETTI.colore); window.__n = null;
+     const bs = S.dispBoom >= 0 ? 1 : -1, mosso = { ok: [], wind: [-bs], lee: [bs], flog: [-1, 1] }[f.fiocco]; /* quali lati devono agitarsi: rosso -1, verde 1 */
+     const giusti = f.fiocco === "dietro" ? j.length === 0 : j.length === 2 && j.every(a => a[6] === colors[a[9] < 0 ? "tt-port" : "tt-stbd"] && a[2] > -2.1 && a[2] < -1 && (a[7] > 0) === mosso.includes(a[9]) && Math.sign(a[8]) === (mosso.includes(a[9]) ? -a[9] : 0));
+-    r.dis += giusti && v.length === (f.vista ? 1 : 0) && v.every(a => a[2] > -0.9); for (const a of v){ r.nv++; r.lont = Math.max(r.lont, Math.hypot(a[1] - geo.ex, a[2] - geo.ey) / Math.hypot(geo.ex, geo.ey - geo.mastY)); } if (o.testi){ panel(); const m = document.getElementById("hint").textContent; r.cambi += ult !== null && m !== ult; ult = m; } r.n++; { const k = f.fiocco === "wind" && S.fioccoAuto && Math.abs(S.heel) > 12 ? "lascato" : f.fiocco; r.st[k] = (r.st[k] || 0) + 1; } r.vista += f.vista; r.alpha += info.alpha; });
++    r.dis += giusti && v.length === (f.vista ? 1 : 0) && v.every(a => a[2] > -0.9); for (const a of v){ r.nv++; r.lont = Math.max(r.lont, Math.hypot(a[1] - geo.ex, a[2] - geo.ey) / Math.hypot(geo.ex, geo.ey - geo.mastY)); } if (o.testi){ panel(); const m = (document.getElementById("hint").dataset.intero || document.getElementById("hint").textContent); r.cambi += ult !== null && m !== ult; ult = m; } r.n++; { const k = f.fiocco === "wind" && S.fioccoAuto && Math.abs(S.heel) > 12 ? "lascato" : f.fiocco; r.st[k] = (r.st[k] || 0) + 1; } r.vista += f.vista; r.alpha += info.alpha; });
+   if (o.senza) filettiVela = __fv;
+-  r.alpha /= r.n || 1; r.vista /= r.n || 1; r.jib = ctl.jib; r.auto = S.fioccoAuto; panel(); r.msg = document.getElementById("hint").textContent; const p = document.querySelector(".panel"); r.ecc = p.scrollHeight - p.clientHeight; return r; }"""
++  r.alpha /= r.n || 1; r.vista /= r.n || 1; r.jib = ctl.jib; r.auto = S.fioccoAuto; panel(); r.msg = (document.getElementById("hint").dataset.intero || document.getElementById("hint").textContent); const p = document.querySelector(".panel"); r.ecc = p.scrollHeight - p.clientHeight; return r; }"""
+ VIOLA = """o => { const c = document.getElementById("c"), g = c.getContext("2d"), out = []; naviga(o, () => { if (out.length >= 60) return; zoomQ = 4; /* colore: FILETTI.colore */ draw(1 / 60); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;
+   for (let i = 0; i < d.length; i += 4) if (d[i] > 190 && d[i + 1] < 70 && d[i + 2] > 130 && d[i + 2] < 190) n++; out.push([geo.fil.vista, n]); }); return out; }"""
+ FOTO = """async ([deriva, n]) => { if (typeof stringeTroppo === "function"){ windTesto = () => card(env.twd) + " (" + deg3(env.twd) + "), " + (env.tws * KN).toFixed(0) + " nodi"; } /* 1.4.63: il vento istantaneo, voluto, tolto per il confronto */ const c = document.getElementById("c"), out = []; let k = 0; for (const kn of [6, 12]) for (const twa of [30, 45, 90, 140]) for (const sheet of [0, .4, 1]){ k = 0;
+-  naviga({ deriva, kn, twa, sheet, seme: 7 }, () => { if (k++ % 100 === 0){ draw(1 / 60); panel(); out.push(c.toDataURL() + document.getElementById("hint").textContent); } }); } const h = []; for (const u of out){ let x = 5381; for (let i = 0; i < u.length; i++) x = (x * 33 ^ u.charCodeAt(i)) >>> 0; h.push(x + ":" + u.length); } return h; }"""
++  naviga({ deriva, kn, twa, sheet, seme: 7 }, () => { if (k++ % 100 === 0){ draw(1 / 60); panel(); out.push(c.toDataURL() + (document.getElementById("hint").dataset.intero || document.getElementById("hint").textContent)); } }); } const h = []; for (const u of out){ let x = 5381; for (let i = 0; i < u.length; i++) x = (x * 33 ^ u.charCodeAt(i)) >>> 0; h.push(x + ":" + u.length); } return h; }"""
+ DERIVA = """o => { const r = { n: 0, ok: 0, cambi: 0 }, c = CanvasRenderingContext2D.prototype, mt = c.moveTo, lt = c.lineTo, sk = c.stroke, rosso = colors["tt-port"], verde = colors["tt-stbd"]; let p = [], ult = null, L = [];
+   const prova = (S0 => document.createElement("canvas").getContext("2d"))(); const norm = x => { prova.strokeStyle = x; return prova.strokeStyle; }, R = norm(rosso), V = norm(verde);
+-  naviga({ ...o, deriva: true }, () => { r.n++; if (o.testi){ panel(); const m = document.getElementById("hint").textContent; r.cambi += ult !== null && m !== ult; ult = m; return; }
++  naviga({ ...o, deriva: true }, () => { r.n++; if (o.testi){ panel(); const m = (document.getElementById("hint").dataset.intero || document.getElementById("hint").textContent); r.cambi += ult !== null && m !== ult; ult = m; return; }
+     L = []; c.moveTo = function(x, y){ p = [[x, y]]; return mt.call(this, x, y); }; c.lineTo = function(x, y){ p.push([x, y]); return lt.call(this, x, y); }; c.stroke = function(){ if (p.length === 7 && (this.strokeStyle === R || this.strokeStyle === V)) L.push([this.strokeStyle === R ? -1 : 1, p]); return sk.call(this); };
+     try { drawBoat(); } finally { c.moveTo = mt; c.lineTo = lt; c.stroke = sk; }
+     /* quanto la punta si scosta di lato rispetto all'altro filetto, che e' dritto: positivo = verso l'esterno della vela (dal lato del filetto) */
+@@ -119,7 +119,7 @@ async def main():
+         chk(await pg.evaluate("typeof window.__sv") == "undefined", "B7 pagina senza gli agganci dei collaudi")
+         await pg.wait_for_function("geo && geo.fil && S.fiocco", timeout=10000)
+         await pg.evaluate("setInterval(() => { env.twd = 0; S.h = -90; S.r = 0; }, 15)"); await pg.wait_for_function("Math.abs(info.awa) > 45 && Math.abs(info.awa) < 100 && geo.fil.fiocco === 'ok'", timeout=20000)
+-        await pg.keyboard.down("e"); await pg.wait_for_function("Math.abs(info.awa) - S.jibAng > 28 && document.getElementById('hint').textContent.includes('Fiocco: si agita il filetto sottovento')", timeout=20000); f7 = await pg.evaluate("({ f: geo.fil.fiocco, jib: ctl.jib, ang: S.jibAng, awa: info.awa, auto: S.fioccoAuto, msg: document.getElementById('hint').textContent })"); await pg.keyboard.up("e"); chk(f7["f"] == "lee" and "sottovento" in f7["msg"], f"B7 tasto E vero al traverso: il filetto sottovento si agita e il pannello lo dice: {f7}")
++        await pg.keyboard.down("e"); await pg.wait_for_function("Math.abs(info.awa) - S.jibAng > 28 && (document.getElementById('hint').dataset.intero || '').includes('Fiocco: si agita il filetto sottovento')", timeout=20000); f7 = await pg.evaluate("({ f: geo.fil.fiocco, jib: ctl.jib, ang: S.jibAng, awa: info.awa, auto: S.fioccoAuto, msg: (document.getElementById('hint').dataset.intero || document.getElementById('hint').textContent) })"); await pg.keyboard.up("e"); chk(f7["f"] == "lee" and "sottovento" in f7["msg"], f"B7 tasto E vero al traverso: il filetto sottovento si agita e il pannello lo dice: {f7}")
+         await b.close()
+     chk(not errs, f"B7 errori di pagina: {errs[:3]}")
+     print("ESITO:", "OK" if not ko else f"FALLITO ({len(ko)})"); sys.exit(1 if ko else 0)
+diff --git a/tests/collaudo_fiocco_livello.py b/tests/collaudo_fiocco_livello.py
+index 4e9f198..06e91d9 100644
+--- a/tests/collaudo_fiocco_livello.py
++++ b/tests/collaudo_fiocco_livello.py
+@@ -26,7 +26,7 @@ async def main():
+             chk(v["u"] > 2 and v["ang"] is not None and v["auto"], f"L3 dopo 20 s: {v['u']:.2f} nodi, fiocco a {v['ang'] if v['ang'] is None else round(v['ang'], 1)} gradi, automatico {v['auto']}, scotta {v['jib']:.2f}, vento apparente {v['awa']:.0f}")
+             j0 = v["jib"]; await pg.keyboard.down("e"); await pg.wait_for_timeout(800); await pg.keyboard.up("e")
+             w = await pg.evaluate("({ auto: S.fioccoAuto, jib: ctl.jib })"); chk(not w["auto"] and w["jib"] < j0, f"L4 E: automatico {w['auto']}, scotta da {j0:.2f} a {w['jib']:.2f}")
+-            LEGGI = "({ vis: !document.getElementById('ctlJib').hidden && document.getElementById('jib').getBoundingClientRect().height > 10, val: +document.getElementById('jib').value, jib: ctl.jib * 100, sc: ctl.sheet, txt: document.getElementById('vJib').textContent, riga: document.querySelector('#ctlJib label').getBoundingClientRect().height, rigaR: document.querySelector('#ctlSheet label').getBoundingClientRect().height, auto: S.fioccoAuto, est: [...document.querySelectorAll('#ctlJib .ends span')].filter(e => e.getBoundingClientRect().height > 8).map(e => e.textContent).join(' / '), ecc: (p => p.scrollHeight - p.clientHeight)(document.querySelector('.panel')) })"
++            LEGGI = "({ vis: !document.getElementById('ctlJib').hidden && document.getElementById('jib').getBoundingClientRect().height > 10, val: +document.getElementById('jib').value, jib: ctl.jib * 100, sc: ctl.sheet, txt: document.getElementById('vJib').dataset.intero, riga: document.querySelector('#ctlJib label').getBoundingClientRect().height, rigaR: document.querySelector('#ctlSheet label').getBoundingClientRect().height, auto: S.fioccoAuto, est: [...document.querySelectorAll('#ctlJib .ends span')].filter(e => e.getBoundingClientRect().height > 8).map(e => e.textContent).join(' / '), ecc: (p => p.scrollHeight - p.clientHeight)(document.querySelector('.panel')) })"
+             await pg.wait_for_timeout(150); m = await pg.evaluate(LEGGI); chk(m["vis"] and abs(m["val"] - m["jib"]) <= 1.5 and "a mano" in m["txt"], f"L6 dopo E la barra segue: {m}")
+             await pg.keyboard.down("d"); await pg.wait_for_timeout(700); await pg.keyboard.up("d"); await pg.wait_for_timeout(150); d = await pg.evaluate(LEGGI)
+             chk(d["val"] > m["val"] + 5 and abs(d["val"] - d["jib"]) <= 1.5, f"L6 dopo D la barra va verso lascata: {m['val']} -> {d['val']}")
+diff --git a/tests/collaudo_pannello_flotta.py b/tests/collaudo_pannello_flotta.py
+index ef7d797..a2231d7 100644
+--- a/tests/collaudo_pannello_flotta.py
++++ b/tests/collaudo_pannello_flotta.py
+@@ -11,7 +11,7 @@ MSG = lambda inizio: next(m for m in re.findall(r'msg = [^;]*?"(' + inizio + r'[
+ TESTI = ["Vela regolata.", MSG("Sei «by the lee»"), MSG("Vela tutta aperta"), MSG("In poppa lasca"), re.search(r'"(Hai scuffiato strambando|Hai scuffiato per una strambata con la vela aperta)([^"]*)"', (GIOCO / "js" / "disegno.js").read_text(encoding="utf8")).group(0).strip('"'),
+   "riga di prova " * 10, "parola lunga di prova " * 11]
+ APRI = """n => { __sv.fast(0); allApri(false); document.getElementById('torDlg').close(); allSel.n = String(n); allen = allNuovo(); openItem(["r", "a"]); __sv.run(1 / 60, 5); return __sv.R.boats.length; }"""
+-MISURA = """T => { const h = document.getElementById('hint'); h.hidden = false; return T.map(t => { h.textContent = t; const r = h.getBoundingClientRect(), altri = [...h.parentElement.children].filter(e => e !== h && e.getBoundingClientRect().height > 0);
++MISURA = """T => { const h = document.getElementById('hint'); h.hidden = false; return T.map(t => { h.textContent = typeof consiglioCorto === "function" ? consiglioCorto(t) : t; /* 1.4.91: in regata il gioco scrive la frase corta */ const r = h.getBoundingClientRect(), altri = [...h.parentElement.children].filter(e => e !== h && e.getBoundingClientRect().height > 0);
+   const g = document.createRange(); g.selectNodeContents(h); const q = g.getBoundingClientRect(); return { fuori: Math.round(q.bottom - r.bottom), altri: altri.length, sopra: Math.max(...altri.map(e => { const a = e.getBoundingClientRect(); return Math.round(Math.min(a.bottom, Math.max(r.bottom, q.bottom)) - Math.max(a.top, r.top)); })), righe: Math.round(q.height / parseFloat(getComputedStyle(h).lineHeight)) }; }); }"""
+ fail, n = [], 0
+ def chk(ok, t):
+diff --git a/tests/collaudo_riquadro_bandiere.py b/tests/collaudo_riquadro_bandiere.py
+index 78d8195..2bd8990 100644
+--- a/tests/collaudo_riquadro_bandiere.py
++++ b/tests/collaudo_riquadro_bandiere.py
+@@ -67,7 +67,7 @@ ALTRE = """async ([n, seme0]) => {
+   return out;
+ }"""
+ SCHERMATA = """async ([idx, seme]) => {
+-  const sv = __sv, dt = 1 / 60; const lv = document.getElementById('aiLevel'); lv.value = 'nessuno'; lv.dispatchEvent(new Event('change')); __seed(seme); sv.simTime = 0; sv.fast(0); sv.openItem(["r", idx]);
++  const sv = __sv, dt = 1 / 60; const lv = document.getElementById('aiLevel'); lv.value = 'nessuno'; lv.dispatchEvent(new Event('change')); __seed(seme); sv.simTime = 0; sv.fast(0); sv.openItem(["r", idx]); if (typeof colonna === "function") colonna(false); /* 1.4.91: in regata il mare e' piu' largo; il confronto col riferimento si fa a colonna larga */
+   const R = sv.R; while (R.t < -30){ sv.ctl.tiller = 0; sv.run(dt, 1); }
+   sv.S.x = R.cb.x + 7; sv.S.y = R.cb.y + 9; sv.S.u = 0; sv.draw(0.016);
+   return document.querySelector('canvas').toDataURL();
+diff --git a/tests/collaudo_suggerimento.py b/tests/collaudo_suggerimento.py
+index 68ceb3a..3d37e26 100644
+--- a/tests/collaudo_suggerimento.py
++++ b/tests/collaudo_suggerimento.py
+@@ -48,7 +48,7 @@ ATTREZZI = """()=>{ const sv=__sv, T={};
+  T.lato=()=>((sv.twd-sv.S.h)%360+540)%360-180; T.ta=()=>Math.abs(T.lato());
+  T.tasto=(t,k)=>dispatchEvent(new KeyboardEvent(t,{key:k}));
+  T.su=()=>{ for(const k of ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"]) T.tasto("keyup",k); };
+- T.hint=()=>{ const el=document.getElementById("hint"); return el.hidden?"":el.textContent; };
++ T.hint=()=>{ const el=document.getElementById("hint"); return el.hidden?"":(el.dataset.intero||el.textContent); };
+  T.r2=x=>x===null?null:+x.toFixed(2);
+  T.prova=(seme,dove,twa,kn,sh)=>{
+   (s=>{Math.random=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}})(seme);
+@@ -166,7 +166,7 @@ async def leggi(pg, twa, sheet):
+     await pg.evaluate("__sv.run(1/60, 600)")   # 10 s a passi fissi: niente dipende dalla velocita del computer
+     await pg.wait_for_timeout(250)             # il pannello si aggiorna 10 volte al secondo
+     I = await pg.evaluate("(()=>{const i=__sv.readI();return{twa:i.twa,tt:i.tt,sheet:i.sheet,boom:Math.round(__sv.S.boom)}})()")
+-    return I, (await pg.inner_text("#hint")).strip()
++    return I, (await pg.evaluate("document.getElementById('hint').dataset.intero")).strip()
+ 
+ async def main():
+     async with async_playwright() as p:
+@@ -240,7 +240,7 @@ async def main():
+                     await pg.evaluate("__sv.startMission(1, 0)"); await pg.wait_for_timeout(150)
+                     await pg.evaluate("([twa,sh])=>{const S=__sv.S; S.h=(__sv.twd+twa+360)%360; S.prevBoom=S.boomSide=twa>0?1:-1; S.prevSide=-S.boomSide; __sv.ctl.sheet=sh; S.heel=40;}", [lato * twa, sh])  # 1.4.78: anche il boma dal lato nuovo, se no lo spostamento conta come una strambata (gia' prima: da 40 a 54 gradi) e col colpo nuovo scuffia
+                     await pg.wait_for_timeout(120)
+-                    letto = await pg.evaluate("__sv.S.heel > 25 ? document.getElementById('hint').textContent : null")
++                    letto = await pg.evaluate("__sv.S.heel > 25 ? (document.getElementById('hint').dataset.intero || document.getElementById('hint').textContent) : null")
+                     if letto is None: continue
+                     n_sb += 1
+                     if letto != SBT[(twa < 75, sh)]: sbagliati.append(f"sbandamento, scotta {sh} a twa {lato * twa}: «{letto}»")
+@@ -261,7 +261,7 @@ async def main():
+           Math.random = vero; if (!G.length) return [null, []];
+           const g = G[0], to = (sv.twd + 180) * Math.PI / 180, S = sv.S;   // la barca dopo startMission: è un oggetto nuovo
+           return [seme, casi.map(([f, twa]) => { S.x = g[0] + Math.sin(to) * 22; S.y = g[1] - Math.cos(to) * 22; S.h = (sv.twd + twa + 360) % 360;
+-            S.heel = 0; S.heelRate = 0; S.u = 2; S.indietro = 0; sv.ctl.sheet = 0.5; sv.run(1 / 60, 1); sv.panel(); return document.getElementById('hint').textContent; })]; }""", CASI_RAF)
++            S.heel = 0; S.heelRate = 0; S.u = 2; S.indietro = 0; sv.ctl.sheet = 0.5; sv.run(1 / 60, 1); sv.panel(); return (document.getElementById('hint').dataset.intero || document.getElementById('hint').textContent); })]; }""", CASI_RAF)
+         print(f"raffica in arrivo: seme della prova 5 {seme_raf}", flush=True)
+         n_raf = 0
+         for (fascia, twa), letto in zip(CASI_RAF, letti_raf):
+@@ -321,7 +321,7 @@ async def main():
+             await pg.click("#c")
+             await pg.evaluate("()=>{const S=__sv.S; S.h=(__sv.twd-38+360)%360; S.u=-1/1.944; S.vl=0; S.r=0; S.heel=0; S.heelRate=0; __sv.ctl.tiller=0;}")
+             await pg.wait_for_timeout(300)
+-            r = await pg.evaluate("({u:__sv.S.u, vis:!document.getElementById('hint').hidden, txt:document.getElementById('hint').textContent})")
++            r = await pg.evaluate("({u:__sv.S.u, vis:!document.getElementById('hint').hidden, txt:(document.getElementById('hint').dataset.intero || document.getElementById('hint').textContent)})")
+             if r["u"] >= -0.05: sbagliati.append(f"lezione {li} «{titolo}»: la barca non arretra più ({r['u']:.2f} m/s), caso non misurato"); continue
+             n_passi += 1
+             if r["vis"] != atteso or (atteso and r["txt"] != INDIETRO):   # 38° dal vento: primo testo
+diff --git a/tests/collaudo_timone2.py b/tests/collaudo_timone2.py
+index 92bfc6c..affc098 100644
+--- a/tests/collaudo_timone2.py
++++ b/tests/collaudo_timone2.py
+@@ -97,7 +97,7 @@ async def main():
+         vis = await pg.is_visible("#boatLv"); check(not vis, "senza #collaudo: nelle impostazioni la scelta «Barca» non c'è più (1.1.0)")
+         await pg.evaluate("document.getElementById('setDlg').close()")
+         await pg.keyboard.down("ArrowRight"); await pg.wait_for_timeout(500); await pg.keyboard.up("ArrowRight")
+-        txt = await pg.text_content("#vTil"); check("dritta" in txt, f"senza #collaudo, livello 2: la barra si muove ({txt.strip()})")
++        txt = await pg.evaluate("document.getElementById('vTil').dataset.intero"); check("dritta" in txt, f"senza #collaudo, livello 2: la barra si muove ({txt.strip()})")
+         check(not errori, f"nessun errore della pagina ({errori[:2]})")
+         await b.close()
+     print("ESITO: " + ("OK" if not falliti else f"FALLITO ({len(falliti)})"))
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 30e5aff..4f9f719 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -228,6 +228,7 @@ TESTS=(
+     "collaudo_allenamento.py (allenamento, voce 36)|py|chiaro|1||collaudo_allenamento.py"
+     "collaudo_allenamento_vento.py (vento e giornata scelti nell'allenamento, 1.4.40)|py|chiaro|0||collaudo_allenamento_vento.py"
+     "collaudo_allenamento_flotta.py (allenamento fino a 24 barche e guida dei rivali scelta, 1.4.64)|py|chiaro|1||collaudo_allenamento_flotta.py"
++    "collaudo_colonna_stretta.py (la colonna di destra stretta, voce 198, 1.4.91)|py|chiaro|1||collaudo_colonna_stretta.py"
+     "collaudo_protesta.py (la protesta, voce 223, 1.4.89)|py|chiaro|1||collaudo_protesta.py"
+     "collaudo_diario.py (il diario della carriera, voce 141, 1.4.90)|py|chiaro|1||collaudo_diario.py"
+     "collaudo_avanti.py (i rivali guardano avanti, 1.4.68)|py|chiaro|1||collaudo_avanti.py"
 diff --git a/tests/collaudo_colonna_stretta.py b/tests/collaudo_colonna_stretta.py
 new file mode 100644
-index 0000000..ab2a1ec
+index 0000000..d5ec8b1
 --- /dev/null
 +++ b/tests/collaudo_colonna_stretta.py
-@@ -0,0 +1,77 @@
+@@ -0,0 +1,96 @@
 +# La colonna di destra stretta in regata (voce 198, 1.4.91; docs/PROPOSTA-VOCE-198.md, criteri scritti prima del codice).
 +#  P1 1360x650: 0 px di eccesso e niente tagliato, Deriva e Fiocco, 4-24 barche, tutti i dati attivi, il consiglio piu' lungo del gioco, cognomi lunghi, penalita', io a meta' (10 righe); mare a 1100 px
 +#  P2 righe della classifica per ogni flotta da 2 a 24 e ogni posto: insieme atteso calcolato qui, mai piu' di 10, nessun doppione
@@ -241,7 +452,7 @@ index 0000000..ab2a1ec
 +from playwright.async_api import async_playwright
 +ROOT = pathlib.Path(__file__).resolve().parents[1]; PARTI = ("P1", "P2", "P3", "P4", "P5", "P6"); SOLO = [a for a in sys.argv[1:] if a in PARTI] or list(PARTI)
 +import collaudo_protesta as C
-+BR, RIF = os.environ.get("BROWSER", "chromium"), os.environ.get("RIF", "v1.4.88"); FOTO = os.environ.get("FOTO"); fail, fatti = [], 0
++BR, RIF = os.environ.get("BROWSER", "chromium"), os.environ.get("RIF", "v1.4.90"); FOTO = os.environ.get("FOTO"); fail, fatti = [], 0
 +def chk(ok, t):
 +    global fatti; fatti += 1; print(("ok      " if ok else "FALLITO ") + t, flush=True); ok or fail.append(t)
 +MIS = """() => { const p = document.querySelector('.panel'), d = document.documentElement, r = p.getBoundingClientRect(); const fuori = [...p.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return q.width > 0 && getComputedStyle(e).visibility !== 'hidden' && (q.right > r.right + 0.5 || q.left < r.left - 0.5); }).map(e => e.id || e.tagName + ' ' + e.textContent.slice(0, 20));
@@ -259,25 +470,40 @@ index 0000000..ab2a1ec
 +    async with async_playwright() as p:
 +        b = await getattr(p, BR).launch()
 +        if "P1" in SOLO:
-+            ris = []
++            ris, pene = [], []
 +            for fio in (False, True):
 +                for n in (4, 6, 12, 24):
 +                    ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [fio, n, n == 12, 7001, False, "oggi"]); await pg.evaluate("() => { for (let k = 0; k < 60 * 200; k++){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } }"); await pg.wait_for_timeout(300); await fermo(pg)
 +                    if FOTO: await pg.screenshot(path=f"{FOTO}/{'f' if fio else 'd'}{n}-vera.png")
 +                    await pg.evaluate("t => { window.__hint = t; }", HINT); await pg.evaluate(PEGGIO, [n, False]); r = await pg.evaluate(MIS); r["e"] = e[:1]; ris.append((fio, n, r))
++                    if n in (6, 24):   # le frasi delle penalita', scritte dalle funzioni vere
++                        for k, js in PENE.items():
++                            await pg.evaluate("js => { const me = R.boats[0], D = R.boats[1]; R.giri = true; new Function('me', 'D', js)(me, D); racePanel(); }", js); q = await pg.evaluate(MIS); q["e"] = []; q["frase"] = await pg.evaluate("document.getElementById('rCorta').textContent"); pene.append((fio, n, q))
 +                    if FOTO: await pg.screenshot(path=f"{FOTO}/{'f' if fio else 'd'}{n}-peggio.png")
 +                    await ctx.close()
-+            male = [x for x in ris if x[2]["ecc"] > 0 or x[2]["pag"] > 0 or x[2]["fuori"] or x[2]["tagl"] or x[2]["cop"] or x[2]["resti"] or x[2]["largo"] != 260 or x[2]["mare"] != 1100 or x[2]["W"] != 1100 or x[2]["righe"] != min(max(x[1], 6 if x[0] else 0), 10) or x[2]["e"]]
++            male = [x for x in ris if x[2]["ecc"] > 0 or x[2]["pag"] > 0 or x[2]["fuori"] or x[2]["tagl"] or x[2]["cop"] or x[2]["resti"] != int(x[0]) or x[2]["largo"] != 260 or x[2]["mare"] != 1100 or x[2]["W"] != 1100 or x[2]["righe"] != min(max(x[1], 6 if x[0] else 0), 10) or x[2]["e"]]
 +            chk(len(ris) == 8 and not male, f"P1 regata, 8 casi peggiori: colonna 260, mare 1100, righe {[x[2]['righe'] for x in ris]}, eccessi {[x[2]['ecc'] for x in ris]}; male {male[:3]}")
++            male = [x for x in pene if x[2]["ecc"] > 0 or x[2]["fuori"] or x[2]["tagl"]]; chk(len(pene) == 16 and not male, f"P1 frasi delle penalita', {len(pene)} casi: {sorted({x[2]['frase'] for x in pene})}, eccesso massimo {max(x[2]['ecc'] for x in pene)}; male {male[:2]}")
 +        if "P2" in SOLO:
 +            ctx, pg, e = await C.pagina(b, base); r = await pg.evaluate("() => { const o = []; for (let n = 2; n <= 24; n++) for (let k = 0; k < n; k++) o.push([n, k, clsRighe(n, k)]); return o; }"); await ctx.close()
 +            male = [x for x in r if x[2] != sorted(set(range(min(3, x[0]))) | set(range(max(0, x[1] - 3), min(x[0], x[1] + 4))))]; chk(len(r) == 299 and not male and max(len(x[2]) for x in r) == 10 and not e, f"P2 classifica, {len(r)} casi: sbagliati {male[:3]}, righe al massimo {max(len(x[2]) for x in r)}")
++            ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [False, 12, False, 7001, False, "oggi"]); await pg.evaluate("() => { for (let k = 0; k < 60 * 280; k++){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } racePanel(); }"); await fermo(pg)
++            r = await pg.evaluate("""() => { racePanel(); const I = [...document.querySelectorAll('#standings li')].map(x => x.textContent); return [...document.querySelectorAll('#cls li')].map(l => { const k = +l.querySelector('i').textContent - 1, d = l.querySelector('span').textContent; return [k, l.querySelector('b').textContent, d, I[k]]; }); }""")
++            con = [x for x in r if "avanti" in x[2] or "dietro" in x[2]]; male = [x for x in r if x[2] and ("avanti" in x[2] or "dietro" in x[2] or "pari" in x[2]) and x[2] not in x[3]] + [x for x in r if x[1].split(" ")[0] not in x[3] and not x[1].startswith("Tu")]
++            chk(len(con) >= 5 and not male and not e, f"P2 nomi e distacchi uguali alla classifica intera: {len(con)} distacchi, sbagliati {male[:2]} {e[:1]}"); await ctx.close()
 +        if "P3" in SOLO:
 +            ctx, pg, e = await C.pagina(b, base)
 +            r = await pg.evaluate("() => { const o = [], L = () => Math.round(document.querySelector('.panel').getBoundingClientRect().width); openItem(['l', 5]); o.push(L()); openItem(['m', 0]); o.push(L()); openItem(['r', 0]); hideBrief(); o.push(L()); openItem(['l', 0]); o.push(L()); return o; }"); chk(r == [390, 390, 260, 390] and not e, f"P3 larghezze lezione, prova, regata, lezione: {r} {e[:1]}")
 +            for v in ("free", "freeF"):
 +                await pg.evaluate("v => { openItem(v); opt.allInstr = true; setHud(3); }", v); await pg.wait_for_timeout(300); r = await pg.evaluate(MIS); chk(r["largo"] == 260 and r["mare"] == r["W"] == 1100 and r["ecc"] <= 0 and not r["fuori"] and not r["tagl"] and not r["cop"], f"P3 navigazione libera {v}: {r}")
 +            await ctx.close()
++            ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [True, 12, False, 7001, False, "oggi"])
++            r = await pg.evaluate("""async () => { const L = () => [Math.round(document.querySelector('.panel').getBoundingClientRect().width), Math.round(document.getElementById('c').getBoundingClientRect().width), Math.round(W)], o = []; o.push(L()); let k = 0; const me = R.boats[0]; while (me.fin === null && !me.dnf && k++ < 60 * 1500){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); }
++              opt.allInstr = true; setHud(3); const t = ms => new Promise(f => setTimeout(f, ms)); await t(300); document.getElementById('finRev').click(); await t(500); const p = document.querySelector('.panel'); o.push(L(), p.scrollHeight - p.clientHeight); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await t(300); if (!document.getElementById('finRot').hidden){ document.getElementById('finRot').click(); await t(1500); o.push(L()); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await t(400); o.push(L()); } return o; }"""); await ctx.close()
++            chk(len(r) == 5 and r[0] == r[1] == r[4] == [260, 1100, 1100] and r[2] <= 0 and r[3] == [390, 970, 970] and not e, f"P3 regata, moviola (eccesso), rotta ottimale, chiusa: {r} {e[:1]}")
++            for lar in (800, 1100):
++                ctx, pg, e = await C.pagina(b, base); await pg.set_viewport_size({"width": lar, "height": 700}); await pg.evaluate(C.APRI, [True, 12, False, 7001, False, "oggi"]); await pg.wait_for_timeout(200); r = await pg.evaluate("() => { const a = document.getElementById('c').getBoundingClientRect(), q = document.querySelector('.panel').getBoundingClientRect(); return [Math.round(a.width), Math.round(q.width), q.top >= a.bottom - 1, document.querySelector('#standings').offsetParent !== null]; }"); await ctx.close()
++                chk(r == ([800, 800, True, True] if lar == 800 else [840, 260, False, False]) and not e, f"P3 finestra larga {lar}: mare, colonna, sotto il mare, classifica intera {r}")
 +        if "P6" in SOLO:
 +            # tutti i valori possibili dei testi, letti dal codice: le frasi fra virgolette di hudAggiorna e consiglioFiocco che finiscono col punto, e le tre composte a pezzi
 +            D = (ROOT / "js/disegno.js").read_text(); D = D[D.index("// suggerimento"):D.index('if (mode === "race") racePanel();')]; F = (ROOT / "js/fiocco.js").read_text(); F = F[F.index("function consiglioFiocco"):F.index("// ---- un passo della barca a due")]
@@ -286,35 +512,27 @@ index 0000000..ab2a1ec
 +            tutti = [x for x in lit if not x.startswith(pezzi)] + ["I filetti sono dritti, ma cazzando un po' vai più veloce.", "I filetti sono dritti, ma lascando un po' vai più veloce.", "Sbandi troppo e la vela è già tutta lasca: prova a orzare un poco.", "Sbandi troppo e la vela è già tutta lasca: poggia un poco.", "Sbandi troppo: lasca la scotta, oppure orza di poco.", "Sbandi troppo: lasca la scotta e poggia un poco."] + ["Raffica in arrivo: sfruttala per accelerare. " + x for x in lit if x.startswith(("Se sbandi", "Se poggi"))] + [x for x in lit if x.startswith("I filetti sono dritti, ma")]
 +            ctx, pg, e = await C.pagina(b, base); r = await pg.evaluate("""T => { openItem('freeF'); const h = document.getElementById('hint'); h.hidden = false; window.requestAnimationFrame = () => 0; const alt = () => { const g = document.createRange(); g.selectNodeContents(h); return new Set([...g.getClientRects()].map(q => Math.round(q.top))).size; };
 +              return { righe: T.map(t => { h.textContent = consiglioCorto(t); return [alt(), h.offsetHeight, h.textContent]; }), orfani: Object.keys(CONS_CORTI).filter(k => !T.includes(k)) }; }""", tutti); await ctx.close()
++            V = lambda t: {v for v in ("cazz", "lasc", "orza", "pogg", "raddrizza", "molla", "centr", "non cazzare", "acceler") if v in t.lower()}; V0 = lambda t: V(t) - {"acceler"}
++            senso = [(a, c[2]) for a, c in zip(tutti, r["righe"]) if not V0(c[2]) <= V0(a) or ("non cazzare" in a) != ("non cazzare" in c[2]) or not V0(c[2]) and V0(a)]; chk(len(tutti) >= 35 and not senso, f"P6 le frasi corte hanno gli stessi verbi di manovra di quelle intere: diverse {senso[:3]}")
 +            troppo = [x[2] for x in r["righe"] if x[0] > 2]; chk(len(tutti) >= 35 and not troppo and not r["orfani"] and len({x[1] for x in r["righe"]}) == 1 and not e, f"P6 consigli {len(tutti)}, sopra due righe {troppo}, frasi corte senza originale {r['orfani']}, altezze del riquadro {sorted({x[1] for x in r['righe']})}")
 +        if "P4" in SOLO:
 +            d = pathlib.Path(tempfile.mkdtemp(prefix="v198_")); subprocess.run(f"git -C {os.environ.get('GITRIF', ROOT)} archive {RIF} index.html js | tar -x -C {d}", shell=True, check=True); q = []
++            # tutto in un evaluate: in Firefox un disegno in mezzo consuma numeri a caso, e il mare piu' largo ne consuma di piu'
 +            async def firma(u, i):
-+                ctx, pg, e = await C.pagina(b, u); await pg.evaluate(C.APRI, [i % 2 == 1, 6, i % 4 > 1, 7500 + i, None, "oggi"]); f = (await pg.evaluate(C.CORRI, False))["firma"]; await ctx.close(); return f, e
++                ctx, pg, e = await C.pagina(b, u); f = (await pg.evaluate("a => { (" + C.APRI + ")(a); return (" + C.CORRI + ")(false); }", [i % 2 == 1, 6, i % 4 > 1, 7500 + i, None, "oggi"]))["firma"]; await ctx.close(); return f, e
 +            for i in range(0, 6): q.append(await asyncio.gather(firma((d / "index.html").as_uri() + "#collaudo", i), firma(base, i)))
 +            ug = sum(x[0][0] == x[1][0] for x in q); div = sum(q[i][1][0] != q[i - 1][1][0] for i in range(1, 6)); t = f"P4 regate uguali alla {RIF}: {ug} su 6; metro {div} su 5; errori {[x[1][1][:1] for x in q if x[1][1]]}"
-+            chk(ug == 6 and div == 5 and not any(x[1][1] for x in q), t) if BR == "chromium" else (chk(div == 5, "P4 metro"), print("RIPORTATO (firefox)", t))
++            chk(ug == 6 and div == 5 and not any(x[1][1] for x in q), t)
 +        if "P5" in SOLO:
 +            tot = male = 0; fr = set(); er = []
 +            for i in range(6):
 +                ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [i % 2 == 1, 24, False, 7600 + i, False, "oggi"])
-+                r = await pg.evaluate("""() => { const me = R.boats[0], o = [], S = {}; let k = 0; while (me.fin === null && !me.dnf && k++ < 60 * 420){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); for (const q in R.contColpa) if (/^0-/.test(q) && S[q] !== R.contacts[q]){ S[q] = R.contacts[q]; racePanel(); const g = R.contColpa[q].g || R.contColpa[q]; o.push([document.getElementById('rCorta').textContent, !!g.me, g.name, R.penList[R.penList.length - 1] || '', R.lastRule]); } } return o; }"""); er += e; await ctx.close()
++                r = await pg.evaluate("""() => { const me = R.boats[0], o = [], S = {}; let k = 0; while (me.fin === null && !me.dnf && k++ < 60 * 420){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); for (const q in R.contColpa) if (/^0-/.test(q) && S[q] !== R.contacts[q]){ S[q] = R.contacts[q]; const T0 = R.t; while (R.esameFino && R.t < T0 + 6 && R.lastRule.includes("la giuria rivede")){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } racePanel(); const g = R.contColpa[q].g || R.contColpa[q]; o.push([document.getElementById('rCorta').textContent, !!g.me, g.name, R.penList[R.penList.length - 1] || '', R.lastRule]); } } return o; }"""); er += e; await ctx.close()
 +                for corta, mio, nome, pen, intera in r:
 +                    tot += 1; fr.add(corta); att = "Contatto: colpa " + ("tua" if mio else "di " + (nome.split(" ")[-1] if not nome.endswith(" 2") else " ".join(nome.split(" ")[-2:]))); male += not (corta == att and "regola" in pen and len(corta) < 45 < len(pen))
 +            chk(tot >= 5 and not male and not er, f"P5 contatti del giocatore {tot}, sbagliati {male}: {sorted(fr)[:4]} {er[:1]}")
 +        await b.close()
 +    print(f"controlli {fatti}, falliti {len(fail)}"); print("ESITO:", "OK" if fatti and not fail else "NO"); sys.exit(1 if fail or not fatti else 0)
++PENE = {"due giri": "R.need = 2; R.done = 0; giriMsg();", "un giro": "R.need = 2; R.done = 1; giriMsg();", "contatto con giri": "R.lastRule = 'Contatto con X: tu eri'; contattoCorto(me);", "contatto fra altre due": "R.lastRule = 'Contatto fra X e Y: tu eri'; contattoCorto(me, 'Contatto fra altre due');"}
 +HINT = "Boma spinto: la barca va all'indietro e la prua gira verso il boma. Al traverso molla Z, centra la barra e cazza."   # il piu' lungo di js/disegno.js (115)
 +if __name__ == "__main__": asyncio.run(main())
-diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
-index 314fe4b..5ad5f33 100755
---- a/tests/lancia_tutti.sh
-+++ b/tests/lancia_tutti.sh
-@@ -228,6 +228,7 @@ TESTS=(
-     "collaudo_allenamento.py (allenamento, voce 36)|py|chiaro|1||collaudo_allenamento.py"
-     "collaudo_allenamento_vento.py (vento e giornata scelti nell'allenamento, 1.4.40)|py|chiaro|0||collaudo_allenamento_vento.py"
-     "collaudo_allenamento_flotta.py (allenamento fino a 24 barche e guida dei rivali scelta, 1.4.64)|py|chiaro|1||collaudo_allenamento_flotta.py"
-+    "collaudo_colonna_stretta.py (la colonna di destra stretta, voce 198, 1.4.91)|py|chiaro|1||collaudo_colonna_stretta.py"
-     "collaudo_protesta.py (la protesta, voce 223, 1.4.89)|py|chiaro|1||collaudo_protesta.py"
-     "collaudo_avanti.py (i rivali guardano avanti, 1.4.68)|py|chiaro|1||collaudo_avanti.py"
-     "collaudo_velista.py (il velista passa da un lato all'altro, 1.4.43)|py|chiaro|0||collaudo_velista.py"
