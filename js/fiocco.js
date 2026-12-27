@@ -21,10 +21,10 @@
       rollI: 450,       // kg·m², inerzia di rollio: quella della Deriva in proporzione alla massa (ipotesi nostra)
       rollDamp: 900,    // smorzamento del rollio: quello della Deriva in proporzione all'inerzia, 520 · 450 / 260 (ipotesi nostra). 1.4.51: prima era rimasto 520
       hikeIn: 0.45,     // s, il peso rientra in fretta quando le vele si svuotano (in virata); per uscire resta 0,9 come la Deriva. Ipotesi nostra, 1.4.51 (oss. 173)
-      passaPeso: 0.8,   // s, 1.4.54 (voce 200): il peso rimasto sul bordo vecchio rientra alla velocita' di chi va da un bordo all'altro in questo tempo, poi esce di la' col ritardo di sempre (0,9 s). Ipotesi nostra; il velista disegnato ci mette 1,2 s
-      passaDa: 12,      // gradi di vento apparente, 1.4.54: girando verso il vento l'equipaggio comincia a passare da qui, quando le vele si sgonfiano (luffA0). Ipotesi nostra
-      passaU: 1,        // m/s, 1.4.54: ... solo se la barca va avanti piu' di cosi': ferma nel vento restava sbilanciata e scuffiava (revisione indipendente)
-      passaR: 25,       // gradi/s, 1.4.54: ... e solo se gira decisa: virando piano il peso restava 2 secondi dalla parte sbagliata e si scuffiava anche con 4 nodi (revisione indipendente; provati anche 5 e 15)
+      passaPeso: 0.8,   // s, 1.4.54 (voce 200): il peso rimasto sul bordo vecchio rientra alla velocita' di chi va da un bordo all'altro in questo tempo, poi esce di la' col ritardo di sempre (0,9 s). Dalla 1.4.85 dice anche quando partire: in tempo per essere al centro al passaggio del vento. Ipotesi nostra; il velista disegnato ci mette 1,2 s
+      passaDa: 12,      // gradi di vento apparente, 1.4.54: girando verso il vento l'equipaggio non comincia a passare prima di qui, quando le vele si sgonfiano (luffA0); dalla 1.4.85 parte in base al tempo che manca al vento: virando deciso, coi 12 gradi da circa 12 nodi in su, piu' tardi con meno. Ipotesi nostra
+      passaU: 1,        // m/s, 1.4.54: ... solo se la barca va avanti piu' di cosi': ferma nel vento restava sbilanciata e scuffiava (revisione indipendente). Con la regola della 1.4.85 nei casi provati (H8, H9) non succede piu' neanche senza: resta per prudenza
+      passaR: 25,       // gradi/s, 1.4.54: ... e solo se gira decisa: virando piano il peso restava 2 secondi dalla parte sbagliata e si scuffiava anche con 4 nodi (revisione indipendente; provati anche 5 e 15). Dalla 1.4.85 resta per prudenza, come passaU
       fuori: [5, 15],   // gradi, 1.4.54: sbandando sottovento da 5 a 15 gradi l'equipaggio si sporge del tutto, anche se le vele spingono meno (prima guardava solo quelle e a 45 gradi rientrava). Ipotesi nostra, scelta dopo le prove di sperimentale/voce-200/
       frenoVir: true,   // 1.4.62 (voce 200): in virata frenano anche la pala girata e la deriva che piega la rotta (js/motore.js). Nessuna costante nuova
       quotaRanda: 9.1 / 12.7, // 1.4.53: svergolare abbassa il centro velico solo per la quota della randa

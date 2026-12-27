@@ -125,6 +125,7 @@ TESTS=(
     "collaudo_fiocco_collo.py|py|chiaro|0||collaudo_fiocco_collo.py"
     "fiocco_consiglio.js|node|chiaro|0||fisica/fiocco_consiglio.js"
     "fiocco_farfalla.js|node|chiaro|0||fisica/fiocco_farfalla.js"
+    "fiocco_sbandamento.js (equipaggio e sbandamento in virata, voci 200 e 222, 1.4.85)|node|chiaro|0||fisica/fiocco_sbandamento.js veloce"
     "collaudo_filetti_fiocco.py|py|chiaro|0||collaudo_filetti_fiocco.py"
     "collaudo_pancia_fiocco.py (il fiocco si gonfia dalla parte giusta, oss. 206, 1.4.83)|py|chiaro|0||collaudo_pancia_fiocco.py"
     "collaudo_vento_istruzioni.py (vento istantaneo, stringi troppo, istruzioni corte, 1.4.63)|py|chiaro|0||collaudo_vento_istruzioni.py"

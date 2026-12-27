@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.85 — Nel Fiocco l'equipaggio non passa più troppo presto in virata (voce 222, 27 dicembre 2026)
+
+Cambia **la barca del Fiocco**, la tua e quella dei rivali, solo in virata e soprattutto con meno di 12 nodi. La Deriva resta identica.
+
+- **Difetto:** con 5-7 nodi la barca piegava più che con 12. L'equipaggio cominciava a passare sempre a 12° dal vento e andava oltre il centro, anche quando non serviva. Ora parte in tempo per essere al centro quando passa il vento, e lì aspetta. Con 6 nodi piega di 7° invece di 23°; da 14 nodi in su quasi niente cambia. Nessun numero nuovo.
+- **In regata** (320 regate a coppie su semi mai usati, da 6 a 18 nodi): passano le soglie scritte prima. Scuffie in gara 7 e 2, tempi quasi uguali. Contatti fra rivali 193 e 208 (+7,8%, limite 10%): può essere il caso, ma un aumento vero non è escluso.
+- **Una soglia non passa:** nella mappa delle manovre il rivale del Fiocco, nei giri di penalità con 20 nodi, va da «bene» a «difficile». Lo sbandamento massimo passa da 34,9° a 35,3° e il confine è 35 (oltre 35°: 0 prove su 108 prima, 36 adesso; scuffie 0). Entra lo stesso, per scelta di Claude.
+- **Gli scontri si sommano da una versione all'altra? (domanda di Ale)** Contatti fra rivali sulle stesse regate: 240 con la 1.4.74, 237 con la 1.4.80, 193 con la 1.4.84, 208 adesso. Una somma non si vede, ma l'ultimo passo è una salita e i numeri ballano troppo per escluderla. D'ora in poi il limite del +10% si conta dalla versione col numero più basso, non solo da quella prima.
+- Controlli: `tests/fisica/fiocco_sbandamento.js` ha una prova nuova (H10), perché il revisore ha visto che col difetto passava lo stesso; ora è anche nel giro automatico.
+- cambia al bit rispetto alla v1.4.81: allenamento_flotta
+
 ## 1.4.84 — I rivali finiscono i giri di penalità anche con 2-3 nodi (voce 222, 26 dicembre 2026)
 
 La barca non cambia, cambia solo la guida dei rivali quando sono molto lenti: quasi sempre con pochissimo vento.
