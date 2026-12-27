@@ -82,25 +82,13 @@ Pochi minuti, una schermata per passo, si può saltare.
 
 **La richiesta è piccola, il prezzo è tuo.** La regata è facile. Però cade nel momento sbagliato: ti costa lo scarto con la finale in bilico, o un'occasione sulla barca sopra. Il prezzo è scritto, come sempre; il perché no.
 
-> **Maestro:** «Domenica c'è il trofeo del circolo.»
->
-> **Tu:** «Domenica ho la tappa.»
->
-> **Maestro:** «Una regata, salti. Al trofeo sono quattro gatti, lo vinci facile.»
->
-> **Tu:** «E perché dovrei?»
->
-> **Maestro:** «Così. Per il circolo.» *Guarda da un'altra parte.*
+Il testo e i finali sono in `DIALOGHI-CARRIERA.md`, storia 21.
 
-**Come può finire:**
-- **Vinci.** Tiene la coppa in mano un po' troppo a lungo. «Bella, eh?» Poi la mette in bacheca, e davanti alle altre.
-- **Perdi, e doveva essere facile.** «Non importa.» Per il resto della stagione è più duro del solito.
-- **Rifiuti.** «Hai ragione, figurati.» Non te lo chiede più. Un altro, un giorno, ti racconta un pezzo della storia. O nessuno.
-- **Non te lo chiede mai.** Restano le frasi e i consigli storti. Chi ci fa caso, capisce.
+**Parla solo il Maestro [Ale, 27 dic: «non ci sono altri personaggi con cui interagisco»]:** dopo la regata, in coda alla valutazione di sempre, e nella finestra della stagione. Ogni fatto citato viene dai risultati veri.
 
 **È una piega, non un carattere diverso.** Cambiano qualche frase, i consigli sulle scelte di carriera (ogni tanto, non sempre) e la richiesta. **Sulle regole e sulla vela non sbaglia mai:** quello che insegna viene dalle fonti del gioco.
 
-**Un po' alla volta [proposta]:** nella prima carriera qualche frase; nella seconda i consigli storti si notano; dalla terza qualcuno al circolo può lasciar cadere un pezzo della storia. La richiesta arriva in una carriera qualunque, o mai; al massimo una volta.
+**Un po' alla volta [proposta]:** nella prima carriera qualche frase; nella seconda i consigli storti si notano; La richiesta arriva in una carriera qualunque, o mai; al massimo una volta.
 
 ## 6. Le 25 storie
 
