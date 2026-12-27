@@ -17,7 +17,8 @@
 3. **Prima la valutazione, poi la storia.** I numeri e il volto restano quelli di oggi: la storia non li cambia mai.
 4. **Ogni fatto citato è vero** e viene dai risultati. Fra parentesi graffe quello che mette il gioco.
 5. **Il prezzo è scritto sul bottone.**
-6. Niente giorni della settimana, niente luoghi che non si vedono, niente gesti da immaginare.
+6. **Nessun quiz (Ale, 27 dic).** Le storie sono proposte: accetti e scatta qualcosa; rifiuti e non scatta niente, oppure scatta altro. Al massimo si sceglie un obiettivo o una persona. Le domande del Maestro sulla regata sono un'altra cosa e restano fuori dalle storie.
+7. Niente giorni della settimana, niente luoghi che non si vedono, niente gesti da immaginare.
 
 | Storia | Stato |
 | --- | --- |
@@ -239,17 +240,16 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 ### 7. Il giovane che chiede consigli
 **Tutte. Nasce da** una finale. È la porta verso lo scenario del maestro.
 
-> «{giovane} l'anno prossimo entra nel campionato. Ti ha visto in finale e vuole un consiglio solo. Quale gli dai?» *(«le» secondo il nome)*
+> «{giovane} l'anno prossimo entra nel campionato. Ti ha visto in finale e chiede una regata di allenamento con te.»
 
 | Bottone | Sotto |
 | --- | --- |
-| **La partenza** | L'anno prossimo ve la giocate. |
-| **I salti di vento** | L'anno prossimo ve la giocate. |
-| **Nessuno: siamo avversari** | L'anno prossimo ve la giocate. |
+| **Va bene** | Una regata libera in due. Non dà punti e non fa saltare niente. |
+| **No** | Non perdi niente. |
 
-- *Ti arriva davanti:* «{giovane} {posto_giovane}°, tu {posto}°. Sul tuo consiglio, {tema}, ti ha preso {s} secondi.» *(solo se misurati)*
-- *Ti arriva dietro:* «{giovane} {posto_giovane}°, tu {posto}°. Per ora.»
-- *Nessun consiglio:* «{giovane} {posto_giovane}°. Ha fatto da sé.»
+- *Accetti, e l'anno dopo ti arriva davanti:* «{giovane} {posto_giovane}°, tu {posto}°. Ha imparato da te.»
+- *Accetti, e ti arriva dietro:* «{giovane} {posto_giovane}°, tu {posto}°. Per ora.»
+- *Rifiuti:* di solito niente. *A volte:* «{giovane} si allena con {rivale}. Quest'anno {posto_giovane}°.»
 
 ### 8. Il ritorno a casa
 **Deriva e Fiocco. Nasce se** torni su una barca più bassa.
@@ -471,22 +471,25 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 - *Detto, bene:* «{squadra} ha apprezzato: rinnovo con un obiettivo più facile.»
 - *Detto, male:* «{squadra} non l'ha presa bene. Il rinnovo non è più sicuro.»
 
-### 24. La vela da provare
-**Fiocco. Nasce da** una finale o da una reputazione «buona». Regata libera, senza punti e senza saltare niente.
+### 24. La barca da provare
+*(idea di Ale: «vuoi testare un fiocco in regata libera per uno sponsor facoltoso?»)*
+**Tutte. Nasce da** un buon piazzamento. È una regata libera su una barca nuova per te: chi corre in Deriva prova il Fiocco, chi corre sul Fiocco prova il Gennaker. Non dà punti e non fa saltare niente.
 
-*Trucco onesto: la vela nel gioco è **identica** a quella di sempre. La verità è «non cambia niente», e chi guarda i tempi può accorgersene.*
-
-> *Proposta: «{sponsor} ti chiede di provare un fiocco nuovo in una regata libera e di dire com'è.»*
-
-*Dopo la regata, con la valutazione di sempre:* «Hai corso col fiocco nuovo: {velocità} nodi di media in bolina, con quello di sempre {velocità_solita}. Cosa scrivi?»
+> *Proposta: «{sponsor} ha una barca nuova e cerca chi la provi in una regata libera.»*
+> «Non conta per la classifica. Ma guardano come vai.»
 
 | Bottone | Sotto |
 | --- | --- |
-| **È uguale a quella di prima** | {sponsor} non sarà contento. |
-| **È più veloce** | {sponsor} mette il tuo nome sulla pubblicità. |
+| **La provo** | Una regata libera, su {barca}. |
+| **No, grazie** | Resti sulla tua barca. |
 
-- *Uguale, solo a volte, uno o due anni dopo:* «Un altro sponsor cerca chi dice le cose come stanno. Ha fatto il tuo nome.»
-- *Più veloce, l'anno dopo:* «Chi ha comprato quella vela dice che non cambia niente. Il nome sulla pubblicità è il tuo.»
+**Se accetti:** corri, e dopo c'è la valutazione di sempre. Poi scatta una di queste:
+- *1° o 2°:* «{posto}° con una barca mai usata. L'anno prossimo un posto su {barca} c'è.»
+- *3° o 4°:* «{posto}°. {sponsor} si segna il tuo nome.» *Le offerte da lassù diventano più probabili.*
+- *5° o 6°:* «{posto}°. Adesso {barca} la conosci.» *Resta l'esperienza.*
+
+**Se rifiuti:** di solito non succede niente. A volte scatta altro:
+- «La barca di {sponsor} l'ha provata {rivale}. L'anno prossimo corre lassù.» *Un rivale in meno qui, uno che ritrovi se sali.*
 
 ### 25. Il litigio
 **Fiocco e Gennaker. Nasce se** la stagione va peggio dell'obiettivo, dopo una finale persa, o quando uno vuole salire e l'altro no.
@@ -516,5 +519,6 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 - Rivali uomini o donne: «lui / lei» va scelto dal nome.
 - **Storie che si possono provare già in Deriva, senza Fiocco né Gennaker:** 2, 3, 4, 6, 7, 11, 15, 16, 17, 18, 21, 22. Le altre aspettano le barche a due.
 - **Dati che il gioco deve ricordare** e che oggi non sono verificati uno per uno: incontri con ogni rivale, secondi persi per motivo su tutta la stagione (storia 17), media dei piazzamenti prima e dopo un fatto (storia 25).
-- **La beneficenza e la vela (22, 24)** qui non fanno saltare niente e non danno punti. Vanno contate o no come regata extra dell'anno? Nelle idee c'era scritto di sì.
+- **La beneficenza, la barca da provare e l'allenamento col giovane (22, 24, 7)** qui non fanno saltare niente e non danno punti [proposta]. Da confermare con Ale se sono in più rispetto alla regata extra dell'anno.
+- **La 24** chiede che la barca sopra ci sia già nel gioco. Gli sponsor sono decisi solo sul Gennaker: qui offrono una prova, non una stagione.
 - **Il provino scoperto (23)** toglie il rinnovo: è una regola nuova.

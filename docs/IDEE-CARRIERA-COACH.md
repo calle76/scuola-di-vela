@@ -123,7 +123,7 @@ Il testo e i finali sono in `DIALOGHI-CARRIERA.md`, storia 21.
 - **Si chiude:** è tua, e il circolo la presta a un giovane quando sali; oppure la vedi correre con un altro.
 
 **7. Il giovane che chiede consigli.** *Nasce da* una finale.
-- **Scelta:** ti chiede come hai fatto. Gli dici tutto, o ti tieni qualcosa?
+- **Scelta:** ti chiede una regata di allenamento. Accetti?
 - **Si chiude:** ti batte in una regata importante, o diventa il tuo prodiere. È il primo passo verso lo scenario del maestro.
 
 **8. Il ritorno a casa.** *Nasce se* scendi di barca.
@@ -199,10 +199,10 @@ Il testo e i finali sono in `DIALOGHI-CARRIERA.md`, storia 21.
 - **Scelta:** ci vai di nascosto, lo dici alla tua squadra, o rifiuti?
 - **Si chiude:** il posto è tuo e nessuno ha saputo niente; oppure qualcuno ti ha visto, e a terra non ti parla più nessuno. Se lo dici prima, la squadra può arrabbiarsi o farti un'offerta migliore.
 
-**24. La vela da provare.** *Nasce da* una buona reputazione sul Fiocco.
-- **Il fatto:** uno sponsor facoltoso ti chiede di provare un fiocco nuovo in regata libera.
-- **Scelta:** la vela non va come speravano. Lo dici, o fai contento chi paga?
-- **Si chiude:** la sincerità ti costa il compenso, ma un giorno ti cercano proprio per quella; oppure la vela esce col tuo parere, e in porto se ne lamentano tutti.
+**24. La barca da provare.** *Nasce da* un buon piazzamento.
+- **Il fatto:** uno sponsor facoltoso cerca chi provi una barca nuova in regata libera.
+- **Scelta:** accetti o rifiuti. Nessuna risposta da dare [Ale].
+- **Si chiude:** se accetti, il risultato può aprire un posto lassù; se rifiuti non succede niente, oppure la prova un rivale e sale lui.
 
 **25. Il litigio.** *Nasce se* corri in due e la stagione va peggio dell'obiettivo, dopo una finale persa, o quando uno vuole salire di barca e l'altro no. Se sei prodiere, può nascere anche da un timoniere bravo che dà sempre la colpa a te.
 - **Il fatto:** una parola di troppo dopo una regata.
@@ -210,7 +210,7 @@ Il testo e i finali sono in `DIALOGHI-CARRIERA.md`, storia 21.
 - **Si chiude:** tornate insieme, più forti o solo più prudenti; oppure lo ritrovi avversario (storia 14) o sulla stessa barca alla regata di beneficenza (storia 22).
 
 **Da sistemare:**
-- **24 (la vela):** gli sponsor sono decisi solo sul Gennaker. O resta una prova di un giorno, o al posto dello sponsor c'è un velaio. Si corre con la vela di sempre e il giudizio è solo raccontato, per non cambiare la fisica [proposta].
+- **24 (la barca da provare):** gli sponsor sono decisi solo sul Gennaker; qui offrono una prova di un giorno, non una stagione [proposta].
 - **23 (il provino):** oggi l'Affidabilità cala solo se molli una stagione. Il provino scoperto sarebbe un caso nuovo.
 - **21, 22 e 24** contano come la regata extra dell'anno, che è una sola.
 - Molte storie si chiudono con «lo ritrovi l'anno dopo»: nei dialoghi vanno variate.
@@ -266,7 +266,7 @@ Lo script è temporaneo e fuori dal progetto.
 | completare una cosa vuol dire rinunciare ad altre | vuol dire rimandarle |
 | la fortuna non porta una stagione intera all'inizio | vale per chi ha appena il brevetto; chi porta esperienza può partire più in alto |
 
-**Ancora da decidere:** le proposte dei §3, 4 e 8; le porte (§7); la vela da provare; quanto crescono i rivali.
+**Ancora da decidere:** le proposte dei §3, 4 e 8; le porte (§7); quanto crescono i rivali.
 
 **Come provarla:** non nel prototipo di carta. Ale (27 dic): «l'abbiamo già usato... fuori dal contesto dice poco». Si prova **nel gioco, fra regate vere**: un inverno solo, fra due stagioni di Deriva, con 2 o 3 storie, nella versione di prova (`?prova`) [proposta].
 
