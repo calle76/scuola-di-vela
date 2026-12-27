@@ -206,3 +206,8 @@ Portate da Ale; barca non indicata, parla sia di derive sia di cabinati. **Una f
 | 5. Virare con 2-3 nodi | Deriva: pianissimo, virata critica, può non riuscire; si aiuta col fiocco a collo. 3-5 s «indicativi», mai misurati | Giocatore 12 su 12 in 5-9 s; rivali, dalla 1.4.83, 12 su 12 in 10-14 s | **Il gioco è forse troppo facile:** da noi riesce sempre. Il fiocco a collo c'è (tasto C) |
 
 **Da fare:** la sequenza straorza-traverso-scuffia si confronta con le fonti scritte prima di proporre qualcosa (`PROPOSTA-VOCE-222.md` §16.9).
+
+**Domande nuove (27 dic 2026, voce 222 §24, strambata a vela aperta su una deriva; da portare al velista). Prima la risposta, poi il numero del gioco:**
+
+- E1 Quando dopo la strambata parte la straorza, il timone risponde ancora? La barca orza da sola anche se tieni la barra ferma o provi a poggiare, oppure succede perché il timoniere sbaglia e orza troppo?
+- E2 Con 10-12 nodi, vela tutta aperta: ti rovesci davvero, o prendi solo la botta e sbandi? Quanto tempo passa, più o meno, fra il boma che passa e la scuffia?

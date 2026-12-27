@@ -1,0 +1,62 @@
+strambata-viol, oggi
+  Fiocco | 12: 3/9 dopo 0.5 s a 143° | 16: 9/9 dopo 0.3 s a 147° | 18: 9/9 dopo 0.2 s a 148° | 20: 9/9 dopo 0.2 s a 149°
+  Deriva | 12: 6/9 dopo 0.7 s a 143° | 16: 9/9 dopo 0.3 s a 148° | 18: 9/9 dopo 0.2 s a 149° | 20: 9/9 dopo 0.2 s a 151°
+strambata-viol, B, quattro pezzi, la pala frena sempre
+  Fiocco | 12: 0/9 sband. 12°, fino a 125° | 16: 0/9 sband. 24°, fino a 125° | 18: 0/9 sband. 29°, fino a 125° | 20: 0/9 sband. 39°, fino a 125°
+  Deriva | 12: 0/9 sband. 12°, fino a 125° | 16: 0/9 sband. 29°, fino a 125° | 18: 0/9 sband. 42°, fino a 118° | 20: 4/9 dopo 1.1 s a 145°
+strambata-viol, B, la pala perde anche il freno
+  Fiocco | 12: 0/9 sband. 13°, fino a 62° | 16: 0/9 sband. 25°, fino a 40° | 18: 0/9 sband. 38°, fino a 41° | 20: 1/9 dopo 0.8 s a 103°
+  Deriva | 12: 0/9 sband. 14°, fino a 83° | 16: 0/9 sband. 42°, fino a 26° | 18: 5/9 dopo 1.4 s a 105° | 20: 9/9 dopo 1.0 s a 111°
+strambata-viol, B, comando perso a meta'
+  Fiocco | 12: 0/9 sband. 12°, fino a 125° | 16: 0/9 sband. 22°, fino a 125° | 18: 0/9 sband. 30°, fino a 125° | 20: 0/9 sband. 41°, fino a 125°
+  Deriva | 12: 0/9 sband. 13°, fino a 125° | 16: 0/9 sband. 32°, fino a 123° | 18: 0/9 sband. 47°, fino a 116° | 20: 6/9 dopo 1.2 s a 133°
+strambata-viol, B con la leva
+  Fiocco | 12: 0/9 sband. 12°, fino a 125° | 16: 0/9 sband. 22°, fino a 125° | 18: 0/9 sband. 30°, fino a 124° | 20: 0/9 sband. 40°, fino a 124°
+  Deriva | 12: 0/9 sband. 13°, fino a 123° | 16: 0/9 sband. 31°, fino a 114° | 18: 0/9 sband. 44°, fino a 63° | 20: 5/9 dopo 1.1 s a 139°
+strambata-viol, B senza freno, con la leva
+  Fiocco | 12: 0/9 sband. 13°, fino a 44° | 16: 0/9 sband. 27°, fino a 42° | 18: 0/9 sband. 42°, fino a 42° | 20: 3/9 dopo 0.9 s a 100°
+  Deriva | 12: 0/9 sband. 14°, fino a 61° | 16: 0/9 sband. 47°, fino a 25° | 18: 7/9 dopo 1.2 s a 88° | 20: 9/9 dopo 0.9 s a 105°
+strambata-viol, B, boma in acqua 0,30
+  Fiocco | 12: 0/9 sband. 12°, fino a 125° | 16: 0/9 sband. 23°, fino a 125° | 18: 0/9 sband. 28°, fino a 125° | 20: 0/9 sband. 37°, fino a 125°
+  Deriva | 12: 0/9 sband. 12°, fino a 125° | 16: 0/9 sband. 25°, fino a 125° | 18: 0/9 sband. 39°, fino a 120° | 20: 3/9 dopo 1.2 s a 143°
+strambata-viol, B, boma in acqua 0,35
+  Fiocco | 12: 0/9 sband. 12°, fino a 125° | 16: 0/9 sband. 21°, fino a 125° | 18: 0/9 sband. 27°, fino a 125° | 20: 0/9 sband. 34°, fino a 125°
+  Deriva | 12: 0/9 sband. 12°, fino a 125° | 16: 0/9 sband. 21°, fino a 125° | 18: 0/9 sband. 34°, fino a 123° | 20: 3/9 dopo 1.3 s a 140°
+strambata-viol verso 150, oggi
+  Fiocco | 12: 3/9 dopo 0.5 s a 153° | 16: 9/9 dopo 0.3 s a 154° | 18: 9/9 dopo 0.2 s a 154° | 20: 9/9 dopo 0.2 s a 155°
+  Deriva | 12: 6/9 dopo 0.7 s a 153° | 16: 9/9 dopo 0.3 s a 155° | 18: 9/9 dopo 0.2 s a 155° | 20: 9/9 dopo 0.2 s a 154°
+strambata-viol verso 150, B, quattro pezzi, la pala frena sempre
+  Fiocco | 12: 0/9 sband. 10°, fino a 150° | 16: 0/9 sband. 23°, fino a 150° | 18: 0/9 sband. 29°, fino a 150° | 20: 0/9 sband. 34°, fino a 146°
+  Deriva | 12: 0/9 sband. 11°, fino a 150° | 16: 0/9 sband. 25°, fino a 145° | 18: 0/9 sband. 37°, fino a 111° | 20: 3/9 dopo 1.2 s a 147°
+strambata-viol verso 150, B, la pala perde anche il freno
+  Fiocco | 12: 0/9 sband. 11°, fino a 125° | 16: 0/9 sband. 19°, fino a 114° | 18: 0/9 sband. 27°, fino a 53° | 20: 0/9 sband. 38°, fino a 39°
+  Deriva | 12: 0/9 sband. 12°, fino a 115° | 16: 0/9 sband. 34°, fino a 30° | 18: 3/9 dopo 1.6 s a 103° | 20: 9/9 dopo 1.1 s a 113°
+strambata-salva, oggi
+  Fiocco | 12: 3/9 dopo 0.4 s a 140° | 16: 9/9 dopo 0.3 s a 144° | 18: 9/9 dopo 0.2 s a 145° | 20: 9/9 dopo 0.2 s a 147°
+  Deriva | 12: 6/9 dopo 0.7 s a 143° | 16: 9/9 dopo 0.3 s a 145° | 18: 9/9 dopo 0.2 s a 146° | 20: 9/9 dopo 0.2 s a 147°
+strambata-salva, B, quattro pezzi, la pala frena sempre
+  Fiocco | 12: 0/9 sband. 12°, fino a 90° | 16: 0/9 sband. 24°, fino a 90° | 18: 0/9 sband. 31°, fino a 90° | 20: 0/9 sband. 43°, fino a 90°
+  Deriva | 12: 0/9 sband. 12°, fino a 90° | 16: 0/9 sband. 30°, fino a 90° | 18: 0/9 sband. 45°, fino a 90° | 20: 6/9 dopo 1.7 s a 143°
+strambata-salva, B, la pala perde anche il freno
+  Fiocco | 12: 0/9 sband. 13°, fino a 58° | 16: 0/9 sband. 28°, fino a 32° | 18: 0/9 sband. 45°, fino a 39° | 20: 6/9 dopo 1.1 s a 103°
+  Deriva | 12: 0/9 sband. 14°, fino a 88° | 16: 0/9 sband. 49°, fino a 28° | 18: 9/9 dopo 1.4 s a 94° | 20: 9/9 dopo 0.9 s a 110°
+strambata-50, oggi
+  Fiocco | 12: 0/9 sband. 8°, fino a 125° | 16: 0/9 sband. 13°, fino a 125° | 18: 0/9 sband. 17°, fino a 125° | 20: 0/9 sband. 21°, fino a 125°
+  Deriva | 12: 0/9 sband. 6°, fino a 125° | 16: 0/9 sband. 10°, fino a 125° | 18: 0/9 sband. 12°, fino a 125° | 20: 0/9 sband. 14°, fino a 125°
+strambata-50, B, quattro pezzi, la pala frena sempre
+  Fiocco | 12: 0/9 sband. 5°, fino a 125° | 16: 0/9 sband. 9°, fino a 125° | 18: 0/9 sband. 11°, fino a 125° | 20: 0/9 sband. 14°, fino a 125°
+  Deriva | 12: 0/9 sband. 3°, fino a 125° | 16: 0/9 sband. 5°, fino a 125° | 18: 0/9 sband. 6°, fino a 125° | 20: 0/9 sband. 7°, fino a 125°
+strambata-50, B, la pala perde anche il freno
+  Fiocco | 12: 0/9 sband. 5°, fino a 125° | 16: 0/9 sband. 9°, fino a 125° | 18: 0/9 sband. 11°, fino a 125° | 20: 0/9 sband. 14°, fino a 125°
+  Deriva | 12: 0/9 sband. 3°, fino a 125° | 16: 0/9 sband. 5°, fino a 125° | 18: 0/9 sband. 6°, fino a 125° | 20: 0/9 sband. 7°, fino a 125°
+strambata, oggi
+  Fiocco | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 160° | 18: 0/9 sband. 8°, fino a 159° | 20: 0/9 sband. 10°, fino a 157°
+  Deriva | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 159° | 18: 0/9 sband. 7°, fino a 157° | 20: 0/9 sband. 8°, fino a 155°
+strambata, B, quattro pezzi, la pala frena sempre
+  Fiocco | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 160° | 18: 0/9 sband. 8°, fino a 159° | 20: 0/9 sband. 10°, fino a 157°
+  Deriva | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 159° | 18: 0/9 sband. 7°, fino a 157° | 20: 0/9 sband. 8°, fino a 155°
+strambata, B, la pala perde anche il freno
+  Fiocco | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 160° | 18: 0/9 sband. 8°, fino a 159° | 20: 0/9 sband. 10°, fino a 157°
+  Deriva | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 159° | 18: 0/9 sband. 7°, fino a 157° | 20: 0/9 sband. 8°, fino a 155°
+righe 40 su 40
+freno: 4 pause, picco 66 °C, uscita 0

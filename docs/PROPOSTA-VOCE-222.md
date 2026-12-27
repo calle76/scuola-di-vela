@@ -530,3 +530,82 @@ Tre punti gravi, tutti corretti **prima di misurare**: la riga 13 confrontava du
 **Quelle strane, in ordine:** (1) la scuffia a vela aperta è istantanea e senza straorza: **prossimo lavoro**; (2) in virata la barca riparte troppo presto; (3) a 2 nodi la virata riesce sempre; (4) boma a 15° tenuto uscendo al traverso: con 20 nodi non succede quasi niente. Nessuna correzione senza il via di Ale.
 
 **Revisione (27 dicembre 2026, agente a contesto pulito, numeri rifatti dal grezzo con uno script suo).** Due errori gravi miei, corretti: nelle raffiche avevo mescolato le fasce di vento e scritto «non passa» anche fino a 20 nodi, dove passa; e avevo spiegato i «no» con una ragione falsa (il pilota ai 15° ci arriva, ma lasca poco). Corretti anche le scuffie col vento forte taciute, F106 e il numero della riga 3. Gli altri numeri sono confermati. Il testo corretto non è stato rivisto una seconda volta. Le tracce passo per passo le ho guardate solo per la raffica al traverso e il boma a 15°, non per ogni riga strana come promesso al §22.
+
+## 24. Proposta: strambata a vela aperta, un colpo del boma meno esagerato (27 dicembre 2026, da approvare; gioco non toccato)
+
+**Fermata 1.** Vale per Deriva e Fiocco, giocatore e rivali: il colpo del boma è uno solo (`colpoBoma`, `js/gioco.js`). Terza stesura, dopo due revisioni (in fondo).
+
+**Il risultato principale, e non è quello cercato:** la straorza spontanea di F248, cioè la barca che orza da sola, arriva al traverso e scuffia, **non sono riuscito a riprodurla** senza spegnere il timone. Il modello qui sotto corregge un'altra cosa: la spinta troppo grande.
+
+**Che cosa succede oggi.** Quando il boma passa, il gioco dà in un istante una spinta di sbandamento. La scuffia arriva 0,2-0,7 s dopo (mediane), a 143-151° dal vento. A 12 nodi quella spinta vale quanto tutta la forza della randa messa di traverso per 3,5 s (Deriva) o 4,5 s (Fiocco; circa 3 contando anche il fiocco): conto nostro. **È troppo grande per venire dalla vela in un istante.** Era già dichiarata ipotesi senza fonte (§3).
+
+**Le fonti.** Nessuna dà nodi, gradi o secondi misurati.
+
+| Fonte | Che cosa dice | Quanto vale qui |
+|---|---|---|
+| F248, un velista | di solito non subito: botta sull'albero, oppure straorza, barca al traverso, sbandata e scuffia; a lui «credo» da 10 nodi | **l'unica sulla sequenza a vela aperta**; una persona, barca non detta |
+| F237 (SailBetter) | si scuffia dopo, girando fino al traverso con la vela ancora **cazzata**; mentre passa il boma si corregge col timone di 5-10° | la vela è cazzata, non aperta; dice che **il timone lì funziona** |
+| Wikipedia, «Jibe» (letta da un agente) | una deriva può scuffiare «poco dopo», per esempio orzando troppo di colpo | parte senza citazioni: debole |
+| F242, esperto di Laser | col vento forte stramba senza cazzare, in planata, girando col peso | le nostre barche non planano così: appoggio debole |
+
+**Modello E: tre pezzi, solo per 5 s dopo una strambata col boma oltre i 45°.** Contano poco col boma a 50°, tutto col boma a 85 (gradualità scelta da noi). Il timone non si tocca. Si azzerano quando la barca viene raddrizzata.
+
+| Pezzo | Valore | Da dove viene |
+|---|---|---|
+| 1. Spinta di sbandamento ridotta | un quarto di oggi | taratura nostra |
+| 2. **Il boma tocca l'acqua:** a barca sbandata non può aprirsi oltre, e la vela non si scarica più | altezza / lunghezza del boma = 0,25 | geometria; il rapporto è una stima (a boma tutto aperto tocca già a 14° di sbandamento) |
+| 3. Chi orza di colpo si inclina in fuori | altezza 0,7 m | meccanica (forza centrifuga); l'altezza è una stima |
+
+La perdita di velocità del colpo (fino al 45%) resta: anche quella è senza fonte.
+
+**Che cosa fa:** se dopo il boma il timoniere **orza forte**, la barca scuffia verso il traverso dopo circa un secondo, invece che subito. Se corregge, di solito si salva. **Se lascia la barra al centro, la barca non orza da sola.**
+
+**Prova su una copia** (`strambata_prova.js`; `strambata_errore.txt`, `strambata_pezzi.txt`; 9 prove per casella: scuffie, secondi dal boma e angolo dal vento, mediane; fra parentesi lo sbandamento dove non si scuffia). «Orza troppo»: il pilota punta **apposta** a 60° dal vento. «Corregge»: punta a 125. «Barra al centro»: la lascia lì per 5 s (`strambata_centro.txt`).
+
+| nodi | 12 | 14 | 16 | 18 | 20 |
+|---|---|---|---|---|---|
+| Deriva oggi, orza troppo | 6: 0,7 s, 143° | 9: 0,4 s, 143° | 9: 0,3 s, 145° | 9: 0,2 s, 146° | 9: 0,2 s, 147° |
+| Deriva E, orza troppo | 0 (14°) | 0 (36°) | 2: 2,4 s, 69° | 9: 1,3 s, **93°** | 9: 0,9 s, **107°** |
+| Deriva E, corregge | 0 (13°) | 0 (21°) | 0 (34°) | 1: 1,4 s, 125° | 6: 1,1 s, 131° |
+| Deriva E, barra al centro | 0 (12°) | 0 (18°) | 0 (28°) | 0 (40°) | 3: 1,1 s, **145°** |
+| Fiocco oggi, orza troppo | 3: 0,4 s, 140° | 9: 0,4 s, 141° | 9: 0,3 s, 144° | 9: 0,2 s, 145° | 9: 0,2 s, 147° |
+| Fiocco E, orza troppo | 0 (13°) | 0 (17°) | 0 (26°) | 0 (40°) | 3: 0,9 s, **109°** |
+| Fiocco E, corregge | 0 (12°) | 0 (16°) | 0 (23°) | 0 (32°) | 0 (43°) |
+| Fiocco E, barra al centro | 0 (12°) | 0 (17°) | 0 (24°) | 0 (29°) | 0 (39°) |
+
+**Cercata la straorza spontanea:** aggiunta la forza della randa aperta tutta da un lato, che nella realtà fa orzare (braccio 1,2 m, poi il doppio), barra al centro. La Deriva orza un po' da sola (a 18 nodi fino a 90°, col braccio doppio a 16 fino a 85°), ma lì non scuffia; le scuffie, a 20 nodi, restano a 133-139°. Il Fiocco quasi non orza.
+
+Strambata controllata: uguale a oggi a 12, 16, 18 e 20 nodi. **Un pezzo tolto alla volta** (orza troppo): senza il boma in acqua nessuna scuffia; senza la centrifuga ne restano 8, solo Deriva a 20 nodi. Boma a 70° che orza troppo: una scuffia sola, Deriva a 20 nodi (oggi Deriva da 14, misura del revisore, e Fiocco da 16). Boma a 50°: sbandamento uguale nella Deriva, 3-4° in più nel Fiocco.
+
+**Il prezzo, da sapere prima.**
+- **Si scuffia da 16-18 nodi (Deriva) e 20 (Fiocco) invece che da 12.** F248 dice «credo da 10»: sui nodi ci si allontana dall'unica voce che abbiamo.
+- Con la spinta a 0,4: Deriva da 16 nodi (1,1 s, 110°), Fiocco da 18 (0,8 s, 130°): più vicino sui nodi, sequenza peggiore. Nessuna versione provata dà insieme il traverso e i 12 nodi.
+- **Fino a 14 nodi la strambata a vela aperta perde gran parte del pericolo:** a 10 nodi la barca sbanda di 9° invece di 35-39; a 12 di 12-13°, dove oggi scuffia 3 (Fiocco) o 6 (Deriva) volte su 9.
+- A 20 nodi la Deriva che corregge scuffia comunque 6 volte su 9, a 131°: lì la straorza non c'è.
+
+**Consiglio: aspettare, e prima fare due domande al velista** (E1-E2 in `DOMANDE-AL-VELISTA.md`): che cosa fa il timone nella straorza, e se si scuffia davvero già a 10-12 nodi. A favore di E c'è un motivo solido, la spinta di oggi è troppo grande. Contro: allontana le scuffie dai nodi dell'unica voce che abbiamo e non dà la straorza. Con la risposta si sceglie fra E, un modello col timone che cede (la prima stesura) e lasciare com'è.
+
+**Criteri per E, scritti ora, se si farà.** I venti pari sono già visti e non provano niente. Conferma su **15, 17, 19 e 21 nodi, mai guardati con nessuna versione del modello**, 9 prove per vento: 36 per barca. Soglie nostre, scelte conoscendo i venti pari.
+
+| # | Passa se | Mi aspetto |
+|---|---|---|
+| S1 | orza troppo: angolo dal vento alla scuffia, mediana per barca, al più 110° (soglia del §22). Con meno di 8 scuffie su 36 è «non misurato» | Deriva passa; Fiocco al limite o non misurato. Misura in buona parte la rotta data al pilota: non prova la straorza |
+| S1b | barra al centro: scuffie, tempi e angoli | solo riportato |
+| S2 | scuffia almeno 2 s dopo il boma, mediana (soglia del §22) | **non passa: circa 1 s.** Non abbasso la soglia |
+| S3 | chi corregge scuffia al più la metà di chi orza troppo, per barca; stesso minimo di 8 per chi orza troppo | **incerto**: a 21 nodi possono scuffiare quasi tutti |
+| S4 | strambata controllata e tutte le manovre senza boma oltre 45°: identiche a oggi, tracce comprese | passa |
+| S5 | a ogni vento, boma a 50, 60, 70, 85°: scuffie mai in calo aprendo; a 50° sbandamento al più 5° sopra oggi. Con meno di 8 scuffie in tutto, per barca, la parte sulle scuffie è «non misurata» | passa |
+| S6 | rivale con la scotta forzata contro giocatore, rotta 125° tutti e due: scuffie entro 6 su 36 per barca. Con meno di 8 in tutto è «non misurato» | passa nella Deriva |
+| S7 | appena raddrizzata il timer è zero, e una raffica con orzata nei 5 s dopo dà la stessa traccia di oggi; giocatore **e rivale** (nella copia oggi si azzera solo per il giocatore: `js/regate.js` da fare) | passa |
+| S8 | regate a coppie, semi nuovi, 320 per barca: scuffie in gara al più +8, contatti fra rivali al più +10%, arrivati al più −3; con meno di 30 colpi del boma per barca è «non misurato» | quasi a vuoto: i rivali strambano già a vela cazzata |
+| S9 | lezione «Strambata violenta» completata 9 volte su 9 col vento della lezione; il testo si rilegge, perché la barca si inclinerà meno | da vedere |
+
+**Regola finale, scritta prima.** E entra se nella Deriva passano S1 e S3, se nel Fiocco S1 e S3 passano o sono «non misurati», e se passano S4, S7 e S9; S5, S6 e S8 devono passare o essere «non misurati». **Se nel Fiocco S1 e S3 sono tutti e due «non misurati», sul Fiocco non c'è nessuna prova: entra solo nella Deriva.** **S2 non blocca:** so già che non passa e resterebbe scritta fra le semplificazioni. Se un altro criterio non passa, E non entra e te lo riporto.
+
+**Rischi.** Tre numeri nuovi senza una misura dietro. Quanto spesso una persona orzi così forte dopo il boma non lo so. I danni all'albero restano fuori.
+
+**Che cosa serve da Ale.** Portare le due domande al velista. Oppure, se preferisci non aspettare, il via a E. Senza il via non si tocca il gioco.
+
+**Prima stesura, bocciata (27 dicembre 2026, revisore a contesto pulito).** Il modello C aveva cinque pezzi e dava la straorza anche a chi correggeva, ma **solo perché spegneva del tutto il timone per 2,5 s**, freno della pala compreso, e io avevo scritto «tiene poco». SailBetter dice il contrario. Inoltre un pezzo non serviva a niente, gli effetti partivano interi appena sopra i 45° di boma e restavano dopo la raddrizzata, e avevo contato F237 come seconda fonte della sequenza. Rifatto sui venti pari: se la pala continua a frenare la rotazione, la barca non arriva più al traverso; con la leva la Deriva a 18 nodi ci passa ancora, senza scuffiare (`strambata_prova.txt`; il modello C è la riga «B senza freno, con la leva»). Da lì il modello E.
+
+**Seconda stesura, corretta (stesso revisore).** Cifre e script giusti, frase centrale falsa: avevo scritto «chi lascia orzare la barca arriva al traverso e scuffia», ma il mio pilota orzava apposta. Con la barra al centro non succede. Corretti anche S5-S9 e la regola finale, che faceva entrare E nel Fiocco senza prove. Questa terza stesura non è stata riletta.

@@ -1,0 +1,44 @@
+strambata-viol verso 60, oggi
+  Fiocco | 12: 3/9 dopo 0.4 s a 140° | 16: 9/9 dopo 0.3 s a 144° | 18: 9/9 dopo 0.2 s a 145° | 20: 9/9 dopo 0.2 s a 147°
+  Deriva | 12: 6/9 dopo 0.7 s a 143° | 16: 9/9 dopo 0.3 s a 145° | 18: 9/9 dopo 0.2 s a 146° | 20: 9/9 dopo 0.2 s a 147°
+strambata-viol verso 60, E: timone intatto, spinta 0,25
+  Fiocco | 12: 0/9 sband. 13°, fino a 60° | 16: 0/9 sband. 26°, fino a 60° | 18: 0/9 sband. 40°, fino a 60° | 20: 3/9 dopo 0.9 s a 109°
+  Deriva | 12: 0/9 sband. 14°, fino a 60° | 16: 2/9 dopo 2.4 s a 69° | 18: 9/9 dopo 1.3 s a 93° | 20: 9/9 dopo 0.9 s a 107°
+strambata-viol verso 60, E senza boma in acqua
+  Fiocco | 12: 0/9 sband. 13°, fino a 60° | 16: 0/9 sband. 21°, fino a 60° | 18: 0/9 sband. 28°, fino a 60° | 20: 0/9 sband. 35°, fino a 60°
+  Deriva | 12: 0/9 sband. 14°, fino a 60° | 16: 0/9 sband. 25°, fino a 60° | 18: 0/9 sband. 33°, fino a 60° | 20: 0/9 sband. 44°, fino a 60°
+strambata-viol verso 60, E senza centrifuga
+  Fiocco | 12: 0/9 sband. 11°, fino a 60° | 16: 0/9 sband. 20°, fino a 60° | 18: 0/9 sband. 30°, fino a 60° | 20: 0/9 sband. 42°, fino a 60°
+  Deriva | 12: 0/9 sband. 11°, fino a 60° | 16: 0/9 sband. 27°, fino a 60° | 18: 0/9 sband. 47°, fino a 56° | 20: 8/9 dopo 1.6 s a 81°
+strambata-viol verso 60, E, boma in acqua 0,30
+  Fiocco | 12: 0/9 sband. 13°, fino a 60° | 16: 0/9 sband. 24°, fino a 60° | 18: 0/9 sband. 38°, fino a 60° | 20: 3/9 dopo 1.0 s a 103°
+  Deriva | 12: 0/9 sband. 14°, fino a 60° | 16: 1/9 dopo 2.3 s a 65° | 18: 9/9 dopo 1.4 s a 88° | 20: 9/9 dopo 0.9 s a 104°
+strambata-50 verso 60, oggi
+  Fiocco | 12: 0/9 sband. 9°, fino a 60° | 16: 0/9 sband. 13°, fino a 60° | 18: 0/9 sband. 17°, fino a 60° | 20: 0/9 sband. 22°, fino a 60°
+  Deriva | 12: 0/9 sband. 6°, fino a 60° | 16: 0/9 sband. 10°, fino a 60° | 18: 0/9 sband. 13°, fino a 60° | 20: 0/9 sband. 16°, fino a 60°
+strambata-50 verso 60, E: timone intatto, spinta 0,25
+  Fiocco | 12: 0/9 sband. 12°, fino a 60° | 16: 0/9 sband. 17°, fino a 60° | 18: 0/9 sband. 20°, fino a 60° | 20: 0/9 sband. 25°, fino a 60°
+  Deriva | 12: 0/9 sband. 6°, fino a 60° | 16: 0/9 sband. 10°, fino a 60° | 18: 0/9 sband. 13°, fino a 60° | 20: 0/9 sband. 17°, fino a 60°
+strambata-50 verso 60, E senza boma in acqua
+  Fiocco | 12: 0/9 sband. 12°, fino a 60° | 16: 0/9 sband. 17°, fino a 60° | 18: 0/9 sband. 20°, fino a 60° | 20: 0/9 sband. 25°, fino a 60°
+  Deriva | 12: 0/9 sband. 6°, fino a 60° | 16: 0/9 sband. 10°, fino a 60° | 18: 0/9 sband. 13°, fino a 60° | 20: 0/9 sband. 17°, fino a 60°
+strambata-70 verso 60, oggi
+  Fiocco | 12: 0/9 sband. 29°, fino a 60° | 16: 3/9 dopo 0.4 s a 144° | 18: 9/9 dopo 0.4 s a 142° | 20: 9/9 dopo 0.3 s a 146°
+  Deriva | 12: 0/9 sband. 33°, fino a 60° | 16: 6/9 dopo 0.7 s a 143° | 18: 9/9 dopo 0.4 s a 139° | 20: 9/9 dopo 0.3 s a 142°
+strambata-70 verso 60, E: timone intatto, spinta 0,25
+  Fiocco | 12: 0/9 sband. 10°, fino a 60° | 16: 0/9 sband. 16°, fino a 60° | 18: 0/9 sband. 21°, fino a 60° | 20: 0/9 sband. 32°, fino a 60°
+  Deriva | 12: 0/9 sband. 11°, fino a 60° | 16: 0/9 sband. 21°, fino a 60° | 18: 0/9 sband. 37°, fino a 60° | 20: 1/9 dopo 2.0 s a 61°
+strambata-70 verso 60, E senza boma in acqua
+  Fiocco | 12: 0/9 sband. 10°, fino a 60° | 16: 0/9 sband. 16°, fino a 60° | 18: 0/9 sband. 20°, fino a 60° | 20: 0/9 sband. 26°, fino a 60°
+  Deriva | 12: 0/9 sband. 11°, fino a 60° | 16: 0/9 sband. 19°, fino a 60° | 18: 0/9 sband. 25°, fino a 60° | 20: 0/9 sband. 32°, fino a 60°
+strambata, oggi
+  Fiocco | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 160° | 18: 0/9 sband. 8°, fino a 159° | 20: 0/9 sband. 10°, fino a 157°
+  Deriva | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 159° | 18: 0/9 sband. 7°, fino a 157° | 20: 0/9 sband. 8°, fino a 155°
+strambata, E: timone intatto, spinta 0,25
+  Fiocco | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 160° | 18: 0/9 sband. 8°, fino a 159° | 20: 0/9 sband. 10°, fino a 157°
+  Deriva | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 159° | 18: 0/9 sband. 7°, fino a 157° | 20: 0/9 sband. 8°, fino a 155°
+strambata, E senza boma in acqua
+  Fiocco | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 160° | 18: 0/9 sband. 8°, fino a 159° | 20: 0/9 sband. 10°, fino a 157°
+  Deriva | 12: 0/9 sband. 3°, fino a 160° | 16: 0/9 sband. 6°, fino a 159° | 18: 0/9 sband. 7°, fino a 157° | 20: 0/9 sband. 8°, fino a 155°
+righe 28 su 28
+freno: 8 pause, picco 68 °C, uscita 0

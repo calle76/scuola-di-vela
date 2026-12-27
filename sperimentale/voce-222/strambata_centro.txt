@@ -1,0 +1,23 @@
+strambata-viol, oggi
+  Fiocco | 10: 0/9 sband. 35°, fino a 125° | 12: 3/9 dopo 0.5 s a 143° | 14: 7/9 dopo 0.4 s a 145° | 16: 9/9 dopo 0.3 s a 147° | 18: 9/9 dopo 0.2 s a 148° | 20: 9/9 dopo 0.2 s a 149°
+  Deriva | 10: 0/9 sband. 39°, fino a 125° | 12: 6/9 dopo 0.7 s a 143° | 14: 9/9 dopo 0.4 s a 145° | 16: 9/9 dopo 0.3 s a 148° | 18: 9/9 dopo 0.2 s a 149° | 20: 9/9 dopo 0.2 s a 151°
+strambata-viol, E, corregge
+  Fiocco | 10: 0/9 sband. 9°, fino a 125° | 12: 0/9 sband. 12°, fino a 125° | 14: 0/9 sband. 16°, fino a 125° | 16: 0/9 sband. 23°, fino a 125° | 18: 0/9 sband. 32°, fino a 125° | 20: 0/9 sband. 43°, fino a 125°
+  Deriva | 10: 0/9 sband. 9°, fino a 125° | 12: 0/9 sband. 13°, fino a 125° | 14: 0/9 sband. 21°, fino a 125° | 16: 0/9 sband. 34°, fino a 123° | 18: 1/9 dopo 1.4 s a 125° | 20: 6/9 dopo 1.1 s a 131°
+strambata-viol, E, barra al centro
+  Fiocco | 10: 0/9 sband. 9°, fino a 125° | 12: 0/9 sband. 12°, fino a 125° | 14: 0/9 sband. 17°, fino a 125° | 16: 0/9 sband. 24°, fino a 125° | 18: 0/9 sband. 29°, fino a 125° | 20: 0/9 sband. 39°, fino a 125°
+  Deriva | 10: 0/9 sband. 9°, fino a 125° | 12: 0/9 sband. 12°, fino a 125° | 14: 0/9 sband. 18°, fino a 125° | 16: 0/9 sband. 28°, fino a 125° | 18: 0/9 sband. 40°, fino a 122° | 20: 3/9 dopo 1.1 s a 145°
+strambata-viol, E con la leva, barra al centro
+  Fiocco | 10: 0/9 sband. 9°, fino a 125° | 12: 0/9 sband. 12°, fino a 125° | 14: 0/9 sband. 16°, fino a 125° | 16: 0/9 sband. 22°, fino a 125° | 18: 0/9 sband. 30°, fino a 125° | 20: 0/9 sband. 40°, fino a 123°
+  Deriva | 10: 0/9 sband. 9°, fino a 124° | 12: 0/9 sband. 13°, fino a 118° | 14: 0/9 sband. 20°, fino a 113° | 16: 0/9 sband. 31°, fino a 109° | 18: 0/9 sband. 44°, fino a 90° | 20: 5/9 dopo 1.0 s a 139°
+strambata-viol, E con la leva doppia, barra al centro
+  Fiocco | 10: 0/9 sband. 9°, fino a 122° | 12: 0/9 sband. 12°, fino a 119° | 14: 0/9 sband. 16°, fino a 117° | 16: 0/9 sband. 23°, fino a 115° | 18: 0/9 sband. 31°, fino a 113° | 20: 0/9 sband. 42°, fino a 111°
+  Deriva | 10: 0/9 sband. 9°, fino a 107° | 12: 0/9 sband. 13°, fino a 103° | 14: 0/9 sband. 23°, fino a 98° | 16: 0/9 sband. 35°, fino a 85° | 18: 1/9 dopo 1.6 s a 125° | 20: 7/9 dopo 1.1 s a 133°
+strambata-viol, E con la leva, corregge
+  Fiocco | 10: 0/9 sband. 9°, fino a 125° | 12: 0/9 sband. 12°, fino a 125° | 14: 0/9 sband. 16°, fino a 124° | 16: 0/9 sband. 23°, fino a 124° | 18: 0/9 sband. 32°, fino a 124° | 20: 0/9 sband. 43°, fino a 123°
+  Deriva | 10: 0/9 sband. 10°, fino a 124° | 12: 0/9 sband. 13°, fino a 123° | 14: 0/9 sband. 22°, fino a 123° | 16: 0/9 sband. 35°, fino a 121° | 18: 1/9 dopo 1.3 s a 125° | 20: 7/9 dopo 1.1 s a 130°
+strambata-viol, E con la leva doppia, corregge
+  Fiocco | 10: 0/9 sband. 9°, fino a 124° | 12: 0/9 sband. 12°, fino a 124° | 14: 0/9 sband. 17°, fino a 124° | 16: 0/9 sband. 23°, fino a 124° | 18: 0/9 sband. 32°, fino a 123° | 20: 0/9 sband. 44°, fino a 122°
+  Deriva | 10: 0/9 sband. 10°, fino a 121° | 12: 0/9 sband. 14°, fino a 120° | 14: 0/9 sband. 23°, fino a 118° | 16: 0/9 sband. 36°, fino a 104° | 18: 1/9 dopo 1.3 s a 125° | 20: 7/9 dopo 1.0 s a 129°
+righe 14 su 14
+freno: 2 pause, picco 68 °C, uscita 0
