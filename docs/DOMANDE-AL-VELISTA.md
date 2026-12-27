@@ -211,3 +211,17 @@ Portate da Ale; barca non indicata, parla sia di derive sia di cabinati. **Una f
 
 - E1 Quando dopo la strambata parte la straorza, il timone risponde ancora? La barca orza da sola anche se tieni la barra ferma o provi a poggiare, oppure succede perché il timoniere sbaglia e orza troppo?
 - E2 Con 10-12 nodi, vela tutta aperta: ti rovesci davvero, o prendi solo la botta e sbandi? Quanto tempo passa, più o meno, fra il boma che passa e la scuffia?
+
+## Risposte del 27 dicembre 2026 (F249), domande E1-E2
+
+Portate da Ale: due righe scritte e un vocale trascritto che le spiega. **Una fonte, non un verdetto.** Il gioco non è cambiato.
+
+| Domanda | Risposta, in breve | Il gioco | Confronto |
+|---|---|---|---|
+| E1. Il timone risponde nella straorza? | No: timone duro, non risponde, è un gioco di forze sulle vele. La randa prende forza e velocità, porta la barca all'orza facendola girare intorno alla deriva, al traverso la vela prende di più e la barca scuffia. Non lo controlli: puoi evitarlo, se sei pronto | Il timone risponde sempre; la scuffia arriva a 143-151 gradi dal vento, senza straorza | **Non concorda** |
+| E2a. Con 10-12 nodi ti rovesci? | No, almeno su 420, cabinati e catamarani | A 12 nodi scuffia: Deriva 6 volte su 9, Fiocco 3 su 9; a 10 no | **Non concorda a 12 nodi:** il gioco è troppo severo |
+| E2b. Quanto tempo passa? | Mai misurato: «istantanea», sotto i 5 secondi, forse anche 5 sono tanti | 0,2-0,7 s | Dà solo un massimo: il nostro tempo non è smentito, e i 2 s minimi del criterio S2 non hanno appoggio |
+
+**Altre cose dette:** la straorza dopo la strambata non è matematica, e può venire anche al traverso con una raffica. Dipende da barca, scafo, vele e albero. Il rischio che sente di più è la botta su sartie e albero (disalberare), non la scuffia. A lui la straorza è successa con 40-50 nodi veri; parla dei cabinati. Con spinnaker o gennaker il rischio cresce. Una barca troppo orziera di bolina col vento forte ha il timone duro e perde: con una mano di terzaroli andavano quanto barche a vela piena.
+
+**Da non tirare troppo:** «non risponde» è detto della straorza già partita, non di ogni strambata a vela aperta. Il 420 è la barca nominata più vicina al nostro Fiocco; una deriva con la sola randa non è nominata.

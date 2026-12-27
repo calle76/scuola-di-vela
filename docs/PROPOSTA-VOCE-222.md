@@ -609,3 +609,19 @@ Strambata controllata: uguale a oggi a 12, 16, 18 e 20 nodi. **Un pezzo tolto al
 **Prima stesura, bocciata (27 dicembre 2026, revisore a contesto pulito).** Il modello C aveva cinque pezzi e dava la straorza anche a chi correggeva, ma **solo perché spegneva del tutto il timone per 2,5 s**, freno della pala compreso, e io avevo scritto «tiene poco». SailBetter dice il contrario. Inoltre un pezzo non serviva a niente, gli effetti partivano interi appena sopra i 45° di boma e restavano dopo la raddrizzata, e avevo contato F237 come seconda fonte della sequenza. Rifatto sui venti pari: se la pala continua a frenare la rotazione, la barca non arriva più al traverso; con la leva la Deriva a 18 nodi ci passa ancora, senza scuffiare (`strambata_prova.txt`; il modello C è la riga «B senza freno, con la leva»). Da lì il modello E.
 
 **Seconda stesura, corretta (stesso revisore).** Cifre e script giusti, frase centrale falsa: avevo scritto «chi lascia orzare la barca arriva al traverso e scuffia», ma il mio pilota orzava apposta. Con la barra al centro non succede. Corretti anche S5-S9 e la regola finale, che faceva entrare E nel Fiocco senza prove. Questa terza stesura non è stata riletta.
+
+**Le risposte del velista (F249, 27 dicembre 2026): il consiglio qui sopra è superato.**
+- **Con 10-12 nodi non ci si rovescia** (420, cabinati, catamarani). Il prezzo più grosso di E, cioè niente scuffie a 12 nodi, diventa un punto a favore. F248 diceva «credo da 10»: le due risposte non vanno d'accordo, e la seconda è la più precisa.
+- **Nella straorza il timone non risponde.** È quello che faceva la prima stesura, bocciata perché nessuna fonte lo diceva e SailBetter (F237) diceva il contrario. Il contrasto può essere solo apparente: SailBetter parla del momento in cui passa il boma, a vela cazzata; F249 della straorza già partita, a vela aperta. Questa lettura è nostra.
+- **Sotto i 5 s, quasi istantaneo:** S2 (almeno 2 s) non ha più appoggio. Il risultato di E, circa 1 s, sta dentro quello che dice. La soglia cambia dopo aver visto i numeri, e lo dichiaro: la cambia una fonte, non il risultato.
+
+**Che cosa danno le prove già fatte** (`strambata_prova.txt`, pilota che corregge verso 125°, spinta a un quarto e timone che non risponde, senza leva della randa / con la leva):
+
+| nodi | 12 | 16 | 18 | 20 |
+|---|---|---|---|---|
+| Deriva | 0 / 0 su 9 | 0 / 0 | 5 a 105° / 7 a 88° | 9 a 111° / 9 a 105° |
+| Fiocco | 0 / 0 su 9 | 0 / 0 | 0 / 0 | 1 a 103° / 3 a 100° |
+
+Scuffie 0,8-1,4 s dopo il boma. È la sequenza descritta da F249, anche se il timoniere corregge. **Ma la straorza esce perché spegniamo il timone: resta un'ipotesi con una fonte sola, non una prova.**
+
+**Consiglio nuovo: quarta stesura, E più il timone che cede.** Da sistemare rispetto alla prima: il timone cede solo quando la straorza è partita (barca sbandata e vela aperta), non a ogni strambata, perché «non è matematica»; torna a poco a poco; niente salto a 45° di boma; niente effetti dopo la raddrizzata. Conferma sempre su 15, 17, 19 e 21 nodi, mai guardati. Il gioco non è toccato.
