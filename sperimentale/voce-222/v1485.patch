@@ -1,0 +1,41 @@
+--- a/js/motore.js
++++ b/js/motore.js
+@@ -234,7 +234,9 @@
+   let t84 = f84 > V84.flMin + 1e-9 ? tb84(f84) : Math.max(V84.tw, Math.min(1, (BOAT.zCE - av84 / (V84.flMin * pieno84)) / zH84));
+   const k84 = Math.min(1, dt / V84.flTau); if (BOAT.riduci) t84 = BOAT.riduci(S, t84, k84, av84, Math.abs(side) / Math.max(0.3, ch) * (BOAT.zCE - zH84 * S.tw84)); /* 1.4.53: la barca a due riduce tutte le vele insieme */ S.flat += (f84 - S.flat) * k84; S.tw84 += (t84 - S.tw84) * k84;
+   const hikeTarget = Math.max(0, Math.min(1, BOAT.fuori ? Math.max((mHeel - V84.k08) / rmMax, (S.heel - BOAT.fuori[0]) / (BOAT.fuori[1] - BOAT.fuori[0])) : (mHeel - V84.k08) / rmMax)); // punta a tenere la barca quasi piatta
+-  if (BOAT.passaPeso && A < BOAT.passaDa && S.u > BOAT.passaU && S.r * (awa >= 0 ? 1 : -1) > BOAT.passaR) S.hike = Math.max(-0.5, S.hike - dt * 2 / BOAT.passaPeso); /* 1.4.54: orzando, l'equipaggio comincia a passare un attimo prima del vento */
++  const orza = !!BOAT.passaPeso && A < BOAT.passaDa && S.u > BOAT.passaU && S.r * (awa >= 0 ? 1 : -1) > BOAT.passaR;
++  if (BOAT.passaPeso) S.passaVia = orza && (!!S.passaVia || S.hike > 0 && A / Math.abs(S.r) <= S.hike * BOAT.passaPeso / 2); /* 1.4.85 (voce 222): l'equipaggio parte in tempo per essere al centro quando passa il vento, non prima, e li' aspetta */
++  if (S.passaVia) S.hike = Math.max(Math.min(S.hike, 0), S.hike - dt * 2 / BOAT.passaPeso); /* 1.4.54: orzando, l'equipaggio comincia a passare un attimo prima del vento */
+   else if (BOAT.passaPeso && S.hike < 0) S.hike = Math.min(0, S.hike + dt * 2 / BOAT.passaPeso); /* 1.4.54: l'equipaggio passa di la' */
+   else S.hike += (hikeTarget - S.hike) * Math.min(1, dt / (BOAT.hikeIn && hikeTarget < S.hike ? BOAT.hikeIn : 0.9)); // il timoniere reagisce con un certo ritardo; hikeIn (1.4.51): rientro piu' svelto, solo la barca a due (js/fiocco.js)
+   const mRight = rmMax * S.hike * Math.cos(phi) + forma84(S.heel);
+--- a/tests/fisica/fiocco_sbandamento.js
++++ b/tests/fisica/fiocco_sbandamento.js
+@@ -1,12 +1,14 @@
+ // Voce 200 (1.4.54, docs/PROPOSTA-VOCE-200.md), barca a due del gioco (js/): quando il vento passa dall'altra parte la barca, sull'acqua, resta sbandata com'era.
+ // H1: salto dello sbandamento sull'acqua in un passo, virate e strambate a 6-16 nodi, al piu' 1 grado; controprova senza la correzione. H2: scuffie nelle 1296 virate di S1 al piu' 1%;
+ // riportate S2 (griglia severa), S3 e S4 (guardate nelle prime due stesure) e S5, mai guardata prima, accanto alla 1.4.53.
+-// H8 (revisione indipendente): ferma o quasi nel vento, con e senza C, barra al centro e a meta': 0 scuffie e al piu' 5 gradi di sbandamento in piu' che senza passaDa; controprova senza passaU e con passaR 5.
+-// H9 (revisione indipendente): virate piano, 3-10 nodi, barra dal 20 al 100%: 0 scuffie, sbandamento da -31 a 31 gradi (i 31 del criterio S3); controprova con passaR 5. H7: velocita' minima in virata (riportata; F4 42-53%).
++// H8 (revisione indipendente): ferma o quasi nel vento, con e senza C, barra al centro e a meta': 0 scuffie e al piu' 5 gradi di sbandamento in piu' che senza passaDa; controprova con la regola di prima della 1.4.85, senza passaU e con passaR 5.
++// H9 (revisione indipendente): virate piano, 3-10 nodi, barra dal 20 al 100%: 0 scuffie, sbandamento da -31 a 31 gradi (i 31 del criterio S3); controprova con la regola di prima e passaR 5. H7: velocita' minima in virata (riportata; F4 42-53%).
+ // "Senza la correzione" = i numeri della 1.4.53: senza passaPeso, passaDa, fuori e frenoVir (1.4.62), e col timone della Deriva (dragK 117).
+ // Uso: node tests/fisica/fiocco_sbandamento.js [veloce]   (veloce: senza le griglie)
+ const { carica } = require("../../sperimentale/oss-173/banco_virata.js"), V = require("../../sperimentale/oss-173/varianti.js"), DT = 1 / 240, KN = 1.943844;
+ const sost = (a, b) => s => { if (s.split(a).length !== 2) throw Error("non trovato: " + a); return s.replace(a, () => b); };
++// 1.4.85 (voce 222): l'equipaggio parte piu' tardi e si ferma al centro, e con questa regola i casi di H8 e H9 non scuffiano piu' nemmeno senza passaU e passaR: le due controprove si fanno con la regola di prima (parte a 12 gradi, va fino a mezzo peso oltre).
++const vecchia = s => sost("if (S.passaVia) S.hike = Math.max(Math.min(S.hike, 0), S.hike - dt * 2 / BOAT.passaPeso);", "if (orza) S.hike = Math.max(-0.5, S.hike - dt * 2 / BOAT.passaPeso);")(s);
+ const M = carica(), prima = carica(s => sost("      fuori: [5, 15],", "      ")(sost("      passaDa: 12,", "      passaDa: 0,")(sost("      passaPeso: 0.8,", "      ")(sost("dragK: 184", "dragK: 117")(sost("      frenoVir: true,", "      ")(s))))));
+ let male = 0; const esito = (n, ok, d) => { male += !ok; console.log(`${n}: ${d} -> ${ok ? "PASSA" : "NON PASSA"}`); };
+ function manovra(m, kn, da, bar, sheet){ const poppa = da > 90, S = { x: 0, y: 0, h: -da, u: 2, vl: 0, r: 0, fiocco: true }, C = { sheet, tiller: 0, jib: .1 }, E = { twd: 0, tws: kn / KN }; let i = { awa: 45 }, v0, vm = 99, salto = 0, p, segno = 0, cambi = 0;
+@@ -21,7 +23,7 @@
+ console.log(`H7: velocita' minima in virata ${Math.min(...R.vir.map(x => x.v)).toFixed(0)}-${Math.max(...R.vir.map(x => x.v)).toFixed(0)}% (prima ${Math.min(...R.cv.map(x => x.v)).toFixed(0)}-${Math.max(...R.cv.map(x => x.v)).toFixed(0)}%)`);
+ function ferma(m, kn, h, u, bar, collo){ const S = { x: 0, y: 0, h, u, vl: 0, r: 0, heel: 0, heelRate: 0, fiocco: true, boomSide: h <= 0 ? -1 : 1 }, C = { sheet: .1, tiller: bar, jib: .1, collo }, E = { twd: 0, tws: kn / KN }; let mx = 0;
+   for (let t = 0; t < 20; t += DT){ const i = m.passoBarca(S, C, E, DT); C.jib = m.fioccoAuto(Math.abs(i.awa), S); if (Math.abs(m.norm180(S.h)) > 36) break; /* uscita dal vento: da qui e' navigazione */ mx = Math.max(mx, Math.abs(S.heel)); if (S.heel > 60 || S.heel < -45) return { mx: 90, sc: 1 }; } return { mx, sc: 0 }; }
+-const senza = carica(sost("      passaDa: 12,", "      passaDa: 0,")), lento = sost("      passaR: 25,", "      passaR: 5,"), aperta = carica(s => sost("      passaU: 1, ", "      passaU: -99, ")(lento(s))), h8 = { n: 0, sc: 0, piu: 0, ac: 0, ap: 0 };
++const senza = carica(sost("      passaDa: 12,", "      passaDa: 0,")), lento = s => vecchia(sost("      passaR: 25,", "      passaR: 5,")(s)), aperta = carica(s => sost("      passaU: 1, ", "      passaU: -99, ")(lento(s))), h8 = { n: 0, sc: 0, piu: 0, ac: 0, ap: 0 };
+ for (const kn of [6, 8, 10, 12, 14, 16, 18]) for (const h of [-20, -10, 0, 10, 20]) for (const u of [-1, 0, 1]) for (const bar of [-.5, 0, .5]) for (const c of [false, true]){ const a = ferma(M, kn, h, u, bar, c), b = ferma(senza, kn, h, u, bar, c), z = ferma(aperta, kn, h, u, bar, c); h8.n++; h8.sc += a.sc; h8.piu = Math.max(h8.piu, a.mx - b.mx); h8.ac += z.sc; h8.ap = Math.max(h8.ap, z.mx - b.mx); }
+ esito("H8 ferma nel vento", h8.n === 630 && h8.sc === 0 && h8.piu <= 5, `scuffie ${h8.sc} su ${h8.n}, al piu' ${h8.piu.toFixed(1)} gradi in piu' che senza passaDa`);
+ esito("H8 controprova", h8.ac > 0 && h8.ap > 5, `senza il limite di velocita' scuffie ${h8.ac}, fino a ${h8.ap.toFixed(1)} gradi in piu'`);
