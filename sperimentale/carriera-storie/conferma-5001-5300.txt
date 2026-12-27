@@ -1,0 +1,27 @@
+semi 5001-5300 {"cresc":5,"pStoria":0.6,"pScop":0.25,"facile":38}
+
+== bravo
+G1 gia viste per carriera: 0% 0% 1% | storie per carriera 5.2 4.5 3.8
+G1b stagioni senza proposta in corsa 44% 61% 80% | inverni senza storia 0%
+G2 uscite in 3 carriere: 1 rivale compagno 36%; 2 rivale ritrovato 48%; 3 contatti 63%; 4 ultimo anno rivale 52%; 5 favore al circolo 91%; 6 barca vecchia 21%; 7 giovane 82%; 8 ritorno a casa 60%; 9 squadra chiude 30%; 10 squadra lasciata 42%; 11 sicura o aspetto 86%; 12 un giorno a prua 83%; 13 compagno al timone 74%; 14 vecchio compagno 18%; 15 per un punto 51%; 16 titolo da difendere 38%; 17 stagione nera 9%; 18 regata inattesa 18%; 19 sponsor presto 30%; 20 chi ha il tuo titolo 44%; 21 fallo per me 67%; 22 beneficenza 79%; 23 provino 91%; 24 barca da provare 65%; 25 litigio 78%
+G3 risponde si: stagioni in finale 82%, titoli a carriera 0.95, stagioni Gennaker 39%, 3 titoli alla fine 21%
+G3 risponde gratis: stagioni in finale 86%, titoli a carriera 0.96, stagioni Gennaker 37%, 3 titoli alla fine 24%
+G3 risponde no: stagioni in finale 87%, titoli a carriera 0.97, stagioni Gennaker 33%, 3 titoli alla fine 24%
+G4 la regata saltata costa la finale 9% (8015); G5 regatina del Maestro vinta 77% (916)
+G6 percorsi tutti diversi obiettivo 95%, sale 97%, caso 89%
+G7 chi insegue i titoli li ha tutti e 3 dopo 1/2/3: 3% 33% 55% | finale per carriera (stagioni) 86% 93% 77%
+G8 terza carriera dal Gennaker, chi punta in alto 74%
+G9 inverni con almeno 2 offerte diverse 88% | regate a carriera: mediana 36 massimo a stagione 10
+
+== medio
+G1 gia viste per carriera: 0% 0% 1% | storie per carriera 5.1 4.6 3.8
+G1b stagioni senza proposta in corsa 47% 60% 79% | inverni senza storia 0%
+G2 uscite in 3 carriere: 1 rivale compagno 46%; 2 rivale ritrovato 49%; 3 contatti 63%; 4 ultimo anno rivale 58%; 5 favore al circolo 89%; 6 barca vecchia 48%; 7 giovane 73%; 8 ritorno a casa 52%; 9 squadra chiude 25%; 10 squadra lasciata 36%; 11 sicura o aspetto 81%; 12 un giorno a prua 88%; 13 compagno al timone 68%; 14 vecchio compagno 20%; 15 per un punto 38%; 16 titolo da difendere 15%; 17 stagione nera 56%; 18 regata inattesa 14%; 19 sponsor presto 36%; 20 chi ha il tuo titolo 16%; 21 fallo per me 68%; 22 beneficenza 79%; 23 provino 88%; 24 barca da provare 58%; 25 litigio 86%
+G3 risponde si: stagioni in finale 59%, titoli a carriera 0.27, stagioni Gennaker 36%, 3 titoli alla fine 0%
+G3 risponde gratis: stagioni in finale 65%, titoli a carriera 0.29, stagioni Gennaker 33%, 3 titoli alla fine 1%
+G3 risponde no: stagioni in finale 65%, titoli a carriera 0.30, stagioni Gennaker 25%, 3 titoli alla fine 0%
+G4 la regata saltata costa la finale 15% (8041); G5 regatina del Maestro vinta 44% (904)
+G6 percorsi tutti diversi obiettivo 97%, sale 99%, caso 80%
+G7 chi insegue i titoli li ha tutti e 3 dopo 1/2/3: 0% 0% 1% | finale per carriera (stagioni) 35% 78% 74%
+G8 terza carriera dal Gennaker, chi punta in alto 78%
+G9 inverni con almeno 2 offerte diverse 77% | regate a carriera: mediana 33 massimo a stagione 10

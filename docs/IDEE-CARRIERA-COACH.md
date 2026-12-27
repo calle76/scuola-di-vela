@@ -251,7 +251,7 @@ Tre carriere di fila da 4 stagioni, 1800 giocatori simulati (bravi e medi, tre m
 - **Il Gennaker nella prima carriera,** per chi punta in alto: bravo 77%, medio 23%.
 - **Storie rare** (in tre carriere, bravo / medio): lo sponsor troppo presto 1% / 9%, la stagione nera 2% / 22%, il litigio 2% / 22%, la squadra che chiude 5% / 7%, il ritorno a casa 8% / 6%. La precedenza alle storie rare (§4), la condizione più larga del litigio e «Fallo per me» già dalla prima carriera non sono ancora simulate.
 
-Lo script è temporaneo e fuori dal progetto.
+**Simulazione d'insieme** (stesso giorno, con regate, offerte, prezzi, effetti delle 25 storie e rivali che crescono): `sperimentale/carriera-storie/ESITO.md`. Regge quasi tutto. Non reggono: le proposte **durante** la stagione, che sono solo 6 e nella 3ª carriera mancano nell'80% delle stagioni; il giocatore medio ha poche offerte diverse (77% degli inverni, soglia 80%). Rivali: +5 per ogni titolo vinto [ipotesi].
 
 ## 10. Cosa è cambiato e cosa resta da decidere
 
