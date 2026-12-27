@@ -72,7 +72,7 @@
 | 74 | **Storico dei rivali:** resta la riga a fine torneo (consigliata) | `PROPOSTA-STORICO-RIVALI.md` | Opus |
 | 101 | **Marcatura:** marcano i 2-3 rivali veri della storia, anche fra loro; il Coach lo dice e consiglia quando marcare. Con la 103, tappa 5 | `CARRIERA.md` §7, `PROPOSTA-MARCATURA.md` | Opus |
 | 59 | **Coach: domanda e manovra a fine regata** (una delle due e non sempre: Ale, 27 dic), dentro la 103 | `CARRIERA.md` §6, `PROPOSTA-COACH-REGISTRATORE.md` | Opus |
-| 141 | **Un Coach solo, il Maestro** (Ale, 27 dic; prima quattro): uno di quattro passati, fisso, e il rapporto che cresce. Dialoghi di tre storie in bozza (`DIALOGHI-CARRIERA.md`), da leggere con Ale; poi una proposta per un inverno di prova fra due stagioni di Deriva (`?prova`) | `IDEE-CARRIERA-COACH.md` | Opus |
+| 141 | **Un Coach solo, il Maestro** (Ale, 27 dic; prima quattro): uno di quattro passati, fisso, e il rapporto che cresce. 31 storie e finale scritti (`DIALOGHI-CARRIERA.md`). **Proposta per un inverno di prova con diario e tre storie (`?prova`): fermata 1, aspetta il via di Ale**, e si parte a 1.4.89 chiusa | `PROPOSTA-INVERNO-DI-PROVA.md`, `IDEE-CARRIERA-COACH.md` | Opus |
 | 197 | **Coach più umani, con la 141** (Ale, 16 dic): prima le frasi a pezzi per il Maestro, combinate dai fatti della regata (nessuna AI, non inventano); poi, solo se Ale vuole, prova in `sperimentale/` di un modello AI piccolo e gratuito sul computer di chi gioca, ancorato alle fonti del gioco. Niente a pagamento; giuria e rivali senza modello di linguaggio | `PROPOSTA-VOCE-197.md` | Sonnet |
 | 69 | **Più espressioni del Coach** (immagini di Ale) | `PROPOSTA-COACH-ESPRESSIONI.md` | Sonnet |
 
