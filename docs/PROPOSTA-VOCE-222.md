@@ -693,3 +693,16 @@ Stesso modello E, stessi numeri della Deriva (spinta un quarto, 5 s, 0,25, 0,7 m
 | Q6 | 320 regate a coppie, semi 223341-380, soglie di S8 | identiche, «non misurato» |
 
 **Regola finale:** E entra nel Fiocco se passano Q1, Q2, Q3 e Q4, e se Q5 e Q6 passano o sono «non misurati». Se Q2 o Q3 non passano **o restano «non misurati»**, non entra e **non faccio una terza prova**. Il tempo fra boma e scuffia si riporta (S2 non ha più appoggio).
+
+**Esito (`fiocco_conferma.txt`, `fiocco_uguali.txt`): E entra nel Fiocco, 1.4.87.**
+
+| # | Esito |
+|---|---|
+| Q1 | passa: 0 scuffie su 144, la 1.4.86 ne dà 36 |
+| Q2 | **passa sul filo:** 107,5°, 45 scuffie |
+| Q3 | passa: 12 contro 45 |
+| Q4 | passa: 768 tracce identiche, raddrizzata 12 su 12 |
+| Q5 | S5: scuffie non misurate, a 50° passa; S6 passa, 12 contro 6 |
+| Q6 | **non misurato:** 6 strambate col boma appena oltre 45° in 320 regate; scuffie in gara 6 e 6, contatti fra rivali 230 e 230, arrivati 1600 e 1600 (giri 52098674011 e 52098677139) |
+
+**Limite della prova, visto dopo:** prontezza e momento del timoniere cambiano l'angolo di 1-2°, conta solo la forza del colpo. I «18 timonieri» sono 2 casi per vento, e le 45 scuffie 5 casi: anche il minimo di 16 garantiva poco. Con 12 forze (`fiocco_forze.txt`, controllo aggiunto dopo) la mediana è 109,7° e Q3 fa 8 contro 31; il revisore ha 110,7° con 6 forze (non passerebbe) e 109,0° con 16. Da 22 nodi l'angolo supera 110°, da 23 Q3 non vale più. Lo stesso limite vale per la conferma della Deriva, che con 12 forze dà 101,7° e 16 contro 36.

@@ -1,11 +1,12 @@
 /* Voce 222 §24 quater: il modello E nel Fiocco, criteri Q1-Q5 scritti prima nel documento.
-   node fiocco_conferma.js COPIA_CON_E [conferma|poco]   (4 processi, circa un minuto) */
-const path = require("path"), { fork } = require("child_process"), M0 = require("../manovre/manovre.js"), GIOCO = path.join(__dirname, "../.."), COPIA = process.argv[2], PARTE = process.argv[3] || "conferma";
+   node fiocco_conferma.js COPIA_CON_E [conferma|poco] CARTELLA_1.4.86   (4 processi, circa un minuto) */
+const path = require("path"), { fork } = require("child_process"), M0 = require("../manovre/manovre.js"), GIOCO = process.argv[4], COPIA = process.argv[2], PARTE = process.argv[3] || "conferma";
 const VAR = []; [18, 25, 28].forEach((gain, i) => [0.7, 2.2, 3.5].forEach(tg => [0.95, 1.15].forEach(k => VAR.push({ gain, ai: [[20, 5, 1], [22, 4, -2], [24, 5, 2]][i], tg, k }))));
 const trova = n => { const [id, , a] = n.split(" "), m = M0.ELENCO.find(x => x.id === id); return a ? { ...m, a: -a } : m; }, med = q => q.length ? q.slice().sort((a, b) => a - b)[q.length >> 1] : null;
 const KN = PARTE === "poco" ? [10, 11, 12, 13] : [19.5, 20.5, 21.5, 22.5], ORZA = "strambata-viol verso 60", CORR = "strambata-viol";
 const RIGHE = PARTE === "poco" ? [["n", ORZA, "tu"], ["n", CORR, "tu"], ["v", ORZA, "tu"], ["v", CORR, "tu"]] : [["n", ORZA, "tu"], ["n", CORR, "tu"], ["n", "strambata-50", "tu"], ["n", "strambata-60", "tu"], ["n", "strambata-70", "tu"], ["n", "strambata-forz", "rivale"], ["v", "strambata-50", "tu"], ["v", CORR, "tu"]];
 const L = []; RIGHE.forEach((r, i) => KN.forEach(kn => L.push([i, ...r, kn])));
+if (!GIOCO){ console.error("manca la cartella della 1.4.86 (git archive v1.4.86 index.html js)"); process.exit(2); }
 if (process.send) process.on("message", ({ v, lavori }) => { const g = M0(v === "n" ? COPIA : GIOCO); for (const [i, , m, chi, kn] of lavori) process.send([i + "|" + kn, VAR.map(x => { const r = g.corri(trova(m), kn, true, chi, x, { traccia: true }); if (r.err) throw new Error(r.err); return { sc: r.sc !== null && r.boma ? r.sc - r.boma[0] : null, prima: r.sc !== null && !r.boma, a: r.sc !== null ? Math.abs(r.T[r.T.length - 1][3]) : null, h: r.hMax, b: r.boma ? 1 : 0 }; })]); process.exit(0); });
 else { const U = {}, P = [], n = L.filter(l => l[1] === "n"), v = L.filter(l => l[1] === "v"), pn = PARTE === "poco" ? 2 : 3; for (let k = 0; k < pn; k++) P.push(["n", n.filter((_, j) => j % pn === k)]); for (let k = 0; k < 4 - pn; k++) P.push(["v", v.filter((_, j) => j % (4 - pn) === k)]); let vivi = P.length, male = 0;
   for (const [x, lavori] of P){ const p = fork(__filename, process.argv.slice(2)); p.send({ v: x, lavori }); p.on("message", ([c, r]) => U[c] = r); p.on("exit", c => { male |= c; if (!--vivi) fine(); }); }

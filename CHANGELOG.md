@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.87 — Anche nel Fiocco la strambata a vela aperta non rovescia più di colpo (voce 222, 27 dicembre 2026)
+
+Cambia **solo il Fiocco**, il tuo e quello dei rivali, e solo dopo una strambata col boma oltre 45°. Stessi numeri della 1.4.86, nessun ritocco. La Deriva resta identica.
+
+- **Perché ora sì:** nella 1.4.86 mancava una scuffia al minimo per giudicare. Prova nuova, criteri scritti prima (`PROPOSTA-VOCE-222.md` §24 quater), venti mai guardati (19,5-22,5 nodi).
+- **Che cosa si vede:** a 10-13 nodi si sbanda di 9-16° e non si scuffia mai (prima 36 volte su 144). Si scuffia da circa 20 nodi orzando forte, da 21-22 correggendo. In navigazione libera, che arriva a 15 nodi, non succede più.
+- **Quanto è solida la prova:** chi corregge scuffia molto meno di chi orza, 12 volte contro 45 (da 23 nodi non più). **L'angolo dal vento alla scuffia passa sul filo:** 107,5° con limite 110, e le 45 scuffie sono in pratica 5 casi diversi, perché il timoniere di prova conta poco. Con altre forze del colpo viene fra 109 e 110,7, quindi una volta su tre non passerebbe; da 22 nodi supera 110. La regola scritta prima è rispettata. L'appoggio migliore resta l'altro: niente scuffie a 10-13 nodi, come dice il velista (F249).
+- **In regata** (320 a coppie, semi nuovi): scuffie in gara (6), contatti fra rivali (230) e arrivati (1600) uguali; i tempi d'arrivo cambiano in 5 regate. I rivali strambano quasi mai a vela aperta (6 volte su 13140): quindi «non misurato», non «passa».
+- Controlli: V3 di `collaudo_virata_fiocco.py` ora vuole nessuna scuffia a 16 nodi e 15-55° di sbandamento; controprova nuova per il Fiocco.
+
 ## 1.4.86 — Nella Deriva la strambata a vela aperta non rovescia più di colpo (voce 222, 27 dicembre 2026)
 
 Cambia **solo la Deriva**, la tua e quella dei rivali, e solo dopo una strambata col boma oltre 45°. Il Fiocco resta identico alla 1.4.85.

@@ -167,7 +167,7 @@ function vela84(al, A, lf, fl, tw){ const V = V84, k0 = V.k0, t = liscio84((A - 
   const w = liscio84((al - 24) / 6), R = stallo219(al); /* la vela appiattita (fl) porta meno anche in stallo, come prima: di bolina del tutto, col vento largo no */
   return [cl * (1 - w) + R[0] * (fl * (1 - t) + t) * w, cd * (1 - w) + R[1] * w]; }
 
-/* 1.4.86 (voce 222, docs/PROPOSTA-VOCE-222.md §24), solo la Deriva: nel Fiocco le prove non bastavano. spinta: quota del colpo di prima (GYBE_KICK), che con 12 nodi valeva 3-4 secondi di tutta la forza della vela. Dopo una strambata a vela aperta, per T secondi e in proporzione a quanto era aperto il boma (S.strT, S.strG: li scrive colpoBoma in js/gioco.js).
+/* 1.4.86 (voce 222, docs/PROPOSTA-VOCE-222.md §24; dalla 1.4.87 anche nel Fiocco). spinta: quota del colpo di prima (GYBE_KICK), che con 12 nodi valeva 3-4 secondi di tutta la forza della vela. Dopo una strambata a vela aperta, per T secondi e in proporzione a quanto era aperto il boma (S.strT, S.strG: li scrive colpoBoma in js/gioco.js).
    acqua: altezza del boma sull'acqua diviso la sua lunghezza; cent: altezza in metri del peso sopra la deriva. Stime nostre, nessuna misurata */
 const STRAMBATA = { spinta: 0.25, T: 5, acqua: 0.25, cent: 0.7 };
 // state: {x,y,h,u,r,boomSide,boom}  controls: {sheet 0..1, tiller -1..1 (+ = barra a dritta)}  env: {twd (da), tws m/s}

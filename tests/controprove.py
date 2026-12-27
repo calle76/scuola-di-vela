@@ -113,6 +113,8 @@ CONTROPROVE = [
     ("giroboa-neu", "neutra", ["collaudo_giro_boa.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("strambata-mut", "mutante", ["collaudo_strambata.py", "15", "10"], [("GYBE_KICK * STRAMBATA.spinta", "GYBE_KICK")], None,
      "il colpo del boma della Deriva torna intero, come nella 1.4.85 (15 nodi: non deve scuffiare)"),
+    ("strambata-fiocco-mut", "mutante", ["collaudo_virata_fiocco.py"], [("GYBE_KICK * STRAMBATA.spinta", "GYBE_KICK")], None,
+     "il colpo del boma torna intero anche nel Fiocco (V3, 16 nodi: non deve scuffiare)"),
     ("strambata-neu", "neutra", ["collaudo_strambata.py", "15", "10"], [NEUTRA_JS], None, "commento in regate.js"),
     ("pannello-mut", "mutante", ["collaudo_pannello.py", "1360", "650"], [('    <section class="card" id="lesson" hidden>', '    <p style="margin:0;height:40px">controprova: una riga in più</p>\n    <section class="card" id="lesson" hidden>')], None,
      "40 px in più in cima al pannello"),

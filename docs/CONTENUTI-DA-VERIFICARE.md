@@ -160,7 +160,7 @@ Tutti corretti nella 1.2.12.
 | Filetto sopravento agitato: cazza o poggia. Filetto sottovento agitato: lasca o orza. | |
 | In poppa e in gran lasco i filetti non servono: con la scotta tutta lascata non esiste una posizione della randa che li tenga dritti. Dalla 0.17 il pannello lo dice. | ❓ **Da verificare**: oltre quale andatura un velista smette di guardare i filetti della randa, e che cosa guarda invece. Il limite del gioco (112° apparenti, circa 135° reali) è figlio del nostro motore, non di una fonte. *Nota dai video (11 ottobre 2026, fonte informale):* Bombaci (8:44-8:56) dice che, quando si naviga con il vento da dietro, i filetti non aiutano più nella regolazione, e fa partire questa fase già dal lasco; il nostro limite è circa 135° reali. Una fonte, barca da crociera: la riga resta ❓. |
 | «Orzi e cazzi, poggi e laschi». | |
-| Superando i 180° in poppa con la vela tutta aperta si stramba, e spesso si scuffia. | |
+| Superando i 180° in poppa con la vela tutta aperta si stramba, e con vento forte si può scuffiare (dalla 1.4.86; prima «spesso si scuffia»). | |
 
 ## Lezione 4: vento reale e apparente
 

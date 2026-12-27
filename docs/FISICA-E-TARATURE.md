@@ -98,7 +98,7 @@ Tutto il motore è nella funzione `step(S, C, E, dt)` di `index.html`: `S` è lo
 | `jit` | ±10% | Ogni mezza oscillazione diversa di tanto in ampiezza e durata |
 | `persRate`, `persMax`, `persAmp` | 10-20° per 200 s, 25°, 3-5° | Salto persistente (una regata su tre): rotazione dalla stessa parte dal via, fino a 25°, più una piccola oscillazione. **Ipotesi**, nessun numero nelle fonti |
 
-Altre costanti nel codice di gioco: colpo della strambata con vela aperta `GYBE_KICK = 260 °/s`, scalato con (vento / 15 nodi)^1,6 e con una variazione casuale tra −15% e +25%; soglia della strambata «violenta»: boma aperto oltre 45°. **Dalla 1.4.86, solo nella Deriva** (`STRAMBATA` in `js/motore.js`): un quarto di quel colpo; poi per 5 s il boma può toccare l'acqua (altezza / lunghezza 0,25) e chi orza si inclina in fuori (peso a 0,7 m sopra la deriva). Quattro ipotesi nostre. Semplificazioni: il timone risponde sempre e la straorza spontanea non c'è, mentre un velista (F249) dice che c'è; la scuffia arriva circa 1 s dopo il boma (`PROPOSTA-VOCE-222.md` §24).
+Altre costanti nel codice di gioco: colpo della strambata con vela aperta `GYBE_KICK = 260 °/s`, scalato con (vento / 15 nodi)^1,6 e con una variazione casuale tra −15% e +25%; soglia della strambata «violenta»: boma aperto oltre 45°. **Dalla 1.4.86 nella Deriva e dalla 1.4.87 nel Fiocco** (`STRAMBATA` in `js/motore.js`): un quarto di quel colpo; poi per 5 s il boma può toccare l'acqua (altezza / lunghezza 0,25) e chi orza si inclina in fuori (peso a 0,7 m sopra la deriva). Quattro ipotesi nostre. Semplificazioni: il timone risponde sempre e la straorza spontanea non c'è, mentre un velista (F249) dice che c'è; la scuffia arriva circa 1 s dopo il boma (`PROPOSTA-VOCE-222.md` §24).
 
 ## Risultati delle tarature
 
@@ -130,7 +130,7 @@ Misurati con i collaudi in `tests/`.
 
 `raffiche_e_virate.js` tiene la **scotta** fissa a 0,1, che dalla 1.0.11 vuol dire boma a 16,6° invece di 21,1°: lì escono 38° / 54° / 67° (scuffia), ma il confronto non è alla pari. Con la scotta che suggerisce il gioco (boma = apparente − 17°) una raffica da 20 nodi fa scuffiare sia nella 1.0.10 (71°) sia nella 1.0.11 (67°).
 
-**Strambata con la vela tutta aperta:** 6 nodi, circa 19° di sbandamento; 10 nodi, tra 39° e 58°; 15 nodi, scuffia sempre.
+**Strambata con la vela tutta aperta:** dalla 1.4.86 nella Deriva 6 nodi circa 4° di sbandamento, 10 nodi 7-11°, 15 nodi 22-37°, nessuna scuffia (`collaudo_strambata.py`). Prima: 19°, 39-58°, scuffia sempre.
 
 **Regate** (percorso a bastone, boa a 140 m): 3,5–6 minuti; avversari al via di solito entro 12 secondi dallo zero con 3 o 5 minuti di preparazione (in circa una partenza su dieci di più: difetto noto). Dalla 0.14, con il giro di boa vero, gli avversari principianti impiegano in media circa 150 s di bolina e 93 s di poppa con 10 nodi.
 
