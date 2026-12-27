@@ -64,3 +64,13 @@ In Deriva, se dopo l'inverno c'è una sola offerta, ne arriva una seconda: prodi
 - **G9:** inverni con almeno 2 offerte diverse dal 75 al 95% (medio), dall'85 al 96% (bravo).
 - **G12:** con la squadra debole il medio va in finale nell'8% delle stagioni (74-79% la media di chi insegue i titoli nelle carriere 2-3, 37% nella prima) e chiude fra gli ultimi 6 nel 43%. Stagioni sul Gennaker dal 30 al 33%.
 - **Al limite:** G8 del medio 80% (soglia 80) e G6 di chi sceglie a caso 90% (soglia 90).
+
+## Quante carriere regge (27 dic, semi 5601-5800, stesse regole, 5 carriere di fila)
+
+| | 1ª | 2ª | 3ª | 4ª | 5ª |
+| --- | --- | --- | --- | --- | --- |
+| Storie già viste, bravo / medio | 0 / 0% | 0 / 0% | 1 / 1% | 8 / 9% | 31 / 32% |
+| Stagioni senza una storia in corsa, bravo / medio | 40 / 40% | 40 / 40% | 43 / 41% | 56 / 57% | 75 / 75% |
+| Tutti e tre i titoli, chi li insegue, bravo / medio | 2 / 0% | 33 / 1% | 56 / 1% | 69 / 2% | 78 / 3% |
+
+Regge bene fino alla terza; nella quarta comincia a svuotarsi, nella quinta si ripete. Ale: finisce alla terza.

@@ -16,7 +16,7 @@ La carriera è **diversa a ogni partita**. Non c'è un percorso giusto: accetti 
 
 **La carriera dura 4 stagioni** (27 dic, «per ora»). Comincia con un **colloquio** col Maestro: mostri il brevetto o la carriera precedente e dici a cosa punti. Finisce col **saluto**: una regata normale coi rivali storici, l'obiettivo detto raggiunto o mancato, il nome nell'albo, la carriera da salvare in un file.
 
-**Le carriere si legano** (27 dic): sei la stessa persona, che gioca a tappe. Chi ha appena il brevetto parte dalla Deriva; chi porta una carriera può partire da una barca più alta, secondo il curriculum. I rivali crescono anche fra una carriera e l'altra. Da quale barca, cosa resta e quanto crescono: [proposta], `IDEE-CARRIERA-COACH.md` §3.
+**Le carriere si legano** (27 dic): sei la stessa persona, che gioca a tappe. Chi ha appena il brevetto parte dalla Deriva; chi porta una carriera può partire da una barca più alta, secondo il curriculum. I rivali crescono anche fra una carriera e l'altra. **Dopo la terza carriera, 12 stagioni, la storia finisce** (27 dic). Da quale barca, cosa resta e quanto crescono: [proposta], `IDEE-CARRIERA-COACH.md` §3.
 
 **Fra una stagione e l'altra** (27 dic): storie con scelte che contano, 25 abbozzate. La forma, «l'inverno», è una [proposta]: `IDEE-CARRIERA-COACH.md` §4 e §6.
 

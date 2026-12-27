@@ -34,7 +34,9 @@
 - **L'obiettivo del colloquio** rende più probabili certe offerte, non le garantisce [proposta]. Alla fine il Maestro lo rilegge.
 - **Pagina «cosa ti manca» [proposta]:** titoli vinti e da vincere, per barca e per ruolo.
 - **I rivali crescono anche fra una carriera e l'altra [Ale],** in base ai tuoi risultati e non uguale per tutti [proposta].
-- **Il saluto finale diventa un arrivederci [proposta]:** l'addio vero solo quando decidi di chiudere.
+- **Dopo la terza carriera (12 stagioni) la storia finisce [Ale, 27 dic: «il gioco debba per forza finire»].** Dopo la prima e la seconda il saluto è un arrivederci; dopo la terza è l'addio.
+- **Il finale [proposta]:** il Maestro rilegge i tre obiettivi dei tre colloqui e l'albo intero, e ti saluta. Deve essere un bel finale anche per chi non ha vinto tutto: dopo tre carriere il bravo ha tutti e tre i titoli circa una volta su due, il medio quasi mai.
+- **Dopo l'addio [proposta]:** gli scenari (§7), il gioco libero, oppure una persona nuova, da zero, con un Maestro che può avere un altro passato.
 
 ## 4. L'inverno [proposta]
 
