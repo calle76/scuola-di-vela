@@ -4,10 +4,11 @@ const { spawn } = require("child_process"), fs = require("fs"), path = require("
 const F213 = [9.7, 11.7, 15.6, 19.4], RAF = M.ELENCO.filter(m => m.raffica), T15 = { id: "boma15-tenuto", da: 160, a: -90, giro: -1, prima: 15, dopo: "ferma" };
 // [riga, manovra, venti, chi]
 const LAV = [];
-for (const m of M.ELENCO) for (const chi of ["tu", "rivale"]) if (M.fa(m, chi)) LAV.push([m.id, m.id === "virata" ? { ...m, fine: 25 } : m, M.VENTI, chi]);
-for (const m of RAF) for (const chi of ["tu", "rivale"]) if (M.fa(m, chi)) LAV.push([m.id + "|rampa", { ...m, salita: 3, fine: 20 }, M.VENTI, chi]);
+for (const m of M.ELENCO) for (const chi of ["tu", "rivale"]) if (M.fa(m, chi)) { if (m.id === "virata"){ LAV.push([m.id, { ...m, fine: 60 }, [2, 4], chi]); LAV.push([m.id, { ...m, fine: 25 }, M.VENTI.slice(2), chi]); } else LAV.push([m.id, m.id === "strambata" ? { ...m, fine: 25 } : m, M.VENTI, chi]); }
+for (const m of RAF) for (const chi of ["tu", "rivale"]) if (M.fa(m, chi)) LAV.push([m.id + "|rampa", { ...m, salita: 3, fine: 25 }, M.VENTI, chi]);
 for (const chi of ["tu", "rivale"]){ LAV.push(["dritto", { id: "dritto", da: 45, a: 45, prima: "auto", dopo: "auto", fine: 25 }, M.VENTI.concat(F213), chi]); LAV.push(["parte-trav|F211", E["parte-trav"], [9.7], chi]); }
-LAV.push(["boma15-tenuto", T15, M.VENTI, "tu"]);
+LAV.push(["boma15-tenuto", T15, M.VENTI, "tu"]); LAV.push(["boma15-lasca", { ...T15, lascaDopo: 0 }, M.VENTI, "tu"]);
+for (const chi of ["tu", "rivale"]) LAV.push(["strambata-125", { ...E.strambata, a: -125 }, M.VENTI, chi]); /* controllata, con l'uscita di quelle a vela aperta */
 for (const [n, g] of Object.entries({ rosso: { barra: 45, barraVel: 14 }, blu: { barra: 45, barraVel: 35 }, verde: { barra: 30, barraVel: 8 } })) LAV.push(["virata|" + n, { ...E.virata, ...g, fine: 25 }, [12, 13, 13.5], "tu"]);
 const TUTTI = LAV.flatMap(([riga, m, venti, chi]) => venti.map(kn => ({ riga, m, chi, kn })));
 if (process.argv[2] === "--pezzo"){ const N = M(RAD), p = +process.argv[3];

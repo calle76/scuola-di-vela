@@ -451,22 +451,22 @@ Barca 1.4.85, gioco non toccato. Tutte le 27 righe, 13 venti (2-30 nodi), pilota
 | 1a | Virata | velocità minima, barra data come nel 470 misurato | a 12, 13 e 13,5 nodi, in ognuna delle tre virate, 29-53% dell'entrata | F4, 470 misurato |
 | 1b | | tempo da 40 a 40°, stesse prove | 3,4 / 2,9 / 5 s, ±1 | F4 |
 | 1c | | torna al 90% | 8-12 s, stesse prove | F4 |
-| 1d | | metri persi contro andare dritti, in lunghezze (4,7 m) | 6 nodi 0-1; 10-14 0,5-1; 16-20 1-1,5; margine 0,5 | F106 (stima di un allenatore, 420 fra le barche) |
-| 1e | | con 2 nodi è critica e può non riuscire | almeno una prova su 9 non riesce | F248 |
+| 1d | | metri persi contro andare dritti, in lunghezze (4,7 m) | acqua piatta: 6 nodi 0; 10-14 0,5; 16-20 1; margine nostro ±0,5; contati fino a 15 s dopo la prua al vento | F106 (stima di un allenatore, 420 fra le barche) |
+| 1e | | con 2 nodi è critica e può non riuscire | almeno una prova su 9 non riesce in 60 s, pilota e rivale contati a parte | F248 |
 | 1f | | velocità di bolina prima della virata, a 9,7 / 11,7 / 15,6 / 19,4 nodi | 4,9-5,8 / 5,2-6,25 / 5,7-6,9 / 6,1-7,35 (media della flotta −0,4, migliore +0,4) | F213, misurata; la barca è costruita sui numeri della stessa serie |
 | 2 | Virata con raffica | sbanda almeno quanto senza | mediana, 6-20 nodi, in almeno 7 venti su 8 | nessuna |
-| 3a | Strambata controllata | recuperare la scotta attenua la botta | sbanda meno che a vela aperta in ogni vento da 8 a 20 | F237, F65; F64 e F242 dicono di non cazzare |
+| 3a | Strambata controllata | recuperare la scotta attenua la botta | stessa uscita (125°): meno scuffie, o a pari scuffie meno sbandamento, in ogni vento da 8 a 20 | F237, F65; F64 e F242 dicono di non cazzare |
 | 3b | | non è una manovra senza rischio col vento forte | solo riportato | F237, nodi non detti |
 | 4 | Controllata, raffica | sbanda almeno quanto senza | come la 2 | nessuna |
 | 5a | A vela aperta | prima la straorza, poi la scuffia: la barca arriva verso il traverso | mediana dell'angolo dal vento alla scuffia al più 110° | F248 |
 | 5b | | la scuffia non è immediata | mediana almeno 2 s dopo il boma | F248 («non subito»; i 2 s sono nostri) |
-| 6-7-8 | Boma a 50, 60, 70° | meno è aperta, meno botta | sbandamento 50 ≤ 60 ≤ 70 ≤ aperta (margine 1°), ogni vento da 8 a 20 | F240, video non visto |
+| 6-7-8 | Boma a 50, 60, 70° | meno è aperta, meno botta | 50 ≤ 60 ≤ 70 ≤ aperta: prima le scuffie, poi lo sbandamento di chi resta dritto (margine 1°), ogni vento da 8 a 20 | F240, video non visto |
 | 9 | Aperta, barca lenta | più botta che a velocità normale | scuffie da 8 a 20 nodi non meno | F237, F242; verso già nella formula |
 | 10 | Aperta, barca veloce | meno botta | scuffie da 8 a 20 nodi almeno il 25% in meno | come la 9 |
 | 11 | Scotta forzata (rivale) | come il pilota a vela aperta | scuffie entro il 15% delle prove | controllo interno |
 | 12 | Aperta, subito al traverso | F239: poco rischio; F248: domanda senza senso | solo riportato | in disaccordo |
-| 13 | Controllata e poi al traverso | a vela cazzata si scuffia o ci si traversa, lascando appena passa il boma no | da 14 a 20 nodi: lascando sbanda almeno il 25% in meno che col boma tenuto a 15° | F237 |
-| 14-15 | Poggiata, lascando e a scotta ferma | a scotta ferma si poggia peggio: più sbandata e più lenta ad arrivare | sbandamento sottovento a scotta ferma non minore, e secondi non minori, in ogni vento da 12 a 20 | F38 (barca singola, senza numeri) |
+| 13 | Controllata e poi al traverso | a vela cazzata si scuffia o ci si traversa, lascando appena passa il boma no | 13a: boma tenuto a 15°, a 16-20 nodi scuffia almeno metà delle prove; 13b: stessa strambata lascando appena passa il boma, da 14 a 20 nodi almeno il 25% di sbandamento in meno | F237 |
+| 14-15 | Poggiata, lascando e a scotta ferma | a scotta ferma si poggia peggio: più sbandata e più lenta ad arrivare | sbandamento sottovento a scotta ferma non minore, e almeno 0,2 s in più, in ogni vento da 12 a 20 | F38 (barca singola, senza numeri) |
 | 16 | Orzata | alla fine va come in bolina dopo 15 s | velocità finale entro il 10% di quella della riga 1f, 6-20 nodi | F213, indiretta |
 | 17 | Orzata a scotta ferma | la vela sbatte, la barca rallenta | finale più bassa che cazzando a ogni vento | nostra, già vista (219, R8) |
 | 18-19 | Raffica di bolina, lascando e a scotta ferma | lascare raddrizza | dove a scotta ferma si superano i 15°: meno sbandamento in almeno il 95% delle prove (raffica in 3 s) | F1, F81, F82 |
@@ -481,3 +481,9 @@ Barca 1.4.85, gioco non toccato. Tutte le 27 righe, 13 venti (2-30 nodi), pilota
 
 **Mi aspetto che non passino:** 1a con la barra svelta, 1c, 1e, 5a, 5b.
 **Ricerca di oggi:** nessuna fonte trovata coi secondi di una partenza da fermo, di due giri di penalità o di una strambata a due vele.
+
+### Revisione delle attese, prima dei numeri (27 dicembre 2026, agente a contesto pulito)
+
+Tre punti gravi, tutti corretti **prima di misurare**: la riga 13 confrontava due strambate diverse; i confronti fra sbandamenti passavano anche quando scuffiavano tutte; a 2 nodi la prova finiva troppo presto e «non riesce» poteva venire dalla finestra. Corretti anche F106 (il secondo numero vale con le onde, che nel gioco non ci sono) e la durata uguale con e senza raffica. **Lettura fissata ora** (`giro_fiocco_leggi.js`): conta la mediana delle 9 prove, pilota e rivale a parte; con meno di 10 casi, o se scuffiano tutte, «non misurato».
+
+**Non sono prove nuove**, perché il numero o qualcosa di molto vicino era già noto: 13 (§14, B1 e B2), 14-15 (§14, E1), 17, 26 (§18), 27 (§14). **Non possono diventare «giusto»**, perché manca la fonte o perché la barca è tarata lì: 1f, 2, 4, 9, 10, 11, 16, 17, 22, 23-25, 27. Nelle partenze da fermo le 9 prove sono 3 diverse, ripetute.
