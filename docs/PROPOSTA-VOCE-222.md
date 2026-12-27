@@ -487,3 +487,46 @@ Barca 1.4.85, gioco non toccato. Tutte le 27 righe, 13 venti (2-30 nodi), pilota
 Tre punti gravi, tutti corretti **prima di misurare**: la riga 13 confrontava due strambate diverse; i confronti fra sbandamenti passavano anche quando scuffiavano tutte; a 2 nodi la prova finiva troppo presto e «non riesce» poteva venire dalla finestra. Corretti anche F106 (il secondo numero vale con le onde, che nel gioco non ci sono) e la durata uguale con e senza raffica. **Lettura fissata ora** (`giro_fiocco_leggi.js`): conta la mediana delle 9 prove, pilota e rivale a parte; con meno di 10 casi, o se scuffiano tutte, «non misurato».
 
 **Non sono prove nuove**, perché il numero o qualcosa di molto vicino era già noto: 13 (§14, B1 e B2), 14-15 (§14, E1), 17, 26 (§18), 27 (§14). **Non possono diventare «giusto»**, perché manca la fonte o perché la barca è tarata lì: 1f, 2, 4, 9, 10, 11, 16, 17, 22, 23-25, 27. Nelle partenze da fermo le 9 prove sono 3 diverse, ripetute.
+
+## 23. Fiocco, giro della mappa riga per riga: esito (27 dicembre 2026, barca 1.4.85, gioco non toccato)
+
+773 caselle, 6957 prove, più quelle allo specchio (`giro_fiocco.txt`); controlli di chi guida in `giro_fiocco_controlli.txt`. Non valide 54 prove, tutte a 30 nodi al traverso: la barca si rovescia prima di cominciare. Lati uguali in tutte le righe.
+**Fino a 20 nodi, fuori dalle strambate a vela aperta (anche a 60 e 70°): nessuna scuffia e nessuna manovra non riuscita**, pilota e rivale.
+
+| # | Riga | Verdetto fino a 20 nodi | Che cosa è uscito |
+|---|---|---|---|
+| 1 | Virata | **dubbio, verso chiaro** | con la barra del 470 misurato: velocità minima 54-58% dell'entrata con le due virate a 45° (470: 29-53%, non passa) e 49-50% con quella a 30° (passa); da 40 a 40° passano due su tre (2,8 e 2,2 s; 3,6-3,8 contro 5 no); **90% della velocità dopo 5,0-6,4 s invece di 8-12: non passa mai**. Persa circa mezza lunghezza da 10 a 20 nodi: come F106 fino a 14, sotto da 16 (F106 dice 1; passa solo col margine nostro); a 6 nodi 0,7 invece di 0 (non passa). Con 2 nodi riesce sempre, 9 su 9 per tutti e due (F248: può non riuscire). Velocità di bolina dentro F213 |
+| 2 | Virata con raffica | senza fonte | sbanda più che senza, come atteso. A 20 nodi fino a 44° il pilota e 37° il rivale con la raffica in 3 s; 57 e 49° col gradino |
+| 3 | Strambata controllata | dubbio | sempre meno botta che a vela aperta, 7 venti su 7 (a 20 nodi 12°, stessa uscita). F64 e F242 però dicono di non cazzare prima |
+| 4 | Controllata, raffica | senza fonte | più sbandata che senza, come atteso |
+| 5 | **A vela aperta** | **dubbio, il più forte** | 37 scuffie su 63 fra 8 e 20 nodi, da 12 in su. **Arrivano 0,25 s dopo il boma, ancora a 147° dal vento;** F248 dice prima la straorza e la barca al traverso, poi la scuffia. Rivale con la scotta forzata uguale |
+| 6-7-8 | Boma a 50, 60, 70° | dubbio | meno è aperta, meno botta: 7 venti su 7. Scuffie da: mai, 20, 16 nodi |
+| 9 | Aperta, lenta | dubbio | 45 scuffie contro 37, nel verso atteso (già nella formula) |
+| 10 | Aperta, veloce | dubbio | 33 contro 37: −11%, **non passa** il 25% |
+| 11 | Scotta forzata (rivale) | senza fonte | 36 contro 37: come il pilota |
+| 12 | Aperta, subito al traverso | dubbio | 39 contro 37: non salva e non peggiora |
+| 13 | Controllata, poi al traverso | dubbio | boma tenuto a 15°: 0 scuffie a 16-20 nodi (**13a non passa**; si rovescia solo a 30). Lascando si sbanda 14 invece di 16° a 18 nodi (**13b non passa**, soglia 25%). F237 non dice con quanti nodi |
+| 14-15 | Poggiata, lascando e a scotta ferma | dubbio | sbandamento quasi uguale (al più 0,7° di più a scotta ferma), secondi uguali: **la parte sui secondi non passa**. F38 non dà numeri ed è una barca singola |
+| 16, 17 | Orzata, anche a scotta ferma | senza fonte | finisce alla velocità di bolina, 8 venti su 8; a scotta ferma più lenta, 8 su 8 |
+| 18-19 | Raffica di bolina | giusto nel verso, con riserva | lascando meno sbandata: col gradino 45 su 45; con la raffica in 3 s 9 su 9, cioè **non misurato** (servono 10 casi) |
+| 20-21 | Raffica al traverso | giusto nel verso | passa: 36 su 36 con la raffica in 3 s, 45 su 45 col gradino |
+| 22 | Raffica al lasco | senza fonte | accelera, 4° di sbandamento al massimo |
+| 23, 25 | Da fermo, di bolina e in poppa | senza fonte | 90% della velocità in 5-16 e 2,4-11 s |
+| 24 | Da fermo, al traverso | dubbio | 6,2 nodi con 9,7 di vento invece di 6,85 (F211): **non passa**. Ma F4 dice 6,4. Le due fonti non concordano; già noto (`fiocco_banco.js`, `fiocco_traverso.js`), uguale almeno dalla 1.4.62 |
+| 26 | Vele mollate | dubbio, concorda | rallenta e si raddrizza come dice F248 (una persona, barca non detta). **Non passa a 16-20 nodi:** dopo 3 s resta il 46% della velocità, la soglia (nostra) era 50 |
+| 27 | Due giri di penalità | senza fonte | 30 s a 6 nodi, 16 a 20 |
+
+**In tutto: giusto 4 (solo nel verso), dubbio 14, sbagliato 0, senza fonte 9.**
+
+**Raffiche (18-21).** Fino a 20 nodi il verso è giusto, ma il pilota lasca pochissimo (0,02 di scotta per grado oltre i 15°), quindi la differenza è piccola: al traverso circa 3°, di bolina meno di 1. Controllo aggiunto **dopo aver visto i numeri**: lascando davvero di 25° si sbanda meno in 126 prove su 126, da 12 a 25 nodi (di bolina a 14 nodi da 13 a 5°, al traverso a 20 da 16 a 9°). **Da 22 a 30 nodi il criterio non passa** (raffica in 3 s: 3 su 18 di bolina, 8 su 18 al traverso): lì la regola del pilota sbanda più della scotta ferma, a 25 nodi di bolina 48 contro 40°.
+
+**Pilota e rivale, differenze:** le strambate del rivale sono più svelte (1,4 contro 3,0 s a 12 nodi): mani veloci, chiuso (§21 B). A 2 nodi il rivale vira in 13,8 s e il pilota in 7,2: prende prima abbrivio (§15). Da 22 nodi al traverso in raffica il pilota sbanda di più (34 contro 13°): a scotta ferma farebbe 23, quindi una parte viene **dalla regola del pilota**, non dalla barca. Strambata controllata con raffica a gradino, 20 nodi: 22° il pilota, 8° il rivale (con la raffica in 3 s 14 e 8).
+
+**Poco vento (2 e 4 nodi):** nessuna scuffia; tutte le manovre riescono. L'unica fonte è F248 sulla virata.
+**Vento forte (22-30), priorità bassa per F248:** di bolina a 25 nodi la barca va più piano che a 22 (6,2 contro 7,2) e in raffica passa i 40°; a 30 il pilota al traverso si rovescia prima di cominciare e in poggiata scuffia 6 volte su 9, il rivale 2.
+**Le altre scuffie da 22 nodi, fuori dalle vele aperte** (su 9): virata con raffica, pilota 1 a 22, rivale 3 a 30; raffica di bolina, pilota 3 a 25 e 2 a 30, rivale 1 a 30; raffica al traverso, pilota 2 a 25, a scotta ferma 2 a 22 e 6 a 25; a 30 nodi strambata controllata con raffica 5 (3 con la raffica in 3 s), controllata e poi al traverso 6, poggiata a scotta ferma 9, boma a 15° 9, partenza al traverso 9 (pilota), partenza di bolina 3 (rivale), giri di penalità 6 su 6 (rivale).
+**Da sapere:** a scotta ferma, 23 prove di bolina e 11 al traverso passano i 40° e tornano su da sole (quasi tutte da 22 nodi). Nel 470 la spinta che raddrizza cala già oltre i 25° (F4, calcolata): da riguardare insieme alla strambata.
+
+**Quelle strane, in ordine:** (1) la scuffia a vela aperta è istantanea e senza straorza: **prossimo lavoro**; (2) in virata la barca riparte troppo presto; (3) a 2 nodi la virata riesce sempre; (4) boma a 15° tenuto uscendo al traverso: con 20 nodi non succede quasi niente. Nessuna correzione senza il via di Ale.
+
+**Revisione (27 dicembre 2026, agente a contesto pulito, numeri rifatti dal grezzo con uno script suo).** Due errori gravi miei, corretti: nelle raffiche avevo mescolato le fasce di vento e scritto «non passa» anche fino a 20 nodi, dove passa; e avevo spiegato i «no» con una ragione falsa (il pilota ai 15° ci arriva, ma lasca poco). Corretti anche le scuffie col vento forte taciute, F106 e il numero della riga 3. Gli altri numeri sono confermati. Il testo corretto non è stato rivisto una seconda volta. Le tracce passo per passo le ho guardate solo per la raffica al traverso e il boma a 15°, non per ogni riga strana come promesso al §22.
