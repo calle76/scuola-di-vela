@@ -451,3 +451,4 @@ Da prendere **prima** di cominciare il livello a cui servono.
   - **Fra una stagione e l'altra, storie** con scelte che contano: elenco di 25, letto da Ale; la forma («l'inverno») è una proposta di Claude.
   - **Dopo:** scenari nuovi, ognuno con la sua porta; il primo è il maestro, che corre insieme ai suoi allievi.
   - **La carriera non si prova più sulla carta** (Ale: «fuori dal contesto dice poco»).
+- **27 dicembre 2026 (carriera, offerte):** Ale: «sei scarso, hai offerte scarse». In Deriva, se resterebbe solo l'offerta del circolo, ne arriva una seconda: prodiere in una squadra debole del Fiocco. Corregge «chi non vince resta in Deriva» (13 dic). Misura: il giocatore medio ha almeno due offerte diverse nel 95% degli inverni (prima 75%), e non è una scorciatoia (`sperimentale/carriera-storie/ESITO.md`). Tenute anche le sei storie durante la stagione (26-31). Costo per cambiarla: basso, non c'è ancora codice nel gioco.

@@ -30,6 +30,7 @@
 
 - **Barca di partenza [proposta]:** al massimo la più alta su cui hai corso una stagione intera, se il curriculum regge. Prove e regate singole non bastano.
 - **Cosa resta [proposta]:** titoli, albo, rivali veri, memoria del Maestro, storie già uscite. La reputazione passa solo in parte. Stagione, offerte e squadra ripartono.
+- **Sei scarso, hai offerte scarse [Ale]:** in Deriva, se ci sarebbe solo il circolo, arriva anche un posto da prodiere in una squadra debole del Fiocco.
 - **L'obiettivo del colloquio** rende più probabili certe offerte, non le garantisce [proposta]. Alla fine il Maestro lo rilegge.
 - **Pagina «cosa ti manca» [proposta]:** titoli vinti e da vincere, per barca e per ruolo.
 - **I rivali crescono anche fra una carriera e l'altra [Ale],** in base ai tuoi risultati e non uguale per tutti [proposta].
@@ -253,7 +254,7 @@ Tre carriere di fila da 4 stagioni, 1800 giocatori simulati (bravi e medi, tre m
 - **Il Gennaker nella prima carriera,** per chi punta in alto: bravo 77%, medio 23%.
 - **Storie rare** (in tre carriere, bravo / medio): lo sponsor troppo presto 1% / 9%, la stagione nera 2% / 22%, il litigio 2% / 22%, la squadra che chiude 5% / 7%, il ritorno a casa 8% / 6%. La precedenza alle storie rare (§4), la condizione più larga del litigio e «Fallo per me» già dalla prima carriera non sono ancora simulate.
 
-**Simulazione d'insieme** (stesso giorno, con regate, offerte, prezzi, effetti delle storie e rivali che crescono): `sperimentale/carriera-storie/ESITO.md`. Le proposte durante la stagione finivano (nella 3ª carriera ne mancavano 8 stagioni su 10): aggiunte le storie **26-31**, tenute da Ale, e ora il buco è chiuso. In tutto **31 storie**. Non passano ancora le offerte del giocatore medio (75% degli inverni con almeno due diverse, soglia 80%). Rivali: +5 per ogni titolo vinto [ipotesi].
+**Simulazione d'insieme** (stesso giorno, con regate, offerte, prezzi, effetti delle storie e rivali che crescono): `sperimentale/carriera-storie/ESITO.md`. Le proposte durante la stagione finivano (nella 3ª carriera ne mancavano 8 stagioni su 10): aggiunte le storie **26-31**, tenute da Ale, e ora il buco è chiuso. In tutto **31 storie**. Con «sei scarso, hai offerte scarse» [Ale] anche il giocatore medio ha quasi sempre due offerte diverse (95% degli inverni, prima 75%): tutti i criteri passano, due al limite. Rivali: +5 per ogni titolo vinto [ipotesi].
 
 ## 10. Cosa è cambiato e cosa resta da decidere
 

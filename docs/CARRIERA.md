@@ -12,7 +12,7 @@ Accanto a ogni cosa:
 
 ## 1. Il principio [deciso]
 
-La carriera è **diversa a ogni partita**. Non c'è un percorso giusto: accetti qualcosa, rifiuti altro, e la carriera si costruisce da sé. Essere bravi dà più scelte; volere completare una cosa vuol dire rimandarne altre, anche a una carriera dopo (27 dic). Chi non vince resta in Deriva. Salire o scendere, se si è bravi, è questione di gusto e di occasioni. A fine anno c'è il riassunto.
+La carriera è **diversa a ogni partita**. Non c'è un percorso giusto: accetti qualcosa, rifiuti altro, e la carriera si costruisce da sé. Essere bravi dà più scelte; volere completare una cosa vuol dire rimandarne altre, anche a una carriera dopo (27 dic). Chi non vince resta in Deriva, oppure sale dalla porta di servizio: **sei scarso, hai offerte scarse** (Ale, 27 dic). Se in Deriva l'unica offerta sarebbe il circolo, ne arriva una seconda, da prodiere in una squadra debole del Fiocco. Salire o scendere, se si è bravi, è questione di gusto e di occasioni. A fine anno c'è il riassunto.
 
 **La carriera dura 4 stagioni** (27 dic, «per ora»). Comincia con un **colloquio** col Maestro: mostri il brevetto o la carriera precedente e dici a cosa punti. Finisce col **saluto**: una regata normale coi rivali storici, l'obiettivo detto raggiunto o mancato, il nome nell'albo, la carriera da salvare in un file.
 

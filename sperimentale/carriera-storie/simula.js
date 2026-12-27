@@ -1,7 +1,7 @@
 'use strict';
 // Simulazione d'insieme: 3 carriere da 4 stagioni, 25 storie coi loro effetti (docs/DIALOGHI-CARRIERA.md). 27 dic 2026.
 // Uso: node simula.js primo ultimo [json]   Criteri in ESITO.md, scritti prima dei risultati. Tutte le probabilita' sono ipotesi di Claude.
-const CFG = { cresc: 5, pStoria: 0.6, pScop: 0.25, facile: 38, nuove: 1, pDne: 0.35, ...JSON.parse(process.argv[4] || '{}') };
+const CFG = { cresc: 5, pStoria: 0.6, pScop: 0.25, facile: 38, nuove: 1, scarsa: 1, socio: 34, pDne: 0.35, ...JSON.parse(process.argv[4] || '{}') };
 function rng(...p) { let h = 2166136261; for (const x of p) { h ^= x + 0x9e3779b9; h = Math.imul(h, 16777619); h ^= h >>> 13; } let a = h;
   const r = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   r.g = (m, s) => m + s * Math.sqrt(-2 * Math.log(r() || 1e-9)) * Math.cos(2 * Math.PI * r());
@@ -24,10 +24,11 @@ function persona(seme, talento, prof, acc) {
     let off = []; for (let k = 0; k <= top; k++) off.push({ k, r: k ? +(r() < 0.5) : 0 });
     let pk = -1, pr = 0, cambioDa = -9, prevPos = 0, firma = false; const C = { top, sts: [], st: [], titC: 0 };
     for (let y = 0; y < 4; y++) {
-      const manca = off.filter((o) => !tit.has(o.k)), max = (L) => L.reduce((a, b) => (b.k > a.k ? b : a));
+      if (y > 0 && pk === 0 && CFG.scarsa && new Set(off.map((x) => x.k + '/' + x.r)).size < 2) off.push({ k: 1, r: 1, debole: true }); // sei scarso, offerte scarse (Ale): prodiere con un timoniere fra gli ultimi
+      const manca = off.filter((o) => !tit.has(o.k) && !o.debole), /* chi insegue i titoli non prende la squadra debole */ max = (L) => L.reduce((a, b) => (b.k > a.k ? b : a));
       const vuole = off.find((o) => o.vuole);
       const o = vuole || (prof === 'caso' ? off[Math.floor(r() * off.length)] : prof === 'sale' ? max(off) : max(manca.length ? manca : off));
-      const { k, r: ruolo } = o, F = W[k];
+      const { k, r: ruolo } = o, F = W[k], mio = o.debole ? (brav(k) + CFG.socio + sh[k]) / 2 : null;
       if (pk >= 0 && (pk !== k || pr !== ruolo)) cambioDa = y;
       // ---- storia di stagione (regata extra)
       let sst = 0, salta = false, exPos = 0, libere = 0, molla = false, segno = 0, comp = false;
@@ -43,7 +44,7 @@ function persona(seme, talento, prof, acc) {
       if ((sst && COSTA.includes(sst)) || semplice) { salta = accetta(true); if (salta && sst !== 29 && sst !== 30) { const riv = Array.from({ length: 5 }, () => r.g(sst === 21 ? CFG.facile : 44 + (k < 2 ? sh[k + 1] : sh[k]), 9)); exPos = gara([brav(sst === 21 || sst === 4 || sst === 5 ? 0 : k), ...riv], r).indexOf(0) + 1; } }
       // ---- stagione
       const P = Array.from({ length: 18 }, () => []); let perso1 = 0;
-      for (let t = 0; t < 3; t++) { const ord = r.mix([...Array(18).keys()]); for (let g = 0; g < 2; g++) for (let q = 0; q < 3; q++) { const G = ord.slice(q * 6, q * 6 + 6); gara(G.map((i) => (i ? F[i - 1].b : brav(k))), r).forEach((j, p) => { if (!G[j] && salta && t === 1 && g === 0) { perso1 = p + 1; P[0].push(7); } else P[G[j]].push(p + 1); }); } }
+      for (let t = 0; t < 3; t++) { const ord = r.mix([...Array(18).keys()]); for (let g = 0; g < 2; g++) for (let q = 0; q < 3; q++) { const G = ord.slice(q * 6, q * 6 + 6); gara(G.map((i) => (i ? F[i - 1].b : mio === null ? brav(k) : mio)), r).forEach((j, p) => { if (!G[j] && salta && t === 1 && g === 0) { perso1 = p + 1; P[0].push(7); } else P[G[j]].push(p + 1); }); } }
       let dne = false, colpo = 0;
       if (sst === 26 && !ok) { const j = 1 + Math.floor(r() * 17); P[j][2] = 7; P[j][3] = 7; }
       if (sst === 28 && ok) { dne = r() < CFG.pDne; }
@@ -51,14 +52,14 @@ function persona(seme, talento, prof, acc) {
       const cl = (mio) => { const T = P.map((a, i) => { const v = i ? a : mio; return [(!i && dne ? 7 + v.slice(0, 5).reduce((x, z) => x + z, 0) - Math.max(...v.slice(0, 5)) : v.reduce((x, z) => x + z, 0) - Math.max(...v)) + 0.001 * i, i]; }).sort((a, b) => a[0] - b[0]); return T.map((x) => x[1]); };
       const L = cl(P[0]), pos = L.indexOf(0) + 1; let costaFin = 0;
       if (salta) { const alt = P[0].slice(); alt[alt.indexOf(7)] = perso1; costaFin = +(pos > 6 && cl(alt).indexOf(0) < 6); }
-      let fin = 0, vinc = 0; { const Q = L.slice(0, 6), z = Q.map(() => 0); for (let g = 0; g < 3; g++) gara(Q.map((i) => (i ? F[i - 1].b : brav(k))), r).forEach((j, p) => { z[j] += p + 1; }); const R = z.map((v, j) => [v + r() * 0.01, Q[j]]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); vinc = R[0]; fin = R.indexOf(0) + 1; }
+      let fin = 0, vinc = 0; { const Q = L.slice(0, 6), z = Q.map(() => 0); for (let g = 0; g < 3; g++) gara(Q.map((i) => (i ? F[i - 1].b : mio === null ? brav(k) : mio)), r).forEach((j, p) => { z[j] += p + 1; }); const R = z.map((v, j) => [v + r() * 0.01, Q[j]]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); vinc = R[0]; fin = R.indexOf(0) + 1; }
       const nReg = 6 - (salta ? 1 : 0) + (salta ? 1 : 0) + (fin ? 3 : 0); E[k] += nReg; if (salta && k < 2 && sst !== 21) E[k + 1] += 1;
       if (fin === 1) { tit.add(k); C.titC++; if (perso === k) perso = -1; } else if (tit.has(k) && r() < 1) perso = k;
       alta[k] = Math.min(alta[k], pos); F.forEach((x) => { x.n++; });
       const contatti = [0, 1, 2, 3, 4, 5].filter(() => r() < 0.12).length; // ipotesi: 0,12 a regata
       affid = Math.min(100, affid + 10);
       const S = { c, y, k, r: ruolo, pos, fin, salta, exPos, costaFin, sst, inv: 0, nReg, libere: 0, offN: off.length, offD: new Set(off.map((x) => x.k + '/' + x.r)).size, f21v: sst === 21 && salta ? +(exPos === 1) : -1 };
-      S.ok = ok; S.dne = dne; C.sts.push(S);
+      S.debole = !!o.debole; S.ok = ok; S.dne = dne; C.sts.push(S);
       // ---- effetti della storia di stagione
       off = [{ k: 0, r: 0 }]; let posto = pos <= 15, su = fin === 1 ? 0.9 : fin ? 0.7 : pos <= 9 ? 0.35 : 0.1; const altro = () => +(r() < 0.5);
       if (salta && sst === 5) credito = 1;
@@ -114,5 +115,6 @@ for (const nt of ['bravo', 'medio']) { const T = sel(new RegExp('^' + nt)), M = 
     for (const q of ['si', 'no']) { const N = V[q].filter((v) => v[1]); console.log(`G11 favore sporco ${q}: scoperto ${pc(V[q].filter((v) => v[0].dne).length, V[q].length)}, finale quest'anno ${pc(V[q].filter((v) => v[0].fin).length, V[q].length)}, l'anno dopo barca sopra ${pc(N.filter((v) => v[1].k > v[0].k).length, N.length)}, finale ${pc(N.filter((v) => v[1].fin).length, N.length)}, offerte diverse ${(som(N, (v) => v[1].offD) / N.length).toFixed(2)} (${V[q].length})`); } }
   const O = sel(new RegExp('^' + nt + ' obiettivo')); console.log('G6 percorsi tutti diversi', ['obiettivo', 'sale', 'caso'].map((p) => { const X = sel(new RegExp('^' + nt + ' ' + p)); return p + ' ' + pc(X.filter((x) => new Set(x.map((c) => c.perc)).size === 3).length, X.length); }).join(', '));
   console.log('G7 chi insegue i titoli li ha tutti e 3 dopo 1/2/3:', [0, 1, 2].map((c) => pc(O.filter((x) => x[c].tit === 3).length, O.length)).join(' '), '| finale per carriera (stagioni)', [0, 1, 2].map((c) => pc(st(O.map((x) => x[c])).filter((s) => s.fin).length, st(O.map((x) => x[c])).length)).join(' '));
+  { const D = A.filter((s) => s.debole); console.log('G12 stagioni con la squadra debole', pc(D.length, A.length), '| in finale', pc(D.filter((s) => s.fin).length, D.length), '| ultimi 6', pc(D.filter((s) => s.pos >= 13).length, D.length), '| Gennaker, tutte le stagioni', pc(A.filter((s) => s.k === 2).length, A.length)); }
   const H = sel(new RegExp('^' + nt + ' (obiettivo|sale)')); console.log('G8 terza carriera dal Gennaker, chi punta in alto', pc(H.filter((x) => x[2].sts[0].k === 2).length, H.length));
   const I = A.filter((s) => s.y > 0); console.log('G9 inverni con almeno 2 offerte diverse', pc(I.filter((s) => s.offD >= 2).length, I.length), '| regate a carriera: mediana', T.flat().map((c) => som(c.sts, (s) => s.nReg + s.libere)).sort((x, y) => x - y)[Math.floor(T.length * 1.5)], 'massimo a stagione', A.reduce((m, s) => Math.max(m, s.nReg + s.libere), 0)); }

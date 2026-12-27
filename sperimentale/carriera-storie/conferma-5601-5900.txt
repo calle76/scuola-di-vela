@@ -1,0 +1,33 @@
+semi 5601-5900 {"cresc":5,"pStoria":0.6,"pScop":0.25,"facile":38,"nuove":1,"scarsa":1,"socio":34,"pDne":0.35}
+
+== bravo
+G1 gia viste per carriera: 0% 0% 1% | storie per carriera 5.4 5.4 5.3
+G1b stagioni senza proposta in corsa 40% 40% 43% | inverni senza storia 0%
+G2 uscite in 3 carriere: 1 rivale compagno 30%; 2 rivale ritrovato 48%; 3 contatti 63%; 4 ultimo anno rivale 28%; 5 favore al circolo 63%; 6 barca vecchia 22%; 7 giovane 81%; 8 ritorno a casa 65%; 9 squadra chiude 33%; 10 squadra lasciata 45%; 11 sicura o aspetto 85%; 12 un giorno a prua 43%; 13 compagno al timone 38%; 14 vecchio compagno 18%; 15 per un punto 48%; 16 titolo da difendere 38%; 17 stagione nera 11%; 18 regata inattesa 10%; 19 sponsor presto 31%; 20 chi ha il tuo titolo 45%; 21 fallo per me 68%; 22 beneficenza 81%; 23 provino 62%; 24 barca da provare 61%; 25 litigio 80%; 26 barca in prestito 81%; 27 promessa pubblica 81%; 28 favore sporco 81%; 29 sponsor alla fiera 40%; 30 matrimonio 64%; 31 doppio o niente 61%
+G3 risponde si: stagioni in finale 80%, titoli a carriera 0.95, stagioni Gennaker 39%, 3 titoli alla fine 22%
+G3 risponde gratis: stagioni in finale 85%, titoli a carriera 0.95, stagioni Gennaker 40%, 3 titoli alla fine 24%
+G3 risponde no: stagioni in finale 84%, titoli a carriera 0.96, stagioni Gennaker 33%, 3 titoli alla fine 24%
+G4 la regata saltata costa la finale 10% (5601); G5 regatina del Maestro vinta 77% (933)
+G11 favore sporco si: scoperto 35%, finale quest'anno 70%, l'anno dopo barca sopra 29%, finale 81%, offerte diverse 2.31 (379)
+G11 favore sporco no: scoperto 0%, finale quest'anno 86%, l'anno dopo barca sopra 36%, finale 84%, offerte diverse 2.24 (364)
+G6 percorsi tutti diversi obiettivo 93%, sale 97%, caso 92%
+G7 chi insegue i titoli li ha tutti e 3 dopo 1/2/3: 2% 33% 56% | finale per carriera (stagioni) 86% 93% 76%
+G12 stagioni con la squadra debole 3% | in finale 25% | ultimi 6 19% | Gennaker, tutte le stagioni 37%
+G8 terza carriera dal Gennaker, chi punta in alto 75%
+G9 inverni con almeno 2 offerte diverse 96% | regate a carriera: mediana 36 massimo a stagione 10
+
+== medio
+G1 gia viste per carriera: 0% 0% 1% | storie per carriera 5.4 5.4 5.3
+G1b stagioni senza proposta in corsa 40% 40% 42% | inverni senza storia 0%
+G2 uscite in 3 carriere: 1 rivale compagno 34%; 2 rivale ritrovato 50%; 3 contatti 59%; 4 ultimo anno rivale 29%; 5 favore al circolo 65%; 6 barca vecchia 41%; 7 giovane 69%; 8 ritorno a casa 64%; 9 squadra chiude 30%; 10 squadra lasciata 43%; 11 sicura o aspetto 79%; 12 un giorno a prua 42%; 13 compagno al timone 36%; 14 vecchio compagno 23%; 15 per un punto 37%; 16 titolo da difendere 13%; 17 stagione nera 58%; 18 regata inattesa 9%; 19 sponsor presto 40%; 20 chi ha il tuo titolo 16%; 21 fallo per me 68%; 22 beneficenza 81%; 23 provino 64%; 24 barca da provare 55%; 25 litigio 93%; 26 barca in prestito 80%; 27 promessa pubblica 81%; 28 favore sporco 81%; 29 sponsor alla fiera 39%; 30 matrimonio 65%; 31 doppio o niente 62%
+G3 risponde si: stagioni in finale 58%, titoli a carriera 0.28, stagioni Gennaker 35%, 3 titoli alla fine 0%
+G3 risponde gratis: stagioni in finale 63%, titoli a carriera 0.31, stagioni Gennaker 37%, 3 titoli alla fine 1%
+G3 risponde no: stagioni in finale 63%, titoli a carriera 0.30, stagioni Gennaker 28%, 3 titoli alla fine 1%
+G4 la regata saltata costa la finale 15% (5608); G5 regatina del Maestro vinta 47% (932)
+G11 favore sporco si: scoperto 33%, finale quest'anno 45%, l'anno dopo barca sopra 40%, finale 56%, offerte diverse 2.12 (379)
+G11 favore sporco no: scoperto 0%, finale quest'anno 59%, l'anno dopo barca sopra 36%, finale 60%, offerte diverse 2.19 (349)
+G6 percorsi tutti diversi obiettivo 97%, sale 98%, caso 90%
+G7 chi insegue i titoli li ha tutti e 3 dopo 1/2/3: 0% 1% 2% | finale per carriera (stagioni) 37% 79% 74%
+G12 stagioni con la squadra debole 6% | in finale 8% | ultimi 6 43% | Gennaker, tutte le stagioni 33%
+G8 terza carriera dal Gennaker, chi punta in alto 80%
+G9 inverni con almeno 2 offerte diverse 95% | regate a carriera: mediana 33 massimo a stagione 10

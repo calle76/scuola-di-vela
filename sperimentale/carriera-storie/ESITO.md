@@ -54,3 +54,13 @@ Criterio scritto prima: **G10**, stagioni senza una storia in corsa nella 3ª ca
 - **G11 passa:** barare non conviene. Finale quest'anno 72% contro 88% di chi rifiuta (bravo), 47% contro 61% (medio); barca sopra l'anno dopo 28% contro 38% e 28% contro 29%. Sui semi 1-150 il medio che accettava saliva più spesso (33% contro 21%): non si è ripetuto, ma con 370 casi per gruppo il conto resta grossolano. Provate anche 50% e 65% di essere scoperti: si tiene 35%.
 - **Ancora non passano:** il medio con almeno 2 offerte diverse (75%, soglia 80%) e i percorsi di chi sceglie a caso (89% e 77%, soglia 90%).
 - **Le scelte pesano ancora poco sui titoli** (sempre sì 0,95 e 0,27; sempre no 0,95 e 0,29): le storie nuove non hanno cambiato questo.
+
+## Terza prova: «sei scarso, hai offerte scarse» (Ale, 27 dic)
+
+In Deriva, se dopo l'inverno c'è una sola offerta, ne arriva una seconda: prodiere sul Fiocco con un timoniere fra gli ultimi (forza 34, un rivale normale 44 [ipotesi]). Criteri scritti prima: **G9** almeno 80% anche per il medio; **G12** non è una scorciatoia: con la squadra debole meno finali della media, e le stagioni sul Gennaker del medio salgono al massimo di 5 punti. Chi insegue i titoli non la prende.
+
+**Esito (conferma su semi 5601-5900, mai guardati; `conferma-5601-5900.txt`): tutti i criteri passano.**
+
+- **G9:** inverni con almeno 2 offerte diverse dal 75 al 95% (medio), dall'85 al 96% (bravo).
+- **G12:** con la squadra debole il medio va in finale nell'8% delle stagioni (74-79% la media di chi insegue i titoli nelle carriere 2-3, 37% nella prima) e chiude fra gli ultimi 6 nel 43%. Stagioni sul Gennaker dal 30 al 33%.
+- **Al limite:** G8 del medio 80% (soglia 80) e G6 di chi sceglie a caso 90% (soglia 90).
