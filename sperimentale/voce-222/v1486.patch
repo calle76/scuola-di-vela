@@ -1,0 +1,95 @@
+diff --git a/js/contenuti.js b/js/contenuti.js
+index 95f9ffc..64fbe10 100644
+--- a/js/contenuti.js
++++ b/js/contenuti.js
+@@ -114,7 +114,7 @@
+       cond: I => I.twa >= 138 && I.twa <= 163 && Math.abs(I.r) < 4, hold: 1,
+       done: "Nel lasco il vento arriva da dietro il fianco; nel gran lasco quasi da dietro, e la vela è molto aperta." },
+     { title: "Poppa", tiller: true, autoTrim: true, hud: 1, rose: true, hintKind: "sail", target: [6],
+-      text: ["Poggia ancora, piano, finché il vento arriva esattamente da dietro: la <em>poppa</em> (il settore con il bordo tratteggiato).", "Attenzione a non superare i 180°: il boma attraverserebbe la barca di colpo. È una <em>strambata</em> (lezione 5), e con la vela tutta aperta spesso fa <em>scuffiare</em>, cioè rovesciare la barca (lezione 8)."],
++      text: ["Poggia ancora, piano, finché il vento arriva esattamente da dietro: la <em>poppa</em> (il settore con il bordo tratteggiato).", "Attenzione a non superare i 180°: il boma attraverserebbe la barca di colpo. È una <em>strambata</em> (lezione 5), e con la vela tutta aperta e vento forte può far <em>scuffiare</em>, cioè rovesciare la barca (lezione 8)."],
+       cond: I => I.twa >= 167, hold: 1,
+       done: "In poppa la vela è aperta al massimo e il vento la spinge da dietro. Sembra strano, ma non è l'andatura più veloce: il traverso e il lasco lo sono di più." },
+     { title: "Le mure", ...PAUSE, zoom: 2, rose: true, labels: ["sopravento", "boma"],
+diff --git a/js/gioco.js b/js/gioco.js
+index c41fa12..955b942 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.85"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.86"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -998,9 +998,9 @@
+   // ======================================================================
+   /* 1.4.77 (voce 219, V11): il colpo del boma in strambata, uno solo per giocatore e rivali (js/regate.js); prima i rivali non l'avevano. k: quanto forte, a caso per il giocatore, 1,05 (la media) per i rivali */
+   function colpoBoma(s, aws, boma, k){ /* V14 (voce 219 §23): conta il vento apparente, cioe' anche la velocita' della barca, e quanto e' aperto il boma: da niente a 45 gradi a tutto col boma tutto fuori. Ipotesi nostre */
+-    const g = clamp((boma - 45) / (BOAT.maxBoom - 45), 0, 1); s.u *= 1 - 0.45 * g; s.heelRate += GYBE_KICK * D2R * Math.pow(aws / GYBE_APP[s.fiocco ? 1 : 0] / (15 / KN), 1.6) * k * g; if (s === S && g >= 0.25) S.gybeAt = simTime; return g; }
++    const g = clamp((boma - 45) / (BOAT.maxBoom - 45), 0, 1); if (!s.fiocco){ s.strT = STRAMBATA.T; s.strG = g; } /* 1.4.86: solo la Deriva */ s.u *= 1 - 0.45 * g; s.heelRate += GYBE_KICK * (s.fiocco ? 1 : STRAMBATA.spinta) * D2R * Math.pow(aws / GYBE_APP[s.fiocco ? 1 : 0] / (15 / KN), 1.6) * k * g; if (s === S && g >= 0.25) S.gybeAt = simTime; return g; }
+   const GYBE_APP = [0.62, 0.67]; /* Deriva e Fiocco: vento apparente diviso vero a 160 gradi con 12-14 nodi, alla velocita' normale delle nostre barche: li' il colpo a vela tutta aperta e' circa quello di prima */
+-  let GYBE_KICK = 260; // gradi/s: circa 19° di sbandamento con 6 nodi, 45° con 10, scuffia con 15
++  let GYBE_KICK = 260; // gradi/s, ipotesi nostra. Fiocco: scuffia da 12 nodi. Deriva, dalla 1.4.86: un quarto (STRAMBATA.spinta in js/motore.js), circa 9° di sbandamento con 10 nodi e 13° con 12, scuffia da 16-20 (voce 222 §24)
+   // 1.3.7: solo con #collaudo, ogni messaggio scritto si annota (al più gli ultimi 200): i collaudi non dipendono più dal guardare lo schermo a intervalli
+   // (collaudo_registro in Firefox su GitHub: due volte su tre giri un «Contatto!» coperto da un altro messaggio prima di essere visto, voce 35)
+   const TOAST_LOG = /^#collaudo/.test(location.hash) ? [] : null;
+@@ -1064,7 +1064,7 @@
+         S.righting += dt;
+         if (S.righting > RADD2.t){
+           const side = S.capSide; // al traverso, ferma, vela tutta lascata (RADD2; fino alla 1.0.78 l'1a ripartiva a 60° con 0,3 m/s)
+-          S.capsized = false; S.righting = 0; S.heel = 0; S.heelRate = 0; S.hike = 0.3; if (S.latoV) S.latoV = 0; S.u = 0;
++          S.capsized = false; S.strT = 0; S.righting = 0; S.heel = 0; S.heelRate = 0; S.hike = 0.3; if (S.latoV) S.latoV = 0; S.u = 0;
+           S.h = norm360(local.twd + side * RADD2.twa); ctl.sheet = 1; ctl.tiller = 0;
+           S.prevSide = sgn(norm180(local.twd - S.h)); S.boomSide = S.prevBoom = side > 0 ? 1 : -1; /* 1.4.78: come i rivali (stepAI): raddrizzarsi non e' una strambata */
+         }
+diff --git a/js/motore.js b/js/motore.js
+index ae1733c..7ce5919 100644
+--- a/js/motore.js
++++ b/js/motore.js
+@@ -167,6 +167,9 @@ function vela84(al, A, lf, fl, tw){ const V = V84, k0 = V.k0, t = liscio84((A -
+   const w = liscio84((al - 24) / 6), R = stallo219(al); /* la vela appiattita (fl) porta meno anche in stallo, come prima: di bolina del tutto, col vento largo no */
+   return [cl * (1 - w) + R[0] * (fl * (1 - t) + t) * w, cd * (1 - w) + R[1] * w]; }
+ 
++/* 1.4.86 (voce 222, docs/PROPOSTA-VOCE-222.md §24), solo la Deriva: nel Fiocco le prove non bastavano. spinta: quota del colpo di prima (GYBE_KICK), che con 12 nodi valeva 3-4 secondi di tutta la forza della vela. Dopo una strambata a vela aperta, per T secondi e in proporzione a quanto era aperto il boma (S.strT, S.strG: li scrive colpoBoma in js/gioco.js).
++   acqua: altezza del boma sull'acqua diviso la sua lunghezza; cent: altezza in metri del peso sopra la deriva. Stime nostre, nessuna misurata */
++const STRAMBATA = { spinta: 0.25, T: 5, acqua: 0.25, cent: 0.7 };
+ // state: {x,y,h,u,r,boomSide,boom}  controls: {sheet 0..1, tiller -1..1 (+ = barra a dritta)}  env: {twd (da), tws m/s}
+ function step(S, C, E, dt){
+   const h = S.h * D2R;
+@@ -182,7 +185,9 @@ function step(S, C, E, dt){
+   const A = Math.abs(awa);
+   // boma: limitato dalla scotta, il vento lo spinge sottovento
+   const sheetMax = BOAT.minBoom + C.sheet * (BOAT.maxBoom - BOAT.minBoom); // anche cazzata a ferro la randa non sta a 0°
+-  const boom = Math.min(sheetMax, Math.max(0, A - 2));
++  const dopoColpo = S.strT > 0; if (dopoColpo) S.strT -= dt; /* 1.4.86 (voce 222 §24): i secondi dopo una strambata a vela aperta */
++  const inAcqua = dopoColpo ? Math.asin(Math.min(1, STRAMBATA.acqua / Math.max(1e-6, Math.tan(Math.min(89, Math.max(0, S.heel)) * D2R)))) / D2R : 90; /* a barca sbandata la punta del boma tocca l'acqua: la vela non si apre oltre e non si scarica */
++  const boom = Math.min(sheetMax, dopoColpo ? 90 - (90 - inAcqua) * S.strG : 90, Math.max(0, A - 2));
+   const alpha = A - boom;
+   const ch = Math.cos((S.heel || 0) * D2R);
+   const q = 0.5 * BOAT.rho * BOAT.sailArea * aws * aws * ch; // la vela inclinata prende meno vento
+@@ -240,7 +245,8 @@ function step(S, C, E, dt){
+   else if (BOAT.passaPeso && S.hike < 0) S.hike = Math.min(0, S.hike + dt * 2 / BOAT.passaPeso); /* 1.4.54: l'equipaggio passa di la' */
+   else S.hike += (hikeTarget - S.hike) * Math.min(1, dt / (BOAT.hikeIn && hikeTarget < S.hike ? BOAT.hikeIn : 0.9)); // il timoniere reagisce con un certo ritardo; hikeIn (1.4.51): rientro piu' svelto, solo la barca a due (js/fiocco.js)
+   const mRight = rmMax * S.hike * Math.cos(phi) + forma84(S.heel);
+-  const acc = (mHeel - mRight) / BOAT.rollI - BOAT.rollDamp / BOAT.rollI * S.heelRate;
++  const mCurva = dopoColpo ? BOAT.mass * S.u * S.r * D2R * (awa >= 0 ? 1 : -1) * STRAMBATA.cent * S.strG * Math.cos(phi) : 0; /* 1.4.86: chi orza di colpo si inclina in fuori (forza centrifuga) */
++  const acc = (mHeel + mCurva - mRight) / BOAT.rollI - BOAT.rollDamp / BOAT.rollI * S.heelRate;
+   S.heelRate += acc * dt;
+   S.heel += S.heelRate / D2R * dt;
+   if (pala){ // la forza della pala (che stalla oltre stallA) contro lo smorzamento dello scafo
+diff --git a/js/regate.js b/js/regate.js
+index 28069cf..391c287 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -1204,7 +1204,7 @@
+       s.capT += dt; s.u = 0; b.st114 = "scuffiata"; b.mT = null; b.mMu = 0; b.viraPiano = null; b.abbT = b.abbMax = 0; /* V13: raddrizzarsi non e' una virata */
+       if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
+       if (s.capT > RADD2.tAI){ // 1.0.32: raddrizzata lenta, al traverso del vento vero (coi salti, env.twd è il medio)
+-        s.capsized = false; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }
++        s.capsized = false; s.strT = 0; s.capT = 0; s.heel = 0; s.heelRate = 0; if (s.latoV){ s.latoV = 0; s.hike = 0.3; }
+         s.h = norm360(windAt(s.x, s.y).twd + s.capSide * RADD2.twa); b.ctl.sheet = 1; s.boomSide = s.capSide > 0 ? 1 : -1; /* 1.4.78: il boma va dal lato nuovo insieme alla prua; se no il passaggio contava come strambata a vela aperta e la barca appena dritta prendeva il colpo del boma (con la V14 riscuffiava 14 volte su 60) */
+       }
+       return;

@@ -1,0 +1,9 @@
+S4: passa (Fiocco uguale alla 1.4.85, colpi del boma compresi: 96), tracce identiche 168, diverse 0, escluse perche' il boma e' passato oltre 45 gradi 0
+S4: passa, tracce identiche 768, diverse 0, escluse perche' il boma e' passato oltre 45 gradi 0
+Deriva giocatore 12: ok, timer 0, sbandamento 12; controprova (timer rimasto): diversa, la prova vede
+Deriva giocatore 16: ok, timer 0, sbandamento 26; controprova (timer rimasto): diversa, la prova vede
+Deriva giocatore 20: ok, timer 0, sbandamento 90; controprova (timer rimasto): diversa, la prova vede
+Deriva rivale 12: ok, timer 0, sbandamento 2; controprova (timer rimasto): diversa, la prova vede
+Deriva rivale 16: ok, timer 0, sbandamento 5; controprova (timer rimasto): diversa, la prova vede
+Deriva rivale 20: ok, timer 0, sbandamento 10; controprova (timer rimasto): diversa, la prova vede
+S7: passa (6 prove)
