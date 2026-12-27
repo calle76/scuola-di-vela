@@ -162,6 +162,8 @@ Le misure ufficiali in Chrome sono state quattro, una dopo ogni alleggerimento: 
 
 **Firefox sullo stesso PC** (quello dei collaudi, un giro solo): 13 al secondo in media, 20 in bassa. Non passa. Non dice nulla di sicuro sul PC di Lucio.
 
+**Misura di Ale, a mano, nel suo Chrome (27 dicembre, 16:55): esito «LISCIO», passano L1-L6.** Tre giri: 58,4, 58,4 e 58,5 al secondo; mediana 16,7 ms, 95% 16,8, 99% 33,3, massimo 50,1; nessuno oltre 100 ms; avvio 2,0 s; finestra 1360x628; un altro terminale aperto. **Vale questa**, perché è il browser con cui si gioca; quella qui sopra è di un Chrome comandato dallo script. Perché lo script vada più piano non è verificato. Resta da fare L7 (temperatura in 10 minuti).
+
 **Che cosa ho cambiato per alleggerire:**
 - rete del mare più rada lontano, e disegnata solo dove guarda la telecamera;
 - onde lunghe calcolate ai vertici; sole e scia solo dove servono;
@@ -170,7 +172,7 @@ Le misure ufficiali in Chrome sono state quattro, una dopo ogni alleggerimento: 
 
 **Che cosa non c'è:** riflesso della barca nell'acqua (costerebbe), ombra delle vele sull'acqua, timone. Il triangolino in basso allo specchio di poppa e i bordi a dentelli delle ombre sulle vele sono difetti della sagoma.
 
-**Rischio per la seconda parte:** sul PC di Ale non c'è margine. La sagoma pesa già quanto il tetto del §4 per i triangoli, ma la barca vera avrà materiali più ricchi.
+**Rischio per la seconda parte:** sul PC di Ale il margine è poco (un fotogramma su cento arriva a 33 ms). La sagoma pesa già quanto il tetto del §4 per i triangoli, ma la barca vera avrà materiali più ricchi.
 
 **Mancano:** le misure di Lucio e Massimo.
 
