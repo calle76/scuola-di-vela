@@ -1,0 +1,636 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 52d1619..63ec6ba 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.4.92 — La stagione corta e l'inverno, solo nella versione di prova (voce 141, 28 dicembre 2026)
++
++Secondo pezzo di `PROPOSTA-INVERNO-DI-PROVA.md` (via di Ale). **Solo con `?prova`, in carriera:** senza, il gioco è quello della 1.4.91. Codice in `js/inverno.js`, con pochi agganci in `regate.js`.
++
++- **Stagione corta:** circuito nazionale, 4 tappe da **2 regate** senza scarto, poi la finale da 4 fra i primi 6. Niente sponsor in tutta la carriera di prova; un contratto già firmato resta nel salvataggio. Una stagione cominciata prima finisce con le sue regate. Il dodicesimo iscritto resta lo stesso tutti gli anni.
++- **L'inverno:** finita la stagione si apre da solo il riquadro del Coach. Storia 3 («Il rivale dei contatti») se c'è stato un contatto, storia 15 («Per un punto») se sei 2° o 3° in finale; se valgono tutte e due una a sorte, se nessuna solo com'è andata. Due bottoni col prezzo scritto sotto; prima si risponde, poi si comincia. L'anno dopo il Coach dice com'è finita. La stessa storia non torna due inverni di fila.
++- **Durante la stagione:** l'obiettivo scelto si legge all'inizio di ogni tappa; con «Ci riprovo» il Coach parla prima dell'ultima; dopo un contatto, una riga in fondo alla sua valutazione, se apri la rotta ottimale.
++- **Cambiato rispetto ai dialoghi, perché non sarebbe stato vero:** si contano le regate con penalità («4 su 12») e non le penalità, perché nelle tappe corte sono punti e in finale anche giri; chi lascia una tappa manca l'obiettivo; «vi ritrovate alla prossima tappa» solo se quel rivale è davvero nella tua batteria; il distacco dal vincitore è nel riquadro d'inverno, non dopo l'ultima regata.
++- **Limiti dichiarati:** nella prova lo zonale non si comincia più, quindi chi non ha già superato Deriva non può farlo lì; fra una stagione e l'altra il torneo libero in carriera non si apre (nel gioco libero sì); lasciando la stagione il conto dell'obiettivo riparte.
++
++Numeri in `docs/COLLAUDI.md` (`collaudo_inverno.py`).
++
+ ## 1.4.91 — La colonna di destra stretta in regata (voce 198, 27 dicembre 2026)
+ 
+ Descritta da Ale, bozze approvate lo stesso giorno (`PROPOSTA-VOCE-198.md`). In regata e in navigazione libera la colonna passa da 390 a **260 punti** e il mare da 970 a **1100** (a 1360x650). Nelle lezioni, nelle prove e nella rotta ottimale resta larga; sotto gli 860 punti di finestra la pagina è quella di prima.
+diff --git a/index.html b/index.html
+index e53201d..fa837ea 100644
+--- a/index.html
++++ b/index.html
+@@ -231,6 +231,7 @@ dialog#quiz::backdrop,dialog#torDlg::backdrop,dialog#regDlg::backdrop,dialog#der
+ #regInfo{font-size:.9rem;color:var(--ink-soft);margin:0 0 10px} #regBox select{flex:1;min-width:0}
+ #torBody .sp-off{margin:3px 0;font-size:.92rem;line-height:1.3} #torBody .sp-off button{margin-left:6px;font-size:.85rem;padding:1px 8px} /* 1.3.9: le offerte dello sponsor */
+ dialog#torDlg,dialog#regDlg,dialog#derivaDlg{border:none;border-radius:10px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--panel);color:var(--ink)}
++.inv{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:4px 0 6px}.inv .dv-coach{margin:0}.inv p+p{margin-top:4px}.inv-due{display:flex;gap:8px;margin-top:6px}.inv-due button{flex:1;text-align:left;font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}.inv-due button:hover{border-color:var(--ink)}.inv ~ .row button:disabled{opacity:.4;cursor:default}.inv-due small{display:block;font-size:.85rem;color:var(--ink-soft)}
+ .dv-coach{display:flex;gap:12px;align-items:center;margin:4px 0 6px}.dv-coach img{border-radius:50%;flex:none;object-fit:cover}.dv-coach p{margin:0}#dvBody ul{margin:4px 0 8px 18px;padding:0;line-height:1.45}
+ table.tor{border-collapse:collapse;width:100%;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+ table.tor th,table.tor td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}
+@@ -517,6 +518,7 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
+ <script src="js/fantasmi.js"></script>
+ <script src="js/protesta.js"></script>
+ <script src="js/diario.js"></script>
++<script src="js/inverno.js"></script>
+ <script src="js/disegno.js"></script>
+ <script src="js/registratore.js"></script>
+ <script src="js/moviola.js"></script>
+diff --git a/js/gioco.js b/js/gioco.js
+index b951657..a9670dc 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.4.91"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.4.92"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -272,7 +272,7 @@
+     const m = meritiD(progress), pc = (v, max) => Math.round(100 * v / max), D = progress.deriva;
+     const rows = MERITI_D.map(([k, nome, max]) => `<div class="lrow"><span>${nome}</span><span class="lbar"><i style="width:${pc(m.pt[k], max)}%"></i></span><span class="num"><span data-md="${k}">${m.pt[k]} / ${max}</span></span></div>`).join("");
+     const riga = D ? `Deriva superata il ${fmtData(D.data)}, ${D.strada === "merito" ? "per merito" : "fra i primi 3 dello zonale"}.`
+-      : `Per superarla: fra i primi 3 di una stagione zonale; oppure una stagione zonale senza ritiri e almeno ${QUOTA_MERITO} punti (quota provvisoria).`;
++      : `Per superarla: fra i primi 3 di una stagione zonale; oppure una stagione zonale senza ritiri e almeno ${QUOTA_MERITO} punti (quota provvisoria).${diaSi() ? " Nella prova lo zonale non si corre." : ""}`;
+     return `<div><div class="part-head"><h2>Libretto di Deriva</h2><span id="libDTot">totale ${m.totale} / ${MERITI_D.reduce((a, r) => a + r[2], 0)}</span></div>
+       <div class="lib">${rows}<p class="manca" id="libDManca">${riga}</p></div></div>`;
+   }
+@@ -323,14 +323,14 @@
+   }
+   let benvSkip = location.hash === "#collaudo" || location.hash === "#collaudo-lab"; // come le istruzioni (briefSkip): nei collaudi la finestra bloccherebbe i clic; __sv.benvenuto = true la riaccende
+   function openBenvenuto(){ // la prima volta che in carriera si apre Deriva: cosa si fa e, per una carriera che non ha mai avuto sponsor né stagioni, le prime offerte
+-    const D = progress.sponsor, offri = !progress.stagione && !progress.nazionale && !progress.deriva && (!D || (!D.c && !D.offerte.length && !D.storia.length));
++    const D = progress.sponsor, offri = spAttivo() && !progress.stagione && !progress.nazionale && !progress.deriva && (!D || (!D.c && !D.offerte.length && !D.storia.length));
+     if (offri){ spDati().offerte = spOfferteDa([1, 2]); }
+     progress.dvBenvenuto = oggi(); saveProgress();
+     $("dvBody").innerHTML = `<div class="qz-top"><h2 id="dvTitle">Benvenuto in Deriva</h2></div>
+       <div class="dv-coach"><img src="img/coach-serio.jpg" alt="Il Coach" width="64" height="64"><p>Sono il Coach: ti seguo in questo livello. Si gareggia con la stessa barca della Scuola.</p></div>
+       <ul><li>Cinque lezioni nuove (21-25): regole in regata, partenza, layline.</li><li>Regate contro il computer e il torneo di quattro regate, lunghe circa dieci minuti.</li>
+-        <li>La stagione del circuito: quattro tappe, zonale e poi nazionale.</li><li>Dopo ogni regata la moviola: la rotta ottimale e i miei commenti.</li>
+-        <li>Deriva si supera fra i primi 3 di una stagione zonale, oppure con una stagione senza ritiri e abbastanza punti.</li></ul>
++        <li>${diaSi() ? "La stagione del circuito nazionale: quattro tappe da due regate, poi la finale dei primi 6." : "La stagione del circuito: quattro tappe, zonale e poi nazionale."}</li><li>Dopo ogni regata la moviola: la rotta ottimale e i miei commenti.</li>
++        <li>Deriva si supera fra i primi 3 di una stagione zonale, oppure con una stagione senza ritiri e abbastanza punti.${diaSi() ? " Nella prova lo zonale non si corre." : ""}</li></ul>
+       ${offri ? `<p><b>Due sponsor</b> ti fanno un'offerta: la trovi in «Lo sponsor», dal riquadro del torneo. Scegline una prima di iniziare la stagione.</p>` : ""}
+       <div class="row"><button class="primary" id="dvClose">Chiudi</button></div>`;
+     $("dvClose").onclick = () => $("derivaDlg").close();
+diff --git a/js/inverno.js b/js/inverno.js
+new file mode 100644
+index 0000000..ceaf5cb
+--- /dev/null
++++ b/js/inverno.js
+@@ -0,0 +1,99 @@
++// Scuola di vela, inverno.js — La stagione corta e l'inverno (voce 141, docs/PROPOSTA-INVERNO-DI-PROVA.md, testi in docs/DIALOGHI-CARRIERA.md): solo nella versione di prova e in carriera (diaSi).
++  // INVERNO (1.4.92): stagione da 4 tappe di 2 regate senza sponsor; dopo la finale il Coach racconta com'è andata e, se c'è, propone una storia con due bottoni
++  /* S.corta: stagione di prova (S.fine.f = la finale corsa: p posto, v vincitore, x punti dal primo). progress.diario.inv: una riga per inverno, { s stagione del diario, st storia (3 il rivale dei contatti, 15 per un punto,
++     0 nessuna), r rivale o vincitore, n contatti con lui, p posto in finale, x punti dal vincitore, rp regate con penalità su rn contate, sc scelta 1 / 0 (manca = da scegliere) }. La riga nasce alla prima apertura e si salva subito:
++     riaprendo la pagina la storia è la stessa. Ogni numero viene dal diario o dalla finale. Le regate non leggono niente di qui.
++     Penalità: si contano le REGATE con penalità (punti o giri), perché nelle tappe corte ci sono solo punti e nella finale anche giri, e sommarli non vorrebbe dire niente. */
++  const IVN_REG = 2; /* regate per tappa nella stagione corta: ipotesi nostra */
++  function ivnStagione(){ const D = diaDati(); if (!D.dod) D.dod = stDodicesimo(); return Object.assign(stNuova(null, "naz"), { corta: true }); } /* dod: il dodicesimo iscritto, lo stesso tutti gli anni, anche lasciando una stagione */
++  const ivnRighe = () => { const D = diaDati(); return D.inv || (D.inv = []); };
++  const ivnRegate = s => diaDati().r.filter(x => x.s === s && !x.z && x.t !== "l");
++  const ivnContatti = (s, nome) => ivnRegate(s).reduce((a, x) => a + (x.c || []).filter(c => c[0] === nome).reduce((b, c) => b + c[1].length, 0), 0);
++  const ivnPen = x => !!(x.pp || x.g || x.q);
++  const ivnPenali = s => { const r = ivnRegate(s).filter(x => !x.e || ivnPen(x)); return [r.filter(ivnPen).length, r.length]; }; /* [con penalità, contate]: una regata ritirata senza penalità non conta */
++  const ivnLasciate = S => S.tappe.filter(t => t.rit).length;
++  const ivnInsieme = (S, nome) => ivnRegate(S.dia).some(x => x.t === "f" ? (progress.finaleRivali || []).includes(nome) : S.tappe[x.t].bat[0].includes(nome));
++  const ivnQuanti = (n, uno, tanti) => n === 1 ? "1 " + uno : n + " " + tanti;
++  const ivnPunti = x => fmtPt(x) + (x === 1 ? " punto" : " punti");
++  function ivnFinale(T, pos){ /* da torFine, prima che la finale si cancelli */
++    const S = progress.stagione; if (!diaSi() || !S || !S.corta || !S.fine) return;
++    const cl = torSerie(T.ris), io = cl.find(x => x.i === 0), v = cl[0].i;
++    S.fine.f = { p: pos, v: v ? T.av[v - 1].nome : "*", x: Math.round((io.tot - cl[0].tot) * 10) / 10 };
++  }
++  const ivnFin = S => S.fine.pos > FIN_POSTI ? null : S.fine.f || { p: FIN_POSTI, v: albCampione(), z: 1 }; /* senza f la finale è stata lasciata: 6° */
++  const ivnChiusa = S => !!(diaSi() && S && S.corta && S.fine && !finAttesa());
++  function ivnRiga(S){ /* la riga di questo inverno; la prima volta la scrive */
++    const I = ivnRighe(), u = I[I.length - 1]; if (u && u.s === S.dia) return u;
++    const f = ivnFin(S), nomi = [...new Set(ivnRegate(S.dia).flatMap(x => (x.c || []).map(c => c[0])))], storie = [];
++    if (nomi.length){ const r = nomi.map((nome, k) => ({ nome, k, n: ivnContatti(S.dia, nome) })).sort((a, b) => b.n - a.n || b.k - a.k)[0]; storie.push({ st: 3, r: r.nome, n: r.n }); }
++    if (f && !f.z && (f.p === 2 || f.p === 3)) storie.push({ st: 15, r: f.v, p: f.p, x: f.x });
++    const buone = storie.filter(x => !u || x.st !== u.st); /* mai la stessa storia due inverni di fila */
++    const q = Object.assign({ s: S.dia, d: oggi(), rp: ivnPenali(S.dia)[0], rn: ivnPenali(S.dia)[1] }, buone.length ? buone[Math.floor(Math.random() * buone.length)] : { st: 0 });
++    I.push(q); saveProgress(); return q;
++  }
++  function ivnPrima(S){ /* la storia scelta nell'inverno prima di questa stagione, o null */
++    const q = ((progress.diario && progress.diario.inv) || []).filter(x => !(S.dia && x.s === S.dia)).pop();
++    return q && q.st && q.sc !== undefined ? q : null;
++  }
++  function ivnEsito(S){ /* com'è finita la storia dell'inverno prima; "" se non c'era */
++    const q = ivnPrima(S); if (!q) return "";
++    const f = ivnFin(S), titolo = !!f && f.p === 1;
++    if (q.st === 3){ const n = ivnContatti(S.dia, q.r);
++      if (n) return ivnQuanti(n, "contatto", "contatti") + " anche quest'anno. " + (q.sc ? (/^A/.test(q.r) ? "Ad " : "A ") + q.r + " avevi detto un'altra cosa." : "Da " + q.r + " non aspettarti proposte.");
++      if (!ivnInsieme(S, q.r)) return "Quest'anno tu e " + q.r + " non avete mai corso insieme.";
++      return q.sc ? "Una stagione intera senza toccarvi. " + q.r + " ha chiesto se vuoi correre insieme, un giorno." : "Nessun contatto con " + q.r + ". È passata da sola."; }
++    if (q.sc) return titolo ? "Titolo. Un anno fa " + (q.x ? (q.x === 1 ? "ti mancava " : "ti mancavano ") + ivnPunti(q.x) : "eri a pari punti") + "."
++      : f ? f.p + "° in finale. L'anno scorso " + q.p + "°. Il conto resta aperto." : "Quest'anno niente finale. Il conto con " + q.r + " resta aperto.";
++    const [rp, rn] = ivnPenali(S.dia), z = ivnLasciate(S), ok = !z && rn > 0 && (rp === 0 || rp * q.rn < q.rp * rn); /* in proporzione: chi corre la finale ha quattro regate in più */
++    return "Obiettivo " + (ok ? "raggiunto" : "mancato") + ": " + (z ? "hai lasciato " + ivnQuanti(z, "tappa", "tappe") + " su " + ST_N : rn ? "regate con penalità " + rp + " su " + rn + ", l'anno scorso " + q.rp + " su " + q.rn : "ti sei ritirato da tutte le regate") + ". " +
++      (titolo ? (ok ? "Ed è arrivato anche il titolo." : "Però è arrivato il titolo.") : ok ? "Il titolo può aspettare." : "Adesso i conti aperti sono due.");
++  }
++  function ivnAndata(S){ /* senza storia: solo com'è andata */
++    const f = ivnFin(S), c = S.fine.pos + "° nel circuito";
++    if (!f) return c + ": fuori dalla finale. L'ha vinta " + S.fine.finV + ".";
++    if (f.z) return c + ", poi hai lasciato la finale. L'ha vinta " + f.v + ".";
++    return f.p === 1 ? c + ", poi hai vinto la finale." : c + ", " + f.p + "° in finale. Ha vinto " + f.v + ".";
++  }
++  /* domanda, due bottoni [testo, sotto], risposta dopo il clic [no, sì] */
++  function ivnStoria(q){
++    if (q.st === 3) return { dom: "Quest'anno " + ivnQuanti(q.n, "contatto", "contatti") + " con " + q.r + ". L'anno prossimo siete ancora nello stesso campionato. Come vuoi fare?",
++      si: ["Chiarisco", "Obiettivo in più: nessun contatto con " + q.r + " per tutta la stagione."], no: ["Lascio stare", "Nessun obiettivo in più."],
++      dopo: ["Va bene. Però se lo ricorda.", "Gliel'ho detto. Ha risposto che vale per tutti e due."] };
++    return { dom: q.p + "° in finale, " + (q.x ? "a " + ivnPunti(q.x) + " da " : "a pari punti con ") + q.r + ", che l'anno prossimo difende il titolo. Tu cosa vuoi fare?",
++      si: ["Ci riprovo", "Stessa barca. Obiettivo dell'anno: il titolo."],
++      no: ["Cambio obiettivo", "Stessa barca. " + (q.rp ? "Meno regate con penalità: quest'anno " + q.rp + " su " + q.rn + "." : "Ancora nessuna regata con penalità.")],
++      dopo: ["Allora quest'anno si corre senza penalità.", "Allora quest'anno si corre per il titolo."] };
++  }
++  const ivnVolto = (umore, righe, sotto = "") => `<div class="inv" id="invBox"><div class="dv-coach"><img src="img/coach-${umore}.jpg" alt="Il Coach" width="48" height="48"><div>${righe.filter(x => x).map(x => `<p>${x}</p>`).join("")}</div></div>${sotto}</div>`;
++  const ivnAperto = () => { const S = progress.stagione; if (!ivnChiusa(S)) return false; const q = ivnRiga(S); return !!q.st && q.sc === undefined; }; /* c'è una scelta da fare */
++  function ivnInverno(){ /* il riquadro sopra la stagione nuova; "" se non c'è un inverno */
++    const S = progress.stagione; if (!ivnChiusa(S)) return "";
++    const q = ivnRiga(S), es = ivnEsito(S), f = ivnFin(S), umore = f && f.p === 1 ? "contento" : "serio";
++    if (!q.st) return ivnVolto(umore, [es, ivnAndata(S)]);
++    const x = ivnStoria(q); if (q.sc !== undefined) return ivnVolto(umore, [es, x.dopo[q.sc]]);
++    const b = (id, y) => `<button id="${id}"><b>${y[0]}</b><small>${y[1]}</small></button>`;
++    return ivnVolto(umore, [es, x.dom], `<div class="inv-due">${b("invSi", x.si)}${b("invNo", x.no)}</div>`);
++  }
++  function ivnClic(rifai){ for (const [id, sc] of [["invSi", 1], ["invNo", 0]]) if ($(id)) $(id).onclick = () => { const q = ivnRiga(progress.stagione); if (q.sc === undefined){ q.sc = sc; saveProgress(); } rifai(); }; }
++  function ivnObiettivo(S){ /* una riga nella finestra della tappa e della stagione in corso; "" senza obiettivo */
++    if (!diaSi() || !S || !S.corta || S.fine) return "";
++    const q = ivnPrima(S); if (!q || q.st === 3 && !q.sc) return "";
++    return "Obiettivo dell'inverno: " + (q.st === 3 ? "nessun contatto con " + q.r + ". Finora " + (S.dia ? ivnContatti(S.dia, q.r) : 0) + "."
++      : q.sc ? "il titolo." : (q.rp ? "meno regate con penalità dell'anno scorso (" + q.rp + " su " + q.rn + ")" : "nessuna regata con penalità") + ". Finora " + (S.dia ? ivnPenali(S.dia).join(" su ") : 0) + ".");
++  }
++  function ivnUltima(S){ /* storia 15, «Ci riprovo»: il riquadro prima dell'ultima tappa; "" negli altri casi */
++    if (!diaSi() || !S || !S.corta || S.fine || S.tappe.filter(stFatta).length !== ST_N - 1) return "";
++    const q = ivnPrima(S); if (!q || q.st !== 15 || !q.sc) return "";
++    const cl = stClassifica(S), pos = cl.findIndex(x => x.id === "*") + 1, pv = cl.findIndex(x => x.id === q.r) + 1, d = cl[pos - 1].tot - cl[FIN_POSTI - 1].tot;
++    return ivnVolto("serio", [pos <= FIN_POSTI ? "Sei " + pos + "°, la finale è a portata." + (pv ? " " + q.r + " è " + pv + "°." : "")
++      : "Sei " + pos + "°, " + (d ? "a " + ivnPunti(d) + " dal" : "a pari punti col") + " 6° posto, l'ultimo che va in finale. Prima quella, poi il titolo."]);
++  }
++  function ivnContatto(){ /* la riga in fondo alla valutazione del Coach (coaMostra): il contatto di questa regata; "" se non c'è */
++    const S = progress.stagione; if (!diaSi() || !R || !R.tor || R.all || !tor || !S || !S.corta || !(tor.finale || tor.st !== undefined)) return "";
++    const q = ivnPrima(S), peso = n => (q && q.st === 3 && tor.av[n - 1].nome === q.r ? 100 : 0) + (R.boats[n].toccate.includes("t") ? 50 : 0) + R.boats[n].toccate.length;
++    const n = R.boats.map((b, k) => k).filter(k => k && R.boats[k].toccate && tor.av[k - 1]).sort((a, b) => peso(b) - peso(a) || a - b)[0]; if (!n) return ""; /* più rivali toccati: quello della storia, poi la colpa tua, poi chi hai toccato di più */
++    const nome = tor.av[n - 1].nome, mia = R.boats[n].toccate.includes("t"), restano = torN(tor) - tor.ris.length - (R.torOk ? 0 : 1);
++    const j = tor.finale ? -1 : S.tappe.findIndex((t, i) => i > tor.st && t.bat[0].includes(nome));
++    const quando = restano > 0 ? "alla prossima regata" : tor.finale ? "l'anno prossimo" : j < 0 ? "" : j === tor.st + 1 ? "alla prossima tappa" : "alla tappa " + (j + 1);
++    return mia ? nome + " ha preso male il contatto." + (quando ? " Vi ritrovate " + quando + "." : "") : nome + " dice che la colpa era tua. La moviola dice di no" + (quando ? ", ma vi ritrovate " + quando : "") + ".";
++  }
+diff --git a/js/regate.js b/js/regate.js
+index a67210d..2a64e4c 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -2493,7 +2493,7 @@
+     if (tp && S.codice) Math.random = stRnd(S.seme, 200 + S.tappe.indexOf(tp)); // 1.2.37: con un amico venti, carattere e numeri di guida escono dal codice
+     try {
+       const liv = S ? S.liv : livS ? livS : opt.aiLevel === "nessuno" ? "principianti" : opt.aiLevel, aggro = sorteggiaAggressiva(liv === "misti" && MISTI ? MISTI : liv, tp ? tp.bat[0].length - 1 : nAv); // 1.2.39: al nazionale 5
+-      const T = { ver: VERSIONE, liv: liv === "misti" && MISTI ? MISTI : liv, n: LUNGO ? TOR_N_LUNGO : TOR_N, lungo: LUNGO, regate: [0, 1, 2, 3].slice(0, LUNGO ? TOR_N_LUNGO : TOR_N).map(() => ({ wind: Math.floor(Math.random() * 8) * 45, tws: tp ? tp.tws : Math.random() < 0.5 ? 10 : 12 })), // 1.2.21: forza del vento sorteggiata
++      const T = { ver: VERSIONE, liv: liv === "misti" && MISTI ? MISTI : liv, n: S && S.corta ? IVN_REG /* 1.4.92: stagione di prova */ : LUNGO ? TOR_N_LUNGO : TOR_N, lungo: LUNGO, regate: [0, 1, 2, 3].slice(0, S && S.corta ? IVN_REG : LUNGO ? TOR_N_LUNGO : TOR_N).map(() => ({ wind: Math.floor(Math.random() * 8) * 45, tws: tp ? tp.tws : Math.random() < 0.5 ? 10 : 12 })), // 1.2.21: forza del vento sorteggiata
+                av: (L => { const M = liv === "misti" ? livMisti(L.length) : null; return L.map((nome, k) => { const lv = M ? M[k] : null; return { nome, ai: aiTratti(lv || liv, S && S.gruppo ? S.gruppo[nome] : rivaleTr(nome)), char: (carattere(k, aggro), carDi(nome, S)), ...(lv ? { liv: lv } : {}) }; }); })(tp ? tp.bat[0].slice(1) : torScegli(nAv)), ris: [] }; /* 1.4.42 (voce 186): con "misti" il livello e' di ogni rivale */ /* 1.4.15 (voce 167 A): il carattere è della persona; il sorteggio di prima si fa ancora, perché i numeri a caso dopo restino gli stessi */
+       if (tp) T.st = S.tappe.indexOf(tp);
+       if (LEGGERA && T.lungo){ const k = Math.floor(Math.random() * T.n), n = 6 + Math.floor(Math.random() * 3); T.regate[k].tws = n; } /* voce 179 */
+@@ -2769,7 +2769,7 @@
+     const old = progress.torneoFatto || { pos: 9, mer: 0 };
+     progress.torneoFatto = { pos: Math.min(pos, old.pos), mer: Math.max(mer, old.mer) }; // il migliore di sempre, piazzamento e meriti
+     tor.fine = { pos, mer, nuovi: tor.all ? [] : bacTorneo(tor, pos), perche: tor.all ? [] : bacPerche(tor, torRisV(tor)) }; delete progress.torneo; /* voce 128: la bacheca */
+-    if (tor.finale) albAgg(tor, pos);
++    if (tor.finale){ albAgg(tor, pos); ivnFinale(tor, pos); }
+     if (tor.finale){ const f = progress.finaleFatta; progress.finaleFatta = { pos: f ? Math.min(f.pos, pos) : pos }; if (modo === "carriera"){ delete progress.finale; finChiudiSp(); } } // 1.3.7: la finale; 1.3.83: poi gli sponsor
+     if (tor.st !== undefined && progress.stagione && !progress.stagione.fine) stChiudiTappa(tor);
+   }
+@@ -2783,6 +2783,7 @@
+     const S = progress.stagione;
+     if (!tor && S && !S.fine) torBozza = torNuovo(S); // 1.2.36: la prossima tappa della stagione
+     else if (!tor && finAttesa()) torBozza = torNuovoFinale(); /* 1.3.83: finita la stagione nazionale fra i primi 6, si apre la finale */
++    if (!tor && (ivnChiusa(S) || ivnUltima(S))){ stMostra(nota, !!S.fine); releaseKeys(); if (!$("torDlg").open) $("torDlg").showModal(); return; } /* 1.4.92: l'inverno, o il Coach prima dell'ultima tappa */
+     torMostra(nota);
+   }
+   function torTabella(T, nomi){ // la classifica della serie finora, come tabella
+@@ -2790,7 +2791,7 @@
+     return `<table class="tor"><thead><tr><th></th><th>Barca</th>${T.ris.map((r, j) => `<th>R${j + 1}</th>`).join("")}<th>Totale</th></tr></thead><tbody>${cl.map((x, n) =>
+         `<tr class="${x.i ? "" : "me"}"><td>${n + 1}°</td><td>${nomi[x.i]}</td>${x.p.map((v, j) => { const o = ris[j][x.i], c = o.attesa ? "–" : (o.dsq ? "Sq" : fmtPt(v)) + (o.pp ? "*" : "") + (o.fin === null && !o.dsq ? "°" : "");
+           return `<td>${j === x.sc ? "(" + c + ")" : c}</td>`; }).join("")}<td><b>${fmtPt(x.tot)}</b></td></tr>`).join("")}</tbody></table>
+-        <p class="tor-leg">* penalità sul punteggio · ° non arrivata o ritirata · Sq squalificata, giri non fatti (${ris[0].length + 1} punti)${T.amico ? " · – in attesa del file dell'amico (per ora conta come non arrivato)" : ""} · ${torN(T) >= TOR_N ? "fra parentesi lo scarto" + (k < TOR_N ? ", che conta dopo la quarta regata" : "") : "con tre regate niente scarto"}</p>`;
++        <p class="tor-leg">* penalità sul punteggio · ° non arrivata o ritirata · Sq squalificata, giri non fatti (${ris[0].length + 1} punti)${T.amico ? " · – in attesa del file dell'amico (per ora conta come non arrivato)" : ""} · ${torN(T) >= TOR_N ? "fra parentesi lo scarto" + (k < TOR_N ? ", che conta dopo la quarta regata" : "") : "con " + (torN(T) === 2 ? "due" : "tre") + " regate niente scarto"}</p>`;
+   }
+   // ---- allenamento (1.3.51, voce 36, docs/PROPOSTA-ALLENAMENTO.md): una regata sola, fatta come una del torneo ----
+   /* Un torneo di una regata che non entra in progress.torneo: stesso vento, cono, regole e rivali; si scelgono percorso, penalità, barche e livello. Salva solo il record del tempo per
+@@ -2963,17 +2964,18 @@
+     const btnAm = fa ? `<button id="finSalva">Salva per l'amico</button><button id="finCarica">Carica il file dell'amico</button><input type="file" id="finFileIn" accept=".json,application/json" hidden>` : "";
+     const tab = k ? torTabella(T, nomi) : "";
+     const S = progress.stagione, inSt = T.st !== undefined && S, tp = inSt ? S.tappe[T.st] : null; // 1.2.36: il torneo è una tappa della stagione
+-    const fine = T.fine ? `<p class="score">${T.fine.pos}° su ${nomi.length}</p>${T.finale ? `<p><b>${T.fine.pos === 1 ? "Hai vinto la finale del circuito." : "Finale del circuito: " + T.fine.pos + "° posto."}</b>${modo === "carriera" && progress.sponsor && progress.sponsor.offerte.length ? " Le offerte degli sponsor sono arrivate: «Lo sponsor»." : ""}</p><p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}${fa ? "" : `<p>${modo === "carriera" ? "Meriti di Competizione del torneo: " + T.fine.mer + "." : "Nel gioco libero il torneo non dà meriti."}`}${tp && stFatta(tp) ? ` Nella tappa sei ${stOrdine(S, tp).indexOf("*") + 1}° su ${stOrdine(S, tp).length} della flotta del circuito: la classifica è in «Il circuito».` : ""}${fa ? "" : "</p>"}` : ""; /* 1.3.93: nella finale con l'amico (sempre gioco libero) niente frase sui meriti, fa posto a «Nuovo in bacheca» */
+-    const testaSt = inSt && !k ? `<p><b>Stagione, tappa ${T.st + 1} di ${ST_N}: ${tp.posto}.</b> Corri nella batteria ${ST_BAT[(tp.col || [0])[0]]}; ${stNaz(S) ? (S.codice ? "l'altra è quella dell'amico e corre" : "l'altra corre") : "le altre " + (S.codice ? "sono quella dell'amico e una" : "due") + " corrono"} lo stesso giorno e conta${stNaz(S) ? "" : "no"} per la classifica del circuito ${stCircNome(S)}.</p>` : "";
+-    const testaFin = T.finale && !k ? `<p><b>La finale del circuito, ${FIN_POSTO}.</b> ${progress.finaleRivali && progress.finaleRivali.length === 5 ? "I primi sei del nazionale, tu compreso" : "Tu e i cinque rivali nazionali con più doti"}: un solo torneo, tutti in acqua.${finAttesa() ? " Le offerte degli sponsor arrivano dopo la finale; ritirarsi vale il 6° posto." : modo === "carriera" ? " Il diritto vale una volta: ritirarsi la chiude." : ""}</p>${albTesto() ? `<p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}` : ""; // 1.3.7; 1.3.54: l'albo
+-    const testa = !k ? testaSt + (fa ? testaAm : testaFin) + `<p>${torN(T) === 3 ? "Tre" : "Quattro"} regate contro gli stessi ${T.av.length === 5 ? "cinque" : "tre"} avversari (${T.liv}): ${car}. Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. ${T.regate.map((g, j) => (j + 1) + ") " + torFormato(T, j)).join("; ")}.</p>
+-      <p>Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, ${nomi.length + 1} a chi non arriva o si ritira; ${torN(T) >= TOR_N ? "dopo la quarta regata la peggiore si scarta" : "con tre regate niente scarto"}. Vince chi ha meno punti. Nelle regate 1 e 2 un contatto con colpa vale ${penPt(T)} in più; ${torN(T) >= TOR_N ? "nelle 3 e 4" : "nella 3"} costa due giri, e chi arriva senza averli fatti è squalificato. Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.</p>`
++    const fine = T.fine ? `<p class="score">${T.fine.pos}° su ${nomi.length}</p>${T.finale ? `<p><b>${T.fine.pos === 1 ? "Hai vinto la finale del circuito." : "Finale del circuito: " + T.fine.pos + "° posto."}</b>${spAttivo() && progress.sponsor && progress.sponsor.offerte.length ? " Le offerte degli sponsor sono arrivate: «Lo sponsor»." : ""}</p><p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}${fa ? "" : `<p>${modo === "carriera" ? "Meriti di Competizione del torneo: " + T.fine.mer + "." : "Nel gioco libero il torneo non dà meriti."}`}${tp && stFatta(tp) ? ` Nella tappa sei ${stOrdine(S, tp).indexOf("*") + 1}° su ${stOrdine(S, tp).length} della flotta del circuito: la classifica è in «Il circuito».` : ""}${fa ? "" : "</p>"}` : ""; /* 1.3.93: nella finale con l'amico (sempre gioco libero) niente frase sui meriti, fa posto a «Nuovo in bacheca» */
++    const testaSt = inSt && !k ? `<p><b>Stagione, tappa ${T.st + 1} di ${ST_N}: ${tp.posto}.</b> Corri nella batteria ${ST_BAT[(tp.col || [0])[0]]}; ${stNaz(S) ? (S.codice ? "l'altra è quella dell'amico e corre" : "l'altra corre") : "le altre " + (S.codice ? "sono quella dell'amico e una" : "due") + " corrono"} lo stesso giorno e conta${stNaz(S) ? "" : "no"} per la classifica del circuito ${stCircNome(S)}.</p>${ivnObiettivo(S) ? `<p><b>${ivnObiettivo(S)}</b></p>` : ""}` : "";
++    const testaFin = T.finale && !k ? `<p><b>La finale del circuito, ${FIN_POSTO}.</b> ${progress.finaleRivali && progress.finaleRivali.length === 5 ? "I primi sei del nazionale, tu compreso" : "Tu e i cinque rivali nazionali con più doti"}: un solo torneo, tutti in acqua.${finAttesa() ? (spAttivo() ? " Le offerte degli sponsor arrivano dopo la finale; ritirarsi vale il 6° posto." : " Ritirarsi vale il 6° posto.") : modo === "carriera" ? " Il diritto vale una volta: ritirarsi la chiude." : ""}</p>${albTesto() ? `<p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}` : ""; // 1.3.7; 1.3.54: l'albo
++    const testa = !k ? testaSt + (fa ? testaAm : testaFin) + `<p>${torN(T) === 2 ? "Due" : torN(T) === 3 ? "Tre" : "Quattro"} regate contro gli stessi ${T.av.length === 5 ? "cinque" : "tre"} avversari (${T.liv}): ${car}. Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. ${T.regate.map((g, j) => (j + 1) + ") " + torFormato(T, j)).join("; ")}.</p>
++      <p>Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, ${nomi.length + 1} a chi non arriva o si ritira; ${torN(T) >= TOR_N ? "dopo la quarta regata la peggiore si scarta" : "con " + (torN(T) === 2 ? "due" : "tre") + " regate niente scarto"}. Vince chi ha meno punti. ${torN(T) === 2 ? `Un contatto con colpa vale ${penPt(T)} in più.` : `Nelle regate 1 e 2 un contatto con colpa vale ${penPt(T)} in più; ${torN(T) >= TOR_N ? "nelle 3 e 4" : "nella 3"} costa due giri, e chi arriva senza averli fatti è squalificato.`} Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.</p>`
+       : T.fine || k >= torN(T) ? "" : `<p>Prossima: ${torNome(k)}.</p>`; /* voce 126: finale con l'amico, tutte corse ma non ancora chiusa */
+     const sei = !tor && !inSt && !T.finale && modo === "libero" ? ` <span class="tor-sei">Barche in acqua: <button id="torN4" class="btn${T.av.length === AV_N ? " primary" : ""}">4</button> <button id="torN6" class="btn${T.av.length > AV_N ? " primary" : ""}">6, di prova</button></span>` : ""; // 1.2.38 (PROPOSTA-NAZIONALE, passo 1)
+     const nomeIn = !k && !T.fine && !fa ? `<p class="tor-nome"><label for="torNomeIn">Il tuo nome in classifica (facoltativo):</label> <input id="torNomeIn" type="text" maxlength="20" autocomplete="off" placeholder="Tu" value="${escH(nomeGet())}">${sei}</p>` : ""; // 1.2.33 (§13-14)
+     const stBtn = (inSt || T.finale && finAttesa() ? `<button id="stCirc">Il circuito</button>` : !tor && !(S && !S.fine) && !T.finale ? `<button id="stCirc">Stagione (${ST_N} tappe)</button>` : "")
+       + (!tor && !inSt && !T.finale && !T.fine && finAperta() || T.fine && inSt && finAttesa() ? `<button id="finApri">${finAttesa() ? "Corri la finale" : "La finale"}</button>` : "") // 1.3.7; 1.3.83: subito dopo l'ultima tappa
+-      + (T.finale && T.fine && spAttivo() ? `<button id="finSp">Lo sponsor</button>` : ""); /* 1.3.83: le offerte arrivate dopo la finale */
++      + (T.finale && T.fine && spAttivo() ? `<button id="finSp">Lo sponsor</button>` : "")
++      + (T.fine && (inSt || T.finale) && ivnChiusa(S) ? `<button id="invApri">L'inverno</button>` : ""); /* 1.4.92 */ /* 1.3.83: le offerte arrivate dopo la finale */
+     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">${inSt ? "Tappa " + (T.st + 1) + " di " + ST_N : T.finale ? "La finale" : "Torneo"}</h2><span>${fa ? "codice " + escH(fa.codice) + (T.fine || k ? " · " : "") : ""}${T.fine ? "finito" + (T.fine.perche && T.fine.perche.length ? ` · <button id="torPerche" style="all:unset;cursor:pointer;text-decoration:underline">Premi: perché?</button>` : "") : k ? "dopo la regata " + k + " di " + torN(T) : ""}</span></div>
+       ${nota ? `<p class="manca">${nota}</p>` : ""}${fine}${T.fine && T.fine.nuovi && T.fine.nuovi.length ? `<p class="st-p" id="bacNuovi"><b>Nuovo in bacheca:</b> ${T.fine.nuovi.join("; ")}.</p>` : ""}${notaFin}${notaAm}${testa}${nomeIn}${tab}
+       <div class="row">${T.fine ? `<button class="primary" id="torMenu">Torna al menu</button><button id="torRivali">I rivali</button>${stBtn}${btnAm}${fa ? "" : `<button id="torBac">Bacheca</button>`}`
+@@ -2989,13 +2991,14 @@
+         r.onload = () => { const e = finCarica(T, String(r.result)); if (!e && !tor){ tor = progress.torneo = T; torBozza = null; saveProgress(); } torMostra(e || "File dell'amico caricato."); }; r.readAsText(f); }; }
+     if ($("stCirc")) $("stCirc").onclick = () => stMostra(nota, !inSt && !(T.finale && finAttesa())); /* 1.3.83: dalla finale, la stagione appena finita */
+     if ($("finApri")) $("finApri").onclick = () => { if (T.fine) tor = null; torBozza = torNuovoFinale(); torMostra(nota); }; // 1.3.7
++    if ($("invApri")) $("invApri").onclick = () => { tor = null; torBozza = null; stMostra("", true); }; /* 1.4.92 */
+     if ($("finSp")) $("finSp").onclick = () => spMostra(() => torMostra(nota)); /* 1.3.83 */
+     if ($("finAmico")) $("finAmico").onclick = () => stAmicoMostra(nota, "", () => torMostra(nota)); /* 1.3.93 (Ale): dalla finale del gioco libero, «Codice per la finale» */
+     if ($("torNomeIn")) $("torNomeIn").oninput = e => nomeSet(e.target.value);
+     if ($("torN4")) $("torN4").onclick = () => { if (T.av.length !== AV_N){ torBozza = torNuovo(null, AV_N); torMostra(nota); } };
+     if ($("torN6")) $("torN6").onclick = () => { if (T.av.length !== 5){ torBozza = torNuovo(null, 5); torMostra(nota); } };
+     if ($("torGo")) $("torGo").onclick = () => { if (!tor){ tor = progress.torneo = T; saveProgress(); } torBozza = null; chiudi(); openItem(["r", "t"]); };
+-    if ($("torRit")) $("torRit").onclick = () => { if (!confirm(inSt ? "Ritirarti dalla tappa? Nel circuito sei ultimo di questa tappa." : T.finale && finAttesa() ? "Ritirarti dalla finale? Sei 6° e la finale la vince uno degli altri cinque; poi arrivano le offerte degli sponsor." : T.finale && modo === "carriera" ? "Ritirarti dalla finale? Il diritto si chiude." : "Ritirarti dal torneo? Il torneo non conta: niente punti e niente piazzamento.")) return;
++    if ($("torRit")) $("torRit").onclick = () => { if (!confirm(inSt ? "Ritirarti dalla tappa? Nel circuito sei ultimo di questa tappa." : T.finale && finAttesa() ? "Ritirarti dalla finale? Sei 6° e la finale la vince uno degli altri cinque" + (spAttivo() ? "; poi arrivano le offerte degli sponsor." : ".") : T.finale && modo === "carriera" ? "Ritirarti dalla finale? Il diritto si chiude." : "Ritirarti dal torneo? Il torneo non conta: niente punti e niente piazzamento.")) return;
+       diaLascia(T); /* 1.4.90: il diario */
+       if (T.finale && finAttesa()){ finNumeri(T.av.map(a => a.nome), FIN_POSTI); finChiudiSp(); } /* 1.3.83: lasciata vale 6° */
+       if (T.finale && modo === "carriera") delete progress.finale; // 1.3.7
+@@ -3027,11 +3030,12 @@
+   const ST_POSTI_NAZ = ["Lago dei Tre Venti", "Golfo delle Meduse", "Capo delle Rondini", "Porto dei Velai"]; // inventati
+   const stNaz = S => !!S && S.circ === "naz";
+   const stCircNome = S => stNaz(S) ? "nazionale" : "zonale";
+-  const stNazAperto = () => modo !== "carriera" || !!(progress.sponsor && progress.sponsor.c && progress.sponsor.c.circ === "naz"); // N9: nel gioco libero sempre (principio 2); 1.3.9: in carriera con un contratto nazionale (prima: col diritto)
+-  const stZonAperto = () => modo !== "carriera" || !(progress.sponsor && progress.sponsor.c && progress.sponsor.c.circ === "naz"); // 1.3.9: lo sponsor decide il circuito
++  const stNazAperto = () => modo !== "carriera" || diaSi() /* 1.4.92: nella prova si corre il nazionale, senza sponsor */ || !!(progress.sponsor && progress.sponsor.c && progress.sponsor.c.circ === "naz"); // N9: nel gioco libero sempre (principio 2); 1.3.9: in carriera con un contratto nazionale (prima: col diritto)
++  const stZonAperto = () => modo !== "carriera" || !diaSi() && !(progress.sponsor && progress.sponsor.c && progress.sponsor.c.circ === "naz"); // 1.3.9: lo sponsor decide il circuito
+   function stDodicesimo(){ // il primo degli altri dell'ultimo zonale finito; se non c'è, il rivale zonale con più doti (a parità, il primo di un sorteggio)
+     const S = progress.stagione;
+     if (S && S.fine && !stNaz(S)){ const x = stClassifica(S).find(x => x.id !== "*" && x.id !== "@"); if (x) return x.id; }
++    if (diaSi() && progress.diario && progress.diario.dod) return progress.diario.dod; /* 1.4.92: l'anno dopo gli iscritti sono gli stessi */
+     if (progress.zonalePrimo) return progress.zonalePrimo;
+     const m = RIVALI_ZONALE.map(r => r[0]);
+     for (let i = m.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; }
+@@ -3135,7 +3139,7 @@
+       S.fine = { pos };
+       progress[chiave] = { pos: old ? Math.min(old.pos, pos) : pos };
+       if (naz){ if (pos <= FIN_POSTI) progress.finale = true; progress.finaleRivali = cl.filter(x => x.id !== "*" && x.id !== "@").slice(0, 5).map(x => x.id); /* voce 126: l'amico non e' un rivale */ // diritto alla finale (dalla 1.3.7 si corre) e i 5 rivali meglio piazzati
+-        if (spAttivo()){ if (pos <= FIN_POSTI) progress.finaleSp = true; else S.fine.finV = finNumeri(cl.slice(0, FIN_POSTI).map(x => x.id), null); } } /* 1.3.83: in carriera la finale subito, o a numeri senza di te */
++        if (modo === "carriera"){ if (pos <= FIN_POSTI) progress.finaleSp = true; else S.fine.finV = finNumeri(cl.slice(0, FIN_POSTI).map(x => x.id), null); } } /* 1.3.83: in carriera la finale subito, o a numeri senza di te */
+       else { if (pos <= 3) progress.nazionale = true; // diritto al nazionale (1.2.39: in carriera lo apre)
+         if (S.ritiri && S.tappe.every(t => !t.rit)) progress.zonalePulita = true; // 1.3.5: stagione zonale senza ritiri (solo quelle cominciate dalla 1.3.5, che segnano le tappe lasciate)
+         const x = cl.find(x => x.id !== "*" && x.id !== "@"); if (x) progress.zonalePrimo = x.id; } // il dodicesimo del nazionale
+@@ -3225,27 +3229,33 @@
+   function stMostra(nota, nuova, msg){ // nuova: dal pulsante «Stagione»: si propone una stagione nuova (quella finita resta salvata finché non se ne comincia un'altra)
+     if (nuova && stBozza && (stBozzaModo !== modo || stNaz(stBozza) && !stNazAperto())) stBozza = null; // 1.2.39: la proposta vale nella modalità in cui è nata (rivali e diritti sono separati)
+     if (nuova && spAttivo()){ spMigra(); const cc = progress.sponsor && progress.sponsor.c; if (cc && stCircScelto !== cc.circ){ stCircScelto = cc.circ; stBozza = null; } } // 1.3.9: il circuito dello sponsor
+-    const S = nuova ? stBozza || (stBozzaModo = modo, stBozza = stNuova(null, stCircScelto === "naz" && stNazAperto() ? "naz" : "zon")) : progress.stagione, am = !!S.codice, naz = stNaz(S);
++    const S = nuova ? stBozza || (stBozzaModo = modo, stBozza = diaSi() ? ivnStagione() : stNuova(null, stCircScelto === "naz" && stNazAperto() ? "naz" : "zon")) : progress.stagione, am = !!S.codice, naz = stNaz(S);
+     const fatte = S.tappe.filter(stFatta), k = fatte.length, n = S.tappe[0].bat.flat().length;
+     const cl = k ? stClassifica(S) : [], pos = cl.findIndex(x => x.id === "*") + 1;
+     const elenco = `<p>${S.tappe.map((t, j) => `${j + 1}) ${t.posto}, ${t.tws} nodi${LEGGERA ? " (una regata 6-8)" : ""}: ${stFatta(t) ? `${stOrdine(S, t).indexOf("*") + 1}°` : "con " + t.bat[0].slice(1).join(", ")}`).join("<br>")}</p>`;
+-    const spiega = !nuova || k ? "" : am ? /* k con nuova: stagione ripresa dal file (1.3.16), la spiegazione non sta nei 650 px */ `<p>${naz ? "Nazionale" : "Stagione"} con un amico, livello ${S.liv}. ${S.io === "A" ? "Manda all'amico il codice <b>" + S.codice + "</b>: scrivendolo in «Ho un codice» avrà le stesse tappe, gli stessi venti e gli stessi rivali." : "Codice " + S.codice + "."} Siete in 12${naz ? " (voi due e i dieci nazionali)" : ""}: tu e l'amico correte ognuno nella sua batteria, quando volete; dopo ogni tappa vi mandate il file del risultato e la classifica del circuito vi mette insieme. Punti: 1 al primo, 12 all'ultimo.${naz ? " I primi 6 corrono la finale; se ci siete tutti e due, la correte insieme." : ""}</p>`
++    const spiega = !nuova || k || S.corta && ivnAperto() /* 1.4.92: con la scelta da fare solo il riquadro del Coach, per i 650 px */ ? "" : am ? /* k con nuova: stagione ripresa dal file (1.3.16), la spiegazione non sta nei 650 px */ `<p>${naz ? "Nazionale" : "Stagione"} con un amico, livello ${S.liv}. ${S.io === "A" ? "Manda all'amico il codice <b>" + S.codice + "</b>: scrivendolo in «Ho un codice» avrà le stesse tappe, gli stessi venti e gli stessi rivali." : "Codice " + S.codice + "."} Siete in 12${naz ? " (voi due e i dieci nazionali)" : ""}: tu e l'amico correte ognuno nella sua batteria, quando volete; dopo ogni tappa vi mandate il file del risultato e la classifica del circuito vi mette insieme. Punti: 1 al primo, 12 all'ultimo.${naz ? " I primi 6 corrono la finale; se ci siete tutti e due, la correte insieme." : ""}</p>`
++      : S.corta ? `<p>Quattro tappe da due regate, in 12: gli iscritti del nazionale, niente sponsor. Corri nella tua batteria da 6; l'ordine dell'altra è sorteggiato. Punti: 1 al primo, 12 all'ultimo, nessuno scarto. I primi 6 corrono la finale, quattro regate.</p>`
+       : naz ? `<p>Quattro tappe, in 12: tu, dieci rivali nazionali, più forti di quelli dello zonale, e ${stNome(S.tappe[0].bat.flat().find(id => !RIVALI_NAZIONALE.some(r => r[0] === id) && id !== "*"), S)}, che viene dal tuo zonale. A ogni tappa due batterie da 6: tu corri nella tua un torneo di 4 regate contro 5 rivali; l'altra corre lo stesso giorno, ma il suo arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 5 rivali. Punti: 1 al primo, 12 all'ultimo. I primi 6 corrono la finale${modo === "carriera" ? ", subito dopo l'ultima tappa" : ""}.</p>`
+       : `<p>Quattro tappe. A ogni tappa la flotta del circuito, tu e 10 rivali, si divide in tre batterie: tu corri nella tua un torneo di 4 regate contro 3 rivali; le altre due corrono lo stesso giorno, ma il loro arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 3 rivali. Il posto nella tappa vale i punti: 1 al primo, 11 all'ultimo. Dopo 4 tappe vince chi ne ha meno; i primi 3 hanno diritto al nazionale.</p>`;
+     const tab = k ? `<table class="tor st"><thead><tr><th></th><th>Regatante</th>${fatte.map((t, j) => `<th>T${j + 1}</th>`).join("")}<th>Totale</th></tr></thead><tbody>${cl.map((x, i) =>
+       `<tr class="${x.id === "*" ? "me" : ""}"><td>${x.manca ? "" : i + 1 + "°"}</td><td>${stNome(x.id, S)}</td>${x.p.map(v => `<td>${v === null ? "–" : v}</td>`).join("")}<td><b>${x.tot}</b></td></tr>`).join("")}</tbody></table>
+       ${msg ? `<p class="manca st-p">${msg}</p>` : `<p class="tor-leg">Tappa ${k}, ${stVincitori(S, fatte[k - 1])}${cl.some(x => x.manca) ? " · – in attesa del file dell'amico" : ""}</p>`}` : ""; // il messaggio del file al posto dei vincitori: le 12 righe stanno nei 650 px
+-    const frasi = k && !nuova ? stFrasi(S) : [];
+-    const fine = S.fine ? `<p class="st-p"><b>Stagione finita: ${pos}° su ${n}.</b> ${naz ? (pos <= FIN_POSTI ? (finAttesa() ? "Fra i primi 6: ora la finale, «Corri la finale»; le offerte degli sponsor arrivano dopo." : "Fra i primi 6: diritto alla finale. Si corre dal riquadro del torneo, «La finale».")
++    const riq = nuova ? ivnInverno() : ivnUltima(S), ob = nuova || riq ? "" : ivnObiettivo(S); /* 1.4.92: il riquadro del Coach, al posto delle frasi */
++    const frasi = k && !nuova && !riq ? stFrasi(S) : [];
++    const fine = S.fine ? `<p class="st-p"><b>Stagione finita: ${pos}° su ${n}.</b> ${naz ? (pos <= FIN_POSTI ? (finAttesa() ? "Fra i primi 6: ora la finale, «Corri la finale»" + (spAttivo() ? "; le offerte degli sponsor arrivano dopo." : ".") : "Fra i primi 6: diritto alla finale. Si corre dal riquadro del torneo, «La finale».")
+         : (S.fine.finV ? "La finale l'hanno corsa i primi 6: ha vinto " + stNome(S.fine.finV, S) + ". " : "") + "Per la finale bisogna finire fra i primi 6.")
+-      : pos <= 3 ? "Fra i primi 3: diritto al nazionale." + (modo === "carriera" ? " In carriera il nazionale si corre con uno sponsor nazionale: «Lo sponsor»." : "") : "Per il diritto al nazionale bisogna finire fra i primi 3."}</p>` : "";
+-    const spOff = spAttivo() && (finAttesa() || progress.sponsor && progress.sponsor.offerte.length > 0); // 1.3.9: con offerte da scegliere la stagione non parte; 1.3.83: neanche prima della finale
+-    const scelta = nuova && !am ? `<div class="row st-circ"><span>Circuito:</span><button id="stZon"${naz ? "" : ' class="primary"'}${stZonAperto() ? "" : " disabled"}>Zonale</button><button id="stNaz"${naz ? ' class="primary"' : ""}${stNazAperto() ? "" : " disabled"}>Nazionale</button>${spOff ? (finAttesa() ? "<span>prima la finale</span>" : "<span>prima scegli lo sponsor</span>") : stNazAperto() ? (stZonAperto() ? "" : "<span>il tuo sponsor è nazionale</span>") : modo === "carriera" ? "<span>si apre con uno sponsor nazionale</span>" : "<span>si apre finendo fra i primi 3 di uno zonale</span>"}</div>` : ""; // 1.2.39
++      : pos <= 3 ? "Fra i primi 3: diritto al nazionale." + (spAttivo() ? " In carriera il nazionale si corre con uno sponsor nazionale: «Lo sponsor»." : "") : "Per il diritto al nazionale bisogna finire fra i primi 3."}</p>` : "";
++    const spOff = modo === "carriera" && finAttesa() || nuova && ivnAperto() || spAttivo() && (progress.sponsor && progress.sponsor.offerte.length > 0); // 1.3.9: con offerte da scegliere la stagione non parte; 1.3.83: neanche prima della finale
++    const scelta = nuova && !am && !S.corta ? `<div class="row st-circ"><span>Circuito:</span><button id="stZon"${naz ? "" : ' class="primary"'}${stZonAperto() ? "" : " disabled"}>Zonale</button><button id="stNaz"${naz ? ' class="primary"' : ""}${stNazAperto() ? "" : " disabled"}>Nazionale</button>${spOff ? (finAttesa() ? "<span>prima la finale</span>" : "<span>prima scegli lo sponsor</span>") : stNazAperto() ? (stZonAperto() ? "" : "<span>il tuo sponsor è nazionale</span>") : modo === "carriera" ? "<span>si apre con uno sponsor nazionale</span>" : "<span>si apre finendo fra i primi 3 di uno zonale</span>"}</div>` : ""; // 1.2.39
+     const btnAm = am && !nuova ? `<button id="stSalva">Salva il mio risultato</button><button id="stCarica">Carica quello dell'amico</button><input type="file" id="stFileIn" accept=".json,application/json" hidden>${naz && S.fine && progress.finAmicoFile && progress.finAmicoFile.includes('"codice":"' + S.codice + '"') ? `<button id="stFinFile">File della finale</button>` : ""}` : ""; /* voce 126: il file della finale anche a finale chiusa */
+     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Il circuito ${stCircNome(S)}</h2><span>${am && !nuova ? "codice " + S.codice + " · " : ""}${S.fine ? "stagione finita" : k ? "dopo la tappa " + k + " di " + ST_N : "stagione da cominciare"}</span></div>
+-      ${msg && !k ? `<p class="manca">${msg}</p>` : ""}${fine}${scelta}${spiega}${k ? tab : elenco}${frasi.length ? `<ul class="st-frasi">${frasi.map(f => `<li>${f}</li>`).join("")}</ul>` : ""}${k && !S.fine ? `<p class="tor-leg">Prossima: ${elenco.replace(/<\/?p>/g, "").split("<br>")[k]}</p>` : ""}
+-      <div class="row">${nuova ? `<button class="primary" id="stInizia"${spOff ? " disabled" : ""}>Inizia la stagione</button>${am || naz && modo === "carriera" || spOff || !stZonAperto() ? "" : `<button id="stAmico">Con un amico</button>`}` : ""}<button${nuova ? "" : ` class="primary"`} id="stIndietro">Indietro</button>${S.fine && naz && finAttesa() ? `<button id="stFinale">Corri la finale</button>` : ""}${spAttivo() && !am ? `<button id="stSponsor">Lo sponsor</button>` : ""}${btnAm}${!nuova && !S.fine ? `<button id="stLascia">Lascia la stagione</button>` : ""}</div>`;
+-    $("stIndietro").onclick = () => { if (nuova && am) stBozza = null; torMostra(nota); };
++      ${msg && !k ? `<p class="manca">${msg}</p>` : ""}${fine}${riq}${scelta}${spiega}${k ? tab : elenco}${frasi.length ? `<ul class="st-frasi">${frasi.map(f => `<li>${f}</li>`).join("")}</ul>` : ""}${k && !S.fine ? `<p class="tor-leg">Prossima: ${elenco.replace(/<\/?p>/g, "").split("<br>")[k]}</p>` : ""}${ob ? `<p class="tor-leg"><b>${ob}</b></p>` : ""}${nuova && ivnAperto() ? `<p class="tor-leg">Prima rispondi al Coach, poi si comincia.</p>` : ""}
++      <div class="row">${nuova ? `<button class="primary" id="stInizia"${spOff ? " disabled" : ""}>Inizia la stagione</button>${am || naz && modo === "carriera" || spOff || !stZonAperto() ? "" : `<button id="stAmico">Con un amico</button>`}` : ""}<button${nuova ? "" : ` class="primary"`} id="stIndietro">${riq && !nuova ? "Vai alla tappa " + ST_N : nuova && ivnChiusa(progress.stagione) ? "Torna al menu" : "Indietro"}</button>${S.fine && naz && finAttesa() ? `<button id="stFinale">Corri la finale</button>` : ""}${spAttivo() && !am ? `<button id="stSponsor">Lo sponsor</button>` : ""}${btnAm}${!nuova && !S.fine ? `<button id="stLascia">Lascia la stagione</button>` : ""}</div>`;
++    ivnClic(() => stMostra(nota, nuova, msg)); /* 1.4.92 */
++    $("stIndietro").onclick = () => { if (nuova && am) stBozza = null;
++      if (nuova && ivnChiusa(progress.stagione)){ $("torDlg").close(); showMenu(); return; } /* 1.4.92: dall'inverno al menu */
++      if (riq && tor && tor.fine){ tor = null; torBozza = torNuovo(S); } /* 1.4.92: dalla tappa 3 finita alla 4 */
++      torMostra(nota); };
+     if ($("stSponsor")) $("stSponsor").onclick = () => spMostra(() => stMostra(nota, nuova, msg)); // 1.3.9
+     if ($("stFinale")) $("stFinale").onclick = () => { if (tor && tor.fine) tor = null; if (!tor) torBozza = torNuovoFinale(); torMostra(nota); }; /* 1.3.83 */
+     if ($("stInizia")) $("stInizia").onclick = () => { if ((naz && !stNazAperto()) || (!naz && !stZonAperto()) || spOff) return; if (modo === "carriera") delete progress.finale; /* 1.3.7: il diritto vale per la finale subito dopo quel nazionale */ progress.stagione = S; stBozza = null; delete progress.torneo; tor = null; saveProgress(); torBozza = torNuovo(S); torMostra(nota); };
+@@ -3274,7 +3284,7 @@
+     ["Cantiere Due Delfini", "Trasporti Maestrale Blu"], ["Cantiere Tre Gabbiani", "Vetreria Isola Chiara"]];
+   const SP_FACILE = 1; // posti in più con un contratto di 2 stagioni. Prima stesura 2: «entro il 10° del nazionale» raggiunto l'83% delle volte, sopra l'80% di S3 (15 nov notte)
+   const SP_GRADINO = [null, "zonale piccolo", "zonale", "nazionale", "nazionale grande"], SP_CIRC = [null, "zon", "zon", "naz", "naz"];
+-  const spAttivo = () => modo === "carriera";
++  const spAttivo = () => modo === "carriera" && !diaSi(); /* 1.4.92: niente sponsor nella carriera di prova */
+   const spDati = () => progress.sponsor || (progress.sponsor = { c: null, offerte: [], storia: [] });
+   function spObiettivi(g, durata, rnd = Math.random){
+     const davanti = () => ({ t: "davanti", r: RIVALI_ZONALE[Math.floor(rnd() * RIVALI_ZONALE.length)][0] });
+diff --git a/js/rotta.js b/js/rotta.js
+index 8245e9c..fa15dec 100644
+--- a/js/rotta.js
++++ b/js/rotta.js
+@@ -431,7 +431,7 @@
+     const C = rot.res && rot.res.coach; $("coach").hidden = !C || !C.length;
+     if (!C || !C.length) return;
+     const u = coaUmore(C, coaBravo()), im = $("coachVolto"); im.hidden = false; /* 1.3.12: un caricamento fallito lo nascondeva per tutta la sessione */ im.src = "img/coach-" + u + ".jpg"; im.alt = "Il Coach, " + u; im.dataset.umore = u;
+-    $("coachFrasi").innerHTML = C.map((x, k) => `<li><button class="linkish" data-k="${k}" title="Vai a ${rivTempo(x.t)}">${x.txt}</button></li>`).join("");
++    $("coachFrasi").innerHTML = C.map((x, k) => `<li><button class="linkish" data-k="${k}" title="Vai a ${rivTempo(x.t)}">${x.txt}</button></li>`).join("") + (ivnContatto() ? `<li id="invCont">${ivnContatto()}</li>` : ""); /* 1.4.92 */
+   }
+   $("coachFrasi").onclick = e => { const b = e.target.closest("button[data-k]"); if (!b || !riv.on || !rot.res || !rot.res.coach) return;
+     riv.pos = rivPosDi(rot.res.coach[+b.dataset.k].t - COA_ANT); riv.playing = true; rivMostra();
+@@ -464,7 +464,7 @@
+     /* 1.3.38 (voce 74, passo 2 a): lo storico dei rivali, una volta per regata da STO_T s; se il Coach ha appena parlato riprova, ma solo prima del via */
+     if (!c.sto && R.tor && tor && R.t >= STO_T){ const f = stoFrase(tor); if (!f || R.t >= 0 || crDi("serio", f)) c.sto = true; }
+     if (!c.sponsor && R.tor && R.t >= -50){ /* l'obiettivo dello sponsor, nelle tappe della stagione in carriera */
+-      const D = modo === "carriera" && progress.sponsor && progress.sponsor.c, S = progress.stagione;
++      const D = spAttivo() && progress.sponsor && progress.sponsor.c, S = progress.stagione;
+       /* 1.3.38: se il Coach ha appena parlato (la frase dello storico con la preparazione da 1 minuto) riprova, ma solo prima del via; prima andava persa */
+       c.sponsor = !(D && S && tor && tor.st !== undefined && stNaz(S) === (D.circ === "naz")) || R.t >= 0 || crDi("serio", "Per lo sponsor: " + D.ob.map(x => spTesto(x)).join(" e ") + ". Ogni regata conta."); }
+     /* 1.3.50 (voce 74, docs/PROPOSTA-MARCATURA.md): chi ti marca nell'ultima regata, da MARCA_T s; dopo lo sponsor, che ha la precedenza se capitano insieme; riprova solo prima del via */
+diff --git a/tests/collaudo_inverno.py b/tests/collaudo_inverno.py
+new file mode 100644
+index 0000000..6966646
+--- /dev/null
++++ b/tests/collaudo_inverno.py
+@@ -0,0 +1,251 @@
++# La stagione corta e l'inverno (voce 141, js/inverno.js, 1.4.92; docs/PROPOSTA-INVERNO-DI-PROVA.md §3): solo ?prova in carriera.
++#   K2 / K4  STAG carriere di 3 stagioni con risultati inventati qui: ogni frase letta dalla finestra vera e confrontata con quella rifatta in Python dai risultati (non dal diario); almeno 20 casi per storia, tutti i rami visti
++#   K3 stesso seme, con e senza una storia aperta: 10 regate identiche al bit (tappa della stagione corta);  K6 senza ?prova: 10 regate e il salvataggio come alla 1.4.91, sponsor compresi
++#   K5 pagina chiusa col riquadro aperto e dopo la scelta: 10 su 10 stessa storia, una riga sola, scelta salvata;  K7 salvataggi della prova di prima (nazionale lungo con lo sponsor, finale in attesa) finiscono come sono nati
++#   K8 riquadri a 1360x650, testi più lunghi: 0 px di eccesso;  G il giro coi pulsanti veri: stagione, tappa da 2 regate, inverno, scelta, stagione dopo;  C la riga del Coach dopo un contatto
++# Uso: python tests/collaudo_inverno.py [K2 K3 K5 K6 K7 K8 G C]   (BROWSER=firefox; STAG=90; SEME0=9200)
++import os, pathlib, random, re, subprocess, sys, tempfile
++from playwright.sync_api import sync_playwright
++ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.4.91"
++BR = os.environ.get("BROWSER", "chromium"); STAG = int(os.environ.get("STAG", 90)); S0 = int(os.environ.get("SEME0", 9200))
++QUALI = sys.argv[1:] or ["K2", "K3", "K5", "K6", "K7", "K8", "G", "C"]
++SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
++  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
++bad = []
++def chk(ok, m):
++    print(("OK   " if ok else "FALLITO ") + m, flush=True)
++    if not ok: bad.append(m)
++SALVATO = "() => JSON.parse(MEMORIA.getItem(STORE) || '{}')"
++INIZIO = "s => { __seed(s); setModo('carriera'); __sv.fast(0); progress.stagione = ivnStagione(); saveProgress(); }"
++APRI = "() => { tor = null; __sv.torApri(); return document.getElementById('torBody').innerText; }"
++BOX = "() => { const b = document.getElementById('invBox'); return b ? [...b.querySelectorAll('p')].map(p => p.innerText) : null; }"
++TAPPA = "() => { const T = torNuovo(progress.stagione); tor = progress.torneo = T; return { n: T.n, nomi: T.av.map(a => a.nome) }; }"
++FINALE = "() => { const T = torNuovoFinale(); tor = progress.torneo = T; return { n: T.n, nomi: T.av.map(a => a.nome) }; }"
++REG = "r => { torRegistra(r); }"
++CORRI = """seme => { const sv = __sv, dt = 1 / 60; __seed(seme); document.getElementById('torGo').click(); const R = sv.R, me = R.boats[0];
++  while (me.fin === null && !me.dnf && R.t < 1500){ sv.pilota(dt); sv.run(dt, 1); } sv.torChiudi();
++  return R.boats.map(b => [b.fin, b.pp || 0, !!b.dnf, !!b.dsq, b.S.x, b.S.y, b.S.h].join()).join('|'); }"""
++num = lambda x: str(int(x)) if x == int(x) else str(x).replace(".", ",")
++punti = lambda x: num(x) + (" punto" if x == 1 else " punti")
++def righe(rnd, forza, giri, toc):
++    """una regata inventata: [tu, 5 rivali]; forza: quanto vai forte (0-1)"""
++    ris = [{"fin": round(500 + rnd.uniform(0, 100) * (1 - forza), 1), "pp": 0}] + [{"fin": round(500 + rnd.uniform(0, 100), 1), "pp": 0} for _ in range(5)]
++    while len({r["fin"] for r in ris}) < 6:
++        for r in ris: r["fin"] = round(r["fin"] + rnd.choice([0, .1, .2]), 1)
++    for r in ris[1:]:
++        if rnd.random() < toc: r["c"] = rnd.choice(["s", "t", "st"])
++    colpe = sum(r.get("c", "").count("t") for r in ris[1:])
++    if colpe: ris[0]["g" if giri else "pp"] = colpe * (2 if giri else 1)
++    if giri and colpe and rnd.random() < .3: ris[0]["dsq"] = True; ris[0]["fin"] = None
++    return ris
++def serie(tutte):
++    """punti della serie, regole di regata riscritte: 7 a chi non arriva, 1,4 a penalità, scarto da 4 regate"""
++    P = []
++    for ris in tutte: P.append([7 if r["fin"] is None else min(7, 1 + sum(o["fin"] is not None and o["fin"] < r["fin"] for o in ris) + 1.4 * r["pp"]) for r in ris])
++    tot = [sum(p[i] for p in P) - (max(p[i] for p in P) if len(P) >= 4 else 0) for i in range(6)]
++    return [round(t, 1) for t in tot]
++with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
++    br = getattr(pw, BR).launch(); err = []
++    def pagina(root=ROOT, q="?prova"):
++        ctx = br.new_context(viewport={"width": 1360, "height": 650}); ctx.add_init_script(SEME); ctx.set_default_timeout(180000); pg = ctx.new_page()
++        pg.on("pageerror", lambda e: err.append(str(e))); pg.on("dialog", lambda d: d.accept())
++        pg.goto((pathlib.Path(root) / "index.html").as_uri() + q + "#collaudo"); pg.wait_for_timeout(250); return ctx, pg
++    def stagione(pg, rnd, forza, toc, lascia=False, via=(), fino=99):
++        """corre a registro la stagione in corso; torna i fatti contati qui"""
++        F = {"c": {}, "z": 0, "rp": 0, "rn": 0, "n": 0, "ok": True, "insieme": set(), "box": None, "txt": []}
++        def conta(nomi, ris):
++            F["n"] += 1; F["rn"] += 1; F["insieme"] |= set(nomi); io = ris[0]; F["rp"] += bool(io.get("pp") or io.get("g") or io.get("dsq"))
++            for nome, r in zip(nomi, ris[1:]):
++                if r.get("c"): F["c"][nome] = F["c"].get(nome, 0) + len(r["c"])
++        for t in range(4):
++            if t == 3 or t == fino: F["box"] = (pg.evaluate(APRI), pg.evaluate(BOX))[1]; F["cl3"] = pg.evaluate("() => progress.stagione.tappe.slice(0, 3).map(t => t.ord)")
++            if t == fino: return F
++            if t in via: pg.evaluate(TAPPA); pg.evaluate("() => { torMostra(''); document.getElementById('torRit').click(); }"); F["z"] += 1; continue
++            d = pg.evaluate(TAPPA); F["ok"] &= d["n"] == 2
++            for k in range(2): r = righe(rnd, forza, False, toc); conta(d["nomi"], r); pg.evaluate(REG, r)
++        F["ord"] = pg.evaluate("() => progress.stagione.tappe.map(t => t.ord)"); iscr = F["ord"][0]
++        tot = {i: sum(o.index(i) + 1 for o in F["ord"]) for i in iscr}; F["pos"] = pg.evaluate("() => progress.stagione.fine.pos"); F["ok"] &= sum(v < tot["*"] for v in tot.values()) < F["pos"] <= sum(v <= tot["*"] for v in tot.values())
++        F["f"] = None
++        if F["pos"] <= 6:
++            if lascia: pg.evaluate(APRI); pg.click("#torRit"); F["f"] = "z"; F["v"] = pg.evaluate("() => progress.albo[progress.albo.length - 1].v"); return F
++            d = pg.evaluate(FINALE); F["ok"] &= d["n"] == 4; tutte = []
++            for k in range(4): r = righe(rnd, forza, k >= 2, toc); conta(d["nomi"], r); tutte.append(r); pg.evaluate(REG, r)
++            s = serie(tutte); a = pg.evaluate("() => progress.albo[progress.albo.length - 1]"); F["f"] = a["pos"]; F["v"] = a["v"]; iv = 0 if a["v"] == "*" else d["nomi"].index(a["v"]) + 1
++            F["ok"] &= s[iv] == min(s) and sum(x < s[0] for x in s) < a["pos"] <= sum(x <= s[0] for x in s); F["x"] = round(s[0] - min(s), 1)
++        else: F["v"] = pg.evaluate("() => progress.stagione.fine.finV")
++        return F
++    def esito(q, F):
++        """la frase attesa sulla storia dell'inverno prima: (ramo, testo)"""
++        tit = F["f"] == 1; r = q["r"]
++        if q["st"] == 3:
++            n = F["c"].get(r, 0)
++            if n: return ("3 " + ("sì" if q["sc"] else "no") + ", contatti", f"{n} contatt{'o' if n == 1 else 'i'} anche quest'anno. " + (f"A{'d' if r[0] == 'A' else ''} {r} avevi detto un'altra cosa." if q["sc"] else f"Da {r} non aspettarti proposte."))
++            if r not in F["insieme"]: return ("3 mai insieme", f"Quest'anno tu e {r} non avete mai corso insieme.")
++            return ("3 sì, nessun contatto", f"Una stagione intera senza toccarvi. {r} ha chiesto se vuoi correre insieme, un giorno.") if q["sc"] else ("3 no, nessun contatto", f"Nessun contatto con {r}. È passata da sola.")
++        if q["sc"]:
++            if tit: return "15 titolo", "Titolo. Un anno fa " + ("eri a pari punti." if not q["x"] else ("ti mancava " if q["x"] == 1 else "ti mancavano ") + punti(q["x"]) + ".")
++            if F["f"]: return "15 in finale", f"{6 if F['f'] == 'z' else F['f']}° in finale. L'anno scorso {q['p']}°. Il conto resta aperto."
++            return "15 fuori", f"Quest'anno niente finale. Il conto con {r} resta aperto."
++        coda = ("Ed è arrivato anche il titolo." if not F["z"] else "Però è arrivato il titolo.") if tit else None; quota = lambda a, b: a / b if b else 9
++        if F["z"]: return "15 cambio, tappe lasciate", f"Obiettivo mancato: hai lasciato {F['z']} tapp{'a' if F['z'] == 1 else 'e'} su 4. " + (coda or "Adesso i conti aperti sono due.")
++        ok = quota(F["rp"], F["rn"]) < quota(q["rp"], q["rn"]) - 1e-9 or F["rp"] == 0
++        return "15 cambio, " + ("raggiunto" if ok else "mancato") + (" e titolo" if tit else ""), f"Obiettivo {'raggiunto' if ok else 'mancato'}: regate con penalità {F['rp']} su {F['rn']}, l'anno scorso {q['rp']} su {q['rn']}. " + (("Ed è arrivato anche il titolo." if ok else "Però è arrivato il titolo.") if tit else "Il titolo può aspettare." if ok else "Adesso i conti aperti sono due.")
++    if "K2" in QUALI:
++        rami = {}; n = ok = casi = 0; conta = {3: 0, 15: 0, 0: 0}; esempi = {}
++        def vedi(ramo, att, avuto):
++            global n, ok # noqa
++            rami[ramo] = rami.get(ramo, 0) + 1; n += 1; g = att == avuto; ok += g; esempi.setdefault(ramo, avuto)
++            if not g and n - ok < 6: print("   diversa:", ramo, "\n     attesa", att, "\n     avuta ", avuto)
++        n = ok = 0; fatti = True; iscritti = True
++        for j in range(STAG):
++            rnd = random.Random(S0 + j); ctx, pg = pagina(); pg.evaluate(INIZIO, S0 + j); q = None; u = None
++            for a in range(3):
++                forza = rnd.choice([0, 0, .5, .9]) if q and q['st'] == 15 else rnd.choice([.15, .4, .5, .6, .6]); toc = rnd.choice([0, 0, .03, .15]); F = stagione(pg, rnd, forza, toc, lascia=rnd.random() < .1, via=rnd.choice([(), (), (), (1,), (0, 2), (0, 1, 2, 3)]) if q and q["st"] == 15 and not q["sc"] else ()); fatti &= F["ok"]
++                # il riquadro prima dell'ultima tappa: solo storia 15, «Ci riprovo»
++                if q and q["st"] == 15 and q["sc"]:
++                    tot = {i: sum(o.index(i) + 1 for o in F["cl3"]) for i in F["cl3"][0]}; b = (F["box"] or [""])[0]; m = re.match(r"Sei (\d+)°", b); pos = int(m[1]) if m else 0; io = tot["*"]
++                    vero = sum(v < io for v in tot.values()) < pos <= sum(v <= io for v in tot.values()); sesto = sorted(tot.values())[5]
++                    if pos <= 6:
++                        m2 = re.search(r"portata\. (.+) è (\d+)°\.$", b); pv = int(m2[2]) if m2 else 0; vero &= bool(m2) and m2[1] == q["r"] and sum(v < tot[q["r"]] for v in tot.values()) < pv <= sum(v <= tot[q["r"]] for v in tot.values()); vedi("15 ultima tappa, fra i 6", True, vero)
++                    else: vedi("15 ultima tappa, fuori" + (" a pari" if io == sesto else ""), f"Sei {pos}°, " + ("a pari punti col" if io == sesto else f"a {punti(io - sesto)} dal") + " 6° posto, l'ultimo che va in finale. Prima quella, poi il titolo." if vero else "?", b)
++                elif F["box"] is not None: vedi("riquadro di troppo", None, F["box"])
++                pg.evaluate(APRI); box = pg.evaluate(BOX); att = []; sv = pg.evaluate(SALVATO); inv = sv["diario"]["inv"]; r = inv[-1]; casi += 1; conta[r["st"]] += 1
++                if len(inv) != a + 1: fatti = False
++                if q:
++                    ramo, t = esito(q, F); vedi(ramo, t, box.pop(0) if box else None)
++                puo3 = bool(F["c"]) and u != 3; puo15 = F["f"] in (2, 3) and u != 15
++                if not puo3 and not puo15:
++                    c = f"{F['pos']}° nel circuito"; t = c + f": fuori dalla finale. L'ha vinta {F['v']}." if F["f"] is None else c + f", poi hai lasciato la finale. L'ha vinta {F['v']}." if F["f"] == "z" else c + ", poi hai vinto la finale." if F["f"] == 1 else c + f", {F['f']}° in finale. Ha vinto {F['v']}."
++                    vedi("nessuna storia, " + ("fuori" if F["f"] is None else "lasciata" if F["f"] == "z" else "vinta" if F["f"] == 1 else "in finale"), [t], box); q = None; u = 0; fatti &= r["st"] == 0 and not pg.is_disabled("#stInizia")
++                else:
++                    fatti &= pg.is_disabled("#stInizia"); fatti &= (r["st"] == 3 and puo3) or (r["st"] == 15 and puo15); rami[f"a sorte, esce la {r['st']}"] = rami.get(f"a sorte, esce la {r['st']}", 0) + (puo3 and puo15)
++                    bott = pg.evaluate("() => ['invSi', 'invNo'].map(i => [...document.getElementById(i).children].map(x => x.innerText))")
++                    if r["st"] == 3:
++                        m = max(F["c"].values()); vedi("3 domanda", [True, f"Quest'anno {m} contatt{'o' if m == 1 else 'i'} con {r['r']}. L'anno prossimo siete ancora nello stesso campionato. Come vuoi fare?", f"Obiettivo in più: nessun contatto con {r['r']} per tutta la stagione."], [F["c"].get(r["r"]) == m, box[0] if len(box) == 1 else box, bott[0][1]]); q = {"st": 3, "r": r["r"]}
++                    else:
++                        x = F["x"]; vedi("15 domanda", [f"{F['f']}° in finale, " + (f"a {punti(x)} da " if x else "a pari punti con ") + f"{F['v']}, che l'anno prossimo difende il titolo. Tu cosa vuoi fare?", "Stessa barca. " + ("Meno regate con penalità: quest'anno " + f"{F['rp']} su {F['rn']}." if F["rp"] else "Ancora nessuna regata con penalità.")], [box[0] if len(box) == 1 else box, bott[1][1]]); q = {"st": 15, "r": F["v"], "x": x, "p": F["f"], "rp": F["rp"], "rn": F["rn"]}
++                    q["sc"] = int(rnd.random() < .5); pg.click("#invSi" if q["sc"] else "#invNo"); u = r["st"]; b = pg.evaluate(BOX)[-1]
++                    vedi(f"{q['st']} risposta {'sì' if q['sc'] else 'no'}", {(3, 1): "Gliel'ho detto. Ha risposto che vale per tutti e due.", (3, 0): "Va bene. Però se lo ricorda.", (15, 1): "Allora quest'anno si corre per il titolo.", (15, 0): "Allora quest'anno si corre senza penalità."}[(q["st"], q["sc"])], b)
++                    fatti &= pg.evaluate(SALVATO)["diario"]["inv"][-1].get("sc") == q["sc"]
++                vecchi = sorted(F["ord"][0]); pg.click("#stInizia"); nuovi = sorted(pg.evaluate("() => progress.stagione.tappe[0].bat.flat()")); iscritti &= vecchi == nuovi; ob = pg.inner_text("#torBody"); m = re.search(r"Obiettivo dell'inverno: .*", ob)
++                att = None if not q or q["st"] == 3 and not q["sc"] else "Obiettivo dell'inverno: " + (f"nessun contatto con {q['r']}. Finora 0." if q["st"] == 3 else "il titolo." if q["sc"] else (f"meno regate con penalità dell'anno scorso ({q['rp']} su {q['rn']})" if q["rp"] else "nessuna regata con penalità") + ". Finora 0.")
++                vedi("obiettivo in tappa" if att else "nessun obiettivo", att, m[0] if m else None)
++            ctx.close()
++        for k in sorted(rami): print(f"      {rami[k]:4d}  {k}: {str(esempi.get(k, ''))[:170]}")
++        chk(ok == n, f"K2 frasi giuste {ok} su {n}, {casi} inverni; storia 3: {conta[3]}, storia 15: {conta[15]}, nessuna: {conta[0]}"); chk(conta[3] >= 20 and conta[15] >= 20, "K2 almeno 20 casi per storia")
++        chk(fatti, "K2 2 regate a tappa e 4 in finale, posti e distacchi veri, una riga per inverno, «Inizia» spento finché non rispondi"); chk(iscritti, "K2 gli iscritti dell'anno dopo sono gli stessi")
++        attesi = ["3 sì, contatti", "3 no, contatti", "3 sì, nessun contatto", "3 no, nessun contatto", "15 titolo", "15 in finale", "15 fuori", "15 cambio, raggiunto", "15 cambio, mancato", "15 cambio, raggiunto e titolo", "15 cambio, tappe lasciate", "15 ultima tappa, fra i 6", "15 ultima tappa, fuori", "a sorte, esce la 3", "a sorte, esce la 15", "nessuna storia, fuori", "nessuna storia, lasciata", "nessuna storia, vinta", "nessuna storia, in finale"]
++        manca = [x for x in attesi if not rami.get(x)]; chk(not manca, f"K4 rami visti {len(attesi) - len(manca)} su {len(attesi)}" + (f", mancano {manca}" if manca else ""))
++    STORIA = lambda st, sc, r="stagione.tappe[0].bat[0][1]", s=0: "() => { const stagione = progress.stagione; diaDati().inv = [{ s: %d, st: %d, r: %s, n: 2, p: 2, x: 3, rp: 4, rn: 12%s }]; saveProgress(); }" % (s, st, r, "" if sc is None else ", sc: %d" % sc)
++    if "K3" in QUALI:
++        g = 0
++        for j in range(10):
++            f = []
++            for con in (0, 1):
++                ctx, pg = pagina(); pg.evaluate(INIZIO, S0 + j)
++                if con: pg.evaluate(STORIA(3 if j % 2 else 15, 1))
++                pg.evaluate("s => { __seed(s); __sv.torApri(); }", S0 + 300 + j); ob = "Obiettivo dell'inverno" in pg.inner_text("#torBody"); f.append(pg.evaluate(CORRI, S0 + 400 + j)); f.append(ob); ctx.close()
++            g += f[0] == f[2] and not f[1] and f[3]
++        chk(g == 10, f"K3 regate identiche al bit con e senza la storia: {g} su 10")
++    if "K6" in QUALI:
++        subprocess.run(f"git -C '{ROOT}' archive {RIF} index.html js | tar -x -C '{td}'", shell=True, check=True); g = t = 0
++        for j in range(10):
++            f = []
++            for root in (td, ROOT):
++                ctx, pg = pagina(root, ""); pg.evaluate("s => { __seed(s); setModo('carriera'); __sv.fast(0); progress.nazionale = true; spDati().offerte = spOfferteDa([3]); progress.stagione = stNuova(null, 'naz'); saveProgress(); __sv.torApri(); }", S0 + j)
++                x = [pg.inner_text("#torBody"), pg.evaluate(CORRI, S0 + 500 + j)]
++                pg.evaluate("s => { __seed(s); const giu = { fin: 510, pp: 0 }; while (tor && !tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); while (stTappa(progress.stagione)){ tor = progress.torneo = torNuovo(progress.stagione); while (!tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); } tor = null; __sv.torApri(); }", S0 + 600)
++                x.append(pg.inner_text("#torBody")); pg.evaluate("() => { tor = progress.torneo = torBozza; while (!tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); torMostra(''); }"); x.append(pg.inner_text("#torBody"))
++                pg.evaluate("() => { tor = null; __sv.torApri(); stMostra('', true); }"); x.append(pg.inner_text("#torBody")); x.append(re.sub(r'"ver":"[^"]*"', "", str(pg.evaluate("() => MEMORIA.getItem(STORE)")))); f.append(x); ctx.close()
++            g += f[0] == f[1]; t += "sponsor" in f[1][3] and "diario" not in f[1][5]
++            if f[0] != f[1] and j == 0: print("   diversi i pezzi", [i for i in range(6) if f[0][i] != f[1][i]])
++        f = []
++        for root in (td, ROOT):
++            ctx, pg = pagina(root, ""); f.append(pg.evaluate("""() => { const out = [], leggi = () => out.push(document.getElementById('torBody').innerText), r = () => [{ fin: 500, pp: 0 }, ...tor.av.map((a, k) => ({ fin: 510 + k, pp: 0 }))];
++              for (const [m, prep] of [['libero', () => {}], ['libero', () => { progress.stagione = stNuova(null, 'zon'); }], ['libero', () => { progress.stagione = stNuova(null, 'naz'); }], ['libero', () => { progress.stagione = stNuova({ seme: 77, liv: 'esperti', io: 'A' }); }], ['libero', () => { progress.stagione = stNuova({ seme: 78, liv: 'esperti', io: 'B', circ: 'naz' }); }], ['carriera', () => { progress.stagione = stNuova(null, 'zon'); }], ['carriera', () => {}]]){
++                __seed(12); setModo(m); progress = { done: {}, best: {}, clean: {}, brevetto: { data: '2026-12-01', nome: 'P' } }; tor = null; torBozza = null; stBozza = null; prep(); __sv.torApri(); leggi();
++                for (let t = 0; t < (progress.stagione ? 4 : 1); t++){ tor = progress.torneo = torNuovo(progress.stagione); while (!tor.fine){ torRegistra(r()); torMostra(''); leggi(); } } tor = null;
++                if (progress.stagione){ stMostra('', false); leggi(); } stMostra('', true); leggi(); __sv.torApri(); leggi(); if (m === 'carriera'){ openBenvenuto(); out.push(document.getElementById('dvBody').innerText); document.getElementById('derivaDlg').close(); out.push(librettoDHtml()); } out.push(JSON.stringify(progress).replace(/"ver":"[^"]*"/g, '')); }
++              return out; }""")); ctx.close()
++        chk(f[0] == f[1] and len(f[0]) > 60, f"K6 gioco libero, zonale, nazionale, con un amico, benvenuto e libretto: {sum(a == b for a, b in zip(*f))} testi uguali su {len(f[0])}")
++        chk(g == 10 and t == 10, f"K6 senza ?prova come la {RIF}: regata, finestre, stagione, finale, sponsor e salvataggio {g} su 10")
++    if "K5" in QUALI:
++        g = 0
++        for j in range(10):
++            rnd = random.Random(S0 + 700 + j); ctx, pg = pagina(); pg.evaluate(INIZIO, S0 + 700 + j); stagione(pg, rnd, .7, .3); testi = []
++            for giro in range(3):
++                pg.evaluate("() => { setModo('carriera'); }"); pg.evaluate(APRI); testi.append(pg.evaluate(BOX)); inv = pg.evaluate(SALVATO)["diario"]["inv"]
++                if giro == 1: pg.click("#invSi" if j % 2 else "#invNo"); testi.append(pg.evaluate(BOX))
++                pg.reload(); pg.wait_for_timeout(150)
++            inv = pg.evaluate("() => { setModo('carriera'); return progress.diario.inv; }"); g += len(inv) == 1 and inv[0]["st"] > 0 and testi[0] == testi[1] != testi[2] == testi[3] and inv[0]["sc"] == (1 if j % 2 else 0); ctx.close()
++        chk(g == 10, f"K5 riaperta tre volte: stessa storia, una riga, scelta salvata {g} su 10")
++    if "K7" in QUALI:
++        ctx, pg = pagina()
++        r = pg.evaluate("""() => { __seed(4); setModo('carriera'); __sv.fast(0); progress.nazionale = true; D = spDati(); D.c = { ...spOfferta(3, 1), esiti: [] }; const S = progress.stagione = stNuova(null, 'naz'), r = i => [{ fin: 500, pp: 0 }, ...Array.from({ length: i }, (_, k) => ({ fin: 510 + k, pp: 0 }))], n = [];
++          tor = progress.torneo = torNuovo(S); torRegistra(r(5)); saveProgress(); return JSON.stringify(D.c); } """)
++        pg.reload(); pg.wait_for_timeout(200)
++        x = pg.evaluate("""() => { setModo('carriera'); __sv.fast(0); __sv.torApri(); const n = [], corri = () => { const r = [{ fin: 500, pp: 0 }, ...tor.av.map((a, k) => ({ fin: 510 + k, pp: 0 }))]; while (!tor.fine) torRegistra(r); n.push(tor.ris.length); };
++          corri(); while (stTappa(progress.stagione)){ tor = progress.torneo = torNuovo(progress.stagione); corri(); } tor = null; __sv.torApri(); const fin = torBozza.finale; tor = progress.torneo = torBozza; corri(); tor = null; __sv.torApri(); const box = !!document.getElementById('invBox'); stMostra('', true);
++          return { n, fin, box, c: JSON.stringify(progress.sponsor.c), off: progress.sponsor.offerte.length, spento: document.getElementById('stInizia').disabled, sponsor: !!document.getElementById('stSponsor') }; }""")
++        pg.click("#stInizia"); y = pg.evaluate("() => [progress.stagione.corta, torBozza.n]")
++        chk(x["n"] == [4] * 5 and x["fin"] and not x["box"] and x["c"] == r and not x["off"] and not x["spento"] and not x["sponsor"] and y == [True, 2], f"K7 nazionale lungo cominciato prima: finisce a 4 regate, contratto intatto, poi la stagione corta: {x['n']} {y}"); ctx.close()
++        for nome, prep in (("zonale a metà", "progress.stagione = stNuova(null, 'zon'); tor = progress.torneo = torNuovo(progress.stagione); torRegistra(r()); torRegistra(r());"), ("finale in attesa", "progress.nazionale = true; progress.stagione = stNuova(null, 'naz'); for (let t = 0; t < 4; t++){ tor = progress.torneo = torNuovo(progress.stagione); while (!tor.fine) torRegistra(r()); }"), ("offerte da scegliere", "progress.nazionale = true; spDati().offerte = spOfferteDa([3]);")):
++            ctx, pg = pagina(); pg.evaluate("() => { __seed(6); setModo('carriera'); __sv.fast(0); const r = () => [{ fin: 500, pp: 0 }, ...tor.av.map((a, k) => ({ fin: 510 + k, pp: 0 }))]; " + prep + " saveProgress(); }"); pg.reload(); pg.wait_for_timeout(200)
++            y = pg.evaluate("""() => { setModo('carriera'); __sv.fast(0); __sv.torApri(); const r = () => [{ fin: 500, pp: 0 }, ...tor.av.map((a, k) => ({ fin: 510 + k, pp: 0 }))], n = []; let testi = '';
++              while (tor || torBozza.finale || torBozza.st !== undefined){ if (!tor) tor = progress.torneo = torBozza; while (!tor.fine) torRegistra(r()); n.push(tor.ris.length); torMostra(''); testi += document.getElementById('torBody').innerText; if (progress.stagione.fine){ stMostra('', false); testi += document.getElementById('torBody').innerText; } tor = null; __sv.torApri(); }
++              return [n, /sponsor/i.test(testi)]; }"""); pg.click("#stCirc"); pg.click("#stInizia"); z = pg.evaluate("() => [progress.stagione.corta, torBozza.n]")
++            chk(all(a == 4 for a in y[0]) and not y[1] and z == [True, 2], f"K7 {nome}: {y} poi stagione corta {z}"); ctx.close()
++        ctx, pg = pagina(); pg.evaluate("() => { __seed(5); setModo('carriera'); saveProgress(); __sv.torApri(); }"); pg.click("#stCirc"); pg.click("#stInizia"); y = pg.evaluate("() => [progress.stagione.corta, torBozza.n, 'inv' in (progress.diario || {})]"); chk(y == [True, 2, False], f"K7 carriera senza niente: parte la stagione corta {y}"); ctx.close()
++    if "K8" in QUALI:
++        ctx, pg = pagina(); ecc = {}
++        SF = "() => { const b = document.getElementById('torBody'), d = document.getElementById('torDlg'); return [b.scrollHeight - b.clientHeight, d.scrollHeight - d.clientHeight, b.scrollWidth - b.clientWidth, Math.round(d.getBoundingClientRect().height)]; }"
++        L = "[...RIVALI_NAZIONALE].map(r => r[0]).sort((a, b) => b.length - a.length)[0]"
++        pg.evaluate(INIZIO, 31); F = stagione(pg, random.Random(3), .7, .2)
++        prep = "(prima, ora) => { const s = progress.stagione.dia, L = " + L + "; progress.stagione.fine.pos = 5; progress.stagione.fine.f = { p: 2, v: L, x: 10.6 }; diaDati().inv = [{ s: s - 1, r: L, n: 12, p: 3, x: 10.6, rp: 11, rn: 12, ...prima }, { s, r: L, n: 12, p: 3, x: 10.6, rp: 11, rn: 12, ...ora }]; stBozza = null; tor = null; __sv.torApri(); return document.getElementById('invBox').innerText; }"
++        for nome, a, b in (("15 cambio + storia 3", {"st": 15, "sc": 0}, {"st": 3}), ("3 + storia 15", {"st": 3, "sc": 1}, {"st": 15}), ("3 no + storia 15", {"st": 3, "sc": 0}, {"st": 15}), ("15 + storia 3 risposta", {"st": 15, "sc": 0}, {"st": 3, "sc": 1}), ("senza storia", {"st": 15, "sc": 0}, {"st": 0})):
++            pg.evaluate("([a, b]) => (" + prep + ")(a, b)", [a, b]); ecc["inverno " + nome] = pg.evaluate(SF)
++            if BR == "chromium" and os.environ.get("FOTO"): pg.screenshot(path=os.environ["FOTO"] + "/inverno-" + nome.replace(" ", "_").replace("+", "e") + ".png")
++        pg.evaluate("() => { stMostra('', false); }"); ecc["stagione finita"] = pg.evaluate(SF)
++        for sc in (0, 1):
++            pg.evaluate(INIZIO, 32 + sc); pg.evaluate("s => { diaDati().inv = [{ s: 0, st: 15, r: " + L + ", p: 2, x: 10.6, rp: 11, rn: 12, sc: s }]; saveProgress(); }", sc); pg.evaluate(APRI); ecc[f"tappa con obiettivo {sc}"] = pg.evaluate(SF); stagione(pg, random.Random(5), .15, .3, fino=3)
++            pg.evaluate("() => stMostra('', false)"); ecc[f"stagione dopo 3 tappe {sc}"] = pg.evaluate(SF); chk(bool(pg.evaluate(BOX)) == bool(sc), f"K8 riquadro prima dell'ultima tappa solo con «Ci riprovo» ({sc})")
++            if BR == "chromium" and os.environ.get("FOTO"): pg.screenshot(path=os.environ["FOTO"] + f"/ultima-{sc}.png")
++        for k, v in ecc.items(): print("     ", k, v)
++        chk(all(max(v[:3]) <= 0 for v in ecc.values()), f"K8 {len(ecc)} finestre senza eccesso, la più alta {max(v[3] for v in ecc.values())} px"); ctx.close()
++    if "G" in QUALI:
++        ctx, pg = pagina(); pg.evaluate("() => { __seed(8); progress = { done: {}, best: {}, clean: {} }; setModo('carriera'); progress.brevetto = { data: oggi(), nome: 'Prova' }; saveProgress(); showMenu(); }"); pg.evaluate("() => __sv.torApri()"); pg.click("#stCirc"); t0 = pg.inner_text("#torBody"); pg.click("#stInizia"); passi = []
++        RIT = "() => { __sv.fast(0); __sv.run(1 / 60, 60); document.getElementById('rRet').click(); __sv.run(1 / 60, 1); document.getElementById('rTor').click(); return document.getElementById('torBody').innerText; }"
++        for t in range(4):
++            for k in range(2): pg.click("#torGo"); x = pg.evaluate(RIT)
++            passi.append(("Quattro regate" not in x) and "con due regate niente scarto" in x and "tre regate" not in x and "R2" in x and "R3" not in x)
++            if t < 3: pg.click("#torMenu"); pg.evaluate("() => __sv.torApri()")
++        inverno = pg.is_visible("#invApri"); pg.click("#invApri"); b = pg.evaluate(BOX); pg.click("#stInizia"); d = pg.evaluate(SALVATO)
++        chk("sponsor" in t0 and "Lo sponsor" not in t0 and all(passi) and inverno and b and "nel circuito: fuori dalla finale" in b[0] and d["stagione"]["corta"] and "fine" not in d["stagione"] and len([r for r in d["diario"]["r"]]) == 8, f"G giro coi pulsanti: 4 tappe da 2 ritirate, inverno «{b and b[0]}», stagione nuova"); ctx.close()
++        # storia 15 «Ci riprovo»: dalla tappa 3 appena finita, «Il circuito», «Vai alla tappa 4» apre la tappa 4; e lasciando la stagione il dodicesimo resta
++        ctx, pg = pagina(); pg.evaluate(INIZIO, 9); pg.evaluate(STORIA(15, 1)); d12 = pg.evaluate("() => progress.diario.dod"); stesso = 0
++        for t in range(3): pg.evaluate(TAPPA); [pg.evaluate(REG, righe(random.Random(t * 9 + k), .5, False, 0)) for k in range(2)]
++        pg.evaluate("() => torMostra('')"); pg.click("#stCirc"); e = pg.inner_text("#stIndietro"); pg.click("#stIndietro"); x = pg.inner_text("#torBody"); chk(e == "Vai alla tappa 4" and "Tappa 4 di 4" in x and "Inizia la tappa" in x, f"G «{e}» porta alla tappa 4")
++        for _ in range(8): pg.evaluate("() => { delete progress.rivali; stMostra('', false); document.getElementById('stLascia').click(); }"); pg.click("#stCirc"); pg.click("#stInizia"); stesso += d12 in pg.evaluate("() => progress.stagione.tappe[0].bat.flat()")
++        chk(d12 and stesso == 8, f"G stagione lasciata e ricominciata: stesso dodicesimo iscritto ({d12}) {stesso} su 8"); ctx.close()
++        ctx, pg = pagina(); pg.evaluate(INIZIO, 10); stagione(pg, random.Random(1), .9, 0); pg.evaluate(APRI); pg.click("#stIndietro"); chk(not pg.evaluate("() => document.getElementById('torDlg').open") and pg.is_visible(".menu-head"), "G «Torna al menu» dall'inverno porta al menu"); ctx.close()
++    if "C" in QUALI:
++        ctx, pg = pagina(); pg.evaluate(INIZIO, 51); g = 0; frasi = []
++        x = pg.evaluate("""() => { const S = progress.stagione, out = []; for (const [st, k, ok, c] of [[0, 0, false, 't'], [0, 1, false, 't'], [0, 1, false, 's'], [1, 2, true, 'st'], [3, 1, false, 's']]){ const T = torNuovo(S); T.st = st; T.av = S.tappe[st].bat[0].slice(1).map(nome => ({ nome })); T.ris = Array(k).fill([]); tor = T;
++            R = { tor: true, torOk: ok, boats: [{ me: true }, ...T.av.map((a, i) => i === 2 ? { toccate: c } : {})] }; const nome = T.av[2].nome, j = S.tappe.findIndex((t, i) => i > st && t.bat[0].includes(nome)); out.push([ivnContatto(), nome, j - st, st, j]); }
++          tor = { finale: true, av: [{ nome: 'Uno' }], ris: [[], [], []], n: 4 }; R = { tor: true, boats: [{}, { toccate: 't' }] }; out.push([ivnContatto(), 'Uno']); tor.ris = [[]]; out.push([ivnContatto(), 'Uno']); R.boats[1] = {}; out.push([ivnContatto()]);
++          tor = { st: 0, av: [{ nome: 'Uno' }, { nome: 'Due' }, { nome: 'Tre' }], ris: [], n: 2 }; R = { tor: true, boats: [{}, { toccate: 's' }, { toccate: 'tt' }, { toccate: 'ss' }] }; out.push([ivnContatto()]); diaDati().inv = [{ s: 0, st: 3, r: 'Tre', sc: 1 }]; out.push([ivnContatto()]); R = null; out.push([ivnContatto()]); return out; }""")
++        def q(r): return "" if r[4] < 0 else "alla prossima tappa" if r[2] == 1 else f"alla tappa {r[4] + 1}"
++        att = [f"{x[0][1]} ha preso male il contatto. Vi ritrovate alla prossima regata."] + [r[1] + (" ha preso male il contatto." + (f" Vi ritrovate {q(r)}." if q(r) else "") if c else " dice che la colpa era tua. La moviola dice di no" + (f", ma vi ritrovate {q(r)}" if q(r) else "") + ".") for r, c in zip(x[1:5], (1, 0, 1, 0))] + ["Uno ha preso male il contatto. Vi ritrovate l'anno prossimo.", "Uno ha preso male il contatto. Vi ritrovate alla prossima regata.", "", "Due ha preso male il contatto. Vi ritrovate alla prossima regata.", "Tre dice che la colpa era tua. La moviola dice di no, ma vi ritrovate alla prossima regata.", ""]
++        for r, a in zip(x, att):
++            g += r[0] == a; print("     ", r[0] or "(niente)")
++            if r[0] != a: print("      attesa:", a)
++        ctx.close(); ctx, pg = pagina(); pg.evaluate(INIZIO, 52); pg.evaluate("() => __sv.torApri()"); pg.evaluate("""() => { const sv = __sv, dt = 1 / 60; __seed(520); document.getElementById('torGo').click(); const me = R.boats[0]; while (me.fin === null && !me.dnf && R.t < 1500){ sv.pilota(dt); sv.run(dt, 1); } R.boats.forEach(b => { delete b.toccate; }); R.boats[2].toccate = 's'; }""")
++        pg.evaluate("() => document.getElementById('finRot').click()"); pg.wait_for_function("() => rot.on && rot.res && rot.res.coach", timeout=180000); vera = pg.evaluate("() => { const e = document.getElementById('invCont'); return e && e.innerText; }")
++        w = pg.evaluate("""() => { rot.res.coach = [{ t: 100, peso: 50, txt: "Qui hai perso di più: fra 12:34 e 13:34 la rotta ottimale ha guadagnato 188 m di percorso su di te. Il vento era girato di 14° contro di te e la rotta ottimale ha virato (lezione 11)." },
++              { t: 200, peso: 40, txt: "Fra 12:34 e 13:34 eri nel cono d'ombra di Giorgio Pellegrini: circa 18 s persi." }, { t: 300, peso: 30, txt: "Hai tagliato la linea 14 s dopo il via; allo sparo andavi a 1,2 nodi (lezione 18)." }]; tor.av[1].nome = 'Giorgio Pellegrini'; coaMostra(); rivMostra(); const righe = document.querySelectorAll('#coachFrasi li').length, H = innerHeight;
++            const c = document.getElementById('coach').getBoundingClientRect(), p = document.getElementById('coach').parentElement, d = document.documentElement; return { righe, ecc: Math.max(d.scrollWidth - innerWidth, d.scrollHeight - H, 0), fuori: Math.max(0, Math.round(c.bottom - H), Math.round(-c.top)), scorre: Math.max(0, p.scrollHeight - p.clientHeight), dove: p.id }; }""")
++        if os.environ.get("FOTO"): pg.screenshot(path=os.environ["FOTO"] + "/coach.png")
++        chk(vera and "dice che la colpa era tua" in vera and w["righe"] == 4 and not w["ecc"] and not w["fuori"], f"C regata vera, rotta aperta: «{vera}»; caso peggiore {w}")
++        chk(g == len(att), f"C riga del Coach dopo il contatto: {g} su {len(att)}"); ctx.close()
++    chk(not err, "errori della pagina: " + str(err[:3])); br.close()
++print("ESITO: " + ("OK" if not bad else f"FALLITO ({len(bad)})")); sys.exit(1 if bad else 0)
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 4f9f719..15d39bd 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -230,6 +230,7 @@ TESTS=(
+     "collaudo_allenamento_flotta.py (allenamento fino a 24 barche e guida dei rivali scelta, 1.4.64)|py|chiaro|1||collaudo_allenamento_flotta.py"
+     "collaudo_colonna_stretta.py (la colonna di destra stretta, voce 198, 1.4.91)|py|chiaro|1||collaudo_colonna_stretta.py"
+     "collaudo_protesta.py (la protesta, voce 223, 1.4.89)|py|chiaro|1||collaudo_protesta.py"
++    "collaudo_inverno.py (la stagione corta e l'inverno della prova, voce 141, 1.4.92)|py|chiaro|1||collaudo_inverno.py"
+     "collaudo_diario.py (il diario della carriera, voce 141, 1.4.90)|py|chiaro|1||collaudo_diario.py"
+     "collaudo_avanti.py (i rivali guardano avanti, 1.4.68)|py|chiaro|1||collaudo_avanti.py"
+     "collaudo_velista.py (il velista passa da un lato all'altro, 1.4.43)|py|chiaro|0||collaudo_velista.py"
