@@ -99,3 +99,5 @@ Ale ha cominciato la stagione corta ritirandosi dalle regate, non l'ha finita; l
 - «Non capisco che senso abbia come obiettivo non scontrarsi con un altro.» Evitare i contatti è già una regola, e l'obiettivo non cambia niente.
 
 **Direzione proposta da Claude, senza ancora il via di Ale:** il Maestro parla dopo le tappe già dalla prima stagione, con una domanda o un passaggio da rifare preso dalla regata appena corsa (al massimo uno per tappa); l'obiettivo sul rivale diventa arrivargli davanti. La proposta va scritta prima del codice.
+
+**28 dicembre 2026, dopo il riesame:** la proposta nuova è `PROPOSTA-VOCE-224.md` e supera la «direzione» qui sopra: si parla dopo **ogni regata**, non dopo le tappe, e per primo si fa «Rifai la partenza». L'inverno viene per ultimo.

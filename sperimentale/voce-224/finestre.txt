@@ -1,0 +1,332 @@
+== 01-benvenuto-in-deriva
+Benvenuto in Deriva
+
+Sono il Coach: ti seguo in questo livello. Si gareggia con la stessa barca della Scuola.
+
+Cinque lezioni nuove (21-25): regole in regata, partenza, layline.
+Regate contro il computer e il torneo di quattro regate, lunghe circa dieci minuti.
+La stagione del circuito nazionale: quattro tappe da due regate, poi la finale dei primi 6.
+Dopo ogni regata la moviola: la rotta ottimale e i miei commenti.
+Deriva si supera fra i primi 3 di una stagione zonale, oppure con una stagione senza ritiri e abbastanza punti. Nella prova lo zonale non si corre.
+Chiudi
+
+== 02-finestra-torneo
+Torneo
+
+Quattro regate contro gli stessi tre avversari (principianti): Nicola Serafini (barca rossa), Pietro Gallo (barca verde), Irene Moretto (barca blu). Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. 1) bastone, penalità sul punteggio, 10 nodi; 2) triangolo, penalità sul punteggio, 12 nodi; 3) bastone, giri di penalità, 10 nodi; 4) triangolo, giri di penalità, 10 nodi.
+
+Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, 5 a chi non arriva o si ritira; dopo la quarta regata la peggiore si scarta. Vince chi ha meno punti. Nelle regate 1 e 2 un contatto con colpa vale 1 punto in più; nelle 3 e 4 costa due giri, e chi arriva senza averli fatti è squalificato. Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.
+
+Il tuo nome in classifica (facoltativo): 
+
+Inizia il torneo
+I rivali
+Stagione (4 tappe)
+Bacheca
+Chiudi
+
+== 03-stagione-da-cominciare
+Il circuito nazionale
+stagione da cominciare
+
+Quattro tappe da due regate, in 12: gli iscritti del nazionale, niente sponsor. Corri nella tua batteria da 6; l'ordine dell'altra è sorteggiato. Punti: 1 al primo, 12 all'ultimo, nessuno scarto. I primi 6 corrono la finale, quattro regate.
+
+1) Lago dei Tre Venti, 12 nodi (una regata 6-8): con Valentina Sartori, Riccardo Bassi, Anna Corradini, Federica Marchi, Alice Barbieri
+2) Golfo delle Meduse, 12 nodi (una regata 6-8): con Nicola Serafini, Chiara Benedetti, Giorgio Pellegrini, Andrea Tosi, Luca Ravasi
+3) Capo delle Rondini, 12 nodi (una regata 6-8): con Stefano Valli, Riccardo Bassi, Federica Marchi, Giorgio Pellegrini, Luca Ravasi
+4) Porto dei Velai, 12 nodi (una regata 6-8): con Alice Barbieri, Stefano Valli, Nicola Serafini, Chiara Benedetti, Anna Corradini
+
+Inizia la stagione
+Indietro
+
+== 05-tappa-1-prima
+Tappa 1 di 4
+
+Stagione, tappa 1 di 4: Lago dei Tre Venti. Corri nella batteria gialla; l'altra corre lo stesso giorno e conta per la classifica del circuito nazionale.
+
+Due regate contro gli stessi cinque avversari (principianti): Alice Barbieri (barca rossa), Stefano Valli (barca verde), Riccardo Bassi (barca blu), Anna Corradini (barca viola), Federica Marchi (barca grigia). Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. 1) bastone, penalità sul punteggio, 10 nodi; 2) triangolo, penalità sul punteggio, 10 nodi.
+
+Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, 7 a chi non arriva o si ritira; con due regate niente scarto. Vince chi ha meno punti. Un contatto con colpa vale 1,4 punti in più. Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.
+
+Il tuo nome in classifica (facoltativo): 
+
+Inizia la tappa
+I rivali
+Il circuito
+Bacheca
+Chiudi
+
+== 06-istruzioni-regata
+Torneo, regata 1 di 2
+
+Vento: da sud-est, 10 nodi in media, con raffiche; oscilla di una dozzina di gradi ogni due minuti circa, oppure gira sempre dalla stessa parte.
+Percorso: boa di bolina e arrivo sulla linea di partenza. La boa si lascia a sinistra.
+Penalità: per un contatto con colpa 1,4 punti in più sul punteggio.
+Punti: 1 al primo, 2 al secondo e così via, 7 a chi non arriva entro metà del tempo della prima, contato dal suo arrivo.
+Rivali: 5.
+Regole: valgono anche la 15, la 16 e la 18 (lezioni 24 e 25); c'è il cono d'ombra delle vele.
+
+Preparazione
+1 minuto
+3 minuti
+5 minuti
+
+Il conto alla rovescia parte quando premi Parti (o Invio).
+
+Parti
+
+[160.80006666668467, 140, 4]
+== 07-fine-regata-1
+Arrivato 1° in 2 min 41 s. Penalità sul punteggio: +1 punto.
+
+Tu arrivata · 2 min 41 s · 1 penalità (+1 pt)
+Alice Barbieri verso l'arrivo
+Federica Marchi verso l'arrivo
+Anna Corradini verso l'arrivo · 1 penalità (+1 pt)
+Riccardo Bassi verso l'arrivo · 2 penalità (+2 pt)
+Stefano Valli verso l'arrivo
+
+Penalità
+Tu, contatto con Riccardo Bassi: avevi appena preso la precedenza con una tua manovra e non le hai dato il tempo di scansarsi (regola 15).
+Riccardo Bassi, contatto con Anna Corradini: aveva appena preso la precedenza con una sua manovra e non le ha dato il tempo di scansarsi (regola 15).
+Riccardo Bassi, contatto con te: era sopravento con le stesse mure e doveva stare lontano (regola 11).
+Anna Corradini, contatto con te: era mure a sinistra e doveva lasciare strada a chi era mure a dritta (regola 10).
+
+Momento decisivo: salto di vento preso bene, 1:35.
+Guardalo
+
+Classifica del torneo
+Rivedi
+Rotta ottimale
+
+== 08-dopo-regata-1
+Tappa 1 di 4
+dopo la regata 1 di 2
+
+Prossima: regata 2 di 2 (triangolo, penalità sul punteggio, 10 nodi).
+
+	Barca	R1	Totale
+1°	Alice Barbieri	2	2
+2°	Tu	2,4*	2,4
+3°	Federica Marchi	3	3
+4°	Anna Corradini	5,4*	5,4
+5°	Stefano Valli	6	6
+6°	Riccardo Bassi	7*	7
+
+* penalità sul punteggio · ° non arrivata o ritirata · Sq squalificata, giri non fatti (7 punti) · con due regate niente scarto
+
+Corri la regata 2
+Ritirati dalla tappa
+I rivali
+Il circuito
+Menu
+
+[191.34996666670895, 140, 0]
+== 09-fine-regata-2
+Arrivato 3° in 3 min 11 s.
+
+Riccardo Bassi arrivata · 2 min 57 s · 14 s avanti
+Anna Corradini arrivata · 3 min 3 s · 8 s avanti
+Tu arrivata · 3 min 11 s
+Federica Marchi verso l'arrivo
+Alice Barbieri verso l'arrivo
+Stefano Valli verso la boa 2
+
+Momento decisivo: giro di boa a 1:22.
+Guardalo
+
+Classifica del torneo
+Rivedi
+Rotta ottimale
+
+== 10-fine-tappa-1
+Tappa 1 di 4
+finito · Premi: perché?
+
+1° su 6
+
+Meriti di Competizione del torneo: 6. Nella tappa sei 1° su 12 della flotta del circuito: la classifica è in «Il circuito».
+
+	Barca	R1	R2	Totale
+1°	Tu	2,4*	3	5,4
+2°	Alice Barbieri	2	5	7
+3°	Federica Marchi	3	4	7
+4°	Anna Corradini	5,4*	2	7,4
+5°	Riccardo Bassi	7*	1	8
+6°	Stefano Valli	6	6	12
+
+* penalità sul punteggio · ° non arrivata o ritirata · Sq squalificata, giri non fatti (7 punti) · con due regate niente scarto
+
+Torna al menu
+I rivali
+Il circuito
+Bacheca
+
+== 11-prima-tappa-2
+Tappa 2 di 4
+
+Stagione, tappa 2 di 4: Golfo delle Meduse. Corri nella batteria gialla; l'altra corre lo stesso giorno e conta per la classifica del circuito nazionale.
+
+Due regate contro gli stessi cinque avversari (principianti): Tommaso Brunelli (barca rossa), Andrea Tosi (barca verde), Chiara Benedetti (barca blu), Giorgio Pellegrini (barca viola), Luca Ravasi (barca grigia). Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. 1) bastone, penalità sul punteggio, 10 nodi; 2) triangolo, penalità sul punteggio, 10 nodi.
+
+Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, 7 a chi non arriva o si ritira; con due regate niente scarto. Vince chi ha meno punti. Un contatto con colpa vale 1,4 punti in più. Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.
+
+Il tuo nome in classifica (facoltativo): 
+
+Inizia la tappa
+I rivali
+Il circuito
+Bacheca
+Chiudi
+
+== 12-circuito-dopo-4-tappe
+Il circuito nazionale
+stagione finita
+
+Stagione finita: 2° su 12. Fra i primi 6: ora la finale, «Corri la finale».
+
+	Regatante	T1	T2	T3	T4	Totale
+1°	Federica Marchi	3	3	5	4	15
+2°	Tu	1	9	3	5	18
+3°	Alice Barbieri	2	6	9	2	19
+4°	Tommaso Brunelli	5	7	4	3	19
+5°	Andrea Tosi	12	1	1	6	20
+6°	Giorgio Pellegrini	4	8	12	1	25
+7°	Valentina Sartori	7	4	6	11	28
+8°	Anna Corradini	8	11	2	9	30
+9°	Riccardo Bassi	10	2	11	8	31
+10°	Stefano Valli	11	5	7	10	33
+11°	Chiara Benedetti	9	10	8	7	34
+12°	Luca Ravasi	6	12	10	12	40
+
+Tappa 4, batteria gialla (la tua): Giorgio Pellegrini · batteria bianca: Alice Barbieri
+
+Con Chiara Benedetti ti sei toccato in 3 regate: colpa sua in 1, tua in 2.
+Sei sempre arrivato davanti a Chiara Benedetti: 4 tappe su 4.
+Indietro
+Corri la finale
+
+== 13-finale-prima
+La finale
+
+La finale del circuito, Baia delle Sette Vele. I primi sei del nazionale, tu compreso: un solo torneo, tutti in acqua. Ritirarsi vale il 6° posto.
+
+Quattro regate contro gli stessi cinque avversari (principianti): Federica Marchi (barca rossa), Alice Barbieri (barca verde), Tommaso Brunelli (barca blu), Andrea Tosi (barca viola), Giorgio Pellegrini (barca grigia). Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. 1) bastone, penalità sul punteggio, 10 nodi; 2) triangolo, penalità sul punteggio, 12 nodi; 3) bastone, giri di penalità, 10 nodi; 4) triangolo, giri di penalità, 10 nodi.
+
+Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, 7 a chi non arriva o si ritira; dopo la quarta regata la peggiore si scarta. Vince chi ha meno punti. Nelle regate 1 e 2 un contatto con colpa vale 1,4 punti in più; nelle 3 e 4 costa due giri, e chi arriva senza averli fatti è squalificato. Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.
+
+Il tuo nome in classifica (facoltativo): 
+
+Inizia il torneo
+Ritirati dal torneo
+I rivali
+Il circuito
+Bacheca
+Chiudi
+
+== 14-finale-dopo
+La finale
+finito · Premi: perché?
+
+1° su 6
+
+Hai vinto la finale del circuito.
+
+Il tuo miglior posto: 1°. Campione in carica: sei tu. Albo d'oro: 1ª tu.
+
+Meriti di Competizione del torneo: 6.
+
+Nuovo in bacheca: oro: Coppa della Baia delle Sette Vele.
+
+	Barca	R1	R2	R3	R4	Totale
+1°	Tu	2,4*	(6,8*)	3	1	6,4
+2°	Tommaso Brunelli	2	3	2	(6)	7
+3°	Giorgio Pellegrini	(6)	2	1	5	8
+4°	Andrea Tosi	4	1	(6)	3	8
+5°	Alice Barbieri	3	(6)	4	2	9
+6°	Federica Marchi	(5)	5	5	4	14
+
+* penalità sul punteggio · ° non arrivata o ritirata · Sq squalificata, giri non fatti (7 punti) · fra parentesi lo scarto
+
+Torna al menu
+I rivali
+L'inverno
+Bacheca
+
+== 15-inverno
+Il circuito nazionale
+stagione da cominciare
+
+Quest'anno 4 contatti con Tommaso Brunelli. L'anno prossimo siete ancora nello stesso campionato. Come vuoi fare?
+
+Chiarisco
+Obiettivo in più: nessun contatto con Tommaso Brunelli per tutta la stagione.
+Lascio stare
+Nessun obiettivo in più.
+
+1) Lago dei Tre Venti, 12 nodi (una regata 6-8): con Valentina Sartori, Riccardo Bassi, Anna Corradini, Federica Marchi, Alice Barbieri
+2) Golfo delle Meduse, 12 nodi (una regata 6-8): con Nicola Serafini, Chiara Benedetti, Giorgio Pellegrini, Andrea Tosi, Luca Ravasi
+3) Capo delle Rondini, 12 nodi (una regata 6-8): con Stefano Valli, Riccardo Bassi, Federica Marchi, Giorgio Pellegrini, Luca Ravasi
+4) Porto dei Velai, 12 nodi (una regata 6-8): con Alice Barbieri, Stefano Valli, Nicola Serafini, Chiara Benedetti, Anna Corradini
+
+Prima rispondi al Coach, poi si comincia.
+
+Inizia la stagione
+Torna al menu
+
+== 16-inverno-risposta
+Il circuito nazionale
+stagione da cominciare
+
+Gliel'ho detto. Ha risposto che vale per tutti e due.
+
+Quattro tappe da due regate, in 12: gli iscritti del nazionale, niente sponsor. Corri nella tua batteria da 6; l'ordine dell'altra è sorteggiato. Punti: 1 al primo, 12 all'ultimo, nessuno scarto. I primi 6 corrono la finale, quattro regate.
+
+1) Lago dei Tre Venti, 12 nodi (una regata 6-8): con Valentina Sartori, Riccardo Bassi, Anna Corradini, Federica Marchi, Alice Barbieri
+2) Golfo delle Meduse, 12 nodi (una regata 6-8): con Nicola Serafini, Chiara Benedetti, Giorgio Pellegrini, Andrea Tosi, Luca Ravasi
+3) Capo delle Rondini, 12 nodi (una regata 6-8): con Stefano Valli, Riccardo Bassi, Federica Marchi, Giorgio Pellegrini, Luca Ravasi
+4) Porto dei Velai, 12 nodi (una regata 6-8): con Alice Barbieri, Stefano Valli, Nicola Serafini, Chiara Benedetti, Anna Corradini
+
+Inizia la stagione
+Torna al menu
+
+== 17-seconda-stagione
+Tappa 1 di 4
+
+Stagione, tappa 1 di 4: Lago dei Tre Venti. Corri nella batteria gialla; l'altra corre lo stesso giorno e conta per la classifica del circuito nazionale.
+
+Obiettivo dell'inverno: nessun contatto con Tommaso Brunelli. Finora 0.
+
+Due regate contro gli stessi cinque avversari (principianti): Valentina Sartori (barca rossa), Riccardo Bassi (barca verde), Anna Corradini (barca blu), Federica Marchi (barca viola), Alice Barbieri (barca grigia). Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. 1) bastone, penalità sul punteggio, 12 nodi; 2) triangolo, penalità sul punteggio, 12 nodi.
+
+Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, 7 a chi non arriva o si ritira; con due regate niente scarto. Vince chi ha meno punti. Un contatto con colpa vale 1,4 punti in più. Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.
+
+Il tuo nome in classifica (facoltativo): 
+
+Inizia la tappa
+I rivali
+Il circuito
+Bacheca
+Chiudi
+
+pulsanti: ['torGo:Inizia la tappa', 'torRivali:I rivali', 'stCirc:Il circuito', 'torBac:Bacheca', 'torMenu:Chiudi']
+== 18-seconda-stagione-tappa-1
+Tappa 1 di 4
+
+Stagione, tappa 1 di 4: Lago dei Tre Venti. Corri nella batteria gialla; l'altra corre lo stesso giorno e conta per la classifica del circuito nazionale.
+
+Obiettivo dell'inverno: nessun contatto con Tommaso Brunelli. Finora 0.
+
+Due regate contro gli stessi cinque avversari (principianti): Valentina Sartori (barca rossa), Riccardo Bassi (barca verde), Anna Corradini (barca blu), Federica Marchi (barca viola), Alice Barbieri (barca grigia). Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. 1) bastone, penalità sul punteggio, 12 nodi; 2) triangolo, penalità sul punteggio, 12 nodi.
+
+Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, 7 a chi non arriva o si ritira; con due regate niente scarto. Vince chi ha meno punti. Un contatto con colpa vale 1,4 punti in più. Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.
+
+Il tuo nome in classifica (facoltativo): 
+
+Inizia la tappa
+I rivali
+Il circuito
+Bacheca
+Chiudi
+
+freno: 0 pause, picco 47 °C, uscita 0

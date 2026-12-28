@@ -1,0 +1,22 @@
+# Voce 224: riesame della carriera fuori dalla regata
+
+Strumenti di `docs/PROPOSTA-VOCE-224.md` (28 dicembre 2026). **Il gioco si legge soltanto:** il prototipo si aggiunge alla pagina dall'esterno, `index.html` e `js/` non cambiano.
+
+Si lanciano dalla radice del progetto, uno per volta e col freno: `.venv-collaudi/bin/python tests/freno.py 64 55 .venv-collaudi/bin/python sperimentale/voce-224/NOME.py …`
+
+| File | Cosa fa | Esito del 28 dicembre |
+| --- | --- | --- |
+| `riprova.js` | il prototipo: copia della regata, ritorno, prova senza salvare, guida del computer | — |
+| `prova_a.py` | la copia riparte identica? | Deriva 6: 21 su 21 (semi 1-13 e 101-106, più 2 con `#collaudo`); Fiocco 6: 4 su 4 (301-304); Fiocco 24 «guardano tutte»: 3 su 3 (311-313); Deriva 24: 0 su 3, scarto massimo 1,07 m |
+| `prova_b.py` | la partenza rifatta: quanto cambia da sola, si vede un miglioramento? | semi 1-30, 29 completi: 1,2 s da sola; 9,7 s con la guida puntuale |
+| `prova_c.py` | la regata finita resta intatta? | 11 su 11 (semi 1-10 e 21) |
+| `prova_d.py` | un minuto di bolina rifatto: quanto cambia da solo? | semi 201-216, 48 confronti: 0,4 m su 106, massimo 3,8 |
+| `finestre.py`, `finestre.txt` | i testi di tutte le finestre, dalla pagina iniziale alla seconda stagione | 17 finestre |
+| `coppa.py` | chi va sul podio di una tappa lo viene a sapere? | 6 coppe vinte, 0 annunciate |
+| `bozze.py`, `bozza-1.jpg` … `bozza-3.jpg` | le bozze del primo pezzo, e la schermata finale di oggi con 24 barche | — |
+| `conta.py`, poi `riassunto.py` e `domande.py` | conteggi sulle regate registrate (`registrazioni/`, fuori da git; i dati estratti restano in `$TMPDIR`) | 169 regate |
+
+**Errori fatti misurando, da non rifare:**
+- La prima stesura di `prova_c.py` dava 2 rossi su 10 per colpa sua: corsa e prova stavano in due `evaluate`, e nei secondi in mezzo la pagina pescava numeri a caso. Ora stanno insieme.
+- Senza `R.torOk = true`, chiudere la pagina a metà della prova contava come un ritiro nella regata dopo.
+- Con 24 barche i rivali fanno i conti a turno, e un conto a metà non si copia: riparte da capo, come in `js/fantasmi.js`.
