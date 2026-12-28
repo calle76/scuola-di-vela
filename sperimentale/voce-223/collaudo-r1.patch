@@ -1,10 +1,34 @@
+diff --git a/sperimentale/voce-223/conta_incroci.py b/sperimentale/voce-223/conta_incroci.py
+index ee06991..878cd72 100644
+--- a/sperimentale/voce-223/conta_incroci.py
++++ b/sperimentale/voce-223/conta_incroci.py
+@@ -78,7 +78,7 @@ def conta(righe, boe_note=None):   # boe_note: le posizioni vere, se si conoscon
+             if LARGA and not urto:
+                 tD = next((z for z in range(k0, e + 1) if abs(b[z][2] - b[k0][2]) >= GIRO), 1e9); tP = next((z for z in range(k0, e + 1) if abs(a[z][2] - a[k0][2]) >= GIRO), 1e9)
+                 if tD < 1e9 and tD < tP: tipo = "NETTO"   # = LARGO
+-            out.append(dict(t=round(t, 1), P=p, D=D, tipo=tipo, boa=boa, giraD=round(giraD), giraP=round(giraP), minimo=round(q[0], 1), tmin=round(q[1] * DT, 1), twaP=round(a[k][5]), twaD=round(b[k][5])))
++            out.append(dict(t=round(t, 1), tc=round(tc, 1), P=p, D=D, tipo=tipo, boa=boa, giraD=round(giraD), giraP=round(giraP), minimo=round(q[0], 1), tmin=round(q[1] * DT, 1), twaP=round(a[k][5]), twaD=round(b[k][5])))
+     return len(N), out, float(tmax), boe
+ 
+ def uno_file(f):
 diff --git a/tests/collaudo_protesta.py b/tests/collaudo_protesta.py
-index 82d9ff4..9fa9747 100644
+index 82d9ff4..cee2578 100644
 --- a/tests/collaudo_protesta.py
 +++ b/tests/collaudo_protesta.py
-@@ -33,6 +33,8 @@ CORRI = """(traccia) => { const sv = __sv, dt = 1 / 60, me = R.boats[0], righe =
+@@ -25,14 +25,16 @@ def chk(ok, testo):
+ APRI = """([fio, n, giri, seme, prot, guida]) => { const sv = __sv; sv.fast(0); sv.misti = 'principianti'; __seed(seme + 77); rivaleTr(RIVALI_ZONALE[0][0]); rivaleTr(RIVALI_NAZIONALE[0][0]);
+   __seed(seme); allApri(fio); document.getElementById('torDlg').close(); allSel.tri = seme % 2 === 0; allSel.giri = giri; allSel.n = String(n); allSel.sei = n >= 6; allSel.guida = guida || 'oggi'; if (prot !== null) allSel.prot = prot ? 'si' : 'no';
+   allen = allNuovo(); allMostra(); document.getElementById('torDlg').close(); __seed(seme * 7 + 1); openItem(['r', 'a']); if (briefing) hideBrief(); return R.boats.length; }"""
+-CORRI = """(traccia) => { const sv = __sv, dt = 1 / 60, me = R.boats[0], righe = []; let k = 0; const ct = {}; const nomi = b => b.me ? 'Tu' : COLORI_BARCA[R.boats.indexOf(b) - 1];
++CORRI = """(traccia) => { const sv = __sv, dt = 1 / 60, me = R.boats[0], righe = [], altri = []; let k = 0; const ct = {}; const nomi = b => b.me ? 'Tu' : COLORI_BARCA[R.boats.indexOf(b) - 1];
+   while ((traccia ? me.fin === null && !me.dnf : R.boats.some(b => b.fin === null && !b.dnf)) && k++ < 60 * 1500){ if (me.fin === null) sv.pilota(dt); sv.run(dt, 1);
+     if (traccia){ const f = protAperta(); if (f && f.fino !== null && f.fino - R.t < 8 && !f.provato){ f.provato = true; const q = ["p", "g", ""][Math.floor(f.t * 10) % 3]; if (q) dispatchEvent(new KeyboardEvent("keydown", { key: q })); } }
+-    if (traccia && k % 6 === 0) for (const b of R.boats){ const tw = norm180(windOf(b) - b.S.h), c = [b.S.x, b.S.y, b.S.h, b.S.u * KN];
++    if (traccia && k % 6 === 0) for (const b of R.boats){ if (b.cedeA && !b.cedeA.me) altri.push([R.t, nomi(b)]); const tw = norm180(windOf(b) - b.S.h), c = [b.S.x, b.S.y, b.S.h, b.S.u * KN];
+       righe.push(b.me ? `S ${R.t} ${c.join(' ')} 0 ${tw} 10 0 10 0 0 ${b.S.capsized ? 'SC' : 'BS'}` : `B ${R.t} ${nomi(b)} ${c.join(' ')} ${tw} ${b.leg} ${b.fin !== null ? 'arr' : b.dnf ? 'dnf' : b.ocs ? 'ocs' : b.S.capsized ? 'scuf' : '-'}`); }
      for (const q in R.contacts) if (ct[q] !== R.contacts[q]){ ct[q] = R.contacts[q]; const [i, j] = q.split('-'); righe.push(`E ${R.t} contatto_barche ${nomi(R.boats[i])} ${nomi(R.boats[j])}`); } }
-   return { righe: righe.join("\\n"), firma: R.boats.map(b => [b.fin, b.pp || 0, !!b.dnf, !!b.dsq, b.gFatti || 0, Math.round(b.S.x * 100), Math.round(b.S.y * 100)].join(',')).join('|'), inv: (R.inv || []).slice(0, 3), pp: me.pp || 0, need: R.need, dsq: !!me.dsq, fin: me.fin,
+-  return { righe: righe.join("\\n"), firma: R.boats.map(b => [b.fin, b.pp || 0, !!b.dnf, !!b.dsq, b.gFatti || 0, Math.round(b.S.x * 100), Math.round(b.S.y * 100)].join(',')).join('|'), inv: (R.inv || []).slice(0, 3), pp: me.pp || 0, need: R.need, dsq: !!me.dsq, fin: me.fin,
++  return { altri, righe: righe.join("\\n"), firma: R.boats.map(b => [b.fin, b.pp || 0, !!b.dnf, !!b.dsq, b.gFatti || 0, Math.round(b.S.x * 100), Math.round(b.S.y * 100)].join(',')).join('|'), inv: (R.inv || []).slice(0, 3), pp: me.pp || 0, need: R.need, dsq: !!me.dsq, fin: me.fin,
      boe: R.marks.map(m => [m.x, m.y]), pen: R.penList, log: R.prot ? R.prot.log : null, fatti: R.prot ? R.prot.fatti.map(f => ({ t: f.t, tipo: f.tipo, con: nomi(f.con), torto: f.torto, scelta: f.scelta, regola: f.regola, gpp: f.gu.pp || 0 })) : [] }; }"""
 +# apertura e corsa in un evaluate solo (28 dic 2026): fra due evaluate la pagina disegna qualche fotogramma e pesca numeri a caso, quanti dipende dal computer
 +INSIEME = "([a, traccia]) => { (" + APRI + ")(a); return (" + CORRI + ")(traccia); }"
@@ -20,7 +44,7 @@ index 82d9ff4..9fa9747 100644
                  ug += q[0] == q[1]; div += f0 is not None and f0 != q[1]; f0 = q[1]
                  if q[0] != q[1]: print("   diversa", 7100 + i, flush=True)
              t = f"R1 protesta spenta, regate uguali alla {RIF}: {ug} su 20; metro: firme diverse da quella prima {div} su 19; errori {er[:1]}"
-@@ -140,7 +142,7 @@ async def main():
+@@ -140,12 +142,14 @@ async def main():
              veri = strum = comuni = nf = finiti = 0; diff = []; er = []; inv = []
              if parte == "R3a":
                  for i in (x - 7300 for x in SEMI):
@@ -29,3 +53,25 @@ index 82d9ff4..9fa9747 100644
                      g = [(round(x["t"], 1), x["con"]) for x in r["fatti"] if x["tipo"] == "incrocio"]; nf += len(r["fatti"]); finiti += sum(x["scelta"] in ("protesta", "accetta", "niente") for x in r["fatti"])
                      att_dsq = r["fin"] is not None and any(x["torto"] and x["scelta"] != "accetta" for x in r["fatti"])
                      if att_dsq != r["dsq"] and not r["need"]: diff.append((7300 + i, "squalifica", r["dsq"], att_dsq))
+                     righe = r["righe"].split("\n"); st = [x for x in CI.conta(righe, r["boe"])[1] if x["P"] == "Tu" and x["tipo"] == "NETTO" and not x["boa"]]
+                     if any(vira(righe, x) for x in st): print("      non contati, il rivale vira:", [(x["t"], x["D"]) for x in st if vira(righe, x)]); st = [x for x in st if not vira(righe, x)]
++                    ced = [x for x in st if any(n2 == x["D"] and x["t"] <= t <= x["t"] + x["tc"] + 1 for t, n2 in r["altri"])]   # 28 dic, cambiato DOPO aver visto il seme 7303: il rivale cede a un'altra barca, il gioco tace apposta e dalla traccia non si vede
++                    if ced: print("      non contati, il rivale cede a un'altra:", [(x["t"], x["D"]) for x in ced]); st = [x for x in st if x not in ced]
+                     veri += len(g); strum += len(st); ok = [any(c == x["D"] and 0 <= t - x["t"] < 8 for t, c in g) for x in st]; comuni += sum(ok)
+                     print(f"   {parte} seme {7300 + i} {n} barche: fatti {len(r['fatti'])}, incroci del gioco {g}, dello strumento {[(x['t'], x['D']) for x in st]}", flush=True)
+                     for x in r["fatti"]: print(f"      fatto {x['t']:.1f} {x['tipo']} {x['con']} torto {'mio' if x['torto'] else 'suo'} regola {x['regola']} scelta {x['scelta']}", flush=True)
+@@ -175,12 +179,12 @@ async def main():
+             chk(all(x >= 0 and y >= 0 and x + w <= W and y + h <= H * .6 and n >= 7 for x, y, w, h, W, H, n in r["out"]) and max(r["pan"]) <= 0 and not e, f"R6 riquadro in acqua, caso peggiore {[[round(v) for v in q] for q in r['out']]}, pagina {r['pan']} {e[:1] or ''}"); await ctx.close()
+         await b.close()
+     print(f"controlli {fatti}, falliti {len(fail)}"); print("ESITO:", "OK" if fatti and not fail else "NO"); sys.exit(1 if fail or not fatti else 0)
+-def vira(righe, x):   # 27 dic, cambiato DOPO aver visto i risultati (2 casi: 17 nov Rossa, seme 7445 Nera): se il rivale vira non si sa se e' per scansarsi; il gioco tace e qui non si conta. Lette dalle righe, non dal gioco
++def vira(righe, x):   # 27 dic, cambiato DOPO aver visto i risultati (2 casi: 17 nov Rossa, seme 7445 Nera): se il rivale vira non si sa se e' per scansarsi; il gioco tace e qui non si conta. Lette dalle righe, non dal gioco. 28 dic, cambiato DOPO il seme 7302: si guarda fino alla decisione (1 s dopo il passaggio previsto) e non per 7 s; li' il rivale virava 2 s dopo
+     v = []
+     for q in righe:
+         if q.startswith("B "):
+             t = float(q.split(" ", 2)[1])
+-            if x["t"] - .3 <= t <= x["t"] + 7 and q.split(" ", 2)[2].startswith(x["D"] + " "): v.append(float(q.split(" ", 2)[2][len(x["D"]) + 1:].split()[4]))
++            if x["t"] - .3 <= t <= x["t"] + x["tc"] + 1 and q.split(" ", 2)[2].startswith(x["D"] + " "): v.append(float(q.split(" ", 2)[2][len(x["D"]) + 1:].split()[4]))
+     return any(a * b < 0 and abs(a) < 90 and abs(b) < 90 for a, b in zip(v, v[1:]))
+ def leggi_file(f):
+     righe = open(f, errors="ignore").read().split("\n"); c = CI.conta(righe)

@@ -83,3 +83,15 @@ Il via alla versione A: protesta su contatti e incroci del giocatore, prima solo
 | R6 | passa: 0 px, Chromium e Firefox |
 
 **Revisione indipendente:** 7 difetti, corretti tutti tranne uno piccolo (con giri non fatti e giuria insieme, il testo finale cita solo la giuria; l'elenco ha tutte e due). Restano dubbi: il rivale che ha torto si allontana subito, e chi conosce il gioco potrebbe capirlo.
+
+## 9. Il collaudo rosso del 28 dicembre 2026 (gioco non toccato)
+
+Rosso in Chromium nel giro notturno 52261534210: R1, 3 regate su 20 diverse dalla 1.4.88. **Causa nel collaudo:** apertura e corsa in due `evaluate`, coi fotogrammi in mezzo che pescano numeri a caso. Insieme: 20 su 20 (giro 52307928565).
+**Con le regate riproducibili è uscito che R3a passava quasi a vuoto** (0 incroci), e due casi in cui gioco e strumento non concordano. Guardati passo per passo, ha ragione il gioco in tutti e due:
+
+| Seme | Che cosa succede | Il collaudo sbagliava perché |
+|---|---|---|
+| 7302, Rossa | cede al giocatore, gira di 18°, il gioco decide a 104,6 s; vira a 106,6 | scartava ogni rivale che vira entro 7 s; ora fino alla decisione |
+| 7303, Gialla | cede a un'altra barca (Bassi): il gioco tace apposta | dalla traccia non si vede; ora si legge a chi cede e il caso si dichiara «non contato» |
+
+**I due esoneri sono cambiati dopo aver visto i risultati.** Conferma su 120 regate mai guardate, semi 7600-7719, Chromium. **Criterio scritto prima:** gli incroci del gioco e quelli dello strumento sono tutti gli stessi; con meno di 5 incroci si scrive «prova debole»; ogni caso diverso si guarda uno per uno.
