@@ -11,6 +11,8 @@ Si lanciano dalla radice del progetto, uno per volta e col freno: `.venv-collaud
 | `prova_b.py` | la partenza rifatta: quanto cambia da sola, si vede un miglioramento? | semi 1-30, 29 completi: 1,2 s da sola; 9,7 s con la guida puntuale |
 | `prova_c.py` | la regata finita resta intatta? | 11 su 11 (semi 1-10 e 21) |
 | `prova_d.py` | un minuto di bolina rifatto: quanto cambia da solo? | semi 201-216, 48 confronti: 0,4 m su 106, massimo 3,8 |
+| `prova_24.py` | le prove A, B e C a 24 barche, «guardano tutte», allenamento; pensata per GitHub (`misura.yml`) | Fiocco, semi 701-720 (giro 52360441882): copia entro 2,04 m a 15 s, poi mediana 79 m a 75 s; regata intatta 20 su 20; stessa guida 4,8 s e 2 posti di differenza, guida puntuale meglio 10 e peggio 9. Deriva, seme 501: identica e intatta. **Giro della Deriva (52360448331) fermato a metà, non letto. La prova D (arrivi in regata lunga) non è mai stata corsa fino in fondo** |
+| `racconto.py`, `racconto-1.jpg` … `racconto-6.jpg` | le sei immagini del disegno a 24 barche | nomi, frasi e punti d'esempio |
 | `finestre.py`, `finestre.txt` | i testi di tutte le finestre, dalla pagina iniziale alla seconda stagione | 17 finestre |
 | `coppa.py` | chi va sul podio di una tappa lo viene a sapere? | 6 coppe vinte, 0 annunciate |
 | `bozze.py`, `bozza-1.jpg` … `bozza-3.jpg` | le bozze del primo pezzo, e la schermata finale di oggi con 24 barche | — |

@@ -2,7 +2,8 @@
 #  A: la copia e' fedele? copia a -58 s, 75 s di corsa, stessi numeri a caso: scarto in metri della barca piu' lontana.
 #  B: la partenza rifatta: com = com'e' andata (guida in ritardo di 4-14 s), altra = stessa guida con altri numeri a caso, meglio = guida puntuale. Secondi alla linea, posto alla linea, contatti fino a 20 s.
 #  C: la regata finita (percorso corto) resta intatta? Pagine gemelle, una fa anche la prova e torna: testo finale, classifica, penalita', film, rotta ottimale, salvataggio. Tutto in un solo evaluate.
-# Uso: prova_24.py --semi A-B [--barca deriva|fiocco] [--prove ABC]. Su GitHub: gh workflow run misura.yml -f script=sperimentale/voce-224/prova_24.py -f argomenti="--barca fiocco" -f primo=.. -f ultimo=.. -f semi_per_pezzo=1
+#  D: regata lunga intera: quante barche arrivano prima che si chiuda la finestra (una volta e mezza il tempo della prima)? Serve a sapere se una stagione a 24 regge.
+# Uso: prova_24.py --semi A-B [--barca deriva|fiocco] [--prove ABCD]. Su GitHub: gh workflow run misura.yml -f script=sperimentale/voce-224/prova_24.py -f argomenti="--barca fiocco" -f primo=.. -f ultimo=.. -f semi_per_pezzo=1
 import argparse, asyncio, json, os, random, time
 from playwright.async_api import async_playwright
 from comune import pagina
@@ -26,6 +27,8 @@ C = "([seme, fio, con]) => { const lungo = false; " + APRE + """ RIPpasso(dt, 9)
   if (con){ RIP.comincia(F, { fatto: () => false, fallito: () => "", misura: null }); while (R.t < 25) RIPpasso(dt, 0); RIP.torna(); } else { if (typeof torChiudi === "function") torChiudi(); panel(); finShow(); }
   const fine = JSON.stringify([$("finText").textContent, $("finList").textContent, $("finPen").textContent, $("finOv").hidden, $("finDecTxt").textContent, riv.all.length, riv.segni, riv.all[riv.all.length - 1]]);
   const rotta = JSON.stringify(rotCalcola(), (k, v) => typeof v === "number" ? +v.toFixed(6) : v === undefined ? null : v); return { fin: me.fin, arrivate: R.boats.filter(b => b.fin !== null).length, t: +R.t.toFixed(0), pezzi: [fine, rotta || "", JSON.stringify(progress)] }; }"""
+D = "([seme, fio, tardi]) => { const lungo = true; " + APRE + """ const me = R.boats[0], boa = []; let g = 0; while (R.t < 3600 && R.boats.some(b => b.fin === null && !b.dnf && !b.dsq)){ if (me.fin === null && !me.dnf) RIPpasso(dt, tardi); else { simulate(dt, null); simTime += dt; } if (g < 24 && R.t > 0){ g = R.boats.filter(b => b.leg >= 2).length; if (g >= 1 && !boa.length) boa.push(+R.t.toFixed(0)); } }
+  const f = R.boats.filter(b => b.fin !== null).map(b => b.fin).sort((a, b) => a - b); return { prova: "D", seme, prima: f.length ? +f[0].toFixed(0) : null, limite: R.torLim ? +R.torLim.toFixed(0) : null, arrivate: f.length, squalificate: R.boats.filter(b => b.dsq).length, tempi: f.map(x => +x.toFixed(0)), mio: me.fin === null ? null : f.indexOf(me.fin) + 1, primaBoa: boa[0] || null, penalita: R.penList.length, punti: R.boats.reduce((a, b) => a + (b.pp || 0), 0), t: +R.t.toFixed(0) }; }"""
 async def main():
     q = argparse.ArgumentParser(); q.add_argument("--semi", required=True); q.add_argument("--barca", default="deriva"); q.add_argument("--prove", default="ABC"); q = q.parse_args()
     da, a = [int(x) for x in q.semi.split("-")]; fio = q.barca == "fiocco"; t0 = time.time()
@@ -39,6 +42,7 @@ async def main():
             if "C" in q.prove:
                 x, y = await una(C, [s, fio, False]), await una(C, [s, fio, True]); u = [i == j for i, j in zip(x["pezzi"], y["pezzi"])]
                 print(json.dumps({"barca": q.barca, "prova": "C", "seme": s, "intatta": all(u), "finale": u[0], "rotta": u[1], "salvataggio": u[2], "lunghezze": [len(i) for i in x["pezzi"]], "mioArrivo": x["fin"], "arrivate": x["arrivate"]}), flush=True)
+            if "D" in q.prove: print(json.dumps({"barca": q.barca, **await una(D, [s, fio, 3])}), flush=True)
             print("#", s, f"{time.time() - t0:.0f} s", flush=True)
         await b.close()
 asyncio.run(main())

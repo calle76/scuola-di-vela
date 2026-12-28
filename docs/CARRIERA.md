@@ -4,6 +4,8 @@
 
 **Aggiornata il 27 dicembre 2026 (§1, §5, §6, §9, §10) con le decisioni nuove di Ale.** Le storie, l'inverno, il passato del Maestro e le proposte ancora aperte sono in `IDEE-CARRIERA-COACH.md`.
 
+**28 dicembre 2026: in acqua 24 barche, non 6 (Ale).** Dove questa pagina dice 6 barche, 18 iscritti o gruppi, **non vale più**: la §2 si rifà con la voce 221. Il disegno nuovo di quello che sta intorno alla regata è in `PROPOSTA-VOCE-224.md` e aspetta il via.
+
 Accanto a ogni cosa:
 - **[deciso]**: l'ha deciso Ale;
 - **[proposta]**: l'ha proposta Claude e aspetta un sì;
@@ -24,7 +26,7 @@ La carriera è **diversa a ogni partita**. Non c'è un percorso giusto: accetti 
 
 | Pezzo | Cos'è |
 | --- | --- |
-| **Sempre sei** | in acqua sempre **6 barche**, rivali misti: tappe, regata extra, finale, saluto (14 dic sera) |
+| **Sempre sei** [superato il 28 dic: 24 barche] | in acqua sempre **6 barche**, rivali misti: tappe, regata extra, finale, saluto (14 dic sera) |
 | **Stagione** | **una sola all'anno**, su una barca e in un ruolo. Campionato unico da **18, te compreso** (niente zonale e nazionale), **3 tappe da 2 regate** (una al giorno); a ogni tappa 3 gruppi da 6, rimescolati |
 | **Punti** | il posto fra le 6 barche in acqua (1° 1 punto); **uno scarto** sulle 6 regate (F15 A2.1); vince chi ne ha meno. Pari merito: F15 A8.1 (risultati migliori, senza lo scarto), poi A8.2 (ultima regata, poi indietro); se restano pari, sorteggio (nella simulazione 1 volta su 28 800 stagioni senza taratura, 0 con la taratura). Regata non corsa: 7 punti (semplificazione nostra: F15 A5.2 darebbe le barche iscritte alla serie più una, cioè 19) |
 | **Finale** | i primi 6 del campionato, **3 regate**, tutti in acqua. Si conquista solo con la classifica; sempre 6, i pari merito si sciolgono |
