@@ -24,7 +24,7 @@
 | --- | --- |
 | 3. Il rivale dei contatti | seconda stesura, da leggere |
 | 15. Per un punto | seconda stesura, da leggere |
-| 21. Fallo per me | seconda stesura, da leggere |
+| 21. Fallo per me | seconda stesura, da leggere; fuori dalla prova (Ale, 28 dic) |
 | le altre 22, più la chiamata a metà stagione | prima stesura, da leggere |
 | 26-31, durante la stagione | idee tenute da Ale, testi da leggere |
 

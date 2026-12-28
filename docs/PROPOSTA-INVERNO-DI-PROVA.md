@@ -62,11 +62,13 @@ Offerte, Fiocco, altri Maestri, le altre 28 storie, il finale. Motore, guida dei
 
 Su Chromium e Firefox. In più `polare.js` e `raffiche_e_virate.js`, e una revisione indipendente prima di chiudere.
 
+> **28 dicembre 2026:** Ale lascia la storia 21 fuori dalla prova. Il terzo pezzo non si costruisce, i suoi criteri non valgono più, e la prova è quella della 1.4.92. La prima domanda parlava della 21: ora parla della scelta dell'inverno (cambiata prima che Ale giocasse). La regola dei due sì resta.
+
 ## 4. La prova di Ale (quella che conta)
 
 Una stagione, l'inverno, e almeno la prima tappa di quella dopo: **circa 15 regate**, in più giorni. Alla fine tre domande:
 
-1. Quando il Maestro ti ha chiesto la regata, ci hai pensato o hai cliccato e basta?
+1. Quando in inverno il Coach ti ha fatto scegliere, ci hai pensato o hai cliccato e basta?
 2. Nella stagione dopo ti sei ricordato della scelta dell'inverno?
 3. Hai voglia di vedere l'inverno successivo?
 
@@ -76,9 +78,9 @@ Una stagione, l'inverno, e almeno la prima tappa di quella dopo: **circa 15 rega
 
 1. **Il diario da solo.** Non si vede niente, ma da lì in poi le regate restano.
 2. **Stagione di prova e inverno** con le storie 3 e 15.
-3. **La 21,** che è la più costosa (regata a parte, passati, regata saltata).
+3. ~~**La 21,** che è la più costosa (regata a parte, passati, regata saltata).~~ Fuori dalla prova (Ale, 28 dic).
 
-Tre versioni piccole. Dopo la terza gioca Ale.
+Due versioni piccole, fatte (1.4.90 e 1.4.92). Ora gioca Ale.
 
 ## 6. Ipotesi e rischi
 
