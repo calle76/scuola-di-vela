@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.91"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.92"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -272,7 +272,7 @@
     const m = meritiD(progress), pc = (v, max) => Math.round(100 * v / max), D = progress.deriva;
     const rows = MERITI_D.map(([k, nome, max]) => `<div class="lrow"><span>${nome}</span><span class="lbar"><i style="width:${pc(m.pt[k], max)}%"></i></span><span class="num"><span data-md="${k}">${m.pt[k]} / ${max}</span></span></div>`).join("");
     const riga = D ? `Deriva superata il ${fmtData(D.data)}, ${D.strada === "merito" ? "per merito" : "fra i primi 3 dello zonale"}.`
-      : `Per superarla: fra i primi 3 di una stagione zonale; oppure una stagione zonale senza ritiri e almeno ${QUOTA_MERITO} punti (quota provvisoria).`;
+      : `Per superarla: fra i primi 3 di una stagione zonale; oppure una stagione zonale senza ritiri e almeno ${QUOTA_MERITO} punti (quota provvisoria).${diaSi() ? " Nella prova lo zonale non si corre." : ""}`;
     return `<div><div class="part-head"><h2>Libretto di Deriva</h2><span id="libDTot">totale ${m.totale} / ${MERITI_D.reduce((a, r) => a + r[2], 0)}</span></div>
       <div class="lib">${rows}<p class="manca" id="libDManca">${riga}</p></div></div>`;
   }
@@ -323,14 +323,14 @@
   }
   let benvSkip = location.hash === "#collaudo" || location.hash === "#collaudo-lab"; // come le istruzioni (briefSkip): nei collaudi la finestra bloccherebbe i clic; __sv.benvenuto = true la riaccende
   function openBenvenuto(){ // la prima volta che in carriera si apre Deriva: cosa si fa e, per una carriera che non ha mai avuto sponsor né stagioni, le prime offerte
-    const D = progress.sponsor, offri = !progress.stagione && !progress.nazionale && !progress.deriva && (!D || (!D.c && !D.offerte.length && !D.storia.length));
+    const D = progress.sponsor, offri = spAttivo() && !progress.stagione && !progress.nazionale && !progress.deriva && (!D || (!D.c && !D.offerte.length && !D.storia.length));
     if (offri){ spDati().offerte = spOfferteDa([1, 2]); }
     progress.dvBenvenuto = oggi(); saveProgress();
     $("dvBody").innerHTML = `<div class="qz-top"><h2 id="dvTitle">Benvenuto in Deriva</h2></div>
       <div class="dv-coach"><img src="img/coach-serio.jpg" alt="Il Coach" width="64" height="64"><p>Sono il Coach: ti seguo in questo livello. Si gareggia con la stessa barca della Scuola.</p></div>
       <ul><li>Cinque lezioni nuove (21-25): regole in regata, partenza, layline.</li><li>Regate contro il computer e il torneo di quattro regate, lunghe circa dieci minuti.</li>
-        <li>La stagione del circuito: quattro tappe, zonale e poi nazionale.</li><li>Dopo ogni regata la moviola: la rotta ottimale e i miei commenti.</li>
-        <li>Deriva si supera fra i primi 3 di una stagione zonale, oppure con una stagione senza ritiri e abbastanza punti.</li></ul>
+        <li>${diaSi() ? "La stagione del circuito nazionale: quattro tappe da due regate, poi la finale dei primi 6." : "La stagione del circuito: quattro tappe, zonale e poi nazionale."}</li><li>Dopo ogni regata la moviola: la rotta ottimale e i miei commenti.</li>
+        <li>Deriva si supera fra i primi 3 di una stagione zonale, oppure con una stagione senza ritiri e abbastanza punti.${diaSi() ? " Nella prova lo zonale non si corre." : ""}</li></ul>
       ${offri ? `<p><b>Due sponsor</b> ti fanno un'offerta: la trovi in «Lo sponsor», dal riquadro del torneo. Scegline una prima di iniziare la stagione.</p>` : ""}
       <div class="row"><button class="primary" id="dvClose">Chiudi</button></div>`;
     $("dvClose").onclick = () => $("derivaDlg").close();

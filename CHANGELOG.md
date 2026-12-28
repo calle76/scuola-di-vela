@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.92 — La stagione corta e l'inverno, solo nella versione di prova (voce 141, 28 dicembre 2026)
+
+Secondo pezzo di `PROPOSTA-INVERNO-DI-PROVA.md` (via di Ale). **Solo con `?prova`, in carriera:** senza, il gioco è quello della 1.4.91. Codice in `js/inverno.js`, con pochi agganci in `regate.js`.
+
+- **Stagione corta:** circuito nazionale, 4 tappe da **2 regate** senza scarto, poi la finale da 4 fra i primi 6. Niente sponsor in tutta la carriera di prova; un contratto già firmato resta nel salvataggio. Una stagione cominciata prima finisce con le sue regate. Il dodicesimo iscritto resta lo stesso tutti gli anni.
+- **L'inverno:** finita la stagione si apre da solo il riquadro del Coach. Storia 3 («Il rivale dei contatti») se c'è stato un contatto, storia 15 («Per un punto») se sei 2° o 3° in finale; se valgono tutte e due una a sorte, se nessuna solo com'è andata. Due bottoni col prezzo scritto sotto; prima si risponde, poi si comincia. L'anno dopo il Coach dice com'è finita. La stessa storia non torna due inverni di fila.
+- **Durante la stagione:** l'obiettivo scelto si legge all'inizio di ogni tappa; con «Ci riprovo» il Coach parla prima dell'ultima; dopo un contatto, una riga in fondo alla sua valutazione, se apri la rotta ottimale.
+- **Cambiato rispetto ai dialoghi, perché non sarebbe stato vero:** si contano le regate con penalità («4 su 12») e non le penalità, perché nelle tappe corte sono punti e in finale anche giri; chi lascia una tappa manca l'obiettivo; «vi ritrovate alla prossima tappa» solo se quel rivale è davvero nella tua batteria; il distacco dal vincitore è nel riquadro d'inverno, non dopo l'ultima regata.
+- **Limiti dichiarati:** nella prova lo zonale non si comincia più, quindi chi non ha già superato Deriva non può farlo lì; fra una stagione e l'altra il torneo libero in carriera non si apre (nel gioco libero sì); lasciando la stagione il conto dell'obiettivo riparte.
+
+Numeri in `docs/COLLAUDI.md` (`collaudo_inverno.py`).
+
 ## 1.4.91 — La colonna di destra stretta in regata (voce 198, 27 dicembre 2026)
 
 Descritta da Ale, bozze approvate lo stesso giorno (`PROPOSTA-VOCE-198.md`). In regata e in navigazione libera la colonna passa da 390 a **260 punti** e il mare da 970 a **1100** (a 1360x650). Nelle lezioni, nelle prove e nella rotta ottimale resta larga; sotto gli 860 punti di finestra la pagina è quella di prima.

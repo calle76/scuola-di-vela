@@ -431,7 +431,7 @@
     const C = rot.res && rot.res.coach; $("coach").hidden = !C || !C.length;
     if (!C || !C.length) return;
     const u = coaUmore(C, coaBravo()), im = $("coachVolto"); im.hidden = false; /* 1.3.12: un caricamento fallito lo nascondeva per tutta la sessione */ im.src = "img/coach-" + u + ".jpg"; im.alt = "Il Coach, " + u; im.dataset.umore = u;
-    $("coachFrasi").innerHTML = C.map((x, k) => `<li><button class="linkish" data-k="${k}" title="Vai a ${rivTempo(x.t)}">${x.txt}</button></li>`).join("");
+    $("coachFrasi").innerHTML = C.map((x, k) => `<li><button class="linkish" data-k="${k}" title="Vai a ${rivTempo(x.t)}">${x.txt}</button></li>`).join("") + (ivnContatto() ? `<li id="invCont">${ivnContatto()}</li>` : ""); /* 1.4.92 */
   }
   $("coachFrasi").onclick = e => { const b = e.target.closest("button[data-k]"); if (!b || !riv.on || !rot.res || !rot.res.coach) return;
     riv.pos = rivPosDi(rot.res.coach[+b.dataset.k].t - COA_ANT); riv.playing = true; rivMostra();
@@ -464,7 +464,7 @@
     /* 1.3.38 (voce 74, passo 2 a): lo storico dei rivali, una volta per regata da STO_T s; se il Coach ha appena parlato riprova, ma solo prima del via */
     if (!c.sto && R.tor && tor && R.t >= STO_T){ const f = stoFrase(tor); if (!f || R.t >= 0 || crDi("serio", f)) c.sto = true; }
     if (!c.sponsor && R.tor && R.t >= -50){ /* l'obiettivo dello sponsor, nelle tappe della stagione in carriera */
-      const D = modo === "carriera" && progress.sponsor && progress.sponsor.c, S = progress.stagione;
+      const D = spAttivo() && progress.sponsor && progress.sponsor.c, S = progress.stagione;
       /* 1.3.38: se il Coach ha appena parlato (la frase dello storico con la preparazione da 1 minuto) riprova, ma solo prima del via; prima andava persa */
       c.sponsor = !(D && S && tor && tor.st !== undefined && stNaz(S) === (D.circ === "naz")) || R.t >= 0 || crDi("serio", "Per lo sponsor: " + D.ob.map(x => spTesto(x)).join(" e ") + ". Ogni regata conta."); }
     /* 1.3.50 (voce 74, docs/PROPOSTA-MARCATURA.md): chi ti marca nell'ultima regata, da MARCA_T s; dopo lo sponsor, che ha la precedenza se capitano insieme; riprova solo prima del via */

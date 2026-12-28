@@ -92,6 +92,8 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 
 # 3. Il rivale dei contatti
 
+*Nel gioco dalla 1.4.92 (`?prova`). Cambiato dove il testo poteva essere falso: «vi ritrovate» dice la regata o la tappa vera, niente minuto; «{rivale} dice che la colpa era tua. La moviola dice di no»; «vale per tutti e due»; in più «non avete mai corso insieme».*
+
 **Nasce se** in stagione c'è stato un contatto fra te e un rivale con una penalità, tua o sua.
 
 ## 1. Dopo la regata (riga in fondo alla valutazione)
@@ -127,6 +129,8 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 ---
 
 # 15. Per un punto
+
+*Nel gioco dalla 1.4.92 (`?prova`). Il distacco dal vincitore è nel riquadro d'inverno (dopo l'ultima regata la classifica non c'è ancora). «Cambio» è «Cambio obiettivo» e conta le regate con penalità su quelle corse; chi lascia una tappa lo manca.*
 
 **Nasce se** chiudi una finale al 2° o al 3° posto.
 
