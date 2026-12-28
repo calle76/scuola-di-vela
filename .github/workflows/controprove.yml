@@ -2,6 +2,7 @@
 # Lancia tests/controprove.py per un gruppo di righe (per esempio v170a): un lavoro per collaudo e browser (mutante e neutra insieme),
 # al massimo 18 lavori insieme (GitHub ne fa girare circa 20). Con «prova» (di norma sì) c'è anche la prova dello strumento:
 # un mutante vero preso, una neutra verde, un mutante finto NON preso. Solo a mano (gh workflow run controprove.yml -f gruppo=v170a).
+# Dalla 1.4.93 accetta una patch (-f patch=percorso), come collaudi.yml: i mutanti di una modifica si provano prima di pubblicarla.
 # Non scrive niente nel repository e non usa chiavi né password; il gioco vero non si tocca (le modifiche stanno in copie dentro tests/output/).
 name: Controprove
 
@@ -20,12 +21,16 @@ on:
         description: "Anche la prova dello strumento (vero preso, neutra verde, finto non preso)"
         type: boolean
         default: true
+      patch:
+        description: "Patch da provare prima del commit (percorso nel repository, per esempio sperimentale/voce-N/x.patch); vuoto = il gioco com'è"
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
-  group: controprove-${{ github.ref }}-${{ inputs.gruppo }}
+  group: controprove-${{ github.ref }}-${{ inputs.gruppo }}-${{ inputs.patch }}
   cancel-in-progress: true
 
 jobs:
@@ -39,7 +44,9 @@ jobs:
       - id: m
         env:
           GRUPPO: ${{ inputs.gruppo }}
+          PATCH: ${{ inputs.patch }}
         run: |
+          if [ -n "$PATCH" ]; then git apply "$PATCH" || exit 1; fi
           c=$(python3 tests/controprove.py --matrice "$GRUPPO")
           echo "collaudi: $c"
           echo "collaudi=$c" >> "$GITHUB_OUTPUT"
@@ -59,6 +66,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Patch (solo se indicata)
+        if: inputs.patch != ''
+        env:
+          PATCH: ${{ inputs.patch }}
+        run: |
+          git apply "$PATCH" && git diff --stat
+          echo "### Con la patch \`$PATCH\` (non è il gioco su main)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-node@v4
         with:
           node-version: "20.19.2"
