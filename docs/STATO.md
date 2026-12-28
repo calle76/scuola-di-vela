@@ -2,12 +2,12 @@
 
 **Da leggere per primo, in ogni sessione e in ogni chat.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 28 dicembre 2026 (ultima versione **1.4.92**, tag `v1.4.92`; versione di prova con `?prova`).*
+*Aggiornato: 28 dicembre 2026 (ultima versione **1.4.93**, tag `v1.4.93`; versione di prova con `?prova`).*
 
 ## Dove siamo
 
-- **Carriera, voce 224 (28 dic): riesame della STORIA da fare** (Ale: «Il FUORI è inteso come storia»). `PROPOSTA-VOCE-224.md` parla di schermate e misure: da parte, senza via. Saranno 24 barche. Poi la 218.
-- **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). Collaudo corretto il 28 dic (`PROPOSTA-VOCE-223.md` §9). **1.4.91: colonna di destra a 260 px** (198).
+- **Carriera, voce 224 (28 dic): riesame della STORIA da fare** (Ale: «Il FUORI è inteso come storia»). `PROPOSTA-VOCE-224.md` (schermate e misure): da parte, senza via. Saranno 24 barche. Poi la 218. **1.4.93:** corretti quattro difetti della fine regata.
+- **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). **1.4.91: colonna di destra a 260 px** (198).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (il velista, F252: senza tempo va bene; `PROPOSTA-VOCE-222.md` §22-29). (1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
 - **1.4.88: tabelle dei rivali del Fiocco rifatte (219 §29).** 24 barche: contatti 146 → 139, ma boe sbagliate 9 → 15 e contatti prima del via 53 → 70 (nella 218); a 6 barche niente cambia. **ORA:** 3D (220, `sperimentale/altura-3d/`): mare liscio da Ale (58 fps); aspetto Lucio e Massimo. **Dopo:** ritardi (218), dall'oss. 204; previsione della frenata con `aiuto216`; tattica (217), stagioni (221). Le modifiche contro gli scontri si tengono. **Regate rilette il 27 dic:** oss. 210-212.
@@ -17,7 +17,7 @@
 
 ## Cosa aspetta Ale
 
-- **Da decidere:** niente, prima serve il riesame della storia.
+- **Da decidere:** «Deriva superata» (185): toglierla anche dal gioco pubblico?
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Velista:** domande C1-C6 (`DOMANDE-AL-VELISTA.md`).

@@ -6,6 +6,24 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.93 — Quattro difetti della fine regata corretti (28 dicembre 2026)
+
+Via di Ale. Trovati lo stesso giorno riguardando la carriera (`PROPOSTA-VOCE-224.md` §1). I primi tre valgono per tutti, il quarto solo nella versione di prova. La barca, i rivali e il calcolo dei punteggi non cambiano.
+
+- **Con 24 barche il risultato era fuori vista:** la schermata finale si apriva in fondo, perché il fuoco andava al pulsante sotto la classifica. Ora scorre solo la classifica, con la rotella e coi tasti PagSu, PagGiù, Inizio e Fine; risultato e pulsanti restano in vista. Nelle finestre piccole scorre tutto il riquadro, dall'alto. In Firefox, a finestra piccola, tornava indietro da solo e non si arrivava ai pulsanti: corretto (c'era già).
+- **Punti di penalità sbagliati:** si scriveva il numero delle penalità come se fossero punti. Una penalità vale il 20% dei punti di chi non arriva: 1 punto con 4 barche, 1,4 con 6, 5 con 24. Ora si scrive quello che si aggiunge davvero, anche quando il totale si ferma ai punti di chi non arriva (la frase lo dice).
+- **Le coppe di tappa e di circuito entravano in bacheca senza dirlo:** ora le nomina la finestra di fine tappa. E se dopo l'ultima regata esci da «Menu» o chiudi la pagina, la classifica finale non si perde più: il menu dice «finito: guarda la classifica» e si apre da «Torneo». Se ti ritiri dall'ultima tappa e sei lo stesso sul podio del circuito, si apre la sua classifica.
+- **Troppo vento leggero nella stagione corta della prova:** una regata su due invece di una su quattro. Errore di Claude nella 1.4.92. Ora una ogni due tappe; una stagione già cominciata si aggiusta da sola.
+- **Lezioni:** due frasi dicevano «un punto» per ogni penalità; ora «punti in più».
+
+**Prove** (`collaudo_fine_regata.py`, Chromium e Firefox): schermata finale 18 su 18 (nella 1.4.92: 7), finestre piccole 8 su 8; punti scritti uguali al punteggio vero in 3065 righe su 3065, coi testi 90 su 90 (nella 1.4.92: 12); coppe dette in 84 podi su 84, più le uscite da «Menu», ricaricando e ritirandosi; stagione corta con 600 regate leggere su 2400; tornei, tappe e finale identici alla 1.4.92, 360 su 360. Versioni rotte apposta: 32 prese su 32, e quella neutra resta verde. Al primo giro su GitHub erano 30: in una Claude, riscrivendo la prova, aveva tolto il controllo che la fermava; nell'altra il collaudo usciva rosso senza dire cosa non andava. Sistemate le prove, sono cadute tutte e due sul PC. Lo scorrimento in Firefox ha la sua, provata solo in Firefox e fuori dalla tabella.
+
+**Su GitHub:** 34 collaudi su 34 sul gioco com'è pubblicato (17 per browser); 78 su 80 nel giro più largo, fatto prima delle ultime tre correzioni (scorrimento in Firefox, le due finestre, l'altezza minima della classifica). I due che mancano sono la stessa misura di tempo, l'uscita dal menu: 3,17 e 2,07 secondi contro 2 (nei giri di prima andava da 2,06 a 3,57). I collaudi che questa versione non tocca non sono stati rilanciati: li fa il giro di stanotte.
+
+**Due revisioni separate.** La prima ha trovato sette casi (coppa ancora muta uscendo da «Menu», ricaricando o ritirandosi; punti scritti diversi da quelli veri quando il totale si ferma; rotella e finestre piccole; stagioni già cominciate), la seconda lo scorrimento in Firefox e due finestre una sull'altra dopo un ritiro. Tutti corretti.
+
+**Cosa resta:** l'obiettivo «nessun contatto con…» compare anche nelle tappe in cui quel rivale non corre (si decide col riesame della storia). Una stagione di prova nata nella 1.4.92 e aperta alla tappa 2 o 4 ha la sua regata leggera, ma l'elenco non lo scrive. Se due barche arrivano nello stesso decimo di secondo, i punti di penalità scritti possono sbagliare di 1. Il file della registrazione scrive ancora il numero delle penalità, non i punti.
+
 ## 1.4.92 — La stagione corta e l'inverno, solo nella versione di prova (voce 141, 28 dicembre 2026)
 
 Secondo pezzo di `PROPOSTA-INVERNO-DI-PROVA.md` (via di Ale). **Solo con `?prova`, in carriera:** senza, il gioco è quello della 1.4.91. Codice in `js/inverno.js`, con pochi agganci in `regate.js`.

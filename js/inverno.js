@@ -6,6 +6,14 @@
      Penalità: si contano le REGATE con penalità (punti o giri), perché nelle tappe corte ci sono solo punti e nella finale anche giri, e sommarli non vorrebbe dire niente. */
   const IVN_REG = 2; /* regate per tappa nella stagione corta: ipotesi nostra */
   function ivnStagione(){ const D = diaDati(); if (!D.dod) D.dod = stDodicesimo(); return Object.assign(stNuova(null, "naz"), { corta: true }); } /* dod: il dodicesimo iscritto, lo stesso tutti gli anni, anche lasciando una stagione */
+  /* 1.4.93: il vento leggero è di una regata su quattro (Ale, 12 dic), quindi di una sola ogni due tappe corte: prima ogni tappa aveva la sua, una su due. S.legg: per ogni coppia di tappe il numero della
+     regata leggera, da 0 a 3, deciso una volta e salvato con la stagione. Torna il numero della regata nella tappa j, o -1. Una stagione nata prima, con la prima tappa della coppia corsa o in corso, la sua l'ha avuta lì */
+  function ivnLeggera(S, j){
+    const c = j >> 1, L = S.legg || (S.legg = []);
+    if (L[c] == null){ const T = S === progress.stagione ? progress.torneo : null, k = T && T.st === 2 * c ? T.regate.findIndex(g => g.tws <= 8) : -1;
+      L[c] = k >= 0 ? k : stFatta(S.tappe[2 * c]) ? 0 : Math.floor(Math.random() * 2 * IVN_REG); if (S === progress.stagione) saveProgress(); }
+    return Math.floor(L[c] / IVN_REG) === j % 2 ? L[c] % IVN_REG : -1;
+  }
   const ivnRighe = () => { const D = diaDati(); return D.inv || (D.inv = []); };
   const ivnRegate = s => diaDati().r.filter(x => x.s === s && !x.z && x.t !== "l");
   const ivnContatti = (s, nome) => ivnRegate(s).reduce((a, x) => a + (x.c || []).filter(c => c[0] === nome).reduce((b, c) => b + c[1].length, 0), 0);
@@ -14,7 +22,6 @@
   const ivnLasciate = S => S.tappe.filter(t => t.rit).length;
   const ivnInsieme = (S, nome) => ivnRegate(S.dia).some(x => x.t === "f" ? (progress.finaleRivali || []).includes(nome) : S.tappe[x.t].bat[0].includes(nome));
   const ivnQuanti = (n, uno, tanti) => n === 1 ? "1 " + uno : n + " " + tanti;
-  const ivnPunti = x => fmtPt(x) + (x === 1 ? " punto" : " punti");
   function ivnFinale(T, pos){ /* da torFine, prima che la finale si cancelli */
     const S = progress.stagione; if (!diaSi() || !S || !S.corta || !S.fine) return;
     const cl = torSerie(T.ris), io = cl.find(x => x.i === 0), v = cl[0].i;
@@ -42,7 +49,7 @@
       if (n) return ivnQuanti(n, "contatto", "contatti") + " anche quest'anno. " + (q.sc ? (/^A/.test(q.r) ? "Ad " : "A ") + q.r + " avevi detto un'altra cosa." : "Da " + q.r + " non aspettarti proposte.");
       if (!ivnInsieme(S, q.r)) return "Quest'anno tu e " + q.r + " non avete mai corso insieme.";
       return q.sc ? "Una stagione intera senza toccarvi. " + q.r + " ha chiesto se vuoi correre insieme, un giorno." : "Nessun contatto con " + q.r + ". È passata da sola."; }
-    if (q.sc) return titolo ? "Titolo. Un anno fa " + (q.x ? (q.x === 1 ? "ti mancava " : "ti mancavano ") + ivnPunti(q.x) : "eri a pari punti") + "."
+    if (q.sc) return titolo ? "Titolo. Un anno fa " + (q.x ? (q.x === 1 ? "ti mancava " : "ti mancavano ") + ptTesto(q.x) : "eri a pari punti") + "."
       : f ? f.p + "° in finale. L'anno scorso " + q.p + "°. Il conto resta aperto." : "Quest'anno niente finale. Il conto con " + q.r + " resta aperto.";
     const [rp, rn] = ivnPenali(S.dia), z = ivnLasciate(S), ok = !z && rn > 0 && (rp === 0 || rp * q.rn < q.rp * rn); /* in proporzione: chi corre la finale ha quattro regate in più */
     return "Obiettivo " + (ok ? "raggiunto" : "mancato") + ": " + (z ? "hai lasciato " + ivnQuanti(z, "tappa", "tappe") + " su " + ST_N : rn ? "regate con penalità " + rp + " su " + rn + ", l'anno scorso " + q.rp + " su " + q.rn : "ti sei ritirato da tutte le regate") + ". " +
@@ -59,7 +66,7 @@
     if (q.st === 3) return { dom: "Quest'anno " + ivnQuanti(q.n, "contatto", "contatti") + " con " + q.r + ". L'anno prossimo siete ancora nello stesso campionato. Come vuoi fare?",
       si: ["Chiarisco", "Obiettivo in più: nessun contatto con " + q.r + " per tutta la stagione."], no: ["Lascio stare", "Nessun obiettivo in più."],
       dopo: ["Va bene. Però se lo ricorda.", "Gliel'ho detto. Ha risposto che vale per tutti e due."] };
-    return { dom: q.p + "° in finale, " + (q.x ? "a " + ivnPunti(q.x) + " da " : "a pari punti con ") + q.r + ", che l'anno prossimo difende il titolo. Tu cosa vuoi fare?",
+    return { dom: q.p + "° in finale, " + (q.x ? "a " + ptTesto(q.x) + " da " : "a pari punti con ") + q.r + ", che l'anno prossimo difende il titolo. Tu cosa vuoi fare?",
       si: ["Ci riprovo", "Stessa barca. Obiettivo dell'anno: il titolo."],
       no: ["Cambio obiettivo", "Stessa barca. " + (q.rp ? "Meno regate con penalità: quest'anno " + q.rp + " su " + q.rn + "." : "Ancora nessuna regata con penalità.")],
       dopo: ["Allora quest'anno si corre senza penalità.", "Allora quest'anno si corre per il titolo."] };
@@ -86,7 +93,7 @@
     const q = ivnPrima(S); if (!q || q.st !== 15 || !q.sc) return "";
     const cl = stClassifica(S), pos = cl.findIndex(x => x.id === "*") + 1, pv = cl.findIndex(x => x.id === q.r) + 1, d = cl[pos - 1].tot - cl[FIN_POSTI - 1].tot;
     return ivnVolto("serio", [pos <= FIN_POSTI ? "Sei " + pos + "°, la finale è a portata." + (pv ? " " + q.r + " è " + pv + "°." : "")
-      : "Sei " + pos + "°, " + (d ? "a " + ivnPunti(d) + " dal" : "a pari punti col") + " 6° posto, l'ultimo che va in finale. Prima quella, poi il titolo."]);
+      : "Sei " + pos + "°, " + (d ? "a " + ptTesto(d) + " dal" : "a pari punti col") + " 6° posto, l'ultimo che va in finale. Prima quella, poi il titolo."]);
   }
   function ivnContatto(){ /* la riga in fondo alla valutazione del Coach (coaMostra): il contatto di questa regata; "" se non c'è */
     const S = progress.stagione; if (!diaSi() || !R || !R.tor || R.all || !tor || !S || !S.corta || !(tor.finale || tor.st !== undefined)) return "";

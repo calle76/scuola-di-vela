@@ -1,5 +1,8 @@
 # Testo delle penalità nella classifica del pannello (1.0.51). Pagina con #collaudo, Math.random a seme fisso.
 #  P1 valori imposti 1, 2 e 3 penalità, in secondi (regate normali) e in punti (torneo): il testo di ogni barca dice «N penalità (+X s)» o «(+X pt)».
+#     Dalla 1.4.93 X in punti è quello che il gioco aggiunge davvero: il 20% dei punti di chi non arriva (barche + 1), senza superare in tutto i punti di chi non arriva; chi non è arrivato o è squalificato non ha «(+X pt)».
+#     Qui le regate sono tutte da quattro barche, dove una penalità vale proprio 1 punto: il numero delle penalità scritto al posto dei punti (fino alla 1.4.92) qui non si poteva vedere. I casi da 6, 12 e 24 barche
+#     sono in collaudo_fine_regata.py F2.
 #  P2 regate guidate dal pilota (regate 0, 1 e «nei salti di vento», semi 1-12; torneo, semi 1-6) fino all'arrivo: ogni barca con pen o pp
 #     ha il testo giusto, nessuna barca senza penalità ha la parola «penalità». Riporta quante barche con penalità ha visto
 #     (se zero il controllo non ha misurato niente: ESITO NON VALIDO).
@@ -14,15 +17,18 @@ errori = []; viste = 0
 def no(m): errori.append(m); print("  NO  " + m, flush=True)
 
 # lettura: per ogni riga della classifica, nome della barca e testo; poi si confrontano con pen e pp della barca di quel nome
-RIGHE = """() => { const sv = __sv; sv.panel(); const per = {}; sv.R.boats.forEach(b => per[b.name] = [b.pen || 0, b.pp || 0]);
+RIGHE = """() => { const sv = __sv; sv.panel(); const per = {}; sv.R.boats.forEach(b => per[b.name] = [b.pen || 0, b.pp || 0, b.fin !== null, !!(b.dnf || b.dsq)]);
   return [...document.querySelectorAll('#standings li')].map(li => [li.querySelector('b').textContent, li.querySelector('span').textContent, ...per[li.querySelector('b').textContent]]); }"""
+def punti(pp, barche, posto): # posto: solo di chi è arrivato, per il tetto
+    v = 0.2 * (barche + 1) * pp; v = min(v, barche + 1 - posto) if posto else v; return f"{v:.1f}".replace(".0", "").replace(".", ",")
 
 def controlla(tag, righe):
     global viste
-    for nome, testo, pen, pp in righe:
+    for i, (nome, testo, pen, pp, arrivata, fuori) in enumerate(righe):
         att = []
         if pen: att.append(f"{pen // 15} penalità (+{pen} s)")
-        if pp: att.append(f"{pp} penalità (+{pp} pt)")
+        if pp: att.append(f"{pp} penalità" + ("" if fuori else f" (+{punti(pp, len(righe), i + 1 if arrivata else 0)} pt)"))
+        if fuori and "pt)" in testo: no(f"{tag} {nome}: non arrivata o squalificata, eppure ha punti di penalità: «{testo}»")
         for a in att:
             viste += 1
             if a not in testo: no(f"{tag} {nome}: attesa «{a}», letto «{testo}»")

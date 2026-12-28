@@ -54,7 +54,7 @@ Senza finire il torneo non si passa mai. Ripetere una cosa senza migliorare non 
 
 **I cali di vento (1.4.2 allenamento, 1.4.7 torneo) [fatto]:** nelle regate lunghe, oltre alle raffiche, ci sono zone di vento più debole (chiazze chiare, dal 10 al 20% in meno nel mezzo, stima nostra). Dalla 1.4.7 anche nel torneo: i rivali li attraversano senza regole per evitarli, perché nessuna regola provata li faceva andare più forte (voce 137, `PROPOSTA-VENTO-SUL-CAMPO.md` §17).
 
-**La regata leggera (1.4.29) [fatto]:** in ogni torneo lungo (anche nelle tappe, nell'allenamento non c'è il torneo) una regata su quattro, sorteggiata, si corre a 6, 7 o 8 nodi invece di 10 o 12 (Ale, 12 dic, voce 179); circa tre su dieci di queste pescano la giornata «vento leggero e ballerino» (1.4.27). Le regate leggere durano circa un terzo in più.
+**La regata leggera (1.4.29) [fatto]:** in ogni torneo lungo (anche nelle tappe, nell'allenamento non c'è il torneo) una regata su quattro, sorteggiata, si corre a 6, 7 o 8 nodi invece di 10 o 12 (Ale, 12 dic, voce 179); circa tre su dieci di queste pescano la giornata «vento leggero e ballerino» (1.4.27). Nella stagione corta della prova (`?prova`) le tappe hanno due regate, quindi quella leggera è una ogni due tappe (1.4.93). Le regate leggere durano circa un terzo in più.
 
 **La boa di disimpegno (1.4.31) [fatto]:** nelle regate lunghe a bastone (torneo e allenamento) dopo la boa di bolina si gira una seconda boa, 50 m più a sinistra guardando il vento, poi si scende all'arrivo; tutte e due a sinistra. Serve al realismo del percorso (Ale, 12 dic, voce 176 A): nel gioco gli scontri alla boa erano già rari. Il triangolo e le regate brevi non cambiano.
 

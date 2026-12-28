@@ -76,6 +76,8 @@ Versione di prova 1.4.92, Deriva, **con le 6 barche di oggi**. Finestre percorse
 
 Il primo, il secondo e l'ultimo stanno nel codice comune: si correggono anche nella versione pubblica.
 
+**Corretti nella 1.4.93 (28 dicembre 2026), tranne il quarto:** quell'obiettivo dipende dal riesame della storia.
+
 ## 2. Ogni cosa: tenere, cambiare, togliere
 
 | Cosa | Cambia qualcosa per chi gioca? | Verdetto |

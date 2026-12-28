@@ -167,7 +167,10 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
                 for (let t = 0; t < (progress.stagione ? 4 : 1); t++){ tor = progress.torneo = torNuovo(progress.stagione); while (!tor.fine){ torRegistra(r()); torMostra(''); leggi(); } } tor = null;
                 if (progress.stagione){ stMostra('', false); leggi(); } stMostra('', true); leggi(); __sv.torApri(); leggi(); if (m === 'carriera'){ openBenvenuto(); out.push(document.getElementById('dvBody').innerText); document.getElementById('derivaDlg').close(); out.push(librettoDHtml()); } out.push(JSON.stringify(progress).replace(/"ver":"[^"]*"/g, '')); }
               return out; }""")); ctx.close()
-        chk(f[0] == f[1] and len(f[0]) > 60, f"K6 gioco libero, zonale, nazionale, con un amico, benvenuto e libretto: {sum(a == b for a, b in zip(*f))} testi uguali su {len(f[0])}")
+        # 1.4.93: a fine tappa la finestra nomina le coppe (novità voluta, provata in collaudo_fine_regata.py F3): si tolgono dal confronto e si contano, tutto il resto deve restare uguale
+        via = re.compile(r"(?:oro|argento|bronzo): Coppa (?:di tappa|del circuito \w+)(?:; )?"); con = [sum(bool(via.search(t)) for t in v) for v in f]; f = [[via.sub("", t) for t in v] for v in f]
+        for a, b in [(a, b) for a, b in zip(*f) if a != b][:2]: k = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b))); print("   diversi:", repr(a[max(0, k - 60):k + 80]), "\n     adesso", repr(b[max(0, k - 60):k + 80]))
+        chk(f[0] == f[1] and len(f[0]) > 60 and con[0] == 0 < con[1], f"K6 gioco libero, zonale, nazionale, con un amico, benvenuto e libretto: {sum(a == b for a, b in zip(*f))} testi uguali su {len(f[0])}, tolte le coppe nominate in {con[1]} finestre (nella {RIF} {con[0]})")
         chk(g == 10 and t == 10, f"K6 senza ?prova come la {RIF}: regata, finestre, stagione, finale, sponsor e salvataggio {g} su 10")
     if "K5" in QUALI:
         g = 0

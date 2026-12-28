@@ -1,7 +1,7 @@
 // Scuola di vela, diario.js — Il diario della carriera (voce 141, docs/PROPOSTA-INVERNO-DI-PROVA.md): una riga per ogni regata di torneo, che resta quando il torneo si cancella.
   // DIARIO (1.4.90, solo nella versione di prova e in carriera: diaSi)
   /* progress.diario = { v: 1, st: ultima stagione, r: [righe] }. Una riga: d giorno, s stagione (0 = prima di ogni stagione), t tappa da 0, "f" finale, "l" torneo libero, k regata da 0,
-     p posto all'arrivo (0 = non arrivato o squalificato), n barche, w nodi, l secondi alla linea, x fuori linea, g giri di penalità, pp punti di penalità (nelle prime due regate del torneo le colpe costano punti, non giri), q squalificato, e ritirato (senza e, p 0 è fuori tempo massimo), c contatti [[rivale, "s" colpa sua / "t" colpa tua]],
+     p posto all'arrivo (0 = non arrivato o squalificato), n barche, w nodi, l secondi alla linea, x fuori linea, g giri di penalità, pp penalità sul punteggio, contate (nelle prime due regate del torneo le colpe costano punti, non giri; quanti punti: penVera), q squalificato, e ritirato (senza e, p 0 è fuori tempo massimo), c contatti [[rivale, "s" colpa sua / "t" colpa tua]],
      Tappa o finale lasciata dal pulsante: una riga con solo d, s, t e z: 1, senza p.
      o secondi in più della rotta ottimale, solo se la rotta è stata aperta. Si scrive in torRegistra, prima di torFine, nello stesso salvataggio del risultato: non usa numeri casuali
      e non legge né cambia la regata in acqua. I campi vuoti non si scrivono. */

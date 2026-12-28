@@ -231,6 +231,7 @@ TESTS=(
     "collaudo_colonna_stretta.py (la colonna di destra stretta, voce 198, 1.4.91)|py|chiaro|1||collaudo_colonna_stretta.py"
     "collaudo_protesta.py (la protesta, voce 223, 1.4.89)|py|chiaro|1||collaudo_protesta.py"
     "collaudo_inverno.py (la stagione corta e l'inverno della prova, voce 141, 1.4.92)|py|chiaro|1||collaudo_inverno.py"
+    "collaudo_fine_regata.py (schermata finale, punti di penalità, coppe di tappa, vento leggero, 1.4.93)|py|chiaro|1||collaudo_fine_regata.py"
     "collaudo_diario.py (il diario della carriera, voce 141, 1.4.90)|py|chiaro|1||collaudo_diario.py"
     "collaudo_avanti.py (i rivali guardano avanti, 1.4.68)|py|chiaro|1||collaudo_avanti.py"
     "collaudo_velista.py (il velista passa da un lato all'altro, 1.4.43)|py|chiaro|0||collaudo_velista.py"
