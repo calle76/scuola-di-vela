@@ -1,5 +1,7 @@
 # Voce 224 — La carriera fuori dalla regata: riesame e disegno nuovo
 
+**Da parte (28 dicembre 2026, sera).** Ale intendeva la **storia** della carriera: «Il FUORI è inteso come storia». Questa pagina parla di schermate, prove e misure, quindi non risponde alla sua domanda. Il riesame della storia è da fare (`DA-FARE.md`, voce 224). Qui niente aspetta un via.
+
 *Fermata 1 (28 dicembre 2026; rifatta la sera, dopo che Ale ha detto: «Saranno 24»). Nel gioco non è cambiata nessuna riga. Nasce dal giudizio di Ale sulla 1.4.92 (`PROPOSTA-INVERNO-DI-PROVA.md`, ultima sezione) e dalla sua richiesta: riesaminare tutto quello che sta fuori dalla regata, criticando anche le idee sue e le mie. Strumenti e bozze: `sperimentale/voce-224/`.*
 
 ## Il gioco come lo vedo, con 24 barche

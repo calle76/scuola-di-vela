@@ -6,7 +6,7 @@
 
 ## Dove siamo
 
-- **Carriera, voce 224 (28 dic): 24 barche, non 6 (Ale).** L'inverno di prova (1.4.92) non va. Disegno nuovo in sei pezzi: `PROPOSTA-VOCE-224.md`. **Aspetta il via al pezzo 1, «Rifai la partenza»;** poi la 218.
+- **Carriera, voce 224 (28 dic): riesame della STORIA da fare** (Ale: «Il FUORI è inteso come storia»). `PROPOSTA-VOCE-224.md` parla di schermate e misure: da parte, senza via. Saranno 24 barche. Poi la 218.
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). Collaudo corretto il 28 dic (`PROPOSTA-VOCE-223.md` §9). **1.4.91: colonna di destra a 260 px** (198).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (il velista, F252: senza tempo va bene; `PROPOSTA-VOCE-222.md` §22-29). (1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
@@ -17,7 +17,7 @@
 
 ## Cosa aspetta Ale
 
-- **Da decidere:** il via al pezzo 1 della 224.
+- **Da decidere:** niente, prima serve il riesame della storia.
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Velista:** domande C1-C6 (`DOMANDE-AL-VELISTA.md`).

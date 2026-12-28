@@ -4,7 +4,7 @@
 
 **Aggiornata il 27 dicembre 2026 (§1, §5, §6, §9, §10) con le decisioni nuove di Ale.** Le storie, l'inverno, il passato del Maestro e le proposte ancora aperte sono in `IDEE-CARRIERA-COACH.md`.
 
-**28 dicembre 2026: in acqua 24 barche, non 6 (Ale).** Dove questa pagina dice 6 barche, 18 iscritti o gruppi, **non vale più**: la §2 si rifà con la voce 221. Il disegno nuovo di quello che sta intorno alla regata è in `PROPOSTA-VOCE-224.md` e aspetta il via.
+**28 dicembre 2026: in acqua 24 barche, non 6 (Ale).** Dove questa pagina dice 6 barche, 18 iscritti o gruppi, **non vale più**: la §2 si rifà con la voce 221. Il riesame della storia è la voce 224, da fare.
 
 Accanto a ogni cosa:
 - **[deciso]**: l'ha deciso Ale;
