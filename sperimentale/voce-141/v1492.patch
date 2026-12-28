@@ -367,7 +367,7 @@ index 8245e9c..fa15dec 100644
      /* 1.3.50 (voce 74, docs/PROPOSTA-MARCATURA.md): chi ti marca nell'ultima regata, da MARCA_T s; dopo lo sponsor, che ha la precedenza se capitano insieme; riprova solo prima del via */
 diff --git a/tests/collaudo_inverno.py b/tests/collaudo_inverno.py
 new file mode 100644
-index 0000000..6966646
+index 0000000..bec9185
 --- /dev/null
 +++ b/tests/collaudo_inverno.py
 @@ -0,0 +1,251 @@
@@ -528,8 +528,8 @@ index 0000000..6966646
 +                ctx, pg = pagina(root, ""); pg.evaluate("s => { __seed(s); setModo('carriera'); __sv.fast(0); progress.nazionale = true; spDati().offerte = spOfferteDa([3]); progress.stagione = stNuova(null, 'naz'); saveProgress(); __sv.torApri(); }", S0 + j)
 +                x = [pg.inner_text("#torBody"), pg.evaluate(CORRI, S0 + 500 + j)]
 +                pg.evaluate("s => { __seed(s); const giu = { fin: 510, pp: 0 }; while (tor && !tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); while (stTappa(progress.stagione)){ tor = progress.torneo = torNuovo(progress.stagione); while (!tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); } tor = null; __sv.torApri(); }", S0 + 600)
-+                x.append(pg.inner_text("#torBody")); pg.evaluate("() => { tor = progress.torneo = torBozza; while (!tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); torMostra(''); }"); x.append(pg.inner_text("#torBody"))
-+                pg.evaluate("() => { tor = null; __sv.torApri(); stMostra('', true); }"); x.append(pg.inner_text("#torBody")); x.append(re.sub(r'"ver":"[^"]*"', "", str(pg.evaluate("() => MEMORIA.getItem(STORE)")))); f.append(x); ctx.close()
++                x.append(pg.inner_text("#torBody")); pg.evaluate("s => { __seed(s); tor = progress.torneo = torBozza; while (!tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); torMostra(''); }", S0 + 650); x.append(pg.inner_text("#torBody"))
++                pg.evaluate("s => { __seed(s); tor = null; __sv.torApri(); stBozza = null; stMostra('', true); }", S0 + 700); x.append(pg.inner_text("#torBody")); x.append(re.sub(r'"ver":"[^"]*"', "", str(pg.evaluate("() => MEMORIA.getItem(STORE)")))); f.append(x); ctx.close()
 +            g += f[0] == f[1]; t += "sponsor" in f[1][3] and "diario" not in f[1][5]
 +            if f[0] != f[1] and j == 0: print("   diversi i pezzi", [i for i in range(6) if f[0][i] != f[1][i]])
 +        f = []
