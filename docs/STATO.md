@@ -6,7 +6,7 @@
 
 ## Dove siamo
 
-- **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). **1.4.91: colonna di destra a 260 px** (198).
+- **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). Giro notturno del 28 dic rosso per un difetto del suo collaudo, corretto; conferma: 119 regate su 120 uguali, una al bordo della soglia (`PROPOSTA-VOCE-223.md` §9). **1.4.91: colonna di destra a 260 px** (198).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, nessun rimedio riuscito;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (il velista, F252: senza tempo va bene; `PROPOSTA-VOCE-222.md` §22-29). 1.4.83-87: rivali che virano e finiscono i giri con 2-3 nodi, equipaggio del Fiocco in virata, colpo della strambata più piccolo. Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
 - **1.4.88: tabelle dei rivali del Fiocco rifatte (219 §29).** 24 barche: contatti 146 → 139, ma boe sbagliate 9 → 15 e contatti prima del via 53 → 70 (nella 218); a 6 barche niente cambia. **ORA:** 3D (220, `sperimentale/altura-3d/`): mare liscio da Ale (58 fps); aspetto Lucio e Massimo. **Dopo:** carriera e Coach, decise il 27 dic (`IDEE-CARRIERA-COACH.md`): fatti diario (1.4.90) e inverno (1.4.92, `?prova`), ora la gioca Ale; previsione della frenata con `aiuto216`; ritardi (218), dall'oss. 204; tattica (217), stagioni (221). Le modifiche contro gli scontri si tengono. **Regate rilette il 27 dic:** oss. 210-212.

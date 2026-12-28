@@ -78,7 +78,7 @@ def conta(righe, boe_note=None):   # boe_note: le posizioni vere, se si conoscon
             if LARGA and not urto:
                 tD = next((z for z in range(k0, e + 1) if abs(b[z][2] - b[k0][2]) >= GIRO), 1e9); tP = next((z for z in range(k0, e + 1) if abs(a[z][2] - a[k0][2]) >= GIRO), 1e9)
                 if tD < 1e9 and tD < tP: tipo = "NETTO"   # = LARGO
-            out.append(dict(t=round(t, 1), P=p, D=D, tipo=tipo, boa=boa, giraD=round(giraD), giraP=round(giraP), minimo=round(q[0], 1), tmin=round(q[1] * DT, 1), twaP=round(a[k][5]), twaD=round(b[k][5])))
+            out.append(dict(t=round(t, 1), tc=round(tc, 1), P=p, D=D, tipo=tipo, boa=boa, giraD=round(giraD), giraP=round(giraP), minimo=round(q[0], 1), tmin=round(q[1] * DT, 1), twaP=round(a[k][5]), twaD=round(b[k][5])))
     return len(N), out, float(tmax), boe
 
 def uno_file(f):

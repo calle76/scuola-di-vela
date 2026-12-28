@@ -95,3 +95,9 @@ Rosso in Chromium nel giro notturno 52261534210: R1, 3 regate su 20 diverse dall
 | 7303, Gialla | cede a un'altra barca (Bassi): il gioco tace apposta | dalla traccia non si vede; ora si legge a chi cede e il caso si dichiara «non contato» |
 
 **I due esoneri sono cambiati dopo aver visto i risultati.** Conferma su 120 regate mai guardate, semi 7600-7719, Chromium. **Criterio scritto prima:** gli incroci del gioco e quelli dello strumento sono tutti gli stessi; con meno di 5 incroci si scrive «prova debole»; ogni caso diverso si guarda uno per uno.
+
+**Esito (28 dicembre 2026).** Collaudo intero: 47 controlli su 47 in Chromium e Firefox (giro 52312897415). **La conferma sulle 120 regate non passa il criterio** (giro 52312903324): 119 uguali, una no. In più, **prova debole:** un solo incrocio del gioco in 120 regate.
+
+- **Seme 7700, Grigia a 30,4 s:** il gioco conta la svolta del rivale da 28,2 s e trova 10°, che è la soglia; lo strumento parte 0,2-0,4 s dopo e trova 8°. Differenza di campionamento sul bordo, non di regola: il rivale stava davvero cedendo al giocatore, che aveva torto. **Nessuna soglia ritoccata;** resta una differenza nota.
+- Altri 2 casi non contati perché il rivale cedeva a un'altra barca (gioco e strumento concordi nel non dare protesta).
+- **Registrazioni vere** dei tre giorni con casi (17 nov, 21 e 27 dic, 9 regate): 0, 1 e 1 incroci, tutti comuni. Le altre registrazioni non sono state rilette.
