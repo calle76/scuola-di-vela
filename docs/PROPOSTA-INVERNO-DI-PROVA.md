@@ -88,3 +88,14 @@ Due versioni piccole, fatte (1.4.90 e 1.4.92). Ora gioca Ale.
 - **I rivali nazionali sono forti:** se Ale resta fuori dai primi 6 non corre la finale e la 15 non nasce. La 3 può nascere lo stesso. Se non nasce nessuna delle due, la prova dell'inverno è vuota: si dice, e si gioca un'altra stagione.
 - **Codice che forse si rifà:** la stagione vera avrà un'altra forma. Diario, riquadro e storie sono scritti per non dipendere dal numero di tappe.
 - **Due chat sugli stessi file:** si parte solo a versione 1.4.89 chiusa e file puliti.
+
+## Giudizio di Ale sulla 1.4.92 (28 dicembre 2026)
+
+Ale ha cominciato la stagione corta ritirandosi dalle regate, non l'ha finita; le due storie le ha viste in fotografia (stagione inventata). Parole sue:
+
+- «Mi sembra di dover giocare troppo per vedere una scritta.»
+- «Non capisco se è solo nella prima stagione che non appare nulla durante le gare.» Nella prima stagione c'è solo la riga dopo un contatto, in fondo alla valutazione del Coach (rotta ottimale): facile non vederla.
+- «Ci sarebbero le domande e i passaggi di regata da rifare, oggi non ci sono.» Sono nel disegno (`IDEE-CARRIERA-COACH.md` §5, «Manovra o domanda») e non nel gioco: la prova è partita dall'inverno.
+- «Non capisco che senso abbia come obiettivo non scontrarsi con un altro.» Evitare i contatti è già una regola, e l'obiettivo non cambia niente.
+
+**Direzione proposta da Claude, senza ancora il via di Ale:** il Maestro parla dopo le tappe già dalla prima stagione, con una domanda o un passaggio da rifare preso dalla regata appena corsa (al massimo uno per tappa); l'obiettivo sul rivale diventa arrivargli davanti. La proposta va scritta prima del codice.
