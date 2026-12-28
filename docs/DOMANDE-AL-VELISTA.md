@@ -226,7 +226,19 @@ Portate da Ale: due righe scritte e un vocale trascritto che le spiega. **Una fo
 
 **Da non tirare troppo:** «non risponde» è detto della straorza già partita, non di ogni strambata a vela aperta. Il 420 è la barca nominata più vicina al nostro Fiocco; una deriva con la sola randa non è nominata.
 
-## Domande nuove del 27 dicembre 2026, da fare (voce 222 §25, la farfalla)
+## Domande nuove del 27 dicembre 2026 (voce 222 §25, la farfalla): risposta il 28, qui sotto
 
 - **G1.** Su una deriva a due col vento in poppa, quanti secondi ci vogliono per mettere il fiocco a farfalla? Si usa l'asta o lo tiene il prodiere a mano? Intanto la barca rallenta?
 - **G2.** Strambando a farfalla: si sposta prima il fiocco e poi passa la randa, oppure si stramba, si raddrizza la barca e si rimette il fiocco? Per quanti secondi il fiocco non tira? (Nel gioco oggi cambiano lato tutti e due nello stesso istante.)
+
+## Risposte del 28 dicembre 2026 (F252), domande G1-G2
+
+Portate da Ale, parole sue: «Farfalla non richiede molto. Direi che senza tempo va bene. Non serve per strambare. Si va a fil di ruota». **Una fonte, non un verdetto.** Il gioco non è cambiato.
+
+| Domanda | Risposta, in breve | Il gioco | Confronto |
+|---|---|---|---|
+| G1. Quanto ci vuole a metterla? | Non richiede molto; senza tempo va bene | Si mette in un istante | **Concorda** |
+| G2. Strambando a farfalla | «Non serve per strambare» | Randa e fiocco cambiano lato nello stesso istante | **Non decide:** non dice in che ordine si spostano. Può voler dire che per strambare la farfalla non occorre: lettura nostra |
+| Quando si usa | A fil di ruota, cioè col vento dritto da dietro | Oltre 150° di vento apparente, si chiude sotto 145 | Il verso concorda; nessun angolo in gradi |
+
+**Non detto:** se si usa l'asta, se intanto la barca rallenta, per quanti secondi il fiocco non tira.

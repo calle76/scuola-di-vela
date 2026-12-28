@@ -883,3 +883,10 @@ Otto varianti (J e V, T 1, 1,5, 2 e 2,5 s), 12,2 e 13,2 nodi, tre barre.
 - **Verdetto della riga 1 del §23:** resta «dubbio», ma non più «verso chiaro».
 
 **Revisione dell'esito (27 dicembre 2026, agente a contesto pulito):** numeri rifatti con un banco suo (32 caselle su 32), regola finale applicata giusta. Quattro frasi erano dette troppo forte: corrette qui sopra.
+
+## 29. La farfalla: risposta del velista (F252, 28 dicembre 2026), gioco non toccato
+
+- **Metterla in un istante va bene:** resta com'è. Il «difetto possibile» del §25 bis è chiuso.
+- **Strambarla** resta «dubbio»: la risposta («non serve per strambare») non dice se si sposta prima il fiocco o la randa. Non si aggiunge un tempo: nessuna fonte dà i secondi, e nella mappa strambare a farfalla costa quanto strambare senza (W8).
+- **A fil di ruota:** il verso è quello del gioco (oltre 150° apparenti). I gradi restano ipotesi nostra.
+- Restano aperti i due punti che la risposta non tocca: quanto si guadagna col vento forte e col vento debole (§25 bis).
