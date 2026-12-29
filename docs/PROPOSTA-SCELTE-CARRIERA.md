@@ -76,6 +76,31 @@
 
 *Esempio.* Al primo anno la Corderia scopre la sfida con la Cartiera. Al terzo: «La Corderia è rimasta senza timoniere per la beneficenza. Oppure usciamo a provare il campo.» Se vai, l'anno dopo può arrivare: «La Corderia ti rivuole. Dicono che alla beneficenza c'eri solo tu.»
 
+## 1 quinquies. Non sempre un avvenimento: il Coach ti ha guardato
+
+**Ale, 29 dicembre:** il Coach vede che perdi sempre al giro di boa, o in partenza, e ti fa fare una prova. Prima della regata, non dopo, «se no sembra sempre di dover scegliere un avvenimento».
+
+**Prima di una regata può esserci** [proposta di Claude: mai due volte di fila lo stesso tipo]:
+
+| Tipo | Esempio | Da dove viene |
+| --- | --- | --- |
+| **Avvenimento** | la sfida della Cartiera | la storia |
+| **Il Coach ti ha guardato** | «Nelle ultime tre regate sei partito tardi. La proviamo?» | i tuoi numeri veri |
+| **Niente** | si corre e basta | serve anche il silenzio |
+
+| Dove perdi | Cosa ti fa fare (già nel gioco) | Il numero c'è già? |
+| --- | --- | --- |
+| partenza tardi | esercizio della lezione 18, la partenza da solo | sì, nel diario (secondi alla linea) |
+| fuori linea in anticipo | esercizio della lezione 19, fermo dietro la linea | sì, nel diario |
+| penalità e contatti | prova 6, i giri di penalità | sì, nel diario |
+| giro di boa | prova 4, «Il giro di boa» | **no:** va registrato |
+| bolina, raffiche | prove 3 e 5 | **no:** va registrato |
+
+- **«Sempre» deve essere vero:** il Coach parla solo dopo almeno tre regate con lo stesso difetto. Alla prima regata guarda le medaglie della Scuola: la prova più lontana dall'oro.
+- **L'effetto è il più vero di tutti:** impari. Non è automatico, e il gioco non regala niente. Se poi la cosa va meglio, il Coach lo dice coi numeri, regate dopo.
+- **Si può rifiutare:** «Corro e basta». Nessuno se la prende.
+- «Rifai la partenza» (`PROPOSTA-VOCE-224.md`) era la stessa idea dopo la regata: resta da parte.
+
 ## 2. Le scelte
 
 *Per chi costruisce il gioco: chi gioca non vede né «Se riesce» né «Il prezzo». Dove la tabella dice cosa succede, si legge «può succedere» (§1 bis).*
@@ -112,8 +137,8 @@
 
 | Quando | Cosa succede |
 | --- | --- |
-| **Minuto 0** | **Scelta 1.** «La Corderia ha una barca nuova e vuole vedere se vali: oro nel giro di boa. Oppure usciamo a provare il campo.» |
-| **5** | **Regata 1**, 24 barche. Se hai provato il campo sai il lato |
+| **Minuto 0** | **Il Coach ti ha guardato** (dalle medaglie della Scuola): «Il giro di boa è la prova dove sei più lontano dall'oro. La rifacciamo?» Oppure: corro e basta |
+| **5** | **Regata 1**, 24 barche. Come ogni regata |
 | **20** | **Scelta 2.** «La Cartiera ti ha visto. Ti sfida: inseguimento contro il loro migliore.» Oppure provi il campo per la regata 2 |
 | **25** | **Regata 2** |
 | **40** | **Il finale dipende da te** (sotto) |
@@ -124,6 +149,8 @@
 | Hai accettato la sfida e l'hai vinta | la Cartiera può darti **una regata col Fiocco**. E se la Corderia non ha saputo niente, e sei il primo dei suoi, hai **tutte e due** |
 | Hai accettato e la Corderia l'ha saputo | può mandare un altro alla regata dei migliori, oppure tenerti perché le servi |
 | Hai accettato e hai perso | niente barca nuova, e il rischio resta |
+
+La barca nuova del tuo sponsor (oro nel giro di boa) e la beneficenza restano per la stagione: in due regate non ci stanno.
 
 **Come si legge** (testi da provare):
 
