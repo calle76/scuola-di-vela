@@ -12,7 +12,7 @@
 | «La gara di beneficenza è una scusa come un'altra per avere un effetto successivo» | la storia è **la scusa**; quello che conta è cosa fai e cosa succede dopo. La beneficenza rientra |
 | «Una prova presa dalla scuola: prendi l'oro nella prova della boa» | le scelte **si giocano**: il risultato lo decide una prova che il gioco ha già, non il bottone |
 | «Alla regata dei migliori non rinuncio a nulla» | un invito **meritato** è un premio e non costa. Il prezzo sta nelle scelte, non nei premi |
-| «Il tuo sponsor forse non ne è felice» | la moneta che mancava: **con chi stai.** Si guadagna da uno e si perde dall'altro |
+| «Il tuo sponsor forse non ne è felice» | (in Deriva è il tuo circolo) la moneta che mancava: **con chi stai.** Si guadagna da uno e si perde dall'altro |
 | «Sarebbe bello introdurre l'inseguimento» | formato nuovo: §3 |
 | «È un rischio. Come tutte le scelte che non hanno mai un effetto automatico» | **nessun effetto automatico:** ogni scelta apre un rischio o un'occasione, §1 bis |
 | «Eliminerei anche cosa può succedere. Lo scriverei dopo quando arriva l'effetto» | **prima della scelta non si anticipa niente:** né sul bottone né dal Maestro. L'effetto si racconta quando arriva |
@@ -21,7 +21,7 @@
 
 **Occasione → cosa fai in acqua → effetto subito → effetto dopo.**
 
-1. **Occasione:** lo sponsor, un concorrente, il circolo, il Maestro. È la scusa, due righe.
+1. **Occasione:** il tuo circolo, un altro circolo, il Maestro; più in alto le squadre e gli sponsor (§1 sexies). È la scusa, due righe.
 2. **Cosa fai:** una prova della Scuola con la medaglia, una regata corta, un inseguimento. **Due tentativi** [ipotesi: con uno l'oro è duro; Ale il 10 dicembre fece 291 s nella prova 5, l'oro è entro 285].
 3. **Effetto subito:** nella regata che viene.
 4. **Effetto dopo:** una porta che si apre o si chiude. Il bottone dice solo cosa fai. Quello che ne viene si legge quando arriva.
@@ -33,23 +33,23 @@
 **Prima si sceglie, dopo si scopre.** Sul bottone c'è solo cosa fai («Accetto la sfida», e sotto «Inseguimento contro il loro migliore»). Niente prezzo, niente «può succedere», niente avviso del Maestro. La tabella qui sotto è per chi costruisce il gioco: chi gioca non la vede. Per non farne un tiro di dadi [proposta di Claude]:
 
 1. **Quello che fai sposta il rischio.** Il caso decide, ma tu lo carichi: come vai nella prova, chi c'era, quante volte l'hai già fatto.
-2. **Quando l'effetto arriva, si legge da cosa viene:** «La Corderia ha saputo della sfida con la Cartiera». Così la volta dopo sai che scegli davvero.
+2. **Quando l'effetto arriva, si legge da cosa viene:** «Il Faro ha saputo della sfida col Molo». Così la volta dopo sai che scegli davvero.
 3. **Se non succede niente, il gioco tace.** Può succedere più avanti.
 4. **Si decide una volta sola e si salva:** ricaricare la pagina non cambia l'esito.
 5. Il caso sta nel mondo, **mai in regata** (già deciso, 13 dicembre).
 
 | Scelta | Cosa può succedere | Cosa sposta il rischio |
 | --- | --- | --- |
-| **Accetti la sfida del concorrente** | il tuo sponsor lo scopre, subito, dopo o mai. Se lo scopre può mandare un altro alla regata dei migliori, chiuderti la porta, oppure tenerti stretto e offrirti di più | vincere fa parlare; più sfide, più voci. Se sei il primo dei suoi gli conviene perdonarti |
+| **Accetti la sfida dell'altro circolo** | il tuo circolo lo scopre, subito, dopo o mai. Se lo scopre può mandare un altro alla regata dei migliori, chiuderti la porta, oppure tenerti stretto e darti di più | vincere fa parlare; più sfide, più voci. Se sei il primo dei suoi gli conviene perdonarti |
 | **Vinci l'inseguimento** | la barca nuova te la danno, oppure ti chiedono un'altra prova, oppure volevano solo studiarti | di quanto vinci; come vai in classifica |
-| **L'oro nel giro di boa** | lo sponsor punta su di te, o su un altro dei suoi che va forte | oro, argento o niente; il posto in classifica |
+| **L'oro nel giro di boa** | il circolo punta su di te, o su un altro dei suoi che va forte | oro, argento o niente; il posto in classifica |
 | **Provi il campo** | il Maestro ti dice il lato, ma può sbagliarsi: «credo che giri a destra» | meglio vai nella prova, più è sicuro |
 | **Beneficenza** | ti nota qualcuno, o nessuno. L'offerta può arrivare molto dopo | come arrivi; chi c'era |
 | **Parli col rivale dei contatti** | si chiude, oppure la prende peggio | di chi era la colpa |
 | **Protesti** | se hai torto, squalifica (questo lo decide la regola, non il caso); se hai ragione può legarsela al dito | quante volte l'hai già protestato |
 | **«Vai» o «resta»** al più forte | ti ascolta, oppure fa di testa sua | quanto vi rispettate: contatti, proteste |
 
-**La regata dei migliori non è una scelta ma un premio:** se sei il primo dei suoi e lo sponsor non ha niente contro di te, ci vai.
+**La regata dei migliori non è una scelta ma un premio:** se sei il primo del tuo circolo e il circolo non ha niente contro di te, ci vai.
 
 ## 1 ter. Cosa si dimentica e cosa no
 
@@ -61,7 +61,7 @@
 | **Resta** (tutte le stagioni, anche da una carriera all'altra) | aver corso per il concorrente di nascosto, se si scopre; la parola data e non mantenuta | essere rimasto quando ti volevano altrove; il giovane a cui hai fatto vedere come si fa |
 
 - **Una cosa piccola ripetuta diventa grande:** un contatto si dimentica, tre con la stessa persona no.
-- **Chi se lo ricorda è una persona o uno sponsor,** non «il gioco»: torna solo quando lo rincontri.
+- **Chi se lo ricorda è una persona, un circolo o uno sponsor,** non «il gioco»: torna solo quando lo rincontri.
 - **Lasciare una stagione a metà** resta com'è deciso: pesa per circa due anni (`CARRIERA.md` §4).
 
 ## 1 quater. Rimediare, senza saperlo
@@ -69,12 +69,12 @@
 **Ale, 29 dicembre:** «Bello rimediare ma senza saperlo. Lo devi saper cogliere.»
 
 - **L'occasione di rimediare arriva travestita da scelta qualunque.** Il Maestro non dice che è un'occasione, né prima né se la perdi.
-- **L'unico indizio è il nome:** chi si ricorda cosa ha fatto alla Corderia capisce perché quella proposta conta.
-- **Chi non si ricorda può guardare il diario** (c'è già nella prova, dalla 1.4.90): ci si scrivono i fatti, «Stagione 1: sfida con la Cartiera», senza commenti [proposta di Claude].
+- **L'unico indizio è il nome:** chi si ricorda cosa ha fatto al Faro capisce perché quella proposta conta.
+- **Chi non si ricorda può guardare il diario** (c'è già nella prova, dalla 1.4.90): ci si scrivono i fatti, «Stagione 1: sfida col Molo», senza commenti [proposta di Claude].
 - **Anche rimediare è un rischio:** può bastare, può non bastare. Se basta, lo si legge quando arriva l'effetto.
 - **Di solito costa,** come le altre: per rimediare lasci l'altra cosa, che sembra più bella.
 
-*Esempio.* Al primo anno la Corderia scopre la sfida con la Cartiera. Al terzo: «La Corderia è rimasta senza timoniere per la beneficenza. Oppure usciamo a provare il campo.» Se vai, l'anno dopo può arrivare: «La Corderia ti rivuole. Dicono che alla beneficenza c'eri solo tu.»
+*Esempio.* Al primo anno il Faro scopre la sfida col Molo. Al terzo: «Il Faro è rimasto senza timoniere per la beneficenza. Oppure usciamo a provare il campo.» Se vai, l'anno dopo può arrivare: «Il Faro ti rivuole. Dicono che alla beneficenza c'eri solo tu.»
 
 ## 1 quinquies. Non sempre un avvenimento: il Coach ti ha guardato
 
@@ -84,7 +84,7 @@
 
 | Tipo | Esempio | Da dove viene |
 | --- | --- | --- |
-| **Avvenimento** | la sfida della Cartiera | la storia |
+| **Avvenimento** | la sfida del Molo | la storia |
 | **Il Coach ti ha guardato** | «Nelle ultime tre regate sei partito tardi. La proviamo?» | i tuoi numeri veri |
 | **Niente** | si corre e basta | serve anche il silenzio |
 
@@ -101,6 +101,18 @@
 - **Si può rifiutare:** «Corro e basta». Nessuno se la prende.
 - «Rifai la partenza» (`PROPOSTA-VOCE-224.md`) era la stessa idea dopo la regata: resta da parte.
 
+## 1 sexies. Chi ti vuole, barca per barca
+
+**Ale, 29 dicembre:** gli sponsor arrivano solo con la terza barca, quindi tardi nella prima carriera. Prima ci sono i circoli che ti possono volere. Nella seconda carriera ti porti il curriculum, e le offerte arrivano subito. *Nella stesura di prima gli sponsor erano in Deriva: errore di Claude, `CARRIERA.md` §3 diceva già di no.*
+
+| Barca | Chi ti vuole | Cosa ti offre |
+| --- | --- | --- |
+| **Deriva** | i circoli: il tuo e gli altri | la regata dei migliori, un posto sul loro Fiocco |
+| **Fiocco** | circoli, squadre, timonieri che cercano il compagno | un posto fisso. **Degli sponsor si comincia a parlare:** qualcuno ti guarda |
+| **Terza barca** (Gennaker) | gli sponsor | la barca nuova, l'obiettivo alto |
+
+**Dalla seconda carriera** gli stessi incontri arrivano prima, secondo il curriculum: chi si ricorda di te si fa vivo subito, nel bene e nel male (§1 ter). Le dinamiche restano uguali: cambia solo chi chiama e quanto c'è in gioco.
+
 ## 2. Le scelte
 
 *Per chi costruisce il gioco: chi gioca non vede né «Se riesce» né «Il prezzo». Dove la tabella dice cosa succede, si legge «può succedere» (§1 bis).*
@@ -108,18 +120,18 @@
 | Occasione | Cosa fai (già nel gioco, salvo dove è scritto) | Se riesce | Il prezzo |
 | --- | --- | --- | --- |
 | **Provare il campo** col Maestro | prova 3, «Risalire il vento» | sai da che lato conviene andare nella regata che viene | non fai l'altra cosa |
-| **La barca nuova dello sponsor** | prova 4, «Il giro di boa»: oro | lo sponsor punta su di te: alla regata dei migliori manda te anche se sei il secondo dei suoi | non provi il campo |
-| **Il concorrente ti sfida** | **inseguimento** contro il suo uomo migliore (nuovo) | un posto sulla sua barca nuova: una regata col Fiocco | **rischi** che il tuo sponsor lo scopra, anche se perdi |
-| **La regata dei migliori** | regata con i primi di ogni sponsor | un trofeo, e l'anno dopo offerte migliori | **nessuno:** te la sei guadagnata |
+| **La barca nuova** (del circolo; più in alto, dello sponsor) | prova 4, «Il giro di boa»: oro | puntano su di te: alla regata dei migliori mandano te anche se sei il secondo dei suoi | non provi il campo |
+| **Un altro circolo ti vuole** e ti sfida | **inseguimento** contro il loro migliore (nuovo) | un posto sul loro Fiocco: una regata | **rischi** che il tuo circolo lo scopra, anche se perdi |
+| **La regata dei migliori** | regata con i primi di ogni circolo | un trofeo, e l'anno dopo offerte migliori | **nessuno:** te la sei guadagnata |
 | **Beneficenza** del circolo | la regata corta della Scuola, 3 rivali | chi c'era si ricorda di te: più avanti arriva la sua offerta (concorrente, circolo o Fiocco) | non provi il campo |
 | **Vento forte** per un velaio | prova 5, «Percorso nelle raffiche», senza errori | se ti si rompe qualcosa, ripara lui [vale solo se Ale vuole le rotture] | non provi il campo |
 | **Il rivale dei contatti** ti cerca | gli parli, oppure no | con lui è chiusa | se no, quando siete vicini in classifica marca te |
 | **Protestare** (tasti P e G) | in regata, dopo un contatto | se hai ragione è penalizzato | se hai torto, squalifica; e lui ce l'ha con te |
 | **Va o resta** (inverno) | il più forte ha un'offerta dal Fiocco e chiede cosa ne pensi | «vai»: l'anno dopo non c'è, lo ritrovi lassù | «resta»: è ancora qui, più forte |
 
-**Cosa si riusa:** gli sponsor coi nomi inventati e il rivale che corre per il concorrente (`SP_NOMI`, `spConcorrente`: oggi solo nella versione pubblica), le prove con le medaglie, la regata corta della Scuola, l'allenamento col Fiocco, la marcatura, la protesta.
+**Cosa si riusa:** l'idea del rivale che corre per il concorrente (`spConcorrente`, oggi per gli sponsor della versione pubblica), le prove con le medaglie, la regata corta della Scuola, l'allenamento col Fiocco, la marcatura, la protesta.
 
-**Memoria:** ogni sponsor e ogni rivale ricorda cosa hai fatto con lui, e se passa o resta (§1 ter).
+**Memoria:** ogni circolo, squadra, sponsor e rivale ricorda cosa hai fatto con lui, e se passa o resta (§1 ter).
 
 ## 3. L'inseguimento
 
@@ -133,37 +145,37 @@
 
 ## 4. La tappa di prova
 
-*Nomi inventati, quelli che il gioco ha già. Corri per la Corderia del Faro Vecchio; il concorrente è la Cartiera di Valle Ventosa. 24 barche: 6 sponsor, 4 barche ciascuno.*
+*Nomi provvisori, da controllare che non siano di circoli veri: corri per il Circolo del Faro, il tuo; l'altro è il Circolo del Molo. 24 barche: 6 circoli, 4 barche ciascuno [ipotesi].*
 
 | Quando | Cosa succede |
 | --- | --- |
 | **Minuto 0** | **Il Coach ti ha guardato** (dalle medaglie della Scuola): «Il giro di boa è la prova dove sei più lontano dall'oro. La rifacciamo?» Oppure: corro e basta |
 | **5** | **Regata 1**, 24 barche. Come ogni regata |
-| **20** | **Scelta 2.** «La Cartiera ti ha visto. Ti sfida: inseguimento contro il loro migliore.» Oppure provi il campo per la regata 2 |
+| **20** | **Scelta 2.** «Il Molo ti ha visto. Ti sfida: inseguimento contro il loro migliore.» Oppure provi il campo per la regata 2 |
 | **25** | **Regata 2** |
 | **40** | **Il finale dipende da te** (sotto) |
 
 | Cosa hai fatto | Cosa può succedere |
 | --- | --- |
-| Sei rimasto con la Corderia e sei il primo dei suoi quattro | **la regata dei migliori:** 6 barche, il primo di ogni sponsor |
-| Hai accettato la sfida e l'hai vinta | la Cartiera può darti **una regata col Fiocco**. E se la Corderia non ha saputo niente, e sei il primo dei suoi, hai **tutte e due** |
-| Hai accettato e la Corderia l'ha saputo | può mandare un altro alla regata dei migliori, oppure tenerti perché le servi |
+| Sei rimasto con il Faro e sei il primo dei suoi quattro | **la regata dei migliori:** 6 barche, il primo di ogni circolo |
+| Hai accettato la sfida e l'hai vinta | il Molo può darti **una regata col Fiocco**. E se il Faro non ha saputo niente, e sei il primo dei suoi, hai **tutte e due** |
+| Hai accettato e il Faro l'ha saputo | può mandare un altro alla regata dei migliori, oppure tenerti perché le servi |
 | Hai accettato e hai perso | niente barca nuova, e il rischio resta |
 
-La barca nuova del tuo sponsor (oro nel giro di boa) e la beneficenza restano per la stagione: in due regate non ci stanno.
+La barca nuova del circolo (oro nel giro di boa) e la beneficenza restano per la stagione: in due regate non ci stanno.
 
 **Come si legge** (testi da provare):
 
-> **Maestro:** «La Cartiera ti ha visto in regata. Ti sfida: tu contro il loro migliore. Oppure usciamo a provare il campo.»
+> **Maestro:** «Il Molo ti ha visto in regata. Ti sfida: tu contro il loro migliore. Oppure usciamo a provare il campo.»
 
 | Bottone | Sotto il bottone |
 | --- | --- |
 | **Accetto la sfida** | Inseguimento, due barche. |
 | **Provo il campo** | Risalire il vento, col Maestro. |
 
-*Più tardi, se arriva:* «La Corderia ha saputo della sfida con la Cartiera. Alla regata dei migliori manda Tosi.» Oppure: «La Corderia ha saputo della sfida. Non vuole perderti: alla regata dei migliori ci vai tu.» Oppure niente.
+*Più tardi, se arriva:* «Il Faro ha saputo della sfida col Molo. Alla regata dei migliori manda Tosi.» Oppure: «Il Faro ha saputo della sfida. Non vuole perderti: alla regata dei migliori ci vai tu.» Oppure niente.
 
-**Perché non è banale:** chi è andato male nella regata 1 ha poco da perdere; chi è primo dei suoi rischia di più, ma è anche quello che lo sponsor ha più motivi di perdonare.
+**Perché non è banale:** chi è andato male nella regata 1 ha poco da perdere; chi è primo dei suoi rischia di più, ma è anche quello che il circolo ha più motivi di perdonare.
 
 **Correzione mia:** avevo scritto «mezz'ora» per due regate. Col percorso di oggi, due giri, il pilota ha impiegato 22 minuti per una sola. **La tappa di prova usa un giro:** in tutto circa 40 minuti, più il finale [stima, da misurare].
 
@@ -198,7 +210,8 @@ Le tre idee di Ale (22, 23, 24), che nella prima stesura toglievo o rimandavo, s
 
 ## 7. Cosa non so
 
-- **Se una barca con lo sponsor e una squadra di 4 sia credibile in Deriva.** `CARRIERA.md` metteva gli sponsor solo sul Gennaker (14 dic). La richiesta di Ale di oggi li riporta in Deriva: da confermare quando si fa la stagione.
+- **24 barche divise in 6 circoli da 4** è un'ipotesi: i nomi dei circoli non ci sono e vanno cercati uno per uno, come fatto per gli sponsor.
+- **La versione pubblica ha ancora gli sponsor in Deriva:** nella prova non ci sono (dalla 1.4.92); si tolgono con la voce 221.
 - **Marcatura:** oggi si vede poco (annunciata in 5 regate su 42, vista in 2). Nella tappa di prova non serve; si misura prima di mettere «Il rivale dei contatti».
 - **Marcare è lecito** solo se serve alla propria classifica in quella manifestazione (Caso 78). Se una stagione valga come una manifestazione sola non è verificato.
 - **A 24 barche** restano aperti i ritardi e i contatti alla partenza (voce 218).
