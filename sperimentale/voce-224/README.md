@@ -28,6 +28,6 @@ Si lanciano dalla radice del progetto, uno per volta e col freno: `.venv-collaud
 | File | Cosa fa | Esito |
 | --- | --- | --- |
 | `misura_sfida.py` | S7: la sfida a inseguimento, pilota con la guida degli esperti | due barche uguali: 8, 6 e 5 vinte su 40 con 5, 12 e 20 m di vantaggio (semi 224001-224040). Rivale più lento, prima delle correzioni della revisione: 5, 7, 12 su 24 con 3, 6, 9 gradi (224001-224024); 9 gradi su semi nuovi 38 su 97 (224101-224200, letta prima della fine). Dopo: 13 e 16 su 24 con 9 e 11 gradi. **Scelti 20 m e 10 gradi: 51 su 100 (224301-224400)** |
-| `misura_tappa.py` | S8: quante volte il pilota è primo dei suoi quattro, due regate a 24 barche per intero | si lancia su GitHub, circa 8 minuti di calcolo a tappa |
+| `misura_tappa.py` | S8: quante volte il pilota è primo dei suoi quattro, due regate a 24 barche per intero | **12 su 100, sotto il 15-50% atteso** (pilota principiante, semi 224501-224600, giro GitHub 52481107518); posto mediano nella tappa 15°, fra i primi dieci 23 volte; regata mediana 12,3 minuti; 1 regata su 200 non finita |
 
 Una tappa navigata per intero (seme 5, ramo della sfida, regate finali comprese): 19° e 13° su 24, sfida persa per 11 s, nessun errore di pagina.

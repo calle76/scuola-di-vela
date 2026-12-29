@@ -192,7 +192,7 @@ La barca nuova del circolo (oro nel giro di boa) e la beneficenza restano per la
 | S5 | nessuna scelta ovvia | lo stesso bottone al massimo il 75%, almeno 12 scelte di chi gioca | giocando |
 | S6 | senza `?prova` il gioco è identico | al bit | nella tappa |
 | S7 | inseguimento giusto | il pilota con la guida degli esperti vince fra il 40 e il 60%, 100 sfide | **passa: 51 su 100**, 20 m di vantaggio e rivale 10° più largo, semi 224301-224400 (`misura_sfida.py`) |
-| S8 | quante volte il pilota è primo dei suoi quattro | fra il 15 e il 50%, 100 tappe | **`misura_tappa.py`**, su GitHub |
+| S8 | quante volte il pilota è primo dei suoi quattro | fra il 15 e il 50%, 100 tappe | **non passa: 12 su 100**, semi 224501-224600 (`misura_tappa.py`, giro 52481107518). È il pilota principiante, a metà flotta: posto mediano 15° su 24. La soglia resta; si decide dopo che Ale ha giocato la tappa |
 
 S4 cambia in una cosa rispetto alla prima stesura: il percorso è a un giro, quello della tappa. La soglia è la stessa. Se una misura non passa si cambia l'effetto, non la soglia.
 
