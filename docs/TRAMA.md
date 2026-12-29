@@ -86,7 +86,7 @@
 ### Il rivale dei contatti (3)
 - **Dove e quando:** **stagione**, in inverno, se ti sei toccato con qualcuno. **Come:** chiarisci (obiettivo: nessun contatto con quella persona) o lasci stare.
 - **Cosa ne viene oggi: solo una frase** a fine stagione dopo. In acqua non cambia niente.
-- ⚪ **Riscritta:** se non ne parli, quando siete vicini in classifica marca te. Se ci parli, si chiude oppure la prende peggio.
+- ⚪ **Riscritta:** se non ne parli, racconta in giro la sua versione. Se ci parli, si chiude oppure la prende peggio.
 
 ### Per un punto (15)
 - **Dove e quando:** **stagione**, in inverno, se arrivi 2° o 3° in finale. **Come:** scegli l'obiettivo, il titolo oppure meno penalità.
@@ -160,7 +160,20 @@ Una cosa piccola ripetuta diventa grande: un contatto si dimentica, tre con la s
 - ⚪ Coach, campo e sfida possono tornare; alcune storie nascono solo per chi ha già un passato (proposte di Claude).
 - ⚪ Le storie si legano alla barca e al momento (inizio, metà, fine stagione, inverno), non al numero della stagione (proposta di Claude).
 
-**Le dichiarazioni ai giornalisti** ⚪ (idea di Ale, 29 dicembre): prima i giornali locali, poi quelli più importanti. Proposta di Claude: Deriva giornale locale, Fiocco rivista di vela, terza barca televisione; parli o stai zitto, e quella frase può tornare fuori (mai con un rivale che in acqua ce l'ha con te). La promessa pubblica (27) sarebbe la prima della serie.
+**La parola data** 🔵 (Ale, 29 dicembre: un meccanismo che torni più volte, come i contratti delle barche). Qualcuno ti chiede di impegnarti su una cosa da fare in regata; tu dici sì o no.
+
+| Chi | Cosa prometti |
+| --- | --- |
+| il giornalista: giornale locale in Deriva, rivista sul Fiocco, televisione sulla terza barca | un piazzamento, poco sopra la tua media |
+| il rivale di sempre | gli arrivi davanti (la cena è una di queste); lui corre come sempre |
+| il circolo | nessuna penalità in tutta la tappa |
+| il compagno | due regate buone su due: non mollare dopo la prima |
+| il Maestro | parti bene in tutte e due le regate |
+| lo sponsor, solo terza barca | fra i primi tre in finale |
+
+- Mantieni: la gente si fida, e ti chiede di più. Manchi: te lo ricordano, e per un po' ti cercano meno; si rimedia mantenendo la prossima. No: quella persona può chiedere a un altro.
+- Al massimo una a stagione, mai due volte di fila la stessa persona. Può tornare anche da una carriera all'altra.
+- **Dove finisce:** alla regata di saluto. Chi viene sul molo dipende dalle parole mantenute: i titoli dicono quanto hai vinto, il molo chi sei stato. Nel curriculum sta nell'Affidabilità.
 
 **Da parte** (Ale, 29 dicembre): la regata con barche diverse insieme; le squadre miste.
 
@@ -182,5 +195,5 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 7. ~~Quasi un seguito su dieci parla di chi non c'è più.~~ **Deciso il 29 dicembre: regola 11 del §1.** Nello strumento i casi passano da 9 su 100 a zero. Nel gioco si applica quando arriva la prima scelta di questo tipo: oggi non ce ne sono.
 8. **Coach, campo e sfida sono 40-52 proposte su 100** e si ripetono; sul Gennaker le storie sono poche. Senza ripeterle, la terza carriera ne ha 2-3 invece di una decina: ne servono circa quindici nuove per il Fiocco e la terza barca (`ESITO.md`).
 9. **Il no non ha mai un seguito in 13 scelte su 34,** contro la regola 4. Il titolo e la stagione nera non ne hanno nemmeno col sì.
-9 bis. **Tre scelte vanno contro la regola 12** (errore di Claude): le lamentele, il testimone e il rivale dei contatti fanno marcare il giocatore per rancore. Da riscrivere, nell'elenco e nello strumento; nel gioco oggi il rivale dei contatti lascia solo una frase.
+9 bis. ~~Tre scelte facevano marcare il giocatore per rancore.~~ **Corretto il 29 dicembre** (regola 12): chi se la prende lo racconta in giro. **La parola data** è provata a metà: riempie la terza carriera, ma è troppo facile per i forti e troppo dura per gli scarsi (`ESITO.md`).
 10. **Non c'è motivo di dire no** a ~~beneficenza~~ (dal 29 dicembre si può fare brutta figura), ~~lamentele~~ (uno dei tuoi può prenderla male), vai o resta, barca nuova, contatti; **né di dire sì** a doppio o niente (riesce 10 volte su 100), al matrimonio e a «per un punto».

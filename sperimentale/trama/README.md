@@ -22,3 +22,16 @@ Uso: `node carriere.js 1 300`; solo quello che nel gioco c'è già: `node carrie
 | T6 | le scelte hanno effetti | almeno la metà delle risposte ha un seguito che si vede; almeno un terzo dei seguiti arriva la stagione dopo o più tardi |
 | T7 | non si ripete | nella 3ª carriera al massimo 25% di proposte già viste nella 2ª |
 | T8 | le scelte cambiano la strada | stesso seme, sempre sì contro sempre no: barche o circoli diversi almeno nel 60% dei casi |
+
+## La parola data: criteri scritti prima di lanciare (29 dicembre 2026)
+
+Prova su semi 1-200, conferma su 7001-7300, risposte a caso.
+
+| | Domanda | Soglia |
+| --- | --- | --- |
+| P1 | torna senza stancare | una promessa chiesta nel 50-90% delle stagioni; mai due nella stessa stagione, mai la stessa persona due volte di fila |
+| P2 | né regalata né impossibile | mantenute fra 35 e 65% per ogni giocatore; per ogni persona che chiede, fra 25 e 75% |
+| P3 | riempie la terza carriera | stagioni senza nessuna storia, promesse comprese: al massimo 20% per ogni giocatore |
+| P4 | non è ovvia | sì meno no al massimo 0,5, come T3 |
+| P5 | il molo non è solo per i campioni | alla fine, più mantenute che mancate almeno nel 30% dei giocatori scarsi |
+| P6 | non rovina il resto | T1 fra 3 e 6; T5 zero |

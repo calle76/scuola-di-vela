@@ -61,3 +61,18 @@ Con le regole di Ale del 29 dicembre (dalla seconda carriera niente Deriva, stor
 | stagioni senza nemmeno una storia | 4 / 2 / 3% | 12 / 8 / 13% | **49 / 37 / 60%** |
 
 Per averne una decina a carriera ne mancano circa 9 a persona; siccome non tutte escono a tutti, ne servono di più (stima di Claude: una quindicina), per il Fiocco e la terza barca. Una cosa rimasta aperta continua nella carriera dopo circa due volte su tre a persona.
+
+## La parola data: funziona a metà
+
+Criteri P1-P6 scritti prima (`README.md`). Primo tentativo sui semi 1-200: troppo facile (forte 80% mantenute; compagno 84%, sponsor 86%). Cambiate tre promesse; conferma su 7001-7300, 300 persone per tipo:
+
+| | Scarso | Medio | Forte | |
+| --- | --- | --- | --- | --- |
+| P1 stagioni con una promessa (50-90%) | 53% | 53% | 60% | passa; mai due a stagione, mai la stessa persona di fila |
+| P2 mantenute (35-65%) | 34% | 52% | 71% | **non passa** per lo scarso (di poco) e il forte; per persona da 44 a 73%, passa |
+| P3 terza carriera senza storie (20%) | 8% | 7% | 7% | passa (prima 37-60%) |
+| P4 non ovvia (0,5) | | | | 4 su 6; **non passano** circolo +0,76 e sponsor +1,01 |
+| P5 più mantenute che mancate (30% degli scarsi) | 18% | 41% | 66% | **non passa:** il molo pieno resta per i bravi |
+| P6 il resto | | | | T1 4-5, T5 zero: passa |
+
+Da rifare: promesse misurate su chi gioca, non uguali per tutti. Tolto dall'elenco e dallo strumento il rivale che marca per rancore (regola 12 di `TRAMA.md`): chi se la prende lo racconta in giro.
