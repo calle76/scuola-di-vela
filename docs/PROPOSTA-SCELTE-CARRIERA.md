@@ -4,6 +4,8 @@
 
 ## In breve
 
+**Cambiato da Ale il 29 dicembre, dopo la tappa di prova: una proposta per volta, sì o no, non due fra cui scegliere (§1 septies).**
+
 **Via di Ale (29 dic):** prima di ogni regata una cosa sola, fra due; poi le misure e la tappa di prova. **Correzioni di Ale, che cambiano le scelte:**
 
 | Cosa ha detto | Cosa cambia |
@@ -139,25 +141,32 @@
 
 ### Il nuovo che ti segue: come si gioca (Fermata 1, aspetta il via)
 
-**Ale, 29 dicembre:** alla domanda se gli piace che un compagno a cui hai insegnato possa poi toglierti il posto: «Ah si ...».
+**Ale, 29 dicembre:** che un compagno a cui hai insegnato possa toglierti il posto gli piace («Ah si ...»). Ma: «non farei come scelte o Tosi o altro, o Tosi si o no, non sprecherei opzioni usandone due alla volta. Se Tosi impara non può prendermi il posto la regata dopo, e poi io che faccio? Magari si ripercuote più avanti». *Le due cose corrette erano proposte di Claude: la scelta fra Tosi e la sfida, e l'effetto già nella regata 2.*
 
-Nella tappa di prova, prima della regata 2, al posto di «Provo il campo» [proposta di Claude, tutto quello che segue]:
+**Regola nuova, per tutte le scelte: una proposta per volta, sì o no.** Le occasioni non si consumano a due a due. Il «no» è «Corro e basta», e può avere un seguito anche lui.
 
-> **Maestro:** «Il Molo ti sfida. Oppure c'è {nome}, nuovo al Faro: vuole venirti dietro.»
+> **Maestro:** «C'è uno nuovo al Faro, Tosi. Vuole venirti dietro.» · **Lo porto fuori** · **Corro e basta**
 
-- **In acqua:** due barche, percorso della sfida al contrario: tu davanti, lui dietro. **Se scappi, lui si perde e impara poco. Se lo aspetti, impara.** Quanto è rimasto vicino all'arrivo decide quanto cresce.
-- **L'effetto vero:** nella regata 2 c'è anche lui, è uno dei tuoi tre compagni, e guida meglio di quanto avrebbe fatto. Se nella tappa ti arriva davanti, può andare lui alla regata dei migliori.
-- **Il motivo per farlo:** il Faro può farti provare il **suo** Fiocco. È lo stesso premio del Molo, con un pericolo diverso: di là il circolo che lo scopre, di qua uno che ti passa davanti.
-- **Prima non si anticipa niente** (§1 bis). Il gioco non dice che tenerlo vicino conta.
-- **Più avanti, nella stagione:** cresce di regata in regata e si ricorda chi gliel'ha insegnato (§1 ter). «Provo il campo» torna in altre tappe.
+[Tutto quello che segue è proposta di Claude.]
+
+| Quando | Se dici sì | Se dici no |
+| --- | --- | --- |
+| **Subito** | un'uscita in due, tu davanti. Se scappi si perde e impara poco, se lo aspetti impara. Il gioco non lo dice | si corre |
+| **Resto della stagione** | corre con voi, da ultimo arrivato | corre con voi, da ultimo arrivato |
+| **Stagione dopo** | può essere cresciuto: un compagno forte nel tuo circolo, che si ricorda di te | può averlo preso il Molo, e te lo ritrovi contro; oppure resta uno qualunque |
+| **Più avanti** | può arrivarti davanti, e il Faro può pensare a lui per la regata dei migliori. Oppure sale sul Fiocco, e quando cerca qualcuno fa il tuo nome | — |
+
+**«E poi io che faccio?»** Se il Faro pensa a Tosi, non finisce lì. Arriva una proposta sola: «Il Faro manda Tosi. Vuoi giocarti il posto?» **Sì:** l'inseguimento, tu contro di lui. **No:** ci va lui.
+
+**Dove si costruisce:** nella stagione della prova (4 tappe da 2 regate, poi l'inverno), perché la tappa di prova finisce in due regate e un effetto lontano non ci sta. Quanto si gioca prima di vedere qualcosa: l'uscita con Tosi alla prima tappa, il resto dalla seconda stagione.
+
+**La tappa di prova di oggi** ha ancora due occasioni insieme (sfida o campo): per la regola nuova diventano una per tappa, sì o no.
 
 | | Cosa si misura | Soglia (attesa nostra) |
 | --- | --- | --- |
-| N1 | il nuovo arriva più avanti se ha imparato | almeno 3 posti di mediana, 100 regate a coppie |
-| N2 | nessuna delle due scelte è ovvia, coi piazzamenti di chi va forte | ognuna fa perdere la regata dei migliori fra il 10 e il 40% delle volte |
+| N1 | Tosi cresciuto arriva più avanti di Tosi non cresciuto | almeno 3 posti di mediana, 100 regate a coppie |
+| N2 | né il sì né il no sono ovvi | ognuno ha almeno due seguiti diversi, e nessuno dei due è sempre il migliore: 200 estrazioni per caso |
 | N3 | senza `?prova` il gioco è identico | al bit |
-
-**Rischio:** chi arriva sempre primo potrebbe non essere raggiunto nemmeno dal nuovo cresciuto. Se N2 non passa si cambia quanto cresce, non la soglia.
 
 ## 2. Le scelte
 
