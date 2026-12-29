@@ -1,6 +1,6 @@
 # Le scelte nella carriera (voce 224)
 
-*Fermata 1. Prima stesura 29 dicembre 2026; **seconda stesura lo stesso giorno, dopo le risposte di Ale.** Nel gioco non è cambiata nessuna riga. Metro di Ale: «Che non siano rare. Che abbiano effetti. Non banali.» Vale per la Deriva, 24 barche, una stagione sola da 4 tappe di 2 regate.*
+***Fermata 2 fatta: la tappa di prova del §4 è nella 1.4.96, solo `?prova`** (via di Ale, «Proviamo»).* *Prima stesura 29 dicembre 2026; **seconda stesura lo stesso giorno, dopo le risposte di Ale.** Metro di Ale: «Che non siano rare. Che abbiano effetti. Non banali.» Vale per la Deriva, 24 barche, una stagione sola da 4 tappe di 2 regate.*
 
 ## In breve
 
@@ -145,6 +145,8 @@
 
 ## 4. La tappa di prova
 
+**Costruita nella 1.4.96.** Due cambi: i circoli si chiamano Faro Vecchio e Molo Lungo; nella sfida la barca del rivale è un po' più lenta della tua, e il gioco lo dice (con due barche uguali chi insegue vince 5-8 volte su 40).
+
 *Nomi provvisori, da controllare che non siano di circoli veri: corri per il Circolo del Faro, il tuo; l'altro è il Circolo del Molo. 24 barche: 6 circoli, 4 barche ciascuno [ipotesi].*
 
 | Quando | Cosa succede |
@@ -179,20 +181,18 @@ La barca nuova del circolo (oro nel giro di boa) e la beneficenza restano per la
 
 **Correzione mia:** avevo scritto «mezz'ora» per due regate. Col percorso di oggi, due giri, il pilota ha impiegato 22 minuti per una sola. **La tappa di prova usa un giro:** in tutto circa 40 minuti, più il finale [stima, da misurare].
 
-## 5. Cosa si misura, ma dopo
-
-**Ale, 29 dicembre: «Rimani sulle idee».** Misure ferme, nessun risultato: si riprendono quando le idee sono scelte.
+## 5. Cosa si misura
 
 | | Cosa | Soglia (attesa nostra) | Stato |
 | --- | --- | --- | --- |
-| S1 | regate della tappa con una scelta prima del via | 2 su 2 | nella tappa |
-| S2 | nessun esito automatico: ogni scelta porta ad almeno due seguiti diversi, e quello che fai li sposta nel verso scritto al §1 bis | tutte le scelte, 200 estrazioni ciascuna | nella tappa |
+| S1 | regate della tappa con una scelta prima del via | 2 su 2 | **2 su 2** |
+| S2 | nessun esito automatico: ogni scelta porta ad almeno due seguiti diversi, e quello che fai li sposta nel verso scritto al §1 bis | tutte le scelte, 200 estrazioni ciascuna | **passa** per la sfida e il campo; la prova del Coach non ha esiti sorteggiati: l'effetto è che impari |
 | S3 | il rivale che ha provato con te arriva più avanti | — | **tolta:** la scelta che misurava non c'è più |
 | S4 | posti guadagnati sapendo il lato, contro chi sceglie alla cieca | mediana da 1 a 3 posti, 200 regate a coppie | **`sperimentale/voce-224/misura_vento.py`** |
 | S5 | nessuna scelta ovvia | lo stesso bottone al massimo il 75%, almeno 12 scelte di chi gioca | giocando |
 | S6 | senza `?prova` il gioco è identico | al bit | nella tappa |
-| S7 | inseguimento giusto | il pilota con la guida degli esperti vince fra il 40 e il 60%, 100 sfide | da scrivere |
-| S8 | quante volte il pilota è primo dei suoi quattro | fra il 15 e il 50%, 100 tappe | da scrivere |
+| S7 | inseguimento giusto | il pilota con la guida degli esperti vince fra il 40 e il 60%, 100 sfide | **passa: 51 su 100**, 20 m di vantaggio e rivale 10° più largo, semi 224301-224400 (`misura_sfida.py`) |
+| S8 | quante volte il pilota è primo dei suoi quattro | fra il 15 e il 50%, 100 tappe | **`misura_tappa.py`**, su GitHub |
 
 S4 cambia in una cosa rispetto alla prima stesura: il percorso è a un giro, quello della tappa. La soglia è la stessa. Se una misura non passa si cambia l'effetto, non la soglia.
 

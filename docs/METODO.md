@@ -608,3 +608,5 @@ E la prova nuova era rossa solo su GitHub: rimettevo il seme fra un passo e l'al
 **La misura del lavoro** (Ale: «Ma tutto sto lavoro per togliere una frase?»): avevo usato i controlli delle modifiche grosse e aggiunto tre correzioni che potevano aspettare. **Applicato:** i soli testi si pubblicano coi controlli veloci e una prova delle finestre toccate (`DECISIONI.md`, 29 dicembre).
 
 **29 dicembre 2026 (voce 224, la proposta delle scelte).** Push rosso per `STATO.md` 155 byte oltre il limite: non avevo lanciato il controllo dei testi, che dura pochi secondi. **Applicato:** prima di ogni push, anche di soli documenti, `node tests/controllo_testi.js`.
+
+**29 dicembre 2026 (1.4.96, la tappa di prova).** Il mio collaudo scriveva a mano gli arrivi di tutte e due le barche della sfida, e così non vedeva che nel gioco vero, quando vinci, il rivale naviga ancora: ogni vittoria contava «di netto». L'ha trovato la revisione separata. **Applicato:** quando un collaudo scrive un risultato a mano, almeno un caso si naviga davvero e si confronta coi numeri veri (T9).

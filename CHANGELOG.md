@@ -6,6 +6,27 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.96 — La tappa di prova con le scelte (29 dicembre 2026)
+
+Via di Ale («Proviamo»), voce 224. **Solo nella versione di prova:** nel gioco pubblico non cambia niente. File nuovo `js/tappa.js`; si apre dal menu di Deriva, «Tappa di prova».
+
+- **Prima di ogni regata una cosa sola, fra due.** Prima della prima il Coach guarda le medaglie della Scuola e propone la prova dove sei più lontano dall'oro. Prima della seconda un altro circolo ti sfida, oppure esci a provare il campo.
+- **Due regate da un giro, 24 barche, sei circoli** da quattro (nomi inventati, cercati in rete: nessun circolo vero trovato).
+- **La sfida è un inseguimento**, la prima regata a due barche del gioco: il rivale parte 20 metri davanti, già di bolina.
+- **Il campo:** due tentativi in «Risalire il vento», poi il Maestro dice da che parte crede che giri il vento. Può sbagliarsi: meno, se la prova è andata bene.
+- **Il finale cambia:** regata dei migliori (il primo di ogni circolo), una regata col Fiocco dell'altro circolo, tutte e due o niente. Gli esiti si sorteggiano una volta e si salvano. Il gioco non avvisa prima; quando l'effetto arriva dice da dove viene.
+
+**Cambiato rispetto alla proposta:** la sfida era fra due barche uguali. Misurata, non reggeva: chi parte dietro con la stessa barca vince 5-8 volte su 40. Adesso la barca del rivale è un po' più lenta, e il gioco lo dice. È anche la forma vera: nella *pursuit race* parte prima la barca più lenta (F256).
+
+**Semplificazioni:** chi naviga ancora quando arrivi prende il posto di quel momento. Una regata lasciata dal menu si rifà da capo, anche la sfida.
+
+**Prove.**
+- Sfida: il pilota con la guida degli esperti vince 51 volte su 100, su semi mai guardati (atteso 40-60%). Sette delle 49 perse sono squalifiche: il pilota non sa fare i giri di penalità.
+- `collaudo_tappa.py` (nuovo): la tappa coi pulsanti veri nei due rami, 200 estrazioni per ogni caso, pagina ricaricata in 16 momenti, 0 px di eccesso.
+- Una tappa intera navigata dal pilota, ramo della sfida, regate finali comprese: nessun errore. Le due regate sono durate circa 13 minuti l'una, la sfida 4 e mezzo.
+- Revisione separata: sette difetti e quattro minori, corretti. Il più grave: ogni sfida vinta contava come vinta di netto, e il collaudo non lo vedeva perché scriveva a mano tutti e due gli arrivi.
+- **Non provato:** quante volte si è primi dei propri quattro (S8) e quanto vale sapere il lato del vento (S4), da misurare su GitHub; il ramo del campo navigato per intero; se le scelte sono ovvie (si vede solo giocando).
+
 ## 1.4.95 — Nella prova la stagione è una sola, anche nei nomi (29 dicembre 2026)
 
 Ale: «Non esiste più zonale e nazionale. È solo una stagione unica.» Nella versione pubblica i due circuiti restano fino alla stagione a 24 barche (voce 221; Ale: «Ok aspettiamo»).

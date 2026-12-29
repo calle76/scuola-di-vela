@@ -250,8 +250,8 @@
     if (i === "a") tor = allen; /* 1.3.51: l'allenamento, una regata del torneo da sola; il torneo salvato (progress.torneo) non si tocca */
     const rc = i === "t" || i === "a" ? torRc() : RACES[i], liv = es ? es.def.avversari || "nessuno" : rc.tor ? tor.liv : opt.aiLevel; // "t": la regata del torneo in corso (torneo dell'1b)
     const fio = !!rc.fiocco; misureBarca(fio ? FIOCCO.barca.length : BOAT.length); /* F2.2: la regata del Fiocco, tutti con la barca a due */
-    const cd = es ? (es.def.boa ? 0 : es.def.cd) : opt.countdown;
-    setWhere(es ? "Esercizio: " + LESSONS[es.lezione].name : rc.fiocco ? "Fiocco · regata" : rc.all ? "Allenamento" : rc.tor ? "Torneo" : "Regata: " + (rc.where || rc.title)); // 1.0.48: titolo corto nel pannello, perché «Regata: Regata nei salti di vento» andava a capo (check di Ale)
+    const cd = es ? (es.def.boa ? 0 : es.def.cd) : rc.ins ? 0 : opt.countdown; /* rc.ins, rc.tp, rc.unGiro, rc.versoG: solo la tappa di prova (js/tappa.js, voce 224) */
+    setWhere(es ? "Esercizio: " + LESSONS[es.lezione].name : rc.tp ? "Tappa di prova" : rc.fiocco ? "Fiocco · regata" : rc.all ? "Allenamento" : rc.tor ? "Torneo" : "Regata: " + (rc.where || rc.title)); // 1.0.48: titolo corto nel pannello, perché «Regata: Regata nei salti di vento» andava a capo (check di Ale)
     env.twd = wind === undefined ? rc.wind : wind; env.tws = rc.tws / KN;
     curMarks = [];
     const nAv = rc.tor ? tor.av.length : AV_N, flotta = FLEET_LOOK.slice(0, nAv); // 1.2.38: 5 avversari solo nel torneo a 6 barche
@@ -271,7 +271,7 @@
     if (rc.shifts) setShifts((giornata ? giornata === "gira" : Math.random() < 1 / 3) ? "pers" : "osc"); // un salto persistente una regata su tre
     /* voce 171 (docs/PROPOSTA-VENTO-VERO.md): nelle regate lunghe la mezza oscillazione va da 60-75 s a 105-145 s (fonti: periodo 3,5-8 minuti; bolina di 620 m); ampiezza com'era */
     if (SALTI_LENTI && rc.shifts && rc.lungo && shiftSt){ const h0 = shiftSt.H, k = (105 + (h0 - 60) / 15 * 40) / h0; shiftSt.H *= k; shiftSt.d *= k; shiftSt.t *= k; shiftDeg = stepShift(shiftSt, 0, Math.random); }
-    giornataSalti();
+    giornataSalti(); if (rc.versoG && shiftSt) shiftSt.rate = rc.versoG * Math.abs(shiftSt.rate);
     if (es && es.def.salto){ setShifts("pers"); shiftSt.rate = es.def.salto; shiftSt.drift = 0; shiftDeg = stepShift(shiftSt, 0, Math.random); } /* 1.3.45 (voce 79): esercizio della lezione 11, vento persistente che gira a destra a def.salto gradi al secondo */
     const [pinX, pinY] = fromWF(-LINE_HALF, 0), [cbX, cbY] = fromWF(LINE_HALF, 0), [mX, mY] = fromWF(0, -up), [cX, cY] = fromWF(0, 0);
     R = { cd, t: -cd, phase: "pre", es: es || null, liv, /* 1.3.54: il livello vero, per la registrazione */ up, tri, tor: !!rc.tor, all: !!rc.all, fiocco: fio, r1516: !es && (!!rc.tor || rc.scuola === false), prec: {}, /* r1516 (1.3.10): regole 15 e 16, solo nelle regate di Deriva */ ombra: OMBRA && !!rc.tor, punti: !!rc.tor && !rc.giri, rotta: !es && (!!rc.tor || rc.scuola === false), giri: !!rc.giri, segnali: !!rc.segnali, need: 0, done: 0, base: 0, giro: null, giroDir: 0, pin: { x: pinX, y: pinY }, cb: { x: cbX, y: cbY }, mark: { x: mX, y: mY, out: env.twd }, center: { x: cX, y: cY },
@@ -279,7 +279,7 @@
     R.marks = [R.mark]; // le boe nell'ordine del giro, tutte da lasciare a sinistra; il bastone ne ha una
     if (tri){ const [m2x, m2y] = fromWF(-0.866 * up, -0.5 * up); R.marks.push({ x: m2x, y: m2y, out: norm360(env.twd - 90) }); } // a sinistra guardando il vento: i lati al lasco sono a 120° dal vento
     if (!tri && rc.lungo && DISIMPEGNO && !es){ const [ox, oy] = fromWF(-DISIMP_M, -up); R.marks.push({ x: ox, y: oy, out: norm360(env.twd - 45) }); R.dis = true; }
-    if (R.dis && CANCELLO){ const g = [-1, 1].map(s => { const [x, y] = fromWF(s * CANC_W / 2, -CANC_G); return { x, y, out: norm360(env.twd + 180), sb: s < 0 }; }), [gx, gy] = fromWF(0, -CANC_G); /* voce 176 B: percorso LA2, partenza - 1 - 1a - cancello - 1 - 1a - arrivo; la boa di sinistra (guardando il vento) si lascia a dritta (2s), quella di destra a sinistra (2p) */
+    if (R.dis && CANCELLO && !rc.unGiro){ const g = [-1, 1].map(s => { const [x, y] = fromWF(s * CANC_W / 2, -CANC_G); return { x, y, out: norm360(env.twd + 180), sb: s < 0 }; }), [gx, gy] = fromWF(0, -CANC_G); /* voce 176 B: percorso LA2, partenza - 1 - 1a - cancello - 1 - 1a - arrivo; la boa di sinistra (guardando il vento) si lascia a dritta (2s), quella di destra a sinistra (2p) */
       R.canc = { x: gx, y: gy, out: norm360(env.twd + 180), g }; R.marks.push(R.canc, R.marks[0], R.marks[1]); } /* voce 176 A: si arriva da destra e si scende in poppa, l'esterno della curva e' a nord-ovest */
     campoApri(); /* 1.4.12 (voce 165): raffiche e cali su tutto il campo (js/gioco.js) */
     const me = { me: true, name: "Tu", S, ctl, info: null, wake, leg: 0, ocs: false, pen: 0, fin: null, prevWY: spots[0].y };
@@ -307,7 +307,7 @@
     $("rTitle").textContent = es ? "Esercizio: " + LESSONS[es.lezione].steps[es.passo].title : rc.title;
     R.brief = es ? es.def.brief : introRegata(rc, liv);
     $("rDone").hidden = true; $("rTor").hidden = true; finShow();
-    $("rRestart").hidden = rc.tor && !rc.all; $("rWind").hidden = (rc.tor && !rc.all) || !!es; $("rRet").hidden = !rc.tor || !!rc.all; /* 1.3.51: nell'allenamento si ricomincia e si cambia vento */ $("rLez").hidden = !es; $("aiLevel").parentElement.hidden = rc.tor;
+    $("rRestart").hidden = rc.tor && !rc.all || !!rc.tp; $("rWind").hidden = (rc.tor && !rc.all) || !!es || !!rc.tp; $("rRet").hidden = !rc.tor || !!rc.all && rc.tp !== "r1" && rc.tp !== "r2"; $("rTor").textContent = $("finTor").textContent = rc.tp ? "Avanti" : "Classifica del torneo"; $("cdSel").parentElement.hidden = !!rc.ins; if (rc.ins) tpInsegui(rc.ins); /* 1.3.51: nell'allenamento si ricomincia e si cambia vento */ $("rLez").hidden = !es; $("aiLevel").parentElement.hidden = rc.tor;
     $("rObj").hidden = !es; $("rObj").textContent = es ? es.def.obiettivo : ""; $("race").classList.toggle("es", !!es);
     setControls([], true, true); setHud(3); $("hint").hidden = !opt.hint;
     showBrief($("rTitle").textContent, R.brief, true);
@@ -318,13 +318,13 @@
      le spiegano le lezioni, cali e cono d'ombra la lezione 8 e il glossario. Solo le due regate della Scuola, che si corrono prima delle lezioni sulle partenze, dicono anche come si parte */
   function introRegata(rc, liv){
     const L = [], scuola = rc.scuola !== false && !rc.tor, riv = R.boats.filter(b => !b.me), gira = rc.shifts ? "oscilla di una dozzina di gradi ogni " + (rc.lungo && SALTI_LENTI ? "quattro" : "due") + " minuti circa, oppure gira sempre dalla stessa parte" : "";
-    const m = rc.tor ? marcaRiga() : ""; if (m) L.push(m.trim());
+    const m = rc.ins ? tpInsRiga() : rc.tor ? marcaRiga() : ""; if (m) L.push(m.trim());
     L.push("Vento: da " + cardName(env.twd) + ", " + rc.tws + " nodi" + (rc.gusts ? " in media, con raffiche" + (CALI && rc.lungo ? " e cali" : "") : "") + "; " + (giornata ? GIORNATA_T[giornata] : gira || "non gira") + ".");
     L.push("Percorso: " + (rc.tri ? "triangolo, boa 1, boa 2 e arrivo" : R.canc ? "due giri: bolina, disimpegno (" + DISIMP_M + " m più a sinistra), cancello, bolina, disimpegno, arrivo" : R.dis ? "boa di bolina, boa di disimpegno e arrivo" : "boa di bolina" + (R.up !== MARK_UP ? " a " + R.up + " m" : "") + " e arrivo") +
       " sulla linea di partenza. " + (rc.tri || R.canc || R.dis ? "Le boe si lasciano a sinistra" : "La boa si lascia a sinistra") + (R.canc ? "; al cancello passi in mezzo e giri quella che ti conviene" : "") + ".");
     if (scuola) L.push("Partenza: allo zero devi essere dietro la linea, già pronto a cazzare. Se la tagli prima, torna dietro e riparti.");
     if (riv.length || rc.giri) L.push("Penalità: per un contatto con colpa " + (rc.giri ? "due giri, per una boa toccata uno. Se arrivi senza averli fatti sei squalificato" : rc.tor ? penPt() + " in più sul punteggio" : "15 secondi") + ".");
-    if (rc.tor) L.push("Punti: 1 al primo, 2 al secondo e così via, " + torDnf() + " a chi non arriva entro metà del tempo della prima, contato dal suo arrivo.");
+    if (rc.tor && !rc.ins) L.push("Punti: 1 al primo, 2 al secondo e così via, " + torDnf() + " a chi non arriva entro metà del tempo della prima, contato dal suo arrivo.");
     L.push(!riv.length ? "Rivali: nessuno. Dalla seconda regata gareggi contro il fantasma del tuo record." : "Rivali: " + riv.length + (rc.tor ? "" : ". " + riv.map(b => b.name + " " + CHAR_TEXT[b.char]).join(", ")) + ".");
     if (riv.length && R.r1516) L.push("Regole: valgono anche la 15, la 16 e la 18 (lezioni 24 e 25)" + (R.ombra ? "; c'è il cono d'ombra delle vele" : "") + ".");
     if (R.fiocco) L.push("Fiocco: E cazza, D lasca, F farfalla in poppa, C a collo.");
@@ -2274,7 +2274,7 @@
     if (R.tor) torFinestra();
     if (R.prot && (me.fin !== null || me.dnf)) protArrivo(); /* prima del risultato: la squalifica della giuria */
     rivCapture(R.t, dt); /* 1.4.24: dopo la finestra d'arrivo; prima, a chi restava fuori dalla finestra mancava il momento decisivo */
-    if (R.tor && (me.fin !== null || me.dnf) && R.phase !== "done" && !protAspetta()){ R.phase = "done"; R.doneAt = R.t; R.all ? allArrivo() : torArrivo(); }
+    if (R.tor && (me.fin !== null || me.dnf) && R.phase !== "done" && !protAspetta()){ R.phase = "done"; R.doneAt = R.t; R.all ? (tor.tp ? tpArrivo() : allArrivo()) : torArrivo(); }
     if (me.fin !== null && R.phase !== "done" && !protAspetta()) salvaArrivo(me);
     if (R.es) esControlla(me);
     if (R.pend && (R.boats.every(b => b.fin !== null) || R.t >= me.fin)) salvaPiazzamento(me);
@@ -2678,6 +2678,7 @@
   function finSalva(testo, a){ const el = document.createElement("a"), u = URL.createObjectURL(new Blob([testo], { type: "application/json" }));
     el.href = u; el.download = "finale-" + a.codice + "-" + a.io + ".json"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
   function torRc(){
+    if (tor.tp) return tpRc(tor);
     const k = tor.ris.length, g = tor.regate[k];
     return { fiocco: !!tor.fio, title: tor.all ? (tor.fio ? "Fiocco: " : "Allenamento: ") + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), giorn: g.giorn, up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + latoLA2(g.tws) : LATO_BAS) : undefined, lungo: !!tor.lungo, v214: !!g.v214, prot: !!g.prot }; /* 1.4.64: la guida nuova, se scelta nell'allenamento */
   }
@@ -3022,7 +3023,7 @@
       if (bacNuove.length){ const v = "Nuovo in bacheca: " + bacNuove.join("; ") + "."; torApri(); stMostra("", false, v); } }; /* 1.4.93: ritirandosi dall'ultima tappa si può essere lo stesso sul podio del circuito */
     releaseKeys(); $("torDlg").showModal();
   }
-  $("rTor").onclick = () => { rivChiudi(); torChiudi(); torMostra(); };
+  $("rTor").onclick = () => { if (tor && tor.tp){ showMenu(); tpApri(); return; } rivChiudi(); torChiudi(); torMostra(); };
   $("rRet").onclick = () => { const me = R && R.boats[0];
     if (!me || !R.tor || R.phase === "done" || !confirm("Ritirarti da questa regata? Prendi " + (R.boats.length + 1 + (tor && tor.amico && R.tor ? 1 : 0)) + " punti, come chi non arriva.")) return;
     me.dnf = me.ret = true; };

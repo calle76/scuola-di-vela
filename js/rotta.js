@@ -475,6 +475,7 @@
     if ((me.pp || 0) > c.pp) if (R.prot) crDi("serio", "Penalità accettata: " + penPt() + " in più.", true); else crDi("arrabbiato", "Contatto con colpa: " + penPt() + " in più. Ripassa chi ha la precedenza (lezioni 12-15).", true);
     if ((me.pen || 0) > c.pen) crDi("arrabbiato", "Contatto con colpa: " + Math.round(me.pen - c.pen) + " s di penalità. Ripassa chi ha la precedenza (lezioni 12-15).", true);
     c.need = R.need || 0; c.done = R.done || 0; c.pp = me.pp || 0; c.pen = me.pen || 0;
+    if (R.ins) c.part = true; /* la sfida (js/tappa.js) comincia gia' di bolina: niente giudizio sulla partenza */
     if (!c.part && R.t >= 0){
       if (me.ocs){ c.part = true; crDi("arrabbiato", "Sei partito prima del via: torna dietro la linea e riparti (lezione 17).", true); }
       else if (me.leg >= 1){ c.part = true; const tl = me.tLinea ?? R.t;

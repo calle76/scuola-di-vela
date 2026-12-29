@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.95"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.96"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -332,7 +332,7 @@
   const seqPos = () => seqDi().findIndex(([t, i]) => (t === "l" && mode === "lesson" && i === lessonIdx) || (t === "m" && mode === "mission" && i === missionIdx));
   const nextItem = () => { const p = seqPos(), Q = seqDi(); return p >= 0 && p < Q.length - 1 ? Q[p + 1] : null; };
   const nextLabel = () => { const n = nextItem(); return n ? "Prosegui: " + itemName(n) : "Torna al menu"; };
-  const goNext = () => { const n = nextItem(); n ? openItem(n) : showMenu(); };
+  const goNext = () => { if (tpProva) return tpTorna(); const n = nextItem(); n ? openItem(n) : showMenu(); };
   const p2 = n => String(n).padStart(2, "0");
   const fmtClock = sec => { const s = Math.floor(sec); return Math.floor(s / 60) + ":" + p2(s % 60); }; // 3:07
   const fmtTime = sec => { const m = Math.floor(sec / 60), s2 = sec % 60; return m ? m + " min " + s2 + " s" : s2 + " s"; };
@@ -372,7 +372,7 @@
     $("attest").showModal();
   }
   function showMenu(){
-    rivChiudi(); // 1.4.20: dal menu la moviola si chiude sempre
+    rivChiudi(); tpProva = false; // 1.4.20: dal menu la moviola si chiude sempre
     sesChiudi("interrotta"); // 1.0.60: registrazione automatica di regata (si chiude da sola, se è accesa)
     if (mode === "race") torEsci(); // regata del torneo: finita si salva il risultato, a metà vale come ritiro (1.0.50)
     mode = "menu"; setControls([], false, false);
@@ -423,7 +423,7 @@
       </div>` : LV === "deriva" ? `<div class="tiles">
         <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
           <div><div class="part-head"><h2>Ripassi</h2></div><div class="review"><div class="rip2">${ORD_D.map(ripBtn).join("")}</div></div></div></section>
-        <section class="tile"><div><div class="part-head"><h2>Allenamento</h2><span>una regata singola</span></div><div class="items"><button class="item wide" id="goAll"><span class="num">⚑</span><span class="title">Allenamento</span><span class="state ${progress.done.ra ? "ok" : "todo"}">${allRecord() ? "Record: " + allRecord() + " su 4" : progress.done.ra ? "Fatta" : "Da fare"}</span><span class="desc">Una regata come quelle del torneo: scegli percorso, penalità, barche e rivali.</span></button></div></div>
+        <section class="tile"><div><div class="part-head"><h2>Allenamento</h2><span>una regata singola</span></div><div class="items"><button class="item wide" id="goAll"><span class="num">⚑</span><span class="title">Allenamento</span><span class="state ${progress.done.ra ? "ok" : "todo"}">${allRecord() ? "Record: " + allRecord() + " su 4" : progress.done.ra ? "Fatta" : "Da fare"}</span><span class="desc">Una regata come quelle del torneo: scegli percorso, penalità, barche e rivali.</span></button>${tpSi() ? `<button class="item wide" id="goTp"><span class="num">⚑</span><span class="title">Tappa di prova</span><span class="state todo">${tpStato()}</span></button>` : ""}</div></div>
           ${modo === "carriera" ? `<div><div class="part-head"><h2>Torneo</h2><span>quattro regate</span></div><div class="items">${torBtn}</div><p class="liv-nota">Dal riquadro del torneo anche la stagione del circuito.</p></div>` : ""}</section>
         <section class="tile">${modo === "carriera" ? librettoDHtml() : `<div><div class="part-head"><h2>Torneo</h2><span>quattro regate</span></div><div class="items">${torBtn}</div>
           <p class="liv-nota">Dal riquadro del torneo anche la stagione del circuito, zonale o nazionale.</p></div>`}</section>
@@ -452,6 +452,7 @@
     if ($("goFree")) $("goFree").onclick = () => openItem("free");
     if ($("goFreeF")) $("goFreeF").onclick = () => openItem("freeF"); /* 1.4.47 */
     if ($("goTor")) $("goTor").onclick = torApri;
+    if ($("goTp")) $("goTp").onclick = tpApri; /* voce 224 */
     if ($("goAll")) $("goAll").onclick = () => allApri(); // 1.3.51
     if ($("goAllF")) $("goAllF").onclick = () => allApri(true); /* F2.2 */
     if ($("goEsame")) $("goEsame").onclick = openEsame;
@@ -828,7 +829,7 @@
     }
     recStart(recK("m" + i));
     $("mTitle").textContent = "Prova " + (i + 1) + ". " + m.title;
-    $("mNext").textContent = nextLabel(); $("mNext").parentElement.hidden = !nextItem(); // l'ultima prova della Scuola: «Torna al menu» c'è già in alto
+    $("mNext").textContent = tpProva ? "Torna alla tappa" : nextLabel(); $("mNext").parentElement.hidden = !nextItem() && !tpProva; // l'ultima prova della Scuola: «Torna al menu» c'è già in alto
     setControls([], true, true); setHud(3); $("hint").hidden = !opt.hint;
     showBrief($("mTitle").textContent, missionText(), true);
   }
@@ -1118,6 +1119,7 @@
             (medalOf(missionIdx, sec) ? " Medaglia: " + MEDALS[medalOf(missionIdx, sec) - 1] + "." : " Nessuna medaglia: il bronzo è entro " + fmtTime(MISSIONS[missionIdx].bands[2]) + ".") +
             (clean ? " Nessun errore: ★ senza errori." : " " + regText() + ".") +
             (manca ? " Giri non fatti: " + manca + ", " + manca * GIRO_MANCA_S + " s in più già contati nel tempo." : "");
+          $("doneText").textContent += tpProvaFatta(sec, aiuto);
           $("done").hidden = false; toast("Arrivato!");
         } else { S.markIdx++; toast("Boa girata: ora verso " + (curMarks[S.markIdx].fin ? "l'arrivo" : curMarks[S.markIdx].label.toLowerCase())); }
       }

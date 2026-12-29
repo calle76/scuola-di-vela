@@ -22,3 +22,12 @@ Si lanciano dalla radice del progetto, uno per volta e col freno: `.venv-collaud
 - La prima stesura di `prova_c.py` dava 2 rossi su 10 per colpa sua: corsa e prova stavano in due `evaluate`, e nei secondi in mezzo la pagina pescava numeri a caso. Ora stanno insieme.
 - Senza `R.torOk = true`, chiudere la pagina a metà della prova contava come un ritiro nella regata dopo.
 - Con 24 barche i rivali fanno i conti a turno, e un conto a metà non si copia: riparte da capo, come in `js/fantasmi.js`.
+
+## La tappa di prova (29 dicembre 2026, `js/tappa.js`)
+
+| File | Cosa fa | Esito |
+| --- | --- | --- |
+| `misura_sfida.py` | S7: la sfida a inseguimento, pilota con la guida degli esperti | due barche uguali: 8, 6 e 5 vinte su 40 con 5, 12 e 20 m di vantaggio (semi 224001-224040). Rivale più lento, prima delle correzioni della revisione: 5, 7, 12 su 24 con 3, 6, 9 gradi (224001-224024); 9 gradi su semi nuovi 38 su 97 (224101-224200, letta prima della fine). Dopo: 13 e 16 su 24 con 9 e 11 gradi. **Scelti 20 m e 10 gradi: 51 su 100 (224301-224400)** |
+| `misura_tappa.py` | S8: quante volte il pilota è primo dei suoi quattro, due regate a 24 barche per intero | si lancia su GitHub, circa 8 minuti di calcolo a tappa |
+
+Una tappa navigata per intero (seme 5, ramo della sfida, regate finali comprese): 19° e 13° su 24, sfida persa per 11 s, nessun errore di pagina.

@@ -220,10 +220,11 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         for k, x in V:
             for a, b in CAMBI: x = x.replace(a, b)
             att.append((k, x))
+        tp = [sum("Tappa di prova" in x for _, x in W) for W in (V, N)]; N = [(k, re.sub(r"\s*⚑?\s*Tappa di prova\s*\n?\s*(?:da cominciare|finita[^\n]*|regata \d|fra le due regate)", "", x)) for k, x in N] # 1.4.96: la voce nuova del menu, provata in collaudo_tappa.py
         fr = [{re.sub(r"\s+", " ", f).strip() for _, x in W for f in NOMI9.findall(x)} for W in (V, N)]; div = [(a, b) for a, b in zip(att, N) if a != b]
         for a, b in div[:2]: print("   diversi:", a[0], b[0], repr(a[1][:300]), "\n     adesso", repr(b[1][:300]))
         chk(len(N) >= 100 and len(fr[0]) >= 20 and not fr[1] and not any(x == "NESSUNA DOMANDA" for _, x in N), f"K9 prova in carriera: {len(N)} finestre lette, frasi con «zonale» o «nazionale» {len(fr[1])} (nella {RIF9} {len(fr[0])})" + "".join("\n      " + x[:140] for x in sorted(fr[1])[:4]))
-        chk(len(V) == len(N) and not div, f"K9 il resto dei testi è uguale: {sum(a == b for a, b in zip(att, N))} finestre su {len(V)}, tolti i {len(CAMBI)} cambi voluti")
+        chk(len(V) == len(N) and not div, f"K9 il resto dei testi è uguale: {sum(a == b for a, b in zip(att, N))} finestre su {len(V)}, tolti i {len(CAMBI)} cambi voluti e la «Tappa di prova» in {tp[1]} menu (nella {RIF9} {tp[0]})")
         chk(libV == libN and "Il circuito zonale" in libN and "zonale due anni fa" in libN, "K9 nella prova, gioco libero: tutto come nella " + RIF9)
     if "K5" in QUALI:
         g = 0
