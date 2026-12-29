@@ -46,6 +46,7 @@
 | **Ti ha seguito fino in fondo** | 68 su 100 va forte e resta nel tuo circolo · 17 va forte e lo prende il Molo · 15 niente | stagione dopo, tappa 1 |
 | **Ti ha perso,** oppure **hai detto no** | 50 su 100 lo prende il Molo e va forte · 50 niente | stagione dopo, tappa 1 |
 
+- **Quanto forte:** da ultimo della batteria a secondo di media; davanti a un pilota esperto 34 volte su 60 (prima 1).
 - **Dopo:** corre la stagione con te, forte. **Manca il pezzo in cui tu fai qualcosa:** «vuoi giocarti il posto?» (§4).
 
 ### La sfida dell'altro circolo

@@ -149,6 +149,7 @@
 - **L'uscita:** due barche, un giro corto, lui parte 15 metri dietro e punta alla tua scia. Se resta a più di 45 metri per 10 secondi ti ha perso ed è finita. Niente limite di tempo.
 - **L'anno dopo,** a sorte: se ti ha seguito di solito va forte (nel tuo circolo, ogni tanto al Molo). Se ti ha perso, o hai detto no: o lo prende il Molo e va forte, o resta com'è e il gioco tace.
 - **Misurato:** chi va più forte che può viene perso 32 volte su 40; chi lo aspetta ce la fa 39 su 40 (semi 224901-224940, pilota esperto). La distanza, 45 metri, è scelta su altri dieci semi.
+- **N1 passa:** cresciuto arriva 4 posti più avanti di mediana (soglia dichiarata per le flotte da 6: almeno 1), da 5,4° a 2,0° di media; davanti al pilota esperto 34 volte su 60, prima 1 (60 coppie, semi 225101-225160, giro 52522856862).
 - **Non ancora costruito:** «Vuoi giocarti il posto?» e la regata dei migliori nella stagione.
 
 **La proposta com'era:**

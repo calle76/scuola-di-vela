@@ -18,7 +18,7 @@ def chk(ok, m):
     print(("OK   " if ok else "FALLITO ") + m, flush=True)
     if not ok: bad.append(m)
 SALVATO = "() => JSON.parse(MEMORIA.getItem(STORE) || '{}')"
-INIZIO = "s => { __seed(s); setModo('carriera'); __sv.fast(0); progress.stagione = ivnStagione(); progress.diario.nuo.sc = 0; saveProgress(); }" # 1.4.97: la proposta del nuovo, gia' risposta: la prova collaudo_nuovo.py
+INIZIO = "s => { __seed(s); setModo('carriera'); __sv.fast(0); progress.stagione = ivnStagione(); Object.assign(progress.diario.nuo, { sc: 0, es: 'resta' }); saveProgress(); }" # 1.4.97: il nuovo, gia' risposto e senza seguito: qui le tappe si registrano senza «Vai» e la sua riga resterebbe; la prova collaudo_nuovo.py (U5)
 APRI = "() => { tor = null; __sv.torApri(); return document.getElementById('torBody').innerText; }"
 BOX = "() => { const b = document.getElementById('invBox'); return b ? [...b.querySelectorAll('p')].map(p => p.innerText) : null; }"
 TAPPA = "() => { const T = torNuovo(progress.stagione); tor = progress.torneo = T; return { n: T.n, nomi: T.av.map(a => a.nome) }; }"
