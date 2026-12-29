@@ -183,7 +183,7 @@ Idee di Ale dello stesso giorno (sera), con le risposte proposte da Claude ⚪:
 - Si rompe un pezzo: ti ritiri da quella regata, poi a riva la rimettete insieme alla meglio.
 - I soldi arrivano d'inverno, da chi ti prende. Se finiscono: rattoppo gratis, che regge poco, oppure qualcuno ti aiuta. Siccome si rompe di rado, a pesare sono soprattutto i soldi e come riporti la barca.
 - Una stagione non si blocca mai; troppe rotture possono costare la finale.
-- Come riporti la barca pesa sui rapporti e sulle offerte dopo.
+- Come riporti la barca pesa sui rapporti e sulle offerte dopo. **Su quale valore?** (Ale, 29 dicembre). Proposta di Claude ⚪: sull'Affidabilità; i soldi spesi non sono un voto. Numeri e primo pezzo da provare: `PROPOSTA-USURA.md`.
 - **Un compagno di circolo può rinunciare ai suoi soldi per te, e tu per lui.** È un regalo, non uno scambio: così non va contro la regola 9. Può costargli qualcosa, e può ricordarsene.
 
 **Bocciate** (Ale, 29 dicembre): le giornate storte, «banali».
