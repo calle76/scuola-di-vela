@@ -64,6 +64,18 @@
 - **Chi se lo ricorda è una persona o uno sponsor,** non «il gioco»: torna solo quando lo rincontri.
 - **Lasciare una stagione a metà** resta com'è deciso: pesa per circa due anni (`CARRIERA.md` §4).
 
+## 1 quater. Rimediare, senza saperlo
+
+**Ale, 29 dicembre:** «Bello rimediare ma senza saperlo. Lo devi saper cogliere.»
+
+- **L'occasione di rimediare arriva travestita da scelta qualunque.** Il Maestro non dice che è un'occasione, né prima né se la perdi.
+- **L'unico indizio è il nome:** chi si ricorda cosa ha fatto alla Corderia capisce perché quella proposta conta.
+- **Chi non si ricorda può guardare il diario** (c'è già nella prova, dalla 1.4.90): ci si scrivono i fatti, «Stagione 1: sfida con la Cartiera», senza commenti [proposta di Claude].
+- **Anche rimediare è un rischio:** può bastare, può non bastare. Se basta, lo si legge quando arriva l'effetto.
+- **Di solito costa,** come le altre: per rimediare lasci l'altra cosa, che sembra più bella.
+
+*Esempio.* Al primo anno la Corderia scopre la sfida con la Cartiera. Al terzo: «La Corderia è rimasta senza timoniere per la beneficenza. Oppure usciamo a provare il campo.» Se vai, l'anno dopo può arrivare: «La Corderia ti rivuole. Dicono che alla beneficenza c'eri solo tu.»
+
 ## 2. Le scelte
 
 *Per chi costruisce il gioco: chi gioca non vede né «Se riesce» né «Il prezzo». Dove la tabella dice cosa succede, si legge «può succedere» (§1 bis).*
