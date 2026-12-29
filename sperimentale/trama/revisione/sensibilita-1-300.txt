@@ -1,0 +1,39 @@
+Sensibilità, semi 1-300: 24 elenchi. Regge = stesso verdetto in almeno 22
+  T1                passa      REGGE   24 su 24
+  T2                NON PASSA  REGGE   24 su 24
+  T3                NON PASSA  REGGE   24 su 24
+  T5                passa      REGGE   24 su 24
+  T6a               NON PASSA  REGGE   23 su 24   diverso con: unaemezza
+  T6b               NON PASSA  REGGE   24 su 24
+  T7                NON PASSA  REGGE   24 su 24
+  T7 senza fisse    passa      REGGE   24 su 24
+  P2                NON PASSA  REGGE   24 su 24
+  P4                NON PASSA  REGGE   22 su 24   diverso con: meta caso19
+  N1 fisse          NON PASSA  REGGE   24 su 24
+  N1 diverse        passa      REGGE   24 su 24
+  N2 attaccate      passa      REGGE   24 su 24
+  N2 pieni          NON PASSA  REGGE   24 su 24
+  N2 vuoti          NON PASSA  REGGE   24 su 24
+  N2 insieme        passa      REGGE   23 su 24   diverso con: unaemezza
+  N3a a vuoto       NON PASSA  REGGE   24 su 24
+  N3b annullano     NON PASSA  REGGE   24 su 24
+  N4a risale        passa      REGGE   24 su 24
+  N4b rimedio       NON PASSA  REGGE   24 su 24
+  N4c mai detti     NON PASSA  REGGE   24 su 24
+  N5 mai viste      NON PASSA  REGGE   24 su 24
+  N6a frasi         NON PASSA  REGGE   24 su 24
+  N7b chiare        passa      REGGE   24 su 24
+  N8                NON PASSA  REGGE   24 su 24
+  N9a subito        NON PASSA  REGGE   24 su 24
+  N10 somiglia      passa      REGGE   24 su 24
+  N11 collegate     NON PASSA  REGGE   24 su 24
+  ovvie, quante volte su 24: parCircolo 19, vairesta 18, chiude 17, doppio 16, barcanuova 15, punto 15, parSponsor 15, mig 12, beneficenza 12, contatti 12, parCompagno 12, coach 10, parMaestro 10, campo 9, litigio 9, nuovo 7, parRivale 7, lamentele 7, inattesa 7, fallo 7, sicura 6, fiera 6, presto 6, matrimonio 5, sfida 4, prua 4, insieme 4, chiamata 3, lasciata 3, sporco 3, favore 3, parGiornale 3, flotta 3, testimone 1, promessa 1
+  solo, quante volte su 24: coach 24, mig 24, provino 24, sporco 24, chiamata 22
+  chiare, quante volte su 24: parCircolo 16, chiude 16, vairesta 10, contatti 9, campo 9, coach 8, fallo 7, matrimonio 5, presto 4, parRivale 4, lamentele 3, fiera 3, parMaestro 3, lasciata 2, sporco 2, favore 2, flotta 2, insieme 1, doppio 1, sicura 1, beneficenza 1, barcanuova 1, nuovo 1
+  manopola pAvv 0,25: verdetti diversi N2 pieni
+  manopola pAvv 0,75: verdetti diversi T2, T7 senza fisse, N2 attaccate, N2 insieme
+  manopola pCoach 0,1: verdetti diversi nessuno
+  manopola pausa 0: verdetti diversi T2, N2 attaccate
+  manopola forze -5: verdetti diversi nessuno
+  manopola forze +5: verdetti diversi nessuno
+freno: 0 pause, picco 58 °C, uscita 0

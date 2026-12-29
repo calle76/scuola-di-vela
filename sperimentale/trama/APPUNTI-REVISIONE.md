@@ -29,3 +29,16 @@ Le soglie sono attese mie, senza fonte. Prova: semi 1-300. Conferma: semi 20001-
 **Sensibilità:** venti elenchi in cui ogni probabilità è moltiplicata a caso per 0,5, 1 o 1,5, più quattro tutti insieme (tutte a metà; tutte una volta e mezza; buone su e cattive giù; il contrario). Una conclusione **regge** se il verdetto è lo stesso in almeno 22 elenchi su 24; se no **dipende dai numeri**.
 
 **Gioco vero:** G1 `confronto.py` tutto uguale e V3 entro 5 punti; G2 collaudi collegati verdi; G3 carriere intere coi pulsanti veri: 0 errori di pagina, 0 finestre senza uscita, dopo aver ricaricato la pagina stesso salvataggio e stessa finestra; G4 salvataggi delle versioni 1.4.92-1.4.99 aperti senza errori e senza perdere niente; G5 finestre a 1360x650 senza pixel di troppo.
+
+## 00:45 — Criteri N, prova e conferma
+
+`node revisione.js 1 300` e `20001 20300` (uscite in `revisione/`). **I verdetti sono gli stessi sui due gruppi.** Il controllo a `--guasti`: 5 errori messi apposta, 5 trovati.
+
+- Passano: T1, T5, T7 senza fisse, N1 varietà, N2 attaccate, N2 seguiti insieme, N4a, N7a, N7b, N10.
+- Non passano: T2 (chiamata 3-4%), T3, T6a, T6b, T7, P2, P4, N1 fisse (51-55%), N2 pieni (10-15%), N2 vuoti (14-21%), N3a (46-57% a vuoto), N3b, N4b (rimedio 14-40%), N4c (20-28%), N5 scarso (6 schede), N6a (35-43%), N8 (3-11%), N9a (48-71%), N11 (1%).
+- **N8 è largo:** conta anche due fatti separati nella stessa stagione. Aggiunto dopo aver visto i numeri, e quindi dichiarato: solo quelle dette nello stesso momento, 6 / 4-5 / 1% (scarso / medio / forte). Resta sopra 1% per scarso e medio.
+- N3a, perché a vuoto: ultima stagione della carriera 17-24%, barca già decisa da un'altra scelta 11-14%, spinta verso l'alto quando sei già sul Gennaker 3-19%, «a terra» sul Fiocco dalla seconda carriera 2-9% (nello strumento non scendi, perché la Deriva non c'è più).
+
+## 00:55 — N6b, risposta forzata: soglie scritte prima di lanciare
+
+600 persone per tipo (semi 30001-30600); per ogni scheda si forza solo quella risposta, sì o no, il resto a caso con gli stessi dadi. Conta chi la incontra. «Sposta» = differenza oltre 3,5 errori standard **e** oltre: barca media 0,1 gradini; finali 0,3 su 12 stagioni; barche con titolo 0,05; posto medio 0,3; circoli cambiati 0,15; fiducia 0,2.

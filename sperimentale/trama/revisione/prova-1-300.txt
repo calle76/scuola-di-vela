@@ -1,0 +1,73 @@
+semi 1-300, 300 persone per tipo, risposte a caso
+                                                                        scarso               medio               forte
+T1 stagioni senza proposte / a stagione                                 0% / 4              0% / 5              0% / 5
+N1 Coach, campo, sfida, migliori sulle proposte                            52%                 52%                 55%
+N1 schede diverse per carriera (1ª 2ª 3ª)                              13 12 9            14 13 10             15 13 9
+   stagioni senza storie vere (1ª 2ª 3ª)                              2% 4% 9%            3% 3% 5%            1% 3% 6%
+N2 proposte attaccate alla precedente                                      33%                 34%                 36%
+N2 stagioni con 4 momenti pieni di fila                                  12.9%               12.6%               10.2%
+N2 stagioni con 4 momenti vuoti di fila                                    14%                 16%                 21%
+N2 stagioni con 3 seguiti nello stesso momento                            3.2%                3.8%                3.5%
+N3a seguiti sulla barca a vuoto (su quanti)                         46% (1058)          52% (1453)          56% (1452)
+N3b spinte che si annullano (stagioni con due)                        37% (78)           39% (150)           19% (159)
+N4a scesi / risalgono                                               132 / 100%          118 / 100%           96 / 100%
+N4b rancori / occasione per rimediare / perdono                  96 / 20% / 4%      125 / 27% / 3%       91 / 27% / 2%
+N4c rimandati e mai detti (taciuti, aperti)                     20% (223, 365)      22% (286, 421)      28% (231, 558)
+N5 schede viste da meno del 5%                                               6                   1                   3
+     scarso: barcanuova 2.3%, punto 0.0%, titolo 0.3%, parSponsor 0.3%, chiamata 0.3%, inattesa 0.3%
+     medio: chiamata 4.7%
+     forte: nera 0.0%, chiamata 4.3%, litigio 1.3%
+N6a seguiti che sono solo una frase                                        35%                 35%                 43%
+T6 risposte con seguito / seguiti dopo                               45% / 31%           48% / 29%           49% / 21%
+N8 persone con contraddizioni                                             8.7%                7.0%                2.7%
+     scarso 13/1/3: A. Rossetti resta volentieri | A. Rossetti ci è rimasto male
+     scarso 28/1/2: con G. Marini è passata da sola | G. Marini ci è rimasto male
+     scarso 33/1/1: con E. Galli è passata da sola | E. Galli corre contro di te
+     medio 3/0/3: con O. Rossetti è passata da sola | O. Rossetti corre contro di te
+     medio 8/0/2: con C. Orlandi è passata da sola | C. Orlandi corre contro di te
+     medio 16/0/3: O. Rossetti è salito: la barca nuova la provò quella volta | O. Rossetti va forte, e il Molo se l'è preso
+     forte 30/1/1: E. Galli resta volentieri | E. Galli ci è rimasto male
+     forte 72/0/3: con M. Donati andate forte | M. Donati ci è rimasto male
+     forte 90/0/1: B. Bruni è salito: la barca nuova la provò quella volta | B. Bruni va forte, e il Molo se l'è preso
+   ti propone qualcosa dopo averti parlato contro                           6%                  3%                  2%
+N9a effetti grossi nella stessa stagione (su quanti)                48% (1423)          59% (1808)          71% (1710)
+N10 storie in comune, due persone, 1ª carriera                             42%                 36%                 28%
+N11 proposte nate da una scelta di prima                                  1.0%                1.3%                1.3%
+T7 già viste nella seconda: tutte / senza fisse                      63% / 15%           57% / 11%           69% / 19%
+P2 parole mantenute (stagioni con una parola)                        37% (53%)           49% (53%)           74% (60%)
+N7a seguiti buoni: a caso / chi impara                               51% / 53%           54% / 58%           66% / 71%
+N7b stessa risposta migliore per tutti: 4 su 40: vairesta sì, contatti sì, parCircolo sì, chiude sì
+T3 ovvie (12): coach 0.50, mig 0.84, vairesta 0.74, doppio -0.78, barcanuova 0.73, contatti 0.60, punto -0.61, parCircolo 0.79, parSponsor 0.71, litigio 0.54, matrimonio -0.50, chiude 0.67
+T3 risposte con solo seguiti buoni: coach, mig, chiamata, provino, sporco
+T2 la più rara: chiamata 3.1%, inattesa 6.0%, barcanuova 16.7%, titolo 35.0%
+
+VERDETTI
+  T1                passa
+  T2                NON PASSA
+  T3                NON PASSA
+  T5                passa
+  T6a               NON PASSA
+  T6b               NON PASSA
+  T7                NON PASSA
+  T7 senza fisse    passa
+  P2                NON PASSA
+  P4                NON PASSA
+  N1 fisse          NON PASSA
+  N1 diverse        passa
+  N2 attaccate      passa
+  N2 pieni          NON PASSA
+  N2 vuoti          NON PASSA
+  N2 insieme        passa
+  N3a a vuoto       NON PASSA
+  N3b annullano     NON PASSA
+  N4a risale        passa
+  N4b rimedio       NON PASSA
+  N4c mai detti     NON PASSA
+  N5 mai viste      NON PASSA
+  N6a frasi         NON PASSA
+  N7b chiare        passa
+  N8                NON PASSA
+  N9a subito        NON PASSA
+  N10 somiglia      passa
+  N11 collegate     NON PASSA
+  N7a impara        passa
