@@ -5,7 +5,7 @@
      riaprendo la pagina la storia è la stessa. Ogni numero viene dal diario o dalla finale. Le regate non leggono niente di qui.
      Penalità: si contano le REGATE con penalità (punti o giri), perché nelle tappe corte ci sono solo punti e nella finale anche giri, e sommarli non vorrebbe dire niente. */
   const IVN_REG = 2; /* regate per tappa nella stagione corta: ipotesi nostra */
-  function ivnStagione(){ const D = diaDati(); if (!D.dod) D.dod = stDodicesimo(); return Object.assign(stNuova(null, "naz"), { corta: true }); } /* dod: il dodicesimo iscritto, lo stesso tutti gli anni, anche lasciando una stagione */
+  function ivnStagione(){ nuoStagione(); return nuoBatterie(Object.assign(stNuova(null, "naz"), { corta: true })); } /* diario.dod: il dodicesimo iscritto, lo stesso tutti gli anni, anche lasciando una stagione; 1.4.97: il nuovo (js/nuovo.js) */
   /* 1.4.93: il vento leggero è di una regata su quattro (Ale, 12 dic), quindi di una sola ogni due tappe corte: prima ogni tappa aveva la sua, una su due. S.legg: per ogni coppia di tappe il numero della
      regata leggera, da 0 a 3, deciso una volta e salvato con la stagione. Torna il numero della regata nella tappa j, o -1. Una stagione nata prima, con la prima tappa della coppia corsa o in corso, la sua l'ha avuta lì */
   function ivnLeggera(S, j){

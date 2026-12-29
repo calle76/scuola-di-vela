@@ -6,6 +6,21 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.97 — Il nuovo che ti segue (29 dicembre 2026)
+
+Voce 224, idee di Ale. **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente. File nuovo `js/nuovo.js`.
+
+- **Alla prima tappa della stagione una proposta sola, sì o no:** Davide Lunardi è nuovo del tuo circolo e vuole uscire con te. Se dici sì uscite in due su un giro corto, tu davanti: se resta a più di 45 metri per 10 secondi ti ha perso.
+- **Il seguito arriva l'anno dopo,** e il gioco non lo dice prima. Si sorteggia una volta sola: può essere diventato forte, nel tuo circolo o al Molo Lungo, oppure non è successo niente e il gioco tace. Averlo perso vale come aver detto no.
+- **Tre circoli da quattro** nella classifica della stagione: Faro Vecchio (il tuo), Molo Lungo, Punta Serena.
+- **Tappa di prova:** prima della seconda regata una proposta sola (la sfida, oppure provare il campo; si alternano) e «Corro e basta».
+
+**Provato e scartato:** farsi seguire dentro la regata vera (Ale: «se si perde non posso farci nulla»); farlo virare quando viri tu, senza puntare alla tua scia: anche chi lo aspettava veniva perso 6 volte su 10.
+
+**Difetti trovati dalla revisione separata, corretti prima di pubblicare:** la riga del Coach tornava anche negli anni dopo; il conto aperto col vecchio dodicesimo iscritto si perdeva; dopo uno zonale finito Lunardi mancava per tutta la prima stagione.
+
+**Semplificazioni:** un'uscita lasciata dal menu si rifà da capo; non c'è limite di tempo.
+
 ## 1.4.96 — La tappa di prova con le scelte (29 dicembre 2026)
 
 Via di Ale («Proviamo»), voce 224. **Solo nella versione di prova:** nel gioco pubblico non cambia niente. File nuovo `js/tappa.js`; si apre dal menu di Deriva, «Tappa di prova».

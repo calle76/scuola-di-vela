@@ -18,7 +18,7 @@ def chk(ok, m):
     print(("OK   " if ok else "FALLITO ") + m, flush=True)
     if not ok: bad.append(m)
 SALVATO = "() => JSON.parse(MEMORIA.getItem(STORE) || '{}')"
-INIZIO = "s => { __seed(s); setModo('carriera'); __sv.fast(0); progress.stagione = ivnStagione(); saveProgress(); }"
+INIZIO = "s => { __seed(s); setModo('carriera'); __sv.fast(0); progress.stagione = ivnStagione(); progress.diario.nuo.sc = 0; saveProgress(); }" # 1.4.97: la proposta del nuovo, gia' risposta: la prova collaudo_nuovo.py
 APRI = "() => { tor = null; __sv.torApri(); return document.getElementById('torBody').innerText; }"
 BOX = "() => { const b = document.getElementById('invBox'); return b ? [...b.querySelectorAll('p')].map(p => p.innerText) : null; }"
 TAPPA = "() => { const T = torNuovo(progress.stagione); tor = progress.torneo = T; return { n: T.n, nomi: T.av.map(a => a.nome) }; }"
@@ -199,6 +199,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
             def chiedi(k, apri, i): # la domanda di conferma di un pulsante; poi tutto torna com'era
                 salvo = pg.evaluate("() => JSON.stringify([progress, tor])"); msg.clear(); pg.evaluate(RIAPRI9, [salvo, apri]); pg.evaluate("i => { __seed(12); document.getElementById(i).click(); }", i); T.append((k + " > conferma", "\n".join(msg) or "NESSUNA DOMANDA")); pg.evaluate(RIAPRI9, [salvo, apri])
             pg.evaluate("() => { __seed(5); setModo('carriera'); MEMORIA.setItem(LIV_KEY, 'deriva'); livello = 'deriva'; __sv.fast(0); progress = { done: {}, best: {}, clean: {}, exam: { superato: true, voto: 17, n: 20 }, brevetto: { data: '2026-12-01', nome: 'P' }, bacheca: { coppe: { zon: [1, 0, 0], naz: [0, 1, 0] }, premi: {}, amici: {} } }; tor = null; openBenvenuto(); }")
+            pg.evaluate("() => { if (typeof nuoStagione === 'function') nuoStagione = () => { const D = diaDati(); if (!D.dod) D.dod = stDodicesimo(); }; }") # 1.4.97: senza il nuovo, che ha il suo collaudo; resta la colonna dei circoli
             leggi("benvenuto", "#dvBody"); pg.evaluate("() => { document.getElementById('derivaDlg').close(); showMenu(); }"); leggi("menu", "#menu")
             if pg.query_selector("#goAll"): giro("allenamento", "allApri()")
             giro("prima della stagione", "torApri()"); giro("stagione nuova", "torApri(); stMostra('', true)")
@@ -220,7 +221,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         for k, x in V:
             for a, b in CAMBI: x = x.replace(a, b)
             att.append((k, x))
-        tp = [sum("Tappa di prova" in x for _, x in W) for W in (V, N)]; N = [(k, re.sub(r"\s*⚑?\s*Tappa di prova\s*\n?\s*(?:da cominciare|finita[^\n]*|regata \d|fra le due regate)", "", x)) for k, x in N] # 1.4.96: la voce nuova del menu, provata in collaudo_tappa.py
+        tp = [sum("Tappa di prova" in x for _, x in W) for W in (V, N)]; N = [(k, re.sub(r"\s*⚑?\s*Tappa di prova\s*\n?\s*(?:da cominciare|finita[^\n]*|regata \d|fra le due regate)", "", re.sub(r"Regatante\s+Circolo", "Regatante", re.sub(r"[ \t]*\b(?:Faro Vecchio|Molo Lungo|Punta Serena)\b[ \t]*", " ", x)))) for k, x in N] # 1.4.96: la voce nuova del menu, provata in collaudo_tappa.py
         fr = [{re.sub(r"\s+", " ", f).strip() for _, x in W for f in NOMI9.findall(x)} for W in (V, N)]; div = [(a, b) for a, b in zip(att, N) if a != b]
         for a, b in div[:2]: print("   diversi:", a[0], b[0], repr(a[1][:300]), "\n     adesso", repr(b[1][:300]))
         chk(len(N) >= 100 and len(fr[0]) >= 20 and not fr[1] and not any(x == "NESSUNA DOMANDA" for _, x in N), f"K9 prova in carriera: {len(N)} finestre lette, frasi con «zonale» o «nazionale» {len(fr[1])} (nella {RIF9} {len(fr[0])})" + "".join("\n      " + x[:140] for x in sorted(fr[1])[:4]))
@@ -270,7 +271,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         for k, v in ecc.items(): print("     ", k, v)
         chk(all(max(v[:3]) <= 0 for v in ecc.values()), f"K8 {len(ecc)} finestre senza eccesso, la più alta {max(v[3] for v in ecc.values())} px"); ctx.close()
     if "G" in QUALI:
-        ctx, pg = pagina(); pg.evaluate("() => { __seed(8); progress = { done: {}, best: {}, clean: {} }; setModo('carriera'); progress.brevetto = { data: oggi(), nome: 'Prova' }; saveProgress(); showMenu(); }"); pg.evaluate("() => __sv.torApri()"); pg.click("#stCirc"); t0 = pg.inner_text("#torBody"); pg.click("#stInizia"); passi = []
+        ctx, pg = pagina(); pg.evaluate("() => { __seed(8); progress = { done: {}, best: {}, clean: {} }; setModo('carriera'); progress.brevetto = { data: oggi(), nome: 'Prova' }; saveProgress(); showMenu(); }"); pg.evaluate("() => __sv.torApri()"); pg.click("#stCirc"); t0 = pg.inner_text("#torBody"); pg.click("#stInizia"); pg.click("#nuoNo"); passi = [] # 1.4.97: la proposta del nuovo
         RIT = "() => { __sv.fast(0); __sv.run(1 / 60, 60); document.getElementById('rRet').click(); __sv.run(1 / 60, 1); document.getElementById('rTor').click(); return document.getElementById('torBody').innerText; }"
         for t in range(4):
             for k in range(2): pg.click("#torGo"); x = pg.evaluate(RIT)

@@ -2,11 +2,11 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 29 dicembre 2026 (ultima versione **1.4.96**, tag `v1.4.96`; versione di prova con `?prova`).*
+*Aggiornato: 29 dicembre 2026 (ultima versione **1.4.97**, tag `v1.4.97`; versione di prova con `?prova`).*
 
 ## Dove siamo
 
-- **Carriera, voce 224: 1.4.96, la tappa di prova con le scelte** (`js/tappa.js`, solo `?prova`; `PROPOSTA-SCELTE-CARRIERA.md` §4-5). S8 non passa (12 su 100); S4 dopo la prova di Ale. Poi la 218.
+- **Carriera, voce 224, solo `?prova`** (`PROPOSTA-SCELTE-CARRIERA.md`): 1.4.96 la tappa di prova; **1.4.97 il nuovo che ti segue** nella stagione (`js/nuovo.js`, §1 septies). S8 non passa (12 su 100), S4 sì. Poi la 218.
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). **1.4.91: colonna destra 260 px** (198).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (il velista, F252: senza tempo va bene; `PROPOSTA-VOCE-222.md` §22-29). (1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
@@ -17,9 +17,9 @@
 
 ## Cosa aspetta Ale
 
-- **Da giocare: la tappa di prova** (`?prova`, Deriva, «Tappa di prova», circa 40 minuti). Poi §8, una domanda alla volta.
+- **Da giocare: la tappa di prova** (`?prova`, Deriva, «Tappa di prova», 40 minuti) **e l'inizio della stagione** (uscita con Lunardi, 5 minuti). Poi §8, una domanda alla volta.
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
-- **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
+- **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (quello della randa, spostato nella 1.4.57, va bene?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Velista:** domande C1-C6 (`DOMANDE-AL-VELISTA.md`).
 - **Da guardare:** il pannello stretto in regata (198).
 - **Da giocare:** la protesta (allenamento, riga «Protesta»): P e G.

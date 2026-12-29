@@ -1,6 +1,6 @@
 # Le scelte nella carriera (voce 224)
 
-***Fermata 2 fatta: la tappa di prova del §4 è nella 1.4.96, solo `?prova`** (via di Ale, «Proviamo»).* *Prima stesura 29 dicembre 2026; **seconda stesura lo stesso giorno, dopo le risposte di Ale.** Metro di Ale: «Che non siano rare. Che abbiano effetti. Non banali.» Vale per la Deriva, 24 barche, una stagione sola da 4 tappe di 2 regate.*
+***Fermata 2 fatta: la tappa di prova del §4 è nella 1.4.96, il nuovo che ti segue (§1 septies) nella 1.4.97, solo `?prova`** (via di Ale, «Proviamo»).* *Prima stesura 29 dicembre 2026; **seconda stesura lo stesso giorno, dopo le risposte di Ale.** Metro di Ale: «Che non siano rare. Che abbiano effetti. Non banali.» Vale per la Deriva, 24 barche, una stagione sola da 4 tappe di 2 regate.*
 
 ## In breve
 
@@ -139,7 +139,17 @@
 
 **Non verificato:** se una classifica ufficiale per circoli (somma dei punti) cambi quello che i compagni possono fare: la pagina che ne parla non si apre. «Fare flotta» è parente degli aiuti in cambio di favori che Ale ha tolto: qui lo chiede il tuo circolo, non un rivale, ma va deciso da lui.
 
-### Il nuovo che ti segue: come si gioca (Fermata 1, aspetta il via)
+### Il nuovo che ti segue: come si gioca (Fermata 2: nella 1.4.97, solo `?prova`)
+
+**Com'è costruito, dopo l'ultima correzione di Ale** («una cosa a due e devo farmi seguire. Se mi perde fallisco. Se dico no... idem. Se impara altre conseguenze»; poi: «vedi tu l'alternativa più semplice»). Vale su quello che segue:
+
+- Il nuovo è **Davide Lunardi**, non Tosi: Tosi è già un rivale. Alla prima tappa della stagione il Coach propone: **Lo porto fuori** / **No, corro e basta**.
+- **L'uscita:** due barche, un giro corto, lui parte 15 metri dietro e punta alla tua scia. Se resta a più di 45 metri per 10 secondi ti ha perso ed è finita. Niente limite di tempo.
+- **L'anno dopo,** a sorte: se ti ha seguito di solito va forte (nel tuo circolo, ogni tanto al Molo). Se ti ha perso, o hai detto no: o lo prende il Molo e va forte, o resta com'è e il gioco tace.
+- **Misurato:** chi va più forte che può viene perso 32 volte su 40; chi lo aspetta ce la fa 39 su 40 (semi 224901-224940, pilota esperto). La distanza, 45 metri, è scelta su altri dieci semi.
+- **Non ancora costruito:** «Vuoi giocarti il posto?» e la regata dei migliori nella stagione.
+
+**La proposta com'era:**
 
 **Ale, 29 dicembre:** che un compagno a cui hai insegnato possa toglierti il posto gli piace («Ah si ...»). Ma: «non farei come scelte o Tosi o altro, o Tosi si o no, non sprecherei opzioni usandone due alla volta. Se Tosi impara non può prendermi il posto la regata dopo, e poi io che faccio? Magari si ripercuote più avanti». *Le due cose corrette erano proposte di Claude: la scelta fra Tosi e la sfida, e l'effetto già nella regata 2.*
 

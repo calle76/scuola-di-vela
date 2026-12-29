@@ -2,7 +2,7 @@
   // ======================================================================
   // TAPPA DI PROVA
   // ======================================================================
-  /* progress.tp = { f: fase, av: [23 rivali { nome, ai, char, liv, c }], g: [le due regate], ris: [risultati nella forma del torneo], prova: la prova consigliata dal Coach, prima: il suo tempo di prima,
+  /* progress.tp = { f: fase, pr: la proposta prima della regata 2 ("sf" o "campo"), av: [23 rivali { nome, ai, char, liv, c }], g: [le due regate], ris: [risultati nella forma del torneo], prova: la prova consigliata dal Coach, prima: il suo tempo di prima,
      fatta: 1 se rifatta, acc: 1 sfida accettata / 0 no, sf: { r: indice del rivale, ok, d: secondi di vantaggio }, campo: [tempi, al piu' TP_TENTA], lato: quello che dice il Maestro (1 destra, -1 sinistra, 0 non lo sa),
      sa: 0 il Faro non sa niente, 1 lo sa prima della regata 2, 2 lo sa dopo; off: 1 il Molo offre il Fiocco; altro: 1 il Faro manda un altro; fatte: { mig, fio } le regate finali }.
      Fasi: a (il Coach) -> r1 -> b (la scelta) -> sf o campo -> r2 -> fine. Ogni caso si sorteggia una volta e si salva subito: ricaricando la pagina l'esito e' lo stesso.
@@ -23,8 +23,8 @@
     const ord = e.map((l, i) => i).sort((a, b) => (e[a] === "esperti" ? 0 : 1) - (e[b] === "esperti" ? 0 : 1) || a - b), cir = {}; ord.forEach((i, k) => { cir[i] = seq[k]; });
     const av = nomi.map((nome, i) => ({ nome, ai: aiTratti(e[i], rivaleTr(nome)), char: rivaleCar(nome), liv: e[i], c: cir[i] }));
     const vento = () => ({ wind: Math.floor(Math.random() * 8) * 45, tws: Math.random() < 0.5 ? 10 : 12 });
-    const P = tpDebole();
-    progress.tp = { f: "a", av, g: [vento(), Object.assign(vento(), { giorn: "gira", verso: Math.random() < 0.5 ? 1 : -1 })], ris: [], prova: P, prima: progress.best[recK("m" + P)] || 0, campo: [], fatte: {} };
+    const P = tpDebole(), pr = progress.tp && progress.tp.pr !== "campo" ? "campo" : "sf"; /* 1.4.97 (Ale: «non sprecherei opzioni usandone due alla volta»): una proposta per tappa, si' o no, a turno */
+    progress.tp = { f: "a", pr, av, g: [vento(), Object.assign(vento(), { giorn: "gira", verso: Math.random() < 0.5 ? 1 : -1 })], ris: [], prova: P, prima: progress.best[recK("m" + P)] || 0, campo: [], fatte: {} };
     saveProgress(); return progress.tp;
   }
   function tpDebole(){ /* la prova della Scuola piu' lontana dall'oro; una mai fatta viene prima */
@@ -134,7 +134,8 @@
       sotto = t.fatta ? go("tpGo", "Corri la regata 1") : "";
     } else if (t.f === "r1") sotto = go("tpGo", "Corri la regata 1");
     else if (t.f === "b"){
-      corpo = tpTabella(t) + ivnVolto("serio", ["Il " + M + " ti ha visto in regata. Ti sfida: tu contro il loro migliore, " + riv + ". Oppure usciamo a provare il campo."], tpDue(tpBot("tpSfida", "Accetto la sfida", "Inseguimento, due barche."), tpBot("tpCampo", "Provo il campo", "Risalire il vento, col Maestro.")));
+      corpo = tpTabella(t) + ivnVolto("serio", [t.pr === "campo" ? "Prima della seconda usciamo a provare il campo?" : "Il " + M + " ti ha visto in regata. Ti sfida: tu contro il loro migliore, " + riv + "."],
+        tpDue(t.pr === "campo" ? tpBot("tpCampo", "Provo il campo", "Risalire il vento, col Maestro.") : tpBot("tpSfida", "Accetto la sfida", "Inseguimento, due barche."), tpBot("tpNo", "Corro e basta", "Regata 2.")));
     } else if (t.f === "sf") corpo = ivnVolto("serio", [riv + " ti aspetta."]), sotto = go("tpSfGo", "Corri la sfida");
     else if (t.f === "campo") corpo = ivnVolto("serio", ["Risali il vento e guarda come gira. " + (t.campo.length ? "Un tentativo l'hai fatto." : "Hai due tentativi.")]), sotto = go("tpCampoGo", "Prova il campo") + `<button id="tpBasta">Basta così</button>`;
     else if (t.f === "r2"){
@@ -149,8 +150,9 @@
     const su = (id, f) => { if ($(id)) $(id).onclick = f; };
     su("tpProvaGo", () => tpApriProva(t.prova)); su("tpGo", () => tpCorri("r1")); su("tpGo2", () => tpCorri("r2")); su("tpSfGo", () => tpCorri("sf")); su("tpCampoGo", () => tpApriProva(2)); su("tpMig", () => tpCorri("mig")); su("tpFio", () => tpCorri("fio"));
     su("tpSfida", () => { t.acc = 1; t.f = "sf"; saveProgress(); tpMostra(); }); su("tpCampo", () => { t.acc = 0; t.f = "campo"; saveProgress(); tpMostra(); });
+    su("tpNo", () => { t.acc = 0; t.f = "r2"; saveProgress(); tpMostra(); });
     su("tpBasta", () => { tpCampoFine(t); tpMostra(); });
-    su("tpDaCapo", () => { delete progress.tp; tpNuova(); tpMostra(); }); su("tpChiudi", () => { $("torDlg").close(); if (mode !== "menu") showMenu(); });
+    su("tpDaCapo", () => { tpNuova(); tpMostra(); }); su("tpChiudi", () => { $("torDlg").close(); if (mode !== "menu") showMenu(); });
     const st = document.querySelector("#goTp .state"); if (st) st.textContent = tpStato();
     releaseKeys(); if (!$("torDlg").open) $("torDlg").showModal();
   }

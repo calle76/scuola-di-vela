@@ -251,7 +251,7 @@
     const rc = i === "t" || i === "a" ? torRc() : RACES[i], liv = es ? es.def.avversari || "nessuno" : rc.tor ? tor.liv : opt.aiLevel; // "t": la regata del torneo in corso (torneo dell'1b)
     const fio = !!rc.fiocco; misureBarca(fio ? FIOCCO.barca.length : BOAT.length); /* F2.2: la regata del Fiocco, tutti con la barca a due */
     const cd = es ? (es.def.boa ? 0 : es.def.cd) : rc.ins ? 0 : opt.countdown; /* rc.ins, rc.tp, rc.unGiro, rc.versoG: solo la tappa di prova (js/tappa.js, voce 224) */
-    setWhere(es ? "Esercizio: " + LESSONS[es.lezione].name : rc.tp ? "Tappa di prova" : rc.fiocco ? "Fiocco · regata" : rc.all ? "Allenamento" : rc.tor ? "Torneo" : "Regata: " + (rc.where || rc.title)); // 1.0.48: titolo corto nel pannello, perché «Regata: Regata nei salti di vento» andava a capo (check di Ale)
+    setWhere(es ? "Esercizio: " + LESSONS[es.lezione].name : rc.tp === "nuo" ? "Stagione" : rc.tp ? "Tappa di prova" : rc.fiocco ? "Fiocco · regata" : rc.all ? "Allenamento" : rc.tor ? "Torneo" : "Regata: " + (rc.where || rc.title)); // 1.0.48: titolo corto nel pannello, perché «Regata: Regata nei salti di vento» andava a capo (check di Ale)
     env.twd = wind === undefined ? rc.wind : wind; env.tws = rc.tws / KN;
     curMarks = [];
     const nAv = rc.tor ? tor.av.length : AV_N, flotta = FLEET_LOOK.slice(0, nAv); // 1.2.38: 5 avversari solo nel torneo a 6 barche
@@ -307,7 +307,7 @@
     $("rTitle").textContent = es ? "Esercizio: " + LESSONS[es.lezione].steps[es.passo].title : rc.title;
     R.brief = es ? es.def.brief : introRegata(rc, liv);
     $("rDone").hidden = true; $("rTor").hidden = true; finShow();
-    $("rRestart").hidden = rc.tor && !rc.all || !!rc.tp; $("rWind").hidden = (rc.tor && !rc.all) || !!es || !!rc.tp; $("rRet").hidden = !rc.tor || !!rc.all && rc.tp !== "r1" && rc.tp !== "r2"; $("rTor").textContent = $("finTor").textContent = rc.tp ? "Avanti" : "Classifica del torneo"; $("cdSel").parentElement.hidden = !!rc.ins; if (rc.ins) tpInsegui(rc.ins); /* 1.3.51: nell'allenamento si ricomincia e si cambia vento */ $("rLez").hidden = !es; $("aiLevel").parentElement.hidden = rc.tor;
+    $("rRestart").hidden = rc.tor && !rc.all || !!rc.tp; $("rWind").hidden = (rc.tor && !rc.all) || !!es || !!rc.tp; $("rRet").hidden = !rc.tor || !!rc.all && rc.tp !== "r1" && rc.tp !== "r2"; $("rTor").textContent = $("finTor").textContent = rc.tp ? "Avanti" : "Classifica del torneo"; $("cdSel").parentElement.hidden = !!rc.ins; if (rc.ins) rc.tp === "nuo" ? nuoInsegui() : tpInsegui(rc.ins); /* 1.3.51: nell'allenamento si ricomincia e si cambia vento */ $("rLez").hidden = !es; $("aiLevel").parentElement.hidden = rc.tor;
     $("rObj").hidden = !es; $("rObj").textContent = es ? es.def.obiettivo : ""; $("race").classList.toggle("es", !!es);
     setControls([], true, true); setHud(3); $("hint").hidden = !opt.hint;
     showBrief($("rTitle").textContent, R.brief, true);
@@ -318,7 +318,7 @@
      le spiegano le lezioni, cali e cono d'ombra la lezione 8 e il glossario. Solo le due regate della Scuola, che si corrono prima delle lezioni sulle partenze, dicono anche come si parte */
   function introRegata(rc, liv){
     const L = [], scuola = rc.scuola !== false && !rc.tor, riv = R.boats.filter(b => !b.me), gira = rc.shifts ? "oscilla di una dozzina di gradi ogni " + (rc.lungo && SALTI_LENTI ? "quattro" : "due") + " minuti circa, oppure gira sempre dalla stessa parte" : "";
-    const m = rc.ins ? tpInsRiga() : rc.tor ? marcaRiga() : ""; if (m) L.push(m.trim());
+    const m = rc.tp === "nuo" ? nuoInsRiga() : rc.ins ? tpInsRiga() : rc.tor ? marcaRiga() : ""; if (m) L.push(m.trim());
     L.push("Vento: da " + cardName(env.twd) + ", " + rc.tws + " nodi" + (rc.gusts ? " in media, con raffiche" + (CALI && rc.lungo ? " e cali" : "") : "") + "; " + (giornata ? GIORNATA_T[giornata] : gira || "non gira") + ".");
     L.push("Percorso: " + (rc.tri ? "triangolo, boa 1, boa 2 e arrivo" : R.canc ? "due giri: bolina, disimpegno (" + DISIMP_M + " m più a sinistra), cancello, bolina, disimpegno, arrivo" : R.dis ? "boa di bolina, boa di disimpegno e arrivo" : "boa di bolina" + (R.up !== MARK_UP ? " a " + R.up + " m" : "") + " e arrivo") +
       " sulla linea di partenza. " + (rc.tri || R.canc || R.dis ? "Le boe si lasciano a sinistra" : "La boa si lascia a sinistra") + (R.canc ? "; al cancello passi in mezzo e giri quella che ti conviene" : "") + ".");
@@ -559,6 +559,7 @@
     let dest = tgt;
     // 0.21.4: dopo l'arrivo si va nella zona di sosta, fuori dalla linea (25 m oltre l'estremità dal proprio lato, 30 m dietro la linea),
     // e lì si resta quasi fermi con la vela che sbatte, come prima del via: prima l'avversario arrivato girava attorno al punto d'arrivo
+    if (b.segue && b.fin === null) dest = nuoMeta(b) || dest; /* 1.4.97: l'uscita in due (js/nuovo.js) */
     if (b.fin !== null){
       const [px, py] = fromWF((b.startX < 0 ? -1 : 1) * (LINE_HALF + 25), 30); dest = { x: px, y: py };
       if (Math.hypot(s.x - px, s.y - py) < 12) hold = true;
@@ -616,7 +617,7 @@
     if (hold){ desired = twd + (pre ? HOLD_S * b.holdA : 62); } // in attesa: quasi di bolina con la vela che sbatte, la barca resta quasi ferma
     else if (pre){ desired = b.preDesired; }
     else if (Math.abs(rel) < ai.up + (LAY_MARG === null || b.leg < 1 ? 0 : layLee(w.tws, ai.up) + LAY_MARG)){ // solo dopo il via: l'avvicinamento alla linea resta com'era // bolina: bordi alternati (1.2.23: fino alla layline col proprio scarroccio)
-      const near = Math.hypot(dest.x - s.x, dest.y - s.y) < 30;
+      const near = !!b.segue || Math.hypot(dest.x - s.x, dest.y - s.y) < 30; /* 1.4.97: chi segue punta sempre dritto alla tua scia */
       const mt = near || !b.marca ? null : marcaOra(b); /* 1.3.50: le mure del giocatore marcato */
       const rg167 = near || mt !== null ? 0 : reagisci167(b, dt, twd, ai); /* 1.4.16 (voce 167 B1): chi e' coperto si libera */
       if (mt !== null){ b.marcaOn = true; if (!marcava || mt === b.side) b.mDiv = R.t; }
@@ -715,7 +716,7 @@
                                                   // non supera 2 nodi (sotto 1,1 m/s), non vira mai e scivolava al traverso per minuti, lontano dalla linea
     if (V114S && ((b.ferma114 && !b.poggia114) || (b.att114 && s.u * 1.944 > k114("V_ATT", b)))) sheet = 1; /* voce 114 passo 2: in ARRIVO e ATTESA piano, e chi cede frena */
     if (R.fiocco && st === "avvicinamento" && !hold && s.u * 1.944 > FIOCCO_PIANO) sheet = 1; /* F2.2 */
-    if (b.stacca && b.stacca.piano) sheet = 1;
+    if (b.stacca && b.stacca.piano || b.segue && nuoFrena(b)) sheet = 1; /* 1.4.97: chi segue resta dietro */
     if (b.frena214 && gm === null && s.u > UMIN214) sheet = 1; /* 1.4.64 (voce 214): frenata, solo con la guida nuova */ /* 1.3.91 (voce 108): dove non puo' girare si stacca rallentando, vela lasca */
     if (stramba || (gm !== null && A > 158)) sheet = Math.min(sheet, stramba && s.boom > 42 ? 0.3 : 0.42); /* abbattuta controllata: boma non oltre 41 gradi al passaggio (sopra i 45 la strambata e' violenta) */
     if (s.heel > 15 && !stramba) sheet = Math.min(1, sheet + 0.02 * (s.heel - 15)); /* 1.4.76 (voce 219 §20): un grado e mezzo di boma per grado di sbandamento oltre 15; prima 15 gradi tutti insieme oltre 22, troppo tardi: in virata e in poggiata con raffica scuffiavano (sperimentale/voce-219/virate_rivali.txt). Numeri scelti sulle prove. 1.4.75: non mentre cazza per strambare: il boma restava a 47 gradi e la strambata sospesa fino a 4 s (revisione) */
@@ -1199,7 +1200,7 @@
   }
 
   function stepAI(b, dt){
-    const s = b.S;
+    const s = b.S; if (b.segue) nuoConta(b, dt); /* 1.4.97 */
     if (s.capsized){
       s.capT += dt; s.u = 0; b.st114 = "scuffiata"; b.mT = null; b.mMu = 0; b.viraPiano = null; b.abbT = b.abbMax = 0; /* V13: raddrizzarsi non e' una virata */
       if (R.giri){ b.gCum = null; b.sconta = false; } // 1.0.67: scuffia durante i giri: il giro in corso si perde, il debito resta
@@ -2274,7 +2275,7 @@
     if (R.tor) torFinestra();
     if (R.prot && (me.fin !== null || me.dnf)) protArrivo(); /* prima del risultato: la squalifica della giuria */
     rivCapture(R.t, dt); /* 1.4.24: dopo la finestra d'arrivo; prima, a chi restava fuori dalla finestra mancava il momento decisivo */
-    if (R.tor && (me.fin !== null || me.dnf) && R.phase !== "done" && !protAspetta()){ R.phase = "done"; R.doneAt = R.t; R.all ? (tor.tp ? tpArrivo() : allArrivo()) : torArrivo(); }
+    if (R.tor && (me.fin !== null || me.dnf) && R.phase !== "done" && !protAspetta()){ R.phase = "done"; R.doneAt = R.t; R.all ? (tor.tp === "nuo" ? nuoArrivo() : tor.tp ? tpArrivo() : allArrivo()) : torArrivo(); }
     if (me.fin !== null && R.phase !== "done" && !protAspetta()) salvaArrivo(me);
     if (R.es) esControlla(me);
     if (R.pend && (R.boats.every(b => b.fin !== null) || R.t >= me.fin)) salvaPiazzamento(me);
@@ -2503,7 +2504,7 @@
                av: (L => { const M = liv === "misti" ? livMisti(L.length) : null; return L.map((nome, k) => { const lv = M ? M[k] : null; return { nome, ai: aiTratti(lv || liv, S && S.gruppo ? S.gruppo[nome] : rivaleTr(nome)), char: (carattere(k, aggro), carDi(nome, S)), ...(lv ? { liv: lv } : {}) }; }); })(tp ? tp.bat[0].slice(1) : torScegli(nAv)), ris: [] }; /* 1.4.42 (voce 186): con "misti" il livello e' di ogni rivale */ /* 1.4.15 (voce 167 A): il carattere è della persona; il sorteggio di prima si fa ancora, perché i numeri a caso dopo restino gli stessi */
       if (tp) T.st = S.tappe.indexOf(tp);
       if (LEGGERA && T.lungo){ let k = Math.floor(Math.random() * T.n); const n = 6 + Math.floor(Math.random() * 3); if (S && S.corta) k = ivnLeggera(S, T.st); /* 1.4.93: una su quattro, non una per tappa */ if (k >= 0) T.regate[k].tws = n; } /* voce 179 */
-      return T;
+      return nuoAv(T, S); /* 1.4.97 */
     } finally { Math.random = M; }
   }
   // ---- la finale (1.3.7, tappa 3, docs/PROPOSTA-FINALE.md; via di Ale del 15 novembre 2026) ----
@@ -2610,7 +2611,7 @@
     { const Sa = finAmicoS(); if (Sa) return torNuovoFinaleAmico(Sa); } /* voce 126: tutti e due fra i primi 6 del nazionale con un amico */
     const T = torNuovo(null, 5), liv = (progress.stagione && stNaz(progress.stagione) && progress.stagione.liv) || T.liv, aggro = sorteggiaAggressiva(liv, 5);
     T.liv = liv; T.finale = true; T.av = finRivali().map((nome, k) => ({ nome, ai: aiTratti(liv, rivaleTr(nome)), char: (carattere(k, aggro), rivaleCar(nome)) })); /* 1.4.15 (voce 167 A) */
-    return T;
+    return nuoAv(T, progress.stagione); /* 1.4.97 */
   }
   /* voce 126, parte 2 (docs/PROPOSTA-VOCE-126.md; via di Ale del 30 novembre 2026): la finale con l'amico. Se nel nazionale con un amico siete tutti e due fra i primi 6,
      la finale è tu, l'amico e i 4 rivali meglio piazzati; rivali, venti e caratteri escono dal codice. A turno uno corre per primo (A le regate 1 e 3, B la 2 e la 4) e la sua
@@ -2678,7 +2679,7 @@
   function finSalva(testo, a){ const el = document.createElement("a"), u = URL.createObjectURL(new Blob([testo], { type: "application/json" }));
     el.href = u; el.download = "finale-" + a.codice + "-" + a.io + ".json"; document.body.appendChild(el); el.click(); el.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
   function torRc(){
-    if (tor.tp) return tpRc(tor);
+    if (tor.tp) return tor.tp === "nuo" ? nuoRc(tor) : tpRc(tor);
     const k = tor.ris.length, g = tor.regate[k];
     return { fiocco: !!tor.fio, title: tor.all ? (tor.fio ? "Fiocco: " : "Allenamento: ") + torFormato(tor, k) : "Torneo, regata " + (k + 1) + " di " + torN(tor), all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, tor: true, giri: torGiri(tor, k), precedenze: true, segnali: true, tri: torTri(k, tor), giorn: g.giorn, up: torTri(k, tor) ? (tor.lungo ? LATO_TRI : TRI_L) : tor.lungo ? (CANCELLO && DISIMPEGNO ? CANC_G + latoLA2(g.tws) : LATO_BAS) : undefined, lungo: !!tor.lungo, v214: !!g.v214, prot: !!g.prot }; /* 1.4.64: la guida nuova, se scelta nell'allenamento */
   }
@@ -2973,6 +2974,7 @@
   }
   function torMostra(nota){
     const T = tor || torBozza || (torBozza = torNuovo()), k = T.ris.length, inGioco = mode === "race"; if (T.fine && progress.torneoFine){ delete progress.torneoFine; saveProgress(); if (!inGioco) showMenu(); } /* 1.4.93: vista; il menu sotto non deve dire ancora «guarda la classifica» */
+    if (nuoChiede(T)){ nuoMostra(T, nota); return; } /* 1.4.97 */
     const fa = T.amico, nomi = [escH(mioNome()), ...T.av.map((l, i) => avNome(T, i)), ...(fa ? [escH(fa.nome) + " (fantasma)"] : [])], car = T.av.map((a, i) => avNomeBarca(T, i)).join(", ");
     const chiPrimo = j => fa.primo[j] === fa.io ? "tu" : escH(fa.nome), aspetta = fa && !T.fine && (k < torN(T) ? !finPuoi(T, k) : finAttende(T)); /* voce 126 */
     const testaAm = fa ? `<p><b>La finale del circuito, ${FIN_POSTO}, con ${escH(fa.nome)}</b> e i 4 rivali meglio piazzati. L'amico è un fantasma: si vede e basta, niente contatti né precedenze. Corre per primo: ${T.regate.map((g, j) => "R" + (j + 1) + " " + chiPrimo(j)).join(", ")}; vale la regata di chi corre per secondo. Ognuno ha il suo vento.</p>` : "";
@@ -2982,9 +2984,9 @@
     const tab = k ? torTabella(T, nomi) : "";
     const S = progress.stagione, inSt = T.st !== undefined && S, tp = inSt ? S.tappe[T.st] : null; // 1.2.36: il torneo è una tappa della stagione
     const fine = T.fine ? `<p class="score">${T.fine.pos}° su ${nomi.length}</p>${T.finale ? `<p><b>${T.fine.pos === 1 ? "Hai vinto la finale del circuito." : "Finale del circuito: " + T.fine.pos + "° posto."}</b>${spAttivo() && progress.sponsor && progress.sponsor.offerte.length ? " Le offerte degli sponsor sono arrivate: «Lo sponsor»." : ""}</p><p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}${fa ? "" : `<p>${modo === "carriera" ? "Meriti di Competizione del torneo: " + T.fine.mer + "." : "Nel gioco libero il torneo non dà meriti."}`}${tp && stFatta(tp) ? ` Nella tappa sei ${stOrdine(S, tp).indexOf("*") + 1}° su ${stOrdine(S, tp).length} della flotta del circuito: la classifica è in «Il circuito».` : ""}${tp && S.fine && !stNaz(S) && S.fine.pos <= 3 && spAttivo() ? " <b>Stagione finita fra i primi 3: diritto al nazionale.</b>" /* 1.4.94: prima lo diceva «Deriva superata» */ : ""}${fa ? "" : "</p>"}` : ""; /* 1.3.93: nella finale con l'amico (sempre gioco libero) niente frase sui meriti, fa posto a «Nuovo in bacheca» */
-    const testaSt = inSt && !k ? `<p><b>Stagione, tappa ${T.st + 1} di ${ST_N}: ${tp.posto}.</b> Corri nella batteria ${ST_BAT[(tp.col || [0])[0]]}; ${stNaz(S) ? (S.codice ? "l'altra è quella dell'amico e corre" : "l'altra corre") : "le altre " + (S.codice ? "sono quella dell'amico e una" : "due") + " corrono"} lo stesso giorno e conta${stNaz(S) ? "" : "no"} per la classifica del circuito${stCircNome(S)}.</p>${ivnObiettivo(S) ? `<p><b>${ivnObiettivo(S)}</b></p>` : ""}` : "";
+    const testaSt = inSt && !k ? `<p><b>Stagione, tappa ${T.st + 1} di ${ST_N}: ${tp.posto}.</b> Corri nella batteria ${ST_BAT[(tp.col || [0])[0]]}; ${stNaz(S) ? (S.codice ? "l'altra è quella dell'amico e corre" : "l'altra corre") : "le altre " + (S.codice ? "sono quella dell'amico e una" : "due") + " corrono"} lo stesso giorno e conta${stNaz(S) ? "" : "no"} per la classifica del circuito${stCircNome(S)}.</p>${ivnObiettivo(S) ? `<p><b>${ivnObiettivo(S)}</b></p>` : ""}${nuoRiga(T) ? ivnVolto("serio", [nuoRiga(T)]) : ""}` : "";
     const testaFin = T.finale && !k ? `<p><b>La finale del circuito, ${FIN_POSTO}.</b> ${progress.finaleRivali && progress.finaleRivali.length === 5 ? "I primi sei del " + (diaSi() ? "circuito" : "nazionale") + ", tu compreso" : "Tu e i cinque rivali " + (diaSi() ? "" : "nazionali ") + "con più doti"}: un solo torneo, tutti in acqua.${finAttesa() ? (spAttivo() ? " Le offerte degli sponsor arrivano dopo la finale; ritirarsi vale il 6° posto." : " Ritirarsi vale il 6° posto.") : modo === "carriera" ? " Il diritto vale una volta: ritirarsi la chiude." : ""}</p>${albTesto() ? `<p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}` : ""; // 1.3.7; 1.3.54: l'albo
-    const testa = !k ? testaSt + (fa ? testaAm : testaFin) + `<p>${torN(T) === 2 ? "Due" : torN(T) === 3 ? "Tre" : "Quattro"} regate contro gli stessi ${T.av.length === 5 ? "cinque" : "tre"} avversari (${T.liv}): ${car}. Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. ${T.regate.map((g, j) => (j + 1) + ") " + torFormato(T, j)).join("; ")}.</p>
+    const testa = !k ? testaSt + (fa ? testaAm : testaFin) + `<p>${torN(T) === 2 ? "Due" : torN(T) === 3 ? "Tre" : "Quattro"} regate contro gli stessi ${T.av.length === 5 ? "cinque" : "tre"} avversari${nuoDi() && T.av.some(a => a.nome === NUO && a.liv && a.liv !== T.liv) ? "" : ` (${T.liv})`}: ${car}. Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. ${T.regate.map((g, j) => (j + 1) + ") " + torFormato(T, j)).join("; ")}.</p>
       <p>Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, ${nomi.length + 1} a chi non arriva o si ritira; ${torN(T) >= TOR_N ? "dopo la quarta regata la peggiore si scarta" : "con " + (torN(T) === 2 ? "due" : "tre") + " regate niente scarto"}. Vince chi ha meno punti. ${torN(T) === 2 ? `Un contatto con colpa vale ${penPt(T)} in più.` : `Nelle regate 1 e 2 un contatto con colpa vale ${penPt(T)} in più; ${torN(T) >= TOR_N ? "nelle 3 e 4" : "nella 3"} costa due giri, e chi arriva senza averli fatti è squalificato.`} Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.</p>`
       : T.fine || k >= torN(T) ? "" : `<p>Prossima: ${torNome(k)}.</p>`; /* voce 126: finale con l'amico, tutte corse ma non ancora chiusa */
     const sei = !tor && !inSt && !T.finale && modo === "libero" ? ` <span class="tor-sei">Barche in acqua: <button id="torN4" class="btn${T.av.length === AV_N ? " primary" : ""}">4</button> <button id="torN6" class="btn${T.av.length > AV_N ? " primary" : ""}">6, di prova</button></span>` : ""; // 1.2.38 (PROPOSTA-NAZIONALE, passo 1)
@@ -3014,7 +3016,7 @@
     if ($("torNomeIn")) $("torNomeIn").oninput = e => nomeSet(e.target.value);
     if ($("torN4")) $("torN4").onclick = () => { if (T.av.length !== AV_N){ torBozza = torNuovo(null, AV_N); torMostra(nota); } };
     if ($("torN6")) $("torN6").onclick = () => { if (T.av.length !== 5){ torBozza = torNuovo(null, 5); torMostra(nota); } };
-    if ($("torGo")) $("torGo").onclick = () => { if (!tor){ tor = progress.torneo = T; saveProgress(); } torBozza = null; chiudi(); openItem(["r", "t"]); };
+    if ($("torGo")) $("torGo").onclick = () => { nuoVista(T); if (!tor){ tor = progress.torneo = T; saveProgress(); } torBozza = null; chiudi(); openItem(["r", "t"]); };
     if ($("torRit")) $("torRit").onclick = () => { if (!confirm(inSt ? "Ritirarti dalla tappa? Nel circuito sei ultimo di questa tappa." : T.finale && finAttesa() ? "Ritirarti dalla finale? Sei 6° e la finale la vince uno degli altri cinque" + (spAttivo() ? "; poi arrivano le offerte degli sponsor." : ".") : T.finale && modo === "carriera" ? "Ritirarti dalla finale? Il diritto si chiude." : "Ritirarti dal torneo? Il torneo non conta: niente punti e niente piazzamento.")) return;
       diaLascia(T); /* 1.4.90: il diario */
       if (T.finale && finAttesa()){ finNumeri(T.av.map(a => a.nome), FIN_POSTI); finChiudiSp(); } /* 1.3.83: lasciata vale 6° */
@@ -3023,7 +3025,7 @@
       if (bacNuove.length){ const v = "Nuovo in bacheca: " + bacNuove.join("; ") + "."; torApri(); stMostra("", false, v); } }; /* 1.4.93: ritirandosi dall'ultima tappa si può essere lo stesso sul podio del circuito */
     releaseKeys(); $("torDlg").showModal();
   }
-  $("rTor").onclick = () => { if (tor && tor.tp){ showMenu(); tpApri(); return; } rivChiudi(); torChiudi(); torMostra(); };
+  $("rTor").onclick = () => { if (tor && tor.tp){ const n = tor.tp === "nuo"; showMenu(); n ? torApri() : tpApri(); return; } rivChiudi(); torChiudi(); torMostra(); };
   $("rRet").onclick = () => { const me = R && R.boats[0];
     if (!me || !R.tor || R.phase === "done" || !confirm("Ritirarti da questa regata? Prendi " + (R.boats.length + 1 + (tor && tor.amico && R.tor ? 1 : 0)) + " punti, come chi non arriva.")) return;
     me.dnf = me.ret = true; };
@@ -3052,8 +3054,8 @@
   const stZonAperto = () => modo !== "carriera" || !diaSi() && !(progress.sponsor && progress.sponsor.c && progress.sponsor.c.circ === "naz"); // 1.3.9: lo sponsor decide il circuito
   function stDodicesimo(){ // il primo degli altri dell'ultimo zonale finito; se non c'è, il rivale zonale con più doti (a parità, il primo di un sorteggio)
     const S = progress.stagione;
+    if (diaSi() && progress.diario && progress.diario.dod) return progress.diario.dod; /* 1.4.92: l'anno dopo gli iscritti sono gli stessi; 1.4.97: anche dopo uno zonale finito */
     if (S && S.fine && !stNaz(S)){ const x = stClassifica(S).find(x => x.id !== "*" && x.id !== "@"); if (x) return x.id; }
-    if (diaSi() && progress.diario && progress.diario.dod) return progress.diario.dod; /* 1.4.92: l'anno dopo gli iscritti sono gli stessi */
     if (progress.zonalePrimo) return progress.zonalePrimo;
     const m = RIVALI_ZONALE.map(r => r[0]);
     for (let i = m.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; }
@@ -3254,8 +3256,8 @@
       : S.corta ? `<p>Quattro tappe da due regate, in 12, niente sponsor. Corri nella tua batteria da 6; l'ordine dell'altra è sorteggiato. Punti: 1 al primo, 12 all'ultimo, nessuno scarto. I primi 6 corrono la finale, quattro regate.</p>`
       : naz ? `<p>Quattro tappe, in 12: tu, dieci rivali nazionali, più forti di quelli dello zonale, e ${stNome(S.tappe[0].bat.flat().find(id => !RIVALI_NAZIONALE.some(r => r[0] === id) && id !== "*"), S)}, che viene dal tuo zonale. A ogni tappa due batterie da 6: tu corri nella tua un torneo di 4 regate contro 5 rivali; l'altra corre lo stesso giorno, ma il suo arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 5 rivali. Punti: 1 al primo, 12 all'ultimo. I primi 6 corrono la finale${modo === "carriera" ? ", subito dopo l'ultima tappa" : ""}.</p>`
       : `<p>Quattro tappe. A ogni tappa la flotta del circuito, tu e 10 rivali, si divide in tre batterie: tu corri nella tua un torneo di 4 regate contro 3 rivali; le altre due corrono lo stesso giorno, ma il loro arrivo è sorteggiato (appena pesato dalle doti dei rivali): vero è solo l'ordine fra te e i tuoi 3 rivali. Il posto nella tappa vale i punti: 1 al primo, 11 all'ultimo. Dopo 4 tappe vince chi ne ha meno; i primi 3 hanno diritto al nazionale.</p>`;
-    const tab = k ? `<table class="tor st"><thead><tr><th></th><th>Regatante</th>${fatte.map((t, j) => `<th>T${j + 1}</th>`).join("")}<th>Totale</th></tr></thead><tbody>${cl.map((x, i) =>
-      `<tr class="${x.id === "*" ? "me" : ""}"><td>${x.manca ? "" : i + 1 + "°"}</td><td>${stNome(x.id, S)}</td>${x.p.map(v => `<td>${v === null ? "–" : v}</td>`).join("")}<td><b>${x.tot}</b></td></tr>`).join("")}</tbody></table>
+    const tab = k ? `<table class="tor st"><thead><tr><th></th><th>Regatante</th>${S.corta ? "<th>Circolo</th>" : ""}${fatte.map((t, j) => `<th>T${j + 1}</th>`).join("")}<th>Totale</th></tr></thead><tbody>${cl.map((x, i) =>
+      `<tr class="${x.id === "*" ? "me" : ""}"><td>${x.manca ? "" : i + 1 + "°"}</td><td>${stNome(x.id, S)}</td>${S.corta ? `<td>${TP_CIR[nuoCir(x.id)]}</td>` : ""}${x.p.map(v => `<td>${v === null ? "–" : v}</td>`).join("")}<td><b>${x.tot}</b></td></tr>`).join("")}</tbody></table>
       ${msg ? `<p class="manca st-p">${msg}</p>` : `<p class="tor-leg">Tappa ${k}, ${stVincitori(S, fatte[k - 1])}${cl.some(x => x.manca) ? " · – in attesa del file dell'amico" : ""}</p>`}` : ""; // il messaggio del file al posto dei vincitori: le 12 righe stanno nei 650 px
     const riq = nuova ? ivnInverno() : ivnUltima(S), ob = nuova || riq ? "" : ivnObiettivo(S); /* 1.4.92: il riquadro del Coach, al posto delle frasi */
     const frasi = k && !nuova && !riq ? stFrasi(S) : [];
