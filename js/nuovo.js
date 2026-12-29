@@ -65,8 +65,7 @@
   const nuoFrena = b => R.boats[0].fin === null && nuoLontano(b) < NUO_DIETRO; /* resta dietro */
   function nuoArrivo(){ /* da updateRace, al posto di tpArrivo */
     const N = nuoDi(), ok = R.boats[0].fin !== null; if (N && N.sc && N.u === undefined){ N.u = ok ? 1 : 0; saveProgress(); }
-    $("rDone").hidden = false; $("rTor").hidden = false; $("rRet").hidden = true; $("hint").hidden = true;
-    $("rDoneText").textContent = ok ? NUO + " ti ha seguito fino in fondo, in " + fmtTime(Math.round(R.boats[0].fin)) + "." : NUO + " ti ha perso.";
+    tpScrivi(ok ? NUO + " ti ha seguito fino in fondo, in " + fmtTime(Math.round(R.boats[0].fin)) + "." : NUO + " ti ha perso.");
   }
   // ---- le finestre ----
   const nuoNoto = () => { const r = (progress.rivali || {})[NUO]; return !!(r && r.st && r.st.n); }; /* avete gia' corso insieme, in una carriera cominciata prima */
@@ -91,3 +90,52 @@
       : NUO + " l'anno scorso voleva venirti dietro. L'ha preso il " + TP_CIR[1] + ", e gli hanno insegnato bene.";
   }
   const nuoVista = T => { const N = nuoDi(); if (nuoRiga(T) && N.vista === undefined){ N.vista = T.st; saveProgress(); } }; /* da torGo: cominciata la tappa la riga non torna piu' */
+  // ======================================================================
+  // LA REGATA DEI MIGLIORI, NELLA STAGIONE
+  // ======================================================================
+  /* 1.4.98, Ale (29 dicembre 2026): ci va il primo di ogni circolo in classifica. Finite le quattro tappe, prima della finale o dell'inverno: se sei tu e' una proposta sola, si' o no; se e' un altro del
+     tuo circolo il Coach dice chi. Sei barche: i primi dei tre circoli della stagione e tre campioni di circoli che corrono altrove, a sorte fra i dieci del primo gruppo (semplificazione nostra: se no sarebbero tre).
+     S.fine.mig = { da: 1 finestra da chiudere, p: i primi dei tre circoli, a: i tre campioni, w: vento, r: { p: il tuo posto coi punti, v: chi ha vinto, x: 1 non arrivato, c: contatti, pp e q: penalita' e squalifica come nel diario } }. Lasciata dal menu si rifa'; una stagione finita prima della 1.4.98 non ce l'ha */
+  const migDi = () => { const S = progress.stagione; return (diaSi() && S && S.corta && S.fine && S.fine.mig) || null; };
+  const migDa = () => { const m = migDi(); return !!m && !!m.da; };
+  function migChiudi(S, cl){ /* da stChiudiTappa, all'ultima tappa: decide la classifica */
+    if (!diaSi() || !S.corta || S.codice) return;
+    const flotta = S.tappe[0].bat.flat(), altri = RIVALI_ZONALE.map(r => r[0]).filter(n => n !== NUO); /* nove, tre per circolo: ognuno sempre nel suo */
+    const uno = k => { const g = altri.filter((n, i) => i % 3 === k && !flotta.includes(n)); return g[Math.floor(Math.random() * g.length)]; };
+    S.fine.mig = { da: 1, p: [0, 1, 2].map(c => cl.find(x => nuoCir(x.id) === c).id), a: [0, 1, 2].map(uno), w: Math.floor(Math.random() * 8) * 45 };
+  }
+  const migNomi = m => [...m.p.slice(1), ...m.a]; /* i cinque contro di te, nell'ordine dei circoli */
+  function migCorri(){
+    const S = progress.stagione, m = migDi();
+    allen = nuoAv({ ver: VERSIONE, all: true, tp: "migS", n: 1, ris: [], liv: S.liv, lungo: true, regate: [{ tri: false, giri: false, wind: m.w, tws: 10 }],
+      av: migNomi(m).map(nome => ({ nome, liv: S.liv, ai: aiTratti(S.liv, rivaleTr(nome)), char: rivaleCar(nome) })) }, S);
+    allFio = false; $("torDlg").close(); openItem(["r", "a"]);
+  }
+  function migArrivo(){ /* da updateRace, al posto di tpArrivo */
+    const m = migDi(), x = tpRis(), pt = torPunti(x.ris), v = pt.indexOf(Math.min(...pt));
+    if (!m || !m.da){ tpScrivi(x.testo); return; }
+    const me = R.boats[0], c = R.boats.slice(1).filter(b => b.toccate).map(b => [b.name, b.toccate]); let testo = x.testo;
+    m.da = 0; m.r = Object.assign({ p: 1 + pt.filter((p, i) => i && p < pt[0]).length, v: v ? R.boats[v].name : "*", x: x.posto ? 0 : 1 }, c.length ? { c } : {}, me.pp ? { pp: me.pp } : {}, me.dsq ? { q: 1 } : {});
+    if (!m.r.x){ if (m.r.p !== x.posto) testo += " Con le penalità sei " + m.r.p + "°."; const o = bacCoppa("mig", m.r.p); if (o){ bac().ultima = oggi(); testo += " Nuovo in bacheca: " + o + "."; } }
+    saveProgress(); tpScrivi(testo);
+  }
+  const migDiario = s => { const S = progress.stagione, m = migDi(); return m && m.r && S.dia === s ? [Object.assign({ s, t: "m" }, m.r.c ? { c: m.r.c } : {}, m.r.pp ? { pp: m.r.pp } : {}, m.r.q ? { q: 1 } : {})] : []; }; /* per l'inverno: contatti e penalita' contano come nelle tappe */
+  const migRiga = S => { const r = S.fine && S.fine.mig && S.fine.mig.r; return !r ? "" : r.v === "*" ? "Hai vinto la regata dei migliori." : "Alla regata dei migliori " + (r.x ? "non sei arrivato" : "sei arrivato " + r.p + "°") + ". L'ha vinta " + r.v + "."; }; /* d'inverno */
+  function migMostra(nota){
+    const S = progress.stagione, m = migDi(), cl = stClassifica(S), posto = id => cl.findIndex(x => x.id === id) + 1, io = m.p[0] === "*", N = nuoDi(), poi = finAttesa() ? "Si passa alla finale." : "Si passa all'inverno.";
+    const b = (id, a, x) => `<button id="${id}"><b>${a}</b><small>${x}</small></button>`;
+    const testo = io ? "Alla regata dei migliori va il primo di ogni circolo. Per il " + TP_CIR[0] + " sei tu: " + posto("*") + "° in classifica."
+      : "Alla regata dei migliori va il primo di ogni circolo. Il " + TP_CIR[0] + " manda " + m.p[0] + ", " + posto(m.p[0]) + "° in classifica; tu sei " + posto("*") + "°." + (m.p[0] === NUO && N && N.u && nuoForte() ? " L'avevi portato fuori tu." : "");
+    $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">La regata dei migliori</h2><span>dopo la tappa ${ST_N} di ${ST_N}</span></div>
+      ${nota ? `<p class="manca">${nota}</p>` : ""}${ivnVolto(io ? "contento" : "serio", [testo], io ? `<div class="inv-due">${b("migSi", "Ci vado", "Una regata, sei barche.")}${b("migNo", "No, lascio il posto", poi)}</div>` : "")}
+      ${io ? `<p class="tor-leg">Con te: ${migNomi(m).map((n, i) => n + " (" + TP_CIR[i + 1] + ")").join(", ")}.</p>` : ""}
+      <div class="row">${io ? "" : `<button class="primary" id="migAvanti">Avanti</button>`}<button id="migChiudi">Chiudi</button></div>`;
+    const via = () => { m.da = 0; saveProgress(); torApri(); };
+    if (io){ $("migSi").onclick = migCorri; $("migNo").onclick = via; } else $("migAvanti").onclick = via;
+    $("migChiudi").onclick = () => { $("torDlg").close(); if (mode !== "menu") showMenu(); };
+    releaseKeys(); if (!$("torDlg").open) $("torDlg").showModal();
+  }
+  // ---- le regate della stagione fuori dalle tappe: l'uscita in due e i migliori ----
+  const stagTp = k => k === "nuo" || k === "migS";
+  const stagRc = T => T.tp === "nuo" ? nuoRc(T) : Object.assign(tpRc(T), { title: "La regata dei migliori" });
+  const stagArrivo = () => tor.tp === "nuo" ? nuoArrivo() : migArrivo();

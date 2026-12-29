@@ -150,7 +150,7 @@
 - **L'anno dopo,** a sorte: se ti ha seguito di solito va forte (nel tuo circolo, ogni tanto al Molo). Se ti ha perso, o hai detto no: o lo prende il Molo e va forte, o resta com'è e il gioco tace.
 - **Misurato:** chi va più forte che può viene perso 32 volte su 40; chi lo aspetta ce la fa 39 su 40 (semi 224901-224940, pilota esperto). La distanza, 45 metri, è scelta su altri dieci semi.
 - **N1 passa:** cresciuto arriva 4 posti più avanti di mediana (soglia dichiarata per le flotte da 6: almeno 1), da 5,4° a 2,0° di media; davanti al pilota esperto 34 volte su 60, prima 1 (60 coppie, semi 225101-225160, giro 52522856862).
-- **Non ancora costruito:** la regata dei migliori nella stagione. Ci va il primo del circolo in classifica (Ale, 29 dicembre): «Vuoi giocarti il posto?» non serve più.
+- **La regata dei migliori nella stagione è nella 1.4.98.** Ci va il primo del circolo in classifica (Ale, 29 dicembre): «Vuoi giocarti il posto?» non serve più.
 
 **La proposta com'era:**
 

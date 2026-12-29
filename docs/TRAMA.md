@@ -29,7 +29,7 @@
 | Dove sei | Prima di una tappa | Fra le due regate | Fine stagione, inverno | Un anno dopo o più |
 | --- | --- | --- | --- | --- |
 | **Deriva, stagione 1** | 🟢 il nuovo che ti segue · 🟢 il Coach ti ha guardato · 🔵 beneficenza | 🟢 la sfida dell'altro circolo · 🟢 provare il campo | 🟢 la regata dei migliori · 🟢 i contatti · 🟢 per un punto | — |
-| **Deriva, stagioni dopo** | ⚪ le lamentele · ⚪ il testimone · ⚪ fare flotta · ⚪ promessa pubblica · ⚪ doppio o niente | come sopra | ⚪ «vai o resta» · ⚪ il titolo · ⚪ la stagione nera | 🟢 il nuovo è cresciuto · 🔵 chi è primo del circolo va alla regata dei migliori |
+| **Deriva, stagioni dopo** | ⚪ le lamentele · ⚪ il testimone · ⚪ fare flotta · ⚪ promessa pubblica · ⚪ doppio o niente | come sopra | ⚪ «vai o resta» · ⚪ il titolo · ⚪ la stagione nera | 🟢 il nuovo è cresciuto · 🟢 il posto alla regata dei migliori, contro di lui in classifica |
 | **Fiocco** | ⚪ un giorno a prua · ⚪ provino di nascosto · ⚪ matrimonio | | ⚪ corriamo insieme · ⚪ litigio · ⚪ la squadra chiude | ⚪ la squadra lasciata · 🔵 offerte degli sponsor del Gennaker |
 | **Gennaker** | ⚪ lo sponsor alla fiera · 🔵 la prova chiesta dallo sponsor | | ⚪ lo sponsor troppo presto | |
 | **Dalla seconda carriera** | gli stessi incontri, prima: chi si ricorda di te si fa vivo subito 🔵 | | | 🔵 torna quello che non si dimentica |
@@ -47,7 +47,7 @@
 | **Ti ha perso,** oppure **hai detto no** | 50 su 100 lo prende il Molo e va forte · 50 niente | stagione dopo, tappa 1 |
 
 - **Quanto forte:** da ultimo della batteria a secondo di media; davanti a un pilota esperto 34 volte su 60 (prima 1).
-- **Dopo:** corre la stagione con te, forte. Se è rimasto al Faro, 🔵 il posto alla regata dei migliori ve lo giocate **in classifica**: ci va chi dei due è più avanti (se nessun altro del Faro è davanti). Se l'ha preso il Molo non ti toglie il posto: è un avversario, e puoi ritrovarlo alla regata dei migliori come primo dei loro.
+- **Dopo:** corre la stagione con te, forte. Se è rimasto al Faro, 🟢 il posto alla regata dei migliori ve lo giocate **in classifica**: ci va chi dei due è più avanti (se nessun altro del Faro è davanti). Se l'ha preso il Molo non ti toglie il posto: è un avversario, e puoi ritrovarlo alla regata dei migliori come primo dei loro.
 
 ### La sfida dell'altro circolo
 - **Dove e quando:** **tappa di prova**, fra la regata 1 e la 2. Si alterna con «provare il campo», una tappa per una.
@@ -57,7 +57,7 @@
 | --- | --- | --- |
 | **Il Faro viene a saperlo** | 35 su 100 se perdi, 60 se vinci | vincere fa parlare |
 | **Il Faro manda un altro alla regata dei migliori** | se lo sa: 60 su 100 | 30 se sei fra i primi 10 della tappa: a chi va forte perdona |
-| **Il Molo ti dà una regata col Fiocco** | 55 su 100 se vinci, 15 se perdi | +20 se sei fra i primi 10, +15 se vinci di almeno 10 secondi |
+| **Il Molo ti dà una regata col Fiocco** | 55 su 100 se vinci, 15 se perdi | solo se vinci: +20 se sei fra i primi 10, +15 se vinci di almeno 10 secondi |
 | **Hai detto no** | niente, il gioco tace | |
 
 - **Quando si vede:** a fine tappa. ⚪ **Più avanti** (non costruito): il Faro che ti chiude la porta, il Molo che ti chiede un'altra prova o voleva solo studiarti.
@@ -72,8 +72,10 @@
 - ⚪ **Nella stagione** (non costruito): parla solo dopo almeno tre regate con lo stesso difetto; se poi va meglio lo dice coi numeri. Partenze e penalità si contano già, il giro di boa no.
 
 ### La regata dei migliori
-- **Dove e quando:** **tappa di prova**, alla fine. **Non è una scelta, è un premio:** ci vai se sei il primo del tuo circolo e il circolo non manda un altro.
-- 🔵 **Da portare nella stagione, e decide la classifica** (Ale, 29 dicembre): ci va il primo di ogni circolo. Da decidere: se resta l'eccezione della sfida (il Faro lo scopre e manda un altro); e quanti per circolo, perché con i 3 circoli della stagione di oggi sarebbero solo 3 barche.
+- **Dove e quando:** **stagione**, finite le quattro tappe, prima della finale o dell'inverno. **Decide la classifica** (Ale): ci va il primo di ogni circolo.
+- **Come:** se sei tu, «Ci vado» o «No, lascio il posto»; se è un altro, il Coach ti dice chi. Una regata, sei barche: i primi dei tre circoli della stagione e tre campioni di circoli che corrono altrove.
+- **Cosa ne viene:** una coppa per i primi tre e una riga d'inverno. I contatti contano come nelle tappe.
+- **Anche nella tappa di prova,** alla fine. Lì resta un'eccezione: se il Faro ha saputo della sfida può mandare un altro (Ale: «Ok», rischio di quella scelta).
 - ⚪ L'anno dopo può portare offerte migliori.
 
 ### Il rivale dei contatti (3)
@@ -149,9 +151,16 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 
 ## 8. Cosa non torna
 
-1. **Il nuovo cresciuto non ti chiede niente:** oggi va forte e basta. Primo pezzo da costruire: la regata dei migliori nella stagione, decisa dalla classifica. Tolta la sfida «vuoi giocarti il posto?» (proposta di Claude): il posto si vince in regata.
+1. ~~Il nuovo cresciuto non ti chiede niente.~~ **Risolto nella 1.4.98:** vi giocate in classifica il posto alla regata dei migliori.
 2. **Le storie 3 e 15 non hanno effetti:** solo una frase. Contro «che abbiano effetti».
-3. **La sfida, il campo e la regata dei migliori stanno in una tappa a parte:** quando finisce, la stagione non ne sa niente. Così nessun effetto può arrivare «più avanti».
+3. **La sfida e il campo stanno in una tappa a parte:** quando finisce, la stagione non ne sa niente. Così nessun effetto può arrivare «più avanti».
 4. **Due mondi diversi:** la tappa di prova ha 24 barche e 6 circoli, la stagione 12 iscritti e 3 circoli. Decisione di Ale: 24 barche.
 5. **La stagione nel gioco di prova ha 4 tappe,** `CARRIERA.md` §2 dice ancora 3 tappe e 18 iscritti: va riscritta (voce 221).
 6. **Molte storie del Fiocco costano «salti una regata»:** scritte quando il prezzo stava sul bottone. Vanno riscritte con le regole del §1.
+
+**Trovati giocando 2700 carriere al computer** (29 dicembre, `sperimentale/trama/ESITO.md`; molte probabilità sono ipotesi):
+
+7. **Un seguito su undici parla di chi non c'è più** (ha smesso, corre altrove, non è più il tuo compagno). Rimedi provati, da 9 su 100 a zero: chi ha un conto in sospeso con te non smette; se corre altrove si aspetta di rincontrarlo; se no il gioco tace. ⚪
+8. **Coach, campo e sfida sono metà delle proposte** e si ripetono; sul Gennaker le storie sono poche.
+9. **Il no non ha mai un seguito in 12 scelte su 32,** contro la regola 4. Il titolo e la stagione nera non ne hanno nemmeno col sì.
+10. **Non c'è motivo di dire no** a beneficenza, lamentele, vai o resta, contatti, squadra che chiude; **né di dire sì** a doppio o niente (riesce 10 volte su 100) e al matrimonio.

@@ -51,7 +51,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
     def pagina(root=ROOT, q="?prova"):
         ctx = br.new_context(viewport={"width": 1360, "height": 650}); ctx.add_init_script(SEME); ctx.set_default_timeout(180000); pg = ctx.new_page()
         pg.on("pageerror", lambda e: err.append(str(e))); pg.on("dialog", lambda d: d.accept())
-        pg.goto((pathlib.Path(root) / "index.html").as_uri() + q + "#collaudo"); pg.wait_for_timeout(250); return ctx, pg
+        pg.goto((pathlib.Path(root) / "index.html").as_uri() + q + "#collaudo"); pg.wait_for_timeout(250); pg.evaluate("() => { if (typeof migChiudi === 'function') migChiudi = () => {}; }"); return ctx, pg # 1.4.98: la regata dei migliori la prova collaudo_nuovo.py (U10, U11)
     def stagione(pg, rnd, forza, toc, lascia=False, via=(), fino=99):
         """corre a registro la stagione in corso; torna i fatti contati qui"""
         F = {"c": {}, "z": 0, "rp": 0, "rn": 0, "n": 0, "ok": True, "insieme": set(), "box": None, "txt": []}
@@ -259,7 +259,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         SF = "() => { const b = document.getElementById('torBody'), d = document.getElementById('torDlg'); return [b.scrollHeight - b.clientHeight, d.scrollHeight - d.clientHeight, b.scrollWidth - b.clientWidth, Math.round(d.getBoundingClientRect().height)]; }"
         L = "[...RIVALI_NAZIONALE].map(r => r[0]).sort((a, b) => b.length - a.length)[0]"
         pg.evaluate(INIZIO, 31); F = stagione(pg, random.Random(3), .7, .2)
-        prep = "(prima, ora) => { const s = progress.stagione.dia, L = " + L + "; progress.stagione.fine.pos = 5; progress.stagione.fine.f = { p: 2, v: L, x: 10.6 }; diaDati().inv = [{ s: s - 1, r: L, n: 12, p: 3, x: 10.6, rp: 11, rn: 12, ...prima }, { s, r: L, n: 12, p: 3, x: 10.6, rp: 11, rn: 12, ...ora }]; stBozza = null; tor = null; __sv.torApri(); return document.getElementById('invBox').innerText; }"
+        prep = "(prima, ora) => { const s = progress.stagione.dia, L = " + L + "; progress.stagione.fine.pos = 5; progress.stagione.fine.f = { p: 2, v: L, x: 10.6 }; progress.stagione.fine.mig = { da: 0, p: ['*', L, L], a: [], r: { p: 6, v: L, x: 0 } }; diaDati().inv = [{ s: s - 1, r: L, n: 12, p: 3, x: 10.6, rp: 11, rn: 12, ...prima }, { s, r: L, n: 12, p: 3, x: 10.6, rp: 11, rn: 12, ...ora }]; stBozza = null; tor = null; __sv.torApri(); return document.getElementById('invBox').innerText; }"
         for nome, a, b in (("15 cambio + storia 3", {"st": 15, "sc": 0}, {"st": 3}), ("3 + storia 15", {"st": 3, "sc": 1}, {"st": 15}), ("3 no + storia 15", {"st": 3, "sc": 0}, {"st": 15}), ("15 + storia 3 risposta", {"st": 15, "sc": 0}, {"st": 3, "sc": 1}), ("senza storia", {"st": 15, "sc": 0}, {"st": 0})):
             pg.evaluate("([a, b]) => (" + prep + ")(a, b)", [a, b]); ecc["inverno " + nome] = pg.evaluate(SF)
             if BR == "chromium" and os.environ.get("FOTO"): pg.screenshot(path=os.environ["FOTO"] + "/inverno-" + nome.replace(" ", "_").replace("+", "e") + ".png")

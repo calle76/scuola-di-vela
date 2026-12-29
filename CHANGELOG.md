@@ -6,6 +6,19 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.98 — La regata dei migliori nella stagione (29 dicembre 2026)
+
+Voce 224. **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente. Sta in `js/nuovo.js`.
+
+- **Ci va il primo di ogni circolo in classifica** (Ale: «dipende da come si è in classifica»). Finite le quattro tappe, prima della finale o dell'inverno. Se sei tu, scegli se andarci o lasciare il posto; se è un altro, il Coach ti dice chi.
+- **Così Lunardi conta:** se è cresciuto nel tuo circolo, il posto te lo giochi con lui in classifica. Se l'ha preso il Molo, puoi ritrovarlo contro.
+- **Una regata, sei barche:** i primi dei tre circoli della stagione e tre campioni di circoli che corrono altrove. Una coppa per i primi tre, e una riga d'inverno.
+- I contatti e le penalità di questa regata contano per gli obiettivi dell'inverno, come quelli delle tappe.
+
+**Semplificazioni:** i tre campioni di fuori sono a sorte, ognuno sempre nello stesso circolo; chi naviga ancora quando arrivi prende il posto di quel momento; una regata lasciata dal menu si rifà.
+
+**Trovati dalla revisione separata, corretti prima di pubblicare:** i contatti di questa regata non contavano d'inverno («una stagione intera senza toccarvi» poteva essere falso); il posto con le penalità e la coppa non si dicevano all'arrivo; il menu prometteva la finale. **Difetto vecchio, mio:** dalla 1.4.97 `collaudo_fine_regata.py` non poteva passare, perché la proposta di Lunardi gli chiudeva la strada; non l'avevo rilanciato.
+
 ## 1.4.97 — Il nuovo che ti segue (29 dicembre 2026)
 
 Voce 224, idee di Ale. **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente. File nuovo `js/nuovo.js`.
@@ -1132,6 +1145,8 @@ Ale: «pubblica la possibilità di fare regate di allenamento sia deriva che fio
 - **Collaudi:** `collaudo_aiuto_scarso.py` misura la scritta del vento alla nuova altezza. Voce 92: `collaudo_moto_mare.py` in poppa usa la mediana delle 5 partenze (soglie invariate, controprova fallita come deve). `collaudo_giri_avversari.py` G12: variazione dall'angolo col segno e casi esclusi quando la soglia si passa fra il campione di prima e quello della scelta (dai campioni del giro «Misura», run 46152918663 e 46152921581: erano i soli 2 casi su 642).
 
 ## Sperimentale
+
+- **29 dicembre 2026, la mappa degli avvenimenti (voce 226, `sperimentale/trama/`):** un elenco delle 32 scelte della carriera, uno strumento che gioca 2700 carriere senza barche e una pagina che si disegna dallo stesso elenco. Il gioco non è toccato. Cosa non torna nella trama: `ESITO.md`.
 
 Prove che **non sono versioni del gioco**: vivono in `sperimentale/` e non toccano `index.html`. Verificato a ogni passo che, per una barca a una vela sola, polare, virate e raffiche restino identiche a quelle del gioco.
 

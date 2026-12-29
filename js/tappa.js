@@ -56,6 +56,13 @@
   }
   const tpInsRiga = () => tpNome(R.boats[1].name) + " parte davanti a te, già di bolina: la sua barca è un po' più lenta della tua. Se arrivi prima, hai vinto la sfida.";
   const tpNome = n => escH(n);
+  function tpRis(){ /* l'arrivo di una regata da sola: chi naviga ancora prende il posto di quel momento */
+    const me = R.boats[0], fila = ranking(), ult = Math.max(0, R.t, ...R.boats.map(b => b.fin || 0)); let q = ult;
+    const riga = new Map(fila.map(b => [b, { fin: b.fin !== null && !b.dsq ? Math.round(b.fin * 10) / 10 : b.dnf || b.dsq ? null : Math.round((q += 1) * 10) / 10, pp: b.pp || 0 }]));
+    const ris = R.boats.map(b => riga.get(b)), pt = torPunti(ris)[0], posto = ris[0].fin === null ? 0 : 1 + ris.filter(r => r.fin !== null && r.fin < ris[0].fin).length;
+    return { ris, pt, posto, testo: (posto ? "Arrivato " + posto + "° su " + ris.length + " in " + fmtTime(Math.round(me.fin)) + "." + (me.pp ? penFrase(posto) : "") : me.ret ? "Ti sei ritirato." : "Non sei arrivato entro la finestra d'arrivo.") + " " + ptTesto(pt).replace(/^./, c => c.toUpperCase()) + "." };
+  }
+  function tpScrivi(testo){ $("rDone").hidden = false; $("rTor").hidden = false; $("rRet").hidden = true; $("hint").hidden = true; $("rDoneText").textContent = testo; }
   function tpArrivo(){ /* da updateRace, al posto di allArrivo */
     const t = tpDi(), k = tor.tp, me = R.boats[0]; let testo;
     if (k === "sf"){
@@ -64,16 +71,12 @@
       testo = (ok ? "Sfida vinta: " : "Sfida persa: ") + (me.dsq ? "non hai fatto i giri di penalità" : b.dsq ? b.name + " non ha fatto i giri di penalità" : (ok ? "hai preso " : "non hai preso ") + b.name + (d === null ? "" : ", per " + Math.max(1, Math.round(Math.abs(d))) + " s")) + ".";
       if (t.f === "sf"){ Object.assign(t.sf, { ok: ok ? 1 : 0, d: ok && !b.dsq && d !== null ? Math.round(d) : 0 }); tpVoci(t); t.f = "r2"; }
     } else {
-      const fila = ranking(), ult = Math.max(0, R.t, ...R.boats.map(b => b.fin || 0)); let q = ult;
-      const riga = new Map(fila.map(b => [b, { fin: b.fin !== null && !b.dsq ? Math.round(b.fin * 10) / 10 : b.dnf || b.dsq ? null : Math.round((q += 1) * 10) / 10, pp: b.pp || 0 }]));
-      const ris = R.boats.map(b => riga.get(b)), pt = torPunti(ris)[0], posto = ris[0].fin === null ? 0 : 1 + ris.filter(r => r.fin !== null && r.fin < ris[0].fin).length;
-      testo = (posto ? "Arrivato " + posto + "° su " + ris.length + " in " + fmtTime(Math.round(me.fin)) + "." + (me.pp ? penFrase(posto) : "") : me.ret ? "Ti sei ritirato." : "Non sei arrivato entro la finestra d'arrivo.") + " " + ptTesto(pt).replace(/^./, c => c.toUpperCase()) + ".";
+      const x = tpRis(), { ris, pt, posto } = x; testo = x.testo;
       if (k === "r1" && t.f === "r1"){ t.ris[0] = ris; t.sf = { r: tpPrimo(t, 1) }; t.f = "b"; }
       else if (k === "r2" && t.f === "r2"){ t.ris[1] = ris; tpFine(t); t.f = "fine"; }
       else if (k === "mig" || k === "fio"){ if (!t.fatte[k]) t.fatte[k] = { p: 1 + torPunti(ris).filter((p, i) => i && p < pt).length, x: posto ? 0 : 1 }; }
     }
-    saveProgress();
-    $("rDone").hidden = false; $("rTor").hidden = false; $("rRet").hidden = true; $("hint").hidden = true; $("rDoneText").textContent = testo;
+    saveProgress(); tpScrivi(testo);
   }
   // ---- il caso: si sorteggia una volta sola ----
   function tpVoci(t){ /* dopo la sfida: il Faro lo viene a sapere? */

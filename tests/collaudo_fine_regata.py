@@ -56,7 +56,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
     def pagina(root=ROOT, q="", h="#collaudo", vista=(1360, 650)):
         ctx = br.new_context(viewport={"width": vista[0], "height": vista[1]}); ctx.add_init_script(SEME); ctx.set_default_timeout(60000); pg = ctx.new_page()
         pg.on("pageerror", lambda e: err.append(str(e))); pg.on("dialog", lambda d: d.accept())
-        pg.goto((pathlib.Path(root) / "index.html").as_uri() + q + h); pg.wait_for_timeout(250); return ctx, pg
+        pg.goto((pathlib.Path(root) / "index.html").as_uri() + q + h); pg.wait_for_timeout(250); pg.evaluate("() => { if (typeof nuoStagione === 'function') nuoStagione = () => { const D = diaDati(); if (!D.dod) D.dod = stDodicesimo(); }; if (typeof migChiudi === 'function') migChiudi = () => {}; }"); return ctx, pg # 1.4.97 e 1.4.98: il nuovo e la regata dei migliori li prova collaudo_nuovo.py
     def finita(root, n, fio, io=6, k=0, pen=0, h="#collaudo", vista=(1360, 650)):
         ctx, pg = pagina(root, h=h, vista=vista)
         if h: pg.evaluate("() => __sv.fast(0)")

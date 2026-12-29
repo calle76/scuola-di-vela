@@ -15,12 +15,12 @@
     return Math.floor(L[c] / IVN_REG) === j % 2 ? L[c] % IVN_REG : -1;
   }
   const ivnRighe = () => { const D = diaDati(); return D.inv || (D.inv = []); };
-  const ivnRegate = s => diaDati().r.filter(x => x.s === s && !x.z && x.t !== "l");
+  const ivnRegate = s => [...diaDati().r.filter(x => x.s === s && !x.z && x.t !== "l"), ...migDiario(s)]; /* 1.4.98: anche la regata dei migliori */
   const ivnContatti = (s, nome) => ivnRegate(s).reduce((a, x) => a + (x.c || []).filter(c => c[0] === nome).reduce((b, c) => b + c[1].length, 0), 0);
   const ivnPen = x => !!(x.pp || x.g || x.q);
   const ivnPenali = s => { const r = ivnRegate(s).filter(x => !x.e || ivnPen(x)); return [r.filter(ivnPen).length, r.length]; }; /* [con penalità, contate]: una regata ritirata senza penalità non conta */
   const ivnLasciate = S => S.tappe.filter(t => t.rit).length;
-  const ivnInsieme = (S, nome) => ivnRegate(S.dia).some(x => x.t === "f" ? (progress.finaleRivali || []).includes(nome) : S.tappe[x.t].bat[0].includes(nome));
+  const ivnInsieme = (S, nome) => ivnRegate(S.dia).some(x => x.t === "f" ? (progress.finaleRivali || []).includes(nome) : x.t === "m" ? migNomi(S.fine.mig).includes(nome) : S.tappe[x.t].bat[0].includes(nome));
   const ivnQuanti = (n, uno, tanti) => n === 1 ? "1 " + uno : n + " " + tanti;
   function ivnFinale(T, pos){ /* da torFine, prima che la finale si cancelli */
     const S = progress.stagione; if (!diaSi() || !S || !S.corta || !S.fine) return;
@@ -76,10 +76,10 @@
   function ivnInverno(){ /* il riquadro sopra la stagione nuova; "" se non c'è un inverno */
     const S = progress.stagione; if (!ivnChiusa(S)) return "";
     const q = ivnRiga(S), es = ivnEsito(S), f = ivnFin(S), umore = f && f.p === 1 ? "contento" : "serio";
-    if (!q.st) return ivnVolto(umore, [es, ivnAndata(S)]);
-    const x = ivnStoria(q); if (q.sc !== undefined) return ivnVolto(umore, [es, x.dopo[q.sc]]);
+    if (!q.st) return ivnVolto(umore, [es, migRiga(S), ivnAndata(S)]);
+    const x = ivnStoria(q); if (q.sc !== undefined) return ivnVolto(umore, [es, migRiga(S), x.dopo[q.sc]]);
     const b = (id, y) => `<button id="${id}"><b>${y[0]}</b><small>${y[1]}</small></button>`;
-    return ivnVolto(umore, [es, x.dom], `<div class="inv-due">${b("invSi", x.si)}${b("invNo", x.no)}</div>`);
+    return ivnVolto(umore, [es, migRiga(S), x.dom], `<div class="inv-due">${b("invSi", x.si)}${b("invNo", x.no)}</div>`);
   }
   function ivnClic(rifai){ for (const [id, sc] of [["invSi", 1], ["invNo", 0]]) if ($(id)) $(id).onclick = () => { const q = ivnRiga(progress.stagione); if (q.sc === undefined){ q.sc = sc; saveProgress(); } rifai(); }; }
   function ivnObiettivo(S){ /* una riga nella finestra della tappa e della stagione in corso; "" senza obiettivo */
