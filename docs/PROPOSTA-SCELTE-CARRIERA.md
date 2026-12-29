@@ -1,133 +1,146 @@
-# Le scelte nella carriera (voce 224, riesame della storia)
+# Le scelte nella carriera (voce 224)
 
-*Fermata 1, 29 dicembre 2026. Nel gioco non è cambiata nessuna riga. Richiesta di Ale: «capire come introdurre le scelte nel gioco. Che non siano rare. Che abbiano effetti. Non banali.» Vale per la Deriva di adesso, con 24 barche e una stagione sola da 4 tappe di 2 regate.*
+*Fermata 1. Prima stesura 29 dicembre 2026; **seconda stesura lo stesso giorno, dopo le risposte di Ale.** Nel gioco non è cambiata nessuna riga. Metro di Ale: «Che non siano rare. Che abbiano effetti. Non banali.» Vale per la Deriva, 24 barche, una stagione sola da 4 tappe di 2 regate.*
 
 ## In breve
 
-**Una regola sola: prima di ogni regata hai tempo per una cosa.** Due proposte, ne fai una, l'altra la perdi. Quella che scegli cambia la regata che stai per correre, e a volte torna mesi dopo.
+**Via di Ale (29 dic):** prima di ogni regata una cosa sola, fra due; poi le misure e la tappa di prova. **Correzioni di Ale, che cambiano le scelte:**
 
-| | Prova di oggi (1.4.92-95) | Le 31 storie scritte | Questa proposta |
-| --- | --- | --- | --- |
-| Scelte a stagione | al massimo 1 | 2: una in stagione, una d'inverno | **9:** una prima di ogni regata, una d'inverno. In più, protestare o no |
-| La prima arriva | dopo 2-3 ore | prima di una tappa, non si sa quale | **prima della prima regata** |
-| Quando si vede l'effetto | l'anno dopo, in una riga | di solito a fine stagione o l'anno dopo | **nella regata che stai per correre** |
-
-## 1. Perché le storie di adesso non bastano
-
-Le ho rilette con le tue tre parole. L'errore è mio: le avevo scritte come racconti, non come scelte.
-
-- **Rare.** Avevo messo io il limite di una proposta a stagione.
-- **Senza effetti.** Avevo scritto la regola «la storia non cambia mai quello che succede in acqua». Nella simulazione del 27 dicembre dire sempre sì o sempre no dava quasi gli stessi titoli (0,95 e 0,97 a carriera per il bravo): l'avevo segnato come un buon equilibrio, ma vuol dire anche che le scelte non spostano il risultato.
-- **Banali.** 14 bottoni, in 13 storie, dicono «Non perdi niente», «Non cambia niente» o «Nessun obiettivo in più». E 8 storie hanno lo stesso prezzo: saltare una regata.
-
-## 2. Quando una scelta non è banale
-
-Tre regole. Chi non le passa tutte non entra.
-
-1. **Anche il no costa.** Con una cosa sola per volta, dire no a una vuol dire fare l'altra. «Non perdi niente» sparisce.
-2. **Si paga in una moneta e si guadagna in un'altra:** punti, vento, persone. Se fossero tutti punti basterebbe un conto.
-3. **L'effetto si vede subito,** e il Maestro lo dice dopo la regata coi numeri veri.
-
-**Cosa può cambiare in acqua:** chi c'è, quanto è forte, chi ti marca, cosa sai del vento. **Cosa non cambia mai:** la barca, la fisica, la giuria.
-
-## 3. Le scelte
-
-| Scelta | Se la fai | Se non la fai | Da dove viene |
-| --- | --- | --- | --- |
-| **Il vento.** Lo studi col Maestro | sai da che parte sarà girato al via e, nei giorni in cui gira sempre dallo stesso lato, **quale** lato | lo scopri in acqua, come oggi | nuova. Oggi il gioco dice che giornata è, non il lato |
-| **I ricambi.** Un rivale vicino in classifica ha rotto il timone | corre, e può passarti. Ti deve un favore | non corre: 25 punti per lui | storia 26 |
-| **Le partenze insieme.** Un rivale che parte tardi vuole provare con te | da oggi parte meglio. Ti deve un favore | resta com'è | storie 2 e 7 |
-| **Parlarci.** Dopo un contatto, un rivale ce l'ha con te | è chiusa | se siete vicini in classifica, fra le barche da marcare sceglie te | storia 3 |
-| **Dirlo in giro.** Prima dell'ultima tappa dichiari il posto a cui punti | i due più vicini in classifica marcano te. Se ci riesci, l'anno dopo hai una regata extra senza saltarne una | nessuno si aspetta niente | storie 27 e 31 |
-| **Protestare** (in acqua, tasti P e G) | se hai ragione è penalizzato, e ce l'ha con te | la passa liscia, e ti deve un favore | voce 223, oggi solo in allenamento |
-| **Va o resta** (inverno). Il più forte ha un posto sul Fiocco e chiede cosa ne pensi | «Vai»: l'anno prossimo non c'è; lo ritrovi lassù, con un anno più di te | «Resta»: è ancora qui, ed è più forte | nuova, dalle storie 1 e 16 |
-
-**I favori tornano.** Circa una volta a stagione si rompe qualcosa a te, sempre prima di una regata e mai durante. Se qualcuno ti deve un favore, corri. Se no, salti la regata: 25 punti, che di solito diventano lo scarto. [ipotesi]
-
-**Memoria:** per ogni rivale un segno solo: ti deve un favore, ce l'ha con te, niente. Si legge nella sua scheda.
-
-## 4. Come si gioca: una tappa
-
-*Esempio inventato. Nel gioco nomi, posti e punti sono quelli veri.*
-
-**Minuto 0, prima della prima regata**
-
-> **Maestro:** «Gallo parte sempre tardi e vorrebbe provare con te. Oppure guardiamo il vento. Tutte e due non ci stanno.»
-
-| Bottone | Sotto il bottone |
+| Cosa ha detto | Cosa cambia |
 | --- | --- |
-| **Provo con Gallo** | Da oggi parte meglio. Ti deve un favore. |
-| **Guardo il vento** | Sai da che parte sarà girato al via. |
+| «Che senso ha dare il timone a qualcun altro che deve saltare la sua gara?» | **Via «I ricambi» e «Le partenze insieme».** Aiutare un rivale in cambio di un favore vago non conviene mai: era una scelta ovvia, travestita. Via anche i favori che tornano |
+| «La gara di beneficenza è una scusa come un'altra per avere un effetto successivo» | la storia è **la scusa**; quello che conta è cosa fai e cosa succede dopo. La beneficenza rientra |
+| «Una prova presa dalla scuola: prendi l'oro nella prova della boa» | le scelte **si giocano**: il risultato lo decide una prova che il gioco ha già, non il bottone |
+| «Alla regata dei migliori non rinuncio a nulla» | un invito **meritato** è un premio e non costa. Il prezzo sta nelle scelte, non nei premi |
+| «Il tuo sponsor forse non ne è felice» | la moneta che mancava: **con chi stai.** Si guadagna da uno e si perde dall'altro |
+| «Sarebbe bello introdurre l'inseguimento» | formato nuovo: §3 |
+| «È un rischio. Come tutte le scelte che non hanno mai un effetto automatico» | **nessun effetto automatico:** ogni scelta apre un rischio o un'occasione, §1 bis |
 
-*Scegli il vento.* «Al via sarà girato a destra. Poi torna.»
+## 1. Come è fatta una scelta
 
-**In regata.** Marchi ti tocca e la colpa è sua. Protesti: penalità per Marchi.
+**Occasione → cosa fai in acqua → effetto subito → effetto dopo.**
 
-**Minuto 20, fra le due regate**
+1. **Occasione:** lo sponsor, un concorrente, il circolo, il Maestro. È la scusa, due righe.
+2. **Cosa fai:** una prova della Scuola con la medaglia, una regata corta, un inseguimento. **Due tentativi** [ipotesi: con uno l'oro è duro; Ale il 10 dicembre fece 291 s nella prova 5, l'oro è entro 285].
+3. **Effetto subito:** nella regata che viene.
+4. **Effetto dopo:** una porta che si apre o si chiude. Il bottone dice cosa rischi e cosa puoi ottenere, mai cosa succederà.
 
-> **Maestro:** «Pavan ha rotto il timone. In classifica ti sta davanti di 2 punti, e noi ne abbiamo uno di riserva. Marchi intanto è ancora sul pontile, e ce l'ha con te.»
+**Regole:** in una scelta anche il no costa; un premio meritato non costa niente; barca, fisica e giuria non cambiano mai.
 
-| Bottone | Sotto il bottone |
+## 1 bis. Il rischio (regola di Ale, vale per tutte le scelte)
+
+**Una scelta non dice mai «succede questo»: dice «può succedere».** Per non farne un tiro di dadi [proposta di Claude]:
+
+1. **Quello che fai sposta il rischio.** Il caso decide, ma tu lo carichi: come vai nella prova, chi c'era, quante volte l'hai già fatto.
+2. **Il Maestro te lo dice a parole prima,** mai con una percentuale: «In porto parlano tutti», «Se vinci, lo sapranno».
+3. **Quando succede, si sa perché.** Quando non succede, può succedere più avanti.
+4. **Si decide una volta sola e si salva:** ricaricare la pagina non cambia l'esito.
+5. Il caso sta nel mondo, **mai in regata** (già deciso, 13 dicembre).
+
+| Scelta | Cosa può succedere | Cosa sposta il rischio |
+| --- | --- | --- |
+| **Accetti la sfida del concorrente** | il tuo sponsor lo scopre, subito, dopo o mai. Se lo scopre può mandare un altro alla regata dei migliori, chiuderti la porta, oppure tenerti stretto e offrirti di più | vincere fa parlare; più sfide, più voci. Se sei il primo dei suoi gli conviene perdonarti |
+| **Vinci l'inseguimento** | la barca nuova te la danno, oppure ti chiedono un'altra prova, oppure volevano solo studiarti | di quanto vinci; come vai in classifica |
+| **L'oro nel giro di boa** | lo sponsor punta su di te, o su un altro dei suoi che va forte | oro, argento o niente; il posto in classifica |
+| **Provi il campo** | il Maestro ti dice il lato, ma può sbagliarsi: «credo che giri a destra» | meglio vai nella prova, più è sicuro |
+| **Beneficenza** | ti nota qualcuno, o nessuno. L'offerta può arrivare molto dopo | come arrivi; chi c'era |
+| **Parli col rivale dei contatti** | si chiude, oppure la prende peggio | di chi era la colpa |
+| **Protesti** | se hai torto, squalifica (questo lo decide la regola, non il caso); se hai ragione può legarsela al dito | quante volte l'hai già protestato |
+| **«Vai» o «resta»** al più forte | ti ascolta, oppure fa di testa sua | quanto vi rispettate: contatti, proteste |
+
+**La regata dei migliori non è una scelta ma un premio:** se sei il primo dei suoi e lo sponsor non ha niente contro di te, ci vai.
+
+## 2. Le scelte
+
+*Dove la tabella dice cosa succede, si legge «può succedere» (§1 bis).*
+
+| Occasione | Cosa fai (già nel gioco, salvo dove è scritto) | Se riesce | Il prezzo |
+| --- | --- | --- | --- |
+| **Provare il campo** col Maestro | prova 3, «Risalire il vento» | sai da che lato conviene andare nella regata che viene | non fai l'altra cosa |
+| **La barca nuova dello sponsor** | prova 4, «Il giro di boa»: oro | lo sponsor punta su di te: alla regata dei migliori manda te anche se sei il secondo dei suoi | non provi il campo |
+| **Il concorrente ti sfida** | **inseguimento** contro il suo uomo migliore (nuovo) | un posto sulla sua barca nuova: una regata col Fiocco | **rischi** che il tuo sponsor lo scopra, anche se perdi |
+| **La regata dei migliori** | regata con i primi di ogni sponsor | un trofeo, e l'anno dopo offerte migliori | **nessuno:** te la sei guadagnata |
+| **Beneficenza** del circolo | la regata corta della Scuola, 3 rivali | chi c'era si ricorda di te: più avanti arriva la sua offerta (concorrente, circolo o Fiocco) | non provi il campo |
+| **Vento forte** per un velaio | prova 5, «Percorso nelle raffiche», senza errori | se ti si rompe qualcosa, ripara lui [vale solo se Ale vuole le rotture] | non provi il campo |
+| **Il rivale dei contatti** ti cerca | gli parli, oppure no | con lui è chiusa | se no, quando siete vicini in classifica marca te |
+| **Protestare** (tasti P e G) | in regata, dopo un contatto | se hai ragione è penalizzato | se hai torto, squalifica; e lui ce l'ha con te |
+| **Va o resta** (inverno) | il più forte ha un'offerta dal Fiocco e chiede cosa ne pensi | «vai»: l'anno dopo non c'è, lo ritrovi lassù | «resta»: è ancora qui, più forte |
+
+**Cosa si riusa:** gli sponsor coi nomi inventati e il rivale che corre per il concorrente (`SP_NOMI`, `spConcorrente`: oggi solo nella versione pubblica), le prove con le medaglie, la regata corta della Scuola, l'allenamento col Fiocco, la marcatura, la protesta.
+
+**Memoria:** due cose sole. Lo sponsor: contento o no. Ogni rivale: ce l'ha con te o no.
+
+## 3. L'inseguimento
+
+**Nella vela esiste:** nella *pursuit race* le barche più lente partono prima e le più veloci dopo, ognuna secondo il proprio vantaggio; all'arrivo non serve nessun calcolo, il posto è quello che si vede (F256). In certi circoli finisce allo scadere del tempo e non a un traguardo.
+
+**Nel gioco, prima versione:** due barche uguali, un giro corto; il loro migliore ha un vantaggio, tu lo insegui; se lo passi prima dell'arrivo hai vinto. **Semplificazioni dichiarate:** nella vela vera le barche sono diverse; qui il vantaggio serve a rendere la sfida giusta. Il gioco oggi non ha regate a due: il minimo è 4 barche.
+
+**Dopo, la forma vera:** una Deriva parte prima e una barca col Fiocco la insegue. Serve che le due barche corrano insieme, e oggi non si può.
+
+**Il vantaggio** si misura, non si indovina: quello con cui un pilota bravo quanto il loro migliore (guida degli esperti) vince fra il 40 e il 60% delle volte. Il pilota dei collaudi di sempre guida da principiante: con lui la sfida sembrerebbe più dura di com'è.
+
+## 4. La tappa di prova
+
+*Nomi inventati, quelli che il gioco ha già. Corri per la Corderia del Faro Vecchio; il concorrente è la Cartiera di Valle Ventosa. 24 barche: 6 sponsor, 4 barche ciascuno.*
+
+| Quando | Cosa succede |
 | --- | --- |
-| **Do il timone a Pavan** | Corre, e ti deve un favore. Con Marchi resta com'è, e siete vicini in classifica. |
-| **Parlo con Marchi** | Con Marchi è chiusa. Pavan non corre: 25 punti. |
+| **Minuto 0** | **Scelta 1.** «La Corderia ha una barca nuova e vuole vedere se vali: oro nel giro di boa. Oppure usciamo a provare il campo.» |
+| **5** | **Regata 1**, 24 barche. Se hai provato il campo sai il lato |
+| **20** | **Scelta 2.** «La Cartiera ti ha visto. Ti sfida: inseguimento contro il loro migliore; se lo prendi, provi la loro barca. Se la Corderia lo viene a sapere, non so come la prende.» Oppure provi il campo per la regata 2 |
+| **25** | **Regata 2** |
+| **40** | **Il finale dipende da te** (sotto) |
 
-**Minuto 30, dopo la seconda regata**
+| Cosa hai fatto | Cosa può succedere |
+| --- | --- |
+| Sei rimasto con la Corderia e sei il primo dei suoi quattro | **la regata dei migliori:** 6 barche, il primo di ogni sponsor |
+| Hai accettato la sfida e l'hai vinta | la Cartiera può darti **una regata col Fiocco**. E se la Corderia non ha saputo niente, e sei il primo dei suoi, hai **tutte e due** |
+| Hai accettato e la Corderia l'ha saputo | può mandare un altro alla regata dei migliori, oppure tenerti perché le servi |
+| Hai accettato e hai perso | niente barca nuova, e il rischio resta |
 
-> *Hai dato il timone:* «Pavan 6°, tu 8°. Col nostro timone.»
-> *Hai parlato con Marchi:* «Pavan è rimasto a terra: adesso in classifica gli sei davanti.»
+**Perché non è banale:** chi è andato male nella regata 1 ha poco da perdere; chi è primo dei suoi rischia di più, ma è anche quello che lo sponsor ha più motivi di perdonare.
 
-**Due tappe dopo** si rompe la tua scotta. «Pavan ne aveva una in più. Dice che siete pari.» Oppure: «Non ne ha nessuno. Questa la guardiamo da terra.»
+**Correzione mia:** avevo scritto «mezz'ora» per due regate. Col percorso di oggi, due giri, il pilota ha impiegato 22 minuti per una sola. **La tappa di prova usa un giro:** in tutto circa 40 minuti, più il finale [stima, da misurare].
 
-## 5. Le 31 storie, una per una
+## 5. Cosa si misura, ma dopo
+
+**Ale, 29 dicembre: «Rimani sulle idee».** Misure ferme, nessun risultato: si riprendono quando le idee sono scelte.
+
+| | Cosa | Soglia (attesa nostra) | Stato |
+| --- | --- | --- | --- |
+| S1 | regate della tappa con una scelta prima del via | 2 su 2 | nella tappa |
+| S2 | nessun esito automatico: ogni scelta porta ad almeno due seguiti diversi, e quello che fai li sposta nel verso detto dal Maestro | tutte le scelte, 200 estrazioni ciascuna | nella tappa |
+| S3 | il rivale che ha provato con te arriva più avanti | — | **tolta:** la scelta che misurava non c'è più |
+| S4 | posti guadagnati sapendo il lato, contro chi sceglie alla cieca | mediana da 1 a 3 posti, 200 regate a coppie | **`sperimentale/voce-224/misura_vento.py`** |
+| S5 | nessuna scelta ovvia | lo stesso bottone al massimo il 75%, almeno 12 scelte di chi gioca | giocando |
+| S6 | senza `?prova` il gioco è identico | al bit | nella tappa |
+| S7 | inseguimento giusto | il pilota con la guida degli esperti vince fra il 40 e il 60%, 100 sfide | da scrivere |
+| S8 | quante volte il pilota è primo dei suoi quattro | fra il 15 e il 50%, 100 tappe | da scrivere |
+
+S4 cambia in una cosa rispetto alla prima stesura: il percorso è a un giro, quello della tappa. La soglia è la stessa. Se una misura non passa si cambia l'effetto, non la soglia.
+
+## 6. Le 31 storie, giudizio aggiornato
 
 | Verdetto | Storie |
 | --- | --- |
-| **Riscritte qui, per la Deriva** (6) | 2 rivale ritrovato, 3 contatti, 7 giovane, 26 barca in prestito, 27 promessa pubblica, 31 doppio o niente |
-| **Reggono, aspettano la seconda barca** (12) | 1 rivale compagno, 5 favore al circolo, 9 squadra che chiude, 10 squadra lasciata, 11 sicura o aspetto, 16 titolo da difendere, 17 stagione nera, 18 regata inattesa, 19 sponsor troppo presto, 25 litigio, 29 fiera, 30 matrimonio |
-| **Aspettano, ma un bottone non costa niente: da riscrivere** (5) | 12 un giorno a prua, 13 compagno al timone, 23 provino, 24 barca da provare, 28 favore sporco |
-| **Da togliere come scelte** (7) | 4 ultimo anno di un rivale: resta come notizia. 6 barca vecchia: «va come le altre», quindi non cambia niente. 8, 14 e 15: si sceglie solo un obiettivo. 20 chi ha il tuo titolo: è la 16 un'altra volta. 22 beneficenza: nessun prezzo |
-| **Da parte, come hai deciso** (1) | 21 «Fallo per me». Per me è la migliore: ha un prezzo e un perché |
+| **Dentro, riscritte** (7) | 3 contatti, 7 giovane (resta una prova da mostrargli, non un favore), 22 beneficenza, 23 provino, 24 barca da provare, 27 promessa pubblica, 31 doppio o niente |
+| **Reggono, aspettano la seconda barca** (12) | 1, 5, 9, 10, 11, 16, 17, 18, 19, 25, 29, 30 |
+| **Aspettano, da riscrivere** (3) | 12, 13, 28 |
+| **Da togliere come scelte** (8) | 2 e 26 (aiutare un rivale per niente), 4, 6, 8, 14, 15, 20 |
+| **Da parte** (1) | 21 «Fallo per me» |
 
-La chiamata a metà stagione, fuori dalle 31, regge e aspetta. La 22, che toglierei, e le 23 e 24, da riscrivere, sono idee tue.
+Le tre idee di Ale (22, 23, 24), che nella prima stesura toglievo o rimandavo, sono il cuore della tappa di prova.
 
-**Il Maestro** resta: è lui che porta le due proposte. Il suo passato aspetta: serve quando darà consigli sulle offerte. **Il finale** resta com'è scritto. **Le storie 3 e 15 dell'inverno di prova** escono quando entra questo, e con loro l'obiettivo «nessun contatto con Marchi».
+## 7. Cosa non so
 
-## 6. Cosa non so ancora
-
-- **Tre effetti potrebbero non vedersi.** La marcatura oggi si vede poco: annunciata in 5 regate su 42, vista in acqua in 2. Il miglioramento in partenza sposta forse pochi metri. Il lato del vento può valere troppo o troppo poco. Vanno misurati prima.
-- **Gli effetti sicuri sono tre:** il rivale che corre o no, la penalità dopo la protesta, la tua regata salvata da un favore.
-- **«Le partenze insieme» è la più debole:** se il favore vale poco, tutti sceglieranno il vento.
-- **Protestare è facoltativo:** controllato, regola 60.1 (F15), una barca «può» protestare.
-- **Marcare è lecito** solo se serve alla propria classifica in quella manifestazione (Caso 78). Se una stagione intera valga come una sola manifestazione **non l'ho verificato**: finché non lo so, si marca solo guardando la tappa.
-- **La forza dei rivali oggi si sorteggia a ogni regata.** Deve diventare della persona, altrimenti «da oggi parte meglio» è falso. È il primo lavoro da fare.
+- **Se una barca con lo sponsor e una squadra di 4 sia credibile in Deriva.** `CARRIERA.md` metteva gli sponsor solo sul Gennaker (14 dic). La richiesta di Ale di oggi li riporta in Deriva: da confermare quando si fa la stagione.
+- **Marcatura:** oggi si vede poco (annunciata in 5 regate su 42, vista in 2). Nella tappa di prova non serve; si misura prima di mettere «Il rivale dei contatti».
+- **Marcare è lecito** solo se serve alla propria classifica in quella manifestazione (Caso 78). Se una stagione valga come una manifestazione sola non è verificato.
 - **A 24 barche** restano aperti i ritardi e i contatti alla partenza (voce 218).
 
-## 7. Il primo pezzo: una tappa di prova
+## 8. Da decidere (Ale), prima le idee
 
-Due regate di fila a 24 barche, dal menu della versione di prova, senza aspettare la stagione nuova (voce 221). **Si gioca mezz'ora; la prima scelta è al minuto 0, la seconda al minuto 20.** Dentro: vento, partenze insieme, ricambi, protesta, e il Maestro che alla fine dice cos'è cambiato.
-
-| Dopo | Pezzo | Quanto si gioca per vederlo |
-| --- | --- | --- |
-| 2 | Parlarci, favori che tornano, la tua rottura | due tappe, un'ora |
-| 3 | La stagione a 24 (voce 221), con «Dirlo in giro» | una stagione, circa 2 ore |
-| 4 | L'inverno, «Va o resta» | una stagione |
-
-**Criteri, scritti prima** (soglie: attese nostre):
-
-| | Cosa | Soglia |
-| --- | --- | --- |
-| S1 | regate della tappa con una scelta prima del via | 2 su 2 |
-| S2 | a parità di vento e di sorteggi, i due bottoni danno due regate diverse nel modo promesso | tutte le scelte, 20 semi ciascuna |
-| S3 | il rivale che ha provato con te arriva più avanti | almeno 1 posto in media, 200 regate a coppie, 24 barche |
-| S4 | quanto vale sapere il lato del vento, con la stessa guida | da 1 a 3 posti (mediana, 200 regate a coppie) |
-| S5 | nessuna scelta ovvia: quante volte si prende lo stesso bottone | al massimo 75%, con almeno 12 scelte di chi gioca |
-| S6 | senza `?prova` il gioco è identico | al bit |
-
-Se S3 o S4 non passano si cambia l'effetto, non la soglia. S5 lo dite voi giocando: il diario segna le scelte.
-
-## 8. Da decidere (Ale)
-
-1. **La regola:** prima di ogni regata una cosa sola, fra due. Va bene come cuore della carriera?
-2. Dopo, se la 1 è sì: ti va che una rottura ti faccia saltare una regata, quando nessuno ti deve un favore?
-3. Dopo: tolgo le sette storie del §5, beneficenza compresa?
+1. **La tappa di prova del §4:** va bene così?
+2. Dopo: ti va che una rottura ti faccia saltare una regata, se nessuno te la ripara?
+3. Dopo: tolgo le otto storie del §6?

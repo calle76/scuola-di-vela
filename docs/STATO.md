@@ -6,7 +6,7 @@
 
 ## Dove siamo
 
-- **Carriera, voce 224 (29 dic): `PROPOSTA-SCELTE-CARRIERA.md` aspetta Ale.** Prima di ogni regata una cosa sola, fra due. `PROPOSTA-VOCE-224.md` da parte. Poi la 218. **1.4.94:** «Deriva superata» tolta. **1.4.95:** nella prova via «zonale» e «nazionale».
+- **Carriera, voce 224 (29 dic): idee con Ale** in `PROPOSTA-SCELTE-CARRIERA.md`; misure ferme. Una cosa sola prima di ogni regata; nessun effetto automatico. `PROPOSTA-VOCE-224.md` da parte. Poi la 218. **1.4.94:** «Deriva superata» tolta. **1.4.95:** nella prova via «zonale» e «nazionale».
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). **1.4.91: colonna destra 260 px** (198).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (il velista, F252: senza tempo va bene; `PROPOSTA-VOCE-222.md` §22-29). (1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
@@ -51,6 +51,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 212), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F255), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 212), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F256), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.
