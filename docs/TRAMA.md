@@ -29,7 +29,7 @@
 | Dove sei | Prima di una tappa | Fra le due regate | Fine stagione, inverno | Un anno dopo o più |
 | --- | --- | --- | --- | --- |
 | **Deriva, stagione 1** | 🟢 il nuovo che ti segue · 🟢 il Coach ti ha guardato · 🔵 beneficenza | 🟢 la sfida dell'altro circolo · 🟢 provare il campo | 🟢 la regata dei migliori · 🟢 i contatti · 🟢 per un punto | — |
-| **Deriva, stagioni dopo** | ⚪ le lamentele · ⚪ il testimone · ⚪ fare flotta · ⚪ promessa pubblica · ⚪ doppio o niente | come sopra | ⚪ «vai o resta» · ⚪ il titolo · ⚪ la stagione nera | 🟢 il nuovo è cresciuto · ⚪ «vuoi giocarti il posto?» |
+| **Deriva, stagioni dopo** | ⚪ le lamentele · ⚪ il testimone · ⚪ fare flotta · ⚪ promessa pubblica · ⚪ doppio o niente | come sopra | ⚪ «vai o resta» · ⚪ il titolo · ⚪ la stagione nera | 🟢 il nuovo è cresciuto · 🔵 chi è primo del circolo va alla regata dei migliori |
 | **Fiocco** | ⚪ un giorno a prua · ⚪ provino di nascosto · ⚪ matrimonio | | ⚪ corriamo insieme · ⚪ litigio · ⚪ la squadra chiude | ⚪ la squadra lasciata · 🔵 offerte degli sponsor del Gennaker |
 | **Gennaker** | ⚪ lo sponsor alla fiera · 🔵 la prova chiesta dallo sponsor | | ⚪ lo sponsor troppo presto | |
 | **Dalla seconda carriera** | gli stessi incontri, prima: chi si ricorda di te si fa vivo subito 🔵 | | | 🔵 torna quello che non si dimentica |
@@ -47,7 +47,7 @@
 | **Ti ha perso,** oppure **hai detto no** | 50 su 100 lo prende il Molo e va forte · 50 niente | stagione dopo, tappa 1 |
 
 - **Quanto forte:** da ultimo della batteria a secondo di media; davanti a un pilota esperto 34 volte su 60 (prima 1).
-- **Dopo:** corre la stagione con te, forte. **Manca il pezzo in cui tu fai qualcosa:** «vuoi giocarti il posto?» (§4).
+- **Dopo:** corre la stagione con te, forte. Se è rimasto al Faro, 🔵 il posto alla regata dei migliori ve lo giocate **in classifica**: ci va chi dei due è più avanti (se nessun altro del Faro è davanti). Se l'ha preso il Molo non ti toglie il posto: è un avversario, e puoi ritrovarlo alla regata dei migliori come primo dei loro.
 
 ### La sfida dell'altro circolo
 - **Dove e quando:** **tappa di prova**, fra la regata 1 e la 2. Si alterna con «provare il campo», una tappa per una.
@@ -73,7 +73,8 @@
 
 ### La regata dei migliori
 - **Dove e quando:** **tappa di prova**, alla fine. **Non è una scelta, è un premio:** ci vai se sei il primo del tuo circolo e il circolo non manda un altro.
-- 🔵 **Da portare nella stagione.** ⚪ L'anno dopo può portare offerte migliori.
+- 🔵 **Da portare nella stagione, e decide la classifica** (Ale, 29 dicembre): ci va il primo di ogni circolo. Da decidere: se resta l'eccezione della sfida (il Faro lo scopre e manda un altro); e quanti per circolo, perché con i 3 circoli della stagione di oggi sarebbero solo 3 barche.
+- ⚪ L'anno dopo può portare offerte migliori.
 
 ### Il rivale dei contatti (3)
 - **Dove e quando:** **stagione**, in inverno, se ti sei toccato con qualcuno. **Come:** chiarisci (obiettivo: nessun contatto con quella persona) o lasci stare.
@@ -88,7 +89,6 @@
 
 | | Scelta | Quando | Come si gioca | Se dici sì, può succedere | Se dici no, può succedere |
 | --- | --- | --- | --- | --- | --- |
-| ⚪ | **Vuoi giocarti il posto?** | il nuovo è cresciuto e il Faro pensa a lui per la regata dei migliori | sfida a due, tu contro di lui | vinci e ci vai tu; perdi e ci va lui | ci va lui |
 | 🔵 | **Beneficenza** (22) | una stagione tranquilla, prima di una tappa | una regata corta, 3 rivali | qualcuno ti nota: la sua offerta arriva molto dopo, o mai | non c'eri: più avanti può pesare, senza che nessuno lo dica |
 | ⚪ | **Le lamentele** | il Molo si lamenta, solo dopo contatti veri con le loro barche | ci parli | si chiude, oppure la prendono peggio | al contatto dopo protestano |
 | ⚪ | **Il testimone** | una barca del Molo ha toccato un tuo compagno e tu eri lì | dici cosa hai visto | il compagno se lo ricorda, il Molo anche | il compagno può prendersela |
@@ -138,7 +138,7 @@ La protesta (tasti P e G) è una scelta che si fa in acqua: c'è già nell'allen
 Una cosa piccola ripetuta diventa grande: un contatto si dimentica, tre con la stessa persona no. Se lo ricorda una persona o un circolo, non «il gioco»: torna solo quando lo rincontri.
 
 **I fili lunghi:**
-- **Il nuovo:** lo porti fuori → cresce → il Faro pensa a lui → vi giocate il posto → sale sul Fiocco → quando cerca un compagno può fare il tuo nome.
+- **Il nuovo:** lo porti fuori → cresce → vi giocate in classifica il posto alla regata dei migliori → sale sul Fiocco → quando cerca un compagno può fare il tuo nome.
 - **Il Molo:** ti sfida → il Faro lo sa, o no → una regata col Fiocco → un posto da loro. Se il Faro ti chiude la porta, anni dopo una proposta qualunque (la beneficenza senza timoniere) è l'occasione per rimediare, e nessuno te lo dice.
 - **Il rivale:** vi toccate → ne parlate o no → ti marca, oppure è chiusa → sul Fiocco può chiederti di correre insieme.
 - **Lo sponsor:** qualcuno ti vede alla beneficenza o alla prova → sul Fiocco arriva l'offerta del Gennaker.
@@ -149,7 +149,7 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 
 ## 8. Cosa non torna
 
-1. **Il nuovo cresciuto non ti chiede niente:** oggi va forte e basta. È il primo pezzo da costruire.
+1. **Il nuovo cresciuto non ti chiede niente:** oggi va forte e basta. Primo pezzo da costruire: la regata dei migliori nella stagione, decisa dalla classifica. Tolta la sfida «vuoi giocarti il posto?» (proposta di Claude): il posto si vince in regata.
 2. **Le storie 3 e 15 non hanno effetti:** solo una frase. Contro «che abbiano effetti».
 3. **La sfida, il campo e la regata dei migliori stanno in una tappa a parte:** quando finisce, la stagione non ne sa niente. Così nessun effetto può arrivare «più avanti».
 4. **Due mondi diversi:** la tappa di prova ha 24 barche e 6 circoli, la stagione 12 iscritti e 3 circoli. Decisione di Ale: 24 barche.
