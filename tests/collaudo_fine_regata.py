@@ -222,7 +222,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         RESTO = "tutte => { while (tor && tor.ris.length < torN(tor) - (tutte ? 0 : 1)) torRegistra([{ fin: 500.1, pp: 0, l: .5, b: 300 }, ...tor.av.map((a, k) => ({ fin: 600.1 + 9 * k, pp: 0, l: 3, b: 200 + k }))]); }"
         MENU = "() => { const d = document.documentElement, b = $('goTor').querySelector('.state'); return [d.scrollHeight - innerHeight, d.scrollWidth - innerWidth, b.scrollWidth - b.clientWidth, b.innerText]; }"
         def apri(pg):
-            pg.evaluate("() => { if ($('derivaDlg').open) $('derivaDlg').close(); /* «Deriva superata», che si apre da sola sul menu */ const d = document.querySelector('#livSel [data-v=deriva]'); d && d.click(); }"); m = pg.evaluate(MENU); pg.click("#goTor"); x = pg.inner_text("#torBody"); return m, x, pg.evaluate(DLG)
+            pg.evaluate("() => { const d = document.querySelector('#livSel [data-v=deriva]'); d && d.click(); }"); m = pg.evaluate(MENU); pg.click("#goTor"); x = pg.inner_text("#torBody"); return m, x, pg.evaluate(DLG)
         def ultima(pg, modo, circ, seme): # fino alla schermata finale dell'ultima regata, vinta
             pg.evaluate(INIZIO, [modo, circ, seme]); apri(pg); pg.click("#torGo"); pg.evaluate("() => hideBrief()"); pg.evaluate(RESTO, False); pg.evaluate("() => { openItem(['r', 't']); hideBrief(); R.t = 1100; R.boats.forEach((b, i) => { b.fin = 978 + 9.4 * i; b.leg = 9; }); }"); pg.evaluate(CHIUDI); pg.wait_for_function(APERTA)
         for nome, q, modo, circ, coppa in (("stagione corta della prova", "?prova", "carriera", "corta", "Coppa di tappa"), ("zonale, gioco libero", "", "libero", "zon", "Coppa di tappa"), ("torneo libero", "", "libero", None, "Trofeo del circolo"), ("finale in carriera", "", "carriera", "fin", "Coppa della ")):
@@ -259,10 +259,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
             for t in range(3): pg.evaluate("() => { tor = progress.torneo = torNuovo(progress.stagione); }"); pg.evaluate(RESTO, True)
             pg.evaluate("() => { tor = progress.torneo = torNuovo(progress.stagione); saveProgress(); tor = null; showMenu(); }"); apri(pg); pg.click("#torRit"); pg.wait_for_timeout(100); APERTE = "() => [...document.querySelectorAll('dialog[open]')].map(d => d.id)"; p = pg.evaluate("() => progress.stagione.fine.pos")
             if p > 3: ctx.close(); continue
-            a = pg.evaluate(APERTE); b = []; x = ""
-            if a == ["derivaDlg"]: pg.click("#dvClose"); pg.wait_for_timeout(100); b = pg.evaluate(APERTE); x = pg.inner_text("#torBody")
-            break
-        chk(a == ["derivaDlg"] and b == ["torDlg"] and f"Nuovo in bacheca: {MED[p - 1]}: Coppa del circuito zonale." in x, f"F3 ritiro dall'ultima tappa nella carriera normale, {p}° nel circuito: prima {a}, chiusa quella {b} con la coppa"); ctx.close()
+            a = pg.evaluate(APERTE); x = pg.inner_text("#torBody"); break
+        chk(a == ["torDlg"] and f"Nuovo in bacheca: {MED[p - 1]}: Coppa del circuito zonale." in x, f"F3 ritiro dall'ultima tappa nella carriera normale, {p}° nel circuito: aperta solo {a}, con la coppa (dalla 1.4.94 niente «Deriva superata» davanti)"); ctx.close()
         o = giro(td, "?prova", "carriera", "corta", range(3100, 3104)); chk(any(x["p"] <= 3 for x in o) and not any("Coppa" in x["nuovi"] for x in o), f"F3 metro: nella {RIF} {sum(x['p'] <= 3 for x in o)} podi di tappa e nessuna coppa detta")
 
     if "F4" in QUALI:

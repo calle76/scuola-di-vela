@@ -169,8 +169,11 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
               return out; }""")); ctx.close()
         # 1.4.93: a fine tappa la finestra nomina le coppe (novità voluta, provata in collaudo_fine_regata.py F3): si tolgono dal confronto e si contano, tutto il resto deve restare uguale
         via = re.compile(r"(?:oro|argento|bronzo): Coppa (?:di tappa|del circuito \w+)(?:; )?"); con = [sum(bool(via.search(t)) for t in v) for v in f]; f = [[via.sub("", t) for t in v] for v in f]
+        # 1.4.94: «Deriva superata» non c'è più (provata in collaudo_deriva_superata.py): la riga del benvenuto, quella del libretto e il dato «zonalePulita» si tolgono dal confronto e si contano
+        sup = re.compile(r'\nDeriva si supera [^\n]*|<p class="manca" id="libDManca">.*?</p>|"zonalePulita":true,?|,"zonalePulita":true'); cop = [sum(bool(sup.search(t)) for t in v) for v in f]; f = [[sup.sub("", t) for t in v] for v in f]
+        dir_ = " Stagione finita fra i primi 3: diritto al nazionale."; nd = [sum(dir_ in t for t in v) for v in f]; f = [[t.replace(dir_, "") for t in v] for v in f] # 1.4.94: la frase nuova nella finestra di fine stagione
         for a, b in [(a, b) for a, b in zip(*f) if a != b][:2]: k = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b))); print("   diversi:", repr(a[max(0, k - 60):k + 80]), "\n     adesso", repr(b[max(0, k - 60):k + 80]))
-        chk(f[0] == f[1] and len(f[0]) > 60 and con[0] == 0 < con[1], f"K6 gioco libero, zonale, nazionale, con un amico, benvenuto e libretto: {sum(a == b for a, b in zip(*f))} testi uguali su {len(f[0])}, tolte le coppe nominate in {con[1]} finestre (nella {RIF} {con[0]})")
+        chk(f[0] == f[1] and len(f[0]) > 60 and con[0] == 0 < con[1] and cop[1] == 0 < cop[0] and nd[0] == 0 < nd[1], f"K6 gioco libero, zonale, nazionale, con un amico, benvenuto e libretto: {sum(a == b for a, b in zip(*f))} testi uguali su {len(f[0])}, tolte le coppe nominate in {con[1]} finestre (nella {RIF} {con[0]}) e «Deriva superata» in {cop[0]} testi della {RIF} (adesso {cop[1]}), e la frase nuova sul diritto in {nd[1]} (nella {RIF} {nd[0]})")
         chk(g == 10 and t == 10, f"K6 senza ?prova come la {RIF}: regata, finestre, stagione, finale, sponsor e salvataggio {g} su 10")
     if "K5" in QUALI:
         g = 0

@@ -1,5 +1,5 @@
 # Carriera e attestato in un file, benvenuto e sponsor all'entrata in Deriva (1.3.23, voci 54 e 64; docs/PROPOSTA-ATTESTATO-E-CARRIERA-FILE.md, criteri C1-C8 scritti prima del codice).
-#   C1 5 carriere costruite (Scuola a metà, attestato, Deriva con stagione, sponsor con contratto, Deriva superata): salva → azzera → carica: progress e fantasmi identici, libretto uguale
+#   C1 5 carriere costruite (Scuola a metà, attestato, Deriva con stagione, sponsor con contratto, salvataggio vecchio con «Deriva superata», tolta nella 1.4.94): salva → azzera → carica: progress e fantasmi identici, libretto uguale
 #   C2 rifiuti: stagione, attestato in «Carica una carriera», carriera in «Riparti da un attestato», forma 2, testo non JSON: rifiutati col messaggio, carriera invariata (5 su 5)
 #   C3 attestato: salvato col pulsante, caricato su una carriera già in Deriva: Deriva aperta e mostrata, tutto il resto azzerato, libretto «caricato da un file», attestato coi punti del file
 #   C4 benvenuto: la prima volta che si apre Deriva in carriera (anche dopo l'attestato), una volta sola su 3 aperture del menu; mai nel gioco libero
@@ -24,7 +24,7 @@ def chk(parte, ok, testo):
     print(("OK   " if ok else "FALLITO ") + testo, flush=True)
     if not ok: fail.append(testo)
 ECC = "() => Math.max(document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight, 0)"
-STATO = "() => ({ p: JSON.stringify(progress), g: JSON.stringify(ghosts), lib: (document.getElementById('libManca') || document.getElementById('libDManca') || {}).textContent || null })"
+STATO = "() => ({ p: JSON.stringify(progress), g: JSON.stringify(ghosts), lib: (document.getElementById('libManca') || document.getElementById('libDTot') || {}).textContent || null })"
 async def main():
     async with async_playwright() as p:
         b = await getattr(p, BR).launch(); errs = []; dialoghi = []
@@ -42,7 +42,7 @@ async def main():
             "attestato": "() => {}",
             "Deriva con stagione": "() => { progress.stagione = stNuova(null, 'zon'); }",
             "sponsor con contratto": "() => { const D = spDati(); D.c = { ...spOfferta(2, 1), esiti: [] }; D.storia.push({ nome: 'Ferramenta del Molo Nuovo', g: 1, durata: 1, esiti: [[true, true]], esito: 'tutti' }); }",
-            "Deriva superata": "() => { progress.deriva = { data: '2026-11-18', strada: 'merito' }; progress.stagione = stNuova(null, 'zon'); }",
+            "salvataggio vecchio, Deriva superata": "() => { progress.deriva = { data: '2026-11-18', strada: 'merito' }; progress.stagioneFatta = { pos: 4 }; progress.coachVisto = true; progress.stagione = stNuova(null, 'zon'); }",
         }
         for nome, js in COSTRUISCI.items():
             salv = {"done": {"l0": True, "m0": True}, "best": {"m0.4": 210}, "clean": {"m0.4": True}, "quiz": {"q0": 4}} if nome == "Scuola a metà" else BREV
@@ -52,7 +52,7 @@ async def main():
             await q.evaluate("() => { localStorage.removeItem('scuolaVelaCarriera.v1'); localStorage.removeItem('scuolaVelaGhostCarriera.v1'); }"); await q.reload(); await q.wait_for_timeout(300)
             vuota = await q.evaluate(STATO)
             r = await q.evaluate("t => carCarica(t)", testo); dopo = await q.evaluate(STATO)
-            chk("C1", r == "" and dopo["p"] == prima["p"] and dopo["g"] == prima["g"] and dopo["lib"] == prima["lib"] and vuota["p"] != prima["p"],
+            chk("C1", r == "" and dopo["p"] == prima["p"] and dopo["g"] == prima["g"] and dopo["lib"] == prima["lib"] and dopo["lib"] and vuota["p"] != prima["p"],
                 f"C1 {nome}: carica → {r!r}; progress uguale {dopo['p'] == prima['p']}, fantasmi uguali {dopo['g'] == prima['g']}, libretto {dopo['lib']!r} contro {prima['lib']!r}")
             await ctx.close()
         # ---- C2: rifiuti

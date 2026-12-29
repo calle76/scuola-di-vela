@@ -6,6 +6,21 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.94 — «Deriva superata» tolta (29 dicembre 2026)
+
+Via di Ale («Si»), nella versione pubblica e nella prova. La decisione era del 14 dicembre («è un meccanismo superato»): Claude non l'aveva eseguita.
+
+- **Via la finestra** «Deriva superata», che si apriva da sola tornando al menu.
+- **Via le righe** che dicevano come si supera Deriva, nel Libretto di Deriva e nel benvenuto.
+- **Via i conti che servivano solo a quello:** la quota di 25 punti e il segno «stagione senza ritiri», che non si salva più.
+- **Restano** per ora, nella versione pubblica, zonale e nazionale, col diritto fra i primi 3: vanno via con la stagione unica (Ale, 29 dic; voce 221). Restano le offerte degli sponsor e il Libretto di Deriva con le quattro barre, che adesso è solo un riepilogo: il suo posto si decide col riesame della storia (voce 224). I salvataggi vecchi si aprono come prima.
+- **Il diritto al nazionale lo dice la finestra di fine tappa**, in carriera, a chi finisce lo zonale fra i primi 3: «Stagione finita fra i primi 3: diritto al nazionale.» Prima lo diceva la finestra tolta. Claude aveva scritto che si leggeva già a fine stagione: era vero solo aprendo «Il circuito», e l'ha trovato la revisione separata.
+- **Un salvataggio vecchio** che ha solo il segno di «Deriva superata», senza stagioni né sponsor, adesso riceve le prime offerte come una carriera nuova.
+- **Ritirandosi dall'ultima tappa** la classifica con la coppa si apre subito: nella 1.4.93 aspettava che si chiudesse quella finestra.
+- **Con un amico:** caricando un file vecchio della stagione la frase dice solo «Il file non dice quali tappe hai lasciato.»
+
+**Prove** (`collaudo_deriva_superata.py`, Chromium e Firefox): gli stessi nove casi in questa versione e nella 1.4.93: finestra mai (nella 1.4.93 in 4 casi), scritte nessuna (nella 1.4.93 in 7), punti del libretto uguali, salvataggio uguale per il resto. Quattro tappe corse fino al menu: il diritto al nazionale lo legge chi finisce fra i primi 3 in carriera, e nessun altro. Senza prova e nella prova, stagioni, nazionale, finale, sponsor, tornei, inverno e file della carriera: 33 collaudi per browser, 66 verdi su 66. Versioni rotte apposta: 9 prese su 9 in tutti e due i browser; quelle neutre, 14 su 14, restano verdi. La revisione separata ha trovato un difetto medio (il diritto al nazionale non detto, corretto qui) e alcuni piccoli: vanno nella versione dopo e nelle voci 221 e 224.
+
 ## 1.4.93 — Quattro difetti della fine regata corretti (28 dicembre 2026)
 
 Via di Ale. Trovati lo stesso giorno riguardando la carriera (`PROPOSTA-VOCE-224.md` §1). I primi tre valgono per tutti, il quarto solo nella versione di prova. La barca, i rivali e il calcolo dei punteggi non cambiano.

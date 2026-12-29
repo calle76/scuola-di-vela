@@ -23,7 +23,7 @@
 | M4 | colpa invertita fra mure a dritta e a sinistra | `collaudo_regole` | **rosso** | «cede B (regola 10), atteso A (10)» |
 | M4 | | `collaudo_contatto_senza_colpa` | **rosso** | «senza colpa: 1 contatto, 0 penalità» |
 | M4 | | `collaudo_registro` | verde | vedi nota 3 |
-| M5 | il merito non chiede la stagione senza ritiri | `collaudo_deriva_superata` | **rosso** | D6b: tappa lasciata, eppure «superata per merito» |
+| M5 | il merito non chiede la stagione senza ritiri | `collaudo_deriva_superata` | **rosso** | D6b: tappa lasciata, eppure «superata per merito». Tolto con la 1.4.94: «Deriva superata» non c'è più |
 | M6 | con tutti gli obiettivi non arriva il gradino sopra | `collaudo_sponsor` | **rosso** | S2: 75 passaggi sbagliati su 151 |
 | M7 | finestra del clou 10 s più tardi | `collaudo_coach` | **rosso** | K4 caduto in 4 regate (seme 2605): il clou del Coach è 10 s esatti dopo quello ricalcolato (lanciato a mano, vedi nota 4) |
 | M8 | niente ritorno alla schermata di fine regata | `collaudo_moviola` | **rosso** | V6: schermata finale non di nuovo visibile |

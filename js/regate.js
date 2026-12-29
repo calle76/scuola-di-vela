@@ -2979,7 +2979,7 @@
     const btnAm = fa ? `<button id="finSalva">Salva per l'amico</button><button id="finCarica">Carica il file dell'amico</button><input type="file" id="finFileIn" accept=".json,application/json" hidden>` : "";
     const tab = k ? torTabella(T, nomi) : "";
     const S = progress.stagione, inSt = T.st !== undefined && S, tp = inSt ? S.tappe[T.st] : null; // 1.2.36: il torneo è una tappa della stagione
-    const fine = T.fine ? `<p class="score">${T.fine.pos}° su ${nomi.length}</p>${T.finale ? `<p><b>${T.fine.pos === 1 ? "Hai vinto la finale del circuito." : "Finale del circuito: " + T.fine.pos + "° posto."}</b>${spAttivo() && progress.sponsor && progress.sponsor.offerte.length ? " Le offerte degli sponsor sono arrivate: «Lo sponsor»." : ""}</p><p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}${fa ? "" : `<p>${modo === "carriera" ? "Meriti di Competizione del torneo: " + T.fine.mer + "." : "Nel gioco libero il torneo non dà meriti."}`}${tp && stFatta(tp) ? ` Nella tappa sei ${stOrdine(S, tp).indexOf("*") + 1}° su ${stOrdine(S, tp).length} della flotta del circuito: la classifica è in «Il circuito».` : ""}${fa ? "" : "</p>"}` : ""; /* 1.3.93: nella finale con l'amico (sempre gioco libero) niente frase sui meriti, fa posto a «Nuovo in bacheca» */
+    const fine = T.fine ? `<p class="score">${T.fine.pos}° su ${nomi.length}</p>${T.finale ? `<p><b>${T.fine.pos === 1 ? "Hai vinto la finale del circuito." : "Finale del circuito: " + T.fine.pos + "° posto."}</b>${spAttivo() && progress.sponsor && progress.sponsor.offerte.length ? " Le offerte degli sponsor sono arrivate: «Lo sponsor»." : ""}</p><p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}${fa ? "" : `<p>${modo === "carriera" ? "Meriti di Competizione del torneo: " + T.fine.mer + "." : "Nel gioco libero il torneo non dà meriti."}`}${tp && stFatta(tp) ? ` Nella tappa sei ${stOrdine(S, tp).indexOf("*") + 1}° su ${stOrdine(S, tp).length} della flotta del circuito: la classifica è in «Il circuito».` : ""}${tp && S.fine && !stNaz(S) && S.fine.pos <= 3 && modo === "carriera" ? " <b>Stagione finita fra i primi 3: diritto al nazionale.</b>" /* 1.4.94: prima lo diceva «Deriva superata» */ : ""}${fa ? "" : "</p>"}` : ""; /* 1.3.93: nella finale con l'amico (sempre gioco libero) niente frase sui meriti, fa posto a «Nuovo in bacheca» */
     const testaSt = inSt && !k ? `<p><b>Stagione, tappa ${T.st + 1} di ${ST_N}: ${tp.posto}.</b> Corri nella batteria ${ST_BAT[(tp.col || [0])[0]]}; ${stNaz(S) ? (S.codice ? "l'altra è quella dell'amico e corre" : "l'altra corre") : "le altre " + (S.codice ? "sono quella dell'amico e una" : "due") + " corrono"} lo stesso giorno e conta${stNaz(S) ? "" : "no"} per la classifica del circuito ${stCircNome(S)}.</p>${ivnObiettivo(S) ? `<p><b>${ivnObiettivo(S)}</b></p>` : ""}` : "";
     const testaFin = T.finale && !k ? `<p><b>La finale del circuito, ${FIN_POSTO}.</b> ${progress.finaleRivali && progress.finaleRivali.length === 5 ? "I primi sei del nazionale, tu compreso" : "Tu e i cinque rivali nazionali con più doti"}: un solo torneo, tutti in acqua.${finAttesa() ? (spAttivo() ? " Le offerte degli sponsor arrivano dopo la finale; ritirarsi vale il 6° posto." : " Ritirarsi vale il 6° posto.") : modo === "carriera" ? " Il diritto vale una volta: ritirarsi la chiude." : ""}</p>${albTesto() ? `<p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}` : ""; // 1.3.7; 1.3.54: l'albo
     const testa = !k ? testaSt + (fa ? testaAm : testaFin) + `<p>${torN(T) === 2 ? "Due" : torN(T) === 3 ? "Tre" : "Quattro"} regate contro gli stessi ${T.av.length === 5 ? "cinque" : "tre"} avversari (${T.liv}): ${car}. Chi sono e come vanno: pulsante «I rivali». Il vento è quello di un campo di regata vero, con raffiche e salti insieme. ${T.regate.map((g, j) => (j + 1) + ") " + torFormato(T, j)).join("; ")}.</p>
@@ -3018,8 +3018,7 @@
       if (T.finale && finAttesa()){ finNumeri(T.av.map(a => a.nome), FIN_POSTI); finChiudiSp(); } /* 1.3.83: lasciata vale 6° */
       if (T.finale && modo === "carriera") delete progress.finale; // 1.3.7
       delete progress.torneo; tor = null; bacNuove = []; if (inSt) stChiudiTappa(null); saveProgress(); chiudi(); showMenu();
-      if (bacNuove.length){ const v = "Nuovo in bacheca: " + bacNuove.join("; ") + ".", dillo = () => { torApri(); stMostra("", false, v); }; /* 1.4.93: ritirandosi dall'ultima tappa si può essere lo stesso sul podio del circuito */
-        if ($("derivaDlg").open) $("derivaDlg").addEventListener("close", dillo, { once: true }); else dillo(); } }; /* una finestra per volta */
+      if (bacNuove.length){ const v = "Nuovo in bacheca: " + bacNuove.join("; ") + "."; torApri(); stMostra("", false, v); } }; /* 1.4.93: ritirandosi dall'ultima tappa si può essere lo stesso sul podio del circuito */
     releaseKeys(); $("torDlg").showModal();
   }
   $("rTor").onclick = () => { rivChiudi(); torChiudi(); torMostra(); };
@@ -3097,7 +3096,7 @@
         mia.forEach(n => { visti[n] = (visti[n] || 0) + 1; });
         return { posto, tws: Math.random() < 0.5 ? 10 : 12, bat: [["*", ...mia], resto.slice(0, 4), resto.slice(4)] };
       });
-      return { ver: VERSIONE, liv, tappe, ritiri: true }; // ritiri: dalla 1.3.5 le tappe lasciate sono segnate (t.rit)
+      return { ver: VERSIONE, liv, tappe, ritiri: true }; // ritiri: dalla 1.3.5 le tappe lasciate sono segnate (t.rit); dalla 1.4.94 il gioco non lo legge più
     }
     if (cod.circ === "naz") return stNuovaNazAmico(cod);
     const rnd = stRnd(cod.seme, 1), nomi = RIVALI_ZONALE.map(r => r[0]), vA = {}, vB = {};
@@ -3146,7 +3145,7 @@
       else o = [...o.filter(id => id !== "*"), "*"];
       tp.ord = o;
     }
-    if (!T) tp.rit = true; // 1.3.5 (punti di Deriva): la tappa lasciata; le stagioni salvate prima non lo dicono, e non contano come «senza ritiri»
+    if (!T) tp.rit = true; // 1.3.5: la tappa lasciata; le stagioni salvate prima non lo dicono
     else if (!stNaz(S)){ const io = stOrdine(S, tp).indexOf("*") + 1; if (io > 0) progress.derivaTappa = Math.min(progress.derivaTappa || 99, io); } // il miglior posto in una tappa dello zonale
     if (T){ tp.cont = {};
       T.av.forEach((a, n) => { const c = T.ris.map(r => r[n + 1].c || ""), k = c.filter(x => x).length;
@@ -3158,7 +3157,6 @@
       if (naz){ if (pos <= FIN_POSTI) progress.finale = true; progress.finaleRivali = cl.filter(x => x.id !== "*" && x.id !== "@").slice(0, 5).map(x => x.id); /* voce 126: l'amico non e' un rivale */ // diritto alla finale (dalla 1.3.7 si corre) e i 5 rivali meglio piazzati
         if (modo === "carriera"){ if (pos <= FIN_POSTI) progress.finaleSp = true; else S.fine.finV = finNumeri(cl.slice(0, FIN_POSTI).map(x => x.id), null); } } /* 1.3.83: in carriera la finale subito, o a numeri senza di te */
       else { if (pos <= 3) progress.nazionale = true; // diritto al nazionale (1.2.39: in carriera lo apre)
-        if (S.ritiri && S.tappe.every(t => !t.rit)) progress.zonalePulita = true; // 1.3.5: stagione zonale senza ritiri (solo quelle cominciate dalla 1.3.5, che segnano le tappe lasciate)
         const x = cl.find(x => x.id !== "*" && x.id !== "@"); if (x) progress.zonalePrimo = x.id; } // il dodicesimo del nazionale
       if (!(naz && progress.finaleSp)) spFineStagione(S, false); // 1.3.9: lo sponsor; 1.3.83: dopo la finale (finChiudiSp)
     }
@@ -3237,7 +3235,7 @@
       if (!Array.isArray(o) || o.length !== bat.length || !bat.every(id => o.includes(id))) return "File rovinato: un arrivo non torna con la tua batteria.";
       S.tappe[j].mio = o.map(id => id === f.ruolo ? "*" : id === altro ? "@" : id); }
     if (Array.isArray(f.rit)) f.rit.forEach(j => { if (S.tappe[j] && S.tappe[j].mio) S.tappe[j].rit = true; });
-    else S.ritiri = false; /* il file non dice le tappe lasciate: la stagione non conta come «senza ritiri» */
+    else S.ritiri = false; /* il file non dice le tappe lasciate */
     return { S, n: k, vecchio: !Array.isArray(f.rit) };
   }
   let stBozza = null; // la stagione proposta prima di cominciarla: resta la stessa finché la finestra è aperta
@@ -3399,7 +3397,7 @@
       r.onload = () => { const x = stRiprendi(String(r.result)); if (typeof x === "string") return stAmicoMostra(nota, x, indietro);
         stBozzaModo = modo; stBozza = x.S;
         stMostra(nota, true, "Ripresa dal tuo file: " + x.n + (x.n > 1 ? " tappe" : " tappa") + ". Comincia la stagione e carica il file dell'amico; la tappa lasciata a metà si rifà, i contatti con i rivali non tornano."
-          + (x.vecchio ? " Il file non dice le tappe lasciate: la stagione non conta come «senza ritiri»." : "")); };
+          + (x.vecchio ? " Il file non dice quali tappe hai lasciato." : "")); };
       r.readAsText(fl); };
   }
   // ---- disegno della regata ----

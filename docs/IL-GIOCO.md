@@ -25,17 +25,12 @@ Ogni livello ha una sola novità grande.
 
 | | La scuola | Da Deriva in poi |
 | --- | --- | --- |
-| **Cosa serve** | punti (totale e minimo in ogni area), poi l'esame | **lo sponsor del livello dopo** (`CARRIERA.md`); fino al codice nuovo, nel gioco valgono le due strade sotto |
+| **Cosa serve** | punti (totale e minimo in ogni area), poi l'esame | **lo sponsor del livello dopo** (`CARRIERA.md`) |
 | **Esame** | sì | no |
-| **Riconoscimento** | l'attestato, uno solo | nessuno: il gioco lo dice e si apre il livello dopo |
+| **Riconoscimento** | l'attestato, uno solo | nessuno |
 | **Punti** | restano nella Scuola | ogni livello ha i suoi, non si portano dietro |
 
-**Le due strade (Ale, 6 novembre 2026)** — **Superato dal 28 nov 2026 sera: vale `CARRIERA.md`** (niente strada del merito; curriculum a quattro valori; si sale con lo sponsor). Restano nel gioco finché non c'è il codice nuovo:
-
-- **Del piazzamento:** arrivare fra i primi tre nel torneo. **[da misurare]**
-- **Del merito:** finire il torneo senza ritirarsi **e** avere quasi tutti i punti del livello. **[da misurare]**
-
-Senza finire il torneo non si passa mai. Ripetere una cosa senza migliorare non dà punti, quindi non si passa solo insistendo. I numeri si fissano dopo aver corretto gli avversari, col pilota, su gruppi di semi diversi.
+**Le due strade (piazzamento o merito, Ale, 6 novembre 2026):** superate dal 28 novembre e tolte dal gioco nella 1.4.94, con la finestra «Deriva superata». Vale `CARRIERA.md`: niente strada del merito, curriculum a quattro valori, si sale con lo sponsor. Fino al codice nuovo i punti di Deriva sono solo un riepilogo nel libretto; ripetere una cosa senza migliorare non dà punti.
 
 **Le quattro aree, da Deriva in poi [deciso]:**
 

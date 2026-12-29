@@ -97,7 +97,7 @@ Il primo, il secondo e l'ultimo stanno nel codice comune: si correggono anche ne
 | **Batterie a sorteggio** | tolgono la rivalità: lo stesso rivale c'è al massimo in 2 tappe su 4 | **togliere:** a 24 sono sempre tutti in acqua |
 | **Finestra prima della tappa** | no | **accorciare** a tre righe, il resto dietro «Regole» |
 | **Fine tappa** | poco | **cambiare:** una riga sul duello |
-| **«Meriti», Libretto, «Deriva superata»** | no: nella prova non portano a niente | **togliere dalla prova** |
+| **«Meriti», Libretto, «Deriva superata»** | no: nella prova non portano a niente | **togliere dalla prova** («Deriva superata» tolta nella 1.4.94, anche dalla pubblica) |
 | **Sponsor** (solo pubblica) | sì | **fermi**; il loro obiettivo «davanti a X» si riusa |
 | **Coppe, bacheca, quattro premi, albo** | un po', quando vinci | **tenere**, e dire quando arriva una coppa. Niente premi nuovi |
 | **Curriculum** | non c'è nel gioco | **non farlo** finché in carriera non c'è una seconda barca: serve solo a decidere le offerte |

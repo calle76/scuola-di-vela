@@ -33,7 +33,6 @@ M1 = ("o.fin < b.fin).length + b.pp * pen));", "o.fin < b.fin).length + 0 * b.pp
 M2 = ("sc = p.length >= TOR_N ? p.indexOf(Math.max(...p)) : -1;", "sc = -1;")
 M3 = ("if (g.cum < GIRO_GRADI || S.tacks <= g.tk || S.gybesC + S.gybesV <= g.gy) return;", "if (g.cum < GIRO_GRADI || S.tacks <= g.tk) return;")
 M4 = ("if (tA !== tB) return { cede: tA < 0 ? A : B, regola: 10 };", "if (tA !== tB) return { cede: tA < 0 ? B : A, regola: 10 };")
-M5 = ("merito = !!p.zonalePulita && totale >= QUOTA_MERITO;", "merito = totale >= QUOTA_MERITO;")
 M6 = ("spOfferteDa(tutti ? [c.g, Math.min(4, c.g + 1)]", "spOfferteDa(tutti ? [c.g, c.g]")
 M7 = ("w = { t0: a.s, t1: b.s, m: b.d - a.d };", "w = { t0: a.s + 10, t1: b.s + 10, m: b.d - a.d };")
 M8 = ("/* 1.3.3: il coach solo con la rotta ottimale */ releaseKeys(); finShow();", "/* 1.3.3: il coach solo con la rotta ottimale */ releaseKeys();")
@@ -129,7 +128,6 @@ CONTROPROVE = [
     ("f16-m4-regole", "mutante", ["collaudo_regole.py"], [M4], None, "M4 chiCede: regola 10 rovesciata (cede chi ha mure a dritta)"),
     ("f16-m4-senzacolpa", "mutante", ["collaudo_contatto_senza_colpa.py"], [M4], None, "M4 chiCede: regola 10 rovesciata"),
     # ("f16-m4-registro", "mutante", ["collaudo_registro.py"], [M4], None, "M4 chiCede: regola 10 rovesciata"),   # 16 novembre 2026: tolta, questo collaudo non può vedere questo difetto (docs/MUTAZIONI.md, note 1-3)
-    ("f16-m5-superata", "mutante", ["collaudo_deriva_superata.py"], [M5], None, "M5 meritiD: il merito non chiede la stagione senza ritiri"),
     ("f16-m6-sponsor", "mutante", ["collaudo_sponsor.py"], [M6], None, "M6 spFineStagione: con tutti gli obiettivi non arriva il gradino sopra"),
     ("f16-m7-coach", "mutante", ["collaudo_coach.py"], [M7], None, "M7 coaClou: finestra del clou 10 s più tardi"),
     ("f16-m8-moviola", "mutante", ["collaudo_moviola.py"], [M8], None, "M8 rivChiudi: niente ritorno alla schermata di fine regata"),
@@ -455,10 +453,25 @@ CONTROPROVE = [
      "il menu non dice che c'è una classifica finale da vedere"),
     ("v93-f3h-mut", "mutante", ["collaudo_fine_regata.py", "F3"], [(' if (!inGioco) showMenu(); }', ' }')], 'F3 uscita',
      'chiusa la finestra finale con Esc, il menu dice ancora «guarda la classifica»'),
-    ("v93-f3i-mut", "mutante", ["collaudo_fine_regata.py", "F3"], [('if ($("derivaDlg").open) $("derivaDlg").addEventListener("close", dillo, { once: true }); else dillo();', 'dillo();')], 'F3 ritiro',
-     'ritirandosi dall\'ultima tappa si aprono due finestre una sull\'altra'),
     ("v93-f2j-mut", "mutante", ["collaudo_fine_regata.py", "F2"], [('i + 1 + finAmicoDavanti(b.fin)', 'i + 1')], 'F2 100 arrivi',
      'in classifica, con l\'amico, il tetto non conta il suo fantasma'),
+    # 1.4.94: «Deriva superata» tolta (il mutante M5 e v93-f3i provavano pezzi che non ci sono più)
+    ("v94-a-mut", "mutante", ["collaudo_deriva_superata.py"], [('<div class="lib">${rows}</div></div>`;', '<div class="lib">${rows}<p class="manca">Per superarla: fra i primi 3 di una stagione zonale.</p></div></div>`;')], 'S1 stagione zonale vinta',
+     'nel libretto torna la riga su come si supera Deriva'),
+    ("v94-b-mut", "mutante", ["collaudo_deriva_superata.py"], [('LV === "deriva" && !progress.dvBenvenuto && !benvSkip) openBenvenuto();', 'LV === "deriva" && (!progress.dvBenvenuto || progress.nazionale) && !benvSkip) openBenvenuto();')], 'S4 adesso',
+     'col diritto al nazionale si apre di nuovo una finestra da sola sul menu'),
+    ("v94-c-mut", "mutante", ["collaudo_deriva_superata.py"], [('la rotta ottimale e i miei commenti.</li></ul>', 'la rotta ottimale e i miei commenti.</li><li>Deriva si supera fra i primi 3.</li></ul>')], 'S2 benvenuto',
+     'nel benvenuto torna la riga su come si supera Deriva'),
+    ("v94-d-mut", "mutante", ["collaudo_deriva_superata.py"], [('else { if (pos <= 3) progress.nazionale = true;', 'else { if (pos <= 0) progress.nazionale = true;')], 'S3 carriera, vinta',
+     'la stagione zonale vinta non dà più il diritto al nazionale'),
+    ("v94-e-mut", "mutante", ["collaudo_deriva_superata.py"], [('"Fra i primi 3: diritto al nazionale."', '"Fra i primi 3."')], 'S3 carriera, vinta',
+     '«Il circuito», a fine stagione, non dice più il diritto al nazionale'),
+    ("v94-f-mut", "mutante", ["collaudo_deriva_superata.py"], [('+ (sf ? 1 : 0) + (p.coachVisto ? 1 : 0) };', '+ (sf ? 1 : 0) };')], 'D6 ',
+     'nei punti di Deriva manca quello del momento rivisto col Coach'),
+    ("v94-g-mut", "mutante", ["collaudo_deriva_superata.py"], [('" <b>Stagione finita fra i primi 3: diritto al nazionale.</b>"', '""')], 'S3 carriera, vinta',
+     'finita la stagione fra i primi 3 il diritto al nazionale si legge solo aprendo «Il circuito»'),
+    ("v94-h-mut", "mutante", ["collaudo_deriva_superata.py"], [('S.fine.pos <= 3 && modo === "carriera" ? " <b>Stagione', 'modo === "carriera" ? " <b>Stagione')], 'S3 carriera, sempre ultimo',
+     'il diritto al nazionale si dice anche a chi finisce oltre il terzo posto'),
     ("v93-f4a-mut", "mutante", ["collaudo_fine_regata.py", "F4"], [('if (S && S.corta) k = ivnLeggera(S, T.st);', '')], 'F4 una regata leggera',
      'stagione corta: di nuovo una regata leggera per tappa'),
     ("v93-f4b-mut", "mutante", ["collaudo_fine_regata.py", "F4"], [('stFatta(S.tappe[2 * c]) ? 0 : ', '')], 'F4 stagioni cominciate',

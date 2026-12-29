@@ -17,7 +17,7 @@ Detto chiaro: **il primo passo nel gioco sarà una Deriva «più ordinata», non
 | Finale (6 barche, 4 regate, diritto, offerte dopo la finale) | `regate.js` 2148-2444 | 296 | **si adatta**: 3 regate, primi 6 del campionato; il legame con gli sponsor (`finaleSp`) sparisce |
 | Torneo (4 regate, scarto, regata leggera) | `regate.js` 2112-2148 | 36 | in carriera la tappa diventa da 2 regate; **nel gioco libero il torneo da 4 resta com'è** (scelta di Claude: meno cambi, principio 2) |
 | Allenamento (una regata sola) | `regate.js` 2444-2509 | 65 | **si riusa** per la regata singola dell'albo |
-| Punti di Deriva, «Deriva superata», attestato, file della carriera | `gioco.js` 251-346 | 95 | **da ridefinire**: oggi «superata» = primi 3 dello zonale o per merito; lo zonale non ci sarà più (vedi §5, domanda 1) |
+| Punti di Deriva, «Deriva superata», attestato, file della carriera | `gioco.js` 251-346 | 95 | «Deriva superata» **tolta nella 1.4.94**; punti, attestato e file restano |
 | Menu e salvataggi | `gioco.js` 346-493, `index.html` | circa 30 righe toccate | nuove schermate: calendario dell'anno, riassunto, curriculum |
 | Collaudi | `tests/` | 16 file leggono stagione o sponsor | `stagione`, `stagione_amico`, `finale` (×3), `carriera` (×3), `bacheca`, `torneo` da adattare; `nazionale`, `nazionale_amico`, `sponsor` da togliere (vanno in `archivio/`) |
 
@@ -41,7 +41,7 @@ Le carriere salvate hanno stagioni zonali o nazionali a metà, contratti, finali
 
 ## 5. Domande per Ale (una per volta)
 
-1. **Cosa vuol dire «Deriva superata» quando il Fiocco non c'è?** Oggi: primi 3 dello zonale, o per merito. Proposta: **una finale del campionato fra i primi 3** dà la porta del Fiocco «scritta» (come oggi l'offerta scritta dello sponsor), che diventerà vera quando entra il Fiocco; il merito sparisce.
+1. **Cosa vuol dire «Deriva superata» quando il Fiocco non c'è?** Oggi: primi 3 dello zonale, o per merito. Proposta: **una finale del campionato fra i primi 3** dà la porta del Fiocco «scritta» (come oggi l'offerta scritta dello sponsor), che diventerà vera quando entra il Fiocco; il merito sparisce. **Chiusa il 14 dicembre: si toglie. Tolta nella 1.4.94.**
 2. **La regata singola in Deriva:** in Deriva c'è un ruolo solo, quindi l'albo «nell'altro ruolo» non esiste. Proposta: **un trofeo da 6 in un giorno libero**, che vale solo per l'albo e il curriculum (nessuna porta, nessuna promessa). Oppure niente singole finché non c'è il Fiocco.
 3. Va bene **D1 per primo**, sapendo che è il pezzo più grosso e che cambia tappe e finale che Ale e Lucio conoscono?
 

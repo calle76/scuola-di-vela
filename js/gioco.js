@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.93"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.94"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -248,16 +248,13 @@
       <div class="lib">${rows}<p id="libPulite">Regate senza errori: ${m.pulite} su ${RACES_CARRIERA.length}</p>${progress.brevetto && (m.superato || progress.brevetto.file) ? `<p class="manca" id="libManca">Attestato ${progress.brevetto.file ? "caricato da un file, ottenuto" : "ottenuto"} il ${fmtData(progress.brevetto.data)}. <button class="linkish" id="goAttest">Aprilo</button></p>`
         : `<p class="manca" id="libManca">${m.superato ? "Scuola superata." : m.manca}</p>${sug ? `<p id="libSug">Cosa potresti fare adesso: ${sug}</p>` : ""}`}</div></div>`;
   }
-  // ---- punti di Deriva e «Deriva superata» (1.3.5, docs/PROPOSTA-DERIVA-CIRCUITI.md; solo carriera) ----
+  // ---- punti di Deriva (1.3.5, docs/PROPOSTA-DERIVA-CIRCUITI.md; solo carriera) ----
   // Quattro aree, come nella Scuola, con punti propri (quelli della Scuola non contano). Si ricalcolano da progress: ripetere senza migliorare non dà punti.
-  // Abilità: la prova dei giri, medaglia 3/2/1 più 1 senza errori. Conoscenza: i ripassi 21-23, 2 punti dall'80%, 1 dal 60% (come la Scuola). Competizione: la miglior
-  // stagione zonale finita (1-3°: 4, 4-6°: 3, oltre: 2) più il miglior posto in una tappa dello zonale (1°: 2, 2-3°: 1). Esperienza: le lezioni 21-23, una stagione
-  // zonale finita, un momento rivisto col coach. Superata: fra i primi 3 di uno zonale (il diritto al nazionale, progress.nazionale), oppure per merito: una stagione
-  // zonale senza ritiri (progress.zonalePulita, dalla 1.3.5) e almeno QUOTA_MERITO punti. Tutti i numeri sono ipotesi nostre; QUOTA_MERITO è provvisoria e si misura
-  // nella tappa 7 del piano, dopo i rivali (PIANO-CHIUSURA-DERIVA.md).
-  // 1.3.10: con la lezione 24 Conoscenza va da 6 a 8 ed Esperienza da 5 a 6 (totale da 21 a 24); la quota provvisoria del merito, nella stessa proporzione, da 19 a 22
-  // 1.3.49: con la lezione 25 Conoscenza va da 8 a 10 ed Esperienza da 6 a 7 (totale da 24 a 27); la quota, nella stessa proporzione, da 22 a 25 (22 × 27 / 24 = 24,75)
-  const MERITI_D = [["abil", "Abilità", 4], ["cono", "Conoscenza", 10], ["comp", "Competizione", 6], ["esp", "Esperienza", 7]], QUOTA_MERITO = 25;
+  // Abilità: la prova dei giri, medaglia 3/2/1 più 1 senza errori. Conoscenza: i ripassi di Deriva, 2 punti dall'80%, 1 dal 60% (come la Scuola). Competizione: la miglior
+  // stagione zonale finita (1-3°: 4, 4-6°: 3, oltre: 2) più il miglior posto in una tappa dello zonale (1°: 2, 2-3°: 1). Esperienza: le lezioni di Deriva, una stagione
+  // zonale finita, un momento rivisto col coach. Tutti i numeri sono ipotesi nostre.
+  // 1.4.94: sono solo un riepilogo. «Deriva superata» (la finestra, la quota di punti, la stagione senza ritiri) non c'è più: Ale, 14 e 28 dicembre 2026, docs/DECISIONI.md.
+  const MERITI_D = [["abil", "Abilità", 4], ["cono", "Conoscenza", 10], ["comp", "Competizione", 6], ["esp", "Esperienza", 7]];
   function meritiD(p){
     const m = MISSIONS.findIndex(x => x.livello === "deriva"), k = medalOf(m, p.best[recK("m" + m)]), sf = p.stagioneFatta, tp = p.derivaTappa;
     const pt = {
@@ -265,26 +262,13 @@
       cono: ORD_D.reduce((a, i) => { const s = p.quiz?.["q" + i], q = quizDi(i); return a + (s === undefined ? 0 : s * 5 >= q.length * 4 ? 2 : s * 5 >= q.length * 3 ? 1 : 0); }, 0),
       comp: (sf ? (sf.pos <= 3 ? 4 : sf.pos <= 6 ? 3 : 2) : 0) + (tp ? (tp === 1 ? 2 : tp <= 3 ? 1 : 0) : 0),
       esp: ORD_D.filter(i => p.done["l" + i]).length + (sf ? 1 : 0) + (p.coachVisto ? 1 : 0) };
-    const totale = MERITI_D.reduce((a, [k]) => a + pt[k], 0), piazz = !!p.nazionale, merito = !!p.zonalePulita && totale >= QUOTA_MERITO;
-    return { pt, totale, piazz, merito, superato: piazz || merito };
+    return { pt, totale: MERITI_D.reduce((a, [k]) => a + pt[k], 0) };
   }
   function librettoDHtml(){
-    const m = meritiD(progress), pc = (v, max) => Math.round(100 * v / max), D = progress.deriva;
+    const m = meritiD(progress), pc = (v, max) => Math.round(100 * v / max);
     const rows = MERITI_D.map(([k, nome, max]) => `<div class="lrow"><span>${nome}</span><span class="lbar"><i style="width:${pc(m.pt[k], max)}%"></i></span><span class="num"><span data-md="${k}">${m.pt[k]} / ${max}</span></span></div>`).join("");
-    const riga = D ? `Deriva superata il ${fmtData(D.data)}, ${D.strada === "merito" ? "per merito" : "fra i primi 3 dello zonale"}.`
-      : `Per superarla: fra i primi 3 di una stagione zonale; oppure una stagione zonale senza ritiri e almeno ${QUOTA_MERITO} punti (quota provvisoria).${diaSi() ? " Nella prova lo zonale non si corre." : ""}`;
     return `<div><div class="part-head"><h2>Libretto di Deriva</h2><span id="libDTot">totale ${m.totale} / ${MERITI_D.reduce((a, r) => a + r[2], 0)}</span></div>
-      <div class="lib">${rows}<p class="manca" id="libDManca">${riga}</p></div></div>`;
-  }
-  function openDeriva(){ // 1.3.5: una volta sola, tornando al menu con Deriva superata (come l'attestato)
-    const D = progress.deriva;
-    $("dvBody").innerHTML = `<div class="qz-top"><h2 id="dvTitle">Deriva superata</h2></div>
-      <p>${D.strada === "merito" ? `Hai finito una stagione zonale senza ritirarti e hai ${meritiD(progress).totale} punti di Deriva: superata per merito. Il circuito nazionale si apre solo fra i primi 3 di uno zonale.`
-        : "Sei arrivato fra i primi 3 di una stagione zonale: superata, e hai il diritto al circuito nazionale."}</p>
-      <p>Il livello dopo, con il fiocco, non c'è ancora. Nessun valore legale: è un traguardo del gioco.</p>
-      <div class="row"><button class="primary" id="dvClose">Chiudi</button></div>`;
-    $("dvClose").onclick = () => $("derivaDlg").close();
-    $("derivaDlg").showModal();
+      <div class="lib">${rows}</div></div>`;
   }
 
   // ---- carriera e attestato in un file, benvenuto in Deriva (1.3.23, voci 54 e 64, docs/PROPOSTA-ATTESTATO-E-CARRIERA-FILE.md; via di Ale del 20 novembre 2026) ----
@@ -323,14 +307,13 @@
   }
   let benvSkip = location.hash === "#collaudo" || location.hash === "#collaudo-lab"; // come le istruzioni (briefSkip): nei collaudi la finestra bloccherebbe i clic; __sv.benvenuto = true la riaccende
   function openBenvenuto(){ // la prima volta che in carriera si apre Deriva: cosa si fa e, per una carriera che non ha mai avuto sponsor né stagioni, le prime offerte
-    const D = progress.sponsor, offri = spAttivo() && !progress.stagione && !progress.nazionale && !progress.deriva && (!D || (!D.c && !D.offerte.length && !D.storia.length));
+    const D = progress.sponsor, offri = spAttivo() && !progress.stagione && !progress.nazionale && (!D || (!D.c && !D.offerte.length && !D.storia.length));
     if (offri){ spDati().offerte = spOfferteDa([1, 2]); }
     progress.dvBenvenuto = oggi(); saveProgress();
     $("dvBody").innerHTML = `<div class="qz-top"><h2 id="dvTitle">Benvenuto in Deriva</h2></div>
       <div class="dv-coach"><img src="img/coach-serio.jpg" alt="Il Coach" width="64" height="64"><p>Sono il Coach: ti seguo in questo livello. Si gareggia con la stessa barca della Scuola.</p></div>
       <ul><li>Cinque lezioni nuove (21-25): regole in regata, partenza, layline.</li><li>Regate contro il computer e il torneo di quattro regate, lunghe circa dieci minuti.</li>
-        <li>${diaSi() ? "La stagione del circuito nazionale: quattro tappe da due regate, poi la finale dei primi 6." : "La stagione del circuito: quattro tappe, zonale e poi nazionale."}</li><li>Dopo ogni regata la moviola: la rotta ottimale e i miei commenti.</li>
-        <li>Deriva si supera fra i primi 3 di una stagione zonale, oppure con una stagione senza ritiri e abbastanza punti.${diaSi() ? " Nella prova lo zonale non si corre." : ""}</li></ul>
+        <li>${diaSi() ? "La stagione del circuito nazionale: quattro tappe da due regate, poi la finale dei primi 6." : "La stagione del circuito: quattro tappe, zonale e poi nazionale."}</li><li>Dopo ogni regata la moviola: la rotta ottimale e i miei commenti.</li></ul>
       ${offri ? `<p><b>Due sponsor</b> ti fanno un'offerta: la trovi in «Lo sponsor», dal riquadro del torneo. Scegline una prima di iniziare la stagione.</p>` : ""}
       <div class="row"><button class="primary" id="dvClose">Chiudi</button></div>`;
     $("dvClose").onclick = () => $("derivaDlg").close();
@@ -395,8 +378,6 @@
     mode = "menu"; setControls([], false, false);
     let nuovo = false;
     if (modo === "carriera" && !progress.brevetto && meriti(progress).superato){ progress.brevetto = { data: oggi() }; saveProgress(); nuovo = true; }
-    let nuovoD = false; // 1.3.5: Deriva superata, solo in carriera e dopo l'attestato
-    if (modo === "carriera" && progress.brevetto && !progress.deriva && !nuovo){ /* 1.3.12: non insieme all'attestato, altrimenti la finestra di Deriva non si vedeva mai */ const md = meritiD(progress); if (md.superato){ progress.deriva = { data: oggi(), strada: md.piazz ? "piazzamento" : "merito" }; saveProgress(); nuovoD = true; } }
     $("game").hidden = true; $("menu").hidden = false;
     const vis = ([t, i]) => t !== "l" || !LESSONS[i].nascosta, VSEQ = SEQ.filter(vis); // 1.2.4: nel gioco nessuna lezione è nascosta; i collaudi possono nasconderle
     const doneCount = VSEQ.filter(([t, i]) => progress.done[t + i]).length;
@@ -475,7 +456,7 @@
     if ($("goAllF")) $("goAllF").onclick = () => allApri(true); /* F2.2 */
     if ($("goEsame")) $("goEsame").onclick = openEsame;
     if ($("goAttest")) $("goAttest").onclick = openAttest;
-    if (nuovo) openAttest(); else if (nuovoD) openDeriva(); else if (modo === "carriera" && LV === "deriva" && !progress.dvBenvenuto && !benvSkip) openBenvenuto(); // 1.3.23 (voce 64)
+    if (nuovo) openAttest(); else if (modo === "carriera" && LV === "deriva" && !progress.dvBenvenuto && !benvSkip) openBenvenuto(); // 1.3.23 (voce 64)
     if ($("carSalva")){ let cosa = null; const inp = $("carIn"); // 1.3.23 (voci 54 e 64): carriera e attestato in un file
       $("carSalva").onclick = () => scaricaFile("carriera-" + oggi().replace(/-/g, "") + ".json", carFile());
       $("carCarica").onclick = () => { cosa = "carriera"; inp.value = ""; inp.click(); };
