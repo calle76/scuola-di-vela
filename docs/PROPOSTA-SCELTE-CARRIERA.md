@@ -1,5 +1,7 @@
 # Le scelte nella carriera (voce 224)
 
+**Dal 29 dicembre 2026 l'elenco delle scelte e delle conseguenze è in `TRAMA.md`:** qui restano il perché, le fonti e le misure.
+
 ***Fermata 2 fatta: la tappa di prova del §4 è nella 1.4.96, il nuovo che ti segue (§1 septies) nella 1.4.97, solo `?prova`** (via di Ale, «Proviamo»).* *Prima stesura 29 dicembre 2026; **seconda stesura lo stesso giorno, dopo le risposte di Ale.** Metro di Ale: «Che non siano rare. Che abbiano effetti. Non banali.» Vale per la Deriva, 24 barche, una stagione sola da 4 tappe di 2 regate.*
 
 ## In breve

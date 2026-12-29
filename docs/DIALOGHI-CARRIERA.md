@@ -1,5 +1,7 @@
 # Dialoghi della carriera: l'archivio
 
+**Quali storie valgono e cosa ne viene è in `TRAMA.md`;** qui ci sono solo i testi.
+
 *27 dicembre 2026, seconda stesura. La prima era teatro e non gioco (Ale: «manca coerenza con ciò che c'è nel gioco»): persone che non esistono, giorni della settimana, risultati inventati. Il disegno è in `IDEE-CARRIERA-COACH.md`. Niente di questo è nel gioco.*
 
 **29 dicembre 2026:** le storie sono state giudicate una per una in `PROPOSTA-SCELTE-CARRIERA.md` §5 (aspetta Ale).

@@ -1,0 +1,156 @@
+# La trama: ogni scelta, dove, quando, come e cosa ne viene
+
+**Scritta il 29 dicembre 2026, su richiesta di Ale:** tutto in un posto solo, nell'ordine in cui si gioca. Sulle scelte e sulle loro conseguenze vale questa pagina; sulle regole della stagione, delle offerte e del curriculum `CARRIERA.md`. I dialoghi parola per parola stanno in `DIALOGHI-CARRIERA.md`, il numero fra parentesi è quello della storia. **Ogni idea nuova entra prima qui.**
+
+*È per chi costruisce il gioco: chi gioca non vede mai prima quello che può succedere.*
+
+| Stato | Vuol dire |
+| --- | --- |
+| 🟢 **nel gioco** | si gioca oggi, solo nella versione di prova (`?prova`) |
+| 🔵 **decisa** | l'ha detta o approvata Ale, non è costruita |
+| ⚪ **idea** | proposta di Claude, o storia da riscrivere: aspetta Ale |
+| ⚫ **forse da togliere** | Claude propone di toglierla, decide Ale |
+
+## 1. Le regole di ogni scelta (Ale)
+
+1. **Una proposta per volta, sì o no.** Mai due occasioni fra cui scegliere.
+2. **Prima non si anticipa niente.** Il bottone dice solo cosa fai. L'effetto si scrive quando arriva, e dice da dove viene.
+3. **Niente è automatico:** è sempre un rischio. Quello che fai in acqua lo sposta, non lo decide.
+4. **Anche il no può avere un seguito.**
+5. **L'effetto grosso arriva più avanti,** non alla regata dopo; e quando arriva c'è qualcosa da fare («e poi io che faccio?»).
+6. **Se non succede niente, il gioco tace.**
+7. **Certe cose si dimenticano, altre no** (§6). A certe si può rimediare, ma il gioco non lo segnala: lo devi cogliere.
+8. **Non sempre un avvenimento:** a volte è il Coach che ti ha guardato, a volte non c'è niente.
+9. **Niente aiuti a un rivale in cambio di un favore.** Un premio meritato non costa.
+10. Barca, vento e giuria non cambiano mai per una scelta.
+
+## 2. Quando arriva ogni cosa
+
+| Dove sei | Prima di una tappa | Fra le due regate | Fine stagione, inverno | Un anno dopo o più |
+| --- | --- | --- | --- | --- |
+| **Deriva, stagione 1** | 🟢 il nuovo che ti segue · 🟢 il Coach ti ha guardato · 🔵 beneficenza | 🟢 la sfida dell'altro circolo · 🟢 provare il campo | 🟢 la regata dei migliori · 🟢 i contatti · 🟢 per un punto | — |
+| **Deriva, stagioni dopo** | ⚪ le lamentele · ⚪ il testimone · ⚪ fare flotta · ⚪ promessa pubblica · ⚪ doppio o niente | come sopra | ⚪ «vai o resta» · ⚪ il titolo · ⚪ la stagione nera | 🟢 il nuovo è cresciuto · ⚪ «vuoi giocarti il posto?» |
+| **Fiocco** | ⚪ un giorno a prua · ⚪ provino di nascosto · ⚪ matrimonio | | ⚪ corriamo insieme · ⚪ litigio · ⚪ la squadra chiude | ⚪ la squadra lasciata · 🔵 offerte degli sponsor del Gennaker |
+| **Gennaker** | ⚪ lo sponsor alla fiera · 🔵 la prova chiesta dallo sponsor | | ⚪ lo sponsor troppo presto | |
+| **Dalla seconda carriera** | gli stessi incontri, prima: chi si ricorda di te si fa vivo subito 🔵 | | | 🔵 torna quello che non si dimentica |
+| **Dopo la terza** | | | 🔵 il finale (§7) | |
+
+## 3. Le scelte che si giocano oggi 🟢
+
+### Il nuovo che ti segue
+- **Dove e quando:** Deriva, **stagione**, prima della tappa 1. Una volta sola per carriera.
+- **Come:** Davide Lunardi è nuovo del tuo circolo e vuole uscire con te. **Sì:** due barche, un giro corto, tu davanti. Se resta a più di 45 metri per 10 secondi ti ha perso.
+
+| Cosa hai fatto | Cosa può succedere | Quando si vede |
+| --- | --- | --- |
+| **Ti ha seguito fino in fondo** | 68 su 100 va forte e resta nel tuo circolo · 17 va forte e lo prende il Molo · 15 niente | stagione dopo, tappa 1 |
+| **Ti ha perso,** oppure **hai detto no** | 50 su 100 lo prende il Molo e va forte · 50 niente | stagione dopo, tappa 1 |
+
+- **Dopo:** corre la stagione con te, forte. **Manca il pezzo in cui tu fai qualcosa:** «vuoi giocarti il posto?» (§4).
+
+### La sfida dell'altro circolo
+- **Dove e quando:** **tappa di prova**, fra la regata 1 e la 2. Si alterna con «provare il campo», una tappa per una.
+- **Come:** inseguimento a due contro il migliore del Molo Lungo, che parte 20 metri davanti con una barca un po' più lenta.
+
+| Cosa può succedere | Quanto spesso | Cosa lo sposta |
+| --- | --- | --- |
+| **Il Faro viene a saperlo** | 35 su 100 se perdi, 60 se vinci | vincere fa parlare |
+| **Il Faro manda un altro alla regata dei migliori** | se lo sa: 60 su 100 | 30 se sei fra i primi 10 della tappa: a chi va forte perdona |
+| **Il Molo ti dà una regata col Fiocco** | 55 su 100 se vinci, 15 se perdi | +20 se sei fra i primi 10, +15 se vinci di almeno 10 secondi |
+| **Hai detto no** | niente, il gioco tace | |
+
+- **Quando si vede:** a fine tappa. ⚪ **Più avanti** (non costruito): il Faro che ti chiude la porta, il Molo che ti chiede un'altra prova o voleva solo studiarti.
+
+### Provare il campo
+- **Dove e quando:** **tappa di prova**, fra la regata 1 e la 2.
+- **Come:** la prova «Risalire il vento», due tentativi. Poi il Maestro ti dice da che parte crede che giri il vento.
+- **Cosa può succedere:** indovina 95 volte su 100 con l'oro, 80 con l'argento, 65 col bronzo, 50 senza medaglia. **Si vede** nella regata 2. Sapere il lato vale 2,5 posti di mediana (200 coppie).
+
+### Il Coach ti ha guardato
+- **Dove e quando:** **tappa di prova**, prima della regata 1. **Come:** rifai la prova della Scuola dove sei più lontano dall'oro. **Cosa ne viene:** impari, il gioco non regala niente.
+- ⚪ **Nella stagione** (non costruito): parla solo dopo almeno tre regate con lo stesso difetto; se poi va meglio lo dice coi numeri. Partenze e penalità si contano già, il giro di boa no.
+
+### La regata dei migliori
+- **Dove e quando:** **tappa di prova**, alla fine. **Non è una scelta, è un premio:** ci vai se sei il primo del tuo circolo e il circolo non manda un altro.
+- 🔵 **Da portare nella stagione.** ⚪ L'anno dopo può portare offerte migliori.
+
+### Il rivale dei contatti (3)
+- **Dove e quando:** **stagione**, in inverno, se ti sei toccato con qualcuno. **Come:** chiarisci (obiettivo: nessun contatto con quella persona) o lasci stare.
+- **Cosa ne viene oggi: solo una frase** a fine stagione dopo. In acqua non cambia niente.
+- ⚪ **Riscritta:** se non ne parli, quando siete vicini in classifica marca te. Se ci parli, si chiude oppure la prende peggio.
+
+### Per un punto (15)
+- **Dove e quando:** **stagione**, in inverno, se arrivi 2° o 3° in finale. **Come:** scegli l'obiettivo, il titolo oppure meno penalità.
+- **Cosa ne viene oggi: solo una frase.** ⚫ Claude propone di toglierla come scelta.
+
+## 4. Le prossime, in Deriva
+
+| | Scelta | Quando | Come si gioca | Se dici sì, può succedere | Se dici no, può succedere |
+| --- | --- | --- | --- | --- | --- |
+| ⚪ | **Vuoi giocarti il posto?** | il nuovo è cresciuto e il Faro pensa a lui per la regata dei migliori | sfida a due, tu contro di lui | vinci e ci vai tu; perdi e ci va lui | ci va lui |
+| 🔵 | **Beneficenza** (22) | una stagione tranquilla, prima di una tappa | una regata corta, 3 rivali | qualcuno ti nota: la sua offerta arriva molto dopo, o mai | non c'eri: più avanti può pesare, senza che nessuno lo dica |
+| ⚪ | **Le lamentele** | il Molo si lamenta, solo dopo contatti veri con le loro barche | ci parli | si chiude, oppure la prendono peggio | al contatto dopo protestano |
+| ⚪ | **Il testimone** | una barca del Molo ha toccato un tuo compagno e tu eri lì | dici cosa hai visto | il compagno se lo ricorda, il Molo anche | il compagno può prendersela |
+| ⚪ | **Fare flotta** | il Faro ti chiede di tenergli dietro il Molo | in regata | **è vietato** (Caso 78): se si scopre, squalifica che non si scarta | il circolo può prendersela |
+| ⚪ | **Vai o resta** | inverno: il più forte ha un'offerta dal Fiocco e chiede cosa ne pensi | rispondi «vai» o «resta» | «vai»: l'anno dopo non c'è, lo ritrovi lassù | «resta»: è ancora qui, più forte. O fa di testa sua |
+| ⚪ | **Promessa pubblica** (27) | metà stagione, sei fra i primi 6 | dici al giornale che punti al titolo | vinci: offerte migliori; non vinci: peggiori | niente |
+| ⚪ | **Doppio o niente** (31) | prima di una tappa | devi arrivare nei primi due | una prova sul Fiocco, oppure niente prove quell'anno | niente |
+| 🔵 | **La barca nuova** (24) | dopo un buon piazzamento | l'oro nella prova «Il giro di boa» | il circolo punta su di te, o su un altro dei suoi | la prova un altro, e può salire lui |
+| ⚪ | **Il titolo da difendere** (16) | inverno, dopo un titolo | resti o sali | — | — |
+| ⚪ | **La stagione nera** (17) | inverno, dopo una stagione andata male | resti e lavori sul difetto più caro, o scendi | — | — |
+
+La protesta (tasti P e G) è una scelta che si fa in acqua: c'è già nell'allenamento. ⚪ Se hai ragione, chi hai protestato può legarsela al dito.
+
+## 5. Più su
+
+**Chi ti vuole** 🔵: in Deriva i circoli; sul Fiocco circoli, squadre e timonieri, e possono già arrivare gli sponsor del Gennaker; sul Gennaker gli sponsor.
+
+| | Scelta | Barca | Quando | Cosa può venirne |
+| --- | --- | --- | --- | --- |
+| ⚪ | **Un giorno a prua** (12) | da Deriva a Fiocco | prima di una tappa, a una barca manca il prodiere | se vai bene, un posto l'anno dopo |
+| 🔵 | **Chiamata a metà stagione** | da Deriva a Fiocco, da Fiocco a Gennaker | dopo la tappa 1, rara | sali subito, ma hai mollato: meno offerte per circa due anni |
+| ⚪ | **Corriamo insieme** (1) | Fiocco | inverno, dopo due stagioni contro lo stesso rivale | diventa il tuo compagno; se dici no, lo trovi con un altro |
+| ⚪ | **Il provino di nascosto** (23) | Fiocco, Gennaker | prima di una tappa, sei nei primi 9 | il posto dagli altri; se si scopre, a fine anno il tuo va a un altro |
+| ⚪ | **Il compagno al timone** (13) | Fiocco, Gennaker | prima di una tappa | resta volentieri; se dici no può andarsene |
+| ⚪ | **Il litigio** (25) | Fiocco, Gennaker | la stagione va male, o avete idee diverse | passa, oppure l'anno dopo corre contro di te |
+| ⚪ | **Il matrimonio** (30) | Fiocco, Gennaker | lo stesso giorno di una regata | se vai, il compagno resta; se corri, può andarsene |
+| ⚪ | **La squadra che chiude** (9) | Fiocco, Gennaker | inverno, per sfortuna | cercate insieme (meno offerte) o ognuno per sé |
+| ⚪ | **La squadra lasciata** (10) | Fiocco, Gennaker | uno o due anni dopo averla cambiata | ti rivogliono, con un obiettivo più duro |
+| ⚪ | **Sicura o aspetto** (11) | Fiocco, Gennaker | inverno | aspetti e chiama la migliore, oppure resti col circolo |
+| ⚪ | **Il favore al circolo** (5) | Fiocco, Gennaker | prima di una tappa | un anno o una carriera dopo, se resti a terra, una barca c'è |
+| ⚪ | **La regata che nessuno si aspettava** (18) | tutte | dopo un 1° o 2° posto in una regata fuori stagione | un'offerta che scade |
+| ⚪ | **Il favore sporco** (28) | Fiocco, Gennaker | prima dell'ultima tappa | un posto, oppure la squalifica e niente posto |
+| 🔵 | **La prova dello sponsor** (24) | verso il Gennaker | uno sponsor cerca chi provi la barca nuova | punta su di te, oppure la prova un rivale |
+| ⚪ | **Lo sponsor alla fiera** (29) | Gennaker | lo stesso giorno di una regata | se vai il rinnovo è più facile, ma perdi una regata |
+| ⚪ | **Lo sponsor troppo presto** (19) | Gennaker | inverno, dopo una stagione fuori dalla finale | firmi un obiettivo duro: o rinnovi o resti a terra |
+| ⚪ | **Fallo per me** (21) | tutte, al massimo una volta | il Maestro ti chiede una regata per sé | lascia vedere un pezzo del suo passato. Da parte (Ale, 28 dicembre) |
+
+⚫ **Forse da togliere** (otto, decide Ale): il rivale ritrovato (2), l'ultimo anno di un vecchio rivale (4), la barca vecchia (6), il ritorno a casa (8), il vecchio compagno avversario (14), per un punto (15), chi ha preso il tuo titolo (20), la barca in prestito (26). Il giovane che chiede consigli (7) è diventato «il nuovo che ti segue».
+
+## 6. Cosa resta e cosa passa ⚪
+
+| | Passa, entro la stagione | Resta, anche da una carriera all'altra |
+| --- | --- | --- |
+| **Nel male** | un contatto, una protesta, una sfida persa, un no | aver corso di nascosto per gli altri, se si scopre; una parola data e non mantenuta |
+| **Nel bene** | una buona regata, una prova andata bene | essere rimasto quando ti volevano altrove; il giovane a cui hai fatto vedere come si fa |
+
+Una cosa piccola ripetuta diventa grande: un contatto si dimentica, tre con la stessa persona no. Se lo ricorda una persona o un circolo, non «il gioco»: torna solo quando lo rincontri.
+
+**I fili lunghi:**
+- **Il nuovo:** lo porti fuori → cresce → il Faro pensa a lui → vi giocate il posto → sale sul Fiocco → quando cerca un compagno può fare il tuo nome.
+- **Il Molo:** ti sfida → il Faro lo sa, o no → una regata col Fiocco → un posto da loro. Se il Faro ti chiude la porta, anni dopo una proposta qualunque (la beneficenza senza timoniere) è l'occasione per rimediare, e nessuno te lo dice.
+- **Il rivale:** vi toccate → ne parlate o no → ti marca, oppure è chiusa → sul Fiocco può chiederti di correre insieme.
+- **Lo sponsor:** qualcuno ti vede alla beneficenza o alla prova → sul Fiocco arriva l'offerta del Gennaker.
+
+## 7. La fine 🔵
+
+Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza la storia finisce davvero, e dà soddisfazione comunque: com'eri e come sei, la tua regata più bella, gli obiettivi, chi hai incontrato. Dopo non si prevede niente.
+
+## 8. Cosa non torna
+
+1. **Il nuovo cresciuto non ti chiede niente:** oggi va forte e basta. È il primo pezzo da costruire.
+2. **Le storie 3 e 15 non hanno effetti:** solo una frase. Contro «che abbiano effetti».
+3. **La sfida, il campo e la regata dei migliori stanno in una tappa a parte:** quando finisce, la stagione non ne sa niente. Così nessun effetto può arrivare «più avanti».
+4. **Due mondi diversi:** la tappa di prova ha 24 barche e 6 circoli, la stagione 12 iscritti e 3 circoli. Decisione di Ale: 24 barche.
+5. **La stagione nel gioco di prova ha 4 tappe,** `CARRIERA.md` §2 dice ancora 3 tappe e 18 iscritti: va riscritta (voce 221).
+6. **Molte storie del Fiocco costano «salti una regata»:** scritte quando il prezzo stava sul bottone. Vanno riscritte con le regole del §1.
