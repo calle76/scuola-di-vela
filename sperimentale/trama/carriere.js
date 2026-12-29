@@ -4,8 +4,8 @@
 const { SCHEDE: S, EFFETTI, CONDIZIONI, giro } = require('./elenco.js'), A = process.argv.slice(2), RAC = A[0] === '--racconta';
 /* pCoach, pAvv: probabilita' che in un momento arrivi il Coach o un avvenimento; pausa: dopo un avvenimento, probabilita' che il momento dopo sia vuoto; tace: 1 = un seguito su chi non c'e' piu' non si dice;
    resta: 1 = chi ha un seguito in sospeso con te non smette; aspetta: 1 = il seguito di chi corre altrove arriva quando lo rincontri; torna: probabilita' che una storia gia' vista in una carriera prima possa tornare (Coach, campo, sfida e regata dei migliori sempre);
-   solo: 1 = soltanto quello che nel gioco c'e' gia' */
-const CFG = { pCoach: 0.2, pAvv: 0.5, pausa: 0.35, tace: 0, resta: 0, aspetta: 0, torna: 1, solo: 0, ...JSON.parse(A[RAC ? 4 : 2] || '{}') };
+   tace, resta e aspetta sono la regola 11 di docs/TRAMA.md (Ale, 29 dicembre): sempre accese, 0 solo per rifare il confronto di prima; solo: 1 = soltanto quello che nel gioco c'e' gia' */
+const CFG = { pCoach: 0.2, pAvv: 0.5, pausa: 0.35, tace: 1, resta: 1, aspetta: 1, torna: 1, solo: 0, ...JSON.parse(A[RAC ? 4 : 2] || '{}') };
 const BARCHE = ['Deriva', 'Fiocco', 'Gennaker'], CIRC = ['Faro Vecchio', 'Molo Lungo', 'Punta Serena', 'Secca', 'Due Gabbiani', 'Cala Bigia'], TAL = { scarso: 32, medio: 42, forte: 54 };
 const INIZ = 'ABCDEFGILMNOPRSTV', COGN = 'Alberti Bruni Conti Donati Esposito Ferri Galli Leoni Marini Neri Orlandi Pini Riva Sala Testa Valle Zanetti Costa Longo Rossetti'.split(' '); /* inventati; 340 diversi prima di ripetersi */
 function rng(...p) { let h = 2166136261; for (const x of p) { h ^= x + 0x9e3779b9; h = Math.imul(h, 16777619); h ^= h >>> 13; } let a = h;

@@ -25,6 +25,7 @@
 8. **Non sempre un avvenimento:** a volte è il Coach che ti ha guardato, a volte non c'è niente.
 9. **Niente aiuti a un rivale in cambio di un favore.** Un premio meritato non costa.
 10. Barca, vento e giuria non cambiano mai per una scelta.
+11. **Chi ha qualcosa in sospeso con te non sparisce** (Ale, 29 dicembre): non smette finché la cosa non si è chiusa. Se corre su un'altra barca, si aspetta che vi ritroviate. Se non può più succedere, il gioco tace.
 
 ## 2. Quando arriva ogni cosa
 
@@ -162,7 +163,7 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 
 **Trovati giocando 2700 carriere al computer** (29 dicembre, `sperimentale/trama/ESITO.md`; molte probabilità sono ipotesi):
 
-7. **Quasi un seguito su dieci parla di chi non c'è più** (ha smesso, corre altrove, non è più il tuo compagno). Rimedi provati, da 9 su 100 a zero: chi ha un conto in sospeso con te non smette; se corre altrove si aspetta di rincontrarlo; se no il gioco tace. ⚪
+7. ~~Quasi un seguito su dieci parla di chi non c'è più.~~ **Deciso il 29 dicembre: regola 11 del §1.** Nello strumento i casi passano da 9 su 100 a zero. Nel gioco si applica quando arriva la prima scelta di questo tipo: oggi non ce ne sono.
 8. **Coach, campo e sfida sono 40-52 proposte su 100** e si ripetono; sul Gennaker le storie sono poche.
 9. **Il no non ha mai un seguito in 13 scelte su 34,** contro la regola 4. Il titolo e la stagione nera non ne hanno nemmeno col sì.
 10. **Non c'è motivo di dire no** a beneficenza, lamentele, vai o resta, barca nuova, contatti; **né di dire sì** a doppio o niente (riesce 10 volte su 100), al matrimonio e a «per un punto».

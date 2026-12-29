@@ -8,7 +8,7 @@
 
 L'elenco (una scheda per scelta) è `js/avvenimenti.js`, **lo stesso file che legge il gioco** (dalla 1.4.99, voce 226); `elenco.js` lo carica, `mappa.js` disegna la pagina `mappa.html`, `confronto.py` gioca le stagioni nel gioco vero e le confronta con la 1.4.98 e con lo strumento.
 
-Uso: `node carriere.js 1 300`; solo quello che nel gioco c'è già: `node carriere.js 1 300 '{"solo":1}'`. Una carriera raccontata: `node carriere.js --racconta 7 medio caso`.
+Uso: `node carriere.js 1 300`; solo quello che nel gioco c'è già: `node carriere.js 1 300 '{"solo":1}'`. Chi ha qualcosa in sospeso con te non sparisce (`TRAMA.md` §1, regola 11): è acceso di suo; com'era prima: `'{"tace":0,"resta":0,"aspetta":0}'`. Una carriera raccontata: `node carriere.js --racconta 7 medio caso`.
 
 ## Criteri, scritti prima di lanciare (soglie: attese nostre)
 
