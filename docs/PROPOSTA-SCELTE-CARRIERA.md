@@ -108,8 +108,8 @@
 | Barca | Chi ti vuole | Cosa ti offre |
 | --- | --- | --- |
 | **Deriva** | i circoli: il tuo e gli altri | la regata dei migliori, un posto sul loro Fiocco |
-| **Fiocco** | circoli, squadre, timonieri che cercano il compagno | un posto fisso. **Degli sponsor si comincia a parlare:** qualcuno ti guarda |
-| **Terza barca** (Gennaker) | gli sponsor | la barca nuova, l'obiettivo alto |
+| **Fiocco** | ancora i circoli nautici, con le squadre e i timonieri che cercano il compagno | un posto fisso. **E possono arrivare le offerte degli sponsor del Gennaker,** per salire da loro (Ale) |
+| **Gennaker** (terza barca) | gli sponsor: corri per loro | la barca nuova, l'obiettivo alto |
 
 **Dalla seconda carriera** gli stessi incontri arrivano prima, secondo il curriculum: chi si ricorda di te si fa vivo subito, nel bene e nel male (§1 ter). Le dinamiche restano uguali: cambia solo chi chiama e quanto c'è in gioco.
 
