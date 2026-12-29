@@ -15,6 +15,7 @@
 | «Il tuo sponsor forse non ne è felice» | la moneta che mancava: **con chi stai.** Si guadagna da uno e si perde dall'altro |
 | «Sarebbe bello introdurre l'inseguimento» | formato nuovo: §3 |
 | «È un rischio. Come tutte le scelte che non hanno mai un effetto automatico» | **nessun effetto automatico:** ogni scelta apre un rischio o un'occasione, §1 bis |
+| «Eliminerei anche cosa può succedere. Lo scriverei dopo quando arriva l'effetto» | **prima della scelta non si anticipa niente:** né sul bottone né dal Maestro. L'effetto si racconta quando arriva |
 
 ## 1. Come è fatta una scelta
 
@@ -23,17 +24,17 @@
 1. **Occasione:** lo sponsor, un concorrente, il circolo, il Maestro. È la scusa, due righe.
 2. **Cosa fai:** una prova della Scuola con la medaglia, una regata corta, un inseguimento. **Due tentativi** [ipotesi: con uno l'oro è duro; Ale il 10 dicembre fece 291 s nella prova 5, l'oro è entro 285].
 3. **Effetto subito:** nella regata che viene.
-4. **Effetto dopo:** una porta che si apre o si chiude. Il bottone dice cosa rischi e cosa puoi ottenere, mai cosa succederà.
+4. **Effetto dopo:** una porta che si apre o si chiude. Il bottone dice solo cosa fai. Quello che ne viene si legge quando arriva.
 
 **Regole:** in una scelta anche il no costa; un premio meritato non costa niente; barca, fisica e giuria non cambiano mai.
 
 ## 1 bis. Il rischio (regola di Ale, vale per tutte le scelte)
 
-**Una scelta non dice mai «succede questo»: dice «può succedere».** Per non farne un tiro di dadi [proposta di Claude]:
+**Prima si sceglie, dopo si scopre.** Sul bottone c'è solo cosa fai («Accetto la sfida», e sotto «Inseguimento contro il loro migliore»). Niente prezzo, niente «può succedere», niente avviso del Maestro. La tabella qui sotto è per chi costruisce il gioco: chi gioca non la vede. Per non farne un tiro di dadi [proposta di Claude]:
 
 1. **Quello che fai sposta il rischio.** Il caso decide, ma tu lo carichi: come vai nella prova, chi c'era, quante volte l'hai già fatto.
-2. **Il Maestro te lo dice a parole prima,** mai con una percentuale: «In porto parlano tutti», «Se vinci, lo sapranno».
-3. **Quando succede, si sa perché.** Quando non succede, può succedere più avanti.
+2. **Quando l'effetto arriva, si legge da cosa viene:** «La Corderia ha saputo della sfida con la Cartiera». Così la volta dopo sai che scegli davvero.
+3. **Se non succede niente, il gioco tace.** Può succedere più avanti.
 4. **Si decide una volta sola e si salva:** ricaricare la pagina non cambia l'esito.
 5. Il caso sta nel mondo, **mai in regata** (già deciso, 13 dicembre).
 
@@ -52,7 +53,7 @@
 
 ## 2. Le scelte
 
-*Dove la tabella dice cosa succede, si legge «può succedere» (§1 bis).*
+*Per chi costruisce il gioco: chi gioca non vede né «Se riesce» né «Il prezzo». Dove la tabella dice cosa succede, si legge «può succedere» (§1 bis).*
 
 | Occasione | Cosa fai (già nel gioco, salvo dove è scritto) | Se riesce | Il prezzo |
 | --- | --- | --- | --- |
@@ -88,7 +89,7 @@
 | --- | --- |
 | **Minuto 0** | **Scelta 1.** «La Corderia ha una barca nuova e vuole vedere se vali: oro nel giro di boa. Oppure usciamo a provare il campo.» |
 | **5** | **Regata 1**, 24 barche. Se hai provato il campo sai il lato |
-| **20** | **Scelta 2.** «La Cartiera ti ha visto. Ti sfida: inseguimento contro il loro migliore; se lo prendi, provi la loro barca. Se la Corderia lo viene a sapere, non so come la prende.» Oppure provi il campo per la regata 2 |
+| **20** | **Scelta 2.** «La Cartiera ti ha visto. Ti sfida: inseguimento contro il loro migliore.» Oppure provi il campo per la regata 2 |
 | **25** | **Regata 2** |
 | **40** | **Il finale dipende da te** (sotto) |
 
@@ -98,6 +99,17 @@
 | Hai accettato la sfida e l'hai vinta | la Cartiera può darti **una regata col Fiocco**. E se la Corderia non ha saputo niente, e sei il primo dei suoi, hai **tutte e due** |
 | Hai accettato e la Corderia l'ha saputo | può mandare un altro alla regata dei migliori, oppure tenerti perché le servi |
 | Hai accettato e hai perso | niente barca nuova, e il rischio resta |
+
+**Come si legge** (testi da provare):
+
+> **Maestro:** «La Cartiera ti ha visto in regata. Ti sfida: tu contro il loro migliore. Oppure usciamo a provare il campo.»
+
+| Bottone | Sotto il bottone |
+| --- | --- |
+| **Accetto la sfida** | Inseguimento, due barche. |
+| **Provo il campo** | Risalire il vento, col Maestro. |
+
+*Più tardi, se arriva:* «La Corderia ha saputo della sfida con la Cartiera. Alla regata dei migliori manda Tosi.» Oppure: «La Corderia ha saputo della sfida. Non vuole perderti: alla regata dei migliori ci vai tu.» Oppure niente.
 
 **Perché non è banale:** chi è andato male nella regata 1 ha poco da perdere; chi è primo dei suoi rischia di più, ma è anche quello che lo sponsor ha più motivi di perdonare.
 
@@ -110,7 +122,7 @@
 | | Cosa | Soglia (attesa nostra) | Stato |
 | --- | --- | --- | --- |
 | S1 | regate della tappa con una scelta prima del via | 2 su 2 | nella tappa |
-| S2 | nessun esito automatico: ogni scelta porta ad almeno due seguiti diversi, e quello che fai li sposta nel verso detto dal Maestro | tutte le scelte, 200 estrazioni ciascuna | nella tappa |
+| S2 | nessun esito automatico: ogni scelta porta ad almeno due seguiti diversi, e quello che fai li sposta nel verso scritto al §1 bis | tutte le scelte, 200 estrazioni ciascuna | nella tappa |
 | S3 | il rivale che ha provato con te arriva più avanti | — | **tolta:** la scelta che misurava non c'è più |
 | S4 | posti guadagnati sapendo il lato, contro chi sceglie alla cieca | mediana da 1 a 3 posti, 200 regate a coppie | **`sperimentale/voce-224/misura_vento.py`** |
 | S5 | nessuna scelta ovvia | lo stesso bottone al massimo il 75%, almeno 12 scelte di chi gioca | giocando |

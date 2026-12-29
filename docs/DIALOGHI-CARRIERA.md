@@ -18,7 +18,7 @@
 
 3. **Prima la valutazione, poi la storia.** I numeri e il volto restano quelli di oggi: la storia non li cambia mai.
 4. **Ogni fatto citato è vero** e viene dai risultati. Fra parentesi graffe quello che mette il gioco.
-5. **Il prezzo è scritto sul bottone.**
+5. ~~Il prezzo è scritto sul bottone.~~ **Superata (Ale, 29 dicembre):** il bottone dice solo cosa fai; l'effetto si scrive quando arriva.
 6. **Nessun quiz (Ale, 27 dic).** Le storie sono proposte: accetti e scatta qualcosa; rifiuti e non scatta niente, oppure scatta altro. Al massimo si sceglie un obiettivo o una persona. Le domande del Maestro sulla regata sono un'altra cosa e restano fuori dalle storie.
 7. Niente giorni della settimana, niente luoghi che non si vedono, niente gesti da immaginare.
 
