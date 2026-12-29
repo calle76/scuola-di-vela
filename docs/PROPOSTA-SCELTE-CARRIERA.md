@@ -51,6 +51,19 @@
 
 **La regata dei migliori non è una scelta ma un premio:** se sei il primo dei suoi e lo sponsor non ha niente contro di te, ci vai.
 
+## 1 ter. Cosa si dimentica e cosa no
+
+**Ale, 29 dicembre:** «Certe cose possono valere in tutte le stagioni... certe cose non si dimenticano altre si.» Quali, è una proposta di Claude:
+
+| Memoria | Nel male | Nel bene |
+| --- | --- | --- |
+| **Passa** (entro la stagione) | un contatto, una protesta, una sfida persa, un no detto a qualcuno | una buona regata, una prova andata bene |
+| **Resta** (tutte le stagioni, anche da una carriera all'altra) | aver corso per il concorrente di nascosto, se si scopre; la parola data e non mantenuta | essere rimasto quando ti volevano altrove; il giovane a cui hai fatto vedere come si fa |
+
+- **Una cosa piccola ripetuta diventa grande:** un contatto si dimentica, tre con la stessa persona no.
+- **Chi se lo ricorda è una persona o uno sponsor,** non «il gioco»: torna solo quando lo rincontri.
+- **Lasciare una stagione a metà** resta com'è deciso: pesa per circa due anni (`CARRIERA.md` §4).
+
 ## 2. Le scelte
 
 *Per chi costruisce il gioco: chi gioca non vede né «Se riesce» né «Il prezzo». Dove la tabella dice cosa succede, si legge «può succedere» (§1 bis).*
@@ -69,7 +82,7 @@
 
 **Cosa si riusa:** gli sponsor coi nomi inventati e il rivale che corre per il concorrente (`SP_NOMI`, `spConcorrente`: oggi solo nella versione pubblica), le prove con le medaglie, la regata corta della Scuola, l'allenamento col Fiocco, la marcatura, la protesta.
 
-**Memoria:** due cose sole. Lo sponsor: contento o no. Ogni rivale: ce l'ha con te o no.
+**Memoria:** ogni sponsor e ogni rivale ricorda cosa hai fatto con lui, e se passa o resta (§1 ter).
 
 ## 3. L'inseguimento
 
