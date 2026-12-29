@@ -50,3 +50,14 @@ Stesse soglie, numeri scelti prima di lanciare, prova su semi 1-200 e conferma s
 - **Beneficenza, si può fare brutta figura** (Ale, 29 dicembre): sì meno no da +0,72 a +0,45 (soglia 0,5: passa di poco), e il sì non ha più solo seguiti buoni. Arriva ultimo il 42% dei giocatori scarsi, l'11% dei medi, quasi nessuno dei forti (1 su 488): **per chi è forte il rischio non c'è.** Gli altri criteri non si sono mossi di più di 2 punti.
 - **Lamentele, uno dei tuoi può prenderla male** (Ale, 29 dicembre). Primo tentativo, 40 su 100: +0,45 sui semi 1-200 ma +0,52 nella conferma 4001-4300, **non passa**. Secondo, 50 su 100: +0,36 sui semi 1-200 e **+0,40 nella conferma 5001-5300** (prima del cambio, stessi semi: +0,77). Il resto si muove al massimo di 3 punti; «chiamata a metà stagione» era sul limite del 5% (T2) e in questo gruppo va appena sotto.
 - **T5 non guardava i circoli** (errore di Claude): contava solo le persone sparite, non le frasi su un circolo che hai lasciato. Senza rimedi sono 186 su 28.824 seguiti (semi 5001-5300). Ora hanno il segno `casa` e aspettano che ci torni; coi rimedi, 0. Resta senza segno «va forte, nel tuo circolo» del nuovo.
+
+## Le storie bastano per tre carriere? No
+
+Con le regole di Ale del 29 dicembre (dalla seconda carriera niente Deriva, storie mai ripetute, quello che è aperto continua): 900 persone, semi 6001-6300; sui semi 1-200 lo stesso quadro. Contate senza Coach, campo, sfida e regata dei migliori, che sono circa 10 a carriera.
+
+| | 1ª carriera | 2ª | 3ª |
+| --- | --- | --- | --- |
+| storie per carriera (scarso / medio / forte) | 9,7 / 10,1 / 10,5 | 7,7 / 8,6 / 7,8 | **2,8 / 3,5 / 2,1** |
+| stagioni senza nemmeno una storia | 4 / 2 / 3% | 12 / 8 / 13% | **49 / 37 / 60%** |
+
+Per averne una decina a carriera ne mancano circa 9 a persona; siccome non tutte escono a tutti, ne servono di più (stima di Claude: una quindicina), per il Fiocco e la terza barca. Una cosa rimasta aperta continua nella carriera dopo circa due volte su tre a persona.

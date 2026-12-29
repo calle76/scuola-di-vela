@@ -153,7 +153,9 @@ Una cosa piccola ripetuta diventa grande: un contatto si dimentica, tre con la s
 **Da una carriera all'altra** (Ale, 29 dicembre):
 - 🔵 Dalla seconda carriera la Deriva si salta: si gioca sul Fiocco e sulla terza barca (spinnaker o gennaker: da decidere).
 - 🔵 Una storia già usata non si ripresenta.
-- ⚪ Cosa si porta dietro il curriculum: aperto. Proposta di Claude: le storie si azzerano, restano le persone, i titoli e al massimo un paio di cose grosse. Coach, campo e sfida possono tornare. Alcune storie nascono solo per chi ha già un passato.
+- 🔵 **I titoli restano tutti:** alla fine si sommano e servono.
+- 🔵 Restano le persone e una o due cose grosse. Il resto si azzera, **tranne quello che non è chiuso:** può continuare nella carriera dopo (regola 11 del §1).
+- ⚪ Coach, campo e sfida possono tornare; alcune storie nascono solo per chi ha già un passato (proposte di Claude).
 - ⚪ Le storie si legano alla barca e al momento (inizio, metà, fine stagione, inverno), non al numero della stagione (proposta di Claude).
 
 **Le dichiarazioni ai giornalisti** ⚪ (idea di Ale, 29 dicembre): prima i giornali locali, poi quelli più importanti. Proposta di Claude: Deriva giornale locale, Fiocco rivista di vela, terza barca televisione; parli o stai zitto, e quella frase può tornare fuori. La promessa pubblica (27) sarebbe la prima della serie.
@@ -176,6 +178,6 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 **Trovati giocando 2700 carriere al computer** (29 dicembre, `sperimentale/trama/ESITO.md`; molte probabilità sono ipotesi):
 
 7. ~~Quasi un seguito su dieci parla di chi non c'è più.~~ **Deciso il 29 dicembre: regola 11 del §1.** Nello strumento i casi passano da 9 su 100 a zero. Nel gioco si applica quando arriva la prima scelta di questo tipo: oggi non ce ne sono.
-8. **Coach, campo e sfida sono 40-52 proposte su 100** e si ripetono; sul Gennaker le storie sono poche.
+8. **Coach, campo e sfida sono 40-52 proposte su 100** e si ripetono; sul Gennaker le storie sono poche. Senza ripeterle, la terza carriera ne ha 2-3 invece di una decina: ne servono circa quindici nuove per il Fiocco e la terza barca (`ESITO.md`).
 9. **Il no non ha mai un seguito in 13 scelte su 34,** contro la regola 4. Il titolo e la stagione nera non ne hanno nemmeno col sì.
 10. **Non c'è motivo di dire no** a ~~beneficenza~~ (dal 29 dicembre si può fare brutta figura), ~~lamentele~~ (uno dei tuoi può prenderla male), vai o resta, barca nuova, contatti; **né di dire sì** a doppio o niente (riesce 10 volte su 100), al matrimonio e a «per un punto».

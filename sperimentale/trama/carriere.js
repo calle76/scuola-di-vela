@@ -3,9 +3,9 @@
    Uso: node carriere.js primo ultimo ['{"pAvv":0.4}']   oppure   node carriere.js --racconta seme scarso|medio|forte si|no|caso ['{...}'] */
 const { SCHEDE: S, EFFETTI, CONDIZIONI, giro } = require('./elenco.js'), A = process.argv.slice(2), RAC = A[0] === '--racconta';
 /* pCoach, pAvv: probabilita' che in un momento arrivi il Coach o un avvenimento; pausa: dopo un avvenimento, probabilita' che il momento dopo sia vuoto; tace: 1 = un seguito su chi non c'e' piu' non si dice;
-   resta: 1 = chi ha un seguito in sospeso con te non smette; aspetta: 1 = il seguito di chi corre altrove arriva quando lo rincontri; torna: probabilita' che una storia gia' vista in una carriera prima possa tornare (Coach, campo, sfida e regata dei migliori sempre);
+   resta: 1 = chi ha un seguito in sospeso con te non smette; aspetta: 1 = il seguito di chi corre altrove arriva quando lo rincontri; torna: probabilita' che una storia gia' vista in una carriera prima possa tornare, 0 per decisione di Ale (Coach, campo, sfida e regata dei migliori sempre);
    tace, resta e aspetta sono la regola 11 di docs/TRAMA.md (Ale, 29 dicembre): sempre accese, 0 solo per rifare il confronto di prima; solo: 1 = soltanto quello che nel gioco c'e' gia' */
-const CFG = { pCoach: 0.2, pAvv: 0.5, pausa: 0.35, tace: 1, resta: 1, aspetta: 1, torna: 1, solo: 0, ...JSON.parse(A[RAC ? 4 : 2] || '{}') };
+const CFG = { pCoach: 0.2, pAvv: 0.5, pausa: 0.35, tace: 1, resta: 1, aspetta: 1, torna: 0, solo: 0, ...JSON.parse(A[RAC ? 4 : 2] || '{}') };
 const BARCHE = ['Deriva', 'Fiocco', 'Gennaker'], CIRC = ['Faro Vecchio', 'Molo Lungo', 'Punta Serena', 'Secca', 'Due Gabbiani', 'Cala Bigia'], TAL = { scarso: 32, medio: 42, forte: 54 };
 const INIZ = 'ABCDEFGILMNOPRSTV', COGN = 'Alberti Bruni Conti Donati Esposito Ferri Galli Leoni Marini Neri Orlandi Pini Riva Sala Testa Valle Zanetti Costa Longo Rossetti'.split(' '); /* inventati; 340 diversi prima di ripetersi */
 function rng(...p) { let h = 2166136261; for (const x of p) { h ^= x + 0x9e3779b9; h = Math.imul(h, 16777619); h ^= h >>> 13; } let a = h;
@@ -28,7 +28,7 @@ function persona(seme, tipo, modo) {
     if ((male || fuori) && CFG.tace) { log.push({ c: x.c, y: x.y, tipo: 'taciuto', da: e.da }); return; }
     x.da = e.da.k; x.daCirc = e.da.circ; if (e.fa) e.fa(); e.da.segni.push(e.bene); log.push({ c: x.c, y: x.y, tappa: x.tappa, tipo: 'seguito', da: e.da, bene: e.bene, testo: e.chi ? e.testo.replace('@', e.chi.nome) : e.testo, male: male ? dove : fuori ? 'altro circolo' : '', dopo: anno - e.da.anno, salto: x.c - e.da.c }); }
   for (let c = 0; c < 3; c++) {
-    let ultInv = ''; const C = { sts: [], ids: new Set() }, inCarr = {}, blocco = new Set(Object.keys(S).filter(id => viste[id] && !['campo', 'sfida'].includes(id) && r() >= CFG.torna)); carriere.push(C); let k = c ? Math.max(0, alta - (affid < 60 ? 1 : 0)) : 0;
+    let ultInv = ''; const C = { sts: [], ids: new Set() }, inCarr = {}, blocco = new Set(Object.keys(S).filter(id => viste[id] && !['campo', 'sfida'].includes(id) && r() >= CFG.torna)); carriere.push(C); let k = c ? Math.max(1, alta - (affid < 60 ? 1 : 0)) : 0; /* dalla seconda carriera la Deriva si salta (Ale) */
     x.circ = 0; x.comp = k ? nuovo(k, -1) : null; if (c) W.forEach(F => F.forEach(p => { p.n = 0; p.f += r.g(1.5, 3); })); /* i rivali crescono fra una carriera e l'altra */
     for (let y = 0; y < 4; y++, anno++) {
       Object.assign(x, { c, y, k, tappa: 0, contatti: [], media: 12, pos: 12, su: 0, posto: null, bonus: 0, salta: 0, sq: 0, exPos: 0, fuoriMig: 0, pend: {}, ultimo: 99, marcato: 0, imparato: 0, sale: 0, invito: -1, rinnovo: 0, nuovoComp: null, fin: 0, ora: null });
@@ -63,6 +63,7 @@ function persona(seme, tipo, modo) {
       /* le offerte dell'inverno: posto = la barca decisa da una scelta (-1: a terra); su = probabilita' di salire */
       let kk = k; const su = (x.fin === 1 ? 0.7 : x.fin ? 0.4 : pos <= 9 ? 0.2 : 0.05) + x.su - (affid < 70 ? 0.4 : 0);
       if (x.sale) kk = Math.min(2, k + 1); else if (x.posto === -1) { if (x.credito) x.credito = 0; else kk = Math.max(0, k - 1); } else if (x.posto !== null) kk = Math.min(2, x.posto); else if (k < 2 && r() < su) kk = k + 1; else if (k === 2 && pos > 12 && x.rinnovo < 1 && r() < (x.rinnovo ? 0.8 : 0.5)) kk = 1; else if (k === 1 && pos >= 19 && r() < 0.5) kk = 0;
+      if (c && !kk) kk = 1;
       if (x.invito >= 0) x.circ = x.invito; else if (x.rancore === x.circ && r() < 0.5) x.circ = (x.circ + 1) % 6;
       if (kk !== k) { const v = x.comp; if (v) { v.k = k; v.circ = 1 + Math.floor(r() * 5); W[k][Math.floor(r() * 23)] = v; } /* il compagno lasciato resta la', e corre per se' */ const n = x.nuovoComp, i = n && kk > k ? W[k].indexOf(n) : -1; if (i >= 0) { W[k][i] = nuovo(k, n.circ); n.k = kk; } x.comp = kk ? (i >= 0 ? n : nuovo(kk, -1)) : null; k = kk; }
       W.forEach((F, j) => { for (let z = 0; z < 3; z++) { const i = Math.floor(r() * 23); if (!(CFG.resta && sospesa(F[i]))) F[i] = nuovo(j, F[i].circ); } F.forEach(p => { p.f += r.g(0, 1.5); }); }); /* ogni anno tre smettono, su ogni barca */

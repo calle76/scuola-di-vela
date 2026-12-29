@@ -1,7 +1,6 @@
 'use strict';
 /* Disegna la mappa (mappa.html) dall'elenco degli avvenimenti: niente e' scritto a mano, tranne i titoli. Uso: node mappa.js [primo] [ultimo] (semi per le frequenze, di norma 1001-1300) */
 const fs = require('fs'), path = require('path'), { SCHEDE, EFFETTI, CONDIZIONI } = require('./elenco.js'), C = require('./carriere.js');
-const RIMEDI = { torna: 0.4 }; Object.assign(C.CFG, RIMEDI);
 const a = +(process.argv[2] || 1001), b = +(process.argv[3] || 1300), N = {}, alt = new Map(); let persone = 0;
 for (const t of Object.keys(C.TAL)) for (let s = a; s <= b; s++) { persone++; const viste = new Set();
   for (const e of C.persona(s, t, 'caso').log) if (e.tipo === 'prop') { const n = N[e.id] = N[e.id] || { chi: 0, volte: 0 }; n.volte++; if (!viste.has(e.id)) { viste.add(e.id); n.chi++; } if (e.chiave) n[e.chiave] = (n[e.chiave] || 0) + 1; (e.detti || []).forEach(x => alt.set(x, (alt.get(x) || 0) + 1)); } }
@@ -49,7 +48,6 @@ button,select,input{font:inherit;font-size:16px;color:inherit;background:var(--t
 ${leggi('../../js/avvenimenti.js')}
 const CAR = (function(module, require, process){ ${leggi('carriere.js')}
 return module.exports; })({ exports: {} }, () => AVV, { argv: [] });
-Object.assign(CAR.CFG, ${JSON.stringify(RIMEDI)});
 </script>
 <script>{
 const D = ${chiudi(JSON.stringify(dati))};
