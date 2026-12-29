@@ -2,6 +2,8 @@
 
 *27 dicembre 2026, seconda stesura. La prima era teatro e non gioco (Ale: «manca coerenza con ciò che c'è nel gioco»): persone che non esistono, giorni della settimana, risultati inventati. Il disegno è in `IDEE-CARRIERA-COACH.md`. Niente di questo è nel gioco.*
 
+**29 dicembre 2026:** le storie sono state giudicate una per una in `PROPOSTA-SCELTE-CARRIERA.md` §5 (aspetta Ale).
+
 ## Le regole
 
 1. **Parla solo il Maestro.** Rivali e squadre non parlano: li riporta lui, o arrivano come proposta scritta.
