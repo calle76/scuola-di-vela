@@ -2,11 +2,11 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 29 dicembre 2026 (versione **1.4.99**, tag `v1.4.99`; prova: `?prova`).*
+*Aggiornato: 29 dicembre 2026 (versione **1.5.0**, tag `v1.5.0`; prova: `?prova`).*
 
 ## Dove siamo
 
-- **Carriera, voce 224, solo `?prova`** (**tutto in `TRAMA.md`**): 1.4.96 la tappa di prova; **1.4.97 il nuovo che ti segue** nella stagione (`js/nuovo.js`); **1.4.98 la regata dei migliori**. S8 non passa (12 su 100). **1.4.99: le scelte in un elenco solo, `js/avvenimenti.js`** (226): le nuove passano lì (`sperimentale/trama/`). **ORA:** con Ale, una alla volta: cosa non torna (`TRAMA.md` §8).
+- **Carriera, voce 224, solo `?prova`** (**tutto in `TRAMA.md`**): 1.4.96 tappa di prova (S8 non passa, 12 su 100); 1.4.97 il nuovo che ti segue; 1.4.98 regata dei migliori; 1.4.99 le scelte in un elenco solo (`js/avvenimenti.js`, 226); **1.5.0 il tasto «La tua barca»** (`js/usura.js`, `PROPOSTA-USURA.md`), senza effetti. **ORA:** la gioca Ale; poi i quattro valori, che nel gioco non ci sono.
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (`PROPOSTA-VOCE-222.md` §22-29, 1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.

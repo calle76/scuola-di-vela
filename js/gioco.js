@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.99"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.5.0"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -424,7 +424,7 @@
         <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
           <div><div class="part-head"><h2>Ripassi</h2></div><div class="review"><div class="rip2">${ORD_D.map(ripBtn).join("")}</div></div></div></section>
         <section class="tile"><div><div class="part-head"><h2>Allenamento</h2><span>una regata singola</span></div><div class="items"><button class="item wide" id="goAll"><span class="num">⚑</span><span class="title">Allenamento</span><span class="state ${progress.done.ra ? "ok" : "todo"}">${allRecord() ? "Record: " + allRecord() + " su 4" : progress.done.ra ? "Fatta" : "Da fare"}</span><span class="desc">Una regata come quelle del torneo: scegli percorso, penalità, barche e rivali.</span></button>${tpSi() ? `<button class="item wide" id="goTp"><span class="num">⚑</span><span class="title">Tappa di prova</span><span class="state todo">${tpStato()}</span></button>` : ""}</div></div>
-          ${modo === "carriera" ? `<div><div class="part-head"><h2>Torneo</h2><span>quattro regate</span></div><div class="items">${torBtn}</div><p class="liv-nota">Dal riquadro del torneo anche la stagione del circuito.</p></div>` : ""}</section>
+          ${modo === "carriera" ? `<div><div class="part-head"><h2>Torneo</h2><span>quattro regate</span></div><div class="items">${torBtn}${usuBtn()}</div><p class="liv-nota">Dal riquadro del torneo anche la stagione del circuito.</p></div>` : ""}</section>
         <section class="tile">${modo === "carriera" ? librettoDHtml() : `<div><div class="part-head"><h2>Torneo</h2><span>quattro regate</span></div><div class="items">${torBtn}</div>
           <p class="liv-nota">Dal riquadro del torneo anche la stagione del circuito, zonale o nazionale.</p></div>`}</section>
       </div>` : `<div class="tiles">
@@ -452,6 +452,7 @@
     if ($("goFree")) $("goFree").onclick = () => openItem("free");
     if ($("goFreeF")) $("goFreeF").onclick = () => openItem("freeF"); /* 1.4.47 */
     if ($("goTor")) $("goTor").onclick = torApri;
+    if ($("goUsu")) $("goUsu").onclick = usuMostra; /* 1.5.0 */
     if ($("goTp")) $("goTp").onclick = tpApri; /* voce 224 */
     if ($("goAll")) $("goAll").onclick = () => allApri(); // 1.3.51
     if ($("goAllF")) $("goAllF").onclick = () => allApri(true); /* F2.2 */

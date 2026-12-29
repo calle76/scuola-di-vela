@@ -184,7 +184,7 @@ Idee di Ale dello stesso giorno (sera), con le risposte proposte da Claude ⚪:
 - I soldi arrivano d'inverno, da chi ti prende. Se finiscono: rattoppo gratis, che regge poco, oppure qualcuno ti aiuta. Siccome si rompe di rado, a pesare sono soprattutto i soldi e come riporti la barca.
 - Una stagione non si blocca mai; troppe rotture possono costare la finale.
 - Come riporti la barca pesa sui rapporti e sulle offerte dopo. **Su quale valore?** (Ale, 29 dicembre). Proposta di Claude ⚪: sull'Affidabilità.
-- **Conta solo come la restituisci, e l'effetto arriva dopo una stagione** (Ale, 29 dicembre, sera). Niente riparazioni, quindi niente soldi (da confermare): l'usura mostra dove sbagli di più (albero = strambate violente). Cosa decide ognuno dei quattro valori: `PROPOSTA-USURA.md` ⚪.
+- **Conta solo come la restituisci, e l'effetto arriva dopo una stagione** (Ale, 29 dicembre, sera). Niente soldi: «complicano le cose». L'usura mostra dove sbagli di più (albero = strambate violente) e si guarda da un tasto del menu: 🟢 **1.5.0**, solo `?prova`. A fine stagione la sistemano loro, del tutto o in parte. 🔵 **Puoi farla riparare prima, ma costa più Affidabilità** (Ale): così non si rompe. Cosa decide ognuno dei quattro valori: `PROPOSTA-USURA.md` ⚪.
 - **Un compagno di circolo può rinunciare ai suoi soldi per te, e tu per lui.** È un regalo, non uno scambio: così non va contro la regola 9. Può costargli qualcosa, e può ricordarsene.
 
 **Bocciate** (Ale, 29 dicembre): le giornate storte, «banali».

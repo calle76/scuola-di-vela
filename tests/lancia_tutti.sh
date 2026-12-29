@@ -234,6 +234,7 @@ TESTS=(
     "collaudo_fine_regata.py (schermata finale, punti di penalità, coppe di tappa, vento leggero, 1.4.93)|py|chiaro|1||collaudo_fine_regata.py"
     "collaudo_tappa.py (la tappa di prova con le scelte, voce 224, 1.4.96)|py|chiaro|1||collaudo_tappa.py"
     "collaudo_nuovo.py (il nuovo che ti segue, voce 224, 1.4.97)|py|chiaro|1||collaudo_nuovo.py"
+    "collaudo_usura.py (la barca che si consuma, voce 224, 1.5.0)|py|chiaro|1||collaudo_usura.py"
     "collaudo_avvenimenti.py (l'elenco delle scelte letto da gioco e strumento, voce 226, 1.4.99)|py|chiaro|1||collaudo_avvenimenti.py"
     "collaudo_diario.py (il diario della carriera, voce 141, 1.4.90)|py|chiaro|1||collaudo_diario.py"
     "collaudo_avanti.py (i rivali guardano avanti, 1.4.68)|py|chiaro|1||collaudo_avanti.py"

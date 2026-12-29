@@ -2738,17 +2738,18 @@
     R.torOk = true;
     if (tor.amico){ const a = tor.amico, k = tor.ris.length, me = R.boats[0], fine = me.fin !== null ? me.fin + 2 : Infinity; /* voce 126: chi corre primo tiene la sua rotta, chi corre secondo la finestra d'arrivo */
       if (a.primo[k] === a.io) a.mieTr[k] = rec.samples.filter(x => x[0] <= fine); else a.lim[k] = R.torLim ?? null; }
-    delete tor.provv; torRegistra(R.boats.map(b => torRiga(b)), R);
+    delete tor.provv; torRegistra(R.boats.map(b => torRiga(b)), R, usuColpi());
   }
   /* il risultato di una barca. 1.2.30 (scheda dei rivali): l e b = secondi alla linea e alla boa 1, x = fuori linea, c = contatti col giocatore; dsq: squalificata per i giri non fatti (fin null: punti di chi non arriva); g: giri di penalità del giocatore */
   const torRiga = (b, fin = b.fin !== null && !b.dsq && b.fin <= R.torLim ? Math.round(b.fin * 10) / 10 : null) => Object.assign({ fin, pp: b.pp || 0 },
       b.dsq ? { dsq: true } : {}, b.me && R.need ? { g: R.need } : {},
       b.tLinea !== undefined ? { l: Math.round(b.tLinea * 100) / 100 } : {}, b.tBoa1 !== undefined ? { b: Math.round(b.tBoa1 * 100) / 100 } : {},
       b.fuori ? { x: true } : {}, b.toccate ? { c: b.toccate } : {}, !b.me && b.err && Object.values(b.err).some(v => v) ? { e: Object.assign({}, b.err) } : {}); /* e (1.4.1): i contatori degli errori del rivale */
-  function torRegistra(r, G){ /* il risultato entra nel torneo, una volta per regata; G: la regata in acqua, se c'è (non dopo una chiusura di colpo) */
+  function torRegistra(r, G, colpi){ /* il risultato entra nel torneo, una volta per regata; G: la regata in acqua, se c'è (non dopo una chiusura di colpo); colpi: gli errori per l'usura (usura.js) */
     tor.ris.push(r);
     stoAgg(tor, tor.ris.length - 1); /* 1.3.37: lo storico dei rivali */
     diaScrivi(tor, tor.ris.length - 1, G); /* 1.4.90: il diario (diario.js), solo nella prova; prima di torFine */
+    usuAgg(tor, colpi); /* 1.5.0: la barca che si consuma (usura.js), solo nella prova */
     if (tor.amico) progress.finAmicoFile = finFile(tor); /* voce 126: il file per l'amico resta anche a finale chiusa */
     if (tor.ris.length === torN(tor) && !finAttende(tor)) torFine(); /* voce 126: la finale con l'amico si chiude quando tutte le regate valgono */
     saveProgress();
@@ -2760,14 +2761,14 @@
     if (!torAperta()) return;
     let t = Math.max(0, R.t, ...R.boats.map(b => b.fin ?? 0));
     const fila = new Map(ranking().filter(b => !b.me && b.fin === null && !b.dnf && !b.dsq).map(b => [b, Math.round(++t * 10) / 10]));
-    tor.provv = { k: tor.ris.length, r: R.boats.map(b => fila.has(b) ? torRiga(b, fila.get(b)) : torRiga(b)) };
+    tor.provv = { k: tor.ris.length, r: R.boats.map(b => fila.has(b) ? torRiga(b, fila.get(b)) : torRiga(b)) }; if (usuDi()) tor.provv.u = usuColpi(); /* 1.5.0 */
     saveProgress();
   }
   /* alla riapertura: la regata interrotta prende il risultato provvisorio, una volta sola; torna true se l'ha messo */
   function torRecupera(){
     const p = tor && tor.provv; if (!p) return false;
     delete tor.provv;
-    const si = p.k === tor.ris.length; if (si) torRegistra(p.r); else saveProgress();
+    const si = p.k === tor.ris.length; if (si) torRegistra(p.r, null, p.u); else saveProgress();
     return si;
   }
   const torAperta = () => !!(R && R.tor && !R.all && tor && !R.torOk); /* una regata del torneo non ancora registrata, anche se il giocatore ha finito */

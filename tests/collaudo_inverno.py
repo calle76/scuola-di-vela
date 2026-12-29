@@ -222,6 +222,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
             for a, b in CAMBI: x = x.replace(a, b)
             att.append((k, x))
         tp = [sum("Tappa di prova" in x for _, x in W) for W in (V, N)]; N = [(k, re.sub(r"\s*⚑?\s*Tappa di prova\s*\n?\s*(?:da cominciare|finita[^\n]*|regata \d|fra le due regate)", "", re.sub(r"Regatante\s+Circolo", "Regatante", re.sub(r"[ \t]*\b(?:Faro Vecchio|Molo Lungo|Punta Serena)\b[ \t]*", " ", x)))) for k, x in N] # 1.4.96: la voce nuova del menu, provata in collaudo_tappa.py
+        us = sum("La tua barca" in x for _, x in N); N = [(k, re.sub(r"\s*⛵?\s*La tua barca\s*\n?\s*(?:a posto|(?:scafo|albero|vela) (?:segnat|rovinat)[oa])", "", x)) for k, x in N]; chk(us == 1, f"K9 «La tua barca» solo nel menu della stagione corta: {us} volta") # 1.5.0: provata in collaudo_usura.py
         fr = [{re.sub(r"\s+", " ", f).strip() for _, x in W for f in NOMI9.findall(x)} for W in (V, N)]; div = [(a, b) for a, b in zip(att, N) if a != b]
         for a, b in div[:2]: print("   diversi:", a[0], b[0], repr(a[1][:300]), "\n     adesso", repr(b[1][:300]))
         chk(len(N) >= 100 and len(fr[0]) >= 20 and not fr[1] and not any(x == "NESSUNA DOMANDA" for _, x in N), f"K9 prova in carriera: {len(N)} finestre lette, frasi con «zonale» o «nazionale» {len(fr[1])} (nella {RIF9} {len(fr[0])})" + "".join("\n      " + x[:140] for x in sorted(fr[1])[:4]))

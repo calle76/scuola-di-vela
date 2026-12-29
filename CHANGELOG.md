@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.0 — La tua barca (29 dicembre 2026)
+
+Voce 224, `docs/PROPOSTA-USURA.md`. **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente. Il numero salta a 1.5.0 solo perché dopo 1.4.99 non c'era più posto.
+
+- **Un tasto nuovo nel menu di Deriva, «La tua barca»** (idea di Ale: «l'usura mi mostra dove sbaglio di più»). Si vede quando c'è una stagione: il disegno, tre pezzi, quanti errori, il pezzo messo peggio. Nessuna finestra in più dopo le regate.
+- **Un errore per pezzo:** scafo gli urti per colpa tua, albero le strambate violente, vela le scuffie. Il gioco li contava già: la regata non è toccata.
+- **Trovati dal revisore e corretti prima di uscire:** «stagione finita» compariva prima della finale; lo scafo si rovinava anche quando per colpa tua si toccavano altre due barche. Ora contano solo i tocchi con la tua.
+- **Verificato:** 20 regate su 20 identiche alla 1.4.99; colpi giusti in 20 regate su 20 (12 con un urto, 6 con una scuffia, 7 con una strambata violenta, 5 pulite).
+- **Contano le regate di stagione e la finale.** Per ora non ha effetti: Affidabilità, riparazioni e rotture vengono dopo.
+- **Pesi (ipotesi nostre)** tarati sulle 37 regate intere di Ale. La prima taratura non passava: una stagione su quattro usciva rovinata.
+
 ## 1.4.99 — Un elenco solo per le scelte della carriera (29 dicembre 2026)
 
 Voce 226, passo 2. **Chi gioca non nota niente:** stesse scelte, stesse frasi, stesse probabilità.
