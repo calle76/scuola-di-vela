@@ -113,6 +113,30 @@
 
 **Dalla seconda carriera** gli stessi incontri arrivano prima, secondo il curriculum: chi si ricorda di te si fa vivo subito, nel bene e nel male (§1 ter). Le dinamiche restano uguali: cambia solo chi chiama e quanto c'è in gioco.
 
+## 1 septies. Il circolo è fatto di persone
+
+**Ale, 29 dicembre:** tu e gli avversari appartenete tutti a un circolo o a uno sponsor. A volte «cercate di fare flotta», a volte «c'è uno nuovo, ti seguirà con la sua barca», a volte un circolo si lamenta dei vostri scontri, o viceversa. «Bisogna un po' vedere nella realtà come avvengono queste cose.»
+
+**Com'è nella realtà:**
+
+| Idea | Cosa si trova | Fonte |
+| --- | --- | --- |
+| **Fare flotta in regata** | **Vietato per accordo.** Se due barche si accordano per favorirne una, rompono tutte e due la regola 2; quella aiutata anche la 41. Ostacolare un avversario è lecito solo se serve alla **propria** classifica in quella manifestazione | Case Book 2025-2028, Caso 78, risposta 1 (a) e (d) (F177), testo riletto il 29 dicembre |
+| **Aiutarsi prima** | Allenarsi in due barche e dirsi cosa si è visto è normale. Le guide consigliano però due barche di pari livello | ricerca in rete, solo riassunti |
+| **Due contro uno** | Olimpiadi 2012, Finn: Ainslie accusò due rivali di essersi messi d'accordo contro di lui, dopo che tutti e due avevano segnalato un suo tocco di boa. Uno rispose: se lo pensa davvero, protesti | yacht.de, 1 agosto 2012, letto |
+| **Un circolo che si lamenta** | In regata protesta la barca, non il circolo. Farla pagare in acqua per ripicca è vietato (Caso 78, risposta 1 (e)) | Case Book, letto; del circolo che si lamenta a terra nessuna fonte |
+
+**Come può diventare gioco** [proposta di Claude]:
+
+| Occasione | Cosa fai | Cosa può succedere |
+| --- | --- | --- |
+| **Il nuovo** «C'è uno nuovo al Faro. Vuole venirti dietro.» | un giro in due, come nella sfida, ma lui ti segue | impara, e più avanti può essere lui il primo del Faro al posto tuo; oppure si ricorda chi gliel'ha insegnato |
+| **Le lamentele** «Il Molo si lamenta: due contatti con le loro barche.» Solo se è successo davvero | ci parli, oppure esci a provare | se non ci parli, al contatto dopo protestano invece di lasciar correre |
+| **Viceversa** una barca del Molo ha toccato un tuo compagno e tu eri lì | fai da testimone, oppure no | il compagno se lo ricorda; il Molo anche |
+| **Fare flotta** «Il Faro vuole che vinca Tosi. Ti chiedono di tenergli dietro il Molo.» | accetti, oppure corri la tua regata | se accetti e si scopre, squalifica che non si scarta. Se rifiuti, il circolo può prendersela |
+
+**Non verificato:** se una classifica ufficiale per circoli (somma dei punti) cambi quello che i compagni possono fare: la pagina che ne parla non si apre. «Fare flotta» è parente degli aiuti in cambio di favori che Ale ha tolto: qui lo chiede il tuo circolo, non un rivale, ma va deciso da lui.
+
 ## 2. Le scelte
 
 *Per chi costruisce il gioco: chi gioca non vede né «Se riesce» né «Il prezzo». Dove la tabella dice cosa succede, si legge «può succedere» (§1 bis).*
@@ -193,6 +217,8 @@ La barca nuova del circolo (oro nel giro di boa) e la beneficenza restano per la
 | S6 | senza `?prova` il gioco è identico | al bit | nella tappa |
 | S7 | inseguimento giusto | il pilota con la guida degli esperti vince fra il 40 e il 60%, 100 sfide | **passa: 51 su 100**, 20 m di vantaggio e rivale 10° più largo, semi 224301-224400 (`misura_sfida.py`) |
 | S8 | quante volte il pilota è primo dei suoi quattro | fra il 15 e il 50%, 100 tappe | **non passa: 12 su 100**, semi 224501-224600 (`misura_tappa.py`, giro 52481107518). È il pilota principiante, a metà flotta: posto mediano 15° su 24. La soglia resta; si decide dopo che Ale ha giocato la tappa |
+
+**Per chi va forte la scelta del §4 rischia di essere ovvia** (29 dicembre, `sperimentale/voce-224/sorte.py`, 4000 sorteggi per caso, nessuna regata navigata). Coi piazzamenti di 9 regate vere finite a 24 barche (5, 1, 4, 1, 2, 1, 1, 2, 1: quattro col nome di Ale, cinque senza nome; quasi tutte col Fiocco) si è primi del circolo il 96% delle volte. La sfida toglie la regata dei migliori 13-16 volte su 100 e dà quella col Fiocco 47-69 (vincendo la sfida il 50 o l'80% delle volte, ipotesi). Provare il campo aggiunge poco a chi è già davanti. S8 misurava il pilota principiante, il caso opposto.
 
 S4 cambia in una cosa rispetto alla prima stesura: il percorso è a un giro, quello della tappa. La soglia è la stessa. Se una misura non passa si cambia l'effetto, non la soglia.
 
