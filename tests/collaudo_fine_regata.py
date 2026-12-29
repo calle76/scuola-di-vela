@@ -178,14 +178,15 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
                     prima = pg.evaluate(COPPE); d = pg.evaluate("() => { const T = torNuovo(progress.stagione); tor = progress.torneo = T; return [T.n, T.av.length]; }")
                     for _ in range(d[0]): pg.evaluate("r => torRegistra(r)", righe(rnd, d[1], forza))
                     x = pg.evaluate("() => { torMostra(); const e = $('bacNuovi'); return [$('torBody').innerText, e ? e.innerText : '', progress.stagione.fine ? progress.stagione.fine.pos : 0]; }"); dopo = pg.evaluate(COPPE); m = re.search(r"Nella tappa sei (\d+)° su (\d+)", x[0])
-                    out.append({"p": int(m[1]), "su": int(m[2]), "nuovi": x[1], "circ": x[2], "tipo": {"corta": "nazionale", "naz": "nazionale", "zon": "zonale"}[circ], "entrate": {c: [b - a for a, b in zip(prima.get(c, [0, 0, 0]), dopo[c])] for c in dopo}, "dlg": pg.evaluate(DLG)}); pg.evaluate("() => { $('torDlg').close(); tor = null; }")
+                    out.append({"p": int(m[1]), "su": int(m[2]), "nuovi": x[1], "circ": x[2], "tipo": circ, "coppa": {"corta": "Coppa del circuito", "naz": "Coppa del circuito nazionale", "zon": "Coppa del circuito zonale"}[circ], # 1.4.95: nella prova la stagione è una sola
+                                 "entrate": {c: [b - a for a, b in zip(prima.get(c, [0, 0, 0]), dopo[c])] for c in dopo}, "dlg": pg.evaluate(DLG)}); pg.evaluate("() => { $('torDlg').close(); tor = null; }")
                 ctx.close()
             return out
         def giusta(o):
             voci = o["nuovi"].replace("Nuovo in bacheca: ", "").rstrip(".").split("; ") if o["nuovi"] else []; att = []
             if o["p"] <= 3: att.append(f"{MED[o['p'] - 1]}: Coppa di tappa")
-            if 1 <= o["circ"] <= 3: att.append(f"{MED[o['circ'] - 1]}: Coppa del circuito {o['tipo']}")
-            e = o["entrate"]; vere = [f"{MED[i]}: Coppa di tappa" for i, x in enumerate(e.get("tappa", [0] * 3)) for _ in range(x)] + [f"{MED[i]}: Coppa del circuito {o['tipo']}" for i, x in enumerate(e.get("zon" if o["tipo"] == "zonale" else "naz", [0] * 3)) for _ in range(x)]
+            if 1 <= o["circ"] <= 3: att.append(f"{MED[o['circ'] - 1]}: {o['coppa']}")
+            e = o["entrate"]; vere = [f"{MED[i]}: Coppa di tappa" for i, x in enumerate(e.get("tappa", [0] * 3)) for _ in range(x)] + [f"{MED[i]}: {o['coppa']}" for i, x in enumerate(e.get("zon" if o["tipo"] == "zon" else "naz", [0] * 3)) for _ in range(x)]
             return [v for v in voci if "Coppa" in v] == att == vere
         tutti = []
         for nome, q, modo, circ, semi in (("stagione corta della prova", "?prova", "carriera", "corta", range(3100, 3116)), ("zonale, gioco libero", "", "libero", "zon", range(3200, 3208)), ("nazionale, gioco libero", "", "libero", "naz", range(3300, 3308))):
@@ -245,13 +246,13 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
                 if not ok: print("   pulsante", nome, id, x == prima, err[n:n + 1], aperta, d, y[:120])
             print(f"   {nome}: pulsanti {', '.join(ids)}"); ctx.close()
         chk(giusti == bot >= 18, f"F3 finestra finale riaperta a pagina ricaricata, pulsanti che funzionano: {giusti} su {bot}")
-        for nome, q, modo, circ, tipo in (("stagione corta della prova", "?prova", "carriera", "corta", "nazionale"), ("zonale, gioco libero", "", "libero", "zon", "zonale"), ("nazionale, gioco libero", "", "libero", "naz", "nazionale")):
+        for nome, q, modo, circ, coppa in (("stagione corta della prova", "?prova", "carriera", "corta", "Coppa del circuito"), ("zonale, gioco libero", "", "libero", "zon", "Coppa del circuito zonale"), ("nazionale, gioco libero", "", "libero", "naz", "Coppa del circuito nazionale")):
             for vinte, seme in [(True, z) for z in range(21, 61)] + [(False, 21)]:
                 if vinte and seme > 21 and p <= 3: continue # trovato il podio, basta
                 ctx, pg = pagina(ROOT, q); pg.evaluate(INIZIO, [modo, circ, seme])
                 for t in range(3): pg.evaluate("() => { tor = progress.torneo = torNuovo(progress.stagione); }"); pg.evaluate(RESTO if vinte else RESTO.replace("500.1", "900.1"), True)
                 pg.evaluate("() => { tor = progress.torneo = torNuovo(progress.stagione); saveProgress(); tor = null; showMenu(); }"); apri(pg); pg.click("#torRit"); pg.wait_for_timeout(100); p, aperta = pg.evaluate("() => [progress.stagione.fine.pos, $('torDlg').open]"); x = pg.inner_text("#torBody") if aperta else ""; d = pg.evaluate(DLG)
-                ok = (aperta and f"Stagione finita: {p}°" in x and f"Nuovo in bacheca: {MED[p - 1]}: Coppa del circuito {tipo}." in x and d["ecc"] <= 0 and d["dentro"]) if p <= 3 else not aperta; ind = ""
+                ok = (aperta and f"Stagione finita: {p}°" in x and f"Nuovo in bacheca: {MED[p - 1]}: {coppa}." in x and d["ecc"] <= 0 and d["dentro"]) if p <= 3 else not aperta; ind = ""
                 if aperta: pg.click("#stIndietro"); ind = pg.inner_text("#torTitle")
                 chk(ok and (vinte or p > 3) and (seme < 60 or p <= 3) and (not aperta or ind == ("La finale" if modo == "carriera" else "Torneo")), f"F3 ritiro dall'ultima tappa, {nome}: {p}° nel circuito, " + (f"si apre la classifica con la coppa, {d['alto']} px, «Indietro» porta a «{ind}»" if aperta else "nessuna coppa e nessuna finestra")); ok or print("   ", x[:300], d); ctx.close()
         for seme in range(21, 61):

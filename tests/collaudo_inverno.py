@@ -2,13 +2,15 @@
 #   K2 / K4  STAG carriere di 3 stagioni con risultati inventati qui: ogni frase letta dalla finestra vera e confrontata con quella rifatta in Python dai risultati (non dal diario); almeno 20 casi per storia, tutti i rami visti
 #   K3 stesso seme, con e senza una storia aperta: 10 regate identiche al bit (tappa della stagione corta);  K6 senza ?prova: 10 regate e il salvataggio come alla 1.4.91, sponsor compresi
 #   K5 pagina chiusa col riquadro aperto e dopo la scelta: 10 su 10 stessa storia, una riga sola, scelta salvata;  K7 salvataggi della prova di prima (nazionale lungo con lo sponsor, finale in attesa) finiscono come sono nati
+#   K9 (1.4.95, Ale: «Non esiste più zonale e nazionale. È solo una stagione unica.»): nella prova, in carriera, le due parole non si leggono più in nessuna finestra della stagione; nella v1.4.94
+#      si leggevano (è il metro), e il resto dei testi è uguale parola per parola
 #   K8 riquadri a 1360x650, testi più lunghi: 0 px di eccesso;  G il giro coi pulsanti veri: stagione, tappa da 2 regate, inverno, scelta, stagione dopo;  C la riga del Coach dopo un contatto
-# Uso: python tests/collaudo_inverno.py [K2 K3 K5 K6 K7 K8 G C]   (BROWSER=firefox; STAG=90; SEME0=9200)
+# Uso: python tests/collaudo_inverno.py [K2 K3 K5 K6 K7 K8 K9 G C]   (BROWSER=firefox; STAG=90; SEME0=9200)
 import os, pathlib, random, re, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.4.91"
 BR = os.environ.get("BROWSER", "chromium"); STAG = int(os.environ.get("STAG", 90)); S0 = int(os.environ.get("SEME0", 9200))
-QUALI = sys.argv[1:] or ["K2", "K3", "K5", "K6", "K7", "K8", "G", "C"]
+QUALI = sys.argv[1:] or ["K2", "K3", "K5", "K6", "K7", "K8", "K9", "G", "C"]
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
 bad = []
@@ -175,6 +177,54 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         for a, b in [(a, b) for a, b in zip(*f) if a != b][:2]: k = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b))); print("   diversi:", repr(a[max(0, k - 60):k + 80]), "\n     adesso", repr(b[max(0, k - 60):k + 80]))
         chk(f[0] == f[1] and len(f[0]) > 60 and con[0] == 0 < con[1] and cop[1] == 0 < cop[0] and nd[0] == 0 < nd[1], f"K6 gioco libero, zonale, nazionale, con un amico, benvenuto e libretto: {sum(a == b for a, b in zip(*f))} testi uguali su {len(f[0])}, tolte le coppe nominate in {con[1]} finestre (nella {RIF} {con[0]}) e «Deriva superata» in {cop[0]} testi della {RIF} (adesso {cop[1]}), e la frase nuova sul diritto in {nd[1]} (nella {RIF} {nd[0]})")
         chk(g == 10 and t == 10, f"K6 senza ?prova come la {RIF}: regata, finestre, stagione, finale, sponsor e salvataggio {g} su 10")
+    if "K9" in QUALI:
+        RIF9 = "v1.4.94"; t9 = pathlib.Path(td) / "k9"; t9.mkdir(exist_ok=True); subprocess.run(f"git -C '{ROOT}' archive {RIF9} index.html js | tar -x -C '{t9}'", shell=True, check=True)
+        NOMI9 = re.compile(r"[^.\n:;]*(?:zonal|nazional)[^.\n;]*", re.I)
+        # cosa cambia dalla v1.4.94, e nient'altro
+        CAMBI = [("in 12: gli iscritti del nazionale, niente sponsor", "in 12, niente sponsor"), ("I primi sei del nazionale", "I primi sei del circuito"), ("Coppa del circuito zonale", "Coppa del vecchio circuito"),
+                 ("ha vinto il circuito zonale due anni fa", "ha vinto il circuito due anni fa"), ("salita dal circuito zonale l'anno scorso", "nel circuito dall'anno scorso"), ("ircuito nazionale", "ircuito"),
+                 ("I nazionali sono in media più forti", "I rivali del secondo gruppo sono in media più forti"), ("\nZonale\n", "\nPrimo gruppo\n"), ("\nNazionale\n", "\nSecondo gruppo\n"),
+                 (" Stagione finita fra i primi 3: diritto al nazionale.", ""), (" Fra i primi 3: diritto al nazionale.", ""), (" Per il diritto al nazionale bisogna finire fra i primi 3.", ""), ("ircuito zonale", "ircuito")]
+        VIA9 = "torGo|torRit|stInizia|stLascia|torMenu|stCarica|stSalva|invSi|invNo|stRiprendi|stAmico|stFinale|invApri"
+        ARR9 = "[{ fin: 500.1, pp: 0, l: .5, b: 300 }, ...tor.av.map((a, i) => ({ fin: 600.1 + 9 * i, pp: 0, l: 3, b: 200 + i }))]"
+        RIAPRI9 = "([s, f]) => { __seed(7); const [p, t] = JSON.parse(s); progress = p; tor = t && progress.torneo ? progress.torneo : null; torBozza = null; stBozza = null; document.querySelectorAll('dialog[open]').forEach(d => d.close()); eval(f); }"
+        def leggi_tutto(root): # il seme si rimette dentro ogni passo: fra un passo e l'altro la pagina disegna e consuma numeri a caso, di più su un computer lento
+            """tutte le finestre della prova in carriera, dal benvenuto al secondo anno: per ogni momento la finestra e quello che apre ogni suo pulsante; poi le stagioni cominciate prima, che finiscono come sono nate"""
+            ctx, pg = pagina(root); T = []; msg = []; pg.on("dialog", lambda d: msg.append(d.message)); leggi = lambda k, sel="#torBody": T.append((k, re.sub(r"V\. \d+\.\d+\.\d+", "V.", re.sub(r"[ \t]+", " ", pg.inner_text(sel) + "\n" + pg.evaluate("s => [...document.querySelectorAll(s + ' [title], ' + s + ' [aria-label]')].map(e => (e.title || '') + '\\n' + (e.getAttribute('aria-label') || '')).join('\\n')", sel)))))
+            def giro(k, apri):
+                salvo = pg.evaluate("() => JSON.stringify([progress, tor])"); pg.evaluate(RIAPRI9, [salvo, apri]); leggi(k)
+                for i in pg.evaluate("v => [...document.querySelectorAll('#torBody button:not([disabled])')].map(b => b.id).filter(x => x && !new RegExp(v).test(x))", VIA9):
+                    pg.evaluate(RIAPRI9, [salvo, apri]); pg.evaluate("i => { __seed(11); const b = document.getElementById(i); b && b.click(); }", i); leggi(k + " > " + i)
+                pg.evaluate(RIAPRI9, [salvo, apri])
+            def chiedi(k, apri, i): # la domanda di conferma di un pulsante; poi tutto torna com'era
+                salvo = pg.evaluate("() => JSON.stringify([progress, tor])"); msg.clear(); pg.evaluate(RIAPRI9, [salvo, apri]); pg.evaluate("i => { __seed(12); document.getElementById(i).click(); }", i); T.append((k + " > conferma", "\n".join(msg) or "NESSUNA DOMANDA")); pg.evaluate(RIAPRI9, [salvo, apri])
+            pg.evaluate("() => { __seed(5); setModo('carriera'); MEMORIA.setItem(LIV_KEY, 'deriva'); livello = 'deriva'; __sv.fast(0); progress = { done: {}, best: {}, clean: {}, exam: { superato: true, voto: 17, n: 20 }, brevetto: { data: '2026-12-01', nome: 'P' }, bacheca: { coppe: { zon: [1, 0, 0], naz: [0, 1, 0] }, premi: {}, amici: {} } }; tor = null; openBenvenuto(); }")
+            leggi("benvenuto", "#dvBody"); pg.evaluate("() => { document.getElementById('derivaDlg').close(); showMenu(); }"); leggi("menu", "#menu")
+            if pg.query_selector("#goAll"): giro("allenamento", "allApri()")
+            giro("prima della stagione", "torApri()"); giro("stagione nuova", "torApri(); stMostra('', true)")
+            pg.evaluate("() => { __seed(6); progress.stagione = ivnStagione(); tor = null; saveProgress(); }")
+            for t in range(4):
+                giro(f"tappa {t + 1}, prima", "torApri()"); giro(f"tappa {t + 1}, il circuito", "torApri(); stMostra('', false)"); pg.evaluate("() => { __seed(13); tor = progress.torneo = torNuovo(progress.stagione); torRegistra(" + ARR9 + "); }"); giro(f"tappa {t + 1}, fra le regate", "torApri()")
+                pg.evaluate("() => { __seed(14); torRegistra(" + ARR9 + "); torMostra(''); }"); leggi(f"tappa {t + 1}, finita"); pg.evaluate("() => stMostra('', false)"); leggi(f"tappa {t + 1}, classifica"); pg.evaluate("() => { tor = null; document.getElementById('torDlg').close(); }")
+            pg.evaluate("() => showMenu()"); leggi("menu a fine stagione", "#menu"); giro("dopo la stagione", "torApri()"); pg.evaluate("() => { __seed(8); tor = progress.torneo = torNuovoFinale(); torRegistra(" + ARR9 + "); torMostra(''); }"); leggi("finale, fra le regate")
+            pg.evaluate("() => { __seed(15); while (!tor.fine) torRegistra(" + ARR9 + "); torMostra(''); }"); leggi("finale, finita"); pg.evaluate("() => { tor = null; document.getElementById('torDlg').close(); }"); giro("dopo la finale", "torApri()"); giro("inverno", "torApri(); stMostra('', true)")
+            chiedi("finale, ritiro", "tor = null; torBozza = torNuovoFinale(); progress.finaleSp = true; torMostra(''); tor = progress.torneo = torBozza; torMostra('')", "torRit")
+            for circ, mio in (("zon", 500.1), ("zon", 990.1), ("naz", 500.1)): # copiate dalla carriera pubblica alla prima apertura della prova, da un file, o nate nella prova prima della 1.4.92
+                nome = f"stagione di prima, {circ} {'vinta' if mio < 600 else 'persa'}"; pg.evaluate("c => { __seed(9); progress = { done: {}, best: {}, clean: {}, exam: { superato: true, voto: 17, n: 20 }, brevetto: { data: '2026-12-01', nome: 'P' }, dvBenvenuto: '2026-12-01' }; tor = null; progress.stagione = stNuova(null, c); saveProgress(); }", circ)
+                giro(nome + ", all'inizio", "torApri()"); chiedi(nome + ", lasciarla", "torApri(); stMostra('', false)", "stLascia")
+                for t in range(4):
+                    pg.evaluate("() => { __seed(16); tor = progress.torneo = torNuovo(progress.stagione); torMostra(''); }"); leggi(f"{nome}, tappa {t + 1}"); pg.evaluate("() => { __seed(17); while (!tor.fine) torRegistra(" + ARR9.replace("500.1", str(mio)) + "); torMostra(''); }"); leggi(f"{nome}, tappa {t + 1} finita"); pg.evaluate("() => stMostra('', false)"); leggi(f"{nome}, classifica {t + 1}"); pg.evaluate("() => { tor = null; document.getElementById('torDlg').close(); }")
+                giro(nome + ", dopo", "torApri()"); pg.evaluate("() => showMenu()"); leggi(nome + ", menu", "#menu")
+            T.append(("storie dei rivali", "\n".join(pg.evaluate("() => [...RIVALI_ZONALE, ...RIVALI_NAZIONALE].map(r => storiaDi(r[0]))")))); lib = pg.evaluate("() => { __seed(18); setModo('libero'); progress = { done: {}, best: {}, clean: {}, brevetto: { data: '2026-12-01', nome: 'P' } }; tor = null; stBozza = null; torApri(); stMostra('', true); return document.getElementById('torBody').innerText + storiaDi('Chiara Benedetti'); }"); ctx.close(); return T, lib
+        (V, libV), (N, libN) = leggi_tutto(t9), leggi_tutto(ROOT); att = []
+        for k, x in V:
+            for a, b in CAMBI: x = x.replace(a, b)
+            att.append((k, x))
+        fr = [{re.sub(r"\s+", " ", f).strip() for _, x in W for f in NOMI9.findall(x)} for W in (V, N)]; div = [(a, b) for a, b in zip(att, N) if a != b]
+        for a, b in div[:2]: print("   diversi:", a[0], b[0], repr(a[1][:300]), "\n     adesso", repr(b[1][:300]))
+        chk(len(N) >= 100 and len(fr[0]) >= 20 and not fr[1] and not any(x == "NESSUNA DOMANDA" for _, x in N), f"K9 prova in carriera: {len(N)} finestre lette, frasi con «zonale» o «nazionale» {len(fr[1])} (nella {RIF9} {len(fr[0])})" + "".join("\n      " + x[:140] for x in sorted(fr[1])[:4]))
+        chk(len(V) == len(N) and not div, f"K9 il resto dei testi è uguale: {sum(a == b for a, b in zip(att, N))} finestre su {len(V)}, tolti i {len(CAMBI)} cambi voluti")
+        chk(libV == libN and "Il circuito zonale" in libN and "zonale due anni fa" in libN, "K9 nella prova, gioco libero: tutto come nella " + RIF9)
     if "K5" in QUALI:
         g = 0
         for j in range(10):

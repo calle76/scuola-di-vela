@@ -2,12 +2,12 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 29 dicembre 2026 (ultima versione **1.4.94**, tag `v1.4.94`; versione di prova con `?prova`).*
+*Aggiornato: 29 dicembre 2026 (ultima versione **1.4.95**, tag `v1.4.95`; versione di prova con `?prova`).*
 
 ## Dove siamo
 
-- **Carriera, voce 224 (28 dic): riesame della STORIA da fare** (Ale: «Il FUORI è inteso come storia»). `PROPOSTA-VOCE-224.md` (schermate e misure): da parte, senza via. Stagione unica, 24 barche. Poi la 218. **1.4.93:** difetti della fine regata. **1.4.94:** «Deriva superata» tolta.
-- **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). **1.4.91: colonna di destra a 260 px** (198).
+- **Carriera, voce 224 (28 dic): riesame della STORIA da fare** (Ale: «Il FUORI è inteso come storia»). `PROPOSTA-VOCE-224.md` (schermate e misure): da parte, senza via. Stagione unica, 24 barche. Poi la 218. **1.4.94:** «Deriva superata» tolta. **1.4.95:** nella prova via «zonale» e «nazionale».
+- **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). **1.4.91: colonna destra 260 px** (198).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (il velista, F252: senza tempo va bene; `PROPOSTA-VOCE-222.md` §22-29). (1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
 - **1.4.88: tabelle dei rivali del Fiocco rifatte (219 §29).** 24 barche: contatti 146 → 139, ma boe sbagliate 9 → 15 e contatti prima del via 53 → 70 (nella 218); a 6 barche niente cambia. **ORA:** 3D (220, `sperimentale/altura-3d/`): mare liscio da Ale (58 fps); aspetto Lucio e Massimo. **Dopo:** ritardi (218), dall'oss. 204; previsione della frenata con `aiuto216`; tattica (217), stagioni (221). Le modifiche contro gli scontri si tengono. **Regate rilette il 27 dic:** oss. 210-212.
@@ -24,7 +24,7 @@
 - **Da guardare:** il pannello stretto in regata (198).
 - **Da giocare:** la protesta (allenamento, riga «Protesta»): P e G.
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; la prova resta un cantiere.
-- **Regate di Ale e Lucio:** a ogni regata nuova Claude rilegge giuria e rivali (`tests/rivedi_regate.py`, `STATISTICHE-REGATE.md`). **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 26 dic). **Lucio:** oss. 135 e lezione 11.
+- **Regate di Ale e Lucio:** a ogni regata nuova Claude rilegge giuria e rivali. **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 26 dic). **Lucio:** oss. 135 e lezione 11.
 
 **Mappa del gioco** (pagina per Ale, stesso link, si aggiorna a ogni fine blocco insieme a questa pagina): https://claude.ai/artifact/FUqqri6oT1ZyJmGSst3HS4
 
@@ -37,7 +37,7 @@
 
 ## Come si lavora qui
 
-- Due fermate per ogni compito (`METODO.md`, `CLAUDE.md`), soglie scritte prima. Commit e push li faccio io (file uno per uno, mai `git add -A` né `--force`). Le scelte tecniche le fa Claude e le dichiara. **Si fa il giro di tutta `DA-FARE.md`, poi si guarda cosa resta.**
+- Due fermate per ogni compito (`METODO.md`, `CLAUDE.md`), soglie scritte prima. Solo testi: controlli veloci (`DECISIONI.md`). Commit e push li faccio io (file uno per uno, mai `git add -A` né `--force`). Le scelte tecniche le fa Claude e le dichiara. **Si fa il giro di tutta `DA-FARE.md`, poi si guarda cosa resta.**
 - **Collaudo:** `.venv-collaudi/bin/python tests/freno.py 64 55 .venv-collaudi/bin/python tests/collaudo_nome.py` (Firefox: `BROWSER=firefox` davanti). Veloci: `node tests/fisica/polare.js`, `raffiche_e_virate.js`, `impronta1b.js`, `tests/collaudo_versione.py`, `tests/controllo_commenti.py`. In background con `run_in_background`, un comando per volta.
 - Con `#collaudo` le regate restano corte (serve `--lungo`); apertura e corsa in un solo `evaluate`, pagina nuova per regata. Solo alcuni script accettano `RADICE=cartella` (copia del gioco); gli altri leggono `index.html` del repo.
 - A ogni cambio della guida dei rivali i confronti al bit dei collaudi passano alla versione nuova (quale: `RIF` in ogni file).

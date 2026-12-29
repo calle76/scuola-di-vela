@@ -12,6 +12,9 @@
 #   S6 le regate non cambiano: polare.js, raffiche_e_virate.js, impronta1b.js, collaudo_stagione e collaudo_nazionale (lanciati a parte)
 #   S8 (1.3.75, Ale 27 nov) al rinnovo un solo obiettivo di posto: migliorare il posto appena fatto (migl = posto, n = posto - 1, o 1); ogni «davanti a» ha lo sponsor
 #      del rivale (sp), diverso da quello dell'offerta e dello stesso gradino; almeno 10 rinnovi e 10 «davanti» controllati, 0 errori
+#   S9 (1.4.95, dalla revisione separata della 1.4.94) a stagione finita: di un contratto di due stagioni dice «finita la 1ª» (non «questa è la 2ª») coi risultati della prima; un contratto firmato dopo la fine
+#      non si giudica sulla stagione già corsa: gli obiettivi sono da fare finché non si corre; 20 stagioni. Col nazionale finito fra i primi 6 e la finale ancora da correre dice già com'è andata, sia di un
+#      contratto di una stagione sia alla prima e alla seconda di due (l'esito si scrive dopo la finale); almeno 8 casi per tipo
 #   S7 lo sponsor a 1360x650 con 3 offerte, un contratto con 2 obiettivi e il Fiocco: 0 px di eccesso; Chromium e Firefox, pagina senza #collaudo; 0 errori
 import asyncio, json, os, pathlib, sys
 from playwright.async_api import async_playwright
@@ -36,6 +39,7 @@ STAG = """([circ, lascia]) => { const S = progress.stagione = stNuova(null, circ
   const cl = stClassifica(S);
   return { circ, cl: cl.map(x => [x.id, x.tot]), ordini: S.tappe.map(t => stOrdine(S, t)), rit: S.tappe.map(t => !!t.rit), pos: S.fine.pos }; }"""
 
+FERMA = "  const fin = !!progress.finaleSp;"; TAPPE = "\n".join(r for r in STAG.split("\n") if not r.startswith(FERMA)); assert TAPPE != STAG   # le quattro tappe e basta: fra i primi 6 del nazionale la finale resta da correre
 def verifica(ob, d):   # l'obiettivo sui dati salvati, fatto qui
     ids = [x[0] for x in d["cl"]]
     if ob["t"] == "posto": return ids.index("*") + 1 <= ob["n"]
@@ -129,6 +133,26 @@ async def main():
             print(f"S3 {k}: {a} su {n} ({100 * a / n:.0f}%)", flush=True)
             chk("S3", 0.2 <= a / n <= 0.8, f"S3 {k}: {100 * a / n:.0f}% (soglia 20-80%)")
         await ctx.close()
+        # ---- S9
+        ctx, q = await pagina(); LEGGE = "() => { spMostra(() => {}); return document.getElementById('torBody').innerText.replace(/\\s+/g, ' '); }"; ESITI = ("raggiunto", "mancato", "dopo 4 tappe"); n9 = [0] * 4
+        for k in range(20):
+            await q.evaluate("s => { __seed(s); delete progress.stagione; const D = spDati(); D.c = { ...spOfferta(1, 2), circ: 'zon', durata: 2, esiti: [] }; D.offerte = []; D.storia = []; }", 900 + k)
+            await q.evaluate(STAG, ["zon", 0]); t = await q.evaluate(LEGGE); n9[0] += "(finita la 1ª)" in t and "(questa è" not in t and any(e in t for e in ESITI)
+            await q.evaluate("() => { progress.stagione = stNuova(null, 'zon'); }"); t = await q.evaluate(LEGGE); n9[1] += "(questa è la 2ª)" in t and not any(e in t for e in ESITI)
+            await q.evaluate(STAG, ["zon", 0]); await q.evaluate(LEGGE); await q.evaluate("() => { document.getElementById('spOk' + progress.sponsor.offerte.findIndex(o => o.circ === 'zon')).click(); }")
+            t = (await q.evaluate(LEGGE)).split("Contratto finito")[0]; n9[2] += t.count("Obiettivo: ") == await q.evaluate("() => progress.sponsor.c.ob.length") and not any(e in t for e in ESITI)
+            await q.evaluate("() => { progress.stagione = stNuova(null, 'zon'); }"); t = (await q.evaluate(LEGGE)).split("Contratto finito")[0]; n9[3] += not any(e in t for e in ESITI)
+        f9 = {}
+        for tipo, durata, gia, scritta in (("una stagione", 1, 0, None), ("prima di due", 2, 0, "(finita la 1ª)"), ("seconda di due", 2, 1, "(finita la 2ª)")):
+            v = f9[tipo] = [0, 0]
+            for k in range(40):   # circa una su quattro finisce fra i primi 6
+                await q.evaluate("([s, d, g]) => { __seed(s); delete progress.stagione; delete progress.finaleSp; delete progress.finale; const D = spDati(); D.c = { ...spOfferta(3, d), circ: 'naz', durata: d, esiti: g ? [[true, true]] : [] }; D.offerte = []; D.storia = []; }", [950 + k, durata, gia])
+                await q.evaluate(TAPPE, ["naz", 0.1])
+                if not await q.evaluate("() => finAttesa()"): continue
+                t = await q.evaluate(LEGGE); v[0] += 1; v[1] += any(e in t for e in ESITI) and "Obiettivo: " not in t and "(questa è" not in t and (scritta is None or scritta in t)
+        print("S9 finale ancora da correre (casi, giusti):", f9, flush=True); chk("S9", all(a == g >= 8 for a, g in f9.values()), f"S9 «Lo sponsor» con la finale ancora da correre: {f9}")
+        print(f"S9 su 20: finita la prima di due {n9[0]}, cominciata la seconda {n9[1]}, contratto nuovo a stagione finita {n9[2]}, cominciata la stagione dopo {n9[3]}", flush=True)
+        chk("S9", n9 == [20] * 4, f"S9 «Lo sponsor» a stagione finita: giusti {n9} su 20"); await ctx.close()
         # ---- S5
         ctx, q = await pagina()
         await q.evaluate("() => __seed(77)"); await q.evaluate(STAG, ["zon", 0]); await q.evaluate("() => { const D = spDati(), o = D.offerte[0]; D.c = { ...o, durata: 2, esiti: [] }; D.offerte = []; }")
@@ -182,6 +206,6 @@ async def main():
         await b.close()
     print("casi per parte:", casi)
     if fail: print(f"ESITO: FALLITO ({len(fail)})"); sys.exit(1)
-    if any(casi.get(k, 0) == 0 for k in ("S1", "S2", "S3", "S4", "S5", "S7")): print("ESITO: NON VALIDA (una parte senza casi)"); sys.exit(1)
+    if any(casi.get(k, 0) == 0 for k in ("S1", "S2", "S3", "S4", "S5", "S7", "S9")): print("ESITO: NON VALIDA (una parte senza casi)"); sys.exit(1)
     print("ESITO: OK"); sys.exit(0)
 asyncio.run(main())

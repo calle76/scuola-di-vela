@@ -155,10 +155,21 @@ async def main():
         await esame(pg, ferma=5)
         chk("E6", await pg.evaluate(f"localStorage.getItem('{CAR}')") == prima and await pg.is_enabled("#goEsame"), "E6: esame lasciato a metà, niente salvato")
         chk("E6", not errs, f"E6: errori {errs}"); await ctx.close()
+
+        # ---- E7 (1.4.95, dalla revisione separata della 1.4.94): esame superato con «Deriva» già scelta (nel gioco libero): chiuso l'attestato, col pulsante o con Esc, si apre il benvenuto con le prime
+        #      due offerte; con «La scuola» scelta no. Come un giocatore, senza #collaudo
+        for liv, come, att in (("deriva", "pulsante", True), ("deriva", "Esc", True), ("scuola", "pulsante", False)):
+            ctx, pg, errs = await pagina(b); await pg.evaluate("([d, l]) => { localStorage.setItem('scuolaVelaCarriera.v1', d); localStorage.setItem('scuolaVelaLivello', l); }", [json.dumps(carriera(esame={"superato": True, "voto": 17, "n": 20, "ripasso": []})), liv])
+            await pg.reload(); await pg.wait_for_timeout(300); a = await aperto(pg, "attest"); prima = await aperto(pg, "derivaDlg")
+            if come == "Esc": await pg.keyboard.press("Escape")
+            else: await pg.click("#atClose")
+            await pg.wait_for_timeout(200); ben = await aperto(pg, "derivaDlg"); off = len(((await salvato(pg)).get("sponsor") or {}).get("offerte") or [])
+            chk("E7", a and not prima and not await aperto(pg, "attest") and ben == att and off == (2 if att else 0) and not errs, f"E7 {liv} già scelta, attestato chiuso ({come}): attestato {a}, benvenuto prima {prima}, dopo {ben}, offerte {off}, errori {errs}")
+            print(f"E7 {liv}, {come}: attestato {a}, benvenuto {ben}, offerte {off}", flush=True); await ctx.close()
         await b.close()
     print("casi per parte:", casi)
     if fail: print("ESITO: FALLITO"); sys.exit(1)
-    if any(casi.get(k, 0) == 0 for k in ("E1", "E2", "E3", "E4", "E5", "E6", "spazio")): print("ESITO: NON VALIDA (una parte senza casi)"); sys.exit(1)
+    if any(casi.get(k, 0) == 0 for k in ("E1", "E2", "E3", "E4", "E5", "E6", "E7", "spazio")): print("ESITO: NON VALIDA (una parte senza casi)"); sys.exit(1)
     if not metro.tutti(car): print("MISURA DELLO SPAZIO NON VALIDA: mancano i caratteri veri (Barlow, Source Serif); il resto è OK."); print("ESITO: NON VALIDA"); sys.exit(1)
     print("ESITO: OK"); sys.exit(0)
 asyncio.run(main())

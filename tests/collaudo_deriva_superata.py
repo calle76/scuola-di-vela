@@ -77,6 +77,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as td:
             ctx, pg = pagina(root, q, "carriera", {k: v for k, v in BREV.items() if k != "dvBenvenuto"}); pg.evaluate("s => { __seed(s); openBenvenuto(); }", 7)
             d = pg.evaluate("() => { const r = $('derivaDlg').getBoundingClientRect(), e = document.documentElement; return [r.top >= 0 && r.bottom <= innerHeight, Math.max(0, e.scrollHeight - innerHeight), $('derivaDlg').scrollHeight - $('derivaDlg').clientHeight]; }"); t.append(pg.inner_text("#dvBody").split("\n")); ctx.close()
             if root == ROOT: chk("S2", d[0] and d[1] == 0 and d[2] <= 0, f"S2 benvenuto {q or 'pubblico'} a 1360x650: dentro {d[0]}, eccesso {d[1]} e {d[2]} px")
+        if q: t[1] = [x.replace("circuito nazionale:", "circuito:") for x in t[1]]   # 1.4.95: nella prova la stagione è una sola anche nel nome
         tolte = [x for x in t[1] if DICE.search(x)]; resto = [x for x in t[1] if not DICE.search(x)]
         chk("S2", len(tolte) == 1 and [x for x in t[0] if x.strip()] == [x for x in resto if x.strip()] and len(t[0]) > 5 and "sponsor" in " ".join(t[0]) or q and len(tolte) == 1 and [x for x in t[0] if x.strip()] == [x for x in resto if x.strip()], f"S2 benvenuto {q or 'pubblico'}: {len([x for x in t[0] if x.strip()])} righe, tolta solo «{(tolte or ['niente'])[0][:60]}…»")
     # le prime offerte: il vecchio segno «deriva» di un salvataggio non le ferma più; chi ha già il diritto al nazionale o una stagione aperta non le riceve, come prima

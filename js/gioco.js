@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.4.94"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.4.95"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -313,7 +313,7 @@
     $("dvBody").innerHTML = `<div class="qz-top"><h2 id="dvTitle">Benvenuto in Deriva</h2></div>
       <div class="dv-coach"><img src="img/coach-serio.jpg" alt="Il Coach" width="64" height="64"><p>Sono il Coach: ti seguo in questo livello. Si gareggia con la stessa barca della Scuola.</p></div>
       <ul><li>Cinque lezioni nuove (21-25): regole in regata, partenza, layline.</li><li>Regate contro il computer e il torneo di quattro regate, lunghe circa dieci minuti.</li>
-        <li>${diaSi() ? "La stagione del circuito nazionale: quattro tappe da due regate, poi la finale dei primi 6." : "La stagione del circuito: quattro tappe, zonale e poi nazionale."}</li><li>Dopo ogni regata la moviola: la rotta ottimale e i miei commenti.</li></ul>
+        <li>${diaSi() ? "La stagione del circuito: quattro tappe da due regate, poi la finale dei primi 6." : "La stagione del circuito: quattro tappe, zonale e poi nazionale."}</li><li>Dopo ogni regata la moviola: la rotta ottimale e i miei commenti.</li></ul>
       ${offri ? `<p><b>Due sponsor</b> ti fanno un'offerta: la trovi in «Lo sponsor», dal riquadro del torneo. Scegline una prima di iniziare la stagione.</p>` : ""}
       <div class="row"><button class="primary" id="dvClose">Chiudi</button></div>`;
     $("dvClose").onclick = () => $("derivaDlg").close();
@@ -456,7 +456,7 @@
     if ($("goAllF")) $("goAllF").onclick = () => allApri(true); /* F2.2 */
     if ($("goEsame")) $("goEsame").onclick = openEsame;
     if ($("goAttest")) $("goAttest").onclick = openAttest;
-    if (nuovo) openAttest(); else if (modo === "carriera" && LV === "deriva" && !progress.dvBenvenuto && !benvSkip) openBenvenuto(); // 1.3.23 (voce 64)
+    if (nuovo){ openAttest(); $("attest").addEventListener("close", () => showMenu(), { once: true }); /* 1.4.95: con Deriva già scelta, chiuso l'attestato si apre il benvenuto */ } else if (modo === "carriera" && LV === "deriva" && !progress.dvBenvenuto && !benvSkip) openBenvenuto(); // 1.3.23 (voce 64)
     if ($("carSalva")){ let cosa = null; const inp = $("carIn"); // 1.3.23 (voci 54 e 64): carriera e attestato in un file
       $("carSalva").onclick = () => scaricaFile("carriera-" + oggi().replace(/-/g, "") + ".json", carFile());
       $("carCarica").onclick = () => { cosa = "carriera"; inp.value = ""; inp.click(); };

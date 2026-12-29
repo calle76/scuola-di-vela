@@ -6,6 +6,24 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.95 — Nella prova la stagione è una sola, anche nei nomi (29 dicembre 2026)
+
+Ale: «Non esiste più zonale e nazionale. È solo una stagione unica.» Nella versione pubblica i due circuiti restano fino alla stagione a 24 barche (voce 221; Ale: «Ok aspettiamo»).
+
+- **Nella prova, in carriera,** «zonale» e «nazionale» non si leggono più: la stagione si chiama «Il circuito», come il pulsante che la apre. Cambiano il titolo, il benvenuto, la tappa, la finale, le coppe, l'allenamento e la storia di due rivali. Vale anche per una stagione cominciata prima, nella pubblica o nella prova vecchia: finisce con le sue regole, ma senza quei nomi. Le regole e le regate sono quelle di prima.
+- **Le coppe dello zonale** vinte nella versione pubblica, nella prova si chiamano «Coppa del vecchio circuito».
+- **«Lo sponsor»** (versione pubblica): un contratto firmato a stagione finita era già giudicato su quella stagione, con gli obiettivi «raggiunti» prima di correre. Adesso restano da fare. E finita la prima di due stagioni scrive «finita la 1ª», non più «questa è la 2ª».
+- **Il benvenuto in Deriva** si apre anche a chi supera l'esame con «Deriva» già scelta nel gioco libero. Prima poteva cominciare la stagione senza vedere le offerte degli sponsor.
+
+I due difetti dello sponsor e quello del benvenuto c'erano da prima: due li ha trovati la revisione separata della 1.4.94, il contratto l'ha visto Claude correggendo la stessa riga. Correggendolo Claude ne aveva fatto uno nuovo: con la finale ancora da correre lo sponsor non diceva più com'era andata la stagione. L'ha trovato la revisione separata di questa versione, prima di pubblicare.
+
+**Prove.**
+- La prova nuova (K9 di `collaudo_inverno.py`) apre le finestre della prova in carriera, pulsante per pulsante: 136 finestre, frasi coi due nomi 0 (nella 1.4.94 24), gli altri testi uguali 136 su 136, in Chromium e Firefox. «Lo sponsor» a stagione finita: giusto 20 volte su 20 in quattro momenti, e con la finale ancora da correre 10 su 10, 9 su 9, 9 su 9. Benvenuto dopo l'attestato: 3 su 3.
+- **Su GitHub** 34 collaudi legati alla modifica in ognuno dei due browser: 30 verdi e 4 rossi, nessuno per un difetto del gioco. Tre (`collaudo_deriva_superata.py` corto e lungo, `collaudo_fine_regata.py`) cercavano ancora i nomi vecchi: aggiornati e rilanciati, verdi. Il quarto era K9: testi uguali 127 su 136 in Chromium e 114 su 136 in Firefox, perché fra un passo e l'altro la pagina consuma numeri a caso, di più su un computer lento, e cambiavano i rivali sorteggiati. Adesso il seme si rimette in ogni passo. Con un disturbo messo apposta la prova di prima cade (83 su 136), la nuova no, nei due browser. **Quest'ultima correzione della prova non è stata rilanciata su GitHub:** la vede il giro della notte.
+- Versioni rotte apposta: prese 10 su 10 di questa versione e 16 su 16 della 1.4.93 e 1.4.94 nei due browser; la versione neutra resta verde. Controlli veloci 8 su 8. Mappa delle manovre uguale.
+- Revisione separata: 320 finestre di 24 carriere contro la 1.4.94, cambiano solo i punti voluti e il difetto dello sponsor, poi corretto; salvataggi e numeri a caso identici.
+- **Non provato:** la stampa vera, una stagione intera navigata, i salvataggi veri di Ale e Lucio. Resta un caso raro: una finestra di fine tappa salvata prima di questa versione e non ancora vista mostra una volta il nome vecchio della coppa.
+
 ## 1.4.94 — «Deriva superata» tolta (29 dicembre 2026)
 
 Via di Ale («Si»), nella versione pubblica e nella prova. La decisione era del 14 dicembre («è un meccanismo superato»): Claude non l'aveva eseguita.
