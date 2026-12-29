@@ -26,6 +26,8 @@
 9. **Niente aiuti a un rivale in cambio di un favore.** Un premio meritato non costa.
 10. Barca, vento e giuria non cambiano mai per una scelta.
 11. **Chi ha qualcosa in sospeso con te non sparisce** (Ale, 29 dicembre): non smette finché la cosa non si è chiusa. Se corre su un'altra barca, si aspetta che vi ritroviate. Se non può più succedere, il gioco tace. Vale anche per i circoli: se hai cambiato circolo, la cosa aspetta che ci torni.
+12. **In acqua nessuno ce l'ha con te** (Ale, 23 novembre e di nuovo 29 dicembre): correre contro qualcuno per vendetta non è leale. Chi se la lega al dito lo fa a terra, e in regata corre come sempre.
+13. **Per le storie nuove, niente «qualcuno ti offre una barca»** (Ale, 29 dicembre): è già coperto. Serve un altro tipo di conseguenza.
 
 ## 2. Quando arriva ogni cosa
 
@@ -158,7 +160,7 @@ Una cosa piccola ripetuta diventa grande: un contatto si dimentica, tre con la s
 - ⚪ Coach, campo e sfida possono tornare; alcune storie nascono solo per chi ha già un passato (proposte di Claude).
 - ⚪ Le storie si legano alla barca e al momento (inizio, metà, fine stagione, inverno), non al numero della stagione (proposta di Claude).
 
-**Le dichiarazioni ai giornalisti** ⚪ (idea di Ale, 29 dicembre): prima i giornali locali, poi quelli più importanti. Proposta di Claude: Deriva giornale locale, Fiocco rivista di vela, terza barca televisione; parli o stai zitto, e quella frase può tornare fuori. La promessa pubblica (27) sarebbe la prima della serie.
+**Le dichiarazioni ai giornalisti** ⚪ (idea di Ale, 29 dicembre): prima i giornali locali, poi quelli più importanti. Proposta di Claude: Deriva giornale locale, Fiocco rivista di vela, terza barca televisione; parli o stai zitto, e quella frase può tornare fuori (mai con un rivale che in acqua ce l'ha con te). La promessa pubblica (27) sarebbe la prima della serie.
 
 **Da parte** (Ale, 29 dicembre): la regata con barche diverse insieme; le squadre miste.
 
@@ -180,4 +182,5 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 7. ~~Quasi un seguito su dieci parla di chi non c'è più.~~ **Deciso il 29 dicembre: regola 11 del §1.** Nello strumento i casi passano da 9 su 100 a zero. Nel gioco si applica quando arriva la prima scelta di questo tipo: oggi non ce ne sono.
 8. **Coach, campo e sfida sono 40-52 proposte su 100** e si ripetono; sul Gennaker le storie sono poche. Senza ripeterle, la terza carriera ne ha 2-3 invece di una decina: ne servono circa quindici nuove per il Fiocco e la terza barca (`ESITO.md`).
 9. **Il no non ha mai un seguito in 13 scelte su 34,** contro la regola 4. Il titolo e la stagione nera non ne hanno nemmeno col sì.
+9 bis. **Tre scelte vanno contro la regola 12** (errore di Claude): le lamentele, il testimone e il rivale dei contatti fanno marcare il giocatore per rancore. Da riscrivere, nell'elenco e nello strumento; nel gioco oggi il rivale dei contatti lascia solo una frase.
 10. **Non c'è motivo di dire no** a ~~beneficenza~~ (dal 29 dicembre si può fare brutta figura), ~~lamentele~~ (uno dei tuoi può prenderla male), vai o resta, barca nuova, contatti; **né di dire sì** a doppio o niente (riesce 10 volte su 100), al matrimonio e a «per un punto».
