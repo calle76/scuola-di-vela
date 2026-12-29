@@ -10,8 +10,8 @@
   const NUO = "Davide Lunardi"; /* gia' nella flotta: «ex canottiere, alla vela da poco» */
   const NUO_CIR = { "Andrea Tosi": 0, "Valentina Sartori": 0, "Giorgio Pellegrini": 1, "Chiara Benedetti": 1, "Luca Ravasi": 1, "Stefano Valli": 1, "Federica Marchi": 2, "Anna Corradini": 2, "Alice Barbieri": 2, "Riccardo Bassi": 2 }; /* tre circoli da quattro, i primi tre nomi di TP_CIR; chi non e' qui corre per il Faro Vecchio, come te */
   /* ipotesi nostre. In acqua: parte NUO_VANT m dietro; oltre NUO_D m per NUO_PERSO s ti ha perso (misurati: sperimentale/voce-224/misura_nuovo.py); punta a dove eri NUO_SCIA s prima; a meno di
-     NUO_DIETRO m rallenta. L'anno dopo: OK quanto spesso cresce chi ti ha seguito, MOLO_SI quanto spesso allora se lo prende il Molo, MOLO quanto spesso lo prende negli altri casi */
-  const NUO_VANT = 15, NUO_PERSO = 10, NUO_SCIA = 5, NUO_DIETRO = 10, NUO_OK = 0.85, NUO_MOLO_SI = 0.2, NUO_MOLO = 0.5; let NUO_D = 45;
+     NUO_DIETRO m rallenta. Quanto spesso cresce, e per chi: scheda «nuovo» di js/avvenimenti.js */
+  const NUO_VANT = 15, NUO_PERSO = 10, NUO_SCIA = 5, NUO_DIETRO = 10; let NUO_D = 45;
   const nuoDi = () => (diaSi() && progress.diario && progress.diario.nuo) || null;
   const nuoCir = id => id === NUO && (nuoDi() || {}).es === "molo" ? 1 : NUO_CIR[id] || 0;
   const nuoForte = () => { const N = nuoDi(); return !!N && (N.es === "cresce" || N.es === "molo"); };
@@ -36,7 +36,8 @@
   // ---- il caso: si sorteggia una volta sola ----
   function nuoDecidi(){ /* a stagione finita, o lasciata */
     const N = nuoDi(), S = progress.stagione; if (!N || N.sc === undefined || N.sc && N.u === undefined || N.es || S && !S.fine || finAttesa()) return;
-    if (N.u) N.es = Math.random() < NUO_OK ? (Math.random() < NUO_MOLO_SI ? "molo" : "cresce") : "resta"; else N.es = Math.random() < NUO_MOLO ? "molo" : "resta";
+    const k = N.u ? "siOk" : N.sc ? "siKo" : "no", a = N.u && !AVV.tira("nuovo", k, "impara") ? null : AVV.tira("nuovo", k, "circolo"); /* js/avvenimenti.js */
+    N.es = !a ? "resta" : a.fa === "cresceMolo" ? "molo" : "cresce";
     if (N.u && N.es === "molo") N.m = 1;
     if (nuoForte()){ rivaleTr(NUO); progress.rivali[NUO].tr = [0, 0]; }
     saveProgress();

@@ -18,6 +18,7 @@ const RADICE = process.env.RADICE ? path.resolve(process.env.RADICE) : QUI;
 // nascosta e tocchi (li impostano solo i collaudi; il gioco li legge come facoltativi), webkitAudioContext (browser vecchi)
 const NOTI_OK_B = new Set(["forti", "rq", "nascosta", "tocchi", "webkitAudioContext"]);
 const NOTI_OK_C = new Set(["__sv", "m218"]); // m218 (js/fantasmi.js): lo legge sperimentale/voce-218/misura_218.py, che qui non si guarda
+const ELENCO = "js/avvenimenti.js"; // 1.4.99: l'elenco degli avvenimenti; metà delle proprietà di x le scrive o le legge lo strumento (sperimentale/trama/carriere.js), che qui non si guarda: per B e C le righe di quel file non si segnalano (limite: i nomi scritti lì valgono come scritti anche per gli altri file). I nomi inesistenti (A) sì
 
 const html = fs.readFileSync(path.join(RADICE, "index.html"), "utf8");
 const tutti = [...html.matchAll(/<script src="(js\/[^"]+)"><\/script>/g)].map(m => m[1]);
@@ -59,12 +60,12 @@ for (const f of files) {
 }
 for (const m of html.matchAll(/data-([a-z-]+)/g)) scritti.add(m[1].replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
 const raggruppa = coppie => { const o = {}; for (const [k, d] of coppie) (o[k] = o[k] || []).push(d); return Object.entries(o).sort().map(([k, v]) => k + "  (" + v.length + ")  " + v.slice(0, 4).join(" ")); };
-const errB = raggruppa(letti.filter(([k]) => !scritti.has(k) && !noti.has(k) && !NOTI_OK_B.has(k)));
+const errB = raggruppa(letti.filter(([k]) => !scritti.has(k) && !noti.has(k) && !NOTI_OK_B.has(k)).filter(([, d]) => !d.startsWith(ELENCO)));
 const lettiTutti = new Set(letti.map(x => x[0]));
 const testiTests = (function leggi(d) { let t = ""; for (const e of fs.readdirSync(d, { withFileTypes: true })) { const q = path.join(d, e.name);
   if (e.isDirectory()) t += leggi(q); else if (/\.(py|js|sh)$/.test(e.name)) t += fs.readFileSync(q, "utf8"); } return t; })(path.join(QUI, "tests"));
 for (const m of testiTests.matchAll(/[A-Za-z_$][\w$]*/g)) lettiTutti.add(m[0]);
-const errC = raggruppa(assegnati.filter(([k]) => !lettiTutti.has(k) && !noti.has(k) && !NOTI_OK_C.has(k)));
+const errC = raggruppa(assegnati.filter(([k]) => !lettiTutti.has(k) && !noti.has(k) && !NOTI_OK_C.has(k)).filter(([, d]) => !d.startsWith(ELENCO)));
 
 // il metro deve aver misurato davvero: se le letture sono poche, il controllo non sta guardando il gioco
 console.log("TypeScript " + ts.version + "; file: " + tutti.length + "; letture di proprietà: " + letti.length + "; assegnazioni: " + assegnati.length + "; nomi scritti: " + scritti.size);

@@ -6,6 +6,15 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.4.99 — Un elenco solo per le scelte della carriera (29 dicembre 2026)
+
+Voce 226, passo 2. **Chi gioca non nota niente:** stesse scelte, stesse frasi, stesse probabilità.
+
+- **Le regole della storia stavano in due posti,** nel gioco e, ricopiate a mano, nello strumento che gioca centinaia di carriere. Adesso stanno solo in `js/avvenimenti.js`: lo leggono il gioco, lo strumento (`sperimentale/trama/`) e la mappa.
+- **Dall'elenco il gioco prende** quanto spesso succede ogni cosa e, d'inverno, quali storie possono nascere e con chi. **Restano nel gioco** finestre, frasi, regate e il momento in cui la scelta compare.
+- **Verificato contro la 1.4.98:** stessi semi, 2200 persone, 3000 stagioni e 8000 tappe di prova: salvataggi e finestre identici in 33.067 passi su 33.067. Tre copie con una regola cambiata apposta: scoperte tutte e tre.
+- **Aggiunte all'elenco due scelte che mancavano:** la regata dei migliori e la storia d'inverno «per un punto».
+
 ## 1.4.98 — La regata dei migliori nella stagione (29 dicembre 2026)
 
 Voce 224. **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente. Sta in `js/nuovo.js`.
@@ -1146,7 +1155,7 @@ Ale: «pubblica la possibilità di fare regate di allenamento sia deriva che fio
 
 ## Sperimentale
 
-- **29 dicembre 2026, la mappa degli avvenimenti (voce 226, `sperimentale/trama/`):** un elenco delle 32 scelte della carriera, uno strumento che gioca 2700 carriere senza barche e una pagina che si disegna dallo stesso elenco. Il gioco non è toccato. Cosa non torna nella trama: `ESITO.md`.
+- **29 dicembre 2026, la mappa degli avvenimenti (voce 226, `sperimentale/trama/`):** un elenco delle 32 scelte della carriera, uno strumento che gioca 2700 carriere senza barche e una pagina che si disegna dallo stesso elenco. Il gioco non è toccato. Cosa non torna nella trama: `ESITO.md`. **Dalla 1.4.99** l'elenco sta in `js/avvenimenti.js` e lo legge anche il gioco; `confronto.py` gioca le stagioni nel gioco vero, comandato da un programma.
 
 Prove che **non sono versioni del gioco**: vivono in `sperimentale/` e non toccano `index.html`. Verificato a ogni passo che, per una barca a una vela sola, polare, virate e raffiche restino identiche a quelle del gioco.
 

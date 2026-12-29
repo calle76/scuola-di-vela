@@ -31,10 +31,9 @@
   const ivnChiusa = S => !!(diaSi() && S && S.corta && S.fine && !finAttesa());
   function ivnRiga(S){ /* la riga di questo inverno; la prima volta la scrive */
     const I = ivnRighe(), u = I[I.length - 1]; if (u && u.s === S.dia) return u;
-    const f = ivnFin(S), nomi = [...new Set(ivnRegate(S.dia).flatMap(x => (x.c || []).map(c => c[0])))], storie = [];
-    if (nomi.length){ const r = nomi.map((nome, k) => ({ nome, k, n: ivnContatti(S.dia, nome) })).sort((a, b) => b.n - a.n || b.k - a.k)[0]; storie.push({ st: 3, r: r.nome, n: r.n }); }
-    if (f && !f.z && (f.p === 2 || f.p === 3)) storie.push({ st: 15, r: f.v, p: f.p, x: f.x });
-    const buone = storie.filter(x => !u || x.st !== u.st); /* mai la stessa storia due inverni di fila */
+    const f = ivnFin(S), toccati = ivnRegate(S.dia).flatMap(x => (x.c || []).flatMap(c => Array(c[1].length).fill(c[0]))); /* un nome per ogni contatto */
+    const dati = { 3: r => ({ st: 3, r, n: ivnContatti(S.dia, r) }), 15: () => ({ st: 15, r: f.v, p: f.p, x: f.x }) };
+    const buone = AVV.nati("i", { contatti: toccati, qui: () => true, fin: f && !f.z ? f.p : 0 }, u && u.st).map(([s, chi]) => dati[s.g](chi)); /* quali storie possono nascere lo dice js/avvenimenti.js; mai la stessa due inverni di fila */
     const q = Object.assign({ s: S.dia, d: oggi(), rp: ivnPenali(S.dia)[0], rn: ivnPenali(S.dia)[1] }, buone.length ? buone[Math.floor(Math.random() * buone.length)] : { st: 0 });
     I.push(q); saveProgress(); return q;
   }

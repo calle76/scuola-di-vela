@@ -1,10 +1,11 @@
 'use strict';
-/* Tre carriere da quattro stagioni con le regole di docs/TRAMA.md, senza barche. Criteri scritti prima in README.md; le scelte stanno in avvenimenti.js, lo stesso elenco della mappa.
+/* Tre carriere da quattro stagioni con le regole di docs/TRAMA.md, senza barche. Criteri scritti prima in README.md; le scelte stanno in js/avvenimenti.js, lo stesso elenco del gioco e della mappa.
    Uso: node carriere.js primo ultimo ['{"pAvv":0.4}']   oppure   node carriere.js --racconta seme scarso|medio|forte si|no|caso ['{...}'] */
-const { SCHEDE: S, EFFETTI, esiti } = require('./avvenimenti.js'), A = process.argv.slice(2), RAC = A[0] === '--racconta';
+const { SCHEDE: S, EFFETTI, CONDIZIONI, giro } = require('./elenco.js'), A = process.argv.slice(2), RAC = A[0] === '--racconta';
 /* pCoach, pAvv: probabilita' che in un momento arrivi il Coach o un avvenimento; pausa: dopo un avvenimento, probabilita' che il momento dopo sia vuoto; tace: 1 = un seguito su chi non c'e' piu' non si dice;
-   resta: 1 = chi ha un seguito in sospeso con te non smette; aspetta: 1 = il seguito di chi corre altrove arriva quando lo rincontri; torna: probabilita' che una storia gia' vista in una carriera prima possa tornare (Coach, campo e sfida sempre) */
-const CFG = { pCoach: 0.2, pAvv: 0.5, pausa: 0.35, tace: 0, resta: 0, aspetta: 0, torna: 1, ...JSON.parse(A[RAC ? 4 : 2] || '{}') };
+   resta: 1 = chi ha un seguito in sospeso con te non smette; aspetta: 1 = il seguito di chi corre altrove arriva quando lo rincontri; torna: probabilita' che una storia gia' vista in una carriera prima possa tornare (Coach, campo, sfida e regata dei migliori sempre);
+   solo: 1 = soltanto quello che nel gioco c'e' gia' */
+const CFG = { pCoach: 0.2, pAvv: 0.5, pausa: 0.35, tace: 0, resta: 0, aspetta: 0, torna: 1, solo: 0, ...JSON.parse(A[RAC ? 4 : 2] || '{}') };
 const BARCHE = ['Deriva', 'Fiocco', 'Gennaker'], CIRC = ['Faro Vecchio', 'Molo Lungo', 'Punta Serena', 'Secca', 'Due Gabbiani', 'Cala Bigia'], TAL = { scarso: 32, medio: 42, forte: 54 };
 const INIZ = 'ABCDEFGILMNOPRSTV', COGN = 'Alberti Bruni Conti Donati Esposito Ferri Galli Leoni Marini Neri Orlandi Pini Riva Sala Testa Valle Zanetti Costa Longo Rossetti'.split(' '); /* inventati; 340 diversi prima di ripetersi */
 function rng(...p) { let h = 2166136261; for (const x of p) { h ^= x + 0x9e3779b9; h = Math.imul(h, 16777619); h ^= h >>> 13; } let a = h;
@@ -27,31 +28,33 @@ function persona(seme, tipo, modo) {
     if (male && CFG.tace) { log.push({ c: x.c, y: x.y, tipo: 'taciuto', da: e.da }); return; }
     x.da = e.da.k; x.daCirc = e.da.circ; if (e.fa) e.fa(); e.da.segni.push(e.bene); log.push({ c: x.c, y: x.y, tappa: x.tappa, tipo: 'seguito', da: e.da, bene: e.bene, testo: e.chi ? e.testo.replace('@', e.chi.nome) : e.testo, male: male ? dove : '', dopo: anno - e.da.anno, salto: x.c - e.da.c }); }
   for (let c = 0; c < 3; c++) {
-    const C = { sts: [], ids: new Set() }, inCarr = {}, blocco = new Set(Object.keys(S).filter(id => viste[id] && !['campo', 'sfida'].includes(id) && r() >= CFG.torna)); carriere.push(C); let k = c ? Math.max(0, alta - (affid < 60 ? 1 : 0)) : 0;
+    let ultInv = ''; const C = { sts: [], ids: new Set() }, inCarr = {}, blocco = new Set(Object.keys(S).filter(id => viste[id] && !['campo', 'sfida'].includes(id) && r() >= CFG.torna)); carriere.push(C); let k = c ? Math.max(0, alta - (affid < 60 ? 1 : 0)) : 0;
     x.circ = 0; x.comp = k ? nuovo(k, -1) : null; if (c) W.forEach(F => F.forEach(p => { p.n = 0; p.f += r.g(1.5, 3); })); /* i rivali crescono fra una carriera e l'altra */
     for (let y = 0; y < 4; y++, anno++) {
       Object.assign(x, { c, y, k, tappa: 0, contatti: [], media: 12, pos: 12, su: 0, posto: null, bonus: 0, salta: 0, sq: 0, exPos: 0, fuoriMig: 0, pend: {}, ultimo: 99, marcato: 0, imparato: 0, sale: 0, invito: -1, rinnovo: 0, nuovoComp: null, fin: 0, ora: null });
-      const subito = [], fatte = new Set(); let prop = 0, ultima = '', mio = 0; const posti = [], pts = Array(23).fill(0);
+      const subito = [], fatte = new Set(), aFine = []; let prop = 0, ultima = '', mio = 0; const posti = [], pts = Array(23).fill(0);
       x.forza = () => TAL[tipo] + 12 * (1 - Math.exp(-(E[k] + 0.4 * (E[0] + E[1] + E[2] - E[k])) / 20)) + (x.comp ? (x.comp.f - 44) * 0.15 : 0) - (x.marcato ? 1.5 : 0);
       x.prova = kk => { const f = x.forza() - (kk > k ? 4 : 0); x.exPos = 1 + [0, 1, 2, 3, 4].filter(() => r.g(46, 9) > r.g(f, 8)).length; return x.exPos; };
       x.poi = (q, bene, testo, chi, fa) => { const e = { bene, testo, chi, fa, comp: !!chi && chi === x.comp, da: x.ora, quando: anno + (q === 0 ? 0 : q === 1 ? 1 : 1 + Math.floor(r() * 6)) }; e.da.seguiti++; (q ? attesa : subito).push(e); };
       const svuota = () => subito.splice(0).forEach(consegna);
       /* quello che ne viene: esce dall'elenco, coi dadi della persona */
-      const emetti = (o, chi, chiave) => { const c = chi && chi.circ; o.chiave = chiave; o.alt = esiti(S[o.id][chiave], x, r); x.ora = o; o.alt.forEach(a => { if (a.q !== 'zitto') x.poi(a.q, a.b, a.t, a.t.includes('@') ? chi : null, a.fa && (() => EFFETTI[a.fa][1](x, chi, a.v === 'suo' ? c : a.v))); }); };
+      const manda = (o, chi, L) => { const c = chi && chi.circ; o.alt = (o.alt || []).concat(L); L = L.filter(a => !a.solo || CONDIZIONI[a.solo][1](x)); o.detti = (o.detti || []).concat(L); x.ora = o; L.forEach(a => { if (a.q !== 'zitto') x.poi(a.q, a.b, a.t, a.t.includes('@') ? chi : null, a.fa && (() => EFFETTI[a.fa][1](x, chi, a.v === 'suo' ? c : a.v))); }); };
+      const emetti = (o, chi, chiave) => { const dopo = []; o.chiave = chiave; manda(o, chi, giro(S[o.id][chiave], x, r, CFG.solo, dopo)); if (dopo.length) aFine.push(() => { o.caso = (x.posTappa <= 10 ? 'a' : 'b') + (x.netta ? 1 : 0); manda(o, chi, giro(dopo, x, r, CFG.solo)); }); }; /* i tiri di fine tappa aspettano la classifica, come nel gioco */
       const saputo = quando => { const z = x.pend[quando]; if (!z) return; delete x.pend[quando]; emetti(z[0], z[1], S[z[0].id].prova.ok(x, z[1]) ? 'siOk' : 'siKo'); svuota(); };
       const proponi = (id, chi) => { const si = modo === 'si' || modo !== 'no' && risp() < 0.5, sc = S[id], o = { c, y, k, circ: x.circ, tappa: x.tappa, tipo: 'prop', id, chi: chi && chi.nome, si, seguiti: 0, segni: [], anno, gia: c > 0 && carriere[c - 1].ids.has(id) };
-        log.push(o); x.ora = o; inCarr[id] = (inCarr[id] || 0) + 1; viste[id] = (viste[id] || 0) + 1; fatte.add(id); C.ids.add(id); prop++; ultima = id === 'coach' ? 'coach' : 'avv'; const f = si ? sc.fatto : sc.fattoNo; if (f) EFFETTI[f[0]][1](x, chi, f[1]); if (!si) emetti(o, chi, 'no'); else if (!sc.prova) emetti(o, chi, 'si'); else if (sc.prova.quando) x.pend[sc.prova.quando] = [o, chi]; else emetti(o, chi, sc.prova.ok(x, chi) ? 'siOk' : 'siKo'); };
+        log.push(o); x.ora = o; inCarr[id] = (inCarr[id] || 0) + 1; viste[id] = (viste[id] || 0) + 1; fatte.add(id); C.ids.add(id); prop++; ultima = id === 'coach' ? 'coach' : 'avv'; const f = si ? sc.fatto : sc.fattoNo; if (f) EFFETTI[f[0]][1](x, chi, f[1]); if (si && sc.prepara) sc.prepara(x); if (!si) emetti(o, chi, 'no'); else if (!sc.prova) emetti(o, chi, 'si'); else if (sc.prova.quando) x.pend[sc.prova.quando] = [o, chi]; else emetti(o, chi, sc.prova.ok(x, chi) ? 'siOk' : 'siKo'); };
       const momento = m => { /* al massimo una proposta, mai il Coach due volte di fila; fra quelle possibili, prima le meno viste */
+        const puo = id => id !== 'coach' && !(CFG.solo && S[id].stato !== 'gioco') && !(S[id].nonDiFila && id === ultInv) && S[id].m === m && S[id].k.includes(k) && !fatte.has(id) && (inCarr[id] || 0) < (S[id].una || 99) && !(S[id].vita && viste[id]) && !blocco.has(id); for (const id of Object.keys(S)) if (S[id].prima && puo(id)) { const chi = S[id].se(x); if (chi) return proponi(id, chi); } /* questa arriva appena puo', come nel gioco */
         const u = r(), pausa = ultima === 'avv' && r() < CFG.pausa; if (m !== 'i') { if (m === 't' && u < CFG.pCoach && ultima !== 'coach' && !fatte.has('coach')) return proponi('coach', true); if (u > CFG.pCoach + CFG.pAvv || pausa){ ultima = ''; return; } }
-        const L = Object.keys(S).filter(id => id !== 'coach' && S[id].m === m && S[id].k.includes(k) && !fatte.has(id) && (inCarr[id] || 0) < (S[id].una || 99) && !(S[id].vita && viste[id]) && !blocco.has(id)).map(id => [id, S[id].se(x)]).filter(z => z[1] && !(S[z[0]].rara && r() > S[z[0]].rara));
-        if (!L.length) { ultima = ''; return; } const min = Math.min(...L.map(z => viste[z[0]] || 0)), sc = L.find(z => S[z[0]].prima) || r.uno(L.filter(z => (viste[z[0]] || 0) === min)); proponi(sc[0], sc[1]); };
+        const L = Object.keys(S).filter(puo).map(id => [id, S[id].se(x)]).filter(z => z[1] && !(S[z[0]].rara && r() > S[z[0]].rara));
+        if (m === 'i') ultInv = ''; if (!L.length) { ultima = ''; return; } const min = Math.min(...L.map(z => viste[z[0]] || 0)), sc = r.uno(L.filter(z => (viste[z[0]] || 0) === min)); if (m === 'i') ultInv = sc[0]; proponi(sc[0], sc[1]); };
       for (let i = attesa.length - 1; i >= 0; i--) if (attesa[i].quando <= anno && !(CFG.aspetta && attesa[i].chi && !attesa[i].comp && cerca(attesa[i].chi) === 'altrove' && !/salito/.test(attesa[i].testo))) consegna(attesa.splice(i, 1)[0]);
-      for (let t = 0; t < 4 && !x.sale; t++) { x.tappa = t; x.salta = 0; momento('t');
+      for (let t = 0; t < 4 && !x.sale; t++) { x.tappa = t; x.salta = 0; const prima = pts.slice(); let mioT = 0; momento('t');
         for (let g = 0; g < 2; g++) { if (g) momento('f'); svuota(); const L = W[k].map((p, i) => [r.g(p.f, 9), i]); L.push([x.salta && !g ? -999 : r.g(x.forza() + x.bonus, 8), -1]); x.bonus = 0;
-          L.sort((a, b) => b[0] - a[0]).forEach((z, p) => { if (z[1] < 0) { mio += p + 1; posti.push(p + 1); } else pts[z[1]] += p + 1; }); if (r() < 0.17) x.contatti.push(r.uno(W[k]));
+          L.sort((a, b) => b[0] - a[0]).forEach((z, p) => { if (z[1] < 0) { mio += p + 1; mioT += p + 1; posti.push(p + 1); } else pts[z[1]] += p + 1; }); if (r() < 0.17) x.contatti.push(r.uno(W[k]));
           x.ultimo = posti[posti.length - 1]; saputo('regata'); }
-        x.media = posti.reduce((a, b) => a + b, 0) / posti.length; x.pos = 1 + pts.filter(p => p < mio).length; }
-      if (x.sq) mio += 24; const pos = x.pos = 1 + pts.filter(p => p < mio).length, primoC = !x.sale && !x.fuoriMig && !W[k].some((p, i) => p.circ === x.circ && pts[i] < mio); W[k].forEach(p => { p.n++; }); E[k] += 8 + x.imparato;
+        x.media = posti.reduce((a, b) => a + b, 0) / posti.length; x.pos = 1 + pts.filter(p => p < mio).length; x.posTappa = 1 + pts.filter((p, i) => p - prima[i] < mioT).length; x.primoT = !W[k].some((p, i) => p.circ === x.circ && pts[i] - prima[i] < mioT); aFine.splice(0).forEach(f => f()); svuota(); }
+      if (x.sq) mio += 24; const pos = x.pos = 1 + pts.filter(p => p < mio).length, primoC = x.primoC = !x.sale && !x.fuoriMig && !W[k].some((p, i) => p.circ === x.circ && pts[i] < mio); x.tappa = 8; if (S.mig.se(x)) { proponi('mig', true); svuota(); } W[k].forEach(p => { p.n++; }); E[k] += 8 + x.imparato;
       if (pos <= 6 && !x.sale) { const P = W[k].map((p, i) => [pts[i], p]).sort((a, b) => a[0] - b[0]).slice(0, 5).map(z => z[1]), q = P.map(() => 0); let m = 0;
         for (let g = 0; g < 4; g++) [...P.map((p, i) => [r.g(p.f, 9), i]), [r.g(x.forza(), 8), -1]].sort((a, b) => b[0] - a[0]).forEach((z, p) => { if (z[1] < 0) m += p; else q[z[1]] += p; }); x.fin = 1 + q.filter(v => v < m).length; E[k] += 4; if (x.fin === 1) titoli.add(k); }
       x.tappa = 9; saputo('finale');
@@ -70,7 +73,7 @@ function persona(seme, tipo, modo) {
 }
 module.exports = { persona, S, TAL, CFG };
 
-if (RAC) { let u = ''; for (const e of persona(+A[1], A[2], A[3] || 'caso').log) { const t = `Carriera ${e.c + 1}, stagione ${e.y + 1}`; if (t !== u) { console.log('\n' + t); u = t; } const q = e.tappa === 9 ? 'inverno: ' : `tappa ${e.tappa + 1}: `;
+if (RAC) { let u = ''; for (const e of persona(+A[1], A[2], A[3] || 'caso').log) { const t = `Carriera ${e.c + 1}, stagione ${e.y + 1}`; if (t !== u) { console.log('\n' + t); u = t; } const q = e.tappa === 9 ? 'inverno: ' : e.tappa === 8 ? 'finite le tappe: ' : `tappa ${e.tappa + 1}: `;
   if (e.tipo === 'prop') console.log(`  ${q}? ${S[e.id].t}${e.chi ? ' (' + e.chi + ')' : ''} -> ${e.si ? 'sì' : 'no'}`); else if (e.tipo === 'seguito') console.log(`  ${q}! ${e.testo}   [«${S[e.da.id].t}»${e.dopo ? `, ${e.dopo} stagioni fa` : ''}]${e.male ? '  <-- NON TORNA: ' + e.male : ''}`);
   else if (e.tipo === 'stagione') console.log(`  = ${BARCHE[e.k]}, ${CIRC[e.circ]}: ${e.pos}° su 24${e.primoC ? ', primo del circolo' : ''}${e.fin ? ', in finale ' + e.fin + '°' : ''}`); } }
 else if (require.main === module) {

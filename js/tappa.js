@@ -11,8 +11,7 @@
      Numeri: ipotesi nostre. TP_VANT e TP_LENTA: vantaggio nell'inseguimento, metri, e lentezza del rivale, gradi; misurati (sperimentale/voce-224/misura_sfida.py). */
   const TP_CIR = ["Faro Vecchio", "Molo Lungo", "Punta Serena", "Secca", "Due Gabbiani", "Cala Bigia"]; /* nomi inventati, cercati il 29 dicembre 2026: nessun circolo vero trovato */
   let TP_VANT = 20, TP_LENTA = 10; /* la barca del rivale nella sfida e' piu' lenta: di bolina va piu' larga di TP_LENTA gradi (nella pursuit race vera parte prima la barca piu' lenta, F256). Con due barche uguali chi parte dietro vince solo 5-8 volte su 40 */
-  const TP_TENTA = 2, TP_UP = 250, TP_LATO_OK = [0.5, 0.95, 0.8, 0.65]; /* quanto spesso il Maestro indovina il lato: senza medaglia, oro, argento, bronzo */
-  const TP_SA = 0.35, TP_SA_VINTA = 0.25, TP_OFF = 0.55, TP_OFF_DIECI = 0.2, TP_OFF_NETTA = 0.15, TP_OFF_PERSA = 0.15, TP_ALTRO = 0.6, TP_ALTRO_DIECI = 0.3; /* DIECI: fra i primi 10 della tappa; NETTA: sfida vinta con almeno 10 s */
+  const TP_TENTA = 2, TP_UP = 250; /* quanto spesso il Maestro indovina il lato, il Faro lo viene a sapere, il Molo offre: schede «campo» e «sfida» di js/avvenimenti.js */
   const tpSi = () => PROVA && !LAB;
   let tpProva = false; /* una prova della Scuola aperta dalla tappa: finita, si torna qui */
   const tpDi = () => progress.tp;
@@ -80,16 +79,16 @@
   }
   // ---- il caso: si sorteggia una volta sola ----
   function tpVoci(t){ /* dopo la sfida: il Faro lo viene a sapere? */
-    t.sa = Math.random() < TP_SA + (t.sf.ok ? TP_SA_VINTA : 0) ? (Math.random() < 0.5 ? 1 : 2) : 0;
+    const k = t.sf.ok ? "siOk" : "siKo"; t.sa = !AVV.tira("sfida", k, "saputo") ? 0 : AVV.tira("sfida", k, "prima").v;
   }
   function tpFine(t){
-    const io = tpClass(t).findIndex(x => x.i === 0) + 1;
-    t.off = t.acc && Math.random() < (t.sf.ok ? TP_OFF + (io <= 10 ? TP_OFF_DIECI : 0) + (t.sf.d >= 10 ? TP_OFF_NETTA : 0) : TP_OFF_PERSA) ? 1 : 0;
-    t.altro = t.acc && t.sa && Math.random() < (io <= 10 ? TP_ALTRO_DIECI : TP_ALTRO) ? 1 : 0; /* a chi va forte il circolo perdona di piu' */
+    const x = { posTappa: tpClass(t).findIndex(x => x.i === 0) + 1, netta: t.sf.d >= 10 }, k = t.sf.ok ? "siOk" : "siKo"; /* netta: sfida vinta con almeno 10 s */
+    t.off = t.acc && AVV.tira("sfida", k, "offerta", x) ? 1 : 0;
+    t.altro = t.acc && t.sa && AVV.tira("sfida", k, "altro", x) ? 1 : 0; /* a chi va forte il circolo perdona di piu' */
   }
   function tpDice(t){ /* il lato che il Maestro crede, dal migliore dei tentativi in «Risalire il vento» */
-    const m = t.campo.length ? medalOf(2, Math.min(...t.campo)) : 0;
-    t.lato = !t.campo.length ? 0 : Math.random() < TP_LATO_OK[m] ? t.g[1].verso : -t.g[1].verso;
+    if (!t.campo.length){ t.lato = 0; return; }
+    t.lato = t.g[1].verso * (AVV.tira("campo", "si", "lato", { medaglia: medalOf(2, Math.min(...t.campo)) }).b > 0 ? 1 : -1);
   }
   const tpMig = t => tpPrimo(t, 0) === 0 && !t.altro; /* la regata dei migliori e' tua */
   // ---- le prove della Scuola aperte da qui ----

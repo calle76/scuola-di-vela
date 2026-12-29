@@ -4,11 +4,11 @@
 
 `carriere.js`: la stessa persona gioca 3 carriere da 4 stagioni con le regole di `docs/TRAMA.md`. **Niente barche:** l'ordine d'arrivo è sorteggiato secondo la forza. Tre giocatori (scarso, medio, forte), tre modi di rispondere (sempre sì, sempre no, a caso).
 
-**Cosa non può dire:** se una storia piace. **Ipotesi di Claude:** quasi tutte le probabilità delle scelte che nel gioco non ci sono ancora, e quanto spesso arriva una proposta. Quelle del nuovo, della sfida e del campo partono dai numeri veri del gioco.
+**Cosa non può dire:** se una storia piace. **Ipotesi di Claude:** quasi tutte le probabilità delle scelte che nel gioco non ci sono ancora, e quanto spesso arriva una proposta. Quelle del nuovo, della sfida e del campo sono quelle del gioco.
 
-`avvenimenti.js` è l'elenco (una scheda per scelta), `mappa.js` disegna la pagina `mappa.html` dallo stesso elenco, `controllo.js` dice se l'elenco e il gioco hanno ancora gli stessi numeri (voce 226).
+L'elenco (una scheda per scelta) è `js/avvenimenti.js`, **lo stesso file che legge il gioco** (dalla 1.4.99, voce 226); `elenco.js` lo carica, `mappa.js` disegna la pagina `mappa.html`, `confronto.py` gioca le stagioni nel gioco vero e le confronta con la 1.4.98 e con lo strumento.
 
-Uso: `node carriere.js 1 300`. Una carriera raccontata: `node carriere.js --racconta 7 medio caso`.
+Uso: `node carriere.js 1 300`; solo quello che nel gioco c'è già: `node carriere.js 1 300 '{"solo":1}'`. Una carriera raccontata: `node carriere.js --racconta 7 medio caso`.
 
 ## Criteri, scritti prima di lanciare (soglie: attese nostre)
 

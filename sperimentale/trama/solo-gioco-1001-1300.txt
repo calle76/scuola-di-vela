@@ -1,0 +1,67 @@
+semi 1001-1300 {"pCoach":0.2,"pAvv":0.5,"pausa":0.35,"tace":1,"resta":1,"aspetta":1,"torna":1,"solo":1}
+
+== scarso: 300 persone; stagioni su Deriva/Fiocco/Gennaker 73% 23% 3%; in finale 1%; primo del circolo 7%; barche con titolo 0.00 su 3
+T1 stagioni senza proposte 0%; a stagione mediana 3, da 0 a 6
+T4 rivede una scelta di una carriera prima: 12% delle persone; seguiti che vengono da una carriera prima 1%
+T5 seguiti che non tornano 0 su 4114 (ha smesso 0, altrove 0, non siete più insieme 0); taciuti 2; mai arrivati prima della fine 96
+T6 risposte con un seguito 37%; seguiti dalla stagione dopo in poi 34%
+T6b stagioni in cui non arriva nessun seguito 25%; proposte che sono Coach, campo o sfida 79%
+T7 terza carriera, proposte già viste nella seconda 97%; tolti Coach, campo e sfida 88%
+T8 sempre sì contro sempre no, strada diversa 39% 61% 77% (1ª, 2ª, 3ª carriera); METRO, sempre no contro sempre no con un altro seme 27% 49% 60%
+T8b sempre sì: Fiocco o più su 12% 36% 59%, in finale 1%, titoli 0.00 | sempre no: Fiocco o più su 7% 18% 31%, in finale 1%, titoli 0.00
+
+== medio: 300 persone; stagioni su Deriva/Fiocco/Gennaker 39% 31% 30%; in finale 40%; primo del circolo 37%; barche con titolo 0.27 su 3
+T1 stagioni senza proposte 0%; a stagione mediana 3, da 0 a 6
+T4 rivede una scelta di una carriera prima: 3% delle persone; seguiti che vengono da una carriera prima 0%
+T5 seguiti che non tornano 0 su 4540 (ha smesso 0, altrove 0, non siete più insieme 0); taciuti 4; mai arrivati prima della fine 223
+T6 risposte con un seguito 40%; seguiti dalla stagione dopo in poi 26%
+T6b stagioni in cui non arriva nessun seguito 23%; proposte che sono Coach, campo o sfida 71%
+T7 terza carriera, proposte già viste nella seconda 95%; tolti Coach, campo e sfida 85%
+T8 sempre sì contro sempre no, strada diversa 64% 93% 82% (1ª, 2ª, 3ª carriera); METRO, sempre no contro sempre no con un altro seme 57% 86% 89%
+T8b sempre sì: Fiocco o più su 28% 79% 96%, in finale 40%, titoli 0.22 | sempre no: Fiocco o più su 16% 58% 84%, in finale 39%, titoli 0.26
+
+== forte: 300 persone; stagioni su Deriva/Fiocco/Gennaker 15% 17% 68%; in finale 98%; primo del circolo 87%; barche con titolo 2.18 su 3
+T1 stagioni senza proposte 0%; a stagione mediana 3, da 1 a 6
+T4 rivede una scelta di una carriera prima: 0% delle persone; seguiti che vengono da una carriera prima 0%
+T5 seguiti che non tornano 0 su 5601 (ha smesso 0, altrove 0, non siete più insieme 0); taciuti 6; mai arrivati prima della fine 301
+T6 risposte con un seguito 46%; seguiti dalla stagione dopo in poi 26%
+T6b stagioni in cui non arriva nessun seguito 14%; proposte che sono Coach, campo o sfida 56%
+T7 terza carriera, proposte già viste nella seconda 97%; tolti Coach, campo e sfida 95%
+T8 sempre sì contro sempre no, strada diversa 81% 52% 8% (1ª, 2ª, 3ª carriera); METRO, sempre no contro sempre no con un altro seme 88% 66% 15%
+T8b sempre sì: Fiocco o più su 64% 100% 100%, in finale 99%, titoli 2.12 | sempre no: Fiocco o più su 56% 97% 100%, in finale 98%, titoli 2.22
+
+T2 e T3, risposte a caso: chi la vede | sì: con seguito, buoni, cattivi | no: gli stessi | sì meno no
+  Il nuovo che ti segue                96% |  59% 0.33 0.25 |  38% 0.00 0.38 | +0.46 
+  La sfida dell'altro circolo         100% |  40% 0.38 0.05 |   0% 0.00 0.00 | +0.33 no senza seguito
+  Provare il campo                    100% | 100% 0.73 0.27 |   0% 0.00 0.00 | +0.46 no senza seguito
+  Il Coach ti ha guardato             100% |  50% 0.50 0.00 |   0% 0.00 0.00 | +0.50 sì solo buono, no senza seguito
+  La regata dei migliori               79% |  81% 0.81 0.00 |   0% 0.00 0.00 | +0.81 OVVIA: sì, sì solo buono, no senza seguito
+  Beneficenza                           0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Le lamentele                          0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Il testimone                          0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Fare flotta                           0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Vai o resta                           0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Promessa pubblica                     0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Doppio o niente                       0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  La barca nuova                        0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Il rivale dei contatti              100% |  83% 0.55 0.29 |  38% 0.00 0.38 | +0.63 OVVIA: sì
+  Per un punto                         51% | 100% 0.15 0.85 | 100% 0.49 0.51 | -0.68 OVVIA: no
+  Il titolo da difendere                0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  La stagione nera                      0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Un giorno a prua                      0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Chiamata a metà stagione              0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Corriamo insieme                      0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Il provino di nascosto                0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Il compagno al timone                 0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Il litigio                            0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Il matrimonio                         0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  La squadra che chiude                 0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  La squadra lasciata                   0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Sicura o aspetto                      0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Il favore al circolo                  0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  La regata che nessuno si aspettava    0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Il favore sporco                      0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  La prova dello sponsor                0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Lo sponsor alla fiera                 0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Lo sponsor troppo presto              0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO
+  Fallo per me                          0% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 RARA, NESSUN SEGUITO

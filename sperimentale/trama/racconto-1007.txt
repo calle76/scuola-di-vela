@@ -1,109 +1,121 @@
 
 Carriera 1, stagione 1
-  tappa 1: ? Il Coach ti ha guardato -> sì
-  tappa 1: ? Provare il campo -> no
-  tappa 2: ? Un giorno a prua -> sì
-  tappa 2: ! una regata persa per niente   [«Un giorno a prua»]
-  tappa 2: ? La sfida dell'altro circolo (G. Galli) -> no
-  tappa 4: ? Fare flotta -> no
-  = Deriva, Faro Vecchio: 21° su 24
-  inverno: ? Il rivale dei contatti (D. Donati) -> sì
-
-Carriera 1, stagione 2
-  tappa 1: ! con D. Donati una stagione senza toccarvi   [«Il rivale dei contatti», 1 stagioni fa]
   tappa 1: ? Il nuovo che ti segue (B. Bruni) -> sì
-  tappa 2: ? Il testimone (C. Conti) -> sì
-  tappa 4: ? Doppio o niente -> no
-  tappa 4: ? Provare il campo -> no
-  = Deriva, Faro Vecchio: 9° su 24
-  inverno: ? Vai o resta (D. Pini) -> no
-
-Carriera 1, stagione 3
-  tappa 1: ! D. Pini è salito lo stesso   [«Vai o resta», 1 stagioni fa]
-  tappa 1: ! B. Bruni va forte, e il Molo se l'è preso   [«Il nuovo che ti segue», 1 stagioni fa]
-  tappa 1: ? La sfida dell'altro circolo (S. Testa) -> no
-  tappa 3: ? Promessa pubblica -> sì
-  tappa 3: ? Provare il campo -> no
-  tappa 4: ? Il Coach ti ha guardato -> no
-  inverno: ! il giornale aveva scritto un'altra cosa   [«Promessa pubblica»]
-  = Deriva, Faro Vecchio: 3° su 24, primo del circolo, in finale 3°
-  inverno: ? Corriamo insieme (B. Bruni) -> no
-
-Carriera 1, stagione 4
-  tappa 1: ! B. Bruni è salito, con un altro   [«Corriamo insieme», 1 stagioni fa]
-  tappa 1: ? La sfida dell'altro circolo (O. Pini) -> no
+  tappa 1: ? La sfida dell'altro circolo (F. Ferri) -> no
   tappa 2: ? Provare il campo -> sì
   tappa 2: ! il Maestro ha indovinato il lato   [«Provare il campo»]
-  tappa 4: ? Il Coach ti ha guardato -> sì
-  = Deriva, Faro Vecchio: 2° su 24, primo del circolo, in finale 2°
+  tappa 4: ? Fare flotta -> no
+  = Deriva, Faro Vecchio: 18° su 24
+  inverno: ? La stagione nera -> no
 
-Carriera 2, stagione 1
-  tappa 1: ! C. Conti si ricorda che hai testimoniato, e fa il tuo nome   [«Il testimone», 3 stagioni fa]
-  tappa 1: ? Il Coach ti ha guardato -> no
-  tappa 1: ? La sfida dell'altro circolo (P. Costa) -> sì
-  tappa 1: ! il tuo circolo l'ha saputo: alla regata dei migliori manda un altro   [«La sfida dell'altro circolo»]
-  tappa 2: ? Provare il campo -> no
-  tappa 4: ? La barca nuova (D. Donati) -> sì
-  tappa 4: ! il circolo punta su un altro   [«La barca nuova»]
-  = Deriva, Faro Vecchio: 3° su 24, in finale 3°
-  inverno: ? Vai o resta (O. Pini) -> no
-
-Carriera 2, stagione 2
-  tappa 1: ! O. Pini è rimasto, più forte   [«Vai o resta», 1 stagioni fa]
-  tappa 1: ? La sfida dell'altro circolo (R. Longo) -> sì
-  tappa 2: ? Provare il campo -> no
-  tappa 3: ? Beneficenza -> no
-  tappa 4: ? Doppio o niente -> no
-  = Deriva, Faro Vecchio: 8° su 24, primo del circolo
-
-Carriera 2, stagione 3
-  tappa 1: ? Il Coach ti ha guardato -> no
-  tappa 2: ? Il provino di nascosto -> no
-  tappa 3: ? Il matrimonio (R. Valle) -> no
-  tappa 3: ? La sfida dell'altro circolo (N. Esposito) -> no
-  tappa 4: ? Provare il campo -> no
-  = Fiocco, Faro Vecchio: 4° su 24, primo del circolo, in finale 5°
-  inverno: ? Sicura o aspetto -> no
-  inverno: ! hanno chiamato   [«Sicura o aspetto»]
-
-Carriera 2, stagione 4
+Carriera 1, stagione 2
   tappa 1: ? Provare il campo -> sì
   tappa 1: ! il Maestro ha indovinato il lato   [«Provare il campo»]
-  = Gennaker, Faro Vecchio: 3° su 24, primo del circolo, in finale 3°
+  tappa 2: ? La barca nuova (B. Bruni) -> sì
+  tappa 2: ! il circolo punta su un altro   [«La barca nuova»]
+  tappa 3: ? Il Coach ti ha guardato -> sì
+  tappa 3: ? La sfida dell'altro circolo (F. Ferri) -> no
+  tappa 4: ? Beneficenza -> no
+  finite le tappe: ? La regata dei migliori -> no
+  = Deriva, Faro Vecchio: 8° su 24, primo del circolo
+  inverno: ? Il rivale dei contatti (P. Riva) -> no
 
-Carriera 3, stagione 1
+Carriera 1, stagione 3
+  tappa 2: ? Il Coach ti ha guardato -> sì
+  tappa 2: ! il Coach dice coi numeri che va meglio   [«Il Coach ti ha guardato»]
+  tappa 4: ? Un giorno a prua -> no
+  tappa 4: ? La sfida dell'altro circolo (S. Testa) -> no
+  = Deriva, Faro Vecchio: 10° su 24
+  inverno: ? Corriamo insieme (C. Conti) -> no
+
+Carriera 1, stagione 4
+  tappa 1: ! C. Conti è salito, con un altro   [«Corriamo insieme», 1 stagioni fa]
   tappa 1: ? Il Coach ti ha guardato -> no
   tappa 1: ? Provare il campo -> sì
-  tappa 1: ! il Maestro ha sbagliato lato   [«Provare il campo»]
-  tappa 2: ? Il favore al circolo -> sì
-  tappa 2: ! una regata in meno   [«Il favore al circolo»]
-  tappa 3: ? Lo sponsor alla fiera -> no
-  tappa 4: ? Il compagno al timone (L. Esposito) -> no
-  = Gennaker, Faro Vecchio: 17° su 24
-  inverno: ? Lo sponsor troppo presto -> sì
+  tappa 1: ! il Maestro ha indovinato il lato   [«Provare il campo»]
+  tappa 2: ? La sfida dell'altro circolo (E. Riva) -> sì
+  tappa 4: ? Il testimone (P. Costa) -> no
+  = Deriva, Faro Vecchio: 11° su 24
+
+Carriera 2, stagione 1
+  tappa 1: ! il circolo che ti aveva sfidato ti vuole   [«La sfida dell'altro circolo», 1 stagioni fa]
+  tappa 1: ? Il nuovo che ti segue (P. Costa) -> sì
+  tappa 2: ? Il Coach ti ha guardato -> no
+  tappa 3: ? Le lamentele (O. Pini) -> sì
+  tappa 3: ! O. Pini l'ha presa peggio, e marca te   [«Le lamentele»]
+  tappa 3: ? Provare il campo -> no
+  tappa 4: ? La sfida dell'altro circolo (D. Marini) -> sì
+  tappa 4: ! il suo circolo ti dà una regata sulla barca sopra   [«La sfida dell'altro circolo»]
+  finite le tappe: ? La regata dei migliori -> no
+  = Deriva, Faro Vecchio: 2° su 24, primo del circolo, in finale 3°
+  inverno: ? Vai o resta (S. Testa) -> no
+
+Carriera 2, stagione 2
+  tappa 1: ! il circolo che ti aveva sfidato ti vuole   [«La sfida dell'altro circolo», 1 stagioni fa]
+  tappa 1: ? Il Coach ti ha guardato -> no
+  tappa 1: ? Provare il campo -> no
+  tappa 2: ? La sfida dell'altro circolo (S. Conti) -> no
+  tappa 4: ? Doppio o niente -> no
+  = Fiocco, Cala Bigia: 10° su 24
+  inverno: ? Il litigio (F. Leoni) -> no
+
+Carriera 2, stagione 3
+  tappa 1: ! F. Leoni corre contro di te   [«Il litigio», 1 stagioni fa]
+  tappa 1: ? Il Coach ti ha guardato -> no
+  tappa 1: ? Provare il campo -> no
+  tappa 2: ? Il matrimonio (I. Galli) -> sì
+  tappa 2: ! una regata in meno   [«Il matrimonio»]
+  tappa 2: ? La sfida dell'altro circolo (P. Galli) -> no
+  tappa 3: ? Il provino di nascosto -> sì
+  tappa 3: ! ti vogliono loro   [«Il provino di nascosto»]
+  = Fiocco, Punta Serena: 8° su 24
+  inverno: ? Sicura o aspetto -> sì
+
+Carriera 2, stagione 4
+  tappa 1: ? Il compagno al timone (I. Galli) -> no
+  tappa 2: ? La prova dello sponsor (F. Rossetti) -> no
+  tappa 2: ? Provare il campo -> sì
+  tappa 2: ! il Maestro ha indovinato il lato   [«Provare il campo»]
+  tappa 3: ? Il favore al circolo -> no
+  tappa 3: ? La sfida dell'altro circolo (L. Conti) -> sì
+  tappa 3: ! il suo circolo ti dà una regata sulla barca sopra   [«La sfida dell'altro circolo»]
+  tappa 4: ? Il Coach ti ha guardato -> sì
+  tappa 4: ! il Coach dice coi numeri che va meglio   [«Il Coach ti ha guardato»]
+  finite le tappe: ? La regata dei migliori -> no
+  = Fiocco, Punta Serena: 3° su 24, primo del circolo, in finale 1°
+
+Carriera 3, stagione 1
+  tappa 1: ! il circolo che ti aveva sfidato ti vuole   [«La sfida dell'altro circolo», 1 stagioni fa]
+  tappa 1: ! F. Rossetti è salito: la barca la provò quella volta   [«La prova dello sponsor», 1 stagioni fa]
+  tappa 2: ? Il Coach ti ha guardato -> sì
+  tappa 3: ? Provare il campo -> sì
+  tappa 3: ! il Maestro ha indovinato il lato   [«Provare il campo»]
+  finite le tappe: ? La regata dei migliori -> no
+  = Fiocco, Faro Vecchio: 6° su 24, primo del circolo, in finale 3°
+  inverno: ? Per un punto -> no
 
 Carriera 3, stagione 2
-  tappa 1: ! l'obiettivo non c'è: il contratto finisce   [«Lo sponsor troppo presto», 1 stagioni fa]
+  tappa 1: ! obiettivo mancato   [«Per un punto», 1 stagioni fa]
   tappa 1: ? Provare il campo -> no
-  tappa 3: ? Il matrimonio (L. Esposito) -> sì
-  tappa 3: ! una regata in meno   [«Il matrimonio»]
-  tappa 4: ? Il favore sporco -> sì
-  tappa 4: ! il posto c'è   [«Il favore sporco»]
-  = Gennaker, Faro Vecchio: 9° su 24
-  inverno: ? Sicura o aspetto -> no
-  inverno: ! hanno chiamato   [«Sicura o aspetto»]
+  tappa 2: ? Il Coach ti ha guardato -> no
+  tappa 4: ? Lo sponsor alla fiera -> sì
+  tappa 4: ! una regata in meno   [«Lo sponsor alla fiera»]
+  tappa 4: ! il rinnovo è più facile   [«Lo sponsor alla fiera»]
+  = Gennaker, Molo Lungo: 13° su 24
+  inverno: ? La squadra lasciata -> sì
 
 Carriera 3, stagione 3
-  tappa 1: ? La sfida dell'altro circolo (P. Galli) -> sì
-  tappa 1: ! il tuo circolo l'ha saputo: alla regata dei migliori manda un altro   [«La sfida dell'altro circolo»]
-  tappa 3: ? Le lamentele (L. Sala) -> sì
-  tappa 3: ! con L. Sala è chiusa   [«Le lamentele»]
-  = Fiocco, Faro Vecchio: 4° su 24, in finale 6°
-  inverno: ? La squadra lasciata -> no
+  tappa 1: ! l'obiettivo duro non c'è   [«La squadra lasciata», 1 stagioni fa]
+  tappa 1: ? Il Coach ti ha guardato -> no
+  tappa 2: ? Fallo per me -> no
+  tappa 2: ? Provare il campo -> no
+  tappa 4: ? Il favore sporco -> no
+  = Gennaker, Molo Lungo: 13° su 24
+  inverno: ? Lo sponsor troppo presto -> no
 
 Carriera 3, stagione 4
-  tappa 1: ! il circolo che ti aveva sfidato ti vuole   [«La sfida dell'altro circolo», 1 stagioni fa]
-  tappa 2: ? Il Coach ti ha guardato -> no
-  tappa 2: ? La sfida dell'altro circolo (P. Neri) -> no
-  tappa 4: ? La prova dello sponsor (T. Alberti) -> no
-  = Fiocco, Faro Vecchio: 5° su 24, primo del circolo, in finale 5°
+  tappa 1: ? Il matrimonio (R. Galli) -> no
+  tappa 2: ? La sfida dell'altro circolo (F. Sala) -> sì
+  tappa 3: ? Promessa pubblica -> no
+  tappa 4: ? Provare il campo -> no
+  = Fiocco, Molo Lungo: 3° su 24, in finale 4°
