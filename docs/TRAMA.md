@@ -177,6 +177,15 @@ Una cosa piccola ripetuta diventa grande: un contatto si dimentica, tre con la s
 
 **La barca da mantenere** ⚪ (idea di Ale, 29 dicembre: «qualche conto da far tornare»; urti, usura e vento forte preso male portano riparazioni; vale su tutte le barche; uno sponsor è più ricco, un altro meno). Aspetta una proposta e il via; **per vederla: `sperimentale/barca-da-mantenere/`**, una pagina da cliccare con otto regate vere. Cosa si è trovato (F257-F260): in cinque bandi italiani su cinque l'iscrizione costa da 60 a 320 euro e i premi sono per i primi 3 o 5, senza somme di denaro; un urto con danni toglie l'esonero a chi ha la precedenza, un danno grave obbliga al ritiro chi ha sbagliato. Proposta di Claude: l'usura nasce solo da come navighi; pochi pezzi; la barca non rallenta, ma un pezzo trascurato può rompersi; si decide in porto, fra una tappa e l'altra. Chi paga dipende dalla barca: in Deriva il circolo, sul Fiocco circolo e compagno, sulla terza barca lo sponsor. **Va contro la regola 10** («la barca non cambia mai per una scelta»): decide Ale. Si lega alla voce 125 (danni negli urti: la soglia per lo scafo non ha ancora una fonte).
 
+Idee di Ale dello stesso giorno (sera), con le risposte proposte da Claude ⚪:
+- Un colpo solo rovina più pezzi: uno scontro lo scafo, ma anche albero e cime. «Non devo solo guidare veloce ma anche bene.»
+- La barca che ti danno è già usata, e **la sua condizione sta nell'offerta**: barca bella e pochi soldi, o barca stanca e cassa buona.
+- Si rompe un pezzo: ti ritiri da quella regata, poi a riva la rimettete insieme alla meglio.
+- I soldi arrivano d'inverno, da chi ti prende. Se finiscono: rattoppo gratis, che regge poco, oppure qualcuno ti aiuta.
+- Una stagione non si blocca mai; troppe rotture possono costare la finale.
+- Come riporti la barca pesa sui rapporti e sulle offerte dopo.
+- **Un compagno di circolo può rinunciare ai suoi soldi per te, e tu per lui.** È un regalo, non uno scambio: così non va contro la regola 9. Può costargli qualcosa, e può ricordarsene.
+
 **Bocciate** (Ale, 29 dicembre): le giornate storte, «banali».
 
 **Da parte** (Ale, 29 dicembre): la regata con barche diverse insieme; le squadre miste.
