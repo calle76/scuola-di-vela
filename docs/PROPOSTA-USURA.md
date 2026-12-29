@@ -4,25 +4,29 @@
 
 Fermata 1: niente codice finché Ale non dà il via. Si prova prima il pezzo 1, da solo.
 
-## Su quale valore incide (proposta di Claude, decide Ale)
+## Seconda stesura (Ale, 29 dicembre, sera)
 
-I quattro valori sono in `CARRIERA.md` §5: Risultati, Correttezza, Preparazione, Affidabilità. **Nel gioco oggi non c'è nessuno dei quattro:** sono decisi solo sulla carta (cercati in `js/`, nessun riscontro).
+«Posso restituire la barca bella riparata, basta che ci spendo soldi... io direi: non riparo nulla, allora. Conta come la restituisco. E basta una stagione. Tre non hanno senso.» · «L'usura mi mostra dove sbaglio di più: strambate violente (albero)...»
 
-La barca va nell'**Affidabilità**, che oggi conta solo le mollate. Parte da 100; sotto 70 niente offerte.
+Come l'ha capita Claude, da confermare: **niente riparazioni e niente soldi.** La barca a fine stagione racconta come hai navigato; l'inverno subito dopo ne vedi l'effetto. La prima stesura (tre barche rovinate di fila per restare senza offerte) era sbagliata: la carriera dura 4 stagioni e la barca cambia.
 
-| Cosa | Affidabilità |
-| --- | --- |
-| molli una barca a metà stagione (c'era già) | −25 |
-| riporti la barca rovinata | −15 |
-| la riporti più consumata, ma in ordine | 0 |
-| la riporti com'era o meglio | +5 |
-| un anno senza mollare e senza barca rovinata (c'era già, solo senza mollare) | +10 |
+- **Contano solo i tuoi errori:** urto per colpa tua, scuffia, strambata dura. Fuori gli urti senza colpa e i minuti di vento forte: non sono errori, e il disegno deve dire dove sbagli.
+- **Ogni pezzo indica un errore:** albero le strambate dure, vela le scuffie, scafo gli urti. A metà stagione il Coach può partire da lì e proporti una prova su quella manovra (idea di Ale: il Coach che vede dove perdi sempre).
+- **Taratura da raggiungere:** una stagione come le undici regate di Ale riporta una barca segnata, non rovinata; una pulita la riporta quasi com'era.
+- **Rompere resta raro** (F261). Se succede ti ritiri da quella regata, e a riva il pezzo si rimette insieme gratis.
 
-Una barca rovinata non chiude nessuna porta da sola; tre di fila sì (55), e anche una insieme a una mollata (60). Numeri nostri, da provare con lo strumento prima di usarli.
+## I quattro valori: ognuno apre una cosa diversa, ogni inverno
 
-- **Come la tieni** non dà punti durante l'anno: si vede dal disegno, e alla fine da come la riporti.
-- **Quanti soldi hai speso** non è un voto. Se spendere meno desse punti, converrebbe non riparare. I soldi sono il mezzo: spesi male, la barca torna rovinata.
-- **La Correttezza resta com'è:** conta i contatti con colpa. Un urto per colpa tua pesa quindi due volte, sul valore e sulla barca; uno senza colpa rovina solo la barca.
+I valori sono in `CARRIERA.md` §5 e **nel gioco non ci sono ancora**. Là i Risultati fanno il 70% di un'offerta e il resto è «da ripensare». Proposta di Claude, decide Ale:
+
+| Valore | Cosa decide l'inverno dopo | Se è alto | Se è basso |
+| --- | --- | --- | --- |
+| **Risultati** | quante offerte e su quale barca | ti chiamano dalla barca sopra | poche offerte, stessa barca |
+| **Correttezza** | quali circoli ti vogliono | anche quelli contro cui hai corso | chi hai urtato non ti cerca |
+| **Preparazione** | se si fidano a farti salire | un provino sulla barca sopra anche senza titolo | si sale solo vincendo |
+| **Affidabilità** | che barca ti danno | tenuta bene | già consumata; se hai anche mollato, nessuna offerta |
+
+Ogni effetto arriva l'inverno subito dopo, con la causa detta. Il circolo in Deriva ti prende sempre (`CARRIERA.md` §3): non si resta mai a piedi.
 
 ## Pezzo 1: il disegno dopo ogni regata
 
@@ -30,19 +34,9 @@ Una barca rovinata non chiude nessuna porta da sola; tre di fila sì (55), e anc
 
 Dopo l'arrivo: il disegno della barca con quattro pezzi (vela, albero, cime, scafo) e una riga per ogni colpo («2 strambate dure: albero»). L'usura resta da una regata all'altra per tutta la stagione. La barca comincia già un po' usata.
 
-**Cosa conta il gioco.** Ci sono già: contatti (tutti, anche senza colpa), scuffie, strambate a vela aperta, virate e strambate. Da aggiungere: strambate con più di 12 nodi, minuti con più di 14 nodi. Sono solo contatori: leggono la regata, non la cambiano.
+**Cosa conta il gioco.** Ci sono già: contatti con colpa tua, scuffie, strambate a vela aperta. Da aggiungere: le strambate con più di 12 nodi. Sono solo contatori: leggono la regata, non la cambiano.
 
-**Costanti, tutte ipotesi di Claude** (quelle della pagina di prova, in centesimi di pezzo):
-
-| Colpo | Scafo | Albero | Vela | Cime |
-| --- | --- | --- | --- | --- |
-| urto | 17 | 3 | – | 2 |
-| scuffia | – | 9 | 10 | 4 |
-| strambata dura | – | 4 | 1,5 | 1,5 |
-| minuto oltre 14 nodi | – | 0,4 | 1,2 | 0,5 |
-| uso normale, a regata | 1 | 1 | 2 | 3, più 0,35 a virata e 0,4 a strambata |
-
-**Un difetto già visto:** nelle undici regate di Ale, solo coi colpi, l'albero prende 155 punti, la vela 99, le cime 71, lo scafo 68. L'albero si consuma troppo in fretta, quasi tutto per le strambate dure: è il primo numero da guardare quando Ale gioca.
+**Quanto rovina ogni colpo:** da rifare. Coi numeri della pagina di prova l'albero si consuma più di tutto (155 punti in undici regate, contro 68-99 degli altri pezzi), quasi tutto per le strambate dure. I numeri nuovi si scelgono sulla taratura qui sopra, si dichiarano come ipotesi, e si provano su regate diverse da quelle undici.
 
 ## Criteri, scritti prima (soglie nostre)
 
@@ -59,14 +53,16 @@ Se l'usura sembra giusta lo dice Ale giocando 3 o 4 regate: nessun numero lo pu�
 
 ## Dopo, un pezzo per volta
 
-2. I soldi e le riparazioni fra una tappa e l'altra.
-3. La condizione della barca nelle offerte d'inverno, la riconsegna e l'Affidabilità.
-4. La rottura in regata, rara (F261).
-5. Il compagno che rinuncia ai suoi soldi per te, e tu per lui.
+2. La riconsegna a fine stagione e l'inverno dopo: l'Affidabilità, e la barca che ti danno.
+3. Gli altri tre valori.
+4. La prova del Coach sul pezzo più consumato.
+5. La rottura in regata, rara.
+
+Fuori, se Ale conferma: soldi, riparazioni, il compagno che rinuncia ai suoi soldi.
 
 ## Rischi
 
 - Un'altra finestra a fine regata, dove c'è già il Coach: se stanca, il disegno va nella finestra della tappa.
 - Si può finire a guidare con paura. Per questo il pezzo 1 non toglie niente.
 - Quanto un urto rovina davvero uno scafo non ha una fonte (voce 125).
-- Chi paga in Deriva e sul Fiocco, nella realtà, è da chiedere al velista.
+- Senza riparazioni un errore della prima tappa resta fino in fondo: per questo la taratura è larga.
