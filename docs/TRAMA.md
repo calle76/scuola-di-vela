@@ -35,7 +35,7 @@
 | **Deriva, stagioni dopo** | ⚪ le lamentele · ⚪ il testimone · ⚪ fare flotta · ⚪ promessa pubblica · ⚪ doppio o niente | come sopra | ⚪ «vai o resta» · ⚪ il titolo · ⚪ la stagione nera | 🟢 il nuovo è cresciuto · 🟢 il posto alla regata dei migliori, contro di lui in classifica |
 | **Fiocco** | ⚪ un giorno a prua · ⚪ provino di nascosto · ⚪ matrimonio | | ⚪ corriamo insieme · ⚪ litigio · ⚪ la squadra chiude | ⚪ la squadra lasciata · 🔵 offerte degli sponsor del Gennaker |
 | **Gennaker** | ⚪ lo sponsor alla fiera · 🔵 la prova chiesta dallo sponsor | | ⚪ lo sponsor troppo presto | |
-| **Dalla seconda carriera** | gli stessi incontri, prima: chi si ricorda di te si fa vivo subito 🔵 | | | 🔵 torna quello che non si dimentica |
+| **Dalla seconda carriera** | niente Deriva: Fiocco e terza barca; storie nuove, mai quelle già viste; chi si ricorda di te si fa vivo subito 🔵 | | | 🔵 torna quello che non si dimentica |
 | **Dopo la terza** | | | 🔵 il finale (§7) | |
 
 ## 3. Le scelte che si giocano oggi 🟢
@@ -149,6 +149,16 @@ Una cosa piccola ripetuta diventa grande: un contatto si dimentica, tre con la s
 - **Il Molo:** ti sfida → il Faro lo sa, o no → una regata col Fiocco → un posto da loro. Se il Faro ti chiude la porta, anni dopo una proposta qualunque (la beneficenza senza timoniere) è l'occasione per rimediare, e nessuno te lo dice.
 - **Il rivale:** vi toccate → ne parlate o no → ti marca, oppure è chiusa → sul Fiocco può chiederti di correre insieme.
 - **Lo sponsor:** qualcuno ti vede alla beneficenza o alla prova → sul Fiocco arriva l'offerta del Gennaker.
+
+**Da una carriera all'altra** (Ale, 29 dicembre):
+- 🔵 Dalla seconda carriera la Deriva si salta: si gioca sul Fiocco e sulla terza barca (spinnaker o gennaker: da decidere).
+- 🔵 Una storia già usata non si ripresenta.
+- ⚪ Cosa si porta dietro il curriculum: aperto. Proposta di Claude: le storie si azzerano, restano le persone, i titoli e al massimo un paio di cose grosse. Coach, campo e sfida possono tornare. Alcune storie nascono solo per chi ha già un passato.
+- ⚪ Le storie si legano alla barca e al momento (inizio, metà, fine stagione, inverno), non al numero della stagione (proposta di Claude).
+
+**Le dichiarazioni ai giornalisti** ⚪ (idea di Ale, 29 dicembre): prima i giornali locali, poi quelli più importanti. Proposta di Claude: Deriva giornale locale, Fiocco rivista di vela, terza barca televisione; parli o stai zitto, e quella frase può tornare fuori. La promessa pubblica (27) sarebbe la prima della serie.
+
+**Da parte** (Ale, 29 dicembre): la regata con barche diverse insieme; le squadre miste.
 
 ## 7. La fine 🔵
 
