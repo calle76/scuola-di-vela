@@ -1,5 +1,5 @@
 # Voce 224, criterio S4 (docs/PROPOSTA-SCELTE-CARRIERA.md §7): quanto vale sapere prima del via il lato del vento. Allenamento di Deriva a 24 barche, «guardano tutte», in copia temporanea del gioco.
-# STATO (29 dic 2026): mai finita, nessun risultato; ferma per scelta di Ale («Rimani sulle idee»). Da riprovare su una regata prima di usarla.
+# STATO (29 dic 2026): corsa su GitHub, semi 224601-224700, casi gira:10 e gira:12, 600 regate. Esito in docs/PROPOSTA-SCELTE-CARRIERA.md §5, S4: passa.
 # Stessa regata (seme, vento, rivali) corsa dal pilota dei collaudi in quattro modi, che cambiano solo il primo bordo di bolina dei lati 1 e 4:
 # Percorso a un giro (bolina di 620 m, disimpegno, arrivo), quello pensato per la tappa di prova: con due giri il pilota impiega 22 minuti (seme 224001, 10 nodi).
 #   niente  = il pilota di oggi     sa = va dal lato giusto     contro = va dal lato sbagliato     (chi sceglie alla cieca: la media di sa e contro)

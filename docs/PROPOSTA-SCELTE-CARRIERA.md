@@ -243,7 +243,7 @@ La barca nuova del circolo (oro nel giro di boa) e la beneficenza restano per la
 | S1 | regate della tappa con una scelta prima del via | 2 su 2 | **2 su 2** |
 | S2 | nessun esito automatico: ogni scelta porta ad almeno due seguiti diversi, e quello che fai li sposta nel verso scritto al §1 bis | tutte le scelte, 200 estrazioni ciascuna | **passa** per la sfida e il campo; la prova del Coach non ha esiti sorteggiati: l'effetto è che impari |
 | S3 | il rivale che ha provato con te arriva più avanti | — | **tolta:** la scelta che misurava non c'è più |
-| S4 | posti guadagnati sapendo il lato, contro chi sceglie alla cieca | mediana da 1 a 3 posti, 200 regate a coppie | **`sperimentale/voce-224/misura_vento.py`** |
+| S4 | posti guadagnati sapendo il lato, contro chi sceglie alla cieca | mediana da 1 a 3 posti, 200 regate a coppie | **passa: +2,5** di mediana su 200 coppie (+1,5 a 10 nodi, +3,0 a 12, sul bordo della fascia), semi 224601-224700, giro 52505126579; 12 regate su 600 non finite; pilota principiante (`misura_vento.py`) |
 | S5 | nessuna scelta ovvia | lo stesso bottone al massimo il 75%, almeno 12 scelte di chi gioca | giocando |
 | S6 | senza `?prova` il gioco è identico | al bit | nella tappa |
 | S7 | inseguimento giusto | il pilota con la guida degli esperti vince fra il 40 e il 60%, 100 sfide | **passa: 51 su 100**, 20 m di vantaggio e rivale 10° più largo, semi 224301-224400 (`misura_sfida.py`) |
