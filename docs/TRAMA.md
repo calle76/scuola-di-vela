@@ -94,7 +94,7 @@
 
 | | Scelta | Quando | Come si gioca | Se dici sì, può succedere | Se dici no, può succedere |
 | --- | --- | --- | --- | --- | --- |
-| 🔵 | **Beneficenza** (22) | una stagione tranquilla, prima di una tappa | una regata corta, 3 rivali | qualcuno ti nota: la sua offerta arriva molto dopo, o mai | non c'eri: più avanti può pesare, senza che nessuno lo dica |
+| 🔵 | **Beneficenza** (22) | una stagione tranquilla, prima di una tappa | una regata corta, 3 rivali, e gente che guarda: **conta come corri** (Ale, 29 dicembre) | vai bene: qualcuno ti nota, la sua offerta arriva molto dopo, o mai. **Arrivi ultimo: qualcuno se lo ricorda,** e anni dopo il posto va a un altro | non c'eri: più avanti il posto può andare a uno che c'era |
 | ⚪ | **Le lamentele** | il Molo si lamenta, solo dopo contatti veri con le loro barche | ci parli | si chiude, oppure la prendono peggio | al contatto dopo protestano |
 | ⚪ | **Il testimone** | una barca del Molo ha toccato un tuo compagno e tu eri lì | dici cosa hai visto | il compagno se lo ricorda, il Molo anche | il compagno può prendersela |
 | ⚪ | **Fare flotta** | il Faro ti chiede di tenergli dietro il Molo | in regata | **è vietato** (Caso 78): se si scopre, squalifica che non si scarta | il circolo può prendersela |
@@ -106,6 +106,8 @@
 | ⚪ | **La stagione nera** (17) | inverno, dopo una stagione andata male | resti e lavori sul difetto più caro, o scendi | — | — |
 
 La protesta (tasti P e G) è una scelta che si fa in acqua: c'è già nell'allenamento. ⚪ Se hai ragione, chi hai protestato può legarsela al dito.
+
+**La brutta figura alla beneficenza** (Ale: «Potrei maledire quel giorno! Che ridere»): quando torna fuori deve far ridere. Bozza: «Il posto era quasi tuo. Poi uno ha chiesto: ma non è chi arrivò ultimo alla beneficenza? Maledetto quel giorno.»
 
 ## 5. Più su
 
@@ -166,4 +168,4 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 7. ~~Quasi un seguito su dieci parla di chi non c'è più.~~ **Deciso il 29 dicembre: regola 11 del §1.** Nello strumento i casi passano da 9 su 100 a zero. Nel gioco si applica quando arriva la prima scelta di questo tipo: oggi non ce ne sono.
 8. **Coach, campo e sfida sono 40-52 proposte su 100** e si ripetono; sul Gennaker le storie sono poche.
 9. **Il no non ha mai un seguito in 13 scelte su 34,** contro la regola 4. Il titolo e la stagione nera non ne hanno nemmeno col sì.
-10. **Non c'è motivo di dire no** a beneficenza, lamentele, vai o resta, barca nuova, contatti; **né di dire sì** a doppio o niente (riesce 10 volte su 100), al matrimonio e a «per un punto».
+10. **Non c'è motivo di dire no** a ~~beneficenza~~ (dal 29 dicembre si può fare brutta figura), lamentele, vai o resta, barca nuova, contatti; **né di dire sì** a doppio o niente (riesce 10 volte su 100), al matrimonio e a «per un punto».

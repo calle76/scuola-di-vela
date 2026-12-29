@@ -42,3 +42,9 @@ Conferma su semi 1001-1300, mai guardati prima: 300 persone per tipo (scarso, me
 - **Quasi tutte le probabilità sono ipotesi mie:** i punti 4 e 5 giudicano le mie ipotesi, non un gioco che esiste. Dicono dove la trama scritta non dà un motivo per esitare. I punti 1, 2, 3, 6 e 7 dipendono molto meno dai numeri.
 - Il giocatore scarso, con queste forze, non vince mai un titolo: non so se è realistico.
 - Niente barche. Il gioco vero comandato da un programma: `confronto.py`.
+
+## Cambi provati dopo
+
+Stesse soglie, numeri scelti prima di lanciare, prova su semi 1-200 e conferma su 3001-3300, mai guardati prima.
+
+- **Beneficenza, si può fare brutta figura** (Ale, 29 dicembre): sì meno no da +0,72 a +0,45 (soglia 0,5: passa di poco), e il sì non ha più solo seguiti buoni. Arriva ultimo il 42% dei giocatori scarsi, l'11% dei medi, quasi nessuno dei forti (1 su 488): **per chi è forte il rischio non c'è.** Gli altri criteri non si sono mossi di più di 2 punti.
