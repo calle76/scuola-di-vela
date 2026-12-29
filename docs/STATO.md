@@ -6,7 +6,7 @@
 
 ## Dove siamo
 
-- **Carriera, voce 224: riesame della storia scritto (29 dic), aspetta Ale:** `PROPOSTA-SCELTE-CARRIERA.md`. Prima di ogni regata una cosa sola, fra due; 31 storie giudicate; primo pezzo una tappa di prova a 24 barche. `PROPOSTA-VOCE-224.md` (schermate e misure) resta da parte. Poi la 218. **1.4.94:** «Deriva superata» tolta. **1.4.95:** nella prova via «zonale» e «nazionale».
+- **Carriera, voce 224 (29 dic): `PROPOSTA-SCELTE-CARRIERA.md` aspetta Ale.** Prima di ogni regata una cosa sola, fra due. `PROPOSTA-VOCE-224.md` da parte. Poi la 218. **1.4.94:** «Deriva superata» tolta. **1.4.95:** nella prova via «zonale» e «nazionale».
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri). **1.4.91: colonna destra 260 px** (198).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (il velista, F252: senza tempo va bene; `PROPOSTA-VOCE-222.md` §22-29). (1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
@@ -17,7 +17,7 @@
 
 ## Cosa aspetta Ale
 
-- **Da decidere:** le tre domande di `PROPOSTA-SCELTE-CARRIERA.md` §8, una alla volta; per prima la regola «prima di ogni regata una cosa sola».
+- **Da decidere:** `PROPOSTA-SCELTE-CARRIERA.md` §8, una domanda alla volta.
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (posizione sul fiocco approvata da Ale; quello della randa spostato nella 1.4.57: va bene ora?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Velista:** domande C1-C6 (`DOMANDE-AL-VELISTA.md`).
