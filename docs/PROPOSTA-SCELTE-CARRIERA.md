@@ -137,6 +137,28 @@
 
 **Non verificato:** se una classifica ufficiale per circoli (somma dei punti) cambi quello che i compagni possono fare: la pagina che ne parla non si apre. «Fare flotta» è parente degli aiuti in cambio di favori che Ale ha tolto: qui lo chiede il tuo circolo, non un rivale, ma va deciso da lui.
 
+### Il nuovo che ti segue: come si gioca (Fermata 1, aspetta il via)
+
+**Ale, 29 dicembre:** alla domanda se gli piace che un compagno a cui hai insegnato possa poi toglierti il posto: «Ah si ...».
+
+Nella tappa di prova, prima della regata 2, al posto di «Provo il campo» [proposta di Claude, tutto quello che segue]:
+
+> **Maestro:** «Il Molo ti sfida. Oppure c'è {nome}, nuovo al Faro: vuole venirti dietro.»
+
+- **In acqua:** due barche, percorso della sfida al contrario: tu davanti, lui dietro. **Se scappi, lui si perde e impara poco. Se lo aspetti, impara.** Quanto è rimasto vicino all'arrivo decide quanto cresce.
+- **L'effetto vero:** nella regata 2 c'è anche lui, è uno dei tuoi tre compagni, e guida meglio di quanto avrebbe fatto. Se nella tappa ti arriva davanti, può andare lui alla regata dei migliori.
+- **Il motivo per farlo:** il Faro può farti provare il **suo** Fiocco. È lo stesso premio del Molo, con un pericolo diverso: di là il circolo che lo scopre, di qua uno che ti passa davanti.
+- **Prima non si anticipa niente** (§1 bis). Il gioco non dice che tenerlo vicino conta.
+- **Più avanti, nella stagione:** cresce di regata in regata e si ricorda chi gliel'ha insegnato (§1 ter). «Provo il campo» torna in altre tappe.
+
+| | Cosa si misura | Soglia (attesa nostra) |
+| --- | --- | --- |
+| N1 | il nuovo arriva più avanti se ha imparato | almeno 3 posti di mediana, 100 regate a coppie |
+| N2 | nessuna delle due scelte è ovvia, coi piazzamenti di chi va forte | ognuna fa perdere la regata dei migliori fra il 10 e il 40% delle volte |
+| N3 | senza `?prova` il gioco è identico | al bit |
+
+**Rischio:** chi arriva sempre primo potrebbe non essere raggiunto nemmeno dal nuovo cresciuto. Se N2 non passa si cambia quanto cresce, non la soglia.
+
 ## 2. Le scelte
 
 *Per chi costruisce il gioco: chi gioca non vede né «Se riesce» né «Il prezzo». Dove la tabella dice cosa succede, si legge «può succedere» (§1 bis).*
@@ -217,6 +239,8 @@ La barca nuova del circolo (oro nel giro di boa) e la beneficenza restano per la
 | S6 | senza `?prova` il gioco è identico | al bit | nella tappa |
 | S7 | inseguimento giusto | il pilota con la guida degli esperti vince fra il 40 e il 60%, 100 sfide | **passa: 51 su 100**, 20 m di vantaggio e rivale 10° più largo, semi 224301-224400 (`misura_sfida.py`) |
 | S8 | quante volte il pilota è primo dei suoi quattro | fra il 15 e il 50%, 100 tappe | **non passa: 12 su 100**, semi 224501-224600 (`misura_tappa.py`, giro 52481107518). È il pilota principiante, a metà flotta: posto mediano 15° su 24. La soglia resta; si decide dopo che Ale ha giocato la tappa |
+
+**S8 col pilota esperto** (stesse 100 tappe, giro 52501670785): primo dei suoi quattro 32 volte su 100, 8° di mediana nella tappa, 2 regate su 200 non finite (perché, non guardato). In più rispetto al criterio, che resta non passato.
 
 **Per chi va forte la scelta del §4 rischia di essere ovvia** (29 dicembre, `sperimentale/voce-224/sorte.py`, 4000 sorteggi per caso, nessuna regata navigata). Coi piazzamenti di 9 regate vere finite a 24 barche (5, 1, 4, 1, 2, 1, 1, 2, 1: quattro col nome di Ale, cinque senza nome; quasi tutte col Fiocco) si è primi del circolo il 96% delle volte. La sfida toglie la regata dei migliori 13-16 volte su 100 e dà quella col Fiocco 47-69 (vincendo la sfida il 50 o l'80% delle volte, ipotesi). Provare il campo aggiunge poco a chi è già davanti. S8 misurava il pilota principiante, il caso opposto.
 
