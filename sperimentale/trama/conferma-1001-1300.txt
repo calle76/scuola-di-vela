@@ -1,0 +1,65 @@
+semi 1001-1300 {"pCoach":0.2,"pAvv":0.5,"pausa":0.35,"tace":1,"resta":1,"aspetta":1,"torna":0.4}
+
+== scarso: 300 persone; stagioni su Deriva/Fiocco/Gennaker 56% 36% 9%; in finale 1%; primo del circolo 5%; barche con titolo 0.00 su 3
+T1 stagioni senza proposte 0%; a stagione mediana 4, da 1 a 7
+T4 rivede una scelta di una carriera prima: 82% delle persone; seguiti che vengono da una carriera prima 6%
+T5 seguiti che non tornano 0 su 7482 (ha smesso 0, altrove 0, non siete più insieme 0); taciuti 363; mai arrivati prima della fine 308
+T6 risposte con un seguito 44%; seguiti dalla stagione dopo in poi 35%
+T6b stagioni in cui non arriva nessun seguito 10%; proposte che sono Coach, campo o sfida 53%
+T7 terza carriera, proposte già viste nella seconda 68%; tolti Coach, campo e sfida 27%
+T8 sempre sì contro sempre no, strada diversa 80% 99% 99% (1ª, 2ª, 3ª carriera); METRO, sempre no contro sempre no con un altro seme 20% 42% 61%
+T8b sempre sì: Fiocco o più su 30% 73% 90%, in finale 0%, titoli 0.00 | sempre no: Fiocco o più su 4% 13% 24%, in finale 1%, titoli 0.00
+
+== medio: 300 persone; stagioni su Deriva/Fiocco/Gennaker 34% 38% 28%; in finale 32%; primo del circolo 30%; barche con titolo 0.18 su 3
+T1 stagioni senza proposte 0%; a stagione mediana 4, da 0 a 7
+T4 rivede una scelta di una carriera prima: 83% delle persone; seguiti che vengono da una carriera prima 6%
+T5 seguiti che non tornano 0 su 8093 (ha smesso 0, altrove 0, non siete più insieme 0); taciuti 363; mai arrivati prima della fine 377
+T6 risposte con un seguito 47%; seguiti dalla stagione dopo in poi 33%
+T6b stagioni in cui non arriva nessun seguito 9%; proposte che sono Coach, campo o sfida 50%
+T7 terza carriera, proposte già viste nella seconda 63%; tolti Coach, campo e sfida 27%
+T8 sempre sì contro sempre no, strada diversa 92% 99% 98% (1ª, 2ª, 3ª carriera); METRO, sempre no contro sempre no con un altro seme 51% 91% 95%
+T8b sempre sì: Fiocco o più su 43% 94% 98%, in finale 24%, titoli 0.15 | sempre no: Fiocco o più su 12% 46% 73%, in finale 40%, titoli 0.22
+
+== forte: 300 persone; stagioni su Deriva/Fiocco/Gennaker 17% 27% 56%; in finale 92%; primo del circolo 76%; barche con titolo 2.21 su 3
+T1 stagioni senza proposte 0%; a stagione mediana 4, da 0 a 7
+T4 rivede una scelta di una carriera prima: 81% delle persone; seguiti che vengono da una carriera prima 6%
+T5 seguiti che non tornano 0 su 7706 (ha smesso 0, altrove 0, non siete più insieme 0); taciuti 254; mai arrivati prima della fine 402
+T6 risposte con un seguito 47%; seguiti dalla stagione dopo in poi 28%
+T6b stagioni in cui non arriva nessun seguito 10%; proposte che sono Coach, campo o sfida 48%
+T7 terza carriera, proposte già viste nella seconda 69%; tolti Coach, campo e sfida 38%
+T8 sempre sì contro sempre no, strada diversa 93% 89% 62% (1ª, 2ª, 3ª carriera); METRO, sempre no contro sempre no con un altro seme 92% 87% 57%
+T8b sempre sì: Fiocco o più su 58% 97% 100%, in finale 84%, titoli 2.04 | sempre no: Fiocco o più su 51% 92% 98%, in finale 98%, titoli 2.25
+
+T2 e T3, risposte a caso: chi la vede | sì: con seguito, buoni, cattivi | no: gli stessi | sì meno no
+  Il nuovo che ti segue                78% |  60% 0.35 0.25 |  37% 0.00 0.37 | +0.47 
+  La sfida dell'altro circolo         100% |  56% 0.50 0.33 |   0% 0.00 0.00 | +0.17 no senza seguito
+  Provare il campo                    100% | 100% 0.72 0.28 |   0% 0.00 0.00 | +0.45 no senza seguito
+  Il Coach ti ha guardato             100% |  49% 0.49 0.00 |   0% 0.00 0.00 | +0.49 sì solo buono, no senza seguito
+  Beneficenza                         100% |  41% 0.42 0.00 |  22% 0.00 0.22 | +0.63 OVVIA: sì, sì solo buono
+  Le lamentele                         77% | 100% 0.72 0.28 |  52% 0.00 0.52 | +0.97 OVVIA: sì
+  Il testimone                         91% |  54% 0.27 0.39 |  42% 0.00 0.42 | +0.31 
+  Fare flotta                          75% |  58% 0.22 0.37 |  34% 0.00 0.34 | +0.19 
+  Vai o resta                          95% |  92% 0.68 0.24 |  87% 0.28 0.59 | +0.74 OVVIA: sì
+  Promessa pubblica                    59% | 100% 0.35 0.65 |   0% 0.00 0.00 | -0.30 no senza seguito
+  Doppio o niente                      91% | 100% 0.10 0.90 |   0% 0.00 0.00 | -0.79 OVVIA: no, no senza seguito
+  La barca nuova                       39% |  77% 0.44 0.33 |  38% 0.00 0.38 | +0.48 
+  Il rivale dei contatti              100% |  84% 0.53 0.31 |  36% 0.00 0.36 | +0.58 OVVIA: sì
+  Il titolo da difendere               33% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 NESSUN SEGUITO
+  La stagione nera                     42% |   0% 0.00 0.00 |   0% 0.00 0.00 | +0.00 NESSUN SEGUITO
+  Un giorno a prua                     70% |  98% 0.32 0.67 |   0% 0.00 0.00 | -0.35 no senza seguito
+  Chiamata a metà stagione              5% | 100% 1.00 1.00 |  11% 0.11 0.00 | -0.11 no solo buono
+  Corriamo insieme                     82% |  99% 0.59 0.40 |  92% 0.38 0.54 | +0.35 
+  Il provino di nascosto               79% |  74% 0.63 0.28 |  18% 0.18 0.00 | +0.17 no solo buono
+  Il compagno al timone                94% |  63% 0.26 0.37 |  16% 0.00 0.16 | +0.05 
+  Il litigio                           52% |  72% 0.45 0.27 |  70% 0.23 0.47 | +0.42 
+  Il matrimonio                        95% | 100% 0.29 1.00 |  15% 0.00 0.15 | -0.56 OVVIA: no
+  La squadra che chiude                52% |  84% 0.43 0.41 |  52% 0.00 0.54 | +0.56 OVVIA: sì
+  La squadra lasciata                  63% | 100% 0.45 0.55 |   0% 0.00 0.00 | -0.11 no senza seguito
+  Sicura o aspetto                     74% |   0% 0.00 0.00 | 100% 0.51 0.49 | -0.02 sì senza seguito
+  Il favore al circolo                 94% | 100% 0.46 1.00 |  28% 0.00 0.28 | -0.27 
+  La regata che nessuno si aspettava   11% | 100% 0.47 0.53 |   0% 0.00 0.00 | -0.07 no senza seguito
+  Il favore sporco                     88% | 100% 0.69 0.31 |  28% 0.28 0.00 | +0.09 no solo buono
+  La prova dello sponsor               48% | 100% 0.45 0.55 |  36% 0.00 0.36 | +0.26 
+  Lo sponsor alla fiera                72% | 100% 0.82 1.00 |  31% 0.00 0.31 | +0.13 
+  Lo sponsor troppo presto             35% | 100% 0.33 0.67 |   0% 0.00 0.00 | -0.35 no senza seguito
+  Fallo per me                         78% | 100% 0.70 1.00 |   0% 0.00 0.00 | -0.30 no senza seguito
