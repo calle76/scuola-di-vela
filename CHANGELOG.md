@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.5 — Il posto alla regata dei migliori (30 dicembre 2026)
+
+Voce 224, `docs/PROPOSTA-STORIE-PEZZO-3.md`, pezzo 3 del telaio (via di Ale: «Ok»). **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente.
+
+- **La sfida per il posto** (`js/giornale.js`): dopo la terza tappa, se sei il secondo del Faro e il primo è al massimo tre posti davanti a te, puoi chiedere una sfida a due. Se vinci ai migliori ci vai tu. Quello che ne viene arriva l'anno dopo: Lunardi può passare al Molo Lungo, oppure il Faro può mandare un altro anche se il primo sei tu.
+- **La promessa al giornale:** prima della tappa 2 o 3 il giornale scrive che arrivi fra i primi N, due posti meglio della tua media. Mantenuta o no, può spostare il posto ai migliori, almeno una tappa dopo. Se la manchi, l'anno dopo può riprovarci.
+- **Al massimo un'eccezione a stagione** alla regola «ai migliori va il primo in classifica», contando anche la sfida dell'altro circolo e le lamentele: vale la più vecchia.
+- **Semplificazioni dichiarate:** la regata dei migliori senza di te non si corre, quindi se chi ci va arriva nei primi tre si sorteggia, metà delle volte; solo Lunardi può cambiare circolo, e solo se è cresciuto.
+- Dall'elenco degli avvenimenti escono la promessa pubblica (sostituita) e il testimone (bocciato da Ale).
+
 ## 1.5.4 — Le prime tre storie della lista (30 dicembre 2026)
 
 Voce 224, `docs/PROPOSTA-STORIE-PEZZO-2.md`, pezzo 2 del telaio (testi approvati da Ale: «Ok dai»). **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente.

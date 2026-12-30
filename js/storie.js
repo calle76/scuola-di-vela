@@ -14,20 +14,21 @@
   const lisDi = id => contiDi().find(c => c.id === id) || null;
   const lisOra = S => S.dia || diaDati().st + 1; /* la stagione prende il numero alla prima regata */
   const lisChiuso = (cir, S, j) => { const c = lisDi("la"); return !!c && c.u === 0 && c.c === cir && (lisOra(S) - c.s) * ST_N + j - c.j <= ST_N; }; /* gli hai promesso e l'hai toccato: per quattro tappe il suo circolo non sfida e non offre */
-  const lisSospesa = nome => contiDi().some(c => c.chi === nome && (c.id === "la" && c.nome && c.laf === undefined || c.id === "ce" && c.riv && c.es === undefined));
+  const lisSospesa = nome => contiDi().some(c => c.chi === nome && (c.id === "la" && c.nome && c.laf === undefined || c.id === "ce" && c.riv && c.es === undefined || c.id === "pm" && c.punta && !c.fatto));
   // ---- quando arrivano: da posDecidi (js/posti.js) ----
   function lisVeto(S, j){ /* la regata col Fiocco dopo una sfida, se c'e' di mezzo una lamentela */
     const f = sfDi(S), c = lisDi("la"); if (!f || !f.off || f.fio !== undefined) return;
     if (lisChiuso(f.c, S, j)) f.off = 0; else if (c && c.ric && !c.veto && f.c === c.c && j >= f.q){ f.off = 0; c.veto = 1; }
   }
   const lisDopo = S => contiDi().filter(c => c.s < lisOra(S)).map(c => c.id === "la" && c.nome && c.laf === undefined ? "laf" : c.id === "be" && c.inv && c.ivt === undefined ? "ivt"
-    : c.id === "ce" && c.riv && c.es === undefined && S.tappe[0].bat.flat().includes(c.chi) ? "riv" : "").filter(k => k); /* le proposte che aspettano dall'anno prima */
+    : c.id === "ce" && c.riv && c.es === undefined && S.tappe[0].bat.flat().includes(c.chi) ? "riv" : c.id === "gi" && c.rip && c.sc2 === undefined ? "gi2" : "").filter(k => k); /* le proposte che aspettano dall'anno prima */
   function lisNasce(T, S){ /* una storia nuova, o "" */
     const D = diaDati(), j = T.st, qui = T.av.map(a => a.nome), base = id => ({ id, s: lisOra(S), j }), L = [];
     if (!j) return "";
     const tocchi = lisDi("la") ? [] : D.r.filter(x => x.s === S.dia && typeof x.t === "number").flatMap(x => (x.c || []).filter(c => colpe(c[1]) && nuoCir(c[0]) && qui.includes(c[0])).map(c => [c[0], x.t]));
     if (tocchi.length){ const [chi, t] = tocchi[tocchi.length - 1]; L.push(Object.assign(base("la"), { chi, c: nuoCir(chi), t })); } /* passa davanti: puo' nascere solo dopo un contatto, e solo se corre con te */
     else {
+      const g = gioNasce(S, j); if (g) L.push(Object.assign(base("gi"), g)); /* 1.5.5 (js/giornale.js) */
       if (!lisDi("be")){ const f = S.tappe[0].bat.flat().filter(n => n !== "*"), av = [0, 1, 2].map(() => f.splice(Math.floor(Math.random() * f.length), 1)[0]); L.push(Object.assign(base("be"), { av })); }
       if (!lisDi("ce")){ const cl = stClassifica(S), io = cl.find(x => x.id === "*").tot; L.push(Object.assign(base("ce"), { chi: cl.filter(x => qui.includes(x.id)).sort((a, b) => Math.abs(a.tot - io) - Math.abs(b.tot - io))[0].id })); }
     }
@@ -36,12 +37,12 @@
   }
   function lisFrase(T, S){ /* la frase di questa tappa: una sola, e non insieme a quella di Lunardi */
     if (nuoRiga(T)) return ""; const ora = lisOra(S);
-    const c = contiDi().find(c => !c.detto && (c.id === "la" ? c.veto : c.id === "be" ? c.s < ora && (c.fig || c.altro) : c.id === "ce" && c.voce && (c.s < ora || c.j < T.st)));
+    const c = contiDi().find(c => !c.detto && (c.id === "la" ? c.veto : c.id === "be" ? c.s < ora && (c.fig || c.altro) : c.id === "ce" ? c.voce && (c.s < ora || c.j < T.st) : gioDice(c, ora, T)));
     if (!c) return ""; c.detto = 1; return c.id;
   }
   // ---- cosa ne viene ----
   function lisTappa(S, j, T){ /* da stChiudiTappa; T manca se hai lasciato la tappa */
-    const mia = c => c && c.s === S.dia && c.j === j && c.sc && c.u === undefined, la = lisDi("la"), ce = lisDi("ce");
+    const mia = c => c && c.s === S.dia && c.j === j && c.sc && c.u === undefined, la = lisDi("la"), ce = lisDi("ce"); gioTappa(S, j, T); /* 1.5.5 */
     if (mia(la)){
       const tocco = diaDati().r.some(x => x.s === S.dia && x.t === j && (x.c || []).some(c => c[0] === la.chi && colpe(c[1])));
       la.u = tocco ? 0 : T ? 1 : -1; if (la.u > 0) la.nome = AVV.tira("lamentele", "siOk", "nome") ? 1 : 0;
@@ -61,16 +62,16 @@
     const flotta = S.tappe[0].bat.flat(), forte = L => L.reduce((a, n) => stForza(n) > stForza(a) ? n : a), altri = RIVALI_ZONALE.map(r => r[0]).filter(n => n !== NUO);
     return [...[1, 2].map(c => forte(flotta.filter(n => n !== "*" && nuoCir(n) === c))), ...[0, 1, 2].map(k => forte(altri.filter((n, i) => i % 3 === k && !flotta.includes(n))))];
   }
-  const LIS_TIT = { benS: "La beneficenza", ivtS: "La regata a inviti", lafS: "Una regata col Fiocco", rivS: "La rivincita" };
+  const LIS_TIT = { benS: "La beneficenza", ivtS: "La regata a inviti", lafS: "Una regata col Fiocco", rivS: "La rivincita", posS: "La sfida per il posto" }; /* posS: js/giornale.js */
   function lisCorri(k){
     const S = progress.stagione; if (k === "laf"){ fioCorri("lafS"); return; }
     if (k === "be") contoCorri("benS", lisDi("be").av.map(lisAv), { regate: [Object.assign(lisVento(), { giri: true })] });
     else if (k === "ivt") contoCorri("ivtS", ivtNomi(S).map(lisAv), { lungo: true, regate: [lisVento()] });
     else contoCorri("rivS", [lisAv(lisDi("ce").chi)], { regate: [Object.assign(lisVento(), { giri: true })] });
   }
-  const lisRc = T => Object.assign(tpRc(Object.assign({}, T, { tp: T.tp === "rivS" ? "sf" : "fio" })), { tp: T.tp, title: LIS_TIT[T.tp] }, T.tp === "benS" ? { up: TP_UP } : {});
+  const lisRc = T => Object.assign(tpRc(Object.assign({}, T, { tp: T.tp === "rivS" || T.tp === "posS" ? "sf" : "fio" })), { tp: T.tp, title: LIS_TIT[T.tp] }, T.tp === "benS" ? { up: TP_UP } : {});
   function lisArrivo(){ /* da contoArrivo */
-    const k = tor.tp, me = R.boats[0];
+    const k = tor.tp, me = R.boats[0]; if (k === "posS"){ spoArrivo(); return; } /* 1.5.5 */
     if (k === "rivS"){
       const c = lisDi("ce"), e = tpSfida(); if (c && c.riv && c.es === undefined){ c.es = { ok: e.ok, d: e.d }; saveProgress(); }
       tpScrivi(e.testo + " " + (e.ok ? "Ha pagato " + R.boats[1].name + ", per tutti. Ha chiesto lo sconto." : "Hai pagato per tutti. Hanno preso anche il dolce.")); return;
@@ -90,17 +91,18 @@
     tpScrivi(testo);
   }
   // ---- le finestre ----
-  const LIS_CAMPO = { la: ["la", "sc"], be: ["be", "sc"], ce: ["ce", "sc"], laf: ["la", "laf"], ivt: ["be", "ivt"], riv: ["ce", "es"] }; /* chi ha il posto: la riga, e il campo dove sta la risposta */
+  const LIS_CAMPO = { la: ["la", "sc"], be: ["be", "sc"], ce: ["ce", "sc"], laf: ["la", "laf"], ivt: ["be", "ivt"], riv: ["ce", "es"], gi: ["gi", "sc"], gi2: ["gi", "sc2"] }; /* chi ha il posto: la riga, e il campo dove sta la risposta */
   const lisAperta = T => { const po = posDi(T), q = po && !T.ris.length && LIS_CAMPO[po.k], c = q && lisDi(q[0]); return c && c[q[1]] === undefined ? po.k : ""; };
   function lisNo(k){ /* la risposta e' no */
     const [id, campo] = LIS_CAMPO[k], c = lisDi(id); if (c[campo] !== undefined) return; c[campo] = 0;
     if (k === "la") c.ric = AVV.tira("lamentele", "no", "ricorda") ? 1 : 0;
     if (k === "ce") c.voce = AVV.tira("cena", "no", "voce") ? 1 : 0;
     if (k === "be"){ c.altro = AVV.tira("beneficenza", "no", "altro") ? 1 : 0; c.chi = c.av[Math.floor(Math.random() * 3)]; }
+    if (id === "gi") gioNo(c, k); /* 1.5.5 */
     saveProgress();
   }
   function lisTesto(k, T){ /* [umore, testo, si', no, riga sotto] */
-    const S = progress.stagione, c = lisDi(LIS_CAMPO[k][0]), tappa = "Tappa " + (T.st + 1) + ".";
+    const S = progress.stagione, c = lisDi(LIS_CAMPO[k][0]), tappa = "Tappa " + (T.st + 1) + "."; if (c.id === "gi") return gioTesto(c, k); /* 1.5.5 */
     if (k === "la") return ["serio", c.chi + " " + cirCon(c.c, "di") + " si lamenta di te: vi siete toccati alla tappa " + (c.t + 1) + ", e la colpa era tua. Vai a parlarci?", tpBot("lamSi", "Ci vado", "Prima della partenza."), tpBot("lamNo", "Lascio stare", "Si corre e basta.")];
     if (k === "be") return ["serio", "Domenica c'è una regata di beneficenza. Quattro barche, un giro, e mezzo paese sul molo a guardare. Per la classifica non conta. Vai?", tpBot("benSi", "Ci vado", "Regata corta, quattro barche."), tpBot("benNo", "Passo", "Si va alla tappa.")];
     if (k === "ce") return ["serio", c.chi + ": «Chi arriva dietro in questa tappa paga la cena. Ci stai?»", tpBot("cenSi", "Ci sto", "Conta la classifica della tappa."), tpBot("cenNo", "No, grazie", "Si corre e basta.")];
@@ -109,27 +111,29 @@
     return ["serio", c.u ? c.chi + " vuole la rivincita, voi due soli. Chi perde paga la cena a tutto il circolo." : c.chi + " racconta ancora di quella cena. E ha di nuovo fame.", tpBot("rivSi", "Ci sto", "Inseguimento, due barche."), tpBot("rivNo", "No, corro la tappa", tappa)];
   }
   function lisMostra(T, nota){ /* al posto della finestra della tappa, finche' non hai risposto (e corso, se c'e' da correre) */
-    const k = lisAperta(T), [umore, testo, si, no, sotto] = lisTesto(k, T);
+    const S = progress.stagione, k = lisAperta(T), [umore, testo, si, no, sotto] = lisTesto(k, T);
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Tappa ${T.st + 1} di ${ST_N}</h2><span>circolo ${TP_CIR[0]}</span></div>
       ${nota ? `<p class="manca">${nota}</p>` : ""}${ivnVolto(umore, [testo], tpDue(si, no))}${sotto ? `<p class="tor-leg">${sotto}</p>` : ""}
       <div class="row"><button id="lisChiudi">Chiudi</button></div>`;
     const [bSi, bNo] = document.querySelectorAll("#invBox .inv-due button"); /* nell'ordine in cui sono scritti */
-    bSi.onclick = () => { if (k !== "la" && k !== "ce"){ lisCorri(k); return; } const c = lisDi(k); if (c.sc === undefined){ c.sc = 1; saveProgress(); } torMostra(nota); };
+    bSi.onclick = () => { if (k === "gi2"){ const c = lisDi("gi"); if (c.sc2 === undefined){ Object.assign(c, { sc2: 1, s2: lisOra(S), j2: T.st }); saveProgress(); } torMostra(nota); return; } /* 1.5.5 */
+      if (k !== "la" && k !== "ce" && k !== "gi"){ lisCorri(k); return; } const c = lisDi(k); if (c.sc === undefined){ c.sc = 1; saveProgress(); } torMostra(nota); };
     bNo.onclick = () => { lisNo(k); torMostra(nota); };
     $("lisChiudi").onclick = () => { $("torDlg").close(); if (mode !== "menu") showMenu(); };
     releaseKeys(); if (!$("torDlg").open) $("torDlg").showModal();
   }
   function lisRighe(T){ /* nella finestra della tappa, prima della regata 1: la risposta alle tue scuse, o la frase di questa tappa */
     const S = progress.stagione, po = posDi(T), la = lisDi("la"), c = po && po.fr && lisDi(po.fr); if (!po) return [];
-    const L = la && la.sc && la.s === S.dia && la.j === T.st ? [la.chi + ": «Va bene, è chiusa. Però in questa tappa stammi lontano.»"] : [];
+    const L = la && la.sc && la.s === S.dia && la.j === T.st ? [la.chi + ": «Va bene, è chiusa. Però in questa tappa stammi lontano.»"] : [], g = gioRiga(S, T.st); if (g) L.push(g); /* 1.5.5 */
     if (!c) return L;
-    return [...L, c.id === "la" ? cirCon(c.c, "") + " cercava qualcuno per una regata col Fiocco. " + c.chi + " ha detto: chiunque, ma non te."
+    return [...L, c.id === "gi" || c.id === "pm" ? gioFrase(c, T) : c.id === "la" ? cirCon(c.c, "") + " cercava qualcuno per una regata col Fiocco. " + c.chi + " ha detto: chiunque, ma non te."
       : c.id === "ce" ? c.chi + " dice in giro che non te la sei sentita."
       : c.altro ? "Alla regata a inviti va " + c.chi + ". Alla beneficenza c'era."
       : "C'era una regata a inviti, e il posto era quasi tuo. Poi uno ha chiesto: ma non è chi " + (c.r.t ? "alla beneficenza prese in pieno " + c.r.t : "arrivò ultimo alla beneficenza") + "? Maledetto quel giorno."];
   }
   const lisSopra = T => { const L = [nuoRiga(T), ...lisRighe(T)].filter(x => x); return L.length ? ivnVolto("serio", L) : ""; };
   function lisDetta(S, j){ /* com'e' finita la storia della tappa j, "" se non ce n'era */
+    const g = S && diaSi() && S.corta && gioDetta(S, j); if (g) return g; /* 1.5.5 */
     const x = S && diaSi() && S.corta && [lisDi("la"), lisDi("ce")].find(c => c && c.sc && c.s === S.dia && c.j === j); if (!x) return "";
     return x.id === "la" ? (x.u === 0 ? x.chi + ": «Ti avevo chiesto una cosa sola.»" : "") : x.u ? "La cena la paga " + x.chi + "." : "Stasera paghi tu.";
   }

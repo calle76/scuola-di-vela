@@ -1,6 +1,6 @@
 # Proposta: la sfida per i migliori e il giornalista (voce 224, pezzo 3 del telaio)
 
-**30 dicembre 2026. Fermata 1: solo testi, niente codice.** Solo `?prova`, stagione di Deriva. Regole: `TRAMA.md` §1.
+**30 dicembre 2026. Costruita nella 1.5.5** (via di Ale: «Ok»); esiti in fondo. Solo `?prova`, stagione di Deriva. Regole: `TRAMA.md` §1.
 
 **La prima stesura aveva cinque storie.** Ale: «Non ho capito il senso di queste storie», poi «Ok la sfida per i migliori. Ma le altre mi sembrano forzature. Il giornalista ci sta». Tolte pontile, bambina, foto della scuffia e testimone: erano scenette, in palio non c'era niente che si volesse vincere. **Regola per le prossime: una cosa che vuoi e una che rischi di perdere.**
 
@@ -85,8 +85,35 @@ Niente carriere corse dal pilota: risultati scritti a mano e bottoni veri.
 | T6 | finestre a 1360x650 coi testi più lunghi, Chromium e Firefox | 0 pixel di troppo |
 | T7 | la sfida per il posto, corsa davvero | parte e finisce, 3 semi per browser (6 corse corte) |
 
+## Precisato costruendo (1.5.5)
+
+- **Bottoni senza «lui» o «lei»:** «Chiedo la sfida» e «No, lascio stare».
+- **«Se {X} arriva nei primi tre»:** senza di te quella regata non si corre, quindi si sorteggia, 50 su 100. In tutto il Faro lo rimanda 20 volte su 100.
+- **Lunardi passa al Molo solo se è cresciuto:** il 40 su 100 si sorteggia sempre, ma se resta principiante non cambia circolo.
+- **Il secondo tentativo tiene lo stesso N** del primo: è «di nuovo» la stessa frase.
+- **Se lasci la stagione** a metà della tappa promessa la promessa cade; se ti ritiri dalla tappa vale come mancata.
+- **La seconda promessa, se mantenuta, cancella la prima mancata:** è il modo di rimediare, e il gioco non lo dice.
+- **Dicendo no alla tappa 3** la frase diventa «la finale la vinco io.»: quando si legge, i migliori sono già passati.
+- **T3 è scritto male:** conta tutte le stagioni, anche quelle dove non sei né primo né secondo del Faro e niente può cambiare. Si riporta anche il numero sulle altre.
+
 ## Rischi
 
 - **T3 dipende da risultati inventati:** dice se il limite funziona, non quante volte succederà ad Ale.
 - **Quanto spesso sei secondo del Faro entro tre posti non lo so.** Se è raro, la sfida si vede poco; il limite di tre posti è un'ipotesi mia.
 - Le percentuali sono scelte mie, e come si comportano circolo e giornale è invenzione.
+
+## Esiti (1.5.5, 30 dicembre 2026)
+
+| | Esito |
+| --- | --- |
+| T1 | **passa:** 15 percorsi coi bottoni veri, ogni riga delle tabelle, anche dopo aver chiuso e ricaricato |
+| T2 | **passa:** 2000 carriere, 0 storie doppie, al massimo una proposta per tappa e un'eccezione per stagione su 8000; quote entro il caso |
+| T3 | **passa, 92,5 su 100** (7404 su 8000). Sulle stagioni in cui sei primo o secondo del Faro, le uniche dove può cambiare: 84,8 (3326 su 3922) |
+| T4 | **passa:** 45 salvataggi della 1.5.4, 30 su 30 con la stessa finestra, 15 davanti ai migliori |
+| T5 | **passa:** `collaudo_posti.py`, e `polare.js`, `raffiche_e_virate.js`, `impronta1b.js` identici |
+| T6 | **passa:** 240 finestre e quelle dei percorsi, 0 pixel, Chromium e Firefox |
+| T7 | **passa:** 3 semi per browser, la sfida parte e finisce |
+
+**Non misurato:** quante volte ad Ale capiterà davvero di essere secondo del Faro entro tre posti. Nelle carriere scritte a mano la sfida esce in 934 su 2000 in quattro stagioni, ma i risultati li ho inventati io.
+
+**Revisione separata:** nessun difetto grave. Trovati e corretti: Lunardi al Molo non sorteggiato nel primo anno, e due casi che il collaudo non vedeva.

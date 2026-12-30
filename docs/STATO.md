@@ -2,11 +2,11 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 30 dicembre 2026 (versione **1.5.4**, tag `v1.5.4`; prova: `?prova`).*
+*Aggiornato: 30 dicembre 2026 (versione **1.5.5**, tag `v1.5.5`; prova: `?prova`).*
 
 ## Dove siamo
 
-- **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.4: lamentele, beneficenza e cena** (`js/storie.js`), pezzo 2 del telaio; 1.5.2 un posto per tappa; 1.5.1 la sfida. R5 e R6 non passati, chiusi così (Ale). **ORA: pezzo 3, sfida per i migliori e giornalista, aspetta il via** (`PROPOSTA-STORIE-PEZZO-3.md`).
+- **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.5: la sfida per il posto ai migliori e la promessa al giornale** (`js/giornale.js`), pezzo 3 del telaio, `PROPOSTA-STORIE-PEZZO-3.md`; 1.5.4 lamentele, beneficenza e cena (R5 e R6 non passati). **ORA: la prova Ale.** Il quaderno dei posti aspetta le 24 barche.
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (`PROPOSTA-VOCE-222.md` §22-29, 1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.

@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.5.3"; BR = os.envi
 if set(QUALI) - set(TUTTE): sys.exit("prove che non esistono: " + " ".join(sorted(set(QUALI) - set(TUTTE))))
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
+SEME += " addEventListener('DOMContentLoaded', () => { if (typeof spoNasce !== 'undefined'){ spoNasce = () => {}; gioNasce = () => null; } });" # 1.5.5: qui si misurano le tre storie da sole; la sfida per il posto e il giornale (js/giornale.js) stanno in collaudo_giornale.py
 bad = []
 def chk(ok, m):
     print(("OK   " if ok else "FALLITO ") + m, flush=True)

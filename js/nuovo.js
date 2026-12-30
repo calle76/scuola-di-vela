@@ -18,7 +18,7 @@
   // ---- la stagione ----
   function nuoStagione(){ /* da ivnStagione, prima di sorteggiare le batterie: il dodicesimo iscritto e' lui */
     if (ivnChiusa(progress.stagione)) ivnRiga(progress.stagione); /* la storia di quest'inverno va scritta prima di guardare i conti aperti */
-    const D = diaDati(), u = (D.inv || [])[(D.inv || []).length - 1]; nuoDecidi();
+    const D = diaDati(), u = (D.inv || [])[(D.inv || []).length - 1]; nuoDecidi(); spoStagione(); /* 1.5.5 */
     if (D.dod !== NUO && !(u && u.r && u.r === D.dod) && !lisSospesa(D.dod)) D.dod = NUO; /* in una carriera di prima aspetta un anno se c'e' un conto aperto col dodicesimo di allora */
     if (D.dod === NUO && !D.nuo){ rivaleTr(NUO); progress.rivali[NUO].tr = [2, 2]; D.nuo = {}; }
     if (D.nuo && D.nuo.vista !== undefined) D.nuo.vista = -1; /* la riga vale solo l'anno dopo */
@@ -104,7 +104,7 @@
     const flotta = S.tappe[0].bat.flat(), altri = RIVALI_ZONALE.map(r => r[0]).filter(n => n !== NUO); /* nove, tre per circolo: ognuno sempre nel suo */
     const uno = k => { const g = altri.filter((n, i) => i % 3 === k && !flotta.includes(n)); return g[Math.floor(Math.random() * g.length)]; };
     S.mig = { da: 1, p: [0, 1, 2].map(c => cl.find(x => nuoCir(x.id) === c).id), a: [0, 1, 2].map(uno), w: Math.floor(Math.random() * 8) * 45 };
-    sfMigliori(S, cl, S.mig); /* 1.5.1: il Faro ha saputo della sfida (js/conti.js) */ lisMigliori(S, cl, S.mig); /* 1.5.4: le scuse di un anno fa (js/storie.js) */
+    gioMigliori(S, cl, S.mig); /* le eccezioni, una a stagione (js/giornale.js, 1.5.5): la sfida saputa (1.5.1), le scuse di un anno fa (1.5.4), la sfida per il posto e il giornale */
   }
   const migNomi = m => [...m.p.slice(1), ...m.a]; /* i cinque contro di te, nell'ordine dei circoli */
   function migCorri(){
@@ -124,12 +124,13 @@
   const migDiario = s => { const S = progress.stagione, m = migDi(); return m && m.r && S.dia === s ? [Object.assign({ s, t: "m" }, m.r.c ? { c: m.r.c } : {}, m.r.pp ? { pp: m.r.pp } : {}, m.r.q ? { q: 1 } : {})] : []; }; /* per l'inverno: contatti e penalita' contano come nelle tappe */
   const migRiga = S => { const r = (migDati(S) || {}).r; return !r ? "" : r.v === "*" ? "Hai vinto la regata dei migliori." : "Alla regata dei migliori " + (r.x ? "non sei arrivato" : "sei arrivato " + r.p + "°") + ". L'ha vinta " + r.v + "."; }; /* d'inverno */
   function migMostra(nota){
+    if (spoAperta()){ spoMostra(nota); return; } /* 1.5.5: la sfida per il posto (js/giornale.js) */
     const S = progress.stagione, m = migDi(), cl = stClassifica(S), posto = id => cl.findIndex(x => x.id === id) + 1, io = m.p[0] === "*", N = nuoDi(), sf = sfAltro(S), la = lisAltro(S), n = S.tappe.filter(stFatta).length, poi = !S.fine ? "Si passa alla tappa " + (n + 1) + "." : finAttesa() ? "Si passa alla finale." : "Si passa all'inverno.";
     const b = (id, a, x) => `<button id="${id}"><b>${a}</b><small>${x}</small></button>`;
-    const testo = io ? "Alla regata dei migliori va il primo di ogni circolo. Per il " + TP_CIR[0] + " sei tu: " + posto("*") + "° in classifica."
+    const testo = gioMigTesto(S, m, posto) || (io ? "Alla regata dei migliori va il primo di ogni circolo. Per il " + TP_CIR[0] + " sei tu: " + posto("*") + "° in classifica."
       : sf ? "Il " + TP_CIR[0] + " ha saputo che alla tappa " + (sf.j + 1) + " hai corso la sfida " + cirCon(sf.c, "di") + ". Sei il primo del circolo, " + posto("*") + "° in classifica, ma alla regata dei migliori manda " + m.p[0] + ", " + posto(m.p[0]) + "°."
       : la ? "Al " + TP_CIR[0] + " c'è chi non ha digerito le tue scuse " + cirCon(la.c, "a") + ". Alla regata dei migliori va " + m.p[0] + "."
-      : "Alla regata dei migliori va il primo di ogni circolo. Il " + TP_CIR[0] + " manda " + m.p[0] + ", " + posto(m.p[0]) + "° in classifica; tu sei " + posto("*") + "°." + (m.p[0] === NUO && N && N.u && nuoForte() ? " L'avevi portato fuori tu." : "");
+      : "Alla regata dei migliori va il primo di ogni circolo. Il " + TP_CIR[0] + " manda " + m.p[0] + ", " + posto(m.p[0]) + "° in classifica; tu sei " + posto("*") + "°." + (m.p[0] === NUO && N && N.u && nuoForte() ? " L'avevi portato fuori tu." : ""));
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">La regata dei migliori</h2><span>dopo la tappa ${n} di ${ST_N}</span></div>
       ${nota ? `<p class="manca">${nota}</p>` : ""}${ivnVolto(io ? "contento" : "serio", [testo], io ? `<div class="inv-due">${b("migSi", "Ci vado", "Una regata, sei barche.")}${b("migNo", "No, lascio il posto", poi)}</div>` : "")}
       ${io ? `<p class="tor-leg">Con te: ${migNomi(m).map((n, i) => n + " (" + TP_CIR[i + 1] + ")").join(", ")}.</p>` : ""}
@@ -140,6 +141,6 @@
     releaseKeys(); if (!$("torDlg").open) $("torDlg").showModal();
   }
   // ---- le regate della stagione fuori dalle tappe: l'uscita in due, i migliori, la sfida e la prova del Fiocco ----
-  const stagTp = k => ["nuo", "migS", "sfS", "fioS", "benS", "ivtS", "lafS", "rivS"].includes(k); /* sfS e fioS: js/conti.js; le ultime quattro: js/storie.js */
+  const stagTp = k => ["nuo", "migS", "sfS", "fioS", "benS", "ivtS", "lafS", "rivS", "posS"].includes(k); /* sfS e fioS: js/conti.js; da benS a rivS: js/storie.js; posS: js/giornale.js */
   const stagRc = T => T.tp === "nuo" ? nuoRc(T) : T.tp !== "migS" ? contoRc(T) : Object.assign(tpRc(T), { title: "La regata dei migliori" });
   const stagArrivo = () => tor.tp === "nuo" ? nuoArrivo() : tor.tp === "migS" ? migArrivo() : contoArrivo();
