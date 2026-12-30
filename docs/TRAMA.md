@@ -107,6 +107,8 @@
 | ⚪ | **Il titolo da difendere** (16) | inverno, dopo un titolo | resti o sali | — | — |
 | ⚪ | **La stagione nera** (17) | inverno, dopo una stagione andata male | resti e lavori sul difetto più caro, o scendi | — | — |
 
+**Le prossime cinque, testi pronti, aspettano Ale** ⚪: il pontile, la promessa al giornale, la bambina che ha paura, la foto della scuffia, il testimone (riscritto: la giuria del gioco dà già le penalità, quindi si decide se dire la verità quando uno chiede di toglierla). `PROPOSTA-STORIE-PEZZO-3.md`.
+
 La protesta (tasti P e G) è una scelta che si fa in acqua: c'è già nell'allenamento. ⚪ Se hai ragione, chi hai protestato può legarsela al dito.
 
 **La brutta figura alla beneficenza** (Ale: «Potrei maledire quel giorno! Che ridere»): quando torna fuori deve far ridere. È nella 1.5.4.

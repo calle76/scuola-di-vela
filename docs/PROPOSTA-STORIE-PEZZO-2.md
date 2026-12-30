@@ -126,12 +126,12 @@ Nel gioco vero col pilota: 48 carriere da 4 stagioni, semi mai usati (5301-5348)
 - **P1 dice 186 su 189 «va chi deve»:** i 3 che mancano sono i tre «ai migliori va un altro» delle lamentele, che `gioca_vero.py` non conosce ancora. Difetto del contatore, da correggere.
 - **I giri di penalità mancano anche qui** (stesso pilota): 90 squalifiche su 1937 regate a sei, 6 su 22 alla beneficenza. R1-R4 contano le proposte e ne risentono poco; le quote di beneficenza e cena di queste 48 carriere invece sono spostate verso il peggio e non vanno usate.
 
-**Da rifare, insieme a R6:** il pilota coi giri, e R5 con carriere a caso in più, su semi nuovi (dal 5349), finché il veto ha modo di uscire; soglia uguale.
+**Chiuso qui, senza rifare le misure** (Ale, 30 dicembre: «Si vai oltre. Non simulare intere regate se non serve»). **R5 e R6 restano non passati:** non sono stati corretti, si è scelto di non rimisurarli. La frase del veto la prova il collaudo scritto a mano. Rischio accettato: la brutta figura può capitare un po' troppo spesso; se succede si cambia una quota in `js/avvenimenti.js`.
 
 **R6 non passa** (giro 52752681256, 200 regate forti, 0 errori): brutta figura **43,5 su 100**, soglia 5-40. Debole 43,0.
 - **Il pilota della misura non fa mai i giri di penalità:** 77 forti su 200 finiscono squalificati, tutti per questo, quindi ultimi. Un giocatore i giri li può fare. Lo strumento quindi non misura bene il criterio: errore di Claude, che non l'ha visto prima di lanciare.
 - **Coi giri fatti** il numero starebbe fra 28 e 43,5: 56 forti su 200 hanno un contatto per colpa loro (46) o arrivano ultimi senza squalifica (10); per gli altri 31 squalificati senza contatto il posto vero non si sa. È un conto fatto dopo aver visto i risultati, non un esito.
-- **Da fare:** il pilota della misura fa i giri; si rimisura su semi nuovi (dal 2201), con la stessa soglia 5-40. Se resta fuori, si propone ad Ale come cambiare la regola.
+- **Non si rifà** (vedi sopra): dice quanto spesso fa brutta figura il pilota, non chi gioca.
 
 **Già visto** (giro 52749319848, 15 collaudi nei due browser, 0 rossi): R5 per le quote e i tempi su 2000 carriere scritte a mano; R7 con 45 salvataggi della 1.5.3; R8 con `collaudo_posti` Q6, che confronta con la 1.5.1; R9 con 300 finestre a caso.
 
