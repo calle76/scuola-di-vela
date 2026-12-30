@@ -109,6 +109,8 @@
 
 **Le prossime due** (Ale, 30 dicembre): 🔵 **la sfida per il posto ai migliori** e 🔵 **la promessa al giornale** (prende il posto della promessa pubblica). Testi e seguiti in `PROPOSTA-STORIE-PEZZO-3.md`. **Bocciate, «forzature»:** il pontile, la bambina che ha paura, la foto della scuffia, il testimone. **Regola per le prossime:** una cosa che vuoi e una che rischi di perdere.
 
+**Meccanismi, non domande** (Ale, 30 dicembre: «mi sarebbe piaciuto che il meccanismo della barca che si rovina fosse venuto da te»). Un meccanismo nasce da come navighi, si accumula e torna più avanti. **Non tocca né la guida dei rivali né la fisica della barca** (Ale). Bocciati: i rivali che ti studiano, la stanchezza. ⚪ **Il quaderno dei posti** (idea di Claude, aspetta Ale): ogni posto del circuito ha un vento suo, il gioco non lo dice, e dopo ogni tappa resta una riga da rileggere dal menu. Nel codice i quattro posti tornano già ogni stagione, ma il vento oggi è uguale dappertutto e la giornata si sorteggia solo per la regata 2: una riga per posto a stagione, quindi il carattere deve essere marcato.
+
 La protesta (tasti P e G) è una scelta che si fa in acqua: c'è già nell'allenamento. ⚪ Se hai ragione, chi hai protestato può legarsela al dito.
 
 **La brutta figura alla beneficenza** (Ale: «Potrei maledire quel giorno! Che ridere»): quando torna fuori deve far ridere. È nella 1.5.4.
