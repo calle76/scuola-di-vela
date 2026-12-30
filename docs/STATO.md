@@ -6,14 +6,14 @@
 
 ## Dove siamo
 
-- **PROSSIMA SESSIONE: la barca del Fiocco** (Ale, 30 dic). In cima a `DA-FARE.md`; da dove partire lo sceglie Ale. La carriera è ferma finché non la gioca.
+- **ORA: la barca del Fiocco, punto A (voce 230, `PROPOSTA-VOCE-230.md`).** Virata: la fonte sul freno c'è (F266), **la proposta aspetta il via di Ale**. Vento forte (P3): non è un difetto del gioco. La carriera è ferma finché non la gioca.
 - **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.5: la sfida per il posto ai migliori e la promessa al giornale** (`js/giornale.js`), `PROPOSTA-STORIE-PEZZO-3.md`. **La prova Ale.**
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio.
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
-- **Manovre, voce 222: chiusa, farfalla compresa** (`PROPOSTA-VOCE-222.md` §22-29, 1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
+- **Manovre, voce 222: chiusa, farfalla compresa** (`PROPOSTA-VOCE-222.md` §22-29, 1.4.83-87). Resto: 230.
 - **1.4.88: tabelle dei rivali del Fiocco rifatte (219 §29).** 24 barche: contatti 146 → 139, ma boe sbagliate 9 → 15 e contatti prima del via 53 → 70 (nella 218); a 6 barche niente cambia. **ORA:** 3D (220, `sperimentale/altura-3d/`): mare liscio da Ale (58 fps); aspetto Lucio e Massimo. **Dopo:** ritardi (218), dall'oss. 204; previsione della frenata con `aiuto216`; tattica (217), stagioni (221). Le modifiche contro gli scontri si tengono. **Regate rilette il 27 dic:** oss. 210-212
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche.
-- **Fiocco nella prova** (`?prova`), storia dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); F2.3 è la 198; resta F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **193:** fuori solo P3 (vento forte). **Pronta per il via:** 191 P2.
+- **Fiocco nella prova** (`?prova`), storia dalla 1.4.47: navigazione libera con E/D, F e C, prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); F2.3 è la 198; resta F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **Pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
 
 ## Cosa aspetta Ale
@@ -52,6 +52,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 212), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F265), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 212), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F266), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.

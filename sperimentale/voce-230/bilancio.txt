@@ -1,0 +1,3 @@
+rosso: da 3.19 a 1.73 m/s in 2.73 s | vele +0.55, scafo -1.28, pala -0.12, deriva -0.61 (senza tetto -0.61) | passi col tetto 0 su 655 | rotazione massima 37 gradi/s
+blu: da 3.19 a 1.85 m/s in 1.80 s | vele +0.38, scafo -0.83, pala -0.30, deriva -0.59 (senza tetto -0.59) | passi col tetto 0 su 432 | rotazione massima 58 gradi/s
+verde: da 3.19 a 1.58 m/s in 3.61 s | vele +0.69, scafo -1.60, pala -0.05, deriva -0.66 (senza tetto -0.66) | passi col tetto 0 su 867 | rotazione massima 26 gradi/s

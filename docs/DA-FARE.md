@@ -11,7 +11,7 @@
 
 Ale sceglie da dove partire. Consiglio di Claude: A, poi B.
 
-- **A. Come va la barca:** (1) con la barra veloce in virata rallenta troppo poco, 58% contro 34-45% del 470: serve una fonte sul freno mentre si gira, non una taratura (`PROPOSTA-VOCE-222.md` §28); (2) col vento forte, 10 m/s, stringe troppo (P3, voce 193).
+- **A. Come va la barca (voce 230, in corso):** (1) in virata veloce rallenta troppo poco: trovata la fonte, manca l'acqua spostata di lato (F266); **proposta scritta, aspetta il via**; (2) vento forte (P3): era sbagliato il metro, non la barca, si propone di chiuderlo; (3) dopo: `fiocco_banco.js` oggi non passa (G1 a 30, 90 e 100 gradi, G6 tre barche ferme a 4 nodi). `PROPOSTA-VOCE-230.md`
 - **B. L'equipaggio che si vede:** farfalla animata (227), prodiere avanti e indietro (203), la chiamata per la strambata (228).
 - **C. Dopo:** base e cunningham (202), fare il prodiere (229), lezioni e carriera (F3).
 
