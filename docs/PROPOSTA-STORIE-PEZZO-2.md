@@ -108,13 +108,18 @@ Nel gioco vero col pilota: 48 carriere da 4 stagioni, semi mai usati (5301-5348)
 
 ## Esiti, 1.5.4 (30 dicembre 2026)
 
-**Da leggere, primo lavoro della prossima sessione.** Alla chiusura della sessione questi tre giri «Misura» erano ancora in corso, esito non visto (artefatto `misura-tutto`, file `gioco.txt`):
+**Da leggere, primo lavoro della prossima sessione.** I primi due giri «Misura» erano ancora in corso alla chiusura della sessione, esito non visto; il terzo è letto, sotto (artefatto `misura-tutto`, file `gioco.txt`):
 
 | Giro | Cosa | Per |
 | --- | --- | --- |
 | 52752671191 | `gioca_vero.py`, semi 5301-5324, Chromium | R1-R5, si legge con `sperimentale/trama/conta_scelte.py` insieme al prossimo |
 | 52752676165 | `gioca_vero.py`, semi 5325-5348, Firefox | R1-R5 |
 | 52752681256 | `misura_beneficenza.py`, semi 2001-2200, Chromium | R6, si legge con `misura_beneficenza.py --leggi` |
+
+**R6 non passa** (giro 52752681256, 200 regate forti, 0 errori): brutta figura **43,5 su 100**, soglia 5-40. Debole 43,0.
+- **Il pilota della misura non fa mai i giri di penalità:** 77 forti su 200 finiscono squalificati, tutti per questo, quindi ultimi. Un giocatore i giri li può fare. Lo strumento quindi non misura bene il criterio: errore di Claude, che non l'ha visto prima di lanciare.
+- **Coi giri fatti** il numero starebbe fra 28 e 43,5: 56 forti su 200 hanno un contatto per colpa loro (46) o arrivano ultimi senza squalifica (10); per gli altri 31 squalificati senza contatto il posto vero non si sa. È un conto fatto dopo aver visto i risultati, non un esito.
+- **Da fare:** il pilota della misura fa i giri; si rimisura su semi nuovi (dal 2201), con la stessa soglia 5-40. Se resta fuori, si propone ad Ale come cambiare la regola. Guardare se lo stesso difetto tocca anche R1-R5.
 
 **Già visto** (giro 52749319848, 15 collaudi nei due browser, 0 rossi): R5 per le quote e i tempi su 2000 carriere scritte a mano; R7 con 45 salvataggi della 1.5.3; R8 con `collaudo_posti` Q6, che confronta con la 1.5.1; R9 con 300 finestre a caso.
 
