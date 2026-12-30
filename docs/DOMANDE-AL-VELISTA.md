@@ -243,6 +243,9 @@ Portate da Ale, parole sue: «Farfalla non richiede molto. Direi che senza tempo
 
 **Non detto:** se si usa l'asta, se intanto la barca rallenta, per quanti secondi il fiocco non tira.
 
-## Domanda nuova del 30 dicembre 2026 (voce 228 §4): da portare
+## Domande nuove del 30 dicembre 2026 (voce 228 §4-5): da portare
+
+- **H2.** «Il prodiere chiama fiocco»: dice «fiocco!» a voce, oppure vuol dire che tira la scotta?
+- **H3.** I 5 secondi: dal passaggio della randa al fiocco a segno, o tutta la manovra?
 
 - **H1.** Barca a due, solo randa e fiocco, vento da 8 a 12 nodi. Il timoniere stramba senza avvisare e il prodiere arriva tardi. Quanti secondi ci mette a sistemare il fiocco dal lato nuovo? Si perde velocità, e di più uscendo in poppa o al lasco?

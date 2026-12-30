@@ -63,4 +63,27 @@ Conto con la barca del gioco (`sperimentale/voce-228/quota_fiocco.js`): il fiocc
 - **Uscendo al lasco si sente:** 5-9%, da 40 a 70 cm.
 - Non contato: il fiocco tenuto dal lato sbagliato può anche frenare, non solo non spingere. I 2 secondi sono un'ipotesi nostra.
 
-**Proposta:** metterlo con questi numeri, senza gonfiarli. Aspetta Ale.
+## 5. La strambata come la descrive Ale (30 dicembre 2026): sostituisce la proposta del §4
+
+Parole sue: «Il timoniere chiama la strambata, chi è alla randa si prepara. È lento e non è come la virata che è veloce, perché si vede il fiocco che perde potenza e si scarica, si chiama la randa al centro e si vede che cambia mura e si lasca. Il prodiere chiama fiocco e lo mette a segno. 5 secondi.» Da chi viene (Ale o il velista) è da chiedere: conta come una fonte.
+
+**Sequenza proposta:**
+
+1. E: «Pronti all'abbattuta?», «Pronti!» (come nella 1.5.7).
+2. Poggi e porti la randa al centro. Il fiocco perde forza e si vede che si svuota.
+3. La randa cambia lato: «Abbatto!». Tu laschi.
+4. Il prodiere passa il fiocco dal lato nuovo e lo mette a segno, senza voce (vedi sotto). Solo allora spinge di nuovo.
+
+**Cosa cambia rispetto alla 1.5.7:** oggi il fiocco passa nell'istante in cui passa il boma, anche ai rivali. Così invece costa un po' anche a chi chiama. Deve valere anche per i rivali, se no il giocatore è svantaggiato: quindi servono le regate a coppie su GitHub, con le soglie della voce 230 §3 (R8).
+
+**Senza chiamare:** la stessa cosa, ma il prodiere comincia più tardi (2 secondi, ipotesi nostra).
+
+**«Chiamare»:** Ale non sa se vuol dire dire qualcosa o muovere. Lettura nostra, non verificata: «chiama la strambata» è la voce; «si chiama la randa al centro» e «chiama fiocco» sono probabilmente tirare la scotta. Finché non è chiaro, nel gioco nessuna voce «Fiocco!».
+
+**Da chiarire:** i 5 secondi sono tutta la manovra o solo il fiocco? Nel gioco la scotta ci mette da sola circa 3,4 s a portare la randa da tutta aperta al centro, e altrettanto a lascarla.
+
+**Video cercati il 30 dicembre 2026 (nessuno visto né letto da Claude):** YouTube dà titoli e descrizioni, ma non le trascrizioni (tornano vuote). Da leggere, se Ale incolla la trascrizione:
+
+1. «How to Gybe a two person sailboat», sailaboattv, 8 minuti, https://www.youtube.com/watch?v=K0HDXDZfjQ8 (barca a due, passo per passo; sottotitoli scritti a mano)
+2. «2H How to Gybe, Part 4 of 5: Common Mistakes», sailaboattv, https://www.youtube.com/watch?v=fSTXj4ygPcg (gli errori)
+3. «Virata e strambare, una lezione di Roberto Ferrarese», SVN, 12 minuti, https://www.youtube.com/watch?v=64ugcdFh2UI (in italiano: come si usa «chiamare»)
