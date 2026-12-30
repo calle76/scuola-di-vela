@@ -1,5 +1,7 @@
 # Cosa dicono 900 persone e 2700 carriere (29 dicembre 2026)
 
+> **Attenzione (30 dicembre):** la prima tabella è vecchia, è di prima delle decisioni di Ale su seconda e terza carriera. E «proposte a stagione» (T1) non è un risultato: dipende da `pCoach` e `pAvv`, ipotesi di Claude. Nel gioco vero sono 1,15. I numeri di oggi: `docs/REVISIONE-AVVENIMENTI.md`.
+
 Conferma su semi 1001-1300, mai guardati prima: 300 persone per tipo (scarso, medio, forte), risposte a caso. Uscite intere: `conferma-1001-1300.txt` (coi rimedi) e `conferma-senza-rimedi-1001-1300.txt`. Una carriera raccontata: `racconto-1007.txt`. Le prove per scegliere i rimedi: semi 1-200.
 
 **Un errore mio, corretto a metà:** T8 come l'avevo scritto non misura niente. Rispondendo diversamente cambia anche la fortuna, quindi le strade divergono comunque: nel giocatore forte 93% fra sì e no, ma 92% fra no e no con un altro seme. L'ho sostituito con T8b, **aggiunto dopo aver visto i primi numeri**.

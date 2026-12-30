@@ -1,0 +1,25 @@
+scarso 
+  stagioni sul Gennaker, no / si 7.9 22.9 | in finale 0.6 0.5 | barche con titolo 0.00 0.00
+  scesi con 2+ stagioni davanti, risalgono nella stessa carriera 23% (13 su 57) | effetti grossi detti subito che agiscono subito (squalifica) 15% (105 su 690) 
+  rancore nato a beneficenza gia passata 86% (88 su 102) beneficenze al massimo a persona 1 | stagione nera, no: resta dov'e 88% (123 su 140)
+medio 
+  stagioni sul Gennaker, no / si 28.6 37.7 | in finale 39.4 28.5 | barche con titolo 0.25 0.20
+  scesi con 2+ stagioni davanti, risalgono nella stessa carriera 55% (27 su 49) | effetti grossi detti subito che agiscono subito (squalifica) 8% (83 su 1097) 
+  rancore nato a beneficenza gia passata 74% (71 su 96) beneficenze al massimo a persona 1 | stagione nera, no: resta dov'e 100% (27 su 27)
+forte 
+  stagioni sul Gennaker, no / si 61.6 59.8 | in finale 98.3 90.1 | barche con titolo 2.36 2.15
+  scesi con 2+ stagioni davanti, risalgono nella stessa carriera 88% (22 su 25) | effetti grossi detti subito che agiscono subito (squalifica) 5% (58 su 1146) 
+  rancore nato a beneficenza gia passata 60% (52 su 87) beneficenze al massimo a persona 1 | stagione nera, no: resta dov'e -
+===== 60001-60300
+scarso 
+  stagioni sul Gennaker, no / si 7.3 23.6 | in finale 0.7 0.4 | barche con titolo 0.00 0.00
+  scesi con 2+ stagioni davanti, risalgono nella stessa carriera 25% (13 su 51) | effetti grossi detti subito che agiscono subito (squalifica) 14% (102 su 727) 
+  rancore nato a beneficenza gia passata 82% (86 su 105) beneficenze al massimo a persona 1 | stagione nera, no: resta dov'e 93% (135 su 145)
+medio 
+  stagioni sul Gennaker, no / si 29.3 36.9 | in finale 39.7 29.5 | barche con titolo 0.31 0.23
+  scesi con 2+ stagioni davanti, risalgono nella stessa carriera 51% (25 su 49) | effetti grossi detti subito che agiscono subito (squalifica) 7% (82 su 1110) 
+  rancore nato a beneficenza gia passata 77% (81 su 105) beneficenze al massimo a persona 1 | stagione nera, no: resta dov'e 87% (26 su 30)
+forte 
+  stagioni sul Gennaker, no / si 62.4 59.9 | in finale 98.6 90.4 | barche con titolo 2.31 2.18
+  scesi con 2+ stagioni davanti, risalgono nella stessa carriera 84% (36 su 43) | effetti grossi detti subito che agiscono subito (squalifica) 6% (74 su 1265) 
+  rancore nato a beneficenza gia passata 70% (58 su 83) beneficenze al massimo a persona 1 | stagione nera, no: resta dov'e -

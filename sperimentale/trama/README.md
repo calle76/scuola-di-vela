@@ -35,3 +35,14 @@ Prova su semi 1-200, conferma su 7001-7300, risposte a caso.
 | P4 | non è ovvia | sì meno no al massimo 0,5, come T3 |
 | P5 | il molo non è solo per i campioni | alla fine, più mantenute che mancate almeno nel 30% dei giocatori scarsi |
 | P6 | non rovina il resto | T1 fra 3 e 6; T5 zero |
+
+## Strumenti della revisione (30 dicembre 2026)
+
+Risultati in `docs/REVISIONE-AVVENIMENTI.md`, appunti in `APPUNTI-REVISIONE.md`, uscite in `revisione/`.
+
+- `node revisione.js A B` (criteri e verdetti), `--sensibile A B` (24 elenchi con le probabilità cambiate), `--guasti A B` (cinque errori apposta)
+- `node forzata.js A B > pezzo.json`, poi `--somma pezzi…`: cosa sposta una risposta sola
+- `node smentite.js A B`: frasi smentite dai fatti, sempre no contro sempre sì (`GUASTO=1`: errore apposta)
+- `python gioca_vero.py --semi A-B`: carriere intere nel gioco coi pulsanti veri; lento, su GitHub con `misura.yml`
+- `python revisione/salvataggi_vecchi.py v1.4.99 …`: salvataggi delle versioni prima, aperti con quella di adesso
+- `ELENCO=file` davanti a ogni `node`: prova una copia dell'elenco senza toccare il gioco

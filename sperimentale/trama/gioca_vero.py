@@ -6,10 +6,11 @@ from playwright.sync_api import sync_playwright
 if "--semi" in sys.argv: # su GitHub (misura.yml): un seme per carriera; da lui escono risposte, forza, stagione lasciata, ritiri
     import subprocess
     a, b = map(int, sys.argv[sys.argv.index("--semi") + 1].split("-"))
+    male = 0
     for s in range(a, b + 1):
         e = dict(os.environ, LASCIA="1" if s % 6 == 5 else "0", RITIRO="0.15" if s % 6 == 4 else "0"); print(f"@@@ {s} {['si', 'no', 'caso'][s % 3]} {['forte', 'debole'][s // 3 % 2]} lascia {e['LASCIA']} ritiro {e['RITIRO']}", flush=True)
-        r = subprocess.run([sys.executable, __file__, str(s), ["si", "no", "caso"][s % 3], ["forte", "debole"][s // 3 % 2], "4"], env=e, stderr=subprocess.STDOUT); print(f"@@@ fine {s} uscita {r.returncode}", flush=True)
-    sys.exit(0)
+        r = subprocess.run([sys.executable, __file__, str(s), ["si", "no", "caso"][s % 3], ["forte", "debole"][s // 3 % 2], "4"], env=e, stderr=subprocess.STDOUT); male += r.returncode != 0; print(f"@@@ fine {s} uscita {r.returncode}", flush=True)
+    sys.exit(1 if male else 0)
 ROOT = pathlib.Path(__file__).resolve().parents[2]; seme, modo, forza = int(sys.argv[1]), sys.argv[2], sys.argv[3]; STAG = int(sys.argv[4]) if len(sys.argv) > 4 else 4
 LASCIA = os.environ.get("LASCIA") == "1"; RITIRO = float(os.environ.get("RITIRO", 0)); FOTO = os.environ.get("FOTO"); BR = os.environ.get("BROWSER", "chromium"); rnd = random.Random(seme)
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);

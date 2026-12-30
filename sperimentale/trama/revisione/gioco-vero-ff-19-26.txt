@@ -1,0 +1,25 @@
+# gioca_vero.py, giro GitHub 52657907653, semi 19-26, Firefox: righe riassuntive
+@@@ 19 no forte lascia 0 ritiro 0
+ESITO {"scelte": [[1, "nuoNo"], [1, "invNo"], [3, "invNo"], [4, "invNo"]], "ricaricate": 7, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 40, "finestre": 76, "errori": [], "stagioni": 4, "diario": 40, "inverni": [3, 0, 3, 15], "albo": [[2, "Luca Ravasi"], [null, "Riccardo Bassi"], [null, "Alice Barbieri"], [2, "Anna Corradini"]], "secondi": 180}
+@@@ fine 19 uscita 0
+@@@ 20 caso forte lascia 0 ritiro 0
+ESITO {"scelte": [[1, "nuoNo"], [1, "migSi"], [1, "invNo"], [2, "migNo"], [2, "invNo"], [4, "migNo"]], "ricaricate": 11, "ricarica_diversa": [], "eccesso": 14, "eccesso_dove": "Tappa 1 di 4\n\nStagione, tappa 1 di 4: Lago dei Tre Venti. Corri nella batteria gialla; l'altra corre lo stesso giorno e ", "bloccate": [], "regate": 45, "finestre": 81, "errori": [], "stagioni": 4, "diario": 44, "inverni": [15, 3, 0], "albo": [[2, "Federica Marchi"], [6, "Alice Barbieri"], [null, "Alice Barbieri"], [6, "Anna Corradini"]], "secondi": 267}
+@@@ fine 20 uscita 0
+@@@ 21 si debole lascia 0 ritiro 0
+ESITO {"scelte": [[1, "nuoSi"], [1, "invSi"], [2, "migSi"], [3, "migSi"], [3, "invSi"]], "ricaricate": 11, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 47, "finestre": 86, "errori": [], "stagioni": 4, "diario": 44, "inverni": [3, 0, 3, 0], "albo": [[5, "Stefano Valli"], [4, "Federica Marchi"], [5, "Alice Barbieri"], [null, "Riccardo Bassi"]], "secondi": 173}
+@@@ fine 21 uscita 0
+@@@ 22 no debole lascia 0 ritiro 0.15
+ESITO {"scelte": [[1, "nuoNo"], [1, "invNo"], [3, "invNo"]], "ricaricate": 9, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 35, "finestre": 69, "errori": [], "stagioni": 4, "diario": 36, "inverni": [3, 0, 3], "albo": [[null, "Federica Marchi"], [6, "Valentina Sartori"], [null, "Giorgio Pellegrini"], [null, "Anna Corradini"]], "secondi": 196}
+@@@ fine 22 uscita 0
+@@@ 23 caso debole lascia 1 ritiro 0
+ESITO {"scelte": [[1, "nuoSi"], [1, "invNo"]], "ricaricate": 12, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 33, "finestre": 68, "errori": [], "stagioni": 4, "diario": 32, "inverni": [3, 0], "albo": [[3, "Valentina Sartori"], [null, "Stefano Valli"], [null, "Giorgio Pellegrini"]], "secondi": 199}
+@@@ fine 23 uscita 0
+@@@ 24 si forte lascia 0 ritiro 0
+ESITO {"scelte": [[1, "nuoSi"], [1, "invSi"], [2, "migSi"], [2, "invSi"], [3, "migSi"], [3, "invSi"], [4, "migSi"], [4, "invSi"]], "ricaricate": 14, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 48, "finestre": 90, "errori": [], "stagioni": 4, "diario": 44, "inverni": [3, 15, 3, 15], "albo": [[null, "Valentina Sartori"], [3, "Stefano Valli"], [1, "*"], [3, "Alice Barbieri"]], "secondi": 228}
+@@@ fine 24 uscita 0
+@@@ 25 no forte lascia 0 ritiro 0
+ESITO {"scelte": [[1, "nuoNo"], [1, "migNo"], [1, "invNo"], [2, "migNo"], [3, "invNo"], [4, "invNo"]], "ricaricate": 13, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 44, "finestre": 87, "errori": [], "stagioni": 4, "diario": 44, "inverni": [3, 0, 3, 15], "albo": [[4, "Alice Barbieri"], [5, "Riccardo Bassi"], [null, "Davide Lunardi"], [2, "Giorgio Pellegrini"]], "secondi": 245}
+@@@ fine 25 uscita 0
+@@@ 26 caso forte lascia 0 ritiro 0
+ESITO {"scelte": [[1, "nuoNo"], [1, "migSi"], [1, "invNo"], [2, "migNo"], [2, "invSi"], [3, "migSi"], [4, "invNo"]], "ricaricate": 15, "ricarica_diversa": [], "eccesso": 8, "eccesso_dove": "La finale\n\nLa finale del circuito, Baia delle Sette Vele. I primi sei del circuito, tu compreso: un solo torneo, tutti i", "bloccate": [], "regate": 50, "finestre": 93, "errori": [], "stagioni": 4, "diario": 48, "inverni": [15, 3, 0, 3], "albo": [[2, "Riccardo Bassi"], [1, "*"], [6, "Federica Marchi"], [1, "*"]], "secondi": 232}
+@@@ fine 26 uscita 0

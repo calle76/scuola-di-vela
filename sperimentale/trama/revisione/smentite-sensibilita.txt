@@ -1,0 +1,103 @@
+# sensibilita' di N12-N13: semi 1-150, sei elenchi con le probabilita' cambiate (meta', una volta e mezza, quattro a caso); scarso, medio, forte
+## meta
+semi 1-150
+scarso: N12a perdi il posto ma non scendi 76% (31 su 41) {"chiude":18,"sicura":9,"provino":4}
+   N12b c'è un posto ma non sali 50% (16 su 32) {"sporco":15,"beneficenza":1}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 19% (10 su 53)
+   N13 sempre no meno sempre sì: finali 0.1 ± 0.3 punti, barche con titolo 0.00 ± 0.00
+medio: N12a perdi il posto ma non scendi 48% (31 su 65) {"chiude":11,"sicura":13,"provino":7}
+   N12b c'è un posto ma non sali 32% (19 su 60) {"sporco":3,"provino":9,"provasponsor":3,"barcanuova":3,"beneficenza":1}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 10% (3 su 31)
+   N13 sempre no meno sempre sì: finali 6.9 ± 1.8 punti, barche con titolo 0.06 ± 0.05
+forte: N12a perdi il posto ma non scendi 28% (13 su 46) {"provino":5,"chiude":1,"sicura":7}
+   N12b c'è un posto ma non sali 18% (12 su 67) {"provasponsor":3,"provino":7,"prua":1,"barcanuova":1}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 28% (12 su 43)
+   N13 sempre no meno sempre sì: finali 7.8 ± 0.7 punti, barche con titolo 0.19 ± 0.07
+## piu
+semi 1-150
+scarso: N12a perdi il posto ma non scendi 71% (45 su 63) {"sicura":9,"provino":14,"chiude":22}
+   N12b c'è un posto ma non sali 44% (28 su 63) {"sporco":18,"beneficenza":7,"provino":2,"sicura":1}
+   N12c stessa frase nello stesso momento 3% (5 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 12% (5 su 42)
+   N13 sempre no meno sempre sì: finali 0.0 ± 0.2 punti, barche con titolo 0.00 ± 0.00
+medio: N12a perdi il posto ma non scendi 59% (48 su 81) {"provino":16,"sicura":17,"chiude":10,"presto":5}
+   N12b c'è un posto ma non sali 29% (30 su 104) {"sicura":4,"provino":10,"sporco":6,"beneficenza":6,"barcanuova":2,"provasponsor":2}
+   N12c stessa frase nello stesso momento 3% (4 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 15% (7 su 46)
+   N13 sempre no meno sempre sì: finali 6.7 ± 1.7 punti, barche con titolo -0.03 ± 0.04
+forte: N12a perdi il posto ma non scendi 32% (21 su 66) {"chiude":8,"provino":10,"sicura":3}
+   N12b c'è un posto ma non sali 16% (17 su 104) {"provino":9,"sicura":1,"prua":1,"barcanuova":1,"provasponsor":2,"beneficenza":2,"sporco":1}
+   N12c stessa frase nello stesso momento 4% (6 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 27% (13 su 48)
+   N13 sempre no meno sempre sì: finali 8.7 ± 0.7 punti, barche con titolo 0.29 ± 0.08
+## caso0
+semi 1-150
+scarso: N12a perdi il posto ma non scendi 66% (40 su 61) {"chiude":23,"sicura":12,"provino":4,"presto":1}
+   N12b c'è un posto ma non sali 45% (17 su 38) {"barcanuova":2,"beneficenza":5,"provino":3,"sporco":7}
+   N12c stessa frase nello stesso momento 3% (4 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 13% (5 su 39)
+   N13 sempre no meno sempre sì: finali -0.1 ± 0.2 punti, barche con titolo 0.00 ± 0.00
+medio: N12a perdi il posto ma non scendi 65% (72 su 111) {"sicura":41,"provino":12,"chiude":18,"presto":1}
+   N12b c'è un posto ma non sali 38% (27 su 72) {"sporco":8,"beneficenza":5,"provino":10,"provasponsor":2,"barcanuova":2}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 17% (8 su 46)
+   N13 sempre no meno sempre sì: finali 8.9 ± 1.7 punti, barche con titolo 0.05 ± 0.05
+forte: N12a perdi il posto ma non scendi 29% (25 su 85) {"provino":7,"sicura":10,"chiude":8}
+   N12b c'è un posto ma non sali 27% (23 su 84) {"provasponsor":4,"provino":13,"prua":1,"barcanuova":4,"sporco":1}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 17% (7 su 41)
+   N13 sempre no meno sempre sì: finali 7.4 ± 0.6 punti, barche con titolo 0.33 ± 0.08
+## caso1
+semi 1-150
+scarso: N12a perdi il posto ma non scendi 62% (23 su 37) {"chiude":10,"provino":6,"sicura":5,"presto":2}
+   N12b c'è un posto ma non sali 45% (23 su 51) {"sporco":20,"beneficenza":3}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 26% (10 su 38)
+   N13 sempre no meno sempre sì: finali -0.1 ± 0.3 punti, barche con titolo 0.00 ± 0.00
+medio: N12a perdi il posto ma non scendi 43% (23 su 53) {"chiude":7,"sicura":12,"provino":3,"presto":1}
+   N12b c'è un posto ma non sali 40% (28 su 70) {"sporco":12,"beneficenza":9,"provino":4,"barcanuova":2,"sicura":1}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 21% (9 su 43)
+   N13 sempre no meno sempre sì: finali 7.5 ± 1.7 punti, barche con titolo 0.15 ± 0.06
+forte: N12a perdi il posto ma non scendi 22% (11 su 49) {"sicura":6,"chiude":3,"provino":2}
+   N12b c'è un posto ma non sali 24% (20 su 84) {"sporco":2,"provasponsor":5,"provino":9,"beneficenza":1,"barcanuova":2,"prua":1}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 19% (10 su 54)
+   N13 sempre no meno sempre sì: finali 8.3 ± 0.7 punti, barche con titolo 0.31 ± 0.07
+## caso2
+semi 1-150
+scarso: N12a perdi il posto ma non scendi 77% (40 su 52) {"sicura":9,"provino":13,"chiude":18}
+   N12b c'è un posto ma non sali 42% (27 su 65) {"sporco":19,"beneficenza":8}
+   N12c stessa frase nello stesso momento 1% (1 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 11% (5 su 44)
+   N13 sempre no meno sempre sì: finali -0.2 ± 0.2 punti, barche con titolo 0.00 ± 0.00
+medio: N12a perdi il posto ma non scendi 44% (34 su 77) {"chiude":11,"sicura":13,"provino":10}
+   N12b c'è un posto ma non sali 24% (28 su 117) {"beneficenza":6,"sporco":13,"provino":4,"provasponsor":2,"barcanuova":2,"sicura":1}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 23% (7 su 30)
+   N13 sempre no meno sempre sì: finali 8.6 ± 1.8 punti, barche con titolo -0.04 ± 0.05
+forte: N12a perdi il posto ma non scendi 32% (19 su 59) {"provino":7,"chiude":5,"sicura":7}
+   N12b c'è un posto ma non sali 16% (15 su 94) {"provasponsor":2,"sporco":3,"provino":7,"sicura":1,"prua":1,"barcanuova":1}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 17% (8 su 48)
+   N13 sempre no meno sempre sì: finali 8.1 ± 0.7 punti, barche con titolo 0.25 ± 0.08
+## caso3
+semi 1-150
+scarso: N12a perdi il posto ma non scendi 67% (48 su 72) {"chiude":25,"provino":15,"sicura":8}
+   N12b c'è un posto ma non sali 44% (27 su 62) {"sicura":2,"sporco":23,"beneficenza":2}
+   N12c stessa frase nello stesso momento 0% (0 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 24% (14 su 59)
+   N13 sempre no meno sempre sì: finali -0.1 ± 0.3 punti, barche con titolo 0.00 ± 0.00
+medio: N12a perdi il posto ma non scendi 47% (48 su 102) {"chiude":13,"sicura":17,"provino":14,"presto":4}
+   N12b c'è un posto ma non sali 25% (25 su 100) {"sporco":9,"barcanuova":5,"sicura":2,"provino":6,"provasponsor":1,"beneficenza":2}
+   N12c stessa frase nello stesso momento 1% (1 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 12% (4 su 34)
+   N13 sempre no meno sempre sì: finali 11.2 ± 1.7 punti, barche con titolo 0.01 ± 0.05
+forte: N12a perdi il posto ma non scendi 26% (17 su 65) {"chiude":7,"provino":8,"sicura":1,"presto":1}
+   N12b c'è un posto ma non sali 17% (17 su 100) {"provino":12,"provasponsor":2,"prua":1,"sporco":2}
+   N12c stessa frase nello stesso momento 1% (1 su 150)
+   N12d ognuno per sé, ma il prossimo compagno di cui si parla è lo stesso 39% (19 su 49)
+   N13 sempre no meno sempre sì: finali 7.9 ± 0.7 punti, barche con titolo 0.23 ± 0.08

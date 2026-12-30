@@ -1,0 +1,27 @@
+V6 gioco 1.4.98 contro 1.5.0: 200 persone, 200 stagioni, 8000 tappe di prova; passi identici 17148 su 17148; persone diverse 0 []; errori di pagina []
+   inverni: inverno 0 52, inverno 15 34, inverno 3 114
+V3 pochi   nuovo siOk  e il Molo              gioco  13.8 (65), strumento  16.5 (1617), scarto -2.7
+V3 pochi   nuovo siOk  nel tuo circolo        gioco  78.5 (65), strumento  68.6 (1617), scarto +9.9
+V3 pochi   nuovo siKo  e il Molo              gioco  60.6 (66), strumento  50.4 (1173), scarto +10.2
+V3 pochi   nuovo no    e il Molo              gioco  36.2 (69), strumento  50.5 (2891), scarto -14.3
+V3 OK      sfida siOk  lo viene a sapere      gioco  62.0 (1549), strumento  59.8 (7784), scarto +2.2
+V3 OK      sfida siOk  prima della seconda    gioco  30.0 (1549), strumento  30.2 (7784), scarto -0.3
+V3 OK      sfida siOk  barca sopra            gioco  78.2 (1549), strumento  73.7 (7784), scarto +4.6
+V3 OK      sfida siOk  manda un altro         gioco  20.9 (1549), strumento  24.8 (7784), scarto -4.0
+V3 OK      sfida siKo  lo viene a sapere      gioco  35.8 (1638), strumento  35.5 (12550), scarto +0.2
+V3 OK      sfida siKo  prima della seconda    gioco  18.9 (1638), strumento  18.0 (12550), scarto +0.9
+V3 OK      sfida siKo  barca sopra            gioco  14.7 (1638), strumento  15.5 (12550), scarto -0.8
+V3 OK      sfida siKo  manda un altro         gioco  13.4 (1638), strumento  17.8 (12550), scarto -4.4
+V3 OK      campo si    ha indovinato          gioco  73.4 (3247), strumento  72.7 (34635), scarto +0.7
+V3b sfida siOk primi 10, netta      barca sopra                  gioco  90.9 (628), strumento  89.0 (2437), scarto +2.0
+V3b sfida siOk primi 10, netta      manda un altro (se lo sa)    gioco  28.2 (400), strumento  29.2 (1460), scarto -1.0
+V3b sfida siOk primi 10             barca sopra                  gioco  74.9 (634), strumento  74.8 (2435), scarto +0.1
+V3b sfida siOk primi 10             manda un altro (se lo sa)    gioco  29.5 (396), strumento  29.9 (1456), scarto -0.3
+V3b sfida siOk oltre il 10°, netta  barca sopra                  gioco  61.1 (157), strumento  69.9 (915), scarto -8.8
+V3b sfida siOk oltre il 10°         barca sopra                  gioco  53.8 (130), strumento  55.3 (1997), scarto -1.4
+V3b sfida siKo primi 10             barca sopra                  gioco  14.8 (1294), strumento  15.3 (3986), scarto -0.5
+V3b sfida siKo primi 10             manda un altro (se lo sa)    gioco  31.2 (462), strumento  31.3 (1420), scarto -0.2
+V3b sfida siKo oltre il 10°         barca sopra                  gioco  14.5 (344), strumento  15.6 (8564), scarto -1.0
+V3b sfida siKo oltre il 10°         manda un altro (se lo sa)    gioco  60.5 (124), strumento  58.7 (3039), scarto +1.8
+V3 fuori dai 5 punti: 0 su 9 giudicati
+freno: 0 pause, picco 60 °C, uscita 0

@@ -75,3 +75,25 @@ Le soglie sono attese mie, senza fonte. Prova: semi 1-300. Conferma: semi 20001-
 
 - **G1, `confronto.py`: rotto dalla 1.5.0.** Al primo lancio 0 passi identici su 6.289: lo script toglieva solo i numeri di versione «1.4.x» e nel salvataggio c'è il conto nuovo dell'usura. Corretto lo script (non il gioco). Rifatto: **28.670 passi su 28.670 identici alla 1.4.98** (350 persone, 650 stagioni, 12.500 tappe di prova). V3: 9 su 9 entro 5 punti nel gruppo grande (semi 360000), 8 su 9 nell'altro (350000): «sfida persa, manda un altro» −6,0, ma a parità di situazione (V3b) −1,8; dipende da quali giocatori escono.
 - **G3, `gioca_vero.py`** (nuovo): carriere intere coi pulsanti che vede chi gioca, regate corse dal pilota. Due tentativi andati male, colpa dello script: premeva «Avanti» del pannello, che a regata finita è coperto dalla schermata d'arrivo; quello giusto è «Classifica del torneo». Una regata costa circa 15-20 s su questo PC, una carriera intera un quarto d'ora: le mando su GitHub, `misura.yml`, un seme per pezzo.
+
+## 02:00 — Esiti del gioco vero
+
+- **G3** (`misura.yml`, giro 52655617556, semi 1-18, Chromium; `revisione/gioco-vero-1-18.txt`): 18 carriere su 18 finite, 74 stagioni, 760 regate, 175 ricariche uguali, 0 errori, 0 bloccate, 0 px. Scelte: 85, cioè 1,15 a stagione; stagioni senza scelte 26 su 74 (prima 0 su 18, seconda 12, terza 2, quarta 11, quinta 1 su 2).
+- **G3 in Firefox, primo giro (52657146786): non valido, colpa dello script.** 12 carriere su 12 ferme alla prima ricarica («Navigation to about:blank is interrupted»). Il giro era verde lo stesso: lo script non faceva fallire il pezzo. Ora ricarica con `reload()`; rilanciato, giro 52657907653, semi 19-26.
+- **G4** (`revisione/salvataggi_vecchi.py`): 30 salvataggi su 30 (cinque per versione: 1.4.92, 94, 96, 97, 98, 99), aperti senza `#collaudo`. Non provate 1.4.93 e 1.4.95.
+- **G2:** i sei collaudi verdi nei due browser, tranne `collaudo_usura.py` U4 in Firefox. Rifatto in locale e guardato dentro: col seme 63 il giocatore urta davvero nei primi 5 secondi («Tu, contatto con Giorgio Pellegrini», regola 10), il gioco conta 1 urto e la prova non se lo aspettava. Corretta la prova, verde nei due browser. Primo sospetto sbagliato: colpi contati dopo l'uscita (14 semi, mai).
+- **Difetto nel gioco:** la storia dei contatti conta anche quelli per colpa dell'altro (`ivnContatti`). Provato con un contatto solo, segnato `s`: «1 contatto anche quest'anno. A Stefano Valli avevi detto un'altra cosa.» Quanti sono: 16 regate col pilota (semi 900-907, 950-957), 24 contatti, 7 per colpa dell'altro.
+- **Finestre guardate:** menu, Lunardi, migliori, finale, inverno, risposta, usura, tappa di prova (tre momenti). Niente tagliato. Trovato «Davide Lunardi 2».
+
+## 02:10 — Perché conviene dire no
+
+Le 7 scelte che fanno saltare una regata spostano le finali di −0,1/−0,4 ciascuna nel forte (N6b). Prova: copia dell'elenco con «salta» che non fa niente (`ELENCO=…`, `revisione/smentite-senza-salta.txt`). Sempre no meno sempre sì, finali: scarso −0,5 e 0,0; medio −2,8±1,3 e +0,4±1,4; forte +0,2±0,3 e +0,3±0,3 (prima +7,5/+10,9). Titoli del forte ancora +0,22±0,05 e +0,16±0,05. Ipotesi confermata sulle finali, non sui titoli.
+
+## 03:00 — Revisore separato
+
+Ha trovato quattro punti gravi, una decina medi e bassi: elenco in `docs/REVISIONE-AVVENIMENTI.md` §11. Ricontrollati da me con `revisione/controllo_revisore.js` (semi 20001-20300 e 60001-60300) e con `smentite.js` su sei elenchi cambiati (semi 1-150): aveva ragione. Prese dal revisore senza rifarle: N12d 28-40%, «il tuo posto va a un altro» da sola, il matrimonio (35% / mai), i titoli del forte che dipendono dai numeri: **nei miei sei elenchi restano fra +0,19 e +0,33, nei suoi dodici vanno da −0,08 a +0,23.** Non so quale dei due gruppi sia più severo: li scrivo come incerti.
+
+## 03:30 — Ultimi due giri su GitHub
+
+- **Firefox** (52657907653, semi 19-26): 8 carriere su 8, 32 stagioni, 342 regate, 92 ricariche uguali, 0 errori. Stagioni vuote 8 su 32. **G5 non passa:** 14 px nel seme 20, 8 px nel seme 26. Provato a rifarlo in locale con l'obiettivo sui contatti: 0 su 40, alta al massimo 582 su 585; con l'obiettivo sulle penalità la riga è più lunga.
+- **S8** (52657142264, semi 224701-224800): 7 su 100, tappa mediana 18°, durata mediana 12,5 minuti. 5 regate su 200 non finite, posto 22-24, nessuna barca ancora in acqua: `torFinestra` chiude gli arrivi a un tempo fisso dopo il primo.
