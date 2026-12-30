@@ -13,6 +13,7 @@ BR = os.environ.get("BROWSER", "chromium"); STAG = int(os.environ.get("STAG", 90
 QUALI = sys.argv[1:] or ["K2", "K3", "K5", "K6", "K7", "K8", "K9", "G", "G2", "C"]
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
+SEME += " addEventListener('DOMContentLoaded', () => { if (typeof AVV !== 'undefined') AVV.riempie = () => false; });" # 1.5.4: qui le storie della lista (js/storie.js) restano spente: prenderebbero i posti vuoti; le prova collaudo_storie.py
 bad = []
 def chk(ok, m):
     print(("OK   " if ok else "FALLITO ") + m, flush=True)
@@ -118,7 +119,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
                 if len(inv) != a + 1: fatti = False
                 if q:
                     ramo, t = esito(q, F); vedi(ramo, t, box.pop(0) if box else None)
-                puo3 = bool(F["c"]) and u != 3; puo15 = F["f"] in (2, 3) and u != 15
+                puo3 = bool(F["c"]) and not any(x["st"] == 3 for x in inv[:-1]); # 1.5.4: una volta per carriera
+                puo15 = F["f"] in (2, 3) and u != 15
                 if not puo3 and not puo15:
                     c = f"{F['pos']}° nel circuito"; t = c + f": fuori dalla finale. L'ha vinta {F['v']}." if F["f"] is None else c + f", poi hai lasciato la finale. L'ha vinta {F['v']}." if F["f"] == "z" else c + ", poi hai vinto la finale." if F["f"] == 1 else c + f", {F['f']}° in finale. Ha vinto {F['v']}."
                     vedi("nessuna storia, " + ("fuori" if F["f"] is None else "lasciata" if F["f"] == "z" else "vinta" if F["f"] == 1 else "in finale"), [t], box); q = None; u = 0; fatti &= r["st"] == 0 and not pg.is_disabled("#stInizia")

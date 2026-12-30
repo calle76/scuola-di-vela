@@ -33,8 +33,8 @@
 
 | Dove sei | Prima di una tappa | Fra le due regate | Fine stagione, inverno | Un anno dopo o più |
 | --- | --- | --- | --- | --- |
-| **Deriva, stagione 1** | 🟢 il nuovo che ti segue · 🟢 il Coach ti ha guardato · 🔵 beneficenza | 🟢 la sfida dell'altro circolo · 🟢 provare il campo | 🟢 la regata dei migliori · 🟢 i contatti · 🟢 per un punto | — |
-| **Deriva, stagioni dopo** | ⚪ le lamentele · ⚪ il testimone · ⚪ fare flotta · ⚪ promessa pubblica · ⚪ doppio o niente | come sopra | ⚪ «vai o resta» · ⚪ il titolo · ⚪ la stagione nera | 🟢 il nuovo è cresciuto · 🟢 il posto alla regata dei migliori, contro di lui in classifica |
+| **Deriva, stagione 1** | 🟢 il nuovo che ti segue · 🟢 il Coach ti ha guardato · 🟢 beneficenza · 🟢 la cena · 🟢 le lamentele | 🟢 la sfida dell'altro circolo · 🟢 provare il campo | 🟢 la regata dei migliori · 🟢 i contatti · 🟢 per un punto | — |
+| **Deriva, stagioni dopo** | le tre storie, se non sono già uscite · ⚪ il testimone · ⚪ fare flotta · ⚪ promessa pubblica · ⚪ doppio o niente | come sopra | ⚪ «vai o resta» · ⚪ il titolo · ⚪ la stagione nera | 🟢 il nuovo è cresciuto · 🟢 il posto alla regata dei migliori, contro di lui in classifica |
 | **Fiocco** | ⚪ un giorno a prua · ⚪ provino di nascosto · ⚪ matrimonio | | ⚪ corriamo insieme · ⚪ litigio · ⚪ la squadra chiude | ⚪ la squadra lasciata · 🔵 offerte degli sponsor del Gennaker |
 | **Gennaker** | ⚪ lo sponsor alla fiera · 🔵 la prova chiesta dallo sponsor | | ⚪ lo sponsor troppo presto | |
 | **Dalla seconda carriera** | niente Deriva: Fiocco e terza barca; storie nuove, mai quelle già viste; chi si ricorda di te si fa vivo subito 🔵 | | | 🔵 torna quello che non si dimentica |
@@ -94,12 +94,10 @@
 
 ## 4. Le prossime, in Deriva
 
-**Le prime tre da costruire, coi testi:** beneficenza, lamentele e la cena (la parola al rivale): `PROPOSTA-STORIE-PEZZO-2.md` (30 dicembre), aspetta il via di Ale.
+**Le prime tre sono nel gioco (1.5.4, `?prova`):** 🟢 beneficenza, 🟢 lamentele e 🟢 la cena (la parola al rivale). Testi, conseguenze e quote: `PROPOSTA-STORIE-PEZZO-2.md` (via di Ale del 30 dicembre, «Ok dai»). Ognuna esce una volta per carriera; anche il rivale dei contatti.
 
 | | Scelta | Quando | Come si gioca | Se dici sì, può succedere | Se dici no, può succedere |
 | --- | --- | --- | --- | --- | --- |
-| 🔵 | **Beneficenza** (22) | una stagione tranquilla, prima di una tappa | una regata corta, 3 rivali, e gente che guarda: **conta come corri** (Ale, 29 dicembre) | vai bene: qualcuno ti nota, la sua offerta arriva molto dopo, o mai. **Arrivi ultimo: qualcuno se lo ricorda,** e anni dopo il posto va a un altro | non c'eri: più avanti il posto può andare a uno che c'era |
-| ⚪ | **Le lamentele** | il Molo si lamenta, solo dopo contatti veri con le loro barche | ci parli | si chiude, oppure la prendono peggio. **E uno dei tuoi può prenderla male** (29 dicembre): per lui avevi ragione, e sei andato a chiedere scusa. Lo scopri la stagione dopo, quando ti serve il loro appoggio | al contatto dopo protestano |
 | ⚪ | **Il testimone** | una barca del Molo ha toccato un tuo compagno e tu eri lì | dici cosa hai visto | il compagno se lo ricorda, il Molo anche | il compagno può prendersela |
 | ⚪ | **Fare flotta** | il Faro ti chiede di tenergli dietro il Molo | in regata | **è vietato** (Caso 78): se si scopre, squalifica che non si scarta | il circolo può prendersela |
 | ⚪ | **Vai o resta** | inverno: il più forte ha un'offerta dal Fiocco e chiede cosa ne pensi | rispondi «vai» o «resta» | «vai»: l'anno dopo non c'è, lo ritrovi lassù | «resta»: è ancora qui, più forte. O fa di testa sua |
@@ -111,7 +109,7 @@
 
 La protesta (tasti P e G) è una scelta che si fa in acqua: c'è già nell'allenamento. ⚪ Se hai ragione, chi hai protestato può legarsela al dito.
 
-**La brutta figura alla beneficenza** (Ale: «Potrei maledire quel giorno! Che ridere»): quando torna fuori deve far ridere. Bozza: «Il posto era quasi tuo. Poi uno ha chiesto: ma non è chi arrivò ultimo alla beneficenza? Maledetto quel giorno.»
+**La brutta figura alla beneficenza** (Ale: «Potrei maledire quel giorno! Che ridere»): quando torna fuori deve far ridere. È nella 1.5.4.
 
 ## 5. Più su
 

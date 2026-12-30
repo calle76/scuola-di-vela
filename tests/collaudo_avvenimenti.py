@@ -1,5 +1,5 @@
 # L'elenco degli avvenimenti (voce 226, js/avvenimenti.js, 1.4.99; docs/PROPOSTA-MAPPA-AVVENIMENTI.md): il gioco e lo strumento leggono le stesse schede.
-#   A1 (V1) nessuna scelta del gioco fuori dall'elenco, nei due versi: i bottoni delle scelte in nuovo.js, tappa.js e inverno.js sono quelli delle schede «gioco»; e in quei file nessuna probabilita' scritta a mano (restano vento, sorteggi alla pari e batterie)
+#   A1 (V1) nessuna scelta del gioco fuori dall'elenco, nei due versi: i bottoni delle scelte in nuovo.js, tappa.js, inverno.js, conti.js, posti.js e storie.js sono quelli delle schede «gioco»; e in quei file nessuna probabilita' scritta a mano (restano vento, sorteggi alla pari e batterie)
 #   A2 (V2) stessa situazione e stessi sorteggi, il gioco e il motore dello strumento danno lo stesso esito e consumano gli stessi numeri: 1000 casi per il nuovo, 1000 per la sfida, 1000 per il campo, tutti gli esiti visti
 #      Limite: se un numero cambia nell'elenco cambia per tutti e due, e qui resta verde; che i numeri siano quelli della versione di prima lo dice sperimentale/trama/confronto.py
 #   A3 le storie d'inverno: chi c'entra e quali possono nascere, 1000 inverni contro la regola riscritta in Python
@@ -30,10 +30,10 @@ with sync_playwright() as pw:
     br = getattr(pw, BR).launch(); err = []; pg = br.new_context(viewport={"width": 1360, "height": 650}); pg.add_init_script(SEME); pg = pg.new_page(); pg.on("pageerror", lambda e: err.append(str(e)))
     pg.goto((ROOT / "index.html").as_uri() + "?prova#collaudo"); pg.wait_for_timeout(200); pg.evaluate(PREP, 1)
     if "A1" in QUALI:
-        src = {f: re.sub(r"/\*.*?\*/", "", (ROOT / "js" / f"{f}.js").read_text(), flags=re.S) for f in ("nuovo", "tappa", "inverno", "diario", "conti", "posti")}; tutto = "\n".join(src.values())
+        src = {f: re.sub(r"/\*.*?\*/", "", (ROOT / "js" / f"{f}.js").read_text(), flags=re.S) for f in ("nuovo", "tappa", "inverno", "diario", "conti", "posti", "storie")}; tutto = "\n".join(src.values())
         S = pg.evaluate("() => Object.entries(AVV.SCHEDE).map(([id, s]) => [id, s.stato, s.bot ? [...s.bot, ...(s.botSt || [])] : null, s.g || null, s.m])"); elenco = {b for s in S if s[1] == "gioco" for b in s[2] or []}
         gioco = set(re.findall(r'\b(?:tpBot|b)\("(\w+)"', tutto)); chk(gioco == elenco and len(gioco) >= 11, f"A1 i {len(gioco)} bottoni delle scelte sono quelli dell'elenco" + (f"; solo nel gioco {sorted(gioco - elenco)}, solo nell'elenco {sorted(elenco - gioco)}" if gioco != elenco else ""))
-        chk(all(s[2] and len(s[2]) == {'sfida': 6, 'campo': 4}.get(s[0], 2) for s in S if s[1] == "gioco") and not any(s[2] for s in S if s[1] != "gioco"), f"A1 schede «gioco»: {sum(s[1] == 'gioco' for s in S)}, ognuna coi suoi due bottoni; le altre {sum(s[1] != 'gioco' for s in S)} non ne hanno")
+        chk(all(s[2] and len(s[2]) == {'sfida': 6, 'campo': 4, 'beneficenza': 4, 'lamentele': 4, 'cena': 4}.get(s[0], 2) for s in S if s[1] == "gioco") and not any(s[2] for s in S if s[1] != "gioco"), f"A1 schede «gioco»: {sum(s[1] == 'gioco' for s in S)}, ognuna coi suoi due bottoni; le altre {sum(s[1] != 'gioco' for s in S)} non ne hanno")
         storie = {int(x) for x in re.findall(r"(\d+): (?:r|\(\)) => \(\{ st:", src["inverno"])}; chk(storie == {s[3] for s in S if s[1] == "gioco" and s[4] == "i"} and len(storie) >= 2, f"A1 le storie d'inverno del gioco sono quelle dell'elenco: {sorted(storie)}")
         # ogni sorteggio rimasto nei file delle scelte: vento, verso e scelte alla pari
         tiri = re.findall(r".{0,11}Math\.random\(\)[^;,})]{0,30}", tutto); a_mano = [x for x in tiri if not re.search(r"Math\.floor\(Math\.random\(\) \* |Math\.random\(\) < 0\.5 \? (10 : 12|1 : -1)|rnataSorte\(", x)]

@@ -25,6 +25,10 @@ const tutti = [...html.matchAll(/<script src="(js\/[^"]+)"><\/script>/g)].map(m 
 if (tutti.length < 10) { console.log("file js trovati in index.html: " + tutti.length + " (meno di 10: il controllo non sta guardando il gioco)"); process.exit(2); }
 const files = tutti.filter(f => f !== "js/suoni-dati.js"); // solo dati base64, per B e C
 
+// D. (30 dicembre 2026) la stessa funzione definita in due file: l'ultima caricata prende il posto dell'altra senza nessun errore (stoFrase, 1.5.4 in prova)
+const def = new Map(); tutti.forEach(f => { for (const m of fs.readFileSync(path.join(RADICE, f), "utf8").matchAll(/^  (?:async )?function (\w+)/gm)) def.set(m[1], [...(def.get(m[1]) || []), f]); });
+const errD = [...def].filter(x => x[1].length > 1).map(x => x[0] + ": " + x[1].join(", ")); if (def.size < 300) errD.push("funzioni trovate solo " + def.size + ": il controllo non sta guardando il gioco");
+
 // A. nomi inesistenti
 const prog = ts.createProgram(tutti.map(f => path.join(RADICE, f)), { allowJs: true, checkJs: true, noEmit: true, target: ts.ScriptTarget.ES2020, lib: ["lib.es2020.d.ts", "lib.dom.d.ts"], skipLibCheck: true });
 const errA = ts.getPreEmitDiagnostics(prog).filter(d => d.code === 2304 || d.code === 2552).map(d => {
@@ -74,5 +78,6 @@ const parte = (t, l) => { console.log(t + ": " + l.length); for (const r of l) c
 parte("A. nomi di variabili o funzioni inesistenti", errA);
 parte("B. proprietà lette e mai scritte", errB);
 parte("C. proprietà scritte e mai lette (gioco e collaudi)", errC);
-const n = errA.length + errB.length + errC.length;
+parte("D. funzioni definite in due file (su " + def.size + ")", errD);
+const n = errA.length + errB.length + errC.length + errD.length;
 console.log("ESITO: " + (n ? "FALLITO" : "OK")); process.exit(n ? 1 : 0);

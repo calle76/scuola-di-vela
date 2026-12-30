@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.4 — Le prime tre storie della lista (30 dicembre 2026)
+
+Voce 224, `docs/PROPOSTA-STORIE-PEZZO-2.md`, pezzo 2 del telaio (testi approvati da Ale: «Ok dai»). **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente.
+
+- **Tre storie nuove** (`js/storie.js`), prima della tappa 2, 3 o 4: **le lamentele** (solo se hai toccato per colpa tua uno di un altro circolo che corre con te), **la beneficenza** (una regata vera a quattro barche) e **la cena**. Ognuna esce una volta sola, che tu dica sì o no.
+- **Quello che ne viene** arriva quasi sempre la stagione dopo: un Fiocco da provare, una regata a inviti con la sua coppa, una rivincita a due, oppure una frase. O niente, e allora il gioco tace.
+- **Il rivale dei contatti,** d'inverno, adesso esce una volta sola per carriera.
+- **Trovati prima di uscire:** una funzione nuova aveva lo stesso nome di una vecchia (`stoFrase`) e l'avrebbe sostituita, rompendo le regate: l'ha visto il collaudo nuovo. Adesso `controllo_nomi.js` cerca i doppioni. E chi lasciava la tappa non leggeva mai «Stasera paghi tu.»: l'ha visto il revisore.
+- **Semplificazioni dichiarate:** se prometti a un rivale di stargli lontano e poi lasci la tappa senza averlo toccato, non ci guadagni e non ci perdi; quando c'è la frase di una storia, la riga per scrivere il nome lascia il posto.
+
 ## 1.5.3 — La finale sta tutta nella finestra (30 dicembre 2026)
 
 Voce 224. **Solo nella versione di prova, in carriera.**

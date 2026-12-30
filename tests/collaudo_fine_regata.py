@@ -26,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = os.environ.get("RIF", 
 QUALI = [a for a in sys.argv[1:] if re.fullmatch("F[1-5]", a)] or ["F1", "F2", "F3", "F4", "F5"]
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
+SEME += " addEventListener('DOMContentLoaded', () => { if (typeof AVV !== 'undefined') AVV.riempie = () => false; });" # 1.5.4: qui le storie della lista (js/storie.js) restano spente: prenderebbero i posti vuoti; le prova collaudo_storie.py
 bad = []
 def chk(ok, m):
     print(("OK      " if ok else "FALLITO ") + m, flush=True)

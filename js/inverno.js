@@ -36,7 +36,7 @@
     if (u && u.s === S.dia) return u;
     const f = ivnFin(S), toccati = ivnRegate(S.dia).flatMap(x => (x.c || []).flatMap(c => Array(colpe(c[1])).fill(c[0]))); /* un nome per ogni contatto per colpa tua */
     const dati = { 3: r => ({ st: 3, r, n: ivnContatti(S.dia, r) }), 15: () => ({ st: 15, r: f.v, p: f.p, x: f.x }) };
-    const buone = AVV.nati("i", { contatti: toccati, qui: () => true, fin: f && !f.z ? f.p : 0 }, u && u.st).map(([s, chi]) => dati[s.g](chi)); /* quali storie possono nascere lo dice js/avvenimenti.js; mai la stessa due inverni di fila */
+    const buone = AVV.nati("i", { contatti: toccati, qui: () => true, fin: f && !f.z ? f.p : 0 }, u && u.st, I.map(x => x.st)).map(([s, chi]) => dati[s.g](chi)); /* quali storie possono nascere lo dice js/avvenimenti.js; mai la stessa due inverni di fila; 1.5.4: il rivale dei contatti una volta sola per carriera */
     const q = Object.assign({ s: S.dia, d: oggi(), rp: ivnPenali(S.dia)[0], rn: ivnPenali(S.dia)[1] }, buone.length ? buone[Math.floor(Math.random() * buone.length)] : { st: 0 });
     I.push(q); saveProgress(); return q;
   }

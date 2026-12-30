@@ -237,6 +237,7 @@ TESTS=(
     "collaudo_usura.py (la barca che si consuma, voce 224, 1.5.0)|py|chiaro|1||collaudo_usura.py"
     "collaudo_conti.py (i conti aperti e la sfida nella stagione, voce 224, 1.5.1)|py|chiaro|1||collaudo_conti.py"
     "collaudo_posti.py (un posto per tappa, il campo da provare, i migliori dopo la terza, voce 224, 1.5.2)|py|chiaro|1||collaudo_posti.py"
+    "collaudo_storie.py (le lamentele, la beneficenza e la cena, voce 224, 1.5.4)|py|chiaro|1||collaudo_storie.py"
     "collaudo_avvenimenti.py (l'elenco delle scelte letto da gioco e strumento, voce 226, 1.4.99)|py|chiaro|1||collaudo_avvenimenti.py"
     "collaudo_diario.py (il diario della carriera, voce 141, 1.4.90)|py|chiaro|1||collaudo_diario.py"
     "collaudo_avanti.py (i rivali guardano avanti, 1.4.68)|py|chiaro|1||collaudo_avanti.py"
