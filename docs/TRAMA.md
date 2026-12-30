@@ -55,17 +55,17 @@
 - **Dopo:** corre la stagione con te, forte. Se è rimasto al Faro, 🟢 il posto alla regata dei migliori ve lo giocate **in classifica**: ci va chi dei due è più avanti (se nessun altro del Faro è davanti). Se l'ha preso il Molo non ti toglie il posto: è un avversario, e puoi ritrovarlo alla regata dei migliori come primo dei loro.
 
 ### La sfida dell'altro circolo
-- **Dove e quando:** **tappa di prova**, fra la regata 1 e la 2. Si alterna con «provare il campo», una tappa per una.
-- **Come:** inseguimento a due contro il migliore del Molo Lungo, che parte 20 metri davanti con una barca un po' più lenta.
+- **Dove e quando:** **stagione** (dalla 1.5.1), fra la regata 1 e la 2 delle tappe 1, 2 e 3: una al massimo a stagione, metà delle volte che può, mai dove c'è stata la proposta di Lunardi. Anche nella **tappa di prova**, a turno con «provare il campo».
+- **Come:** inseguimento a due contro il migliore di un altro circolo in acqua con te (nella tappa di prova sempre del Molo Lungo). Parte 20 metri davanti con una barca un po' più lenta.
 
 | Cosa può succedere | Quanto spesso | Cosa lo sposta |
 | --- | --- | --- |
 | **Il Faro viene a saperlo** | 35 su 100 se perdi, 60 se vinci | vincere fa parlare |
-| **Il Faro manda un altro alla regata dei migliori** | se lo sa: 60 su 100 | 30 se sei fra i primi 10 della tappa: a chi va forte perdona |
-| **Il Molo ti dà una regata col Fiocco** | 55 su 100 se vinci, 15 se perdi | solo se vinci: +20 se sei fra i primi 10, +15 se vinci di almeno 10 secondi |
+| **Il Faro manda un altro alla regata dei migliori** | se lo sa: 60 su 100 | 30 se vai forte: primi 5 della classifica nella stagione, primi 10 della tappa nella prova |
+| **Il loro circolo ti dà una regata col Fiocco** | 55 su 100 se vinci, 15 se perdi | solo se vinci: +20 se nella tappa sei fra i primi 5 (nella prova 10), +15 se vinci di almeno 10 secondi |
 | **Hai detto no** | niente, il gioco tace | |
 
-- **Quando si vede:** a fine tappa. ⚪ **Più avanti** (non costruito): il Faro che ti chiude la porta, il Molo che ti chiede un'altra prova o voleva solo studiarti.
+- **Quando si vede:** nella stagione il Fiocco una o due tappe dopo, il Faro a fine stagione; prima il gioco non ne dice niente. Nella tappa di prova tutto a fine tappa. ⚪ **Più avanti** (non costruito): il Faro che ti chiude la porta, il Molo che ti chiede un'altra prova o voleva solo studiarti.
 
 ### Provare il campo
 - **Dove e quando:** **tappa di prova**, fra la regata 1 e la 2.
@@ -80,7 +80,7 @@
 - **Dove e quando:** **stagione**, finite le quattro tappe, prima della finale o dell'inverno. **Decide la classifica** (Ale): ci va il primo di ogni circolo.
 - **Come:** se sei tu, «Ci vado» o «No, lascio il posto»; se è un altro, il Coach ti dice chi. Una regata, sei barche: i primi dei tre circoli della stagione e tre campioni di circoli che corrono altrove.
 - **Cosa ne viene:** una coppa per i primi tre e una riga d'inverno. I contatti contano come nelle tappe.
-- **Anche nella tappa di prova,** alla fine. Lì resta un'eccezione: se il Faro ha saputo della sfida può mandare un altro (Ale: «Ok», rischio di quella scelta).
+- **Anche nella tappa di prova,** alla fine. **Un'eccezione, in tutte e due:** se il Faro ha saputo della sfida può mandare un altro (Ale: «Ok» per la prova; per la stagione «Ok si», 30 dicembre).
 - ⚪ L'anno dopo può portare offerte migliori.
 
 ### Il rivale dei contatti (3)
@@ -199,7 +199,7 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 
 1. ~~Il nuovo cresciuto non ti chiede niente.~~ **Risolto nella 1.4.98:** vi giocate in classifica il posto alla regata dei migliori.
 2. **Le storie 3 e 15 non hanno effetti:** solo una frase. Contro «che abbiano effetti».
-3. **La sfida e il campo stanno in una tappa a parte:** quando finisce, la stagione non ne sa niente. Così nessun effetto può arrivare «più avanti».
+3. **Il campo e il Coach stanno in una tappa a parte:** quando finisce, la stagione non ne sa niente. ~~Anche la sfida~~: **nella stagione dalla 1.5.1**, coi seguiti più avanti.
 4. **Due mondi diversi:** la tappa di prova ha 24 barche e 6 circoli, la stagione 12 iscritti e 3 circoli. Decisione di Ale: 24 barche.
 5. **La stagione nel gioco di prova ha 4 tappe,** `CARRIERA.md` §2 dice ancora 3 tappe e 18 iscritti: va riscritta (voce 221).
 6. **Molte storie del Fiocco costano «salti una regata»:** scritte quando il prezzo stava sul bottone. Vanno riscritte con le regole del §1.

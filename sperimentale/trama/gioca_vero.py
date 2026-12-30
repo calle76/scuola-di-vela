@@ -20,7 +20,8 @@ CORRI = """liv => { const sv = __sv, dt = 1 / 60, me = R.boats[0]; let cap = 0; 
 ECC = "() => { const b = document.getElementById('torBody'), d = document.getElementById('torDlg'); return Math.max(b.scrollHeight - b.clientHeight, d.scrollHeight - d.clientHeight, b.scrollWidth - b.clientWidth, Math.ceil(d.getBoundingClientRect().height) - 650); }"
 STATO = "() => ({ dlg: document.getElementById('torDlg').open, mode, testo: document.getElementById('torDlg').open ? document.getElementById('torBody').innerText : '', bot: [...document.querySelectorAll('#torBody button')].filter(b => !b.disabled && b.offsetParent).map(b => b.id), st: progress.stagione ? { fine: !!progress.stagione.fine, dia: progress.stagione.dia || 0, fatte: progress.stagione.tappe.filter(stFatta).length } : null, tor: !!progress.torneo, corsa: !!(R && R.phase !== 'done' && mode === 'race'), rTor: !document.getElementById('rTor').hidden && mode === 'race' })"
 SALVA = "() => MEMORIA.getItem(STORE)"
-SCELTE = [("nuoSi", "nuoNo"), ("migSi", "migNo"), ("invSi", "invNo")]; esito = {"scelte": [], "ricaricate": 0, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 0, "finestre": 0, "errori": [], "stagioni": 0}
+SCELTE = [("nuoSi", "nuoNo"), ("sfSi", "sfNo"), ("fioSi", "fioNo"), ("migSi", "migNo"), ("invSi", "invNo")] # dalla 1.5.1 la sfida e la prova del Fiocco (js/conti.js)
+esito = {"scelte": [], "ricaricate": 0, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 0, "finestre": 0, "errori": [], "stagioni": 0}
 def dice(*x): print(*x, flush=True)
 with sync_playwright() as pw:
     br = getattr(pw, BR).launch(); ctx = br.new_context(viewport={"width": 1360, "height": 650}); ctx.add_init_script(SEME); ctx.set_default_timeout(45000); pg = ctx.new_page()
@@ -50,18 +51,18 @@ with sync_playwright() as pw:
             dice("   [pagina ricaricata]"); prima = None; continue
         b = s["bot"]; scelta = next((c for c in SCELTE if c[0] in b), None)
         if scelta:
-            q = scelta[0 if modo == "si" or modo == "caso" and rnd.random() < 0.5 else 1]; esito["scelte"].append([iniziate, q]); dice(f"   >>> {q}"); pg.click("#" + q); continue
+            q = scelta[0 if modo == "si" or modo == "caso" and rnd.random() < 0.5 else 1]; esito["scelte"].append([iniziate, q, s["st"]["fatte"] if s["st"] and not s["st"]["fine"] else -1]); dice(f"   >>> {q}"); pg.click("#" + q); continue
         if LASCIA and not lasciata and iniziate == 2 and s["st"] and s["st"]["fatte"] == 2 and "stCirc" in b and "stLascia" not in b: pg.click("#stCirc"); continue
         if LASCIA and not lasciata and "stLascia" in b and iniziate == 2: lasciata = True; dice("   >>> lascio la stagione"); pg.click("#stLascia"); continue
         if RITIRO and "torRit" in b and rnd.random() < RITIRO: dice("   >>> mi ritiro dalla tappa"); pg.click("#torRit"); continue
         if "stInizia" in b:
             if iniziate >= STAG and not lasciata or iniziate > STAG: break
             iniziate += 1; dice(f"\n######## STAGIONE {iniziate}"); pg.click("#stInizia"); continue
-        via = next((x for x in ("nuoGo", "torGo", "finApri", "invApri", "migAvanti", "stFinale", "stCirc", "torMenu", "stIndietro") if x in b and not (x == "torGo" and "stCirc" in b and s["st"] is None or x == "torGo" and "stCirc" in b and s["st"] and s["st"]["fine"] and "La finale" not in s["testo"] and not s["tor"])), None)
+        via = next((x for x in ("nuoGo", "sfGo", "torGo", "finApri", "invApri", "migAvanti", "stFinale", "stCirc", "torMenu", "stIndietro") if x in b and not (x == "torGo" and "stCirc" in b and s["st"] is None or x == "torGo" and "stCirc" in b and s["st"] and s["st"]["fine"] and "La finale" not in s["testo"] and not s["tor"])), None)
         if "stCirc" in b and "torMenu" in b and "torGo" not in b and "finApri" not in b and "invApri" not in b: via = "torMenu"
         if not via: esito["bloccate"].append("nessun pulsante: " + s["testo"][:200]); break
         pg.click("#" + via)
-    p = json.loads(pg.evaluate(SALVA)); esito["stagioni"] = iniziate; esito["diario"] = len(p.get("diario", {}).get("r", [])); esito["inverni"] = [q.get("st") for q in p.get("diario", {}).get("inv", [])]; esito["albo"] = [(a.get("pos"), a.get("v")) for a in p.get("albo", [])]; esito["secondi"] = round(time.time() - t0)
+    p = json.loads(pg.evaluate(SALVA)); esito["stagioni"] = iniziate; esito["conti"] = p.get("diario", {}).get("conti", []); esito["diario"] = len(p.get("diario", {}).get("r", [])); esito["inverni"] = [q.get("st") for q in p.get("diario", {}).get("inv", [])]; esito["albo"] = [(a.get("pos"), a.get("v")) for a in p.get("albo", [])]; esito["secondi"] = round(time.time() - t0)
     if os.environ.get("SALVATO"): pathlib.Path(os.environ["SALVATO"]).write_text(json.dumps(p))
     br.close()
 dice("ESITO " + json.dumps(esito, ensure_ascii=False)); sys.exit(1 if esito["errori"] or esito["bloccate"] or esito["ricarica_diversa"] else 0)

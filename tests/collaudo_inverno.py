@@ -51,14 +51,15 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
     def pagina(root=ROOT, q="?prova"):
         ctx = br.new_context(viewport={"width": 1360, "height": 650}); ctx.add_init_script(SEME); ctx.set_default_timeout(180000); pg = ctx.new_page()
         pg.on("pageerror", lambda e: err.append(str(e))); pg.on("dialog", lambda d: d.accept())
-        pg.goto((pathlib.Path(root) / "index.html").as_uri() + q + "#collaudo"); pg.wait_for_timeout(250); pg.evaluate("() => { if (typeof migChiudi === 'function') migChiudi = () => {}; }"); return ctx, pg # 1.4.98: la regata dei migliori la prova collaudo_nuovo.py (U10, U11)
+        pg.goto((pathlib.Path(root) / "index.html").as_uri() + q + "#collaudo"); pg.wait_for_timeout(250); pg.evaluate("() => { if (typeof migChiudi === 'function') migChiudi = () => {}; if (typeof sfDecidi === 'function') sfDecidi = () => {}; }"); return ctx, pg # 1.4.98: la regata dei migliori la prova collaudo_nuovo.py (U10, U11); 1.5.1: la sfida collaudo_conti.py
     def stagione(pg, rnd, forza, toc, lascia=False, via=(), fino=99):
         """corre a registro la stagione in corso; torna i fatti contati qui"""
-        F = {"c": {}, "z": 0, "rp": 0, "rn": 0, "n": 0, "ok": True, "insieme": set(), "box": None, "txt": []}
+        F = {"c": {}, "toccati": set(), "z": 0, "rp": 0, "rn": 0, "n": 0, "ok": True, "insieme": set(), "box": None, "txt": []}
         def conta(nomi, ris):
             F["n"] += 1; F["rn"] += 1; F["insieme"] |= set(nomi); io = ris[0]; F["rp"] += bool(io.get("pp") or io.get("g") or io.get("dsq"))
             for nome, r in zip(nomi, ris[1:]):
-                if r.get("c"): F["c"][nome] = F["c"].get(nome, 0) + len(r["c"])
+                if r.get("c"): F["toccati"].add(nome)
+                if "t" in r.get("c", ""): F["c"][nome] = F["c"].get(nome, 0) + r["c"].count("t") # dalla 1.5.1 solo quelli per colpa mia
         for t in range(4):
             if t == 3 or t == fino: F["box"] = (pg.evaluate(APRI), pg.evaluate(BOX))[1]; F["cl3"] = pg.evaluate("() => progress.stagione.tappe.slice(0, 3).map(t => t.ord)")
             if t == fino: return F
@@ -81,8 +82,10 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         tit = F["f"] == 1; r = q["r"]
         if q["st"] == 3:
             n = F["c"].get(r, 0)
-            if n: return ("3 " + ("sì" if q["sc"] else "no") + ", contatti", f"{n} contatt{'o' if n == 1 else 'i'} anche quest'anno. " + (f"A{'d' if r[0] == 'A' else ''} {r} avevi detto un'altra cosa." if q["sc"] else f"Da {r} non aspettarti proposte."))
+            if n: return ("3 " + ("sì" if q["sc"] else "no") + ", contatti", f"{n} contatt{'o' if n == 1 else 'i'} per colpa tua anche quest'anno. " + (f"A{'d' if r[0] == 'A' else ''} {r} avevi detto un'altra cosa." if q["sc"] else f"Da {r} non aspettarti proposte."))
             if r not in F["insieme"]: return ("3 mai insieme", f"Quest'anno tu e {r} non avete mai corso insieme.")
+            suoi = r in F["toccati"]
+            if suoi: return ("3 sì, solo colpa sua", f"Una stagione intera senza contatti per colpa tua. {r} ha chiesto se vuoi correre insieme, un giorno.") if q["sc"] else ("3 no, solo colpa sua", f"Nessun contatto per colpa tua con {r}. È passata da sola.")
             return ("3 sì, nessun contatto", f"Una stagione intera senza toccarvi. {r} ha chiesto se vuoi correre insieme, un giorno.") if q["sc"] else ("3 no, nessun contatto", f"Nessun contatto con {r}. È passata da sola.")
         if q["sc"]:
             if tit: return "15 titolo", "Titolo. Un anno fa " + ("eri a pari punti." if not q["x"] else ("ti mancava " if q["x"] == 1 else "ti mancavano ") + punti(q["x"]) + ".")
@@ -123,20 +126,20 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
                     fatti &= pg.is_disabled("#stInizia"); fatti &= (r["st"] == 3 and puo3) or (r["st"] == 15 and puo15); rami[f"a sorte, esce la {r['st']}"] = rami.get(f"a sorte, esce la {r['st']}", 0) + (puo3 and puo15)
                     bott = pg.evaluate("() => ['invSi', 'invNo'].map(i => [...document.getElementById(i).children].map(x => x.innerText))")
                     if r["st"] == 3:
-                        m = max(F["c"].values()); vedi("3 domanda", [True, f"Quest'anno {m} contatt{'o' if m == 1 else 'i'} con {r['r']}. L'anno prossimo siete ancora nello stesso campionato. Come vuoi fare?", f"Obiettivo in più: nessun contatto con {r['r']} per tutta la stagione."], [F["c"].get(r["r"]) == m, box[0] if len(box) == 1 else box, bott[0][1]]); q = {"st": 3, "r": r["r"]}
+                        m = max(F["c"].values()); vedi("3 domanda", [True, f"Quest'anno {m} contatt{'o' if m == 1 else 'i'} per colpa tua con {r['r']}. L'anno prossimo siete ancora nello stesso campionato. Come vuoi fare?", f"Obiettivo in più: nessun contatto per colpa tua con {r['r']} per tutta la stagione."], [F["c"].get(r["r"]) == m, box[0] if len(box) == 1 else box, bott[0][1]]); q = {"st": 3, "r": r["r"]}
                     else:
                         x = F["x"]; vedi("15 domanda", [f"{F['f']}° in finale, " + (f"a {punti(x)} da " if x else "a pari punti con ") + f"{F['v']}, che l'anno prossimo difende il titolo. Tu cosa vuoi fare?", "Stessa barca. " + ("Meno regate con penalità: quest'anno " + f"{F['rp']} su {F['rn']}." if F["rp"] else "Ancora nessuna regata con penalità.")], [box[0] if len(box) == 1 else box, bott[1][1]]); q = {"st": 15, "r": F["v"], "x": x, "p": F["f"], "rp": F["rp"], "rn": F["rn"]}
                     q["sc"] = int(rnd.random() < .5); pg.click("#invSi" if q["sc"] else "#invNo"); u = r["st"]; b = pg.evaluate(BOX)[-1]
                     vedi(f"{q['st']} risposta {'sì' if q['sc'] else 'no'}", {(3, 1): "Gliel'ho detto. Ha risposto che vale per tutti e due.", (3, 0): "Va bene. Però se lo ricorda.", (15, 1): "Allora quest'anno si corre per il titolo.", (15, 0): "Allora quest'anno si corre senza penalità."}[(q["st"], q["sc"])], b)
                     fatti &= pg.evaluate(SALVATO)["diario"]["inv"][-1].get("sc") == q["sc"]
                 vecchi = sorted(F["ord"][0]); pg.click("#stInizia"); nuovi = sorted(pg.evaluate("() => progress.stagione.tappe[0].bat.flat()")); iscritti &= vecchi == nuovi; ob = pg.inner_text("#torBody"); m = re.search(r"Obiettivo dell'inverno: .*", ob)
-                att = None if not q or q["st"] == 3 and not q["sc"] else "Obiettivo dell'inverno: " + (f"nessun contatto con {q['r']}. Finora 0." if q["st"] == 3 else "il titolo." if q["sc"] else (f"meno regate con penalità dell'anno scorso ({q['rp']} su {q['rn']})" if q["rp"] else "nessuna regata con penalità") + ". Finora 0.")
+                att = None if not q or q["st"] == 3 and not q["sc"] else "Obiettivo dell'inverno: " + (f"nessun contatto per colpa tua con {q['r']}. Finora 0." if q["st"] == 3 else "il titolo." if q["sc"] else (f"meno regate con penalità dell'anno scorso ({q['rp']} su {q['rn']})" if q["rp"] else "nessuna regata con penalità") + ". Finora 0.")
                 vedi("obiettivo in tappa" if att else "nessun obiettivo", att, m[0] if m else None)
             ctx.close()
         for k in sorted(rami): print(f"      {rami[k]:4d}  {k}: {str(esempi.get(k, ''))[:170]}")
         chk(ok == n, f"K2 frasi giuste {ok} su {n}, {casi} inverni; storia 3: {conta[3]}, storia 15: {conta[15]}, nessuna: {conta[0]}"); chk(conta[3] >= 20 and conta[15] >= 20, "K2 almeno 20 casi per storia")
         chk(fatti, "K2 2 regate a tappa e 4 in finale, posti e distacchi veri, una riga per inverno, «Inizia» spento finché non rispondi"); chk(iscritti, "K2 gli iscritti dell'anno dopo sono gli stessi")
-        attesi = ["3 sì, contatti", "3 no, contatti", "3 sì, nessun contatto", "3 no, nessun contatto", "15 titolo", "15 in finale", "15 fuori", "15 cambio, raggiunto", "15 cambio, mancato", "15 cambio, raggiunto e titolo", "15 cambio, tappe lasciate", "15 ultima tappa, fra i 6", "15 ultima tappa, fuori", "a sorte, esce la 3", "a sorte, esce la 15", "nessuna storia, fuori", "nessuna storia, lasciata", "nessuna storia, vinta", "nessuna storia, in finale"]
+        attesi = ["3 sì, contatti", "3 no, contatti", "3 sì, nessun contatto", "3 no, nessun contatto", "3 sì, solo colpa sua", "3 no, solo colpa sua", "15 titolo", "15 in finale", "15 fuori", "15 cambio, raggiunto", "15 cambio, mancato", "15 cambio, raggiunto e titolo", "15 cambio, tappe lasciate", "15 ultima tappa, fra i 6", "15 ultima tappa, fuori", "a sorte, esce la 3", "a sorte, esce la 15", "nessuna storia, fuori", "nessuna storia, lasciata", "nessuna storia, vinta", "nessuna storia, in finale"]
         manca = [x for x in attesi if not rami.get(x)]; chk(not manca, f"K4 rami visti {len(attesi) - len(manca)} su {len(attesi)}" + (f", mancano {manca}" if manca else ""))
     STORIA = lambda st, sc, r="stagione.tappe[0].bat[0][1]", s=0: "() => { const stagione = progress.stagione; diaDati().inv = [{ s: %d, st: %d, r: %s, n: 2, p: 2, x: 3, rp: 4, rn: 12%s }]; saveProgress(); }" % (s, st, r, "" if sc is None else ", sc: %d" % sc)
     if "K3" in QUALI:
@@ -184,7 +187,9 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         CAMBI = [("in 12: gli iscritti del nazionale, niente sponsor", "in 12, niente sponsor"), ("I primi sei del nazionale", "I primi sei del circuito"), ("Coppa del circuito zonale", "Coppa del vecchio circuito"),
                  ("ha vinto il circuito zonale due anni fa", "ha vinto il circuito due anni fa"), ("salita dal circuito zonale l'anno scorso", "nel circuito dall'anno scorso"), ("ircuito nazionale", "ircuito"),
                  ("I nazionali sono in media più forti", "I rivali del secondo gruppo sono in media più forti"), ("\nZonale\n", "\nPrimo gruppo\n"), ("\nNazionale\n", "\nSecondo gruppo\n"),
-                 (" Stagione finita fra i primi 3: diritto al nazionale.", ""), (" Fra i primi 3: diritto al nazionale.", ""), (" Per il diritto al nazionale bisogna finire fra i primi 3.", ""), ("ircuito zonale", "ircuito")]
+                 (" Stagione finita fra i primi 3: diritto al nazionale.", ""), (" Fra i primi 3: diritto al nazionale.", ""), (" Per il diritto al nazionale bisogna finire fra i primi 3.", ""), ("ircuito zonale", "ircuito"),
+                 ("Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, 7 a chi non arriva o si ritira; con due regate niente scarto. Vince chi ha meno punti. Un contatto con colpa vale 1,4 punti in più. Il torneo si salva dopo ogni regata: se esci o chiudi la pagina a regata iniziata, quella",
+                  "Punti: 1 al primo, 2 al secondo e così via, 7 a chi non arriva o si ritira; niente scarto, vince chi ne ha meno. Un contatto con colpa vale 1,4 punti in più. Se esci a regata iniziata, quella")] # l'ultimo: 1.5.1, tappa da due regate
         VIA9 = "torGo|torRit|stInizia|stLascia|torMenu|stCarica|stSalva|invSi|invNo|stRiprendi|stAmico|stFinale|invApri"
         ARR9 = "[{ fin: 500.1, pp: 0, l: .5, b: 300 }, ...tor.av.map((a, i) => ({ fin: 600.1 + 9 * i, pp: 0, l: 3, b: 200 + i }))]"
         RIAPRI9 = "([s, f]) => { __seed(7); const [p, t] = JSON.parse(s); progress = p; tor = t && progress.torneo ? progress.torneo : null; torBozza = null; stBozza = null; document.querySelectorAll('dialog[open]').forEach(d => d.close()); eval(f); }"
@@ -276,7 +281,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         RIT = "() => { __sv.fast(0); __sv.run(1 / 60, 60); document.getElementById('rRet').click(); __sv.run(1 / 60, 1); document.getElementById('rTor').click(); return document.getElementById('torBody').innerText; }"
         for t in range(4):
             for k in range(2): pg.click("#torGo"); x = pg.evaluate(RIT)
-            passi.append(("Quattro regate" not in x) and "con due regate niente scarto" in x and "tre regate" not in x and "R2" in x and "R3" not in x)
+            passi.append(("Quattro regate" not in x) and "niente scarto" in x and "tre regate" not in x and "R2" in x and "R3" not in x)
             if t < 3: pg.click("#torMenu"); pg.evaluate("() => __sv.torApri()")
         inverno = pg.is_visible("#invApri"); pg.click("#invApri"); b = pg.evaluate(BOX); pg.click("#stInizia"); d = pg.evaluate(SALVATO)
         chk("sponsor" in t0 and "Lo sponsor" not in t0 and all(passi) and inverno and b and "nel circuito: fuori dalla finale" in b[0] and d["stagione"]["corta"] and "fine" not in d["stagione"] and len([r for r in d["diario"]["r"]]) == 8, f"G giro coi pulsanti: 4 tappe da 2 ritirate, inverno «{b and b[0]}», stagione nuova"); ctx.close()

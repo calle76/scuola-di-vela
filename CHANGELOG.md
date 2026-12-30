@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.1 — La sfida entra nella stagione (30 dicembre 2026)
+
+Voce 224, `docs/PROPOSTA-SCELTE-IN-STAGIONE.md`, pezzo 1 (via di Ale: «Ok si»). **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente.
+
+- **La sfida**, fra la regata 1 e la 2 delle tappe 1, 2 e 3: il migliore di un altro circolo in acqua con te ti sfida, sì o no. Una al massimo a stagione, metà delle volte che può, mai nella tappa in cui Lunardi ti chiede di uscire.
+- **I seguiti arrivano più avanti:** una o due tappe dopo possono farti provare il loro Fiocco, in una regata; a fine stagione, se sei il primo del Faro Vecchio e il circolo l'ha saputo, alla regata dei migliori può andare un altro. Prima il gioco non ne dice niente.
+- **I conti aperti** (`js/conti.js`): una lista nel salvataggio che serve anche per le prossime scelte.
+- **Corretto:** la storia dei contatti contava anche quelli per colpa dell'altro, e d'inverno te ne dava la colpa. Una domanda già pronta in un salvataggio della 1.5.0 si rifà.
+- **Corretto:** la finestra della tappa 1, con l'obiettivo d'inverno e la riga di Lunardi, usciva di 13-16 pixel. Accorciata la spiegazione dei punti nelle tappe da due regate.
+- **Trovati dal revisore e corretti prima di uscire:** Lunardi cresciuto correva da principiante nella regata col Fiocco; «hai preso X» si leggeva anche quando X era stato squalificato.
+- **Resta, dichiarato:** uscendo dal menu a metà sfida la si rifà da capo, anche se stavi perdendo.
+
 ## 1.5.0 — La tua barca (29 dicembre 2026)
 
 Voce 224, `docs/PROPOSTA-USURA.md`. **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente. Il numero salta a 1.5.0 solo perché dopo 1.4.99 non c'era più posto.

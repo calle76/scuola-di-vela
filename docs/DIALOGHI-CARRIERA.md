@@ -98,7 +98,7 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 
 *Nel gioco dalla 1.4.92 (`?prova`). Cambiato dove il testo poteva essere falso: «vi ritrovate» dice la regata o la tappa vera, niente minuto; «{rivale} dice che la colpa era tua. La moviola dice di no»; «vale per tutti e due»; in più «non avete mai corso insieme».*
 
-**Nasce se** in stagione c'è stato un contatto fra te e un rivale con una penalità, tua o sua.
+**Nasce se** in stagione hai toccato un rivale per colpa tua. *(Fino alla 1.5.0 anche se la colpa era sua: corretto nella 1.5.1.)*
 
 ## 1. Dopo la regata (riga in fondo alla valutazione)
 
@@ -109,11 +109,11 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 
 ## 2. L'inverno (riquadro nella finestra della stagione)
 
-> «Quest'anno {n} contatti con {rivale}. L'anno prossimo siete ancora nello stesso campionato. Come vuoi fare?»
+> «Quest'anno {n} contatti per colpa tua con {rivale}. L'anno prossimo siete ancora nello stesso campionato. Come vuoi fare?»
 
 | Bottone | Sotto il bottone |
 | --- | --- |
-| **Chiarisco** | Obiettivo in più: nessun contatto con {rivale} per tutta la stagione. |
+| **Chiarisco** | Obiettivo in più: nessun contatto per colpa tua con {rivale} per tutta la stagione. |
 | **Lascio stare** | Nessun obiettivo in più. |
 
 - *Chiarisci:* «Gliel'ho detto. Ha risposto che vale anche per lui.» *(«per lei» secondo il rivale)*
@@ -124,9 +124,11 @@ La coppa, se la vinci, va in bacheca: «Trofeo del circolo, per il Maestro».
 | Com'è andata | Cosa dice |
 | --- | --- |
 | Avevi chiarito, nessun contatto | «Una stagione intera senza toccarvi. {rivale} ha chiesto se vuoi correre insieme, un giorno.» |
-| Avevi chiarito, altri contatti | «{n} contatti anche quest'anno. A {rivale} avevi detto un'altra cosa.» |
+| Avevi chiarito, ti ha toccato solo lui o lei | «Una stagione intera senza contatti per colpa tua. {rivale} ha chiesto se vuoi correre insieme, un giorno.» |
+| Avevi chiarito, altri contatti | «{n} contatti per colpa tua anche quest'anno. A {rivale} avevi detto un'altra cosa.» |
 | Avevi lasciato stare, nessun contatto | «Nessun contatto con {rivale}. È passata da sola.» |
-| Avevi lasciato stare, altri contatti | «{n} contatti anche quest'anno. Da {rivale} non aspettarti proposte.» |
+| Avevi lasciato stare, ti ha toccato solo lui o lei | «Nessun contatto per colpa tua con {rivale}. È passata da sola.» |
+| Avevi lasciato stare, altri contatti | «{n} contatti per colpa tua anche quest'anno. Da {rivale} non aspettarti proposte.» |
 
 **Lega con altre storie:** la prima riga può aprire «Il rivale che diventa compagno» (storia 1).
 

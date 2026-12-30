@@ -1,6 +1,6 @@
 # Proposta: Coach, sfida e campo dentro la stagione (voce 224)
 
-**30 dicembre 2026. Fermata 1: niente codice, aspetta il via di Ale.** Deciso da Ale lo stesso giorno: prima le scelte nella stagione di oggi, poi le 24 barche (221). Nasce da `REVISIONE-AVVENIMENTI.md` §8, punti 1 e 2. Solo `?prova`, solo Deriva.
+**30 dicembre 2026. Via di Ale («Ok si») al pezzo 1, la sfida, con l'eccezione sui migliori: è nella 1.5.1, esiti in fondo. I pezzi 2 e 3 aspettano che la giochi.** Deciso da Ale lo stesso giorno: prima le scelte nella stagione di oggi, poi le 24 barche (221). Nasce da `REVISIONE-AVVENIMENTI.md` §8, punti 1 e 2. Solo `?prova`, solo Deriva.
 
 ## Il problema
 
@@ -26,7 +26,7 @@ Nella stagione vera arrivano 1,15 scelte a stagione, e una stagione su tre non n
 2. **Le probabilità** restano in `js/avvenimenti.js`, le stesse di oggi. Cambia solo quando arrivano gli effetti.
 3. **Il vento non cambia per la tua risposta** (regola 10). Oggi la giornata si sorteggia al via; nella stagione si sorteggia **prima** della domanda, con le stesse probabilità, e il campo si propone solo se è uscita «gira» (una regata su quattro).
 4. **La sfida e la prova usano il codice della tappa di prova**, che resta dov'è finché non arrivano le 24 barche.
-5. **Le stagioni già cominciate** continuano: le scelte arrivano dalla tappa dopo.
+5. **Le stagioni già cominciate** continuano: la sfida può arrivare già fra le due regate della tappa in corso (scritto prima «dalla tappa dopo»: cambiato costruendo, 30 dicembre).
 
 **Insieme si corregge** il difetto trovato stanotte: il Coach ti dava la colpa anche quando era l'altro a toccarti. Nella storia dei contatti conteranno solo quelli per colpa tua.
 

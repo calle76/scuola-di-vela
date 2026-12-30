@@ -62,13 +62,17 @@
     return { ris, pt, posto, testo: (posto ? "Arrivato " + posto + "° su " + ris.length + " in " + fmtTime(Math.round(me.fin)) + "." + (me.pp ? penFrase(posto) : "") : me.ret ? "Ti sei ritirato." : "Non sei arrivato entro la finestra d'arrivo.") + " " + ptTesto(pt).replace(/^./, c => c.toUpperCase()) + "." };
   }
   function tpScrivi(testo){ $("rDone").hidden = false; $("rTor").hidden = false; $("rRet").hidden = true; $("hint").hidden = true; $("rDoneText").textContent = testo; }
+  function tpSfida(){ /* com'e' finito l'inseguimento: serve anche alla stagione (js/conti.js) */
+    const me = R.boats[0], b = R.boats[1], ok = me.fin !== null && !me.dsq && (b.fin === null || b.dsq || me.fin < b.fin);
+    const pb = b.fin === null ? strada(b) : null, tb = pb === null ? null : quando(me, pb), d = me.fin === null ? null : b.fin !== null ? b.fin - me.fin : tb === null ? null : me.fin - tb; /* secondi fra me e il rivale; se naviga ancora, quanto tempo fa ero dov'e' lui adesso, come il distacco in regata */
+    const testo = (ok ? "Sfida vinta: " : "Sfida persa: ") + (me.dsq ? "non hai fatto i giri di penalità" : b.dsq ? b.name + " non ha fatto i giri di penalità" : (ok ? "hai preso " : "non hai preso ") + b.name + (d === null ? "" : ", per " + Math.max(1, Math.round(Math.abs(d))) + " s")) + ".";
+    return { testo, ok: ok ? 1 : 0, d: ok && !b.dsq && d !== null ? Math.round(d) : 0 };
+  }
   function tpArrivo(){ /* da updateRace, al posto di allArrivo */
     const t = tpDi(), k = tor.tp, me = R.boats[0]; let testo;
     if (k === "sf"){
-      const b = R.boats[1], ok = me.fin !== null && !me.dsq && (b.fin === null || b.dsq || me.fin < b.fin);
-      const pb = b.fin === null ? strada(b) : null, tb = pb === null ? null : quando(me, pb), d = me.fin === null ? null : b.fin !== null ? b.fin - me.fin : tb === null ? null : me.fin - tb; /* secondi fra me e il rivale; se naviga ancora, quanto tempo fa ero dov'e' lui adesso, come il distacco in regata */
-      testo = (ok ? "Sfida vinta: " : "Sfida persa: ") + (me.dsq ? "non hai fatto i giri di penalità" : b.dsq ? b.name + " non ha fatto i giri di penalità" : (ok ? "hai preso " : "non hai preso ") + b.name + (d === null ? "" : ", per " + Math.max(1, Math.round(Math.abs(d))) + " s")) + ".";
-      if (t.f === "sf"){ Object.assign(t.sf, { ok: ok ? 1 : 0, d: ok && !b.dsq && d !== null ? Math.round(d) : 0 }); tpVoci(t); t.f = "r2"; }
+      const e = tpSfida(); testo = e.testo;
+      if (t.f === "sf"){ Object.assign(t.sf, { ok: e.ok, d: e.d }); tpVoci(t); t.f = "r2"; }
     } else {
       const x = tpRis(), { ris, pt, posto } = x; testo = x.testo;
       if (k === "r1" && t.f === "r1"){ t.ris[0] = ris; t.sf = { r: tpPrimo(t, 1) }; t.f = "b"; }

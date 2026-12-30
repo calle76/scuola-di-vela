@@ -1,7 +1,7 @@
 // Scuola di vela, inverno.js — La stagione corta e l'inverno (voce 141, docs/PROPOSTA-INVERNO-DI-PROVA.md, testi in docs/DIALOGHI-CARRIERA.md): solo nella versione di prova e in carriera (diaSi).
   // INVERNO (1.4.92): stagione da 4 tappe di 2 regate senza sponsor; dopo la finale il Coach racconta com'è andata e, se c'è, propone una storia con due bottoni
   /* S.corta: stagione di prova (S.fine.f = la finale corsa: p posto, v vincitore, x punti dal primo). progress.diario.inv: una riga per inverno, { s stagione del diario, st storia (3 il rivale dei contatti, 15 per un punto,
-     0 nessuna), r rivale o vincitore, n contatti con lui, p posto in finale, x punti dal vincitore, rp regate con penalità su rn contate, sc scelta 1 / 0 (manca = da scegliere) }. La riga nasce alla prima apertura e si salva subito:
+     0 nessuna), r rivale o vincitore, n contatti con lui per colpa tua (fino alla 1.5.0 tutti), p posto in finale, x punti dal vincitore, rp regate con penalità su rn contate, sc scelta 1 / 0 (manca = da scegliere) }. La riga nasce alla prima apertura e si salva subito:
      riaprendo la pagina la storia è la stessa. Ogni numero viene dal diario o dalla finale. Le regate non leggono niente di qui.
      Penalità: si contano le REGATE con penalità (punti o giri), perché nelle tappe corte ci sono solo punti e nella finale anche giri, e sommarli non vorrebbe dire niente. */
   const IVN_REG = 2; /* regate per tappa nella stagione corta: ipotesi nostra */
@@ -16,7 +16,8 @@
   }
   const ivnRighe = () => { const D = diaDati(); return D.inv || (D.inv = []); };
   const ivnRegate = s => [...diaDati().r.filter(x => x.s === s && !x.z && x.t !== "l"), ...migDiario(s)]; /* 1.4.98: anche la regata dei migliori */
-  const ivnContatti = (s, nome) => ivnRegate(s).reduce((a, x) => a + (x.c || []).filter(c => c[0] === nome).reduce((b, c) => b + c[1].length, 0), 0);
+  const colpe = x => String(x).split("t").length - 1, ivnTocca = (s, nome) => ivnRegate(s).some(x => (x.c || []).some(c => c[0] === nome)); /* ivnTocca: vi siete toccati, di chiunque sia la colpa */
+  const ivnContatti = (s, nome) => ivnRegate(s).reduce((a, x) => a + (x.c || []).filter(c => c[0] === nome).reduce((b, c) => b + colpe(c[1]), 0), 0); /* 1.5.1: solo quelli per colpa tua; prima contavano anche quelli dell'altro */
   const ivnPen = x => !!(x.pp || x.g || x.q);
   const ivnPenali = s => { const r = ivnRegate(s).filter(x => !x.e || ivnPen(x)); return [r.filter(ivnPen).length, r.length]; }; /* [con penalità, contate]: una regata ritirata senza penalità non conta */
   const ivnLasciate = S => S.tappe.filter(t => t.rit).length;
@@ -30,8 +31,10 @@
   const ivnFin = S => S.fine.pos > FIN_POSTI ? null : S.fine.f || { p: FIN_POSTI, v: albCampione(), z: 1 }; /* senza f la finale è stata lasciata: 6° */
   const ivnChiusa = S => !!(diaSi() && S && S.corta && S.fine && !finAttesa());
   function ivnRiga(S){ /* la riga di questo inverno; la prima volta la scrive */
-    const I = ivnRighe(), u = I[I.length - 1]; if (u && u.s === S.dia) return u;
-    const f = ivnFin(S), toccati = ivnRegate(S.dia).flatMap(x => (x.c || []).flatMap(c => Array(c[1].length).fill(c[0]))); /* un nome per ogni contatto */
+    const I = ivnRighe(), u = I[I.length - 1], vecchia = u && u.s === S.dia && u.st === 3 && u.sc === undefined && u.n !== ivnContatti(S.dia, u.r);
+    if (vecchia){ I.pop(); return ivnRiga(S); } /* 1.5.1: una domanda nata prima, coi contatti contati anche quando la colpa era dell'altro, si rifa' */
+    if (u && u.s === S.dia) return u;
+    const f = ivnFin(S), toccati = ivnRegate(S.dia).flatMap(x => (x.c || []).flatMap(c => Array(colpe(c[1])).fill(c[0]))); /* un nome per ogni contatto per colpa tua */
     const dati = { 3: r => ({ st: 3, r, n: ivnContatti(S.dia, r) }), 15: () => ({ st: 15, r: f.v, p: f.p, x: f.x }) };
     const buone = AVV.nati("i", { contatti: toccati, qui: () => true, fin: f && !f.z ? f.p : 0 }, u && u.st).map(([s, chi]) => dati[s.g](chi)); /* quali storie possono nascere lo dice js/avvenimenti.js; mai la stessa due inverni di fila */
     const q = Object.assign({ s: S.dia, d: oggi(), rp: ivnPenali(S.dia)[0], rn: ivnPenali(S.dia)[1] }, buone.length ? buone[Math.floor(Math.random() * buone.length)] : { st: 0 });
@@ -45,9 +48,9 @@
     const q = ivnPrima(S); if (!q) return "";
     const f = ivnFin(S), titolo = !!f && f.p === 1;
     if (q.st === 3){ const n = ivnContatti(S.dia, q.r);
-      if (n) return ivnQuanti(n, "contatto", "contatti") + " anche quest'anno. " + (q.sc ? (/^A/.test(q.r) ? "Ad " : "A ") + q.r + " avevi detto un'altra cosa." : "Da " + q.r + " non aspettarti proposte.");
+      if (n) return ivnQuanti(n, "contatto", "contatti") + " per colpa tua anche quest'anno. " + (q.sc ? (/^A/.test(q.r) ? "Ad " : "A ") + q.r + " avevi detto un'altra cosa." : "Da " + q.r + " non aspettarti proposte.");
       if (!ivnInsieme(S, q.r)) return "Quest'anno tu e " + q.r + " non avete mai corso insieme.";
-      return q.sc ? "Una stagione intera senza toccarvi. " + q.r + " ha chiesto se vuoi correre insieme, un giorno." : "Nessun contatto con " + q.r + ". È passata da sola."; }
+      const suoi = ivnTocca(S.dia, q.r); return q.sc ? (suoi ? "Una stagione intera senza contatti per colpa tua. " : "Una stagione intera senza toccarvi. ") + q.r + " ha chiesto se vuoi correre insieme, un giorno." : "Nessun contatto " + (suoi ? "per colpa tua " : "") + "con " + q.r + ". È passata da sola."; }
     if (q.sc) return titolo ? "Titolo. Un anno fa " + (q.x ? (q.x === 1 ? "ti mancava " : "ti mancavano ") + ptTesto(q.x) : "eri a pari punti") + "."
       : f ? f.p + "° in finale. L'anno scorso " + q.p + "°. Il conto resta aperto." : "Quest'anno niente finale. Il conto con " + q.r + " resta aperto.";
     const [rp, rn] = ivnPenali(S.dia), z = ivnLasciate(S), ok = !z && rn > 0 && (rp === 0 || rp * q.rn < q.rp * rn); /* in proporzione: chi corre la finale ha quattro regate in più */
@@ -62,8 +65,8 @@
   }
   /* domanda, due bottoni [testo, sotto], risposta dopo il clic [no, sì] */
   function ivnStoria(q){
-    if (q.st === 3) return { dom: "Quest'anno " + ivnQuanti(q.n, "contatto", "contatti") + " con " + q.r + ". L'anno prossimo siete ancora nello stesso campionato. Come vuoi fare?",
-      si: ["Chiarisco", "Obiettivo in più: nessun contatto con " + q.r + " per tutta la stagione."], no: ["Lascio stare", "Nessun obiettivo in più."],
+    if (q.st === 3) return { dom: "Quest'anno " + ivnQuanti(q.n, "contatto", "contatti") + " per colpa tua con " + q.r + ". L'anno prossimo siete ancora nello stesso campionato. Come vuoi fare?",
+      si: ["Chiarisco", "Obiettivo in più: nessun contatto per colpa tua con " + q.r + " per tutta la stagione."], no: ["Lascio stare", "Nessun obiettivo in più."],
       dopo: ["Va bene. Però se lo ricorda.", "Gliel'ho detto. Ha risposto che vale per tutti e due."] };
     return { dom: q.p + "° in finale, " + (q.x ? "a " + ptTesto(q.x) + " da " : "a pari punti con ") + q.r + ", che l'anno prossimo difende il titolo. Tu cosa vuoi fare?",
       si: ["Ci riprovo", "Stessa barca. Obiettivo dell'anno: il titolo."],
@@ -84,7 +87,7 @@
   function ivnObiettivo(S){ /* una riga nella finestra della tappa e della stagione in corso; "" senza obiettivo */
     if (!diaSi() || !S || !S.corta || S.fine) return "";
     const q = ivnPrima(S); if (!q || q.st === 3 && !q.sc) return "";
-    return "Obiettivo dell'inverno: " + (q.st === 3 ? "nessun contatto con " + q.r + ". Finora " + (S.dia ? ivnContatti(S.dia, q.r) : 0) + "."
+    return "Obiettivo dell'inverno: " + (q.st === 3 ? "nessun contatto per colpa tua con " + q.r + ". Finora " + (S.dia ? ivnContatti(S.dia, q.r) : 0) + "."
       : q.sc ? "il titolo." : (q.rp ? "meno regate con penalità dell'anno scorso (" + q.rp + " su " + q.rn + ")" : "nessuna regata con penalità") + ". Finora " + (S.dia ? ivnPenali(S.dia).join(" su ") : 0) + ".");
   }
   function ivnUltima(S){ /* storia 15, «Ci riprovo»: il riquadro prima dell'ultima tappa; "" negli altri casi */
