@@ -195,6 +195,24 @@ Idee di Ale dello stesso giorno (sera), con le risposte proposte da Claude ⚪:
 
 Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza la storia finisce davvero, e dà soddisfazione comunque: com'eri e come sei, la tua regata più bella, gli obiettivi, chi hai incontrato. Dopo non si prevede niente.
 
+## 7 bis. Il telaio: cose fisse e posti vuoti (idea di Ale, 30 dicembre 2026) ⚪
+
+Da confermare punto per punto, niente costruito.
+
+- **Due carriere,** 4 stagioni l'una; dopo la prima si può continuare. Tutto può succedere, anche vincere i tre titoli.
+- **Cose fisse:** provare il campo quando c'è da scoprire quale lato paga; la regata dei migliori **dopo la terza tappa**, con la classifica un po' definita (oggi è dopo la quarta: decisione del 29 dicembre, da cambiare); dopo la quarta c'è già la finale.
+- **Il resto sono posti vuoti:** ci cade un evento a caso dalla lista, che si cancella e non torna più. La scelta fa partire una regata o una prova, e le conseguenze, a breve o a lungo.
+
+**Simulatore senza barche** (`sperimentale/trama/due_carriere.js`, semi 8001-8300, 300 persone per tipo, risposte a caso, probabilità in gran parte ipotesi di Claude, comprese le storie non ancora costruite):
+
+| | Scarso | Medio | Forte |
+| --- | --- | --- | --- |
+| storie nuove nella 1ª / 2ª / 3ª carriera | 9,7 / 9,6 / 6,4 | 10,0 / 9,9 / 7,0 | 10,6 / 9,9 / 5,9 |
+| almeno un titolo in due carriere | 0% | 13% | 99% |
+| tutti e tre i titoli in due carriere (in tre) | 0% (0%) | 0% (0%) | 31% (40%) |
+
+Le schede che non sono fisse sono 36; in due carriere se ne vedono 19-20. Oggi nel gioco ce ne sono 3: Lunardi, i contatti, «per un punto».
+
 ## 8. Cosa non torna
 
 1. ~~Il nuovo cresciuto non ti chiede niente.~~ **Risolto nella 1.4.98:** vi giocate in classifica il posto alla regata dei migliori.

@@ -6,7 +6,7 @@
 
 ## Dove siamo
 
-- **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.1: la sfida nella stagione** (`js/conti.js`), pezzo 1 di `PROPOSTA-SCELTE-IN-STAGIONE.md`; prima, revisione in `REVISIONE-AVVENIMENTI.md` (S8 non passa, 7 su 100). **ORA:** Ale la gioca, poi campo e Coach.
+- **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.1: la sfida nella stagione** (`js/conti.js`), pezzo 1 di `PROPOSTA-SCELTE-IN-STAGIONE.md`; prima, revisione in `REVISIONE-AVVENIMENTI.md` (S8 non passa, 7 su 100). **ORA:** idea di Ale, `TRAMA.md` §7 bis (cose fisse e posti vuoti), da confermare prima di campo e Coach.
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (`PROPOSTA-VOCE-222.md` §22-29, 1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.

@@ -78,3 +78,20 @@ Il rancore del Faro negli anni dopo (oggi non ci sarebbe modo di rimediare), l'i
 ## La domanda per Ale
 
 Il 29 dicembre hai deciso che alla regata dei migliori ci va il primo in classifica. Nella tappa di prova c'è un'eccezione, a cui avevi detto «Ok»: se il Faro ha saputo della sfida, può mandare un altro. **Vale anche nella stagione?** Claude consiglia di sì: è l'unico vero rischio della sfida, senza quello dire sì conviene sempre.
+
+## Esiti del pezzo 1 (1.5.1, 30 dicembre 2026)
+
+24 carriere nel gioco vero, semi 5101-5124, metà in Firefox: 98 stagioni, 1022 regate, 253 ricariche tutte uguali, 0 errori (giri 52686561724 e 52686565946). C1 e C2 valgono coi tre pezzi: qui sono parziali.
+
+| | Misurato | |
+| --- | --- | --- |
+| C1 | 2,10 scelte a stagione (erano 1,15) | dentro 2-4 già con un pezzo |
+| C2 | 5 stagioni vuote su 98 (erano 34 su 106) | 5,1%, un filo sopra il 5 |
+| C3 | mai più di una, su 125 tappe con una proposta | passa |
+| C4 | 23 regate col Fiocco, tutte almeno una tappa dopo; un altro ai migliori 3 volte su 7 | passa |
+| C5, C6, C7, C10 | `collaudo_conti.py`, `collaudo_nuovo.py` U1 | passano |
+| C8, C11 | riguardano il campo | non misurati |
+| C9 | 0 px in Chromium, **8 px in Firefox nella finestra della finale** | **non passa**; c'era già prima |
+
+- Sfide corse 36, vinte 24: 11 su 18 il pilota forte, 13 su 18 il debole. Pochi casi: non dice che la forza non conti, ma vincere non è difficile.
+- **C7 non vale dopo una sfida corsa:** a pari seme una regata cambia se prima se ne corre un'altra. Succedeva già nella 1.5.0.
