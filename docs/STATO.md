@@ -6,7 +6,7 @@
 
 ## Dove siamo
 
-- **Carriera, voce 224, solo `?prova`** (**tutto in `TRAMA.md`**): 1.4.96 tappa di prova (S8 non passa, 12 su 100); 1.4.97 il nuovo che ti segue; 1.4.98 regata dei migliori; 1.4.99 le scelte in un elenco solo (`js/avvenimenti.js`, 226); **1.5.0 il tasto «La tua barca»** (`js/usura.js`, `PROPOSTA-USURA.md`), senza effetti. **ORA:** la gioca Ale; poi i quattro valori, che nel gioco non ci sono. **Notte del 30: revisione di tutti gli avvenimenti, `REVISIONE-AVVENIMENTI.md`** (gioco non toccato): il programma regge, ma nella stagione vera arrivano 1,15 scelte a stagione; S8 rifatta: 7 su 100. Difetti e ordine di cosa manca in §3 e §8.
+- **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; 1.4.96-1.5.0 nel `CHANGELOG.md`): tappa di prova, Lunardi, regata dei migliori, elenco unico (`js/avvenimenti.js`), tasto «La tua barca» senza effetti. **30 dic: revisione di tutti gli avvenimenti, `REVISIONE-AVVENIMENTI.md`** (gioco non toccato): il programma regge, ma nella stagione vera arrivano 1,15 scelte a stagione; S8 non passa (7 su 100). **ORA:** Ale legge e decide; difetti in §3, ordine di cosa manca in §8.
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (`PROPOSTA-VOCE-222.md` §22-29, 1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
