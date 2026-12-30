@@ -13,7 +13,7 @@
   let TP_VANT = 20, TP_LENTA = 10; /* la barca del rivale nella sfida e' piu' lenta: di bolina va piu' larga di TP_LENTA gradi (nella pursuit race vera parte prima la barca piu' lenta, F256). Con due barche uguali chi parte dietro vince solo 5-8 volte su 40 */
   const TP_TENTA = 2, TP_UP = 250; /* quanto spesso il Maestro indovina il lato, il Faro lo viene a sapere, il Molo offre: schede «campo» e «sfida» di js/avvenimenti.js */
   const tpSi = () => PROVA && !LAB;
-  let tpProva = false; /* una prova della Scuola aperta dalla tappa: finita, si torna qui */
+  let tpProva = false, tpStag = false; /* una prova della Scuola aperta dalla tappa: finita, si torna qui; tpStag: aperta da una tappa della stagione (js/posti.js) */
   const tpDi = () => progress.tp;
   function tpNuova(){
     const e = livMisti(23), nomi = torScegli(23), seq = [];
@@ -45,7 +45,7 @@
   function tpRc(T){ /* da torRc */
     const g = T.regate[0], sf = T.tp === "sf";
     return { tp: T.tp, title: TP_TIT[T.tp], fiocco: !!T.fio, all: true, tor: true, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, giri: !!g.giri, precedenze: true, segnali: !sf, tri: false,
-      giorn: T.tp === "r2" ? g.giorn : undefined, versoG: T.tp === "r2" ? g.verso : 0, up: sf ? TP_UP : LATO_BAS, lungo: !!T.lungo, unGiro: true, ins: sf ? TP_VANT : 0, v214: T.av.length === 23 };
+      giorn: T.tp === "r2" ? g.giorn : undefined, versoG: T.tp === "r2" ? g.verso : undefined, up: sf ? TP_UP : LATO_BAS, lungo: !!T.lungo, unGiro: true, ins: sf ? TP_VANT : 0, v214: T.av.length === 23 };
   }
   function tpCorri(k){ const t = tpDi(); allen = tpTorneo(k); allFio = k === "fio"; saveProgress(); $("torDlg").close(); openItem(["r", "a"]); if (t.f === "a") t.f = "r1"; saveProgress(); }
   function tpInsegui(vant){ /* da startRace: si parte gia' di bolina, il rivale davanti di vant metri verso il vento */
@@ -90,21 +90,21 @@
     t.off = t.acc && AVV.tira("sfida", k, "offerta", x) ? 1 : 0;
     t.altro = t.acc && t.sa && AVV.tira("sfida", k, "altro", x) ? 1 : 0; /* a chi va forte il circolo perdona di piu' */
   }
-  function tpDice(t){ /* il lato che il Maestro crede, dal migliore dei tentativi in «Risalire il vento» */
-    if (!t.campo.length){ t.lato = 0; return; }
-    t.lato = t.g[1].verso * (AVV.tira("campo", "si", "lato", { medaglia: medalOf(2, Math.min(...t.campo)) }).b > 0 ? 1 : -1);
-  }
+  const tpLato = (tempi, verso) => tempi.length ? verso * (AVV.tira("campo", "si", "lato", { medaglia: medalOf(2, Math.min(...tempi)) }).b > 0 ? 1 : -1) : 0; /* il lato che il Maestro crede, dal migliore dei tentativi in «Risalire il vento» */
+  const tpLatoTesto = l => "Credo che oggi il vento giri a " + (l > 0 ? "destra" : "sinistra") + ".", tpCampoTesto = n => "Risali il vento e guarda come gira. " + (n ? "Un tentativo l'hai fatto." : "Hai due tentativi.");
+  function tpDice(t){ t.lato = tpLato(t.campo, t.g[1].verso); }
   const tpMig = t => tpPrimo(t, 0) === 0 && !t.altro; /* la regata dei migliori e' tua */
   // ---- le prove della Scuola aperte da qui ----
-  function tpApriProva(i){ $("torDlg").close(); tpProva = true; openItem(["m", i]); }
+  function tpApriProva(i, st = false){ $("torDlg").close(); tpProva = true; tpStag = st; openItem(["m", i]); }
   function tpProvaFatta(sec, aiuto){ /* da updateMission: tempo della prova, coi giri mancati */
+    if (tpProva && tpStag) return posProvaFatta(sec, aiuto);
     const t = tpDi(); if (!tpProva || !t) return ""; if (aiuto) return t.f === "campo" ? " Per il Maestro è un tentativo che non conta." : "";
     if (t.f === "a" && missionIdx === t.prova){ t.fatta = t.fatta ? Math.min(t.fatta, sec) : sec; saveProgress(); return ""; }
     if (t.f === "campo" && missionIdx === 2 && t.campo.length < TP_TENTA){ t.campo.push(sec); saveProgress(); return t.campo.length < TP_TENTA ? " Hai ancora un tentativo." : " Il Maestro ha visto abbastanza."; }
     return "";
   }
   function tpTorna(){ /* «Torna alla tappa» dalla prova */
-    const t = tpDi(); tpProva = false; if (t && t.f === "campo" && t.campo.length) tpCampoFine(t);
+    const t = tpDi(); tpProva = false; if (tpStag){ posTorna(); return; } if (t && t.f === "campo" && t.campo.length) tpCampoFine(t);
     showMenu(); tpApri();
   }
   // ---- le finestre ----
@@ -143,9 +143,9 @@
       corpo = tpTabella(t) + ivnVolto("serio", [t.pr === "campo" ? "Prima della seconda usciamo a provare il campo?" : "Il " + M + " ti ha visto in regata. Ti sfida: tu contro il loro migliore, " + riv + "."],
         tpDue(t.pr === "campo" ? tpBot("tpCampo", "Provo il campo", "Risalire il vento, col Maestro.") : tpBot("tpSfida", "Accetto la sfida", "Inseguimento, due barche."), tpBot("tpNo", "Corro e basta", "Regata 2.")));
     } else if (t.f === "sf") corpo = ivnVolto("serio", [riv + " ti aspetta."]), sotto = go("tpSfGo", "Corri la sfida");
-    else if (t.f === "campo") corpo = ivnVolto("serio", ["Risali il vento e guarda come gira. " + (t.campo.length ? "Un tentativo l'hai fatto." : "Hai due tentativi.")]), sotto = go("tpCampoGo", "Prova il campo") + `<button id="tpBasta">Basta così</button>`;
+    else if (t.f === "campo") corpo = ivnVolto("serio", [tpCampoTesto(t.campo.length)]), sotto = go("tpCampoGo", "Prova il campo") + `<button id="tpBasta">Basta così</button>`;
     else if (t.f === "r2"){
-      const v = t.acc ? [t.sf.ok ? "Hai preso " + riv + "." : "Non hai preso " + riv + ".", t.sa === 1 ? "Il " + F + " ha saputo della sfida col " + M + ". Per ora non hanno detto niente." : ""] : [t.lato ? "Credo che oggi il vento giri a " + (t.lato > 0 ? "destra" : "sinistra") + "." : ""];
+      const v = t.acc ? [t.sf.ok ? "Hai preso " + riv + "." : "Non hai preso " + riv + ".", t.sa === 1 ? "Il " + F + " ha saputo della sfida col " + M + ". Per ora non hanno detto niente." : ""] : [t.lato ? tpLatoTesto(t.lato) : ""];
       corpo = tpTabella(t) + ivnVolto("serio", [...v, "Tocca alla seconda."]); sotto = go("tpGo2", "Corri la regata 2");
     } else {
       const E = tpEsito(t), mig = tpMig(t), pos = tpClass(t).findIndex(x => x.i === 0) + 1, es = (k, n) => t.fatte[k] ? n + ": " + (t.fatte[k].x ? "non sei arrivato." : t.fatte[k].p + "° su 6.") : "";

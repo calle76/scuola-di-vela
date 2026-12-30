@@ -94,17 +94,17 @@
   // ======================================================================
   // LA REGATA DEI MIGLIORI, NELLA STAGIONE
   // ======================================================================
-  /* 1.4.98, Ale (29 dicembre 2026): ci va il primo di ogni circolo in classifica. Finite le quattro tappe, prima della finale o dell'inverno: se sei tu e' una proposta sola, si' o no; se e' un altro del
+  /* 1.4.98, Ale (29 dicembre 2026): ci va il primo di ogni circolo in classifica. 1.5.2 (Ale, 30 dicembre): dopo la terza tappa, con la classifica di quel momento; prima era dopo la quarta. Se sei tu e' una proposta sola, si' o no; se e' un altro del
      tuo circolo il Coach dice chi. Sei barche: i primi dei tre circoli della stagione e tre campioni di circoli che corrono altrove, a sorte fra i dieci del primo gruppo (semplificazione nostra: se no sarebbero tre).
-     S.fine.mig = { da: 1 finestra da chiudere, p: i primi dei tre circoli, a: i tre campioni, w: vento, r: { p: il tuo posto coi punti, v: chi ha vinto, x: 1 non arrivato, c: contatti, pp e q: penalita' e squalifica come nel diario } }. Lasciata dal menu si rifa'; una stagione finita prima della 1.4.98 non ce l'ha */
-  const migDi = () => { const S = progress.stagione; return (diaSi() && S && S.corta && S.fine && S.fine.mig) || null; };
+     S.mig (fino alla 1.5.1 S.fine.mig) = { da: 1 finestra da chiudere, p: i primi dei tre circoli, a: i tre campioni, w: vento, r: { p: il tuo posto coi punti, v: chi ha vinto, x: 1 non arrivato, c: contatti, pp e q: penalita' e squalifica come nel diario } }. Lasciata dal menu si rifa'; una stagione finita prima della 1.4.98 non ce l'ha; una che passa alla 1.5.2 con tre tappe gia' corse la corre alla fine, come prima */
+  const migDati = S => S.mig || S.fine && S.fine.mig || null, migDi = () => { const S = progress.stagione; return (diaSi() && S && S.corta && migDati(S)) || null; };
   const migDa = () => { const m = migDi(); return !!m && !!m.da; };
-  function migChiudi(S, cl){ /* da stChiudiTappa, all'ultima tappa: decide la classifica */
-    if (!diaSi() || !S.corta || S.codice) return;
+  function migChiudi(S, cl){ /* da stChiudiTappa, alla terza tappa (o all'ultima, se allora non c'era): decide la classifica */
+    if (!diaSi() || !S.corta || S.codice || S.mig) return;
     const flotta = S.tappe[0].bat.flat(), altri = RIVALI_ZONALE.map(r => r[0]).filter(n => n !== NUO); /* nove, tre per circolo: ognuno sempre nel suo */
     const uno = k => { const g = altri.filter((n, i) => i % 3 === k && !flotta.includes(n)); return g[Math.floor(Math.random() * g.length)]; };
-    S.fine.mig = { da: 1, p: [0, 1, 2].map(c => cl.find(x => nuoCir(x.id) === c).id), a: [0, 1, 2].map(uno), w: Math.floor(Math.random() * 8) * 45 };
-    sfMigliori(S, cl, S.fine.mig); /* 1.5.1: il Faro ha saputo della sfida (js/conti.js) */
+    S.mig = { da: 1, p: [0, 1, 2].map(c => cl.find(x => nuoCir(x.id) === c).id), a: [0, 1, 2].map(uno), w: Math.floor(Math.random() * 8) * 45 };
+    sfMigliori(S, cl, S.mig); /* 1.5.1: il Faro ha saputo della sfida (js/conti.js) */
   }
   const migNomi = m => [...m.p.slice(1), ...m.a]; /* i cinque contro di te, nell'ordine dei circoli */
   function migCorri(){
@@ -122,14 +122,14 @@
     saveProgress(); tpScrivi(testo);
   }
   const migDiario = s => { const S = progress.stagione, m = migDi(); return m && m.r && S.dia === s ? [Object.assign({ s, t: "m" }, m.r.c ? { c: m.r.c } : {}, m.r.pp ? { pp: m.r.pp } : {}, m.r.q ? { q: 1 } : {})] : []; }; /* per l'inverno: contatti e penalita' contano come nelle tappe */
-  const migRiga = S => { const r = S.fine && S.fine.mig && S.fine.mig.r; return !r ? "" : r.v === "*" ? "Hai vinto la regata dei migliori." : "Alla regata dei migliori " + (r.x ? "non sei arrivato" : "sei arrivato " + r.p + "°") + ". L'ha vinta " + r.v + "."; }; /* d'inverno */
+  const migRiga = S => { const r = (migDati(S) || {}).r; return !r ? "" : r.v === "*" ? "Hai vinto la regata dei migliori." : "Alla regata dei migliori " + (r.x ? "non sei arrivato" : "sei arrivato " + r.p + "°") + ". L'ha vinta " + r.v + "."; }; /* d'inverno */
   function migMostra(nota){
-    const S = progress.stagione, m = migDi(), cl = stClassifica(S), posto = id => cl.findIndex(x => x.id === id) + 1, io = m.p[0] === "*", N = nuoDi(), sf = sfAltro(S), poi = finAttesa() ? "Si passa alla finale." : "Si passa all'inverno.";
+    const S = progress.stagione, m = migDi(), cl = stClassifica(S), posto = id => cl.findIndex(x => x.id === id) + 1, io = m.p[0] === "*", N = nuoDi(), sf = sfAltro(S), n = S.tappe.filter(stFatta).length, poi = !S.fine ? "Si passa alla tappa " + (n + 1) + "." : finAttesa() ? "Si passa alla finale." : "Si passa all'inverno.";
     const b = (id, a, x) => `<button id="${id}"><b>${a}</b><small>${x}</small></button>`;
     const testo = io ? "Alla regata dei migliori va il primo di ogni circolo. Per il " + TP_CIR[0] + " sei tu: " + posto("*") + "° in classifica."
       : sf ? "Il " + TP_CIR[0] + " ha saputo che alla tappa " + (sf.j + 1) + " hai corso la sfida " + cirCon(sf.c, "di") + ". Sei il primo del circolo, " + posto("*") + "° in classifica, ma alla regata dei migliori manda " + m.p[0] + ", " + posto(m.p[0]) + "°."
       : "Alla regata dei migliori va il primo di ogni circolo. Il " + TP_CIR[0] + " manda " + m.p[0] + ", " + posto(m.p[0]) + "° in classifica; tu sei " + posto("*") + "°." + (m.p[0] === NUO && N && N.u && nuoForte() ? " L'avevi portato fuori tu." : "");
-    $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">La regata dei migliori</h2><span>dopo la tappa ${ST_N} di ${ST_N}</span></div>
+    $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">La regata dei migliori</h2><span>dopo la tappa ${n} di ${ST_N}</span></div>
       ${nota ? `<p class="manca">${nota}</p>` : ""}${ivnVolto(io ? "contento" : "serio", [testo], io ? `<div class="inv-due">${b("migSi", "Ci vado", "Una regata, sei barche.")}${b("migNo", "No, lascio il posto", poi)}</div>` : "")}
       ${io ? `<p class="tor-leg">Con te: ${migNomi(m).map((n, i) => n + " (" + TP_CIR[i + 1] + ")").join(", ")}.</p>` : ""}
       <div class="row">${io ? "" : `<button class="primary" id="migAvanti">Avanti</button>`}<button id="migChiudi">Chiudi</button></div>`;

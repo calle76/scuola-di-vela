@@ -55,7 +55,7 @@
 - **Dopo:** corre la stagione con te, forte. Se è rimasto al Faro, 🟢 il posto alla regata dei migliori ve lo giocate **in classifica**: ci va chi dei due è più avanti (se nessun altro del Faro è davanti). Se l'ha preso il Molo non ti toglie il posto: è un avversario, e puoi ritrovarlo alla regata dei migliori come primo dei loro.
 
 ### La sfida dell'altro circolo
-- **Dove e quando:** **stagione** (dalla 1.5.1), fra la regata 1 e la 2 delle tappe 1, 2 e 3: una al massimo a stagione, metà delle volte che può, mai dove c'è stata la proposta di Lunardi. Anche nella **tappa di prova**, a turno con «provare il campo».
+- **Dove e quando:** **stagione** (dalla 1.5.1), fra la regata 1 e la 2 delle tappe 1 e 2 (dalla 1.5.2; prima anche la 3): una al massimo a stagione, metà delle volte che può, mai dove il posto della tappa è già preso. Anche nella **tappa di prova**, a turno con «provare il campo».
 - **Come:** inseguimento a due contro il migliore di un altro circolo in acqua con te (nella tappa di prova sempre del Molo Lungo). Parte 20 metri davanti con una barca un po' più lenta.
 
 | Cosa può succedere | Quanto spesso | Cosa lo sposta |
@@ -65,10 +65,10 @@
 | **Il loro circolo ti dà una regata col Fiocco** | 55 su 100 se vinci, 15 se perdi | solo se vinci: +20 se nella tappa sei fra i primi 5 (nella prova 10), +15 se vinci di almeno 10 secondi |
 | **Hai detto no** | niente, il gioco tace | |
 
-- **Quando si vede:** nella stagione il Fiocco una o due tappe dopo, il Faro a fine stagione; prima il gioco non ne dice niente. Nella tappa di prova tutto a fine tappa. ⚪ **Più avanti** (non costruito): il Faro che ti chiude la porta, il Molo che ti chiede un'altra prova o voleva solo studiarti.
+- **Quando si vede:** nella stagione il Fiocco una o due tappe dopo (tre, se il vento gira e il posto va al campo), il Faro dopo la terza tappa, alla regata dei migliori; prima il gioco non ne dice niente. Nella tappa di prova tutto a fine tappa. ⚪ **Più avanti** (non costruito): il Faro che ti chiude la porta, il Molo che ti chiede un'altra prova o voleva solo studiarti.
 
 ### Provare il campo
-- **Dove e quando:** **tappa di prova**, fra la regata 1 e la 2.
+- **Dove e quando:** **stagione** (dalla 1.5.2), fra la regata 1 e la 2, ogni volta che il vento gira e il posto della tappa è libero; anche nella **tappa di prova**. Il vento è deciso prima della domanda.
 - **Come:** la prova «Risalire il vento», due tentativi. Poi il Maestro ti dice da che parte crede che giri il vento.
 - **Cosa può succedere:** indovina 95 volte su 100 con l'oro, 80 con l'argento, 65 col bronzo, 50 senza medaglia. **Si vede** nella regata 2. Sapere il lato vale 2,5 posti di mediana (200 coppie).
 
@@ -77,7 +77,7 @@
 - ⚪ **Nella stagione** (non costruito): parla solo dopo almeno tre regate con lo stesso difetto; se poi va meglio lo dice coi numeri. Partenze e penalità si contano già, il giro di boa no.
 
 ### La regata dei migliori
-- **Dove e quando:** **stagione**, finite le quattro tappe, prima della finale o dell'inverno. **Decide la classifica** (Ale): ci va il primo di ogni circolo.
+- **Dove e quando:** **stagione**, dopo la terza tappa e prima della quarta (dalla 1.5.2, idea di Ale; prima dopo la quarta). **Decide la classifica** (Ale): ci va il primo di ogni circolo.
 - **Come:** se sei tu, «Ci vado» o «No, lascio il posto»; se è un altro, il Coach ti dice chi. Una regata, sei barche: i primi dei tre circoli della stagione e tre campioni di circoli che corrono altrove.
 - **Cosa ne viene:** una coppa per i primi tre e una riga d'inverno. I contatti contano come nelle tappe.
 - **Anche nella tappa di prova,** alla fine. **Un'eccezione, in tutte e due:** se il Faro ha saputo della sfida può mandare un altro (Ale: «Ok» per la prova; per la stagione «Ok si», 30 dicembre).
@@ -201,6 +201,7 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 
 - **Due carriere,** 4 stagioni l'una; dopo la prima si può continuare. Tutto può succedere, anche vincere i tre titoli.
 - **Cose fisse:** provare il campo quando c'è da scoprire quale lato paga; la regata dei migliori **dopo la terza tappa**, con la classifica un po' definita (oggi è dopo la quarta: decisione del 29 dicembre, da cambiare); dopo la quarta c'è già la finale.
+- **La terza barca** (Ale, 30 dicembre): non troppo diversa dal Fiocco, a parte le prestazioni; lo sponsor al posto del circolo nautico, che forse rimane ma è una formalità. Il Fiocco c'è già: manca la sua stagione.
 - **Il resto sono posti vuoti:** ci cade un evento a caso dalla lista, che si cancella e non torna più. La scelta fa partire una regata o una prova, e le conseguenze, a breve o a lungo.
 
 **Simulatore senza barche** (`sperimentale/trama/due_carriere.js`, semi 8001-8300, 300 persone per tipo, risposte a caso, probabilità in gran parte ipotesi di Claude, comprese le storie non ancora costruite):

@@ -1,6 +1,6 @@
 # Proposta: cose fisse e posti vuoti (voce 224)
 
-**30 dicembre 2026. Idea di Ale (`TRAMA.md` §7 bis), sì di Ale a scrivere questa proposta. Aspetta il via: nessun codice nel gioco.** Prende il posto dei pezzi 2 e 3 di `PROPOSTA-SCELTE-IN-STAGIONE.md`. Solo `?prova`; oggi solo Deriva.
+**30 dicembre 2026. Idea di Ale (`TRAMA.md` §7 bis), sì di Ale a scrivere questa proposta. Via di Ale al pezzo 1 lo stesso giorno («Si certo mettiamo eventi fissi»): 1.5.2.** Prende il posto dei pezzi 2 e 3 di `PROPOSTA-SCELTE-IN-STAGIONE.md`. Solo `?prova`; oggi solo Deriva.
 
 ## In breve
 
@@ -33,7 +33,7 @@ Le conseguenze che sono solo una frase non occupano posti. Il sorteggio si fa un
 ## Le due carriere
 
 - 4 stagioni l'una. Dopo la prima si può continuare: stessa persona, stessa lista già consumata, conti aperti che proseguono. Dopo la seconda la storia finisce.
-- Resta deciso che dalla seconda si salta la Deriva. **Quindi la seconda carriera oggi non si può costruire:** il Fiocco non è ancora in carriera e la terza barca non esiste.
+- Resta deciso che dalla seconda si salta la Deriva. **La seconda barca c'è già** (Ale, 30 dicembre): il Fiocco si gioca nell'allenamento, manca la stagione col Fiocco. **La terza, per Ale, non è troppo diversa dal Fiocco:** cambiano le prestazioni, e c'è lo sponsor al posto del circolo (che forse resta, ma è una formalità). La prima versione di questa pagina diceva «non si può costruire»: era sbagliato.
 - I tre titoli in due carriere: nel simulatore ci riesce il 31% dei forti, nessuno fra medi e scarsi. Da ritoccare quando ci saranno le barche, non adesso.
 
 ## Quante storie servono (`sperimentale/trama/posti.js`)
@@ -86,6 +86,10 @@ Nel gioco vero col pilota, `gioca_vero.py`, 24 carriere da 4 stagioni su semi ma
 | P10 | finestre a 1360x650, Chromium e Firefox | 0 pixel di troppo, compresa la finale, che oggi in Firefox ne ha 8 |
 
 Se piace, lo dice Ale giocando.
+
+**Precisato prima di misurare (30 dicembre):**
+- **P1-P5 su 48 carriere, non 24** (semi 5201-5248): la sfida ora arriva solo in due tappe, e 24 carriere rischiano di dare meno di 20 regate col Fiocco. Le soglie non cambiano.
+- **P7 sulla regata 2 com'è nel gioco: un triangolo,** con una bolina sola di 470 metri. La misura di prima, 2,5 posti, era con 24 barche e una bolina di 620. Semi 225001-225200, tutti con vento che gira.
 
 ## Fonti
 

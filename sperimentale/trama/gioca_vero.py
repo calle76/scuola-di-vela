@@ -20,8 +20,9 @@ CORRI = """liv => { const sv = __sv, dt = 1 / 60, me = R.boats[0]; let cap = 0; 
 ECC = "() => { const b = document.getElementById('torBody'), d = document.getElementById('torDlg'); return Math.max(b.scrollHeight - b.clientHeight, d.scrollHeight - d.clientHeight, b.scrollWidth - b.clientWidth, Math.ceil(d.getBoundingClientRect().height) - 650); }"
 STATO = "() => ({ dlg: document.getElementById('torDlg').open, mode, testo: document.getElementById('torDlg').open ? document.getElementById('torBody').innerText : '', bot: [...document.querySelectorAll('#torBody button')].filter(b => !b.disabled && b.offsetParent).map(b => b.id), st: progress.stagione ? { fine: !!progress.stagione.fine, dia: progress.stagione.dia || 0, fatte: progress.stagione.tappe.filter(stFatta).length } : null, tor: !!progress.torneo, corsa: !!(R && R.phase !== 'done' && mode === 'race'), rTor: !document.getElementById('rTor').hidden && mode === 'race' })"
 SALVA = "() => MEMORIA.getItem(STORE)"
-SCELTE = [("nuoSi", "nuoNo"), ("sfSi", "sfNo"), ("fioSi", "fioNo"), ("migSi", "migNo"), ("invSi", "invNo")] # dalla 1.5.1 la sfida e la prova del Fiocco (js/conti.js)
-esito = {"scelte": [], "ricaricate": 0, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 0, "finestre": 0, "errori": [], "stagioni": 0}
+SCELTE = [("nuoSi", "nuoNo"), ("sfSi", "sfNo"), ("fioSi", "fioNo"), ("cmpSi", "cmpNo"), ("migSi", "migNo"), ("invSi", "invNo")] # dalla 1.5.1 la sfida e la prova del Fiocco (js/conti.js), dalla 1.5.2 il campo (js/posti.js)
+MIG = "() => { const S = progress.stagione, m = migDi(), cl = stClassifica(S), n = S.tappe.filter(stFatta).length, att = [0, 1, 2].map(c => cl.find(x => nuoCir(x.id) === c).id), a = sfAltro(S); return [n, m.p[0] === '*' ? 1 : 0, JSON.stringify(m.p) === JSON.stringify(att) ? 1 : a && att[0] === '*' && m.p[0] !== '*' ? 2 : 0]; }"
+esito = {"migliori": {}, "campo": [], "scelte": [], "ricaricate": 0, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 0, "finestre": 0, "errori": [], "stagioni": 0}
 def dice(*x): print(*x, flush=True)
 with sync_playwright() as pw:
     br = getattr(pw, BR).launch(); ctx = br.new_context(viewport={"width": 1360, "height": 650}); ctx.add_init_script(SEME); ctx.set_default_timeout(45000); pg = ctx.new_page()
@@ -49,6 +50,7 @@ with sync_playwright() as pw:
             a = pg.evaluate(SALVA); pg.reload(); pg.wait_for_timeout(150); b = pg.evaluate(SALVA); esito["ricaricate"] += 1; pg.evaluate("s => { __seed(s); __sv.fast(0); }", rnd.randrange(1 << 30))
             if a != b: esito["ricarica_diversa"].append(s["testo"][:80])
             dice("   [pagina ricaricata]"); prima = None; continue
+        if "migSi" in s["bot"] or "migAvanti" in s["bot"]: esito["migliori"][str(iniziate)] = pg.evaluate(MIG) # P1: dopo quante tappe, se tocca a te, se va chi deve (2: il Faro manda un altro)
         b = s["bot"]; scelta = next((c for c in SCELTE if c[0] in b), None)
         if scelta:
             q = scelta[0 if modo == "si" or modo == "caso" and rnd.random() < 0.5 else 1]; esito["scelte"].append([iniziate, q, s["st"]["fatte"] if s["st"] and not s["st"]["fine"] else -1]); dice(f"   >>> {q}"); pg.click("#" + q); continue
@@ -58,7 +60,9 @@ with sync_playwright() as pw:
         if "stInizia" in b:
             if iniziate >= STAG and not lasciata or iniziate > STAG: break
             iniziate += 1; dice(f"\n######## STAGIONE {iniziate}"); pg.click("#stInizia"); continue
-        via = next((x for x in ("nuoGo", "sfGo", "torGo", "finApri", "invApri", "migAvanti", "stFinale", "stCirc", "torMenu", "stIndietro") if x in b and not (x == "torGo" and "stCirc" in b and s["st"] is None or x == "torGo" and "stCirc" in b and s["st"] and s["st"]["fine"] and "La finale" not in s["testo"] and not s["tor"])), None)
+        if "cmpGo" in b: # il campo: i tempi in «Risalire il vento» sono scritti a caso, la prova non si naviga
+            pg.click("#cmpGo"); esito["campo"].append(pg.evaluate("([f, n]) => { for (let i = 0; i < n; i++) tpProvaFatta(MISSIONS[2].bands[0] * f, false); tpTorna(); const t = progress.stagione.tappe[progress.torneo.st].po; return [t.lato, t.v]; }", [rnd.uniform(0.9, 1.6), rnd.choice([1, 2])])); continue
+        via = next((x for x in ("migVai", "nuoGo", "sfGo", "torGo", "finApri", "invApri", "migAvanti", "stFinale", "stCirc", "torMenu", "stIndietro") if x in b and not (x == "torGo" and "stCirc" in b and s["st"] is None or x == "torGo" and "stCirc" in b and s["st"] and s["st"]["fine"] and "La finale" not in s["testo"] and not s["tor"])), None)
         if "stCirc" in b and "torMenu" in b and "torGo" not in b and "finApri" not in b and "invApri" not in b: via = "torMenu"
         if not via: esito["bloccate"].append("nessun pulsante: " + s["testo"][:200]); break
         pg.click("#" + via)

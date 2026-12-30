@@ -2,11 +2,11 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 30 dicembre 2026 (versione **1.5.1**, tag `v1.5.1`; prova: `?prova`).*
+*Aggiornato: 30 dicembre 2026 (versione **1.5.2**, tag `v1.5.2`; prova: `?prova`).*
 
 ## Dove siamo
 
-- **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.1: la sfida nella stagione** (`js/conti.js`), pezzo 1 di `PROPOSTA-SCELTE-IN-STAGIONE.md`; prima, revisione in `REVISIONE-AVVENIMENTI.md` (S8 non passa, 7 su 100). **ORA:** `PROPOSTA-TELAIO-CARRIERA.md` (cose fisse e posti vuoti), aspetta il via.
+- **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.2: un posto per tappa, il campo nella stagione, i migliori dopo la terza** (`js/posti.js`), pezzo 1 di `PROPOSTA-TELAIO-CARRIERA.md`; 1.5.1 la sfida (`js/conti.js`). **ORA:** pezzo 2, tre storie nuove: prima i testi ad Ale.
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio; incroci provati poco (2 veri).
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
 - **Manovre, voce 222: chiusa, farfalla compresa** (`PROPOSTA-VOCE-222.md` §22-29, 1.4.83-87). Aperto (§28): il Fiocco con la barra veloce rallenta troppo poco.
@@ -17,7 +17,7 @@
 
 ## Cosa aspetta Ale
 
-- **Da giocare: la tappa di prova** (`?prova`, Deriva, «Tappa di prova», 40 minuti) **e la stagione** (Lunardi, poi la sfida entro la tappa 3). Poi §8, una domanda alla volta.
+- **Da giocare: la tappa di prova** (`?prova`, Deriva, «Tappa di prova», 40 minuti) **e la stagione** (Lunardi, sfida o campo, i migliori dopo la terza). Poi §8, una domanda alla volta.
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, barra del fiocco, **filetti (quello della randa, spostato nella 1.4.57, va bene?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
 - **Velista:** domande C1-C6 (`DOMANDE-AL-VELISTA.md`).

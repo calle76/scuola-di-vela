@@ -21,7 +21,7 @@
   const ivnPen = x => !!(x.pp || x.g || x.q);
   const ivnPenali = s => { const r = ivnRegate(s).filter(x => !x.e || ivnPen(x)); return [r.filter(ivnPen).length, r.length]; }; /* [con penalità, contate]: una regata ritirata senza penalità non conta */
   const ivnLasciate = S => S.tappe.filter(t => t.rit).length;
-  const ivnInsieme = (S, nome) => ivnRegate(S.dia).some(x => x.t === "f" ? (progress.finaleRivali || []).includes(nome) : x.t === "m" ? migNomi(S.fine.mig).includes(nome) : S.tappe[x.t].bat[0].includes(nome));
+  const ivnInsieme = (S, nome) => ivnRegate(S.dia).some(x => x.t === "f" ? (progress.finaleRivali || []).includes(nome) : x.t === "m" ? migNomi(migDati(S)).includes(nome) : S.tappe[x.t].bat[0].includes(nome));
   const ivnQuanti = (n, uno, tanti) => n === 1 ? "1 " + uno : n + " " + tanti;
   function ivnFinale(T, pos){ /* da torFine, prima che la finale si cancelli */
     const S = progress.stagione; if (!diaSi() || !S || !S.corta || !S.fine) return;

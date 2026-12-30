@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.2 — Un posto per tappa (30 dicembre 2026)
+
+Voce 224, `docs/PROPOSTA-TELAIO-CARRIERA.md`, pezzo 1 (idea e via di Ale: «Si certo mettiamo eventi fissi»). **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente.
+
+- **Un posto per tappa** (`js/posti.js`): in una tappa ti può arrivare una proposta sola, mai due.
+- **Provare il campo** entra nella stagione: quando nella regata 2 il vento gira, il Maestro ti propone di uscire prima. Due tentativi in «Risalire il vento», poi ti dice da che parte crede che giri. Il vento è già deciso prima della domanda.
+- **La regata dei migliori dopo la terza tappa,** non più dopo la quarta: ci va il primo di ogni circolo in quel momento. Chi aveva già tre tappe fatte la trova dopo la quarta.
+- **La sfida solo alle tappe 1 e 2,** così le conseguenze arrivano sempre più avanti. La regata col Fiocco può aspettare una tappa in più, se il posto l'ha preso il campo.
+- **Corretto:** la finestra della finale in Firefox usciva di 8 pixel.
+- **Trovati dal revisore e corretti prima di uscire:** dopo il primo tentativo il testo diceva «Hai ancora un tentativo», ma il pulsante per tornare alla tappa lo toglieva; dopo la terza tappa «Il circuito» annunciava la tappa 4 invece della regata dei migliori.
+- **Resta, dichiarato:** nella tappa di prova il pulsante toglie ancora il secondo tentativo; la domanda sul campo è sempre uguale e può tornare in due tappe di fila.
+
 ## 1.5.1 — La sfida entra nella stagione (30 dicembre 2026)
 
 Voce 224, `docs/PROPOSTA-SCELTE-IN-STAGIONE.md`, pezzo 1 (via di Ale: «Ok si»). **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente.

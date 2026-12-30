@@ -18,7 +18,7 @@ GIOCA = """([seme, stagioni, tappe]) => { let q = seme * 7919 + 13; const d = ()
   for (let y = 0; y < stagioni; y++){ progress.stagione = ivnStagione(); stBozza = null; tor = null; torBozza = null; saveProgress(); __sv.torApri(); scatta('inizio');
     const D = progress.diario.nuo; if (D.sc === undefined){ D.sc = d() < 0.67 ? 1 : 0; if (D.sc) D.u = d() < 0.5 ? 1 : 0; nuoK = D.sc ? (D.u ? 'siOk' : 'siKo') : 'no'; saveProgress(); } __sv.torApri(); scatta('tappa');
     let g = 0; while (!progress.stagione.fine && g++ < 20){ tor = progress.torneo = torNuovo(progress.stagione); while (!tor.fine) torRegistra(regata(tor.av.length + 1, false)); tor = null; } scatta('tappe');
-    const m = progress.stagione.fine.mig; if (m){ __sv.torApri(); scatta('migliori'); if (m.p[0] === '*' && d() < 0.6) m.r = { p: 1 + Math.floor(d() * 6), v: m.a[0], x: 0, ...(d() < 0.3 ? { c: [[m.a[1], 't']] } : {}) }; m.da = 0; saveProgress(); }
+    const m = progress.stagione.mig || progress.stagione.fine.mig; if (m){ __sv.torApri(); scatta('migliori'); if (m.p[0] === '*' && d() < 0.6) m.r = { p: 1 + Math.floor(d() * 6), v: m.a[0], x: 0, ...(d() < 0.3 ? { c: [[m.a[1], 't']] } : {}) }; m.da = 0; saveProgress(); }
     if (finAttesa()){ tor = progress.torneo = torNuovoFinale(); while (!tor.fine) torRegistra(regata(6, tor.ris.length >= 2)); tor = null; }
     torBozza = null; __sv.torApri(); scatta('inverno'); const x = progress.diario.inv[progress.diario.inv.length - 1]; fatti.push('inverno ' + x.st); const si = el('invSi'); if (si){ (d() < 0.5 ? si : el('invNo')).click(); scatta('risposta'); }
     if (nuoK && progress.diario.nuo.es){ fatti.push('nuovo ' + nuoK + ' ' + progress.diario.nuo.es); nuoK = null; } }

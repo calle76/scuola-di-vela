@@ -4,33 +4,33 @@
   // ======================================================================
   /* 1.5.1, via di Ale (30 dicembre 2026). progress.diario.conti: una riga per ogni proposta che puo' avere un seguito piu' avanti. Ogni caso si sorteggia una volta e si salva subito; le probabilita' stanno in js/avvenimenti.js.
      La sfida: { id: "sf", s: stagione del diario, j: tappa in cui nasce (da 0), chi, c: il suo circolo, w: vento, sc: 1 si' / 0 no (manca = da chiedere), ok: 1 vinta / 0 persa (manca = da correre), d: secondi di vantaggio, se vinta,
-     sa: 1 il Faro l'ha saputo, off: 1 la regata col Fiocco arriva / 0 no (si decide a fine tappa), q: a quale tappa, fio: { p posto, x 1 non arrivato } o 0 rifiutata (manca = da chiedere), altro: 1 ai migliori il Faro manda un altro / 0 no }.
+     sa: 1 il Faro l'ha saputo, off: 1 la regata col Fiocco arriva / 0 no (si decide a fine tappa), q: da quale tappa, fio: { p posto, x 1 non arrivato } o 0 rifiutata (manca = da chiedere), altro: 1 ai migliori il Faro manda un altro / 0 no }.
      Un conto vale per la sua stagione: lasciandola si chiude li'. T.sf nel torneo della tappa: 1 la sfida e' arrivata, 0 no (manca = non ancora sorteggiata).
      Finche' un seguito non arriva il gioco non ne dice niente; se non arriva tace. Semplificazione: una regata lasciata dal menu si rifa' da capo, come la sfida della tappa di prova (js/tappa.js) */
   const contiDi = () => (diaSi() && progress.diario && progress.diario.conti) || [];
   const sfDi = S => (S && S.dia && contiDi().find(c => c.id === "sf" && c.s === S.dia)) || null; /* la sfida di questa stagione: una al massimo */
   const cirCon = (c, prep) => { const senza = c === 2, x = { "": ["Il ", ""], di: ["del ", "di "], a: ["al ", "a "] }[prep]; return x[senza ? 1 : 0] + TP_CIR[c]; }; /* il Molo Lungo, ma Punta Serena */
   // ---- quando arriva ----
-  function sfDecidi(T){ /* da torMostra, fra la regata 1 e la 2: tappe 1, 2 e 3, mai dove c'e' stata la proposta di Lunardi (una per tappa) */
-    const S = progress.stagione, N = nuoDi(); if (!diaSi() || !S || !S.corta || S.fine || T !== progress.torneo || T.st === undefined || T.st >= ST_N - 1 || T.ris.length !== 1 || T.fine || T.sf !== undefined || sfDi(S)) return;
-    if (T.st === 0 && N && N.sc !== undefined && !N.es) return;
+  function sfDecidi(T){ /* da torMostra, fra la regata 1 e la 2: tappe 1 e 2 (1.5.2: quello che ne viene deve arrivare almeno una tappa dopo, e i migliori sono dopo la terza), solo se il posto e' libero (js/posti.js) */
+    const S = progress.stagione, N = nuoDi(); if (!diaSi() || !S || !S.corta || S.fine || T !== progress.torneo || T.st === undefined || T.st >= ST_N - 2 || T.ris.length !== 1 || T.fine || T.sf !== undefined || sfDi(S)) return;
+    const po = posDi(T); if (po ? po.k : T.st === 0 && N && N.sc !== undefined && !N.es) return;
     const x = torSerie(T.ris).find(x => x.i && nuoCir(T.av[x.i - 1].nome)); /* il migliore, nella regata 1, fra quelli degli altri circoli in acqua con te */
     T.sf = x && AVV.tira("sfida", "stag", "arriva") ? 1 : 0;
-    if (T.sf){ const D = diaDati(), chi = T.av[x.i - 1].nome; (D.conti = D.conti || []).push({ id: "sf", s: diaStagione(T), j: T.st, chi, c: nuoCir(chi), w: Math.floor(Math.random() * 8) * 45 }); }
+    if (T.sf){ const D = diaDati(), chi = T.av[x.i - 1].nome; (D.conti = D.conti || []).push({ id: "sf", s: diaStagione(T), j: T.st, chi, c: nuoCir(chi), w: Math.floor(Math.random() * 8) * 45 }); if (po) po.k = "sf"; }
     saveProgress();
   }
   const sfAperta = T => { const c = sfDi(progress.stagione); return c && T.st === c.j && T.ris.length === 1 && !T.fine && (c.sc === undefined || c.sc && c.ok === undefined) ? c : null; }; /* da chiedere o da correre */
-  const fioAperto = T => { const S = progress.stagione, c = sfDi(S); return c && !S.fine && T.st === c.q && !T.ris.length && !T.fine && c.off && c.fio === undefined ? c : null; };
+  const fioAperto = T => { const po = posDi(T), c = sfDi(progress.stagione); return c && po && po.k === "fio" && !T.ris.length && c.off && c.fio === undefined ? c : null; };
   const contoChiede = T => T.st !== undefined && !!(sfAperta(T) || fioAperto(T));
   // ---- cosa ne viene ----
   const sfRamo = c => c.ok ? "siOk" : "siKo";
   function sfTappa(S, j){ /* da stChiudiTappa: a tappa finita si decide se il loro circolo se lo ricorda, e quando. I circoli si ricordano meglio di chi e' andato forte: l'elenco conta 24 barche, qui sono 12, quindi il posto vale doppio */
     const c = sfDi(S); if (!c || c.j !== j || c.ok === undefined || c.off !== undefined) return;
     c.off = AVV.tira("sfida", sfRamo(c), "offerta", { posTappa: 2 * (stOrdine(S, S.tappe[j]).indexOf("*") + 1), netta: c.d >= 10 }) ? 1 : 0;
-    if (c.off) c.q = j + 1 + Math.floor(Math.random() * Math.min(2, ST_N - 1 - j)); /* una o due tappe dopo */
+    if (c.off) c.q = j + 1 + Math.floor(Math.random() * Math.min(2, ST_N - 1 - j)); /* una o due tappe dopo, o la prima col posto libero (js/posti.js) */
   }
   function sfMigliori(S, cl, m){ /* da migChiudi: sei il primo del Faro, ma il Faro ha saputo della sfida; a chi va forte il circolo perdona di piu' */
-    const c = sfDi(S); if (!c || !c.sa || m.p[0] !== "*") return;
+    const c = sfDi(S), n = S.tappe.filter(stFatta).length; if (!c || !c.sa || m.p[0] !== "*" || c.j >= n - 1) return; /* c.j: una sfida della 1.5.1 corsa proprio in quest'ultima tappa: troppo presto */
     const x = cl.find(x => x.id !== "*" && nuoCir(x.id) === 0); c.altro = x && AVV.tira("sfida", sfRamo(c), "altro", { posTappa: 2 * (cl.findIndex(x => x.id === "*") + 1) }) ? 1 : 0;
     if (c.altro) m.p[0] = x.id;
   }
