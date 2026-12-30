@@ -98,16 +98,16 @@
 
 | | Scelta | Quando | Come si gioca | Se dici sì, può succedere | Se dici no, può succedere |
 | --- | --- | --- | --- | --- | --- |
-| ⚪ | **Il testimone** | una barca del Molo ha toccato un tuo compagno e tu eri lì | dici cosa hai visto | il compagno se lo ricorda, il Molo anche | il compagno può prendersela |
+| ⚫ | **Il testimone** (bocciata, 30 dicembre) | una barca del Molo ha toccato un tuo compagno e tu eri lì | dici cosa hai visto | il compagno se lo ricorda, il Molo anche | il compagno può prendersela |
 | ⚪ | **Fare flotta** | il Faro ti chiede di tenergli dietro il Molo | in regata | **è vietato** (Caso 78): se si scopre, squalifica che non si scarta | il circolo può prendersela |
 | ⚪ | **Vai o resta** | inverno: il più forte ha un'offerta dal Fiocco e chiede cosa ne pensi | rispondi «vai» o «resta» | «vai»: l'anno dopo non c'è, lo ritrovi lassù | «resta»: è ancora qui, più forte. O fa di testa sua |
-| ⚪ | **Promessa pubblica** (27) | metà stagione, sei fra i primi 6 | dici al giornale che punti al titolo | vinci: offerte migliori; non vinci: peggiori | niente |
+| ⚫ | **Promessa pubblica** (27; al suo posto la promessa al giornale) | metà stagione, sei fra i primi 6 | dici al giornale che punti al titolo | vinci: offerte migliori; non vinci: peggiori | niente |
 | ⚪ | **Doppio o niente** (31) | prima di una tappa | devi arrivare nei primi due | una prova sul Fiocco, oppure niente prove quell'anno | niente |
 | 🔵 | **La barca nuova** (24) | dopo un buon piazzamento | l'oro nella prova «Il giro di boa» | il circolo punta su di te, o su un altro dei suoi | la prova un altro, e può salire lui |
 | ⚪ | **Il titolo da difendere** (16) | inverno, dopo un titolo | resti o sali | — | — |
 | ⚪ | **La stagione nera** (17) | inverno, dopo una stagione andata male | resti e lavori sul difetto più caro, o scendi | — | — |
 
-**Le prossime cinque, testi pronti, aspettano Ale** ⚪: il pontile, la promessa al giornale, la bambina che ha paura, la foto della scuffia, il testimone (riscritto: la giuria del gioco dà già le penalità, quindi si decide se dire la verità quando uno chiede di toglierla). `PROPOSTA-STORIE-PEZZO-3.md`.
+**Le prossime due** (Ale, 30 dicembre): 🔵 **la sfida per il posto ai migliori** e 🔵 **la promessa al giornale** (prende il posto della promessa pubblica). Testi e seguiti in `PROPOSTA-STORIE-PEZZO-3.md`. **Bocciate, «forzature»:** il pontile, la bambina che ha paura, la foto della scuffia, il testimone. **Regola per le prossime:** una cosa che vuoi e una che rischi di perdere.
 
 La protesta (tasti P e G) è una scelta che si fa in acqua: c'è già nell'allenamento. ⚪ Se hai ragione, chi hai protestato può legarsela al dito.
 
