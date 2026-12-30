@@ -1,0 +1,946 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index fc82f5d..a8b1dbe 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+ 
+ **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
+ 
++## 1.5.4 — Le prime tre storie della lista (30 dicembre 2026)
++
++Voce 224, `docs/PROPOSTA-STORIE-PEZZO-2.md`, pezzo 2 del telaio (testi approvati da Ale: «Ok dai»). **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente.
++
++- **Tre storie nuove** (`js/storie.js`), prima della tappa 2, 3 o 4: **le lamentele** (solo se hai toccato per colpa tua uno di un altro circolo che corre con te), **la beneficenza** (una regata vera a quattro barche) e **la cena**. Ognuna esce una volta sola, che tu dica sì o no.
++- **Quello che ne viene** arriva quasi sempre la stagione dopo: un Fiocco da provare, una regata a inviti con la sua coppa, una rivincita a due, oppure una frase. O niente, e allora il gioco tace.
++- **Il rivale dei contatti,** d'inverno, adesso esce una volta sola per carriera.
++- **Trovati prima di uscire:** una funzione nuova aveva lo stesso nome di una vecchia (`stoFrase`) e l'avrebbe sostituita, rompendo le regate: l'ha visto il collaudo nuovo. Adesso `controllo_nomi.js` cerca i doppioni. E chi lasciava la tappa non leggeva mai «Stasera paghi tu.»: l'ha visto il revisore.
++- **Semplificazioni dichiarate:** se prometti a un rivale di stargli lontano e poi lasci la tappa senza averlo toccato, non ci guadagni e non ci perdi; quando c'è la frase di una storia, la riga per scrivere il nome lascia il posto.
++
+ ## 1.5.3 — La finale sta tutta nella finestra (30 dicembre 2026)
+ 
+ Voce 224. **Solo nella versione di prova, in carriera.**
+diff --git a/index.html b/index.html
+index 11f461f..cdc7593 100644
+--- a/index.html
++++ b/index.html
+@@ -528,6 +528,7 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
+ <script src="js/usura.js"></script>
+ <script src="js/conti.js"></script>
+ <script src="js/posti.js"></script>
++<script src="js/storie.js"></script>
+ <script src="js/disegno.js"></script>
+ <script src="js/registratore.js"></script>
+ <script src="js/moviola.js"></script>
+diff --git a/js/avvenimenti.js b/js/avvenimenti.js
+index 755a342..f9ef9e7 100644
+--- a/js/avvenimenti.js
++++ b/js/avvenimenti.js
+@@ -2,10 +2,10 @@
+   // ======================================================================
+   // GLI AVVENIMENTI
+   // ======================================================================
+-  /* Lo leggono in tre: il gioco (nuovo.js, tappa.js, inverno.js: solo le schede "gioco"), lo strumento che gioca centinaia di carriere (sperimentale/trama/carriere.js) e la mappa (sperimentale/trama/mappa.js).
++  /* Lo leggono in tre: il gioco (nuovo.js, tappa.js, inverno.js, conti.js, posti.js, storie.js: solo le schede "gioco"), lo strumento che gioca centinaia di carriere (sperimentale/trama/carriere.js) e la mappa (sperimentale/trama/mappa.js).
+      Una probabilita' si cambia qui e in nessun altro posto. Finestre, testi e regate vere stanno nel gioco; nasce, se e prova servono allo strumento, tranne le storie d'inverno, che il gioco sceglie con nati().
+      stato: "gioco" / "decisa" / "idea". bot: i bottoni del gioco, [si', no]; botSt: quelli della stagione, a coppie, se sono diversi; stag: quanto spesso arriva nella stagione quando potrebbe (lo strumento non lo legge); g: il numero della storia d'inverno nel salvataggio. k: barche (0 Deriva, 1 Fiocco, 2 Gennaker).
+-     m: "t" prima di una tappa, "f" fra le due regate, "c" finite le tappe, prima della finale, "i" inverno. una: volte al massimo per carriera; vita: una volta in tutto; nonDiFila: mai due inverni di seguito; gruppo: "parola" = la parola data;
++     m: "t" prima di una tappa, "f" fra le due regate, "c" dopo la terza tappa, "i" inverno. una: volte al massimo per carriera; vita: una volta in tutto; nonDiFila: mai due inverni di seguito; gruppo: "parola" = la parola data;
+      rara: quanto spesso esce quando potrebbe; prima: arriva appena puo', davanti a tutte. nasce: la condizione in parole; se(x): la stessa condizione, torna chi c'entra, true o false.
+      prova: quello che si gioca dopo il si': t; ok(x) riuscita o no nello strumento; quando: "regata", "tappa" o "finale" se si sa dopo.
+      Cosa ne viene: siOk e siKo (se c'e' una prova), si, no. Ognuno e' una lista di tiri T(nome, alternative, { fine: 1 si tira a tappa finita, idea: 1 nel gioco non c'e' ancora }); quello che manca a 1 e' «niente, il gioco tace».
+@@ -46,24 +46,29 @@
+     campo: { t: 'Provare il campo', stato: 'gioco', bot: ['tpCampo', 'tpNo'], botSt: ['cmpSi', 'cmpNo'], nota: 'nella stagione quando il vento gira, se il posto della tappa è libero; nello strumento le quattro medaglie escono in parti uguali', k: [0, 1, 2], m: 'f', nasce: 'sempre', se: () => true, prepara: x => { x.medaglia = Math.floor(x.r() * 4); },
+       si: [T('lato', [E([0.5, 'oro', 0.45, 'argento', 0.3, 'bronzo', 0.15], 0, 1, 'il Maestro ha indovinato il lato', 'lato', 5), E([0.5, 'oro', -0.45, 'argento', -0.3, 'bronzo', -0.15], 0, -1, 'il Maestro ha sbagliato lato', 'lato', -3)])], no: [] },
+     coach: { t: 'Il Coach ti ha guardato', stato: 'gioco', bot: ['tpProvaGo', 'tpGo'], k: [0, 1, 2], m: 't', nasce: 'sempre, mai due volte di fila', se: () => true, fatto: ['impari', 0.6], si: [[E(0.5, 0, 1, 'il Coach dice coi numeri che va meglio')]], no: [] },
+-    mig: { t: 'La regata dei migliori', stato: 'gioco', bot: ['migSi', 'migNo'], nota: 'nel gioco dopo la terza tappa; nello strumento ancora dopo la quarta', k: [0, 1, 2], m: 'c', nasce: 'sei il primo del tuo circolo in classifica', se: x => x.primoC, prova: { t: 'nei primi tre contro i migliori degli altri circoli', ok: x => [0, 1, 2, 3, 4].filter(() => x.r.g(50, 9) > x.r.g(x.forza(), 8)).length < 3 }, siOk: [[E(1, 0, 1, 'una coppa in bacheca')]], siKo: [], no: [] },
+-    beneficenza: { t: 'Beneficenza', stato: 'decisa', k: [0, 1, 2], m: 't', una: 1, nasce: 'dalla tappa 2', se: x => x.tappa > 0, prova: { t: 'regata corta contro tre: non arrivi ultimo', ok: x => { const f = x.forza(), d = [0, 1, 2].filter(() => x.r.g(46, 9) > x.r.g(f, 8)).length; x.vinta = !d; return d < 3; } },
+-      siOk: [[E([0.3, 'vinta', 0.3], 2, 1, 'chi ti vide alla beneficenza ti offre un posto', 'su', 0.4)], RIVUOLE()], siKo: [[E(0.5, 2, -1, 'il posto va a un altro: si ricordano di te, ultimo alla beneficenza. Maledetto quel giorno', 'su', -0.3)], RIVUOLE()],
+-      no: [[E(0.25, 2, -1, 'il posto va a uno che alla beneficenza c\'era', 'su', -0.2)]] },
+-    lamentele: { t: 'Le lamentele', stato: 'idea', k: [0, 1], m: 't', nasce: 'dopo un contatto con uno di un altro circolo', se: x => x.contatti.filter(p => p.circ !== x.circ && x.qui(p)).pop() || false, si: [[E(0.65, 0, 1, 'con @ è chiusa'), E(0.35, 0, -1, '@ l\'ha presa peggio, e lo racconta in giro', 'fiducia', -1)], [CASA(E(0.5, 1, -1, 'uno del tuo circolo non ti appoggia: eri andato a chiedere scusa agli altri', 'su', -0.2))]], no: [[E(0.5, 0, -1, '@ al contatto dopo protesta')]] },
++    mig: { t: 'La regata dei migliori', stato: 'gioco', bot: ['migSi', 'migNo'], k: [0, 1, 2], m: 'c', nasce: 'dopo la terza tappa, sei il primo del tuo circolo in classifica', se: x => x.primoC, prova: { t: 'nei primi tre contro i migliori degli altri circoli', ok: x => [0, 1, 2, 3, 4].filter(() => x.r.g(50, 9) > x.r.g(x.forza(), 8)).length < 3 }, siOk: [[E(1, 0, 1, 'una coppa in bacheca')]], siKo: [], no: [] },
++    beneficenza: { t: 'La beneficenza', stato: 'gioco', bot: ['benSi', 'benNo'], botSt: ['ivtSi', 'ivtNo'], nota: 'nella stagione prima della tappa 2, 3 o 4; anche un contatto per colpa tua fa brutta figura', k: [0, 1, 2], m: 't', una: 1, nasce: 'dalla tappa 2', se: x => x.tappa > 0, prova: { t: 'regata corta contro tre: non arrivi ultimo e non tocchi nessuno per colpa tua', ok: x => { const f = x.forza(), d = [0, 1, 2].filter(() => x.r.g(46, 9) > x.r.g(f, 8)).length; x.vinta = !d; return d < 3 && x.r() > 0.1; } },
++      siOk: [T('invito', [E([0.3, 'vinta', 0.3], 1, 1, 'chi ti vide alla beneficenza ti invita a una regata coi più forti')]), Object.assign(RIVUOLE(), { idea: 1 })], siKo: [T('figura', [E(0.5, 1, -1, 'l\'invito va a un altro: si ricordano di te alla beneficenza. Maledetto quel giorno')]), Object.assign(RIVUOLE(), { idea: 1 })],
++      no: [T('altro', [E(0.35, 1, -1, 'l\'invito va a uno che alla beneficenza c\'era')])] },
++    lamentele: { t: 'Le lamentele', stato: 'gioco', bot: ['lamSi', 'lamNo'], botSt: ['lafSi', 'lafNo'], nota: 'nella stagione il suo circolo, se non mantieni, per quattro tappe non sfida e non offre; se lasci stare, conta quando il suo circolo sta per offrirti il Fiocco', k: [0, 1], m: 't', una: 1, nasce: 'hai toccato per colpa tua uno di un altro circolo, e corre con te', se: x => x.contatti.filter(p => p.circ !== x.circ && x.qui(p)).pop() || false,
++      prova: { t: 'nella tappa nessun contatto per colpa tua con lui', quando: 'tappa', ok: x => x.r() < 0.9 },
++      siOk: [T('nome', [E(0.5, 1, 1, '@ fa il tuo nome: una regata sulla barca sopra', 'su', 0.3)]), T('male', [CASA(E(0.5, 1, -1, 'uno del tuo circolo non ha digerito le tue scuse', 'su', -0.2, [T('altro', [E(0.5, 'zitto', -1, 'se sei il primo, ai migliori va un altro')])]))])],
++      siKo: [[E(1, 0, -1, '@ ti aveva chiesto una cosa sola', 'fiducia', -1)], T('male', [CASA(E(0.5, 1, -1, 'uno del tuo circolo non ha digerito le tue scuse', 'su', -0.2, [T('altro', [E(0.5, 'zitto', -1, 'se sei il primo, ai migliori va un altro')])]))])],
++      no: [T('ricorda', [E(0.5, 1, -1, '@ se lo ricorda, quando il suo circolo cerca qualcuno')])] },
++    cena: { t: 'La cena', stato: 'gioco', bot: ['cenSi', 'cenNo'], botSt: ['rivSi', 'rivNo'], nota: 'nella stagione prima della tappa 2, 3 o 4, col più vicino a te in classifica fra quelli che corrono con te; la rivincita è una sfida a due', k: [0, 1, 2], m: 't', una: 1, nasce: 'dalla tappa 2, uno forte come te', se: x => x.tappa > 0 && uno(x, p => Math.abs(p.f - x.forza()) < 5), prova: { t: 'nella tappa gli arrivi davanti', quando: 'tappa', ok: (x, c) => x.davanti(c) },
++      siOk: [T('rivincita', [E(0.5, 1, 0, '@ vuole la rivincita')])], siKo: [T('rivincita', [E(0.5, 1, 0, '@ racconta ancora di quella cena, e ha di nuovo fame')])], no: [T('voce', [E(0.35, 0, -1, '@ dice in giro che non te la sei sentita')])] },
+     testimone: { t: 'Il testimone', stato: 'idea', k: [0, 1], m: 't', una: 1, nasce: 'dalla tappa 2, un tuo compagno di circolo è stato toccato', se: x => x.tappa > 0 && uno(x, suoi(x)), si: [[E(0.5, 2, 1, '@ si ricorda che hai testimoniato, e fa il tuo nome', 'su', 0.2)], [E(0.4, 0, -1, 'l\'altro circolo racconta la storia a modo suo', 'fiducia', -1)]], no: [[E(0.4, 0, -1, '@ se l\'è presa con te')]] },
+     flotta: { t: 'Fare flotta', stato: 'idea', k: [0, 1], m: 't', una: 1, nasce: 'ultima tappa', se: x => x.tappa === 3, si: [[E(0.35, 0, -1, 'squalifica che non si scarta', 'squalifica'), CASA(E(0.26, 1, 1, 'il circolo ti è grato', 'su', 0.1))]], no: [[CASA(E(0.4, 1, -1, 'il circolo se l\'è presa', 'su', -0.1))]] },
+     vairesta: { t: 'Vai o resta', stato: 'idea', k: [0, 1], m: 'i', una: 1, nasce: 'il più forte ha un\'offerta dalla barca sopra', se: x => x.flotta.slice().sort((a, b) => b.f - a.f)[0], si: [[E(0.7, 1, 1, '@ è salito', 'sale'), E(0.3, 1, -1, '@ è rimasto, più forte', 'piuForte', 4)]], no: [[E(0.7, 1, -1, '@ è rimasto, più forte', 'piuForte', 4), E(0.3, 1, 1, '@ è salito lo stesso', 'sale')]] },
+     promessa: { t: 'Promessa pubblica', stato: 'idea', k: [0, 1, 2], m: 't', una: 1, nasce: 'tappa 3, sei fra i primi 6', se: x => x.tappa === 2 && x.pos <= 6, prova: { t: 'vinci la finale', quando: 'finale', ok: x => x.fin === 1 }, siOk: [[E(1, 0, 1, 'l\'avevi detto, e l\'hai fatto', 'su', 0.5)]], siKo: [[E(1, 0, -1, 'il giornale aveva scritto un\'altra cosa', 'su', -0.3)]], no: [] },
+     doppio: { t: 'Doppio o niente', stato: 'idea', k: [0, 1], m: 't', una: 1, nasce: 'dalla tappa 2', se: x => x.tappa > 0, prova: { t: 'arrivi nei primi due', quando: 'regata', ok: x => x.ultimo <= 2 }, siOk: [[E(1, 0, 1, 'la prova sulla barca sopra è tua', 'su', 0.4)]], siKo: [[E(1, 0, -1, 'niente prove, quest\'anno', 'su', -0.2)]], no: [] },
+     barcanuova: { t: 'La barca nuova', stato: 'decisa', k: [0], m: 't', una: 1, nasce: 'dalla tappa 2, sei fra i primi 10', se: x => x.media <= 10 && x.tappa > 0 && uno(x, suoi(x)), prova: { t: 'oro nella prova della boa', ok: x => x.r.g(x.forza(), 8) > 48 }, siOk: [[CASA(E(0.7, 1, 1, 'il circolo punta su di te', 'su', 0.3)), E(0.15, 0, -1, 'il circolo punta su un altro')]], siKo: [[CASA(E(0.15, 1, 1, 'il circolo punta su di te', 'su', 0.3)), E(0.43, 0, -1, 'il circolo punta su un altro')]], no: [[E(0.4, 1, -1, '@ è salito: la barca nuova la provò quella volta', 'sale')]] },
+-    contatti: { t: 'Il rivale dei contatti', stato: 'gioco', bot: ['invSi', 'invNo'], g: 3, nota: 'nel gioco oggi lascia solo una frase, e la decidono i contatti della stagione dopo', k: [0, 1, 2], m: 'i', nonDiFila: 1, nasce: 'hai toccato qualcuno per colpa tua', se: x => piuToccato(x.contatti.filter(x.qui)), si: [[E(0.65, 1, 1, 'con @ una stagione senza toccarvi'), E(0.35, 1, -1, '@ l\'ha presa peggio, e lo racconta in giro', 'fiducia', -1)]], no: [[E(0.45, 1, -1, '@ racconta in giro la sua versione', 'fiducia', -1)]] },
++    contatti: { t: 'Il rivale dei contatti', stato: 'gioco', bot: ['invSi', 'invNo'], g: 3, una: 1, nota: 'una volta per carriera, come le storie di stagione; nel gioco oggi lascia solo una frase, e la decidono i contatti della stagione dopo', k: [0, 1, 2], m: 'i', nonDiFila: 1, nasce: 'hai toccato qualcuno per colpa tua', se: x => piuToccato(x.contatti.filter(x.qui)), si: [[E(0.65, 1, 1, 'con @ una stagione senza toccarvi'), E(0.35, 1, -1, '@ l\'ha presa peggio, e lo racconta in giro', 'fiducia', -1)]], no: [[E(0.45, 1, -1, '@ racconta in giro la sua versione', 'fiducia', -1)]] },
+     punto: { t: 'Per un punto', stato: 'gioco', bot: ['invSi', 'invNo'], g: 15, nota: 'nel gioco oggi lascia solo una frase, e la decidono i risultati della stagione dopo', k: [0, 1, 2], m: 'i', nonDiFila: 1, nasce: 'secondo o terzo in finale', se: x => x.fin === 2 || x.fin === 3, si: [[E(0.2, 1, 1, 'il titolo, un anno dopo'), E(0.8, 1, -1, 'il conto resta aperto')]], no: [[E(0.5, 1, 1, 'meno penalità: obiettivo raggiunto'), E(0.5, 1, -1, 'obiettivo mancato')]] },
+     titolo: { t: 'Il titolo da difendere', stato: 'idea', k: [0, 1, 2], m: 'i', una: 2, nasce: 'hai vinto la finale', se: x => x.fin === 1, fatto: ['posto', 'resto'], fattoNo: ['su', 1], si: [], no: [] },
+     nera: { t: 'La stagione nera', stato: 'idea', k: [0, 1, 2], m: 'i', una: 1, nasce: 'sei finito dal 17° posto in giù', se: x => x.pos >= 17, fatto: ['impari', 1], fattoNo: ['posto', 'giu'], si: [], no: [] },
+     // ---- la parola data ----
+     parGiornale: parola('Parola al giornalista', 'dalla tappa 2', [0, 1, 2], x => x.tappa > 0 && chiede(x), { t: 'nella tappa tre posti meglio della tua media', quando: 'tappa', ok: x => x.posTappa <= Math.max(1, Math.round(x.mediaPrima) - 3) }, ['il giornale ricorda: l\'aveva detto, e l\'ha fatto', 'il giornale ripubblica la tua frase', 'il giornale ha intervistato un altro']),
+-    parRivale: parola('Parola al rivale', 'dalla tappa 2, uno forte come te', [0, 1, 2], x => x.tappa > 0 && chiede(x) && uno(x, p => Math.abs(p.f - x.forza()) < 5), { t: 'nella tappa gli arrivi davanti', quando: 'tappa', ok: (x, c) => x.davanti(c) }, ['@ racconta ancora la cena che ti ha pagato', '@ racconta ancora la cena che hai pagato', '@ dice in giro che non te la sei sentita']),
+     parCircolo: parola('Parola al circolo', 'dalla tappa 2, ti sei già toccato con qualcuno', [0, 1, 2], x => x.tappa > 0 && x.contatti.length > 0 && chiede(x), { t: 'nella tappa nessuna penalità', quando: 'tappa', ok: x => x.contatti.length === x.contPrima }, ['al circolo ti portano a esempio', 'al circolo se lo ricordano', 'al circolo lo hanno chiesto a un altro'], 1),
+     parCompagno: parola('Parola al compagno', 'hai un compagno', [1, 2], x => chiede(x) && compagno(x), { t: 'due regate su due non peggio della tua media', quando: 'tappa', ok: x => x.dueTappa.every(p => p <= Math.round(x.mediaPrima)) }, ['@ sa che non molli dopo la prima', '@ non ha dimenticato quella regata buttata via', '@ ci è rimasto male']),
+     parMaestro: parola('Parola al Maestro', 'dalla tappa 2', [0, 1, 2], x => x.tappa > 0 && chiede(x), { t: 'parti bene in tutte e due le regate', quando: 'tappa', ok: x => { const p = Math.max(0.5, Math.min(0.9, 0.7 + (x.forza() - 50) * 0.01)); return x.r() < p * p; } }, ['il Maestro ricorda quelle due partenze', 'il Maestro ricorda cosa gli avevi promesso', 'il Maestro non te lo chiede più']),
+@@ -97,6 +102,8 @@
+   const trova = (L, n) => { for (const t of L || []){ if (t.n === n) return t; for (const a of t){ const q = trova(a.poi, n); if (q) return q; } } return null; };
+   // ---- per il gioco ----
+   const tira = (id, k, n, x = {}) => una(trova(SCHEDE[id][k], n), x, Math.random); /* il tiro n della scheda id, dopo la risposta k */
+-  const nati = (m, x, tranne) => Object.keys(SCHEDE).filter(id => SCHEDE[id].stato === 'gioco' && SCHEDE[id].m === m && !(SCHEDE[id].nonDiFila && SCHEDE[id].g === tranne)).map(id => [SCHEDE[id], SCHEDE[id].se(x)]).filter(z => z[1]); /* le storie possibili in quel momento, con chi c'entra */
+-  return { SCHEDE, EFFETTI, CONDIZIONI, giro, esiti, trova, tira, nati };
++  const nati = (m, x, tranne, uscite = []) => Object.keys(SCHEDE).filter(id => SCHEDE[id].stato === 'gioco' && SCHEDE[id].m === m && !(SCHEDE[id].nonDiFila && SCHEDE[id].g === tranne) && !(SCHEDE[id].una && uscite.includes(SCHEDE[id].g))).map(id => [SCHEDE[id], SCHEDE[id].se(x)]).filter(z => z[1]); /* le storie d'inverno possibili, con chi c'entra; uscite: i numeri di quelle gia' viste, che se sono da una volta sola non tornano */
++  const POSTO = [E(0.65, 0, 0, 'il posto della tappa si riempie, se c\'è una storia adatta')]; /* 1.5.4 (js/storie.js) */
++  const riempie = () => !!una(POSTO, {}, Math.random);
++  return { SCHEDE, EFFETTI, CONDIZIONI, giro, esiti, trova, tira, nati, riempie };
+   })();
+diff --git a/js/conti.js b/js/conti.js
+index d9b6367..08d6cfa 100644
+--- a/js/conti.js
++++ b/js/conti.js
+@@ -14,7 +14,7 @@
+   function sfDecidi(T){ /* da torMostra, fra la regata 1 e la 2: tappe 1 e 2 (1.5.2: quello che ne viene deve arrivare almeno una tappa dopo, e i migliori sono dopo la terza), solo se il posto e' libero (js/posti.js) */
+     const S = progress.stagione, N = nuoDi(); if (!diaSi() || !S || !S.corta || S.fine || T !== progress.torneo || T.st === undefined || T.st >= ST_N - 2 || T.ris.length !== 1 || T.fine || T.sf !== undefined || sfDi(S)) return;
+     const po = posDi(T); if (po ? po.k : T.st === 0 && N && N.sc !== undefined && !N.es) return;
+-    const x = torSerie(T.ris).find(x => x.i && nuoCir(T.av[x.i - 1].nome)); /* il migliore, nella regata 1, fra quelli degli altri circoli in acqua con te */
++    const x = torSerie(T.ris).find(x => { const c = x.i && nuoCir(T.av[x.i - 1].nome); return c && !lisChiuso(c, S, T.st); }); /* il migliore, nella regata 1, fra quelli degli altri circoli in acqua con te; 1.5.4: tranne il circolo che ce l'ha con te (js/storie.js) */
+     T.sf = x && AVV.tira("sfida", "stag", "arriva") ? 1 : 0;
+     if (T.sf){ const D = diaDati(), chi = T.av[x.i - 1].nome; (D.conti = D.conti || []).push({ id: "sf", s: diaStagione(T), j: T.st, chi, c: nuoCir(chi), w: Math.floor(Math.random() * 8) * 45 }); if (po) po.k = "sf"; }
+     saveProgress();
+@@ -27,6 +27,7 @@
+   function sfTappa(S, j){ /* da stChiudiTappa: a tappa finita si decide se il loro circolo se lo ricorda, e quando. I circoli si ricordano meglio di chi e' andato forte: l'elenco conta 24 barche, qui sono 12, quindi il posto vale doppio */
+     const c = sfDi(S); if (!c || c.j !== j || c.ok === undefined || c.off !== undefined) return;
+     c.off = AVV.tira("sfida", sfRamo(c), "offerta", { posTappa: 2 * (stOrdine(S, S.tappe[j]).indexOf("*") + 1), netta: c.d >= 10 }) ? 1 : 0;
++    if (c.off && lisChiuso(c.c, S, j)) c.off = 0; /* 1.5.4 */
+     if (c.off) c.q = j + 1 + Math.floor(Math.random() * Math.min(2, ST_N - 1 - j)); /* una o due tappe dopo, o la prima col posto libero (js/posti.js) */
+   }
+   function sfMigliori(S, cl, m){ /* da migChiudi: sei il primo del Faro, ma il Faro ha saputo della sfida; a chi va forte il circolo perdona di piu' */
+@@ -37,15 +38,16 @@
+   const sfAltro = S => { const c = sfDi(S); return c && c.altro ? c : null; };
+   // ---- le regate ----
+   function contoCorri(tp, av, x){ /* un allenamento con dentro una regata sola */
+-    allen = nuoAv(Object.assign({ ver: VERSIONE, all: true, tp, n: 1, ris: [], liv: progress.stagione.liv, lungo: tp === "fioS", av }, x), progress.stagione); /* nuoAv: Lunardi cresciuto va forte anche qui */ allFio = tp === "fioS"; $("torDlg").close(); openItem(["r", "a"]);
++    allen = nuoAv(Object.assign({ ver: VERSIONE, all: true, tp, n: 1, ris: [], liv: progress.stagione.liv, lungo: false, av }, x), progress.stagione); /* nuoAv: Lunardi cresciuto va forte anche qui */ allFio = !!x.fio; $("torDlg").close(); openItem(["r", "a"]);
+   }
+   const sfCorri = (T, c) => contoCorri("sfS", [T.av.find(a => a.nome === c.chi)], { regate: [{ tri: false, giri: true, wind: c.w, tws: 10 }] });
+-  function fioCorri(){ /* contro i primi cinque degli altri circoli */
++  function fioCorri(tp){ /* contro i primi cinque degli altri circoli; tp: "fioS" dopo la sfida, "lafS" dopo le lamentele (js/storie.js) */
+     const S = progress.stagione, nomi = [...(stFatta(S.tappe[0]) ? stClassifica(S).map(x => x.id) : S.tappe[0].bat.flat())].filter(id => id !== "*" && nuoCir(id)).slice(0, 5);
+-    contoCorri("fioS", nomi.map(nome => ({ nome, liv: S.liv, ai: aiTratti(S.liv, rivaleTr(nome)), char: rivaleCar(nome) })), { fio: true, regate: [{ tri: false, giri: false, wind: Math.floor(Math.random() * 8) * 45, tws: 10 }] });
++    contoCorri(tp, nomi.map(nome => ({ nome, liv: S.liv, ai: aiTratti(S.liv, rivaleTr(nome)), char: rivaleCar(nome) })), { fio: true, lungo: true, regate: [{ tri: false, giri: false, wind: Math.floor(Math.random() * 8) * 45, tws: 10 }] });
+   }
+-  const contoRc = T => Object.assign(tpRc(Object.assign({}, T, { tp: T.tp === "sfS" ? "sf" : "fio" })), { tp: T.tp });
++  const contoRc = T => LIS_TIT[T.tp] ? lisRc(T) : Object.assign(tpRc(Object.assign({}, T, { tp: T.tp === "sfS" ? "sf" : "fio" })), { tp: T.tp });
+   function contoArrivo(){ /* da updateRace, al posto di tpArrivo */
++    if (LIS_TIT[tor.tp]){ lisArrivo(); return; } /* 1.5.4 */
+     const c = sfDi(progress.stagione);
+     if (tor.tp === "sfS"){ const e = tpSfida(); if (c && c.sc && c.ok === undefined){ Object.assign(c, { ok: e.ok, d: e.d }); c.sa = AVV.tira("sfida", sfRamo(c), "saputo") ? 1 : 0; saveProgress(); } tpScrivi(e.testo); return; }
+     const x = tpRis(); if (c && c.off && c.fio === undefined){ c.fio = { p: 1 + torPunti(x.ris).filter((p, i) => i && p < x.pt).length, x: x.posto ? 0 : 1 }; saveProgress(); } tpScrivi(x.testo);
+@@ -62,7 +64,7 @@
+       ${nota ? `<p class="manca">${nota}</p>` : ""}${sf ? torTabella(T, [escH(mioNome()), ...T.av.map((a, i) => avNome(T, i))]) : ""}${corpo}
+       <div class="row">${da ? `<button class="primary" id="sfGo">Corri la sfida</button>` : ""}<button id="contoChiudi">Chiudi</button></div>`;
+     const su = (id, f) => { if ($(id)) $(id).onclick = f; }, sc = v => () => { if (c.sc === undefined){ c.sc = v; saveProgress(); } torMostra(nota); };
+-    su("sfSi", sc(1)); su("sfNo", sc(0)); su("sfGo", () => sfCorri(T, c)); su("fioSi", fioCorri); su("fioNo", () => { if (c.fio === undefined){ c.fio = 0; saveProgress(); } torMostra(nota); });
++    su("sfSi", sc(1)); su("sfNo", sc(0)); su("sfGo", () => sfCorri(T, c)); su("fioSi", () => fioCorri("fioS")); su("fioNo", () => { if (c.fio === undefined){ c.fio = 0; saveProgress(); } torMostra(nota); });
+     su("contoChiudi", () => { $("torDlg").close(); if (mode !== "menu") showMenu(); });
+     releaseKeys(); if (!$("torDlg").open) $("torDlg").showModal();
+   }
+diff --git a/js/gioco.js b/js/gioco.js
+index 471852e..c300656 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.5.3"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.5.4"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+diff --git a/js/inverno.js b/js/inverno.js
+index 0839db7..0ae0f4b 100644
+--- a/js/inverno.js
++++ b/js/inverno.js
+@@ -36,7 +36,7 @@
+     if (u && u.s === S.dia) return u;
+     const f = ivnFin(S), toccati = ivnRegate(S.dia).flatMap(x => (x.c || []).flatMap(c => Array(colpe(c[1])).fill(c[0]))); /* un nome per ogni contatto per colpa tua */
+     const dati = { 3: r => ({ st: 3, r, n: ivnContatti(S.dia, r) }), 15: () => ({ st: 15, r: f.v, p: f.p, x: f.x }) };
+-    const buone = AVV.nati("i", { contatti: toccati, qui: () => true, fin: f && !f.z ? f.p : 0 }, u && u.st).map(([s, chi]) => dati[s.g](chi)); /* quali storie possono nascere lo dice js/avvenimenti.js; mai la stessa due inverni di fila */
++    const buone = AVV.nati("i", { contatti: toccati, qui: () => true, fin: f && !f.z ? f.p : 0 }, u && u.st, I.map(x => x.st)).map(([s, chi]) => dati[s.g](chi)); /* quali storie possono nascere lo dice js/avvenimenti.js; mai la stessa due inverni di fila; 1.5.4: il rivale dei contatti una volta sola per carriera */
+     const q = Object.assign({ s: S.dia, d: oggi(), rp: ivnPenali(S.dia)[0], rn: ivnPenali(S.dia)[1] }, buone.length ? buone[Math.floor(Math.random() * buone.length)] : { st: 0 });
+     I.push(q); saveProgress(); return q;
+   }
+diff --git a/js/nuovo.js b/js/nuovo.js
+index bb66d44..5e854fa 100644
+--- a/js/nuovo.js
++++ b/js/nuovo.js
+@@ -19,7 +19,7 @@
+   function nuoStagione(){ /* da ivnStagione, prima di sorteggiare le batterie: il dodicesimo iscritto e' lui */
+     if (ivnChiusa(progress.stagione)) ivnRiga(progress.stagione); /* la storia di quest'inverno va scritta prima di guardare i conti aperti */
+     const D = diaDati(), u = (D.inv || [])[(D.inv || []).length - 1]; nuoDecidi();
+-    if (D.dod !== NUO && !(u && u.r && u.r === D.dod)) D.dod = NUO; /* in una carriera di prima aspetta un anno se c'e' un conto aperto col dodicesimo di allora */
++    if (D.dod !== NUO && !(u && u.r && u.r === D.dod) && !lisSospesa(D.dod)) D.dod = NUO; /* in una carriera di prima aspetta un anno se c'e' un conto aperto col dodicesimo di allora */
+     if (D.dod === NUO && !D.nuo){ rivaleTr(NUO); progress.rivali[NUO].tr = [2, 2]; D.nuo = {}; }
+     if (D.nuo && D.nuo.vista !== undefined) D.nuo.vista = -1; /* la riga vale solo l'anno dopo */
+     saveProgress();
+@@ -104,7 +104,7 @@
+     const flotta = S.tappe[0].bat.flat(), altri = RIVALI_ZONALE.map(r => r[0]).filter(n => n !== NUO); /* nove, tre per circolo: ognuno sempre nel suo */
+     const uno = k => { const g = altri.filter((n, i) => i % 3 === k && !flotta.includes(n)); return g[Math.floor(Math.random() * g.length)]; };
+     S.mig = { da: 1, p: [0, 1, 2].map(c => cl.find(x => nuoCir(x.id) === c).id), a: [0, 1, 2].map(uno), w: Math.floor(Math.random() * 8) * 45 };
+-    sfMigliori(S, cl, S.mig); /* 1.5.1: il Faro ha saputo della sfida (js/conti.js) */
++    sfMigliori(S, cl, S.mig); /* 1.5.1: il Faro ha saputo della sfida (js/conti.js) */ lisMigliori(S, cl, S.mig); /* 1.5.4: le scuse di un anno fa (js/storie.js) */
+   }
+   const migNomi = m => [...m.p.slice(1), ...m.a]; /* i cinque contro di te, nell'ordine dei circoli */
+   function migCorri(){
+@@ -124,10 +124,11 @@
+   const migDiario = s => { const S = progress.stagione, m = migDi(); return m && m.r && S.dia === s ? [Object.assign({ s, t: "m" }, m.r.c ? { c: m.r.c } : {}, m.r.pp ? { pp: m.r.pp } : {}, m.r.q ? { q: 1 } : {})] : []; }; /* per l'inverno: contatti e penalita' contano come nelle tappe */
+   const migRiga = S => { const r = (migDati(S) || {}).r; return !r ? "" : r.v === "*" ? "Hai vinto la regata dei migliori." : "Alla regata dei migliori " + (r.x ? "non sei arrivato" : "sei arrivato " + r.p + "°") + ". L'ha vinta " + r.v + "."; }; /* d'inverno */
+   function migMostra(nota){
+-    const S = progress.stagione, m = migDi(), cl = stClassifica(S), posto = id => cl.findIndex(x => x.id === id) + 1, io = m.p[0] === "*", N = nuoDi(), sf = sfAltro(S), n = S.tappe.filter(stFatta).length, poi = !S.fine ? "Si passa alla tappa " + (n + 1) + "." : finAttesa() ? "Si passa alla finale." : "Si passa all'inverno.";
++    const S = progress.stagione, m = migDi(), cl = stClassifica(S), posto = id => cl.findIndex(x => x.id === id) + 1, io = m.p[0] === "*", N = nuoDi(), sf = sfAltro(S), la = lisAltro(S), n = S.tappe.filter(stFatta).length, poi = !S.fine ? "Si passa alla tappa " + (n + 1) + "." : finAttesa() ? "Si passa alla finale." : "Si passa all'inverno.";
+     const b = (id, a, x) => `<button id="${id}"><b>${a}</b><small>${x}</small></button>`;
+     const testo = io ? "Alla regata dei migliori va il primo di ogni circolo. Per il " + TP_CIR[0] + " sei tu: " + posto("*") + "° in classifica."
+       : sf ? "Il " + TP_CIR[0] + " ha saputo che alla tappa " + (sf.j + 1) + " hai corso la sfida " + cirCon(sf.c, "di") + ". Sei il primo del circolo, " + posto("*") + "° in classifica, ma alla regata dei migliori manda " + m.p[0] + ", " + posto(m.p[0]) + "°."
++      : la ? "Al " + TP_CIR[0] + " c'è chi non ha digerito le tue scuse " + cirCon(la.c, "a") + ". Alla regata dei migliori va " + m.p[0] + "."
+       : "Alla regata dei migliori va il primo di ogni circolo. Il " + TP_CIR[0] + " manda " + m.p[0] + ", " + posto(m.p[0]) + "° in classifica; tu sei " + posto("*") + "°." + (m.p[0] === NUO && N && N.u && nuoForte() ? " L'avevi portato fuori tu." : "");
+     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">La regata dei migliori</h2><span>dopo la tappa ${n} di ${ST_N}</span></div>
+       ${nota ? `<p class="manca">${nota}</p>` : ""}${ivnVolto(io ? "contento" : "serio", [testo], io ? `<div class="inv-due">${b("migSi", "Ci vado", "Una regata, sei barche.")}${b("migNo", "No, lascio il posto", poi)}</div>` : "")}
+@@ -139,6 +140,6 @@
+     releaseKeys(); if (!$("torDlg").open) $("torDlg").showModal();
+   }
+   // ---- le regate della stagione fuori dalle tappe: l'uscita in due, i migliori, la sfida e la prova del Fiocco ----
+-  const stagTp = k => ["nuo", "migS", "sfS", "fioS"].includes(k); /* sfS e fioS: js/conti.js */
++  const stagTp = k => ["nuo", "migS", "sfS", "fioS", "benS", "ivtS", "lafS", "rivS"].includes(k); /* sfS e fioS: js/conti.js; le ultime quattro: js/storie.js */
+   const stagRc = T => T.tp === "nuo" ? nuoRc(T) : T.tp !== "migS" ? contoRc(T) : Object.assign(tpRc(T), { title: "La regata dei migliori" });
+   const stagArrivo = () => tor.tp === "nuo" ? nuoArrivo() : tor.tp === "migS" ? migArrivo() : contoArrivo();
+diff --git a/js/posti.js b/js/posti.js
+index 39f30c0..d1efab7 100644
+--- a/js/posti.js
++++ b/js/posti.js
+@@ -3,19 +3,24 @@
+   // I POSTI
+   // ======================================================================
+   /* 1.5.2, idea e via di Ale (30 dicembre 2026): poche cose fisse e un posto per tappa, dove cade una proposta sola. Chi lo prende, in quest'ordine: Lunardi (la prima tappa della prima stagione), il campo se quel giorno
+-     il vento gira, una conseguenza che aspetta (la regata col Fiocco), la sfida (js/conti.js, si sorteggia fra le due regate), se no niente. All'ultima tappa la conseguenza passa davanti al campo: dopo non avrebbe piu' un posto.
+-     S.tappe[j].po = { g: la giornata di vento della regata 2 ("gira", "mare", "terra", "oggi"), v: da che parte gira, 1 destra / -1 sinistra, k: chi ha il posto ("nuo", "campo", "fio", "sf", "" libero),
+-     sc: 1 il campo lo provi / 0 no (manca = da chiedere), prove: [tempi in «Risalire il vento», al piu' TP_TENTA], lato: quello che dice il Maestro, 1 / -1 / 0 non lo sa (manca = da provare) }.
++     il vento gira, una conseguenza che aspetta (la regata col Fiocco; dalla 1.5.4 anche quelle delle storie), una storia nuova (js/storie.js, 1.5.4), la sfida (js/conti.js, si sorteggia fra le due regate), se no niente. Le conseguenze passano davanti al campo
++     quando le tappe che restano sono contate: dopo non avrebbero piu' un posto.
++     S.tappe[j].po = { g: la giornata di vento della regata 2 ("gira", "mare", "terra", "oggi"), v: da che parte gira, 1 destra / -1 sinistra, k: chi ha il posto ("nuo", "campo", "fio", "sf", le storie "la", "be", "ce" e quello che ne viene "laf", "ivt", "riv"; "" libero),
++     fr: la storia di cui si legge una frase in questa tappa (js/storie.js), sc: 1 il campo lo provi / 0 no (manca = da chiedere), prove: [tempi in «Risalire il vento», al piu' TP_TENTA], lato: quello che dice il Maestro, 1 / -1 / 0 non lo sa (manca = da provare) }.
+      Si decide una volta, alla prima apertura della tappa, e si salva: il vento c'e' prima della domanda e non dipende dalla risposta. Le quote delle giornate sono quelle di giornataPesca (js/regate.js) */
+   const posVale = T => { const S = progress.stagione; return !!(diaSi() && S && S.corta && !S.codice && !S.fine && T && T.st !== undefined && !T.fine && S.tappe[T.st]); };
+   const posDi = T => (posVale(T) && progress.stagione.tappe[T.st].po) || null;
+   function posDecidi(T){ /* da torMostra */
+     if (!posVale(T) || T.ris.length > 1) return;
+-    const S = progress.stagione, po = posDi(T); if (po){ if (posAperto(T) && po.sc && po.prove.length >= TP_TENTA) posLato(po); return; }
+-    const j = T.st, N = nuoDi(), c = sfDi(S), g = giornataSorte(Math.random()), v = Math.random() < 0.5 ? 1 : -1;
+-    const nuo = nuoChiede(T) || j === 0 && !!N && N.sc !== undefined && !N.es, fio = !!c && !!c.off && c.fio === undefined && j >= c.q && !T.ris.length;
++    const S = progress.stagione, gi = posDi(T); if (gi){ if (posAperto(T) && gi.sc && gi.prove.length >= TP_TENTA) posLato(gi); return; }
++    const j = T.st, N = nuoDi(), c = sfDi(S), g = giornataSorte(Math.random()), v = Math.random() < 0.5 ? 1 : -1, prima = !T.ris.length;
++    if (prima) lisVeto(S, j);
++    const nuo = nuoChiede(T) || j === 0 && !!N && N.sc !== undefined && !N.es, fio = !!c && !!c.off && c.fio === undefined;
+     const gia = c && c.j === j ? "sf" : c && c.q === j && c.fio !== undefined ? "fio" : ""; /* tappa cominciata con la 1.5.1 */
+-    S.tappe[j].po = { g, v, k: nuo ? "nuo" : gia ? gia : g === "gira" && !(fio && j === ST_N - 1) ? "campo" : fio ? "fio" : "" }; saveProgress();
++    const dopo = prima ? lisDopo(S) : [], pronte = [...(fio && prima && j >= c.q ? ["fio"] : []), ...dopo], poche = pronte.length > 0 && dopo.length + (fio ? 1 : 0) >= ST_N - j; /* poche: quelle che aspettano sono almeno quante le tappe che restano */
++    const k = nuo ? "nuo" : gia ? gia : g === "gira" && !poche ? "campo" : pronte[0] || (prima ? lisNasce(T, S) : ""), po = S.tappe[j].po = { g, v, k };
++    if (prima){ const fr = lisFrase(T, S); if (fr) po.fr = fr; }
++    saveProgress();
+   }
+   // ---- provare il campo ----
+   const posAperto = T => { const po = posDi(T); return po && po.k === "campo" && T.ris.length === 1 && (po.sc === undefined || po.sc && po.lato === undefined) ? po : null; }; /* da chiedere o da provare */
+diff --git a/js/regate.js b/js/regate.js
+index 30b90bd..c3f5c0a 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -307,7 +307,7 @@
+     $("rTitle").textContent = es ? "Esercizio: " + LESSONS[es.lezione].steps[es.passo].title : rc.title;
+     R.brief = es ? es.def.brief : introRegata(rc, liv);
+     $("rDone").hidden = true; $("rTor").hidden = true; finShow();
+-    $("rRestart").hidden = rc.tor && !rc.all || !!rc.tp; $("rWind").hidden = (rc.tor && !rc.all) || !!es || !!rc.tp; $("rRet").hidden = !rc.tor || !!rc.all && rc.tp !== "r1" && rc.tp !== "r2"; $("rTor").textContent = $("finTor").textContent = rc.tp ? "Avanti" : "Classifica del torneo"; $("cdSel").parentElement.hidden = !!rc.ins || rc.tp === "migS"; if (rc.ins) rc.tp === "nuo" ? nuoInsegui() : tpInsegui(rc.ins); /* 1.3.51: nell'allenamento si ricomincia e si cambia vento */ $("rLez").hidden = !es; $("aiLevel").parentElement.hidden = rc.tor;
++    $("rRestart").hidden = rc.tor && !rc.all || !!rc.tp; $("rWind").hidden = (rc.tor && !rc.all) || !!es || !!rc.tp; $("rRet").hidden = !rc.tor || !!rc.all && rc.tp !== "r1" && rc.tp !== "r2"; $("rTor").textContent = $("finTor").textContent = rc.tp ? "Avanti" : "Classifica del torneo"; $("cdSel").parentElement.hidden = !!rc.ins || stagTp(rc.tp); if (rc.ins) rc.tp === "nuo" ? nuoInsegui() : tpInsegui(rc.ins); /* 1.3.51: nell'allenamento si ricomincia e si cambia vento */ $("rLez").hidden = !es; $("aiLevel").parentElement.hidden = rc.tor;
+     $("rObj").hidden = !es; $("rObj").textContent = es ? es.def.obiettivo : ""; $("race").classList.toggle("es", !!es);
+     setControls([], true, true); setHud(3); $("hint").hidden = !opt.hint;
+     showBrief($("rTitle").textContent, R.brief, true);
+@@ -324,7 +324,7 @@
+       " sulla linea di partenza. " + (rc.tri || R.canc || R.dis ? "Le boe si lasciano a sinistra" : "La boa si lascia a sinistra") + (R.canc ? "; al cancello passi in mezzo e giri quella che ti conviene" : "") + ".");
+     if (scuola) L.push("Partenza: allo zero devi essere dietro la linea, già pronto a cazzare. Se la tagli prima, torna dietro e riparti.");
+     if (riv.length || rc.giri) L.push("Penalità: per un contatto con colpa " + (rc.giri ? "due giri, per una boa toccata uno. Se arrivi senza averli fatti sei squalificato" : rc.tor ? penPt() + " in più sul punteggio" : "15 secondi") + ".");
+-    if (rc.tor && !rc.ins) L.push("Punti: 1 al primo, 2 al secondo e così via, " + torDnf() + " a chi non arriva entro metà del tempo della prima, contato dal suo arrivo.");
++    if (rc.tor && !rc.ins && rc.tp !== "benS" /* 1.5.4: conta solo il posto */) L.push("Punti: 1 al primo, 2 al secondo e così via, " + torDnf() + " a chi non arriva entro metà del tempo della prima, contato dal suo arrivo.");
+     L.push(!riv.length ? "Rivali: nessuno. Dalla seconda regata gareggi contro il fantasma del tuo record." : "Rivali: " + riv.length + (rc.tor ? "" : ". " + riv.map(b => b.name + " " + CHAR_TEXT[b.char]).join(", ")) + ".");
+     if (riv.length && R.r1516) L.push("Regole: valgono anche la 15, la 16 e la 18 (lezioni 24 e 25)" + (R.ombra ? "; c'è il cono d'ombra delle vele" : "") + ".");
+     if (R.fiocco) L.push("Fiocco: E cazza, D lasca, F farfalla in poppa, C a collo.");
+@@ -2545,7 +2545,7 @@
+   }  // ---- bacheca (voce 128, docs/PROPOSTA-VOCE-128.md, pezzo 1; via di Ale del 30 novembre 2026): coppe, coppa challenge, coppa degli amici, premi dai fatti ----
+   /* progress.bacheca = { coppe: { tipo: [ori, argenti, bronzi] }, premi: { id: n }, amici: { codice: { nome, tu, lui } }, ultima: data }. La coppa challenge della finale sono
+      le finali dell'albo d'oro (progress.albo), tutte. Nomi inventati (principio 5), si cambiano qui. Premi solo dai tornei (le righe del torneo hanno linea, boa, contatti, penalita') */
+-  const BAC_COPPE = { torneo: "Trofeo del circolo", tappa: "Coppa di tappa", zon: "Coppa del circuito zonale", naz: "Coppa del circuito nazionale", mig: "Coppa dei migliori" /* 1.4.98 */, fin: "Coppa della " + FIN_POSTO };
++  const BAC_COPPE = { torneo: "Trofeo del circolo", tappa: "Coppa di tappa", zon: "Coppa del circuito zonale", naz: "Coppa del circuito nazionale", mig: "Coppa dei migliori" /* 1.4.98 */, inv: "Coppa della regata a inviti" /* 1.5.4 */, fin: "Coppa della " + FIN_POSTO };
+   const bacNome = k => diaSi() && k === "naz" ? "Coppa del circuito" : diaSi() && k === "zon" ? "Coppa del vecchio circuito" : BAC_COPPE[k]; /* 1.4.95: nella prova la stagione è una sola; le coppe dello zonale possono arrivare dalla carriera pubblica */
+   const BAC_PREMI = { partenza: ["Partenza perfetta", "sulla linea entro 1 s dal via"], fair: ["Fair play", "un torneo senza contatti per colpa tua"], rimonta: ["Rimonta", "ultimo alla prima boa, poi sul podio"], pulito: ["Senza penalità", "un torneo senza punti di penalità né giri"] };
+   const BAC_LINEA = 1; /* secondi dal via per la partenza perfetta: ipotesi nostra */
+@@ -2980,6 +2980,7 @@
+     posDecidi(T); /* 1.5.2: chi ha il posto di questa tappa */
+     if (nuoChiede(T)){ nuoMostra(T, nota); return; } /* 1.4.97 */
+     sfDecidi(T); if (contoChiede(T)){ contoMostra(T, nota); return; } /* 1.5.1 */
++    if (lisAperta(T)){ lisMostra(T, nota); return; } /* 1.5.4 */
+     if (posAperto(T)){ posMostra(T, nota); return; } /* 1.5.2 */
+     const fa = T.amico, nomi = [escH(mioNome()), ...T.av.map((l, i) => avNome(T, i)), ...(fa ? [escH(fa.nome) + " (fantasma)"] : [])], car = T.av.map((a, i) => avNomeBarca(T, i)).join(", ");
+     const chiPrimo = j => fa.primo[j] === fa.io ? "tu" : escH(fa.nome), aspetta = fa && !T.fine && (k < torN(T) ? !finPuoi(T, k) : finAttende(T)); /* voce 126 */
+@@ -2990,20 +2991,20 @@
+     const tab = k ? torTabella(T, nomi) : "";
+     const S = progress.stagione, inSt = T.st !== undefined && S, tp = inSt ? S.tappe[T.st] : null; // 1.2.36: il torneo è una tappa della stagione
+     const fine = T.fine ? `<p class="score">${T.fine.pos}° su ${nomi.length}</p>${T.finale ? `<p><b>${T.fine.pos === 1 ? "Hai vinto la finale del circuito." : "Finale del circuito: " + T.fine.pos + "° posto."}</b>${spAttivo() && progress.sponsor && progress.sponsor.offerte.length ? " Le offerte degli sponsor sono arrivate: «Lo sponsor»." : ""}</p><p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}${fa ? "" : `<p>${modo === "carriera" ? "Meriti di Competizione del torneo: " + T.fine.mer + "." : "Nel gioco libero il torneo non dà meriti."}`}${tp && stFatta(tp) ? ` Nella tappa sei ${stOrdine(S, tp).indexOf("*") + 1}° su ${stOrdine(S, tp).length} della flotta del circuito: la classifica è in «Il circuito».` : ""}${tp && S.fine && !stNaz(S) && S.fine.pos <= 3 && spAttivo() ? " <b>Stagione finita fra i primi 3: diritto al nazionale.</b>" /* 1.4.94: prima lo diceva «Deriva superata» */ : ""}${fa ? "" : "</p>"}` : ""; /* 1.3.93: nella finale con l'amico (sempre gioco libero) niente frase sui meriti, fa posto a «Nuovo in bacheca» */
+-    const testaSt = inSt && !k ? `<p><b>Stagione, tappa ${T.st + 1} di ${ST_N}: ${tp.posto}.</b> Corri nella batteria ${ST_BAT[(tp.col || [0])[0]]}; ${stNaz(S) ? (S.codice ? "l'altra è quella dell'amico e corre" : "l'altra corre") : "le altre " + (S.codice ? "sono quella dell'amico e una" : "due") + " corrono"} lo stesso giorno e conta${stNaz(S) ? "" : "no"} per la classifica del circuito${stCircNome(S)}.</p>${ivnObiettivo(S) ? `<p><b>${ivnObiettivo(S)}</b></p>` : ""}${nuoRiga(T) ? ivnVolto("serio", [nuoRiga(T)]) : ""}` : "";
++    const testaSt = inSt && !k ? `<p><b>Stagione, tappa ${T.st + 1} di ${ST_N}: ${tp.posto}.</b> Corri nella batteria ${ST_BAT[(tp.col || [0])[0]]}; ${stNaz(S) ? (S.codice ? "l'altra è quella dell'amico e corre" : "l'altra corre") : "le altre " + (S.codice ? "sono quella dell'amico e una" : "due") + " corrono"} lo stesso giorno e conta${stNaz(S) ? "" : "no"} per la classifica del circuito${stCircNome(S)}.</p>${ivnObiettivo(S) ? `<p><b>${ivnObiettivo(S)}</b></p>` : ""}${lisSopra(T)}` : "";
+     const testaFin = T.finale && !k ? `<p><b>La finale del circuito, ${FIN_POSTO}.</b> ${progress.finaleRivali && progress.finaleRivali.length === 5 ? "I primi sei del " + (diaSi() ? "circuito" : "nazionale") + ", tu compreso" : "Tu e i cinque rivali " + (diaSi() ? "" : "nazionali ") + "con più doti"}: un solo torneo, tutti in acqua.${finAttesa() ? (spAttivo() ? " Le offerte degli sponsor arrivano dopo la finale; ritirarsi vale il 6° posto." : " Ritirarsi vale il 6° posto.") : modo === "carriera" ? " Il diritto vale una volta: ritirarsi la chiude." : ""}</p>${albTesto() ? `<p class="tor-leg" id="finAlbo">${albTesto()}</p>` : ""}` : ""; // 1.3.7; 1.3.54: l'albo
+-    const testa = !k ? testaSt + (fa ? testaAm : testaFin) + `<p>${torN(T) === 2 ? "Due" : torN(T) === 3 ? "Tre" : "Quattro"} regate contro gli stessi ${T.av.length === 5 ? "cinque" : "tre"} avversari${nuoDi() && T.av.some(a => a.nome === NUO && a.liv && a.liv !== T.liv) ? "" : ` (${T.liv})`}: ${car}. Chi sono e come vanno: pulsante «I rivali». ${T.finale && diaSi() ? "" /* 1.5.3: con certi rivali e l'albo d'oro la finale usciva di 8-10 px in Firefox */ : "Il vento è quello di un campo di regata vero, con raffiche e salti insieme. "}${T.regate.map((g, j) => (j + 1) + ") " + torFormato(T, j)).join("; ")}.</p>
++    const testa = !k ? testaSt + (fa ? testaAm : testaFin) + `<p>${torN(T) === 2 ? "Due" : torN(T) === 3 ? "Tre" : "Quattro"} regate contro gli stessi ${T.av.length === 5 ? "cinque" : "tre"} avversari${nuoDi() && T.av.some(a => a.nome === NUO && a.liv && a.liv !== T.liv) ? "" : ` (${T.liv})`}: ${car}. Chi sono e come vanno: pulsante «I rivali». ${T.finale && diaSi() || inSt && lisRighe(T).length ? "" /* 1.5.4: anche con la frase di una storia; 1.5.3: con certi rivali e l'albo d'oro la finale usciva di 8-10 px in Firefox */ : "Il vento è quello di un campo di regata vero, con raffiche e salti insieme. "}${T.regate.map((g, j) => (j + 1) + ") " + torFormato(T, j)).join("; ")}.</p>
+       ${torN(T) === 2 ? `<p>Punti: 1 al primo, 2 al secondo e così via, ${nomi.length + 1} a chi non arriva o si ritira; niente scarto, vince chi ne ha meno. Un contatto con colpa vale ${penPt(T)} in più. Se esci a regata iniziata, quella regata vale come ritirata.</p>` /* 1.5.1: nella tappa corta, con l'obiettivo e la riga di Lunardi, mancavano 16 px */ : `<p>Punti come nel regolamento di regata: 1 al primo, 2 al secondo e così via, ${nomi.length + 1} a chi non arriva o si ritira; ${torN(T) >= TOR_N ? "dopo la quarta regata la peggiore si scarta" : "con tre regate niente scarto"}. Vince chi ha meno punti. Nelle regate 1 e 2 un contatto con colpa vale ${penPt(T)} in più; ${torN(T) >= TOR_N ? "nelle 3 e 4" : "nella 3"} costa due giri, e chi arriva senza averli fatti è squalificato. ${T.finale && diaSi() ? "Se" : "Il torneo si salva dopo ogni regata: se"} esci o chiudi la pagina a regata iniziata, quella regata vale come ritirata.</p>`}`
+       : T.fine || k >= torN(T) ? "" : `<p>Prossima: ${torNome(k)}.</p>${posRiga(T)}`; /* voce 126: finale con l'amico, tutte corse ma non ancora chiusa */
+     const sei = !tor && !inSt && !T.finale && modo === "libero" ? ` <span class="tor-sei">Barche in acqua: <button id="torN4" class="btn${T.av.length === AV_N ? " primary" : ""}">4</button> <button id="torN6" class="btn${T.av.length > AV_N ? " primary" : ""}">6, di prova</button></span>` : ""; // 1.2.38 (PROPOSTA-NAZIONALE, passo 1)
+-    const nomeIn = !k && !T.fine && !fa ? `<p class="tor-nome"><label for="torNomeIn">Il tuo nome in classifica (facoltativo):</label> <input id="torNomeIn" type="text" maxlength="20" autocomplete="off" placeholder="Tu" value="${escH(nomeGet())}">${sei}</p>` : ""; // 1.2.33 (§13-14)
++    const nomeIn = !k && !T.fine && !fa && !(inSt && lisRighe(T).length) /* 1.5.4: con la frase di una storia fa posto; il nome si scrive nelle altre tappe */ ? `<p class="tor-nome"><label for="torNomeIn">Il tuo nome in classifica (facoltativo):</label> <input id="torNomeIn" type="text" maxlength="20" autocomplete="off" placeholder="Tu" value="${escH(nomeGet())}">${sei}</p>` : ""; // 1.2.33 (§13-14)
+     const stBtn = (inSt || T.finale && finAttesa() ? `<button id="stCirc">Il circuito</button>` : !tor && !(S && !S.fine) && !T.finale ? `<button id="stCirc">Stagione (${ST_N} tappe)</button>` : "")
+       + (!tor && !inSt && !T.finale && !T.fine && finAperta() || T.fine && inSt && finAttesa() ? `<button id="finApri">${inSt && migDa() ? "Avanti" : finAttesa() ? "Corri la finale" : "La finale"}</button>` : "") // 1.3.7; 1.3.83: subito dopo l'ultima tappa
+       + (T.fine && inSt && !S.fine && migDa() ? `<button id="migVai">Avanti</button>` : "") /* 1.5.2 */
+       + (T.finale && T.fine && spAttivo() ? `<button id="finSp">Lo sponsor</button>` : "")
+       + (T.fine && (inSt || T.finale) && ivnChiusa(S) ? `<button id="invApri">${migDa() ? "Avanti" : "L'inverno"}</button>` : ""); /* 1.4.92 */ /* 1.3.83: le offerte arrivate dopo la finale */
+     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">${inSt ? "Tappa " + (T.st + 1) + " di " + ST_N : T.finale ? "La finale" : "Torneo"}</h2><span>${fa ? "codice " + escH(fa.codice) + (T.fine || k ? " · " : "") : ""}${T.fine ? "finito" + (T.fine.perche && T.fine.perche.length ? ` · <button id="torPerche" style="all:unset;cursor:pointer;text-decoration:underline">Premi: perché?</button>` : "") : k ? "dopo la regata " + k + " di " + torN(T) : ""}</span></div>
+-      ${nota ? `<p class="manca">${nota}</p>` : ""}${fine}${T.fine && T.fine.nuovi && T.fine.nuovi.length ? `<p class="st-p" id="bacNuovi"><b>Nuovo in bacheca:</b> ${T.fine.nuovi.join("; ")}.</p>` : ""}${notaFin}${notaAm}${testa}${nomeIn}${tab}
++      ${nota ? `<p class="manca">${nota}</p>` : ""}${fine}${lisFine(T)}${T.fine && T.fine.nuovi && T.fine.nuovi.length ? `<p class="st-p" id="bacNuovi"><b>Nuovo in bacheca:</b> ${T.fine.nuovi.join("; ")}.</p>` : ""}${notaFin}${notaAm}${testa}${nomeIn}${tab}
+       <div class="row">${T.fine ? `<button class="primary" id="torMenu">Torna al menu</button><button id="torRivali">I rivali</button>${stBtn}${btnAm}${fa ? "" : `<button id="torBac">Bacheca</button>`}`
+         : `${aspetta ? btnAm : `<button class="primary" id="torGo">${k ? "Corri la regata " + (k + 1) : inSt ? "Inizia la tappa" : "Inizia il torneo"}</button>${btnAm}`}${tor || T.finale && finAttesa() ? `<button id="torRit">Ritirati dal${inSt ? "la tappa" : " torneo"}</button>` : ""}<button id="torRivali">I rivali</button>${stBtn}${!tor && !fa ? `<button id="torBac">Bacheca</button>` : ""}${T.finale && !tor && !fa && modo === "libero" ? `<button id="finAmico">Con un amico</button>` : ""}<button id="torMenu">${inGioco ? "Menu" : "Chiudi"}</button>`}</div>`;
+     const chiudi = () => $("torDlg").close();
+@@ -3029,8 +3030,8 @@
+       diaLascia(T); /* 1.4.90: il diario */
+       if (T.finale && finAttesa()){ finNumeri(T.av.map(a => a.nome), FIN_POSTI); finChiudiSp(); } /* 1.3.83: lasciata vale 6° */
+       if (T.finale && modo === "carriera") delete progress.finale; // 1.3.7
+-      delete progress.torneo; tor = null; bacNuove = []; if (inSt) stChiudiTappa(null); saveProgress(); chiudi(); showMenu();
+-      if (bacNuove.length){ const v = "Nuovo in bacheca: " + bacNuove.join("; ") + "."; torApri(); stMostra("", false, v); } }; /* 1.4.93: ritirandosi dall'ultima tappa si può essere lo stesso sul podio del circuito */
++      delete progress.torneo; tor = null; bacNuove = []; if (inSt) stChiudiTappa(null); const det = inSt ? lisDetta(S, T.st) : ""; /* 1.5.4 */ saveProgress(); chiudi(); showMenu();
++      if (bacNuove.length || det){ const v = [det, bacNuove.length ? "Nuovo in bacheca: " + bacNuove.join("; ") + "." : ""].filter(x => x).join(" "); torApri(); stMostra("", false, v); } }; /* 1.4.93: ritirandosi dall'ultima tappa si può essere lo stesso sul podio del circuito */
+     releaseKeys(); $("torDlg").showModal();
+   }
+   $("rTor").onclick = () => { if (tor && tor.tp){ const n = stagTp(tor.tp); showMenu(); n ? torApri() : tpApri(); return; } rivChiudi(); torChiudi(); torMostra(); };
+@@ -3162,7 +3163,7 @@
+     if (T){ tp.cont = {};
+       T.av.forEach((a, n) => { const c = T.ris.map(r => r[n + 1].c || ""), k = c.filter(x => x).length;
+         if (k) tp.cont[a.nome] = { n: k, s: c.filter(x => x.includes("s")).length, t: c.filter(x => x.includes("t")).length }; }); }
+-    sfTappa(S, S.tappe.indexOf(tp)); /* 1.5.1 */
++    sfTappa(S, S.tappe.indexOf(tp)); /* 1.5.1 */ lisTappa(S, S.tappe.indexOf(tp), T); /* 1.5.4 */
+     if (S.tappe.filter(stFatta).length === ST_N - 1) migChiudi(S, stClassifica(S)); /* 1.5.2 */
+     if (!stTappa(S)){
+       const cl = stClassifica(S), pos = cl.findIndex(x => x.id === "*") + 1, naz = stNaz(S), chiave = naz ? "nazionaleFatto" : "stagioneFatta", old = progress[chiave];
+diff --git a/sperimentale/trama/carriere.js b/sperimentale/trama/carriere.js
+index 9a9f494..e36c671 100644
+--- a/sperimentale/trama/carriere.js
++++ b/sperimentale/trama/carriere.js
+@@ -32,7 +32,7 @@ function persona(seme, tipo, modo) {
+     x.circ = 0; x.comp = k ? nuovo(k, -1) : null; if (c) W.forEach(F => F.forEach(p => { p.n = 0; p.f += r.g(1.5, 3); })); /* i rivali crescono fra una carriera e l'altra */
+     for (let y = 0; y < 4; y++, anno++) {
+       Object.assign(x, { c, y, k, tappa: 0, contatti: [], media: 12, pos: 12, su: 0, posto: null, bonus: 0, salta: 0, sq: 0, exPos: 0, fuoriMig: 0, pend: {}, ultimo: 99, imparato: 0, sale: 0, invito: -1, rinnovo: 0, nuovoComp: null, fin: 0, ora: null });
+-      x.m = 0; const subito = [], fatte = new Set(), aFine = []; let prop = 0, ultima = '', mio = 0; const posti = [], pts = Array(23).fill(0);
++      x.m = 0; const subito = [], fatte = new Set(), aFine = []; let prop = 0, ultima = '', mio = 0; const posti = [], pts = Array(23).fill(0); let primoC = false; x.primoC = false;
+       x.forza = () => TAL[tipo] + 12 * (1 - Math.exp(-(E[k] + 0.4 * (E[0] + E[1] + E[2] - E[k])) / 20)) + (x.comp ? (x.comp.f - 44) * 0.15 : 0);
+       x.prova = kk => { const f = x.forza() - (kk > k ? 4 : 0); x.exPos = 1 + [0, 1, 2, 3, 4].filter(() => r.g(46, 9) > r.g(f, 8)).length; return x.exPos; };
+       x.poi = (q, bene, testo, chi, fa, casa, nf, v) => { const e = { bene, testo, chi, fa, casa, nf, v, q, comp: !!chi && chi === x.comp, da: x.ora, quando: anno + (q === 0 ? 0 : q === 1 ? 1 : 1 + Math.floor(r() * 6)) }; e.da.seguiti++; (q ? attesa : subito).push(e); };
+@@ -53,8 +53,9 @@ function persona(seme, tipo, modo) {
+         for (let g = 0; g < 2; g++) { if (g) { x.m = 2 * t + 1; momento('f'); } svuota(); const L = W[k].map((p, i) => [r.g(p.f, 9), i]); L.push([x.salta && !g ? -999 : r.g(x.forza() + x.bonus, 8), -1]); x.bonus = 0;
+           L.sort((a, b) => b[0] - a[0]).forEach((z, p) => { if (z[1] < 0) { mio += p + 1; mioT += p + 1; posti.push(p + 1); } else pts[z[1]] += p + 1; }); if (r() < 0.17) x.contatti.push(r.uno(W[k]));
+           x.ultimo = posti[posti.length - 1]; saputo('regata'); }
+-        x.media = posti.reduce((a, b) => a + b, 0) / posti.length; x.pos = 1 + pts.filter(p => p < mio).length; x.posTappa = 1 + pts.filter((p, i) => p - prima[i] < mioT).length; x.primoT = !W[k].some((p, i) => p.circ === x.circ && pts[i] - prima[i] < mioT); x.dueTappa = posti.slice(-2); saputo('tappa'); aFine.splice(0).forEach(f => f()); svuota(); }
+-      if (x.sq) mio += 24; const pos = x.pos = 1 + pts.filter(p => p < mio).length, primoC = x.primoC = !x.sale && !x.fuoriMig && !W[k].some((p, i) => p.circ === x.circ && pts[i] < mio); x.tappa = x.m = 8; if (S.mig.se(x)) { proponi('mig', true); svuota(); } W[k].forEach(p => { p.n++; }); E[k] += 8 + x.imparato;
++        x.media = posti.reduce((a, b) => a + b, 0) / posti.length; x.pos = 1 + pts.filter(p => p < mio).length; x.posTappa = 1 + pts.filter((p, i) => p - prima[i] < mioT).length; x.primoT = !W[k].some((p, i) => p.circ === x.circ && pts[i] - prima[i] < mioT); x.dueTappa = posti.slice(-2); saputo('tappa'); aFine.splice(0).forEach(f => f()); svuota();
++        if (t === 2 && !x.sale) { primoC = x.primoC = !x.fuoriMig && !W[k].some((p, i) => p.circ === x.circ && pts[i] < mio); const m = x.m; x.m = 8; if (S.mig.se(x)) { proponi('mig', true); svuota(); } x.m = m; } } /* i migliori dopo la terza tappa, come nel gioco dalla 1.5.2 */
++      if (x.sq) mio += 24; const pos = x.pos = 1 + pts.filter(p => p < mio).length; x.tappa = x.m = 8; W[k].forEach(p => { p.n++; }); E[k] += 8 + x.imparato;
+       if (pos <= 6 && !x.sale) { const P = W[k].map((p, i) => [pts[i], p]).sort((a, b) => a[0] - b[0]).slice(0, 5).map(z => z[1]), q = P.map(() => 0); let m = 0;
+         for (let g = 0; g < 4; g++) [...P.map((p, i) => [r.g(p.f, 9), i]), [r.g(x.forza(), 8), -1]].sort((a, b) => b[0] - a[0]).forEach((z, p) => { if (z[1] < 0) m += p; else q[z[1]] += p; }); x.fin = 1 + q.filter(v => v < m).length; E[k] += 4; if (x.fin === 1) titoli.add(k); }
+       x.tappa = x.m = 9; saputo('finale');
+@@ -74,7 +75,7 @@ function persona(seme, tipo, modo) {
+ }
+ module.exports = { persona, S, TAL, CFG };
+ 
+-if (RAC) { let u = ''; for (const e of persona(+A[1], A[2], A[3] || 'caso').log) { const t = `Carriera ${e.c + 1}, stagione ${e.y + 1}`; if (t !== u) { console.log('\n' + t); u = t; } const q = e.tappa === 9 ? 'inverno: ' : e.tappa === 8 ? 'finite le tappe: ' : `tappa ${e.tappa + 1}: `;
++if (RAC) { let u = ''; for (const e of persona(+A[1], A[2], A[3] || 'caso').log) { const t = `Carriera ${e.c + 1}, stagione ${e.y + 1}`; if (t !== u) { console.log('\n' + t); u = t; } const q = e.tappa === 9 ? 'inverno: ' : e.tappa === 8 ? 'i migliori: ' : `tappa ${e.tappa + 1}: `;
+   if (e.tipo === 'prop') console.log(`  ${q}? ${S[e.id].t}${e.chi ? ' (' + e.chi + ')' : ''} -> ${e.si ? 'sì' : 'no'}`); else if (e.tipo === 'seguito') console.log(`  ${q}! ${e.testo}   [«${S[e.da.id].t}»${e.dopo ? `, ${e.dopo} stagioni fa` : ''}]${e.male ? '  <-- NON TORNA: ' + e.male : ''}`);
+   else if (e.tipo === 'stagione') console.log(`  = ${BARCHE[e.k]}, ${CIRC[e.circ]}: ${e.pos}° su 24${e.primoC ? ', primo del circolo' : ''}${e.fin ? ', in finale ' + e.fin + '°' : ''}`); } }
+ else if (require.main === module) {
+diff --git a/sperimentale/trama/conta_scelte.py b/sperimentale/trama/conta_scelte.py
+index 6fcdb64..d5c0c2b 100644
+--- a/sperimentale/trama/conta_scelte.py
++++ b/sperimentale/trama/conta_scelte.py
+@@ -6,10 +6,19 @@ for f in sys.argv[1:]:
+     t = open(f, encoding="utf8").read(); att += len(re.findall(r"(?m)^@@@ \d", t)); E += [json.loads(x) for x in re.findall(r"(?m)^ESITO (\{.*\})$", t)]
+ st = sum(e["stagioni"] for e in E); C = collections.Counter(q[1][:-2] for e in E for q in e["scelte"]); per = [collections.Counter(q[0] for q in e["scelte"]) for e in E]
+ vuote = sum(not p[k] for e, p in zip(E, per) for k in range(1, e["stagioni"] + 1)); vf = collections.Counter(k for e, p in zip(E, per) for k in range(1, e["stagioni"] + 1) if not p[k])
+-tappe = collections.Counter((i, q[0], q[2]) for i, e in enumerate(E) for q in e["scelte"] if q[2] >= 0 and q[1][:-2] in ("nuo", "sf", "fio", "cmp")); K = [c for e in E for c in e["conti"]]; S = [c for c in K if c.get("ok") is not None]
++tappe = collections.Counter((i, q[0], q[2]) for i, e in enumerate(E) for q in e["scelte"] if q[2] >= 0 and q[1][:-2] in ("nuo", "sf", "fio", "cmp", "lam", "ben", "cen", "laf", "ivt", "riv")); K = [c for e in E for c in e["conti"] if c["id"] == "sf"]; S = [c for c in K if c.get("ok") is not None]
+ print(f"carriere {len(E)} su {att} cominciate, stagioni {st}, regate {sum(e['regate'] for e in E)}, finestre {sum(e['finestre'] for e in E)}, ricariche {sum(e['ricaricate'] for e in E)} (diverse {sum(len(e['ricarica_diversa']) for e in E)}), errori {sum(len(e['errori']) for e in E)}, bloccate {sum(len(e['bloccate']) for e in E)}")
+ print(f"C1 scelte a stagione {sum(C.values()) / max(1, st):.2f} {dict(C)}"); print(f"C2 stagioni senza scelte {vuote} su {st}, per anno {dict(sorted(vf.items()))}"); print(f"C3 proposte nella stessa tappa, al massimo {max(tappe.values(), default=0)} su {len(tappe)} tappe con una proposta")
+ print(f"C4 sfide proposte {len(K)}, corse {len(S)}, vinte {sum(c['ok'] for c in S)}; il Faro lo sa {sum(c['sa'] for c in S)}; Fiocco deciso {sum(c.get('off', 0) for c in S)}, chiesto {sum('fio' in c for c in S)}, tutti almeno una tappa dopo {all(c['q'] > c['j'] for c in S if c.get('off'))}; un altro ai migliori {sum(c.get('altro', 0) for c in S)} su {sum('altro' in c for c in S)}")
+ M = [m for e in E for m in e.get("migliori", {}).values()]; Q = [q for e in E for q in e.get("campo", []) if q[0] is not None]; dopo = [(min(q[2] for q in e["scelte"] if q[0] == a and q[1][:-2] == "fio"), min(q[2] for q in e["scelte"] if q[0] == a and q[1][:-2] == "sf")) for e in E for a in {q[0] for q in e["scelte"] if q[1][:-2] == "fio"}]
+ if M: print(f"P1 migliori {len(M)}, dopo la tappa {dict(collections.Counter(m[0] for m in M))}, tocca a te {sum(m[1] for m in M)}, va chi deve {sum(m[2] > 0 for m in M)} (un altro al posto tuo {sum(m[2] == 2 for m in M)}); P5 Fiocco dopo la sfida, in tappe {dict(collections.Counter(a - b for a, b in dopo))}; campo provato {len(Q)}, lato giusto {sum(a == b for a, b in Q)}")
+ print("C9 eccesso massimo " + str(max(e["eccesso"] for e in E)) + " px " + str([(e["eccesso"], e["eccesso_dove"][:70]) for e in E if e["eccesso"] > 0]))
++
++# 1.5.4, criteri R1-R5 di docs/PROPOSTA-STORIE-PEZZO-2.md
++L = [(e, {i: [c for c in e["conti"] if c["id"] == i] for i in ("la", "be", "ce")}) for e in E]; n = collections.Counter(i for _, x in L for i in x for _ in x[i])
++print(f"R1 storie uscite {dict(n)}, carriere con una doppia {sum(any(len(v) > 1 for v in x.values()) for _, x in L)}"); senza = sum(v for k, v in C.items() if k != "cmp"); print(f"R3 scelte a stagione senza il campo {senza / max(1, st):.2f}; R4 stagioni vuote {100 * vuote / max(1, st):.1f} su 100")
++D = [c for _, x in L for v in x.values() for c in v]; F = lambda i, f: sum(bool(f(c)) for c in D if c["id"] == i)
++print("R5 lamentele: sì " + str(F("la", lambda c: c.get("sc"))) + f", mantenute {F('la', lambda c: c.get('u') == 1)}, rotte {F('la', lambda c: c.get('u') == 0)}, tappa lasciata {F('la', lambda c: c.get('u') == -1)}; Fiocco deciso {F('la', lambda c: c.get('nome'))}, chiesto {F('la', lambda c: 'laf' in c)}; uno dei tuoi {F('la', lambda c: c.get('male'))}, ai migliori un altro {F('la', lambda c: c.get('altro'))}; se lo ricorda {F('la', lambda c: c.get('ric'))}, veto {F('la', lambda c: c.get('veto'))}")
++print("R5 beneficenza: corse " + str(F("be", lambda c: c.get("sc"))) + f", posti {dict(sorted(collections.Counter(c['r']['p'] for c in D if c.get('r')).items()))}, toccato qualcuno {F('be', lambda c: 't' in c.get('r', {}))}; invito deciso {F('be', lambda c: c.get('inv'))}, chiesto {F('be', lambda c: 'ivt' in c)}; brutta figura {F('be', lambda c: c.get('fig'))}, va un altro {F('be', lambda c: c.get('altro'))}, frasi dette {F('be', lambda c: c.get('detto'))}")
++print("R5 cena: sì " + str(F("ce", lambda c: c.get("sc"))) + f", davanti {F('ce', lambda c: c.get('u') == 1)}, dietro {F('ce', lambda c: c.get('u') == 0)}; rivincita decisa {F('ce', lambda c: c.get('riv'))}, chiesta {F('ce', lambda c: 'es' in c)}, vinta {F('ce', lambda c: c.get('es') and c['es']['ok'])}; lo dice in giro {F('ce', lambda c: c.get('voce'))}, detto {F('ce', lambda c: c.get('detto'))}")
++W = [(k, q[0]) for e in E for k in ("laf", "ivt", "riv") for q in e["scelte"] if q[1][:-2] == k for c in e["conti"] if c["id"] == {"laf": "la", "ivt": "be", "riv": "ce"}[k] and q[0] != c["s"] + 1]; print(f"R5 proposte arrivate in una stagione diversa da quella dopo: {len(W)} {W[:5]}")
+diff --git a/sperimentale/trama/gioca_vero.py b/sperimentale/trama/gioca_vero.py
+index 55b4645..b7e635f 100644
+--- a/sperimentale/trama/gioca_vero.py
++++ b/sperimentale/trama/gioca_vero.py
+@@ -20,7 +20,7 @@ CORRI = """liv => { const sv = __sv, dt = 1 / 60, me = R.boats[0]; let cap = 0;
+ ECC = "() => { const b = document.getElementById('torBody'), d = document.getElementById('torDlg'); return Math.max(b.scrollHeight - b.clientHeight, d.scrollHeight - d.clientHeight, b.scrollWidth - b.clientWidth, Math.ceil(d.getBoundingClientRect().height) - 650); }"
+ STATO = "() => ({ dlg: document.getElementById('torDlg').open, mode, testo: document.getElementById('torDlg').open ? document.getElementById('torBody').innerText : '', bot: [...document.querySelectorAll('#torBody button')].filter(b => !b.disabled && b.offsetParent).map(b => b.id), st: progress.stagione ? { fine: !!progress.stagione.fine, dia: progress.stagione.dia || 0, fatte: progress.stagione.tappe.filter(stFatta).length } : null, tor: !!progress.torneo, corsa: !!(R && R.phase !== 'done' && mode === 'race'), rTor: !document.getElementById('rTor').hidden && mode === 'race' })"
+ SALVA = "() => MEMORIA.getItem(STORE)"
+-SCELTE = [("nuoSi", "nuoNo"), ("sfSi", "sfNo"), ("fioSi", "fioNo"), ("cmpSi", "cmpNo"), ("migSi", "migNo"), ("invSi", "invNo")] # dalla 1.5.1 la sfida e la prova del Fiocco (js/conti.js), dalla 1.5.2 il campo (js/posti.js)
++SCELTE = [("nuoSi", "nuoNo"), ("sfSi", "sfNo"), ("fioSi", "fioNo"), ("cmpSi", "cmpNo"), ("lamSi", "lamNo"), ("benSi", "benNo"), ("cenSi", "cenNo"), ("lafSi", "lafNo"), ("ivtSi", "ivtNo"), ("rivSi", "rivNo"), ("migSi", "migNo"), ("invSi", "invNo")] # dalla 1.5.1 la sfida e la prova del Fiocco (js/conti.js), dalla 1.5.2 il campo (js/posti.js), dalla 1.5.4 le storie (js/storie.js)
+ MIG = "() => { const S = progress.stagione, m = migDi(), cl = stClassifica(S), n = S.tappe.filter(stFatta).length, att = [0, 1, 2].map(c => cl.find(x => nuoCir(x.id) === c).id), a = sfAltro(S); return [n, m.p[0] === '*' ? 1 : 0, JSON.stringify(m.p) === JSON.stringify(att) ? 1 : a && att[0] === '*' && m.p[0] !== '*' ? 2 : 0]; }"
+ esito = {"migliori": {}, "campo": [], "scelte": [], "ricaricate": 0, "ricarica_diversa": [], "eccesso": 0, "eccesso_dove": "", "bloccate": [], "regate": 0, "finestre": 0, "errori": [], "stagioni": 0}
+ def dice(*x): print(*x, flush=True)
+diff --git a/sperimentale/trama/revisione.js b/sperimentale/trama/revisione.js
+index 6e4e57a..ffb17b1 100644
+--- a/sperimentale/trama/revisione.js
++++ b/sperimentale/trama/revisione.js
+@@ -32,7 +32,7 @@ function misura(P, tipo) {
+   const aperti = P.reduce((z, p) => z + p.attesa.length, 0), poi = sg.filter(e => e.dopo).length, tac = ta.length; M.maiDetti = quota(aperti + tac, aperti + tac + poi); M.aperti = aperti; M.taciuti = tac;
+   M.frasi = quota(sg.filter(e => !e.fa).length, sg.length); const gr = sg.filter(GROSSI); M.grossiSubito = quota(gr.filter(e => !e.dopo).length, gr.length); M.nGrossi = gr.length; M.tardi = quota(poi, sg.length); M.conSeguito = quota(pr.filter(e => e.segni.length).length, pr.length);
+   const contr = new Set(), esempi = []; sS.forEach((L, k) => gruppi(L.filter(e => e.chi), e => e.chi).forEach(Q => { const t = Q.map(e => e.testo), sale = Q.findIndex(e => /è salito/.test(e.testo)); if (t.some(x => BUONE.test(x)) && t.some(x => CATTIVE.test(x)) || sale >= 0 && Q.some(e => !/salito/.test(e.testo) && e.m >= Q[sale].m)) { contr.add(Q[0].i); if (esempi.length < 6) esempi.push(k + ': ' + t.join(' | ')); } })); M.contr = quota(contr.size, P.length); M.esContr = esempi;
+-  let amici = 0; const AM = ['insieme', 'vairesta', 'parRivale']; P.forEach(p => { amici += p.log.some((e, i) => e.tipo === 'prop' && AM.includes(e.id) && p.log.slice(Math.max(0, i - 25), i).some(z => z.tipo === 'seguito' && z.chi === e.chiId && CATTIVE.test(z.testo) && z.c === e.c)); }); M.amicoDopo = quota(amici, P.length);
++  let amici = 0; const AM = ['insieme', 'vairesta', 'cena']; P.forEach(p => { amici += p.log.some((e, i) => e.tipo === 'prop' && AM.includes(e.id) && p.log.slice(Math.max(0, i - 25), i).some(z => z.tipo === 'seguito' && z.chi === e.chiId && CATTIVE.test(z.testo) && z.c === e.c)); }); M.amicoDopo = quota(amici, P.length);
+   const ins = P.map(p => new Set(p.log.filter(e => e.tipo === 'prop' && e.c === 0 && !FISSE.includes(e.id)).map(e => e.id))), J = []; for (let i = 0; i + 1 < ins.length; i++) { const u = new Set([...ins[i], ...ins[i + 1]]), k = [...ins[i]].filter(z => ins[i + 1].has(z)).length; if (u.size) J.push(k / u.size); } M.somiglia = med(J);
+   M.collegate = quota(pr.filter(e => ['inattesa', 'lasciata'].includes(e.id)).length, pr.length);
+   const ter = pr.filter(e => e.c === 2); M.viste = quota(ter.filter(e => e.gia && !FISSE.includes(e.id)).length, ter.filter(e => !FISSE.includes(e.id)).length); M.visteTutte = quota(ter.filter(e => e.gia).length, ter.length); M.nonTorna = sg.filter(e => e.male).length;
+diff --git a/tests/collaudo_avvenimenti.py b/tests/collaudo_avvenimenti.py
+index 2f98797..ea4cf4f 100644
+--- a/tests/collaudo_avvenimenti.py
++++ b/tests/collaudo_avvenimenti.py
+@@ -1,5 +1,5 @@
+ # L'elenco degli avvenimenti (voce 226, js/avvenimenti.js, 1.4.99; docs/PROPOSTA-MAPPA-AVVENIMENTI.md): il gioco e lo strumento leggono le stesse schede.
+-#   A1 (V1) nessuna scelta del gioco fuori dall'elenco, nei due versi: i bottoni delle scelte in nuovo.js, tappa.js e inverno.js sono quelli delle schede «gioco»; e in quei file nessuna probabilita' scritta a mano (restano vento, sorteggi alla pari e batterie)
++#   A1 (V1) nessuna scelta del gioco fuori dall'elenco, nei due versi: i bottoni delle scelte in nuovo.js, tappa.js, inverno.js, conti.js, posti.js e storie.js sono quelli delle schede «gioco»; e in quei file nessuna probabilita' scritta a mano (restano vento, sorteggi alla pari e batterie)
+ #   A2 (V2) stessa situazione e stessi sorteggi, il gioco e il motore dello strumento danno lo stesso esito e consumano gli stessi numeri: 1000 casi per il nuovo, 1000 per la sfida, 1000 per il campo, tutti gli esiti visti
+ #      Limite: se un numero cambia nell'elenco cambia per tutti e due, e qui resta verde; che i numeri siano quelli della versione di prima lo dice sperimentale/trama/confronto.py
+ #   A3 le storie d'inverno: chi c'entra e quali possono nascere, 1000 inverni contro la regola riscritta in Python
+@@ -30,10 +30,10 @@ with sync_playwright() as pw:
+     br = getattr(pw, BR).launch(); err = []; pg = br.new_context(viewport={"width": 1360, "height": 650}); pg.add_init_script(SEME); pg = pg.new_page(); pg.on("pageerror", lambda e: err.append(str(e)))
+     pg.goto((ROOT / "index.html").as_uri() + "?prova#collaudo"); pg.wait_for_timeout(200); pg.evaluate(PREP, 1)
+     if "A1" in QUALI:
+-        src = {f: re.sub(r"/\*.*?\*/", "", (ROOT / "js" / f"{f}.js").read_text(), flags=re.S) for f in ("nuovo", "tappa", "inverno", "diario", "conti", "posti")}; tutto = "\n".join(src.values())
++        src = {f: re.sub(r"/\*.*?\*/", "", (ROOT / "js" / f"{f}.js").read_text(), flags=re.S) for f in ("nuovo", "tappa", "inverno", "diario", "conti", "posti", "storie")}; tutto = "\n".join(src.values())
+         S = pg.evaluate("() => Object.entries(AVV.SCHEDE).map(([id, s]) => [id, s.stato, s.bot ? [...s.bot, ...(s.botSt || [])] : null, s.g || null, s.m])"); elenco = {b for s in S if s[1] == "gioco" for b in s[2] or []}
+         gioco = set(re.findall(r'\b(?:tpBot|b)\("(\w+)"', tutto)); chk(gioco == elenco and len(gioco) >= 11, f"A1 i {len(gioco)} bottoni delle scelte sono quelli dell'elenco" + (f"; solo nel gioco {sorted(gioco - elenco)}, solo nell'elenco {sorted(elenco - gioco)}" if gioco != elenco else ""))
+-        chk(all(s[2] and len(s[2]) == {'sfida': 6, 'campo': 4}.get(s[0], 2) for s in S if s[1] == "gioco") and not any(s[2] for s in S if s[1] != "gioco"), f"A1 schede «gioco»: {sum(s[1] == 'gioco' for s in S)}, ognuna coi suoi due bottoni; le altre {sum(s[1] != 'gioco' for s in S)} non ne hanno")
++        chk(all(s[2] and len(s[2]) == {'sfida': 6, 'campo': 4, 'beneficenza': 4, 'lamentele': 4, 'cena': 4}.get(s[0], 2) for s in S if s[1] == "gioco") and not any(s[2] for s in S if s[1] != "gioco"), f"A1 schede «gioco»: {sum(s[1] == 'gioco' for s in S)}, ognuna coi suoi due bottoni; le altre {sum(s[1] != 'gioco' for s in S)} non ne hanno")
+         storie = {int(x) for x in re.findall(r"(\d+): (?:r|\(\)) => \(\{ st:", src["inverno"])}; chk(storie == {s[3] for s in S if s[1] == "gioco" and s[4] == "i"} and len(storie) >= 2, f"A1 le storie d'inverno del gioco sono quelle dell'elenco: {sorted(storie)}")
+         # ogni sorteggio rimasto nei file delle scelte: vento, verso e scelte alla pari
+         tiri = re.findall(r".{0,11}Math\.random\(\)[^;,})]{0,30}", tutto); a_mano = [x for x in tiri if not re.search(r"Math\.floor\(Math\.random\(\) \* |Math\.random\(\) < 0\.5 \? (10 : 12|1 : -1)|rnataSorte\(", x)]
+diff --git a/tests/collaudo_conti.py b/tests/collaudo_conti.py
+index 8c18242..ad9e323 100644
+--- a/tests/collaudo_conti.py
++++ b/tests/collaudo_conti.py
+@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.5.0"; BR = os.envi
+ if set(QUALI) - set(TUTTE): sys.exit("prove che non esistono: " + " ".join(sorted(set(QUALI) - set(TUTTE))))
+ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
++SEME += " addEventListener('DOMContentLoaded', () => { if (typeof AVV !== 'undefined') AVV.riempie = () => false; });" # 1.5.4: qui le storie della lista (js/storie.js) restano spente: prenderebbero i posti vuoti; le prova collaudo_storie.py
+ bad = []
+ def chk(ok, m):
+     print(("OK   " if ok else "FALLITO ") + m, flush=True)
+diff --git a/tests/collaudo_fine_regata.py b/tests/collaudo_fine_regata.py
+index 3b77b82..84e960e 100644
+--- a/tests/collaudo_fine_regata.py
++++ b/tests/collaudo_fine_regata.py
+@@ -26,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = os.environ.get("RIF",
+ QUALI = [a for a in sys.argv[1:] if re.fullmatch("F[1-5]", a)] or ["F1", "F2", "F3", "F4", "F5"]
+ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
++SEME += " addEventListener('DOMContentLoaded', () => { if (typeof AVV !== 'undefined') AVV.riempie = () => false; });" # 1.5.4: qui le storie della lista (js/storie.js) restano spente: prenderebbero i posti vuoti; le prova collaudo_storie.py
+ bad = []
+ def chk(ok, m):
+     print(("OK      " if ok else "FALLITO ") + m, flush=True)
+diff --git a/tests/collaudo_inverno.py b/tests/collaudo_inverno.py
+index bc100f4..51b8b41 100644
+--- a/tests/collaudo_inverno.py
++++ b/tests/collaudo_inverno.py
+@@ -13,6 +13,7 @@ BR = os.environ.get("BROWSER", "chromium"); STAG = int(os.environ.get("STAG", 90
+ QUALI = sys.argv[1:] or ["K2", "K3", "K5", "K6", "K7", "K8", "K9", "G", "G2", "C"]
+ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
++SEME += " addEventListener('DOMContentLoaded', () => { if (typeof AVV !== 'undefined') AVV.riempie = () => false; });" # 1.5.4: qui le storie della lista (js/storie.js) restano spente: prenderebbero i posti vuoti; le prova collaudo_storie.py
+ bad = []
+ def chk(ok, m):
+     print(("OK   " if ok else "FALLITO ") + m, flush=True)
+@@ -118,7 +119,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
+                 if len(inv) != a + 1: fatti = False
+                 if q:
+                     ramo, t = esito(q, F); vedi(ramo, t, box.pop(0) if box else None)
+-                puo3 = bool(F["c"]) and u != 3; puo15 = F["f"] in (2, 3) and u != 15
++                puo3 = bool(F["c"]) and not any(x["st"] == 3 for x in inv[:-1]); # 1.5.4: una volta per carriera
++                puo15 = F["f"] in (2, 3) and u != 15
+                 if not puo3 and not puo15:
+                     c = f"{F['pos']}° nel circuito"; t = c + f": fuori dalla finale. L'ha vinta {F['v']}." if F["f"] is None else c + f", poi hai lasciato la finale. L'ha vinta {F['v']}." if F["f"] == "z" else c + ", poi hai vinto la finale." if F["f"] == 1 else c + f", {F['f']}° in finale. Ha vinto {F['v']}."
+                     vedi("nessuna storia, " + ("fuori" if F["f"] is None else "lasciata" if F["f"] == "z" else "vinta" if F["f"] == 1 else "in finale"), [t], box); q = None; u = 0; fatti &= r["st"] == 0 and not pg.is_disabled("#stInizia")
+diff --git a/tests/collaudo_nuovo.py b/tests/collaudo_nuovo.py
+index dac5582..896926b 100644
+--- a/tests/collaudo_nuovo.py
++++ b/tests/collaudo_nuovo.py
+@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.4.96"; BR = os.env
+ QUALI = sys.argv[1:] or [f"U{i}" for i in range(1, 12)]
+ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
++SEME += " addEventListener('DOMContentLoaded', () => { if (typeof AVV !== 'undefined') AVV.riempie = () => false; });" # 1.5.4: qui le storie della lista (js/storie.js) restano spente: prenderebbero i posti vuoti; le prova collaudo_storie.py
+ bad = []
+ def chk(ok, m):
+     print(("OK   " if ok else "FALLITO ") + m, flush=True)
+diff --git a/tests/collaudo_posti.py b/tests/collaudo_posti.py
+index 6e6380d..b585c77 100644
+--- a/tests/collaudo_posti.py
++++ b/tests/collaudo_posti.py
+@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.5.1"; BR = os.envi
+ if set(QUALI) - set(TUTTE): sys.exit("prove che non esistono: " + " ".join(sorted(set(QUALI) - set(TUTTE))))
+ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
+   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
++SEME += " addEventListener('DOMContentLoaded', () => { if (typeof AVV !== 'undefined') AVV.riempie = () => false; });" # 1.5.4: qui le storie della lista (js/storie.js) restano spente: prenderebbero i posti vuoti; le prova collaudo_storie.py
+ bad = []
+ def chk(ok, m):
+     print(("OK   " if ok else "FALLITO ") + m, flush=True)
+diff --git a/tests/controllo_nomi.js b/tests/controllo_nomi.js
+index f96cf0b..6a7b138 100644
+--- a/tests/controllo_nomi.js
++++ b/tests/controllo_nomi.js
+@@ -25,6 +25,10 @@ const tutti = [...html.matchAll(/<script src="(js\/[^"]+)"><\/script>/g)].map(m
+ if (tutti.length < 10) { console.log("file js trovati in index.html: " + tutti.length + " (meno di 10: il controllo non sta guardando il gioco)"); process.exit(2); }
+ const files = tutti.filter(f => f !== "js/suoni-dati.js"); // solo dati base64, per B e C
+ 
++// D. (30 dicembre 2026) la stessa funzione definita in due file: l'ultima caricata prende il posto dell'altra senza nessun errore (stoFrase, 1.5.4 in prova)
++const def = new Map(); tutti.forEach(f => { for (const m of fs.readFileSync(path.join(RADICE, f), "utf8").matchAll(/^  (?:async )?function (\w+)/gm)) def.set(m[1], [...(def.get(m[1]) || []), f]); });
++const errD = [...def].filter(x => x[1].length > 1).map(x => x[0] + ": " + x[1].join(", ")); if (def.size < 300) errD.push("funzioni trovate solo " + def.size + ": il controllo non sta guardando il gioco");
++
+ // A. nomi inesistenti
+ const prog = ts.createProgram(tutti.map(f => path.join(RADICE, f)), { allowJs: true, checkJs: true, noEmit: true, target: ts.ScriptTarget.ES2020, lib: ["lib.es2020.d.ts", "lib.dom.d.ts"], skipLibCheck: true });
+ const errA = ts.getPreEmitDiagnostics(prog).filter(d => d.code === 2304 || d.code === 2552).map(d => {
+@@ -74,5 +78,6 @@ const parte = (t, l) => { console.log(t + ": " + l.length); for (const r of l) c
+ parte("A. nomi di variabili o funzioni inesistenti", errA);
+ parte("B. proprietà lette e mai scritte", errB);
+ parte("C. proprietà scritte e mai lette (gioco e collaudi)", errC);
+-const n = errA.length + errB.length + errC.length;
++parte("D. funzioni definite in due file (su " + def.size + ")", errD);
++const n = errA.length + errB.length + errC.length + errD.length;
+ console.log("ESITO: " + (n ? "FALLITO" : "OK")); process.exit(n ? 1 : 0);
+diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
+index 0d593b8..261bea3 100755
+--- a/tests/lancia_tutti.sh
++++ b/tests/lancia_tutti.sh
+@@ -237,6 +237,7 @@ TESTS=(
+     "collaudo_usura.py (la barca che si consuma, voce 224, 1.5.0)|py|chiaro|1||collaudo_usura.py"
+     "collaudo_conti.py (i conti aperti e la sfida nella stagione, voce 224, 1.5.1)|py|chiaro|1||collaudo_conti.py"
+     "collaudo_posti.py (un posto per tappa, il campo da provare, i migliori dopo la terza, voce 224, 1.5.2)|py|chiaro|1||collaudo_posti.py"
++    "collaudo_storie.py (le lamentele, la beneficenza e la cena, voce 224, 1.5.4)|py|chiaro|1||collaudo_storie.py"
+     "collaudo_avvenimenti.py (l'elenco delle scelte letto da gioco e strumento, voce 226, 1.4.99)|py|chiaro|1||collaudo_avvenimenti.py"
+     "collaudo_diario.py (il diario della carriera, voce 141, 1.4.90)|py|chiaro|1||collaudo_diario.py"
+     "collaudo_avanti.py (i rivali guardano avanti, 1.4.68)|py|chiaro|1||collaudo_avanti.py"
+diff --git a/js/storie.js b/js/storie.js
+new file mode 100644
+index 0000000..07b18a8
+--- /dev/null
++++ b/js/storie.js
+@@ -0,0 +1,138 @@
++// Scuola di vela, storie.js — Le storie della lista: le lamentele, la beneficenza, la cena (voce 224, docs/PROPOSTA-STORIE-PEZZO-2.md): solo nella stagione della versione di prova.
++  // ======================================================================
++  // LE STORIE
++  // ======================================================================
++  /* 1.5.4, testi approvati da Ale (30 dicembre 2026). Una lista che si consuma: ogni storia esce una volta per carriera, che si dica si' o no, prima della regata 1 della tappa 2, 3 o 4, se il posto e' libero (js/posti.js). Quello che ne viene arriva quasi
++     sempre la stagione dopo: una proposta occupa il posto, una frase no. Ogni caso si sorteggia una volta e si salva subito; le probabilita' stanno in js/avvenimenti.js. Righe in progress.diario.conti, s e j: stagione del diario e tappa (da 0) in cui nasce,
++     sc: 1 si' / 0 no (manca = da chiedere):
++     { id: "la", chi, c: il suo circolo, t: tappa del contatto, u: 1 nessun contatto per colpa tua / 0 toccato / -1 tappa lasciata, nome: 1 l'anno dopo un Fiocco da provare, laf: { p, x } o 0 rifiutato, male: 1 uno dei tuoi l'ha presa male,
++       altro: 1 ai migliori va un altro (deciso nella stagione as), ric: 1 se lo ricorda, veto: 1 ha fatto saltare un'offerta }
++     { id: "be", av: i tre rivali, r: { p: posto su 4, t: chi hai toccato per colpa tua }, inv: 1 l'anno dopo un invito, ivt: { p, x } o 0 rifiutato, fig: 1 brutta figura, altro: 1 l'invito va a chi }
++     { id: "ce", chi, u: 1 gli sei arrivato davanti / 0 no, riv: 1 l'anno dopo la rivincita, es: { ok, d } o 0 rifiutata, voce: 1 lo dice in giro }
++     detto: 1 la frase l'hai letta. Semplificazioni: una regata lasciata dal menu si rifa' da capo, come la sfida; chi promette e poi lascia la tappa senza aver toccato nessuno non ci guadagna e non ci perde (u: -1), ma le scuse le ha fatte e uno dei suoi puo' prenderla male;
++     una stagione lasciata a meta' conta come quattro tappe per il circolo che ce l'ha con te */
++  const lisDi = id => contiDi().find(c => c.id === id) || null;
++  const lisOra = S => S.dia || diaDati().st + 1; /* la stagione prende il numero alla prima regata */
++  const lisChiuso = (cir, S, j) => { const c = lisDi("la"); return !!c && c.u === 0 && c.c === cir && (lisOra(S) - c.s) * ST_N + j - c.j <= ST_N; }; /* gli hai promesso e l'hai toccato: per quattro tappe il suo circolo non sfida e non offre */
++  const lisSospesa = nome => contiDi().some(c => c.chi === nome && (c.id === "la" && c.nome && c.laf === undefined || c.id === "ce" && c.riv && c.es === undefined));
++  // ---- quando arrivano: da posDecidi (js/posti.js) ----
++  function lisVeto(S, j){ /* la regata col Fiocco dopo una sfida, se c'e' di mezzo una lamentela */
++    const f = sfDi(S), c = lisDi("la"); if (!f || !f.off || f.fio !== undefined) return;
++    if (lisChiuso(f.c, S, j)) f.off = 0; else if (c && c.ric && !c.veto && f.c === c.c && j >= f.q){ f.off = 0; c.veto = 1; }
++  }
++  const lisDopo = S => contiDi().filter(c => c.s < lisOra(S)).map(c => c.id === "la" && c.nome && c.laf === undefined ? "laf" : c.id === "be" && c.inv && c.ivt === undefined ? "ivt"
++    : c.id === "ce" && c.riv && c.es === undefined && S.tappe[0].bat.flat().includes(c.chi) ? "riv" : "").filter(k => k); /* le proposte che aspettano dall'anno prima */
++  function lisNasce(T, S){ /* una storia nuova, o "" */
++    const D = diaDati(), j = T.st, qui = T.av.map(a => a.nome), base = id => ({ id, s: lisOra(S), j }), L = [];
++    if (!j) return "";
++    const tocchi = lisDi("la") ? [] : D.r.filter(x => x.s === S.dia && typeof x.t === "number").flatMap(x => (x.c || []).filter(c => colpe(c[1]) && nuoCir(c[0]) && qui.includes(c[0])).map(c => [c[0], x.t]));
++    if (tocchi.length){ const [chi, t] = tocchi[tocchi.length - 1]; L.push(Object.assign(base("la"), { chi, c: nuoCir(chi), t })); } /* passa davanti: puo' nascere solo dopo un contatto, e solo se corre con te */
++    else {
++      if (!lisDi("be")){ const f = S.tappe[0].bat.flat().filter(n => n !== "*"), av = [0, 1, 2].map(() => f.splice(Math.floor(Math.random() * f.length), 1)[0]); L.push(Object.assign(base("be"), { av })); }
++      if (!lisDi("ce")){ const cl = stClassifica(S), io = cl.find(x => x.id === "*").tot; L.push(Object.assign(base("ce"), { chi: cl.filter(x => qui.includes(x.id)).sort((a, b) => Math.abs(a.tot - io) - Math.abs(b.tot - io))[0].id })); }
++    }
++    if (!L.length || !AVV.riempie()) return "";
++    const c = L[Math.floor(Math.random() * L.length)]; (D.conti = D.conti || []).push(c); return c.id;
++  }
++  function lisFrase(T, S){ /* la frase di questa tappa: una sola, e non insieme a quella di Lunardi */
++    if (nuoRiga(T)) return ""; const ora = lisOra(S);
++    const c = contiDi().find(c => !c.detto && (c.id === "la" ? c.veto : c.id === "be" ? c.s < ora && (c.fig || c.altro) : c.id === "ce" && c.voce && (c.s < ora || c.j < T.st)));
++    if (!c) return ""; c.detto = 1; return c.id;
++  }
++  // ---- cosa ne viene ----
++  function lisTappa(S, j, T){ /* da stChiudiTappa; T manca se hai lasciato la tappa */
++    const mia = c => c && c.s === S.dia && c.j === j && c.sc && c.u === undefined, la = lisDi("la"), ce = lisDi("ce");
++    if (mia(la)){
++      const tocco = diaDati().r.some(x => x.s === S.dia && x.t === j && (x.c || []).some(c => c[0] === la.chi && colpe(c[1])));
++      la.u = tocco ? 0 : T ? 1 : -1; if (la.u > 0) la.nome = AVV.tira("lamentele", "siOk", "nome") ? 1 : 0;
++      la.male = AVV.tira("lamentele", la.u > 0 ? "siOk" : "siKo", "male") ? 1 : 0;
++    }
++    if (mia(ce)){ const o = stOrdine(S, S.tappe[j]); ce.u = o.indexOf("*") < o.indexOf(ce.chi) ? 1 : 0; ce.riv = AVV.tira("cena", ce.u ? "siOk" : "siKo", "rivincita") ? 1 : 0; }
++  }
++  function lisMigliori(S, cl, m){ /* da migChiudi, dopo sfMigliori: sei il primo del Faro, ma c'e' chi non ha digerito le scuse; solo i primi migliori dopo quella stagione */
++    const c = lisDi("la"); if (!c || !c.male || c.altro !== undefined || S.dia <= c.s) return; if (m.p[0] !== "*"){ c.altro = 0; return; }
++    const x = cl.find(x => x.id !== "*" && nuoCir(x.id) === 0); c.altro = x && AVV.tira("lamentele", c.u > 0 ? "siOk" : "siKo", "altro") ? 1 : 0; c.as = S.dia; if (c.altro) m.p[0] = x.id;
++  }
++  const lisAltro = S => { const c = lisDi("la"); return c && c.altro && c.as === S.dia ? c : null; };
++  // ---- le regate ----
++  const lisAv = nome => { const S = progress.stagione; return { nome, liv: S.liv, ai: aiTratti(S.liv, rivaleTr(nome)), char: rivaleCar(nome) }; };
++  const lisVento = () => ({ tri: false, giri: false, wind: Math.floor(Math.random() * 8) * 45, tws: 10 });
++  function ivtNomi(S){ /* i piu' forti di altri circoli: il migliore del Molo Lungo, il migliore di Punta Serena e tre campioni di circoli che corrono altrove, come alla regata dei migliori */
++    const flotta = S.tappe[0].bat.flat(), forte = L => L.reduce((a, n) => stForza(n) > stForza(a) ? n : a), altri = RIVALI_ZONALE.map(r => r[0]).filter(n => n !== NUO);
++    return [...[1, 2].map(c => forte(flotta.filter(n => n !== "*" && nuoCir(n) === c))), ...[0, 1, 2].map(k => forte(altri.filter((n, i) => i % 3 === k && !flotta.includes(n))))];
++  }
++  const LIS_TIT = { benS: "La beneficenza", ivtS: "La regata a inviti", lafS: "Una regata col Fiocco", rivS: "La rivincita" };
++  function lisCorri(k){
++    const S = progress.stagione; if (k === "laf"){ fioCorri("lafS"); return; }
++    if (k === "be") contoCorri("benS", lisDi("be").av.map(lisAv), { regate: [Object.assign(lisVento(), { giri: true })] });
++    else if (k === "ivt") contoCorri("ivtS", ivtNomi(S).map(lisAv), { lungo: true, regate: [lisVento()] });
++    else contoCorri("rivS", [lisAv(lisDi("ce").chi)], { regate: [Object.assign(lisVento(), { giri: true })] });
++  }
++  const lisRc = T => Object.assign(tpRc(Object.assign({}, T, { tp: T.tp === "rivS" ? "sf" : "fio" })), { tp: T.tp, title: LIS_TIT[T.tp] }, T.tp === "benS" ? { up: TP_UP } : {});
++  function lisArrivo(){ /* da contoArrivo */
++    const k = tor.tp, me = R.boats[0];
++    if (k === "rivS"){
++      const c = lisDi("ce"), e = tpSfida(); if (c && c.riv && c.es === undefined){ c.es = { ok: e.ok, d: e.d }; saveProgress(); }
++      tpScrivi(e.testo + " " + (e.ok ? "Ha pagato " + R.boats[1].name + ", per tutti. Ha chiesto lo sconto." : "Hai pagato per tutti. Hanno preso anche il dolce.")); return;
++    }
++    const x = tpRis(), p = 1 + torPunti(x.ris).filter((p, i) => i && p < x.pt).length;
++    if (k === "benS"){
++      const c = lisDi("be"), n = R.boats.length, posto = x.posto || n, t = R.boats.slice(1).find(b => (b.toccate || "").includes("t"));
++      if (c && c.sc === undefined){ c.sc = 1; c.r = Object.assign({ p: posto }, t ? { t: t.name } : {}); const bene = posto < n && !t; c[bene ? "inv" : "fig"] = AVV.tira("beneficenza", bene ? "siOk" : "siKo", bene ? "invito" : "figura", { vinta: posto === 1 }) ? 1 : 0; saveProgress(); }
++      tpScrivi(me.dsq ? "Squalificato: non hai fatto i giri di penalità." : x.posto ? posto + "° su " + n + "." : "Non sei arrivato in tempo."); return;
++    }
++    const c = lisDi(k === "lafS" ? "la" : "be"), campo = k === "lafS" ? "laf" : "ivt"; let testo = x.testo;
++    if (c && c[k === "lafS" ? "nome" : "inv"] && c[campo] === undefined){
++      c[campo] = { p, x: x.posto ? 0 : 1 };
++      if (k === "ivtS" && x.posto){ if (p !== x.posto) testo += " Con le penalità sei " + p + "°."; const o = bacCoppa("inv", p); if (o){ bac().ultima = oggi(); testo += " Nuovo in bacheca: " + o + "."; } }
++      saveProgress();
++    }
++    tpScrivi(testo);
++  }
++  // ---- le finestre ----
++  const LIS_CAMPO = { la: ["la", "sc"], be: ["be", "sc"], ce: ["ce", "sc"], laf: ["la", "laf"], ivt: ["be", "ivt"], riv: ["ce", "es"] }; /* chi ha il posto: la riga, e il campo dove sta la risposta */
++  const lisAperta = T => { const po = posDi(T), q = po && !T.ris.length && LIS_CAMPO[po.k], c = q && lisDi(q[0]); return c && c[q[1]] === undefined ? po.k : ""; };
++  function lisNo(k){ /* la risposta e' no */
++    const [id, campo] = LIS_CAMPO[k], c = lisDi(id); if (c[campo] !== undefined) return; c[campo] = 0;
++    if (k === "la") c.ric = AVV.tira("lamentele", "no", "ricorda") ? 1 : 0;
++    if (k === "ce") c.voce = AVV.tira("cena", "no", "voce") ? 1 : 0;
++    if (k === "be"){ c.altro = AVV.tira("beneficenza", "no", "altro") ? 1 : 0; c.chi = c.av[Math.floor(Math.random() * 3)]; }
++    saveProgress();
++  }
++  function lisTesto(k, T){ /* [umore, testo, si', no, riga sotto] */
++    const S = progress.stagione, c = lisDi(LIS_CAMPO[k][0]), tappa = "Tappa " + (T.st + 1) + ".";
++    if (k === "la") return ["serio", c.chi + " " + cirCon(c.c, "di") + " si lamenta di te: vi siete toccati alla tappa " + (c.t + 1) + ", e la colpa era tua. Vai a parlarci?", tpBot("lamSi", "Ci vado", "Prima della partenza."), tpBot("lamNo", "Lascio stare", "Si corre e basta.")];
++    if (k === "be") return ["serio", "Domenica c'è una regata di beneficenza. Quattro barche, un giro, e mezzo paese sul molo a guardare. Per la classifica non conta. Vai?", tpBot("benSi", "Ci vado", "Regata corta, quattro barche."), tpBot("benNo", "Passo", "Si va alla tappa.")];
++    if (k === "ce") return ["serio", c.chi + ": «Chi arriva dietro in questa tappa paga la cena. Ci stai?»", tpBot("cenSi", "Ci sto", "Conta la classifica della tappa."), tpBot("cenNo", "No, grazie", "Si corre e basta.")];
++    if (k === "laf") return ["contento", c.chi + " ha fatto il tuo nome " + cirCon(c.c, "a") + ". Ti fanno provare il loro Fiocco, in una regata.", tpBot("lafSi", "Lo provo", "Una regata, sei barche col Fiocco."), tpBot("lafNo", "No, corro la tappa", tappa)];
++    if (k === "ivt") return ["contento", "Alla beneficenza qualcuno ti ha guardato bene. C'è una regata a inviti: sei barche, i più forti di altri circoli. Una è per te.", tpBot("ivtSi", "Ci vado", "Una regata, con una coppa."), tpBot("ivtNo", "No, corro la tappa", tappa), "Con te: " + ivtNomi(S).join(", ") + "."];
++    return ["serio", c.u ? c.chi + " vuole la rivincita, voi due soli. Chi perde paga la cena a tutto il circolo." : c.chi + " racconta ancora di quella cena. E ha di nuovo fame.", tpBot("rivSi", "Ci sto", "Inseguimento, due barche."), tpBot("rivNo", "No, corro la tappa", tappa)];
++  }
++  function lisMostra(T, nota){ /* al posto della finestra della tappa, finche' non hai risposto (e corso, se c'e' da correre) */
++    const k = lisAperta(T), [umore, testo, si, no, sotto] = lisTesto(k, T);
++    $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">Tappa ${T.st + 1} di ${ST_N}</h2><span>circolo ${TP_CIR[0]}</span></div>
++      ${nota ? `<p class="manca">${nota}</p>` : ""}${ivnVolto(umore, [testo], tpDue(si, no))}${sotto ? `<p class="tor-leg">${sotto}</p>` : ""}
++      <div class="row"><button id="lisChiudi">Chiudi</button></div>`;
++    const [bSi, bNo] = document.querySelectorAll("#invBox .inv-due button"); /* nell'ordine in cui sono scritti */
++    bSi.onclick = () => { if (k !== "la" && k !== "ce"){ lisCorri(k); return; } const c = lisDi(k); if (c.sc === undefined){ c.sc = 1; saveProgress(); } torMostra(nota); };
++    bNo.onclick = () => { lisNo(k); torMostra(nota); };
++    $("lisChiudi").onclick = () => { $("torDlg").close(); if (mode !== "menu") showMenu(); };
++    releaseKeys(); if (!$("torDlg").open) $("torDlg").showModal();
++  }
++  function lisRighe(T){ /* nella finestra della tappa, prima della regata 1: la risposta alle tue scuse, o la frase di questa tappa */
++    const S = progress.stagione, po = posDi(T), la = lisDi("la"), c = po && po.fr && lisDi(po.fr); if (!po) return [];
++    const L = la && la.sc && la.s === S.dia && la.j === T.st ? [la.chi + ": «Va bene, è chiusa. Però in questa tappa stammi lontano.»"] : [];
++    if (!c) return L;
++    return [...L, c.id === "la" ? cirCon(c.c, "") + " cercava qualcuno per una regata col Fiocco. " + c.chi + " ha detto: chiunque, ma non te."
++      : c.id === "ce" ? c.chi + " dice in giro che non te la sei sentita."
++      : c.altro ? "Alla regata a inviti va " + c.chi + ". Alla beneficenza c'era."
++      : "C'era una regata a inviti, e il posto era quasi tuo. Poi uno ha chiesto: ma non è chi " + (c.r.t ? "alla beneficenza prese in pieno " + c.r.t : "arrivò ultimo alla beneficenza") + "? Maledetto quel giorno."];
++  }
++  const lisSopra = T => { const L = [nuoRiga(T), ...lisRighe(T)].filter(x => x); return L.length ? ivnVolto("serio", L) : ""; };
++  function lisDetta(S, j){ /* com'e' finita la storia della tappa j, "" se non ce n'era */
++    const x = S && diaSi() && S.corta && [lisDi("la"), lisDi("ce")].find(c => c && c.sc && c.s === S.dia && c.j === j); if (!x) return "";
++    return x.id === "la" ? (x.u === 0 ? x.chi + ": «Ti avevo chiesto una cosa sola.»" : "") : x.u ? "La cena la paga " + x.chi + "." : "Stasera paghi tu.";
++  }
++  function lisFine(T){ /* nella finestra della tappa finita; dopo «Ritirati dalla tappa» la frase esce nel «Circuito» (torRit) */
++    const t = T.fine ? lisDetta(progress.stagione, T.st) : ""; return t ? `<p class="st-p" id="lisFine" style="margin-top:-6px"><b>${t}</b></p>` : ""; /* senza il volto: con la nota e quattro premi in bacheca usciva di 51 px */
++  }
+diff --git a/tests/collaudo_storie.py b/tests/collaudo_storie.py
+new file mode 100644
+index 0000000..ca84192
+--- /dev/null
++++ b/tests/collaudo_storie.py
+@@ -0,0 +1,208 @@
++# Le storie della lista: le lamentele, la beneficenza, la cena (voce 224, js/storie.js, 1.5.4; docs/PROPOSTA-STORIE-PEZZO-2.md): solo ?prova in carriera, stagione corta.
++#   S1 (R1, R2, R5) 2000 carriere da 4 stagioni scritte a mano, risposte a caso: ogni storia al massimo una volta, mai nella tappa 1, una proposta per tappa; le lamentele solo dopo un contatto per colpa tua con uno di un altro circolo che corre con te;
++#      le conseguenze la stagione dopo e mai perse; le frasi una volta; chi ce l'ha con te per quattro tappe non sfida e non offre; ogni quota entro 4 errori standard da quella dell'elenco
++#   S2 i pulsanti veri: ogni storia, si' e no, regate corse fino in fondo o lasciate dal menu; ogni finestra chiusa e ricaricata torna uguale; il testo di ogni frase
++#   S3 (R7) salvataggi veri della 1.5.3 a 0-8 regate: si finiscono la stagione e quella dopo, 0 errori
++#   S4 (R9) finestre a 1360x650, 300 casi a caso coi nomi piu' lunghi e le righe in piu': 0 px
++# Le quote qui sotto sono riscritte a mano: se cambiano nell'elenco (js/avvenimenti.js) questo collaudo lo dice.
++# Uso: python tests/collaudo_storie.py [S1 ... S4]   (BROWSER=firefox)
++import collections, json, math, os, pathlib, subprocess, sys, tempfile
++from playwright.sync_api import sync_playwright
++ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.5.3"; BR = os.environ.get("BROWSER", "chromium"); TUTTE = ["S1", "S2", "S3", "S4"]; QUALI = sys.argv[1:] or TUTTE
++if set(QUALI) - set(TUTTE): sys.exit("prove che non esistono: " + " ".join(sorted(set(QUALI) - set(TUTTE))))
++SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
++  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
++bad = []
++def chk(ok, m):
++    print(("OK   " if ok else "FALLITO ") + m, flush=True)
++    if not ok: bad.append(m)
++PREP = """s => { __seed(s); setModo('carriera'); MEMORIA.setItem(LIV_KEY, 'deriva'); livello = 'deriva'; __sv.fast(0);
++  progress = { done: {}, best: {}, clean: {}, exam: { superato: true, voto: 17, n: 20 }, brevetto: { data: '2026-12-01', nome: 'P' }, dvBenvenuto: '2026-12-01' }; tor = null; torBozza = null; stBozza = null; saveProgress(); showMenu(); }"""
++STAG = "s => { __seed(s); progress.stagione = ivnStagione(); progress.diario.nuo = { sc: 0, es: 'resta', vista: -1 }; stBozza = null; tor = null; torBozza = null; delete progress.torneo; saveProgress(); }"
++REG = """([p, tocca]) => { if (tor && tor.fine) tor = null; if (!tor) tor = progress.torneo = torNuovo(progress.stagione); const f = tor.av.map((a, i) => i + 1), x = []; f.splice(p - 1, 0, 0); f.forEach((i, k) => { x[i] = { fin: 500 + k, pp: 0 }; });
++  if (tocca) x[1 + tor.av.findIndex(a => a.nome === tocca)].c = 't'; torRegistra(x); }"""
++TXT = "() => document.getElementById('torBody').innerText"; APRI = "() => { __sv.torApri(); }"; SALVO = "() => MEMORIA.getItem(STORE)"
++ECC = "() => { const b = document.getElementById('torBody'), d = document.getElementById('torDlg'); return Math.max(b.scrollHeight - b.clientHeight, d.scrollHeight - d.clientHeight, b.scrollWidth - b.clientWidth, Math.ceil(d.getBoundingClientRect().height) - 650); }"
++# una carriera scritta a mano: si passa da posDecidi e sfDecidi come fa la finestra, le regate sono risultati a caso
++CARRIERE = """([da, N]) => { const out = []; for (let c = 0; c < N; c++){ __seed(da + c); progress = { done: {}, best: {}, clean: {}, exam: { superato: true, voto: 17, n: 20 }, brevetto: { data: '2026-12-01', nome: 'P' }, dvBenvenuto: '2026-12-01' }; tor = torBozza = stBozza = null;
++  const o = { tappe: [], mig: [] }, dadi = () => Math.random();
++  for (let a = 0; a < 4; a++){ delete progress.finaleSp; delete progress.finale; const S = progress.stagione = ivnStagione(); if (!a) progress.diario.nuo = { sc: 0 };
++    for (let j = 0; j < 4; j++){ const T = tor = torNuovo(S); posDecidi(T); progress.torneo = T; const po = S.tappe[j].po, x = { a: a + 1, j, k: po.k, fr: po.fr || '', prop: 0, av: T.av.map(q => q.nome) }; o.tappe.push(x);
++      const v = lisVeloce(T); if (v){ x.prop++; x.sc = v[1]; x.id = v[0]; } nuoVista(T); const f = fioAperto(T); if (f){ x.prop++; f.fio = 0; x.fioC = f.c; }
++      for (let k = 0; k < 2; k++){ const r = [0, ...T.av].map(() => ({ fin: Math.round(5000 + 1000 * dadi()) / 10, pp: 0 })); if (dadi() < 0.3) r[1 + Math.floor(dadi() * 5)].c = dadi() < 0.8 ? 't' : 's'; x['c' + k] = T.av.filter((q, i) => (r[i + 1].c || '').includes('t')).map(q => q.nome); torRegistra(r); if (!k && dadi() < 0.08){ x.via = 1; x.c1 = []; diaLascia(T); delete progress.torneo; tor = null; stChiudiTappa(null); if (sfDi(S)) x.off = sfDi(S).off; break; }
++        if (!k){ sfDecidi(T); const s = sfAperta(T); if (s){ x.prop++; x.sf = s.c; Object.assign(s, { sc: 1, ok: 1, d: 12, sa: 0 }); } if (posAperto(T)){ x.prop++; po.sc = 0; } } }
++      if (S.mig && S.mig.da){ S.mig.da = 0; o.mig.push([a + 1, S.mig.p[0], stClassifica(S).find(q => nuoCir(q.id) === 0).id]); } x.off = (sfDi(S) || {}).off; }
++    tor = null; }
++  o.conti = progress.diario.conti || []; out.push(o); } return out; }"""
++VELOCE = """window.lisVeloce = T => { const k = lisAperta(T); if (!k) return null; const si = Math.random() < 0.6 ? 1 : 0; if (!si){ lisNo(k); return [k, 0]; } const c = lisDi(LIS_CAMPO[k][0]);
++  if (k === 'la' || k === 'ce'){ c.sc = 1; saveProgress(); } else if (k === 'laf') c.laf = { p: 1, x: 0 }; else if (k === 'ivt') c.ivt = { p: 1, x: 0 }; else if (k === 'riv') c.es = { ok: 1, d: 3 };
++  else { const p = 1 + Math.floor(Math.random() * 4), t = Math.random() < 0.2; tor = { tp: 'benS', av: c.av.map(nome => ({ nome })), ris: [], n: 1 }; const vero = tpScrivi, me = { fin: 100, pp: 0 }; R = { t: 200, boats: [me, ...c.av.map((nome, i) => ({ name: nome, fin: i < p - 1 ? 90 + i : 110 + i, pp: 0, toccate: t && !i ? 't' : '' }))] };
++    me.ctl = {}; lisArrivo(); R = null; tor = T; } return [k, 1]; };"""
++with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
++    br = getattr(pw, BR).launch(); err = []
++    if "S3" in QUALI: subprocess.run(f"git -C '{ROOT}' archive {RIF} index.html js img | tar -x -C '{td}'", shell=True, check=True)
++    def pagina(root=ROOT):
++        ctx = br.new_context(viewport={"width": 1360, "height": 650}); ctx.add_init_script(SEME); ctx.set_default_timeout(30000); pg = ctx.new_page()
++        pg.on("pageerror", lambda e: err.append(str(e))); pg.on("dialog", lambda d: d.accept())
++        pg.goto((pathlib.Path(root) / "index.html").as_uri() + "?prova#collaudo"); pg.wait_for_timeout(200); return ctx, pg
++    def ricarica(pg): pg.reload(); pg.wait_for_timeout(200); pg.evaluate("() => { __sv.fast(0); __sv.torApri(); }")
++    if "S1" in QUALI:
++        ctx, pg = pagina(); pg.evaluate(PREP, 1); pg.evaluate("v => { (0, eval)(v); }", VELOCE); C = []
++        for i in range(20): C += pg.evaluate(CARRIERE, [61000 + 100 * i, 100])
++        X = [(o, {c["id"]: c for c in o["conti"] if c["id"] != "sf"}) for o in C]; vis = collections.Counter(k for _, L in X for k in L); nat = [t for o in C for t in o["tappe"]]
++        doppie = sum(len([c for c in o["conti"] if c["id"] == i]) > 1 for o in C for i in ("la", "be", "ce")); chk(len(C) == 2000 and not doppie and min(vis[i] for i in ("la", "be", "ce")) > 400, f"S1 ogni storia al massimo una volta in {len(C)} carriere: {dict(vis)}, doppie {doppie}")
++        p = collections.Counter(t["prop"] for t in nat); chk(max(p) == 1 and len(nat) == 32000 and p[1] > 5000, f"S1 proposte per tappa {dict(p)}"); prime = [t for t in nat if t["k"] in ("la", "be", "ce")]; chk(all(t["j"] > 0 for t in prime) and {t["j"] for t in prime} == {1, 2, 3}, f"S1 mai nella tappa 1, {len(prime)} storie nate")
++        CIR = {"Giorgio Pellegrini": 1, "Chiara Benedetti": 1, "Luca Ravasi": 1, "Stefano Valli": 1, "Federica Marchi": 2, "Anna Corradini": 2, "Alice Barbieri": 2, "Riccardo Bassi": 2}
++        def ok_la(o, c):
++            q = [t for t in o["tappe"] if t["a"] == c["s"]]; qui = q[c["j"]]; cir = CIR.get(c["chi"], 1 if c["chi"] == "Davide Lunardi" else 0); tutti = [(t["j"], n) for t in q if t["j"] < c["j"] for n in t["c0"] + t["c1"] if n in qui["av"]]
++            return cir == c["c"] != 0 and c["chi"] in qui["av"] and (c["t"], c["chi"]) == [z for z in tutti if z[1] in CIR or z[1] == "Davide Lunardi" == c["chi"]][-1] # il contatto piu' recente
++        L = [(o, x["la"]) for o, x in X if "la" in x]; g = sum(ok_la(o, c) for o, c in L); chk(g == len(L), f"S1 le lamentele: contatto per colpa tua in quella stagione, altro circolo, corre con te: {g} su {len(L)}")
++        m = [c["u"] == (0 if c["chi"] in t["c0"] + t["c1"] else -1 if t.get("via") else 1) and ("nome" in c) == (c["u"] == 1) for o, c in L if c["sc"] for t in o["tappe"] if t["a"] == c["s"] and t["j"] == c["j"]]; chk(all(m) and {c["u"] for _, c in L if c["sc"]} == {0, 1, -1}, f"S1 lamentele, promessa mantenuta se non l'hai toccato: {sum(m)} su {len(m)}")
++        ce = [(o, x["ce"]) for o, x in X if "ce" in x]; chk(all(c["chi"] in next(t for t in o["tappe"] if t["a"] == c["s"] and t["j"] == c["j"])["av"] for o, c in ce) and {c["u"] for _, c in ce if c["sc"]} == {0, 1}, f"S1 la cena con uno che corre con te: {len(ce)}")
++        # le conseguenze: tutte la stagione dopo, una volta, nessuna persa
++        def dove(o, k): return [(t["a"], t["j"]) for t in o["tappe"] if t["k"] == k]
++        def frasi(o, k): return [(t["a"], t["j"]) for t in o["tappe"] if t["fr"] == k]
++        att = male = 0; quante = collections.Counter(); casi = []
++        for o, x in X:
++            for i, k, campo in (("la", "laf", "nome"), ("be", "ivt", "inv"), ("ce", "riv", "riv")):
++                c = x.get(i); v = dove(o, k); deve = bool(c and c.get(campo)) and c["s"] < 4; att += deve; quante[k] += len(v); z = len(v) == 1 and v[0][0] == c["s"] + 1 if deve else not v; male += not z
++                if not z: casi.append((i, c, v))
++            be = x.get("be"); v = frasi(o, "be"); deve = bool(be and (be.get("fig") or be.get("altro"))) and be["s"] < 4; quante["frase be"] += len(v); z = len(v) == 1 and v[0][0] == be["s"] + 1 if deve else not v; male += not z; att += deve
++            if not z: casi.append(("be", be, v))
++            c = x.get("ce"); v = frasi(o, "ce"); deve = bool(c and c.get("voce")) and (c["s"], c["j"]) < (4, 2); v = [] if c and (c["s"], c["j"]) >= (4, 2) else v;  quante["frase ce"] += len(v); z = len(v) == 1 and (c["s"], c["j"]) < v[0] <= (c["s"] + 1, 2) if deve else not v; male += not z; att += deve
++            if not z: casi.append(("ce", c, v))
++        chk(att > 800 and not male and min(quante.values()) > 30, f"S1 conseguenze al loro posto {att - male} su {att}: {dict(quante)} {casi[:2]}")
++        # chi ce l'ha con te
++        ora = lambda a, j: 4 * a + j; ch = [(o, x["la"]) for o, x in X if x.get("la", {}).get("u") == 0]; entro = [t for o, c in ch for t in o["tappe"] if 0 <= ora(t["a"], t["j"]) - ora(c["s"], c["j"]) <= 4]; dopo = [t for o, c in ch for t in o["tappe"] if ora(t["a"], t["j"]) - ora(c["s"], c["j"]) > 4]
++        rotte = sum((t.get("sf") == c["c"] or t.get("fioC") == c["c"]) for o, c in ch for t in o["tappe"] if 0 <= ora(t["a"], t["j"]) - ora(c["s"], c["j"]) <= 4); torna = sum(t.get("sf") == c["c"] for o, c in ch for t in o["tappe"] if ora(t["a"], t["j"]) - ora(c["s"], c["j"]) > 4)
++        chk(len(ch) >= 25 and not rotte and torna > 0 and any(t.get("sf") for t in entro), f"S1 promessa rotta {len(ch)} volte: nelle quattro tappe dopo il suo circolo sfida o offre {rotte} volte su {len(entro)} tappe, poi torna a sfidare ({torna} su {len(dopo)})")
++        ve = [(o, x["la"]) for o, x in X if x.get("la", {}).get("veto")]; chk(len(ve) >= 3 and all(c["ric"] and c["sc"] == 0 and len(frasi(o, "la")) == 1 for o, c in ve), f"S1 «chiunque, ma non te»: {len(ve)} volte, ognuna detta una volta")
++        mg = [(c, m) for o, x in X for c in [x.get("la")] if c and c.get("male") for m in o["mig"] if m[0] == c["s"] + 1 and m[2] == "*"]; sc = [m for o, x in X for m in o["mig"] if m[1] != m[2] and not (x.get("la", {}).get("altro") and m[0] == x["la"]["s"] + 1)]
++        chk(not sc and all((m[1] != "*") == bool(c.get("altro")) for c, m in mg) and len(mg) > 20, f"S1 ai migliori un altro al posto tuo solo per le scuse, e solo l'anno dopo: {sum(m[1] != '*' for _, m in mg)} su {len(mg)}")
++        def quota(nome, L, att):
++            n = len(L); k = sum(map(bool, L)); es = math.sqrt(att * (1 - att) / max(1, n)); chk(n >= 40 and abs(k / max(1, n) - att) <= 4 * es, f"S1 quota {nome}: {k} su {n} ({100 * k / max(1, n):.0f} su 100, elenco {100 * att:.0f})")
++        la = [c for _, c in L]; ces = [c for _, c in ce]; be = [x["be"] for _, x in X if "be" in x]; cor = [c for c in be if c["sc"]]; bene = lambda c: c["r"]["p"] < 4 and "t" not in c["r"]
++        quota("lamentele, il Fiocco", [c["nome"] for c in la if c.get("u") == 1], .5); quota("lamentele, uno dei tuoi", [c["male"] for c in la if c["sc"]], .5); quota("lamentele, se lo ricorda", [c["ric"] for c in la if not c["sc"]], .5); quota("migliori, un altro", [c["altro"] for c, _ in mg], .5)
++        quota("beneficenza, primo", [c["inv"] for c in cor if bene(c) and c["r"]["p"] == 1], .6); quota("beneficenza, secondo o terzo", [c["inv"] for c in cor if bene(c) and c["r"]["p"] > 1], .3); quota("beneficenza, brutta figura", [c["fig"] for c in cor if not bene(c)], .5); quota("beneficenza, va un altro", [c["altro"] for c in be if not c["sc"]], .35)
++        quota("cena vinta", [c["riv"] for c in ces if c.get("u") == 1], .5); quota("cena persa", [c["riv"] for c in ces if c.get("u") == 0], .5); quota("cena rifiutata", [c["voce"] for c in ces if not c["sc"]], .35)
++        # il posto: 65 su 100 quando c'e' una storia adatta. Senza storie uscite, tappe 2-4, senza campo: be e ce ci sono sempre
++        r = pg.evaluate("() => { let n = 0, k = 0; const c = {}; for (let i = 0; i < 3000; i++){ __seed(90000 + i); const S = progress.stagione; progress.diario.conti = []; const T = { st: 1 + i % 3, ris: [], av: S.tappe[1 + i % 3].bat[0].slice(1).map(nome => ({ nome })) }; const s = lisNasce(T, S); n++; k += !!s; c[s] = (c[s] || 0) + 1; } return [n, k, c]; }"); chk(abs(r[1] / r[0] - .65) < .035, f"S1 il posto si riempie {r[1]} su {r[0]}: {r[2]}"); ctx.close()
++    ecc = []
++    if "S2" in QUALI:
++        POSTO = """([j, k, riga]) => { const S = progress.stagione; (progress.diario.conti = progress.diario.conti || []); if (riga) progress.diario.conti.push(Object.assign({ s: S.dia || progress.diario.st + 1, j }, riga)); S.tappe[j].po = { g: 'mare', v: 1, k }; tor = null; torBozza = null; saveProgress(); torApri(); }"""
++        FINE = "([p, tocca]) => { __sv.run(1 / 60, 30); const b = R.boats; b.forEach((x, i) => { if (i) x.fin = null; }); if (tocca) b[1].toccate = 't'; b.slice(1, p).forEach((x, i) => { x.fin = 300 + i; }); R.boats[0].fin = R.t = 400; __sv.run(1 / 60, 1); return [b.length, tor.tp, document.getElementById('rDoneText').textContent, R.giri ? 1 : 0, !!R.fiocco || !!tor.fio]; }"
++        TIRA = "v => { const m = AVV; window.__tira = window.__tira || m.tira; m.tira = (id, k, n, x) => v === null ? window.__tira(id, k, n, x) : v ? AVV.trova(m.SCHEDE[id][k], n)[0] : null; }"
++        def giro(nome, seme, passi):
++            ctx, pg = pagina(); ok = []; pg.evaluate(PREP, seme); pg.evaluate(STAG, seme); C = lambda i: pg.query_selector(i) is not None
++            def torna(n):
++                t = pg.evaluate(TXT); s = pg.evaluate(SALVO); ecc.append((nome + ", " + n, pg.evaluate(ECC))); pg.click("#lisChiudi" if C("#lisChiudi") else "#torMenu"); pg.evaluate(APRI); a = pg.evaluate(TXT) == t; ricarica(pg)
++                b = pg.evaluate(TXT); ok.append((n + ": chiusa e ricaricata uguale", a and b.split("avversari")[0] == t.split("avversari")[0] and pg.evaluate(SALVO) == s)); return t
++            passi(pg, ok, C, torna); no = [m for m, v in ok if not v]; chk(not no and len(ok) >= 3, f"S2 {nome}: {len(ok) - len(no)} passi su {len(ok)}" + (f", falliti {no}" if no else "")); ctx.close()
++        def LIBERA(pg, j): pg.evaluate("j => { progress.stagione.tappe[j].po.k = ''; tor = torBozza = null; saveProgress(); torApri(); }", j) # la frase c'e' anche col posto preso da altri: qui si toglie la proposta davanti
++        def tappa(pg, p=3, tocca=None):
++            pg.evaluate(REG, [p, tocca]); pg.evaluate(REG, [p, None])
++        def anno(pg, seme): # la stagione dopo, con la tappa 1 da aprire
++            pg.evaluate("() => { const S = progress.stagione; while (stTappa(S)) { tor = progress.torneo = torNuovo(S); for (let k = 0; k < 2; k++) torRegistra([0, 1, 2, 3, 4, 5].map(i => ({ fin: 500 + (i ? i : 2.5), pp: 0 }))); } tor = null; if (S.mig) S.mig.da = 0; delete progress.finaleSp; delete progress.finale; }")
++            pg.evaluate("s => { __seed(s); progress.stagione = ivnStagione(); tor = torBozza = null; delete progress.torneo; saveProgress(); }", seme)
++        for via in ("mantenuta", "rotta", "lasciate stare"):
++            def lam(pg, ok, C, torna):
++                X = pg.evaluate("() => progress.stagione.tappe[1].bat[0].find(n => n !== '*' && nuoCir(n) === 1)"); pg.evaluate("n => { const b = progress.stagione.tappe[0].bat; if (!b[0].includes(n)){ const i = b[1].indexOf(n); [b[0][1], b[1][i]] = [b[1][i], b[0][1]]; } }", X); tappa(pg, 3, X)
++                ok.append(("nasce lei, col posto riempito", pg.evaluate("() => { const S = progress.stagione, T = torNuovo(S), r = AVV.riempie; AVV.riempie = () => true; const k = lisNasce(T, S); AVV.riempie = r; const c = progress.diario.conti.pop(); return [k, c.chi, c.c, c.t]; }") == ["la", X, 1, 0]))
++                pg.evaluate(POSTO, [1, "la", {"id": "la", "chi": X, "c": 1, "t": 0}]); t = torna("proposta"); ok.append((f"testo {t[:90]!r}", f"{X} del Molo Lungo si lamenta di te: vi siete toccati alla tappa 1, e la colpa era tua. Vai a parlarci?" in t and C("#lamSi") and C("#lamNo") and not C("#torGo")))
++                if via == "lasciate stare":
++                    pg.evaluate(TIRA, 1); pg.click("#lamNo"); t = torna("dopo il no"); ok.append(("si corre e basta", C("#torGo") and X + ":" not in t and pg.evaluate("() => lisDi('la').ric") == 1))
++                    pg.evaluate("() => { tor = progress.torneo = torBozza; }"); tappa(pg); pg.evaluate("n => { const S = progress.stagione; progress.diario.conti.push({ id: 'sf', s: S.dia, j: 1, chi: n, c: 1, w: 0, sc: 1, ok: 1, d: 12, sa: 0, off: 1, q: 2 }); tor = torBozza = null; saveProgress(); torApri(); }", X); LIBERA(pg, 2); t = torna("il veto")
++                    ok.append((f"il veto {t[:400]!r}", f"Il Molo Lungo cercava qualcuno per una regata col Fiocco. {X} ha detto: chiunque, ma non te." in t and C("#torGo") and pg.evaluate("() => progress.stagione.tappe[2].po.fr") == "la")); ok.append(("niente Fiocco", pg.evaluate("() => sfDi(progress.stagione).off") == 0)); return
++                pg.click("#lamSi"); t = torna("dopo il sì"); ok.append(("la risposta", f"{X}: «Va bene, è chiusa. Però in questa tappa stammi lontano.»" in t and C("#torGo"))); pg.evaluate("() => { tor = progress.torneo = torBozza; }"); pg.evaluate(TIRA, 1); tappa(pg, 3, X if via == "rotta" else None); pg.evaluate("() => torMostra()"); t = pg.evaluate(TXT); ecc.append(("lamentele, fine tappa", pg.evaluate(ECC)))
++                ok.append(("a fine tappa", (f"{X}: «Ti avevo chiesto una cosa sola.»" in t) == (via == "rotta") and "Tappa 2 di 4" in t)); pg.evaluate("() => { tor = null; }"); anno(pg, 77); pg.evaluate(TIRA, None)
++                if via == "rotta": ok.append(("niente Fiocco l'anno dopo", pg.evaluate("() => { torApri(); return progress.stagione.tappe[0].po.k; }") != "laf"))
++                else:
++                    pg.evaluate("() => { torBozza = null; torApri(); }"); k = pg.evaluate("() => progress.stagione.tappe[0].po.k"); pg.evaluate(POSTO, [0, "laf", None]); t = torna("il Fiocco"); ok.append((f"il Fiocco (posto {k!r})", k in ("laf", "campo") and f"{X} ha fatto il tuo nome al Molo Lungo. Ti fanno provare il loro Fiocco, in una regata." in t)); pg.click("#lafSi"); ok.append(("lasciata dal menu si rifà", pg.evaluate("() => [R.boats.length, R.fiocco || !!tor.fio]") == [6, True])); pg.evaluate("() => { showMenu(); torApri(); }"); ok.append(("torna la domanda", C("#lafSi")))
++                    pg.click("#lafSi"); r = pg.evaluate(FINE, [2, False]); ok.append((f"corsa {r}", r[1] == "lafS" and "Arrivato 2° su 6" in r[2] and pg.evaluate("() => lisDi('la').laf") == {"p": 2, "x": 0})); pg.click("#finTor"); ok.append(("poi la tappa", C("#torGo")))
++                pg.evaluate("() => { const S = progress.stagione; for (let j = 0; j < 3; j++){ tor = progress.torneo = torNuovo(S); for (let k = 0; k < 2; k++) torRegistra([0, 1, 2, 3, 4, 5].map(i => ({ fin: 500 + i, pp: 0 }))); } }"); a = pg.evaluate("() => [lisDi('la').male, lisDi('la').altro, progress.stagione.mig.p[0]]"); pg.evaluate("() => { const S = progress.stagione, c = lisDi('la'); c.male = 1; delete c.altro; delete S.mig; const t = AVV.tira; AVV.tira = (...x) => t(...x) || { p: 1 }; migChiudi(S, stClassifica(S)); AVV.tira = t; tor = null; saveProgress(); torApri(); }"); t = pg.evaluate(TXT); ecc.append(("lamentele, i migliori", pg.evaluate(ECC)))
++                Y = pg.evaluate("() => progress.stagione.mig.p[0]"); ok.append((f"i migliori {a} {t[:200]!r}", Y != "*" and f"Al Faro Vecchio c'è chi non ha digerito le tue scuse al Molo Lungo. Alla regata dei migliori va {Y}." in t and C("#migAvanti")))
++            giro("le lamentele, " + via, 101, lam)
++        for via, p, tocca in (("primo", 1, False), ("secondo", 2, False), ("ultimo", 4, False), ("primo con un contatto", 1, True), ("passo", 0, False)):
++            def ben(pg, ok, C, torna):
++                tappa(pg); av = pg.evaluate("() => progress.stagione.tappe[0].bat.flat().filter(x => x !== '*').sort((a, b) => b.length - a.length).slice(0, 3)"); pg.evaluate(POSTO, [1, "be", {"id": "be", "av": av}]); t = torna("proposta")
++                ok.append(("testo", "Domenica c'è una regata di beneficenza. Quattro barche, un giro, e mezzo paese sul molo a guardare. Per la classifica non conta. Vai?" in t and C("#benSi") and C("#benNo"))); pg.evaluate(TIRA, 1); cl = pg.evaluate("() => JSON.stringify(stClassifica(progress.stagione))")
++                if via == "passo": pg.click("#benNo"); att = "Alla regata a inviti va "
++                else:
++                    pg.click("#benSi"); pg.evaluate("() => { __sv.run(1 / 60, 30); showMenu(); torApri(); }"); ok.append(("lasciata dal menu si rifà", C("#benSi"))); pg.click("#benSi"); n = pg.evaluate("() => [R.boats.slice(1).map(b => b.name), document.getElementById('torDlg').open]"); r = pg.evaluate(FINE, [p, tocca]); ok.append((f"corsa {r}", n == [av, False] and r[:4] == [4, "benS", f"{p}° su 4.", 1]))
++                    c = pg.evaluate("() => lisDi('be')"); ok.append((f"il conto {c}", c["r"]["p"] == p and ("t" in c["r"]) == tocca and ("fig" in c) == (p == 4 or tocca) and ("inv" in c) == (p < 4 and not tocca))); pg.click("#finTor"); att = "prese in pieno " + av[0] if tocca else "arrivò ultimo alla beneficenza? Maledetto quel giorno." if p == 4 else None
++                ok.append(("poi la tappa 2, classifica com'era", C("#torGo") and "Tappa 2 di 4" in pg.evaluate(TXT) and cl == pg.evaluate("() => JSON.stringify(stClassifica(progress.stagione))"))); anno(pg, 78); pg.evaluate(TIRA, None)
++                if att:
++                    pg.evaluate(APRI); LIBERA(pg, 0); t = torna("la frase"); ok.append((f"la frase l'anno dopo {t[-600:]!r}", att in t and C("#torGo"))); f = pg.evaluate("() => progress.stagione.tappe[0].po.fr"); ok.append(("detta", f == "be")); return
++                pg.evaluate(APRI); pg.evaluate(POSTO, [0, "ivt", None]); t = torna("l'invito"); ok.append(("l'invito", "Alla beneficenza qualcuno ti ha guardato bene. C'è una regata a inviti: sei barche, i più forti di altri circoli. Una è per te." in t and C("#ivtSi") and "Con te: " in t)); con = t.split("Con te: ")[1].split(".")[0].split(", "); pg.click("#ivtSi")
++                n = pg.evaluate("() => R.boats.slice(1).map(b => b.name)"); r = pg.evaluate(FINE, [p, False]); ok.append((f"corsa {r}, {n}", r[0] == 6 and r[1] == "ivtS" and n == con and f"Arrivato {p}° su 6" in r[2] and "Nuovo in bacheca: " + ("oro" if p == 1 else "argento") + ": Coppa della regata a inviti." in r[2])); ok.append(("nessuno del tuo circolo", pg.evaluate("n => n.every(x => nuoCir(x) || !progress.stagione.tappe[0].bat.flat().includes(x))", n)))
++                pg.click("#finTor"); ok.append(("poi la tappa", C("#torGo"))); pg.click("#torBac"); ok.append(("in bacheca", "Coppa della regata a inviti" in pg.evaluate(TXT))); ecc.append(("bacheca", pg.evaluate(ECC)))
++            giro("la beneficenza, " + via, 102, ben)
++        for via in ("vinta", "persa", "rifiutata", "tappa lasciata"):
++            def cen(pg, ok, C, torna):
++                tappa(pg); X = pg.evaluate("() => { const S = progress.stagione, T = torNuovo(S), io = stClassifica(S).find(x => x.id === '*').tot; return stClassifica(S).filter(x => T.av.some(a => a.nome === x.id)).sort((a, b) => Math.abs(a.tot - io) - Math.abs(b.tot - io))[0].id; }")
++                ok.append(("il più vicino in classifica", pg.evaluate("() => { const S = progress.stagione, r = AVV.riempie; let q = null; AVV.riempie = () => true; for (let i = 0; i < 60 && !q; i++){ progress.diario.conti = []; __seed(i); if (lisNasce(torNuovo(S), S) === 'ce') q = progress.diario.conti[0].chi; } AVV.riempie = r; progress.diario.conti = []; return q; }") == X))
++                pg.evaluate(POSTO, [1, "ce", {"id": "ce", "chi": X}]); t = torna("proposta"); ok.append(("testo", f"{X}: «Chi arriva dietro in questa tappa paga la cena. Ci stai?»" in t and C("#cenSi") and C("#cenNo"))); pg.evaluate(TIRA, 1)
++                pg.click("#cenNo" if via == "rifiutata" else "#cenSi"); ok.append(("poi la tappa", C("#torGo") and "cena" not in pg.evaluate(TXT))); pg.evaluate("() => { tor = progress.torneo = torBozza; }")
++                if via == "tappa lasciata": pg.evaluate("() => { saveProgress(); torMostra(); }"); pg.click("#torRit"); t = pg.evaluate(TXT); ecc.append(("tappa lasciata", pg.evaluate(ECC))); ok.append(("hai pagato tu, e si legge subito", pg.evaluate("() => lisDi('ce').u") == 0 and "Stasera paghi tu." in t and "Il circuito" in t))
++                else: tappa(pg, 1 if via == "vinta" else 6); pg.evaluate("() => torMostra()"); t = pg.evaluate(TXT); ecc.append(("cena, fine tappa", pg.evaluate(ECC))); ok.append((f"a fine tappa", ("La cena la paga " + X + "." in t) == (via == "vinta") and ("Stasera paghi tu." in t) == (via == "persa")))
++                if via == "rifiutata": pg.evaluate("() => { tor = torBozza = null; torApri(); }"); LIBERA(pg, 2); t = pg.evaluate(TXT); ok.append((f"la voce {t[:300]!r}", f"{X} dice in giro che non te la sei sentita." in t and C("#torGo"))); ok.append(("detta alla tappa dopo", pg.evaluate("() => progress.stagione.tappe[2].po.fr") == "ce")); return
++                pg.evaluate("() => { tor = null; }"); anno(pg, 79); pg.evaluate(TIRA, None); pg.evaluate(APRI); pg.evaluate(POSTO, [0, "riv", None]); t = torna("la rivincita"); ok.append(("la rivincita", (f"{X} vuole la rivincita, voi due soli. Chi perde paga la cena a tutto il circolo." if via == "vinta" else f"{X} racconta ancora di quella cena. E ha di nuovo fame.") in t and C("#rivSi") and C("#rivNo")))
++                pg.click("#rivSi"); r = pg.evaluate(FINE, [1 if via == "vinta" else 2, False]); ok.append((f"la sfida {r}", r[0] == 2 and r[1] == "rivS" and (f"Ha pagato {X}, per tutti. Ha chiesto lo sconto." if via == "vinta" else "Hai pagato per tutti. Hanno preso anche il dolce.") in r[2])); ok.append(("salvata", pg.evaluate("() => lisDi('ce').es.ok") == (1 if via == "vinta" else 0))); pg.click("#finTor"); ok.append(("poi la tappa 1", C("#torGo")))
++            giro("la cena, " + via, 103, cen)
++        for via, dopo, u in (("toccato", "Ti avevo chiesto una cosa sola.", 0), ("senza contatti", "", -1)): # le lamentele con la tappa lasciata
++            def las(pg, ok, C, torna):
++                tappa(pg); X = pg.evaluate("() => progress.stagione.tappe[1].bat[0].find(n => n !== '*' && nuoCir(n))"); pg.evaluate(POSTO, [1, "la", {"id": "la", "chi": X, "c": pg.evaluate("n => nuoCir(n)", X), "t": 0}]); pg.click("#lamSi"); pg.evaluate("() => { tor = progress.torneo = torBozza; }"); pg.evaluate(REG, [3, X if u == 0 else None])
++                pg.evaluate("() => { progress.stagione.tappe[1].po.k = 'la'; tor.sf = 0; saveProgress(); torMostra(); }"); pg.click("#torRit"); t = pg.evaluate("() => document.getElementById('torDlg').open ? document.getElementById('torBody').innerText : ''"); ok.append(("il conto", pg.evaluate("() => lisDi('la').u") == u)); ok.append((f"la frase {t[-200:]!r}", dopo in t and bool(t) == bool(dopo)))
++                ok.append(("il premio no", pg.evaluate("() => lisDi('la').nome") is None)); pg.evaluate("() => { tor = torBozza = null; torApri(); }"); ok.append(("poi la tappa 3", "Tappa 3 di 4" in pg.evaluate(TXT)))
++            giro("le lamentele, tappa lasciata, " + via, 104, las)
++        ALTRO = "m => { __sv.run(1 / 60, 30); const b = R.boats, me = b[0]; b.forEach((x, i) => { if (i) x.fin = 300 + i; }); if (m === 'squalificato'){ me.dsq = true; b[1].toccate = 't'; me.fin = R.t = 400; } else if (m === 'fuori tempo'){ me.dnf = true; R.t = 700; } else { me.fin = R.t = 290; me.pp = 2; } __sv.run(1 / 60, 1); return document.getElementById('rDoneText').textContent; }"
++        for via in ("squalificato", "fuori tempo", "penalità"): # come finisce una regata che non finisce bene
++            def male_(pg, ok, C, torna):
++                tappa(pg); av = pg.evaluate("() => progress.stagione.tappe[0].bat.flat().filter(x => x !== '*').slice(0, 3)"); pg.evaluate(POSTO, [1, "be", {"id": "be", "av": av}])
++                if via != "penalità":
++                    pg.click("#benSi"); t = pg.evaluate(ALTRO, via); c = pg.evaluate("() => lisDi('be')"); ok.append((f"beneficenza {t!r} {c}", t == ("Squalificato: non hai fatto i giri di penalità." if via == "squalificato" else "Non sei arrivato in tempo.") and c["r"]["p"] == 4 and "fig" in c and "inv" not in c)); pg.click("#finTor")
++                else: pg.click("#benNo")
++                pg.evaluate("() => { const c = lisDi('be'); c.sc = 1; c.inv = 1; delete c.ivt; delete c.fig; }"); anno(pg, 80); pg.evaluate(APRI); pg.evaluate(POSTO, [0, "ivt", None]); pg.click("#ivtSi"); t = pg.evaluate(ALTRO, via); c = pg.evaluate("() => lisDi('be').ivt"); co = pg.evaluate("() => (bac().coppe.inv || []).join()")
++                ok.append((f"invito {t!r} {c} coppe {co!r}", (c["x"] == 1 and not co) if via != "penalità" else (c["x"] == 0 and 1 < c["p"] and f"Con le penalità sei {c['p']}°." in t and (co != "") == (c["p"] < 4)))); pg.click("#finTor"); ok.append(("poi la tappa", C("#torGo"))); ok.append(("una volta sola", pg.evaluate("() => { tor = torBozza = null; torApri(); return !lisAperta(torBozza); }")))
++            giro("regata finita male, " + via, 105, male_)
++        chk(max(e for _, e in ecc) <= 0, f"S2 finestre: eccesso massimo {max(0, max(e for _, e in ecc))} px su {len(ecc)} {[x for x in ecc if x[1] > 0][:4]}")
++    if "S3" in QUALI:
++        ctxv, pv = pagina(td); ctx, pg = pagina(); pg.evaluate(PREP, 1); fatti = male = 0; casi = []; prop = collections.Counter(); storie = collections.Counter()
++        for s in range(5):
++            for n in range(9):
++                pv.evaluate(PREP, 50 + s); pv.evaluate(STAG, 500 + s)
++                sv = pv.evaluate("""([n, p]) => { const S = progress.stagione; for (let i = 0; i < n; i++){ if (tor && tor.fine) tor = null; if (!tor){ tor = torNuovo(S); posDecidi(tor); progress.torneo = tor; } const f = [1, 2, 3, 4, 5], x = []; f.splice(p - 1, 0, 0); f.forEach((b, k) => { x[b] = { fin: 500 + k, pp: 0 }; }); if (i % 2) x[1 + i % 5].c = 't'; torRegistra(x);
++                  if (tor.ris.length === 1 && i < n - 1){ sfDecidi(tor); const c = sfDi(S); if (c && c.sc === undefined) Object.assign(c, { sc: 1, ok: 1, d: 12, sa: 1 }); if (posAperto(tor)) posAperto(tor).sc = 0; } } if (tor && tor.fine) tor = null; saveProgress(); return MEMORIA.getItem(STORE); }""", [n, 1 + s])
++                pg.evaluate("sv => { MEMORIA.setItem(STORE, sv); }", sv); ricarica(pg); fatti += 1; stag = 0; visti = []
++                for _ in range(120):
++                    q = pg.evaluate("() => { const i = [...document.querySelectorAll('#torBody button')].filter(b => !b.disabled).map(b => b.id); return [['lamSi', 'cenSi', 'benNo', 'lafNo', 'ivtNo', 'rivNo', 'nuoNo', 'sfNo', 'fioNo', 'cmpNo', 'migNo', 'migAvanti', 'migVai', 'invNo', 'stInizia', 'invApri', 'sfGo', 'torGo', 'finApri', 'stFinale', 'stIndietro'].find(x => i.includes(x)) || i.join(), !!(torBozza || tor || {}).finale]; }"); visti.append(q[0])
++                    if q[0] == "stInizia": stag += 1
++                    if stag == 2: break
++                    if q[0] == "torGo": pg.evaluate("() => { if (!tor){ tor = progress.torneo = torBozza; torBozza = null; } }"); pg.evaluate(REG, [1 + s, pg.evaluate("() => tor.finale ? null : tor.av[tor.ris.length].nome")]); pg.evaluate("() => { if (tor && tor.fine) tor = null; }"); pg.evaluate(APRI)
++                    elif "," in q[0]: male += 1; casi.append((s, n, q)); break
++                    else: prop[q[0]] += 1; pg.click("#" + q[0])
++                if stag != 2: male += 1; casi.append((s, n, visti[-6:]))
++                storie.update(c["id"] for c in pg.evaluate("() => contiDi()"))
++        chk(fatti == 45 and not male and min(storie[k] for k in ("la", "be", "ce")) >= 5, f"S3 salvataggi della {RIF} a 0-8 regate: {fatti - male} su {fatti} finiscono quella stagione e la dopo; storie {dict(storie)}, pulsanti {dict(prop)} {casi[:3]}"); ctx.close(); ctxv.close()
++    if "S4" in QUALI:
++        ctx, pg = pagina(); pg.evaluate(PREP, 71); F = pg.evaluate("""ecc => { const o = [], misura = eval(ecc), lungo = L => L.reduce((a, b) => b.length > a.length ? b : a); for (let i = 0; i < 300; i++){ __seed(7000 + i); progress.diario = undefined; const S = progress.stagione = ivnStagione(), D = diaDati(), j = 1 + i % 3, piu = i % 4 !== 3, lun = piu && !['veto', 'figura', 'contatto', 'altro', 'voce'].includes(['la', 'be', 'ce', 'laf', 'ivt', 'riv', 'risposta', 'veto', 'figura', 'contatto', 'altro', 'voce', 'fineLa', 'fineCe', 'migliori'][i % 15]) && i % 30 < 15; /* la riga di Lunardi e una frase non stanno mai insieme (lisFrase) */ S.dia = 2; D.st = 2; D.nuo = lun ? { sc: 1, u: 1, es: 'molo', m: 1 } : { sc: 0, es: 'resta', vista: -1 };
++            const tutti = S.tappe[0].bat.flat().filter(x => x !== '*'), uno = L => i % 2 ? lungo(L) : L[Math.floor(Math.random() * L.length)], fuori = tutti.filter(x => nuoCir(x)), X = uno(fuori), c = nuoCir(X); D.inv = piu ? [{ s: 1, st: i % 2 ? 15 : 3, r: uno(tutti), p: 3, x: 2.4, n: 3, rp: 10, rn: 12, sc: i % 2 ? 0 : 1 }] : [];
++            for (let k = 0; k < j; k++){ S.tappe[k].ord = S.tappe[k].bat.flat(); S.tappe[k].cont = {}; } const e = ['la', 'be', 'ce', 'laf', 'ivt', 'riv', 'risposta', 'veto', 'figura', 'contatto', 'altro', 'voce', 'fineLa', 'fineCe', 'migliori'][i % 15], q = i % 30 < 15;
++            const io = s => ({ s, j }), la = { id: 'la', chi: X, c, t: 0 }, be = { id: 'be', av: tutti.slice(0, 3) }, ce = { id: 'ce', chi: uno(tutti) }; let po = '', fr = '';
++            if (e === 'la'){ D.conti = [Object.assign(la, io(2))]; po = 'la'; } if (e === 'be'){ D.conti = [Object.assign(be, io(2))]; po = 'be'; } if (e === 'ce'){ D.conti = [Object.assign(ce, io(2))]; po = 'ce'; }
++            if (e === 'laf'){ D.conti = [Object.assign(la, io(1), { sc: 1, u: 1, nome: 1 })]; po = 'laf'; } if (e === 'ivt'){ D.conti = [Object.assign(be, io(1), { sc: 1, r: { p: 1 }, inv: 1 })]; po = 'ivt'; } if (e === 'riv'){ D.conti = [Object.assign(ce, io(1), { sc: 1, u: q ? 1 : 0, riv: 1 })]; po = 'riv'; }
++            if (e === 'risposta'){ D.conti = [Object.assign(la, io(2), { sc: 1 }), Object.assign(ce, io(1), { sc: 0, voce: 1 })]; po = 'la'; if (!lun) fr = 'ce'; } if (e === 'veto'){ D.conti = [Object.assign(la, io(1), { sc: 0, ric: 1, veto: 1 })]; fr = 'la'; } if (e === 'figura' || e === 'contatto'){ D.conti = [Object.assign(be, io(1), { sc: 1, r: e === 'figura' ? { p: 4 } : { p: 1, t: uno(tutti) }, fig: 1 })]; fr = 'be'; }
++            if (e === 'altro'){ D.conti = [Object.assign(be, io(1), { sc: 0, altro: 1, chi: uno(tutti) })]; fr = 'be'; } if (e === 'voce'){ D.conti = [Object.assign(ce, io(1), { sc: 0, voce: 1 })]; fr = 'ce'; }
++            tor = null; torBozza = null; delete progress.torneo; delete S.mig;
++            if (e === 'migliori'){ S.tappe.slice(0, 3).forEach(t => { t.ord = t.bat.flat(); }); const y = tutti.filter(x => !nuoCir(x))[0]; D.conti = [Object.assign(la, { s: 1, j }, { sc: 1, u: 1, male: 1, altro: 1, as: 2 })]; S.mig = { da: 1, p: [y, fuori[0], fuori[1]], a: ['Irene Moretto', 'Tommaso Brunelli', 'Lucia Pavan'], w: 0 }; }
++            else S.tappe[j].po = Object.assign({ g: 'mare', v: 1, k: po }, fr ? { fr } : {});
++            if (e.startsWith('fine')){ D.conti = [e === 'fineLa' ? Object.assign(la, io(2), { sc: 1, u: 0, male: 1 }) : Object.assign(ce, io(2), { sc: 1, u: q ? 1 : 0, riv: 1 })]; const T = tor = torNuovo(S); T.ris = [0, 1].map(() => [0, 1, 2, 3, 4, 5].map(b => ({ fin: 500 + b, pp: 1 }))); T.fine = { pos: 1, mer: 6, nuovi: ['oro: Coppa di tappa', 'premio Partenza perfetta', 'premio Rimonta', 'premio Fair play'], perche: ['x'] }; progress.torneoFine = T; S.tappe[j].ord = S.tappe[j].bat.flat(); }
++            __sv.torApri(); if (e.startsWith('fine')){ tor = tor || null; } /* la nota esce solo con una regata recuperata: qui, a tappa finita */ const nota = 'La regata 2 è stata chiusa di colpo: vale il tuo arrivo.'; if (document.getElementById('torTitle').textContent !== 'Il circuito') torMostra(e.startsWith('fine') && q ? nota : ''); else { document.getElementById('stIndietro').click(); }
++            o.push([e, misura(), document.getElementById('torBody').innerText]); } return o; }""", ECC)
++        CERCA = {"la": "si lamenta di te", "be": "regata di beneficenza", "ce": "paga la cena", "laf": "ha fatto il tuo nome", "ivt": "Una è per te", "riv": " cena", "risposta": "stammi lontano", "veto": "chiunque, ma non te", "figura": "arrivò ultimo", "contatto": "prese in pieno", "altro": "Alla beneficenza c'era", "voce": "non te la sei sentita", "migliori": "non ha digerito"}
++        M = collections.defaultdict(list); giuste = 0
++        for e, px, t in F: M[e].append(px); giuste += e.startswith("fine") or CERCA[e] in t
++        fin = sum("cosa sola" in t or "cena la paga" in t or "Stasera paghi" in t for e, _, t in F if e.startswith("fine"))
++        chk(len(F) == 300 and giuste == 300 and fin == 40, f"S4 le finestre sono quelle giuste: {giuste} su {len(F)}, fine tappa {fin} su 40 {[(e, t[:200]) for e, _, t in F if not e.startswith('fine') and CERCA[e] not in t][:2]}"); chk(max(p for _, p, _ in F) <= 0, f"S4 eccesso massimo per finestra { {e: max(0, max(v)) for e, v in M.items()} } px"); ctx.close()
++    chk(not err, "nessun errore di pagina" + (f": {err[:3]}" if err else "")); br.close()
++print("ESITO:", "TUTTO OK" if not bad else f"{len(bad)} FALLITI"); sys.exit(bool(bad))
+diff --git a/sperimentale/voce-224/misura_beneficenza.py b/sperimentale/voce-224/misura_beneficenza.py
+new file mode 100644
+index 0000000..6e3f444
+--- /dev/null
++++ b/sperimentale/voce-224/misura_beneficenza.py
+@@ -0,0 +1,30 @@
++# Voce 224, criterio R6 (docs/PROPOSTA-STORIE-PEZZO-2.md): la regata di beneficenza corsa davvero col pilota, forte e debole; quante volte la brutta figura e' possibile (ultimo, o un contatto per colpa tua).
++# Uso: misura_beneficenza.py --semi A-B      (due regate a seme: forte, debole)      lettore: misura_beneficenza.py --leggi file...
++import collections, json, os, pathlib, sys
++ROOT = pathlib.Path(__file__).resolve().parents[2]
++if "--leggi" in sys.argv:
++    R = [json.loads(x) for f in sys.argv[sys.argv.index("--leggi") + 1:] for x in open(f, encoding="utf8") if x.startswith('{"seme"')]
++    for forza in ("forte", "debole"):
++        L = [r for r in R if r["forza"] == forza]; n = len(L); f = sum(r["brutta"] for r in L)
++        print(f"{forza}: {n} regate, brutta figura {f} ({100 * f / max(1, n):.1f} su 100); posti {dict(sorted(collections.Counter(r['p'] for r in L).items()))}, contatto per colpa tua {sum(r['t'] for r in L)}, non arrivato o squalificato {sum(r['fuori'] for r in L)}, durata mediana {sorted(r['sec'] for r in L)[n // 2] if n else 0} s, errori {sum(len(r['errori']) for r in L)}")
++    sys.exit(0)
++from playwright.sync_api import sync_playwright
++a, b = map(int, sys.argv[sys.argv.index("--semi") + 1].split("-"))
++SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
++  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
++CORSA = """([seme, forza]) => { __seed(seme * 1013 + 7); setModo('carriera'); MEMORIA.setItem(LIV_KEY, 'deriva'); livello = 'deriva'; __sv.fast(0);
++  progress = { done: {}, best: {}, clean: {}, exam: { superato: true, voto: 17, n: 20 }, brevetto: { data: '2026-12-01', nome: 'P' }, dvBenvenuto: '2026-12-01' }; tor = null;
++  const S = progress.stagione = ivnStagione(); progress.diario.nuo = { sc: 0, es: 'resta', vista: -1 }; const f = S.tappe[0].bat.flat().filter(n => n !== '*'); progress.diario.conti = [{ id: 'be', s: 1, j: 1, av: [0, 1, 2].map(() => f.splice(Math.floor(Math.random() * f.length), 1)[0]) }];
++  lisCorri('be'); const sv = __sv, dt = 1 / 60, me = R.boats[0]; if (R.boats.length !== 4 || !R.giri || tor.tp !== 'benS') throw new Error('regata sbagliata');
++  if (forza === 'forte') Object.assign(me, { ai: aiParams('esperti'), side: 1, boardT: 0, boardMax: 40, rOff: 1, char: 'normale', startX: toWF(me.S.x, me.S.y)[0] * 0.5, capW: 0 });
++  const t0 = R.t; while (me.fin === null && !me.dnf && !me.dsq && R.t < 1800){ sv.pilota(dt); sv.run(dt, 1); } sv.run(dt, 1); const c = lisDi('be');
++  return { seme, forza, p: c.r.p, t: c.r.t ? 1 : 0, brutta: 'fig' in c ? 1 : 0, fuori: me.fin === null || me.dsq ? 1 : 0, sec: Math.round(R.t - t0), testo: document.getElementById('rDoneText').textContent }; }"""
++male = 0
++with sync_playwright() as pw:
++    br = getattr(pw, os.environ.get("BROWSER", "chromium")).launch()
++    for s in range(a, b + 1):
++        for forza in ("forte", "debole"):
++            errs = []; ctx = br.new_context(viewport={"width": 1360, "height": 650}); ctx.add_init_script(SEME); pg = ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
++            pg.goto((ROOT / "index.html").as_uri() + "?prova#collaudo"); pg.wait_for_timeout(150); r = pg.evaluate(CORSA, [s, forza]); ctx.close(); male += bool(errs); print(json.dumps({**r, "errori": errs[:2]}, ensure_ascii=False), flush=True)
++    br.close()
++sys.exit(1 if male else 0)
