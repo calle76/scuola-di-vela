@@ -111,3 +111,10 @@ Criteri: strambate chiamate identiche alla 1.5.7; senza chiamare, a 6, 10 e 14 n
 - **«Chiamare» è dare un ordine a voce**, almeno per la randa. La nostra lettura del §5 (tirare la scotta) era probabilmente sbagliata. Che il prodiere dica «Fiocco!» non è scritto.
 - **Il fiocco crolla anche quando si chiama, col vento dritto da dietro.** Le forze del gioco lo fanno già: da 150° di vento apparente la randa copre il fiocco e la spinta è zero. **Il disegno no:** la pancia del fiocco è calcolata dal carico della randa (`js/disegno.js`, `load`), quindi non segue la sua spinta.
 - Resta valida la proposta del §6. **Si aggiunge un punto 5, solo disegno:** il fiocco si affloscia quando la randa lo copre (stessa curva `fiOmbra`) e si rigonfia quando torna a prendere vento. Criterio: forze e regate identiche al bit; a farfalla e a collo il disegno non cambia.
+
+## 8. Quarta trascrizione (31 dicembre 2026, F271)
+
+- **«Chiamare» è un ordine a voce anche per il fiocco:** «passa fiocco», ma lo dice il comandante, non il prodiere. Su barca grande.
+- **Le fonti non dicono la stessa cosa su quando passa il fiocco.** Deriva a due (F268): mentre passa il boma. Barca grande (F271): dopo, apposta. Per il nostro Fiocco vale la prima, perché è la barca più vicina.
+- **Un fiocco in ritardo non è solo un danno:** con vento forte, tenuto a collo, F271 dice che aiuta a non straorzare. Quindi se non chiami si perde strada, ma non aggiungiamo rischio di scuffia per colpa del fiocco: lo tiene già il peso del prodiere in ritardo (1.5.7). L'aiuto contro la straorza non è nel modello: semplificazione dichiarata.
+- Nessuna delle quattro trascrizioni dà secondi per il fiocco o velocità persa: i 2 secondi restano ipotesi nostra. Proposta: §6 più il punto 5 del §7.
