@@ -1,0 +1,10 @@
+barra vento | R1' dall'80% al min (1,0-2,5) | R2' min % (34-56) | R3' 90% con ritardo 0/0,5/1 (4,9-10,2) | R4 persi (1,3-3,1)   [oggi -> copia]
+rosso 12.2 | 1.22 si -> 1.25 si | 55.08 si -> 53.38 si | 5.22 si/si/si -> 5.30 si/si/si | 2.00 si -> 2.07 si
+rosso 13.2 | 1.22 si -> 1.26 si | 53.55 si -> 51.89 si | 5.05 si/si/si -> 5.09 si/si/si | 1.99 si -> 2.05 si
+blu 12.2 | 0.83 NO -> 0.87 NO | 58.41 NO -> 55.87 si | 4.81 NO/si/si -> 4.99 si/si/si | 1.68 si -> 1.80 si
+blu 13.2 | 0.81 NO -> 0.84 NO | 57.75 NO -> 55.25 si | 4.55 NO/si/si -> 4.70 NO/si/si | 1.61 si -> 1.73 si
+verde 12.2 | 1.72 si -> 1.75 si | 50.41 si -> 49.12 si | 5.91 si/si/si -> 5.94 si/si/si | 2.51 si -> 2.57 si
+verde 13.2 | 1.79 si -> 1.82 si | 48.59 si -> 47.35 si | 5.69 si/si/si -> 5.70 si/si/si | 2.50 si -> 2.55 si
+R4 media 12.2: 2.06 -> 2.15 (1,7-2,5)
+R4 media 13.2: 2.03 -> 2.11 (1,7-2,5)
+calo della barra veloce, punti: 2.54 e 2.50 -> almeno 2 a tutti e due: SI
