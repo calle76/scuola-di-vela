@@ -7,11 +7,11 @@
 - **Solo disegno:** la spinta cambia subito, come oggi. Semplificazione dichiarata: il velista (F252) ha detto che metterla senza tempo va bene.
 - **Prima di entrare:** collaudo nuovo (dura 2 s ± 0,1; a metà strada se si ripreme F torna indietro senza salti; la moviola e la pausa non la fanno scattare; i due bordi sono uno lo specchio dell'altro; posizione della barca identica al bit con e senza), Chromium e Firefox, e `collaudo_pancia_fiocco.py`.
 
-## 2. Come si attiva la strambata (228): proposta, da approvare
+## 2. Come si attiva la strambata (228): via di Ale il 30 dicembre, 1.5.7
 
 **Tasti, decisi da Ale il 30 dicembre:** **E** chiama la strambata (no a R, scomodo; no ad A, che raddrizza). **D** resta per il gennaker o lo spinnaker. **W e S regolano la vela del tuo ruolo:** la randa se sei timoniere, il fiocco se sei prodiere (è la regola del 17 ottobre, «comando principale di ogni ruolo su W S», e la divisione dei compiti di F206).
 
-Come la applico, da confermare: oggi sul Fiocco sei sempre timoniere, quindi W e S restano la randa come adesso. Il fiocco lo regola il prodiere, cioè il fiocco automatico di oggi; a mano resta il cursore col mouse. Il fiocco su W e S arriva col ruolo di prodiere (voce 229).
+Come la applico: oggi sul Fiocco sei sempre timoniere, quindi W e S restano la randa come adesso. Il fiocco lo regola il prodiere, cioè il fiocco automatico di prima; via anche il cursore (Ale: «Togli comandi fiocco. O si è randiere o prodiere»). F e C restano: sono richieste al prodiere. Il fiocco su W e S arriva col ruolo di prodiere (voce 229).
 
 **Niente manovra automatica:** la barca la porti sempre tu, con timone e scotta. Il tasto serve a parlare col prodiere, come a bordo.
 
@@ -29,3 +29,20 @@ La chiamata scade dopo 10 secondi. Se orzi, si annulla.
 **Criteri (attese nostre):** chiamando, la strambata è identica a quella di oggi; senza chiamare, fino a 10 nodi nessuna scuffia nuova e a 14-18 nodi lo sbandamento massimo sale di 5-15°; rivali identici al bit; pannello senza pixel in più.
 
 **Si vede subito:** in navigazione libera col Fiocco, in un minuto.
+
+## 3. Esito della strambata (30 dicembre 2026)
+
+| Criterio | Misura | Passa |
+|---|---|---|
+| Chiamando, identica a prima | 143 caselle della mappa su 143 uguali alla 1.5.6 | sì |
+| Senza chiamare, fino a 10 nodi nessuna scuffia nuova | 0 su 72 prove | sì |
+| Senza chiamare, a 14-18 nodi da 5 a 15° in più | strambata controllata da 1,0 a 1,7°; a vela aperta da 1,1 a 6,0° | **no** (solo a 18 nodi e a vela aperta) |
+| Pannello | nessun pixel in più | sì |
+
+**Il terzo criterio non passa:** chi stramba bene, con la randa cazzata, quasi non si accorge di non aver chiamato. Si sente da 18 nodi in su, a vela aperta (a 20 nodi 1 scuffia su 9, prima 0). Non ho allungato il ritardo per far tornare il numero: la fascia era una mia ipotesi senza fonte. Banco: `sperimentale/voce-228/muta.js`.
+
+**Seconda revisione (agente a contesto pulito, 30 dicembre 2026):** nessun errore grave; Deriva, rivali e pilota identici al bit in 6 regate intere su 6. Difetti corretti prima di pubblicare: a farfalla chiamare costava da 0,35 a 0,80 m e non chiamare niente (ora senza chiamata la farfalla cade); F durante la chiamata; prodiere al centro nella moviola; messaggio sbagliato se il boma passa prima di «Pronti!».
+
+**Perché l'effetto è piccolo:** in poppa il peso è già quasi al centro. Ale: «18 nodi non li incontro mai mi sa», ed è vero (navigazione libera al massimo 15, regate intorno a 10-14).
+
+**Proposta aperta, aspetta Ale:** se non chiami, il fiocco resta un paio di secondi dal lato sbagliato, sbatte e fa perdere velocità. Si sentirebbe con ogni vento. Da misurare; i secondi non hanno fonte.

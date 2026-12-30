@@ -111,17 +111,35 @@
     if (S.collo) return ["", Math.abs(info.awa) < 20 || S.u < 0.5 ? "Fiocco a collo: tieni C finché la barca riparte." : "Fiocco a collo: lascia C, adesso il fiocco ti frena."];
     if (I.tt === "flog") return ["bad", "Troppo vicino al vento: le vele sbattono. Poggia."];
     if (f === "dietro") return I.alpha > FILETTI.via && I.sheet <= 0.99 ? ["", "Vento da dietro: lasca la randa."]
-      : !S.farfalla && C.jib < 0.9 ? ["", "Vento da dietro: lasca anche il fiocco (D). Qui i suoi filetti non servono."] : ["good", "Vento da dietro: vele larghe. Qui i filetti del fiocco non servono."];
+      : ["good", "Vento da dietro: vele larghe. Qui i filetti del fiocco non servono."];
     /* 1.4.75 (revisione della voce 219): se e' l'automatico che lasca perche' la barca sbanda, dire «cazzalo» era il consiglio opposto */
-    if (f === "wind" && S.fioccoAuto && Math.abs(S.heel) > 12) return ["", "Barca sbandata: il fiocco automatico si sta lascando da solo."];
-    if (f === "wind") return ["bad", C.jib < 0.02 ? "Fiocco: si agita il filetto sopravento. Poggia." : "Fiocco: si agita il filetto sopravento. Cazzalo (E), oppure poggia."];
-    if (f === "lee") return ["bad", "Fiocco: si agita il filetto sottovento. Lascalo (D), oppure orza."];
+    if (f === "wind" && S.fioccoAuto && Math.abs(S.heel) > 12) return ["", "Barca sbandata: il prodiere sta lascando il fiocco."];
+    if (f === "wind") return ["bad", "Fiocco: si agita il filetto sopravento. Poggia."];
+    if (f === "lee") return ["bad", "Fiocco: si agita il filetto sottovento. Orza."];
     if (I.tt === "wind") return ["bad", "Il fiocco va bene. La randa sbatte: cazzala, oppure poggia."];
     if (I.tt === "lee") return ["bad", "Il fiocco va bene. Il filetto della randa è sparito dietro la vela: lascala."];
     /* sotto 16 gradi cazzare fa guadagnare solo se l'equipaggio regge ancora (randa non appiattita): tests/fisica/fiocco_consiglio.js. La scotta automatica tiene 17 di bolina: a 17 il testo lampeggiava (revisione) */
     if (I.alpha < 16 && I.sheet > 0.01 && S.flat >= 0.9) return ["", "I filetti sono dritti, ma cazzando un po' la randa vai più veloce."];
     if (I.alpha > 24.5) return ["", "Il filetto della randa sparisce spesso: lascala un po'."];
     return ["good", "Filetti dritti: vele regolate."]; }
+
+  // ---- la chiamata per la strambata (1.5.7, voce 228, docs/PROPOSTA-VOCE-228.md) ----
+  // Tasto E: «Pronti all'abbattuta?», il prodiere toglie il tangone, va al centro e risponde «Pronti!»; quando passa il boma, «Abbatto!». La barca la porta sempre il giocatore.
+  // Senza chiamata il prodiere passa in ritardo. Parole: F61, una fonte sola e informale. Secondi e gradi sono ipotesi nostre. I rivali e i piloti dei collaudi chiamano sempre (S.chiamaSempre)
+  const CHIAMA = { pronti: 1.5, tangone: 2, vale: 10, da: 110, no: 100, ritardo: 1 };
+  function chiamaStrambata(){
+    if (S.capsized || S.chiama) return;
+    if (Math.abs(norm180(local.twd - S.h)) < CHIAMA.da){ toast("La strambata si chiama col vento da dietro: prima poggia"); return; }
+    S.chiama = { t: 0, pronto: CHIAMA.pronti + (S.farfallaOn || S.farfV > 0 ? CHIAMA.tangone : 0) /* anche se la sta gia' togliendo */, detto: false }; S.farfalla = false;
+    toast("«Pronti all'abbattuta?»", S.chiama.pronto); }
+  function chiamaPasso(dt){ const c = S.chiama; if (!c) return; c.t += dt;
+    if (S.capsized){ S.chiama = null; return; }
+    if (Math.abs(norm180(local.twd - S.h)) < CHIAMA.no){ S.chiama = null; toast("Hai orzato: strambata annullata"); return; }
+    if (!c.detto && c.t >= c.pronto){ c.detto = true; toast("«Pronti!» Cazza la randa e poggia", 4); }
+    if (c.t > c.pronto + CHIAMA.vale){ S.chiama = null; toast("La chiamata è scaduta: se vuoi strambare premi ancora E"); } }
+  /* quando passa il boma: testo vuoto se il prodiere era pronto, se no il perche'. Non pronto: resta dal lato vecchio, che adesso e' sottovento, e la farfalla si toglie da sola (se no chi chiama perdeva strada e chi non chiama no: revisione) */
+  function chiamaBoma(){ const c = S.chiama; S.chiama = null; if (!S.fiocco || S.chiamaSempre || c && c.detto) return "";
+    S.hikeP = -Math.abs(S.hike); S.ritT = CHIAMA.ritardo; S.farfalla = false; return c ? "Il prodiere non era ancora pronto: passa in ritardo" : "Strambata senza chiamare: il prodiere passa in ritardo"; }
 
   // ---- un passo della barca a due ----
   const FI_SALVA_B = {}, FI_SALVA_R = {};

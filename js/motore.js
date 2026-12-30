@@ -231,7 +231,7 @@ function step(S, C, E, dt){
   // sbandamento: momento sbandante della vela contro timoniere sporto fuori e forma dello scafo
   S.heel = S.heel || 0; S.heelRate = S.heelRate || 0; S.hike = S.hike === undefined ? 0.2 : S.hike;
   if (BOAT.passaPeso){ /* 1.4.54 (voce 200, solo la barca a due): quando il vento passa dall'altra parte cambia il lato sottovento, non la barca: sbandamento e peso cambiano segno (peso negativo: ancora sul bordo vecchio) */
-    if (S.latoV && S.latoV !== leewardSign){ S.heel = -S.heel; S.heelRate = -S.heelRate; S.hike = -S.hike; }
+    if (S.latoV && S.latoV !== leewardSign){ S.heel = -S.heel; S.heelRate = -S.heelRate; S.hike = -S.hike; if (S.hikeP !== undefined) S.hikeP = -S.hikeP; }
     S.latoV = leewardSign; }
   const phi = S.heel * D2R;
   const zH84 = V84.zH * (BOAT.quotaRanda || 1); /* 1.4.53: nella barca a due si svergola solo la randa (js/fiocco.js) */
@@ -248,7 +248,11 @@ function step(S, C, E, dt){
   if (S.passaVia) S.hike = Math.max(Math.min(S.hike, 0), S.hike - dt * 2 / BOAT.passaPeso); /* 1.4.54: orzando, l'equipaggio comincia a passare un attimo prima del vento */
   else if (BOAT.passaPeso && S.hike < 0) S.hike = Math.min(0, S.hike + dt * 2 / BOAT.passaPeso); /* 1.4.54: l'equipaggio passa di la' */
   else S.hike += (hikeTarget - S.hike) * Math.min(1, dt / (BOAT.hikeIn && hikeTarget < S.hike ? BOAT.hikeIn : 0.9)); // il timoniere reagisce con un certo ritardo; hikeIn (1.4.51): rientro piu' svelto, solo la barca a due (js/fiocco.js)
-  const mRight = rmMax * S.hike * Math.cos(phi) + forma84(S.heel);
+  let peso = S.hike;
+  if (S.hikeP !== undefined){ /* 1.5.7 (voce 228, solo il giocatore nella barca a due): strambata senza chiamare, il prodiere (meta' del peso) resta dov'era per S.ritT secondi, poi passa anche lui */
+    if (S.ritT > 0) S.ritT -= dt; else S.hikeP += dt * 2 / BOAT.passaPeso;
+    if (S.hikeP >= S.hike && !(S.ritT > 0)) S.hikeP = undefined; else peso = (S.hike + Math.min(S.hikeP, S.hike)) / 2; }
+  const mRight = rmMax * peso * Math.cos(phi) + forma84(S.heel);
   const mCurva = dopoColpo ? BOAT.mass * S.u * S.r * D2R * (awa >= 0 ? 1 : -1) * STRAMBATA.cent * S.strG * Math.cos(phi) : 0; /* 1.4.86: chi orza di colpo si inclina in fuori (forza centrifuga) */
   const acc = (mHeel + mCurva - mRight) / BOAT.rollI - BOAT.rollDamp / BOAT.rollI * S.heelRate;
   S.heelRate += acc * dt;

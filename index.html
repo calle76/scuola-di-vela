@@ -98,7 +98,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .stretto .instr{grid-template-columns:1fr 1fr;gap:3px 8px} .stretto .instr b{font-size:1.02rem} .stretto .instr span{font-size:.74rem}
 .stretto .hint{font-size:.88rem;line-height:1.2;padding:4px 8px;min-height:calc(2.4em + 8px)}
 .stretto .ctl{display:grid;grid-template-columns:52px minmax(0,1fr) 66px;align-items:center;gap:6px} .stretto .ctl[hidden]{display:none} .stretto .ctl label{display:contents} .stretto .ctl label span{grid-column:1;grid-row:1;font-size:0} .stretto .ctl label span::before{content:attr(data-b);font-size:.9rem} .stretto .ctl label b{grid-column:3;grid-row:1;text-align:right;font-size:.82rem;white-space:nowrap}
-.stretto .ctl input[type=range]{grid-column:2;grid-row:1;height:18px;min-width:0} .stretto .ctl + .ctl{margin-top:2px} .stretto .ends,.stretto .keys{display:none!important} .stretto .panel #ctlJib .ends{display:flex!important;grid-column:2;grid-row:2;font-size:.7rem;line-height:1;margin-top:-7px} /* il fiocco non ha lezioni: si deve leggere da che parte e' cazzato (1.4.49) */
+.stretto .ctl input[type=range]{grid-column:2;grid-row:1;height:18px;min-width:0} .stretto .ctl + .ctl{margin-top:2px} .stretto .ends,.stretto .keys{display:none!important}
 .stretto .panel .row{gap:5px} .stretto .panel .row button{padding:3px 6px;font-size:.84rem} .stretto .topbar .where{font-size:.88rem}
 .stretto .panel:has(#rDone:not([hidden])) #direct{display:none} /* a regata finita (moviola) le barre non servono */
 }
@@ -118,7 +118,6 @@ canvas:focus{outline:none}
 .panel.play > #done,.panel.play > #rDone,.panel.play > #rightBtn{order:5}
 .panel.play > #mission,.panel.play > #race,.panel.play > #free{order:6} .panel.play > #mRow,.panel.play > #rRow{order:7}
 .panel.noends .ends{display:none} /* le scritte agli estremi dei cursori servono nelle lezioni 1 e 2 */
-.panel.noends #ctlJib .ends{display:flex} /* 1.4.49: il fiocco non ha lezioni, e senza scritte non si sa da che parte e' cazzato (revisione indipendente) */
 .brief-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .brief-line h2{margin:0!important}
 #race.brief-line{justify-content:flex-end} /* 1.0.70: il titolo della regata non si ripete, resta il pulsante Istruzioni */
@@ -499,9 +498,7 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
         <div class="ends"><span>cazzata</span><span>lascata</span></div>
       </section>
       <section class="ctl" id="ctlJib" hidden>
-        <label for="jib" title="E cazza, D lasca. A sinistra il fiocco è cazzato, a destra è lascato. I gradi sono l'angolo fra il fiocco e l'asse della barca."><span data-b="Fiocco">Scotta del fiocco (E cazza, D lasca)</span><b id="vJib">—</b></label>
-        <input autocomplete="off" id="jib" type="range" min="0" max="100" value="30">
-        <div class="ends"><span>cazzata</span><span>lascata</span></div>
+        <label title="Il fiocco lo regola il prodiere. I gradi sono l'angolo fra il fiocco e l'asse della barca."><span data-b="Fiocco">Fiocco (lo regola il prodiere)</span><b id="vJib">—</b></label>
       </section>
       <p class="keys" title="La sola freccia porta la barra fino a 35°; Maiusc + freccia fino in fondo, 45°, dove la pala può stallare. Z tenuto premuto spinge il boma fuori."><kbd>←</kbd><kbd>→</kbd> barra &nbsp;<kbd>↑</kbd> cazza &nbsp;<kbd>↓</kbd> lasca &nbsp;<kbd>Spazio</kbd> centra la barra<span id="kQ" hidden> &nbsp;<kbd>Q</kbd> vista</span></p>
     </div>

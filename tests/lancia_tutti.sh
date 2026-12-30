@@ -129,6 +129,7 @@ TESTS=(
     "collaudo_filetti_fiocco.py|py|chiaro|0||collaudo_filetti_fiocco.py"
     "collaudo_pancia_fiocco.py (il fiocco si gonfia dalla parte giusta, oss. 206, 1.4.83)|py|chiaro|0||collaudo_pancia_fiocco.py"
     "collaudo_farfalla_animata.py (la farfalla del fiocco passa in 2 secondi, voce 227, 1.5.6)|py|chiaro|0||collaudo_farfalla_animata.py"
+    "collaudo_chiamata_strambata.py (E chiama la strambata del fiocco, voce 228, 1.5.7)|py|chiaro|0||collaudo_chiamata_strambata.py"
     "collaudo_vento_istruzioni.py (vento istantaneo, stringi troppo, istruzioni corte, 1.4.63)|py|chiaro|0||collaudo_vento_istruzioni.py"
     "collaudo_rivale_addosso.py (rivale che per cedere veniva addosso, voce 207, 1.4.63)|py|chiaro|0||collaudo_rivale_addosso.py"
     "collaudo_moviola_via.py|py|chiaro|0||collaudo_moviola_via.py"

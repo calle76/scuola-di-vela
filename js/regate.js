@@ -327,7 +327,7 @@
     if (rc.tor && !rc.ins && rc.tp !== "benS" /* 1.5.4: conta solo il posto */) L.push("Punti: 1 al primo, 2 al secondo e così via, " + torDnf() + " a chi non arriva entro metà del tempo della prima, contato dal suo arrivo.");
     L.push(!riv.length ? "Rivali: nessuno. Dalla seconda regata gareggi contro il fantasma del tuo record." : "Rivali: " + riv.length + (rc.tor ? "" : ". " + riv.map(b => b.name + " " + CHAR_TEXT[b.char]).join(", ")) + ".");
     if (riv.length && R.r1516) L.push("Regole: valgono anche la 15, la 16 e la 18 (lezioni 24 e 25)" + (R.ombra ? "; c'è il cono d'ombra delle vele" : "") + ".");
-    if (R.fiocco) L.push("Fiocco: E cazza, D lasca, F farfalla in poppa, C a collo.");
+    if (R.fiocco) L.push("Fiocco: lo regola il prodiere. E chiama la strambata, F farfalla in poppa, C a collo.");
     return L.join("\n");
   }
 

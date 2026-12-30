@@ -31,10 +31,10 @@
     doppio("vSh", "boma a " + Math.round(S.boom) + "°", Math.round(S.boom) + "°");
     if (!dragTiller) $("tiller").value = Math.round(ctl.tiller * 100);
     $("sheet").value = Math.round(ctl.sheet * 100);
-    $("ctlJib").hidden = !S.fiocco; /* 1.4.49 (Ale, 19 dic): la barra del fiocco, solo con la barca a due */
-    if (S.fiocco){ $("jib").value = Math.round(ctl.jib * 100);
+    $("ctlJib").hidden = !S.fiocco; /* solo con la barca a due; dalla 1.5.7 una riga da leggere, senza barra (voce 228) */
+    if (S.fiocco){
       const jg = S.jibAng === undefined ? "" : Math.round(S.jibAng) + "°", js = S.farfallaOn ? "a farfalla" : S.collo && !S.capsized ? "a collo" : "";
-      doppio("vJib", js || (S.fioccoAuto ? "automatico" : "a mano") + (jg && " · " + jg), js.replace("a f", "f") || (S.fioccoAuto ? "auto " : "") + (jg || "a mano")); }
+      doppio("vJib", js || jg, js.replace("a f", "f") || jg); }
     /* lezione 6, «La scuffia»: niente raddrizzamento finché non si passa al passo dopo. 1.3.39 (Ale, 22 nov: scuffia sulla linea d'arrivo, il riquadro restava sopra il resoconto): a regata finita per il giocatore non serve */
     const noRight = !!(st && st.noRight) || !!(mode === "race" && R && R.boats[0] && (R.boats[0].fin !== null || R.boats[0].dnf));
     $("rightBtn").hidden = !S.capsized || S.righting > 0 || noRight;
@@ -155,12 +155,10 @@
     "Raffica in arrivo: sfruttala per accelerare. Se sbandi troppo, lasca o orza un poco.": "Raffica in arrivo. Se sbandi troppo, lasca o orza un poco.",
     "Raffica in arrivo: sfruttala per accelerare. Se sbandi troppo, poggia e lasca un poco.": "Raffica in arrivo. Se sbandi troppo, poggia e lasca un poco.",
     "Raffica in arrivo: sfruttala per accelerare. Se poggi troppo rischi la strambata.": "Raffica in arrivo. Se poggi troppo rischi la strambata.",
-    "Vento da dietro: lasca anche il fiocco (D). Qui i suoi filetti non servono.": "Vento da dietro: lasca anche il fiocco (D).",
     "Vento da dietro: vele larghe. Qui i filetti del fiocco non servono.": "Vento da dietro: vele larghe.",
-    "Barca sbandata: il fiocco automatico si sta lascando da solo.": "Barca sbandata: il fiocco si lasca da solo.",
+    "Barca sbandata: il prodiere sta lascando il fiocco.": "Barca sbandata: il prodiere lasca il fiocco.",
     "Fiocco: si agita il filetto sopravento. Poggia.": "Fiocco, filetto sopravento: poggia.",
-    "Fiocco: si agita il filetto sopravento. Cazzalo (E), oppure poggia.": "Fiocco, filetto sopravento: cazzalo (E) o poggia.",
-    "Fiocco: si agita il filetto sottovento. Lascalo (D), oppure orza.": "Fiocco, filetto sottovento: lascalo (D) o orza.",
+    "Fiocco: si agita il filetto sottovento. Orza.": "Fiocco, filetto sottovento: orza.",
     "Il fiocco va bene. La randa sbatte: cazzala, oppure poggia.": "La randa sbatte: cazzala, oppure poggia.",
     "Il fiocco va bene. Il filetto della randa è sparito dietro la vela: lascala.": "Il filetto della randa è sparito: lascala."
   };
@@ -783,7 +781,11 @@
   // cavo dall'albero alla vita. Misure e soglie sono scelte nostre, nessuna fonte
   const PRODIERE = { y: -0.12, da: 0.3, a: 0.65 };
   function drawProdiere(vel, e, ch, sb){
-    const lav = S.farfV > 0 && S.farfV < 1 ? Math.sin(Math.PI * S.farfV) : 0; /* voce 227: mentre la farfalla passa il prodiere va all'albero, al centro, e poi torna */
+    const T = riv.on ? riv.pos : simTime, dt = T - vel.pT; vel.pT = T; /* 1.5.7 (voce 228): il prodiere ha il suo tempo: se non e' chiamato resta di la' per S.ritT secondi; chiamato, aspetta al centro */
+    if (!(dt >= 0 && dt < 0.5)){ vel.pe = e; vel.pc = 0; } else { if (!riv.on && S.ritT > 0) vel.tardi = true; else if (vel.pe !== undefined && vel.tardi){ vel.pe += clamp(e - vel.pe, -dt * 2 / VELISTA.passa, dt * 2 / VELISTA.passa); if (Math.abs(e - vel.pe) < 0.02) vel.tardi = false; }
+      if (!vel.tardi) vel.pe = e; vel.pc = clamp((vel.pc || 0) + (!riv.on && S.chiama ? dt : -dt) / 0.8, 0, 1); }
+    e = vel.pe; ch = Math.max(0, 1 - e * e);
+    const lav = Math.max(S.farfV > 0 && S.farfV < 1 ? Math.sin(Math.PI * S.farfV) : 0, vel.pc * vel.pc * (3 - 2 * vel.pc)); /* voce 227: mentre la farfalla passa il prodiere va all'albero, al centro, e poi torna */
     if (lav > 0.02) e *= 1 - 0.8 * lav;
     const tr = clamp(((S.hike || 0) - PRODIERE.da) / (PRODIERE.a - PRODIERE.da), 0, 1) * (1 - ch) * (1 - lav), y = PRODIERE.y - 0.42 * lav, mix = (a, b) => a + (b - a) * tr;
     const px = e * mix(0.1, 0.66), vx = e * mix(0.5, 1.42), sx = e * mix(0.66, 1.9), hx = e * mix(0.74, 2.14); /* piedi, vita, spalle, testa */

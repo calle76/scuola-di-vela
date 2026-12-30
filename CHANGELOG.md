@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.7 — «Pronti all'abbattuta?» (30 dicembre 2026)
+
+Voce 228, `docs/PROPOSTA-VOCE-228.md` §2 (Ale: «Ok metti chiamata della strambata. Togli comandi fiocco»). **Solo sul Fiocco, nella versione di prova.**
+
+- **Il tasto E chiama la strambata:** «Pronti all'abbattuta?», il prodiere toglie la farfalla se c'è e va al centro, poi risponde «Pronti!» (1,5 secondi, 3,5 con la farfalla). Tu cazzi e poggi; quando passa il boma, «Abbatto!». La chiamata scade dopo 10 secondi e si annulla se orzi. La barca la porti sempre tu.
+- **Senza chiamare** si stramba lo stesso, ma il prodiere passa dopo e la barca sbanda di più, e se c'era la farfalla cade. **L'effetto è piccolo:** 1-2 gradi strambando bene, circa 6 a vela aperta con 18 nodi. Coi venti normali (10-14 nodi) quasi non si sente.
+- **Trovati prima di uscire (revisore):** a farfalla chi chiamava perdeva strada e chi non chiamava no; F durante la chiamata rimetteva il tangone; nella moviola il prodiere restava al centro; il collaudo non vedeva due rotture su cinque.
+- **I comandi del fiocco non ci sono più** (E, D e la barra): lo regola il prodiere. D resta libero per il gennaker. ↑ ↓ e W S fanno la stessa cosa, la randa: provato coi tasti veri.
+- **Semplificazioni dichiarate:** parole da una fonte sola e informale (F61); secondi e ritardo sono ipotesi nostre; il peso del prodiere al centro mentre aspetta non cambia l'equilibrio della barca; i rivali strambano a farfalla senza toglierla, e su chi la toglie guadagnano meno di un metro.
+
 ## 1.5.6 — Il Fiocco frena di più in virata, e la farfalla si vede passare (30 dicembre 2026)
 
 **Solo sul Fiocco, nella versione di prova; la Deriva è identica al bit.**
