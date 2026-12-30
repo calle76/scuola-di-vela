@@ -1,6 +1,7 @@
 # Voce 226, passo 2: il gioco vero, comandato da un programma con risultati sorteggiati (docs/PROPOSTA-MAPPA-AVVENIMENTI.md).
 #   V6 la 1.4.98 e il gioco di adesso, stessi semi: salvataggio e finestre identici, passo per passo, in tutte le stagioni e in tutte le tappe di prova
 #   V3 quanto spesso esce ogni seguito nel gioco vero, contro lo strumento (carriere.js con solo = 1): entro 5 punti; con meno di 100 casi si riporta e non si giudica
+# Dalla 1.5.0 (30 dicembre): il numero di versione si toglie qualunque sia, e il conto dell'usura (stagione.usu) non si confronta, perche' nella 1.4.98 non c'era
 # GIOCO=cartella per provare una copia cambiata (il controllo deve accorgersene).
 # Uso: python confronto.py [persone=100] [primo seme=226000]   (tre stagioni e venti tappe di prova a persona; STAG=1 TAPPE=0 FINO=3500 per molti casi del nuovo in poco tempo)
 import collections, json, os, pathlib, subprocess, sys, tempfile
@@ -10,7 +11,7 @@ SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let 
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"""
 # tutto in un colpo solo: fra due evaluate la pagina disegna e consuma numeri a caso. d(): i dadi di chi gioca, separati da quelli del gioco
 GIOCA = """([seme, stagioni, tappe]) => { let q = seme * 7919 + 13; const d = () => { q = q + 0x6D2B79F5 | 0; let t = Math.imul(q ^ q >>> 15, 1 | q); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const foto = [], fatti = [], el = i => document.getElementById(i), scatta = n => foto.push(n + '|' + JSON.stringify(progress).replace(/1\\.4\\.\\d+/g, 'V') + '|' + (el('torDlg').open ? el('torBody').innerHTML : ''));
+  const foto = [], fatti = [], el = i => document.getElementById(i), scatta = n => foto.push(n + '|' + JSON.stringify(progress, (k, v) => k === 'usu' ? undefined : v).replace(/1\\.\\d+\\.\\d+/g, 'V') + '|' + (el('torDlg').open ? el('torBody').innerHTML : ''));
   __seed(seme); setModo('carriera'); MEMORIA.setItem(LIV_KEY, 'deriva'); livello = 'deriva'; __sv.fast(0); progress = { done: {}, best: {}, clean: {}, exam: { superato: true, voto: 17, n: 20 }, brevetto: { data: '2026-12-01', nome: 'P' }, dvBenvenuto: '2026-12-01' }; tor = null; torBozza = null; stBozza = null; saveProgress(); showMenu();
   const forza = d(), toc = [0, 0.05, 0.15][Math.floor(d() * 3)], regata = (n, giri) => { const r = [{ fin: 500 + 100 * d() * (1.2 - forza), pp: 0 }]; for (let i = 1; i < n; i++) r.push({ fin: 500 + 100 * d(), pp: 0, ...(d() < toc ? { c: ['s', 't', 'st'][Math.floor(d() * 3)] } : {}) }); const m = r.reduce((a, x) => a + (/t/.test(x.c || '') ? 1 : 0), 0); if (m) r[0][giri ? 'g' : 'pp'] = m; r.forEach(x => { x.fin = Math.round(x.fin * 10) / 10; }); return r; };
   let nuoK = null;

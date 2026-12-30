@@ -42,3 +42,36 @@ Le soglie sono attese mie, senza fonte. Prova: semi 1-300. Conferma: semi 20001-
 ## 00:55 — N6b, risposta forzata: soglie scritte prima di lanciare
 
 600 persone per tipo (semi 30001-30600); per ogni scheda si forza solo quella risposta, sì o no, il resto a caso con gli stessi dadi. Conta chi la incontra. «Sposta» = differenza oltre 3,5 errori standard **e** oltre: barca media 0,1 gradini; finali 0,3 su 12 stagioni; barche con titolo 0,05; posto medio 0,3; circoli cambiati 0,15; fiducia 0,2.
+
+**Esito N6b** (`revisione/forzata-30001-30600.txt`): 14 schede su 40 spostano qualcosa con le soglie scritte prima. La mia soglia sulla barca era severa (0,1 gradini in media su 12 stagioni = più di una stagione intera). Contando qualunque effetto oltre 3,5 errori standard, anche minuscolo: 24 su 40; **16 non spostano niente nemmeno così** (nuovo, coach, mig, beneficenza, vairesta, promessa, doppio, barcanuova, contatti, punto, nera, parRivale, litigio, chiude, inattesa, provasponsor). Sette spostano solo la fiducia, e la fiducia nell'elenco serve a una cosa sola: quanto spesso ti chiedono un'altra parola (`chiede`). Limite: «punto», «titolo», «barcanuova», «inattesa», «chiamata» hanno pochi casi in qualche tipo; dove dice «pochi casi» non è una prova di niente.
+
+**Sensibilità** (`revisione/sensibilita-1-300.txt`): 28 verdetti su 28 reggono in almeno 22 elenchi su 24. Dipendono dai numeri: *quali* schede sono ovvie (nessuna lo è in tutti e 24; parCircolo 19, vairesta 18, chiude 17, doppio 16), e N2 pieni, T2, N2 attaccate, T7 senza fisse, N2 insieme se cambia quanto spesso arriva una proposta (`pAvv`, `pausa`).
+
+## 01:15 — Lettura di nove persone (27 carriere), appunti a mano
+
+`--racconta`: 5 medio, 3 forte, 7 scarso, 11 scarso (fino a C3 S3), 14 medio, 21 forte a caso; 8 medio e 16 scarso sempre sì; 9 forte sempre no. È un giudizio mio.
+
+- **9 forte, sempre no:** 24 «no» di fila e la storia più vincente di tutte. Dire no non costa niente.
+- **14 medio, C2 S3-S4 e 16 scarso, C3 S2-S3:** «il tuo posto va a un altro», «il contratto finisce», poi l'inverno scegli «Sicura» e resti dove sei. La frase è smentita dai fatti.
+- **5 medio, C2 S1-S2:** la squadra chiude, scegli «ognuno per sé», «da solo non hai trovato posto». Un mese dopo sei ancora sul Fiocco, con lo stesso compagno, che «resta con te».
+- **8 medio, C3 S1:** «il tuo circolo non ha dimenticato la sfida» detto due volte nello stesso momento, insieme a «il circolo che ti aveva sfidato ti vuole».
+- **7 scarso, C3 S2:** «con T. Riva una stagione senza toccarvi», ma la scelta era di tre stagioni prima.
+- **8 medio e 3 forte:** cambi circolo senza che nessuno te lo chieda, e all'inizio della carriera dopo sei di nuovo al Faro.
+- Il Coach dice «coi numeri che va meglio» 3-6 volte a persona, sempre uguale. Il forte sul Gennaker fa Coach, campo, regata dei migliori e basta (21, C2-C3).
+
+## 01:20 — Criteri aggiunti dopo la lettura, scritti prima di misurarli
+
+| | Domanda | Soglia |
+| --- | --- | --- |
+| N12a | «perdi il posto» o «il contratto finisce», e invece non scendi | al massimo 10% |
+| N12b | «c'è un posto», «ti vogliono loro», «ti offre un posto», «il posto c'è», «punta su di te», «hanno chiamato», e l'anno dopo non sali (sotto il Gennaker, non all'ultima stagione) | al massimo 25% |
+| N12c | la stessa frase due volte nello stesso momento | al massimo 1% delle persone |
+| N12d | «ognuno per sé» quando la squadra chiude, e la stagione dopo hai lo stesso compagno | al massimo 10% |
+| N13 | sempre no non conviene | sempre no contro sempre sì: finali al massimo 3 punti in più, titoli 0,1 in più, per ogni tipo (**già visto** in T8b sui semi 1001-1300 che per il forte non è così: qui solo conferma, con l'errore) |
+
+**Esito N12-N13** (`smentite.js`, semi 1-300 e 20001-20300; `revisione/smentite.txt`): N12a **non passa** (61-69 / 49-52 / 33-35% delle volte leggi che perdi il posto e non scendi: soprattutto «sicura», «chiude», «provino»); N12b non passa per scarso (37-45%) e medio nel primo gruppo (28%, nel secondo 25%: sul filo), passa per il forte (20%); N12c passa (0-1%, col guasto 100%); N12d **non passa** (15-21%); N13 **non passa** per medio e forte: chi dice sempre no arriva in finale 7,5-10,9 punti più spesso, e il forte vince 0,21-0,25 barche in più.
+
+## 01:35 — Il gioco vero
+
+- **G1, `confronto.py`: rotto dalla 1.5.0.** Al primo lancio 0 passi identici su 6.289: lo script toglieva solo i numeri di versione «1.4.x» e nel salvataggio c'è il conto nuovo dell'usura. Corretto lo script (non il gioco). Rifatto: **28.670 passi su 28.670 identici alla 1.4.98** (350 persone, 650 stagioni, 12.500 tappe di prova). V3: 9 su 9 entro 5 punti nel gruppo grande (semi 360000), 8 su 9 nell'altro (350000): «sfida persa, manda un altro» −6,0, ma a parità di situazione (V3b) −1,8; dipende da quali giocatori escono.
+- **G3, `gioca_vero.py`** (nuovo): carriere intere coi pulsanti che vede chi gioca, regate corse dal pilota. Due tentativi andati male, colpa dello script: premeva «Avanti» del pannello, che a regata finita è coperto dalla schermata d'arrivo; quello giusto è «Classifica del torneo». Una regata costa circa 15-20 s su questo PC, una carriera intera un quarto d'ora: le mando su GitHub, `misura.yml`, un seme per pezzo.
