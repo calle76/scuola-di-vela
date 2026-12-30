@@ -118,3 +118,4 @@ Criteri: strambate chiamate identiche alla 1.5.7; senza chiamare, a 6, 10 e 14 n
 - **Le fonti non dicono la stessa cosa su quando passa il fiocco.** Deriva a due (F268): mentre passa il boma. Barca grande (F271): dopo, apposta. Per il nostro Fiocco vale la prima, perché è la barca più vicina.
 - **Un fiocco in ritardo non è solo un danno:** con vento forte, tenuto a collo, F271 dice che aiuta a non straorzare. Quindi se non chiami si perde strada, ma non aggiungiamo rischio di scuffia per colpa del fiocco: lo tiene già il peso del prodiere in ritardo (1.5.7). L'aiuto contro la straorza non è nel modello: semplificazione dichiarata.
 - Nessuna delle quattro trascrizioni dà secondi per il fiocco o velocità persa: i 2 secondi restano ipotesi nostra. Proposta: §6 più il punto 5 del §7.
+- **Usura:** F271 dice anche che il fiocco avvolto allo strallo si consuma. L'idea è in `TRAMA.md` §6, per una stagione col Fiocco: non entra nella 1.5.8.
