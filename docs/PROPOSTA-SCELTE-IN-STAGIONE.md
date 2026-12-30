@@ -1,6 +1,6 @@
 # Proposta: Coach, sfida e campo dentro la stagione (voce 224)
 
-**30 dicembre 2026. Via di Ale («Ok si») al pezzo 1, la sfida, con l'eccezione sui migliori: è nella 1.5.1, esiti in fondo. I pezzi 2 e 3 aspettano che la giochi.** Deciso da Ale lo stesso giorno: prima le scelte nella stagione di oggi, poi le 24 barche (221). Nasce da `REVISIONE-AVVENIMENTI.md` §8, punti 1 e 2. Solo `?prova`, solo Deriva.
+**30 dicembre 2026. Via di Ale («Ok si») al pezzo 1, la sfida, con l'eccezione sui migliori: è nella 1.5.1, esiti in fondo. I pezzi 2 e 3 li sostituisce `PROPOSTA-TELAIO-CARRIERA.md`, stesso giorno.** Deciso da Ale lo stesso giorno: prima le scelte nella stagione di oggi, poi le 24 barche (221). Nasce da `REVISIONE-AVVENIMENTI.md` §8, punti 1 e 2. Solo `?prova`, solo Deriva.
 
 ## Il problema
 

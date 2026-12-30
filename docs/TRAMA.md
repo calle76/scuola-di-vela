@@ -197,7 +197,7 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 
 ## 7 bis. Il telaio: cose fisse e posti vuoti (idea di Ale, 30 dicembre 2026) ⚪
 
-Da confermare punto per punto, niente costruito.
+**Proposta scritta: `PROPOSTA-TELAIO-CARRIERA.md`,** aspetta il via; niente costruito.
 
 - **Due carriere,** 4 stagioni l'una; dopo la prima si può continuare. Tutto può succedere, anche vincere i tre titoli.
 - **Cose fisse:** provare il campo quando c'è da scoprire quale lato paga; la regata dei migliori **dopo la terza tappa**, con la classifica un po' definita (oggi è dopo la quarta: decisione del 29 dicembre, da cambiare); dopo la quarta c'è già la finale.
