@@ -1,0 +1,107 @@
+# Proposta: le prime tre storie della lista (voce 224, pezzo 2 del telaio)
+
+**30 dicembre 2026. Ale: «Non gioco. Completiamo».** Fermata 1: qui ci sono i testi, niente codice. Solo `?prova`, stagione di Deriva. Le regole sono quelle di `TRAMA.md` §1; il telaio è in `PROPOSTA-TELAIO-CARRIERA.md`.
+
+*Chi gioca vede solo le righe fra virgolette e i bottoni. {X} è un rivale vero, quello con cui è successa la cosa.*
+
+## 1. Le lamentele
+
+**Quando:** prima di una tappa, se in quella stagione hai toccato per colpa tua qualcuno di un altro circolo.
+
+> Maestro: «{X} del Molo Lungo si lamenta di te: vi siete toccati alla tappa 1, e la colpa era tua. Vai a parlarci?»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Ci vado** | Prima della partenza. |
+| **Lascio stare** | Si corre e basta. |
+
+**Se ci vai,** {X} risponde: «Va bene, è chiusa. Però in questa tappa stammi lontano.» Hai due regate da correre senza toccare {X} per colpa tua.
+
+| Come va | Cosa può succedere | Quando |
+| --- | --- | --- |
+| ci riesci | 50 su 100: «{X} ha fatto il tuo nome al Molo Lungo. Ti fanno provare il loro Fiocco, in una regata.» Vai o no | stagione dopo |
+| non ci riesci | subito: «{X}: ti avevo chiesto una cosa sola.» Per una stagione il suo circolo non ti sfida e non ti offre niente | subito, poi si tace |
+| in tutti e due i casi | 50 su 100 uno dei tuoi l'ha presa male. Se sei il primo del Faro, metà delle volte ai migliori va un altro: «Al Faro Vecchio c'è chi non ha digerito le tue scuse al Molo Lungo. Alla regata dei migliori va {Y}.» | stagione dopo |
+
+**Se lasci stare:** 50 su 100 {X} se lo ricorda. Se poi il suo circolo stava per offrirti il Fiocco: «Il Molo Lungo cercava qualcuno per una regata col Fiocco. {X} ha detto: chiunque, ma non te.»
+
+## 2. La beneficenza
+
+**Quando:** prima della tappa 2, 3 o 4.
+
+> Maestro: «Domenica c'è una regata di beneficenza. Quattro barche, un giro, e mezzo paese sul molo a guardare. Per la classifica non conta. Vai?»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Ci vado** | Regata corta, quattro barche. |
+| **Passo** | Si va alla tappa. |
+
+**Se ci vai, corri davvero:** un giro contro tre rivali. All'arrivo solo il posto: «2° su 4.»
+
+| Come va | Cosa può succedere | Quando |
+| --- | --- | --- |
+| primo | 60 su 100, l'invito | stagione dopo |
+| secondo o terzo | 30 su 100, l'invito | stagione dopo |
+| ultimo, **oppure tocchi qualcuno per colpa tua** | 50 su 100, la brutta figura | stagione dopo |
+
+- **L'invito:** «Alla beneficenza qualcuno ti ha guardato bene. C'è una regata a inviti: sei barche, i più forti di altri circoli. Una è per te.» Vai o no; se vai la corri, e c'è una coppa.
+- **La brutta figura:** «C'era una regata a inviti, e il posto era quasi tuo. Poi uno ha chiesto: ma non è chi arrivò ultimo alla beneficenza? Maledetto quel giorno.» Se avevi toccato qualcuno: «…ma non è chi alla beneficenza prese in pieno {X}?»
+
+**Se passi:** 35 su 100: «Alla regata a inviti va {Y}. Alla beneficenza c'era.»
+
+*Il contatto è aggiunto da Claude: con il solo ultimo posto chi va forte non rischiava niente (1 volta su 488).*
+
+## 3. La cena
+
+**Quando:** prima della tappa 2, 3 o 4, col rivale più vicino a te in classifica.
+
+> {X}: «Chi arriva dietro in questa tappa paga la cena. Ci stai?»
+
+| Bottone | Sotto |
+| --- | --- |
+| **Ci sto** | Conta la classifica della tappa. |
+| **No, grazie** | Si corre e basta. |
+
+**Se ci stai,** a fine tappa: «La cena la paga {X}.» oppure «Stasera paghi tu.»
+
+| Come va | Cosa può succedere | Quando |
+| --- | --- | --- |
+| vinci | 50 su 100: «{X} vuole la rivincita, voi due soli. Chi perde paga la cena a tutto il circolo.» Vai o no: è una sfida a due, da correre | stagione dopo |
+| perdi | 50 su 100: «{X} racconta ancora di quella cena. E ha di nuovo fame.» Vai o no: la stessa sfida, per rifarti | stagione dopo |
+
+**Se dici no:** 35 su 100: «{X} dice in giro che non te la sei sentita.» Solo questa frase, una volta.
+
+**Come finisce la sfida:** «Ha pagato {X}, per tutti. Ha chiesto lo sconto.» oppure «Hai pagato per tutti. Hanno preso anche il dolce.»
+
+## Come entrano nella stagione
+
+- **Una lista di quattro storie:** queste tre e i contatti d'inverno, che ci sono già. Uscita una, che tu dica sì o no, non torna più. La sfida dell'altro circolo resta com'è finché non arriva il pezzo 3.
+- Il posto della tappa si riempie 65 volte su 100, se c'è una storia adatta. Il campo e le conseguenze passano davanti.
+- **Mai due storie nella stessa tappa.** Una conseguenza che è solo una frase non occupa il posto.
+- **Quanto si gioca prima di vederle:** la cena e la beneficenza dalla seconda tappa; le lamentele solo dopo un contatto per colpa tua. Le conseguenze quasi tutte nella stagione dopo.
+
+## Cosa si usa già e cosa è nuovo
+
+| Già nel gioco | Da costruire |
+| --- | --- |
+| la regata col Fiocco, la sfida a due, i sei della regata dei migliori, la colpa nei contatti, i conti aperti | la regata a quattro di beneficenza, la regata a inviti con la sua coppa, la lista che si consuma |
+
+Le regate a quattro barche in carriera non ci sono più (Ale, 28 dicembre: «Saranno 24»). Questa è una festa, non una tappa: per questo la propongo a quattro. Se non va bene, si fa a sei.
+
+## Criteri, scritti prima (soglie di Claude)
+
+Nel gioco vero col pilota: 48 carriere da 4 stagioni, semi mai usati (5301-5348), metà in Firefox.
+
+| | Cosa | Soglia |
+| --- | --- | --- |
+| R1 | ogni storia esce | almeno 20 volte, e mai due volte nella stessa carriera |
+| R2 | proposte nella stessa tappa | mai più di una |
+| R3 | scelte a stagione | da 2,5 a 4,5 (oggi 2,54), e senza il campo almeno 2,2 (oggi 1,67) |
+| R4 | stagioni senza nessuna scelta | al massimo 4 su 100 (oggi 4) |
+| R5 | ogni conseguenza della tabella | vista almeno una volta, arrivata quando dice la tabella; quote entro il caso su 3000 stagioni scritte a mano |
+| R6 | la brutta figura | possibile anche per un pilota forte: ultimo o contatto fra 5 e 40 volte su 100, su 200 regate |
+| R7 | pagina ricaricata, salvataggi della 1.5.3 a metà stagione | stessa finestra, stesso esito, 0 errori |
+| R8 | senza `?prova` | gioco identico al bit |
+| R9 | finestre a 1360x650, nei due browser, coi testi più lunghi e a caso | 0 pixel di troppo |
+
+**Rischi.** Le lamentele arrivano solo a chi sbaglia: chi corre pulito non le vedrà mai, ed è giusto così. Tutte le percentuali sono scelte di Claude, senza fonte. Che circoli e rivali si comportino così è invenzione, non una cosa verificata.

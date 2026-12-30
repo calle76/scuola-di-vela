@@ -94,6 +94,8 @@
 
 ## 4. Le prossime, in Deriva
 
+**Le prime tre da costruire, coi testi:** beneficenza, lamentele e la cena (la parola al rivale): `PROPOSTA-STORIE-PEZZO-2.md` (30 dicembre), aspetta il via di Ale.
+
 | | Scelta | Quando | Come si gioca | Se dici sì, può succedere | Se dici no, può succedere |
 | --- | --- | --- | --- | --- | --- |
 | 🔵 | **Beneficenza** (22) | una stagione tranquilla, prima di una tappa | una regata corta, 3 rivali, e gente che guarda: **conta come corri** (Ale, 29 dicembre) | vai bene: qualcuno ti nota, la sua offerta arriva molto dopo, o mai. **Arrivi ultimo: qualcuno se lo ricorda,** e anni dopo il posto va a un altro | non c'eri: più avanti il posto può andare a uno che c'era |
@@ -197,7 +199,7 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 
 ## 7 bis. Il telaio: cose fisse e posti vuoti (idea di Ale, 30 dicembre 2026) ⚪
 
-**Proposta scritta: `PROPOSTA-TELAIO-CARRIERA.md`,** aspetta il via; niente costruito.
+**Proposta: `PROPOSTA-TELAIO-CARRIERA.md`.** 🟢 Il pezzo 1 è nel gioco di prova (1.5.2): un posto per tappa, il campo, i migliori dopo la terza. Il pezzo 2 sono le storie: `PROPOSTA-STORIE-PEZZO-2.md`.
 
 - **Due carriere,** 4 stagioni l'una; dopo la prima si può continuare. Tutto può succedere, anche vincere i tre titoli.
 - **Cose fisse:** provare il campo quando c'è da scoprire quale lato paga; la regata dei migliori **dopo la terza tappa**, con la classifica un po' definita (oggi è dopo la quarta: decisione del 29 dicembre, da cambiare); dopo la quarta c'è già la finale.
