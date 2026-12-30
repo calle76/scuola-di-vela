@@ -7,6 +7,14 @@
 
 **Fasi 0, 2 e 3 chiuse** (pulizia, partenza, vento): quello che restava della partenza (114 A) e degli interruttori (112) è dentro la 114.
 
+## Fiocco, prima di tutto (Ale, 30 dic: «Vorrei lavorare sulla barca del fiocco»)
+
+Ale sceglie da dove partire. Consiglio di Claude: A, poi B.
+
+- **A. Come va la barca:** (1) con la barra veloce in virata rallenta troppo poco, 58% contro 34-45% del 470: serve una fonte sul freno mentre si gira, non una taratura (`PROPOSTA-VOCE-222.md` §28); (2) col vento forte, 10 m/s, stringe troppo (P3, voce 193).
+- **B. L'equipaggio che si vede:** farfalla animata (227), prodiere avanti e indietro (203), la chiamata per la strambata (228).
+- **C. Dopo:** base e cunningham (202), fare il prodiere (229), lezioni e carriera (F3).
+
 ## Fase 1 — Giuria (riaperta il 15 dic)
 
 | # | Cosa | Dove | Mod. |
