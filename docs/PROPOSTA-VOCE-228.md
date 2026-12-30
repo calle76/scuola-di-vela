@@ -119,3 +119,21 @@ Criteri: strambate chiamate identiche alla 1.5.7; senza chiamare, a 6, 10 e 14 n
 - **Un fiocco in ritardo non è solo un danno:** con vento forte, tenuto a collo, F271 dice che aiuta a non straorzare. Quindi se non chiami si perde strada, ma non aggiungiamo rischio di scuffia per colpa del fiocco: lo tiene già il peso del prodiere in ritardo (1.5.7). L'aiuto contro la straorza non è nel modello: semplificazione dichiarata.
 - Nessuna delle quattro trascrizioni dà secondi per il fiocco o velocità persa: i 2 secondi restano ipotesi nostra. Proposta: §6 più il punto 5 del §7.
 - **Usura:** F271 dice anche che il fiocco avvolto allo strallo si consuma. L'idea è in `TRAMA.md` §6, per una stagione col Fiocco: non entra nella 1.5.8.
+
+## 9. Obiezione di Ale ai 2 secondi (31 dicembre 2026): sostituisce il punto 2 del §6
+
+Ale: «Io più che ritardo credo non si possa proprio effettuare la strambata, farla ritardare di 2 secondi fa andare il gioco in automatico per completarla». **Ha ragione sull'automatico:** passati i 2 secondi il fiocco andrebbe a posto da solo, senza che il giocatore faccia niente.
+
+**Vietare la strambata del tutto, però, no:** se si poggia oltre il vento dritto da dietro, il boma passa comunque, chiamato o no. È la strambata involontaria (F271 la nomina). Bloccare il boma o il timone vorrebbe dire una barca che non ubbidisce al vento (principio 1).
+
+**Proposta (aspetta Ale): non chiamata, la strambata resta a metà finché non la finisci tu.**
+
+1. Poggi senza premere E: il boma passa da solo, come nella 1.5.7, col prodiere in ritardo sul peso.
+2. **Il fiocco resta dal lato vecchio e non spinge, senza limite di tempo.** Scritta: «Strambata senza chiamare: il fiocco è rimasto di là. Premi E».
+3. Premi E: «Passa il fiocco!» (l'ordine di F271) e il prodiere lo porta dal lato nuovo. In questo caso E vale a ogni andatura, non solo oltre i 110°.
+4. Se orzi fino alla bolina senza averlo passato, il fiocco è a collo e frena, col modello che c'è già (tasto C). Se strambi di nuovo tornando indietro, il fiocco è già dal lato giusto.
+5. In poppa piena il fiocco rimasto di là somiglia a una farfalla, ma senza tangone non lo facciamo spingere (ipotesi nostra): se no non chiamare converrebbe.
+
+**Così spariscono i 2 secondi:** quanto si perde dipende da quanto ci mette il giocatore. Dal conto del §4-5, a 10 nodi: poppa piena niente; a 150° 5% dopo 2 s e 8% dopo 5 s; a 120° 9% e 11-12%.
+
+Restano validi il punto 5 del §7 (il fiocco che si affloscia, solo disegno), i rivali che chiamano sempre e i criteri del §6, col fiocco passato con E dopo 2 e dopo 5 secondi. In più: senza E il fiocco non torna mai a posto da solo in 60 secondi, a 120, 150 e 170°.
