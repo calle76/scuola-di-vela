@@ -108,18 +108,30 @@ Nel gioco vero col pilota: 48 carriere da 4 stagioni, semi mai usati (5301-5348)
 
 ## Esiti, 1.5.4 (30 dicembre 2026)
 
-**Da leggere, primo lavoro della prossima sessione.** I primi due giri «Misura» erano ancora in corso alla chiusura della sessione, esito non visto; il terzo è letto, sotto (artefatto `misura-tutto`, file `gioco.txt`):
+**Tutti e tre i giri «Misura» sono letti** (artefatto `misura-tutto`, file `gioco.txt`): 52752671191 (`gioca_vero.py`, semi 5301-5324, Chromium), 52752676165 (semi 5325-5348, Firefox), 52752681256 (`misura_beneficenza.py`, semi 2001-2200, Chromium).
 
-| Giro | Cosa | Per |
-| --- | --- | --- |
-| 52752671191 | `gioca_vero.py`, semi 5301-5324, Chromium | R1-R5, si legge con `sperimentale/trama/conta_scelte.py` insieme al prossimo |
-| 52752676165 | `gioca_vero.py`, semi 5325-5348, Firefox | R1-R5 |
-| 52752681256 | `misura_beneficenza.py`, semi 2001-2200, Chromium | R6, si legge con `misura_beneficenza.py --leggi` |
+**R1-R5, 48 carriere, 197 stagioni, 2093 regate:** 0 errori, 0 finestre bloccate, 557 pagine ricaricate senza differenze, 0 pixel di troppo.
+
+| | Esito | Soglia | |
+| --- | --- | --- | --- |
+| R1 | lamentele 44, beneficenza 46, cena 48; nessuna due volte | almeno 20, mai doppia | passa |
+| R2 | al massimo 1 proposta per tappa, su 489 tappe con una proposta | 1 | passa |
+| R3 | 3,17 scelte a stagione; 2,32 senza il campo | 2,5-4,5; almeno 2,2 | passa (la seconda di poco) |
+| R4 | 2 stagioni vuote su 197 (1,0 su 100) | al massimo 4 | passa |
+| R5 | **«chiunque, ma non te» mai vista: 0 volte** | ogni conseguenza almeno una volta | **non passa** |
+
+- **Perché il veto non si vede:** serve dire no alle lamentele e poi sì a una sfida vinta contro lo stesso circolo. Lo può fare solo il pilota che risponde a caso (16 carriere su 48): chi risponde sempre no non corre sfide, chi risponde sempre sì non lascia stare nessuno. Limite della misura, non visto prima di lanciare. La frase è provata solo dal collaudo (`collaudo_storie`, S1 e la finestra).
+- **Viste poche volte:** promessa rotta 1 (alla tappa 3 della quarta stagione: il silenzio del circolo per quattro tappe qui non è verificato), brutta figura 2 (tutte e due per l'ultimo posto, mai quella col contatto), «ha di nuovo fame» 2, ai migliori un altro 3.
+- **Due conseguenze arrivate due stagioni dopo** (seme 5315): la stagione di mezzo l'aveva lasciata a metà, e nelle due tappe corse il posto era del campo. Regola rispettata, la proposta aspetta.
+- **P1 dice 186 su 189 «va chi deve»:** i 3 che mancano sono i tre «ai migliori va un altro» delle lamentele, che `gioca_vero.py` non conosce ancora. Difetto del contatore, da correggere.
+- **I giri di penalità mancano anche qui** (stesso pilota): 90 squalifiche su 1937 regate a sei, 6 su 22 alla beneficenza. R1-R4 contano le proposte e ne risentono poco; le quote di beneficenza e cena di queste 48 carriere invece sono spostate verso il peggio e non vanno usate.
+
+**Da rifare, insieme a R6:** il pilota coi giri, e R5 con carriere a caso in più, su semi nuovi (dal 5349), finché il veto ha modo di uscire; soglia uguale.
 
 **R6 non passa** (giro 52752681256, 200 regate forti, 0 errori): brutta figura **43,5 su 100**, soglia 5-40. Debole 43,0.
 - **Il pilota della misura non fa mai i giri di penalità:** 77 forti su 200 finiscono squalificati, tutti per questo, quindi ultimi. Un giocatore i giri li può fare. Lo strumento quindi non misura bene il criterio: errore di Claude, che non l'ha visto prima di lanciare.
 - **Coi giri fatti** il numero starebbe fra 28 e 43,5: 56 forti su 200 hanno un contatto per colpa loro (46) o arrivano ultimi senza squalifica (10); per gli altri 31 squalificati senza contatto il posto vero non si sa. È un conto fatto dopo aver visto i risultati, non un esito.
-- **Da fare:** il pilota della misura fa i giri; si rimisura su semi nuovi (dal 2201), con la stessa soglia 5-40. Se resta fuori, si propone ad Ale come cambiare la regola. Guardare se lo stesso difetto tocca anche R1-R5.
+- **Da fare:** il pilota della misura fa i giri; si rimisura su semi nuovi (dal 2201), con la stessa soglia 5-40. Se resta fuori, si propone ad Ale come cambiare la regola.
 
 **Già visto** (giro 52749319848, 15 collaudi nei due browser, 0 rossi): R5 per le quote e i tempi su 2000 carriere scritte a mano; R7 con 45 salvataggi della 1.5.3; R8 con `collaudo_posti` Q6, che confronta con la 1.5.1; R9 con 300 finestre a caso.
 
