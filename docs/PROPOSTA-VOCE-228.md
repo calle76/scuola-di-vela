@@ -104,3 +104,10 @@ Lette le trascrizioni incollate da Ale (F268, F269); il terzo video resta da leg
 4. A farfalla non cambia niente.
 
 Criteri: strambate chiamate identiche alla 1.5.7; senza chiamare, a 6, 10 e 14 nodi e a 120, 150 e 170°, perdita entro ±30% del conto del §4 (dove il conto dà zero, sotto 0,1 m); nessuna scuffia in più a 6-14 nodi. Revisore indipendente prima di pubblicare; mappa delle manovre rifatta.
+
+## 7. Terza trascrizione (31 dicembre 2026, F270)
+
+- **Coincide quasi punto per punto con la descrizione di Ale (§5):** avviso, lenta, randa al centro, il fiocco crolla, si cambia mura, si lasca la randa. I 5 secondi non ci sono.
+- **«Chiamare» è dare un ordine a voce**, almeno per la randa. La nostra lettura del §5 (tirare la scotta) era probabilmente sbagliata. Che il prodiere dica «Fiocco!» non è scritto.
+- **Il fiocco crolla anche quando si chiama, col vento dritto da dietro.** Le forze del gioco lo fanno già: da 150° di vento apparente la randa copre il fiocco e la spinta è zero. **Il disegno no:** la pancia del fiocco è calcolata dal carico della randa (`js/disegno.js`, `load`), quindi non segue la sua spinta.
+- Resta valida la proposta del §6. **Si aggiunge un punto 5, solo disegno:** il fiocco si affloscia quando la randa lo copre (stessa curva `fiOmbra`) e si rigonfia quando torna a prendere vento. Criterio: forze e regate identiche al bit; a farfalla e a collo il disegno non cambia.
