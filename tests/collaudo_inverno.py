@@ -225,7 +225,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         (V, libV), (N, libN) = leggi_tutto(t9), leggi_tutto(ROOT); att = []
         for k, x in V:
             for a, b in CAMBI: x = x.replace(a, b)
-            if "La finale del circuito" in x: x = x.replace("Il torneo si salva dopo ogni regata: se esci", "Se esci") # 1.5.2: nella finale mancavano 8 px in Firefox
+            if "La finale del circuito" in x: x = x.replace("Il torneo si salva dopo ogni regata: se esci", "Se esci").replace("Il vento è quello di un campo di regata vero, con raffiche e salti insieme. ", "") # 1.5.2 e 1.5.3: nella finale mancavano 8-10 px in Firefox
             att.append((k, x))
         tp = [sum("Tappa di prova" in x for _, x in W) for W in (V, N)]; N = [(k, re.sub(r"\s*⚑?\s*Tappa di prova\s*\n?\s*(?:da cominciare|finita[^\n]*|regata \d|fra le due regate)", "", re.sub(r"Regatante\s+Circolo", "Regatante", re.sub(r"[ \t]*\b(?:Faro Vecchio|Molo Lungo|Punta Serena)\b[ \t]*", " ", x)))) for k, x in N] # 1.4.96: la voce nuova del menu, provata in collaudo_tappa.py
         us = sum("La tua barca" in x for _, x in N); N = [(k, re.sub(r"\s*⛵?\s*La tua barca\s*\n?\s*(?:a posto|(?:scafo|albero|vela) (?:segnat|rovinat)[oa])", "", x)) for k, x in N]; chk(us == 1, f"K9 «La tua barca» solo nel menu della stagione corta: {us} volta") # 1.5.0: provata in collaudo_usura.py

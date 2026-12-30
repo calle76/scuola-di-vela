@@ -112,3 +112,22 @@ Se piace, lo dice Ale giocando.
 | i migliori dopo la quarta tappa (1.4.98) | dopo la terza |
 | campo al massimo una volta a stagione (30 dicembre) | ogni volta che il vento gira |
 | la parola data può tornare più volte (29 dicembre) | da decidere al pezzo 2; Claude propone: ogni persona te lo chiede una volta sola |
+
+## Esiti del pezzo 1 (30 dicembre 2026, 1.5.2 e 1.5.3)
+
+48 carriere col pilota (semi 5201-5248, metà Firefox): 200 stagioni, 2061 regate, 558 ricariche tutte uguali, 0 errori, 0 finestre senza uscita. Giri 52716498400 e 52716502666; P7: 52716507441.
+
+| | Esito | Numeri |
+| --- | --- | --- |
+| P1 | passa | 192 regate dei migliori su 192 dopo la terza tappa, con chi doveva andarci; 53 volte tu. Le altre 8 stagioni erano lasciate a metà apposta |
+| P2 | passa | mai più di una proposta, 350 tappe con una proposta |
+| P3 | passa | 2,54 scelte a stagione (prima 2,10). **Ma una su tre è il campo** (176 su 509): senza, sono 1,67 |
+| P4 | passa | 8 stagioni vuote su 200, 4 su 100 (prima 5) |
+| P5 | passa, di poco | 21 regate col Fiocco (servivano 20), tutte una o due tappe dopo la sfida |
+| P6 | passa | 25,1 / 31,4 / 28,7 / 14,9 su 100, contro 25 / 30 / 30 / 15 |
+| P7 | **passa al limite** | mediana +0,5 posti, proprio la soglia; media +0,67 (da 0,54 a 0,79), 200 coppie. A 24 barche erano 2,5 |
+| P8 | passa | 45 salvataggi della 1.5.1 su 45, 18 con la sfida ancora aperta |
+| P9 | passa | regate, 18 stagioni intere e salvataggi identici alla 1.5.1 |
+| P10 | **non passava nella 1.5.2**, passa nella 1.5.3 | la finale usciva di 8 px in Firefox in 2 carriere su 48; ora 0 px su 120 finali a caso, nei due browser |
+
+**Cosa non convince:** il campo è la scelta più frequente ed è sempre uguale; con 6 barche e un triangolo sapere il lato vale poco. Il pezzo 2, le storie nuove, è quello che cambia le cose.

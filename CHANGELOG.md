@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.3 — La finale sta tutta nella finestra (30 dicembre 2026)
+
+Voce 224. **Solo nella versione di prova, in carriera.**
+
+- **Corretto:** in Firefox la finestra della finale usciva ancora di 8-10 pixel con certi rivali e un albo d'oro lungo. La 1.5.2 diceva di averlo corretto, e non era vero del tutto: il collaudo provava 8 casi soli. L'hanno trovato le 48 carriere giocate dal pilota (2 carriere su 48). Tolta dalla finale la frase generica sul vento.
+- **Collaudo più largo:** 120 finali con rivali e albo a caso. Prima della correzione ne uscivano 9, dopo nessuna.
+
 ## 1.5.2 — Un posto per tappa (30 dicembre 2026)
 
 Voce 224, `docs/PROPOSTA-TELAIO-CARRIERA.md`, pezzo 1 (idea e via di Ale: «Si certo mettiamo eventi fissi»). **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente.

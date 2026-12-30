@@ -2,7 +2,7 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 30 dicembre 2026 (versione **1.5.2**, tag `v1.5.2`; prova: `?prova`).*
+*Aggiornato: 30 dicembre 2026 (versione **1.5.3**, tag `v1.5.3`; prova: `?prova`).*
 
 ## Dove siamo
 
