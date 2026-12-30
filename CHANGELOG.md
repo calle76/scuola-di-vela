@@ -6,6 +6,28 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.6 — Il Fiocco frena di più in virata, e la farfalla si vede passare (30 dicembre 2026)
+
+**Solo sul Fiocco, nella versione di prova; la Deriva è identica al bit.**
+
+**Il freno in virata** (voce 230, `docs/PROPOSTA-VOCE-230.md`, via di Ale: «Si»):
+
+- **Causa:** girando, la barca spinge di lato anche dell'acqua, e quell'acqua la frena. Nel motore mancava. Fonte: Masuyama e Fukasawa 2011 (F266). Una costante sola, `acquaLat` = 100 kg, stimata prima di provare; quasi zero andando dritti.
+- **Quanto cambia:** virando con la barra veloce la velocità scende al 55-56% invece che al 58%. Migliorato, al limite della fascia (56%), **non risolto**: la virata data in fretta costa ancora poco.
+- **Regate:** 640 a coppie, contatti fra rivali 406 → 413, scuffie 7 → 3, boe sbagliate 32 → 16, tempi +0,24%. Il primo gruppo da 320 da solo era fuori (+12,2%, limite 10): è servita l'aggiunta prevista.
+- **Una virata in meno:** con 3 nodi di vento, entrando a un quarto della velocità, prima riusciva in 15,5 s e ora no.
+- **I giri di penalità durano dal 2,5 al 6% in più.**
+- **Mappa delle manovre:** fino a 20 nodi nessun voto peggiora. A 22 nodi, raffica al traverso con la scotta ferma, da «difficile» a «scuffia»; rifatta con 240 coppie sono 67 scuffie prima e 71 dopo, non si distingue dal caso.
+- **Vento forte (P3):** chiuso senza toccare il gioco, era sbagliato il metro.
+- **Trovato prima di uscire (revisore):** andando all'indietro il freno aveva il segno sbagliato.
+
+**La farfalla** (voce 227, Ale: «due secondi bastano»), `docs/PROPOSTA-VOCE-228.md` §1:
+
+- **Col tasto F il fiocco non scatta più di colpo:** in 2 secondi si sgonfia, passa davanti all'albero e si apre dall'altro lato, mentre il prodiere va al centro, mette il tangone e lo spinge fuori. Per toglierla fa il contrario; se si ripreme F a metà, torna indietro da dov'è. Vale anche per i rivali e nella moviola.
+- **Semplificazioni dichiarate:** è solo disegno, la spinta cambia subito come prima; se si stramba a farfalla, il fiocco cambia lato di colpo come prima.
+- **Trovato prima di uscire:** nella moviola l'orologio del gioco è fermo e l'animazione restava bloccata a metà; ora usa il tempo della registrazione.
+- **Collaudo nuovo** `collaudo_farfalla_animata.py`, Chromium e Firefox: 2,0 s, passo più lungo della vela 6 cm a fotogramma (prima un salto di 2,8 m), barca identica al bit con e senza animazione.
+
 ## 1.5.5 — Il posto alla regata dei migliori (30 dicembre 2026)
 
 Voce 224, `docs/PROPOSTA-STORIE-PEZZO-3.md`, pezzo 3 del telaio (via di Ale: «Ok»). **Solo nella versione di prova, in carriera:** nel gioco pubblico non cambia niente.

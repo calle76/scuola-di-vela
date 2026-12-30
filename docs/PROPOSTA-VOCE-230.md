@@ -101,3 +101,44 @@ Non le correggo qui: si guardano dopo la virata, se Ale vuole.
 - **La mia stima era sbagliata:** mi aspettavo il 54%, viene il 55-56%.
 - **Controllo di continuità della 222** (11,8, 12,7 e 13,6 nodi), che qui non avevo riscritto: 56,2, 55,6 e 55,0%. A 11,8 è fuori di 0,2.
 - **R6, un caso letto in due modi:** con 3 nodi, barra a fondo ed entrata a un quarto della velocità, oggi la virata riesce in 15,5 s e con la patch no. La 222 contava le entrate al 100, 75 e 50%, dove riescono le stesse e i tempi salgono al più del 3%: per quella regola passa. La riga del §3, letta da sola, non esclude quel caso. È sul filo: la velocità minima d'entrata per riuscire passa dal 24,3 al 25,2%.
+
+## 8. Esito (30 dicembre 2026, patch corretta): entra nella 1.5.6, mappa accettata da Ale («ok») dopo la revisione del §9
+
+| Criterio | Oggi | Con l'acqua di lato | Passa |
+|---|---|---|---|
+| R1' barra veloce, dall'80% al minimo | 0,83 e 0,81 s | 0,87 e 0,84 s | **no, come prima** |
+| R2' barra veloce, velocità minima | 58,4 e 57,8% | 55,9 e 55,3% | sì, al limite (56) |
+| R3' barra veloce | non passa | sì a 12,2, «non deciso» a 13,2 | **a metà** |
+| R4 lunghezze perse, media | 2,06 e 2,03 | 2,15 e 2,11 | sì |
+| R5 metri persi | | 14 righe su 14 | sì |
+| R6 poco vento e scuffie in virata | 24 casi | 17 casi | sì (vedi §7 per la virata a 3 nodi) |
+| R7 mappa di 1092 caselle, fino a 20 nodi | | nessun voto peggiore; Deriva identica al bit | sì |
+| R7 «Fiocco dritto identico» | | identico solo se la rotazione è zero; al traverso fino a 21 nodi differenze sotto 0,004 nodi, da 22 in su fino a 0,87 in un istante | **alla lettera no** (vedi §9) |
+| Regola finale, almeno 2 punti in meno | | 2,54 e 2,50 | sì |
+
+**R8, regate a coppie su GitHub.**
+
+| Semi | Regate | Contatti fra rivali | Scuffie | Boe sbagliate | Tempo |
+|---|---|---|---|---|---|
+| 223401-440 | 320 | 205 → 230 (**+12,2%, fuori**) | 2 → 2 | 13 → 7 | +0,24% |
+| 223441-480 (la sola aggiunta ammessa) | 320 | 201 → 183 (−9,0%) | 5 → 1 | 19 → 9 | +0,24% |
+| **Totale 223401-480** | **640** | **406 → 413 (+1,7%, limite 10)** | **7 → 3 (limite +8)** | **32 → 16** | **+0,24% (limite 0,5)** |
+| 222901-940 | 320 | 208 → 207 (limite 212) | 2 → 5 | 20 → 21 | +0,13% |
+
+- Arrivati: 3200 → 3199. A 6 nodi il tempo sale dello 0,91%, vicino al limite dell'1%.
+- **Il primo gruppo da solo non passava.** L'aggiunta era prevista prima di misurare: solo contatti fuori, e la fascia (da −9 a +39%) toccava lo zero. Vale il totale. I due gruppi vanno in versi opposti: su 320 regate i contatti ballano di circa il 10%.
+- **Verdetto: migliorato, al limite della fascia, non risolto.** La virata data in fretta costa ancora poco.
+- I risultati delle regate sono in `sperimentale/voce-230/regate/`.
+- **Riportati senza soglia, come promesso nel §3:** giri di penalità del rivale a 4 nodi 40,7 → 42,4 s; strambata uguale (0,2 s persi); con A = 80 la barra veloce scende di 2,04 e 2,01 punti e R2' non passa a 12,2 nodi, con A = 125 di 3,18 e 3,12 e passa.
+
+## 9. Seconda revisione: la mappa (30 dicembre 2026, chiesta da Ale)
+
+Stavo per accettare la mappa con una casella peggiorata, senza averla spiegata. Ale mi ha fermato. Un agente a contesto pulito l'ha rifatta (`sperimentale/voce-230/revisione-156/`): **nessun errore nel motore, diversi nei documenti** (corretti qui sopra).
+
+- **La casella:** Fiocco a 22 nodi, raffica al traverso con la scotta ferma, da «difficile» a «scuffia» (da 1 a 2 scuffie). Su 240 coppie: 67 scuffie prima, 71 dopo. Con la barca vecchia contro se stessa, partenza cambiata di 0,001 m/s, da 40 a 45 su 160: non si distingue dal caso. Un effetto di pochi punti può restare nascosto (margine circa ±4 punti).
+- **Perché prima della raffica 12,5 → 12,0 nodi:** a 22 nodi la barca al traverso dondola da sola (sbandamento da 11 a 24 gradi in circa 5 s), anche nella 1.5.5, e la mappa legge la velocità in un istante solo. In media 12,126 → 12,120. Il freno lì vale al più 0,05 N contro 750 di spinta: sposta il momento del dondolio.
+- **«Fiocco dritto identico» era scritto male da me:** una barca che va dritta ruota comunque di qualche decimo di grado. La mia prova l'aveva bloccata.
+- **Energia:** 340 casi col timone che oscilla, il freno non aggiunge mai energia.
+- **Giri di penalità più lunghi del 2,5-6%** a tutti i venti (a 6 nodi 29,9 → 31,7 s). Il voto «migliore» a 20 nodi è un confine attraversato di poco (35,3 → 33,9 gradi, limite 35), non un miglioramento.
+- **Deriva identica al bit** (400 prove); con `acquaLat` = 0 il Fiocco è identico alla 1.5.5 (440 prove); l'animazione della farfalla non tocca la barca.
+- **Non verificato:** la causa del dondolio.

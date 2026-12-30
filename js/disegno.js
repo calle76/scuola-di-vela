@@ -718,16 +718,16 @@
     ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.09; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(ex, ey); ctx.stroke();
     if (S.fiocco && S.jibAng !== undefined){ /* 1.4.47 (livello Fiocco, prova): il fiocco visto dall'alto, dalla prua alla testa d'albero; a farfalla dall'altro lato.
        Disegno semplice, scelte nostre: base di 1,4 m, pancia in proporzione al carico come la randa */
-      const js = S.farfallaOn ? -bs : S.collo ? S.colloLato : bs, ja = S.jibAng * D2R, tkY = -2.0, cx = js * Math.sin(ja) * 1.4, cy = tkY + Math.cos(ja) * 1.4;
-      const sp = S.collo && !S.farfallaOn ? -1 : 1, jn = [Math.cos(ja) * js * sp, -Math.sin(ja) * sp] /* la pancia va sottovento: in avanti, ma a collo (tenuto dal lato del vento) verso l'albero. Fino alla 1.4.82 con le vele a sinistra andava verso il vento (Ale, oss. 206) */, pj = (0.12 + 0.25 * load) * (st === "flog" || S.jibSbatte ? Math.sin(t * 26) : 1); /* 1.4.81: sbatte anche mollato */
+      const fa = passaFarfalla(t, bs), js = fa ? fa.lato : S.farfallaOn ? -bs : S.collo ? S.colloLato : bs, ja = fa ? fa.ang : S.jibAng * D2R, tkY = -2.0, bl = fa ? fa.base : 1.4, cx = js * Math.sin(ja) * bl, cy = tkY + Math.cos(ja) * bl;
+      const sp = S.collo && !S.farfallaOn ? -1 : 1, jn = [Math.cos(ja) * js * sp, -Math.sin(ja) * sp] /* la pancia va sottovento: in avanti, ma a collo (tenuto dal lato del vento) verso l'albero. Fino alla 1.4.82 con le vele a sinistra andava verso il vento (Ale, oss. 206) */, pj = (0.12 + 0.25 * load) * (st === "flog" || S.jibSbatte || fa && fa.sbatte ? Math.sin(t * 26) : 1); /* 1.4.81: sbatte anche mollato */
       const jhx = hx * 0.85, jhy = mastY - 0.15 + hy * 0.85;
       ctx.fillStyle = S.sailColor || colors.sail; ctx.strokeStyle = "rgba(60,70,80,.6)"; ctx.lineWidth = 0.04;
       ctx.beginPath(); ctx.moveTo(0, tkY); ctx.quadraticCurveTo(cx / 2 + jn[0] * pj, (tkY + cy) / 2 + jn[1] * pj, cx, cy);
       ctx.quadraticCurveTo((cx + jhx) / 2 + jn[0] * pj * 1.5, (cy + jhy) / 2 + jn[1] * pj * 1.5, jhx, jhy); ctx.lineTo(0, tkY); ctx.fill(); ctx.stroke();
-      if (S.farfallaOn){ ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.05; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(cx, cy); ctx.stroke(); } /* il tangone */
+      if (S.farfallaOn || fa && fa.asta > 0){ const q = fa ? fa.asta : 1; ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.05; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(cx * q, mastY + (cy - mastY) * q); ctx.stroke(); } /* il tangone */
       /* 1.4.55 (voce 201): due filetti vicino allo strallo, uno per lato; col vento da dietro non si vedono */
       const fj = filettiFiocco(S, info).fiocco, g = 0.25;
-      if (fj !== "dietro"){ const jx = 2 * (1 - g) * g * (cx / 2 + jn[0] * pj) + g * g * cx, jy = (1 - g) * (1 - g) * tkY + 2 * (1 - g) * g * ((tkY + cy) / 2 + jn[1] * pj) + g * g * cy;
+      if (fj !== "dietro" && !fa){ const jx = 2 * (1 - g) * g * (cx / 2 + jn[0] * pj) + g * g * cx, jy = (1 - g) * (1 - g) * tkY + 2 * (1 - g) * g * ((tkY + cy) / 2 + jn[1] * pj) + g * g * cy;
         filettiVela(t, jx, jy, cx / 1.4, (cy - tkY) / 1.4, js * ja, js, fj, 0.6); }
     }
     // filetti della randa: nella Deriva vicino all'inferitura, uno per lato della vela
@@ -749,6 +749,18 @@
     ctx.restore();
     geo = { mastY, ex, ey, rx: (hx + ex + lx) / 3, ry: (mastY + ey + ly) / 3, qx, qy, tau, hx, hY, sc: 1 + wv.heave, fil }; // hx, hY: testa d'albero (collaudo_moto_mare.py)
   }
+  // ---- la farfalla che passa (voce 227) ----
+  // Solo disegno, la forza cambia subito come prima: in FARF.t secondi il fiocco si sgonfia e passa davanti all'albero, il prodiere mette il tangone e lo spinge fuori; per toglierla, al contrario.
+  // S.farfV va da 0 (dallo stesso lato della randa) a 1 (a farfalla). null quando e' ferma. Secondi di Ale (30 dicembre 2026), tempi dei pezzi scelti da noi
+  const FARF = { t: 2, passa: 0.55, asta: 0.45 };
+  function passaFarfalla(t, bs){
+    if (riv.on) t = rivT0() + riv.pos; /* nella moviola simTime e' fermo: l'orologio e' quello della registrazione */
+    const arrivo = S.farfallaOn ? 1 : 0, dt = S.farfM === riv.on ? t - S.farfT : -1; S.farfT = t; S.farfM = riv.on;
+    if (S.farfV === undefined || !(dt >= 0 && dt < 0.5) || S.collo || S.capsized) S.farfV = arrivo; /* prima volta, salti nella moviola: niente passaggio */
+    else S.farfV += clamp(arrivo - S.farfV, -dt / FARF.t, dt / FARF.t);
+    const v = S.farfV; if (!S.farfallaOn && v === 0) S.farfA = S.jibAng; if (v === arrivo) return null;
+    const g = x => x * x * (3 - 2 * x), da = (S.farfA === undefined ? 60 : S.farfA) * D2R, q = g(clamp(v / FARF.passa, 0, 1)), f = g(clamp((v - FARF.passa) / (1 - FARF.passa), 0, 1)), a = v < FARF.passa ? da + (-0.5 - da) * q : -0.5 + (0.5 - Math.PI / 2) * f; /* angolo dal lato della randa: 0 al centro, sotto zero dall'altra parte */
+    return { v, lato: a >= 0 ? bs : -bs, ang: Math.abs(a), base: 1.4 - 0.5 * Math.max(0, 1 - Math.abs(a) / 0.9), sbatte: v < 0.85, asta: g(clamp((v - FARF.asta) / 0.2, 0, 1)) }; }
   // ---- i filetti ----
   // due filetti, uno per lato della vela, dal punto (qx, qy) verso la balumina (ax, ay); b = angolo della vela in radianti, bs = lato sottovento (quello del boma), st = come in ttState()
   // il filetto che si agita si stacca dalla vela dal suo lato (nella Deriva dalla 1.4.56: prima piegava sempre a sinistra, oss. 178)
@@ -771,7 +783,9 @@
   // cavo dall'albero alla vita. Misure e soglie sono scelte nostre, nessuna fonte
   const PRODIERE = { y: -0.12, da: 0.3, a: 0.65 };
   function drawProdiere(vel, e, ch, sb){
-    const tr = clamp(((S.hike || 0) - PRODIERE.da) / (PRODIERE.a - PRODIERE.da), 0, 1) * (1 - ch), y = PRODIERE.y, mix = (a, b) => a + (b - a) * tr;
+    const lav = S.farfV > 0 && S.farfV < 1 ? Math.sin(Math.PI * S.farfV) : 0; /* voce 227: mentre la farfalla passa il prodiere va all'albero, al centro, e poi torna */
+    if (lav > 0.02) e *= 1 - 0.8 * lav;
+    const tr = clamp(((S.hike || 0) - PRODIERE.da) / (PRODIERE.a - PRODIERE.da), 0, 1) * (1 - ch) * (1 - lav), y = PRODIERE.y - 0.42 * lav, mix = (a, b) => a + (b - a) * tr;
     const px = e * mix(0.1, 0.66), vx = e * mix(0.5, 1.42), sx = e * mix(0.66, 1.9), hx = e * mix(0.74, 2.14); /* piedi, vita, spalle, testa */
     ctx.lineCap = "round"; ctx.strokeStyle = VELISTA.scuro; ctx.lineWidth = 0.11;
     for (const d of [-0.1, 0.12]){ ctx.beginPath(); ctx.moveTo(px, y + d * 1.4); ctx.lineTo(vx, y + d * 0.5); ctx.stroke(); }

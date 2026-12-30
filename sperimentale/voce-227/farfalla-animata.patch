@@ -21,7 +21,7 @@
          filettiVela(t, jx, jy, cx / 1.4, (cy - tkY) / 1.4, js * ja, js, fj, 0.6); }
      }
      // filetti della randa: nella Deriva vicino all'inferitura, uno per lato della vela
-@@ -749,6 +749,17 @@
+@@ -749,6 +749,18 @@
      ctx.restore();
      geo = { mastY, ex, ey, rx: (hx + ex + lx) / 3, ry: (mastY + ey + ly) / 3, qx, qy, tau, hx, hY, sc: 1 + wv.heave, fil }; // hx, hY: testa d'albero (collaudo_moto_mare.py)
    }
@@ -30,8 +30,9 @@
 +  // S.farfV va da 0 (dallo stesso lato della randa) a 1 (a farfalla). null quando e' ferma. Secondi di Ale (30 dicembre 2026), tempi dei pezzi scelti da noi
 +  const FARF = { t: 2, passa: 0.55, asta: 0.45 };
 +  function passaFarfalla(t, bs){
-+    const arrivo = S.farfallaOn ? 1 : 0, dt = t - S.farfT; S.farfT = t;
-+    if (S.farfV === undefined || !(dt >= 0 && dt < 0.5) || S.collo || S.capsized) S.farfV = arrivo; /* prima volta, moviola, salti di tempo: niente passaggio */
++    if (riv.on) t = rivT0() + riv.pos; /* nella moviola simTime e' fermo: l'orologio e' quello della registrazione */
++    const arrivo = S.farfallaOn ? 1 : 0, dt = S.farfM === riv.on ? t - S.farfT : -1; S.farfT = t; S.farfM = riv.on;
++    if (S.farfV === undefined || !(dt >= 0 && dt < 0.5) || S.collo || S.capsized) S.farfV = arrivo; /* prima volta, salti nella moviola: niente passaggio */
 +    else S.farfV += clamp(arrivo - S.farfV, -dt / FARF.t, dt / FARF.t);
 +    const v = S.farfV; if (!S.farfallaOn && v === 0) S.farfA = S.jibAng; if (v === arrivo) return null;
 +    const g = x => x * x * (3 - 2 * x), da = (S.farfA === undefined ? 60 : S.farfA) * D2R, q = g(clamp(v / FARF.passa, 0, 1)), f = g(clamp((v - FARF.passa) / (1 - FARF.passa), 0, 1)), a = v < FARF.passa ? da + (-0.5 - da) * q : -0.5 + (0.5 - Math.PI / 2) * f; /* angolo dal lato della randa: 0 al centro, sotto zero dall'altra parte */
@@ -39,7 +40,7 @@
    // ---- i filetti ----
    // due filetti, uno per lato della vela, dal punto (qx, qy) verso la balumina (ax, ay); b = angolo della vela in radianti, bs = lato sottovento (quello del boma), st = come in ttState()
    // il filetto che si agita si stacca dalla vela dal suo lato (nella Deriva dalla 1.4.56: prima piegava sempre a sinistra, oss. 178)
-@@ -771,7 +782,9 @@
+@@ -771,7 +783,9 @@
    // cavo dall'albero alla vita. Misure e soglie sono scelte nostre, nessuna fonte
    const PRODIERE = { y: -0.12, da: 0.3, a: 0.65 };
    function drawProdiere(vel, e, ch, sb){

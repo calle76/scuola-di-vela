@@ -218,7 +218,11 @@ function step(S, C, E, dt){
   const latD = BOAT.frenoVir ? side + BOAT.mass * S.u * S.r * D2R * (awa >= 0 ? 1 : -1) : side; /* 1.4.62 (voce 200, solo la barca a due): la deriva regge anche la forza che piega la rotta, massa per velocita' per rotazione */
   const Ri = BOAT.TE > 0 ? latD * latD * S.u * Math.abs(S.u) / (Math.PI * 0.5 * BOAT.rhoW * BOAT.TE * BOAT.TE * (S.u * S.u + rif84(S.u)) ** 2) : 0;
   const RiC = Math.sign(Ri) * Math.min(Math.abs(Ri), V84.riMax * Math.abs(latD)); /* 1.3.61: tetto della resistenza indotta (docs/PROPOSTA-BARCA-1-3-61.md) */
-  S.u += (drive - res * heelDrag - RiC) / BOAT.mass * dt;
+  /* 1.5.6 (voce 230, solo la barca a due, docs/PROPOSTA-VOCE-230.md): girando la barca scivola di lato e si porta dietro l'acqua attorno a scafo, deriva e pala: nella frenata pesa insieme alla barca (Masuyama e Fukasawa 2011, F266, eq. 3 e 10).
+     vLat: velocita' di lato, positiva sottovento, dalla stessa formula della resistenza indotta, anche all'indietro. Dritti e' zero */
+  const vLat = BOAT.acquaLat ? latD * Math.abs(S.u) / (Math.PI * 0.5 * BOAT.rhoW * BOAT.TE * BOAT.TE * (S.u * S.u + rif84(S.u))) : 0;
+  const frenoAcqua = BOAT.acquaLat ? BOAT.acquaLat * vLat * S.r * D2R * (awa >= 0 ? 1 : -1) : 0;
+  S.u += (drive - res * heelDrag - RiC - frenoAcqua) / BOAT.mass * dt;
   // 1.0.8: nessun tetto all'indietro (docs/archivio/PROPOSTA-RETROMARCIA.md): vela che sbatte contro la resistenza della tabella, la stessa della marcia avanti
   // scarroccio: la deriva resiste molto, meno a bassa velocità
   const leewardSign = awa >= 0 ? -1 : 1; // vento da dritta -> scarroccia verso sinistra
