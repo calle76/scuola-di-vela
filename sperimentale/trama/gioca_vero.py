@@ -44,7 +44,7 @@ with sync_playwright() as pw:
         dice("\n".join("| " + x for x in s["testo"].split("\n") if x.strip()) + "\n|----")
         if FOTO: pg.screenshot(path=f"{FOTO}/{seme}-{passo:03d}.png")
         if rnd.random() < 0.12: # pagina ricaricata con la finestra aperta: stesso salvataggio, e da «Torneo» si torna a una finestra che esiste
-            a = pg.evaluate(SALVA); pg.goto("about:blank"); pg.goto(url); pg.wait_for_timeout(150); b = pg.evaluate(SALVA); esito["ricaricate"] += 1; pg.evaluate("s => { __seed(s); __sv.fast(0); }", rnd.randrange(1 << 30))
+            a = pg.evaluate(SALVA); pg.reload(); pg.wait_for_timeout(150); b = pg.evaluate(SALVA); esito["ricaricate"] += 1; pg.evaluate("s => { __seed(s); __sv.fast(0); }", rnd.randrange(1 << 30))
             if a != b: esito["ricarica_diversa"].append(s["testo"][:80])
             dice("   [pagina ricaricata]"); prima = None; continue
         b = s["bot"]; scelta = next((c for c in SCELTE if c[0] in b), None)
