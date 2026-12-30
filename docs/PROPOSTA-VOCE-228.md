@@ -45,4 +45,22 @@ La chiamata scade dopo 10 secondi. Se orzi, si annulla.
 
 **Perché l'effetto è piccolo:** in poppa il peso è già quasi al centro. Ale: «18 nodi non li incontro mai mi sa», ed è vero (navigazione libera al massimo 15, regate intorno a 10-14).
 
-**Proposta aperta, aspetta Ale:** se non chiami, il fiocco resta un paio di secondi dal lato sbagliato, sbatte e fa perdere velocità. Si sentirebbe con ogni vento. Da misurare; i secondi non hanno fonte.
+## 4. Il fiocco in ritardo se non chiami: quanto si perde (30 dicembre 2026)
+
+Ale: «Si ma cerca online per capire quanto si perde». **Cercato: nessuna misura pubblicata trovata** di quanto costa un prodiere in ritardo. Le fonti (F267) dicono solo chi fa cosa: il prodiere molla il fiocco e lo riprende dal lato nuovo mentre passa il boma.
+
+Conto con la barca del gioco (`sperimentale/voce-228/quota_fiocco.js`): il fiocco non spinge per 2 secondi, poi torna normale. 10 nodi di vento.
+
+| Rotta dopo la strambata (dal vento vero) | Quota di spinta del fiocco | Velocità persa | Strada persa |
+|---|---|---|---|
+| 170°, poppa piena | 0% | 0% | 0 m |
+| 160° | 11% | 1,8% | 0,15 m |
+| 150°, lasco | 29% | 5% | 0,4 m |
+| 130° | 37% | 8% | 0,6 m |
+| 120° | 37% | 9% | 0,7 m |
+
+- **In poppa piena non si perde niente:** la randa copre il fiocco. E un fiocco rimasto dall'altro lato è una farfalla, che una dispensa consiglia di fare apposta prima di strambare. Avevo detto ad Ale che si sarebbe sentito sempre: era sbagliato.
+- **Uscendo al lasco si sente:** 5-9%, da 40 a 70 cm.
+- Non contato: il fiocco tenuto dal lato sbagliato può anche frenare, non solo non spingere. I 2 secondi sono un'ipotesi nostra.
+
+**Proposta:** metterlo con questi numeri, senza gonfiarli. Aspetta Ale.

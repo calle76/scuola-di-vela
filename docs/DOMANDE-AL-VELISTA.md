@@ -242,3 +242,7 @@ Portate da Ale, parole sue: «Farfalla non richiede molto. Direi che senza tempo
 | Quando si usa | A fil di ruota, cioè col vento dritto da dietro | Oltre 150° di vento apparente, si chiude sotto 145 | Il verso concorda; nessun angolo in gradi |
 
 **Non detto:** se si usa l'asta, se intanto la barca rallenta, per quanti secondi il fiocco non tira.
+
+## Domanda nuova del 30 dicembre 2026 (voce 228 §4): da portare
+
+- **H1.** Barca a due, solo randa e fiocco, vento da 8 a 12 nodi. Il timoniere stramba senza avvisare e il prodiere arriva tardi. Quanti secondi ci mette a sistemare il fiocco dal lato nuovo? Si perde velocità, e di più uscendo in poppa o al lasco?
