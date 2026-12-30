@@ -105,3 +105,19 @@ Nel gioco vero col pilota: 48 carriere da 4 stagioni, semi mai usati (5301-5348)
 | R9 | finestre a 1360x650, nei due browser, coi testi più lunghi e a caso | 0 pixel di troppo |
 
 **Rischi.** Le lamentele arrivano solo a chi sbaglia: chi corre pulito non le vedrà mai, ed è giusto così. Tutte le percentuali sono scelte di Claude, senza fonte. Che circoli e rivali si comportino così è invenzione, non una cosa verificata.
+
+## Esiti, 1.5.4 (30 dicembre 2026)
+
+**Da leggere, primo lavoro della prossima sessione.** Alla chiusura della sessione questi tre giri «Misura» erano ancora in corso, esito non visto (artefatto `misura-tutto`, file `gioco.txt`):
+
+| Giro | Cosa | Per |
+| --- | --- | --- |
+| 52752671191 | `gioca_vero.py`, semi 5301-5324, Chromium | R1-R5, si legge con `sperimentale/trama/conta_scelte.py` insieme al prossimo |
+| 52752676165 | `gioca_vero.py`, semi 5325-5348, Firefox | R1-R5 |
+| 52752681256 | `misura_beneficenza.py`, semi 2001-2200, Chromium | R6, si legge con `misura_beneficenza.py --leggi` |
+
+**Già visto** (giro 52749319848, 15 collaudi nei due browser, 0 rossi): R5 per le quote e i tempi su 2000 carriere scritte a mano; R7 con 45 salvataggi della 1.5.3; R8 con `collaudo_posti` Q6, che confronta con la 1.5.1; R9 con 300 finestre a caso.
+
+**Cambiato dopo aver visto i conteggi, nel collaudo e non nei criteri R1-R9:** S1 passa da 1000 a 2000 carriere (la quota dei migliori aveva solo 32 casi); minimi di casi abbassati, promesse rotte da più di 40 ad almeno 25 e conseguenze da più di 1000 a più di 800.
+
+**Scelte di Claude da dire ad Ale:** le lamentele passano davanti alle altre due storie; «per una stagione» vuol dire le quattro tappe dopo; chi promette e lascia la tappa senza aver toccato nessuno non ci guadagna e non ci perde. **Da aggiornare:** la mappa del gioco (pagina di Ale), non ancora rifatta con la 1.5.4.
