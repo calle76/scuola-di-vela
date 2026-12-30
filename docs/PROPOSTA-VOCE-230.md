@@ -91,4 +91,13 @@ Non le correggo qui: si guardano dopo la virata, se Ale vuole.
 - I rivali perdono un po' di più a ogni virata e nei giri di penalità: per questo c'è R8. Le tabelle dei rivali (1.4.88) valgono per la barca che va dritta e non cambiano; la previsione in virata va controllata.
 - Chi agita il timone non deve guadagnare: si prova la barra a destra e a sinistra di continuo, la velocità non deve superare quella a barra ferma.
 
-**Aspetta il via di Ale.**
+**Via di Ale il 30 dicembre 2026** («Si»), a tutti e due i punti: la virata e la chiusura di P3.
+
+## 7. Revisione e correzioni (30 dicembre 2026, agente a contesto pulito; scritto prima di vedere le regate)
+
+- **Errore mio, corretto:** andando all'indietro la velocità di lato aveva il segno sbagliato e il freno poteva spingere ancora più indietro (a 20 nodi −2,01 nodi invece di −1,93). In avanti non cambia una cifra. Le regate già partite sono state fermate e rifatte con la patch giusta.
+- **Due pezzi della stessa equazione che non avevo nominato:** l'acqua mossa in avanti (`mx`, circa 10 kg, che toglie effetto) e quella mossa in verticale quando la barca è sbandata (`mz`, che ne aggiunge). Con la sola `mx` il calo sarebbe 1,4 punti e la regola dei 2 punti **non passerebbe**; con tutte e due sarebbe 2,7-2,8. `mz` per questa barca è una stima, quindi restano fuori tutte e due: **semplificazione dichiarata**.
+- **La forchetta «87-118 kg» era un po' alta:** rifatto il conto, circa 80-118. I 100 kg restano, nella parte alta. Con 87 kg R2' non passerebbe a 12,2 nodi.
+- **La mia stima era sbagliata:** mi aspettavo il 54%, viene il 55-56%.
+- **Controllo di continuità della 222** (11,8, 12,7 e 13,6 nodi), che qui non avevo riscritto: 56,2, 55,6 e 55,0%. A 11,8 è fuori di 0,2.
+- **R6, un caso letto in due modi:** con 3 nodi, barra a fondo ed entrata a un quarto della velocità, oggi la virata riesce in 15,5 s e con la patch no. La 222 contava le entrate al 100, 75 e 50%, dove riescono le stesse e i tempi salgono al più del 3%: per quella regola passa. La riga del §3, letta da sola, non esclude quel caso. È sul filo: la velocità minima d'entrata per riuscire passa dal 24,3 al 25,2%.
