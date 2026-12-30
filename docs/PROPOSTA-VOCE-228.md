@@ -87,3 +87,20 @@ Parole sue: «Il timoniere chiama la strambata, chi è alla randa si prepara. È
 1. «How to Gybe a two person sailboat», sailaboattv, 8 minuti, https://www.youtube.com/watch?v=K0HDXDZfjQ8 (barca a due, passo per passo; sottotitoli scritti a mano)
 2. «2H How to Gybe, Part 4 of 5: Common Mistakes», sailaboattv, https://www.youtube.com/watch?v=fSTXj4ygPcg (gli errori)
 3. «Virata e strambare, una lezione di Roberto Ferrarese», SVN, 12 minuti, https://www.youtube.com/watch?v=64ugcdFh2UI (in italiano: come si usa «chiamare»)
+
+## 6. Cosa dicono le due trascrizioni (30 dicembre 2026): corregge il §5
+
+Lette le trascrizioni incollate da Ale (F268, F269); il terzo video resta da leggere. **Nessuna dice quanti secondi il fiocco resta scarico, né quanta velocità si perde.**
+
+- **Deriva a due (F268), la più vicina al nostro Fiocco:** quando il timoniere avvisa, il prodiere prende in mano la scotta nuova e risponde; poi passa il fiocco **mentre passa il boma**. Quindi il gioco di oggi (fiocco insieme al boma, se chiami) è vicino alla fonte. Nel §5 il fiocco restava scarico 5 secondi anche chiamando: la fonte non lo sostiene.
+- **Barca grande (F269):** lenta e morbida, randa al centro e poi lascata poco a poco, come la descrizione di Ale. Circa 30 secondi in tutto. Può darsi che la descrizione di Ale valga per barche così: ipotesi nostra.
+- **A cosa serve chiamare:** il prodiere non avvisato non ha la scotta nuova in mano. È il motivo scritto per farlo arrivare tardi (deduzione nostra: F268 non parla di strambate senza avviso).
+
+**Proposta nuova, al posto del §5:**
+
+1. Chiami con E: resta come nella 1.5.7.
+2. Non chiami: dopo il boma il fiocco non spinge per 2 secondi (ipotesi nostra, senza fonte), si vede sbattere, poi va a segno. Perdita attesa a 10 nodi di vento: tabella del §4 (niente in poppa piena, 5% e 0,4 m a 150°, 9% e 0,7 m a 120°).
+3. Rivali e pilota dei collaudi chiamano sempre: identici al bit, quindi niente regate a coppie.
+4. A farfalla non cambia niente.
+
+Criteri: strambate chiamate identiche alla 1.5.7; senza chiamare, a 6, 10 e 14 nodi e a 120, 150 e 170°, perdita entro ±30% del conto del §4 (dove il conto dà zero, sotto 0,1 m); nessuna scuffia in più a 6-14 nodi. Revisore indipendente prima di pubblicare; mappa delle manovre rifatta.
