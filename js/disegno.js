@@ -37,6 +37,7 @@
       doppio("vJib", js || jg, js.replace("a f", "f").replace("rimasto ", "") || jg); }
     prodPannello(); /* 1.5.10 */
     basePannello(); /* 1.5.11 */
+    compPannello(); /* 1.5.14 */
     /* lezione 6, «La scuffia»: niente raddrizzamento finché non si passa al passo dopo. 1.3.39 (Ale, 22 nov: scuffia sulla linea d'arrivo, il riquadro restava sopra il resoconto): a regata finita per il giocatore non serve */
     const noRight = !!(st && st.noRight) || !!(mode === "race" && R && R.boats[0] && (R.boats[0].fin !== null || R.boats[0].dnf));
     $("rightBtn").hidden = !S.capsized || S.righting > 0 || noRight;
@@ -78,6 +79,7 @@
       else { cls = ""; msg = "In poppa lasca tutto: puoi scendere un po' oltre. Per strambare: cazza (boma sotto 45°), poi poggia."; }
     }
     if (S.fiLato && !strap && mode !== "lesson"){ cls = "bad"; msg = fioccoDiLa(info.awa, I.tt); } /* 1.5.8 */
+    if (S.comp && !strap){ const c = compConsiglio(I.tt); if (c) [cls, msg] = c; } /* 1.5.14 */
     const to = (env.twd + 180) * D2R, ahead = windAt(S.x - Math.sin(to) * 22, S.y + Math.cos(to) * 22);
     let back = false; // 0.20.2: «all'indietro» si mostra anche nei passi a suggerimenti spenti, se il passo dà la barra
     if (S.capsized && noRight){ cls = "good"; msg = "Hai scuffiato: la barca resta rovesciata. Premi Avanti: nel passo dopo la raddrizzi."; }

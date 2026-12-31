@@ -6,11 +6,12 @@
 #   K7 (1.5.8, §9) senza chiamare il fiocco resta dal lato vecchio per 60 secondi e il pannello lo dice; E lo passa e la barca accelera; sotto i 90 gradi e' a collo e frena; virando, strambando indietro, a farfalla (F) o scuffiando non resta di la'; a farfalla senza chiamare non succede; la moviola lo rivede
 #   K8 (1.5.8, §7) disegno: coperto dalla randa il fiocco si affloscia, al lasco no; rimasto di la' e' disegnato dal lato vecchio; dopo E passa davanti all'albero in 0,8-1,4 secondi, senza tangone
 #   K5 pannello a 1360x650 senza eccesso, anche con le scritte della chiamata e a barca scuffiata; nella Deriva E non fa niente; nessun errore di pagina
+#   Dalla 1.5.14 in navigazione libera c'e' il compagno (tests/collaudo_compagno.py): qui si toglie (S.comp = undefined) e resta la chiamata che vale in regata
 # Uso: [BROWSER=firefox] python tests/collaudo_chiamata_strambata.py
 import asyncio, os, pathlib, sys
 from playwright.async_api import async_playwright
 URL = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri() + "?prova#collaudo"
-AVVIO = """([fio, tws, dal]) => { __sv.fast(0); document.getElementById("menu").hidden = true; document.getElementById("game").hidden = false; resize(); Math.random = () => 0.5; freeEnv.tws = tws; freeEnv.gusts = 0; freeEnv.twd = 0; opt.autoSheet = false; startFree(fio);
+AVVIO = """([fio, tws, dal]) => { __sv.fast(0); document.getElementById("menu").hidden = true; document.getElementById("game").hidden = false; resize(); Math.random = () => 0.5; freeEnv.tws = tws; freeEnv.gusts = 0; freeEnv.twd = 0; opt.autoSheet = false; startFree(fio); S.comp = undefined;
   globalThis.passo = (dal, n, sc) => { for (let i = 0; i < n; i++){ if (dal !== null){ S.h = norm360(local.twd - dal); S.r = 0; } ctl.tiller = 0; if (sc !== undefined) ctl.sheet = sc; simulate(1 / 60, null); simTime += 1 / 60; drawBoat(); } };
   globalThis.testi = () => TOAST_LOG.map(x => [+x.t.toFixed(2), x.text]); S.boomSide = -Math.sign(dal); passo(dal, 900, 0.3); TOAST_LOG.length = 0; globalThis.t0 = simTime; return simTime; }"""
 # strambata: da 170 gradi passa in 2 s dall'altra parte, scotta ferma

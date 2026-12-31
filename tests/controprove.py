@@ -552,7 +552,7 @@ CONTROPROVE = [
      'il timoniere finisce la manovra anche col prodiere fermo sotto il boma'),
     ('v234-prodiere-b', 'mutante', ['collaudo_prodiere.py', 'T1', 'T2', 'T3', 'T6', 'T10', 'T8'], [('if (d !== S.boomSide){ m.libera = true; return; }', 'if (!d){ m.libera = true; return; }')], 'T10',
      'anche la freccia sbagliata vale come «pronto»'),
-    ('v234-prodiere-c', 'mutante', ['collaudo_prodiere.py', 'T1', 'T2', 'T3', 'T6', 'T10', 'T8'], [('ctl.jib = Math.max(ctl.jib, PROD.arriva);', 'ctl.jib = ctl.jib;')], None,
+    ('v234-prodiere-c', 'mutante', ['collaudo_prodiere.py', 'T1', 'T2', 'T3', 'T6', 'T10', 'T8'], [('P.bLato = S.boomSide; if (!S.farfallaOn) ctl.jib = Math.max(ctl.jib, PROD.arriva);', 'P.bLato = S.boomSide; if (!S.farfallaOn) ctl.jib = ctl.jib;')], None,
      "il fiocco passato non arriva piu' lascato"),
     ('v234-prodiere-neu', 'neutra', ['collaudo_prodiere.py', 'T1', 'T2', 'T3', 'T6', 'T10', 'T8'], [NEUTRA_JS], None, 'commento in regate.js'),
     ('v234-base_randa-a', 'mutante', ['collaudo_base_randa.py'], [('if (S.baseH > BASE.sbanda && S.base < 0.99)', 'if (S.baseH > 40 && S.base < 0.99)')], 'B8',
@@ -572,6 +572,13 @@ CONTROPROVE = [
     ('v234-chiamata_strambata-c', 'mutante', ['collaudo_chiamata_strambata.py'], [('ritardo: 1,', 'ritardo: 0,')], 'K3',
      "chi non e' stato chiamato passa subito, senza ritardo"),
     ('v234-chiamata_strambata-neu', 'neutra', ['collaudo_chiamata_strambata.py'], [NEUTRA_JS], None, 'commento in regate.js'),
+    ('v233-compagno-a', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'C3', 'C8'], [('C.bene = compPronto(); if (!C.bene)', 'C.bene = true; if (!C.bene)')], 'C8 virata non chiamata',
+     'chi non e\' stato avvisato non ritarda'),
+    ('v233-compagno-b', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'C3', 'C8'], [('if (!S.farfallaOn) ctl.jib = Math.max(ctl.jib, PROD.arriva);\n    if (C.t', 'if (!C.call) S.fiLato = -S.boomSide;\n    if (C.t')], 'C8',
+     'senza chiamare il fiocco resta dal lato vecchio, com\'era fino alla 1.5.13'),
+    ('v233-compagno-c', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'C3', 'C8'], [('serve < C.mg || C.t - C.passT < COMPV.esce ? 1 :', 'C.t - C.passT < COMPV.esce ? 1 :')], 'C3 14 nodi, scarso',
+     'rientra in ritardo: non avvisato a 14 nodi si rovescia'),
+    ('v233-compagno-neu', 'neutra', ['collaudo_compagno.py', 'semi=1-4', 'C3', 'C8'], [NEUTRA_JS], None, 'commento in regate.js'),
 ]
 
 # 9 dic 2026 (voce 170): la prova dello strumento (--prova). Un mutante che si sa preso, la sua neutra, e un «mutante» che non cambia niente:

@@ -467,8 +467,9 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
       <p id="freeTim" hidden></p>
       <p id="freeTxt">Nessun obiettivo: prendi confidenza con la barca. Nelle impostazioni (pulsante ⚙ in alto) puoi cambiare direzione e forza del vento e le raffiche.</p>
       <label class="check" id="freePeso" hidden title="Il peso di tutti e due si sposta da solo: a te resta il fiocco."><input autocomplete="off" type="checkbox" id="pesoAuto"> Peso automatico</label>
+      <div class="all-riga" id="freeComp" hidden title="Quanto è svelto e preciso il prodiere col peso e col fiocco."><span style="width:auto;margin-right:8px">Prodiere</span><div class="seg" id="compSeg"><button data-v="bravo">Bravo</button><button data-v="medio">Medio</button><button data-v="scarso">Scarso</button></div></div>
       <label class="check" id="freeBase" hidden title="La base è il bordo basso della randa, lungo il boma. Se togli la spunta la regoli tu: B la tende, N la lasca."><input autocomplete="off" type="checkbox" id="baseAuto" checked> Base della randa automatica</label>
-      <p class="liv-nota" id="baseTxt" hidden><kbd>B</kbd> la tende, <kbd>N</kbd> la lasca (tieni premuto). Tesa: randa piatta, la barca sbanda meno. Lasca: randa grassa, spinge di più. Tienila lasca con poco vento e tendila quando la barca sbanda.</p>
+      <p class="liv-nota" id="baseTxt" hidden><kbd>B</kbd> la tende, <kbd>N</kbd> la lasca (tieni premuto). Tienila lasca con poco vento e tendila quando la barca sbanda.</p>
     </section>
 
     <div class="hint" id="hint">—</div>
@@ -543,6 +544,7 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
 <script src="js/giornale.js"></script>
 <script src="js/prodiere.js"></script>
 <script src="js/tesabase.js"></script>
+<script src="js/compagno.js"></script>
 <script src="js/disegno.js"></script>
 <script src="js/registratore.js"></script>
 <script src="js/moviola.js"></script>

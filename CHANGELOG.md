@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.14 — Il compagno, quando timoni tu (31 dicembre 2026)
+
+Voce 233, pezzo 2, `docs/PROPOSTA-VOCE-233.md` §10-11, via di Ale. **Solo sul Fiocco, da timoniere, in navigazione libera e solo nella versione di prova.** File nuovo: `js/compagno.js`.
+
+- **E avvisa il prodiere prima di virare e prima di strambare:** lui si prepara, risponde «Pronto!» e tu giri. Prima valeva solo per la strambata.
+- **Il fiocco passa sempre da solo, anche se non chiami** (Ale). Arriva lascato e lo rimette a segno lui.
+- **Se non chiami, il prodiere passa in ritardo:** il suo peso resta dal lato sbagliato. Col vento forte ci si può rovesciare.
+- **Prodiere bravo, medio o scarso,** da scegliere nel pannello: cambia quanto è svelto e preciso col peso e col fiocco. Si parte col bravo.
+- **Il tasto F (farfalla) è scritto anche nelle istruzioni da prodiere:** funzionava già, ma non era detto.
+- In regata il tasto E e il fiocco restano com'erano.
+
 ## 1.5.13 — I tasti della base della randa, scritti (31 dicembre 2026)
 
 Segnalato da Ale: tolta la spunta «Base della randa automatica», non si vedevano né i tasti né le istruzioni. **Solo sul Fiocco, da timoniere, in navigazione libera e solo nella versione di prova.**

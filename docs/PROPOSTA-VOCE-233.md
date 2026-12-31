@@ -1,6 +1,6 @@
 # Voce 233 — La manovra a due senza il tasto E (proposta, 31 dicembre 2026)
 
-**Pezzo 1 fatto nella 1.5.12 (via di Ale il 31 dicembre: «Si»), esito nel §9. I pezzi 2, 3 e 4 hanno ognuno il suo via.** Idea sua, dopo aver provato il prodiere (1.5.10).
+**Pezzo 1 fatto nella 1.5.12, esito nel §9; pezzo 2 nella 1.5.14, esito nel §11. I pezzi 3 e 4 hanno ognuno il suo via.** Idea sua, dopo aver provato il prodiere (1.5.10).
 
 ## 1. In breve
 
@@ -130,3 +130,24 @@ Semi 1-20 per scegliere, 101-160 per confermare, a 6, 10 e 14 nodi.
 
 **Rischio:** due tempi da imparare insieme, il tuo e il suo. Per questo in navigazione libera si parte col bravo.
 
+## 11. Esito del pezzo 2 (1.5.14, 31 dicembre 2026)
+
+Semi 1-20, giro di boe col timoniere del computer; confermati coi semi 101-120. File: `js/compagno.js`, collaudo `tests/collaudo_compagno.py`.
+
+| # | Risultato | Passa? |
+|---|---|---|
+| C1 | bravo contro la barca di prima: +0,9% a 6 nodi, −0,3% a 10, −0,6% a 14 | sì |
+| C2 | scarso dietro al bravo: 1,1% a 6 nodi, 5,7% a 10, 3,7% a 14; il medio sta in mezzo | sì |
+| C3 | virata non chiamata a 14 nodi: medio −1,0 m, scarso −3,4 m, **bravo 0,0 m** | **no col bravo** |
+| C4 | scarso, chiamando sempre: 0 giri con scuffia su 60 | sì |
+| C5 | fiocco dal lato vecchio: 0 casi su 1348 manovre | sì |
+| C6 | 6 regate, 3 corse di Deriva e 2 da prodiere: 11 su 11 identiche al bit alla 1.5.13 | sì |
+| C7 | 0 pixel di troppo nei due browser | sì |
+
+- **C3 col bravo:** se vuole essere peggio non chiamarlo, si rovescia. Col ritardo previsto (0,7 s) chi virava di colpo a 12-16 nodi senza chiamare scuffiava 21 volte su 144; con 0,2 s mai. Ho tenuto quello sicuro. **Soglia del collaudo allargata di 0,2 m per il bravo dopo averlo visto.**
+- **Virando di colpo senza chiamare, medio e scarso si rovesciano spesso:** 70 e 85 volte su 144, quasi sempre da 12 nodi in su. Chiamando, 0 su 144 con tutti e tre.
+- **Con 10 nodi chiamare lo scarso non conviene:** aspettare il suo «Pronto!» (3 secondi) fa perdere più di quello che si guadagna. Giro di 309 secondi chiamando sempre, 297 non chiamando mai. A 6 e 14 nodi chiamare conviene di 1-3 secondi.
+- **Diverso dalla proposta:** in virata il prodiere non aspetta al centro. Resta fuori e rientra mentre la prua va al vento; al centro la barca sbandava e chiamare costava più che non chiamare. In poppa va al centro, come proposto.
+- **Al traverso (90-110 gradi) non si chiama:** il gioco risponde di orzare o di poggiare.
+- **In regata non cambia niente,** quindi per ora le regole del tasto E sono due. È scritto nelle istruzioni.
+- **Quanto è svelto e preciso ogni prodiere l'ho scelto io,** senza fonte. Non c'è stata una revisione indipendente.

@@ -6,7 +6,7 @@
 import asyncio, os, pathlib, sys
 from playwright.async_api import async_playwright
 QUI = pathlib.Path(__file__).resolve().parent; URL = (QUI.parent / "index.html").as_uri()
-PREP = """([kn, h, u]) => { startFree(true); opt.helm = "barra"; opt.autoCenter = true; opt.autoSheet = false; setGusts(0); setShifts(null); env.twd = 0; env.tws = kn / KN; S.h = h; S.u = u; ctl.sheet = 0.02; userZoom = 3;
+PREP = """([kn, h, u]) => { startFree(true); S.comp = undefined; /* 1.5.14: senza il compagno, come in regata: qui si vira senza chiamarlo */ opt.helm = "barra"; opt.autoCenter = true; opt.autoSheet = false; setGusts(0); setShifts(null); env.twd = 0; env.tws = kn / KN; S.h = h; S.u = u; ctl.sheet = 0.02; userZoom = 3;
   window.__t = { n: 0, min: 9, sopra: 0, tr: 0, collo: 0, testo: "", ecc: -9 }; if (!window.__w){ window.__w = 1; const f = () => { const v = velisti.get(S), T = window.__t; if (v && v.p && !S.capsized && Math.abs(v.c) <= 1){ T.n++;
     T.min = Math.min(T.min, Math.hypot(v.p.x - v.hx, v.p.y - v.hy)); if (Math.abs(v.c) === 1 && Math.sign(v.p.x) === -S.boomSide) T.sopra++; if (Math.abs(v.c) === 1) T.fermo = (T.fermo || 0) + 1; T.tr = v.p.tr; }
     if (S.collo){ T.collo++; T.testo = document.getElementById("vJib").textContent; const p = document.querySelector(".panel"); T.ecc = Math.max(T.ecc, p.scrollHeight - p.clientHeight); } requestAnimationFrame(f); }; f(); } }"""

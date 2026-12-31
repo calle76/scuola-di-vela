@@ -11,7 +11,7 @@ URL = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri() +
 PARTE = os.environ.get("PARTE", ""); assert PARTE in ("", "P1", "P2", "P3", "P5")
 K = 4.7 / 4.2  # metri per unita' del disegno (barca a due)
 SEMI = """const semina = s => { Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
-  const libera = (kn, dal, raff) => { __sv.fast(0); document.getElementById("menu").hidden = true; document.getElementById("game").hidden = false; resize(); freeEnv.tws = kn; freeEnv.gusts = raff || 0; freeEnv.twd = 0; opt.autoSheet = true; startFree(true); S.boomSide = -Math.sign(dal); };
+  const libera = (kn, dal, raff) => { __sv.fast(0); document.getElementById("menu").hidden = true; document.getElementById("game").hidden = false; resize(); freeEnv.tws = kn; freeEnv.gusts = raff || 0; freeEnv.twd = 0; opt.autoSheet = true; startFree(true); S.comp = undefined; /* 1.5.14: come in regata; il compagno e' in collaudo_compagno.py */ S.boomSide = -Math.sign(dal); };
   const passo = (dal, qui) => { S.h = norm360((qui ? local : env).twd - dal); S.r = 0; ctl.tiller = 0; simulate(1 / 60, null); simTime += 1 / 60; drawBoat(); return velisti.get(S); };
 """
 POSTI = "([kn, dal, on]) => { " + SEMI + """semina(203); __sv.v203(on); libera(kn, dal); for (let i = 0; i < 900; i++) passo(dal); const v = velisti.get(S); return [v.p.y, v.hipY, !!S.capsized]; }"""

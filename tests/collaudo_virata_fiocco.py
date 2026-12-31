@@ -12,7 +12,7 @@ JS = """([vecchia, damp, rientro]) => { const B = FIOCCO.barca, tutta = { ...B }
   Math.random = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
   if (vecchia){ delete B.passaPeso; delete B.passaDa; delete B.passaU; delete B.passaR; delete B.fuori; FIOCCO.rud2.dragK = 117; }
   if (damp) B.rollDamp = 520; if (rientro) delete B.hikeIn;
-  const inizia = (kn, h, sheet) => { startFree(true); releaseKeys(); opt.helm = "barra"; opt.autoCenter = true; opt.autoSheet = false; setGusts(0); setShifts(null); env.twd = 0; env.tws = kn / KN; S.h = h; S.u = 2; ctl.sheet = sheet;
+  const inizia = (kn, h, sheet) => { startFree(true); if (vecchia) S.comp = undefined; /* 1.5.14: le controprove sono di prima del compagno; V1 lo prova col bravo, mai chiamato */ releaseKeys(); opt.helm = "barra"; opt.autoCenter = true; opt.autoSheet = false; setGusts(0); setShifts(null); env.twd = 0; env.tws = kn / KN; S.h = h; S.u = 2; ctl.sheet = sheet;
     for (let t = 0; t < 30; t += DT){ S.h = h; S.r = 0; ctl.tiller = 0; simulate(DT, null); } };
   const R = { n: 0, scuffie: 0, virate: 0, dritte: 0, sopra: 0, strN: 0, strSc: 0, strambate: 0, strH: [] };
   try {
