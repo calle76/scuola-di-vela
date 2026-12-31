@@ -83,7 +83,7 @@ index dc09e4a..f2b942a 100644
      const twa = norm180(env.twd - h);
 diff --git a/tests/collaudo_equipaggio_fiocco.py b/tests/collaudo_equipaggio_fiocco.py
 new file mode 100644
-index 0000000..a0fc279
+index 0000000..4a8443b
 --- /dev/null
 +++ b/tests/collaudo_equipaggio_fiocco.py
 @@ -0,0 +1,74 @@
@@ -127,7 +127,7 @@ index 0000000..a0fc279
 +    ko, errs = [], []
 +    def chk(ok, t): print(("OK   " if ok else "NO   ") + t, flush=True); ok or ko.append(t)
 +    async with async_playwright() as p:
-+        b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch(); fila = asyncio.Semaphore(3)
++        b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch(); fila = asyncio.Semaphore(1 if os.environ.get("BROWSER") == "firefox" else 3)  # in Firefox le pagine si bloccano a vicenda: tre insieme e una non si caricava in 30 s
 +        async def fai(js, arg=None):
 +            async with fila:
 +                g = await b.new_page(viewport={"width": 480, "height": 320}); g.on("pageerror", lambda e: errs.append(str(e))); await g.goto(URL); await g.wait_for_function("window.__sv"); r = await g.evaluate(js, arg); await g.close(); return r
