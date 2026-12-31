@@ -120,7 +120,7 @@ Ogni collaudo scrive quante prove ha contato. Prima di pubblicare, un revisore i
 
 ## 11. Ale dopo la prova (31 dicembre 2026): di bolina la base va cazzata
 
-**Sue parole:** «la base va cazzata di bolina e lascata alle portanti. lascata con vento leggero e cazzata con vento forte». Da dove lo sa non è scritto: da chiedere.
+**Sue parole:** «la base va cazzata di bolina e lascata alle portanti. lascata con vento leggero e cazzata con vento forte». La regola viene da F276 (quasi certamente Massimo, il velista: Ale ha scritto «bassino», da confermare).
 
 | | Ale | Gioco 1.5.13 | Fonti |
 |---|---|---|---|

@@ -261,3 +261,8 @@ Portate da Ale; le attribuiamo al velista perché le domande erano per lui. **Un
 | H1. Strambata senza avviso | «Il fiocco è veloce, il problema è il boma che arriva in faccia. Molto pericoloso» | Senza avviso il fiocco resta di là finché non premi E e la barca perde velocità; del boma in testa al prodiere non si dice niente | **Il gioco punisce la cosa minore e tace la più grave** |
 
 **Non detto:** quanti secondi in numero per il fiocco, quanta velocità si perde, se conti di più uscendo in poppa o al lasco.
+
+## Domande nuove del 31 dicembre 2026 (sera)
+
+- **I1.** Deriva a due in poppa: chi decide di mettere il fiocco a farfalla, il timoniere o il prodiere? E con che parole lo chiede?
+- **I2.** La base di bolina (F276): con 8-14 nodi la tieni già tutta cazzata, o a metà? Sotto quanti nodi la lasci lasca?
