@@ -10,6 +10,8 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 Voce 129, `sperimentale/voce-129/PRIMO-MODELLO.md`. Gioco non toccato. Regolato sul 49er e provato sulla 49erFX: **i due criteri sulle velocità non passano** (scarto medio 13,7% e 11,9%, soglia 10%; massimo 27% e 34%, soglia 20%), gli altri quattro sì.
 
+Secondo modello (`SECONDO-MODELLO.md`), stesso giorno: **tre criteri su cinque non passano**. 29er misurata in acqua scarto medio 14,4% (soglia 12), 49erFX 10,4% e 8,6% (soglia 10, massimi 20,8 e 22,1 con soglia 20), moltiplicatore dello scafo 0,55 (fuori da 0,7-1,3). Passano i rapporti dei tempi 29er/49er (0%) e RS800/49er (+1,9%) e gli angoli in poppa.
+
 ## 1.5.14 — Il compagno, quando timoni tu (31 dicembre 2026)
 
 Voce 233, pezzo 2, `docs/PROPOSTA-VOCE-233.md` §10-11, via di Ale. **Solo sul Fiocco, da timoniere, in navigazione libera e solo nella versione di prova.** File nuovo: `js/compagno.js`.

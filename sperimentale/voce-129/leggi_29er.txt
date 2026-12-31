@@ -1,0 +1,3 @@
+bolina 8-10: pixel 519, mediana 8.51 nodi, metà centrale 7.5-10.0; modello 6.71 (-21%)
+bolina 6-8: pixel 99, mediana 4.25 nodi, metà centrale 3.0-4.5; modello 5.15 (+21%)
+poppa 10-12: pixel 444, mediana 10.32 nodi, metà centrale 9.3-11.6; modello 10.4 (+1%)

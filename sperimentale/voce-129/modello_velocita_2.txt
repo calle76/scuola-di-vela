@@ -1,0 +1,19 @@
+moltiplicatore 0.55  D4 NON PASSA
+taratura 49er vento  6.75 bolina utile  3.94 vera  3.70   +6%
+taratura 49er vento   9.8 bolina utile  5.32 vera  4.90   +9%
+taratura 49er vento  6.75 poppa  utile  5.20 vera  5.30   -2%
+taratura 49er vento   9.8 poppa  utile  7.90 vera  8.25   -4%
+taratura 49er vento   6.5 bolina utile  3.82 vera  4.00   -5%
+taratura 49er vento    10 bolina utile  5.39 vera  5.00   +8%
+taratura 49er vento  13.5 bolina utile  5.71 vera  6.32  -10%
+taratura 49er vento   6.5 poppa  utile  5.02 vera  6.00  -16%
+taratura 49er vento    10 poppa  utile  8.04 vera  8.57   -6%
+taratura 49er vento  13.5 poppa  utile 11.28 vera 10.91   +3%
+D3 49erFX utile +8% +21% +7% -16% +9% +1% medio 10.4 massimo 20.8 NON PASSA
+D3 49erFX barca -9% +7% -11% -22% -2% -1% medio 8.6 massimo 22.1 NON PASSA
+D2 29er/49er tempo 1.217 vero 1.217 +0.0% PASSA
+D2 RS800/49er tempo 1.134 vero 1.113 +1.9% PASSA
+D5 angoli [140, 146, 146] PASSA
+D1 29er vento 7 bolina: barca 5.15 nodi, angolo 46, utile 3.58
+D1 29er vento 9 bolina: barca 6.71 nodi, angolo 49, utile 4.40
+D1 29er vento 11 poppa: barca 10.40 nodi, angolo 137, utile 7.61
