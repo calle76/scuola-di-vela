@@ -6,8 +6,8 @@
 
 ## Dove siamo
 
-- **ORA: 1.5.11 (31 dic), solo `?prova`, navigazione libera col Fiocco: la prova Ale.** La base della randa a mano (202: B tende, N lasca) e, da prodiere, il timoniere che gira davvero le boe. Anche: strambata con E (228), prodiere (229).
-- **Giro notturno 52933892486 (1.5.10), rossi:** quattro collaudi vecchi, corretti nella 1.5.11; **da guardare:** `avanti` A6 (due browser), `protesta` e `allenamento_flotta` F2 (solo Chromium). **Prossimo: la 233, manovra a due senza il tasto E, proposta scritta, aspetta il via di Ale;** poi questi tre e la 218. Carriera ferma finché Ale non la gioca.
+- **ORA: 1.5.11 (31 dic), solo `?prova`, navigazione libera col Fiocco: la prova Ale.** La base della randa a mano (202: B tende, N lasca) e, da prodiere, il timoniere che gira davvero le boe.
+- **Giro notturno 52933892486 (1.5.10), rossi:** quattro corretti; **da guardare:** `avanti` A6 (due browser), `protesta` e `allenamento_flotta` F2 (solo Chromium). **Prossimo: la 233, manovra a due senza il tasto E, proposta scritta, aspetta il via di Ale;** poi questi tre e la 218. Carriera ferma finché Ale non la gioca.
 - **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.5: la sfida per il posto ai migliori e la promessa al giornale** (`js/giornale.js`), `PROPOSTA-STORIE-PEZZO-3.md`. **La prova Ale.**
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio.
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
