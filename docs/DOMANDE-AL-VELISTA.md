@@ -243,9 +243,21 @@ Portate da Ale, parole sue: «Farfalla non richiede molto. Direi che senza tempo
 
 **Non detto:** se si usa l'asta, se intanto la barca rallenta, per quanti secondi il fiocco non tira.
 
-## Domande nuove del 30 dicembre 2026 (voce 228 §4-5): da portare
+## Domande nuove del 30 dicembre 2026 (voce 228 §4-5): risposta il 31, qui sotto
 
 - **H2.** «Il prodiere chiama fiocco»: dice «fiocco!» a voce, oppure vuol dire che tira la scotta? (Per la randa F270 dice che è un ordine a voce; per il fiocco F271 ha l'ordine «passa fiocco», dato dal comandante di una barca grande.)
 - **H3.** I 5 secondi: dal passaggio della randa al fiocco a segno, o tutta la manovra? E su quale barca: una deriva a due o una barca grande?
 
 - **H1.** Barca a due, solo randa e fiocco, vento da 8 a 12 nodi. Il timoniere stramba senza avvisare e il prodiere arriva tardi. Quanti secondi ci mette a sistemare il fiocco dal lato nuovo? Si perde velocità, e di più uscendo in poppa o al lasco?
+
+## Risposte del 31 dicembre 2026 (F272), domande H1-H3
+
+Portate da Ale; le attribuiamo al velista perché le domande erano per lui. **Una fonte, non un verdetto.** Il gioco non è cambiato.
+
+| Domanda | Risposta, parole riportate | Il gioco | Confronto |
+|---|---|---|---|
+| H2. «Chiama fiocco»: voce o scotta? | «Tendenzialmente si chiama solo la randa» | Nessuna voce «Fiocco!» | **Concorda** sulla voce. F271 ha «passa fiocco», ma su barca grande con equipaggio. Non dice se «chiamare» voglia dire anche tirare la scotta |
+| H3. I 5 secondi | «Barca grande, tutta la manovra comprese vele a segno» | Fiocco insieme al boma, se chiami | **Non si applicano alla nostra deriva a due**, e non sono il tempo del solo fiocco |
+| H1. Strambata senza avviso | «Il fiocco è veloce, il problema è il boma che arriva in faccia. Molto pericoloso» | Senza avviso il fiocco resta di là finché non premi E e la barca perde velocità; del boma in testa al prodiere non si dice niente | **Il gioco punisce la cosa minore e tace la più grave** |
+
+**Non detto:** quanti secondi in numero per il fiocco, quanta velocità si perde, se conti di più uscendo in poppa o al lasco.

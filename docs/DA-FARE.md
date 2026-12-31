@@ -38,6 +38,7 @@
 | 200 | **Sbandamento che in virata non cambia lato, e velocità persa in virata:** fatti nel Fiocco (1.4.54, 1.4.62). Resta solo la **Deriva**, nel gioco nuovo dove tutto è da tarare (Ale, 19 dic) | `PROPOSTA-VOCE-200.md` | Opus |
 | 202 | **Altre regolazioni del Fiocco: base, cunningham** (Massimo, 19 dic): un pezzo alla volta, dopo la 201 | oss. 175 | Opus |
 | 229 | **Fare il prodiere sul Fiocco** (Ale, 30 dic; già decisa in `CARRIERA.md` §3): tu regoli il fiocco e sposti il peso, il timoniere del computer timona e regola la randa. Prima nell'allenamento, poi in carriera con le offerte da prodiere. Lavoro grosso: serve un timoniere che guidi bene la tua barca | `PROPOSTA-VOCE-229.md`, `CARRIERA.md` §3, F206 | Opus |
+| 231 | **Strambare senza avvisare: il boma in faccia al prodiere** (velista, 31 dic). Solo testi: l'avviso quando strambi senza E, e «giù la testa» da prodiere prima che passi il boma. Aspetta il sì di Ale | F272, `PROPOSTA-VOCE-228.md` in fondo | Opus |
 | 194 | **Il velista si muove come a bordo:** pezzi 1-3 pubblicati (1.4.43, 1.4.45). Restano i particolari (Ale: «quando sarà completa in tutti i movimenti la miglioreremo nei particolari»), prolunga del timone compresa (oss. 170); e la domanda di fisica: col vento leggero il velista sta dentro e lascia sbandare? (oggi a 6 nodi è sporto a metà) | `PROPOSTA-VOCE-194.md` | Opus |
 
 ## Fase 4 — Onde

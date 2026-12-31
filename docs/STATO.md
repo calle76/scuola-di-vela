@@ -20,7 +20,7 @@
 - **Da giocare: la tappa di prova** (`?prova`, Deriva, «Tappa di prova», 40 minuti) **e la stagione** (Lunardi, sfida o campo, le tre storie, i migliori). Poi §8, una domanda alla volta.
 - **Da giocare:** Fiocco e Deriva, 24 barche, «guardano tutte»: i rivali sembrano naturali? La gara va liscia?
 - **Da guardare:** il velista nella 1.4.45 (poppa e scuffia; i particolari dopo, prolunga compresa). **Da giocare:** il Fiocco (`?prova`): virate in raffica, tasto C, prodiere, **filetti (quello della randa, spostato nella 1.4.57, va bene?)**; allenamento coi rivali misti; cancello, suoni in cuffia, regata leggera.
-- **Velista:** C1-C6, H1-H3 (`DOMANDE-AL-VELISTA.md`).
+- **Velista:** C1-C6 (`DOMANDE-AL-VELISTA.md`).
 - **Da guardare:** il pannello stretto in regata (198).
 - **Da giocare:** la protesta (allenamento, riga «Protesta»): P e G.
 - **Carriera aperta (185):** decisa in `CARRIERA.md`; la prova resta un cantiere.
@@ -51,6 +51,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 212), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F271), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 212), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F272), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.

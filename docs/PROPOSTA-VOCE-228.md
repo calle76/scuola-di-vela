@@ -154,3 +154,7 @@ Banco `sperimentale/voce-228/rimasto.js`, codice vero del gioco: la barca tiene 
 A 170° zero ovunque, come nel conto. **Perdita entro ±30%: non passa in una casella** (6 nodi, 120°: +32% e +36%): l'apparente è a 76° e sotto i 90 agisce il modello a collo, che frena. Non corretto: è il comportamento voluto. **Resta di là 60 secondi su 60** in tutte e nove. **Scuffie in più a 6-14 nodi: nessuna** (`muta.js`, 9 prove per vento). **Strambate chiamate, rivali e Deriva:** identici alla 1.5.7 (revisore: 8 corse casuali da 400 s e una regata intera a 6).
 
 Farfalla chiamata tardi: se il boma passa entro 1,4 secondi da E, il fiocco non è ancora passato davanti all'albero ed è già dal lato giusto, quindi non resta di là. `registratore.js` non scrive il fiocco di là: nelle registrazioni si vedono solo i messaggi.
+
+## Risposte H1-H3 (31 dicembre 2026, F272)
+
+Chiudono i dubbi del §5: i 5 secondi sono di una barca grande e di tutta la manovra, quindi non entrano nel gioco; nessuna voce «Fiocco!», come già adesso. Novità: strambare senza avvisare è grave per il **boma in faccia** al prodiere, non per il fiocco. Oggi il gioco non lo dice: vedi la voce 231.
