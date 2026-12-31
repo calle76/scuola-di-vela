@@ -24,5 +24,5 @@
     if (S.baseC > BASE.calma) return ["", "Randa troppo piatta: lasca la base (N)."];
     return null; }
 
-  function basePannello(){ const si = baseSi(), on = baseOn(); $("freeBase").hidden = !si; $("ctlBase").hidden = !on; $("baseAuto").checked = baseAuto; if (!on) return;
+  function basePannello(){ const si = baseSi(), on = baseOn(); $("freeBase").hidden = !si; $("ctlBase").hidden = $("baseTxt").hidden = !on; $("baseAuto").checked = baseAuto; if (!on) return;
     const p = Math.round(S.base * 100); $("vBase").textContent = p < 3 ? "lasca" : p > 97 ? "tesa" : p + "%"; $("base").value = p; }

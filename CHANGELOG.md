@@ -6,6 +6,13 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.13 — I tasti della base della randa, scritti (31 dicembre 2026)
+
+Segnalato da Ale: tolta la spunta «Base della randa automatica», non si vedevano né i tasti né le istruzioni. **Solo sul Fiocco, da timoniere, in navigazione libera e solo nella versione di prova.**
+
+- **Causa:** i tasti c'erano (B tende, N lasca) ma nel pannello stretto la scritta «Base della randa (B, N)» si accorcia in «Base», e il resto era solo nel riquadro che compare fermando il mouse. Difetto della 1.5.11.
+- **Adesso:** tolta la spunta, sotto compare una riga coi due tasti e quando usarli; i tasti sono anche nella pagina del Fiocco. La barca non cambia.
+
 ## 1.5.12 — Da prodiere, la manovra senza il tasto E (31 dicembre 2026)
 
 Voce 233, `docs/PROPOSTA-VOCE-233.md`, idea e via di Ale. **Solo da prodiere, in navigazione libera e solo nella versione di prova.**

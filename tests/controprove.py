@@ -559,6 +559,8 @@ CONTROPROVE = [
      'il consiglio di tendere la base non arriva mai'),
     ('v234-base_randa-b', 'mutante', ['collaudo_base_randa.py'], [('(keys.has("b") ? 1 : 0) - (keys.has("n") ? 1 : 0)', '(keys.has("n") ? 1 : 0) - (keys.has("b") ? 1 : 0)')], 'B9',
      'i tasti B e N scambiati'),
+    ('v234-base_randa-c', 'mutante', ['collaudo_base_randa.py', 'B9'], [('$("ctlBase").hidden = $("baseTxt").hidden = !on;', '$("ctlBase").hidden = !on;')], 'B9 i due tasti',
+     'il difetto della 1.5.11: tasti della base non scritti nel pannello'),
     ('v234-base_randa-neu', 'neutra', ['collaudo_base_randa.py'], [NEUTRA_JS], None, 'commento in regate.js'),
     ('v234-boe_prodiere-a', 'mutante', ['collaudo_boe_prodiere.py'], [('return Math.hypot(dx, dy) < TIM.vicino * (1 + fase) && (', 'return Math.hypot(dx, dy) < 16; return Math.hypot(dx, dy) < TIM.vicino * (1 + fase) && (')], None,
      'il difetto vero della 1.5.10: la boa vale girata appena ci si arriva a 16 m'),

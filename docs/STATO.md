@@ -2,11 +2,11 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 31 dicembre 2026 (versione **1.5.12**, tag `v1.5.12`; prova: `?prova`).*
+*Aggiornato: 31 dicembre 2026 (versione **1.5.13**, tag `v1.5.13`; prova: `?prova`).*
 
 ## Dove siamo
 
-- **ORA: 1.5.12 (31 dic), solo `?prova`, navigazione libera col Fiocco: la prova Ale.** Da prodiere la manovra senza il tasto E (233: freccia = «pronto», il fiocco passa da solo e arriva lascato); 1.5.11: boe girate e base a mano (202).
+- **ORA: 1.5.13 (31 dic), solo `?prova`, navigazione libera col Fiocco: la prova Ale.** Da prodiere la manovra senza il tasto E (233: freccia = «pronto», il fiocco passa da solo e arriva lascato); boe girate e base a mano (202; tasti B e N ora scritti).
 - **Prossimo, quando Ale ha provato:** 233 pezzo 2, il compagno: proposta §10, aspetta il via. **Rosso vero (232):** `avanti` A6, col Fiocco a 6 nodi un rivale a volte non riesce a virare. Poi 218. Carriera ferma finché Ale non la gioca.
 - **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.5: la sfida per il posto ai migliori e la promessa al giornale** (`js/giornale.js`), `PROPOSTA-STORIE-PEZZO-3.md`. **La prova Ale.**
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio.
