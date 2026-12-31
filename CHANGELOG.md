@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.12 — Da prodiere, la manovra senza il tasto E (31 dicembre 2026)
+
+Voce 233, `docs/PROPOSTA-VOCE-233.md`, idea e via di Ale. **Solo da prodiere, in navigazione libera e solo nella versione di prova.**
+
+- **Il timoniere chiama, tu premi la freccia verso l'altro lato:** è il tuo «pronto», e lui gira. Il tasto E non serve più.
+- **Il fiocco passa da solo ma arriva lascato:** lo rimetti a segno con W.
+- **Il timoniere non gira mai col prodiere fermo.** Se ti fermi sotto il boma torna sulla rotta di prima e richiama.
+- **Chiama 2 secondi prima della manovra, non più 7:** dopo il «pronto» si restava al centro anche 13 secondi.
+- **Consigli rifatti:** chi segue solo quelli scuffia molto meno. A 15 nodi, 0 giri su 20 invece di 16; a 10 nodi 1 su 20 invece di 2.
+- Da timoniere il tasto E resta com'era, per ora.
+
 ## 1.5.11 — La base della randa in mano tua, e il timoniere gira le boe (31 dicembre 2026)
 
 Voce 202, `docs/PROPOSTA-VOCE-202.md` (via di Ale: «ok procedi»). **Solo sul Fiocco, in navigazione libera e solo nella versione di prova.** File nuovo: `js/tesabase.js`.

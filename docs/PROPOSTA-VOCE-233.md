@@ -74,9 +74,10 @@ Semi 1-20 per scegliere, 101-160 per confermare, a 6, 10 e 14 nodi.
 | M1 | il boma passa 1176 volte, mai col prodiere ancora sotto | sì |
 | M2 | 90 boe su 90 a sinistra, mai a meno di 5 metri | sì |
 | M3 | risposta dopo 0, 2 e 5 s: a 10 e 14 nodi sempre più lento; **a 6 nodi 2 secondi non costano niente** (407,9 e 406,9 s), 5 sì (411,0) | **no a 6 nodi** |
-| M4 | scuffie seguendo solo i consigli: 0 su 20 a 6 nodi, 1 su 20 a 10; conferma coi semi 101-160 nel giro su GitHub | sì |
+| M4 | scuffie seguendo solo i consigli: 0 su 20 a 6 nodi, 1 su 20 a 10; coi semi 101-160 al più 3 su 60, nei due browser (giro 52964061631) | sì |
 | M5 | prodiere fermo sotto il boma: torna indietro e richiama 20 volte su 20 | sì |
-| M6, M7 | nel giro su GitHub e in `sperimentale/voce-233/confronto.py` | vedi `CHANGELOG.md` |
+| M6 | 11 prove su 11 identiche al bit alla 1.5.11 | sì |
+| M7 | 0 pixel di troppo, con e senza `#collaudo`, nei due browser | sì |
 
 - **M3 a 6 nodi:** il timoniere chiama 2 secondi prima, quindi chi risponde entro 2 secondi è puntuale. È giusto così; nel collaudo a 6 nodi si chiede solo che 5 secondi costino. **Soglia cambiata dopo aver visto il risultato.**
 - **Il ritardo costa poco:** 5 secondi a ogni manovra fanno perdere circa 18 secondi su un giro di 289 a 10 nodi, ma solo 3 su 408 a 6.

@@ -5,10 +5,10 @@
   // IL PRODIERE
   // ======================================================================
   /* quota: parte del peso che sposta il prodiere. Conto nostro su F4: 220 kgf·m col trapezio e 60 senza, quindi il trapezio ne fa almeno il 73%; arrotondato in giu' (una fonte, una barca).
-     fuori: secondi dal centro a tutto fuori; scotta: come quella della randa del giocatore; chiede: ogni quanti secondi il timoniere richiede. Ipotesi nostre */
-  const PROD = { quota: 0.7, fuori: 1, scotta: 0.27, chiede: 5 };
-  /* il timoniere: gradi dal vento vero di bolina e al massimo in poppa, secondi al massimo sullo stesso bordo, anticipo in secondi con cui chiede, metri di lato e oltre la boa a cui passa (largo), di quanto va superata (oltre) e da quanto vicino conta (vicino), metri a cui scansa una boa sulla sua strada (scansa), scotta al secondo, boma in gradi per strambare. Ipotesi nostre */
-  const TIM = { su: 46, giu: 166, bordo: 45, prima: 7, oltre: 3, vicino: 30, scotta: 0.5, boma: 36, largo: 10, scansa: 5 };
+     fuori: secondi dal centro a tutto fuori; scotta: come quella della randa del giocatore; chiede: ogni quanti secondi il timoniere richiede; arriva: quanto e' lascato il fiocco appena passato; centro: fin dove il prodiere e' ancora sotto il boma. Ipotesi nostre */
+  const PROD = { quota: 0.7, fuori: 1, scotta: 0.27, chiede: 5, arriva: 0.5, centro: 0.2 };
+  /* il timoniere: gradi dal vento vero di bolina e al massimo in poppa, secondi al massimo sullo stesso bordo, anticipo in secondi con cui chiede, metri di lato e oltre la boa a cui passa (largo), di quanto va superata (oltre) e da quanto vicino conta (vicino), metri a cui scansa una boa sulla sua strada (scansa), scotta al secondo, boma in gradi per strambare, secondi fra il «pronto» e la barra (dopo), secondi prima del boma in cui guarda se il prodiere si e' spostato (prudenza). Ipotesi nostre */
+  const TIM = { su: 46, giu: 166, bordo: 45, prima: 2, oltre: 3, vicino: 30, scotta: 0.5, boma: 36, largo: 10, scansa: 5, dopo: 0.3, prudenza: 0.6 };
   const PROD_BOE = [[0, -200], [-130, -180], [-70, 20]]; /* metri col vento da nord, girate col vento scelto: bolina, traverso, poppa. Si lasciano a sinistra */
   let prodAiuto = false; /* «peso automatico»: spento all'inizio */
   const prodOn = () => mode === "free" && !!S && !!S.prod;
@@ -16,27 +16,26 @@
   // ---- partenza e boe ----
   function prodBoe(){ const a = env.twd * D2R, c = Math.cos(a), s = Math.sin(a); curMarks = PROD_BOE.map(([x, y], i) => ({ x: x * c - y * s, y: x * s + y * c, label: "Boa " + (i + 1) })); }
   function prodParti(){ /* chiamata da startFree, dopo freshState */
-    S.prod = { boa: 0, fase: 0, dritta: false, bordoT: 0, man: null, lato: 1, fila: 0, gira: null }; S.chiamaSempre = true; S.fioccoAuto = false; prodBoe(); /* chiamaSempre: il passaggio del fiocco lo fa prodLato, non la chiamata del timoniere giocatore */
-    S.h = norm360(env.twd - TIM.su); S.boomSide = -1; S.dispBoom = -S.boom; S.prevSide = 1; S.prod.fLato = -1; ctl.sheet = 0.1; ctl.jib = 0.25; prodPeso(0.3);
+    S.prod = { boa: 0, fase: 0, dritta: false, bordoT: 0, man: null, lato: 1, fila: 0, gira: null }; S.chiamaSempre = true; S.fioccoAuto = false; prodBoe(); /* chiamaSempre: la chiamata del timoniere giocatore (E) qui non c'entra */
+    S.h = norm360(env.twd - TIM.su); S.boomSide = -1; S.dispBoom = -S.boom; S.prevSide = 1; S.prod.bLato = -1; ctl.sheet = 0.1; ctl.jib = 0.25; prodPeso(0.3);
     info = passoBarca(S, ctl, local, 0);
-    toast("Sei il prodiere: W S il fiocco, ← → il peso, E risponde al timoniere", 7); }
+    toast("Sei il prodiere: W S il fiocco, ← → il peso. Quando il timoniere chiama, vai dall'altra parte", 7); }
   function prodPeso(p){ S.prod.p = clamp(p, -1, 1); if (prodAiuto) S.pesoP = undefined; else { S.pesoP = S.prod.p; S.pesoQ = PROD.quota; } } /* con l'aiuto il peso torna quello automatico di sempre, tutto intero */
 
   // ---- i comandi del prodiere ----
-  function prodE(){ const P = S.prod, m = P.man; if (S.capsized) return;
-    if (m && !m.pronto && !m.via){ m.pronto = true; m.t = 0; m.tangone = S.farfallaOn || S.farfV > 0 && !S.farfS ? CHIAMA.tangone : 0; if (m.tipo === "strambata") S.farfalla = false; toast("«Pronti!»"); return; }
-    if (S.fiLato){ S.fiLato = S.colloLato = 0; S.prod.fLato = S.boomSide; toast("«Fiocco passato!» Ora regolalo"); return; }
-    toast(m ? "Il timoniere sta manovrando" : "Il timoniere non ha chiesto niente"); }
+  /* 1.5.12 (voce 233, Ale): niente tasto E. La freccia verso l'altro lato vuol dire «pronto»; va premuta dopo la chiamata (M.libera), se no una correzione del peso farebbe da risposta */
+  function prodPronto(d){ const m = S.prod.man; if (!m || m.pronto || m.via) return; if (d !== S.boomSide){ m.libera = true; return; }
+    if (m.libera){ m.pronto = true; m.t = 0; m.tangone = S.farfallaOn || S.farfV > 0 && !S.farfS ? CHIAMA.tangone : 0; if (m.tipo === "strambata") S.farfalla = false; toast("«Pronto!»"); } }
+  const prodSopra = () => prodAiuto ? 0 : -S.boomSide * S.prod.p; /* 1 tutto fuori sopravento, 0 al centro, sotto zero gia' dall'altra parte */
   function prodComandi(dt){
     if (keys.has("ArrowUp")) ctl.jib = Math.max(0, ctl.jib - PROD.scotta * dt);
     if (keys.has("ArrowDown")) ctl.jib = Math.min(1, ctl.jib + PROD.scotta * dt);
-    const d = (keys.has("ArrowRight") ? 1 : 0) - (keys.has("ArrowLeft") ? 1 : 0); prodPeso(S.prod.p + d * dt / PROD.fuori); }
+    const d = (keys.has("ArrowRight") ? 1 : 0) - (keys.has("ArrowLeft") ? 1 : 0); prodPronto(d); if (!prodAiuto) prodPeso(S.prod.p + d * dt / PROD.fuori); }
 
-  // ---- il fiocco non cambia lato da solo: passato il vento resta di la' finche' non premi E ----
-  /* P.fLato: dove sta davvero il fiocco. Con S.fiLato soltanto, tornando sul bordo di prima senza averlo passato finiva dal lato sbagliato (revisione) */
-  function prodLato(){ const P = S.prod; if (S.farfallaOn) P.fLato = 0; else if (!P.fLato) P.fLato = S.boomSide; S.fiLato = P.fLato && P.fLato !== S.boomSide ? P.fLato : 0; }
+  // ---- il fiocco passa da solo col vento, ma arriva lascato: chi molla la scotta vecchia e tira la nuova e' il prodiere (F267, F268, F275) ----
+  function prodLato(){ const P = S.prod; if (P.bLato !== S.boomSide){ P.bLato = S.boomSide; if (!S.farfallaOn) ctl.jib = Math.max(ctl.jib, PROD.arriva); } }
   /* vento cambiato dalle impostazioni o barca raddrizzata: il timoniere riparte da com'e' adesso */
-  function prodRiparti(){ Object.assign(S.prod, { cap: false, man: null, gira: null, twd: undefined, fLato: S.boomSide, bordoT: 0, lato: sgn(norm180(env.twd - S.h)) }); prodBoe(); }
+  function prodRiparti(){ Object.assign(S.prod, { cap: false, man: null, gira: null, twd: undefined, bLato: S.boomSide, bordoT: 0, lato: sgn(norm180(env.twd - S.h)) }); prodBoe(); }
 
   // ---- il timoniere ----
   /* 1.5.11 (Ale, 31 dic: «le boe non le gira ma ci passa sotto»): attorno a ogni boa due punti, lasciandola a sinistra: fase 0, oltre la boa e a dritta della rotta d'arrivo (P.dritta: ci e' arrivato passando a dritta della boa; se no punta prima a un posto a dritta e piu' indietro, perche' chi le passa sopra da sinistra e torna non l'ha girata); fase 1, a dritta della rotta d'uscita.
@@ -62,17 +61,20 @@
     let M = P.man; const ora = timVuole(S.x, S.y, twd, P.lato, P.bordoT, P.boa, P.fase);
     if (!M){ /* chiede un po' prima: guarda dove sara' fra TIM.prima secondi, anche oltre la boa */
       const h = S.h * D2R, d = S.u * TIM.prima, x = S.x + Math.sin(h) * d, y = S.y - Math.cos(h) * d, gira = boaFatta(x, y, P.boa, P.fase), poi = ora.via ? ora : timVuole(x, y, twd, P.lato, P.bordoT + TIM.prima, gira && P.fase ? (P.boa + 1) % curMarks.length : P.boa, gira ? 1 - P.fase : P.fase);
-      if (poi.via && S.u > 0.8 && P.bordoT > 3) M = P.man = { tipo: poi.via, t: 0, chiede: 0, pronto: false, via: false, inutile: 0 }; }
+      if (poi.via && S.u > 0.8 && P.bordoT > 3 && !(poi.via === "virata" && timAddosso(TIM.su + 4, twd, -P.lato, TIM.scansa + 3))) /* con la boa in mezzo non chiama ancora la virata; la strambata si', cosi' poggiando il prodiere e' gia' al centro */ M = P.man = { tipo: poi.via, t: 0, chiede: 0, pronto: false, via: false, inutile: 0 }; }
     if (M){ M.t += dt; const nome = M.tipo === "virata" ? "«Pronti a virare?»" : "«Pronti all'abbattuta?»";
       if (!M.via){
-        if (!M.pronto){ M.chiede -= dt; if (M.chiede <= 0){ M.chiede = PROD.chiede; toast(nome + " Premi E", 4); } }
+        if (!M.pronto){ M.chiede -= dt; if (M.chiede <= 0){ M.chiede = PROD.chiede; toast(nome, 4); } }
         M.inutile = ora.via ? 0 : M.inutile + dt; if (ora.via) M.tipo = ora.via;
-        if (M.pronto && ora.via && M.t >= 0.6 + (M.tangone || 0) && (M.tipo === "virata" ? S.u > 0.8 : S.boom < TIM.boma + 4) && !timAddosso(M.tipo === "virata" ? TIM.su + 4 : 160, twd, -P.lato, TIM.scansa + 3)){ /* non manovra se la rotta nuova passa sulla boa */ M.via = true; M.t = 0; M.da = P.lato; P.lato = -P.lato; toast(M.tipo === "virata" ? "«Viro!»" : "«Abbatto!»"); }
-        else if (M.inutile > (M.pronto ? 10 : 15)){ P.man = null; toast("«Lascia stare, andiamo dritti»"); } } /* il vento e' girato: non serve piu' */
+        if (M.pronto && ora.via && M.t >= TIM.dopo + (M.tangone || 0) && (M.tipo === "virata" ? S.u > 0.8 : S.boom < TIM.boma + 4) && !timAddosso(M.tipo === "virata" ? TIM.su + 4 : 160, twd, -P.lato, TIM.scansa + 3)){ /* non manovra se la rotta nuova passa sulla boa */ M.via = true; M.t = 0; M.da = P.lato; P.lato = -P.lato; toast(M.tipo === "virata" ? "«Viro!»" : "«Abbatto!»"); }
+        else if (M.pronto && M.t > 3 && ora.via && timAddosso(M.tipo === "virata" ? TIM.su + 4 : 160, twd, -P.lato, TIM.scansa + 3)){ P.man = null; P.bordoT = Math.min(P.bordoT, TIM.bordo - 3); toast("«Aspetta, c'è la boa»"); }
+        else if (M.inutile > (M.pronto ? 3 : 15)){ P.man = null; toast("«Lascia stare, andiamo dritti»"); } } /* il vento e' girato: non serve piu' */
+      /* il prodiere si e' fermato sotto il boma: torna sulla rotta di prima e richiama (Ale: «se la manovra avviene col prodiere fermo si torna al pericolo fisico») */
+      else if (S.boomSide === -M.da && prodSopra() > PROD.centro && (M.tipo === "virata" ? A : 180 - A) - Math.abs(S.r) * TIM.prudenza < (M.tipo === "virata" ? 6 : 4)){ P.lato = M.da; P.torna = (P.torna || 0) + 1; P.man = { tipo: M.tipo, t: 0, chiede: 2.5, pronto: false, via: false, inutile: 0 }; toast("«Sei sotto il boma! Torno indietro»", 2.5); }
       else if (sgn(twa) === P.lato && (M.tipo === "virata" ? A > 30 : A < 176 && S.boomSide === -P.lato) || M.t > 20){ P.lato = sgn(twa); P.man = null; P.bordoT = 0; } }
     /* la rotta: durante la manovra la prua passa dal lato giusto, se no non attraversa mai il vento per sbaglio */
     M = P.man; const w = timVuole(S.x, S.y, twd, P.lato, M && M.via ? 0 : P.bordoT, P.boa, P.fase); let vuole = w.via ? norm180(twd - S.h) * P.lato > 0 ? clamp(A, TIM.su, TIM.giu) : TIM.su : Math.abs(norm180(twd - w.h)); /* aspettando la risposta tiene la rotta che ha */
-    if (w.via && M && !M.via){ if (P.gira === null) P.gira = clamp(A, TIM.su, TIM.giu); vuole = P.gira; } else P.gira = null;
+    if (w.via && !(M && M.via)){ if (P.gira === null) P.gira = clamp(A, TIM.su, TIM.giu); vuole = P.gira; } else P.gira = null;
     if (M && M.via) vuole = M.tipo === "virata" ? TIM.su + 4 : Math.min(TIM.giu - 6, 160);
     else vuole = timScansa(vuole, twd, P.lato);
     let d = twa - P.lato * vuole; if (M && M.via && sgn(twa) !== P.lato && M.tipo === "strambata") d += twa > 0 ? -360 : 360; /* si stramba passando dalla poppa */
@@ -82,16 +84,17 @@
     ctl.sheet += clamp(sc - ctl.sheet, -TIM.scotta * dt, TIM.scotta * dt); }
 
   // ---- un passo: chiamata da applyInput al posto dei comandi del timoniere ----
-  function prodPasso(dt){ ctl.push = ctl.collo = false; if (S.capsized){ S.prod.man = null; S.prod.cap = true; S.prod.fLato = S.fiLato = 0; ctl.tiller = 0; return; }
+  function prodPasso(dt){ ctl.push = ctl.collo = false; if (S.capsized){ S.prod.man = null; S.prod.cap = true; ctl.tiller = 0; return; }
     if (S.prod.cap){ prodRiparti(); prodPeso(0); }
     prodLato(); prodComandi(dt); timoniere(dt); }
 
   // ---- pannello ----
   /* i consigli del prodiere: mai timone o randa, che non sono suoi. Al massimo due righe nella colonna stretta */
   function prodConsiglio(ahead){ const P = S.prod, m = P.man, sopra = -S.boomSide * P.p, f = filettiFiocco(S, info).fiocco;
-    if (m && !m.pronto && !m.via) return ["bad", "Il timoniere aspetta: premi E."];
-    if (S.fiLato && !(!prodAiuto && S.heel > 10 && sopra < 0.6) && !(m && m.via && Math.abs(norm180(local.twd - S.h)) < 20)) return ["bad", "Il fiocco è rimasto di là: premi E."];
-    if (m && m.via) return ["", prodAiuto ? "Il timoniere manovra." : S.boomSide === -m.da ? "Vieni al centro, aspetta che passi il boma." : Math.abs(info.awa) >= 100 ? "Boma passato: resta quasi al centro." : local.tws * KN > 12 ? "Boma passato: esci dall'altra parte, quasi tutto fuori." : "Boma passato: esci dall'altra parte, poco alla volta."];
+    const passato = m && m.via && S.boomSide === m.da;
+    if (m && !m.pronto && !m.via) return ["bad", "Il timoniere chiama: vai dall'altra parte (" + (S.boomSide > 0 ? "→" : "←") + ")."];
+    if (m && !passato) return ["", prodAiuto ? "Il timoniere manovra." : prodSopra() > PROD.centro ? "Vieni al centro, sta per passare il boma." : "Resta al centro, sta per passare il boma."];
+    if (m) return ["", prodAiuto ? "Il timoniere manovra." : Math.abs(info.awa) >= 100 ? "Boma passato: resta quasi al centro." : local.tws * KN > 14 ? "Boma passato: esci dall'altra parte, quasi tutto fuori." : "Boma passato: esci dall'altra parte, poco alla volta."];
     if (!prodAiuto && S.heel < -8) return ["bad", "La barca sbanda verso di te: rientra."];
     if (S.heel > 10) return !prodAiuto && sopra < 0.95 ? ["bad", "La barca sbanda: sporgiti sopravento."] : ["bad", "Sbanda e siete già fuori: lasca il fiocco."];
     if (gustLevel && !prodAiuto && ahead.tws > local.tws * 1.2) return ["", Math.abs(info.awa) < 100 ? "Raffica in arrivo: preparati a sporgerti." : "Raffica in arrivo: in poppa resta al centro."];
@@ -102,10 +105,10 @@
     return ["good", "Filetti dritti: fiocco regolato."]; }
   /* cosa vuole fare il timoniere (Ale, 31 dic: «che intenzioni ha?») */
   function timIntende(){ const P = S.prod, m = P.man, b = curMarks[P.boa].label, A = Math.abs(norm180(local.twd - S.h)); if (S.capsized) return "Il timoniere aspetta che la barca sia dritta.";
-    if (m) return (m.tipo === "virata" ? "Il timoniere vuole virare" : "Il timoniere vuole strambare") + (m.via ? ": ci siamo." : m.pronto ? ": si prepara." : ". Aspetta il tuo «Pronti!».");
+    if (m) return (m.tipo === "virata" ? "Il timoniere vuole virare" : "Il timoniere vuole strambare") + (m.via ? ": ci siamo." : m.pronto ? ": si prepara." : ". Aspetta che ti sposti.");
     return "Il timoniere va verso la " + b + (A < 60 ? ", di bolina." : A < 110 ? ", al traverso." : A < 150 ? ", al lasco." : ", in poppa."); }
   function prodPannello(){ const on = prodOn(), P = on && S.prod; $("ctlProd").hidden = !on; $("freePeso").hidden = $("freeTim").hidden = !on; $("freeTxt").hidden = !!on; if (!on) return; $("freeTim").textContent = timIntende();
     $("ctlTiller").hidden = $("ctlSheet").hidden = $("ctlJib").hidden = true; $("direct").hidden = false;
     const p = prodAiuto ? null : Math.round(Math.abs(P.p) * 100); $("vPes").textContent = prodAiuto ? "auto" : p < 5 ? "centro" : (P.p < 0 ? "sin. " : "dr. ") + p + "%";
     $("peso").value = Math.round(P.p * 100); $("peso").disabled = prodAiuto; $("jib").value = Math.round(ctl.jib * 100);
-    $("vJibP").textContent = S.farfallaOn ? "farfalla" : S.fiLato ? "di là" : S.jibAng === undefined ? "" : Math.round(S.jibAng) + "°"; }
+    $("vJibP").textContent = S.farfallaOn ? "farfalla" : S.jibAng === undefined ? "" : Math.round(S.jibAng) + "°"; }

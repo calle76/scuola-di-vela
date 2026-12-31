@@ -132,6 +132,7 @@ TESTS=(
     "collaudo_chiamata_strambata.py (E chiama la strambata del fiocco, voce 228, 1.5.7)|py|chiaro|0||collaudo_chiamata_strambata.py"
     "collaudo_prodiere.py T1 T2 T3 T6 T10 T8 (fare il prodiere, voce 229, 1.5.10)|py|chiaro|0||collaudo_prodiere.py T1 T2 T3 T6 T10 T8"
     "collaudo_prodiere.py T4 T5 T9 (il prodiere coi robot, voce 229, 1.5.10)|py|chiaro|0||collaudo_prodiere.py T4 T5 T9"
+    "collaudo_prodiere.py semi=101-160 T9 (il prodiere che segue i consigli, semi di conferma, voce 233, 1.5.12)|py|chiaro|0||collaudo_prodiere.py semi=101-160 T9"
     "collaudo_boe_prodiere.py (il timoniere gira le boe, 1.5.11)|py|chiaro|0||collaudo_boe_prodiere.py"
     "collaudo_boe_prodiere.py semi=101-103 (il timoniere gira le boe, 1.5.11)|py|chiaro|0||collaudo_boe_prodiere.py semi=101-103"
     "collaudo_base_randa.py (la base della randa, voce 202, 1.5.11)|py|chiaro|0||collaudo_base_randa.py"
