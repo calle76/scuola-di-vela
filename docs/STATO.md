@@ -7,7 +7,7 @@
 ## Dove siamo
 
 - **ORA: 1.5.11 (31 dic), solo `?prova`, navigazione libera col Fiocco: la prova Ale.** La base della randa a mano (202: B tende, N lasca) e, da prodiere, il timoniere che gira davvero le boe. Anche: strambata con E (228), prodiere (229).
-- **Giro notturno 52933892486 (1.5.10), rossi:** quattro collaudi vecchi, corretti nella 1.5.11; **da guardare:** `avanti` A6 (due browser), `protesta` e `allenamento_flotta` F2 (solo Chromium). **Prossimo:** questi tre, poi 218. Carriera ferma finché Ale non la gioca.
+- **Giro notturno 52933892486 (1.5.10), rossi:** quattro collaudi vecchi, corretti nella 1.5.11; **da guardare:** `avanti` A6 (due browser), `protesta` e `allenamento_flotta` F2 (solo Chromium). **Prossimo: la 233, manovra a due senza il tasto E, proposta scritta, aspetta il via di Ale;** poi questi tre e la 218. Carriera ferma finché Ale non la gioca.
 - **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.5: la sfida per il posto ai migliori e la promessa al giornale** (`js/giornale.js`), `PROPOSTA-STORIE-PEZZO-3.md`. **La prova Ale.**
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio.
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
@@ -52,6 +52,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 213), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F274), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 213), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F275), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.
