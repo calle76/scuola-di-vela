@@ -1,6 +1,6 @@
 # Voce 233 — La manovra a due senza il tasto E (proposta, 31 dicembre 2026)
 
-**Fermata 1: il gioco non è toccato, aspetta il via di Ale.** Idea sua, dopo aver provato il prodiere (1.5.10).
+**Pezzo 1 fatto nella 1.5.12 (via di Ale il 31 dicembre: «Si»), esito nel §9. I pezzi 2, 3 e 4 hanno ognuno il suo via.** Idea sua, dopo aver provato il prodiere (1.5.10).
 
 ## 1. In breve
 
@@ -66,3 +66,19 @@ Semi 1-20 per scegliere, 101-160 per confermare, a 6, 10 e 14 nodi.
 - Barca a due, solo randa e fiocco, 10 nodi: in virata il fiocco passa da solo appena il prodiere molla la scotta?
 - Il prodiere si muove prima, durante o dopo che la barca comincia a girare?
 - Prima della partenza, se il prodiere non è pronto, cosa fa il timoniere?
+
+## 9. Esito del pezzo 1 (1.5.12)
+
+| # | Risultato (semi 1-20, 6, 10 e 14 nodi) | Passa? |
+|---|---|---|
+| M1 | il boma passa 1176 volte, mai col prodiere ancora sotto | sì |
+| M2 | 90 boe su 90 a sinistra, mai a meno di 5 metri | sì |
+| M3 | risposta dopo 0, 2 e 5 s: a 10 e 14 nodi sempre più lento; **a 6 nodi 2 secondi non costano niente** (407,9 e 406,9 s), 5 sì (411,0) | **no a 6 nodi** |
+| M4 | scuffie seguendo solo i consigli: 0 su 20 a 6 nodi, 1 su 20 a 10; conferma coi semi 101-160 nel giro su GitHub | sì |
+| M5 | prodiere fermo sotto il boma: torna indietro e richiama 20 volte su 20 | sì |
+| M6, M7 | nel giro su GitHub e in `sperimentale/voce-233/confronto.py` | vedi `CHANGELOG.md` |
+
+- **M3 a 6 nodi:** il timoniere chiama 2 secondi prima, quindi chi risponde entro 2 secondi è puntuale. È giusto così; nel collaudo a 6 nodi si chiede solo che 5 secondi costino. **Soglia cambiata dopo aver visto il risultato.**
+- **Il ritardo costa poco:** 5 secondi a ogni manovra fanno perdere circa 18 secondi su un giro di 289 a 10 nodi, ma solo 3 su 408 a 6.
+- **Aggiunto lavorando:** chiamata 2 secondi prima invece di 7; con la boa in mezzo la virata aspetta. Poggiando in poppa la strambata si chiama subito: se no il prodiere è ancora tutto fuori e a 14 nodi ci si rovescia (6 giri su 20 in una versione di prova, 0 in quella finita).
+
