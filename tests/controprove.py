@@ -543,7 +543,7 @@ CONTROPROVE = [
     ('v234-nuovo-c', 'mutante', ['collaudo_nuovo.py'], [('const liv = nuoForte() ? "esperti" : "principianti"; Object', 'const liv = "principianti"; Object')], 'U5',
      "il nuovo cresciuto non va piu' forte"),
     ('v234-nuovo-neu', 'neutra', ['collaudo_nuovo.py'], [NEUTRA_JS], None, 'commento in regate.js'),
-    ('v234-tappa-a', 'mutante', ['collaudo_tappa.py'], [('k === "mig" ? [1, 2, 3, 4, 5].map(c => tpPrimo(t, c))', 'k === "mig" ? [1, 2, 3, 4, 5].map(c => tpClass(t).reverse().find(x => tpCir(t, x.i) === c).i)')], 'T3',
+    ('v234-tappa-a', 'mutante', ['collaudo_tappa.py', 'T3'], [('k === "mig" ? [1, 2, 3, 4, 5].map(c => tpPrimo(t, c))', 'k === "mig" ? [1, 2, 3, 4, 5].map(c => tpClass(t).reverse().find(x => tpCir(t, x.i) === c).i)')], 'T3',
      "ai migliori va l'ultimo di ogni circolo invece del primo"),
     ('v234-tappa-b', 'mutante', ['collaudo_tappa.py'], [('versoG: T.tp === "r2" ? g.verso : undefined', 'versoG: T.tp === "r2" ? -g.verso : undefined')], 'T6',
      'il vento della regata 2 gira dalla parte opposta a quella salvata'),

@@ -68,7 +68,7 @@
 | 119 | **Errori dei giocatori salvati:** parte A fatta (1.4.8); la B (rifare il caso identico) solo se un file d'errore vero non basta a trovare la causa | `PROPOSTA-VOCE-119.md` | Opus |
 | 166 | **Simulatore di carriere** (Ale, 8 dic): mille carriere a numeri, più qualche decina in acqua. Dopo la Fase 5 | `archivio/DA-FARE-lunga-15dic.md` | Opus |
 | 120 | **Sensibilità delle costanti «ipotesi nostra»:** quali contano poco (si semplificano) e quali molto (si cerca una fonte) | — | Opus |
-| 234 | **42 voci del giro senza una rottura finta registrata** (contate il 31 dic 2026 cercando nei file; alcune sono state provate a mano da un revisore, ma non è ripetibile): si sa che passano, non che cadrebbero. Prima quelle recenti: `usura`, `conti`, `posti`, `storie`, `giornale`, `nuovo`, `tappa`, `prodiere`, `base_randa`, `boe_prodiere`, `chiamata_strambata`; poi `protesta`, `colonna_stretta`, `regate`, `sei_barche`, `non_partite`. Una riga ciascuna in `tests/controprove.py` | `COLLAUDI.md` | Sonnet |
+| 234 | **31 voci del giro senza una rottura finta registrata** (erano 42, contate il 31 dic 2026 cercando nei file; alcune sono state provate a mano da un revisore, ma non è ripetibile): si sa che passano, non che cadrebbero. **Fatte le 11 recenti** (righe `v234-`): tre collaudi su 11 non vedevano una rottura. Poi `protesta`, `colonna_stretta`, `regate`, `sei_barche`, `non_partite`. Una riga ciascuna in `tests/controprove.py` | `COLLAUDI.md` | Sonnet |
 
 ## Fase 7 — Carriera e storia
 
