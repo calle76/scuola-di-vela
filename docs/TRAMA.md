@@ -157,7 +157,7 @@ Una cosa piccola ripetuta diventa grande: un contatto si dimentica, tre con la s
 - **Lo sponsor:** qualcuno ti vede alla beneficenza o alla prova → sul Fiocco arriva l'offerta del Gennaker.
 
 **Da una carriera all'altra** (Ale, 29 dicembre):
-- 🔵 Dalla seconda carriera la Deriva si salta: si gioca sul Fiocco e sulla terza barca (spinnaker o gennaker: da decidere).
+- 🔵 Dalla seconda carriera la Deriva si salta: si gioca sul Fiocco e sulla terza barca (uno skiff col gennaker, Ale 31 dicembre).
 - 🔵 Una storia già usata non si ripresenta.
 - 🔵 **I titoli restano tutti:** alla fine si sommano e servono.
 - 🔵 Restano le persone e una o due cose grosse. Il resto si azzera, **tranne quello che non è chiuso:** può continuare nella carriera dopo (regola 11 del §1).
@@ -206,7 +206,7 @@ Una carriera è di 4 stagioni e finisce con una regata di saluto. Dopo la terza 
 
 - **Due carriere,** 4 stagioni l'una; dopo la prima si può continuare. Tutto può succedere, anche vincere i tre titoli.
 - **Cose fisse:** provare il campo quando c'è da scoprire quale lato paga; la regata dei migliori **dopo la terza tappa**, con la classifica un po' definita (oggi è dopo la quarta: decisione del 29 dicembre, da cambiare); dopo la quarta c'è già la finale.
-- **La terza barca** (Ale, 30 dicembre): non troppo diversa dal Fiocco, a parte le prestazioni; lo sponsor al posto del circolo nautico, che forse rimane ma è una formalità. Il Fiocco c'è già: manca la sua stagione.
+- **La terza barca** (Ale, 31 dicembre): uno skiff a due col gennaker, tipo 49er, **diversa** da Deriva e Fiocco, che «stavano diventando troppo uguali»; niente catamarano. Supera «non troppo diversa dal Fiocco» del 30 dicembre. Resta: lo sponsor al posto del circolo nautico, che forse rimane ma è una formalità. Il Fiocco c'è già: manca la sua stagione.
 - **Il resto sono posti vuoti:** ci cade un evento a caso dalla lista, che si cancella e non torna più. La scelta fa partire una regata o una prova, e le conseguenze, a breve o a lungo.
 
 **Simulatore senza barche** (`sperimentale/trama/due_carriere.js`, semi 8001-8300, 300 persone per tipo, risposte a caso, probabilità in gran parte ipotesi di Claude, comprese le storie non ancora costruite):
