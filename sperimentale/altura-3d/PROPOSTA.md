@@ -174,6 +174,27 @@ Le misure ufficiali in Chrome sono state quattro, una dopo ogni alleggerimento: 
 
 **Rischio per la seconda parte:** sul PC di Ale il margine è poco (un fotogramma su cento arriva a 33 ms). La sagoma pesa già quanto il tetto del §4 per i triangoli, ma la barca vera avrà materiali più ricchi.
 
-**Mancano:** le misure di Lucio e Massimo.
+**Misure di Lucio e Massimo** (arrivate il 31 dicembre, nel file `ALTURA 3D.odt`; tre giri da 60 s, qualità media):
+
+| Criterio | Soglia | Lucio (27 dic, Firefox 153) | Massimo (30 dic, Edge 159) |
+|---|---|---|---|
+| Fotogrammi al secondo (non è una soglia) | — | 60,0 / 59,9 / 59,5 | 60,0 / 60,0 / 60,0 |
+| L1 mediana | ≤ 17,5 ms | 16,7 sì | 16,7 sì |
+| L2 95 su 100 | ≤ 25 ms | 16,7 sì | 16,9 / 16,8 / 16,8 sì |
+| L3 oltre 100 ms dopo 5 s | 0 | 0 sì | 0 sì |
+| L4 contati in 60 s | ≥ 1800 | 3601 / 3594 / 3568 sì | 3598 / 3599 / 3600 sì |
+| L5 qualità | almeno media | media sì | media sì |
+| L6 avvio | ≤ 10 s | 6,1 s sì | **43,2 s no** |
+| 99 su 100 / massimo (non sono soglie) | — | 16,7-26,1 / 22,4-66,6 ms | 16,9-17,1 / 17,6-33,3 ms |
+| Esito della pagina | — | liscio | giocabile, non liscio |
+
+- Lucio: Intel HD Graphics (Firefox non dice quale precisamente), disegno 1920x947. Massimo: Intel UHD Graphics, disegno 1536x703. Tutti e due: 4 fili del processore, circa 92.000 triangoli, 64 chiamate di disegno.
+- **I 43,2 s di Massimo sono l'unica soglia mancata; la causa non è verificata.** L'«avvio» va dall'apertura della pagina al primo disegno: comprende lo scaricamento (circa 610 KB), la preparazione della scheda video e l'eventuale tempo con la pagina in secondo piano (il browser non disegna, e prima del tasto Misura la pagina non se ne accorge). Per capirlo: Massimo ricarica due volte, tenendo la pagina davanti, e conta i secondi della scritta «Sto preparando il mare…».
+
+**La barca si può fare?** Sì per la fermata del §8: L1-L3 passano sui tre PC (su quello di Ale con la sua misura a mano). Restano aperti L6 di Massimo (con il ripiego del §7 «decide Ale») e L7 sul PC di Ale. La barca aggiunge materiali e disegno: si rimisura, prima sul PC di Ale, che ha il margine più stretto (99 su 100 a 33,3 ms).
+
+**Riferimenti della barca** (31 dicembre): disegni e foto del First 40.7 in `riferimenti/galleria.html`, solo sul PC di Ale (sono di altri: la cartella è fuori da git). Fonti: [Yachtsnet](https://mail.yachtsnet.co.uk/archives/beneteau-first-40-7/first-40-7.htm), [Practical Sailor](https://www.practical-sailor.com/sailboat-reviews/beneteau-40-7/), [Yachting World](https://www.yachtingworld.com/reviews/boat-tests/beneteau-first-40-7-review-from-the-archive), [Farr](https://www.farrdesign.com/yacht/354), [boat-specs](https://www.boat-specs.com/sailing/sailboats/beneteau/first-40-7-deep-draft). Visto nelle foto: **una ruota sola**, grande, con il trasto della randa subito a proravia (chiude il «due ruote o barra» del §4).
+
+**Ale, 31 dicembre:** per ora non si va avanti, si aggiornano solo i documenti. La barca non è iniziata.
 
 **Ricostruire la pagina:** `bash costruisci.sh CARTELLA`; controlli dei conti: `node prova_conti.mjs` (11 controlli, tutti verdi).
