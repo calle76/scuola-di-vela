@@ -202,6 +202,7 @@ Idee di Ale dello stesso giorno (sera), con le risposte proposte da Claude ⚪:
   | Le stesse virate **chiamandolo** | 0 | 0 | 0 |
 
   Quanto è bravo ognuno l'ha scelto Claude, senza fonte: se i valori cambiano, la tabella si rimisura. Da decidere: se il CV mostra numeri o parole. Va fatto con le offerte del Fiocco, serve una proposta.
+- **Il compagno cresce correndo con te** ⚪ (idea di Ale, 31 dicembre 2026: «Sarebbe bello fossero dati che cambiano con l'esperienza. Ma non so se conviene cambiare compagno durante la carriera»). Proposta di Claude, da decidere: migliora con le regate fatte insieme, e una parte di quello che ha imparato vale solo con te. Cambiarlo resta possibile (`CARRIERA.md` §3: viene con l'offerta, e può andarsene), ma riparti con uno che non ti conosce: tenere lo scarso che cresce o prendere il bravo subito diventa una scelta.
 - **Un compagno di circolo può rinunciare ai suoi soldi per te, e tu per lui.** È un regalo, non uno scambio: così non va contro la regola 9. Può costargli qualcosa, e può ricordarsene.
 
 **Bocciate** (Ale, 29 dicembre): le giornate storte, «banali».
