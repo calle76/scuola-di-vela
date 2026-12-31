@@ -6,6 +6,10 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## Sperimentale — Terza barca: primo modello delle velocità (1° gennaio 2027)
+
+Voce 129, `sperimentale/voce-129/PRIMO-MODELLO.md`. Gioco non toccato. Regolato sul 49er e provato sulla 49erFX: **i due criteri sulle velocità non passano** (scarto medio 13,7% e 11,9%, soglia 10%; massimo 27% e 34%, soglia 20%), gli altri quattro sì.
+
 ## 1.5.14 — Il compagno, quando timoni tu (31 dicembre 2026)
 
 Voce 233, pezzo 2, `docs/PROPOSTA-VOCE-233.md` §10-11, via di Ale. **Solo sul Fiocco, da timoniere, in navigazione libera e solo nella versione di prova.** File nuovo: `js/compagno.js`.

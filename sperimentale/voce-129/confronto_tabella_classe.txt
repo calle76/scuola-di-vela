@@ -1,0 +1,4 @@
+vento  6.5  bolina utile  3.72 (classe  4.00,   -7%) barca  5.36 angolo 46   poppa  utile  4.67 (classe  6.00,  -22%) barca  6.09 angolo 140
+vento 10.0  bolina utile  5.62 (classe  5.00,  +12%) barca  8.40 angolo 48   poppa  utile  7.57 (classe  8.57,  -12%) barca  9.88 angolo 140
+vento 13.5  bolina utile  6.31 (classe  6.32,   -0%) barca  8.77 angolo 44   poppa  utile 10.70 (classe 10.91,   -2%) barca 14.40 angolo 138
+vento 17.0  bolina utile  5.83 (classe  6.00,   -3%) barca 10.43 angolo 56   poppa  utile 13.74 (classe 10.91,  +26%) barca 16.99 angolo 144

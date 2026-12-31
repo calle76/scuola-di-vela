@@ -1,0 +1,30 @@
+
+== oltre 11 nodi: retta; moltiplicatore regolato sul 49er k=0.70  C5 si
+49er    vento  6.75 bolina angolo  50  utile  3.86 (vera  3.70,   +4%)  barca  6.00 (vera  6.20,   -3%)
+49er    vento   9.8 bolina angolo  48  utile  5.56 (vera  4.90,  +13%)  barca  8.31 (vera  7.90,   +5%)
+49er    vento  6.75 poppa  angolo 140  utile  4.81 (vera  5.30,   -9%)  barca  6.28 (vera  8.40,  -25%)  poppa piena 3.60
+49er    vento   9.8 poppa  angolo 138  utile  7.41 (vera  8.25,  -10%)  barca  9.97 (vera 11.50,  -13%)  poppa piena 4.99
+49erFX  vento   6.2 bolina angolo  44  utile  3.59 (vera  3.30,   +9%)  barca  4.99 (vera  5.40,   -8%)
+49erFX  vento    10 bolina angolo  50  utile  5.46 (vera  4.30,  +27%)  barca  8.49 (vera  7.00,  +21%)
+49erFX  vento  12.4 bolina angolo  46  utile  6.03 (vera  5.10,  +18%)  barca  8.68 (vera  8.40,   +3%)
+49erFX  vento   6.2 poppa  angolo 144  utile  4.11 (vera  5.20,  -21%)  barca  5.08 (vera  7.70,  -34%)  poppa piena 3.23
+49erFX  vento    10 poppa  angolo 136  utile  6.91 (vera  6.80,   +2%)  barca  9.60 (vera  9.85,   -3%)  poppa piena 4.99
+49erFX  vento  12.4 poppa  angolo 134  utile  8.79 (vera  9.30,   -6%)  barca 12.65 (vera 12.35,   +2%)  poppa piena 6.09
+C1 NON PASSA medio 13.7% massimo 27.0% su 6
+C2 NON PASSA medio 11.9% massimo 34.0% su 6
+C3 5 su 5  C4 5 su 5
+
+== oltre 11 nodi: quadrato; moltiplicatore regolato sul 49er k=0.70  C5 si
+49er    vento  6.75 bolina angolo  50  utile  3.86 (vera  3.70,   +4%)  barca  6.00 (vera  6.20,   -3%)
+49er    vento   9.8 bolina angolo  48  utile  5.56 (vera  4.90,  +13%)  barca  8.31 (vera  7.90,   +5%)
+49er    vento  6.75 poppa  angolo 140  utile  4.81 (vera  5.30,   -9%)  barca  6.28 (vera  8.40,  -25%)  poppa piena 3.60
+49er    vento   9.8 poppa  angolo 138  utile  7.41 (vera  8.25,  -10%)  barca  9.97 (vera 11.50,  -13%)  poppa piena 4.99
+49erFX  vento   6.2 bolina angolo  44  utile  3.59 (vera  3.30,   +9%)  barca  4.99 (vera  5.40,   -8%)
+49erFX  vento    10 bolina angolo  50  utile  5.46 (vera  4.30,  +27%)  barca  8.49 (vera  7.00,  +21%)
+49erFX  vento  12.4 bolina angolo  46  utile  6.03 (vera  5.10,  +18%)  barca  8.68 (vera  8.40,   +3%)
+49erFX  vento   6.2 poppa  angolo 144  utile  4.11 (vera  5.20,  -21%)  barca  5.08 (vera  7.70,  -34%)  poppa piena 3.23
+49erFX  vento    10 poppa  angolo 136  utile  6.91 (vera  6.80,   +2%)  barca  9.60 (vera  9.85,   -3%)  poppa piena 4.99
+49erFX  vento  12.4 poppa  angolo 138  utile  8.65 (vera  9.30,   -7%)  barca 11.63 (vera 12.35,   -6%)  poppa piena 6.09
+C1 NON PASSA medio 13.9% massimo 27.0% su 6
+C2 NON PASSA medio 12.5% massimo 34.0% su 6
+C3 5 su 5  C4 5 su 5
