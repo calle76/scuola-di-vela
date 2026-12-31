@@ -650,4 +650,4 @@ E la prova nuova era rossa solo su GitHub: rimettevo il seme fra un passo e l'al
 
 **31 dicembre 2026 (pulizia, voce 232).** La 1.5.6 cambiava apposta la fisica del Fiocco, ma due collaudi confrontavano ancora con versioni di prima: rossi per sei versioni, mescolati a un difetto vero. **Applicato:** per capire se un rosso al bit viene da una costante nuova, la si azzera in una copia: se tutto torna identico è solo il riferimento da spostare. E quando cambia la fisica di una barca si cercano subito tutti i `RIF` in `tests/`.
 
-**31 dicembre 2026 (voce 225).** Le rotture finte scadono in silenzio quando cambia il codice: in tre giorni da 14 a 20, e nessuno se n'era accorto. **Applicato:** `controprove.py --scadute` a ogni push; chi cambia una riga del gioco usata da una rottura la aggiorna subito.
+**31 dicembre 2026 (voce 225).** Le rotture finte scadono in silenzio quando cambia il codice: la lista del 28 dicembre ne diceva 14, erano 20 (non verificato se le altre 6 siano scadute dopo o fossero sfuggite). **Applicato:** `controprove.py --scadute` a ogni push; chi cambia una riga del gioco usata da una rottura la aggiorna subito.
