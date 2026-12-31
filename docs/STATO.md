@@ -7,7 +7,8 @@
 ## Dove siamo
 
 - **Ultima versione, 1.5.14** (solo `?prova`, navigazione libera col Fiocco): da timoniere E avvisa il prodiere per virata e strambata, il fiocco passa sempre da solo, prodiere bravo, medio o scarso (`PROPOSTA-VOCE-233.md` §11). In regata E è ancora quello vecchio.
-- **Prossimi, aspettano il via:** la base della randa, di bolina tesa (`PROPOSTA-VOCE-202.md` §12); poi la 232, il rivale che non vira a 5-6 nodi (`avanti` A6 rosso). Poi la 218: ritardi alla partenza a 24 barche, conferma di `e.patch` da leggere.
+- **Prossimi, aspettano il via:** la base della randa, di bolina tesa (`PROPOSTA-VOCE-202.md` §12); poi la 232, il rivale che non vira a 5-6 nodi (`avanti` A6 rosso).
+- **`DA-FARE.md` riordinata il 31 dic:** quattro blocchi (Fiocco, regata a 24 barche, rivali, carriera) e in cima cosa serve da Ale. Ritardi alla partenza a 24 barche (218): `e.patch` non passa, chiusi come limite dichiarato.
 - **Il gioco:** Scuola chiusa; Deriva completa (`IL-GIOCO.md`); Fiocco solo nella prova, manca F3 (lezioni, carriera). Pronta per il via anche la 191 P2.
 - **Carriera** (`TRAMA.md`): nella prova fino alla 1.5.5. Per il Fiocco: il CV del compagno (deciso) e il compagno che cresce (idea, da decidere), `TRAMA.md` §6.
 - **Difetti noti del Fiocco:** virata in fretta costa meno di quella accompagnata; qualche scuffia sottovento virando in raffica a 19-22 nodi.
@@ -17,14 +18,14 @@
 
 - **Da giocare, per prima: la 1.5.14** con 14 nodi, virate con E e senza, col bravo e con lo scarso.
 - **Poi:** tappa di prova e stagione (`?prova`, Deriva); 24 barche con «guardano tutte» (sembrano naturali? va liscia?); la protesta (allenamento, P e G); il pannello stretto in regata (198); virate in raffica e filetti del Fiocco; rivali misti, cancello, suoni in cuffia, regata leggera.
-- **Velista:** C1-C6 (`DOMANDE-AL-VELISTA.md`). **Lucio:** oss. 135 e lezione 11.
+- **Velista:** C1-C6, I1, I2 (`DOMANDE-AL-VELISTA.md`). **Lucio:** oss. 135 e lezione 11.
 - **Regate nuove:** Claude rilegge giuria e rivali. **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 26 dic).
 
 **Mappe per Ale** (a ogni fine blocco): gioco https://claude.ai/artifact/FUqqri6oT1ZyJmGSst3HS4, avvenimenti https://claude.ai/artifact/RTKf8BDNZQ67tK1Zpp2jb3
 
 ## A inizio sessione
 
-1. Leggere questa pagina e `DA-FARE.md`; `git status --short` (i file non tracciati dell'ambiente si lasciano fuori). **E `gh run list --workflow collaudi.yml -L 3`: un giro rosso si legge per intero prima di cominciare**.
+1. Leggere questa pagina e `DA-FARE.md`; `git status --short` (i file non tracciati dell'ambiente si lasciano fuori). **E `gh run list --workflow collaudi.yml -L 3`: un giro rosso si legge per intero prima di cominciare; lo stesso con `misura.yml`, un giro finito non resta «da leggere»**.
 2. **Chiedere ad Ale se i crediti sono tornati:** da quello dipende se si parte da una voce grossa o da lavori leggeri.
 3. Se ci sono regate nuove: `tests/freno.py 64 55 .venv-collaudi/bin/python tests/rivedi_regate.py` (giuria e rivali in `STATISTICHE-REGATE.md`) e ricordargli il disco esterno.
 4. «Via già dato» = si esegue quando i crediti ci sono; senza il via si scrive solo la proposta.
