@@ -48,7 +48,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
             for j in PARTI:
                 ctx, pg = pagina(root, seme=j)
                 pg.evaluate(STAG, 300 + j)
-                for k in range(4): r.append(pg.evaluate(CORRI, [1000 * j + k, ["", "d", "s", "u"][k]])["firma"]); pg.evaluate(AVANTI, 9)
+                for k in range(4): r.append(pg.evaluate(CORRI, [1000 * j + k, ["", "d", "s", "u"][k]])["firma"]); pg.evaluate(AVANTI.replace("s => {", "s => { __seed(s);", 1), 9 + 10 * j + k)   # il seme si rimette qui (31 dic 2026): la tappa dopo si sorteggiava coi numeri pescati dai fotogrammi, e due regate su 20 potevano cambiare
                 ctx.close()
             f.append(r)
         g = sum(a == b for a, b in zip(*f)); chk(g == 4 * len(PARTI) == len(set(f[1])) and "NaN" not in str(f), f"U1 stesse regate della {RIF}: {g} su {4 * len(PARTI)}, tutte diverse fra loro")
