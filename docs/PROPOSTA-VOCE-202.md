@@ -134,3 +134,66 @@ Ogni collaudo scrive quante prove ha contato. Prima di pubblicare, un revisore i
 **Causa probabile, non verificata:** nel modello tendere la base toglie portanza e quasi niente resistenza; una randa più piatta di bolina dovrebbe anche frenare meno.
 
 **Da fare, con proposta e criteri prima:** di bolina con vento medio la base tesa deve convenire; lasca con poco vento e alle portanti. Rileggere F274 per intero.
+
+## 12. Proposta: di bolina la base tesa conviene (31 dicembre 2026)
+
+**Fermata 1: il gioco non è toccato, aspetta il via di Ale.** Vale solo sul Fiocco, da timoniere, in navigazione libera, con la base in mano a te. Con la base automatica, in regata, per i rivali e nella Deriva non cambia niente.
+
+**In breve.** Di bolina con vento medio e forte la base si tiene tesa, e lasciarla lasca costa. Con vento leggero e alle portanti si lasca. È la regola di F276.
+
+**Le fonti, rilette.** F274 stavolta è letta per intero (guida di un 420, non di un 470):
+
+- di bolina tesa «quasi sempre»; si allenta al massimo di un pollice (2,5 cm), con vento medio e onda corta; in poppa di 1,5-2 pollici (4-5 cm);
+- **non dice niente del vento leggero**, non dà nodi e non spiega il perché. «Lasca con vento leggero» viene solo da F276;
+- F206 (470): per togliere forza alla randa si tirano cunningham, base e vang. Nessun numero di nodi.
+
+**La causa, adesso verificata** (`sperimentale/voce-202/bolina.js`): nel gioco, di bolina, tendere la base toglie il 25% della spinta in avanti della randa e solo il 16% della sua resistenza. Quindi tesa perde sempre, finché la barca non sbanda. L'ipotesi del §11 era giusta.
+
+**Il modello.** Due cambi, che entrano poco a poco fra vento leggero e medio e valgono solo di bolina:
+
+1. la base tesa non toglie più spinta: tesa va come la barca automatica di oggi;
+2. la base lasca frena un po'.
+
+| Costante | Valore | Da dove viene |
+|---|---|---|
+| Freno della base lasca | 0,03 sulla superficie della randa | ipotesi nostra: il più piccolo dei tre provati (0,03, 0,05, 0,08) |
+| Da vento leggero a medio | da 9 a 14 nodi di vento **apparente**, cioè circa 6-10 di vento vero di bolina | ipotesi nostra: F276 non dà numeri (domanda I2 al velista) |
+
+**Misurato prima di proporre** (rotta fissa a 45°, vento costante, scarto dalla base automatica):
+
+| Vento | Oggi: lasca | Oggi: tesa | Proposta: lasca | Proposta: metà | Proposta: tesa |
+|---|---|---|---|---|---|
+| 6 nodi | **0%** | −8,2% | **0%** | −3,4% | −8,2% |
+| 8 | **0%** | −6,9% | **−1,7%** | −2,2% | −2,8% |
+| 10 | **0%** | −4,4% | −2,0% | −1,0% | **0%** |
+| 14 | −0,2% | −2,6% | −2,7% | −1,4% | **0%** |
+| 18 | −3,6% | 0% | −6,6% | −0,6% | **0%** |
+| 22 | −8,9% | 0% | −12,7% | −2,1% | **0%** |
+
+- **Al traverso (90°)** resta come oggi: lasca fino a 16 nodi, poi in parte tesa. **A 60-70°** vince quasi sempre tesa da 10 nodi in su; con vento forte a 70° vince metà o tre quarti. Le tabelle intere sono in `bolina-k0.03.txt`, `bolina-k0.05.txt` e `bolina-k0.08.txt`.
+- **Provato e scartato:** solo il freno, senza il cambio 1. A 10 e 12 nodi continuava a vincere la base lasca.
+
+**I consigli del pannello vanno rifatti,** altrimenti direbbero ancora di lascare di bolina: «Di bolina tendi la base (B)» sopra gli 8 nodi circa, «Hai poggiato: lasca la base (N)», e «Poco vento: lasca la base (N)». La riga sotto la spunta diventa: «Tesa di bolina, lasca in poppa e con poco vento».
+
+**Criteri (attese nostre, scritte prima; semi 1-20 per scegliere, 101-120 per confermare)**
+
+| # | Cosa | Soglia |
+|---|---|---|
+| D1 | A 45°, da 10 a 25 nodi | la base migliore è almeno 0,75 |
+| D2 | A 45°, a 4 e 6 nodi | la base migliore è al più 0,25 |
+| D3 | A 45°, lasca con 10-14 nodi | perde almeno l'1,5% |
+| D4 | A 120° e 150° | identico alla 1.5.14, entro lo 0,1% |
+| D5 | Vantaggio sulla base automatica, tutte le rotte | al più il 3% |
+| D6 | Robot che segue solo i consigli | entro il 3% dalla base migliore; al più 3 cambi di idea in 150 secondi |
+| D7 | Scuffie con la base consigliata, raffiche del 40%, 14-22 nodi | non più che con l'automatica |
+| D8 | Base automatica, regate, rivali, Deriva, prodiere | identici al bit alla 1.5.14 |
+| D9 | Pannello nei due browser | 0 pixel di troppo |
+
+Il collaudo `collaudo_base_randa.py` oggi chiede il contrario (B2: a 10 nodi base al più 0,25; B3: tesa a 10 nodi almeno −3%). **Quei due criteri vanno riscritti:** erano sbagliati, non superati per comodità.
+
+**Rischi**
+
+- **Diventa più semplice:** di bolina «tesa e basta», quindi si regola quasi solo alla boa. È quello che dicono le fonti, ma c'è meno da fare.
+- **Tesa di bolina è uguale all'automatica:** chi fa bene non guadagna, chi sbaglia perde.
+- Con 8 nodi le differenze sono piccole: circa 1% fra lasca e tesa. È la zona di passaggio.
+- Non misurati qui: raffiche, manovre e consigli. Li chiedono D6 e D7.
