@@ -121,3 +121,5 @@ Tutti e due i gruppi sono misurati col codice finale.
 **Revisione indipendente: cinque difetti veri, corretti.** Il consiglio di passare subito dall'altra parte rovesciava la barca in virata; «preparati a sporgerti» usciva anche in poppa; dopo due virate senza passare il fiocco questo finiva dal lato sbagliato; F dopo «Pronti!» saltava il passaggio del fiocco; col vento cambiato dalle impostazioni il timoniere virava senza chiedere. Sono i casi di T9 e T10.
 
 **Aggiunto su domanda di Ale** («Che intenzioni ha?»): il pannello scrive dove va il timoniere e cosa vuole fare.
+
+**Errore trovato da Ale il 31 dicembre, corretto nella 1.5.11: il timoniere non girava le boe** («non le gira ma ci passa sotto»). Nella 1.5.10: 0 su 150. Gli bastava arrivare a 16 metri. T1 diceva «giri finiti 60 su 60» perche' contava le boe con la stessa regola. Adesso `collaudo_boe_prodiere.py` guarda la scia: 90 su 90 lasciate a sinistra, mai a meno di 6 metri (6, 10 e 14 nodi, 3 semi).

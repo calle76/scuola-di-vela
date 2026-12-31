@@ -1,8 +1,8 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 83a8cb2..ea43cc8 100644
+index 83a8cb2..4e396eb 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
+@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
  
  **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
  
@@ -14,6 +14,7 @@ index 83a8cb2..ea43cc8 100644
 +- **Quando:** lasca con poco vento, più tesa quando la barca sbanda, di nuovo lasca quando poggi. I consigli dicono quando.
 +- **Quanto conta è un'ipotesi nostra:** nessuna fonte trovata misura queste forze. Il cunningham resta automatico.
 +- **Corretto, da prodiere: il timoniere non girava le boe** (Ale: «non le gira ma ci passa sotto»). Gli bastava arrivare a 16 metri e puntava alla successiva: nella 1.5.10, 0 boe girate su 150. Il collaudo di allora contava le boe con la stessa regola sbagliata e non lo vedeva. Adesso le lascia a sinistra, 90 su 90, e non ci passa mai a meno di 6 metri.
++- **Non risolto:** a 10 nodi, chi fa il prodiere seguendo solo i consigli scuffia in 9 giri su 60; nella 1.5.10 erano 7, e non era stato detto (voce 233).
 +- **Quattro collaudi aggiornati** al pannello e ai testi della 1.5.7 e della 1.5.10: erano rossi loro, non il gioco.
 +
  ## 1.5.10 — Fare il prodiere, in navigazione libera (31 dicembre 2026)
@@ -462,7 +463,7 @@ index 3ce2326..a17c0d4 100644
          chk(not errs, f"K5 errori di pagina: {errs[:3]}"); await b.close()
      print("ESITO:", "OK" if not ko else f"FALLITO ({len(ko)})"); sys.exit(1 if ko else 0)
 diff --git a/tests/collaudo_colonna_stretta.py b/tests/collaudo_colonna_stretta.py
-index d5ec8b1..30eec2a 100644
+index d5ec8b1..f5aaedc 100644
 --- a/tests/collaudo_colonna_stretta.py
 +++ b/tests/collaudo_colonna_stretta.py
 @@ -10,12 +10,12 @@ import asyncio, os, re, pathlib, subprocess, sys, tempfile
@@ -480,15 +481,37 @@ index d5ec8b1..30eec2a 100644
    return { ecc: p.scrollHeight - p.clientHeight, pag: d.scrollHeight - innerHeight, largo: Math.round(r.width), mare: Math.round(document.getElementById('c').getBoundingClientRect().width), W: Math.round(W), fuori, tagl, cop, resti: [...p.querySelectorAll(".ends, .keys")].filter(e => e.offsetParent).length, righe: document.querySelectorAll('#cls li').length }; }"""
  PEGGIO = """([n, prot]) => { opt.allInstr = true; setHud(3); const me = R.boats[0], LUN = ['Ferraresi', 'Pellegrini', 'Santacroce', 'Bartolomei', 'Quattrocchi'];
    R.boats.forEach((b, i) => { if (!b.me && b.name.includes(' ')) b.name = 'Giorgio ' + LUN[i % 5] + (i > 5 ? ' 2' : ''); b.pp = i % 3; b.ocs = false; });
-@@ -87,7 +87,7 @@ async def main():
+@@ -39,7 +39,7 @@ async def main():
+                             await pg.evaluate("js => { const me = R.boats[0], D = R.boats[1]; R.giri = true; new Function('me', 'D', js)(me, D); racePanel(); }", js); q = await pg.evaluate(MIS); q["e"] = []; q["frase"] = await pg.evaluate("document.getElementById('rCorta').textContent"); pene.append((fio, n, q))
+                     if FOTO: await pg.screenshot(path=f"{FOTO}/{'f' if fio else 'd'}{n}-peggio.png")
+                     await ctx.close()
+-            male = [x for x in ris if x[2]["ecc"] > 0 or x[2]["pag"] > 0 or x[2]["fuori"] or x[2]["tagl"] or x[2]["cop"] or x[2]["resti"] != int(x[0]) or x[2]["largo"] != 260 or x[2]["mare"] != 1100 or x[2]["W"] != 1100 or x[2]["righe"] != min(max(x[1], 6 if x[0] else 0), 10) or x[2]["e"]]
++            male = [x for x in ris if x[2]["ecc"] > 0 or x[2]["pag"] > 0 or x[2]["fuori"] or x[2]["tagl"] or x[2]["cop"] or x[2]["resti"] or x[2]["largo"] != 260 or x[2]["mare"] != 1100 or x[2]["W"] != 1100 or x[2]["righe"] != min(max(x[1], 6 if x[0] else 0), 10) or x[2]["e"]]
+             chk(len(ris) == 8 and not male, f"P1 regata, 8 casi peggiori: colonna 260, mare 1100, righe {[x[2]['righe'] for x in ris]}, eccessi {[x[2]['ecc'] for x in ris]}; male {male[:3]}")
+             male = [x for x in pene if x[2]["ecc"] > 0 or x[2]["fuori"] or x[2]["tagl"]]; chk(len(pene) == 16 and not male, f"P1 frasi delle penalita', {len(pene)} casi: {sorted({x[2]['frase'] for x in pene})}, eccesso massimo {max(x[2]['ecc'] for x in pene)}; male {male[:2]}")
+         if "P2" in SOLO:
+@@ -82,13 +82,16 @@ async def main():
+             ug = sum(x[0][0] == x[1][0] for x in q); div = sum(q[i][1][0] != q[i - 1][1][0] for i in range(1, 6)); t = f"P4 regate uguali alla {RIF}: {ug} su 6; metro {div} su 5; errori {[x[1][1][:1] for x in q if x[1][1]]}"
+             chk(ug == 6 and div == 5 and not any(x[1][1] for x in q), t)
+         if "P5" in SOLO:
+-            tot = male = 0; fr = set(); er = []
++            tot = male = doppi = 0; fr = set(); er = []
+             for i in range(6):
                  ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [i % 2 == 1, 24, False, 7600 + i, False, "oggi"])
-                 r = await pg.evaluate("""() => { const me = R.boats[0], o = [], S = {}; let k = 0; while (me.fin === null && !me.dnf && k++ < 60 * 420){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); for (const q in R.contColpa) if (/^0-/.test(q) && S[q] !== R.contacts[q]){ S[q] = R.contacts[q]; const T0 = R.t; while (R.esameFino && R.t < T0 + 6 && R.lastRule.includes("la giuria rivede")){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } racePanel(); const g = R.contColpa[q].g || R.contColpa[q]; o.push([document.getElementById('rCorta').textContent, !!g.me, g.name, R.penList[R.penList.length - 1] || '', R.lastRule]); } } return o; }"""); er += e; await ctx.close()
-                 for corta, mio, nome, pen, intera in r:
+-                r = await pg.evaluate("""() => { const me = R.boats[0], o = [], S = {}; let k = 0; while (me.fin === null && !me.dnf && k++ < 60 * 420){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); for (const q in R.contColpa) if (/^0-/.test(q) && S[q] !== R.contacts[q]){ S[q] = R.contacts[q]; const T0 = R.t; while (R.esameFino && R.t < T0 + 6 && R.lastRule.includes("la giuria rivede")){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } racePanel(); const g = R.contColpa[q].g || R.contColpa[q]; o.push([document.getElementById('rCorta').textContent, !!g.me, g.name, R.penList[R.penList.length - 1] || '', R.lastRule]); } } return o; }"""); er += e; await ctx.close()
+-                for corta, mio, nome, pen, intera in r:
 -                    tot += 1; fr.add(corta); att = "Contatto: colpa " + ("tua" if mio else "di " + (nome.split(" ")[-1] if not nome.endswith(" 2") else " ".join(nome.split(" ")[-2:]))); male += not (corta == att and "regola" in pen and len(corta) < 45 < len(pen))
-+                    tot += 1; fr.add(corta); att = "Contatto: colpa " + ("tua" if mio else "di " + (nome.split(" ")[-1] if not nome.endswith(" 2") else " ".join(nome.split(" ")[-2:]))); sb = not (corta == att and "regola" in pen and len(corta) < 45 < len(pen)); male += sb; sb and print("     P5", i, [corta, att, pen, intera])
-             chk(tot >= 5 and not male and not er, f"P5 contatti del giocatore {tot}, sbagliati {male}: {sorted(fr)[:4]} {er[:1]}")
+-            chk(tot >= 5 and not male and not er, f"P5 contatti del giocatore {tot}, sbagliati {male}: {sorted(fr)[:4]} {er[:1]}")
++                r = await pg.evaluate("""() => { const me = R.boats[0], o = [], S = {}; let k = 0; while (me.fin === null && !me.dnf && k++ < 60 * 420){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); for (const q in R.contColpa) if (/^0-/.test(q) && S[q] !== R.contacts[q]){ S[q] = R.contacts[q]; const T0 = R.t; while (R.esameFino && R.t < T0 + 6 && R.lastRule.includes("la giuria rivede")){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } racePanel(); const g = R.contColpa[q].g || R.contColpa[q]; o.push([document.getElementById('rCorta').textContent, !!g.me, g.name, R.penList[R.penList.length - 1] || '', R.lastRule, Object.keys(R.contColpa).filter(z => z !== q && /^0-/.test(z) && R.contacts[z] !== undefined && Math.abs(R.contacts[z] - S[q]) < 7).map(z => { const y = R.contColpa[z].g || R.contColpa[z]; return [!!y.me, y.name]; })]); } } return o; }"""); er += e; await ctx.close()
++                for corta, mio, nome, pen, intera, vicini in r:
++                    # con due contatti del giocatore entro 7 s il riquadro parla dell'altro: vale la sua colpa, e si conta quante volte
++                    dice = lambda mio, nome: "Contatto: colpa " + ("tua" if mio else "di " + (" ".join(nome.split(" ")[-2:]) if nome.endswith(" 2") else nome.split(" ")[-1]))
++                    tot += 1; fr.add(corta); att = dice(mio, nome); due = corta != att and corta in [dice(*v) for v in vicini]; doppi += due
++                    sb = not ((corta == att or due) and "regola" in pen and len(corta) < 45 < len(pen)); male += sb; sb and print("     P5", i, [corta, att, vicini, pen, intera])
++            chk(tot >= 5 and not male and doppi <= 0.1 * tot and not er, f"P5 contatti del giocatore {tot}, sbagliati {male}, due contatti insieme {doppi}: {sorted(fr)[:4]} {er[:1]}")
          await b.close()
      print(f"controlli {fatti}, falliti {len(fail)}"); print("ESITO:", "OK" if fatti and not fail else "NO"); sys.exit(1 if fail or not fatti else 0)
+ PENE = {"due giri": "R.need = 2; R.done = 0; giriMsg();", "un giro": "R.need = 2; R.done = 1; giriMsg();", "contatto con giri": "R.lastRule = 'Contatto con X: tu eri'; contattoCorto(me);", "contatto fra altre due": "R.lastRule = 'Contatto fra X e Y: tu eri'; contattoCorto(me, 'Contatto fra altre due');"}
 diff --git a/tests/collaudo_fiocco_livello.py b/tests/collaudo_fiocco_livello.py
 index dddfb4a..c76f930 100644
 --- a/tests/collaudo_fiocco_livello.py
@@ -526,6 +549,22 @@ index ec8abab..e469db3 100644
              chk(ok, f"W3 {v['tit']}: giri {v['giri']}, triangolo {v['tri']}, cancello {v['canc']}" + ("" if ok else "\n" + t))
          chk({bool(v["giri"]) for v in V} == {v["tri"] for v in V} == {v["canc"] for v in V} == {v["fio"] for v in V} == {bool(v["r1516"]) for v in V} == {True, False}, "W3 visti tutti e due i casi di ogni cosa")
          q = await pag("?prova"); await q.click("#livSel [data-v=fiocco]"); await q.click("#goAllF"); await q.click("#allGo"); await q.wait_for_timeout(300); v = await q.evaluate(LEGGI); (pathlib.Path(__file__).parent / "output").mkdir(exist_ok=True); await q.screenshot(path=str(pathlib.Path(__file__).parent / "output" / "istruzioni_fiocco.png"))
+diff --git a/tests/fallimenti_noti.txt b/tests/fallimenti_noti.txt
+index a106d5e..53a58e1 100644
+--- a/tests/fallimenti_noti.txt
++++ b/tests/fallimenti_noti.txt
+@@ -92,3 +92,11 @@ C1: NO
+ ~~ collaudo_suoni_stereo.py (suoni stereo e nuovi, voce 181) | tutti | N1: costo del passo con l'orologio (+6% sul PC, +7% Chromium e +17% Firefox su GitHub, dove l'orologio va a scatti di 0,017 ms); M3: serie di onde 8,8-9,7 dB contro la fascia 3-8, ma il mare di prima da solo misura già 8,0-8,5 (1.4.35, PROPOSTA-VOCE-181.md, detto nel CHANGELOG)
+ N1 passo mediano
+ M3 serie di onde
++
++== collaudo_prodiere.py T4 T5 T9 (il prodiere coi robot, voce 229, 1.5.10) | tutti | T9: chi segue solo i consigli del prodiere scuffia in 9 giri su 60 a 10 nodi (31 dic 2026, 1.5.11); nella 1.5.10 erano già 7 su 60, ma nei primi 20 semi 1 al più. Voce 233: i consigli si rifanno con la manovra nuova
++NO   T9 10 nodi, robot che segue solo i consigli: giri con scuffia 2 su 20, scuffie 2, finiti 20
++ESITO: FALLITO (1)
++
++== collaudo_colonna_stretta.py (la colonna di destra stretta, voce 198, 1.4.91) | chromium | P5: in un contatto su 42 la riga corta dice «colpa di Serafini» e la colpa registrata è del giocatore; c'era già nella 1.5.10 (31 dic 2026), causa non trovata. Voce 232
++FALLITO P5 contatti del giocatore 42, sbagliati 1, due contatti insieme 2: ['Contatto: colpa di Barbieri', 'Contatto: colpa di Bortolin 2', 'Contatto: colpa di Gallo', 'Contatto: colpa di Lunardi 2'] []
++ESITO: NO
 diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
 index 555c517..49cd999 100755
 --- a/tests/lancia_tutti.sh

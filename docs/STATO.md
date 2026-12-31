@@ -2,15 +2,16 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 31 dicembre 2026 (versione **1.5.10**, tag `v1.5.10`; prova: `?prova`).*
+*Aggiornato: 31 dicembre 2026 (versione **1.5.11**, tag `v1.5.11`; prova: `?prova`).*
 
 ## Dove siamo
 
-- **ORA: la strambata col tasto E (voce 228), 1.5.7-1.5.8: la provi Ale.** Se non chiami, il fiocco resta di là finché non premi E. 1.5.6: freno in virata (230), farfalla (227). **1.5.9: l'equipaggio va avanti e indietro (203), solo disegno.** **1.5.10: fare il prodiere (229), navigazione libera: la prova Ale;** poi l'allenamento, proposta. **Proposta 202 scritta (solo la base), aspetta il via.** **Giro 52927486123 (1.5.10): annullato a metà dal giro notturno**, 5 collaudi rossi: 4 sono rimasti indietro rispetto al pannello e ai testi della 1.5.7 e 1.5.10 (`chiamata_strambata` K5, `fiocco_livello` L6, `colonna_stretta`, `vento_istruzioni` W3), da aggiornare; `timone2` solo in Firefox, pagina interrotta all'apertura. **Prossimo:** leggere il giro notturno 52933892486 (stesso gioco), correggere i 4 collaudi, poi 218. Carriera ferma finché non la gioca.
+- **ORA: 1.5.11 (31 dic), solo `?prova`, navigazione libera col Fiocco: la prova Ale.** La base della randa a mano (202: B tende, N lasca) e, da prodiere, il timoniere che gira davvero le boe. Anche: strambata con E (228), prodiere (229).
+- **Giro notturno 52933892486 (1.5.10), rossi:** quattro collaudi vecchi, corretti nella 1.5.11; **da guardare:** `avanti` A6 (due browser), `protesta` e `allenamento_flotta` F2 (solo Chromium). **Prossimo:** questi tre, poi 218. Carriera ferma finché Ale non la gioca.
 - **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.5: la sfida per il posto ai migliori e la promessa al giornale** (`js/giornale.js`), `PROPOSTA-STORIE-PEZZO-3.md`. **La prova Ale.**
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio.
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
-- **1.4.88: tabelle dei rivali del Fiocco rifatte (219 §29).** 24 barche: contatti 146 → 139, ma boe sbagliate 9 → 15 e contatti prima del via 53 → 70 (nella 218); a 6 barche niente cambia. **3D (220): fermo, non proporlo, lo riapre Ale (31 dic).** **Dopo:** ritardi (218), dall'oss. 204; previsione della frenata con `aiuto216`; tattica (217), stagioni (221).  **Regate rilette il 27 dic:** oss. 210-212
+- **1.4.88: tabelle dei rivali del Fiocco rifatte (219 §29).** 24 barche: contatti 146 → 139, ma boe sbagliate 9 → 15 e contatti prima del via 53 → 70 (nella 218); a 6 barche niente cambia. **3D (220): fermo, non proporlo, lo riapre Ale (31 dic).** **Dopo:** ritardi (218), dall'oss. 204; previsione della frenata con `aiuto216`; tattica (217), stagioni (221).
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche.
 - **Fiocco nella prova** (`?prova`), storia dalla 1.4.47: navigazione libera con F, C e E (strambata), prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); F2.3 è la 198; resta F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **Pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.
@@ -51,6 +52,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 212), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F272), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 213), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F274), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.

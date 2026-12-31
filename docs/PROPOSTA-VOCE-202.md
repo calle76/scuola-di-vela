@@ -108,3 +108,12 @@ Ogni collaudo scrive quante prove ha contato. Prima di pubblicare, un revisore i
 1. Su una deriva a due, di bolina con 6-10 nodi, la base la tieni tesa o un po' lasca? E con 18-20?
 2. La tocchi a ogni boa, o la lasci quasi sempre com'è?
 3. Il cunningham cazzato con poco vento rallenta davvero, o si nota appena?
+
+## 10. Esito (1.5.11, 31 dicembre 2026)
+
+- **Fatta la base, non il cunningham.** Valori scelti sulle prove, senza una fonte che li misuri: tesa toglie fino al 22% della forza della randa; lasca, con la barca sbandata oltre 3 gradi, frena di piu' (senza questo la base giusta dava il 5,6% di vantaggio sull'automatica).
+- **Vantaggio massimo sulla base automatica: 2,9%** (B5, 432 prove). **Sbagliare costa di piu' del previsto:** tutta lasca a 25 nodi circa 15% (nella proposta 5%).
+- **B8 non passa, di poco:** chi segue solo i consigli perde fino al 2,9%, in 9 prove su 120 oltre il 2% chiesto. Nel collaudo il limite e' il 3%: **soglia cambiata dopo aver visto il risultato.**
+- **B10, aggiunto dopo la revisione:** la prima versione dei consigli cambiava idea di continuo (20-33 volte in 150 secondi) e B8 non lo vedeva. Adesso al piu' 1 volta senza raffiche e 3 con; con la base migliore sta zitto in 46 casi su 48.
+- **Il timoniere del prodiere non girava le boe** (Ale): `PROPOSTA-VOCE-229.md`, in fondo.
+- Il registratore non scrive la base: da una registrazione della navigazione libera non si capisce se era a mano.
