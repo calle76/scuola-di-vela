@@ -55,6 +55,11 @@ visibile.split("\n").forEach((r, i) => { const t = r.replace(/<[^>]+>/g, " ").tr
 const stato = fs.statSync(path.join(RADICE, "docs/STATO.md")).size;
 if (stato > 7000) errori.push(`T4 docs/STATO.md: ${stato} byte, più di 7000 (va sostituita «Dove siamo», non allungata)`);
 
+// Avvisi, non errori: si accorcia prima di arrivare al limite (Ale, 31 dicembre 2026)
+const daFare = fs.statSync(path.join(RADICE, "docs/DA-FARE.md")).size;
+if (stato > 5500) console.log(`AVVISO docs/STATO.md: ${stato} byte, a fine lavoro va riportato sotto 5000 (rosso a 7000)`);
+if (daFare > 22000) console.log(`AVVISO docs/DA-FARE.md: ${daFare} byte, a fine lavoro va riportato sotto 20000`);
+
 // T5
 const versioni = [...fs.readFileSync(path.join(RADICE, "CHANGELOG.md"), "utf8").matchAll(/^## (\d+\.\d+(?:\.\d+)?)\b/gm)].map(m => m[1]);
 const tag = new Set(execSync("git tag", { cwd: path.resolve(__dirname, ".."), encoding: "utf8" }).split("\n").filter(Boolean));
