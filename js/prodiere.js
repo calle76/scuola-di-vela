@@ -7,8 +7,8 @@
   /* quota: parte del peso che sposta il prodiere. Conto nostro su F4: 220 kgf·m col trapezio e 60 senza, quindi il trapezio ne fa almeno il 73%; arrotondato in giu' (una fonte, una barca).
      fuori: secondi dal centro a tutto fuori; scotta: come quella della randa del giocatore; chiede: ogni quanti secondi il timoniere richiede. Ipotesi nostre */
   const PROD = { quota: 0.7, fuori: 1, scotta: 0.27, chiede: 5 };
-  /* il timoniere: gradi dal vento vero di bolina e al massimo in poppa, secondi al massimo sullo stesso bordo, anticipo in secondi con cui chiede, metri a cui la boa e' girata, scotta al secondo, boma in gradi per strambare. Ipotesi nostre */
-  const TIM = { su: 46, giu: 166, bordo: 45, prima: 7, boa: 9, scotta: 0.5, boma: 36, largo: 7 };
+  /* il timoniere: gradi dal vento vero di bolina e al massimo in poppa, secondi al massimo sullo stesso bordo, anticipo in secondi con cui chiede, metri di lato e oltre la boa a cui passa (largo), di quanto va superata (oltre) e da quanto vicino conta (vicino), metri a cui scansa una boa sulla sua strada (scansa), scotta al secondo, boma in gradi per strambare. Ipotesi nostre */
+  const TIM = { su: 46, giu: 166, bordo: 45, prima: 7, oltre: 3, vicino: 30, scotta: 0.5, boma: 36, largo: 10, scansa: 5 };
   const PROD_BOE = [[0, -200], [-130, -180], [-70, 20]]; /* metri col vento da nord, girate col vento scelto: bolina, traverso, poppa. Si lasciano a sinistra */
   let prodAiuto = false; /* «peso automatico»: spento all'inizio */
   const prodOn = () => mode === "free" && !!S && !!S.prod;
@@ -16,7 +16,7 @@
   // ---- partenza e boe ----
   function prodBoe(){ const a = env.twd * D2R, c = Math.cos(a), s = Math.sin(a); curMarks = PROD_BOE.map(([x, y], i) => ({ x: x * c - y * s, y: x * s + y * c, label: "Boa " + (i + 1) })); }
   function prodParti(){ /* chiamata da startFree, dopo freshState */
-    S.prod = { boa: 0, bordoT: 0, man: null, lato: 1, fila: 0, gira: null }; S.chiamaSempre = true; S.fioccoAuto = false; prodBoe(); /* chiamaSempre: il passaggio del fiocco lo fa prodLato, non la chiamata del timoniere giocatore */
+    S.prod = { boa: 0, fase: 0, dritta: false, bordoT: 0, man: null, lato: 1, fila: 0, gira: null }; S.chiamaSempre = true; S.fioccoAuto = false; prodBoe(); /* chiamaSempre: il passaggio del fiocco lo fa prodLato, non la chiamata del timoniere giocatore */
     S.h = norm360(env.twd - TIM.su); S.boomSide = -1; S.dispBoom = -S.boom; S.prevSide = 1; S.prod.fLato = -1; ctl.sheet = 0.1; ctl.jib = 0.25; prodPeso(0.3);
     info = passoBarca(S, ctl, local, 0);
     toast("Sei il prodiere: W S il fiocco, ← → il peso, E risponde al timoniere", 7); }
@@ -39,31 +39,42 @@
   function prodRiparti(){ Object.assign(S.prod, { cap: false, man: null, gira: null, twd: undefined, fLato: S.boomSide, bordoT: 0, lato: sgn(norm180(env.twd - S.h)) }); prodBoe(); }
 
   // ---- il timoniere ----
+  /* 1.5.11 (Ale, 31 dic: «le boe non le gira ma ci passa sotto»): attorno a ogni boa due punti, lasciandola a sinistra: fase 0, oltre la boa e a dritta della rotta d'arrivo (P.dritta: ci e' arrivato passando a dritta della boa; se no punta prima a un posto a dritta e piu' indietro, perche' chi le passa sopra da sinistra e torna non l'ha girata); fase 1, a dritta della rotta d'uscita.
+     Durante il giro (fase 1) di bolina non vira: ci ripassava sopra. Fino alla 1.5.10 bastava arrivare a 16 m dalla boa, e la tagliava sempre */
+  function boaVersi(i){ const n = curMarks.length, m = curMarks[i], q = curMarks[(i + n - 1) % n], v = curMarks[(i + 1) % n], a = Math.hypot(m.x - q.x, m.y - q.y) || 1, b = Math.hypot(v.x - m.x, v.y - m.y) || 1; return { m, ax: (m.x - q.x) / a, ay: (m.y - q.y) / a, bx: (v.x - m.x) / b, by: (v.y - m.y) / b }; } /* a: verso d'arrivo, b: d'uscita; a dritta di (x, y) c'e' (-y, x) */
+  const boaPunto = (i, fase) => { const { m, ax, ay, bx, by } = boaVersi(i), L = TIM.largo, v = i === S.prod.boa && S.prod.dritta ? 1 : -1; return fase ? { x: m.x - by * L, y: m.y + bx * L } : { x: m.x + (ax * v - ay) * L, y: m.y + (ay * v + ax) * L }; };
+  function boaDritta(){ const P = S.prod, { m, ax, ay } = boaVersi(P.boa), dx = S.x - m.x, dy = S.y - m.y; if (!P.fase && dx * ax + dy * ay < 0) P.dritta = dy * ax - dx * ay > 0; }
+  function boaFatta(x, y, i, fase){ const { m, ax, ay, bx, by } = boaVersi(i), dx = x - m.x, dy = y - m.y; return Math.hypot(dx, dy) < TIM.vicino * (1 + fase) && (fase ? dx * bx + dy * by > -2 && dy * bx - dx * by > 0 : i === S.prod.boa && S.prod.dritta && dx * ax + dy * ay > TIM.oltre && dy * ax - dx * ay > 0); }
+  /* se la rotta passa addosso a una boa entro 30 m, poggia (o se puo' orza) quanto basta per passare a TIM.scansa metri. vuole: gradi dal vento */
+  const timAddosso = (v, twd, lato, largo) => { const h = (twd - lato * v) * D2R, sx = Math.sin(h), sy = -Math.cos(h); return curMarks.some(m => { const dx = m.x - S.x, dy = m.y - S.y, av = dx * sx + dy * sy; return av > 0 && av < 30 && Math.hypot(dx, dy) > TIM.scansa && Math.abs(dx * sy - dy * sx) < largo; }); };
+  function timScansa(vuole, twd, lato){ const addosso = v => timAddosso(v, twd, lato, TIM.scansa);
+    if (addosso(vuole)) for (let d = 5; d <= 60; d += 5){ if (vuole + d <= TIM.giu && !addosso(vuole + d)) return vuole + d; if (vuole - d >= TIM.su && !addosso(vuole - d)) return vuole - d; }
+    return vuole; }
   /* dove vuole andare da un punto x, y: { h: rotta, lato: lato del vento (+1 da dritta), via: "virata" | "strambata" | null } */
-  function timVuole(x, y, twd, lato, bordoT, boa){
-    const m = curMarks[boa], v = curMarks[(boa + 1) % curMarks.length], q = curMarks[(boa + curMarks.length - 1) % curMarks.length]; /* si passa largo, dalla parte di fuori del giro */
-    const ex = m.x - (v.x + q.x) / 2, ey = m.y - (v.y + q.y) / 2, el = Math.hypot(ex, ey) || 1, a = norm180(twd - bearingTo({ x, y }, { x: m.x + ex / el * TIM.largo, y: m.y + ey / el * TIM.largo })), A = Math.abs(a), sa = sgn(a);
-    if (A < TIM.su) return a * lato <= -(TIM.su - 1) || bordoT > TIM.bordo ? { h: twd + lato * TIM.su, lato: -lato, via: "virata" } : { h: twd - lato * TIM.su, lato, via: null };
+  function timVuole(x, y, twd, lato, bordoT, boa, fase){
+    const a = norm180(twd - bearingTo({ x, y }, boaPunto(boa, fase))), A = Math.abs(a), sa = sgn(a);
+    if (A < TIM.su) return !fase && (a * lato <= -(TIM.su - 1) || bordoT > TIM.bordo) ? { h: twd + lato * TIM.su, lato: -lato, via: "virata" } : { h: twd - lato * TIM.su, lato, via: null };
     if (A > TIM.giu) return { h: twd - lato * TIM.giu, lato, via: null };
     if (sa === lato) return { h: twd - a, lato, via: null };
     return { h: twd - a, lato: sa, via: A + Math.abs(norm180(twd - S.h)) < 180 ? "virata" : "strambata" }; }
   function timoniere(dt){ const P = S.prod, twd = P.twd = P.twd === undefined ? local.twd : P.twd + norm180(local.twd - P.twd) * Math.min(1, dt / 2), twa = norm180(local.twd - S.h), A = Math.abs(twa);
-    P.bordoT += dt; const m0 = curMarks[P.boa]; if (Math.hypot(S.x - m0.x, S.y - m0.y) < TIM.boa + TIM.largo && !(P.man && P.man.via)){ P.boa = (P.boa + 1) % curMarks.length; P.bordoT = 0; if (!P.boa) P.giri = (P.giri || 0) + 1; }
-    let M = P.man; const ora = timVuole(S.x, S.y, twd, P.lato, P.bordoT, P.boa);
+    P.bordoT += dt; boaDritta(); if (!P.fase && boaFatta(S.x, S.y, P.boa, 0)) P.fase = 1; else if (P.fase && boaFatta(S.x, S.y, P.boa, 1) && !(P.man && P.man.via)){ P.fase = 0; P.dritta = false; P.boa = (P.boa + 1) % curMarks.length; P.bordoT = 0; if (!P.boa) P.giri = (P.giri || 0) + 1; }
+    let M = P.man; const ora = timVuole(S.x, S.y, twd, P.lato, P.bordoT, P.boa, P.fase);
     if (!M){ /* chiede un po' prima: guarda dove sara' fra TIM.prima secondi, anche oltre la boa */
-      const h = S.h * D2R, d = S.u * TIM.prima, x = S.x + Math.sin(h) * d, y = S.y - Math.cos(h) * d, gira = Math.hypot(x - m0.x, y - m0.y) < TIM.boa + TIM.largo + 2, poi = ora.via ? ora : timVuole(x, y, twd, P.lato, P.bordoT + TIM.prima, gira && P.boa === curMarks.indexOf(m0) ? (P.boa + 1) % curMarks.length : P.boa);
+      const h = S.h * D2R, d = S.u * TIM.prima, x = S.x + Math.sin(h) * d, y = S.y - Math.cos(h) * d, gira = boaFatta(x, y, P.boa, P.fase), poi = ora.via ? ora : timVuole(x, y, twd, P.lato, P.bordoT + TIM.prima, gira && P.fase ? (P.boa + 1) % curMarks.length : P.boa, gira ? 1 - P.fase : P.fase);
       if (poi.via && S.u > 0.8 && P.bordoT > 3) M = P.man = { tipo: poi.via, t: 0, chiede: 0, pronto: false, via: false, inutile: 0 }; }
     if (M){ M.t += dt; const nome = M.tipo === "virata" ? "«Pronti a virare?»" : "«Pronti all'abbattuta?»";
       if (!M.via){
         if (!M.pronto){ M.chiede -= dt; if (M.chiede <= 0){ M.chiede = PROD.chiede; toast(nome + " Premi E", 4); } }
         M.inutile = ora.via ? 0 : M.inutile + dt; if (ora.via) M.tipo = ora.via;
-        if (M.pronto && ora.via && M.t >= 0.6 + (M.tangone || 0) && (M.tipo === "virata" ? S.u > 0.8 : S.boom < TIM.boma + 4)){ M.via = true; M.t = 0; M.da = P.lato; P.lato = -P.lato; toast(M.tipo === "virata" ? "«Viro!»" : "«Abbatto!»"); }
+        if (M.pronto && ora.via && M.t >= 0.6 + (M.tangone || 0) && (M.tipo === "virata" ? S.u > 0.8 : S.boom < TIM.boma + 4) && !timAddosso(M.tipo === "virata" ? TIM.su + 4 : 160, twd, -P.lato, TIM.scansa + 3)){ /* non manovra se la rotta nuova passa sulla boa */ M.via = true; M.t = 0; M.da = P.lato; P.lato = -P.lato; toast(M.tipo === "virata" ? "«Viro!»" : "«Abbatto!»"); }
         else if (M.inutile > (M.pronto ? 10 : 15)){ P.man = null; toast("«Lascia stare, andiamo dritti»"); } } /* il vento e' girato: non serve piu' */
       else if (sgn(twa) === P.lato && (M.tipo === "virata" ? A > 30 : A < 176 && S.boomSide === -P.lato) || M.t > 20){ P.lato = sgn(twa); P.man = null; P.bordoT = 0; } }
     /* la rotta: durante la manovra la prua passa dal lato giusto, se no non attraversa mai il vento per sbaglio */
-    M = P.man; const w = timVuole(S.x, S.y, twd, P.lato, M && M.via ? 0 : P.bordoT, P.boa); let vuole = w.via ? norm180(twd - S.h) * P.lato > 0 ? clamp(A, TIM.su, TIM.giu) : TIM.su : Math.abs(norm180(twd - w.h)); /* aspettando la risposta tiene la rotta che ha */
+    M = P.man; const w = timVuole(S.x, S.y, twd, P.lato, M && M.via ? 0 : P.bordoT, P.boa, P.fase); let vuole = w.via ? norm180(twd - S.h) * P.lato > 0 ? clamp(A, TIM.su, TIM.giu) : TIM.su : Math.abs(norm180(twd - w.h)); /* aspettando la risposta tiene la rotta che ha */
     if (w.via && M && !M.via){ if (P.gira === null) P.gira = clamp(A, TIM.su, TIM.giu); vuole = P.gira; } else P.gira = null;
     if (M && M.via) vuole = M.tipo === "virata" ? TIM.su + 4 : Math.min(TIM.giu - 6, 160);
+    else vuole = timScansa(vuole, twd, P.lato);
     let d = twa - P.lato * vuole; if (M && M.via && sgn(twa) !== P.lato && M.tipo === "strambata") d += twa > 0 ? -360 : 360; /* si stramba passando dalla poppa */
     const lim = M && M.via ? 0.72 : 0.5, voluto = clamp(-d / 22 + S.r * 0.035, -lim, lim) * (S.u < -0.1 ? -1 : 1); ctl.tiller += clamp(voluto - ctl.tiller, -1.6 * dt, 1.6 * dt);
     /* la randa: la scotta automatica di sempre; per strambare prima la cazza */

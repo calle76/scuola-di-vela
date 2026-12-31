@@ -157,15 +157,20 @@ function stallo219(al){ if (al <= 110) return [tab84(STALLO, al, 1), tab84(STALL
    la randa restava circa 3 gradi troppo aperta. I rivali restano a 17 col loro errore (js/regate.js, sheetFor): in 360 regate per barca coi 20 gradi non arrivavano prima. 20 e' il meglio della Deriva del gioco (F214 mette il massimo a 26-27); nel Fiocco, con l'equipaggio al limite (S.flat sotto 1),
    conviene lascare: i 3 gradi in piu' spariscono fra S.flat 1 e 0,8. 45, 60 e 0,8 sono scelte nostre (sperimentale/voce-219/incidenza_passaggio.txt e incidenza_limite.txt) */
 const incRanda = (A, S) => 17 + 3 * Math.min(1, Math.max(0, (A - 45) / 15)) * (S.fiocco && S.flat !== undefined ? Math.min(1, Math.max(0, (S.flat - 0.8) / 0.2)) : 1), bomaAuto = (A, S) => Math.max(BOAT.minBoom, A - incRanda(A, S));
-function vela84(al, A, lf, fl, tw){ const V = V84, k0 = V.k0, t = liscio84((A - V.b1) / (V.b2 - V.b1)), r = Math.max(0, Math.min(1, (al - V.a0) / V.w)), be = Math.min(28, al + 7);
+/* 1.5.11 (voce 202, docs/PROPOSTA-VOCE-202.md): la base della randa tenuta dal giocatore (S.base, da 0 lasca a 1 tesa; js/tesabase.js). Senza S.base niente cambia.
+   toglie: portanza della randa tolta dalla base tutta tesa (0,4 fra randa piena e piatta per il 56% della superficie nel terzo basso: conto nostro, un massimo); lasca, la randa non diventa piu' piatta di 0,6 + 0,22.
+   frena, da: base lasca e barca sbandata oltre da gradi, resistenza in piu' (per radiante, sui 12,7 m²). Il valore e' scelto sulle prove, il piu' piccolo con margine che non fa andare piu' forte della barca di sempre oltre il 3% (sperimentale/voce-202/) */
+const TESA = { toglie: 0.22, frena: 0.15, da: 3 };
+const tesaMin = S => S.base === undefined ? V84.flMin : V84.flMin + TESA.toglie * (1 - S.base), tesaMax = S => S.base === undefined ? 1 : 1 - TESA.toglie * S.base; /* la randa sta fra questi due valori di piattezza */
+function vela84(al, A, lf, fl, tw, gb = 1){ const V = V84, k0 = V.k0, t = liscio84((A - V.b1) / (V.b2 - V.b1)), r = Math.max(0, Math.min(1, (al - V.a0) / V.w)), be = Math.min(28, al + 7);
   const cl1 = (al <= 19 ? tab84(V.orc, be, 1) : CL(al) * 1.347 / 1.35) * r * fl * liscio84((A - (BOAT.a1 || V.a1)) / V.w1);
   const cd1 = (al <= 19 ? tab84(V.orc, be, 2) : 0.033 + 1.15 * (Math.sin(al * D2R) ** 2 - Math.sin(19 * D2R) ** 2)) + V.par + cl1 * cl1 * ((1 + 8 * tw * tw) * V.ki + 0.005);
   const cd0 = CD(al) * k0 + (V.cdn - CD(90) * k0) * liscio84((al - 60) / 30), sb = al < 6 ? (V.fg + (0.2 * k0 - V.fg) * t) * (1 - al / 6) : 0;
-  let cl2 = CL(al) * lf * k0, cd2 = cd0; /* 1.3.65 (voce 93): fra lo stallo e 90 gradi la forza normale non scende sotto cdn per la forma della piastra (cnPiastra) */
+  let cl2 = CL(al) * lf * k0 * gb, cd2 = cd0; /* 1.3.65 (voce 93): fra lo stallo e 90 gradi la forza normale non scende sotto cdn per la forma della piastra (cnPiastra) */
   if (al > 20 && al <= 90){ const cn = cl2 * Math.cos(al * D2R) + cd2 * Math.sin(al * D2R), mn = V.cdn * cnPiastra(al); if (cn > 1e-9 && cn < mn){ cl2 *= mn / cn; cd2 *= mn / cn; } }
   const cl = cl1 * (1 - t) + cl2 * t, cd = cd1 * (1 - t) + cd2 * t + sb; if (al <= 24) return [cl, cd];
   const w = liscio84((al - 24) / 6), R = stallo219(al); /* la vela appiattita (fl) porta meno anche in stallo, come prima: di bolina del tutto, col vento largo no */
-  return [cl * (1 - w) + R[0] * (fl * (1 - t) + t) * w, cd * (1 - w) + R[1] * w]; }
+  return [cl * (1 - w) + R[0] * (fl * (1 - t) + gb * t) * w, cd * (1 - w) + R[1] * w]; }
 
 /* 1.4.86 (voce 222, docs/PROPOSTA-VOCE-222.md §24; dalla 1.4.87 anche nel Fiocco). spinta: quota del colpo di prima (GYBE_KICK), che con 12 nodi valeva 3-4 secondi di tutta la forza della vela. Dopo una strambata a vela aperta, per T secondi e in proporzione a quanto era aperto il boma (S.strT, S.strG: li scrive colpoBoma in js/gioco.js).
    acqua: altezza del boma sull'acqua diviso la sua lunghezza; cent: altezza in metri del peso sopra la deriva. Stime nostre, nessuna misurata */
@@ -192,7 +197,7 @@ function step(S, C, E, dt){
   const ch = Math.cos((S.heel || 0) * D2R);
   const q = 0.5 * BOAT.rho * BOAT.sailArea * aws * aws * ch; // la vela inclinata prende meno vento
   const lf = Math.max(0, Math.min(1, (A - BOAT.luffA0) / BOAT.luffW)); // vento apparente troppo stretto: la vela si sgonfia (angolo morto)
-  if (S.flat === undefined) S.flat = 1; const [cl84, cd84] = vela84(alpha, A, lf, S.flat, S.tw84 || 0); let L = q * cl84, Dg = q * cd84; if (C.fiocco){ const J = C.fiocco(S, C, A, aws, ch, lf, L, Dg); L += J.L; Dg += J.D; } /* 1.4.47: il fiocco della barca a due (js/fiocco.js); senza, niente cambia */ // vela che sbatte: più resistenza
+  if (S.flat === undefined) S.flat = 1; const [cl84, cd84] = vela84(alpha, A, lf, S.flat, S.tw84 || 0, tesaMax(S)); let L = q * cl84, Dg = q * cd84; if (C.fiocco){ const J = C.fiocco(S, C, A, aws, ch, lf, L, Dg); L += J.L; Dg += J.D; } /* 1.4.47: il fiocco della barca a due (js/fiocco.js); senza, niente cambia */ // vela che sbatte: più resistenza
   let push = null; // boma spinto (1b): forza e momento della vela a collo, nel riferimento della barca (x avanti, y a dritta)
   if (C.push){
     if (!S.pushSide) S.pushSide = S.boomSide;
@@ -239,8 +244,8 @@ function step(S, C, E, dt){
   const rmMax = BOAT.sailorMass * 9.81 * BOAT.hikeArm;
   if (S.tw84 === undefined) S.tw84 = 0; /* vela piatta e svergolata col timoniere al limite (Day 2.3-2.4): insieme fino a 0,6 e 0,186, poi svergola ancora fino a 1 */
   const pieno84 = Math.max(1, Math.abs(side) / Math.max(0.3, ch) / S.flat), av84 = rmMax + V84.k08 + forma84(V84.hT), tb84 = svergola84;
-  const f84 = Math.max(V84.flMin, Math.min(1, av84 / (pieno84 * (BOAT.zCE - zH84 * tb84(S.flat)))));
-  let t84 = f84 > V84.flMin + 1e-9 ? tb84(f84) : Math.max(V84.tw, Math.min(1, (BOAT.zCE - av84 / (V84.flMin * pieno84)) / zH84));
+  const flGiu = tesaMin(S), f84 = Math.max(flGiu, Math.min(tesaMax(S), av84 / (pieno84 * (BOAT.zCE - zH84 * tb84(S.flat)))));
+  let t84 = f84 > flGiu + 1e-9 ? tb84(f84) : Math.max(V84.tw, Math.min(1, (BOAT.zCE - av84 / (V84.flMin * pieno84)) / zH84));
   const k84 = Math.min(1, dt / V84.flTau); if (BOAT.riduci) t84 = BOAT.riduci(S, t84, k84, av84, Math.abs(side) / Math.max(0.3, ch) * (BOAT.zCE - zH84 * S.tw84)); /* 1.4.53: la barca a due riduce tutte le vele insieme */ S.flat += (f84 - S.flat) * k84; S.tw84 += (t84 - S.tw84) * k84;
   const hikeTarget = Math.max(0, Math.min(1, BOAT.fuori ? Math.max((mHeel - V84.k08) / rmMax, (S.heel - BOAT.fuori[0]) / (BOAT.fuori[1] - BOAT.fuori[0])) : (mHeel - V84.k08) / rmMax)); // punta a tenere la barca quasi piatta
   const orza = !!BOAT.passaPeso && A < BOAT.passaDa && S.u > BOAT.passaU && S.r * (awa >= 0 ? 1 : -1) > BOAT.passaR;

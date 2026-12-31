@@ -467,6 +467,7 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
       <p id="freeTim" hidden></p>
       <p id="freeTxt">Nessun obiettivo: prendi confidenza con la barca. Nelle impostazioni (pulsante ⚙ in alto) puoi cambiare direzione e forza del vento e le raffiche.</p>
       <label class="check" id="freePeso" hidden title="Il peso di tutti e due si sposta da solo: a te resta il fiocco."><input autocomplete="off" type="checkbox" id="pesoAuto"> Peso automatico</label>
+      <label class="check" id="freeBase" hidden title="La base è il bordo basso della randa, lungo il boma. Se togli la spunta la regoli tu: B la tende, N la lasca."><input autocomplete="off" type="checkbox" id="baseAuto" checked> Base della randa automatica</label>
     </section>
 
     <div class="hint" id="hint">—</div>
@@ -502,6 +503,10 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
       <section class="ctl" id="ctlJib" hidden>
         <label title="Il fiocco lo regola il prodiere. I gradi sono l'angolo fra il fiocco e l'asse della barca."><span data-b="Fiocco">Fiocco (lo regola il prodiere)</span><b id="vJib">—</b></label>
       </section>
+      <section class="ctl" id="ctlBase" hidden>
+        <label for="base" title="B tende, N lasca. Tesa: randa piatta, la barca sbanda meno. Lasca: randa grassa, spinge di più."><span data-b="Base">Base della randa (B, N)</span><b id="vBase">lasca</b></label>
+        <input autocomplete="off" id="base" type="range" min="0" max="100" value="0">
+      </section>
       <div id="ctlProd" hidden>
       <section class="ctl"><label for="jib" title="W cazza, S lasca. I gradi sono l'angolo fra il fiocco e l'asse della barca."><span data-b="Fiocco">Scotta del fiocco</span><b id="vJibP">—</b></label>
         <input autocomplete="off" id="jib" type="range" min="0" max="100" value="30"></section>
@@ -536,6 +541,7 @@ dialog#attest::backdrop{background:rgba(13,25,36,.5)}
 <script src="js/storie.js"></script>
 <script src="js/giornale.js"></script>
 <script src="js/prodiere.js"></script>
+<script src="js/tesabase.js"></script>
 <script src="js/disegno.js"></script>
 <script src="js/registratore.js"></script>
 <script src="js/moviola.js"></script>

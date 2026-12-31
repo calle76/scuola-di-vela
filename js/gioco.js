@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.5.10"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.5.11"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -858,9 +858,10 @@
     setShifts("osc"); // i salti di vento della barca dell'1b (1.0.28)
     setGusts(freeEnv.gusts);
     if (prod) prodParti();
+    baseParti(); /* 1.5.11 */
     setControls([], !prod, !prod); setHud(3); $("hint").hidden = !opt.hint;
   }
-  $("wDir").onchange = e => { freeEnv.twd = +e.target.value; env.twd = freeEnv.twd; setGusts(gustLevel); if (prodOn()) prodRiparti(); };
+  $("wDir").onchange = e => { freeEnv.twd = +e.target.value; env.twd = freeEnv.twd; setGusts(gustLevel); if (prodOn()){ S.prod.fase = 0; S.prod.dritta = false; prodRiparti(); } }; /* 1.5.11: le boe si spostano, il giro ricomincia dall'arrivo */
   $("wSpd").onchange = e => { freeEnv.tws = +e.target.value; env.tws = freeEnv.tws / KN; };
   $("gustSel").onchange = e => { freeEnv.gusts = +e.target.value; setGusts(freeEnv.gusts); };
 
@@ -892,6 +893,7 @@
     if (k === "z"){ if (!sesTyping()) keys.add("z"); return; } // 1.0.26: spingi il boma, tenuto premuto
     if (prodOn() && (k === "e" || k === "c")){ if (k === "e" && !sesTyping() && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) prodE(); return; } /* 1.5.10: da prodiere */
     if (S && S.fiocco && k === "e"){ if (!sesTyping() && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) chiamaStrambata(); return; } /* 1.5.7 (voce 228): chiama la strambata. Fino alla 1.5.6 E e D regolavano il fiocco; D resta libero per il gennaker */
+    if (baseOn() && (k === "b" || k === "n")){ if (!sesTyping() && !e.ctrlKey && !e.metaKey && !e.altKey) keys.add(k); return; } /* 1.5.11 (voce 202): tende e lasca la base della randa */
     if (S && S.fiocco && k === "c"){ if (!sesTyping() && !e.ctrlKey && !e.metaKey) keys.add("c"); return; } /* 1.4.52: fiocco a collo, tenuto premuto */
     if (S && S.fiocco && k === "f"){ if (!sesTyping() && (S.chiama || S.prod && S.prod.man && S.prod.man.tipo === "strambata")) toast(S.prod ? "State per strambare: la farfalla dopo" : "Il prodiere si prepara a strambare: la farfalla dopo"); else if (!sesTyping()){ S.farfalla = !S.farfalla; toast(S.farfalla ? "Farfalla: il fiocco va dall'altro lato oltre 150 gradi di vento apparente" : "Fiocco dallo stesso lato della randa"); } return; }
     if ((k === "p" || k === "g") && mode === "race" && R && R.prot){ if (!sesTyping() && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) protTasto(k); return; } /* 1.4.89 (voce 223): protesta o accetta la penalita' */
@@ -912,6 +914,7 @@
   $("tiller").addEventListener("input", e => { tillerAim = e.target.value / 100; dragTiller = true; });
   ["pointerup","change","touchend"].forEach(ev => $("tiller").addEventListener(ev, () => dragTiller = false));
   $("peso").addEventListener("input", e => { if (prodOn()) prodPeso(e.target.value / 100); }); $("jib").addEventListener("input", e => { if (prodOn()) ctl.jib = e.target.value / 100; }); $("pesoAuto").onchange = e => { prodAiuto = e.target.checked; if (prodOn()) prodPeso(S.prod.p); };
+  $("base").addEventListener("input", e => { if (baseOn()) S.base = e.target.value / 100; }); $("baseAuto").onchange = e => baseCambia(e.target.checked); /* 1.5.11 */
   $("sheet").addEventListener("input", e => { autoSheetSpegni(); ctl.sheet = e.target.value / 100; });
   function seg(id, key){
     $(id).addEventListener("click", e => {
@@ -976,6 +979,7 @@
     if (autoSheetAttiva() && allowSheet && (keys.has("ArrowUp") || keys.has("ArrowDown"))) autoSheetSpegni(); // i tasti della scotta tolgono l'automatismo
     if ((allowSheet || allowSem.includes("cazza")) && keys.has("ArrowUp") || semHeld.has("cazza")) ctl.sheet = Math.max(0, ctl.sheet - 0.27 * dt);
     if ((allowSheet || allowSem.includes("lasca")) && keys.has("ArrowDown") || semHeld.has("lasca")) ctl.sheet = Math.min(1, ctl.sheet + 0.27 * dt);
+    basePasso(dt); /* 1.5.11 */
     if (S.fiocco){ /* 1.5.7: il fiocco lo regola il prodiere (Ale, 30 dic: «o si e' randiere o prodiere»). S.fioccoAuto falso solo nei collaudi */
       if (S.fioccoAuto && info) ctl.jib = fioccoAuto(Math.abs(info.awa), S);
       ctl.collo = keys.has("c") && !S.capsized; /* 1.4.52 */

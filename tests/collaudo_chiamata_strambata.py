@@ -87,7 +87,7 @@ async def main():
             chk(D["e"][0] == D["d"][0] == 0.5 and D["e"][1] == D["d"][1] and (not fio or D["e"][2] is True and D["d"][2] is True) and (fio or D["e"][6] == 0), f"K4 {n}: E e D non toccano le vele {D['e'][:3]} {D['d'][:3]}")
         g = await apri(); await g.keyboard.press("e"); L = []
         for n in (1, 120, 700):
-            await g.evaluate("n => { passo(170, n, 0.3); panel(); }", n); L.append(await g.evaluate("(p => [p.scrollHeight - p.clientHeight, document.getElementById('vJib').textContent, document.getElementById('ctlJib').hidden, !!document.getElementById('jib')])(document.querySelector('.panel'))"))
+            await g.evaluate("n => { passo(170, n, 0.3); panel(); }", n); L.append(await g.evaluate("(p => [p.scrollHeight - p.clientHeight, document.getElementById('vJib').textContent, document.getElementById('ctlJib').hidden, (e => !!e && !!e.offsetParent)(document.getElementById('jib'))])(document.querySelector('.panel'))"))
         await g.evaluate("S.chiama = null; S.fiLato = -S.boomSide; panel()"); L.append(await g.evaluate("(p => [p.scrollHeight - p.clientHeight, document.getElementById('vJib').textContent, false, false])(document.querySelector('.panel'))")); await g.evaluate("S.capsized = true; panel()"); L.append(await g.evaluate("(p => [p.scrollHeight - p.clientHeight, '', false, false])(document.querySelector('.panel'))")); chk(all(x[0] <= 0 and not x[2] and not x[3] for x in L) and L[0][1], f"K5 pannello: {L}"); await g.close()
         chk(not errs, f"K5 errori di pagina: {errs[:3]}"); await b.close()
     print("ESITO:", "OK" if not ko else f"FALLITO ({len(ko)})"); sys.exit(1 if ko else 0)

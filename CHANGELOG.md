@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.11 — La base della randa in mano tua, e il timoniere gira le boe (31 dicembre 2026)
+
+Voce 202, `docs/PROPOSTA-VOCE-202.md` (via di Ale: «ok procedi»). **Solo sul Fiocco, in navigazione libera e solo nella versione di prova.** File nuovo: `js/tesabase.js`.
+
+- **«Base della randa automatica»**, accesa all'inizio: la barca è quella di prima, identica. Se togli la spunta la regoli tu: **B la tende, N la lasca**. Nel pannello compare la sua barra, e la pancia in basso della randa cambia.
+- **Quando:** lasca con poco vento, più tesa quando la barca sbanda, di nuovo lasca quando poggi. I consigli dicono quando.
+- **Quanto conta è un'ipotesi nostra:** nessuna fonte trovata misura queste forze. Il cunningham resta automatico.
+- **Corretto, da prodiere: il timoniere non girava le boe** (Ale: «non le gira ma ci passa sotto»). Gli bastava arrivare a 16 metri e puntava alla successiva: nella 1.5.10, 0 boe girate su 150. Il collaudo di allora contava le boe con la stessa regola sbagliata e non lo vedeva. Adesso le lascia a sinistra, 90 su 90, e non ci passa mai a meno di 6 metri.
+- **Non risolto:** a 10 nodi, chi fa il prodiere seguendo solo i consigli scuffia in 9 giri su 60; nella 1.5.10 erano 7, e non era stato detto (voce 233).
+- **Quattro collaudi aggiornati** al pannello e ai testi della 1.5.7 e della 1.5.10: erano rossi loro, non il gioco.
+
 ## 1.5.10 — Fare il prodiere, in navigazione libera (31 dicembre 2026)
 
 Voce 229, pezzo 1, `docs/PROPOSTA-VOCE-229.md` (via di Ale: «Ok»). **Solo sul Fiocco e solo nella versione di prova.** File nuovo: `js/prodiere.js`.

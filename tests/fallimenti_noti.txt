@@ -92,3 +92,11 @@ C1: NO
 ~~ collaudo_suoni_stereo.py (suoni stereo e nuovi, voce 181) | tutti | N1: costo del passo con l'orologio (+6% sul PC, +7% Chromium e +17% Firefox su GitHub, dove l'orologio va a scatti di 0,017 ms); M3: serie di onde 8,8-9,7 dB contro la fascia 3-8, ma il mare di prima da solo misura già 8,0-8,5 (1.4.35, PROPOSTA-VOCE-181.md, detto nel CHANGELOG)
 N1 passo mediano
 M3 serie di onde
+
+== collaudo_prodiere.py T4 T5 T9 (il prodiere coi robot, voce 229, 1.5.10) | tutti | T9: chi segue solo i consigli del prodiere scuffia in 9 giri su 60 a 10 nodi (31 dic 2026, 1.5.11); nella 1.5.10 erano già 7 su 60, ma nei primi 20 semi 1 al più. Voce 233: i consigli si rifanno con la manovra nuova
+NO   T9 10 nodi, robot che segue solo i consigli: giri con scuffia 2 su 20, scuffie 2, finiti 20
+ESITO: FALLITO (1)
+
+== collaudo_colonna_stretta.py (la colonna di destra stretta, voce 198, 1.4.91) | chromium | P5: in un contatto su 42 la riga corta dice «colpa di Serafini» e la colpa registrata è del giocatore; c'era già nella 1.5.10 (31 dic 2026), causa non trovata. Voce 232
+FALLITO P5 contatti del giocatore 42, sbagliati 1, due contatti insieme 2: ['Contatto: colpa di Barbieri', 'Contatto: colpa di Bortolin 2', 'Contatto: colpa di Gallo', 'Contatto: colpa di Lunardi 2'] []
+ESITO: NO

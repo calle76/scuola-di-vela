@@ -36,6 +36,7 @@
       const jg = S.jibAng === undefined ? "" : Math.round(S.jibAng) + "°", js = S.farfallaOn ? "a farfalla" : S.fiLato ? "rimasto di là" : S.collo && !S.capsized ? "a collo" : "";
       doppio("vJib", js || jg, js.replace("a f", "f").replace("rimasto ", "") || jg); }
     prodPannello(); /* 1.5.10 */
+    basePannello(); /* 1.5.11 */
     /* lezione 6, «La scuffia»: niente raddrizzamento finché non si passa al passo dopo. 1.3.39 (Ale, 22 nov: scuffia sulla linea d'arrivo, il riquadro restava sopra il resoconto): a regata finita per il giocatore non serve */
     const noRight = !!(st && st.noRight) || !!(mode === "race" && R && R.boats[0] && (R.boats[0].fin !== null || R.boats[0].dnf));
     $("rightBtn").hidden = !S.capsized || S.righting > 0 || noRight;
@@ -93,6 +94,7 @@
     else if (S.indietro === 3 && I.twa >= IRONS_A - 3){ back = true; cls = ""; msg = "Ora vai avanti piano: barra al centro, cazza e lascia prendere velocità."; }
     else if (gustLevel && ahead.tws > local.tws * 1.2){ cls = ""; msg = "Raffica in arrivo: sfruttala per accelerare. " + (I.twa < 75 ? "Se sbandi troppo, lasca o orza un poco." : I.twa < 135 ? "Se sbandi troppo, poggia e lasca un poco." : "Se poggi troppo rischi la strambata."); } // cls vuoto: colore normale del testo, non è un allarme
     if (prodOn() && !S.capsized) [cls, msg] = prodConsiglio(ahead); /* 1.5.10 */
+    if (cls !== "bad" && baseOn() && !(S.pushing || S.indietro || S.collo || S.fiLato || gustLevel && ahead.tws > local.tws * 1.2 || I.alpha > FILETTI.via && I.sheet <= 0.99)){ const c = baseConsiglio(); if (c) [cls, msg] = c; } /* 1.5.11: prima quello che e' piu' urgente, poi la base */
     if (mode === "lesson" && st.course && !S.capsized){
       const off = norm180(S.h - S.course);
       cls = Math.abs(off) < 6 ? "good" : "bad";
@@ -709,7 +711,7 @@
     const mx = tx / 2 + nx * camber * 2 + hs * 0.5, my = (mastY + ty) / 2 + ny * camber * 2;
     // contorno della randa: base sul boma, balumina dalla fine del boma alla penna, penna in testa d'albero (dove finisce l'albero disegnato)
     const hx = lee * sinH * 5.5, hY = mastY + hy; // testa d'albero, sottovento quando la barca sbanda (e avanti e indietro col beccheggio)
-    const fx = ex / 2 + nx * camber * 0.5, fy = (mastY + ey) / 2 + ny * camber * 0.5; // base appena gonfia
+    const gf = S.base === undefined ? 0.5 : 1.5 - 1.4 * S.base, fx = ex / 2 + nx * camber * gf, fy = (mastY + ey) / 2 + ny * camber * gf; // base appena gonfia; 1.5.11: lasca fa la pancia, tesa e' quasi dritta (a occhio)
     const bulge = camber * 1.6 + twist; // ponytail: gonfiore della balumina a occhio, nessuna fonte
     const lx = (ex + hx) / 2 + nx * bulge, ly = (ey + hY) / 2 + ny * bulge;
     const sg = ctx.createLinearGradient(0, mastY, ex + nx, ey + ny); sg.addColorStop(0, colors["sail-shade"]); sg.addColorStop(0.55, S.sailColor || colors.sail); sg.addColorStop(1, colors["sail-shade"]);

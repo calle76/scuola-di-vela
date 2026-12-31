@@ -10,12 +10,12 @@ import asyncio, os, re, pathlib, subprocess, sys, tempfile
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]; PARTI = ("P1", "P2", "P3", "P4", "P5", "P6"); SOLO = [a for a in sys.argv[1:] if a in PARTI] or list(PARTI)
 import collaudo_protesta as C
-BR, RIF = os.environ.get("BROWSER", "chromium"), os.environ.get("RIF", "v1.4.90"); FOTO = os.environ.get("FOTO"); fail, fatti = [], 0
+BR, RIF = os.environ.get("BROWSER", "chromium"), os.environ.get("RIF", "v1.5.10"); FOTO = os.environ.get("FOTO"); fail, fatti = [], 0
 def chk(ok, t):
     global fatti; fatti += 1; print(("ok      " if ok else "FALLITO ") + t, flush=True); ok or fail.append(t)
 MIS = """() => { const p = document.querySelector('.panel'), d = document.documentElement, r = p.getBoundingClientRect(); const fuori = [...p.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return q.width > 0 && getComputedStyle(e).visibility !== 'hidden' && (q.right > r.right + 0.5 || q.left < r.left - 0.5); }).map(e => e.id || e.tagName + ' ' + e.textContent.slice(0, 20));
   const tagl = [...p.querySelectorAll('#cls li b, #cls li, button, #instr b, .ctl b')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.slice(0, 30));
-  const cop = [...p.querySelectorAll('.ctl')].filter(e => e.offsetParent && (() => { const i = e.querySelector('input').getBoundingClientRect(), b = e.querySelector('b'), g = document.createRange(); g.selectNodeContents(b); return g.getBoundingClientRect().left < i.right; })()).map(e => e.id);
+  const cop = [...p.querySelectorAll('.ctl')].filter(e => e.offsetParent && e.querySelector('input') && (() => { const i = e.querySelector('input').getBoundingClientRect(), b = e.querySelector('b'), g = document.createRange(); g.selectNodeContents(b); return g.getBoundingClientRect().left < i.right; })()).map(e => e.id);
   return { ecc: p.scrollHeight - p.clientHeight, pag: d.scrollHeight - innerHeight, largo: Math.round(r.width), mare: Math.round(document.getElementById('c').getBoundingClientRect().width), W: Math.round(W), fuori, tagl, cop, resti: [...p.querySelectorAll(".ends, .keys")].filter(e => e.offsetParent).length, righe: document.querySelectorAll('#cls li').length }; }"""
 PEGGIO = """([n, prot]) => { opt.allInstr = true; setHud(3); const me = R.boats[0], LUN = ['Ferraresi', 'Pellegrini', 'Santacroce', 'Bartolomei', 'Quattrocchi'];
   R.boats.forEach((b, i) => { if (!b.me && b.name.includes(' ')) b.name = 'Giorgio ' + LUN[i % 5] + (i > 5 ? ' 2' : ''); b.pp = i % 3; b.ocs = false; });
@@ -39,7 +39,7 @@ async def main():
                             await pg.evaluate("js => { const me = R.boats[0], D = R.boats[1]; R.giri = true; new Function('me', 'D', js)(me, D); racePanel(); }", js); q = await pg.evaluate(MIS); q["e"] = []; q["frase"] = await pg.evaluate("document.getElementById('rCorta').textContent"); pene.append((fio, n, q))
                     if FOTO: await pg.screenshot(path=f"{FOTO}/{'f' if fio else 'd'}{n}-peggio.png")
                     await ctx.close()
-            male = [x for x in ris if x[2]["ecc"] > 0 or x[2]["pag"] > 0 or x[2]["fuori"] or x[2]["tagl"] or x[2]["cop"] or x[2]["resti"] != int(x[0]) or x[2]["largo"] != 260 or x[2]["mare"] != 1100 or x[2]["W"] != 1100 or x[2]["righe"] != min(max(x[1], 6 if x[0] else 0), 10) or x[2]["e"]]
+            male = [x for x in ris if x[2]["ecc"] > 0 or x[2]["pag"] > 0 or x[2]["fuori"] or x[2]["tagl"] or x[2]["cop"] or x[2]["resti"] or x[2]["largo"] != 260 or x[2]["mare"] != 1100 or x[2]["W"] != 1100 or x[2]["righe"] != min(max(x[1], 6 if x[0] else 0), 10) or x[2]["e"]]
             chk(len(ris) == 8 and not male, f"P1 regata, 8 casi peggiori: colonna 260, mare 1100, righe {[x[2]['righe'] for x in ris]}, eccessi {[x[2]['ecc'] for x in ris]}; male {male[:3]}")
             male = [x for x in pene if x[2]["ecc"] > 0 or x[2]["fuori"] or x[2]["tagl"]]; chk(len(pene) == 16 and not male, f"P1 frasi delle penalita', {len(pene)} casi: {sorted({x[2]['frase'] for x in pene})}, eccesso massimo {max(x[2]['ecc'] for x in pene)}; male {male[:2]}")
         if "P2" in SOLO:
@@ -82,13 +82,16 @@ async def main():
             ug = sum(x[0][0] == x[1][0] for x in q); div = sum(q[i][1][0] != q[i - 1][1][0] for i in range(1, 6)); t = f"P4 regate uguali alla {RIF}: {ug} su 6; metro {div} su 5; errori {[x[1][1][:1] for x in q if x[1][1]]}"
             chk(ug == 6 and div == 5 and not any(x[1][1] for x in q), t)
         if "P5" in SOLO:
-            tot = male = 0; fr = set(); er = []
+            tot = male = doppi = 0; fr = set(); er = []
             for i in range(6):
                 ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [i % 2 == 1, 24, False, 7600 + i, False, "oggi"])
-                r = await pg.evaluate("""() => { const me = R.boats[0], o = [], S = {}; let k = 0; while (me.fin === null && !me.dnf && k++ < 60 * 420){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); for (const q in R.contColpa) if (/^0-/.test(q) && S[q] !== R.contacts[q]){ S[q] = R.contacts[q]; const T0 = R.t; while (R.esameFino && R.t < T0 + 6 && R.lastRule.includes("la giuria rivede")){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } racePanel(); const g = R.contColpa[q].g || R.contColpa[q]; o.push([document.getElementById('rCorta').textContent, !!g.me, g.name, R.penList[R.penList.length - 1] || '', R.lastRule]); } } return o; }"""); er += e; await ctx.close()
-                for corta, mio, nome, pen, intera in r:
-                    tot += 1; fr.add(corta); att = "Contatto: colpa " + ("tua" if mio else "di " + (nome.split(" ")[-1] if not nome.endswith(" 2") else " ".join(nome.split(" ")[-2:]))); male += not (corta == att and "regola" in pen and len(corta) < 45 < len(pen))
-            chk(tot >= 5 and not male and not er, f"P5 contatti del giocatore {tot}, sbagliati {male}: {sorted(fr)[:4]} {er[:1]}")
+                r = await pg.evaluate("""() => { const me = R.boats[0], o = [], S = {}; let k = 0; while (me.fin === null && !me.dnf && k++ < 60 * 420){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); for (const q in R.contColpa) if (/^0-/.test(q) && S[q] !== R.contacts[q]){ S[q] = R.contacts[q]; const T0 = R.t; while (R.esameFino && R.t < T0 + 6 && R.lastRule.includes("la giuria rivede")){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } racePanel(); const g = R.contColpa[q].g || R.contColpa[q]; o.push([document.getElementById('rCorta').textContent, !!g.me, g.name, R.penList[R.penList.length - 1] || '', R.lastRule, Object.keys(R.contColpa).filter(z => z !== q && /^0-/.test(z) && R.contacts[z] !== undefined && Math.abs(R.contacts[z] - S[q]) < 7).map(z => { const y = R.contColpa[z].g || R.contColpa[z]; return [!!y.me, y.name]; })]); } } return o; }"""); er += e; await ctx.close()
+                for corta, mio, nome, pen, intera, vicini in r:
+                    # con due contatti del giocatore entro 7 s il riquadro parla dell'altro: vale la sua colpa, e si conta quante volte
+                    dice = lambda mio, nome: "Contatto: colpa " + ("tua" if mio else "di " + (" ".join(nome.split(" ")[-2:]) if nome.endswith(" 2") else nome.split(" ")[-1]))
+                    tot += 1; fr.add(corta); att = dice(mio, nome); due = corta != att and corta in [dice(*v) for v in vicini]; doppi += due
+                    sb = not ((corta == att or due) and "regola" in pen and len(corta) < 45 < len(pen)); male += sb; sb and print("     P5", i, [corta, att, vicini, pen, intera])
+            chk(tot >= 5 and not male and doppi <= 0.1 * tot and not er, f"P5 contatti del giocatore {tot}, sbagliati {male}, due contatti insieme {doppi}: {sorted(fr)[:4]} {er[:1]}")
         await b.close()
     print(f"controlli {fatti}, falliti {len(fail)}"); print("ESITO:", "OK" if fatti and not fail else "NO"); sys.exit(1 if fail or not fatti else 0)
 PENE = {"due giri": "R.need = 2; R.done = 0; giriMsg();", "un giro": "R.need = 2; R.done = 1; giriMsg();", "contatto con giri": "R.lastRule = 'Contatto con X: tu eri'; contattoCorto(me);", "contatto fra altre due": "R.lastRule = 'Contatto fra X e Y: tu eri'; contattoCorto(me, 'Contatto fra altre due');"}

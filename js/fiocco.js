@@ -32,7 +32,7 @@
       /* 1.4.53 (F2.0): equipaggio al limite e randa gia' piatta (0,6): non si svergola oltre quanto svergola la randa piatta, si riducono insieme tutte le forze delle due vele,
          come F4 (power-down) e ORC (area). S.pot = quota di forza rimasta; stesso ritardo dell'appiattimento. Quando la randa non e' piu' piatta la forza torna piena poco a poco (costante di 10 s: 0,15, ipotesi nostra):
          senza, dopo una raffica la barca restava piu' lenta (revisione); togliendola di colpo, la riduzione ripartiva tardi e si scuffiava in virata (6 su 144) */
-      riduci: (S, t, k, limite, momento) => { const piatta = S.flat < V84.flMin + 0.02, p = piatta || S.pot < 1 ? Math.min(1, S.pot * limite / Math.max(1, momento)) : 1;
+      riduci: (S, t, k, limite, momento) => { const piatta = S.flat < tesaMin(S) + 0.02, p = piatta || S.pot < 1 ? Math.max(S.base === undefined ? 0 : 1 - 0.6 * S.base, Math.min(1, S.pot * limite / Math.max(1, momento))) : 1; /* 1.5.11 (voce 202): con la base in mano al giocatore le vele si riducono da sole solo per quanto e' tesa, al piu' del 60%; il resto e' sbandamento */
         S.pot = Math.min(1, S.pot + (p - S.pot) * k + (piatta ? 0 : (1 - S.pot) * k * 0.15)); return Math.min(t, V84.tw); },
       hullF: u => { const a = Math.abs(u), V = FIOCCO.V, D = FIOCCO.D, n = V.length - 1;
         const k = a >= V[n] ? D[n] + FIOCCO.DV * (a - V[n]) : (() => { let i = 1; while (V[i] < a) i++; return D[i - 1] + (D[i] - D[i - 1]) * (a - V[i - 1]) / (V[i] - V[i - 1]); })();
@@ -82,7 +82,8 @@
   function forzeFiocco(S, C, A, aws, ch, lf, Lr, Dr){ if (S.pot === undefined) S.pot = 1;
     const J = forzaFiocco(S, C, A, aws, ch, lf), L = Lr + J.L, D = Dr + J.D, a = A * D2R, Z = FIOCCO.Z, qs = 0.5 * BOAT.rho * aws * aws * ch * FIOCCO.K.S;
     const y = S.colloLato && S.colloLato === -S.boomSide ? 0 : fiInterp(A, Z.A, Z.Y) * Math.max(0, Math.min(1, (L * Math.sin(a) - D * Math.cos(a)) / Math.max(1e-9, qs * fiInterp(A, Z.A, Z.X)))) * qs;
-    return { L: (L + y * Math.cos(a)) * S.pot - Lr, D: (D + y * Math.sin(a)) * S.pot - Dr }; }
+    const D1 = S.base === undefined ? 0 : TESA.frena * Math.max(0, Math.abs(S.heel) - TESA.da) * D2R * (1 - S.base) * qs; /* 1.5.11: randa grassa e barca sbandata */
+    return { L: (L + y * Math.cos(a)) * S.pot - Lr, D: (D + y * Math.sin(a)) * S.pot + D1 - Dr }; }
   function forzaFiocco(S, C, A, aws, ch, lf){
     const nc = S.colloLato && S.colloLato === -S.boomSide ? Math.max(0, Math.min(1, (90 - A) / 30)) : 0; S.collo = nc >= 0.5; S.colloN = 0; /* a collo: tenuto dal lato sopravento */
     const J = fioccoNormale(S, C, A, aws, ch, lf); if (!nc) return J;
