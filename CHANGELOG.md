@@ -6,6 +6,18 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.8 — Se non chiami, il fiocco resta di là (31 dicembre 2026)
+
+Voce 228, `docs/PROPOSTA-VOCE-228.md` §6-10. **Solo sul Fiocco, nella versione di prova.** Chiamando con E la barca è identica alla 1.5.7; rivali e Deriva pure.
+
+- **Strambata senza chiamare:** il boma passa lo stesso, ma il fiocco resta dal lato vecchio e non spinge finché non premi E («Passa il fiocco!», a ogni andatura). Non torna a posto da solo (idea di Ale: con un ritardo a tempo la manovra la finiva il gioco). Il pannello lo ricorda. Se orzi, il fiocco è a collo e frena. Se torni indietro o vieni da una farfalla, è già dal lato giusto.
+- **Quanto costa, a 10 nodi di vento:** in poppa piena niente; a 150° 5% di velocità e 0,4 m dopo 2 secondi, 8% e 1,1 m dopo 5; a 120° 9% e 0,8 m, 12% e 1,9 m.
+- **Fuori fascia:** a 6 nodi e 120° costa più del conto, 7,5% contro 5,7% (+32%) e 0,72 m contro 0,53 (+36%), limite ±30%. Lì il vento apparente è a 76°, e sotto i 90 il fiocco di là frena, cosa che il conto non aveva.
+- **Il fiocco coperto dalla randa si affloscia** e si rigonfia quando riprende vento. Solo disegno: la spinta era già zero.
+- **Trovati prima di uscire (revisore):** tornando indietro il fiocco saltava dal lato sbagliato; nella moviola seguiva il vento di fine regata; chiamare presto da farfalla era peggio che non chiamare; il prodiere si spostava di colpo; il collaudo non vedeva due rotture su sei.
+- **Corretto un collaudo** (`collaudo_filetti_fiocco.py`): girava la barca di colpo da un lato all'altro, e a volte contava come una strambata senza chiamare.
+- **Semplificazioni dichiarate:** quanto si perde non ha una fonte; il fiocco rimasto di là in poppa piena somiglia a una farfalla ma non spinge; non è contato l'aiuto che dà contro la straorza con vento forte (F271).
+
 ## 1.5.7 — «Pronti all'abbattuta?» (30 dicembre 2026)
 
 Voce 228, `docs/PROPOSTA-VOCE-228.md` §2 (Ale: «Ok metti chiamata della strambata. Togli comandi fiocco»). **Solo sul Fiocco, nella versione di prova.**

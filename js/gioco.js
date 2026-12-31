@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.5.7"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.5.8"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -418,7 +418,7 @@
       : "Un simulatore per imparare a governare una deriva. Segui l'ordine numerato" + (LV === null ? " della Scuola" : "") + ", oppure apri qualsiasi voce.";
     const tiles = LV === "fiocco" ? `<div class="tiles">
         <section class="tile"><div><div class="part-head"><h2>Fiocco</h2><span>in prova</span></div><div class="items"><button class="item wide free" id="goFreeF"><span class="num">⛵</span><span class="title">Naviga con randa e fiocco</span><span></span><span class="desc">La barca a due, con le tre boe della navigazione libera.</span></button><button class="item wide" id="goAllF"><span class="num">⚑</span><span class="title">Regata contro i rivali</span><span></span><span class="desc">Da 6 a 24 barche a due: scegli quante, percorso, vento e rivali.</span></button></div>
-          <p class="liv-nota">Tu timoni e regoli la randa (<kbd>↑</kbd> <kbd>↓</kbd> o <kbd>W</kbd> <kbd>S</kbd>), il prodiere regola il fiocco. <kbd>E</kbd> in poppa chiama la strambata: aspetta «Pronti!», poi cazza e poggia. Se non chiami, il prodiere passa in ritardo e la barca sbanda di più. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi. <kbd>C</kbd> tenuto premuto mette il fiocco a collo: se resti fermo con la prua nel vento ti fa uscire. In virata aiuta appena. Lascialo quando la prua è fuori dal vento, se no ti frena.</p></div></section>
+          <p class="liv-nota">Tu timoni e regoli la randa (<kbd>↑</kbd> <kbd>↓</kbd> o <kbd>W</kbd> <kbd>S</kbd>), il prodiere regola il fiocco. <kbd>E</kbd> in poppa chiama la strambata: aspetta «Pronti!», poi cazza e poggia. Se non chiami, il fiocco resta dall'altro lato e non spinge finché non premi ancora <kbd>E</kbd>. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi. <kbd>C</kbd> tenuto premuto mette il fiocco a collo: se resti fermo con la prua nel vento ti fa uscire. In virata aiuta appena. Lascialo quando la prua è fuori dal vento, se no ti frena.</p></div></section>
         <section class="tile"><div><div class="part-head"><h2>Cosa c'è</h2></div><p class="liv-nota">Una barca di 4,7 m per due, randa di 9,1 m² e fiocco di 3,6 m², col prodiere al trapezio quando serve. I filetti stanno sul fiocco, vicino alla prua, e in fondo alla randa (quello viola): se sparisce, la randa è troppo cazzata. I numeri vengono dalle misure di un 470 (galleria del vento, vasca e virate in mare). Lezioni e carriera arriveranno dopo.</p></div></section>
       </div>` : LV === "deriva" ? `<div class="tiles">
         <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
@@ -852,7 +852,7 @@
     env.twd = freeEnv.twd; env.tws = freeEnv.tws / KN;
     curMarks = [{ x: 0, y: -160, label: "Boa 1" }, { x: 110, y: -40, label: "Boa 2" }, { x: -110, y: -40, label: "Boa 3" }];
     freshState(0, 30, norm360(env.twd + 90), 0.3);
-    if (fio){ S.fiocco = true; S.farfalla = false; ctl.jib = 0.3; S.fioccoAuto = true; toast("Il fiocco lo regola il prodiere. In poppa: E chiama la strambata, F farfalla. C fiocco a collo se resti nel vento", 6); }
+    if (fio){ S.fiocco = true; S.farfalla = false; S.fiLato = 0; ctl.jib = 0.3; S.fioccoAuto = true; toast("Il fiocco lo regola il prodiere. In poppa: E chiama la strambata, F farfalla. C fiocco a collo se resti nel vento", 6); }
     else delete ctl.jib;
     setShifts("osc"); // i salti di vento della barca dell'1b (1.0.28)
     setGusts(freeEnv.gusts);
@@ -994,15 +994,16 @@
     /* 1.3.68 (voce 86, docs/PROPOSTA-STRAPOGGIO-86.md): la strambata si conta quando passa il boma, non quando cambia di segno il vento vero: in strapoggio
        (fino a BOOM_ISTERESI gradi di vento apparente oltre la poppa) il boma resta dal suo lato e non c'è strambata. Prima, a 1 grado oltre la poppa, strambata (violenta con la vela aperta) */
     const passaBoma = S.prevBoom !== undefined && S.boomSide !== S.prevBoom && A >= 90; S.prevBoom = S.boomSide;
+    const giaGiusto = !!S.fiLato && S.fiLato === S.boomSide; if (giaGiusto) S.fiLato = 0; /* 1.5.8 (voce 228 §9): virando o strambando indietro il fiocco rimasto di la' si trova dal lato giusto */
     if (A >= 90 && !passaBoma){ if (A <= 179 && A >= 1) S.prevSide = side; return; }
     if (!passaBoma && (side === S.prevSide || A < 1 || A > 179)) return;
-    const mure = (passaBoma ? -S.boomSide : side) > 0 ? "mure a dritta" : "mure a sinistra", voce = S.fiocco && !S.chiamaSempre, tardi = passaBoma ? chiamaBoma() : ""; /* 1.5.7 (voce 228) */
+    const mure = (passaBoma ? -S.boomSide : side) > 0 ? "mure a dritta" : "mure a sinistra", voce = S.fiocco && !S.chiamaSempre, tardi = passaBoma ? chiamaBoma(giaGiusto) : ""; /* 1.5.7 (voce 228) */
     if (!passaBoma){ S.tacks++; S.boomRate = 3; toast("Virata: ora " + mure); }
     else {
       const sheetMax = BOAT.minBoom + ctl.sheet * (BOAT.maxBoom - BOAT.minBoom);
       if (sheetMax > 45 && colpoBoma(S, info.aws, sheetMax, 0.85 + Math.random() * 0.4) >= 0.25){ S.gybesV++; regAdd("gybesV"); // colpo del boma in gradi/s (il motore usa radianti/s); più vento, colpo più forte
-        S.shake = 0.5; S.boomRate = 22; toast(tardi ? "Strambata violenta! E il prodiere non era pronto" : "Strambata violenta!"); }
-      else { S.gybesC++; S.boomRate = 8; toast(!voce ? "Strambata: ora " + mure : (tardi || "«Abbatto!»") + (tardi ? ". Ora " : " Ora ") + mure); }
+        S.shake = 0.5; S.boomRate = 22; toast(!tardi ? "Strambata violenta!" : S.fiLato ? "Strambata violenta! Il fiocco è rimasto di là: premi E" : "Strambata violenta! E il prodiere non era pronto", tardi ? 4 : 2.6); }
+      else { S.gybesC++; S.boomRate = 8; if (S.fiLato) toast(tardi, 5); else toast(!voce ? "Strambata: ora " + mure : (tardi || "«Abbatto!»") + (tardi ? ". Ora " : " Ora ") + mure); }
     }
     S.prevSide = side;
   }
@@ -1040,7 +1041,7 @@
       backCheck(dt);
       if (scuffiaOra(S)){
         S.capCause = S.gybeAt !== undefined && simTime - S.gybeAt < 4 ? "gybe" : "heel";
-        S.capsized = true; S.hikeP = undefined; S.ritT = 0; S.capAt = simTime; S.indietro = 0; S.capsizes++; regAdd("capsizes"); S.capSide = (S.heel > 0 ? 1 : -1) * (S.latoV || S.boomSide); S.u = 0; S.vl = 0; S.r = 0; S.heel = 90 * Math.sign(S.heel); S.heelRate = 0;
+        S.capsized = true; if (S.fiLato) S.fiLato = S.colloLato = 0; S.hikeP = undefined; S.ritT = 0; S.capAt = simTime; S.indietro = 0; S.capsizes++; regAdd("capsizes"); S.capSide = (S.heel > 0 ? 1 : -1) * (S.latoV || S.boomSide); S.u = 0; S.vl = 0; S.r = 0; S.heel = 90 * Math.sign(S.heel); S.heelRate = 0;
       }
     } else {
       const to = (local.twd + 180) * D2R;

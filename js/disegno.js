@@ -33,8 +33,8 @@
     $("sheet").value = Math.round(ctl.sheet * 100);
     $("ctlJib").hidden = !S.fiocco; /* solo con la barca a due; dalla 1.5.7 una riga da leggere, senza barra (voce 228) */
     if (S.fiocco){
-      const jg = S.jibAng === undefined ? "" : Math.round(S.jibAng) + "°", js = S.farfallaOn ? "a farfalla" : S.collo && !S.capsized ? "a collo" : "";
-      doppio("vJib", js || jg, js.replace("a f", "f") || jg); }
+      const jg = S.jibAng === undefined ? "" : Math.round(S.jibAng) + "°", js = S.farfallaOn ? "a farfalla" : S.fiLato ? "rimasto di là" : S.collo && !S.capsized ? "a collo" : "";
+      doppio("vJib", js || jg, js.replace("a f", "f").replace("rimasto ", "") || jg); }
     /* lezione 6, «La scuffia»: niente raddrizzamento finché non si passa al passo dopo. 1.3.39 (Ale, 22 nov: scuffia sulla linea d'arrivo, il riquadro restava sopra il resoconto): a regata finita per il giocatore non serve */
     const noRight = !!(st && st.noRight) || !!(mode === "race" && R && R.boats[0] && (R.boats[0].fin !== null || R.boats[0].dnf));
     $("rightBtn").hidden = !S.capsized || S.righting > 0 || noRight;
@@ -75,6 +75,7 @@
       if (I.sheet > 0.99){ cls = "good"; msg = "Vela tutta aperta: puoi andare 15° oltre la poppa. Per strambare: boma sotto 45°, poi poggia."; }
       else { cls = ""; msg = "In poppa lasca tutto: puoi scendere un po' oltre. Per strambare: cazza (boma sotto 45°), poi poggia."; }
     }
+    if (S.fiLato && !strap && mode !== "lesson"){ cls = "bad"; msg = fioccoDiLa(info.awa, I.tt); } /* 1.5.8 */
     const to = (env.twd + 180) * D2R, ahead = windAt(S.x - Math.sin(to) * 22, S.y + Math.cos(to) * 22);
     let back = false; // 0.20.2: «all'indietro» si mostra anche nei passi a suggerimenti spenti, se il passo dà la barra
     if (S.capsized && noRight){ cls = "good"; msg = "Hai scuffiato: la barca resta rovesciata. Premi Avanti: nel passo dopo la raddrizzi."; }
@@ -716,8 +717,9 @@
     ctx.strokeStyle = colors.spar; ctx.lineWidth = 0.09; ctx.beginPath(); ctx.moveTo(0, mastY); ctx.lineTo(ex, ey); ctx.stroke();
     if (S.fiocco && S.jibAng !== undefined){ /* 1.4.47 (livello Fiocco, prova): il fiocco visto dall'alto, dalla prua alla testa d'albero; a farfalla dall'altro lato.
        Disegno semplice, scelte nostre: base di 1,4 m, pancia in proporzione al carico come la randa */
-      const fa = passaFarfalla(t, bs), js = fa ? fa.lato : S.farfallaOn ? -bs : S.collo ? S.colloLato : bs, ja = fa ? fa.ang : S.jibAng * D2R, tkY = -2.0, bl = fa ? fa.base : 1.4, cx = js * Math.sin(ja) * bl, cy = tkY + Math.cos(ja) * bl;
-      const sp = S.collo && !S.farfallaOn ? -1 : 1, jn = [Math.cos(ja) * js * sp, -Math.sin(ja) * sp] /* la pancia va sottovento: in avanti, ma a collo (tenuto dal lato del vento) verso l'albero. Fino alla 1.4.82 con le vele a sinistra andava verso il vento (Ale, oss. 206) */, pj = (0.12 + 0.25 * load) * (st === "flog" || S.jibSbatte || fa && fa.sbatte ? Math.sin(t * 26) : 1); /* 1.4.81: sbatte anche mollato */
+      const fa = passaFarfalla(t, bs), js = fa ? fa.lato : S.farfallaOn ? -bs : S.fiLato ? S.fiLato : S.collo ? S.colloLato : bs, pieno = S.farfallaOn || S.fiLato || S.collo || fa ? 1 : ombraDis() /* 1.5.8 (voce 228 §7): coperto dalla randa si affloscia, con la stessa curva della forza */, ja = fa ? fa.ang : jibDis(), tkY = -2.0, bl = fa ? fa.base : 1.4, cx = js * Math.sin(ja) * bl, cy = tkY + Math.cos(ja) * bl;
+      S.farfX = js; S.farfY = ja; /* dov'e' il fiocco disegnato, per il fotogramma dopo */
+      const sp = S.collo && !S.farfallaOn ? -1 : 1, jn = [Math.cos(ja) * js * sp, -Math.sin(ja) * sp] /* la pancia va sottovento: in avanti, ma a collo (tenuto dal lato del vento) verso l'albero. Fino alla 1.4.82 con le vele a sinistra andava verso il vento (Ale, oss. 206) */, pj = (1 - pieno) * (0.04 + 0.06 * Math.sin(t * 3)) + pieno * (0.12 + 0.25 * load) * (st === "flog" || S.jibSbatte || fa && fa.sbatte ? Math.sin(t * 26) : 1); /* 1.4.81: sbatte anche mollato */
       const jhx = hx * 0.85, jhy = mastY - 0.15 + hy * 0.85;
       ctx.fillStyle = S.sailColor || colors.sail; ctx.strokeStyle = "rgba(60,70,80,.6)"; ctx.lineWidth = 0.04;
       ctx.beginPath(); ctx.moveTo(0, tkY); ctx.quadraticCurveTo(cx / 2 + jn[0] * pj, (tkY + cy) / 2 + jn[1] * pj, cx, cy);
@@ -751,14 +753,23 @@
   // Solo disegno, la forza cambia subito come prima: in FARF.t secondi il fiocco si sgonfia e passa davanti all'albero, il prodiere mette il tangone e lo spinge fuori; per toglierla, al contrario.
   // S.farfV va da 0 (dallo stesso lato della randa) a 1 (a farfalla). null quando e' ferma. Secondi di Ale (30 dicembre 2026), tempi dei pezzi scelti da noi
   const FARF = { t: 2, passa: 0.55, asta: 0.45 };
+  /* 1.5.8: il fiocco afflosciato pende verso la barca (fino al 55% in meno di angolo, a occhio) */
+  const ombraDis = () => riv.on ? (S.fiOmb === undefined ? 1 : S.fiOmb) : fiOmbra(Math.abs(info.awa));
+  const jibDis = () => S.jibAng * D2R * (S.farfallaOn || S.fiLato || S.collo ? 1 : 1 - 0.55 * (1 - ombraDis()));
+  /* 1.5.8: rimasto dall'altro lato (S.fiLato) aspetta dove la farfalla passa davanti all'albero; con E fa la seconda meta' del passaggio, circa 1 secondo, senza tangone (S.farfS), partendo dall'angolo che aveva (S.farfD).
+     Se invece e' il boma che arriva dal lato dov'e' gia' il fiocco (S.farfX: si stramba o si vira indietro, o si era a farfalla), il fiocco resta li' e in mezzo secondo prende l'angolo giusto (S.farfG) */
   function passaFarfalla(t, bs){
     if (riv.on) t = rivT0() + riv.pos; /* nella moviola simTime e' fermo: l'orologio e' quello della registrazione */
     const arrivo = S.farfallaOn ? 1 : 0, dt = S.farfM === riv.on ? t - S.farfT : -1; S.farfT = t; S.farfM = riv.on;
+    const g = x => x * x * (3 - 2 * x), segue = dt >= 0 && dt < 0.5 && !S.farfallaOn && !S.fiLato && S.farfX === S.boomSide;
+    if (segue && S.farfG === undefined && S.boomSide !== bs){ S.farfG = 0; S.farfD = S.farfY; S.farfV = 0; S.farfS = false; }
+    if (S.farfG !== undefined){ if (segue && (S.farfG < 1 || S.boomSide !== bs)){ S.farfG = Math.min(1, S.farfG + dt * 2); return { v: 0, lato: S.boomSide, ang: S.farfD + (jibDis() - S.farfD) * g(S.farfG), base: 1.4, sbatte: S.farfG < 1, asta: 0 }; } S.farfG = undefined; }
     if (S.farfV === undefined || !(dt >= 0 && dt < 0.5) || S.collo || S.capsized) S.farfV = arrivo; /* prima volta, salti nella moviola: niente passaggio */
     else S.farfV += clamp(arrivo - S.farfV, -dt / FARF.t, dt / FARF.t);
-    const v = S.farfV; if (!S.farfallaOn && v === 0) S.farfA = S.jibAng; if (v === arrivo) return null;
-    const g = x => x * x * (3 - 2 * x), da = (S.farfA === undefined ? 60 : S.farfA) * D2R, q = g(clamp(v / FARF.passa, 0, 1)), f = g(clamp((v - FARF.passa) / (1 - FARF.passa), 0, 1)), a = v < FARF.passa ? da + (-0.5 - da) * q : -0.5 + (0.5 - Math.PI / 2) * f; /* angolo dal lato della randa: 0 al centro, sotto zero dall'altra parte */
-    return { v, lato: a >= 0 ? bs : -bs, ang: Math.abs(a), base: 1.4 - 0.5 * Math.max(0, 1 - Math.abs(a) / 0.9), sbatte: v < 0.85, asta: g(clamp((v - FARF.asta) / 0.2, 0, 1)) }; }
+    if (S.fiLato){ S.farfV = FARF.passa; S.farfS = true; S.farfD = S.jibAng * D2R; return null; } if (S.farfallaOn || S.farfV === 0) S.farfS = false;
+    const v = S.farfV; if (!S.farfallaOn && (v === 0 || S.farfS)) S.farfA = jibDis() / D2R; if (v === arrivo) return null;
+    const di = S.farfS ? -S.farfD : -0.5, da = (S.farfA === undefined ? 60 : S.farfA) * D2R, q = g(clamp(v / FARF.passa, 0, 1)), f = g(clamp((v - FARF.passa) / (1 - FARF.passa), 0, 1)), a = v < FARF.passa ? da + (di - da) * q : -0.5 + (0.5 - Math.PI / 2) * f; /* angolo dal lato della randa: 0 al centro, sotto zero dall'altra parte */
+    return { v, lato: a >= 0 ? bs : -bs, ang: Math.abs(a), base: 1.4 - 0.5 * Math.max(0, 1 - Math.abs(a) / 0.9) * (S.farfS ? clamp((FARF.passa - v) / 0.15, 0, 1) : 1), sbatte: v < 0.85, asta: S.farfS ? 0 : g(clamp((v - FARF.asta) / 0.2, 0, 1)) }; }
   // ---- i filetti ----
   // due filetti, uno per lato della vela, dal punto (qx, qy) verso la balumina (ax, ay); b = angolo della vela in radianti, bs = lato sottovento (quello del boma), st = come in ttState()
   // il filetto che si agita si stacca dalla vela dal suo lato (nella Deriva dalla 1.4.56: prima piegava sempre a sinistra, oss. 178)
@@ -785,7 +796,7 @@
     if (!(dt >= 0 && dt < 0.5)){ vel.pe = e; vel.pc = 0; } else { if (!riv.on && S.ritT > 0) vel.tardi = true; else if (vel.pe !== undefined && vel.tardi){ vel.pe += clamp(e - vel.pe, -dt * 2 / VELISTA.passa, dt * 2 / VELISTA.passa); if (Math.abs(e - vel.pe) < 0.02) vel.tardi = false; }
       if (!vel.tardi) vel.pe = e; vel.pc = clamp((vel.pc || 0) + (!riv.on && S.chiama ? dt : -dt) / 0.8, 0, 1); }
     e = vel.pe; ch = Math.max(0, 1 - e * e);
-    const lav = Math.max(S.farfV > 0 && S.farfV < 1 ? Math.sin(Math.PI * S.farfV) : 0, vel.pc * vel.pc * (3 - 2 * vel.pc)); /* voce 227: mentre la farfalla passa il prodiere va all'albero, al centro, e poi torna */
+    const lav = Math.max(S.farfV > 0 && S.farfV < 1 && !S.fiLato ? Math.sin(Math.PI * S.farfV) * (S.farfS ? clamp((FARF.passa - S.farfV) / 0.2, 0, 1) : 1) : 0, vel.pc * vel.pc * (3 - 2 * vel.pc)); /* voce 227: mentre la farfalla passa il prodiere va all'albero, al centro, e poi torna */
     if (lav > 0.02) e *= 1 - 0.8 * lav;
     const tr = clamp(((S.hike || 0) - PRODIERE.da) / (PRODIERE.a - PRODIERE.da), 0, 1) * (1 - ch) * (1 - lav), y = PRODIERE.y - 0.42 * lav, mix = (a, b) => a + (b - a) * tr;
     const px = e * mix(0.1, 0.66), vx = e * mix(0.5, 1.42), sx = e * mix(0.66, 1.9), hx = e * mix(0.74, 2.14); /* piedi, vita, spalle, testa */

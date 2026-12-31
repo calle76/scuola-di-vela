@@ -262,7 +262,7 @@
     if (es && es.def.linea){ const [dx, dy, a] = es.def.linea; spots[0] = { x: dx, y: dy, s: Math.sign(a), a: Math.abs(a) }; } // 1.2.2: si parte dietro la linea, in un punto dato
     const [px, py] = fromWF(spots[0].x, spots[0].y);
     freshState(px, py, norm360(env.twd + spots[0].s * (spots[0].a || 90)), 0.35);
-    if (fio){ S.fiocco = true; S.farfalla = false; S.fioccoAuto = true; ctl.jib = 0.3; info = passoBarca(S, ctl, local, 0); }
+    if (fio){ S.fiocco = true; S.farfalla = false; S.fiLato = 0; S.fioccoAuto = true; ctl.jib = 0.3; info = passoBarca(S, ctl, local, 0); }
     S.cerchio = es && es.def.cerchio ? { x: px, y: py, r: es.def.cerchio } : null; /* 1.3.58 (voce 27) */
     if (es && es.def.linea){ S.u = es.def.linea[3]; ctl.sheet = 1; info = step(S, ctl, local, 0); } // 1.2.2 (C2): ferma, con la vela tutta lascata che sbatte
     CALI = CALI_FORZA !== null ? CALI_FORZA : !!rc.tor; /* 1.4.2 (voce 137, tappa 1): i cali nell'allenamento; 1.4.7 (par. 17, Ale 6 dic): anche nel torneo, coi rivali che non li evitano; valgono solo nelle regate lunghe (gustZona) */

@@ -118,7 +118,8 @@ async def main():
         for _ in range(3): await pg.keyboard.press("Enter"); await pg.wait_for_timeout(100)
         chk(await pg.evaluate("typeof window.__sv") == "undefined", "B7 pagina senza gli agganci dei collaudi")
         await pg.wait_for_function("geo && geo.fil && S.fiocco", timeout=10000)
-        await pg.evaluate("setInterval(() => { env.twd = 0; S.h = -90; S.r = 0; }, 15)"); await pg.wait_for_function("Math.abs(info.awa) > 45 && Math.abs(info.awa) < 100 && geo.fil.fiocco === 'ok'", timeout=20000)
+        await pg.evaluate("setInterval(() => { env.twd = 0; S.h = 90; S.r = 0; }, 15)") # dal lato da cui parte: girata di colpo a -90 a volte contava una strambata senza chiamare, e dalla 1.5.8 il fiocco restava di la'
+        await pg.wait_for_function("Math.abs(info.awa) > 45 && Math.abs(info.awa) < 100 && geo.fil.fiocco === 'ok'", timeout=20000)
         await pg.evaluate("S.fioccoAuto = false; ctl.jib = 0"); await pg.wait_for_function("Math.abs(info.awa) - S.jibAng > 28 && (document.getElementById('hint').dataset.intero || '').includes('Fiocco: si agita il filetto sottovento')", timeout=20000); f7 = await pg.evaluate("({ f: geo.fil.fiocco, jib: ctl.jib, ang: S.jibAng, awa: info.awa, auto: S.fioccoAuto, msg: (document.getElementById('hint').dataset.intero || document.getElementById('hint').textContent) })"); chk(f7["f"] == "lee" and "sottovento" in f7["msg"], f"B7 fiocco cazzato al traverso: il filetto sottovento si agita e il pannello lo dice: {f7}")
         await b.close()
     chk(not errs, f"B7 errori di pagina: {errs[:3]}")

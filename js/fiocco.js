@@ -71,8 +71,9 @@
   function fioccoNormale(S, C, A, aws, ch, lf){
     const F = FIOCCO, qj = 0.5 * BOAT.rho * F.area * aws * aws * ch;
     S.farfallaOn = !!(S.farfalla && A > (S.farfallaOn ? 145 : 150)); /* 1.4.56 (oss. 179): torna dall'altro lato sotto 145, ipotesi nostra; con un angolo solo saltava a ogni istante (misurato: bastano 148) */
-    if (S.farfallaOn){ S.jibAng = 90; S.jibSbatte = false; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
+    if (S.farfallaOn){ if (S.fiLato) S.fiLato = 0; /* il prodiere ci mette il tangone: e' una farfalla vera */ S.jibAng = 90; S.jibSbatte = false; return { L: qj * fiInterp(A, F.FA, F.FL) * F.FK, D: qj * fiInterp(A, F.FA, F.FD) * F.FK }; } // a farfalla: dall'altro lato, niente ombra
     const sc = F.jMin + (C.jib === undefined ? 0.3 : C.jib) * (F.jMax - F.jMin), ang = Math.min(sc, Math.max(0, A - 2)); /* 1.4.81 (voce 219 §27): il fiocco si disegna al piu' a 2 gradi dal vento, ma se la scotta lo lascerebbe andare oltre sbatte e non porta (fino a 1.4.80 portava ancora meta' della forza) */
+    if (S.fiLato && S.fiLato === -S.boomSide){ S.jibAng = 25 + 20 * Math.max(0, Math.min(1, (A - 75) / 15)); S.jibSbatte = true; return { L: 0, D: 0 }; } /* 1.5.8 (voce 228 §9): rimasto dal lato vecchio, non spinge finche' non si preme E. I gradi sono solo disegno: 45, che scendono ai 25 di quando e' a collo */
     S.jibAng = ang; S.jibSbatte = sc > A; /* js/disegno.js: la scotta lo lascia andare oltre il vento */
     const sb = Math.max(0, Math.min(1, (sc - A) / 5)), [cl, cd0] = fiCurva(Math.min(A - ang, A - sc)), cd = cd0 * (1 - sb) + 0.1 * sb, o = fiOmbra(A);
     return { L: qj * cl * lf * o, D: qj * (cd * lf + 0.1 * (1 - lf)) * o }; // vento troppo stretto: il fiocco sbatte come la randa (stesso lf); 0,1 ipotesi nostra
@@ -102,12 +103,13 @@
   /* fiocco: "ok" dritti, "wind" si agita il sopravento, "lee" il sottovento, "flog" tutti e due (nel vento o a collo), "dietro" vento da dietro: nessuna regolazione li fa scorrere.
      nascosto: parte del tempo in cui il filetto della balumina della randa sta dietro la vela, da 0 a 1 */
   function filettiFiocco(S, info){ const A = Math.abs(info.awa), T = FILETTI, i = A - (S.jibAng === undefined ? FIOCCO.jMin : S.jibAng);
-    return { fiocco: S.collo || A < luffBarca(S) + BOAT.luffW * 0.5 ? "flog" : S.farfallaOn || A - FIOCCO.jMax > T.cazzato ? "dietro" : i < T.lasco ? "wind" : i > T.cazzato ? "lee" : "ok",
+    return { fiocco: S.fiLato || S.collo || A < luffBarca(S) + BOAT.luffW * 0.5 ? "flog" : S.farfallaOn || A - FIOCCO.jMax > T.cazzato ? "dietro" : i < T.lasco ? "wind" : i > T.cazzato ? "lee" : "ok",
       nascosto: S.pushing ? 0 : Math.max(0, Math.min(1, (info.alpha - T.va) / (T.via - T.va))) }; } /* boma spinto: la randa prende il vento al contrario, l'incidenza della scotta non vale */
   /* il filetto della balumina si vede adesso? Sparisce per la quota giusta di ogni giro, con un ritmo un po' irregolare */
   const baluminaVista = (nascosto, t) => { const g = t * FILETTI.ritmo + 0.15 * Math.sin(t * 1.7); return g - Math.floor(g) >= nascosto; };
   /* il consiglio: prima il fiocco, poi la randa (Massimo, oss. 177). I = readI() */
   function consiglioFiocco(S, C, info, I){ const f = filettiFiocco(S, info).fiocco;
+    if (S.fiLato) return ["bad", fioccoDiLa(info.awa, I.tt)];
     if (S.collo) return ["", Math.abs(info.awa) < 20 || S.u < 0.5 ? "Fiocco a collo: tieni C finché la barca riparte." : "Fiocco a collo: lascia C, adesso il fiocco ti frena."];
     if (I.tt === "flog") return ["bad", "Troppo vicino al vento: le vele sbattono. Poggia."];
     if (f === "dietro") return I.alpha > FILETTI.via && I.sheet <= 0.99 ? ["", "Vento da dietro: lasca la randa."]
@@ -125,27 +127,34 @@
 
   // ---- la chiamata per la strambata (1.5.7, voce 228, docs/PROPOSTA-VOCE-228.md) ----
   // Tasto E: «Pronti all'abbattuta?», il prodiere toglie il tangone, va al centro e risponde «Pronti!»; quando passa il boma, «Abbatto!». La barca la porta sempre il giocatore.
-  // Senza chiamata il prodiere passa in ritardo. Parole: F61, una fonte sola e informale. Secondi e gradi sono ipotesi nostre. I rivali e i piloti dei collaudi chiamano sempre (S.chiamaSempre)
-  const CHIAMA = { pronti: 1.5, tangone: 2, vale: 10, da: 110, no: 100, ritardo: 1 };
+  // Senza chiamata il boma passa lo stesso, il prodiere va di la' in ritardo e il fiocco resta dal lato vecchio (S.fiLato) senza spingere: non torna a posto da solo, lo passa ancora E (1.5.8, Ale; l'ordine «passa fiocco» e' di F271).
+  // A farfalla no: il fiocco e' gia' dal lato che diventa quello giusto. Parole: F61, una fonte sola e informale. Secondi e gradi sono ipotesi nostre. I rivali e i piloti dei collaudi chiamano sempre (S.chiamaSempre)
+  const CHIAMA = { pronti: 1.5, tangone: 2, vale: 10, da: 110, no: 100, ritardo: 1, albero: 1.4 }; /* albero: togliendo la farfalla, dopo 1,4 s il fiocco e' passato davanti all'albero (come nel disegno, FARF) */
+  const fioccoDiLa = (awa, tt) => tt === "flog" ? "Troppo vicino al vento: poggia. Il fiocco è rimasto dall'altro lato: premi E." : `Il fiocco è rimasto dall'altro lato e ${Math.abs(awa) < 90 ? "ti frena" : "non spinge"}: premi E, il prodiere lo passa.`;
   function chiamaStrambata(){
     if (S.capsized || S.chiama) return;
+    if (S.fiLato){ S.fiLato = S.colloLato = 0; toast("«Passa il fiocco!»"); return; } /* a ogni andatura */
     if (Math.abs(norm180(local.twd - S.h)) < CHIAMA.da){ toast("La strambata si chiama col vento da dietro: prima poggia"); return; }
-    S.chiama = { t: 0, pronto: CHIAMA.pronti + (S.farfallaOn || S.farfV > 0 ? CHIAMA.tangone : 0) /* anche se la sta gia' togliendo */, detto: false }; S.farfalla = false;
+    S.chiama = { t: 0, pronto: CHIAMA.pronti + (S.farfallaOn || S.farfV > 0 && !S.farfS ? CHIAMA.tangone : 0) /* anche se la sta gia' togliendo */, detto: false, farf: S.farfallaOn }; S.farfalla = false;
     toast("«Pronti all'abbattuta?»", S.chiama.pronto); }
   function chiamaPasso(dt){ const c = S.chiama; if (!c) return; c.t += dt;
     if (S.capsized){ S.chiama = null; return; }
     if (Math.abs(norm180(local.twd - S.h)) < CHIAMA.no){ S.chiama = null; toast("Hai orzato: strambata annullata"); return; }
     if (!c.detto && c.t >= c.pronto){ c.detto = true; toast("«Pronti!» Cazza la randa e poggia", 4); }
     if (c.t > c.pronto + CHIAMA.vale){ S.chiama = null; toast("La chiamata è scaduta: se vuoi strambare premi ancora E"); } }
-  /* quando passa il boma: testo vuoto se il prodiere era pronto, se no il perche'. Non pronto: resta dal lato vecchio, che adesso e' sottovento, e la farfalla si toglie da sola (se no chi chiama perdeva strada e chi non chiama no: revisione) */
-  function chiamaBoma(){ const c = S.chiama; S.chiama = null; if (!S.fiocco || S.chiamaSempre || c && c.detto) return "";
-    S.hikeP = -Math.abs(S.hike); S.ritT = CHIAMA.ritardo; S.farfalla = false; return c ? "Il prodiere non era ancora pronto: passa in ritardo" : "Strambata senza chiamare: il prodiere passa in ritardo"; }
+  /* quando passa il boma: testo vuoto se il prodiere era pronto, se no il perche'. Non pronto: resta dal lato vecchio, che adesso e' sottovento, e la farfalla si toglie da sola (se no chi chiama perdeva strada e chi non chiama no: revisione).
+     giaGiusto: il fiocco era rimasto di la' e il boma e' tornato dalla sua parte */
+  function chiamaBoma(giaGiusto){ const c = S.chiama; S.chiama = null; if (!S.fiocco || S.chiamaSempre || c && c.detto) return "";
+    if (!S.farfallaOn && !giaGiusto && !(c && c.farf && c.t < CHIAMA.albero)) S.fiLato = -S.boomSide;
+    S.hikeP = -Math.abs(S.hike); S.ritT = CHIAMA.ritardo; S.farfalla = false; const t = c ? "Il prodiere non era ancora pronto" : "Strambata senza chiamare";
+    return t + (S.fiLato ? ": il fiocco è rimasto di là. Premi E" : ": il prodiere passa in ritardo"); }
 
   // ---- un passo della barca a due ----
   const FI_SALVA_B = {}, FI_SALVA_R = {};
   function stepFiocco(S, C, E, dt){ /* i numeri della Deriva si salvano a ogni passo: il laboratorio (#lab) puo' averli cambiati (revisione) */
     /* 1.4.52: C tenuto premuto, il fiocco resta dal lato dov'e' (passato il vento e' a collo); a barca ferma o che va indietro con la prua nel vento va subito sopravento */
-    if (!C.collo) S.colloLato = 0; else if (!S.colloLato){ const a = norm180(E.twd - S.h); S.colloLato = S.u < BOAT.ironsU && Math.abs(a) < BOAT.ironsA ? (a >= 0 ? 1 : -1) : S.boomSide; }
+    if (S.fiLato && S.fiLato === -S.boomSide) S.colloLato = S.fiLato; /* 1.5.8: strambato senza chiamare; se si orza sotto i 90 gradi e' a collo, con lo stesso modello del tasto C */
+    else if (!C.collo) S.colloLato = 0; else if (!S.colloLato){ const a = norm180(E.twd - S.h); S.colloLato = S.u < BOAT.ironsU && Math.abs(a) < BOAT.ironsA ? (a >= 0 ? 1 : -1) : S.boomSide; }
     for (const k in FIOCCO.barca) FI_SALVA_B[k] = BOAT[k];
     for (const k in FIOCCO.rud2) FI_SALVA_R[k] = RUD2[k];
     try { Object.assign(BOAT, FIOCCO.barca); Object.assign(RUD2, FIOCCO.rud2); C.fiocco = forzeFiocco; const lato = S.colloLato, info = step(S, C, E, dt);

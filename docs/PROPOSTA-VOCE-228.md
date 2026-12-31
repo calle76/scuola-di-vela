@@ -137,3 +137,20 @@ Ale: «Io più che ritardo credo non si possa proprio effettuare la strambata, f
 **Così spariscono i 2 secondi:** quanto si perde dipende da quanto ci mette il giocatore. Dal conto del §4-5, a 10 nodi: poppa piena niente; a 150° 5% dopo 2 s e 8% dopo 5 s; a 120° 9% e 11-12%.
 
 Restano validi il punto 5 del §7 (il fiocco che si affloscia, solo disegno), i rivali che chiamano sempre e i criteri del §6, col fiocco passato con E dopo 2 e dopo 5 secondi. In più: senza E il fiocco non torna mai a posto da solo in 60 secondi, a 120, 150 e 170°.
+
+## 10. Esito (31 dicembre 2026, 1.5.8; Ale: «ok»)
+
+Banco `sperimentale/voce-228/rimasto.js`, codice vero del gioco: la barca tiene la rotta, il fiocco resta di là, E dopo 2 o 5 secondi.
+
+| Vento | Rotta | Dopo 2 s | Conto | Dopo 5 s | Conto |
+|---|---|---|---|---|---|
+| 6 nodi | 150° | 3,3%, 0,25 m | 3,3%, 0,25 m | 6,1%, 0,64 m | 6,1%, 0,64 m |
+| 6 nodi | 120° | **7,5%, 0,72 m** | 5,7%, 0,53 m | 12,7%, 1,80 m | non fatto |
+| 10 nodi | 150° | 5,2%, 0,40 m | 5,2%, 0,40 m | 8,0%, 1,06 m | 8,0%, 1,06 m |
+| 10 nodi | 120° | 9,1%, 0,77 m | 8,6%, 0,72 m | 11,5%, 1,86 m | 11,5%, 1,79 m |
+| 14 nodi | 150° | 6,6%, 0,49 m | 6,6%, 0,49 m | 8,1%, 1,27 m | non fatto |
+| 14 nodi | 120° | 12,2%, 1,51 m | 12,3%, 1,31 m | 14,9%, 3,37 m | non fatto |
+
+A 170° zero ovunque, come nel conto. **Perdita entro ±30%: non passa in una casella** (6 nodi, 120°: +32% e +36%): l'apparente è a 76° e sotto i 90 agisce il modello a collo, che frena. Non corretto: è il comportamento voluto. **Resta di là 60 secondi su 60** in tutte e nove. **Scuffie in più a 6-14 nodi: nessuna** (`muta.js`, 9 prove per vento). **Strambate chiamate, rivali e Deriva:** identici alla 1.5.7 (revisore: 8 corse casuali da 400 s e una regata intera a 6).
+
+Farfalla chiamata tardi: se il boma passa entro 1,4 secondi da E, il fiocco non è ancora passato davanti all'albero ed è già dal lato giusto, quindi non resta di là. `registratore.js` non scrive il fiocco di là: nelle registrazioni si vedono solo i messaggi.

@@ -2,11 +2,11 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 30 dicembre 2026 (versione **1.5.7**, tag `v1.5.7`; prova: `?prova`).*
+*Aggiornato: 31 dicembre 2026 (versione **1.5.8**, tag `v1.5.8`; prova: `?prova`).*
 
 ## Dove siamo
 
-- **ORA: la chiamata per la strambata col tasto E (voce 228), nella 1.5.7: la provi Ale.** Il fiocco non si regola più, lo fa il prodiere. Aperto: far pesare di più la mancata chiamata. 1.5.6: freno in virata (230) e farfalla (227). La carriera è ferma finché non la gioca.
+- **ORA: la strambata col tasto E (voce 228), 1.5.7-1.5.8: la provi Ale.** Se non chiami, il fiocco resta di là finché non premi E. 1.5.6: freno in virata (230) e farfalla (227). La carriera è ferma finché non la gioca.
 - **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.5: la sfida per il posto ai migliori e la promessa al giornale** (`js/giornale.js`), `PROPOSTA-STORIE-PEZZO-3.md`. **La prova Ale.**
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio.
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
