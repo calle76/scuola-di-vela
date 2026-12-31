@@ -190,6 +190,18 @@ Idee di Ale dello stesso giorno (sera), con le risposte proposte da Claude ⚪:
 - Come riporti la barca pesa sui rapporti e sulle offerte dopo. **Su quale valore?** (Ale, 29 dicembre). Proposta di Claude ⚪: sull'Affidabilità.
 - **Conta solo come la restituisci, e l'effetto arriva dopo una stagione** (Ale, 29 dicembre, sera). Niente soldi: «complicano le cose». L'usura mostra dove sbagli di più (albero = strambate violente) e si guarda da un tasto del menu: 🟢 **1.5.0**, solo `?prova`. A fine stagione la sistemano loro, del tutto o in parte. 🔵 **Puoi farla riparare prima, ma costa più Affidabilità** (Ale): così non si rompe. Cosa decide ognuno dei quattro valori: `PROPOSTA-USURA.md` ⚪.
 - **Anche il fiocco si consuma se sbagli la strambata** (osservazione di Ale, 31 dicembre 2026, da F271: col vento in poppa può avvolgersi allo strallo e consumarsi). 🔵 **Deciso il 31 dicembre 2026** (proposta di Claude, Ale: «Ok salva queste decisioni»): quando ci sarà una stagione col Fiocco, in «La tua barca» un quarto pezzo, il fiocco, che si consuma con le strambate non chiamate (voce 228). F271 parla di una barca grande e non dice che succede se non si avvisa: il legame è un'ipotesi nostra. In Deriva niente, il fiocco non c'è. **Il boma in testa al prodiere non ha conseguenze nel gioco,** né in regata né nella storia: si spiega nella lezione sulle manovre a due (F272).
+- **Il CV del compagno** 🔵 (Ale, 31 dicembre 2026: «Sono dati che andranno scritti nel CV del compagno»): quando sul Fiocco scegli con chi correre, il suo CV mostra quanto è svelto a spostarsi, preciso col peso e preciso col fiocco, e cosa cambia in acqua. Nella 1.5.14 ci sono già tre prodieri, solo in navigazione libera. **Dati misurati** (`PROPOSTA-VOCE-233.md` §11):
+
+  | | Bravo | Medio | Scarso |
+  |---|---|---|---|
+  | Risponde «Pronto!» dopo | 0,5 s | 1,5 s | 3 s |
+  | Giro di boe chiamandolo sempre, 6 nodi | 413 s | 417 s | 418 s |
+  | Lo stesso, 10 nodi | 292 s | 297 s | 309 s |
+  | Lo stesso, 14 nodi | 234 s | 237 s | 242 s |
+  | Virando di colpo **senza chiamarlo**, 10-16 nodi: scuffie su 144 | 0 | 70 | 85 |
+  | Le stesse virate **chiamandolo** | 0 | 0 | 0 |
+
+  Quanto è bravo ognuno l'ha scelto Claude, senza fonte: se i valori cambiano, la tabella si rimisura. Da decidere: se il CV mostra numeri o parole. Va fatto con le offerte del Fiocco, serve una proposta.
 - **Un compagno di circolo può rinunciare ai suoi soldi per te, e tu per lui.** È un regalo, non uno scambio: così non va contro la regola 9. Può costargli qualcosa, e può ricordarsene.
 
 **Bocciate** (Ale, 29 dicembre): le giornate storte, «banali».
