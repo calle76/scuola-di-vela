@@ -53,3 +53,18 @@ In mezzo si passa gradualmente: a 10 nodi in poppa sono a metà strada. Si spost
 ## 6. Quanto si gioca prima di vederlo
 
 Meno di un minuto: `?prova`, navigazione libera col Fiocco a 14 nodi, prima di bolina e poi in poppa.
+
+## 7. Esito (31 dicembre 2026, 1.5.9; Ale: «ok si alla fine è solo disegno»)
+
+| Criterio | Misura | Passa |
+|---|---|---|
+| 1. Posizioni entro 5 cm | 18 casi su 18, il peggiore 0,3 cm; coi posti di prima ne cadono 12 | sì |
+| 2. Testa al più 15 cm fra due fotogrammi | virate 10,2; strambate chiamate 5,0; non chiamate 7,8; farfalla 3,3 (10 per tipo) | sì |
+| 2. Teste ad almeno 45 cm | la distanza minima è 55 cm, nelle strambate chiamate | sì |
+| 3-4. Barche identiche al bit, Deriva anche il velista | 3 regate di Fiocco e 3 di Deriva, fino a 900 s | sì |
+| 5. Moviola | 40 salti del cursore, scarto 0 | sì |
+| 6. Collaudi vicini | Fiocco, velista: verdi su Chromium e Firefox. Mappa delle manovre: 1118 caselle su 1118 uguali | sì |
+
+- **Regate non tutte finite:** quella cronometrata si è fermata al limite di 900 secondi prima dell'arrivo del pilota. Il confronto al bit vale fino a lì.
+- **Primo giro rosso:** in Firefox il collaudo nuovo apriva tre pagine insieme e una non si caricava. Difetto del collaudo, corretto.
+- **Foto:** `sperimentale/voce-203/foto.png`, prima e dopo. Nessuna revisione indipendente: è solo disegno.

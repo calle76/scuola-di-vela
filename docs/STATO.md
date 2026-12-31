@@ -2,15 +2,15 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`). Da fare: `DA-FARE.md`.
 
-*Aggiornato: 31 dicembre 2026 (versione **1.5.8**, tag `v1.5.8`; prova: `?prova`).*
+*Aggiornato: 31 dicembre 2026 (versione **1.5.9**, tag `v1.5.9`; prova: `?prova`).*
 
 ## Dove siamo
 
-- **ORA: la strambata col tasto E (voce 228), 1.5.7-1.5.8: la provi Ale.** Se non chiami, il fiocco resta di là finché non premi E. 1.5.6: freno in virata (230), farfalla (227). **203**, equipaggio avanti e indietro: **proposta scritta, aspetta il via** (`PROPOSTA-VOCE-203.md`); poi 229, fare il prodiere. Carriera ferma finché non la gioca.
+- **ORA: la strambata col tasto E (voce 228), 1.5.7-1.5.8: la provi Ale.** Se non chiami, il fiocco resta di là finché non premi E. 1.5.6: freno in virata (230), farfalla (227). **1.5.9: l'equipaggio va avanti e indietro (203), solo disegno.** **Prossimo passo: 229**, fare il prodiere: proposta e via. Carriera ferma finché non la gioca.
 - **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.5: la sfida per il posto ai migliori e la promessa al giornale** (`js/giornale.js`), `PROPOSTA-STORIE-PEZZO-3.md`. **La prova Ale.**
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio.
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.
-- **1.4.88: tabelle dei rivali del Fiocco rifatte (219 §29).** 24 barche: contatti 146 → 139, ma boe sbagliate 9 → 15 e contatti prima del via 53 → 70 (nella 218); a 6 barche niente cambia. **ORA:** 3D (220, `sperimentale/altura-3d/`): mare liscio da Ale (58 fps); aspetto Lucio e Massimo. **Dopo:** ritardi (218), dall'oss. 204; previsione della frenata con `aiuto216`; tattica (217), stagioni (221).  **Regate rilette il 27 dic:** oss. 210-212
+- **1.4.88: tabelle dei rivali del Fiocco rifatte (219 §29).** 24 barche: contatti 146 → 139, ma boe sbagliate 9 → 15 e contatti prima del via 53 → 70 (nella 218); a 6 barche niente cambia. **ORA:** 3D (220, `sperimentale/altura-3d/`): mare liscio sui tre PC (L6 di Massimo no); barca ferma (Ale, 31 dic). **Dopo:** ritardi (218), dall'oss. 204; previsione della frenata con `aiuto216`; tattica (217), stagioni (221).  **Regate rilette il 27 dic:** oss. 210-212
 - **Voce 210 (studio, `PROPOSTA-VOCE-210.md`):** la partenza regge fino a 24 barche.
 - **Fiocco nella prova** (`?prova`), storia dalla 1.4.47: navigazione libera con F, C e E (strambata), prodiere al trapezio, filetti, rotta ottimale e layline sue, regate coi rivali. Fatte F1, F2.0, F2.1, F2.2 (`PROPOSTA-FIOCCO-F2.md`); F2.3 è la 198; resta F3 (lezioni, carriera). Difetti noti: la virata data in fretta costa meno di quella accompagnata (nel 470 vero il contrario); qualche scuffia sottovento virando in raffica a 19-22 nodi. **Pronta per il via:** 191 P2.
 - **Il gioco:** Scuola chiusa; Deriva con lezioni 21-25, torneo con lo scarto, giornate di vento, regata leggera, cancello, con un amico, nazionale, finale, stagione, sponsor, regole 15-16 e 18, Coach (`IL-GIOCO.md`). Fermi: oss. 147 e 150, onde (88) fino al Gennaker.

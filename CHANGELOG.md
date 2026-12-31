@@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.9 — L'equipaggio del Fiocco va avanti e indietro (31 dicembre 2026)
+
+Voce 203, `docs/PROPOSTA-VOCE-203.md` (Massimo, oss. 176; Ale: «ok si alla fine è solo disegno»). **Solo sul Fiocco, nella versione di prova, e solo disegno:** la barca va come nella 1.5.8. Vale anche per i rivali e la moviola; la Deriva non cambia.
+
+- **Di bolina** il prodiere sta 30 cm più avanti, alle sartie. Al traverso come prima.
+- **In poppa** conta il vento medio: fino a 6 nodi il prodiere sta avanti, alle sartie; da 14 nodi il prodiere va 65 cm più indietro di prima e il timoniere 60. In mezzo, gradualmente.
+- **Fonti:** Massimo dice «in poppa più indietro»; la guida del 470 (F206) lo dice solo quando il vento sale, e parla di poppa con lo spinnaker. I nodi, i gradi e i centimetri verso poppa sono ipotesi nostre.
+- **Semplificazione dichiarata:** stare nel posto giusto o sbagliato non cambia la velocità.
+- **Dopo una scuffia** i due rientrano già al posto dove poi si siedono.
+
 ## 1.5.8 — Se non chiami, il fiocco resta di là (31 dicembre 2026)
 
 Voce 228, `docs/PROPOSTA-VOCE-228.md` §6-10. **Solo sul Fiocco, nella versione di prova.** Chiamando con E la barca è identica alla 1.5.7; rivali e Deriva pure.

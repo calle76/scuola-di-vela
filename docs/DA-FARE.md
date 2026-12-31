@@ -9,10 +9,10 @@
 
 ## Fiocco, prima di tutto (Ale, 30 dic: «Vorrei lavorare sulla barca del fiocco»)
 
-**Ordine (Ale, 31 dic: «Si fai tutto nella prossima sessione»): B (203), poi fare il prodiere (229), poi il resto.** Per ognuna prima la proposta, poi il via.
+**Ordine (Ale, 31 dic: «Si fai tutto nella prossima sessione»): fare il prodiere (229), poi il resto** (la 203 è fatta, 1.5.9). Per ognuna prima la proposta, poi il via.
 
 - **A. Come va la barca:** virata (1.5.6, migliorata, non risolta) e vento forte (P3) **chiusi**, voce 230. Resta: `fiocco_banco.js` non passa (G1 a 30, 90 e 100 gradi, G6 tre barche ferme a 4 nodi); da 22 nodi in su il Fiocco al traverso dondola da solo (causa ignota) e la mappa legge la velocità in un istante invece che in media. `PROPOSTA-VOCE-230.md` §5 e §9
-- **B. L'equipaggio che si vede:** prodiere avanti e indietro (203). **Subito dopo, fare il prodiere (229):** regoli il fiocco e sposti il peso, il computer timona; serve a rendere il Fiocco diverso dalla Deriva.
+- **B. Fare il prodiere (229):** regoli il fiocco e sposti il peso, il computer timona; serve a rendere il Fiocco diverso dalla Deriva.
 - **C. Dopo:** base e cunningham (202), lezioni e carriera (F3): **lezioni non obbligatorie sulle manovre a due** (E, fiocco rimasto di là, farfalla, fiocco a collo), che aumentano la Preparazione (Ale, 31 dic; `CARRIERA.md`, «Lezioni sulla barca nuova»).
 
 ## Fase 1 — Giuria (riaperta il 15 dic)
@@ -37,7 +37,6 @@
 | 198b | **Secondo tempo della colonna stretta** (Ale, 27 dic): dentro anche il timer e altre cose che oggi stanno sul mare. Prima Ale gioca la 1.4.91 e dice se la colonna va bene | `PROPOSTA-VOCE-198.md` | Opus |
 | 200 | **Sbandamento che in virata non cambia lato, e velocità persa in virata:** fatti nel Fiocco (1.4.54, 1.4.62). Resta solo la **Deriva**, nel gioco nuovo dove tutto è da tarare (Ale, 19 dic) | `PROPOSTA-VOCE-200.md` | Opus |
 | 202 | **Altre regolazioni del Fiocco: base, cunningham** (Massimo, 19 dic): un pezzo alla volta, dopo la 201 | oss. 175 | Opus |
-| 203 | **Equipaggio del Fiocco avanti e indietro** (Massimo, 19 dic): di bolina il prodiere al trapezio un passo verso prua, vicino all'albero, al traverso al trapezio, di poppa tutti e due più indietro. Per ora solo disegno; l'effetto sulla planata è da cercare nelle fonti | `PROPOSTA-VOCE-203.md` (aspetta il via), oss. 176 | Opus |
 | 229 | **Fare il prodiere sul Fiocco** (Ale, 30 dic; già decisa in `CARRIERA.md` §3): tu regoli il fiocco e sposti il peso, il timoniere del computer timona e regola la randa. Prima nell'allenamento, poi in carriera con le offerte da prodiere. Lavoro grosso: serve un timoniere che guidi bene la tua barca | `CARRIERA.md` §3, F206 | Opus |
 | 194 | **Il velista si muove come a bordo:** pezzi 1-3 pubblicati (1.4.43, 1.4.45). Restano i particolari (Ale: «quando sarà completa in tutti i movimenti la miglioreremo nei particolari»), prolunga del timone compresa (oss. 170); e la domanda di fisica: col vento leggero il velista sta dentro e lascia sbandare? (oggi a 6 nodi è sporto a metà) | `PROPOSTA-VOCE-194.md` | Opus |
 
@@ -91,7 +90,7 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 220 | **Gioco in 3D** (idea di Ale, 22 dic): modelli fatti con Blender, mostrati nella pagina da un motore 3D per browser (per esempio three.js); fisica, rivali e giuria restano, si rifà il disegno. Dubbi: fluidità con 24 barche, leggibilità rispetto alla vista dall'alto. Primo passo, se Ale vuole: una barca sola in `sperimentale/`. Ale: va bene anche per poche barche, o per un gioco d'altura a parte. Non iniziata **Ale, 27 dic: anticipato subito dopo le tabelle della 219, se fatto molto bene; regate d'altura, barca diversa (un cabinato).** Passo 1, solo in `sperimentale/`: una barca, mare con onde, telecamera, sole, solo timone, fisica semplice dichiarata; si guarda se è bello e se va liscio sui PC di Ale e Lucio, poi decide Ale. Passo 2: fisica dalle fonti (ORC); passo 3: regata corta con meteo e notte. **Via di Ale il 27 dic:** prima parte fatta (mare, cielo, tasto Misura; `sperimentale/altura-3d/PROPOSTA.md` §11): sul PC di Ale «liscio» (58 al secondo, misura sua; L7 da fare) | aspetta le misure di Lucio e Massimo, poi decide Ale se fare la barca | Opus |
+| 220 | **Gioco in 3D** (idea di Ale, 22 dic): modelli fatti con Blender, mostrati nella pagina da un motore 3D per browser (per esempio three.js); fisica, rivali e giuria restano, si rifà il disegno. Dubbi: fluidità con 24 barche, leggibilità rispetto alla vista dall'alto. Primo passo, se Ale vuole: una barca sola in `sperimentale/`. Ale: va bene anche per poche barche, o per un gioco d'altura a parte. Non iniziata **Ale, 27 dic: anticipato subito dopo le tabelle della 219, se fatto molto bene; regate d'altura, barca diversa (un cabinato).** Passo 1, solo in `sperimentale/`: una barca, mare con onde, telecamera, sole, solo timone, fisica semplice dichiarata; si guarda se è bello e se va liscio sui PC di Ale e Lucio, poi decide Ale. Passo 2: fisica dalle fonti (ORC); passo 3: regata corta con meteo e notte. **Via di Ale il 27 dic:** prima parte fatta (mare, cielo, tasto Misura; `sperimentale/altura-3d/PROPOSTA.md` §11): sul PC di Ale «liscio» (58 al secondo, misura sua; L7 da fare) | misure di Lucio e Massimo nel §11 (L1-L3 passano sui tre PC; avvio di Massimo 43,2 s, no); foto raccolte; barca ferma, la decide Ale (31 dic) | Opus |
 | 128 | **Proclamazione** (pezzo 3; bacheca e momento decisivo fatti nella 1.3.92): proposta scritta, aspetta il via | `PROPOSTA-VOCE-128.md` | Sonnet |
 | 142 | **Schermate di festa**, suoni da migliorare, menu | `menu-bozze/` | Sonnet |
 | 58 | **Un volto per tutti i partecipanti** (immagini di Ale) | `PROPOSTA-SCHEDA-RIVALI.md` | — |

@@ -583,15 +583,22 @@
      dopo cui entra, punta della deriva in metri dal centro; ipotesi nostre. V194C false: il cerchietto di prima */
   let V194C = true; const SCUFFIA = { nuoto: 2, sale: 0.6, sbil0: 0.3, entra: 0.67, punta: 1.45 };
   let V194B = true; const POSTO = { avanti: 0.35, traverso: 90, poppa: 150, posto: 1 };
-  const postoGiusto = b => V194B ? POSTO.avanti * clamp((Math.abs(norm180(env.twd - b.h)) - POSTO.traverso) / (POSTO.poppa - POSTO.traverso), 0, 1) : 0;
+  /* 1.5.9 (voce 203, docs/PROPOSTA-VOCE-203.md): nella barca a due l'equipaggio va avanti e indietro. Prodiere: alle sartie di bolina (Massimo) e in poppa con poco vento, dove sta oggi al traverso, piu' indietro in poppa col vento
+     (F206, che pero' parla dello spinnaker); il timoniere in poppa avanti con poco vento, indietro col vento. Conta il vento medio, non la raffica. sartie: dal disegno del 470 (F40); gradi, nodi e quanto indietro: ipotesi nostre. V203 false: la 1.5.8 */
+  let V203 = true; const DUE = { bolina: 60, nodi: [6, 14], sartie: -0.39, prodiere: 0.46, timoniere: -0.19 };
+  const twaDi = b => Math.abs(norm180(env.twd - b.h)), inPoppa = b => clamp((twaDi(b) - POSTO.traverso) / (POSTO.poppa - POSTO.traverso), 0, 1), ventoDue = () => clamp((env.tws * KN - DUE.nodi[0]) / (DUE.nodi[1] - DUE.nodi[0]), 0, 1);
+  const postoGiusto = b => V194B ? (b.fiocco && V203 ? POSTO.avanti + (DUE.timoniere - POSTO.avanti) * ventoDue() : POSTO.avanti) * inPoppa(b) : 0;
+  function postoProdiere(b){ const y = PRODIERE.y; if (!V203) return y; const a = twaDi(b);
+    return a < POSTO.traverso ? y + (DUE.sartie - y) * clamp((POSTO.traverso - a) / (POSTO.traverso - DUE.bolina), 0, 1) : y + (DUE.sartie + (DUE.prodiere - DUE.sartie) * ventoDue() - y) * inPoppa(b); }
   function velistaDi(b, ws){
     const T = riv.on ? riv.pos : simTime;
     let v = velisti.get(b); const dt = v ? T - v.T : -1;
     if (!v) velisti.set(b, v = {});
-    const avG = postoGiusto(b);
-    if (!V194 || !(dt >= 0 && dt <= 0.5) || b.capsized){ Object.assign(v, { c: ws, m: -ws, lato: ws, att: 0, w: 9, g: 0, av: avG }); } /* il tempo salta (moviola, regata nuova, scuffia): subito al posto giusto */
+    const avG = postoGiusto(b), pyG = b.fiocco ? postoProdiere(b) : 0;
+    if (!V194 || !(dt >= 0 && dt <= 0.5) || b.capsized){ Object.assign(v, { c: ws, m: -ws, lato: ws, att: 0, w: 9, g: 0, av: avG, py: pyG }); } /* il tempo salta (moviola, regata nuova, scuffia): subito al posto giusto */
     else if (dt > 0){
       v.av += (avG - v.av) * Math.min(1, dt / POSTO.posto); /* 1.4.45: pezzo 2 */
+      v.py += (pyG - v.py) * Math.min(1, dt / POSTO.posto); /* 1.5.9: il prodiere, voce 203 */
       if (v.lato !== ws){ v.lato = ws; v.w = 0; v.g = 0; v.att = Math.abs(v.c) < 1 ? 0 : VELISTA.attesa * clamp((12 - ((info && info.aws) || 0) * KN) / 6, 0, 1); }
       const p = Math.max(0, dt - v.att); v.att = Math.max(0, v.att - dt);
       if (v.c !== ws) v.c = ws > 0 ? Math.min(1, v.c + 2 * p / VELISTA.passa) : Math.max(-1, v.c - 2 * p / VELISTA.passa);
@@ -798,7 +805,7 @@
     e = vel.pe; ch = Math.max(0, 1 - e * e);
     const lav = Math.max(S.farfV > 0 && S.farfV < 1 && !S.fiLato ? Math.sin(Math.PI * S.farfV) * (S.farfS ? clamp((FARF.passa - S.farfV) / 0.2, 0, 1) : 1) : 0, vel.pc * vel.pc * (3 - 2 * vel.pc)); /* voce 227: mentre la farfalla passa il prodiere va all'albero, al centro, e poi torna */
     if (lav > 0.02) e *= 1 - 0.8 * lav;
-    const tr = clamp(((S.hike || 0) - PRODIERE.da) / (PRODIERE.a - PRODIERE.da), 0, 1) * (1 - ch) * (1 - lav), y = PRODIERE.y - 0.42 * lav, mix = (a, b) => a + (b - a) * tr;
+    const tr = clamp(((S.hike || 0) - PRODIERE.da) / (PRODIERE.a - PRODIERE.da), 0, 1) * (1 - ch) * (1 - lav), y = vel.py + (PRODIERE.y - 0.42 - vel.py) * lav, mix = (a, b) => a + (b - a) * tr;
     const px = e * mix(0.1, 0.66), vx = e * mix(0.5, 1.42), sx = e * mix(0.66, 1.9), hx = e * mix(0.74, 2.14); /* piedi, vita, spalle, testa */
     ctx.lineCap = "round"; ctx.strokeStyle = VELISTA.scuro; ctx.lineWidth = 0.11;
     for (const d of [-0.1, 0.12]){ ctx.beginPath(); ctx.moveTo(px, y + d * 1.4); ctx.lineTo(vx, y + d * 0.5); ctx.stroke(); }
@@ -834,7 +841,7 @@
     // 1.4.45 (voce 194, pezzo 3; F220): nuota alla deriva, ci sale vicino allo scafo e si sbilancia all'indietro, entra mentre la barca torna su
     const SC = SCUFFIA, tc = S.capAt !== undefined ? t - S.capAt : (S.capT || 0), e = -side, liscio = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
     const hk = S.righting ? 0.3 : clamp(S.hike || 0, 0, 1); /* seduto come lo disegna drawBoat (dopo la raddrizzata del giocatore hike 0,3) */
-    const seduto = [e * (0.5 + 0.14 * hk + 0.12 + 0.72 * hk + 0.08 + 0.1 * hk), 1.0 - 0.08 * hk - 0.04];
+    const seduto = [e * (0.5 + 0.14 * hk + 0.12 + 0.72 * hk + 0.08 + 0.1 * hk), 1.0 - 0.08 * hk - 0.04 - (S.fiocco && V203 ? postoGiusto(S) : 0)]; /* 1.5.9: nella barca a due rientra dove si siedera' */
     const bordo = 0.68 * (1 - 0.45 * lie), piede = [e * (bordo + 0.25), 0.3];
     if (lie > 0.3){ ctx.fillStyle = colors.spar; ctx.globalAlpha = Math.min(1, (lie - 0.3) * 3); ctx.fillRect(Math.min(e * bordo, e * (bordo + 1.0 * lie)), 0.14, 1.0 * lie, 0.26); ctx.globalAlpha = 1; } /* deriva fuori dal fondo */
     const nuoto = liscio(tc / SC.nuoto), sale = liscio((tc - SC.nuoto) / SC.sale), sbil = SC.sbil0 + (1 - SC.sbil0) * liscio(prog / SC.entra), dentro = liscio((prog - SC.entra) / (1 - SC.entra));
@@ -858,7 +865,7 @@
     }
     ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.arc(H[0], H[1], VELISTA.testa, 0, Math.PI * 2); ctx.fill();
     if (S.fiocco){ /* 1.4.52: il prodiere resta in acqua accanto alla prua e rientra insieme al timoniere; scelta nostra */
-      const q = [e * (1.0 - 0.3 * dentro), -0.9 + (PRODIERE.y + 0.9) * dentro]; v.p = { x: q[0], y: q[1], tr: 0 };
+      const q = [e * (1.0 - 0.3 * dentro), -0.9 + (postoProdiere(S) + 0.9) * dentro]; v.p = { x: q[0], y: q[1], tr: 0 };
       if (dentro < 0.5){ ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 0.06; ctx.beginPath(); ctx.arc(q[0], q[1], 0.35 + 0.1 * Math.sin(t * 3 + 1), 0, Math.PI * 2); ctx.stroke(); }
       ctx.strokeStyle = S.sailorColor || colors.sailor; ctx.lineWidth = 0.08; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(e * bordo, q[1] + 0.1); ctx.stroke();
       ctx.fillStyle = VELISTA.scuro; ctx.beginPath(); ctx.arc(q[0], q[1], VELISTA.testa, 0, Math.PI * 2); ctx.fill(); }
