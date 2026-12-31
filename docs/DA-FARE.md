@@ -13,7 +13,7 @@
 
 - **A. Come va la barca:** virata (1.5.6, migliorata, non risolta) e vento forte (P3) **chiusi**, voce 230. Resta: `fiocco_banco.js` non passa (G1 a 30, 90 e 100 gradi, G6 tre barche ferme a 4 nodi); da 22 nodi in su il Fiocco al traverso dondola da solo (causa ignota) e la mappa legge la velocità in un istante invece che in media. `PROPOSTA-VOCE-230.md` §5 e §9
 - **B. Fare il prodiere (229):** regoli il fiocco e sposti il peso, il computer timona; serve a rendere il Fiocco diverso dalla Deriva. **Pezzo 1, navigazione libera: fatto, 1.5.10; lo prova Ale.** Poi il pezzo 2, allenamento coi rivali: proposta. `PROPOSTA-VOCE-229.md` §8
-- **C. Dopo:** base e cunningham (202), lezioni e carriera (F3): **lezioni non obbligatorie sulle manovre a due** (E, fiocco rimasto di là, farfalla, fiocco a collo; **nella strambata: avvisare sempre e «giù la testa», il boma in faccia al prodiere è molto pericoloso**, F272; Ale, 31 dic: gli avvisi nella lezione, non durante la navigazione), che aumentano la Preparazione (Ale, 31 dic; `CARRIERA.md`, «Lezioni sulla barca nuova»).
+- **C. Dopo:** base e cunningham (202), lezioni e carriera (F3): **lezioni non obbligatorie sulle manovre a due** (E, fiocco rimasto di là, farfalla, fiocco a collo; **nella strambata: avvisare sempre e «giù la testa», il boma in faccia al prodiere è molto pericoloso**, F272; Ale, 31 dic: gli avvisi nella lezione, non durante la navigazione); **nella stagione col Fiocco il quarto pezzo dell'usura, il fiocco** (deciso, `TRAMA.md`), che aumentano la Preparazione (Ale, 31 dic; `CARRIERA.md`, «Lezioni sulla barca nuova»).
 
 ## Fase 1 — Giuria (riaperta il 15 dic)
 
