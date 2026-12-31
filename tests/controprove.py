@@ -15,6 +15,7 @@
 #      .venv-collaudi/bin/python tests/controprove.py --solo a-,b-   più filtri, separati da virgole (voce 170)
 #      .venv-collaudi/bin/python tests/controprove.py --matrice v170a  i collaudi del gruppo in JSON (per il lavoro di GitHub, controprove.yml)
 #      .venv-collaudi/bin/python tests/controprove.py --prova     prova dello strumento: un mutante vero, una neutra, un mutante finto (deve risultare non preso)
+#      .venv-collaudi/bin/python tests/controprove.py --scadute   non lancia niente: dice quali rotture non trovano piu' il loro pezzo nel gioco (python3 basta)
 #      --tieni lascia le copie (di norma si cancellano, salvo quelle con un esito diverso dall'atteso)
 # Esce con 1 se una controprova non dà l'esito atteso.
 import concurrent.futures, datetime, json, os, pathlib, shutil, subprocess, sys, time
@@ -38,15 +39,15 @@ M7 = ("w = { t0: a.s, t1: b.s, m: b.d - a.d };", "w = { t0: a.s + 10, t1: b.s + 
 M8 = ("/* 1.3.3: il coach solo con la rotta ottimale */ releaseKeys(); finShow();", "/* 1.3.3: il coach solo con la rotta ottimale */ releaseKeys();")
 M9 = ("!LESSONS[li].nascosta && !LESSONS[li].livello && bancaEsame(li).length);", "!LESSONS[li].nascosta && !LESSONS[li].livello && li !== 3 && bancaEsame(li).length);")
 M10 = ('      <div class="feedback pending" id="lFeedback"></div>', '      <div class="feedback pending" id="lFeedback" style="margin-bottom:30px"></div>')
-M11 = ('cl.filter(x => x.id !== "*").slice(0, 5).map(x => x.id); }', 'cl.filter(x => x.id !== "*").slice(1, 6).map(x => x.id); }')
-M12 = ("hullScale: 1, ", "hullScale: 1.05, ")
+M11 = ('cl.filter(x => x.id !== "*" && x.id !== "@").slice(0, 5).map(x => x.id);', 'cl.filter(x => x.id !== "*" && x.id !== "@").slice(1, 6).map(x => x.id);')
+M12 = ("hullScale: 0.93, ", "hullScale: 0.9765, ")
 
 # id, tipo, comando (relativo a tests/), sostituzioni, testo del controllo che deve cadere (o None), cosa rappresenta
 CONTROPROVE = [
-    ("polare-mut", "mutante", ["fisica/confronta.js", "polare.js"], [("sailArea: 7.0,", "sailArea: 7.7,")], None,
+    ("polare-mut", "mutante", ["fisica/confronta.js", "polare.js"], [("sailArea: 7.92,", "sailArea: 8.712,")], None,
      "area della vela della 1a +10%"),
     ("polare-neu", "neutra", ["fisica/confronta.js", "polare.js"], [NEUTRA_MOTORE], None, "commento nel motore"),
-    ("raffiche-mut", "mutante", ["fisica/confronta.js", "raffiche_e_virate.js"], [("mass: 135,", "mass: 148.5,")], None,
+    ("raffiche-mut", "mutante", ["fisica/confronta.js", "raffiche_e_virate.js"], [("mass: 160,", "mass: 176,")], None,
      "massa della barca +10%"),
     ("raffiche-neu", "neutra", ["fisica/confronta.js", "raffiche_e_virate.js"], [NEUTRA_MOTORE], None, "commento nel motore"),
     ("impronta1b-mut", "mutante", ["fisica/impronta1b.js"], [("hullKq: 400,", "hullKq: 401,")], None,
@@ -54,7 +55,7 @@ CONTROPROVE = [
     ("impronta1b-neu", "neutra", ["fisica/impronta1b.js"], [NEUTRA_MOTORE], None, "commento nel motore"),
     ("regole-mut11", "mutante", ["collaudo_regole.py"], [("return { cede: lat * tA > 0 ? B : A, regola: 11 };", "return { cede: lat * tA > 0 ? A : B, regola: 11 };")], None,
      "regola 11 rovesciata: cede la barca sottovento invece della sopravento"),
-    ("regole-mut13", "mutante", ["collaudo_regole.py"], [("if (A.virando !== B.virando) return { cede: A.virando ? A : B, regola: 13 };", "if (false) return { cede: A.virando ? A : B, regola: 13 };")], None,
+    ("regole-mut13", "mutante", ["collaudo_regole.py"], [("if (!!A.virando !== !!B.virando) return { cede: A.virando ? A : B, regola: 13 };", "if (false) return { cede: A.virando ? A : B, regola: 13 };")], None,
      "regola 13 spenta: chi vira non cede più"),
     ("regole-neu", "neutra", ["collaudo_regole.py"], [NEUTRA_JS], None, "commento in regate.js"),
     # 8 dic 2026 (voce 169 B): collaudo_rotta ha un esito automatico; il mutante allarga la tolleranza della rotta da 6° a 60° (a mani ferme si completa)
@@ -73,7 +74,7 @@ CONTROPROVE = [
     ("partenze-mut", "mutante", ["collaudo_partenze.py"], [("fromWF(clamp(bx * 0.6, -LINE_HALF + 8, LINE_HALF - 8), -25)", "fromWF(clamp(bx * 0.6, -LINE_HALF + 8, LINE_HALF - 8), 25)")], "P4",
      "dopo lo sparo i rivali puntano dietro la linea"),
     # 8 dic 2026 (voce 169 B): A1i dell'allenamento decide anche in Firefox; il mutante d4 (vento dell'allenamento mezzo nodo più forte) deve far cadere A1i
-    ("allen-mut", "mutante", ["collaudo_allenamento.py", "A1"], [("wind: g.wind, tws: g.tws, gusts: 1,", "wind: g.wind, tws: tor.all ? g.tws + 0.5 : g.tws, gusts: 1,")], "A1i",
+    ("allen-mut", "mutante", ["collaudo_allenamento.py", "A1"], [("all: !!tor.all, wind: g.wind, tws: g.tws, gusts: 1,", "all: !!tor.all, wind: g.wind, tws: tor.all ? g.tws + 0.5 : g.tws, gusts: 1,")], "A1i",
      "vento dell'allenamento mezzo nodo più forte del torneo"),
     ("allen-neu", "neutra", ["collaudo_allenamento.py", "A1"], [NEUTRA_JS], None, "commento in regate.js"),
     ("giri-mut", "mutante", ["collaudo_giri.py", "12"], [("G.done = G.giroDir && v !== G.giroDir ? G.base + 1 : G.done + 1;", "G.done = G.need;")], "B1",
@@ -97,7 +98,7 @@ CONTROPROVE = [
     ("segnali-mut", "mutante", ["collaudo_segnali.py"], [("b.X = R.t >= 0 && R.t < X_MAX && !!R.xSet && R.xSet.some(o => o.ocs && o.fin === null && !o.dnf);", "b.X = R.t >= 0 && R.t < X_MAX && !!R.xSet;")], None,
      "la X resta su anche quando le barche richiamate sono tornate (29.1)"),
     ("segnali-neu", "neutra", ["collaudo_segnali.py"], [NEUTRA_JS], None, "commento in regate.js"),
-    ("contatto-mut", "mutante", ["collaudo_contatto_vero.py"], [("if (d > 4.4) continue; const mtv = hullOverlap(A.S, B.S); if (!mtv) continue;", "if (d > 4.4) continue; const mtv = hullOverlap(A.S, B.S) || { nx: 0, ny: 1, pen: 0 };")], None,
+    ("contatto-mut", "mutante", ["collaudo_contatto_vero.py"], [("if (d > LB + 0.2) continue; const mtv = hullOverlap(A.S, B.S); if (!mtv) continue;", "if (d > LB + 0.2) continue; const mtv = hullOverlap(A.S, B.S) || { nx: 0, ny: 1, pen: 0 };")], None,
      "nell'1b il contatto scatta a 4,4 m fra i centri anche senza scafi che si toccano"),
     ("contatto-neu", "neutra", ["collaudo_contatto_vero.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("semaforo-mut", "mutante", ["collaudo_semaforo.py"], [('return c.cede !== me ? "verde" : (c.base || c).cede === me ? "rosso" : "giallo"; }', 'return c.cede !== me ? "rosso" : (c.base || c).cede === me ? "verde" : "giallo"; }')], None,
@@ -174,7 +175,7 @@ CONTROPROVE = [
     ("v170a-stagione-mut", "mutante", ["collaudo_stagione.py"], [("if (a.tot !== b.tot) return a.tot - b.tot;", "if (a.tot !== b.tot) return b.tot - a.tot;")], None,
      "Z3: la classifica del circuito mette primo chi ha più punti"),
     ("v170a-stagione-neu", "neutra", ["collaudo_stagione.py"], [NEUTRA_JS], None, "commento in regate.js"),
-    ("v170a-bacheca-mut", "mutante", ["collaudo_bacheca.py"], [("o.l <= BAC_LINEA && !o.x", "o.l < BAC_LINEA && !o.x")], None,
+    ("v170a-bacheca-mut", "mutante", ["collaudo_bacheca.py"], [("mi.l <= BAC_LINEA;", "mi.l < BAC_LINEA;")], None,
      "T1: la partenza perfetta esclude chi passa la linea a 1,0 s esatti"),
     ("v170a-bacheca-neu", "neutra", ["collaudo_bacheca.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v172-premi-mut-fair", "mutante", ["collaudo_premi_perche.py", "--veloce"], [('if (r.slice(1).some(o => (o.c || "").includes("t"))) colpe.push(k);', 'if (r.slice(1).some(o => (o.c || "").includes("zz"))) colpe.push(k);')], None,
@@ -184,7 +185,7 @@ CONTROPROVE = [
     ("v170e-marcatura-mut", "mutante", ["collaudo_marcatura.py", "altri"], [('", barca " + COLORI_BARCA[R.marca - 1] + ", potrebbe marcarti', '", barca " + COLORI_BARCA[R.marca] + ", potrebbe marcarti')], None,
      "K9: la frase della marcatura nomina la barca sbagliata (la parte «altri», l'unica nel giro; K1 sta nel banco di 36 minuti, fuori da ogni giro)"),
     ("v170e-marcatura-neu", "neutra", ["collaudo_marcatura.py", "altri"], [NEUTRA_JS], None, "commento in regate.js"),
-    ("v170f-ritiro_provvisorio-mut", "mutante", ["collaudo_ritiro_provvisorio.py"], [("const si = p.k === tor.ris.length; if (si) torRegistra(p.r); else saveProgress();", "const si = false; if (si) torRegistra(p.r); else saveProgress();")], None,
+    ("v170f-ritiro_provvisorio-mut", "mutante", ["collaudo_ritiro_provvisorio.py"], [("const si = p.k === tor.ris.length; if (si) torRegistra(p.r, null, p.u); else saveProgress();", "const si = false; if (si) torRegistra(p.r, null, p.u); else saveProgress();")], None,
      "P1: alla riapertura il ritiro provvisorio non viene registrato"),
     ("v170f-ritiro_provvisorio-neu", "neutra", ["collaudo_ritiro_provvisorio.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170f-storico_frase-mut", "mutante", ["collaudo_storico_frase.py"], [("if (c >= STO_SOGLIA && c > v){ m = n; v = c; }", "if (c > STO_SOGLIA && c > v){ m = n; v = c; }")], None,
@@ -217,7 +218,7 @@ CONTROPROVE = [
     ("v170e-salti2-mut", "mutante", ["collaudo_salti2.py"], [("const SALTI2 = { amp: [12, 15],", "const SALTI2 = { amp: [5, 8],")], None,
      "2: il vento gira di 5-8° invece di 12-15° (meno di 16° fra minimo e massimo)"),
     ("v170e-salti2-neu", "neutra", ["collaudo_salti2.py"], [NEUTRA_MOTORE], None, "commento nel motore"),
-    ("v170e-cambia_vento-mut", "mutante", ["collaudo_cambia_vento.py"], [('$("rWind").hidden = (rc.tor && !rc.all) || !!es;', '$("rWind").hidden = !!es;')], None,
+    ("v170e-cambia_vento-mut", "mutante", ["collaudo_cambia_vento.py"], [('$("rWind").hidden = (rc.tor && !rc.all) || !!es || !!rc.tp;', '$("rWind").hidden = !!es || !!rc.tp;')], None,
      "«Cambia vento» compare anche nel torneo"),
     ("v170e-cambia_vento-neu", "neutra", ["collaudo_cambia_vento.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170i-boma2-mut", "mutante", ["collaudo_boma2.py"], [('S.boom = push ? BOMA2.angle : boom;', 'S.boom = push ? BOMA2.angle - 20 : boom;')], None,
@@ -243,13 +244,13 @@ CONTROPROVE = [
     ("v170i-frecce_moviola-neu", "neutra", ["collaudo_frecce_moviola.py", "6"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170j-aggressiva-mut", "mutante", ["collaudo_aggressiva.py"], [('const AGGRO_OFF = 15;', 'const AGGRO_OFF = 0;')], None,
      "l'aggressiva non smette mai di puntare il giocatore, neanche a ridosso (oggi smette sotto i 15 m)"),
-    ("v170l-aggressiva2-mut", "mutante", ["collaudo_aggressiva.py"], [("const AGGRO_OFF = 15;", "const AGGRO_OFF = 0;"), ("if (!hold){ const nd = cedeAvv1b(b, desired, twd, side, ai), fr =", "if (!hold){ const nd = b.char === 'aggressiva' ? desired : cedeAvv1b(b, desired, twd, side, ai), fr =")], None,
+    ("v170l-aggressiva2-mut", "mutante", ["collaudo_aggressiva.py"], [("const AGGRO_OFF = 15;", "const AGGRO_OFF = 0;"), ("const nd = (nuova214 ? cede214 : cedeAvv1b)(b, desired, twd, side, ai), fr =", "const nd = b.char === 'aggressiva' ? desired : (nuova214 ? cede214 : cedeAvv1b)(b, desired, twd, side, ai), fr =")], None,
      "secondo mutante, scritto dopo che il primo (v170j) non era stato preso: l'aggressiva punta fino all'urto e non si scansa"),
     ("v170j-aggressiva-neu", "neutra", ["collaudo_aggressiva.py"], [NEUTRA_JS], None, "commento in regate.js"),
-    ("v170j-avversari1b-mut", "mutante", ["collaudo_avversari1b.py"], [('const nd = cedeAvv1b(b, desired, twd, side, ai), fr =', 'const nd = desired, fr =')], None,
+    ("v170j-avversari1b-mut", "mutante", ["collaudo_avversari1b.py"], [('const nd = (nuova214 ? cede214 : cedeAvv1b)(b, desired, twd, side, ai), fr =', 'const nd = desired, fr =')], None,
      'i rivali non si scostano più quando devono cedere (scenari 1-4: nessun contatto)'),
     ("v170j-avversari1b-neu", "neutra", ["collaudo_avversari1b.py"], [NEUTRA_JS], None, "commento in regate.js"),
-    ("v170j-avversari_deriva-mut", "mutante", ["collaudo_avversari_deriva.py"], [('const nd = cedeAvv1b(b, desired, twd, side, ai), fr =', 'const nd = desired, fr =')], None,
+    ("v170j-avversari_deriva-mut", "mutante", ["collaudo_avversari_deriva.py"], [('const nd = (nuova214 ? cede214 : cedeAvv1b)(b, desired, twd, side, ai), fr =', 'const nd = desired, fr =')], None,
      'i rivali non si scostano più quando devono cedere (casi 81 e 82: nessuna penalità)'),
     ("v170j-avversari_deriva-neu", "neutra", ["collaudo_avversari_deriva.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170k-registratore-mut", "mutante", ["collaudo_registratore.py", "e"], [('sesEv("arrivo", Math.round(rf) + "s")', 'sesEv("arrivo", Math.round(rf + 10) + "s")')], None,
@@ -267,7 +268,7 @@ CONTROPROVE = [
     ("v174-moviola_via-mut", "mutante", ["collaudo_moviola_via.py"], [('rivChiudi(); /* 1.4.20: con la moviola (o la rotta ottimale)', '/* 1.4.20: con la moviola (o la rotta ottimale)')], None,
      '«Ricomincia» e «Cambia vento» con la moviola aperta non la chiudono (V4)'),
     ("v174-moviola_via-neu", "neutra", ["collaudo_moviola_via.py"], [NEUTRA_JS], None, "commento in regate.js"),
-    ("v174-moviola_via2-mut", "mutante", ["collaudo_moviola_via.py"], [('rivChiudi(); // 1.4.20: dal menu', '// 1.4.20: dal menu')], None,
+    ("v174-moviola_via2-mut", "mutante", ["collaudo_moviola_via.py"], [('rivChiudi(); tpProva = false; // 1.4.20: dal menu', 'tpProva = false; // 1.4.20: dal menu')], None,
      'dal menu la moviola resta aperta (V3)'),
     ("v173-finale_subito2-mut", "mutante", ["collaudo_finale_subito.py"], [('${notaFin}${notaAm}${testa}', '${T.fine ? \'<p class="st-p">a<br>b<br>c<br>d<br>e</p>\' : \'\'}${notaFin}${notaAm}${testa}')], None,
      'nella classifica finale cinque righe in più, come nella 1.4.19 (D2, pannello)'),
@@ -276,7 +277,7 @@ CONTROPROVE = [
     ("v175-giuria-spenta", "mutante", ["collaudo_giuria_virata.py"], [("let V173 = true;", "let V173 = false;")], None, "la regola nuova resta spenta per chi gioca (V5)"),
     ("v175-giuria-neu", "neutra", ["collaudo_giuria_virata.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v172-premi-neu", "neutra", ["collaudo_premi_perche.py", "--veloce"], [NEUTRA_JS], None, "commento in regate.js"),
-    ("v170a-nazionale-mut", "mutante", ["collaudo_nazionale.py"], [('const stNazAperto = () => modo !== "carriera" || !!(', "const stNazAperto = () => true || !!(")], None,
+    ("v170a-nazionale-mut", "mutante", ["collaudo_nazionale.py"], [('const stNazAperto = () => modo !== "carriera" || diaSi()', "const stNazAperto = () => true || diaSi()")], None,
      "N9: in carriera il nazionale si apre anche senza diritto"),
     ("v170a-nazionale-neu", "neutra", ["collaudo_nazionale.py"], [NEUTRA_JS], None, "commento in regate.js"),
     # 9 dic 2026 (voce 170), gruppo b: punti e regole (giri, segnali, boa e regola 21 hanno già le loro righe più sopra)
@@ -293,7 +294,7 @@ CONTROPROVE = [
     ("v170b-distacchi-mut", "mutante", ["collaudo_distacchi.py"], [("return t === null ? null : (pb >= pm ? 1 : -1) * (R.t - t);", "return t === null ? null : (pb >= pm ? 1 : -1) * (R.t - t) * 1.5;")], None,
      "D1: durante la regata il distacco è una volta e mezza quello vero"),
     ("v170b-distacchi-neu", "neutra", ["collaudo_distacchi.py"], [NEUTRA_JS], None, "commento in regate.js"),
-    ("v170b-distacchi_testo-mut", "mutante", ["collaudo_distacchi_testo.py"], [('r > 0 ? r + " s avanti" : r < 0 ? -r + " s dietro"', 'r > 0 ? r + " s dietro" : r < 0 ? -r + " s avanti"')], None,
+    ("v170b-distacchi_testo-mut", "mutante", ["collaudo_distacchi_testo.py"], [('(r > 0 ? r + " s avanti" : r < 0 ? -r + " s dietro"', '(r > 0 ? r + " s dietro" : r < 0 ? -r + " s avanti"')], None,
      "D1: «avanti» e «dietro» scambiati nella classifica"),
     ("v170b-distacchi_testo-neu", "neutra", ["collaudo_distacchi_testo.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170b-layline-mut", "mutante", ["collaudo_layline.py"], [("const layDir = w => { const a = rotLay(w.tws);", "const layDir = w => { const a = rotLay(w.tws) + 1;")], None,
@@ -367,7 +368,7 @@ CONTROPROVE = [
     ("v170d-menu-mut", "mutante", ["collaudo_menu.py"], [('["La barca", [["l",0],["l",1],["l",2],["m",0]', '["La barca", [["l",1],["l",0],["l",2],["m",0]')], None,
      "M2: le prime due lezioni scambiate nel menu"),
     ("v170d-menu-neu", "neutra", ["collaudo_menu.py"], [NEUTRA_JS], None, "commento in regate.js"),
-    ("v170d-menu_livelli-mut", "mutante", ["collaudo_menu_livelli.py"], [("livello = b.dataset.v; try { localStorage.setItem(LIV_KEY, livello); }", "livello = b.dataset.v; try { void livello; }")], None,
+    ("v170d-menu_livelli-mut", "mutante", ["collaudo_menu_livelli.py"], [("livello = b.dataset.v; try { MEMORIA.setItem(LIV_KEY, livello); }", "livello = b.dataset.v; try { void livello; }")], None,
      "M4: il livello scelto non si salva, dopo la ricarica si torna alla Scuola"),
     ("v170d-menu_livelli-neu", "neutra", ["collaudo_menu_livelli.py"], [NEUTRA_JS], None, "commento in regate.js"),
     ("v170d-nomi-mut", "mutante", ["collaudo_nomi.py"], [('<p class="titolo">Attestato del gioco</p>', '<p class="titolo">Brevetto 1a del gioco</p>')], None,
@@ -433,7 +434,7 @@ CONTROPROVE = [
      'punti di penalità scritti anche a chi non arriva o è squalificato'),
     ("v93-f2g-mut", "mutante", ["collaudo_fine_regata.py", "F2"], [('pen = me.pp ? penFrase(posto)', 'pen = me.pp ? penFrase()')], 'F2 torneo',
      'schermata finale del torneo: il tetto non si applica'),
-    ("v93-f2h-mut", "mutante", ["collaudo_fine_regata.py", "F2"], [('(me.pp ? penFrase(posto)', '(me.pp ? penFrase()')], 'F2 il totale',
+    ("v93-f2h-mut", "mutante", ["collaudo_fine_regata.py", "F2"], [('fmtTime(tot) + "." + (me.pp ? penFrase(posto)', 'fmtTime(tot) + "." + (me.pp ? penFrase()')], 'F2 il totale',
      "schermata finale dell'allenamento: il tetto non si applica"),
     ("v93-f2i-mut", "mutante", ["collaudo_fine_regata.py", "F2"], [('penVera(1, undefined, torDnf(T))', 'penVera(1, undefined, T.av.length + 2)')], "F2 finale con l'amico",
      "nella finale con l'amico manca il suo fantasma nel conto delle barche"),
@@ -445,7 +446,7 @@ CONTROPROVE = [
      "uscendo da «Menu» dopo l'ultima regata la finestra finale e le coppe si perdono, come nella 1.4.92"),
     ("v93-f3d-mut", "mutante", ["collaudo_fine_regata.py", "F3"], [('delete progress.torneoFine; saveProgress();', '')], 'F3 uscita',
      'la finestra finale già vista torna ogni volta che si apre «Torneo»'),
-    ("v93-f3e-mut", "mutante", ["collaudo_fine_regata.py", "F3"], [('if (bacNuove.length){ const v = ', 'if (false){ const v = ')], 'F3 ritiro',
+    ("v93-f3e-mut", "mutante", ["collaudo_fine_regata.py", "F3"], [('if (bacNuove.length || det){ const v = ', 'if (det){ const v = ')], 'F3 ritiro',
      "ritirandosi dall'ultima tappa la coppa del circuito entra senza dirlo"),
     ("v93-f3f-mut", "mutante", ["collaudo_fine_regata.py", "F3"], [('if (!S.codice) S.tappe.forEach(t => { if (stFatta(t) && !t.bac', 'S.tappe.forEach(t => { if (stFatta(t) && !t.bac')], 'F3 con un amico, nessuna',
      'stagione con un amico: la coppa di tappa si annuncia prima del suo file'),
@@ -524,11 +525,19 @@ def prepara(cartella, sost):
     sorgente.copia(cartella, sost)
     shutil.copytree(QUI, cartella / "tests", ignore=shutil.ignore_patterns("output", "__pycache__"))
 
+def scaduta(sost, testo):
+    """il motivo per cui le sostituzioni non si applicano piu' (come in sorgente.copia: ogni pezzo una volta sola, una dopo l'altra), o None"""
+    for vecchio, nuovo in sost:
+        n = testo.count(vecchio)
+        if n != 1: return "«%s» compare %d volte" % (vecchio[:80], n)
+        testo = testo.replace(vecchio, nuovo)
+    return None
+
 def lancia(riga, base, tieni):
     cid, tipo, cmd, sost, cade, cosa = riga
     cartella = base / cid; t0 = time.time()
     try: prepara(cartella, sost)
-    except Exception as e: return (riga, None, 0, "copia non riuscita: %s" % e, False)
+    except Exception as e: return (riga, None, 0, ["SCADUTA, copia non riuscita: %s" % e], False)
     script = cartella / "tests" / cmd[0]
     if cmd[0].endswith(".js"): args, cwd = ["node", str(script)] + cmd[1:], script.parent
     else: args, cwd = [PY, str(script)] + cmd[1:], cartella
@@ -555,6 +564,12 @@ def main():
                 k = r[0].rsplit("-", 1)[0] + "-"
                 if k not in vis: vis.append(k)
         print(json.dumps(vis)); return 0 if vis else 1
+    if "--scadute" in a:   # 31 dic 2026 (voce 225): senza lanciare niente, le sostituzioni che non trovano piu' il loro pezzo una volta sola; sta fra i controlli di ogni push
+        via = [(r[0], e) for r in CONTROPROVE + PROVA_STRUMENTO for e in [scaduta(r[3], sorgente.testo())] if e]
+        for k, e in via: print("SCADUTA %s: %s" % (k, e))
+        finta = scaduta([("questo pezzo non c'e' nel gioco", "")], sorgente.testo())   # il metro: una scaduta apposta si deve vedere
+        print("rotture finte e neutre guardate: %d, scadute: %d; metro: %s" % (len(CONTROPROVE + PROVA_STRUMENTO), len(via), "vede una scaduta apposta" if finta else "NON VEDE"))
+        print("ESITO:", "OK" if not via and finta and CONTROPROVE else "FALLITO"); return 0 if not via and finta and CONTROPROVE else 1
     if "--elenco" in a:
         for r in righe: print("%-16s %-8s %-40s %s" % (r[0], r[1], " ".join(r[2]), r[5]))
         return 0
