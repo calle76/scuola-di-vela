@@ -41,7 +41,7 @@ Il conto: **6-9 regate all'anno** (6 di tappa, di cui una può diventare la rega
 - **Deriva:** il circolo ti iscrive sempre ed è la rete sotto. **Fiocco:** circoli, squadre e timonieri che cercano il compagno. **Gennaker:** gli sponsor, la barca costosa.
 - **Prodiere giocabile** (F206): regoli il fiocco, e in poppa spinnaker o gennaker, e sposti il peso; il timoniere guidato dal computer timona e regola la randa. Sul Gennaker il prodiere ha anche la tattica generale e i salti di vento; il timoniere si occupa delle altre barche. Da timoniere comandi il compagno.
 - **Il compagno viene con l'offerta.** Se resti sulla barca e se ne va, scegli fra due. **Se manca per una tappa:** un sostituto più debole, o la tappa saltata senza colpa.
-- **Lezioni sulla barca nuova** (14 dic sera): prima della prima regata su una barca (anche una regata extra) il Coach propone 2-3 lezioni brevi su quello che cambia, anche nel ruolo; facoltative, contano per la Preparazione, si ripassano dal gioco libero. Quali, lo diranno le fonti quando faremo le barche.
+- **Lezioni sulla barca nuova** (14 dic sera): prima della prima regata su una barca (anche una regata extra) il Coach propone 2-3 lezioni brevi su quello che cambia, anche nel ruolo; facoltative, contano per la Preparazione, si ripassano dal gioco libero. Quali, lo diranno le fonti quando faremo le barche. **Sul Fiocco** (Ale, 31 dic 2026) ci saranno quelle sulle manovre a due, utili a chi gioca la prima volta: chiamare la strambata con E, passare il fiocco rimasto di là, la farfalla (F), uscire dal vento col fiocco a collo (C). Mai obbligatorie, aumentano la Preparazione.
 
 ## 4. Le offerte e la barca come casa [deciso]
 

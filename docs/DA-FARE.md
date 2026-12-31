@@ -13,7 +13,7 @@ Ale sceglie da dove partire. Consiglio di Claude: A, poi B.
 
 - **A. Come va la barca:** virata (1.5.6, migliorata, non risolta) e vento forte (P3) **chiusi**, voce 230. Resta: `fiocco_banco.js` non passa (G1 a 30, 90 e 100 gradi, G6 tre barche ferme a 4 nodi); da 22 nodi in su il Fiocco al traverso dondola da solo (causa ignota) e la mappa legge la velocità in un istante invece che in media. `PROPOSTA-VOCE-230.md` §5 e §9
 - **B. L'equipaggio che si vede:** prodiere avanti e indietro (203).
-- **C. Dopo:** base e cunningham (202), fare il prodiere (229), lezioni e carriera (F3).
+- **C. Dopo:** base e cunningham (202), fare il prodiere (229), lezioni e carriera (F3): **lezioni non obbligatorie sulle manovre a due** (E, fiocco rimasto di là, farfalla, fiocco a collo), che aumentano la Preparazione (Ale, 31 dic; `CARRIERA.md`, «Lezioni sulla barca nuova»).
 
 ## Fase 1 — Giuria (riaperta il 15 dic)
 
