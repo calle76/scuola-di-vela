@@ -157,4 +157,4 @@ Farfalla chiamata tardi: se il boma passa entro 1,4 secondi da E, il fiocco non 
 
 ## Risposte H1-H3 (31 dicembre 2026, F272)
 
-Chiudono i dubbi del §5: i 5 secondi sono di una barca grande e di tutta la manovra, quindi non entrano nel gioco; nessuna voce «Fiocco!», come già adesso. Novità: strambare senza avvisare è grave per il **boma in faccia** al prodiere, non per il fiocco. Oggi il gioco non lo dice: vedi la voce 231.
+Chiudono i dubbi del §5: i 5 secondi sono di una barca grande e di tutta la manovra, quindi non entrano nel gioco; nessuna voce «Fiocco!», come già adesso. Novità: strambare senza avvisare è grave per il **boma in faccia** al prodiere, non per il fiocco. Oggi il gioco non lo dice: Ale lo vuole nella lezione sulla strambata a due, non come avviso in navigazione (31 dicembre; `DA-FARE.md`, blocco C).

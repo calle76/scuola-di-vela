@@ -13,7 +13,7 @@
 
 - **A. Come va la barca:** virata (1.5.6, migliorata, non risolta) e vento forte (P3) **chiusi**, voce 230. Resta: `fiocco_banco.js` non passa (G1 a 30, 90 e 100 gradi, G6 tre barche ferme a 4 nodi); da 22 nodi in su il Fiocco al traverso dondola da solo (causa ignota) e la mappa legge la velocità in un istante invece che in media. `PROPOSTA-VOCE-230.md` §5 e §9
 - **B. Fare il prodiere (229):** regoli il fiocco e sposti il peso, il computer timona; serve a rendere il Fiocco diverso dalla Deriva. **Pezzo 1, navigazione libera: fatto, 1.5.10; lo prova Ale.** Poi il pezzo 2, allenamento coi rivali: proposta. `PROPOSTA-VOCE-229.md` §8
-- **C. Dopo:** base e cunningham (202), lezioni e carriera (F3): **lezioni non obbligatorie sulle manovre a due** (E, fiocco rimasto di là, farfalla, fiocco a collo), che aumentano la Preparazione (Ale, 31 dic; `CARRIERA.md`, «Lezioni sulla barca nuova»).
+- **C. Dopo:** base e cunningham (202), lezioni e carriera (F3): **lezioni non obbligatorie sulle manovre a due** (E, fiocco rimasto di là, farfalla, fiocco a collo; **nella strambata: avvisare sempre e «giù la testa», il boma in faccia al prodiere è molto pericoloso**, F272; Ale, 31 dic: gli avvisi nella lezione, non durante la navigazione), che aumentano la Preparazione (Ale, 31 dic; `CARRIERA.md`, «Lezioni sulla barca nuova»).
 
 ## Fase 1 — Giuria (riaperta il 15 dic)
 
@@ -38,7 +38,6 @@
 | 200 | **Sbandamento che in virata non cambia lato, e velocità persa in virata:** fatti nel Fiocco (1.4.54, 1.4.62). Resta solo la **Deriva**, nel gioco nuovo dove tutto è da tarare (Ale, 19 dic) | `PROPOSTA-VOCE-200.md` | Opus |
 | 202 | **Altre regolazioni del Fiocco: base, cunningham** (Massimo, 19 dic): un pezzo alla volta, dopo la 201 | oss. 175 | Opus |
 | 229 | **Fare il prodiere sul Fiocco** (Ale, 30 dic; già decisa in `CARRIERA.md` §3): tu regoli il fiocco e sposti il peso, il timoniere del computer timona e regola la randa. Prima nell'allenamento, poi in carriera con le offerte da prodiere. Lavoro grosso: serve un timoniere che guidi bene la tua barca | `PROPOSTA-VOCE-229.md`, `CARRIERA.md` §3, F206 | Opus |
-| 231 | **Strambare senza avvisare: il boma in faccia al prodiere** (velista, 31 dic). Solo testi: l'avviso quando strambi senza E, e «giù la testa» da prodiere prima che passi il boma. Aspetta il sì di Ale | F272, `PROPOSTA-VOCE-228.md` in fondo | Opus |
 | 194 | **Il velista si muove come a bordo:** pezzi 1-3 pubblicati (1.4.43, 1.4.45). Restano i particolari (Ale: «quando sarà completa in tutti i movimenti la miglioreremo nei particolari»), prolunga del timone compresa (oss. 170); e la domanda di fisica: col vento leggero il velista sta dentro e lascia sbandare? (oggi a 6 nodi è sporto a metà) | `PROPOSTA-VOCE-194.md` | Opus |
 
 ## Fase 4 — Onde
