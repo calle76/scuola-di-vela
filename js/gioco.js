@@ -14,7 +14,7 @@
   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
   let allowSem = [], allowTiller = false, allowSheet = false;
   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
-  const VERSIONE = "1.5.9"; // sola fonte: menu, mare e registratore la leggono da qui
+  const VERSIONE = "1.5.10"; // sola fonte: menu, mare e registratore la leggono da qui
 
   function freshState(x, y, h, sheet){
     const twa = norm180(env.twd - h);
@@ -168,7 +168,7 @@
     const A = Math.abs(info.awa), lasca = sicura ? AUTO_K * Math.max(0, Math.abs(S.heel) - AUTO_HEEL0) : 0, target = bomaAuto(A, S) + lasca;
     return clamp((target - BOAT.minBoom) / (BOAT.maxBoom - BOAT.minBoom), 0, 1);
   }
-  const autoSheetAttiva = () => opt.autoSheet && (mode === "mission" || mode === "free") && !S.capsized;
+  const autoSheetAttiva = () => opt.autoSheet && (mode === "mission" || mode === "free") && !S.capsized && !S.prod;
   function autoSheetSpegni(){ if (!opt.autoSheet) return; opt.autoSheet = false; $("autoSheetOpt").checked = false; toast("Scotta automatica spenta: la scotta è tua"); }
 
   // ======================================================================
@@ -338,9 +338,9 @@
   const fmtTime = sec => { const m = Math.floor(sec / 60), s2 = sec % 60; return m ? m + " min " + s2 + " s" : s2 + " s"; };
 
   function openItem(it){
-    if (it !== "free" && it !== "freeF" && it[0] !== "r" && gruppoDi(it) >= 0) menuGr = gruppoDi(it); // 1.3.1: le voci di Deriva non stanno nei gruppi della Scuola // 1.2.4: tornando al menu si ritrova la scheda della voce aperta
+    if (it !== "free" && it !== "freeF" && it !== "freeP" && it[0] !== "r" && gruppoDi(it) >= 0) menuGr = gruppoDi(it); // 1.3.1: le voci di Deriva non stanno nei gruppi della Scuola // 1.2.4: tornando al menu si ritrova la scheda della voce aperta
     $("menu").hidden = true; $("game").hidden = false; resize();
-    if (it === "free" || it === "freeF") startFree(it === "freeF"); else if (it[0] === "r") startRace(it[1]); else it[0] === "l" ? startLesson(it[1]) : startMission(it[1]);
+    if (it === "free" || it === "freeF" || it === "freeP") startFree(it !== "free", it === "freeP"); else if (it[0] === "r") startRace(it[1]); else it[0] === "l" ? startLesson(it[1]) : startMission(it[1]);
     window.scrollTo(0, 0); canvas.focus();
   }
   const oggi = () => { const d = new Date(); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
@@ -417,8 +417,8 @@
     const sotto = LV === "fiocco" ? "Il terzo livello, in prova: una deriva a due, con randa e fiocco." : LV === "deriva" ? "Il secondo livello, con la stessa barca: gareggiare e rivedere le tue regate." // col selettore dei livelli la frase lunga andava a capo
       : "Un simulatore per imparare a governare una deriva. Segui l'ordine numerato" + (LV === null ? " della Scuola" : "") + ", oppure apri qualsiasi voce.";
     const tiles = LV === "fiocco" ? `<div class="tiles">
-        <section class="tile"><div><div class="part-head"><h2>Fiocco</h2><span>in prova</span></div><div class="items"><button class="item wide free" id="goFreeF"><span class="num">⛵</span><span class="title">Naviga con randa e fiocco</span><span></span><span class="desc">La barca a due, con le tre boe della navigazione libera.</span></button><button class="item wide" id="goAllF"><span class="num">⚑</span><span class="title">Regata contro i rivali</span><span></span><span class="desc">Da 6 a 24 barche a due: scegli quante, percorso, vento e rivali.</span></button></div>
-          <p class="liv-nota">Tu timoni e regoli la randa (<kbd>↑</kbd> <kbd>↓</kbd> o <kbd>W</kbd> <kbd>S</kbd>), il prodiere regola il fiocco. <kbd>E</kbd> in poppa chiama la strambata: aspetta «Pronti!», poi cazza e poggia. Se non chiami, il fiocco resta dall'altro lato e non spinge finché non premi ancora <kbd>E</kbd>. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi. <kbd>C</kbd> tenuto premuto mette il fiocco a collo: se resti fermo con la prua nel vento ti fa uscire. In virata aiuta appena. Lascialo quando la prua è fuori dal vento, se no ti frena.</p></div></section>
+        <section class="tile"><div><div class="part-head"><h2>Fiocco</h2><span>in prova</span></div><div class="items"><button class="item wide free" id="goFreeF"><span class="num">⛵</span><span class="title">Naviga da timoniere</span><span></span><span class="desc">Timone e randa sono tuoi, il fiocco lo regola il prodiere.</span></button><button class="item wide free" id="goFreeP"><span class="num">⛵</span><span class="title">Naviga da prodiere</span><span></span><span class="desc">Fiocco e peso sono tuoi, il computer timona e regola la randa.</span></button><button class="item wide" id="goAllF"><span class="num">⚑</span><span class="title">Regata contro i rivali</span><span></span><span class="desc">Da 6 a 24 barche a due: scegli quante, percorso, vento e rivali.</span></button></div>
+          <p class="liv-nota"><b>Da timoniere</b> porti il timone e regoli la randa (<kbd>↑</kbd> <kbd>↓</kbd> o <kbd>W</kbd> <kbd>S</kbd>), il prodiere regola il fiocco. <kbd>E</kbd> in poppa chiama la strambata: aspetta «Pronti!», poi cazza e poggia. Se non chiami, il fiocco resta dall'altro lato e non spinge finché non premi ancora <kbd>E</kbd>. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi. <kbd>C</kbd> tenuto premuto mette il fiocco a collo: se resti fermo con la prua nel vento ti fa uscire. In virata aiuta appena. Lascialo quando la prua è fuori dal vento, se no ti frena.</p><p class="liv-nota"><b>Da prodiere</b> <kbd>W</kbd> <kbd>S</kbd> regolano il fiocco, <kbd>←</kbd> <kbd>→</kbd> spostano il tuo peso verso quel lato della barca. <kbd>E</kbd> risponde «Pronti!» al timoniere, che se no non manovra; dopo la virata o la strambata <kbd>E</kbd> passa il fiocco.</p></div></section>
         <section class="tile"><div><div class="part-head"><h2>Cosa c'è</h2></div><p class="liv-nota">Una barca di 4,7 m per due, randa di 9,1 m² e fiocco di 3,6 m², col prodiere al trapezio quando serve. I filetti stanno sul fiocco, vicino alla prua, e in fondo alla randa (quello viola): se sparisce, la randa è troppo cazzata. I numeri vengono dalle misure di un 470 (galleria del vento, vasca e virate in mare). Lezioni e carriera arriveranno dopo.</p></div></section>
       </div>` : LV === "deriva" ? `<div class="tiles">
         <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
@@ -451,6 +451,7 @@
     if ($("schede")) $("schede").onclick = e => { const b = e.target.closest("button[data-g]"); if (b && +b.dataset.g !== menuGr){ menuGr = +b.dataset.g; showMenu(); } };
     if ($("goFree")) $("goFree").onclick = () => openItem("free");
     if ($("goFreeF")) $("goFreeF").onclick = () => openItem("freeF"); /* 1.4.47 */
+    if ($("goFreeP")) $("goFreeP").onclick = () => openItem("freeP"); /* 1.5.10 */
     if ($("goTor")) $("goTor").onclick = torApri;
     if ($("goUsu")) $("goUsu").onclick = usuMostra; /* 1.5.0 */
     if ($("goTp")) $("goTp").onclick = tpApri; /* voce 224 */
@@ -594,10 +595,10 @@
     $("sem").hidden = sem.length === 0;
     $("sem").querySelectorAll("button").forEach(b => { b.disabled = !sem.includes(b.dataset.a); if (b.disabled) b.classList.remove("held"); });
     $("direct").hidden = !tiller && !sheet;
-    $("ctlTiller").classList.toggle("off", !tiller); $("tiller").disabled = !tiller;
+    $("ctlTiller").hidden = false; $("ctlTiller").classList.toggle("off", !tiller); $("tiller").disabled = !tiller;
     $("ctlSheet").classList.toggle("off", !sheet); $("sheet").disabled = !sheet;
     $("ctlSheet").hidden = !sheet && !!hideSheetOff; // lezione 1: il cursore spento della scotta non serve e ruberebbe spazio
-    releaseKeys();
+    prodPannello(); releaseKeys();
   }
   let hudLevel = 0;
   function setHud(level){
@@ -847,8 +848,8 @@
   $("mNext").onclick = goNext;
 
   // ---- navigazione libera ----
-  function startFree(fio = false){ /* 1.4.47: fio = la barca a due del livello Fiocco (solo nella prova, js/fiocco.js) */
-    mode = "free"; showCards("free"); regReset(); setWhere(fio ? "Fiocco · navigazione libera" : "Navigazione libera");
+  function startFree(fio = false, prod = false){ /* 1.5.10: prod = da prodiere (js/prodiere.js) */ /* 1.4.47: fio = la barca a due del livello Fiocco (solo nella prova, js/fiocco.js) */
+    mode = "free"; showCards("free"); regReset(); setWhere(prod ? "Fiocco · da prodiere" : fio ? "Fiocco · navigazione libera" : "Navigazione libera");
     env.twd = freeEnv.twd; env.tws = freeEnv.tws / KN;
     curMarks = [{ x: 0, y: -160, label: "Boa 1" }, { x: 110, y: -40, label: "Boa 2" }, { x: -110, y: -40, label: "Boa 3" }];
     freshState(0, 30, norm360(env.twd + 90), 0.3);
@@ -856,9 +857,10 @@
     else delete ctl.jib;
     setShifts("osc"); // i salti di vento della barca dell'1b (1.0.28)
     setGusts(freeEnv.gusts);
-    setControls([], true, true); setHud(3); $("hint").hidden = !opt.hint;
+    if (prod) prodParti();
+    setControls([], !prod, !prod); setHud(3); $("hint").hidden = !opt.hint;
   }
-  $("wDir").onchange = e => { freeEnv.twd = +e.target.value; env.twd = freeEnv.twd; setGusts(gustLevel); };
+  $("wDir").onchange = e => { freeEnv.twd = +e.target.value; env.twd = freeEnv.twd; setGusts(gustLevel); if (prodOn()) prodRiparti(); };
   $("wSpd").onchange = e => { freeEnv.tws = +e.target.value; env.tws = freeEnv.tws / KN; };
   $("gustSel").onchange = e => { freeEnv.gusts = +e.target.value; setGusts(freeEnv.gusts); };
 
@@ -888,9 +890,10 @@
     if (k === "Shift"){ keys.add(k); return; } // 1.0.24: Maiusc + freccia, la barra arriva fino a 45°
     if (k === "q"){ if (!sesTyping()) keys.add("q"); return; } // vista, tenuto premuto (anche con Bloc Maiusc: k è minuscolo)
     if (k === "z"){ if (!sesTyping()) keys.add("z"); return; } // 1.0.26: spingi il boma, tenuto premuto
+    if (prodOn() && (k === "e" || k === "c")){ if (k === "e" && !sesTyping() && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) prodE(); return; } /* 1.5.10: da prodiere */
     if (S && S.fiocco && k === "e"){ if (!sesTyping() && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) chiamaStrambata(); return; } /* 1.5.7 (voce 228): chiama la strambata. Fino alla 1.5.6 E e D regolavano il fiocco; D resta libero per il gennaker */
     if (S && S.fiocco && k === "c"){ if (!sesTyping() && !e.ctrlKey && !e.metaKey) keys.add("c"); return; } /* 1.4.52: fiocco a collo, tenuto premuto */
-    if (S && S.fiocco && k === "f"){ if (!sesTyping() && S.chiama) toast("Il prodiere si prepara a strambare: la farfalla dopo"); else if (!sesTyping()){ S.farfalla = !S.farfalla; toast(S.farfalla ? "Farfalla: il fiocco va dall'altro lato oltre 150 gradi di vento apparente" : "Fiocco dallo stesso lato della randa"); } return; }
+    if (S && S.fiocco && k === "f"){ if (!sesTyping() && (S.chiama || S.prod && S.prod.man && S.prod.man.tipo === "strambata")) toast(S.prod ? "State per strambare: la farfalla dopo" : "Il prodiere si prepara a strambare: la farfalla dopo"); else if (!sesTyping()){ S.farfalla = !S.farfalla; toast(S.farfalla ? "Farfalla: il fiocco va dall'altro lato oltre 150 gradi di vento apparente" : "Fiocco dallo stesso lato della randa"); } return; }
     if ((k === "p" || k === "g") && mode === "race" && R && R.prot){ if (!sesTyping() && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) protTasto(k); return; } /* 1.4.89 (voce 223): protesta o accetta la penalita' */
     if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(k)){
       if (e.target.tagName === "SELECT") return;
@@ -908,6 +911,7 @@
   });
   $("tiller").addEventListener("input", e => { tillerAim = e.target.value / 100; dragTiller = true; });
   ["pointerup","change","touchend"].forEach(ev => $("tiller").addEventListener(ev, () => dragTiller = false));
+  $("peso").addEventListener("input", e => { if (prodOn()) prodPeso(e.target.value / 100); }); $("jib").addEventListener("input", e => { if (prodOn()) ctl.jib = e.target.value / 100; }); $("pesoAuto").onchange = e => { prodAiuto = e.target.checked; if (prodOn()) prodPeso(S.prod.p); };
   $("sheet").addEventListener("input", e => { autoSheetSpegni(); ctl.sheet = e.target.value / 100; });
   function seg(id, key){
     $(id).addEventListener("click", e => {
@@ -943,6 +947,7 @@
   $("rightBtn").onclick = rightBoat; $("capBtn").onclick = rightBoat;
 
   function applyInput(dt){
+    if (prodOn()){ prodPasso(dt); return; } /* 1.5.10 (voce 229): timone e randa li porta il computer */
     let tillerInput = false;
     ctl.push = keys.has("z") && !S.capsized; // 1.0.26: boma spinto finché Z è premuto (docs/archivio/PROPOSTA-SPINGI-BOMA.md)
     if (tillerAim !== null){ // il cursore trascinato col mouse muove la barra al più alla velocità di Maiusc + freccia

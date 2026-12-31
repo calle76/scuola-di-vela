@@ -1,0 +1,45 @@
+quota 0.5 10 45 sottovento/sopravento: 0.5s 16/-9 | 1s 17/-10 | 1.5s 17/-11 | 2s 17/-11 | 3s 17/-11
+quota 0.5 10 90 sottovento/sopravento: 0.5s 14/-10 | 1s 15/-13 | 1.5s 15/-15 | 2s 15/-18 | 3s 15/-32
+quota 0.5 10 120 sottovento/sopravento: 0.5s 4/-2 | 1s 5/-3 | 1.5s 5/-3 | 2s 5/-3 | 3s 5/-3
+quota 0.5 12 45 sottovento/sopravento: 0.5s 19/-7 | 1s 19/-8 | 1.5s 19/-8 | 2s 19/-8 | 3s 19/-8
+quota 0.5 12 90 sottovento/sopravento: 0.5s 16/-10 | 1s 17/-11 | 1.5s 17/-11 | 2s 17/-11 | 3s 17/-11
+quota 0.5 12 120 sottovento/sopravento: 0.5s 6/-4 | 1s 7/-5 | 1.5s 7/-6 | 2s 7/-6 | 3s 7/-6
+quota 0.5 14 45 sottovento/sopravento: 0.5s 19/-6 | 1s 19/-7 | 1.5s 19/-7 | 2s 19/-7 | 3s 19/-7
+quota 0.5 14 90 sottovento/sopravento: 0.5s 18/-7 | 1s 18/-8 | 1.5s 18/-8 | 2s 18/-8 | 3s 18/-8
+quota 0.5 14 120 sottovento/sopravento: 0.5s 9/-7 | 1s 11/-9 | 1.5s 11/-10 | 2s 12/-10 | 3s 12/-11
+quota 0.5 6 45 peso dentro    -2.0%
+quota 0.5 6 90 peso dentro    -1.1%
+quota 0.5 10 45 peso dentro    -3.9%
+quota 0.5 10 90 peso dentro    -3.8%
+quota 0.5 14 45 peso dentro   -12.6%
+quota 0.5 14 90 peso dentro   -23.3%
+quota 0.7 10 45 sottovento/sopravento: 0.5s 17/-10 | 1s 18/-13 | 1.5s 18/-14 | 2s 18/-15 | 3s 18/-15
+quota 0.7 10 90 sottovento/sopravento: 0.5s 14/-12 | 1s 20/-27 | 1.5s 21/-46 | 2s 16/-60 SCUFFIA a 13.7 s | 3s 16/-60 SCUFFIA a 13.4 s
+quota 0.7 10 120 sottovento/sopravento: 0.5s 4/-3 | 1s 5/-4 | 1.5s 5/-4 | 2s 6/-4 | 3s 6/-4
+quota 0.7 12 45 sottovento/sopravento: 0.5s 19/-8 | 1s 19/-10 | 1.5s 19/-10 | 2s 19/-10 | 3s 19/-10
+quota 0.7 12 90 sottovento/sopravento: 0.5s 17/-11 | 1s 18/-14 | 1.5s 18/-17 | 2s 24/-38 | 3s 18/-60 SCUFFIA a 15.7 s
+quota 0.7 12 120 sottovento/sopravento: 0.5s 7/-5 | 1s 8/-7 | 1.5s 8/-8 | 2s 9/-8 | 3s 9/-9
+quota 0.7 14 45 sottovento/sopravento: 0.5s 19/-7 | 1s 19/-8 | 1.5s 19/-8 | 2s 19/-8 | 3s 19/-8
+quota 0.7 14 90 sottovento/sopravento: 0.5s 18/-8 | 1s 18/-9 | 1.5s 18/-9 | 2s 18/-9 | 3s 18/-9
+quota 0.7 14 120 sottovento/sopravento: 0.5s 10/-8 | 1s 12/-11 | 1.5s 13/-17 | 2s 13/-30 | 3s 13/-41
+quota 0.7 6 45 peso dentro    -2.9%
+quota 0.7 6 90 peso dentro    -2.2%
+quota 0.7 10 45 peso dentro    -6.6%
+quota 0.7 10 90 peso dentro    -6.0%
+quota 0.7 14 45 peso dentro   -19.4%
+quota 0.7 14 90 peso dentro   -29.8%
+quota 0.8 10 45 sottovento/sopravento: 0.5s 17/-11 | 1s 18/-14 | 1.5s 25/-37 | 2s 18/-60 SCUFFIA a 14.3 s | 3s 18/-60 SCUFFIA a 13.7 s
+quota 0.8 10 90 sottovento/sopravento: 0.5s 15/-13 | 1s 22/-39 | 1.5s 16/-60 SCUFFIA a 13.4 s | 2s 16/-60 SCUFFIA a 13.0 s | 3s 16/-60 SCUFFIA a 13.0 s
+quota 0.8 10 120 sottovento/sopravento: 0.5s 5/-3 | 1s 5/-4 | 1.5s 6/-4 | 2s 6/-5 | 3s 6/-5
+quota 0.8 12 45 sottovento/sopravento: 0.5s 19/-9 | 1s 19/-11 | 1.5s 19/-11 | 2s 19/-11 | 3s 19/-11
+quota 0.8 12 90 sottovento/sopravento: 0.5s 17/-12 | 1s 19/-20 | 1.5s 26/-52 | 2s 18/-60 SCUFFIA a 13.7 s | 3s 18/-60 SCUFFIA a 13.6 s
+quota 0.8 12 120 sottovento/sopravento: 0.5s 7/-5 | 1s 8/-7 | 1.5s 9/-9 | 2s 9/-10 | 3s 10/-11
+quota 0.8 14 45 sottovento/sopravento: 0.5s 19/-7 | 1s 19/-9 | 1.5s 19/-9 | 2s 19/-9 | 3s 19/-9
+quota 0.8 14 90 sottovento/sopravento: 0.5s 18/-8 | 1s 18/-10 | 1.5s 18/-10 | 2s 18/-10 | 3s 18/-10
+quota 0.8 14 120 sottovento/sopravento: 0.5s 10/-9 | 1s 13/-13 | 1.5s 14/-33 | 2s 15/-45 | 3s 14/-60 SCUFFIA a 14.6 s
+quota 0.8 6 45 peso dentro    -3.7%
+quota 0.8 6 90 peso dentro    -2.5%
+quota 0.8 10 45 peso dentro    -9.9%
+quota 0.8 10 90 peso dentro    -8.5%
+quota 0.8 14 45 peso dentro   -23.9%
+quota 0.8 14 90 peso dentro   -33.6%

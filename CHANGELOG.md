@@ -6,6 +6,17 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a 
 
 **Nomi dei livelli:** fino alla 1.0.46 queste voci chiamano spesso «livello 2» la barca dell'1b; nelle più vecchie «livello 2» è anche il fiocco, che oggi è il livello 3 (`docs/archivio/VISIONE-LIVELLI-E-CARRIERA.md` §2).
 
+## 1.5.10 — Fare il prodiere, in navigazione libera (31 dicembre 2026)
+
+Voce 229, pezzo 1, `docs/PROPOSTA-VOCE-229.md` (via di Ale: «Ok»). **Solo sul Fiocco e solo nella versione di prova.** File nuovo: `js/prodiere.js`.
+
+- **Nel menu del Fiocco ci sono due voci: «Naviga da timoniere»**, com'era, **e «Naviga da prodiere»**.
+- **Da prodiere:** W e S regolano il fiocco, ← e → spostano il tuo peso, E risponde «Pronti!» al timoniere e, dopo la virata o la strambata, passa il fiocco. Se non rispondi, il timoniere non manovra e richiede ogni 5 secondi.
+- **Il timoniere del computer** gira tre boe (bolina, traverso, poppa) e ricomincia.
+- **«Peso automatico»**, spento all'inizio: a te resta solo il fiocco.
+- **Il peso:** il 70% è tuo, il 30% del timoniere. Conto nostro su una fonte sola (F4). Quanto in fretta ti sposti è un'ipotesi nostra.
+- **Tolta la parola «torneo» dalla regata del Fiocco** (Ale: nella carriera c'è solo la stagione, con qualche regata di contorno).
+
 ## 1.5.9 — L'equipaggio del Fiocco va avanti e indietro (31 dicembre 2026)
 
 Voce 203, `docs/PROPOSTA-VOCE-203.md` (Massimo, oss. 176; Ale: «ok si alla fine è solo disegno»). **Solo sul Fiocco, nella versione di prova, e solo disegno:** la barca va come nella 1.5.8. Vale anche per i rivali e la moviola; la Deriva non cambia.

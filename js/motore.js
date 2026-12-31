@@ -252,6 +252,7 @@ function step(S, C, E, dt){
   if (S.hikeP !== undefined){ /* 1.5.7 (voce 228, solo il giocatore nella barca a due): strambata senza chiamare, il prodiere (meta' del peso) resta dov'era per S.ritT secondi, poi passa anche lui */
     if (S.ritT > 0) S.ritT -= dt; else S.hikeP += dt * 2 / BOAT.passaPeso;
     if (S.hikeP >= S.hike && !(S.ritT > 0)) S.hikeP = undefined; else peso = (S.hike + Math.min(S.hikeP, S.hike)) / 2; }
+  if (S.pesoP !== undefined) peso = (1 - S.pesoQ) * peso - S.pesoQ * S.pesoP * leewardSign; /* 1.5.10 (voce 229, js/prodiere.js): il peso del prodiere lo sposta il giocatore; pesoP da -1 (tutto fuori a sinistra) a 1 (a dritta), pesoQ la sua quota */
   const mRight = rmMax * peso * Math.cos(phi) + forma84(S.heel);
   const mCurva = dopoColpo ? BOAT.mass * S.u * S.r * D2R * (awa >= 0 ? 1 : -1) * STRAMBATA.cent * S.strG * Math.cos(phi) : 0; /* 1.4.86: chi orza di colpo si inclina in fuori (forza centrifuga) */
   const acc = (mHeel + mCurva - mRight) / BOAT.rollI - BOAT.rollDamp / BOAT.rollI * S.heelRate;

@@ -20,7 +20,7 @@
     $("iTw").textContent = Math.round(I.twa) + "° · " + (local.tws * KN).toFixed(1) + " kn";
     $("iAw").textContent = Math.round(Math.abs(info.awa)) + "° · " + (info.aws * KN).toFixed(1) + " kn";
     $("iHdg").textContent = deg3(S.h);
-    const mk = mode === "free" ? curMarks[0] : goal(); // navigazione libera: boa 1, come prima della 0.19.2
+    const mk = prodOn() ? curMarks[S.prod.boa] : mode === "free" ? curMarks[0] : goal(); // navigazione libera: boa 1, come prima della 0.19.2
     $("iBrg").textContent = mode === "lesson" || !mk ? "—" : deg3(bearingTo(S, mk));
     const kq = $("kQ"); kq.hidden = !viewOn(); // «Q vista» nella legenda solo se la riga non si taglia, altrimenti sul mare
     if (!kq.hidden && kq.parentNode.scrollWidth > kq.parentNode.clientWidth) kq.hidden = true;
@@ -35,11 +35,12 @@
     if (S.fiocco){
       const jg = S.jibAng === undefined ? "" : Math.round(S.jibAng) + "°", js = S.farfallaOn ? "a farfalla" : S.fiLato ? "rimasto di là" : S.collo && !S.capsized ? "a collo" : "";
       doppio("vJib", js || jg, js.replace("a f", "f").replace("rimasto ", "") || jg); }
+    prodPannello(); /* 1.5.10 */
     /* lezione 6, «La scuffia»: niente raddrizzamento finché non si passa al passo dopo. 1.3.39 (Ale, 22 nov: scuffia sulla linea d'arrivo, il riquadro restava sopra il resoconto): a regata finita per il giocatore non serve */
     const noRight = !!(st && st.noRight) || !!(mode === "race" && R && R.boats[0] && (R.boats[0].fin !== null || R.boats[0].dnf));
     $("rightBtn").hidden = !S.capsized || S.righting > 0 || noRight;
     $("capOverlay").hidden = !S.capsized || S.righting > 0 || noRight;
-    $("capText").textContent = S.capCause === "gybe"
+    $("capText").textContent = prodOn() ? "Vi siete rovesciati. Raddrizza la barca e ricominciate: il peso va fuori con la raffica e rientra quando passa." : S.capCause === "gybe"
       ? "Hai scuffiato per una strambata: il vento è passato dall'altro lato con la vela tutta aperta e il boma ha attraversato la barca di colpo. Per strambare senza rischi: prima cazza, poi poggia, poi lasca (lezione 5)."
       : "Hai scuffiato: la barca è rovesciata e i comandi non rispondono finché non la raddrizzi.";
     // suggerimento
@@ -91,6 +92,7 @@
     else if (S.indietro === 2){ back = true; cls = "bad"; msg = "Stai andando all'indietro, ma la prua è fuori dall'angolo morto: centra la barra e cazza."; }
     else if (S.indietro === 3 && I.twa >= IRONS_A - 3){ back = true; cls = ""; msg = "Ora vai avanti piano: barra al centro, cazza e lascia prendere velocità."; }
     else if (gustLevel && ahead.tws > local.tws * 1.2){ cls = ""; msg = "Raffica in arrivo: sfruttala per accelerare. " + (I.twa < 75 ? "Se sbandi troppo, lasca o orza un poco." : I.twa < 135 ? "Se sbandi troppo, poggia e lasca un poco." : "Se poggi troppo rischi la strambata."); } // cls vuoto: colore normale del testo, non è un allarme
+    if (prodOn() && !S.capsized) [cls, msg] = prodConsiglio(ahead); /* 1.5.10 */
     if (mode === "lesson" && st.course && !S.capsized){
       const off = norm180(S.h - S.course);
       cls = Math.abs(off) < 6 ? "good" : "bad";
@@ -802,10 +804,10 @@
     const T = riv.on ? riv.pos : simTime, dt = T - vel.pT; vel.pT = T; /* 1.5.7 (voce 228): il prodiere ha il suo tempo: se non e' chiamato resta di la' per S.ritT secondi; chiamato, aspetta al centro */
     if (!(dt >= 0 && dt < 0.5)){ vel.pe = e; vel.pc = 0; } else { if (!riv.on && S.ritT > 0) vel.tardi = true; else if (vel.pe !== undefined && vel.tardi){ vel.pe += clamp(e - vel.pe, -dt * 2 / VELISTA.passa, dt * 2 / VELISTA.passa); if (Math.abs(e - vel.pe) < 0.02) vel.tardi = false; }
       if (!vel.tardi) vel.pe = e; vel.pc = clamp((vel.pc || 0) + (!riv.on && S.chiama ? dt : -dt) / 0.8, 0, 1); }
-    e = vel.pe; ch = Math.max(0, 1 - e * e);
+    e = vel.pe; const suo = S.pesoP !== undefined; if (suo) e = clamp(S.pesoP * 4, -1, 1); ch = Math.max(0, 1 - e * e); /* 1.5.10 (voce 229): il prodiere sta dove lo mette il giocatore */
     const lav = Math.max(S.farfV > 0 && S.farfV < 1 && !S.fiLato ? Math.sin(Math.PI * S.farfV) * (S.farfS ? clamp((FARF.passa - S.farfV) / 0.2, 0, 1) : 1) : 0, vel.pc * vel.pc * (3 - 2 * vel.pc)); /* voce 227: mentre la farfalla passa il prodiere va all'albero, al centro, e poi torna */
     if (lav > 0.02) e *= 1 - 0.8 * lav;
-    const tr = clamp(((S.hike || 0) - PRODIERE.da) / (PRODIERE.a - PRODIERE.da), 0, 1) * (1 - ch) * (1 - lav), y = vel.py + (PRODIERE.y - 0.42 - vel.py) * lav, mix = (a, b) => a + (b - a) * tr;
+    const tr = clamp(((suo ? Math.abs(S.pesoP) : S.hike || 0) - PRODIERE.da) / (PRODIERE.a - PRODIERE.da), 0, 1) * (1 - ch) * (1 - lav), y = vel.py + (PRODIERE.y - 0.42 - vel.py) * lav, mix = (a, b) => a + (b - a) * tr;
     const px = e * mix(0.1, 0.66), vx = e * mix(0.5, 1.42), sx = e * mix(0.66, 1.9), hx = e * mix(0.74, 2.14); /* piedi, vita, spalle, testa */
     ctx.lineCap = "round"; ctx.strokeStyle = VELISTA.scuro; ctx.lineWidth = 0.11;
     for (const d of [-0.1, 0.12]){ ctx.beginPath(); ctx.moveTo(px, y + d * 1.4); ctx.lineTo(vx, y + d * 0.5); ctx.stroke(); }

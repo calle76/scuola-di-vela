@@ -2857,7 +2857,7 @@
     const righe = allScelte().map(([k, nome, a, b]) => `<div class="all-riga"><span>${nome}</span><div class="seg">${[a, b].map((t, j) => `<button data-all="${k}" data-v="${j}" aria-pressed="${allSel[k] === !!j}">${t}</button>`).join("")}</div></div>`).join("")
       + ALL_SCELTE2.map(([k, nome, L]) => `<div class="all-riga"${k === "prot" ? ` title="${ALL_PROT}"` : ""}><span>${nome}</span><div class="seg">${L.map(([v, t]) => `<button data-all2="${k}" data-v="${v}" aria-pressed="${(k === "n" ? String(allNav() + 1) : allSel[k]) === v}"${allNo(k, v) ? ` disabled title="${k === "n" ? ALL_NO_N : ALL_NO}"` : ""}>${t}</button>`).join("")}</div></div>`).join("");
     $("torBody").innerHTML = `<div class="qz-top"><h2 id="torTitle">${allen.fio ? "Regata del Fiocco" : "Allenamento"}</h2><span></span></div>
-      <p>${allen.fio ? "Tutti con la barca a due. " : ""}Una regata sola, come quelle del torneo: stesso vento, stesse regole. Non entra in nessuna classifica.</p>${righe}
+      <p>${allen.fio ? "Tutti con la barca a due. " : ""}${allen.fio ? "Una regata sola." : "Una regata sola, come quelle del torneo: stesso vento, stesse regole."} Non entra in nessuna classifica.</p>${righe}
       <p>Vento di ${allen.regate[0].tws} nodi${allSel.vento === "caso" ? ", sorteggiato" : ""}. Avversari${allSel.chi.length ? " (" + (allSel.chi.length === allen.av.length ? "scelti da te" : allSel.chi.length === 1 ? "il primo scelto da te" : "i primi " + allSel.chi.length + " scelti da te") + ")" : ""}: ${allen.av.length > 5 ? allen.av.length + (allen.av.some(a => a.liv) ? ", " + allen.av.filter(a => a.liv === "esperti").length + " esperti e " + allen.av.filter(a => a.liv !== "esperti").length + " principianti" : "") + " (nomi e barche in «I rivali»)" /* 1.4.64: oltre 6 barche l'elenco non ci sta */ : allen.av.map((a, i) => avNomeBarca(allen, i) + (a.liv ? " (" + (a.liv === "esperti" ? "esperto" : "principiante") + ")" : "")).join(", ")}.${allen.av.some(a => a.liv) ? " Esperti e principianti escono a sorte, come in una flotta vera." : ""}${allen.fio && allen.av.length + 1 === N216 && allSel.guida === "tutte" ? " Semplificazione: a più di 30 metri da te, un rivale che frena per evitare un altro rallenta più in fretta di una barca vera." : "" /* voce 216: aiuto dichiarato */}</p>
       <p class="tor-leg" id="allRec">${best ? "Il tuo record con questo percorso e queste barche: " + fmtTime(best) + "." : "Nessun record ancora con questo percorso e queste barche."} Un tempo con penalità sul punteggio${allScelto() ? ", o con vento, giornata o guida dei rivali scelti o la protesta accesa," : ""} non vale per il record.</p>
       <div class="row"><button class="primary" id="allGo">Corri la regata</button><button id="allScegli">Scegli i rivali</button><button id="torRivali">I rivali</button><button id="allMenu">Chiudi</button></div>`;
@@ -2887,7 +2887,7 @@
   }
   function allArrivo(){ // il giocatore ha finito: risultato come nel torneo, e il record del tempo
     const me = R.boats[0], n = R.boats.length, bk = allKey(R.tri, n, R.fiocco), prev = progress.best[bk], tot = me.fin !== null ? Math.round(me.fin) : 0;
-    const p = torPunti(R.boats.map(b => ({ fin: b.fin !== null && !b.dsq ? b.fin : null, pp: b.pp || 0 })))[0], pt = " In un torneo: " + fmtPt(p) + (p === 1 ? " punto." : " punti.");
+    const p = torPunti(R.boats.map(b => ({ fin: b.fin !== null && !b.dsq ? b.fin : null, pp: b.pp || 0 })))[0], pt = R.fiocco ? "" : " In un torneo: " + fmtPt(p) + (p === 1 ? " punto." : " punti.");
     const posto = 1 + R.boats.filter(b => !b.me && b.fin !== null && !b.dsq && b.fin < me.fin).length, scelto = !!(tor && tor.regate[0] && tor.regate[0].scelto), vale = me.fin !== null && !me.dsq && !me.pp && !scelto, nuovo = vale && (!prev || tot < prev);
     if (nuovo) progress.best[bk] = tot;
     R.recNuovo = nuovo && !!prev; if (!R.fiocco) progress.done.ra = true; saveProgress();
@@ -3535,7 +3535,7 @@
   // scritta in basso: cosa fa la barra in questo momento
   function drawHelmLegend(){
     const st = curStep();
-    if (S.capsized || (st && (st.pause || !st.tiller)) || Math.abs(ctl.tiller) < 0.12) return;
+    if (S.capsized || S.prod || (st && (st.pause || !st.tiller)) || Math.abs(ctl.tiller) < 0.12) return;
     const tl = ctl.tiller < 0 ? "a sinistra" : "a dritta";
     const turn = S.u < -0.05 ? (ctl.tiller < 0 ? "sinistra" : "dritta") : (ctl.tiller < 0 ? "dritta" : "sinistra");
     const txt = "Barra " + tl + " → la prua gira a " + turn + (S.u < -0.05 ? " (stai andando all'indietro)" : "");
