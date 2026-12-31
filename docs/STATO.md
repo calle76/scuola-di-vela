@@ -7,7 +7,7 @@
 ## Dove siamo
 
 - **ORA: 1.5.12 (31 dic), solo `?prova`, navigazione libera col Fiocco: la prova Ale.** Da prodiere la manovra senza il tasto E (233: freccia = «pronto», il fiocco passa da solo e arriva lascato); 1.5.11: boe girate e base a mano (202).
-- **Prossimo, quando Ale ha provato:** 233 pezzo 2, il compagno (veloce, preciso) quando timoni tu: proposta. **Rossi da guardare (232, giro 52933892486 sulla 1.5.10):** `avanti` A6, `protesta`, `allenamento_flotta` F2. Poi 218. Carriera ferma finché Ale non la gioca.
+- **Prossimo, quando Ale ha provato:** 233 pezzo 2, il compagno: proposta §10, aspetta il via. **Rossi da guardare (232, giro 52933892486 sulla 1.5.10):** `avanti` A6, `protesta`, `allenamento_flotta` F2. Poi 218. Carriera ferma finché Ale non la gioca.
 - **Carriera, voci 224 e 226, solo `?prova`** (**tutto in `TRAMA.md`**; elenco in `js/avvenimenti.js`): **1.5.5: la sfida per il posto ai migliori e la promessa al giornale** (`js/giornale.js`), `PROPOSTA-STORIE-PEZZO-3.md`. **La prova Ale.**
 - **1.4.89: la protesta** (223), solo allenamento, spenta all'inizio.
 - **21-24 dic, 1.4.64-74 (voci 214, 216, 218):** allenamento fino a 24 barche con «guardano tutte» (non vale per il record); i rivali guardano avanti (`js/fantasmi.js`). **Aperto: ritardi alla partenza nel Fiocco 24, senza rimedio;** la conferma di `e.patch` (giro 51565734123, `PROPOSTA-VOCE-218.md` §9.40) è finita, **da leggere**.

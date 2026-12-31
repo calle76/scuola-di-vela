@@ -83,3 +83,50 @@ Semi 1-20 per scegliere, 101-160 per confermare, a 6, 10 e 14 nodi.
 - **Il ritardo costa poco:** 5 secondi a ogni manovra fanno perdere circa 18 secondi su un giro di 289 a 10 nodi, ma solo 3 su 408 a 6.
 - **Aggiunto lavorando:** chiamata 2 secondi prima invece di 7; con la boa in mezzo la virata aspetta. Poggiando in poppa la strambata si chiama subito: se no il prodiere è ancora tutto fuori e a 14 nodi ci si rovescia (6 giri su 20 in una versione di prova, 0 in quella finita).
 
+## 10. Pezzo 2 — Il compagno, quando timoni tu (proposta, 31 dicembre 2026)
+
+**Fermata 1: il gioco non è toccato, aspetta il via.** Deciso da Ale: E resta come chiamata, per virata e strambata.
+
+**Come si gioca**
+
+1. Premi **E**: «Pronti?». Vale di bolina (virata) e in poppa (strambata).
+2. Il prodiere va al centro e risponde **«Pronto!»**: subito se è svelto, dopo qualche secondo se è lento.
+3. Giri tu. **Il fiocco passa sempre da solo**, il secondo E sparisce.
+4. Lui esce dall'altra parte e rimette a segno il fiocco, bene o male secondo quanto è bravo.
+
+**Se giri senza chiamare** si muove tardi: il fiocco resta lascato e il suo peso è dalla parte sbagliata. Niente colpi in testa (già deciso).
+
+**Tre qualità:** svelto a spostarsi, preciso col peso, preciso col fiocco. In navigazione libera scegli fra bravo, medio e scarso; in carriera verranno con l'offerta.
+
+**Misurato prima di proporre** (`sperimentale/voce-233/compagno.js`, uscita in `compagno.txt`; barca vera, timoniere del banco, contro il prodiere automatico di oggi):
+
+| | Bravo | Medio | Scarso |
+|---|---|---|---|
+| Virata chiamata, 6-18 nodi | −0,1…−0,8 m | −0,2…−1,0 m | −0,3…−1,6 m |
+| Virata **non** chiamata, 10 nodi | −0,1 m | −0,4 m | −1,5 m |
+| Virata **non** chiamata, 14 nodi | −0,4 m, 22° | −2,5 m, 34° | −6,8 m, **49° di sbandamento** |
+| Strambata, chiamata o no | meno di 1 m | meno di 1 m | meno di 1 m |
+| Navigando di bolina con raffiche | 0% | −0,4…−0,6% | −1,4…−1,9% |
+| Navigando al traverso con raffiche | 0…−0,1% | −0,8…−1,8% | −3,4…−6,6% |
+
+- **La singola manovra chiamata conta poco:** fra bravo e scarso c'è meno di un metro. La differenza vera è **navigando**, soprattutto al traverso.
+- **Chiamare la virata conta con vento forte:** a 18 nodi con raffiche, col prodiere scarso non avvisato, ci si rovescia.
+- **La strambata non si sente quasi:** resta la parte vuota già vista nella voce 229.
+- **Limiti:** quanto è lento o impreciso ogni prodiere l'ho scelto io, senza fonte. Il costo di aspettare il «Pronto!» (andare lungo) non è in tabella. Una prima versione del banco era sbagliata (il medio peggio dello scarso) ed è stata scartata.
+
+**Il modello:** nessuna forza nuova. Si usano i ganci del pezzo 1 (peso del prodiere e scotta del fiocco), mossi da un prodiere del computer. Cambia solo la navigazione libera; **in regata E resta com'è oggi** finché Ale non ha provato, quindi per un po' le regole sono due.
+
+**Criteri (attese nostre, scritte prima; semi 1-20 per scegliere, 101-120 per confermare; 6, 10 e 14 nodi)**
+
+| # | Cosa | Soglia |
+|---|---|---|
+| C1 | Bravo e chiamato, contro la barca di oggi, su un giro col pilota | entro l'1% |
+| C2 | Bravo, medio, scarso | giro via via più lento a ogni vento; scarso almeno 1,5% dietro al bravo a 10 e 14 nodi |
+| C3 | Virata non chiamata a 14 nodi | peggio di quella chiamata, coi tre prodieri |
+| C4 | Scuffie col compagno scarso, chiamando sempre, fino a 14 nodi | al più 1 giro su 20 per vento |
+| C5 | Il fiocco non resta mai dal lato vecchio | 0 casi su almeno 200 manovre |
+| C6 | Regate, rivali, Deriva, prodiere giocato | identici alla 1.5.12 |
+| C7 | Pannello, Chromium e Firefox | 0 pixel di troppo |
+
+**Rischio:** due tempi da imparare insieme, il tuo e il suo. Per questo in navigazione libera si parte col bravo.
+
