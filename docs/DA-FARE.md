@@ -69,7 +69,7 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 129.1 | **Fonti.** Ci sono: velocità in regata (F230), scafo che plana (F233), coefficienti del gennaker, ma di barche d'altura (F232). Da cercare: gennaker di uno skiff, due al trapezio, manovre (issare, ammainare, strambare) | `FONTI-PUBBLICHE.md`, `DUBBI-E-RICERCHE.md` §6 | Sonnet |
+| 129.1 | **Fonti.** Ci sono: velocità in regata (F230), resistenza misurata di uno skiff fino a 11 nodi (F179), misure della barca e manovre passo per passo (F277, F278), regolazioni (F279). **Mancano:** resistenza sopra gli 11 nodi, coefficienti del gennaker di una deriva (abbiamo quelli d'altura, F232), tempi delle manovre, quanto raddrizzano due al trapezio | `FONTI-PUBBLICHE.md`, `LIBRERIA.md` | Sonnet |
 | 129.2 | **Proposta e prototipo della fisica**, in `sperimentale/`: planata, due al trapezio, vento apparente che gira. Non facile. Dopo la 219 (Ale, 24 dic) | proposta da scrivere | Opus |
 | 88 | **Onde:** ferme fino a questa barca (Ale, 13 dic); il banco è pronto, si rilancia con la sua barca | `PROPOSTA-ONDE-PASSO-F.md`, `sperimentale/onde-88/BANCO-ONDE.md` | Opus |
 | 129.3 | **Barca nel gioco:** comandi (D è tenuto per il gennaker), ruoli di timoniere e prodiere, che qui fa anche il tattico; poi rivali, lezioni, medaglie | `IL-GIOCO.md`, `CARRIERA.md` §3 | Opus |
