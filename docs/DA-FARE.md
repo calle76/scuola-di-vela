@@ -63,6 +63,18 @@
 | 141, 197, 59 | **Un Coach solo, il Maestro** (Ale, 27 dic): 31 storie e finale scritti, fermi; diario e inverno nella prova. **Giudizio di Ale (28 dic): così non va,** si riprende col riesame della storia (224), che è ancora da fare. Insieme: frasi a pezzi dai fatti della regata, senza AI (197; un modello piccolo e gratuito solo se Ale vuole); domanda e manovra a fine regata (59) | `DIALOGHI-CARRIERA.md`, `PROPOSTA-INVERNO-DI-PROVA.md`, `IDEE-CARRIERA-COACH.md`, `PROPOSTA-VOCE-197.md` | Opus |
 | 74 | **Storico dei rivali:** resta la riga a fine torneo (consigliata) | `PROPOSTA-STORICO-RIVALI.md` | Opus |
 
+## Blocco 5 — La terza barca (voce 129; è l'ultima, con dentro la Tattica)
+
+**Deciso (Ale, 24 e 31 dic):** uno skiff a due col gennaker, **diverso** da Deriva e Fiocco («stavano diventando troppo uguali»); la 49er come riferimento per i numeri, senza nome nel gioco; niente catamarano. **Il passo 1 non aspetta gli altri blocchi:** un po' a ogni sessione, mentre girano le misure.
+
+| # | Cosa | Dove | Mod. |
+| --- | --- | --- | --- |
+| 129.1 | **Fonti.** Ci sono: velocità in regata (F230), scafo che plana (F233), coefficienti del gennaker, ma di barche d'altura (F232). Da cercare: gennaker di uno skiff, due al trapezio, manovre (issare, ammainare, strambare) | `FONTI-PUBBLICHE.md`, `DUBBI-E-RICERCHE.md` §6 | Sonnet |
+| 129.2 | **Proposta e prototipo della fisica**, in `sperimentale/`: planata, due al trapezio, vento apparente che gira. Non facile. Dopo la 219 (Ale, 24 dic) | proposta da scrivere | Opus |
+| 88 | **Onde:** ferme fino a questa barca (Ale, 13 dic); il banco è pronto, si rilancia con la sua barca | `PROPOSTA-ONDE-PASSO-F.md`, `sperimentale/onde-88/BANCO-ONDE.md` | Opus |
+| 129.3 | **Barca nel gioco:** comandi (D è tenuto per il gennaker), ruoli di timoniere e prodiere, che qui fa anche il tattico; poi rivali, lezioni, medaglie | `IL-GIOCO.md`, `CARRIERA.md` §3 | Opus |
+| 129.4 | **Carriera sulla terza barca:** gli sponsor e le loro richieste, la stagione, le storie | `CARRIERA.md` §3 e §10, `TRAMA.md` §5-6 | Opus |
+
 ## Strumenti (in parallelo, quando servono o con pochi crediti)
 
 | # | Cosa | Dove | Mod. |
@@ -92,8 +104,6 @@
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 220, 143 | **FERMO: non proporlo, lo riapre Ale (31 dic).** Gioco in 3D, regate d'altura con un cabinato: prima parte fatta (mare, cielo, tasto Misura); mancano L7 e l'avvio lento sul PC di Massimo (43,2 s) | `sperimentale/altura-3d/PROPOSTA.md` §11 | Opus |
-| 88 | **Onde: ferme fino al Gennaker** (Ale, 13 dic). Al Fiocco si rilancia il banco, già pronto, con la sua barca | `PROPOSTA-ONDE-PASSO-F.md`, `sperimentale/onde-88/BANCO-ONDE.md` | Opus |
-| 129 | **Livelli dopo il Fiocco (Gennaker, con dentro la Tattica):** **ricerca delle fonti anticipata** (Ale, 24 dic), un po' a ogni sessione, mentre girano le misure; **la barca può non essere da scuola, la vuole diversa da Deriva e Fiocco** (Ale, 24 e 31 dic: skiff a due col gennaker, riferimento 49er, F230; niente catamarano); prototipo della fisica dopo la 219 | `DECISIONI.md`, `DUBBI-E-RICERCHE.md` §6 | — |
 | 125 | **Danni negli urti:** manca una fonte per la soglia di danno su uno scafo di deriva. Se entra in Deriva deve valere in tutti i livelli dopo (Ale, 4 dic) | `archivio/DA-FARE-lunga-15dic.md`, F15 44.1(b) | — |
 | 43 | **Pilota «da giocatore»:** partenza sua senza contatti, quando serve al Coach | `PROPOSTA-PILOTA-GIOCATORE.md` §8-9 | — |
 | 31 | **Fonti F86-F102:** cono d'ombra in poppa forse troppo lungo; idee per bolina, lezioni, circuiti | `FONTI-PUBBLICHE.md` | — |

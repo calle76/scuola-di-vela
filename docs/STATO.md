@@ -8,7 +8,7 @@
 
 - **Ultima versione, 1.5.14** (solo `?prova`, navigazione libera col Fiocco): da timoniere E avvisa il prodiere per virata e strambata, il fiocco passa sempre da solo, prodiere bravo, medio o scarso (`PROPOSTA-VOCE-233.md` §11). In regata E è ancora quello vecchio.
 - **Prossimi, aspettano il via:** la base della randa, di bolina tesa (`PROPOSTA-VOCE-202.md` §12); poi la 232, il rivale che non vira a 5-6 nodi (`avanti` A6 rosso).
-- **`DA-FARE.md` riordinata il 31 dic:** quattro blocchi (Fiocco, regata a 24 barche, rivali, carriera) e in cima cosa serve da Ale. Ritardi alla partenza a 24 barche (218): `e.patch` non passa, chiusi come limite dichiarato.
+- **`DA-FARE.md` riordinata il 31 dic:** cinque blocchi (Fiocco, regata a 24 barche, rivali, carriera, terza barca) e in cima cosa serve da Ale. Ritardi alla partenza a 24 barche (218): `e.patch` non passa, chiusi come limite dichiarato.
 - **Il gioco:** Scuola chiusa; Deriva completa (`IL-GIOCO.md`); Fiocco solo nella prova, manca F3 (lezioni, carriera). Pronta per il via anche la 191 P2.
 - **Carriera** (`TRAMA.md`): nella prova fino alla 1.5.5. Per il Fiocco: il CV del compagno (deciso) e il compagno che cresce (idea, da decidere), `TRAMA.md` §6.
 - **Difetti noti del Fiocco:** virata in fretta costa meno di quella accompagnata; qualche scuffia sottovento virando in raffica a 19-22 nodi.
