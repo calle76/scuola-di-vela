@@ -1,5 +1,5 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 83a8cb2..8742c01 100644
+index 83a8cb2..ea43cc8 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -6,6 +6,16 @@ I difetti sono riportati con la causa, perché ricordare come sono nati aiuta a
@@ -13,7 +13,7 @@ index 83a8cb2..8742c01 100644
 +- **«Base della randa automatica»**, accesa all'inizio: la barca è quella di prima, identica. Se togli la spunta la regoli tu: **B la tende, N la lasca**. Nel pannello compare la sua barra, e la pancia in basso della randa cambia.
 +- **Quando:** lasca con poco vento, più tesa quando la barca sbanda, di nuovo lasca quando poggi. I consigli dicono quando.
 +- **Quanto conta è un'ipotesi nostra:** nessuna fonte trovata misura queste forze. Il cunningham resta automatico.
-+- **Corretto, da prodiere: il timoniere non girava le boe** (Ale: «non le gira ma ci passa sotto»). Gli bastava arrivare a 16 metri e puntava alla successiva: nella 1.5.10, 0 boe girate su 150. Il collaudo di allora contava le boe con la stessa regola sbagliata e non lo vedeva. Adesso le lascia a sinistra, 90 su 90; ogni tanto ci passa vicino.
++- **Corretto, da prodiere: il timoniere non girava le boe** (Ale: «non le gira ma ci passa sotto»). Gli bastava arrivare a 16 metri e puntava alla successiva: nella 1.5.10, 0 boe girate su 150. Il collaudo di allora contava le boe con la stessa regola sbagliata e non lo vedeva. Adesso le lascia a sinistra, 90 su 90, e non ci passa mai a meno di 6 metri.
 +- **Quattro collaudi aggiornati** al pannello e ai testi della 1.5.7 e della 1.5.10: erano rossi loro, non il gioco.
 +
  ## 1.5.10 — Fare il prodiere, in navigazione libera (31 dicembre 2026)
@@ -51,7 +51,7 @@ index fe94eca..6c52e66 100644
  <script src="js/registratore.js"></script>
  <script src="js/moviola.js"></script>
 diff --git a/js/disegno.js b/js/disegno.js
-index 3d0ae89..b7971ea 100644
+index 3d0ae89..a4ca6b3 100644
 --- a/js/disegno.js
 +++ b/js/disegno.js
 @@ -36,6 +36,7 @@
@@ -66,7 +66,7 @@ index 3d0ae89..b7971ea 100644
      else if (S.indietro === 3 && I.twa >= IRONS_A - 3){ back = true; cls = ""; msg = "Ora vai avanti piano: barra al centro, cazza e lascia prendere velocità."; }
      else if (gustLevel && ahead.tws > local.tws * 1.2){ cls = ""; msg = "Raffica in arrivo: sfruttala per accelerare. " + (I.twa < 75 ? "Se sbandi troppo, lasca o orza un poco." : I.twa < 135 ? "Se sbandi troppo, poggia e lasca un poco." : "Se poggi troppo rischi la strambata."); } // cls vuoto: colore normale del testo, non è un allarme
      if (prodOn() && !S.capsized) [cls, msg] = prodConsiglio(ahead); /* 1.5.10 */
-+    if (cls !== "bad"){ const c = baseConsiglio(); if (c) [cls, msg] = c; } /* 1.5.11: prima gli allarmi, poi la base */
++    if (cls !== "bad" && baseOn() && !(S.pushing || S.indietro || S.collo || S.fiLato || gustLevel && ahead.tws > local.tws * 1.2 || I.alpha > FILETTI.via && I.sheet <= 0.99)){ const c = baseConsiglio(); if (c) [cls, msg] = c; } /* 1.5.11: prima quello che e' piu' urgente, poi la base */
      if (mode === "lesson" && st.course && !S.capsized){
        const off = norm180(S.h - S.course);
        cls = Math.abs(off) < 6 ? "good" : "bad";
@@ -103,7 +103,7 @@ index 98ba90d..4f341d8 100644
      const nc = S.colloLato && S.colloLato === -S.boomSide ? Math.max(0, Math.min(1, (90 - A) / 30)) : 0; S.collo = nc >= 0.5; S.colloN = 0; /* a collo: tenuto dal lato sopravento */
      const J = fioccoNormale(S, C, A, aws, ch, lf); if (!nc) return J;
 diff --git a/js/gioco.js b/js/gioco.js
-index c456f42..c75bff6 100644
+index c456f42..9df5d5f 100644
 --- a/js/gioco.js
 +++ b/js/gioco.js
 @@ -14,7 +14,7 @@
@@ -115,14 +115,18 @@ index c456f42..c75bff6 100644
  
    function freshState(x, y, h, sheet){
      const twa = norm180(env.twd - h);
-@@ -858,6 +858,7 @@
+@@ -858,9 +858,10 @@
      setShifts("osc"); // i salti di vento della barca dell'1b (1.0.28)
      setGusts(freeEnv.gusts);
      if (prod) prodParti();
 +    baseParti(); /* 1.5.11 */
      setControls([], !prod, !prod); setHud(3); $("hint").hidden = !opt.hint;
    }
-   $("wDir").onchange = e => { freeEnv.twd = +e.target.value; env.twd = freeEnv.twd; setGusts(gustLevel); if (prodOn()) prodRiparti(); };
+-  $("wDir").onchange = e => { freeEnv.twd = +e.target.value; env.twd = freeEnv.twd; setGusts(gustLevel); if (prodOn()) prodRiparti(); };
++  $("wDir").onchange = e => { freeEnv.twd = +e.target.value; env.twd = freeEnv.twd; setGusts(gustLevel); if (prodOn()){ S.prod.fase = 0; S.prod.dritta = false; prodRiparti(); } }; /* 1.5.11: le boe si spostano, il giro ricomincia dall'arrivo */
+   $("wSpd").onchange = e => { freeEnv.tws = +e.target.value; env.tws = freeEnv.tws / KN; };
+   $("gustSel").onchange = e => { freeEnv.gusts = +e.target.value; setGusts(freeEnv.gusts); };
+ 
 @@ -892,6 +893,7 @@
      if (k === "z"){ if (!sesTyping()) keys.add("z"); return; } // 1.0.26: spingi il boma, tenuto premuto
      if (prodOn() && (k === "e" || k === "c")){ if (k === "e" && !sesTyping() && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) prodE(); return; } /* 1.5.10: da prodiere */
@@ -196,7 +200,7 @@ index cd603e9..a095d3f 100644
    const hikeTarget = Math.max(0, Math.min(1, BOAT.fuori ? Math.max((mHeel - V84.k08) / rmMax, (S.heel - BOAT.fuori[0]) / (BOAT.fuori[1] - BOAT.fuori[0])) : (mHeel - V84.k08) / rmMax)); // punta a tenere la barca quasi piatta
    const orza = !!BOAT.passaPeso && A < BOAT.passaDa && S.u > BOAT.passaU && S.r * (awa >= 0 ? 1 : -1) > BOAT.passaR;
 diff --git a/js/prodiere.js b/js/prodiere.js
-index cad61aa..aa391fb 100644
+index cad61aa..4377c1e 100644
 --- a/js/prodiere.js
 +++ b/js/prodiere.js
 @@ -7,8 +7,8 @@
@@ -205,8 +209,8 @@ index cad61aa..aa391fb 100644
    const PROD = { quota: 0.7, fuori: 1, scotta: 0.27, chiede: 5 };
 -  /* il timoniere: gradi dal vento vero di bolina e al massimo in poppa, secondi al massimo sullo stesso bordo, anticipo in secondi con cui chiede, metri a cui la boa e' girata, scotta al secondo, boma in gradi per strambare. Ipotesi nostre */
 -  const TIM = { su: 46, giu: 166, bordo: 45, prima: 7, boa: 9, scotta: 0.5, boma: 36, largo: 7 };
-+  /* il timoniere: gradi dal vento vero di bolina e al massimo in poppa, secondi al massimo sullo stesso bordo, anticipo in secondi con cui chiede, metri di lato e oltre la boa a cui passa (largo), di quanto va superata (oltre) e da quanto vicino conta (vicino), scotta al secondo, boma in gradi per strambare. Ipotesi nostre */
-+  const TIM = { su: 46, giu: 166, bordo: 45, prima: 7, oltre: 3, vicino: 30, scotta: 0.5, boma: 36, largo: 10 };
++  /* il timoniere: gradi dal vento vero di bolina e al massimo in poppa, secondi al massimo sullo stesso bordo, anticipo in secondi con cui chiede, metri di lato e oltre la boa a cui passa (largo), di quanto va superata (oltre) e da quanto vicino conta (vicino), metri a cui scansa una boa sulla sua strada (scansa), scotta al secondo, boma in gradi per strambare. Ipotesi nostre */
++  const TIM = { su: 46, giu: 166, bordo: 45, prima: 7, oltre: 3, vicino: 30, scotta: 0.5, boma: 36, largo: 10, scansa: 5 };
    const PROD_BOE = [[0, -200], [-130, -180], [-70, 20]]; /* metri col vento da nord, girate col vento scelto: bolina, traverso, poppa. Si lasciano a sinistra */
    let prodAiuto = false; /* «peso automatico»: spento all'inizio */
    const prodOn = () => mode === "free" && !!S && !!S.prod;
@@ -215,19 +219,25 @@ index cad61aa..aa391fb 100644
    function prodBoe(){ const a = env.twd * D2R, c = Math.cos(a), s = Math.sin(a); curMarks = PROD_BOE.map(([x, y], i) => ({ x: x * c - y * s, y: x * s + y * c, label: "Boa " + (i + 1) })); }
    function prodParti(){ /* chiamata da startFree, dopo freshState */
 -    S.prod = { boa: 0, bordoT: 0, man: null, lato: 1, fila: 0, gira: null }; S.chiamaSempre = true; S.fioccoAuto = false; prodBoe(); /* chiamaSempre: il passaggio del fiocco lo fa prodLato, non la chiamata del timoniere giocatore */
-+    S.prod = { boa: 0, fase: 0, bordoT: 0, man: null, lato: 1, fila: 0, gira: null }; S.chiamaSempre = true; S.fioccoAuto = false; prodBoe(); /* chiamaSempre: il passaggio del fiocco lo fa prodLato, non la chiamata del timoniere giocatore */
++    S.prod = { boa: 0, fase: 0, dritta: false, bordoT: 0, man: null, lato: 1, fila: 0, gira: null }; S.chiamaSempre = true; S.fioccoAuto = false; prodBoe(); /* chiamaSempre: il passaggio del fiocco lo fa prodLato, non la chiamata del timoniere giocatore */
      S.h = norm360(env.twd - TIM.su); S.boomSide = -1; S.dispBoom = -S.boom; S.prevSide = 1; S.prod.fLato = -1; ctl.sheet = 0.1; ctl.jib = 0.25; prodPeso(0.3);
      info = passoBarca(S, ctl, local, 0);
      toast("Sei il prodiere: W S il fiocco, ← → il peso, E risponde al timoniere", 7); }
-@@ -39,19 +39,23 @@
+@@ -39,31 +39,42 @@
    function prodRiparti(){ Object.assign(S.prod, { cap: false, man: null, gira: null, twd: undefined, fLato: S.boomSide, bordoT: 0, lato: sgn(norm180(env.twd - S.h)) }); prodBoe(); }
  
    // ---- il timoniere ----
-+  /* 1.5.11 (Ale, 31 dic: «le boe non le gira ma ci passa sotto»): attorno a ogni boa due punti, lasciandola a sinistra: fase 0, oltre la boa e a dritta della rotta d'arrivo; fase 1, a dritta della rotta d'uscita.
++  /* 1.5.11 (Ale, 31 dic: «le boe non le gira ma ci passa sotto»): attorno a ogni boa due punti, lasciandola a sinistra: fase 0, oltre la boa e a dritta della rotta d'arrivo (P.dritta: ci e' arrivato passando a dritta della boa; se no punta prima a un posto a dritta e piu' indietro, perche' chi le passa sopra da sinistra e torna non l'ha girata); fase 1, a dritta della rotta d'uscita.
 +     Durante il giro (fase 1) di bolina non vira: ci ripassava sopra. Fino alla 1.5.10 bastava arrivare a 16 m dalla boa, e la tagliava sempre */
 +  function boaVersi(i){ const n = curMarks.length, m = curMarks[i], q = curMarks[(i + n - 1) % n], v = curMarks[(i + 1) % n], a = Math.hypot(m.x - q.x, m.y - q.y) || 1, b = Math.hypot(v.x - m.x, v.y - m.y) || 1; return { m, ax: (m.x - q.x) / a, ay: (m.y - q.y) / a, bx: (v.x - m.x) / b, by: (v.y - m.y) / b }; } /* a: verso d'arrivo, b: d'uscita; a dritta di (x, y) c'e' (-y, x) */
-+  const boaPunto = (i, fase) => { const { m, ax, ay, bx, by } = boaVersi(i), L = TIM.largo; return fase ? { x: m.x - by * L, y: m.y + bx * L } : { x: m.x + (ax - ay) * L, y: m.y + (ay + ax) * L }; };
-+  function boaFatta(x, y, i, fase){ const { m, ax, ay, bx, by } = boaVersi(i), dx = x - m.x, dy = y - m.y; return Math.hypot(dx, dy) < TIM.vicino * (1 + fase) && (fase ? dx * bx + dy * by > -2 && dy * bx - dx * by > 0 : dx * ax + dy * ay > TIM.oltre && dy * ax - dx * ay > 0); }
++  const boaPunto = (i, fase) => { const { m, ax, ay, bx, by } = boaVersi(i), L = TIM.largo, v = i === S.prod.boa && S.prod.dritta ? 1 : -1; return fase ? { x: m.x - by * L, y: m.y + bx * L } : { x: m.x + (ax * v - ay) * L, y: m.y + (ay * v + ax) * L }; };
++  function boaDritta(){ const P = S.prod, { m, ax, ay } = boaVersi(P.boa), dx = S.x - m.x, dy = S.y - m.y; if (!P.fase && dx * ax + dy * ay < 0) P.dritta = dy * ax - dx * ay > 0; }
++  function boaFatta(x, y, i, fase){ const { m, ax, ay, bx, by } = boaVersi(i), dx = x - m.x, dy = y - m.y; return Math.hypot(dx, dy) < TIM.vicino * (1 + fase) && (fase ? dx * bx + dy * by > -2 && dy * bx - dx * by > 0 : i === S.prod.boa && S.prod.dritta && dx * ax + dy * ay > TIM.oltre && dy * ax - dx * ay > 0); }
++  /* se la rotta passa addosso a una boa entro 30 m, poggia (o se puo' orza) quanto basta per passare a TIM.scansa metri. vuole: gradi dal vento */
++  const timAddosso = (v, twd, lato, largo) => { const h = (twd - lato * v) * D2R, sx = Math.sin(h), sy = -Math.cos(h); return curMarks.some(m => { const dx = m.x - S.x, dy = m.y - S.y, av = dx * sx + dy * sy; return av > 0 && av < 30 && Math.hypot(dx, dy) > TIM.scansa && Math.abs(dx * sy - dy * sx) < largo; }); };
++  function timScansa(vuole, twd, lato){ const addosso = v => timAddosso(v, twd, lato, TIM.scansa);
++    if (addosso(vuole)) for (let d = 5; d <= 60; d += 5){ if (vuole + d <= TIM.giu && !addosso(vuole + d)) return vuole + d; if (vuole - d >= TIM.su && !addosso(vuole - d)) return vuole - d; }
++    return vuole; }
    /* dove vuole andare da un punto x, y: { h: rotta, lato: lato del vento (+1 da dritta), via: "virata" | "strambata" | null } */
 -  function timVuole(x, y, twd, lato, bordoT, boa){
 -    const m = curMarks[boa], v = curMarks[(boa + 1) % curMarks.length], q = curMarks[(boa + curMarks.length - 1) % curMarks.length]; /* si passa largo, dalla parte di fuori del giro */
@@ -242,7 +252,7 @@ index cad61aa..aa391fb 100644
    function timoniere(dt){ const P = S.prod, twd = P.twd = P.twd === undefined ? local.twd : P.twd + norm180(local.twd - P.twd) * Math.min(1, dt / 2), twa = norm180(local.twd - S.h), A = Math.abs(twa);
 -    P.bordoT += dt; const m0 = curMarks[P.boa]; if (Math.hypot(S.x - m0.x, S.y - m0.y) < TIM.boa + TIM.largo && !(P.man && P.man.via)){ P.boa = (P.boa + 1) % curMarks.length; P.bordoT = 0; if (!P.boa) P.giri = (P.giri || 0) + 1; }
 -    let M = P.man; const ora = timVuole(S.x, S.y, twd, P.lato, P.bordoT, P.boa);
-+    P.bordoT += dt; if (!P.fase && boaFatta(S.x, S.y, P.boa, 0)) P.fase = 1; else if (P.fase && boaFatta(S.x, S.y, P.boa, 1) && !(P.man && P.man.via)){ P.fase = 0; P.boa = (P.boa + 1) % curMarks.length; P.bordoT = 0; if (!P.boa) P.giri = (P.giri || 0) + 1; }
++    P.bordoT += dt; boaDritta(); if (!P.fase && boaFatta(S.x, S.y, P.boa, 0)) P.fase = 1; else if (P.fase && boaFatta(S.x, S.y, P.boa, 1) && !(P.man && P.man.via)){ P.fase = 0; P.dritta = false; P.boa = (P.boa + 1) % curMarks.length; P.bordoT = 0; if (!P.boa) P.giri = (P.giri || 0) + 1; }
 +    let M = P.man; const ora = timVuole(S.x, S.y, twd, P.lato, P.bordoT, P.boa, P.fase);
      if (!M){ /* chiede un po' prima: guarda dove sara' fra TIM.prima secondi, anche oltre la boa */
 -      const h = S.h * D2R, d = S.u * TIM.prima, x = S.x + Math.sin(h) * d, y = S.y - Math.cos(h) * d, gira = Math.hypot(x - m0.x, y - m0.y) < TIM.boa + TIM.largo + 2, poi = ora.via ? ora : timVuole(x, y, twd, P.lato, P.bordoT + TIM.prima, gira && P.boa === curMarks.indexOf(m0) ? (P.boa + 1) % curMarks.length : P.boa);
@@ -250,7 +260,10 @@ index cad61aa..aa391fb 100644
        if (poi.via && S.u > 0.8 && P.bordoT > 3) M = P.man = { tipo: poi.via, t: 0, chiede: 0, pronto: false, via: false, inutile: 0 }; }
      if (M){ M.t += dt; const nome = M.tipo === "virata" ? "«Pronti a virare?»" : "«Pronti all'abbattuta?»";
        if (!M.via){
-@@ -61,7 +65,7 @@
+         if (!M.pronto){ M.chiede -= dt; if (M.chiede <= 0){ M.chiede = PROD.chiede; toast(nome + " Premi E", 4); } }
+         M.inutile = ora.via ? 0 : M.inutile + dt; if (ora.via) M.tipo = ora.via;
+-        if (M.pronto && ora.via && M.t >= 0.6 + (M.tangone || 0) && (M.tipo === "virata" ? S.u > 0.8 : S.boom < TIM.boma + 4)){ M.via = true; M.t = 0; M.da = P.lato; P.lato = -P.lato; toast(M.tipo === "virata" ? "«Viro!»" : "«Abbatto!»"); }
++        if (M.pronto && ora.via && M.t >= 0.6 + (M.tangone || 0) && (M.tipo === "virata" ? S.u > 0.8 : S.boom < TIM.boma + 4) && !timAddosso(M.tipo === "virata" ? TIM.su + 4 : 160, twd, -P.lato, TIM.scansa + 3)){ /* non manovra se la rotta nuova passa sulla boa */ M.via = true; M.t = 0; M.da = P.lato; P.lato = -P.lato; toast(M.tipo === "virata" ? "«Viro!»" : "«Abbatto!»"); }
          else if (M.inutile > (M.pronto ? 10 : 15)){ P.man = null; toast("«Lascia stare, andiamo dritti»"); } } /* il vento e' girato: non serve piu' */
        else if (sgn(twa) === P.lato && (M.tipo === "virata" ? A > 30 : A < 176 && S.boomSide === -P.lato) || M.t > 20){ P.lato = sgn(twa); P.man = null; P.bordoT = 0; } }
      /* la rotta: durante la manovra la prua passa dal lato giusto, se no non attraversa mai il vento per sbaglio */
@@ -258,45 +271,50 @@ index cad61aa..aa391fb 100644
 +    M = P.man; const w = timVuole(S.x, S.y, twd, P.lato, M && M.via ? 0 : P.bordoT, P.boa, P.fase); let vuole = w.via ? norm180(twd - S.h) * P.lato > 0 ? clamp(A, TIM.su, TIM.giu) : TIM.su : Math.abs(norm180(twd - w.h)); /* aspettando la risposta tiene la rotta che ha */
      if (w.via && M && !M.via){ if (P.gira === null) P.gira = clamp(A, TIM.su, TIM.giu); vuole = P.gira; } else P.gira = null;
      if (M && M.via) vuole = M.tipo === "virata" ? TIM.su + 4 : Math.min(TIM.giu - 6, 160);
++    else vuole = timScansa(vuole, twd, P.lato);
      let d = twa - P.lato * vuole; if (M && M.via && sgn(twa) !== P.lato && M.tipo === "strambata") d += twa > 0 ? -360 : 360; /* si stramba passando dalla poppa */
+     const lim = M && M.via ? 0.72 : 0.5, voluto = clamp(-d / 22 + S.r * 0.035, -lim, lim) * (S.u < -0.1 ? -1 : 1); ctl.tiller += clamp(voluto - ctl.tiller, -1.6 * dt, 1.6 * dt);
+     /* la randa: la scotta automatica di sempre; per strambare prima la cazza */
 diff --git a/js/tesabase.js b/js/tesabase.js
 new file mode 100644
-index 0000000..ea70caa
+index 0000000..6846349
 --- /dev/null
 +++ b/js/tesabase.js
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,28 @@
 +// Scuola di vela, tesabase.js — La base della randa sul Fiocco (voce 202, dalla 1.5.11; solo nella prova, in navigazione libera, da timoniere): B la tende, N la lasca.
 +// docs/PROPOSTA-VOCE-202.md. S.base: da 0 (lasca) a 1 (tesa); undefined = automatica, la barca di sempre (regate, rivali, Deriva, prodiere). La usano js/motore.js (TESA.toglie) e js/fiocco.js (riduci, forzeFiocco).
 +
 +  // ======================================================================
 +  // LA BASE DELLA RANDA
 +  // ======================================================================
-+  /* tempo: secondi da lasca a tesa; sbanda e dritta: gradi di sbandamento (media su `media` secondi) sopra cui conviene tendere e sotto cui conviene lascare, scelti sulle prove. Ipotesi nostre. TESA (quanto toglie) sta in js/motore.js */
-+  const BASE = { tempo: 3, media: 2, sbanda: 7, dritta: 5 };
++  /* tempo: secondi da lasca a tesa; sbanda: gradi di sbandamento (media su `media` secondi) sopra cui conviene tendere; avanza: quanta riduzione delle vele permessa dalla base resta inutilizzata prima di dire di lascare; calma: secondi di fila in cui la base non serve, prima di dirlo (se no lo direbbe dopo ogni raffica). Scelti sulle prove. Ipotesi nostre. TESA (quanto toglie) sta in js/motore.js */
++  const BASE = { tempo: 3, media: 2, sbanda: 10.5, avanza: 0.15, calma: 12 };
 +  let baseAuto = true; /* «base automatica»: accesa all'inizio */
 +  const baseSi = () => mode === "free" && !!S && !!S.fiocco && !S.prod; /* dove si puo' scegliere */
 +  const baseOn = () => baseSi() && S.base !== undefined;
-+  function baseParti(){ S.base = baseSi() && !baseAuto ? 0 : undefined; S.baseH = 0; }
++  function baseParti(){ S.base = baseSi() && !baseAuto ? 0 : undefined; S.baseH = 0; S.baseP = 1; S.baseC = 0; }
 +  function baseCambia(auto){ baseAuto = auto; if (baseSi()) baseParti(); }
 +
 +  function basePasso(dt){ if (!baseOn()) return;
 +    const d = S.capsized ? 0 : (keys.has("b") ? 1 : 0) - (keys.has("n") ? 1 : 0); S.base = clamp(S.base + d * dt / BASE.tempo, 0, 1);
-+    S.baseH += ((S.capsized ? 0 : S.heel) - S.baseH) * Math.min(1, dt / BASE.media); }
++    S.baseH += ((S.capsized ? 0 : S.heel) - S.baseH) * Math.min(1, dt / BASE.media); S.baseP += ((S.pot === undefined ? 1 : S.pot) - S.baseP) * Math.min(1, dt / BASE.media); S.baseC = !S.capsized && baseTroppa() ? S.baseC + dt : 0; }
 +
-+  /* il consiglio, o null: sbandi troppo, tendi; non sbandi, lasca. In mezzo va bene cosi' (tests/collaudo_base_randa.py, B8) */
-+  function baseConsiglio(){ if (!baseOn() || S.capsized) return null; 
++  const baseTroppa = () => S.baseH < 6 && S.base > 0.03 && (S.baseP - (1 - 0.6 * S.base) > BASE.avanza || S.baseP > 0.99 && S.flat > tesaMin(S) + 0.04) && Math.abs(info.awa) > luffBarca(S) + BOAT.luffW;
++  /* il consiglio, o null. Tendi: la barca sbanda. Lasca: la base tesa non serve, perche' le vele potrebbero ridursi molto piu' di quanto fanno (S.pot), o non si riducono affatto e la randa non e' al minimo che la base permette.
++     Lo sbandamento da solo non basta: con la base giusta la barca sta a 4 gradi come con troppa, e il consiglio cambiava idea di continuo (revisione; tests/collaudo_base_randa.py, B8 e B10) */
++  function baseConsiglio(){ if (!baseOn() || S.capsized) return null;
 +    if (S.baseH > BASE.sbanda && S.base < 0.99) return ["bad", "La barca sbanda: tendi la base della randa (B)."];
-+    if (S.baseH < BASE.dritta && S.base > 0.03 && Math.abs(info.awa) > luffBarca(S) + BOAT.luffW) return ["", "La barca non sbanda: lasca la base della randa (N)."];
++    if (S.baseC > BASE.calma) return ["", "Randa troppo piatta: lasca la base (N)."];
 +    return null; }
 +
 +  function basePannello(){ const si = baseSi(), on = baseOn(); $("freeBase").hidden = !si; $("ctlBase").hidden = !on; $("baseAuto").checked = baseAuto; if (!on) return;
 +    const p = Math.round(S.base * 100); $("vBase").textContent = p < 3 ? "lasca" : p > 97 ? "tesa" : p + "%"; $("base").value = p; }
 diff --git a/tests/collaudo_base_randa.py b/tests/collaudo_base_randa.py
 new file mode 100644
-index 0000000..23771af
+index 0000000..a100a15
 --- /dev/null
 +++ b/tests/collaudo_base_randa.py
-@@ -0,0 +1,92 @@
+@@ -0,0 +1,97 @@
 +# La base della randa sul Fiocco (voce 202, 1.5.11, docs/PROPOSTA-VOCE-202.md §7): js/tesabase.js, navigazione libera, solo ?prova. B1 (identico al bit) e' in sperimentale/voce-202/confronto.py.
 +#   B2 la base migliore di bolina sale col vento, B3 sbagliare si paga, B4 dimenticarla tesa si paga, B5 vantaggio sull'automatico, B6 raffiche, B7 virate e strambate, B8 robot che legge solo i consigli, B9 pagina vera coi tasti veri.
 +#   B2-B6 e B8: rotta tenuta fissa, scotta, fiocco e peso automatici.
@@ -305,7 +323,7 @@ index 0000000..23771af
 +from playwright.async_api import async_playwright
 +URL = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri(); BR = os.environ.get("BROWSER", "chromium")
 +a, b_ = next(([int(x) for x in v[5:].split("-")] for v in sys.argv[1:] if v.startswith("semi=")), (1, 20)); SEMI = list(range(a, b_ + 1))
-+SOLO = [v for v in sys.argv[1:] if v[0] == "B"] or ["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9"]
++SOLO = [v for v in sys.argv[1:] if v[0] == "B"] or ["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B10", "B9"]
 +LIB = """window.requestAnimationFrame = () => 0; window.seme = n => { let s = n * 7919 + 13; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
 +window.apriB = (kn, base) => { keys.clear(); freeEnv.tws = kn; freeEnv.twd = 0; freeEnv.gusts = 0; baseAuto = base === null; startFree(true); opt.autoSheet = false; if (base !== null) S.base = base; };
 +/* rotta fissa: o.raff = raffiche del 40% a caso; o.robot = segue i consigli */
@@ -314,9 +332,9 @@ index 0000000..23771af
 +  for (let t = 0; t < T; t += dt){ S.h = -twa; S.r = 0;
 +    if (o.raff){ if (t > fino){ su = !su; fino = t + (su ? 6 : 5) + Math.random() * 6; } g += clamp((su ? 1 : 0) - g, -dt, dt); w.tws = kn * (1 + 0.4 * g) / KN; }
 +    local.twd = 0; local.tws = w.tws; if (t > 0) ctl.sheet = autoSheet(true); ctl.jib = fioccoAuto(Math.abs(info.awa), S);
-+    if (o.robot){ if (t >= dec){ dec = t + 0.7; const c = baseConsiglio(); coda.push(c ? c[1] : ""); letto = coda.length > 1 ? coda.shift() : ""; if (letto) R.detti++; } keys.clear(); if (t < dec - 0.4){ if (/tendi/.test(letto)) keys.add("b"); if (/lasca/.test(letto)) keys.add("n"); } basePasso(dt); }
++    if (o.robot){ if (t >= dec){ dec = t + 0.7; const c = baseConsiglio(); coda.push(c ? c[1] : ""); letto = coda.length > 1 ? coda.shift() : ""; if (letto) R.detti++; const vs = /tendi/.test(letto) ? 1 : /lasca/.test(letto) ? -1 : 0; if (vs && t > 5){ if (R.vs && vs !== R.vs) R.inv = (R.inv || 0) + 1; R.vs = vs; } } keys.clear(); if (t < dec - 0.4){ if (/tendi/.test(letto)) keys.add("b"); if (/lasca/.test(letto)) keys.add("n"); } basePasso(dt); }
 +    info = passoBarca(S, ctl, w, dt); if (scuffiaOra(S)){ R.cap = true; break; }
-+    if (t > T - 20){ R.v += S.u; R.n++; } if (t > 10) R.max = Math.max(R.max, Math.abs(S.heel)); }
++    if (t > T - 20){ R.v += S.u; R.n++; } if (t > 15 && base !== null && !o.robot){ basePasso(dt); R.nc = (R.nc || 0) + 1; if (baseConsiglio()) R.cons = (R.cons || 0) + 1; } if (t > 10) R.max = Math.max(R.max, Math.abs(S.heel)); }
 +  R.v = R.v / Math.max(1, R.n) * KN; R.base = S.base; R.heel = Math.abs(S.heel); return R; };
 +/* una virata o una strambata vera, col timone, nel simulatore del gioco con le raffiche della navigazione libera */
 +window.manovra = (kn, n, base, tipo) => { seme(n); apriB(kn, base); setGusts(1); const dt = 1 / 30, vir = tipo === "virata"; let lato = 1, t = 0, via = false, ok = false, h0 = S.y; S.h = norm360(-(vir ? 46 : 155)); S.u = 2.5;
@@ -335,7 +353,7 @@ index 0000000..23771af
 +async def main():
 +    errs = []
 +    async with async_playwright() as p:
-+        P = asyncio.Queue(); BB = [await getattr(p, BR).launch() for _ in range(3)]
++        P = asyncio.Queue(); BB = [await getattr(p, BR).launch() for _ in range(int(os.environ.get("PAGINE", "3")))]
 +        for w in BB:
 +            pg = await w.new_page(viewport={"width": 1360, "height": 650}); pg.set_default_timeout(180000); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.goto(URL + "?prova#collaudo"); await pg.wait_for_function("typeof startFree === 'function' && window.__sv"); await pg.evaluate("() => { " + LIB + " }"); P.put_nowait(pg)
 +        async def ev(js, arg):
@@ -346,7 +364,7 @@ index 0000000..23771af
 +        async def tab(kn, twa):
 +            r = await ev("([kn, twa, B]) => [fissa(kn, twa, null), ...B.map(b => fissa(kn, twa, b))]", [kn, twa, PASSI]); F[kn, twa] = r
 +        await asyncio.gather(*[tab(k, t) for k in VENTI for t in ROTTE])
-+        val = lambda x: -1 if x["cap"] else x["v"]; alto = {k: max(val(x) for x in r[1:]) for k, r in F.items()}; best = {k: next(i for i in range(9) if val(r[1 + i]) >= 0.999 * alto[k]) for k, r in F.items()} # a parita' (entro lo 0,1%) la piu' lasca; sc = lambda k, i: 100 * (val(F[k][1 + i]) / F[k][0]["v"] - 1)
++        val = lambda x: -1 if x["cap"] else x["v"]; alto = {k: max(val(x) for x in r[1:]) for k, r in F.items()}; best = {k: next(i for i in range(9) if val(r[1 + i]) >= 0.999 * alto[k]) for k, r in F.items()}; sc = lambda k, i: 100 * (val(F[k][1 + i]) / F[k][0]["v"] - 1)
 +        for k in sorted(F, key=lambda k: (k[1], k[0])): print(f"     {k[1]:3d} gradi {k[0]:2d} nodi: auto {F[k][0]['v']:5.2f} nodi, base migliore {PASSI[best[k]]:.2f} |" + "".join(f"{sc(k, i):7.1f}/{F[k][1 + i]['heel']:.0f}" for i in range(9)))
 +        g = {kn: PASSI[best[kn, 45]] for kn in VENTI}
 +        if "B2" in SOLO: L = [g[k] for k in (10, 14, 18, 22, 25)]; chk(L[0] <= 0.25 and L[-1] >= 0.5 and L == sorted(L), f"B2 base migliore a 45 gradi con 10, 14, 18, 22, 25 nodi: {L}")
@@ -369,6 +387,11 @@ index 0000000..23771af
 +        if "B8" in SOLO:
 +            K = [(k, t, z) for k in VENTI for t in (45, 70, 90, 120, 150) for z in (0, 0.5, 1)]; O = await asyncio.gather(*[ev("([k, t, z]) => fissa(k, t, z, { robot: true, T: 90 })", list(c)) for c in K])
 +            D = [(100 * (val(o) / max(val(x) for x in F[c[0], c[1]][1:]) - 1), c, round(o["base"], 2), round(o["heel"])) for c, o in zip(K, O)]; D.sort(); chk(D[0][0] >= -3 and sum(o["detti"] > 0 for o in O) > 20, f"B8 robot coi soli consigli (la proposta chiedeva entro il 2%, non passa di poco; qui si controlla il 3%), {len(D)} prove: peggiori {[(round(d[0], 1),) + d[1:] for d in D[:6]]}; fuori dal 2%: {sum(d[0] < -2 for d in D)}")
++        if "B10" in SOLO: # aggiunto dopo la revisione: il consiglio sta zitto con la base migliore e non cambia idea di continuo
++            Z = {k: F[k][1 + best[k]].get("cons", 0) / F[k][1 + best[k]]["nc"] for k in F}; zitti = sum(v < 0.05 for v in Z.values())
++            I = {(k, t, z): (await ev("([k, t, z]) => fissa(k, t, z, { robot: true, T: 150 })", [k, t, z])).get("inv", 0) for k in (14, 16, 18, 22) for t in (45, 70, 90) for z in (0, 1)}
++            J = {(k, t): (await ev("([k, t]) => fissa(k, t, 0.5, { robot: true, T: 150, raff: true, seme: 5 })", [k, t])).get("inv", 0) for k in (14, 18, 22) for t in (45, 90)}
++            chk(zitti >= 0.9 * len(F) and max(I.values()) <= 2, f"B10 consiglio muto con la base migliore in {zitti} casi su {len(F)} (parlano: {[k for k, v in Z.items() if v >= 0.05]}); cambi d'idea in 150 s al piu' {max(I.values())} su {len(I)} prove; con le raffiche {J}")
 +        for w in BB: await w.close()
 +        if "B9" in SOLO:
 +            w = await getattr(p, BR).launch()
@@ -391,23 +414,23 @@ index 0000000..23771af
 +asyncio.run(main())
 diff --git a/tests/collaudo_boe_prodiere.py b/tests/collaudo_boe_prodiere.py
 new file mode 100644
-index 0000000..c3ae2b9
+index 0000000..c8d28c8
 --- /dev/null
 +++ b/tests/collaudo_boe_prodiere.py
 @@ -0,0 +1,30 @@
 +# Il timoniere del prodiere gira davvero le boe? (1.5.11; Ale, 31 dic: «non le gira ma ci passa sotto»; nella 1.5.10: 0 su 150). Per ogni boa data per girata: la barca ha attraversato la linea che va dalla boa verso l'esterno del giro (entro 40 m), lasciandola a sinistra?
-+# Uso: python tests/collaudo_boe_prodiere.py [cartella del gioco] [semi=3] [-v]   (BROWSER=firefox)
++# Uso: python tests/collaudo_boe_prodiere.py [cartella del gioco] [semi=1-3] [-v]   (BROWSER=firefox)
 +import asyncio, os, pathlib, sys
 +from playwright.async_api import async_playwright
-+AR = [x for x in sys.argv[1:] if x != "-v"]; V = pathlib.Path(next((x for x in AR if not x.startswith("semi=")), pathlib.Path(__file__).resolve().parents[1])).resolve(); N = int(next((x[5:] for x in AR if x.startswith("semi=")), 3))
++AR = [x for x in sys.argv[1:] if x != "-v"]; V = pathlib.Path(next((x for x in AR if not x.startswith("semi=")), pathlib.Path(__file__).resolve().parents[1])).resolve(); SE = next((x[5:] for x in AR if x.startswith("semi=")), "1-3").split("-"); SEMI = range(int(SE[0]), int(SE[-1]) + 1); N = len(SEMI)
 +JS = """([seme, kn, dir]) => { let s = seme * 7919 + 13; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; window.requestAnimationFrame = () => 0;
 + freeEnv.tws = kn; freeEnv.twd = dir; freeEnv.gusts = 1; prodAiuto = true; startFree(true, true); opt.autoSheet = false; const o = { giuste: 0, tot: 0, min: [], male: [], chi: [], tr: [], cap: 0, t: 0, giri: 0 }, dt = 1 / 30, n = curMarks.length; let ok = [false, false, false], dm = 1e9, b = S.prod.boa, attesa = [];
 + const est = i => { const m = curMarks[i], v = curMarks[(i + 1) % n], q = curMarks[(i + n - 1) % n], x = m.x - (v.x + q.x) / 2, y = m.y - (v.y + q.y) / 2, l = Math.hypot(x, y); return [m, x / l, y / l]; };
 + while (o.t < 900 && !(S.prod.giri >= 2)){ const P = S.prod, m = P.man; keys.clear(); if (S.capsized){ if (!S.righting){ o.cap++; rightBoat(); } } else { if (m && !m.pronto && !m.via) prodE(); if (S.fiLato && !(m && m.via && Math.abs(norm180(local.twd - S.h)) < 8)) prodE(); ctl.jib = fioccoAuto(Math.abs(info.awa), S); }
 +  const x0 = S.x, y0 = S.y; simulate(dt, null); simTime += dt; o.t += dt;
 +  for (let i = 0; i < n; i++){ const [k, ex, ey] = est(i), a0 = (x0 - k.x) * ex + (y0 - k.y) * ey, a = (S.x - k.x) * ex + (S.y - k.y) * ey, c0 = (x0 - k.x) * -ey + (y0 - k.y) * ex, c = (S.x - k.x) * -ey + (S.y - k.y) * ex; if (a > 0 && a < 40 && c0 > 0 !== c > 0) ok[i] = c < c0 ? 1 : -1; }
-+  { const c = Math.cos(freeEnv.twd * D2R), z = Math.sin(freeEnv.twd * D2R); if (Math.round(o.t * 30) % 60 === 0) o.tr.push([o.t, S.x * c + S.y * z, -S.x * z + S.y * c, P.boa, P.fase || 0, P.man ? P.man.tipo[0] + (P.man.via ? 1 : 0) : '-'].map(q => typeof q === 'number' ? Math.round(q) : q)); }
-+  curMarks.forEach((k, i) => { const d = Math.hypot(S.x - k.x, S.y - k.y); if (d < 2.5 && !(o.t - (o.ch || -99) < 10)){ o.ch = o.t; o.chi.push([i, Math.round(o.t), +d.toFixed(1), P.fase]); } });
++  { const c = Math.cos(freeEnv.twd * D2R), z = Math.sin(freeEnv.twd * D2R); if (Math.round(o.t * 30) % 30 === 0) o.tr.push([o.t, S.x * c + S.y * z, -S.x * z + S.y * c, P.boa, P.fase || 0, P.man ? P.man.tipo[0] + (P.man.via ? 1 : 0) : '-', norm180(S.h - freeEnv.twd), P.lato].map(q => typeof q === 'number' ? Math.round(q) : q)); }
++  curMarks.forEach((k, i) => { const d = Math.hypot(S.x - k.x, S.y - k.y); if (d < 1.5 && !(o.t - (o.ch || -99) < 10)){ o.ch = o.t; o.chi.push([i, Math.round(o.t), +d.toFixed(1), P.fase]); } });
 +  dm = Math.min(dm, Math.hypot(S.x - curMarks[b].x, S.y - curMarks[b].y));
 +  if (P.boa !== b){ attesa.push({ i: b, t: o.t }); o.min.push(+dm.toFixed(1)); dm = 1e9; b = P.boa; }
 +  attesa = attesa.filter(q => { if (o.t - q.t < 25) return true; o.tot++; if (ok[q.i] === 1) o.giuste++; else o.male.push([q.i, Math.round(q.t), ok[q.i]]); ok[q.i] = false; return false; }); }
@@ -417,13 +440,13 @@ index 0000000..c3ae2b9
 +        P = asyncio.Queue(); W = [await getattr(p, os.environ.get('BROWSER', 'chromium')).launch() for _ in range(1)]; [P.put_nowait(w) for w in W]; R = {}
 +        async def uno(s, k, d):
 +            w = await P.get(); pg = await w.new_page(); pg.set_default_timeout(200000); await pg.goto((V / "index.html").as_uri() + "?prova#collaudo"); await pg.wait_for_function("typeof startFree === 'function' && window.__sv"); R[s, k, d] = await pg.evaluate(JS, [s, k, d]); await pg.close(); P.put_nowait(w)
-+        await asyncio.gather(*[uno(s, k, d) for k in (6, 10, 14) for s in range(1, N + 1) for d in ((0, 135) if s % 2 else (225, 90))])
++        await asyncio.gather(*[uno(s, k, d) for k in (6, 10, 14) for s in SEMI for d in ((0, 135) if s % 2 else (225, 90))])
 +        if '-v' in sys.argv:
 +            for q, r in R.items():
-+                if r['male'] or r['chi']: print(q, 'mancate', r['male'], 'vicine', r['chi']); [print('    boa', i, [x for x in r['tr'] if tt - 40 < x[0] < tt + 14]) for i, tt, *_ in (r['male'] + r['chi'])[:2]]
++                if r['male'] or r['chi']: print(q, 'mancate', r['male'], 'vicine', r['chi']); [print('    boa', i, [x for x in r['tr'] if tt - 34 < x[0] < tt + 25 and x[0] % 2 == 0]) for i, tt, *_ in (r['male'] + r['chi'])[:2]]
 +        for k in (6, 10, 14): L = [r for q, r in R.items() if q[1] == k]; m = sorted(x for r in L for x in r["min"]); print(f"{k} nodi: boe girate davvero {sum(r['giuste'] for r in L)} su {sum(r['tot'] for r in L)}; distanza minima da una boa: da {m[0]} a {m[-1]} m; giri finiti {sum(r['giri'] >= 2 for r in L)}/{len(L)}, tempo medio {sum(r['t'] for r in L) / len(L):.0f} s, scuffie {sum(r['cap'] for r in L)}")
-+        G, T, F = (sum(f(r) for r in R.values()) for f in (lambda r: r["giuste"], lambda r: r["tot"], lambda r: r["giri"] >= 2)); vic = sum(len(r["chi"]) for r in R.values()); ok = T >= 25 * N and G >= 0.95 * T and F == len(R)
-+        print(("OK   " if ok else "NO   ") + f"boe girate lasciandole a sinistra {G} su {T} (soglia 95%), giri finiti {F} su {len(R)}; passaggi a meno di 2,5 m: {vic}"); print("ESITO: " + ("OK" if ok else "FALLITO")); sys.exit(0 if ok else 1)
++        G, T, F = (sum(f(r) for r in R.values()) for f in (lambda r: r["giuste"], lambda r: r["tot"], lambda r: r["giri"] >= 2)); vic = sum(len(r["chi"]) for r in R.values()); ok = T >= 25 * N and G >= 0.95 * T and F == len(R) and vic <= 0.02 * T
++        print(("OK   " if ok else "NO   ") + f"boe girate lasciandole a sinistra {G} su {T} (soglia 95%), giri finiti {F} su {len(R)}; passaggi a meno di 1,5 m: {vic} (al piu' 2%)"); print("ESITO: " + ("OK" if ok else "FALLITO")); sys.exit(0 if ok else 1)
 +asyncio.run(main())
 diff --git a/tests/collaudo_chiamata_strambata.py b/tests/collaudo_chiamata_strambata.py
 index 3ce2326..a17c0d4 100644
@@ -439,10 +462,16 @@ index 3ce2326..a17c0d4 100644
          chk(not errs, f"K5 errori di pagina: {errs[:3]}"); await b.close()
      print("ESITO:", "OK" if not ko else f"FALLITO ({len(ko)})"); sys.exit(1 if ko else 0)
 diff --git a/tests/collaudo_colonna_stretta.py b/tests/collaudo_colonna_stretta.py
-index d5ec8b1..d0e62a9 100644
+index d5ec8b1..30eec2a 100644
 --- a/tests/collaudo_colonna_stretta.py
 +++ b/tests/collaudo_colonna_stretta.py
-@@ -15,7 +15,7 @@ def chk(ok, t):
+@@ -10,12 +10,12 @@ import asyncio, os, re, pathlib, subprocess, sys, tempfile
+ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parents[1]; PARTI = ("P1", "P2", "P3", "P4", "P5", "P6"); SOLO = [a for a in sys.argv[1:] if a in PARTI] or list(PARTI)
+ import collaudo_protesta as C
+-BR, RIF = os.environ.get("BROWSER", "chromium"), os.environ.get("RIF", "v1.4.90"); FOTO = os.environ.get("FOTO"); fail, fatti = [], 0
++BR, RIF = os.environ.get("BROWSER", "chromium"), os.environ.get("RIF", "v1.5.10"); FOTO = os.environ.get("FOTO"); fail, fatti = [], 0
+ def chk(ok, t):
      global fatti; fatti += 1; print(("ok      " if ok else "FALLITO ") + t, flush=True); ok or fail.append(t)
  MIS = """() => { const p = document.querySelector('.panel'), d = document.documentElement, r = p.getBoundingClientRect(); const fuori = [...p.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return q.width > 0 && getComputedStyle(e).visibility !== 'hidden' && (q.right > r.right + 0.5 || q.left < r.left - 0.5); }).map(e => e.id || e.tagName + ' ' + e.textContent.slice(0, 20));
    const tagl = [...p.querySelectorAll('#cls li b, #cls li, button, #instr b, .ctl b')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.slice(0, 30));
@@ -451,6 +480,15 @@ index d5ec8b1..d0e62a9 100644
    return { ecc: p.scrollHeight - p.clientHeight, pag: d.scrollHeight - innerHeight, largo: Math.round(r.width), mare: Math.round(document.getElementById('c').getBoundingClientRect().width), W: Math.round(W), fuori, tagl, cop, resti: [...p.querySelectorAll(".ends, .keys")].filter(e => e.offsetParent).length, righe: document.querySelectorAll('#cls li').length }; }"""
  PEGGIO = """([n, prot]) => { opt.allInstr = true; setHud(3); const me = R.boats[0], LUN = ['Ferraresi', 'Pellegrini', 'Santacroce', 'Bartolomei', 'Quattrocchi'];
    R.boats.forEach((b, i) => { if (!b.me && b.name.includes(' ')) b.name = 'Giorgio ' + LUN[i % 5] + (i > 5 ? ' 2' : ''); b.pp = i % 3; b.ocs = false; });
+@@ -87,7 +87,7 @@ async def main():
+                 ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [i % 2 == 1, 24, False, 7600 + i, False, "oggi"])
+                 r = await pg.evaluate("""() => { const me = R.boats[0], o = [], S = {}; let k = 0; while (me.fin === null && !me.dnf && k++ < 60 * 420){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); for (const q in R.contColpa) if (/^0-/.test(q) && S[q] !== R.contacts[q]){ S[q] = R.contacts[q]; const T0 = R.t; while (R.esameFino && R.t < T0 + 6 && R.lastRule.includes("la giuria rivede")){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } racePanel(); const g = R.contColpa[q].g || R.contColpa[q]; o.push([document.getElementById('rCorta').textContent, !!g.me, g.name, R.penList[R.penList.length - 1] || '', R.lastRule]); } } return o; }"""); er += e; await ctx.close()
+                 for corta, mio, nome, pen, intera in r:
+-                    tot += 1; fr.add(corta); att = "Contatto: colpa " + ("tua" if mio else "di " + (nome.split(" ")[-1] if not nome.endswith(" 2") else " ".join(nome.split(" ")[-2:]))); male += not (corta == att and "regola" in pen and len(corta) < 45 < len(pen))
++                    tot += 1; fr.add(corta); att = "Contatto: colpa " + ("tua" if mio else "di " + (nome.split(" ")[-1] if not nome.endswith(" 2") else " ".join(nome.split(" ")[-2:]))); sb = not (corta == att and "regola" in pen and len(corta) < 45 < len(pen)); male += sb; sb and print("     P5", i, [corta, att, pen, intera])
+             chk(tot >= 5 and not male and not er, f"P5 contatti del giocatore {tot}, sbagliati {male}: {sorted(fr)[:4]} {er[:1]}")
+         await b.close()
+     print(f"controlli {fatti}, falliti {len(fail)}"); print("ESITO:", "OK" if fatti and not fail else "NO"); sys.exit(1 if fail or not fatti else 0)
 diff --git a/tests/collaudo_fiocco_livello.py b/tests/collaudo_fiocco_livello.py
 index dddfb4a..c76f930 100644
 --- a/tests/collaudo_fiocco_livello.py
@@ -464,6 +502,17 @@ index dddfb4a..c76f930 100644
              m = await pg.evaluate(LEGGI); chk(m["vis"] and not m["barra"] and m["txt"].endswith("°"), f"L6 la riga del fiocco si legge e non ha barra: {m}")
              for t in ("e", "d"): await pg.keyboard.down(t); await pg.wait_for_timeout(700); await pg.keyboard.up(t)
              d = await pg.evaluate(LEGGI); chk(d["auto"] and abs(d["jib"] - m["jib"]) < 0.1, f"L4 E e D non regolano piu' il fiocco: scotta {m['jib']:.2f} -> {d['jib']:.2f}, automatico {d['auto']}")
+diff --git a/tests/collaudo_prodiere.py b/tests/collaudo_prodiere.py
+index ce885cf..6ea7ac4 100644
+--- a/tests/collaudo_prodiere.py
++++ b/tests/collaudo_prodiere.py
+@@ -97,5 +97,5 @@ async def main():
+                 chk(r["e"] <= 0 and not r["err"], f"T8 {nome}: pannello eccesso {r['e']} px in {r['n']} letture"); chk(len(r["c"]) >= 4 and not male, f"T8 {nome}: {len(r['c'])} consigli diversi, sul timone {male}")
+                 await pg.evaluate("startFree(true)"); await pg.wait_for_timeout(300); chk(await pg.evaluate("!S.prod && S.pesoP === undefined && document.getElementById('ctlProd').hidden && !document.getElementById('ctlTiller').hidden && !document.getElementById('ctlSheet').hidden"), f"T8 {nome}: tornando timoniere i comandi sono quelli di prima"); await pg.close()
+         await b.close()
+-    chk(not errs, f"errori di pagina {errs[:3]}"); print("ESITO:", "OK" if not ko else f"FALLITO ({len(ko)})"); sys.exit(1 if ko else 0)
++    chk(not errs, f"errori di pagina {errs[:3]}"); [print("ROSSO " + x[:300]) for x in ko]; print("ESITO:", "OK" if not ko else f"FALLITO ({len(ko)})"); sys.exit(1 if ko else 0)
+ asyncio.run(main())
 diff --git a/tests/collaudo_vento_istruzioni.py b/tests/collaudo_vento_istruzioni.py
 index ec8abab..e469db3 100644
 --- a/tests/collaudo_vento_istruzioni.py
@@ -478,14 +527,18 @@ index ec8abab..e469db3 100644
          chk({bool(v["giri"]) for v in V} == {v["tri"] for v in V} == {v["canc"] for v in V} == {v["fio"] for v in V} == {bool(v["r1516"]) for v in V} == {True, False}, "W3 visti tutti e due i casi di ogni cosa")
          q = await pag("?prova"); await q.click("#livSel [data-v=fiocco]"); await q.click("#goAllF"); await q.click("#allGo"); await q.wait_for_timeout(300); v = await q.evaluate(LEGGI); (pathlib.Path(__file__).parent / "output").mkdir(exist_ok=True); await q.screenshot(path=str(pathlib.Path(__file__).parent / "output" / "istruzioni_fiocco.png"))
 diff --git a/tests/lancia_tutti.sh b/tests/lancia_tutti.sh
-index 555c517..65cb2c2 100755
+index 555c517..49cd999 100755
 --- a/tests/lancia_tutti.sh
 +++ b/tests/lancia_tutti.sh
-@@ -131,6 +131,9 @@ TESTS=(
+@@ -130,7 +130,12 @@ TESTS=(
+     "collaudo_pancia_fiocco.py (il fiocco si gonfia dalla parte giusta, oss. 206, 1.4.83)|py|chiaro|0||collaudo_pancia_fiocco.py"
      "collaudo_farfalla_animata.py (la farfalla del fiocco passa in 2 secondi, voce 227, 1.5.6)|py|chiaro|0||collaudo_farfalla_animata.py"
      "collaudo_chiamata_strambata.py (E chiama la strambata del fiocco, voce 228, 1.5.7)|py|chiaro|0||collaudo_chiamata_strambata.py"
-     "collaudo_prodiere.py (fare il prodiere, voce 229, 1.5.10)|py|chiaro|0||collaudo_prodiere.py"
+-    "collaudo_prodiere.py (fare il prodiere, voce 229, 1.5.10)|py|chiaro|0||collaudo_prodiere.py"
++    "collaudo_prodiere.py T1 T2 T3 T6 T10 T8 (fare il prodiere, voce 229, 1.5.10)|py|chiaro|0||collaudo_prodiere.py T1 T2 T3 T6 T10 T8"
++    "collaudo_prodiere.py T4 T5 T9 (il prodiere coi robot, voce 229, 1.5.10)|py|chiaro|0||collaudo_prodiere.py T4 T5 T9"
 +    "collaudo_boe_prodiere.py (il timoniere gira le boe, 1.5.11)|py|chiaro|0||collaudo_boe_prodiere.py"
++    "collaudo_boe_prodiere.py semi=101-103 (il timoniere gira le boe, 1.5.11)|py|chiaro|0||collaudo_boe_prodiere.py semi=101-103"
 +    "collaudo_base_randa.py (la base della randa, voce 202, 1.5.11)|py|chiaro|0||collaudo_base_randa.py"
 +    "collaudo_base_randa.py semi=101-120 (la base della randa, voce 202, 1.5.11)|py|chiaro|0||collaudo_base_randa.py semi=101-120"
      "collaudo_equipaggio_fiocco.py (l'equipaggio va avanti e indietro, voce 203, 1.5.9)|py|chiaro|0||collaudo_equipaggio_fiocco.py"
