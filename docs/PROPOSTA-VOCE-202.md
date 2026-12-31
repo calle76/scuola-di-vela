@@ -117,3 +117,20 @@ Ogni collaudo scrive quante prove ha contato. Prima di pubblicare, un revisore i
 - **B10, aggiunto dopo la revisione:** la prima versione dei consigli cambiava idea di continuo (20-33 volte in 150 secondi) e B8 non lo vedeva. Adesso al piu' 1 volta senza raffiche e 3 con; con la base migliore sta zitto in 46 casi su 48.
 - **Il timoniere del prodiere non girava le boe** (Ale): `PROPOSTA-VOCE-229.md`, in fondo.
 - Il registratore non scrive la base: da una registrazione della navigazione libera non si capisce se era a mano.
+
+## 11. Ale dopo la prova (31 dicembre 2026): di bolina la base va cazzata
+
+**Sue parole:** «la base va cazzata di bolina e lascata alle portanti. lascata con vento leggero e cazzata con vento forte». Da dove lo sa non è scritto: da chiedere.
+
+| | Ale | Gioco 1.5.13 | Fonti |
+|---|---|---|---|
+| Vento forte di bolina | tesa | tesa a metà a 20 nodi, tre quarti a 25 | F206: tesa. Concordano |
+| Andature portanti | lasca | lasca, con vento forte al traverso in parte tesa | F206: lasca. Concordano |
+| Vento leggero | lasca | lasca | nessuna precisa |
+| **Vento medio di bolina** | **tesa** | **lasca fino a 14 nodi; tesa a 10-12 nodi costa il 4-5%** | **F274: tesa quasi sempre (solo l'estratto). Contro il gioco** |
+
+**Errore di Claude:** F274 contraddiceva il modello già prima di farlo (§3), è stata lasciata come domanda per il velista e il consiglio «Randa troppo piatta: lasca la base» è uscito lo stesso anche di bolina.
+
+**Causa probabile, non verificata:** nel modello tendere la base toglie portanza e quasi niente resistenza; una randa più piatta di bolina dovrebbe anche frenare meno.
+
+**Da fare, con proposta e criteri prima:** di bolina con vento medio la base tesa deve convenire; lasca con poco vento e alle portanti. Rileggere F274 per intero.
