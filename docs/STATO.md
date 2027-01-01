@@ -2,13 +2,13 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`; prima di oggi: `archivio/STATO-lungo-31dic.md`). **Sotto 5 KB.** Da fare: `DA-FARE.md`.
 
-*Aggiornato: 31 dicembre 2026 (versione **1.5.14**, tag `v1.5.14`; prova: `?prova`).*
+*Aggiornato: 1° gennaio 2027 (versione **1.5.14**, tag `v1.5.14`; prova: `?prova`).*
 
 ## Dove siamo
 
 - **Ultima versione, 1.5.14** (solo `?prova`, navigazione libera col Fiocco): da timoniere E avvisa il prodiere per virata e strambata, il fiocco passa sempre da solo, prodiere bravo, medio o scarso (`PROPOSTA-VOCE-233.md` §11). In regata E è ancora quello vecchio.
 - **Prossimi, aspettano il via:** la base della randa, di bolina tesa (`PROPOSTA-VOCE-202.md` §12); poi la 232, il rivale che non vira a 5-6 nodi (`avanti` A6 rosso).
-- **`DA-FARE.md` riordinata il 31 dic:** cinque blocchi (Fiocco, regata a 24 barche, rivali, carriera, terza barca) e in cima cosa serve da Ale. Ritardi alla partenza a 24 barche (218): `e.patch` non passa, chiusi come limite dichiarato.
+- **Terza barca (129), ultimo lavoro:** fonti F277-F289 e due modelli delle velocità, nessuno passa tutto (`sperimentale/voce-129/SECONDO-MODELLO.md`). **Passo dopo: scrivere la proposta del prototipo da guidare**, non ancora cominciata; niente altri ritocchi al modello.
 - **Il gioco:** Scuola chiusa; Deriva completa (`IL-GIOCO.md`); Fiocco solo nella prova, manca F3 (lezioni, carriera). Pronta per il via anche la 191 P2.
 - **Carriera** (`TRAMA.md`): nella prova fino alla 1.5.5. Per il Fiocco: il CV del compagno (deciso) e il compagno che cresce (idea, da decidere), `TRAMA.md` §6.
 - **Difetti noti del Fiocco:** virata in fretta costa meno di quella accompagnata; qualche scuffia sottovento virando in raffica a 19-22 nodi.
@@ -16,6 +16,7 @@
 
 ## Cosa aspetta Ale
 
+- **Chiederà link di video e articoli: sono in `SITI-DA-GUARDARE.md`.**
 - **Da giocare, per prima: la 1.5.14** con 14 nodi, virate con E e senza, col bravo e con lo scarso.
 - **Poi:** tappa di prova e stagione (`?prova`, Deriva); 24 barche con «guardano tutte» (sembrano naturali? va liscia?); la protesta (allenamento, P e G); il pannello stretto in regata (198); virate in raffica e filetti del Fiocco; rivali misti, cancello, suoni in cuffia, regata leggera.
 - **Velista:** C1-C6, I1, I2 (`DOMANDE-AL-VELISTA.md`). **Lucio:** oss. 135 e lezione 11.

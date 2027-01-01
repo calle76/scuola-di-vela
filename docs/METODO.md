@@ -218,3 +218,5 @@ E la prova nuova era rossa solo su GitHub: rimettevo il seme fra un passo e l'al
 **31 dicembre 2026 (documenti lunghi, richiesta di Ale).** `STATO.md` stava sempre a pochi byte dal limite, quindi ogni aggiunta dava rosso: toglievo il minimo per rientrare. **Applicato:** a fine lavoro `STATO.md` torna sotto 5 KB e `DA-FARE.md` sotto 20 KB; `controllo_testi.js` avvisa prima del rosso.
 
 **31 dicembre 2026 (riordino della lista).** La conferma della 218 era finita il 24 dicembre ed è rimasta una settimana con scritto «da leggere»: letta in quattro secondi, bocciava la patch. **Applicato:** a inizio sessione si guarda anche `gh run list --workflow misura.yml -L 3`, e un giro finito si legge prima di aprire una voce nuova.
+
+**1° gennaio 2027 (modelli della terza barca).** Avevo preso una misura (velisti a 2 m dal centro) da una barca più stretta e l'avevo detta ad Ale come buona per il 49er: in proporzione sono 2,40. **Applicato:** una misura presa da un'altra barca si riporta in proporzione prima di usarla; criteri, codice e previsioni in un commit prima di aprire i dati di confronto.
