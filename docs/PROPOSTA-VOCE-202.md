@@ -197,3 +197,29 @@ Il collaudo `collaudo_base_randa.py` oggi chiede il contrario (B2: a 10 nodi bas
 - **Tesa di bolina è uguale all'automatica:** chi fa bene non guadagna, chi sbaglia perde.
 - Con 8 nodi le differenze sono piccole: circa 1% fra lasca e tesa. È la zona di passaggio.
 - Non misurati qui: raffiche, manovre e consigli. Li chiedono D6 e D7.
+
+## 13. Aggiunta al §12: in poppa la base lasca deve sentirsi (1° gennaio 2027)
+
+**Fermata 1: il gioco non è toccato, aspetta il via insieme al §12.** Massimo, riportato da Ale: «lascare la base con andature portanti conta poco. Dovrebbe avere sensibilmente più vantaggio. Non tantissimo, ma un pochino». Non vede differenze usando B e N.
+
+**Misurato** (gioco 1.5.15, rotta fissa, vento costante; `sperimentale/voce-202/portanti.js` e `.txt`). Quanto si guadagna con la base lasca invece che tesa:
+
+| Vento | 90° | 120° | 135° | 150° | 165° |
+|---|---|---|---|---|---|
+| 8 nodi | 0,45 nodi (8,7%) | 0,39 (8,1%) | 0,40 (9,1%) | **0,10 (2,6%)** | **0,05 (1,4%)** |
+| 10 | 0,62 (10,6%) | 0,52 (9,6%) | 0,23 (4,5%) | **0,14 (3,0%)** | **0,05 (1,2%)** |
+| 14 | 2,20 (28,9%) | 0,96 (13,9%) | 0,43 (6,8%) | **0,16 (2,6%)** | **0,06 (1,0%)** |
+
+- **In poppa ha ragione:** 0,05-0,16 nodi non si vedono. Al traverso e al lasco invece conta già molto, forse troppo.
+- **Perché può non vederla nemmeno al traverso (ipotesi, da chiedergli):** con la base automatica la barca va già come con la base lasca; e tolta la spunta la base parte lasca, quindi N non fa niente finché non si è premuto B.
+- **Di bolina oggi nessuno la tende,** perché rallenta (§11): così alla boa non c'è niente da lascare. Il §12 corregge questo, e per questo i due cambi vanno insieme.
+
+**Il modello:** da 150° in poi la base tesa toglie un po' più spinta di oggi. Chi la lasca va come la barca automatica, quindi non guadagna niente sui rivali. Quanto toglie si sceglie sul banco: nessuna fonte dà numeri (F274 dice solo di allentarla di 4-5 cm), la fascia qui sotto è nostra.
+
+| # | Cosa | Soglia |
+|---|---|---|
+| D4 (riscritto) | Base lasca da 90° a 165° | identica alla 1.5.15, entro lo 0,1% |
+| D10 | A 150° e 165°, da 8 a 14 nodi, lasca contro tesa | fra il 4% e il 6% (circa 0,2-0,3 nodi) |
+| D11 | Da 90° a 135° | la differenza non cresce rispetto a oggi |
+
+**Consiglio nel pannello:** «Hai poggiato: lasca la base (N)», già nel §12.
