@@ -2,12 +2,12 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`; prima di oggi: `archivio/STATO-lungo-31dic.md`). **Sotto 5 KB.** Da fare: `DA-FARE.md`.
 
-*Aggiornato: 1° gennaio 2027 (versione **1.5.14**, tag `v1.5.14`; prova: `?prova`).*
+*Aggiornato: 1° gennaio 2027 (versione **1.5.15**, tag `v1.5.15`; prova: `?prova`).*
 
 ## Dove siamo
 
-- **Ultima versione, 1.5.14** (solo `?prova`, navigazione libera col Fiocco): da timoniere E avvisa il prodiere per virata e strambata, il fiocco passa sempre da solo, prodiere bravo, medio o scarso (`PROPOSTA-VOCE-233.md` §11). In regata E è ancora quello vecchio.
-- **Prossimi, aspettano il via:** la manovra da prodiere senza sosta al centro (`PROPOSTA-VOCE-233.md` §12); la base della randa, di bolina tesa (`PROPOSTA-VOCE-202.md` §12); poi la 232, il rivale che non vira a 5-6 nodi (`avanti` A6 rosso).
+- **Ultima versione, 1.5.15** (solo `?prova`, navigazione libera col Fiocco): da prodiere niente sosta al centro, chiamata 5 secondi prima, «VIRO!» e il timoniere gira comunque (`PROPOSTA-VOCE-233.md` §13). Da timoniere vale la 1.5.14 (§11); in regata E è ancora quello vecchio.
+- **Prossimi, aspettano il via:** la base della randa, di bolina tesa (`PROPOSTA-VOCE-202.md` §12); poi la 232, il rivale che non vira a 5-6 nodi (`avanti` A6 rosso).
 - **Terza barca (129), ultimo lavoro:** fonti F277-F289 e due modelli delle velocità, nessuno passa tutto (`sperimentale/voce-129/SECONDO-MODELLO.md`). **Passo dopo: scrivere la proposta del prototipo da guidare**, non ancora cominciata; niente altri ritocchi al modello.
 - **Il gioco:** Scuola chiusa; Deriva completa (`IL-GIOCO.md`); Fiocco solo nella prova, manca F3 (lezioni, carriera). Pronta per il via anche la 191 P2.
 - **Carriera** (`TRAMA.md`): nella prova fino alla 1.5.5. Per il Fiocco: il CV del compagno (deciso) e il compagno che cresce (idea, da decidere), `TRAMA.md` §6.
@@ -17,7 +17,7 @@
 ## Cosa aspetta Ale
 
 - **Chiederà link di video e articoli: sono in `SITI-DA-GUARDARE.md`.**
-- **Da giocare: la 1.5.14 da timoniere** con 14 nodi, virate con E e senza, col bravo e con lo scarso (da prodiere l'ha giocata il 1° gennaio).
+- **Da giocare, per prima: la 1.5.15 da prodiere**, a 10 e 14 nodi. Poi da timoniere con 14 nodi, virate con E e senza, col bravo e con lo scarso.
 - **Poi:** tappa di prova e stagione (`?prova`, Deriva); 24 barche con «guardano tutte» (sembrano naturali? va liscia?); la protesta (allenamento, P e G); il pannello stretto in regata (198); virate in raffica e filetti del Fiocco; rivali misti, cancello, suoni in cuffia, regata leggera.
 - **Velista:** C1-C6, I1, I2 (`DOMANDE-AL-VELISTA.md`). **Lucio:** oss. 135 e lezione 11.
 - **Regate nuove:** Claude rilegge giuria e rivali. **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 26 dic).

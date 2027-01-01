@@ -12,6 +12,18 @@ Voce 129, `sperimentale/voce-129/PRIMO-MODELLO.md`. Gioco non toccato. Regolato 
 
 Secondo modello (`SECONDO-MODELLO.md`), stesso giorno: **tre criteri su cinque non passano**. 29er misurata in acqua scarto medio 14,4% (soglia 12), 49erFX 10,4% e 8,6% (soglia 10, massimi 20,8 e 22,1 con soglia 20), moltiplicatore dello scafo 0,55 (fuori da 0,7-1,3). Passano i rapporti dei tempi 29er/49er (0%) e RS800/49er (+1,9%) e gli angoli in poppa.
 
+## 1.5.15 — Da prodiere, la manovra senza fermarsi al centro (1° gennaio 2027)
+
+Voce 233, `docs/PROPOSTA-VOCE-233.md` §12-13, osservazione 214 e via di Ale. **Solo da prodiere, in navigazione libera e solo nella versione di prova.**
+
+- **Difetto della 1.5.12 (errore di Claude):** il pannello faceva fermare il prodiere al centro della barca e il timoniere tornava indietro se lo trovava sotto il boma. Tolti tutti e due.
+- **Il timoniere chiama 5 secondi prima:** «Pronti a virare!» o «Pronti ad abbattere!». Premi subito la freccia verso l'altro lato, tienila e passi di là senza fermarti.
+- **«VIRO!» e «ABBATTO!» scritti grandi** sopra la barca quando gira.
+- **Se non ti muovi gira lo stesso.** Niente colpi in testa, ma col peso dal lato sbagliato la barca sbanda, rallenta o si rovescia: nessuna penalità inventata.
+- **Se deve prima arrivare alla boa,** dopo il «pronto» resti dove sei finché non gira.
+- **Partendo di bolina per abbattere, prima poggia e poi dice «ABBATTO!»:** detto subito, a 14 nodi ci si rovesciava.
+- **Consigli di poppa corretti:** «passa dall'altra parte» faceva uscire troppo; adesso dicono di stare poco fuori.
+
 ## 1.5.14 — Il compagno, quando timoni tu (31 dicembre 2026)
 
 Voce 233, pezzo 2, `docs/PROPOSTA-VOCE-233.md` §10-11, via di Ale. **Solo sul Fiocco, da timoniere, in navigazione libera e solo nella versione di prova.** File nuovo: `js/compagno.js`.

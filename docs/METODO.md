@@ -220,3 +220,5 @@ E la prova nuova era rossa solo su GitHub: rimettevo il seme fra un passo e l'al
 **31 dicembre 2026 (riordino della lista).** La conferma della 218 era finita il 24 dicembre ed è rimasta una settimana con scritto «da leggere»: letta in quattro secondi, bocciava la patch. **Applicato:** a inizio sessione si guarda anche `gh run list --workflow misura.yml -L 3`, e un giro finito si legge prima di aprire una voce nuova.
 
 **1° gennaio 2027 (modelli della terza barca).** Avevo preso una misura (velisti a 2 m dal centro) da una barca più stretta e l'avevo detta ad Ale come buona per il 49er: in proporzione sono 2,40. **Applicato:** una misura presa da un'altra barca si riporta in proporzione prima di usarla; criteri, codice e previsioni in un commit prima di aprire i dati di confronto.
+
+**1° gennaio 2027 (manovra da prodiere, 1.5.15).** La sosta al centro l'avevo inventata io nella 1.5.12 e tutti i collaudi erano verdi: misuravano la mia sequenza, non quella vera. **Applicato:** prima di scrivere una manovra si elencano i gesti in ordine, nella proposta, e li conferma Ale; i collaudi vengono dopo.

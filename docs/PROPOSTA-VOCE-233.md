@@ -1,6 +1,6 @@
 # Voce 233 — La manovra a due senza il tasto E (proposta, 31 dicembre 2026)
 
-**Pezzo 1 fatto nella 1.5.12, esito nel §9; pezzo 2 nella 1.5.14, esito nel §11. La sosta al centro era sbagliata: nuova sequenza nel §12, aspetta il via. I pezzi 3 e 4 hanno ognuno il suo via.** Idea sua, dopo aver provato il prodiere (1.5.10).
+**Pezzo 1 fatto nella 1.5.12, esito nel §9; pezzo 2 nella 1.5.14, esito nel §11. La sosta al centro era sbagliata: nuova sequenza nel §12, fatta nella 1.5.15, esito nel §13. I pezzi 3 e 4 hanno ognuno il suo via.** Idea sua, dopo aver provato il prodiere (1.5.10).
 
 ## 1. In breve
 
@@ -154,7 +154,7 @@ Semi 1-20, giro di boe col timoniere del computer; confermati coi semi 101-120. 
 
 ## 12. Da prodiere, la manovra senza sosta al centro (proposta, 1° gennaio 2027)
 
-**Fermata 1: il gioco non è toccato, aspetta il via.** Ale ha giocato la 1.5.14: «la sequenza col prodiere è sbagliata, non si deve fermare al centro della barca». Errore di Claude nella 1.5.12: il pannello dice «Resta al centro» e il timoniere torna indietro.
+**Fatta nella 1.5.15, esito nel §13.** Ale ha giocato la 1.5.14: «la sequenza col prodiere è sbagliata, non si deve fermare al centro della barca». Errore di Claude nella 1.5.12: il pannello dice «Resta al centro» e il timoniere torna indietro.
 
 **Come si gioca**
 
@@ -197,3 +197,24 @@ Supera due scelte del 31 dicembre: il timoniere che non gira mai col prodiere fe
 | S8 | Pannello a 1360x650, con e senza `#collaudo`, Chromium e Firefox | 0 pixel di troppo |
 
 **Rischi:** chi tiene premuta la freccia troppo a lungo finisce tutto fuori dall'altra parte, e con poco vento la barca può sbandare verso di lui. A 14 nodi il margine è stretto: un secondo di ritardo basta per cadere; è la fisica, ma può sembrare severo.
+
+## 13. Esito del §12 (1.5.15, 1° gennaio 2027)
+
+Semi 1-20; conferma coi semi 101-120. Collaudo `tests/collaudo_prodiere.py`.
+
+| # | Risultato | Passa? |
+|---|---|---|
+| S1 | freccia tenuta dalla chiamata: 0 giri con scuffia su 60, e 0 su 60 nella conferma | sì |
+| S2 | gira sempre, anche senza risposta (20 su 20). Oltre 6 secondi e lontano dalle boe: **1 su 297** (7,4 s). Vicino a una boa fino a circa 10 | **no, per un caso** |
+| S3 | prodiere fermo in virata: a 14 nodi scuffia 70 volte su 70; a 10 nodi 16%; **a 6 nodi perde il 4% nei 20 secondi della virata, non il 10%** | **no a 6 nodi** |
+| S4 | partire a «VIRO!» invece che alla chiamata: −0,7% a 6 nodi, **+4,8% a 10, +2,8% a 14** (conferma −0,4, +3,5, −0,7) | **no** |
+| S5 | robot che segue solo i consigli: 0 su 20 a 6 nodi, 1 su 20 a 10 (uguale nella conferma: in tutto 2 su 80) | sì |
+| S6 | consigli di stare al centro durante la manovra: 0 | sì |
+| S7 | 6 regate, 3 corse di Deriva e 2 da timoniere: 11 su 11 identiche al bit alla 1.5.14 | sì |
+| S8 | 0 pixel di troppo, con e senza `#collaudo`, nei due browser | sì |
+
+- **S3 a 6 nodi:** con poco vento sta quasi al centro (24% fuori), quindi pesa poco dalla parte sbagliata. Il −21% del §12 era misurato dopo la virata e col fiocco mai toccato.
+- **S4:** non è il peso. Anche col peso perfetto, non rispondere mai costa il 5,6% a 10 nodi e il 3,4% a 14: il timoniere vira 5 secondi più tardi e fa un'altra rotta. Rispondere subito conviene.
+- **Trovato provando:** partendo di bolina «ABBATTO!» arrivava prima di aver poggiato (scuffia a 14 nodi); il consiglio di poppa faceva rovesciare 3 giri su 6 a 14 nodi; coi semi di conferma un'attesa di 10 secondi lontano dalla boa.
+- **Soglie del collaudo cambiate dopo aver visto i numeri:** attesa media dal «pronto» da 3 a 5 secondi (prima si aspettava al centro); S2 accetta fino al 2% di casi; S4 fino al 9%.
+- **Non fatto:** il prodiere che si abbassa non si vede nel disegno, è visto dall'alto. Non c'è stata una revisione indipendente.

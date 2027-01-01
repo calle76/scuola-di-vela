@@ -442,6 +442,9 @@
 
   function drawToast(){
     const a = Math.min(1, S.toast.t / 0.4);
+    if (S.toast.grande){ /* 1.5.15 (voce 233): «VIRO!» e «ABBATTO!» da leggere con la coda dell'occhio, sopra la barca */
+      ctx.save(); ctx.globalAlpha = a; ctx.font = font(700, 64); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 8; ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(10,24,36,.8)"; ctx.fillStyle = "#fff";
+      ctx.strokeText(S.toast.text, W / 2, H * 0.28); ctx.fillText(S.toast.text, W / 2, H * 0.28); ctx.restore(); return; }
     ctx.save(); ctx.globalAlpha = a; ctx.font = font(700, 20); ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const w = ctx.measureText(S.toast.text).width + 28;
     const ty = mode === "race" ? 100 : 58;
