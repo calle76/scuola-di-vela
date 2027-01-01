@@ -1,12 +1,12 @@
 # La base della randa sul Fiocco (voce 202, 1.5.11, docs/PROPOSTA-VOCE-202.md §7): js/tesabase.js, navigazione libera, solo ?prova. B1 (identico al bit) e' in sperimentale/voce-202/confronto.py.
-#   B2 la base migliore di bolina sale col vento, B3 sbagliare si paga, B4 dimenticarla tesa si paga, B5 vantaggio sull'automatico, B6 raffiche, B7 virate e strambate, B8 robot che legge solo i consigli, B9 pagina vera coi tasti veri.
+#   Dalla 1.5.16 (§12-13): B2 di bolina tesa e con poco vento lasca, B11 in poppa lasca, B3 sbagliare si paga, B4 dimenticarla tesa si paga, B5 vantaggio sull'automatico, B6 raffiche, B7 virate e strambate, B8 robot che legge solo i consigli, B9 pagina vera coi tasti veri.
 #   B2-B6 e B8: rotta tenuta fissa, scotta, fiocco e peso automatici.
 # Uso: python tests/collaudo_base_randa.py [semi=1-20] [B2 B5 ...]   (BROWSER=firefox)
 import asyncio, os, pathlib, sys
 from playwright.async_api import async_playwright
 URL = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri(); BR = os.environ.get("BROWSER", "chromium")
 a, b_ = next(([int(x) for x in v[5:].split("-")] for v in sys.argv[1:] if v.startswith("semi=")), (1, 20)); SEMI = list(range(a, b_ + 1))
-SOLO = [v for v in sys.argv[1:] if v[0] == "B"] or ["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B10", "B9"]
+SOLO = [v for v in sys.argv[1:] if v[0] == "B"] or ["B2", "B3", "B11", "B4", "B5", "B6", "B7", "B8", "B10", "B9"]
 LIB = """window.requestAnimationFrame = () => 0; window.seme = n => { let s = n * 7919 + 13; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
 window.apriB = (kn, base) => { keys.clear(); freeEnv.tws = kn; freeEnv.twd = 0; freeEnv.gusts = 0; baseAuto = base === null; startFree(true); opt.autoSheet = false; if (base !== null) S.base = base; };
 /* rotta fissa: o.raff = raffiche del 40% a caso; o.robot = segue i consigli */
@@ -50,8 +50,12 @@ async def main():
         val = lambda x: -1 if x["cap"] else x["v"]; alto = {k: max(val(x) for x in r[1:]) for k, r in F.items()}; best = {k: next(i for i in range(9) if val(r[1 + i]) >= 0.999 * alto[k]) for k, r in F.items()}; sc = lambda k, i: 100 * (val(F[k][1 + i]) / F[k][0]["v"] - 1)
         for k in sorted(F, key=lambda k: (k[1], k[0])): print(f"     {k[1]:3d} gradi {k[0]:2d} nodi: auto {F[k][0]['v']:5.2f} nodi, base migliore {PASSI[best[k]]:.2f} |" + "".join(f"{sc(k, i):7.1f}/{F[k][1 + i]['heel']:.0f}" for i in range(9)))
         g = {kn: PASSI[best[kn, 45]] for kn in VENTI}
-        if "B2" in SOLO: L = [g[k] for k in (10, 14, 18, 22, 25)]; chk(L[0] <= 0.25 and L[-1] >= 0.5 and L == sorted(L), f"B2 base migliore a 45 gradi con 10, 14, 18, 22, 25 nodi: {L}")
-        if "B3" in SOLO: x = sc((10, 45), 8) - sc((10, 45), best[10, 45]); y = sc((25, 45), 0) - sc((25, 45), best[25, 45]); chk(x <= -3 and y <= -3, f"B3 tesa a 10 nodi {x:.1f}%, lasca a 25 nodi {y:.1f}% rispetto alla migliore")
+        if "B2" in SOLO: # 1.5.16 (§12 D1, D2): di bolina tesa, con poco vento lasca. Fino alla 1.5.15 chiedeva il contrario a 10 nodi: era sbagliato
+            P2 = {k: await ev("([kn, B]) => B.map(b => fissa(kn, 45, b).v)", [kn, [0, 0.25, 0.5, 0.75, 1]]) for k in (4, 6) for kn in [k]}; gp = {k: [0, 0.25, 0.5, 0.75, 1][v.index(max(v))] for k, v in P2.items()}; chk(all(v >= 0.75 for v in g.values()) and all(v <= 0.25 for v in gp.values()), f"B2 base migliore a 45 gradi: {gp | g}")
+        if "B3" in SOLO: L = {k: round(sc((k, 45), 0) - sc((k, 45), best[k, 45]), 1) for k in (10, 12, 14, 25)}; chk(all(v <= -1.5 for v in L.values()), f"B3 (D3) lasca di bolina rispetto alla migliore: {L}")
+        if "B11" in SOLO: # 1.5.16 (§13 D4, D10): in poppa la base tesa si paga, lasca va come l'automatica
+            T11 = {(k, t): await ev("([kn, t]) => [null, 0, 1].map(b => fissa(kn, t, b).v)", [k, t]) for k in (8, 10, 12, 14) for t in (120, 150, 165)}; d = {k: round(100 * (v[1] / v[2] - 1), 1) for k, v in T11.items() if k[1] >= 150}; u = max(abs(v[1] / v[0] - 1) for v in T11.values())
+            chk(all(4 <= v <= 6 for v in d.values()) and u <= 0.001, f"B11 lasca contro tesa in poppa (nodi, gradi: %): {d}; lasca contro automatica al piu' {100 * u:.2f}%")
         if "B4" in SOLO: L = {k: round(sc((k, 120), 8), 1) for k in (10, 12, 14, 16, 18)}; chk(all(v <= -5 for v in L.values()), f"B4 tesa a 120 gradi: {L}")
         if "B5" in SOLO: m = max(((100 * (alto[k] / F[k][0]['v'] - 1), k, PASSI[best[k]]) for k in F)); chk(m[0] <= 3, f"B5 vantaggio massimo sull'automatico {m[0]:.1f}% (nodi, gradi {m[1]}, base {m[2]}), {len(F) * 9} prove")
         if "B6" in SOLO:
@@ -69,7 +73,7 @@ async def main():
             chk(all(q[t, "giusta"][0] >= q[t, "auto"][0] and q[t, "giusta"][1] <= q[t, "auto"][1] and q[t, "auto"][0] >= 2 * len(SEMI) for t in ("virata", "strambata")), f"B7 (riuscite, scuffie) su {3 * len(SEMI)}: {q}")
         if "B8" in SOLO:
             K = [(k, t, z) for k in VENTI for t in (45, 70, 90, 120, 150) for z in (0, 0.5, 1)]; O = await asyncio.gather(*[ev("([k, t, z]) => fissa(k, t, z, { robot: true, T: 90 })", list(c)) for c in K])
-            D = [(100 * (val(o) / max(val(x) for x in F[c[0], c[1]][1:]) - 1), c, round(o["base"], 2), round(o["heel"])) for c, o in zip(K, O)]; D.sort(); chk(D[0][0] >= -3 and sum(o["detti"] > 0 for o in O) > 20, f"B8 robot coi soli consigli (la proposta chiedeva entro il 2%, non passa di poco; qui si controlla il 3%), {len(D)} prove: peggiori {[(round(d[0], 1),) + d[1:] for d in D[:6]]}; fuori dal 2%: {sum(d[0] < -2 for d in D)}")
+            D = [(100 * (val(o) / max(val(x) for x in F[c[0], c[1]][1:]) - 1), c, round(o["base"], 2), round(o["heel"])) for c, o in zip(K, O)]; D.sort(); chk(D[0][0] >= -3 and sum(o["detti"] > 0 for o in O) > 20, f"B8 robot coi soli consigli (D6: entro il 3%), {len(D)} prove: peggiori {[(round(d[0], 1),) + d[1:] for d in D[:6]]}; fuori dal 2%: {sum(d[0] < -2 for d in D)}")
         if "B10" in SOLO: # aggiunto dopo la revisione: il consiglio sta zitto con la base migliore e non cambia idea di continuo
             Z = {k: F[k][1 + best[k]].get("cons", 0) / F[k][1 + best[k]]["nc"] for k in F}; zitti = sum(v < 0.05 for v in Z.values())
             I = {(k, t, z): (await ev("([k, t, z]) => fissa(k, t, z, { robot: true, T: 150 })", [k, t, z])).get("inv", 0) for k in (14, 16, 18, 22) for t in (45, 70, 90) for z in (0, 1)}

@@ -7,7 +7,7 @@
 
 ## Cosa serve da Ale
 
-- **Un via (proposta pronta):** 202 base della randa; 232 rivale che non vira; 128 proclamazione (non urgente). **Via già dato:** 191 P2 (dopo la 218), 82 (dopo il blocco 3).
+- **Un via (proposta pronta):** 232 rivale che non vira; 128 proclamazione (non urgente). **Via già dato:** 191 P2 (dopo la 218), 82 (dopo il blocco 3).
 - **Da giocare, in ordine:** la 1.5.15 da prodiere (Fiocco, 10 e 14 nodi); da timoniere (Fiocco, 14 nodi, virate con E e senza, prodiere bravo e scarso); la stagione di prova con le scelte (224); una regata a 24 barche con «guardano tutte» (216); la colonna stretta (198b); la protesta (223).
 - **Da decidere, una alla volta:** il CV del compagno in numeri o parole, e se il compagno cresce (`TRAMA.md` §6); punteggio e finale della stagione a 24 (221, serve prima la proposta); i nomi dei rivali (82).
 - **Da chiedere:** al velista C1-C6, I1 e I2 (`DOMANDE-AL-VELISTA.md`; la I2 serve alla 202); a Lucio il finale (oss. 135). Pagine di `racingrulesofsailing.org` in `fonti-pdf/`.
@@ -17,7 +17,6 @@
 
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
-| 202 | **Base della randa, di bolina tesa:** la base a mano c'è (1.5.11), ma il gioco la vuole lasca fino a circa 14 nodi; Ale, F274 e F276 dicono tesa. **Proposta scritta, aspetta il via.** Il cunningham non si fa: non dà niente da decidere | `PROPOSTA-VOCE-202.md` §12 | Opus |
 | 232 | **Rivale del Fiocco che non riesce a virare con 5-6 nodi** (difetto vero, dalla 1.5.6; `avanti` A6 rosso): prova a virare a 2 nodi e smette di prendere velocità troppo presto. **Proposta scritta, aspetta il via.** A parte: `colonna_stretta` P5, un contatto su 42 in cui la riga corta e la colpa registrata non coincidono, causa non trovata | `PROPOSTA-VOCE-232.md` | Opus |
 | 233, 229 | **La manovra a due e fare il prodiere.** Fatti in navigazione libera: tu prodiere (1.5.10, 1.5.12) e il compagno quando timoni tu (1.5.14), **li prova Ale.** Da prodiere senza sosta al centro: fatto nella 1.5.15 (§13), **lo prova Ale.** Poi, ognuno con la sua proposta e il suo via: prima della partenza e allenamento coi rivali, in tutti e due i ruoli (lì E è ancora quello vecchio); i rivali; le offerte da prodiere in carriera | `PROPOSTA-VOCE-233.md` §5, §11 e §13, `PROPOSTA-VOCE-229.md` §8, `CARRIERA.md` §3 | Opus |
 | 222, 230, 193 | **Difetti rimasti della barca, in un giro solo:** Z toglie la forza del fiocco (oss. 209); con la barra veloce rallenta troppo poco, e virare in fretta costa meno che accompagnare; da 22 nodi al traverso dondola da sola (causa ignota) e la mappa legge la velocità in un istante invece che in media; scuffie sottovento virando in raffica a 19-22 nodi; `fiocco_banco.js` non passa (G1 a 30, 90 e 100 gradi, G6 tre barche ferme a 4 nodi); P6 della 193; rivale a 25-30 nodi; contatto a 469 s della regata `20261226-1807` | `PROPOSTA-VOCE-222.md`, `-230.md` §5 e §9, `-193.md`, `sperimentale/manovre/` | Opus |

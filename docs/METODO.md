@@ -222,3 +222,5 @@ E la prova nuova era rossa solo su GitHub: rimettevo il seme fra un passo e l'al
 **1° gennaio 2027 (modelli della terza barca).** Avevo preso una misura (velisti a 2 m dal centro) da una barca più stretta e l'avevo detta ad Ale come buona per il 49er: in proporzione sono 2,40. **Applicato:** una misura presa da un'altra barca si riporta in proporzione prima di usarla; criteri, codice e previsioni in un commit prima di aprire i dati di confronto.
 
 **1° gennaio 2027 (manovra da prodiere, 1.5.15).** La sosta al centro l'avevo inventata io nella 1.5.12 e tutti i collaudi erano verdi: misuravano la mia sequenza, non quella vera. **Applicato:** prima di scrivere una manovra si elencano i gesti in ordine, nella proposta, e li conferma Ale; i collaudi vengono dopo.
+
+**1° gennaio 2027 (rilevamento, 1.5.16).** Una regola data nella lezione dalla 1.3.30 era falsa e l'ho ripetuta ad Ale senza provarla; l'ha vista Massimo. Sarebbe bastato un conto di tre righe. **Applicato:** una regola del tipo «se questo numero cresce, allora» si prova prima col vento fermo.

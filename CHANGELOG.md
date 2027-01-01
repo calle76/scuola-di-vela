@@ -12,6 +12,21 @@ Voce 129, `sperimentale/voce-129/PRIMO-MODELLO.md`. Gioco non toccato. Regolato 
 
 Secondo modello (`SECONDO-MODELLO.md`), stesso giorno: **tre criteri su cinque non passano**. 29er misurata in acqua scarto medio 14,4% (soglia 12), 49erFX 10,4% e 8,6% (soglia 10, massimi 20,8 e 22,1 con soglia 20), moltiplicatore dello scafo 0,55 (fuori da 0,7-1,3). Passano i rapporti dei tempi 29er/49er (0%) e RS800/49er (+1,9%) e gli angoli in poppa.
 
+## 1.5.16 — La base della randa: tesa di bolina, lasca in poppa (1° gennaio 2027)
+
+Voce 202, `docs/PROPOSTA-VOCE-202.md` §12-14, osservazione 215 di Massimo e via di Ale. **Solo sul Fiocco, da timoniere, in navigazione libera, con la base a mano e solo nella versione di prova.**
+
+- **Di bolina la base tesa conviene** da circa 10 nodi di vento in su; lasciarla lasca costa il 2-3% fino a 14 nodi, molto di più con vento forte. Prima tenderla rallentava fino a 14 nodi: errore del modello della 1.5.11.
+- **In poppa dimenticarla tesa si sente:** dal 4 al 6% fra 8 e 14 nodi, circa 0,2-0,3 nodi (prima 1-3%).
+- **Con poco vento** resta meglio lasca.
+- **Consigli rifatti:** «Di bolina tendi la base della randa (B)», «Hai poggiato: lasca la base (N)», «Poco vento: lasca la base (N)».
+- Chi la regola bene va come con la base automatica, o al più l'1,7% meglio.
+
+**Prua e rilevamento** (Massimo, osservazione 216), in tutto il gioco:
+
+- **Lezione «In regata» corretta, errore di Claude dalla 1.3.30:** diceva che di bolina, se la Prua si allontana dal Rilevamento, sei scarso. È falso: succede anche col vento fermo, solo avanzando. Adesso dice che il Rilevamento serve a scegliere quando virare.
+- **In navigazione libera il pannello dice di quale boa è il rilevamento** («Rilev. boa 1»): prima non era scritto.
+
 ## 1.5.15 — Da prodiere, la manovra senza fermarsi al centro (1° gennaio 2027)
 
 Voce 233, `docs/PROPOSTA-VOCE-233.md` §12-13, osservazione 214 e via di Ale. **Solo da prodiere, in navigazione libera e solo nella versione di prova.**

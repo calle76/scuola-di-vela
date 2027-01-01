@@ -2,12 +2,12 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`; prima di oggi: `archivio/STATO-lungo-31dic.md`). **Sotto 5 KB.** Da fare: `DA-FARE.md`.
 
-*Aggiornato: 1° gennaio 2027 (versione **1.5.15**, tag `v1.5.15`; prova: `?prova`).*
+*Aggiornato: 1° gennaio 2027 (versione **1.5.16**, tag `v1.5.16`; prova: `?prova`).*
 
 ## Dove siamo
 
-- **Ultima versione, 1.5.15** (solo `?prova`, navigazione libera col Fiocco): da prodiere niente sosta al centro, chiamata 5 secondi prima, «VIRO!» e il timoniere gira comunque (`PROPOSTA-VOCE-233.md` §13). Da timoniere vale la 1.5.14 (§11); in regata E è ancora quello vecchio.
-- **Prossimi, aspettano il via:** la base della randa, di bolina tesa e più effetto in poppa (`PROPOSTA-VOCE-202.md` §12-13); poi la 232, il rivale che non vira a 5-6 nodi (`avanti` A6 rosso).
+- **Ultima versione, 1.5.16** (solo `?prova`, navigazione libera col Fiocco): base della randa a mano, tesa di bolina e lasca in poppa (`PROPOSTA-VOCE-202.md` §14). **1.5.15:** da prodiere niente sosta al centro, chiamata 5 secondi prima, «VIRO!» e il timoniere gira comunque (`PROPOSTA-VOCE-233.md` §13). Da timoniere vale la 1.5.14 (§11); in regata E è ancora quello vecchio.
+- **Prossimo, aspetta il via:** la 232, il rivale che non vira a 5-6 nodi (`avanti` A6 rosso).
 - **Terza barca (129), ultimo lavoro:** fonti F277-F289 e due modelli delle velocità, nessuno passa tutto (`sperimentale/voce-129/SECONDO-MODELLO.md`). **Passo dopo: scrivere la proposta del prototipo da guidare**, non ancora cominciata; niente altri ritocchi al modello.
 - **Il gioco:** Scuola chiusa; Deriva completa (`IL-GIOCO.md`); Fiocco solo nella prova, manca F3 (lezioni, carriera). Pronta per il via anche la 191 P2.
 - **Carriera** (`TRAMA.md`): nella prova fino alla 1.5.5. Per il Fiocco: il CV del compagno (deciso) e il compagno che cresce (idea, da decidere), `TRAMA.md` §6.
@@ -17,7 +17,7 @@
 ## Cosa aspetta Ale
 
 - **Chiederà link di video e articoli: sono in `SITI-DA-GUARDARE.md`.**
-- **Da giocare, per prima: la 1.5.15 da prodiere**, a 10 e 14 nodi. Poi da timoniere con 14 nodi, virate con E e senza, col bravo e con lo scarso.
+- **Da giocare, per prima: la 1.5.15 da prodiere**, a 10 e 14 nodi. Poi da timoniere: la base a mano (B di bolina, N in poppa) e, con 14 nodi, virate con E e senza, col bravo e con lo scarso.
 - **Poi:** tappa di prova e stagione (`?prova`, Deriva); 24 barche con «guardano tutte» (sembrano naturali? va liscia?); la protesta (allenamento, P e G); il pannello stretto in regata (198); virate in raffica e filetti del Fiocco; rivali misti, cancello, suoni in cuffia, regata leggera.
 - **Velista:** C1-C6, I1, I2 (`DOMANDE-AL-VELISTA.md`). **Lucio:** oss. 135 e lezione 11.
 - **Regate nuove:** Claude rilegge giuria e rivali. **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 26 dic).
@@ -40,6 +40,6 @@
 
 ## Dove sta cosa
 
-- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 215), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F289), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
+- `IL-GIOCO.md`, `PROGETTO.md`, `METODO.md`, `DECISIONI.md`, `OSSERVAZIONI-GIOCANDO.md` (ultima: 216), `COLLAUDI.md`, `FONTI-PUBBLICHE.md` (ultima: F289), `LIBRERIA.md` (libri e articoli citati che non abbiamo: si aggiorna a ogni ricerca), `CONTENUTI-DA-VERIFICARE.md`.
 - Proposte: in `docs/` solo quelle di voci aperte; le altre in `archivio/`, elenco in `archivio/INDICE-PROPOSTE.md`.
 - **Registrazioni delle regate** (`regata-….txt`): `registrazioni/`, fuori da git. Le 8 intere di `tests/rigioca_regata.py`: 04/11 21:12; 06/11 15:50, 17:59, 18:33; 07/11 16:42, 16:55, 17:07, 17:25.

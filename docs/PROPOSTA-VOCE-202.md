@@ -137,7 +137,7 @@ Ogni collaudo scrive quante prove ha contato. Prima di pubblicare, un revisore i
 
 ## 12. Proposta: di bolina la base tesa conviene (31 dicembre 2026)
 
-**Fermata 1: il gioco non è toccato, aspetta il via di Ale.** Vale solo sul Fiocco, da timoniere, in navigazione libera, con la base in mano a te. Con la base automatica, in regata, per i rivali e nella Deriva non cambia niente.
+**Fatta nella 1.5.16, esito nel §14.** Vale solo sul Fiocco, da timoniere, in navigazione libera, con la base in mano a te. Con la base automatica, in regata, per i rivali e nella Deriva non cambia niente.
 
 **In breve.** Di bolina con vento medio e forte la base si tiene tesa, e lasciarla lasca costa. Con vento leggero e alle portanti si lasca. È la regola di F276.
 
@@ -200,7 +200,7 @@ Il collaudo `collaudo_base_randa.py` oggi chiede il contrario (B2: a 10 nodi bas
 
 ## 13. Aggiunta al §12: in poppa la base lasca deve sentirsi (1° gennaio 2027)
 
-**Fermata 1: il gioco non è toccato, aspetta il via insieme al §12.** Massimo, riportato da Ale: «lascare la base con andature portanti conta poco. Dovrebbe avere sensibilmente più vantaggio. Non tantissimo, ma un pochino». Non vede differenze usando B e N.
+**Fatta nella 1.5.16, esito nel §14.** Massimo, riportato da Ale: «lascare la base con andature portanti conta poco. Dovrebbe avere sensibilmente più vantaggio. Non tantissimo, ma un pochino». Non vede differenze usando B e N.
 
 **Misurato** (gioco 1.5.15, rotta fissa, vento costante; `sperimentale/voce-202/portanti.js` e `.txt`). Quanto si guadagna con la base lasca invece che tesa:
 
@@ -223,3 +223,26 @@ Il collaudo `collaudo_base_randa.py` oggi chiede il contrario (B2: a 10 nodi bas
 | D11 | Da 90° a 135° | la differenza non cresce rispetto a oggi |
 
 **Consiglio nel pannello:** «Hai poggiato: lasca la base (N)», già nel §12.
+
+## 14. Esito dei §12 e §13 (1.5.16, 1° gennaio 2027)
+
+Collaudo `tests/collaudo_base_randa.py`, semi 1-20 e 101-120; tabella intera in `sperimentale/voce-202/dopo.txt`.
+
+| # | Risultato | Passa? |
+|---|---|---|
+| D1 | a 45° la base migliore è 1 da 10 a 22 nodi, 0,75 a 25 | sì |
+| D2 | a 4 e 6 nodi la migliore è 0 | sì |
+| D3 | lasca a 45°: −2,0% a 10 nodi, −2,3% a 12, −2,7% a 14 | sì |
+| D4 | lasca a 120°, 150° e 165°, 8-14 nodi: come l'automatica, scarto 0,00% | sì |
+| D5 | vantaggio massimo sull'automatica 1,7% (16 nodi, 90°) | sì |
+| D6 | robot coi soli consigli: al peggio −2,4%; al più 1 cambio di idea, 3 con le raffiche | sì |
+| D7 | scuffie in raffica: 0 su 120 con ogni base | sì |
+| D8 | regate di Fiocco e Deriva, navigazione libera, prodiere: identici al bit alla 1.5.15 | sì |
+| D9 | pannello: 0 pixel di troppo, Chromium e Firefox | sì |
+| D10 | lasca contro tesa a 150° e 165°, 8-14 nodi: fra 4,3% e 5,9% | sì |
+| D11 | da 90° a 135° la differenza è quella di prima | sì |
+
+- **Valori scelti sul banco, senza fonte:** la base tesa toglie fino al 14% della forza della randa in poppa, da 135° a 155° dal vento vero. Il primo tentativo (10%, da 135° a 165°) dava 3,1-4,5%, sotto la fascia.
+- **Fuori dalla fascia misurata:** in poppa con 18-25 nodi la differenza arriva al 10%, con 4 nodi al 7%.
+- **I criteri B2 e B3 del collaudo sono stati riscritti** come detto nel §12: chiedevano il contrario. In B10 tre casi su 48 parlano ancora con la base migliore (soglia: al più 4).
+- **Resta com'era:** al traverso con 14 nodi la base tesa costa il 29%. È tanto, e non so se sia giusto.

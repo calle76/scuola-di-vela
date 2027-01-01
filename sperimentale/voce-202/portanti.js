@@ -1,3 +1,4 @@
+// Misura il gioco fino alla 1.5.15 (commit 90fd577): dalla 1.5.16 usare dopo.js
 // Voce 202, §13: la base alle portanti. Stesso banco di bolina.js; il gioco non e' toccato. Uso: node portanti.js
 //   oggi: il gioco; A: di bolina la base lasca frena (K sui 9,1 m² della randa); B: A, e in piu' con vento medio la base tesa di bolina non toglie portanza. m: da 0 (vento leggero) a 1 (medio), sul vento apparente fra W0 e W1 nodi. Col vento largo (t = 1 in vela84) tutto come oggi
 // Uso: node bolina.js [K W0 W1]

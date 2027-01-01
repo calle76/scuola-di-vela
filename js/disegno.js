@@ -21,6 +21,7 @@
     $("iAw").textContent = Math.round(Math.abs(info.awa)) + "° · " + (info.aws * KN).toFixed(1) + " kn";
     $("iHdg").textContent = deg3(S.h);
     const mk = prodOn() ? curMarks[S.prod.boa] : mode === "free" ? curMarks[0] : goal(); // navigazione libera: boa 1, come prima della 0.19.2
+    $("iBrgN").textContent = mode === "free" && mk ? "Rilev. " + mk.label.toLowerCase() : "Rilevamento"; /* 1.5.16: in navigazione libera di quale boa (Massimo) */
     $("iBrg").textContent = mode === "lesson" || !mk ? "—" : deg3(bearingTo(S, mk));
     const kq = $("kQ"); kq.hidden = !viewOn(); // «Q vista» nella legenda solo se la riga non si taglia, altrimenti sul mare
     if (!kq.hidden && kq.parentNode.scrollWidth > kq.parentNode.clientWidth) kq.hidden = true;
