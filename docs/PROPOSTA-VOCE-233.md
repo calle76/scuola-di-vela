@@ -1,6 +1,6 @@
 # Voce 233 — La manovra a due senza il tasto E (proposta, 31 dicembre 2026)
 
-**Pezzo 1 fatto nella 1.5.12, esito nel §9; pezzo 2 nella 1.5.14, esito nel §11. I pezzi 3 e 4 hanno ognuno il suo via.** Idea sua, dopo aver provato il prodiere (1.5.10).
+**Pezzo 1 fatto nella 1.5.12, esito nel §9; pezzo 2 nella 1.5.14, esito nel §11. La sosta al centro era sbagliata: nuova sequenza nel §12, aspetta il via. I pezzi 3 e 4 hanno ognuno il suo via.** Idea sua, dopo aver provato il prodiere (1.5.10).
 
 ## 1. In breve
 
@@ -151,3 +151,49 @@ Semi 1-20, giro di boe col timoniere del computer; confermati coi semi 101-120. 
 - **Al traverso (90-110 gradi) non si chiama:** il gioco risponde di orzare o di poggiare.
 - **In regata non cambia niente,** quindi per ora le regole del tasto E sono due. È scritto nelle istruzioni.
 - **Quanto è svelto e preciso ogni prodiere l'ho scelto io,** senza fonte. Non c'è stata una revisione indipendente.
+
+## 12. Da prodiere, la manovra senza sosta al centro (proposta, 1° gennaio 2027)
+
+**Fermata 1: il gioco non è toccato, aspetta il via.** Ale ha giocato la 1.5.14: «la sequenza col prodiere è sbagliata, non si deve fermare al centro della barca». Errore di Claude nella 1.5.12: il pannello dice «Resta al centro» e il timoniere torna indietro.
+
+**Come si gioca**
+
+1. **5 secondi prima** il timoniere chiama: «Pronti a virare!» o «Pronti ad abbattere!».
+2. Premi la freccia verso l'altro lato: lui dice **«VIRO!»** o **«ABBATTO!»** e gira. Passi di là senza fermarti; la testa si abbassa da sola.
+3. Se non ti muovi, allo scadere dei 5 secondi lo dice e **gira comunque**. Niente colpi in testa.
+4. Il fiocco passa da solo, lascato; tu lo cazzi e metti il peso.
+5. Resti dalla parte sbagliata: decide la fisica, nessuna penalità inventata.
+
+Supera due scelte del 31 dicembre: il timoniere che non gira mai col prodiere fermo, e la chiamata 2 secondi prima. «VIRO!» e «ABBATTO!» grandi e al centro dello schermo per un attimo: Ale teme di non riuscire a leggerle da prodiere. Le dice solo il timoniere del computer. F270 ha «pronti ad abbattere» e «abbatto»; per la virata le parole sono nostre.
+
+**Il velista** (riportato da Ale, 1° gennaio 2027), alla domanda se con tanto vento ci si rovescia e con poco si rallenta: «Sì, è così. Anche poco vento». **Ambigua:** può voler dire che ci si rovescia anche con poco vento, o che conferma tutta la frase. Una fonte, non un verdetto.
+
+**Misurato prima di proporre** (`sperimentale/voce-233/lato_sbagliato.js` e `.txt`; 5 prove per caso, vento che oscilla del 10%; il prodiere non si sposta mai):
+
+| Virata, nodi | 4 | 6 | 8 | 10 | 12 | 14 |
+|---|---|---|---|---|---|---|
+| Resta dov'era prima | 7° | 14° | 22° | 36° | 4 scuffie su 5 | 5 su 5 |
+| Velocità dopo, contro chi passa appena passa il boma | −19% | −21% | −25% | −57% | quasi ferma | - |
+| Tutto fuori al trapezio dal lato sbagliato | 5 su 5 | 5 su 5 | 5 su 5 | 5 su 5 | 5 su 5 | 5 su 5 |
+
+- **Conta quanto è fuori, non solo il vento:** con poco vento prima della manovra sta quasi al centro (10% fuori a 4 nodi, 24% a 6), quindi sbanda e rallenta. Al trapezio si cade anche con 4 nodi.
+- **Il ritardo:** partendo 1 secondo dopo il boma, 0 scuffie fino a 10 nodi, 2 su 5 a 12, 5 su 5 a 14.
+- **Abbattuta:** dov'era prima non succede quasi niente (al massimo 10° a 14 nodi); al trapezio si cade sempre, in circa 3 secondi.
+- **Limiti:** la randa e il timone li tiene il banco, che non reagisce come un timoniere che vede il compagno fermo. Il primo giro del banco era sbagliato (il prodiere si sporgeva prima del boma): scoperto da una prova sola, corretto, tabella rifatta da capo. Chi «passa» qui parte quando passa il boma, non alla chiamata: partendo prima, come nel gioco, dovrebbe andare meglio.
+
+**Il modello:** nessuna forza nuova. Cambiano `js/prodiere.js` (chiamata, «VIRO!», via il ritorno indietro) e i consigli. Il timoniere gira in modo che chi parte subito arrivi di là col boma.
+
+**Criteri (attese nostre, scritte prima; semi 1-20 per scegliere, 101-120 per confermare; 6, 10 e 14 nodi)**
+
+| # | Cosa | Soglia |
+|---|---|---|
+| S1 | Nessuna sosta: chi tiene premuta la freccia dalla chiamata non si rovescia nella manovra | al più 1 giro su 20 per vento |
+| S2 | Il timoniere gira sempre, anche col prodiere fermo | entro 6 secondi dalla chiamata, su almeno 100 manovre (salvo la boa in mezzo) |
+| S3 | Prodiere fermo in virata | a 6 nodi rallenta almeno del 10%; a 14 scuffia almeno 8 volte su 10 |
+| S4 | Partire a «VIRO!» invece che alla chiamata | giro al più 2% più lento |
+| S5 | Robot che segue solo i consigli, 6 e 10 nodi | al più 3 giri con scuffia su 60 per vento |
+| S6 | Nessun consiglio dice di stare al centro durante la manovra | 0 |
+| S7 | Regate, rivali, Deriva, navigazione libera da timoniere | identici alla 1.5.14 |
+| S8 | Pannello a 1360x650, con e senza `#collaudo`, Chromium e Firefox | 0 pixel di troppo |
+
+**Rischi:** chi tiene premuta la freccia troppo a lungo finisce tutto fuori dall'altra parte, e con poco vento la barca può sbandare verso di lui. A 14 nodi il margine è stretto: un secondo di ritardo basta per cadere; è la fisica, ma può sembrare severo.

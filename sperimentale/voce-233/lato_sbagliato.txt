@@ -1,0 +1,27 @@
+
+virata: giu' = scuffie su 5 (secondi dopo il boma); se no sbandamento massimo e nodi fra 20 e 40 s
+nodi                                               4                 6                 8                10                12                14
+dov'era prima, quota fuori                       10%               24%               41%               59%               80%              100%
+passa subito                                 5° 2.6n          12° 3.9n          20° 4.8n          29° 5.4n          41° 6.0n          45° 6.4n
+mai: dov'era prima                           7° 2.1n          14° 3.1n          22° 3.6n          36° 2.3ngiu' 4/5 (1.7s) 54° 0.1n   giu' 5/5 (1.0s)
+mai: al centro                               3° 2.1n           7° 3.1n          12° 4.0n          17° 4.6n          20° 4.9n          22° 5.0n
+mai: 20% fuori (seduto)                      8° 2.0n          13° 3.1n          20° 3.9n          29° 4.4n          41° 4.6n          45° 4.5n
+mai: 50% fuori                              18° 2.0n          15° 2.9n          22° 3.4n          31° 3.5n          42° 3.4n          47° 3.1n
+mai: tutto fuori (trapezio)          giu' 5/5 (3.2s)   giu' 5/5 (4.4s)   giu' 5/5 (3.1s)   giu' 5/5 (1.8s)   giu' 5/5 (1.1s)   giu' 5/5 (1.0s)
+dov'era, parte dopo 1 s                      5° 2.6n          12° 3.9n          22° 4.8n          36° 5.4ngiu' 2/5 (1.0s) 53° 6.0n   giu' 5/5 (1.0s)
+dov'era, parte dopo 2 s                      6° 2.6n          13° 3.9n          22° 4.8n          36° 5.4ngiu' 3/5 (1.2s) 55° 6.0n   giu' 5/5 (1.0s)
+dov'era, parte dopo 4 s                      7° 2.6n          14° 3.8n          22° 4.8n          36° 5.4ngiu' 4/5 (1.7s) 54° 6.0n   giu' 5/5 (1.0s)
+
+abbattuta: giu' = scuffie su 5 (secondi dopo il boma); se no sbandamento massimo e nodi fra 20 e 40 s
+nodi                                               4                 6                 8                10                12                14
+dov'era prima, quota fuori                        0%                1%                2%                5%                8%               11%
+passa subito                                 0° 2.0n           1° 3.1n           1° 4.0n           2° 4.8n           3° 5.5n           5° 6.2n
+mai: dov'era prima                           0° 2.0n           1° 3.1n           3° 4.0n           4° 4.8n           7° 5.5n          10° 6.1n
+mai: al centro                               0° 2.0n           1° 3.1n           2° 4.0n           2° 4.8n           4° 5.5n           5° 6.2n
+mai: 20% fuori (seduto)                      8° 2.0n           8° 3.1n           8° 4.0n           9° 4.8n          10° 5.5n          12° 6.1n
+mai: 50% fuori                              19° 2.0n          19° 3.0n          20° 3.9n          20° 4.7n          21° 5.4n          22° 6.0n
+mai: tutto fuori (trapezio)          giu' 5/5 (3.1s)   giu' 5/5 (3.1s)   giu' 5/5 (3.2s)   giu' 5/5 (3.2s)   giu' 5/5 (3.2s)   giu' 5/5 (3.0s)
+dov'era, parte dopo 1 s                      0° 2.0n           1° 3.1n           3° 4.0n           4° 4.8n           7° 5.5n          10° 6.2n
+dov'era, parte dopo 2 s                      0° 2.0n           1° 3.1n           3° 4.0n           4° 4.8n           7° 5.5n          10° 6.2n
+dov'era, parte dopo 4 s                      0° 2.0n           1° 3.1n           3° 4.0n           4° 4.8n           7° 5.5n          10° 6.2n
+freno: 17 pause, picco 85 °C, uscita 0
