@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 T = (ROOT / "tests/collaudo_avanti.py").read_text(); SEME = re.search(r'SEME = """(.*?)"""', T, re.S).group(1); BOA = re.search(r'BOA = """(.*?)"""', T, re.S).group(1)
 for a, b in (("([tws, punti])", "([tws, punti, seme, v])"), ("__seed(77)", "if (v) V232 = { soglia: v[0], tiene: v[1], vira: v[2] || 0 }; __seed(seme)"), ("R.t < 290", "R.t < 440")):
     assert BOA.count(a) == 1, a; BOA = BOA.replace(a, b)
-c = "V232 =" in (ROOT / "js/regate.js").read_text(); P = [[x, y] for x in (-25, -10, 0, 10, 25) for y in (-6, 15)]; a, z = map(int, arg("--semi", "1-1").split("-"))
+c = "let V232 =" in (ROOT / "js/regate.js").read_text(); P = [[x, y] for x in (-25, -10, 0, 10, 25) for y in (-6, 15)]; a, z = map(int, arg("--semi", "1-1").split("-"))
 with sync_playwright() as p:
     b = getattr(p, os.environ.get("BROWSER", "chromium")).launch()
     for s in range(a, z + 1):
