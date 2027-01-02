@@ -667,6 +667,7 @@
       if (tk && !vicino && (sgn(dd) === tk ? Math.abs(dd) > 172 : R.t - (b.tGybe ?? -1e9) < GYBE_MIN || Math.abs(dd) > 172)) desired = twd - tk * 172; }
     // chi deve cedere si scosta (cedeAvv1b, qui sotto). Fino alla 1.0.78 la barca dell'1a aveva qui una regola 10 sua e uno scarto da qualsiasi barca davanti
     if (R.giri && hold && b.gDebt > 0 && !b.ocs) hold = false; // 1.2.18 (docs/PROPOSTA-GIRI-AVVERSARI-GRUPPO.md §12, Ale): con un debito di giri non si aspetta fermi, anche a costo di rovinare la partenza
+    const rotta232 = desired; /* voce 232: la rotta prima di scansare; se qui sotto cambia, chi prende abbrivio lascia fare */
     if (VIR218 && !hold && !pre) desired = rinvia218(b, desired, twd, side, ai); /* voce 218 P */
     if (!hold){ const nuova214 = R.v214 && (R.t >= 0 || (via218() && b.leg === 0 && R.t < VIA216 && (st === "arrivo" || st === "attesa")) || (AVV218 && via218() && b.leg === 0 && !pre && st === "avvicinamento" && R.t < FINO218)) && b.fin === null && !b.stacca && b.gCum == null; if (COR218 && !nuova214 && R.t < 0 && via218() && b.d214 !== undefined){ esci214(b); b.t214 = null; }
       const nd = (nuova214 ? cede214 : cedeAvv1b)(b, desired, twd, side, ai), fr = !(via218() && R.t < VIA216) && V114S && st === "attesa" && R.t < 0 && b.leg === 0 && !b.goStart && !b.ocs ? frena114(b, twd, side) : null; desired = fr !== null ? fr : nd; if (fr !== null && !b.poggia114) b.ferma114 = true; } /* voce 114 passo 2: in ATTESA chi cede rallenta */
@@ -694,10 +695,15 @@
     const vuoleVirare = gm === null && sgn(turn) === sgn(toWind) && Math.abs(toWind) < Math.abs(turn) && Math.abs(toWind) >= ironsA;
     /* voce 222 (oss. 205): con 2-3 nodi di vento U_ABBRIVIO non si raggiunge mai e il rivale restava al traverso per sempre: se la velocita' non cresce piu' vira comunque */
     if (b.viraPiano && (gm !== null || side !== b.viraPiano.lato || R.t - b.viraPiano.t > 15)){ b.viraPiano = null; b.abbT = b.abbMax = 0; } /* passato il vento, giri, o 15 s senza riuscirci: si ricomincia prendendo abbrivio */
-    if (!vuoleVirare || s.u >= U_ABBRIVIO) b.abbT = b.abbMax = 0;
+    /* voce 232 (docs/PROPOSTA-VOCE-232.md), solo Fiocco: chi ha cominciato a prendere abbrivio non smette se, poggiando, la strada piu' corta diventa quella dall'altra parte. Non vale prima di tagliare la linea (partivano piu' tardi), ne' se cede o scansa (anche con la precedenza), se ha appena girato una boa, si stacca dopo un urto, aspetta o e' passato sull'altra mura */
+    const lib232 = !!R.fiocco && b.leg >= 1 && gm === null && !hold && !b.cedeA && !b.f218 && !b.frena214 && st !== "stacco" && Math.abs(norm180(desired - rotta232)) < 1, tiene232 = !!(lib232 && b.abbrivio && !vuoleVirare && side === b.abbLato && b.leg === b.abbLeg && R.t - b.abbDa < V232.tiene && (b.abbT || 0) < ABB_ATTESA);
+    if (!vuoleVirare && !tiene232 || s.u >= U_ABBRIVIO) b.abbT = b.abbMax = 0;
     else if (b.abbrivio){ if (s.u > (b.abbMax || 0) + ABB_CRESCE){ b.abbMax = s.u; b.abbT = 0; } else b.abbT = (b.abbT || 0) + dt; }
     if (vuoleVirare && !b.viraPiano && b.abbT >= ABB_ATTESA) b.viraPiano = { lato: side, t: R.t }; /* virata lenta voluta: la soglia della «piantata» scende finche' passa il vento, al piu' 15 s */
-    if (!vuoleVirare || s.u >= U_ABBRIVIO || b.viraPiano) b.abbrivio = false; else if (s.u < 1.1) b.abbrivio = true;
+    if (b.vira232 && (!lib232 || side !== b.vira232.lato || b.leg !== b.vira232.leg || R.t - b.vira232.t > V232.vira)) b.vira232 = null;
+    if (lib232 && b.abbrivio && b.leg === b.abbLeg && s.u >= U_ABBRIVIO) b.vira232 = { lato: side, leg: b.leg, t: R.t }; /* presa la velocita' per virare, si vira: con la boa quasi al traverso la strada corta cambiava da un momento all'altro, e la barca poggiava, rallentava e ricominciava */
+    if (b.vira232) desired = twd - (A > ai.up + 12 ? side : -side) * ai.up;
+    if (!vuoleVirare && !tiene232 || s.u >= U_ABBRIVIO || b.viraPiano) b.abbrivio = false; else if (!b.abbrivio && s.u < 1.1){ b.abbrivio = true; b.abbDa = R.t; b.abbLato = side; b.abbLeg = b.leg; }
     const abbrivio = !!b.abbrivio;
     if (abbrivio) desired = twd - side * 95;
     // piantata nell'angolo morto: poggia e lascia sbattere la vela finché riparte
@@ -770,6 +776,7 @@
   let V92 = true; /* voce 92: sopraDaSinistra dopo il punto 2 (targetOf) */
   const PASSO_SX = 3; // metri: da sinistra della boa la retta verso il punto 0 deve passare sotto la boa di tanto (PROPOSTA-DERIVA-SU-MAIN §6; prima usava PASSO_M)
   const ABB_ATTESA = 4, ABB_CRESCE = 0.04; /* voce 222: secondi senza guadagnare 0,04 m/s dopo i quali si vira comunque; ipotesi nostre. Fino alla 1.4.83 0,02: a 3 nodi la Deriva guadagnava un filo alla volta e virava dopo 29 s */
+  const V232 = { tiene: 15, vira: 15 }; /* voce 232, rivali del Fiocco con poco vento: secondi per cui, cominciato a prendere abbrivio, non si cambia idea, e per cui poi si insiste a virare; ipotesi nostre (15 come la virata lenta) */
   const U_ABBRIVIO = 1.6; // 1.1.1 (B1): m/s fino ai quali si prende abbrivio prima di virare (circa 3,1 nodi); ipotesi nostra
   const V_AVV = 0.1; // 1.1.1 (docs/PROPOSTA-PARTENZE-1B.md, A): m/s di avvicinamento sotto i quali, con gli scafi a più di una lunghezza, l'altra barca non è un pericolo; ipotesi nostra, scelta sui semi 1-20 (con 0,3: contatti +25%), confermata sui semi 21-40
   /* 1.4.10 (voce 114, docs/PROPOSTA-VOCE-114.md, «Soglie per zona»; F15 regole 14 e 16.1, F181 COLREG 8 e 17): chi ha la precedenza e ha cominciato a scansare

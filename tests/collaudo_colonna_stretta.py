@@ -10,7 +10,7 @@ import asyncio, os, re, pathlib, subprocess, sys, tempfile
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]; PARTI = ("P1", "P2", "P3", "P4", "P5", "P6"); SOLO = [a for a in sys.argv[1:] if a in PARTI] or list(PARTI)
 import collaudo_protesta as C
-BR, RIF = os.environ.get("BROWSER", "chromium"), os.environ.get("RIF", "v1.5.10"); FOTO = os.environ.get("FOTO"); fail, fatti = [], 0
+BR, RIF = os.environ.get("BROWSER", "chromium"), os.environ.get("RIF", "v1.5.17"); FOTO = os.environ.get("FOTO"); fail, fatti = [], 0
 def chk(ok, t):
     global fatti; fatti += 1; print(("ok      " if ok else "FALLITO ") + t, flush=True); ok or fail.append(t)
 MIS = """() => { const p = document.querySelector('.panel'), d = document.documentElement, r = p.getBoundingClientRect(); const fuori = [...p.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return q.width > 0 && getComputedStyle(e).visibility !== 'hidden' && (q.right > r.right + 0.5 || q.left < r.left - 0.5); }).map(e => e.id || e.tagName + ' ' + e.textContent.slice(0, 20));

@@ -224,3 +224,5 @@ E la prova nuova era rossa solo su GitHub: rimettevo il seme fra un passo e l'al
 **1° gennaio 2027 (manovra da prodiere, 1.5.15).** La sosta al centro l'avevo inventata io nella 1.5.12 e tutti i collaudi erano verdi: misuravano la mia sequenza, non quella vera. **Applicato:** prima di scrivere una manovra si elencano i gesti in ordine, nella proposta, e li conferma Ale; i collaudi vengono dopo.
 
 **1° gennaio 2027 (rilevamento, 1.5.16).** Una regola data nella lezione dalla 1.3.30 era falsa e l'ho ripetuta ad Ale senza provarla; l'ha vista Massimo. Sarebbe bastato un conto di tre righe. **Applicato:** una regola del tipo «se questo numero cresce, allora» si prova prima col vento fermo.
+
+**2 gennaio 2027 (voce 232, 1.5.17).** La scena costruita era perfetta, ma le regate intere hanno mostrato partenze più tarde, e il revisore tre casi in cui la regola nuova cancellava uno scarto. **Applicato:** una regola nuova che decide la rotta di un rivale parte spenta dappertutto tranne dove serve, e si controlla per prima cosa che non venga dopo quelle che evitano le barche.

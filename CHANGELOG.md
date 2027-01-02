@@ -12,6 +12,15 @@ Voce 129, `sperimentale/voce-129/PRIMO-MODELLO.md`. Gioco non toccato. Regolato 
 
 Secondo modello (`SECONDO-MODELLO.md`), stesso giorno: **tre criteri su cinque non passano**. 29er misurata in acqua scarto medio 14,4% (soglia 12), 49erFX 10,4% e 8,6% (soglia 10, massimi 20,8 e 22,1 con soglia 20), moltiplicatore dello scafo 0,55 (fuori da 0,7-1,3). Passano i rapporti dei tempi 29er/49er (0%) e RS800/49er (+1,9%) e gli angoli in poppa.
 
+## 1.5.17 — Il rivale del Fiocco che non riusciva a virare (2 gennaio 2027)
+
+Voce 232, `docs/PROPOSTA-VOCE-232.md` §7, via di Ale. **Solo i rivali del Fiocco, solo dopo la partenza.** La tua barca e la Deriva non cambiano.
+
+- **Difetto:** con 5-6 nodi un rivale che passava male una boa cominciava a prendere velocità per virare, poi cambiava idea, rallentava e ricominciava. Qualcuno restava lì per minuti, o per tutta la regata.
+- **Causa:** mentre prendeva velocità la strada più corta diventava girare di poppa, e la regola si spegneva.
+- **Adesso** chi comincia a prendere velocità non cambia idea, e quando l'ha presa vira. Smette se deve cedere o scansare qualcuno.
+- **Misurato:** rivali mai arrivati, 6 barche: da 4 a 0 su 2000. Contatti pari. Il collaudo `avanti` A6, rosso dalla 1.5.6, è verde.
+
 ## 1.5.16 — La base della randa: tesa di bolina, lasca in poppa (1° gennaio 2027)
 
 Voce 202, `docs/PROPOSTA-VOCE-202.md` §12-14, osservazione 215 di Massimo e via di Ale. **Solo sul Fiocco, da timoniere, in navigazione libera, con la base a mano e solo nella versione di prova.**
