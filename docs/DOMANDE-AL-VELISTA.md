@@ -267,3 +267,5 @@ Portate da Ale; le attribuiamo al velista perché le domande erano per lui. **Un
 - **I1.** Deriva a due in poppa: chi decide di mettere il fiocco a farfalla, il timoniere o il prodiere? E con che parole lo chiede?
 - **I2.** La base di bolina (F276): con 8-14 nodi la tieni già tutta cazzata, o a metà? Sotto quanti nodi la lasci lasca?
 - **I3** (2 gennaio 2027). Al traverso con 14-15 nodi, se lasci la base tesa come di bolina, la barca fatica a planare? Nel gioco lì costa il 20-35% della velocità (`PROPOSTA-VOCE-202.md` §14).
+  Massimo ha chiesto «di quale barca parli?» e ha detto che la base vale sulla randa, il fiocco non la regola: la domanda riguarda la randa del Fiocco, la deriva a due.
+- **I4** (2 gennaio 2027). In una regata di club, ogni quante regate vedi due barche toccarsi? Serve a sapere quanti contatti fra rivali sono naturali (oggi, simulate: 3-4 a regata con 24 barche, meno di 1 con 6).
