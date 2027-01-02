@@ -3,7 +3,7 @@
 # vuoto: entro 40 m dalla boa che deve girare, senza debito di giri, la prua gira di oltre 450 gradi nello stesso verso da quando e' entrata (un passaggio normale ne fa al piu' circa 200: attese nostre). tanto: oltre 90 s di fila li' dentro.
 # Uso (giro «Misura»): conta_211.py --semi A-B [--casi deriva:6:oggi,fiocco:6:oggi,deriva:24:tutte,fiocco:24:tutte] [--vento 6,10,14]      lettore: conta_211.py --leggi file...
 import asyncio, collections, json, os, pathlib, statistics as st, sys
-QUI = pathlib.Path(__file__).resolve().parent; ARG = sys.argv[1:]; ROOT = QUI.parents[1]
+QUI = pathlib.Path(__file__).resolve().parent; ARG = sys.argv[1:]; ROOT = pathlib.Path(os.environ.get('RADICE', QUI.parents[1]))
 def arg(n, d=None): return ARG[ARG.index(n) + 1] if n in ARG else d
 if "--leggi" in ARG:
     X = [json.loads(l) for f in ARG[ARG.index("--leggi") + 1:] for l in open(f, encoding="utf8") if l.startswith("{")]; print(len(X), "regate, errori di pagina", sum(bool(x["errori"]) for x in X))
@@ -22,12 +22,12 @@ c("Object.assign(allen.regate[0], { tri, giri, tws,", "Object.assign(allen.regat
 c("let passi = 0, via = null;", "const TOC = [], VUO = [], TAN = [], G = riv.map(() => ({ on: {}, gz: null })); let passi = 0, via = null;")
 c("riv.forEach((b, i) => { const q = st[i];", """if (R.t >= 0) riv.forEach((b, i) => { const g = G[i], s = b.S; if (b.fin !== null || b.dnf || s.capsized){ g.gz = null; return; }
       const L = boeCheConta(b); for (const [k, m, r] of L){ if (k === 'cb') continue; const D = Math.hypot(s.x - m.x, s.y - m.y); if (D > 9){ delete g.on[k]; continue; } const d = distScafoPunto(s, m.x, m.y), e = g.on[k];
-        if (e){ if (d === 0) e[5] = 1; if (d > r + BOA_LIBERA) delete g.on[k]; } else if (d <= r){ const o = Math.min(...R.boats.filter(x => x !== b && x.fin === null && !x.S.capsized).map(x => Math.hypot(x.S.x - s.x, x.S.y - s.y)), 999), pros = b.leg >= 1 && b.leg <= R.marks.length && (x => x && Math.hypot(x.x - m.x, x.y - m.y) < 1)(mkOf(b)); TOC.push(g.on[k] = [+R.t.toFixed(1), i + 1, k, b.leg, +(s.u * 1.944).toFixed(1), d === 0 ? 1 : 0, b.cedeA ? 1 : 0, Math.round(o), b.leg >= 1 && !pros ? 1 : 0]); } }
+        if (e){ if (d === 0) e[5] = 1; if (d > r + BOA_LIBERA) delete g.on[k]; } else if (d <= r){ const o = Math.min(...R.boats.filter(x => x !== b && x.fin === null && !x.S.capsized).map(x => Math.hypot(x.S.x - s.x, x.S.y - s.y)), 999), pros = b.leg >= 1 && b.leg <= R.marks.length && (x => x && Math.hypot(x.x - m.x, x.y - m.y) < 1)(mkOf(b)); TOC.push(g.on[k] = [+R.t.toFixed(1), i + 1, k, b.leg, +(s.u * 1.944).toFixed(1), d === 0 ? 1 : 0, b.cedeA ? 1 : 0, Math.round(o), b.leg >= 1 && !pros ? 1 : 0, b.rp || 0, b.diretto ? 1 : 0, Math.round(norm180(sv.windAt(s.x, s.y).twd - s.h)), ...(([x, y], [X, Y]) => [+(x - X).toFixed(1), +(y - Y).toFixed(1)])(toWF(s.x, s.y), toWF(m.x, m.y)), b.st114, b.gDebt || 0]); } }
       const m = b.leg >= 1 && b.leg <= R.marks.length ? mkOf(b) : null; if (!m || b.gDebt || Math.hypot(s.x - m.x, s.y - m.y) > 40){ g.gz = null; return; }
       if (!g.gz || g.gz.leg !== b.leg) g.gz = { leg: b.leg, t: R.t, h: s.h, a: 0, v: 0, n: 0 }; const z = g.gz; z.a += norm180(s.h - z.h); z.h = s.h; if (Math.abs(z.a) > 450 && !z.v){ z.v = 1; VUO.push([+R.t.toFixed(0), i + 1, b.leg]); } if (R.t - z.t > 90 && !z.n){ z.n = 1; TAN.push([+R.t.toFixed(0), i + 1, b.leg]); } });
     riv.forEach((b, i) => { const q = st[i];""")
 c("return { n: riv.length,", "return { tocchi: TOC, vuoto: VUO, tanto: TAN, v214: !!R.v214, n: riv.length,")
-TIENI = ("n", "arr", "tocchi", "vuoto", "tanto", "boeMale", "cont", "contRiv")
+TIENI = ("n", "arr", "tocchi", "vuoto", "tanto", "boeMale", "cont", "contRiv", "fin", "taglio", "sc")
 async def main():
     from playwright.async_api import async_playwright
     a, z = map(int, arg("--semi").split("-"))
