@@ -86,3 +86,7 @@ Conferma su semi mai guardati (6 barche 211701-211740, 240 regate; 24 barche 211
 - **Resta lo spillo:** −31% e −45% a 6 barche. Alle boe del percorso i tocchi calano di più.
 - **Costo di calcolo:** a 24 barche +5% e +3% a passo.
 - E8 (identico al bit per il giocatore) e collaudi: giro completo con la patch 53264915646, in corso quando è stata scritta questa riga.
+
+**I contatti si sono sommati? (2 gennaio 2027, giro 53270802730.)** 1.4.84 contro 1.5.17, 6 barche, guida «di oggi», 120 regate per barca, stessi semi: contatti fra rivali Deriva 112 → 112 (regate uguali in tutti i conteggi), Fiocco 60 → 68 (fascia al 95% della differenza: da −12 a +28, non dimostrato). Prima della 1.4.84 non misurato qui.
+
+**Varianti q, r, s: fermate a metà** (guida «di oggi», che si toglie). Parziali, non valgono come scelta: `q` (spillo non solido) contatti fra rivali 105 → 95 in 114 regate di Deriva e 68 → 65 in 113 di Fiocco, fasce a cavallo dello zero; sopra la boa 92 → 28 e 137 → 45. Si rifanno a 24 barche con «guardano tutte».
