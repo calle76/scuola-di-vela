@@ -61,6 +61,8 @@ Regola 31 e 44 del Regolamento di regata (F15), già usate per il giocatore. Nes
 
 ## 7. Esito (2 gennaio 2027): non passa tutta, non accesa
 
+**Ale, 2 gennaio: così non entra, non vuole contatti in più.** Da riprovare.
+
 Quattordici varianti in quattro gruppi (`sperimentale/voce-211/scelta-*.patch`, semi 211401-211420). Scelta la «i» (A e B insieme), corretta dopo la revisione indipendente: è `scelta-p.patch`.
 
 **Diverso dalla proposta:** si guarda 6 s avanti, non 4; allo spillo, se non c'è posto, si vira; alla boa di bolina anche i punti di passaggio sono più larghi (`PASSO_M` e `M_DIR` da 3 a 5 m, `SOPRA_M` da 2 a 4); chi scansa una barca guarda anche la boa, se così non le si avvicina. La boa è solida per i rivali in tutte le regate; per il giocatore, come oggi, solo in quelle coi giri.
