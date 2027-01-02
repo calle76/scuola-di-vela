@@ -61,7 +61,7 @@ Regola 31 e 44 del Regolamento di regata (F15), già usate per il giocatore. Nes
 
 ## 7. Esito (2 gennaio 2027): non passa tutta, non accesa
 
-**Ale, 2 gennaio: così non entra, non vuole contatti in più.** Da riprovare.
+**Ale, 2 gennaio: così non entra, non vuole contatti in più.** Nuova soglia di E4, scritta prima delle prove q, r, s: **nessun contatto in più** rispetto alla 1.5.17, su almeno 480 regate a 6 barche e 60 a 24. Varianti: q spillo non solido; r spillo lasciato com'è oggi; s solo boe del percorso solide, senza passare più larghi.
 
 Quattordici varianti in quattro gruppi (`sperimentale/voce-211/scelta-*.patch`, semi 211401-211420). Scelta la «i» (A e B insieme), corretta dopo la revisione indipendente: è `scelta-p.patch`.
 

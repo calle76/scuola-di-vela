@@ -27,6 +27,7 @@ Progetto personale e non commerciale: un simulatore didattico di vela, in un'uni
 
 - **Due fermate per ogni compito.** Fermata 1: scrivi una proposta (modello più semplice plausibile, criteri misurabili con soglie dichiarate come attese nostre, costanti nuove con quali sono ipotesi, fonti, rischi) e fermati, senza codice nel motore. Fermata 2: solo dopo il via implementa, misura e riporta, poi fermati.
 - **Le soglie non si cambiano dopo aver visto i risultati** senza dirlo. Un numero fuori fascia si riporta com'è.
+- **I contatti non aumentano, mai** (Ale, 2 gennaio 2027: «ogni volta quel 10% si somma a tutti gli altri»): per i contatti fra rivali la soglia di ogni proposta è zero in più, non +10%. Si confronta con un punto fermo (la 1.5.17, finché non ce n'è una con meno contatti), mai solo con la versione prima. Un aumento dentro il caso si rimisura su più regate.
 - **Un solo tentativo non basta**, nemmeno per dire che una cosa non succede: molti tentativi con semi fissi, e dì quanti.
 - **Il metro di misura non deve dipendere da ciò che si misura.** Un controllo scritto come «nessun caso sbagliato» è vero anche con zero casi: verifica che abbia misurato davvero.
 - **Collauda guidando davvero la barca** (pilota automatico, aggancio `#collaudo`) e anche in una pagina caricata come la carica un giocatore, senza `#collaudo`.
