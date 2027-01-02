@@ -40,17 +40,18 @@ async def main():
         async def corri(js, *arg):
             w = await BB.get(); pg = await w.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e))); pg.set_default_timeout(180000)
             await pg.goto(URL + "?prova#collaudo"); await pg.wait_for_function("typeof startFree === 'function' && window.__sv"); r = await pg.evaluate(js, list(arg)); await pg.close(); BB.put_nowait(w); return r
-        async def gruppo(js, kn, chi, ch): return await asyncio.gather(*[corri(js, s, kn, chi, ch) for s in SEMI])
+        async def gruppo(js, kn, chi, ch, semi=SEMI): return await asyncio.gather(*[corri(js, s, kn, chi, ch) for s in semi])
         med = lambda L: st.mean(x["t"] for x in L)
         if "C1" in SOLO:
             tutti = []
             for kn in VENTI:
-                G = {c: await gruppo(GIRO, kn, c, True) for c in ("prima", "bravo", "medio", "scarso")}; tutti += [x for c in G if c != "prima" for x in G[c]]
+                semi = range(a, a + 3 * len(SEMI)) if kn == 14 else SEMI; n = len(semi) # 2 gen 2027: a 14 nodi il triplo dei giri. Dalla 1.5.15 il timoniere di prova vira di piu' e con 20 giri l'ordine bravo, medio, scarso usciva a caso (rosso nel giro 53247937488; su 60 giri nuovi, 301-360: medio +1,0%, scarso +2,3% sul bravo); soglie uguali
+                G = {c: await gruppo(GIRO, kn, c, True, semi) for c in ("prima", "bravo", "medio", "scarso")}; tutti += [x for c in G if c != "prima" for x in G[c]]
                 for c, L in G.items(): print(f"     {kn} nodi, {c}: giro {med(L):.1f} s, finiti {sum(x['fine'] for x in L)}/{n}, virate {sum(x['vira'] for x in L)}, strambate {sum(x['stramba'] for x in L)}, giri con scuffia {sum(x['cap'] > 0 for x in L)}, sbandamento massimo {max(x['max'] for x in L):.0f}, attesa del pronto {st.mean(x['attesa'] for x in L):.1f} s a giro", flush=True)
                 d = {c: 100 * (med(G[c]) / med(G["prima"]) - 1) for c in ("bravo", "medio", "scarso")}; chk(abs(d["bravo"]) <= 1 and all(x["fine"] for L in G.values() for x in L), f"C1 {kn} nodi, bravo contro la barca di prima: {d['bravo']:+.2f}% (soglia 1%)")
                 q = 100 * (med(G["scarso"]) / med(G["bravo"]) - 1); chk(d["bravo"] < d["medio"] < d["scarso"] and (kn == 6 or q >= 1.5), f"C2 {kn} nodi, bravo {d['bravo']:+.2f}%, medio {d['medio']:+.2f}%, scarso {d['scarso']:+.2f}%; scarso dietro al bravo del {q:.2f}%")
                 c = sum(x["cap"] > 0 for x in G["scarso"]); chk(c <= n / 20, f"C4 {kn} nodi, scarso chiamando sempre: giri con scuffia {c} su {n}")
-            L = await gruppo(GIRO, VENTI[len(VENTI) // 2], "scarso", False); tutti += L; m = sum(x["vira"] + x["stramba"] for x in tutti); chk(m >= 200 * len(VENTI) / 3 * n / 20 and not sum(x["dila"] for x in tutti), f"C5 fiocco dal lato vecchio: {sum(x['dila'] for x in tutti)} istanti su {m} manovre, {n} giri senza mai chiamare")
+            n = len(SEMI); L = await gruppo(GIRO, VENTI[len(VENTI) // 2], "scarso", False); tutti += L; m = sum(x["vira"] + x["stramba"] for x in tutti); chk(m >= 200 * len(VENTI) / 3 * n / 20 and not sum(x["dila"] for x in tutti), f"C5 fiocco dal lato vecchio: {sum(x['dila'] for x in tutti)} istanti su {m} manovre, {n} giri senza mai chiamare")
             print(f"     {VENTI[len(VENTI) // 2]} nodi, scarso, mai chiamato: giro {med(L):.1f} s, giri con scuffia {sum(x['cap'] > 0 for x in L)} su {n}")
         if "C3" in SOLO:
             for c in ("bravo", "medio", "scarso"):

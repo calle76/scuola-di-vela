@@ -1,0 +1,46 @@
+diff --git a/js/regate.js b/js/regate.js
+index e85027e..98199e6 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -551,6 +551,33 @@
+     return twd - side * 45;
+   }
+   const rP114 = (b, s, twd, yW) => { const [qx, qy] = fromWF(b.waitX, yW); return norm180(bearingTo(s, { x: qx, y: qy }) - twd); }; /* voce 114 passo 2: gradi dal vento del punto d'attesa vicino alla linea */
++  /* voce 211 (docs/PROPOSTA-VOCE-211.md): i rivali passano piu' larghi dalle boe che contano. Se tenendo la rotta voluta l'asse dello scafo, nei prossimi BOA211.t secondi, arriva a meno di
++     BOA211.d metri dal centro della boa, la prua si sposta del minimo che basta, dal lato giusto e senza cambiare mure ne' entrare nell'angolo morto. Chi deve scansare una barca decide dopo e vale di piu'.
++     Costanti: ipotesi nostre. altro: se dal lato giusto non c'e' spazio, passa dall'altro */
++  let BOA211 = { t: 4, d: 2.5, altro: true };
++  function pass211(s, h, u, lee, m, T){ /* distanza minima fra l'asse dello scafo e la boa girando da s.h verso h a ACCOSTA, e da che parte resta la boa (1 a dritta, -1 a sinistra) */
++    const dh = norm180(h - s.h), gv = sgn(dh), tg = Math.abs(dh) / ACCOSTA, h2 = LB / 2; let x = s.x, y = s.y, min = 1e9, lato = 0;
++    for (let t = 0; t <= T + 1e-9; t += 0.2){
++      const hh = t < tg ? s.h + gv * ACCOSTA * t : h, fx = Math.sin(hh * D2R), fy = -Math.cos(hh * D2R), dx = m.x - x, dy = m.y - y, av = clamp(dx * fx + dy * fy, -h2, h2), d = Math.hypot(dx - av * fx, dy - av * fy);
++      if (d < min){ min = d; lato = fx * dy - fy * dx >= 0 ? 1 : -1; }
++      const r = (hh + lee) * D2R; x += Math.sin(r) * u * 0.2; y -= Math.cos(r) * u * 0.2; }
++    return { min, lato };
++  }
++  function largo211(b, desired, twd, ai){
++    const s = b.S; if (b.fin !== null || s.capsized) return desired;
++    const u = Math.max(s.u, 1), L = boeCheConta(b).filter(([k, m]) => k !== "cb" && Math.hypot(m.x - s.x, m.y - s.y) < u * BOA211.t + BOA211.d + LB); if (!L.length) return desired;
++    const tws = windAt(s.x, s.y).tws, mu = sgn(norm180(twd - desired)) || 1, mk = b.leg >= 1 ? mkOf(b) : null, su = Math.abs(norm180(twd - desired)) < 90;
++    const prova = h => { let peggio = 1e9, giusto = true; const lee = -sgn(norm180(twd - h)) * layLee(tws, Math.abs(norm180(twd - h)));
++      for (const [k, m] of L){ const q = pass211(s, h, u, lee, m, BOA211.t), ora = pass211(s, s.h, 0, 0, m, 0).min; peggio = Math.min(peggio, q.min - Math.min(BOA211.d, ora - 0.05));
++        const vuole = mk && Math.hypot(mk.x - m.x, mk.y - m.y) < 1 ? (b.rp === 2 ? 0 : m.sb ? 1 : -1) : k === "pin" && b.leg === 0 && R.t >= 0 && !b.ocs && su ? -1 : 0;
++        if (vuole && q.min < 8 && q.lato !== vuole) giusto = false; }
++      return { ok: peggio >= 0, giusto }; };
++    const q0 = prova(desired); if (q0.ok) return desired;
++    let altro = null;
++    for (let k = 3; k <= 60; k += 3) for (const g of [1, -1]){ const h = desired + g * k, t = norm180(twd - h); if (sgn(t) !== mu || Math.abs(t) < ai.up - 2 || Math.abs(t) > 172) continue;
++      const q = prova(h); if (!q.ok) continue; if (q.giusto){ b.n211 = (b.n211 || 0) + 1; return norm360(h); } if (altro === null) altro = h; }
++    return BOA211.altro && altro !== null ? norm360(altro) : desired;
++  }
+   function aiControl(b, dt){
+     if (conTurni()) turni(dt); /* 1.4.64 */
+     const s = b.S, w = windAt(s.x, s.y), twd = w.twd, twa = norm180(twd - s.h), side = sgn(twa), A = Math.abs(twa);
+@@ -667,6 +694,7 @@
+       if (tk && !vicino && (sgn(dd) === tk ? Math.abs(dd) > 172 : R.t - (b.tGybe ?? -1e9) < GYBE_MIN || Math.abs(dd) > 172)) desired = twd - tk * 172; }
+     // chi deve cedere si scosta (cedeAvv1b, qui sotto). Fino alla 1.0.78 la barca dell'1a aveva qui una regola 10 sua e uno scarto da qualsiasi barca davanti
+     if (R.giri && hold && b.gDebt > 0 && !b.ocs) hold = false; // 1.2.18 (docs/PROPOSTA-GIRI-AVVERSARI-GRUPPO.md §12, Ale): con un debito di giri non si aspetta fermi, anche a costo di rovinare la partenza
++    if (!hold) desired = largo211(b, desired, twd, ai);
+     const rotta232 = desired; /* voce 232: la rotta prima di scansare; se qui sotto cambia, chi prende abbrivio lascia fare */
+     if (VIR218 && !hold && !pre) desired = rinvia218(b, desired, twd, side, ai); /* voce 218 P */
+     if (!hold){ const nuova214 = R.v214 && (R.t >= 0 || (via218() && b.leg === 0 && R.t < VIA216 && (st === "arrivo" || st === "attesa")) || (AVV218 && via218() && b.leg === 0 && !pre && st === "avvicinamento" && R.t < FINO218)) && b.fin === null && !b.stacca && b.gCum == null; if (COR218 && !nuova214 && R.t < 0 && via218() && b.d214 !== undefined){ esci214(b); b.t214 = null; }
