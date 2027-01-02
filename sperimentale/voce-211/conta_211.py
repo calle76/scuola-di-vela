@@ -28,7 +28,7 @@ c("riv.forEach((b, i) => { const q = st[i];", """if (R.t >= 0) riv.forEach((b, i
       if (!g.gz || g.gz.leg !== b.leg) g.gz = { leg: b.leg, t: R.t, h: s.h, a: 0, v: 0, n: 0 }; const z = g.gz; z.a += norm180(s.h - z.h); z.h = s.h; if (Math.abs(z.a) > 450 && !z.v){ z.v = 1; VUO.push([+R.t.toFixed(0), i + 1, b.leg]); } if (R.t - z.t > 90 && !z.n){ z.n = 1; TAN.push([+R.t.toFixed(0), i + 1, b.leg]); } });
     riv.forEach((b, i) => { const q = st[i];""")
 c("return { n: riv.length,", "return { fermi: FER, tocchi: TOC, vuoto: VUO, tanto: TAN, v214: !!R.v214, n: riv.length,")
-TIENI = ("n", "arr", "tocchi", "vuoto", "tanto", "boeMale", "cont", "contRiv", "fin", "taglio", "sc", "fermi")
+TIENI = ("n", "arr", "tocchi", "vuoto", "tanto", "boeMale", "cont", "contRiv", "fin", "taglio", "sc", "fermi", "msPasso")
 async def main():
     from playwright.async_api import async_playwright
     a, z = map(int, arg("--semi").split("-"))
