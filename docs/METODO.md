@@ -226,3 +226,5 @@ E la prova nuova era rossa solo su GitHub: rimettevo il seme fra un passo e l'al
 **1° gennaio 2027 (rilevamento, 1.5.16).** Una regola data nella lezione dalla 1.3.30 era falsa e l'ho ripetuta ad Ale senza provarla; l'ha vista Massimo. Sarebbe bastato un conto di tre righe. **Applicato:** una regola del tipo «se questo numero cresce, allora» si prova prima col vento fermo.
 
 **2 gennaio 2027 (voce 232, 1.5.17).** La scena costruita era perfetta, ma le regate intere hanno mostrato partenze più tarde, e il revisore tre casi in cui la regola nuova cancellava uno scarto. **Applicato:** una regola nuova che decide la rotta di un rivale parte spenta dappertutto tranne dove serve, e si controlla per prima cosa che non venga dopo quelle che evitano le barche.
+
+**2 gennaio 2027 (collaudo del compagno e della protesta).** La 1.5.15 aveva cambiato il timoniere che fa da pilota al collaudo del compagno, e la 1.5.17 i rivali che la protesta confronta con una versione vecchia: due rossi trovati solo dal giro completo. **Applicato:** prima di chiudere una versione si cerca con `grep` in `tests/` chi usa le funzioni cambiate e chi ha una versione di riferimento (`RIF`).

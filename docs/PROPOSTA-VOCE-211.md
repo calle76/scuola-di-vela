@@ -1,6 +1,6 @@
 # Voce 211: i rivali passano sopra le boe (proposta, 2 gennaio 2027)
 
-**Fermata 1: il gioco non è toccato, aspetta il via di Ale.**
+**Via di Ale il 2 gennaio 2027. Provata: tre criteri non passano (§7). Il gioco non è toccato.**
 
 ## 1. In breve
 
@@ -58,3 +58,29 @@ Semi nuovi, un gruppo per scegliere e uno per confermare. Deriva e Fiocco, 6 e 2
 ## 6. Fonti
 
 Regola 31 e 44 del Regolamento di regata (F15), già usate per il giocatore. Nessuna fonte dice a quanti metri si passa da una boa: i numeri sono nostri.
+
+## 7. Esito (2 gennaio 2027): non passa tutta, non accesa
+
+Quattordici varianti in quattro gruppi (`sperimentale/voce-211/scelta-*.patch`, semi 211401-211420). Scelta la «i» (A e B insieme), corretta dopo la revisione indipendente: è `scelta-p.patch`.
+
+**Diverso dalla proposta:** si guarda 6 s avanti, non 4; allo spillo, se non c'è posto, si vira; alla boa di bolina anche i punti di passaggio sono più larghi (`PASSO_M` e `M_DIR` da 3 a 5 m, `SOPRA_M` da 2 a 4); chi scansa una barca guarda anche la boa, se così non le si avvicina. La boa è solida per i rivali in tutte le regate; per il giocatore, come oggi, solo in quelle coi giri.
+
+Conferma su semi mai guardati (6 barche 211701-211740, 240 regate; 24 barche 211601-211610, 60 regate), prima → dopo:
+
+| # | Deriva 6 | Fiocco 6 | Deriva 24 | Fiocco 24 | Passa |
+|---|---|---|---|---|---|
+| E1 tocchi ogni 100 rivali | 27,8 → 14,0 (−50%) | 46,2 → 20,2 (−56%) | 29,0 → 11,9 (−59%) | 42,0 → 17,2 (−59%) | **no** |
+| E2 sopra la boa | 90 → 0 | 134 → 0 | 98 → 0 | 157 → 0 | sì |
+| E3 giri a vuoto | 13 → 12 | 23 → 27 | 26 → 38 | 50 → 35 | **no** in due casi |
+| E3 boe dal lato sbagliato | 1 → 1 | 2 → 5 | 7 → 3 | 10 → 4 | **no** in un caso |
+| E4 contatti fra rivali | 111 → 132 (+19%) | 68 → 77 (+13%) | 121 → 117 | 86 → 57 (−34%) | **no** a 6 barche |
+| E5 tempo mediano | −0,1% | −0,5% | +0,4% | −0,3% | sì |
+| E6 partiti oltre 60 s | 3 → 5 | 14 → 21 | 22 → 22 | 51 → 70 | **no** |
+| E6 non arrivati | 0 → 0 | 0 → 0 | 2 → 1 | 7 → 4 | sì |
+| E7 fermi contro una boa | 0 | 0 | 0 | 0 | sì |
+
+- La «i», prima delle correzioni, su altre 240 regate a 6 barche: tocchi −49% e −63%, contatti 112 → 113 e 68 → 67, oltre 60 s 6 → 12 e 17 → 17.
+- **Ritardi:** a 6 barche col Fiocco 10 dei 14 nuovi sono di barche che prima toccavano lo spillo, e passarci attraverso faceva guadagnare tempo. A 24 barche no: 26 su 33 non l'avevano mai toccato, causa non trovata.
+- **Resta lo spillo:** −31% e −45% a 6 barche. Alle boe del percorso i tocchi calano di più.
+- **Costo di calcolo:** a 24 barche +5% e +3% a passo.
+- E8 (identico al bit per il giocatore) e collaudi: giro completo con la patch 53264915646, in corso quando è stata scritta questa riga.

@@ -7,7 +7,7 @@
 
 ## Cosa serve da Ale
 
-- **Un via (proposta pronta):** 211 rivali sopra le boe; 129 prototipo della terza barca; 128 proclamazione (non urgente). **Via già dato:** 191 P2 (dopo la 218), 82 (dopo il blocco 3).
+- **Un via (proposta pronta):** 211 rivali sopra le boe (provata, §7); 129 prototipo della terza barca; 128 proclamazione (non urgente). **Via già dato:** 191 P2 (dopo la 218), 82 (dopo il blocco 3).
 - **Da giocare, in ordine:** la 1.5.15 da prodiere (Fiocco, 10 e 14 nodi); da timoniere (Fiocco, 14 nodi, virate con E e senza, prodiere bravo e scarso); la stagione di prova con le scelte (224); una regata a 24 barche con «guardano tutte» (216); la colonna stretta (198b); la protesta (223).
 - **Da decidere, una alla volta:** il CV del compagno in numeri o parole, e se il compagno cresce (`TRAMA.md` §6); punteggio e finale della stagione a 24 (221, serve prima la proposta); i nomi dei rivali (82).
 - **Da chiedere:** al velista C1-C6, I1 e I2 (`DOMANDE-AL-VELISTA.md`; la I2 serve alla 202); a Lucio il finale (oss. 135). Pagine di `racingrulesofsailing.org` in `fonti-pdf/`.
@@ -30,7 +30,7 @@
 | # | Cosa | Dove | Mod. |
 | --- | --- | --- | --- |
 | 218 | **Rivali che non si scontrano, quello che resta:** (1) con le tabelle della 1.4.88, a 24 barche, boe sbagliate 9 → 15 e contatti prima del via 53 → 70 su 60 regate, causa non nota: guardarli uno per uno; (2) 24 barche ricontrollate col codice finale (§9.23), giro completo, mappa; (3) **chiusura del blocco: pulizia e revisione critica di tutto, 219 compresa** (Ale). In gara i rivali cedono in media 254 s (oss. 199-200, 204, 211) | `PROPOSTA-VOCE-218.md` | Opus |
-| 211 | **I rivali passano sopra le boe senza penalità** (Ale, 20 dic). Contato il 2 gen su 300 regate: 1,4 tocchi a regata in Deriva e 2,2 col Fiocco con 6 barche, 5,9 e 10,8 con 24; quasi metà proprio sopra; 144 giri a vuoto. **Proposta scritta, aspetta il via.** Guardare lì anche le boe dal lato sbagliato della 232 | `PROPOSTA-VOCE-211.md`, oss. 183 e 213 | Opus |
+| 211 | **I rivali passano sopra le boe senza penalità** (Ale, 20 dic). Contato il 2 gen su 300 regate: 1,4 tocchi a regata in Deriva e 2,2 col Fiocco con 6 barche, 5,9 e 10,8 con 24; quasi metà proprio sopra; 144 giri a vuoto. **Provata il 2 gen** (`scelta-p.patch`): sopra la boa 0, tocchi −50/−59%, ma partenze tardi e contatti a 6 barche in più (§7): decide Ale se accenderla. Guardare lì anche le boe dal lato sbagliato della 232 | `PROPOSTA-VOCE-211.md`, oss. 183 e 213 | Opus |
 | 215 | **Molte barche fuori tempo a 24** (31 dic, Chromium: ne arrivano 7-10 su 24): capire se è la finestra d'arrivo, fatta per 6 barche, o la partenza affollata. Serve alla 221 | `tests/collaudo_allenamento_flotta.py` F1 | Opus |
 | 214, 216 | **«Guardano tutte» diventa la guida normale?** Oggi è una scelta di prova dell'allenamento. Prima Ale guarda una regata a 24 (le frenate sembrano naturali?); poi G6 e i collaudi di giuria e rivali. Limiti: boe sbagliate del Fiocco non dimostrate pari; Deriva con la 216 non confermata; 8-16 barche non misurate | `PROPOSTA-VOCE-214.md`, `-216.md` §9-§10 | Opus |
 | 219 | **Vele e venti, Deriva e Fiocco:** V1-V9 e tabelle dei rivali del Fiocco **fatti** (1.4.81, 1.4.88). **Resta:** la previsione della frenata che non conta `aiuto216` (l'aiuto resta, Ale) e la tabella di frenata della Deriva, troppo forte dell'11-13% | `PROPOSTA-VOCE-219.md` §28-29 | Opus |

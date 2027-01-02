@@ -7,7 +7,7 @@
 ## Dove siamo
 
 - **Ultima versione, 1.5.17:** i rivali del Fiocco con poco vento riescono a virare (232). **1.5.16** (solo `?prova`, navigazione libera col Fiocco): base della randa a mano, tesa di bolina e lasca in poppa (`PROPOSTA-VOCE-202.md` §14). **1.5.15:** da prodiere niente sosta al centro, chiamata 5 secondi prima, «VIRO!» e il timoniere gira comunque (`PROPOSTA-VOCE-233.md` §13). Da timoniere vale la 1.5.14 (§11); in regata E è ancora quello vecchio.
-- **Prossimi, aspettano il via:** la 211, i rivali passano sopra le boe (`PROPOSTA-VOCE-211.md`); il prototipo della terza barca (`PROPOSTA-TERZA-BARCA.md`).
+- **Prossimi, aspettano il via:** la 211, rivali sopra le boe: provata, tre criteri no, non accesa (`PROPOSTA-VOCE-211.md` §7); il prototipo della terza barca (`PROPOSTA-TERZA-BARCA.md`).
 - **Terza barca (129), ultimo lavoro:** fonti F277-F289 e due modelli delle velocità, nessuno passa tutto (`sperimentale/voce-129/SECONDO-MODELLO.md`). Proposta del prototipo da guidare scritta; niente altri ritocchi al modello.
 - **Il gioco:** Scuola chiusa; Deriva completa (`IL-GIOCO.md`); Fiocco solo nella prova, manca F3 (lezioni, carriera). Pronta per il via anche la 191 P2.
 - **Carriera** (`TRAMA.md`): nella prova fino alla 1.5.5. Per il Fiocco: il CV del compagno (deciso) e il compagno che cresce (idea, da decidere), `TRAMA.md` §6.
