@@ -12,7 +12,7 @@ from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "sperimentale" / "voce-223"))
 import conta_incroci as CI
 from multiprocessing import Pool
-BR, RIF = os.environ.get("BROWSER", "chromium"), "v1.5.6"   # 31 dic 2026: il freno del Fiocco in virata (acquaLat, 1.5.6) cambia apposta le regate del Fiocco; con acquaLat = 0 la 1.5.12 e' identica alla v1.4.88, 20 su 20. Prima v1.4.88
+BR, RIF = os.environ.get("BROWSER", "chromium"), "v1.5.17"   # 2 gen 2027: i rivali del Fiocco virano con poco vento (voce 232), cambia apposta; prima v1.5.6, 31 dic 2026: il freno del Fiocco in virata (acquaLat, 1.5.6) cambia apposta le regate del Fiocco; con acquaLat = 0 la 1.5.12 e' identica alla v1.4.88, 20 su 20. Prima v1.4.88
 PARTI = ("R1", "R2", "R3a", "R3b", "R5", "R6", "R7"); SOLO = [a for a in sys.argv[1:] if a in PARTI] or [p for p in PARTI if p != "R3b"]
 SEMI = range(7300, 7300 + int(os.environ.get("REGATE", "6")))   # R3a: quante regate (40 nel giro di misura)
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);

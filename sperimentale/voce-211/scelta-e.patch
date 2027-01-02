@@ -1,0 +1,78 @@
+diff --git a/js/regate.js b/js/regate.js
+index e85027e..214924b 100644
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -377,7 +377,7 @@
+       // alla boa 2 (1.0.55) gli stessi punti ruotati di 90° attorno alla boa: lo «sopra» della boa 1 diventa il lato esterno a sinistra (ipotesi nostra, §8.7 punto 4)
+       const [wx, wy] = toWF(b.S.x, b.S.y), o = b.rOff, due = b.leg === 2 || (R.canc && b.leg === 5), [mx, my] = due ? toWF(R.marks[b.leg - 1].x, R.marks[b.leg - 1].y) : [0, -R.up]; /* voce 176 B: col cancello la 1a e' anche il lato 5 */
+       const P = due ? [[-3, -9 - o], [-10 - o * 0.5, 16 + o], [14, 10]].map(([dx, dy]) => [mx + dx, my + dy])
+-                    : [[9 + o, -R.up - 3], [-16 - o, -R.up - 10 - o * 0.5], [-10, -R.up + 14]];
++                    : [[9 + o, -R.up - 5], [-16 - o, -R.up - 10 - o * 0.5], [-10, -R.up + 14]];
+       const near = (k, r) => Math.hypot(wx - P[k][0], wy - P[k][1]) < r;
+       // il punto 1 si punta solo da sopra la boa: da più in basso la bolina porterebbe la barca proprio sopra la boa
+       const sopra = due ? wx - mx < -2 && wy - my < -3 : wy < -R.up - SOPRA_M && wx > 3, oltre = due ? wy - my > 8 : wx < -8;
+@@ -551,6 +551,36 @@
+     return twd - side * 45;
+   }
+   const rP114 = (b, s, twd, yW) => { const [qx, qy] = fromWF(b.waitX, yW); return norm180(bearingTo(s, { x: qx, y: qy }) - twd); }; /* voce 114 passo 2: gradi dal vento del punto d'attesa vicino alla linea */
++  /* voce 211 (docs/PROPOSTA-VOCE-211.md): i rivali passano piu' larghi dalle boe che contano. Se tenendo la rotta voluta l'asse dello scafo, nei prossimi BOA211.t secondi, arriva a meno di
++     BOA211.d metri dal centro della boa, la prua si sposta del minimo che basta, dal lato giusto e senza cambiare mure ne' entrare nell'angolo morto. Chi deve scansare una barca decide dopo e vale di piu'.
++     Costanti: ipotesi nostre. altro: se dal lato giusto non c'e' spazio, passa dall'altro */
++  let BOA211 = { t: 6, d: 2.5, altro: false, cede: false };
++  function pass211(s, h, u, lee, m, T){ /* distanza minima fra l'asse dello scafo e la boa girando da s.h verso h a ACCOSTA, e da che parte resta la boa (1 a dritta, -1 a sinistra) */
++    const dh = norm180(h - s.h), gv = sgn(dh), tg = Math.abs(dh) / ACCOSTA, h2 = LB / 2; let x = s.x, y = s.y, min = 1e9, lato = 0;
++    for (let t = 0; t <= T + 1e-9; t += 0.2){
++      const hh = t < tg ? s.h + gv * ACCOSTA * t : h, fx = Math.sin(hh * D2R), fy = -Math.cos(hh * D2R), dx = m.x - x, dy = m.y - y, av = clamp(dx * fx + dy * fy, -h2, h2), d = Math.hypot(dx - av * fx, dy - av * fy);
++      if (d < min){ min = d; lato = fx * dy - fy * dx >= 0 ? 1 : -1; }
++      const r = (hh + lee) * D2R; x += Math.sin(r) * u * 0.2; y -= Math.cos(r) * u * 0.2; }
++    return { min, lato };
++  }
++  function largo211(b, desired, twd, ai){
++    const s = b.S; if (b.fin !== null || s.capsized) return desired;
++    if (b.vira211 && (b.leg !== 0 || R.t - b.vira211 > 12)) b.vira211 = null; if (b.vira211) return twd + (ai.up + 4); /* si e' deciso di virare allo spillo */
++    const u = Math.max(s.u, 1), L = boeCheConta(b).filter(([k, m]) => k !== "cb" && Math.hypot(m.x - s.x, m.y - s.y) < u * BOA211.t + BOA211.d + LB); if (!L.length) return desired;
++    const tws = windAt(s.x, s.y).tws, mu = sgn(norm180(twd - desired)) || 1, mk = b.leg >= 1 ? mkOf(b) : null, su = Math.abs(norm180(twd - desired)) < 90;
++    const kl = b.lee211 === undefined ? 0 : b.lee211; /* gradi di scivolamento sottovento di adesso */
++    const prova = h => { let peggio = 1e9, giusto = true; const tl = norm180(twd - h), lee = -sgn(tl) * Math.max(layLee(tws, Math.abs(tl)), Math.abs(tl) < 100 ? kl : 0);
++      for (const [k, m] of L){ const q = pass211(s, h, u, lee, m, BOA211.t), ora = pass211(s, s.h, 0, 0, m, 0).min; peggio = Math.min(peggio, q.min - Math.min(BOA211.d, ora - 0.05));
++        const vuole = mk && Math.hypot(mk.x - m.x, mk.y - m.y) < 1 ? (b.rp === 2 ? 0 : m.sb ? 1 : -1) : k === "pin" && b.leg === 0 && R.t >= 0 && !b.ocs && su ? -1 : 0;
++        if (vuole && q.min < 8 && q.lato !== vuole) giusto = false; }
++      return { ok: peggio >= 0, giusto }; };
++    const q0 = prova(desired); if (q0.ok) return desired;
++    let altro = null;
++    for (let k = 3; k <= 60; k += 3) for (const g of [1, -1]){ const h = desired + g * k, t = norm180(twd - h); if (sgn(t) !== mu || Math.abs(t) < ai.up || Math.abs(t) > 172) continue;
++      const q = prova(h); if (!q.ok) continue; if (q.giusto){ b.n211 = (b.n211 || 0) + 1; return norm360(h); } if (altro === null) altro = h; }
++    if (b.leg === 0 && R.t >= 0 && !b.ocs && mu > 0 && su && s.u > 1.3 && L.some(([k]) => k === "pin") && prova(twd + ai.up + 4).ok){ b.vira211 = R.t; b.side = -1; b.boardT = 0; return twd + ai.up + 4; }
++    return BOA211.altro && altro !== null ? norm360(altro) : desired;
++  }
+   function aiControl(b, dt){
+     if (conTurni()) turni(dt); /* 1.4.64 */
+     const s = b.S, w = windAt(s.x, s.y), twd = w.twd, twa = norm180(twd - s.h), side = sgn(twa), A = Math.abs(twa);
+@@ -667,6 +697,8 @@
+       if (tk && !vicino && (sgn(dd) === tk ? Math.abs(dd) > 172 : R.t - (b.tGybe ?? -1e9) < GYBE_MIN || Math.abs(dd) > 172)) desired = twd - tk * 172; }
+     // chi deve cedere si scosta (cedeAvv1b, qui sotto). Fino alla 1.0.78 la barca dell'1a aveva qui una regola 10 sua e uno scarto da qualsiasi barca davanti
+     if (R.giri && hold && b.gDebt > 0 && !b.ocs) hold = false; // 1.2.18 (docs/PROPOSTA-GIRI-AVVERSARI-GRUPPO.md §12, Ale): con un debito di giri non si aspetta fermi, anche a costo di rovinare la partenza
++    { const q = b.pos211; if (q && dt > 0){ const dx = s.x - q.x, dy = s.y - q.y, v = Math.hypot(dx, dy); if (v > 0.3 * dt && v < 8 * dt){ const lee = clamp(-sgn(norm180(twd - s.h)) * norm180(Math.atan2(dx, -dy) / D2R - s.h), 0, 30); b.lee211 = (b.lee211 || 0) + (lee - (b.lee211 || 0)) * Math.min(1, dt); } } b.pos211 = { x: s.x, y: s.y }; }
++    if (!hold) desired = largo211(b, desired, twd, ai);
+     const rotta232 = desired; /* voce 232: la rotta prima di scansare; se qui sotto cambia, chi prende abbrivio lascia fare */
+     if (VIR218 && !hold && !pre) desired = rinvia218(b, desired, twd, side, ai); /* voce 218 P */
+     if (!hold){ const nuova214 = R.v214 && (R.t >= 0 || (via218() && b.leg === 0 && R.t < VIA216 && (st === "arrivo" || st === "attesa")) || (AVV218 && via218() && b.leg === 0 && !pre && st === "avvicinamento" && R.t < FINO218)) && b.fin === null && !b.stacca && b.gCum == null; if (COR218 && !nuova214 && R.t < 0 && via218() && b.d214 !== undefined){ esci214(b); b.t214 = null; }
+@@ -674,6 +706,7 @@
+     if (b.f218){ const h218 = mossa218(b); if (h218 !== null){ desired = h218; b.frena214 = b.f218.m === "frena"; b.nd214 = desired; b.u214 = b.frena214 ? 1 : null; } } /* voce 218: la mossa trovata guardando avanti (js/fantasmi.js) */
+     if (R.fiocco && hold && pre && R.t < 0 && s.u * 1.944 > FIOCCO_CEDE) desired = cedeAvv1b(b, desired, twd, side, ai); /* F2.2: a vele mollate ma ancora in moto */
+     { const sa = staccaAvv(b); if (sa !== null){ desired = sa; hold = false; st = "stacco"; } } /* 1.3.88 (voce 108): dopo un contatto in colpa, prima ci si allontana */
++    if (BOA211.cede && !hold && b.cedeA && !b.frena214){ const h = largo211(b, desired, twd, ai); if (h !== desired && passaggioScafi(b, h) >= Math.min(LB, passaggioScafi(b, desired))) desired = h; } /* chi scansa una barca guarda anche la boa, se cosi' non le si avvicina */
+     b.ndCede = !hold && b.cedeA && R.t >= 0 ? desired : null; /* la rotta su cui sta cedendo: passaggioScafi la usa per prevedere questa barca */
+     if (R.giri && !hold){ const sp = giroSpazioAI(b, desired, twd, ai); if (sp !== null) desired = sp; } // 1.2.18: con un debito e il gruppo vicino, si scosta il minimo che basta per avere spazio
+     // 1.0.67 (docs/PROPOSTA-GIRI-AVVERSARI.md): chi ha un debito di giri e la via libera segue la sequenza dei giri al posto della rotta; le tre regole qui sotto (angolo morto, abbrivio, piantata) non valgono
+@@ -762,8 +795,8 @@
+   const D_CEDE = 30, T_CEDE = 15, ULTIMO = 1.5; // ipotesi nostre: 30 m come la regola 10 degli avversari dell'1a; 15 s di preavviso
+   const PASSO_A = 56; // Deriva, §11: gradi dal vento per arrivare senza virare; ipotesi nostra
+   // PASSO_M: metri sopra la boa della rotta «sul bordo» (Deriva, §11); SOPRA_M: metri sopra la boa per contare «sopra» (docs/PROPOSTA-BOA-PIANTATA.md); ipotesi nostre
+-  let PASSO_M = 3, SOPRA_M = 2;
+-  let M_DIR = 3, R_DIR = 15; // 1.2.20, giro diretto (docs/PROPOSTA-BOA-PIANTATA.md §8-10): margine sopra la boa di bolina e raggio della zona, in metri; ipotesi nostre, scelte sui semi 861-890 e confermate sui 891-920 (fermate 70 -> 30)
++  let PASSO_M = 5, SOPRA_M = 4;
++  let M_DIR = 5, R_DIR = 15; // 1.2.20, giro diretto (docs/PROPOSTA-BOA-PIANTATA.md §8-10): margine sopra la boa di bolina e raggio della zona, in metri; ipotesi nostre, scelte sui semi 861-890 e confermate sui 891-920 (fermate 70 -> 30)
+   // 1.2.23 (docs/PROPOSTA-LAYLINE.md, pezzo 4): la layline degli avversari è la loro rotta sul fondo di bolina, ai.up più lo scarroccio della polare
+   // (ROT_POL, js/rotta-dati.js) più LAY_MARG gradi; puntando un bersaglio a proravia del traverso la prua sta sopravento dello scarroccio. null = spento (fino alla 1.2.22)
+   let LAY_MARG = null;
