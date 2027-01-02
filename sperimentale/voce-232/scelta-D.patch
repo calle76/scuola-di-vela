@@ -1,5 +1,5 @@
 diff --git a/js/regate.js b/js/regate.js
-index e16e1c6..e29f7b3 100644
+index e16e1c6..5026702 100644
 --- a/js/regate.js
 +++ b/js/regate.js
 @@ -694,10 +694,15 @@
@@ -7,14 +7,14 @@ index e16e1c6..e29f7b3 100644
      /* voce 222 (oss. 205): con 2-3 nodi di vento U_ABBRIVIO non si raggiunge mai e il rivale restava al traverso per sempre: se la velocita' non cresce piu' vira comunque */
      if (b.viraPiano && (gm !== null || side !== b.viraPiano.lato || R.t - b.viraPiano.t > 15)){ b.viraPiano = null; b.abbT = b.abbMax = 0; } /* passato il vento, giri, o 15 s senza riuscirci: si ricomincia prendendo abbrivio */
 -    if (!vuoleVirare || s.u >= U_ABBRIVIO) b.abbT = b.abbMax = 0;
-+    /* voce 232 (docs/PROPOSTA-VOCE-232.md), solo Fiocco: chi ha cominciato a prendere abbrivio non smette se, poggiando, la strada piu' corta diventa quella dall'altra parte. Non vale se cede, aspetta o e' passato sull'altra mura */
-+    const tiene232 = !!(R.fiocco && b.abbrivio && !vuoleVirare && gm === null && !hold && !b.cedeA && side === b.abbLato && R.t - b.abbDa < V232.tiene && (b.abbT || 0) < ABB_ATTESA);
++    /* voce 232 (docs/PROPOSTA-VOCE-232.md), solo Fiocco: chi ha cominciato a prendere abbrivio non smette se, poggiando, la strada piu' corta diventa quella dall'altra parte. Non vale se cede, evita un contatto, si stacca dopo un urto, aspetta o e' passato sull'altra mura */
++    const lib232 = !!R.fiocco && gm === null && !hold && !b.cedeA && !b.f218 && st !== "stacco", tiene232 = !!(lib232 && b.abbrivio && !vuoleVirare && side === b.abbLato && R.t - b.abbDa < V232.tiene && (b.abbT || 0) < ABB_ATTESA);
 +    if (!vuoleVirare && !tiene232 || s.u >= U_ABBRIVIO) b.abbT = b.abbMax = 0;
      else if (b.abbrivio){ if (s.u > (b.abbMax || 0) + ABB_CRESCE){ b.abbMax = s.u; b.abbT = 0; } else b.abbT = (b.abbT || 0) + dt; }
      if (vuoleVirare && !b.viraPiano && b.abbT >= ABB_ATTESA) b.viraPiano = { lato: side, t: R.t }; /* virata lenta voluta: la soglia della «piantata» scende finche' passa il vento, al piu' 15 s */
 -    if (!vuoleVirare || s.u >= U_ABBRIVIO || b.viraPiano) b.abbrivio = false; else if (s.u < 1.1) b.abbrivio = true;
-+    if (b.vira232 && (gm !== null || hold || b.cedeA || side !== b.vira232.lato || R.t - b.vira232.t > V232.vira)) b.vira232 = null;
-+    if (R.fiocco && b.abbrivio && s.u >= U_ABBRIVIO && gm === null && !hold && !b.cedeA) b.vira232 = { lato: side, t: R.t }; /* presa la velocita' per virare, si vira: con la boa quasi al traverso la strada corta cambiava da un momento all'altro, e la barca poggiava, rallentava e ricominciava */
++    if (b.vira232 && (!lib232 || side !== b.vira232.lato || R.t - b.vira232.t > V232.vira)) b.vira232 = null;
++    if (lib232 && b.abbrivio && s.u >= U_ABBRIVIO) b.vira232 = { lato: side, t: R.t }; /* presa la velocita' per virare, si vira: con la boa quasi al traverso la strada corta cambiava da un momento all'altro, e la barca poggiava, rallentava e ricominciava */
 +    if (b.vira232) desired = twd - (A > ai.up + 12 ? side : -side) * ai.up;
 +    if (!vuoleVirare && !tiene232 || s.u >= U_ABBRIVIO || b.viraPiano) b.abbrivio = false; else if (!b.abbrivio && s.u < 1.1){ b.abbrivio = true; b.abbDa = R.t; b.abbLato = side; }
      const abbrivio = !!b.abbrivio;
