@@ -1,8 +1,8 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index a91a10d..784c4e5 100644
+index a91a10d..0dd75b4 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -12,6 +12,16 @@ Voce 129, `sperimentale/voce-129/PRIMO-MODELLO.md`. Gioco non toccato. Regolato
+@@ -12,6 +12,17 @@ Voce 129, `sperimentale/voce-129/PRIMO-MODELLO.md`. Gioco non toccato. Regolato
  
  Secondo modello (`SECONDO-MODELLO.md`), stesso giorno: **tre criteri su cinque non passano**. 29er misurata in acqua scarto medio 14,4% (soglia 12), 49erFX 10,4% e 8,6% (soglia 10, massimi 20,8 e 22,1 con soglia 20), moltiplicatore dello scafo 0,55 (fuori da 0,7-1,3). Passano i rapporti dei tempi 29er/49er (0%) e RS800/49er (+1,9%) e gli angoli in poppa.
  
@@ -13,6 +13,7 @@ index a91a10d..784c4e5 100644
 +- **«Pronto!» entro un secondo:** 0,5 s il bravo, 0,75 il medio, 1 lo scarso (prima 0,5, 1,5 e 3). Con la farfalla restano 2 secondi in più, per togliere il tangone.
 +- **Virata non annunciata:** il prodiere resta fuori finché il boma non è passato, aspetta il suo ritardo e solo allora passa. Causa di prima: quando la prua saliva al vento serviva meno peso, e lui rientrava come se fosse stato avvisato.
 +- **Conseguenza misurata:** virando di colpo senza chiamare ci si rovescia molto più spesso, quasi sempre da 12 nodi in su; col prodiere bravo prima non succedeva mai. Chiamando, mai. Il menu lo dice.
++- **La chiamata non scade più a metà virata:** dopo 10 secondi scadeva anche mentre la prua saliva al vento, e il prodiere già pronto tornava «non avvisato».
 +- **Errore mio, corretto prima di pubblicare:** nella prima stesura il prodiere restava fuori anche poggiando dalla bolina alla poppa, e a 14 nodi ci si rovesciava in 19-21 giri su 60 anche chiamando. L'ha trovato il collaudo.
 +- Regate, rivali, Deriva e prodiere giocato: identici al bit alla 1.5.18 (11 confronti).
 +
@@ -20,7 +21,7 @@ index a91a10d..784c4e5 100644
  
  Ale: «La guida "di oggi" è obsoleta». Era nata con la 1.4.64 per distinguerla da quella in prova, e Lucio l'aveva scelta credendo che fosse quella giusta.
 diff --git a/js/compagno.js b/js/compagno.js
-index 748160f..47ae09e 100644
+index 748160f..46d3d6e 100644
 --- a/js/compagno.js
 +++ b/js/compagno.js
 @@ -6,9 +6,10 @@
@@ -36,15 +37,17 @@ index 748160f..47ae09e 100644
    let compChi = "bravo"; /* si parte col bravo (§10, rischio) */
    function compParti(){ S.comp = mode === "free" && S.fiocco && !S.prod ? { p: -(S.boomSide || 1) * Math.max(0, S.hike || 0), mg: 0, mj: undefined, t: 0, call: null, tardi: 0, lato: S.boomSide, passT: -9, bene: false } : undefined; } /* il peso lo prende in mano al primo compPasso */
    const compPronto = () => !!(S.comp && S.comp.call && S.comp.call.detto);
-@@ -23,7 +24,7 @@
+@@ -23,8 +24,8 @@
      if (orza > 3 && A / orza <= Math.abs(C.p) * COMP[compChi].passo + 0.3 || A < 15) C.call.va = true; return C.call.va ? 0 : -S.boomSide * COMPV.resta * Math.max(0, S.hike || 0); }
    function compAspetta(dt){ const c = S.comp.call; if (!c) return; c.t += dt; const A = Math.abs(norm180(local.twd - S.h)), virata = c.tipo === "virata";
      if (virata ? A > CHIAMA.no : A < CHIAMA.no){ S.comp.call = null; toast(virata ? "Hai poggiato: virata annullata" : "Hai orzato: strambata annullata"); return; }
 -    if (!c.detto && c.t >= c.min && Math.abs(S.comp.p - compPosto()) < 0.1){ c.detto = true; toast(virata ? "«Pronto!» Orza e vira" : "«Pronto!» Cazza la randa e poggia", 4); }
+-    if (c.detto && !(virata && A < 35)) c.da += dt; /* mentre la prua passa il vento la chiamata non scade */
 +    if (!c.detto && c.t >= c.min && (Math.abs(S.comp.p - compPosto()) < 0.1 || c.t >= COMPV.max + c.min - COMP[compChi].pronto)){ c.detto = true; toast(virata ? "«Pronto!» Orza e vira" : "«Pronto!» Cazza la randa e poggia", 4); }
-     if (c.detto && !(virata && A < 35)) c.da += dt; /* mentre la prua passa il vento la chiamata non scade */
++    if (c.detto && !(virata && (A < 35 || S.r * sgn(norm180(local.twd - S.h)) > COMPV.gira))) c.da += dt; /* mentre la prua sale al vento e lo passa la chiamata non scade (1.5.19: scadeva a meta' virata, e il prodiere restava fuori) */
      if (c.da > CHIAMA.vale){ S.comp.call = null; toast("La chiamata è scaduta: il prodiere torna al suo posto. Premi ancora E"); } }
  
+   // ---- il boma e' passato: il fiocco passa da solo (Ale, 31 dic: «anche se non chiamo»), lascato ----
 @@ -36,6 +37,13 @@
    function compTardi(virata){ const C = S.comp; if (compPronto() || C.bene && C.t - C.passT < 3) return "";
      return C.call ? "Il prodiere non era ancora pronto: passa in ritardo" : (virata ? "Virata" : "Strambata") + " senza chiamare: il prodiere passa in ritardo"; }
@@ -92,7 +95,7 @@ index 56e5e7c..9eac975 100644
        </div>` : LV === "deriva" ? `<div class="tiles">
          <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
 diff --git a/tests/collaudo_compagno.py b/tests/collaudo_compagno.py
-index 9f53a34..0fa001c 100644
+index 9f53a34..bfbe323 100644
 --- a/tests/collaudo_compagno.py
 +++ b/tests/collaudo_compagno.py
 @@ -1,35 +1,38 @@
@@ -155,7 +158,15 @@ index 9f53a34..0fa001c 100644
          w = await BB.get()
          if "C8" in SOLO:
              pg = await w.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.goto(URL + "?prova#collaudo"); await pg.wait_for_function("typeof startFree === 'function' && window.__sv")
-@@ -83,7 +90,7 @@ async def main():
+@@ -75,6 +82,7 @@ async def main():
+               via(100, 8); tasto("e"); o.traverso = [testi().pop(), !!S.comp.call];
+               via(50, 8); tasto("e"); passo(50, 60); passo(105, 3); o.poggia = [testi().pop(), !!S.comp.call]; via(165, 8); tasto("e"); passo(165, 60); passo(95, 3); o.orza = [testi().pop(), !!S.comp.call];
+               via(50, 12); tasto("e"); passo(50, 60 * 12); o.scade = [testi().pop(), !!S.comp.call]; passo(50, 200); o.scade.push(S.comp.p, S.hike);
++              /* a un passo dalla scadenza, girando verso il vento resta valida; tenendo la rotta scade */ o.meta = [20, 0].map(r => { via(50, 12); tasto("e"); passo(50, 60); S.comp.call.da = CHIAMA.vale - 0.01; S.r = r; compAspetta(0.1); return compPronto(); });
+               via(50, 12); tasto("e"); S.heel = 80; passo(50, 1); const cap = S.capsized; passo(50, 30); rightBoat(); n = 0; while (S.capsized && n++ < 3000) passo(50, 1); passo(50, 600); o.cap = [cap, S.capsized, S.comp.call, S.comp.p, S.hike, S.boomSide];
+               /* nel vento il boma va e viene: un messaggio solo e niente errori */
+               via(50, 10); tasto("e"); passo(50, 90); for (let i = 0; i < 90; i++) passo(i % 20 < 10 ? 3 : -3, 1); o.vento = [Number.isFinite(S.comp.p), testi().filter(x => /senza chiamare|non era/.test(x)).length];
+@@ -83,13 +91,13 @@ async def main():
                /* in regata E resta quello di prima */ __sv.lungo = true; allSel.tri = false; allSel.giri = false; allSel.sei = false; allSel.chi = []; allFio = true; allen = allNuovo(); Object.assign(allen.regate[0], { tws: 10, wind: 0 }); openItem(["r", "a"]); hideBrief(); S.h = norm360(local.twd - 165); tasto("e"); o.regata = [S.fiocco === true, S.comp === undefined, S.pesoP === undefined, !!S.chiama, S.fioccoAuto];
                return o; }"""); await pg.close()
              for k, x in r["tempi"].items(): print("     «Pronto!»", k, x[0], "s")
@@ -164,11 +175,18 @@ index 9f53a34..0fa001c 100644
              chk(r["vc"][0]["boma"] and r["vc"][0]["jib"] >= 0.45 and not r["vc"][0]["fermo"] and "«Viro!»" in r["vc"][1], f"C8 virata chiamata: {r['vc']}"); q = r["vcDopo"]; chk(q[0] * 1 < 0 and abs(abs(q[0]) - q[3]) < 0.1 and abs(q[1] - q[2]) < 0.03, f"C8 5 s dopo e' fuori dall'altra parte e il fiocco e' a segno: {q}")
              chk(r["vn"][0]["boma"] and r["vn"][0]["fermo"] and not r["vn"][0]["lato"] and r["vn"][0]["jib"] >= 0.45 and "Virata senza chiamare" in r["vn"][1] and r["vn"][2] and r["vnDopo"][0] < 0, f"C8 virata non chiamata: {r['vn']}, poi {r['vnDopo']}")
              chk(r["visti"] > 400 and r["teste"] >= 0.4 and r["salto"] <= 0.15, f"C8 disegno su {r['visti']} fotogrammi: teste ad almeno {r['teste']:.2f} m, il prodiere si sposta al piu' di {r['salto']:.2f} m in uno")
+             chk(r["sc"][0]["boma"] and "«Abbatto!»" in r["sc"][1], f"C8 strambata chiamata: {r['sc']}"); chk(r["sn"][0]["boma"] and not r["sn"][0]["lato"] and "Strambata senza chiamare" in r["sn"][1], f"C8 strambata non chiamata, il fiocco passa lo stesso: {r['sn']}"); chk("non era ancora pronto" in r["presto"], f"C8 prima di «Pronto!»: {r['presto']}")
+             chk(r["farf"][0] and not r["farf"][1] and r["farf"][2] >= 2, f"C8 a farfalla: {r['farf']}"); chk("orza per virare" in r["traverso"][0] and not r["traverso"][1], f"C8 al traverso: {r['traverso']}"); chk("annullata" in r["poggia"][0] and "annullata" in r["orza"][0] and not r["poggia"][1] and not r["orza"][1], f"C8 annullate: {r['poggia']} {r['orza']}")
+-            chk("scaduta" in r["scade"][0] and not r["scade"][1] and abs(abs(r["scade"][2]) - r["scade"][3]) < 0.1, f"C8 scade e torna fuori: {r['scade']}"); q = r["cap"]; chk(q[0] and not q[1] and q[2] is None and -q[3] * q[5] >= 0, f"C8 scuffia e raddrizza: {q}"); chk(r["vento"][0] and r["vento"][1] == 0, f"C8 boma che va e viene: {r['vento']}"); chk(r["due"], "C8 E premuto due volte non ricomincia"); chk(all(r["prodiere"]) and all(r["deriva"]) and all(r["regata"]), f"C8 da prodiere, nella Deriva e in regata non c'e': {r['prodiere']} {r['deriva']} {r['regata']}")
++            chk("scaduta" in r["scade"][0] and not r["scade"][1] and abs(abs(r["scade"][2]) - r["scade"][3]) < 0.1, f"C8 scade e torna fuori: {r['scade']}"); q = r["cap"]; chk(q[0] and not q[1] and q[2] is None and -q[3] * q[5] >= 0, f"C8 scuffia e raddrizza: {q}"); chk(r["vento"][0] and r["vento"][1] == 0, f"C8 boma che va e viene: {r['vento']}"); chk(r["meta"] == [True, False], f"C8 la chiamata non scade a meta' virata: {r['meta']}"); chk(r["due"], "C8 E premuto due volte non ricomincia"); chk(all(r["prodiere"]) and all(r["deriva"]) and all(r["regata"]), f"C8 da prodiere, nella Deriva e in regata non c'e': {r['prodiere']} {r['deriva']} {r['regata']}")
+         if "C7" in SOLO:
+             for coda in ("?prova#collaudo", "?prova"):
+                 pg = await w.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.goto(URL + coda); await pg.wait_for_timeout(300)
 diff --git a/tests/controprove.py b/tests/controprove.py
-index e299c92..2a96f62 100644
+index e299c92..abbb284 100644
 --- a/tests/controprove.py
 +++ b/tests/controprove.py
-@@ -583,8 +583,10 @@ CONTROPROVE = [
+@@ -583,8 +583,12 @@ CONTROPROVE = [
       'chi non e\' stato avvisato non ritarda'),
      ('v233-compagno-b', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'C3', 'C8'], [('if (!S.farfallaOn) ctl.jib = Math.max(ctl.jib, PROD.arriva);\n    if (C.t', 'if (!C.call) S.fiLato = -S.boomSide;\n    if (C.t')], 'C8',
       'senza chiamare il fiocco resta dal lato vecchio, com\'era fino alla 1.5.13'),
@@ -178,6 +196,8 @@ index e299c92..2a96f62 100644
 +     'non avvisato rientra con la barca, com\'era fino alla 1.5.18'),
 +    ('v233-compagno-d', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'C8'], [('pronto: 1, rit', 'pronto: 3, rit')], 'C8 E vale per virata',
 +     'lo scarso risponde dopo 3 secondi, com\'era fino alla 1.5.18'),
++    ('v233-compagno-e', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'C8'], [('(A < 35 || S.r * sgn(norm180(local.twd - S.h)) > COMPV.gira)', 'A < 35')], 'C8 la chiamata non scade',
++     'la chiamata scade a meta\' virata, com\'era fino alla 1.5.18'),
      ('v233-compagno-neu', 'neutra', ['collaudo_compagno.py', 'semi=1-4', 'C3', 'C8'], [NEUTRA_JS], None, 'commento in regate.js'),
  ]
  
