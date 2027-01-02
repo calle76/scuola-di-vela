@@ -6,6 +6,7 @@
 # Uso: [BROWSER=firefox] python tests/collaudo_rivale_addosso.py
 import asyncio, json, os, pathlib, random, subprocess, sys
 from playwright.async_api import async_playwright
+from guida_vecchia import GUIDA_VECCHIA
 QUI = pathlib.Path(__file__).resolve().parent; U = (QUI.parent / "index.html").as_uri(); DATI = json.loads((QUI / "rivale_addosso_scene.json").read_text()); NV = 20; ko = 0
 SEME = "(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__seed = v => { s = v; }; })();"
 # 20 dic 2026 (revisione): allNuovo() sorteggia la guida dei rivali e l'angolo in poppa (ai.down) decide G1: senza seme «gira» andava da 1 a 19 su 20. Ogni variante ha il suo seme (un rivale diverso), lo stesso con V207A spenta e accesa
@@ -30,7 +31,7 @@ GIURIA = "([D, B]) => {" + PULISCI + """ V207B = B; pulisci(6, D.vento, D.nodi);
 async def main():
     async with async_playwright() as p:
         b = await getattr(p, os.environ.get("BROWSER", "chromium")).launch(); pg = await b.new_page(viewport={"width": 1360, "height": 650}); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-        await pg.add_init_script(SEME); await pg.goto(U + "?prova#collaudo"); await pg.wait_for_timeout(400); await pg.evaluate("() => { window.requestAnimationFrame = () => 0; __sv.fast(0); }")
+        await pg.add_init_script(SEME); await pg.goto(U + "?prova#collaudo"); await pg.wait_for_timeout(400); await pg.evaluate("() => { window.requestAnimationFrame = () => 0; __sv.fast(0); }"); await pg.evaluate(GUIDA_VECCHIA)   # 1.5.18: V207A e' un pezzo della guida di prima; con quella nuova il rivale non gira addosso nemmeno con V207A spenta (0 su 20)
         # 1.4.75 (voce 219): le due scene sono registrate con la barca di prima; con la tabella nuova l'angolo di poppa dei rivali cambia e la controprova girava a vuoto (0 e 2 su 20). Qui la tabella della 1.4.74
         await pg.evaluate("t => { const V = new Function(t + '; return { ROT_POL, ROT_POL_F };')(); Object.assign(ROT_POL, V.ROT_POL); Object.assign(ROT_POL_F, V.ROT_POL_F); }", subprocess.run(["git", "-C", str(QUI.parent), "show", "v1.4.74:js/rotta-dati.js"], capture_output=True, text=True, check=True).stdout)
         for nome, D in zip(("G1", "G2"), DATI):

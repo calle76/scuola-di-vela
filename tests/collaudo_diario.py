@@ -8,6 +8,7 @@
 # Uso: python tests/collaudo_diario.py [K1 K1b K1c K1d K3 K5 K7 K9]   (BROWSER=firefox; TORNEI=10; SEME0=9100)
 import os, pathlib, random, subprocess, sys, tempfile, json
 from playwright.sync_api import sync_playwright
+from guida_vecchia import GUIDA_VECCHIA
 ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.4.89"
 BR = os.environ.get("BROWSER", "chromium"); NT = int(os.environ.get("TORNEI", 10)); S0 = int(os.environ.get("SEME0", 9100))
 QUALI = sys.argv[1:] or ["K1", "K1b", "K1c", "K1d", "K3", "K5", "K7", "K9"]
@@ -114,7 +115,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         for j in range(10):
             f = []; salvi = []
             for root, q in ((td, ""), (ROOT, ""), (ROOT, "?prova")):
-                ctx, pg = pagina(root, q); pg.evaluate(APRI, ["carriera", S0 + 50 + j]); f.append(pg.evaluate(CORRI, [S0 + 500 + j, False])["firma"]); salvi.append(pg.evaluate(SALVATO)); ctx.close()
+                ctx, pg = pagina(root, q); pg.evaluate(GUIDA_VECCHIA); pg.evaluate(APRI, ["carriera", S0 + 50 + j]); f.append(pg.evaluate(CORRI, [S0 + 500 + j, False])["firma"]); salvi.append(pg.evaluate(SALVATO)); ctx.close()
             ug[0] += f[0] == f[2]; ug[1] += f[0] == f[1]
             for x in salvi[:2]:
                 if x.get("torneo"): x["torneo"].pop("ver", None)

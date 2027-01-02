@@ -10,6 +10,7 @@
 # Uso: python tests/collaudo_tappa.py [T1 T2 ... T9]   (BROWSER=firefox)
 import os, pathlib, re, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
+from guida_vecchia import GUIDA_VECCHIA
 ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.4.95"; BR = os.environ.get("BROWSER", "chromium")
 QUALI = sys.argv[1:] or ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
@@ -45,7 +46,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
             for j in range(6):
                 f = []
                 for root in (td, ROOT):
-                    ctx, pg = pagina(root, q); pg.evaluate(PREP, 40 + j)
+                    ctx, pg = pagina(root, q); pg.evaluate(GUIDA_VECCHIA); pg.evaluate(PREP, 40 + j)
                     x = [re.sub(r"V\. [\d.]+", "V.", pg.inner_text("#menu")).replace("\n⚑\nTappa di prova\nda cominciare", "")]
                     pg.evaluate("""([j, m]) => { __seed(900 + j); if (j < 4){ Object.assign(allSel, { tri: j === 3, giri: j === 1, sei: true, n: '6', lungo: false }); allFio = false; allen = allNuovo(); if (j !== 2) allen.lungo = false; openItem(['r', 'a']); }
                       else { tor = progress.torneo = torNuovo(); openItem(['r', 't']); } }""", [j, 0])

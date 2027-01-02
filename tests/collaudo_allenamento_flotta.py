@@ -1,9 +1,9 @@
 # L'allenamento con piu' di 6 barche e la guida dei rivali della voce 214 come scelta (1.4.64; Ale, 21 dic 2026: «intanto vediamo com'e'»). Soglie nostre, scritte prima di correre:
-#  F1 regate intere col pilota, Deriva e Fiocco x 8, 12, 24 barche x guida di oggi e «guardano tutte», 2 semi: tutte finiscono (ogni barca arrivata o fuori tempo), 0 errori di pagina,
+#  F1 regate intere col pilota, Deriva e Fiocco x 8, 12, 24 barche x 2 semi (dalla 1.5.18 la guida dei rivali e' una sola): tutte finiscono (ogni barca arrivata o fuori tempo), 0 errori di pagina,
 #     in acqua il numero di barche scelto, nomi tutti diversi, linea lunga 70/6 m a barca, almeno una barca arrivata e finestra chiusa, conti a turno usati (R.turnoT), con la guida
 #     nuova almeno una decisione nuova; si riportano arrivate (scritto «SOTTO META'» sotto la meta'), contatti e tempo per passo. La soglia era «almeno meta' arrivate»: abbassata il 21 dic
 #     dopo il primo giro (Fiocco 24 barche seme 6401: 6 su 24 in Chromium, 11 in Firefox, per la finestra d'arrivo), detto ad Ale e messo in DA-FARE
-#  F2 non cambia niente con 4 e 6 barche e la guida di oggi: firma (arrivi, penalita', posizioni al cm) uguale a quella della versione di riferimento (git archive v1.4.78: 25 dic 2026, colpo del boma V14; prima v1.4.77), Deriva 4 e 6, Fiocco 6,
+#  F2 non cambia niente con 4 e 6 barche: firma (dalla 1.5.18 contro la 1.5.17 con «guardano tutte» scelta: la regata dev'essere quella) (arrivi, penalita', posizioni al cm) uguale a quella della versione di riferimento (git archive v1.4.78: 25 dic 2026, colpo del boma V14; prima v1.4.77), Deriva 4 e 6, Fiocco 6,
 #     bastone e triangolo, penalita' sul punteggio e giri (8 casi), piu' 2 casi corsi nella stessa pagina dopo un allenamento a 24 barche: per questi due si confronta
 #     lunghezza della linea, distanza della boa e posti d'attesa dei rivali (devono tornare come a 6 barche), perche' gia' la 1.4.63 da' vento, rivali e seguito diversi a una regata corsa dopo un'altra nella stessa pagina
 #     (controprova del 21 dic: 1.4.63 pulita contro 1.4.63 dopo 6 barche diverse 2 su 2; 1.4.63 e 1.4.64 dopo 6 barche uguali al bit 2 su 2)
@@ -24,7 +24,7 @@ def chk(ok, testo):
 CORRI = """([fio, n, guida, seme, tri, giri, prima]) => { const sv = __sv, dt = 1 / 60; sv.fast(0); sv.misti = 'principianti';
   __seed(seme + 77); rivaleTr(RIVALI_ZONALE[0][0]); rivaleTr(RIVALI_NAZIONALE[0][0]); /* i due gruppi di rivali nascono prima di tutto, con lo stesso seme in ogni pagina */
   if (prima){ __seed(seme + 99); allApri(fio); document.getElementById('torDlg').close(); if (allSel.n !== undefined) allSel.n = String(prima); else allSel.sei = prima === 6; allen = allNuovo(); openItem(["r", "a"]); for (let i = 0; i < 60 * 30; i++){ sv.pilota(dt); sv.run(dt, 1); } } /* F2: prima un allenamento a 24 barche nella stessa pagina */
-  __seed(seme); allApri(fio); document.getElementById('torDlg').close(); allSel.tri = !!tri; allSel.giri = !!giri; if (allSel.n !== undefined){ allSel.n = String(n); allSel.guida = guida; } else allSel.sei = n === 6; allen = allNuovo(); allMostra(); document.getElementById('torDlg').close(); /* allMostra: la guida scelta entra nella regata da qui, come col clic */
+  __seed(seme); allApri(fio); document.getElementById('torDlg').close(); allSel.tri = !!tri; allSel.giri = !!giri; if (allSel.n !== undefined){ allSel.n = String(n); if ('guida' in allSel) allSel.guida = guida; } else allSel.sei = n === 6; allen = allNuovo(); allMostra(); document.getElementById('torDlg').close(); /* allMostra: la guida scelta entra nella regata da qui, come col clic */
   __seed(seme * 7 + 1); openItem(["r", "a"]);
   const R = sv.R, me = R.boats[0]; let k = 0, ms = 0; const q = v => Math.round(v * 1000) / 1000;
   const imp = JSON.stringify({ t0: q(R.t), pin: [q(R.pin.x), q(R.pin.y)], cb: [q(R.cb.x), q(R.cb.y)], m: R.marks.map(m => [q(m.x), q(m.y)]), barche: R.boats.map(b => [b.name, q(b.S.x), q(b.S.y), q(b.S.h), b.startX !== undefined ? q(b.startX) : null]) }); /* l'apertura: dipende solo dal seme */
@@ -48,10 +48,10 @@ async def main():
         if not SOLO or "F1" in SOLO:
             for fio in (False, True):
                 for n in (8, 12, 24):
-                    for guida in ("oggi", "tutte"):
+                    for guida in ("tutte",):
                         for s in (6401, 6402):
                             r, e = await corsa(b, base, fio, n, guida, s)
-                            chk(r["finite"] and r["arrivate"] >= 1 and r["turni"] and not e and r["n"] == n and r["diversi"] == n and abs(r["linea"] - 70 * n / 6) < 0.5 and r["v214"] == (guida == "tutte") and (guida == "oggi" or r["n214"] > 0),
+                            chk(r["finite"] and r["arrivate"] >= 1 and r["turni"] and not e and r["n"] == n and r["diversi"] == n and abs(r["linea"] - 70 * n / 6) < 0.5 and r["v214"] and r["n214"] > 0,
                                 f"F1 {'Fiocco' if fio else 'Deriva'} {n} barche guida {guida} seme {s}: finita {r['finite']}, barche {r['n']} nomi diversi {r['diversi']}, linea {r['linea']} m, arrivate {r['arrivate']}{' SOTTO META' if r['arrivate'] < n / 2 else ''} fuori tempo {r['dnf']}, contatti {r['cont']}, penalita' {r['pen']}, decisioni nuove {r['n214']}, {r['ms']} ms a passo, errori {e[:1]}")
         if not SOLO or "F2" in SOLO:
             d = pathlib.Path(tempfile.mkdtemp(prefix="v1463_")); subprocess.run(f"git -C {ROOT} archive {RIF} index.html js | tar -x -C {d}", shell=True, check=True)
@@ -61,13 +61,13 @@ async def main():
             diversi = 0
             for c in casi + [(False, 6, False, False, 6419), (True, 6, True, False, 6420)]:
                 fio, n, tri, giri, s = c; dopo = s >= 6419
-                r0, e0 = await corsa(b, (d / "index.html").as_uri(), fio, n, "oggi", s, tri, giri, False); r1, e1 = await corsa(b, base, fio, n, "oggi", s, tri, giri, 24 if dopo else 0)
+                r0, e0 = await corsa(b, (d / "index.html").as_uri(), fio, n, "tutte", s, tri, giri, False); r1, e1 = await corsa(b, base, fio, n, "tutte", s, tri, giri, 24 if dopo else 0)
                 err2 += (e0 + e1)[:1]
                 if dopo: geo += r0["geo"] == r1["geo"]
                 else: tot[fio] += 1; ug[fio] += r0["firma"] == r1["firma"]
                 if (not dopo and r0["firma"] != r1["firma"]) or e0 or e1: print("   diverso", c, (e0 + e1)[:1], flush=True)
-                if s == 6411: r2, _ = await corsa(b, base, fio, n, "oggi", s + 50, tri, giri, False); diversi += r2["firma"] != r1["firma"]
-            M = [(f"[al bit] F2 {'Fiocco' if fio else 'Deriva'}, 4 e 6 barche, guida di oggi, uguali alla {RIF} al cm: {ug[fio]} su {tot[fio]}", ug[fio] == tot[fio] == (3 if fio else 5)) for fio in (False, True)]
+                if s == 6411: r2, _ = await corsa(b, base, fio, n, "tutte", s + 50, tri, giri, False); diversi += r2["firma"] != r1["firma"]
+            M = [(f"[al bit] F2 {'Fiocco' if fio else 'Deriva'}, 4 e 6 barche, uguali alla {RIF} al cm: {ug[fio]} su {tot[fio]}", ug[fio] == tot[fio] == (3 if fio else 5)) for fio in (False, True)]
             M.append((f"F2 dopo un allenamento a 24 barche nella stessa pagina: linea, distanza della boa e posti d'attesa uguali {geo} su 2 (le regate no: gia' nella 1.4.63 una regata corsa dopo un'altra ha vento e rivali diversi); errori {err2[:1]}; metro: altro seme diverso {diversi} su 1", geo == 2 and not err2 and diversi == 1))
             for msg, ok in M:
                 if BR == "chromium": chk(ok, msg)
@@ -78,12 +78,12 @@ async def main():
                 await pg.goto(base); await pg.evaluate("() => { localStorage.clear(); localStorage.setItem('scuolaVelaModo', 'libero'); localStorage.setItem('scuolaVelaLivello', 'deriva'); }"); await pg.reload(); await pg.wait_for_timeout(400)
                 await pg.evaluate(f"() => allApri({'true' if fio else 'false'})"); await pg.wait_for_timeout(200)
                 quattro = await pg.is_disabled("[data-all2='n'][data-v='4']")
-                await pg.click("[data-all2='n'][data-v='24']"); await pg.click("[data-all2='guida'][data-v='tutte']"); await pg.wait_for_timeout(150); e0 = await pg.evaluate(DLG)
+                await pg.click("[data-all2='n'][data-v='24']"); senza = await pg.locator("[data-all2='guida']").count() == 0; await pg.wait_for_timeout(150); e0 = await pg.evaluate(DLG)
                 testo = await pg.inner_text("#torBody"); await pg.screenshot(path=str(ROOT / f"tests/output/allenamento_flotta_{'fiocco' if fio else 'deriva'}_{BR}.png"))
                 await pg.click("#allScegli"); await pg.wait_for_timeout(150); e1 = await pg.evaluate(DLG); await pg.click("#allFatto")
                 await pg.click("#torRivali"); await pg.wait_for_timeout(150); e2 = await pg.evaluate(DLG); await pg.click("#torIndietro")
                 await pg.click("#allGo"); await pg.wait_for_timeout(800); nb = await pg.evaluate("() => [R.boats.length, !!R.v214]")
-                chk(max(e0 + e1 + e2) <= 0 and quattro == fio and nb == [24, True] and "guida dei rivali scelti" in testo and not errs,
+                chk(max(e0 + e1 + e2) <= 0 and quattro == fio and nb == [24, True] and senza and "uida dei rivali" not in testo and not errs,
                     f"F3 {'Fiocco' if fio else 'Deriva'} 1360x650: eccessi menu' {e0}, rivali {e1}, schede {e2}; 4 spento {quattro}; in acqua {nb}; errori {errs[:1]}")
                 await ctx.close()
         await b.close()

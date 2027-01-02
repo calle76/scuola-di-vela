@@ -2,14 +2,14 @@
 
 **Da leggere per primo, in ogni sessione.** **A fine lavoro si SOSTITUISCE «Dove siamo», non si aggiunge sopra** (la storia sta in `CHANGELOG.md` e in `archivio/`; prima di oggi: `archivio/STATO-lungo-31dic.md`). **Sotto 5 KB.** Da fare: `DA-FARE.md`.
 
-*Aggiornato: 2 gennaio 2027 (versione **1.5.17**, tag `v1.5.17`; prova: `?prova`).*
+*Aggiornato: 2 gennaio 2027 (versione **1.5.18**, tag `v1.5.18`; prova: `?prova`).*
 
 ## Dove siamo
 
-- **Ultima versione, 1.5.17:** i rivali del Fiocco con poco vento riescono a virare (232). **1.5.16** (solo `?prova`, navigazione libera col Fiocco): base della randa a mano, tesa di bolina e lasca in poppa (`PROPOSTA-VOCE-202.md` §14). **1.5.15:** da prodiere niente sosta al centro, chiamata 5 secondi prima, «VIRO!» e il timoniere gira comunque (`PROPOSTA-VOCE-233.md` §13). Da timoniere vale la 1.5.14 (§11); in regata E è ancora quello vecchio.
-- **Prossimi, aspettano il via:** la 211, rivali sopra le boe: provata, tre criteri no, non accesa (`PROPOSTA-VOCE-211.md` §7); il prototipo della terza barca (`PROPOSTA-TERZA-BARCA.md`).
+- **Ultima versione, 1.5.18:** una guida sola per i rivali, «guardano tutte», in allenamento, tornei e carriera (`PROPOSTA-VOCE-214.md`, in fondo). **Subito dopo:** perché più rivali partono tardi e a 24 qualcuno non arriva. **1.5.17:** i rivali del Fiocco con poco vento riescono a virare (232). **1.5.16** (solo `?prova`, navigazione libera col Fiocco): base della randa a mano, tesa di bolina e lasca in poppa (`PROPOSTA-VOCE-202.md` §14). **1.5.15:** da prodiere niente sosta al centro e «VIRO!» (`PROPOSTA-VOCE-233.md` §13). Da timoniere vale la 1.5.14 (§11); in regata E è ancora quello vecchio.
+- **Prossimi, aspettano il via:** la 211, boe: si rifà a 24 barche con zero contatti in più (§7); il prototipo della terza barca (`PROPOSTA-TERZA-BARCA.md`).
 - **Terza barca (129), ultimo lavoro:** fonti F277-F289 e due modelli delle velocità, nessuno passa tutto (`sperimentale/voce-129/SECONDO-MODELLO.md`). Proposta del prototipo da guidare scritta; niente altri ritocchi al modello.
-- **Il gioco:** Scuola chiusa; Deriva completa (`IL-GIOCO.md`); Fiocco solo nella prova, manca F3 (lezioni, carriera). Pronta per il via anche la 191 P2.
+- **Il gioco:** Scuola chiusa; Deriva completa (`IL-GIOCO.md`); Fiocco solo nella prova, manca F3 (lezioni, carriera).
 - **Carriera** (`TRAMA.md`): nella prova fino alla 1.5.5. Per il Fiocco: il CV del compagno (deciso) e il compagno che cresce (idea, da decidere), `TRAMA.md` §6.
 - **Difetti noti del Fiocco:** virata in fretta costa meno di quella accompagnata; qualche scuffia sottovento virando in raffica a 19-22 nodi.
 - **Fermi:** 3D (220: non proporlo), oss. 147 e 150, onde (88).
@@ -18,7 +18,7 @@
 
 - **Chiederà link di video e articoli: sono in `SITI-DA-GUARDARE.md`.**
 - **Da giocare, per prima: la 1.5.15 da prodiere**, a 10 e 14 nodi. Poi da timoniere: la base a mano (B di bolina, N in poppa) e, con 14 nodi, virate con E e senza, col bravo e con lo scarso.
-- **Poi:** tappa di prova e stagione (`?prova`, Deriva); 24 barche con «guardano tutte» (sembrano naturali? va liscia?); la protesta (allenamento, P e G); il pannello stretto in regata (198); virate in raffica e filetti del Fiocco; rivali misti, cancello, suoni in cuffia, regata leggera.
+- **Poi:** tappa di prova e stagione (`?prova`, Deriva); 24 barche (sembrano naturali? va liscia? anche Lucio); la protesta (allenamento, P e G); il pannello stretto in regata (198); virate in raffica e filetti del Fiocco; rivali misti, cancello, suoni in cuffia, regata leggera.
 - **Velista:** C1-C6, I1-I3 (`DOMANDE-AL-VELISTA.md`). **Lucio:** oss. 135 e lezione 11.
 - **Regate nuove:** Claude rilegge giuria e rivali. **Disco esterno:** `bash tests/copia_su_disco.sh` (ultima il 26 dic).
 

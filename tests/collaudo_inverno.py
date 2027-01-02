@@ -8,6 +8,7 @@
 # Uso: python tests/collaudo_inverno.py [K2 K3 K5 K6 K7 K8 K9 G C]   (BROWSER=firefox; STAG=90; SEME0=9200)
 import os, pathlib, random, re, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
+from guida_vecchia import GUIDA_VECCHIA
 ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.4.91"
 BR = os.environ.get("BROWSER", "chromium"); STAG = int(os.environ.get("STAG", 90)); S0 = int(os.environ.get("SEME0", 9200))
 QUALI = sys.argv[1:] or ["K2", "K3", "K5", "K6", "K7", "K8", "K9", "G", "G2", "C"]
@@ -159,7 +160,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         for j in range(10):
             f = []
             for root in (td, ROOT):
-                ctx, pg = pagina(root, ""); pg.evaluate("s => { __seed(s); setModo('carriera'); __sv.fast(0); progress.nazionale = true; spDati().offerte = spOfferteDa([3]); progress.stagione = stNuova(null, 'naz'); saveProgress(); __sv.torApri(); }", S0 + j)
+                ctx, pg = pagina(root, ""); pg.evaluate(GUIDA_VECCHIA); pg.evaluate("s => { __seed(s); setModo('carriera'); __sv.fast(0); progress.nazionale = true; spDati().offerte = spOfferteDa([3]); progress.stagione = stNuova(null, 'naz'); saveProgress(); __sv.torApri(); }", S0 + j)
                 x = [pg.inner_text("#torBody"), pg.evaluate(CORRI, S0 + 500 + j)]
                 pg.evaluate("s => { __seed(s); const giu = { fin: 510, pp: 0 }; while (tor && !tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); while (stTappa(progress.stagione)){ tor = progress.torneo = torNuovo(progress.stagione); while (!tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); } tor = null; __sv.torApri(); }", S0 + 600)
                 x.append(pg.inner_text("#torBody")); pg.evaluate("s => { __seed(s); tor = progress.torneo = torBozza; while (!tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); torMostra(''); }", S0 + 650); x.append(pg.inner_text("#torBody"))
@@ -186,7 +187,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         RIF9 = "v1.4.94"; t9 = pathlib.Path(td) / "k9"; t9.mkdir(exist_ok=True); subprocess.run(f"git -C '{ROOT}' archive {RIF9} index.html js | tar -x -C '{t9}'", shell=True, check=True)
         NOMI9 = re.compile(r"[^.\n:;]*(?:zonal|nazional)[^.\n;]*", re.I)
         # cosa cambia dalla v1.4.94, e nient'altro
-        CAMBI = [("in 12: gli iscritti del nazionale, niente sponsor", "in 12, niente sponsor"), ("I primi sei del nazionale", "I primi sei del circuito"), ("Coppa del circuito zonale", "Coppa del vecchio circuito"),
+        CAMBI = [("Guida dei rivali\ndi oggi\nguardano tutte (prova)\n", ""), ("Guida dei rivalidi oggiguardano tutte (prova)", ""), ("vento, giornata o guida dei rivali scelti", "vento o giornata scelti"), ("in 12: gli iscritti del nazionale, niente sponsor", "in 12, niente sponsor"), ("I primi sei del nazionale", "I primi sei del circuito"), ("Coppa del circuito zonale", "Coppa del vecchio circuito"),
                  ("ha vinto il circuito zonale due anni fa", "ha vinto il circuito due anni fa"), ("salita dal circuito zonale l'anno scorso", "nel circuito dall'anno scorso"), ("ircuito nazionale", "ircuito"),
                  ("I nazionali sono in media più forti", "I rivali del secondo gruppo sono in media più forti"), ("\nZonale\n", "\nPrimo gruppo\n"), ("\nNazionale\n", "\nSecondo gruppo\n"),
                  (" Stagione finita fra i primi 3: diritto al nazionale.", ""), (" Fra i primi 3: diritto al nazionale.", ""), (" Per il diritto al nazionale bisogna finire fra i primi 3.", ""), ("ircuito zonale", "ircuito"),

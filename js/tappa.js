@@ -45,7 +45,7 @@
   function tpRc(T){ /* da torRc */
     const g = T.regate[0], sf = T.tp === "sf";
     return { tp: T.tp, title: TP_TIT[T.tp], fiocco: !!T.fio, all: true, tor: true, wind: g.wind, tws: g.tws, gusts: 1, shifts: true, giri: !!g.giri, precedenze: true, segnali: !sf, tri: false,
-      giorn: T.tp === "r2" ? g.giorn : undefined, versoG: T.tp === "r2" ? g.verso : undefined, up: sf ? TP_UP : LATO_BAS, lungo: !!T.lungo, unGiro: true, ins: sf ? TP_VANT : 0, v214: T.av.length === 23 };
+      giorn: T.tp === "r2" ? g.giorn : undefined, versoG: T.tp === "r2" ? g.verso : undefined, up: sf ? TP_UP : LATO_BAS, lungo: !!T.lungo, unGiro: true, ins: sf ? TP_VANT : 0, v214: !sf };
   }
   function tpCorri(k){ const t = tpDi(); allen = tpTorneo(k); allFio = k === "fio"; saveProgress(); $("torDlg").close(); openItem(["r", "a"]); if (t.f === "a") t.f = "r1"; saveProgress(); }
   function tpInsegui(vant){ /* da startRace: si parte gia' di bolina, il rivale davanti di vant metri verso il vento */

@@ -9,6 +9,7 @@
 # Uso: python tests/collaudo_posti.py [Q1 ... Q7]   (BROWSER=firefox)
 import collections, json, os, pathlib, re, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
+from guida_vecchia import GUIDA_VECCHIA
 ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.5.1"; BR = os.environ.get("BROWSER", "chromium"); TUTTE = [f"Q{i}" for i in range(1, 8)]; QUALI = sys.argv[1:] or TUTTE
 if set(QUALI) - set(TUTTE): sys.exit("prove che non esistono: " + " ".join(sorted(set(QUALI) - set(TUTTE))))
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
@@ -140,7 +141,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         for root in (td, ROOT):
             r = []
             for j in range(3):
-                ctx, pg = pagina(root, ""); pg.evaluate(PREP, 60 + j); pg.evaluate("j => { __seed(600 + j); if (j < 2){ progress.stagione = stNuova(null, j ? 'naz' : 'zon'); tor = progress.torneo = torNuovo(progress.stagione); tor.lungo = j === 1; if (j) tor.ris = [[0, 1, 2, 3, 4, 5].map(i => ({ fin: 500 + i, pp: 0 }))]; openItem(['r', 't']); } else { Object.assign(allSel, { tri: false, giri: false, sei: true, n: '6', giorn: 'gira' }); allFio = false; allen = allNuovo(); allen.lungo = true; openItem(['r', 'a']); } }", j)
+                ctx, pg = pagina(root, ""); pg.evaluate(GUIDA_VECCHIA); pg.evaluate(PREP, 60 + j); pg.evaluate("j => { __seed(600 + j); if (j < 2){ progress.stagione = stNuova(null, j ? 'naz' : 'zon'); tor = progress.torneo = torNuovo(progress.stagione); tor.lungo = j === 1; if (j) tor.ris = [[0, 1, 2, 3, 4, 5].map(i => ({ fin: 500 + i, pp: 0 }))]; openItem(['r', 't']); } else { Object.assign(allSel, { tri: false, giri: false, sei: true, n: '6', giorn: 'gira' }); allFio = false; allen = allNuovo(); allen.lungo = true; openItem(['r', 'a']); } }", j)
                 r.append(pg.evaluate("s => { const sv = __sv, dt = 1 / 60; __seed(s); const R = sv.R; sv.run(dt, 60 * 240); return R.boats.map(b => [b.name, b.S.x, b.S.y, b.S.h, b.pp || 0].join()).join('|') + giornata + JSON.stringify(shiftSt); }", 9000 + j)); r.append(re.sub(r'"ver":"[^"]*"', "", pg.evaluate(SALVO))); ctx.close()
             f.append(r)
         chk(f[0] == f[1] and len(set(f[1][::2])) == 3 and "NaN" not in str(f) and '"po"' not in str(f), f"Q6 senza ?prova come la {RIF}: {sum(a == b for a, b in zip(*f))} su 6 fra regate (4 minuti) e salvataggi")

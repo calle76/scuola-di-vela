@@ -8,6 +8,7 @@
 # Uso: python tests/collaudo_usura.py [U1 ... U7]   (BROWSER=firefox)
 import os, pathlib, random, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
+from guida_vecchia import GUIDA_VECCHIA
 ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.4.99"; BR = os.environ.get("BROWSER", "chromium")
 QUALI = sys.argv[1:] or [f"U{i}" for i in range(1, 8)]
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
@@ -46,7 +47,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         for root in (td, ROOT):
             r = []
             for j in PARTI:
-                ctx, pg = pagina(root, seme=j)
+                ctx, pg = pagina(root, seme=j); pg.evaluate(GUIDA_VECCHIA)
                 pg.evaluate(STAG, 300 + j)
                 for k in range(4): r.append(pg.evaluate(CORRI, [1000 * j + k, ["", "d", "s", "u"][k]])["firma"]); pg.evaluate(AVANTI.replace("s => {", "s => { __seed(s);", 1), 9 + 10 * j + k)   # il seme si rimette qui (31 dic 2026): la tappa dopo si sorteggiava coi numeri pescati dai fotogrammi, e due regate su 20 potevano cambiare
                 ctx.close()
@@ -65,7 +66,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         chk(ok == 20 and min(casi[k] for k in "usd") >= 5 and casi["senza"] > 0, f"U2 colpi contati giusti: {ok} su 20; regate con un caso {casi}")
         chk(len(costo) >= 3 and max(costo) <= 12, f"U3 una regata pulita consuma al massimo {max(costo or [99])} punti a pezzo ({casi['pulite']} regate pulite)"); ctx.close()
     if "U4" in QUALI:
-        ctx, pg = pagina(); pg.evaluate(STAG, 5); r = pg.evaluate(CORRI, [61, "ds"]); a = pg.evaluate(USU_S); pg.reload(); pg.wait_for_timeout(200); b = pg.evaluate("() => usuDi()"); chk(a == b and a["n"] == 1 and a["d"] and a["s"], f"U4 pagina ricaricata: {b}")
+        # seme 63 dal 2 gen 2027 (1.5.18): con la guida nuova dei rivali il 61 in Firefox non ha piu' la strambata dura; provati 61-66, il 63 ha scuffia e strambata in tutti e due i browser
+        ctx, pg = pagina(); pg.evaluate(STAG, 5); r = pg.evaluate(CORRI, [63, "ds"]); a = pg.evaluate(USU_S); pg.reload(); pg.wait_for_timeout(200); b = pg.evaluate("() => usuDi()"); chk(a == b and a["n"] == 1 and a["d"] and a["s"], f"U4 pagina ricaricata: {b}")
         VIA = "([s, p]) => { __sv.fast(0); __seed(s); tor = progress.torneo; openItem(['r', 't']); while (__sv.R.t < 5) { __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } S.heel = 95; __sv.run(1 / 60, 2); return usuColpi(); }" # 30 dic 2026: anche gli urti di quei 5 secondi (in Firefox col seme 63 ce n'e' uno, vero e per colpa mia, e la prova lo dava per errore)
         n = pg.evaluate(VIA, [62, 0]); pg.evaluate("() => showMenu()"); c = pg.evaluate(USU_S); chk(n["s"] >= 1 and c == {"n": 2, **{k: a[k] + n[k] for k in "usd"}}, f"U4 regata lasciata dal menu: contata una volta con la scuffia, {c}")
         pg.evaluate("() => { torApri(); tor = null; torBozza = null; tor = progress.torneo = torNuovo(progress.stagione); saveProgress(); document.getElementById('torDlg').close(); }"); n = pg.evaluate(VIA, [63, 0]); pg.reload(); pg.wait_for_timeout(300); pg.evaluate("() => { __sv.fast(0); torApri(); }"); d = pg.evaluate(USU_S); pg.reload(); pg.wait_for_timeout(200); pg.evaluate("() => torApri()")

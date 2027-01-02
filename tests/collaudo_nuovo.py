@@ -10,6 +10,7 @@
 # Uso: python tests/collaudo_nuovo.py [U1 ... U11]   (BROWSER=firefox)
 import os, pathlib, re, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
+from guida_vecchia import GUIDA_VECCHIA
 ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.4.96"; BR = os.environ.get("BROWSER", "chromium")
 QUALI = sys.argv[1:] or [f"U{i}" for i in range(1, 12)]
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
@@ -41,7 +42,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         for j in range(4):
             f = []
             for root in (td, ROOT):
-                ctx, pg = pagina(root, ""); pg.evaluate(PREP, 40 + j)
+                ctx, pg = pagina(root, ""); pg.evaluate(GUIDA_VECCHIA); pg.evaluate(PREP, 40 + j)
                 pg.evaluate("""j => { __seed(900 + j); if (j < 2){ tor = progress.torneo = torNuovo(null, j ? 5 : 3); openItem(['r', 't']); } else { Object.assign(allSel, { tri: j === 3, giri: false, sei: true, n: '6', lungo: false }); allFio = false; allen = allNuovo(); openItem(['r', 'a']); } }""", j)
                 r = pg.evaluate("""s => { const sv = __sv, dt = 1 / 60; __seed(s); const R = sv.R, me = R.boats[0]; while (me.fin === null && !me.dnf && R.t < 1500){ sv.pilota(dt); sv.run(dt, 1); } if (!R.all) sv.torChiudi(); return R.boats.map(b => [b.name, b.fin, b.pp || 0, b.S.x, b.S.y, b.S.h].join()).join('|'); }""", 7000 + j)
                 f.append((r, re.sub(r'"ver":"[^"]*"', "", pg.evaluate("() => MEMORIA.getItem(STORE)")))); ctx.close()

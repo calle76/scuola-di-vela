@@ -10,6 +10,7 @@ import asyncio, os, re, pathlib, subprocess, sys, tempfile
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]; PARTI = ("P1", "P2", "P3", "P4", "P5", "P6"); SOLO = [a for a in sys.argv[1:] if a in PARTI] or list(PARTI)
 import collaudo_protesta as C
+from guida_vecchia import GUIDA_VECCHIA   # 1.5.18: P3 e P5 corrono le regate di prima (P3: con la guida nuova il pilota arriva fuori tempo e la rotta non si apre; P5: 42 contatti da leggere invece di 4)
 BR, RIF = os.environ.get("BROWSER", "chromium"), os.environ.get("RIF", "v1.5.17"); FOTO = os.environ.get("FOTO"); fail, fatti = [], 0
 def chk(ok, t):
     global fatti; fatti += 1; print(("ok      " if ok else "FALLITO ") + t, flush=True); ok or fail.append(t)
@@ -55,7 +56,7 @@ async def main():
             for v in ("free", "freeF"):
                 await pg.evaluate("v => { openItem(v); opt.allInstr = true; setHud(3); }", v); await pg.wait_for_timeout(300); r = await pg.evaluate(MIS); chk(r["largo"] == 260 and r["mare"] == r["W"] == 1100 and r["ecc"] <= 0 and not r["fuori"] and not r["tagl"] and not r["cop"], f"P3 navigazione libera {v}: {r}")
             await ctx.close()
-            ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [True, 12, False, 7001, False, "oggi"])
+            ctx, pg, e = await C.pagina(b, base); await pg.evaluate(GUIDA_VECCHIA); await pg.evaluate(C.APRI, [True, 12, False, 7001, False, "oggi"])
             r = await pg.evaluate("""async () => { const L = () => [Math.round(document.querySelector('.panel').getBoundingClientRect().width), Math.round(document.getElementById('c').getBoundingClientRect().width), Math.round(W)], o = []; o.push(L()); let k = 0; const me = R.boats[0]; while (me.fin === null && !me.dnf && k++ < 60 * 1500){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); }
               opt.allInstr = true; setHud(3); const t = ms => new Promise(f => setTimeout(f, ms)); await t(300); document.getElementById('finRev').click(); await t(500); const p = document.querySelector('.panel'); o.push(L(), p.scrollHeight - p.clientHeight); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await t(300); if (!document.getElementById('finRot').hidden){ document.getElementById('finRot').click(); await t(1500); o.push(L()); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await t(400); o.push(L()); } return o; }"""); await ctx.close()
             chk(len(r) == 5 and r[0] == r[1] == r[4] == [260, 1100, 1100] and r[2] <= 0 and r[3] == [390, 970, 970] and not e, f"P3 regata, moviola (eccesso), rotta ottimale, chiusa: {r} {e[:1]}")
@@ -77,14 +78,14 @@ async def main():
             d = pathlib.Path(tempfile.mkdtemp(prefix="v198_")); subprocess.run(f"git -C {os.environ.get('GITRIF', ROOT)} archive {RIF} index.html js | tar -x -C {d}", shell=True, check=True); q = []
             # tutto in un evaluate: in Firefox un disegno in mezzo consuma numeri a caso, e il mare piu' largo ne consuma di piu'
             async def firma(u, i):
-                ctx, pg, e = await C.pagina(b, u); f = (await pg.evaluate("a => { (" + C.APRI + ")(a); return (" + C.CORRI + ")(false); }", [i % 2 == 1, 6, i % 4 > 1, 7500 + i, None, "oggi"]))["firma"]; await ctx.close(); return f, e
+                ctx, pg, e = await C.pagina(b, u); f = (await pg.evaluate("a => { (" + C.APRI + ")(a); return (" + C.CORRI + ")(false); }", [i % 2 == 1, 6, i % 4 > 1, 7500 + i, None, "tutte"]))["firma"]; await ctx.close(); return f, e
             for i in range(0, 6): q.append(await asyncio.gather(firma((d / "index.html").as_uri() + "#collaudo", i), firma(base, i)))
             ug = sum(x[0][0] == x[1][0] for x in q); div = sum(q[i][1][0] != q[i - 1][1][0] for i in range(1, 6)); t = f"P4 regate uguali alla {RIF}: {ug} su 6; metro {div} su 5; errori {[x[1][1][:1] for x in q if x[1][1]]}"
             chk(ug == 6 and div == 5 and not any(x[1][1] for x in q), t)
         if "P5" in SOLO:
             tot = male = doppi = 0; fr = set(); er = []
             for i in range(6):
-                ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [i % 2 == 1, 24, False, 7600 + i, False, "oggi"])
+                ctx, pg, e = await C.pagina(b, base); await pg.evaluate(GUIDA_VECCHIA); await pg.evaluate(C.APRI, [i % 2 == 1, 24, False, 7600 + i, False, "oggi"])
                 r = await pg.evaluate("""() => { const me = R.boats[0], o = [], S = {}; let k = 0; while (me.fin === null && !me.dnf && k++ < 60 * 420){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); for (const q in R.contColpa) if (/^0-/.test(q) && S[q] !== R.contacts[q]){ S[q] = R.contacts[q]; const T0 = R.t; while (R.esameFino && R.t < T0 + 6 && R.lastRule.includes("la giuria rivede")){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } racePanel(); const g = R.contColpa[q].g || R.contColpa[q]; o.push([document.getElementById('rCorta').textContent, !!g.me, g.name, R.penList[R.penList.length - 1] || '', R.lastRule, Object.keys(R.contColpa).filter(z => z !== q && /^0-/.test(z) && R.contacts[z] !== undefined && Math.abs(R.contacts[z] - S[q]) < 7).map(z => { const y = R.contColpa[z].g || R.contColpa[z]; return [!!y.me, y.name]; })]); } } return o; }"""); er += e; await ctx.close()
                 for corta, mio, nome, pen, intera, vicini in r:
                     # con due contatti del giocatore entro 7 s il riquadro parla dell'altro: vale la sua colpa, e si conta quante volte

@@ -9,6 +9,7 @@
 # Uso: python tests/collaudo_conti.py [S1 ... S6]   (BROWSER=firefox)
 import collections, json, os, pathlib, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
+from guida_vecchia import GUIDA_VECCHIA
 ROOT = pathlib.Path(__file__).resolve().parents[1]; RIF = "v1.5.0"; BR = os.environ.get("BROWSER", "chromium"); TUTTE = [f"S{i}" for i in range(1, 7)]; QUALI = sys.argv[1:] or TUTTE
 if set(QUALI) - set(TUTTE): sys.exit("prove che non esistono: " + " ".join(sorted(set(QUALI) - set(TUTTE))))
 SEME = """(() => { let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s);
@@ -43,7 +44,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
         for root in (td, ROOT):
             r = []
             for j, sc in ((j, (0, 1, 0)[j]) for j in PARTI):
-                ctx, pg = pagina(root); pg.evaluate(PREP, 80 + j); pg.evaluate(STAG, [90 + j, {"sc": 0, "es": "resta", "vista": -1}]); pg.evaluate("s => { __seed(s); tor = progress.torneo = torNuovo(progress.stagione); }", 95 + j)
+                ctx, pg = pagina(root); pg.evaluate(GUIDA_VECCHIA); pg.evaluate(PREP, 80 + j); pg.evaluate(STAG, [90 + j, {"sc": 0, "es": "resta", "vista": -1}]); pg.evaluate("s => { __seed(s); tor = progress.torneo = torNuovo(progress.stagione); }", 95 + j)
                 r.append(pg.evaluate(CORRI, 1000 + j))
                 if root == ROOT:
                     pg.evaluate(FORZA, ["arriva", 1]); pg.evaluate("() => { showMenu(); __sv.torApri(); }"); viste.append(pg.query_selector("#sfSi") is not None)

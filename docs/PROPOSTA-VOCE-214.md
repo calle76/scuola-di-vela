@@ -305,3 +305,5 @@ Le soglie non si cambiano: due su quattro non passano. Causa dei ritardi alla pa
 | partiti oltre 60 s dal via (senza soglia) | 2 → 11 (su 360) | 5 → 41 (su 600) | 18 → 47 (su 600) | — |
 
 A 4 e 6 barche passano tutte le soglie. I ritardi alla partenza crescono in tutti i casi, anche a 24: è il difetto da cercare per primo. Si aspetta la risposta di Ale sui due difetti a 24 prima di toccare il gioco.
+
+**Nel gioco dalla 1.5.18** (Ale, 2 gennaio: «la guida "di oggi" è obsoleta, non saprei perché dovrei sceglierla»), con le due soglie a 24 barche non passate e dette. Vale in allenamento, tornei e regate della carriera di prova; restano con la guida vecchia Scuola, esercizi e le due regate a due barche. Revisione indipendente: nessun difetto bloccante, un testo falso corretto. Giro completo 53275206845: tredici collaudi rossi, tutti per confronti o campioni tarati sulle regate di prima, nessuno per un difetto del gioco; corretti e ripassati (53276665160, 53282858247, 53283888539, 53286258153). Distacchi del triangolo su 160 regate: segno giusto 1302 su 1326 (giro 53285219079).

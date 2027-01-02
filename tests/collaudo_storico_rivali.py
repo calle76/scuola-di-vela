@@ -12,6 +12,7 @@
 import asyncio, os, pathlib, subprocess, tempfile, json
 import metro
 from playwright.async_api import async_playwright
+from guida_vecchia import GUIDA_VECCHIA
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = (ROOT / "index.html").as_uri()
 BR = os.environ.get("BROWSER", "chromium")
@@ -76,7 +77,7 @@ async def torneo_r3(b, url, seme, attesa=0):
     """le firme delle 4 regate, una pagina nuova per regata e il seme rimesso dentro la corsa (24 nov, come K2 di collaudo_marcatura: i fotogrammi disegnati fra due evaluate usano numeri a caso, disegno.js draw)"""
     firme = []; T = RV = None
     for k in range(4):
-        ctx, pg, errs = await pagina(b, url=url)
+        ctx, pg, errs = await pagina(b, url=url); await pg.evaluate(GUIDA_VECCHIA)
         await pg.evaluate("(m) => { if (__sv.marca) __sv.marca(m); if (__sv.manovre) __sv.manovre(false); }", R3_MARCA)   # dalla 1.3.50 l'ultima regata cambia apposta se un rivale marca: qui si misura solo lo storico (la marcatura la misura collaudo_marcatura.py)
         if k: await pg.evaluate("([T, RV]) => { __sv.fast(0); __sv.store = 'scuolaVelaSim.v1'; progress.torneo = T; progress.rivali = RV; __sv.torApri(); }", [T, RV])
         else: await apri(pg, seme)

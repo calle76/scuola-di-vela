@@ -12,6 +12,14 @@ Voce 129, `sperimentale/voce-129/PRIMO-MODELLO.md`. Gioco non toccato. Regolato 
 
 Secondo modello (`SECONDO-MODELLO.md`), stesso giorno: **tre criteri su cinque non passano**. 29er misurata in acqua scarto medio 14,4% (soglia 12), 49erFX 10,4% e 8,6% (soglia 10, massimi 20,8 e 22,1 con soglia 20), moltiplicatore dello scafo 0,55 (fuori da 0,7-1,3). Passano i rapporti dei tempi 29er/49er (0%) e RS800/49er (+1,9%) e gli angoli in poppa.
 
+## 1.5.18 — I rivali guardano sempre tutte le barche (2 gennaio 2027)
+
+Ale: «La guida "di oggi" è obsoleta». Era nata con la 1.4.64 per distinguerla da quella in prova, e Lucio l'aveva scelta credendo che fosse quella giusta.
+
+- **Via la riga «Guida dei rivali» dall'allenamento:** i rivali «guardano tutte» in allenamento, tornei e regate della carriera di prova, Deriva e Fiocco. Restano com'erano la Scuola, gli esercizi delle lezioni e le due sfide a due barche della prova (mai misurate lì). I tempi con questa guida ora valgono per il record.
+- **Misurato prima** (`docs/PROPOSTA-VOCE-214.md`, in fondo), stesse regate con le due guide, contatti fra rivali: 24 barche 588 → 121 (Deriva) e 553 → 86 (Fiocco) in 30 regate; 6 barche 113 → 65 e 61 → 31, 4 barche 35 → 31 in 120 regate.
+- **Difetti noti, accettati da Ale e da correggere subito dopo:** a 24 barche rivali più lenti del 5,8% e del 3,4% (soglia 1,5%) e nel Fiocco 7 su 690 che non arrivano (prima 0); con 4, 6 e 24 barche più rivali partono oltre 60 s dopo il via (a 6 barche 41 e 47 su 600, prima 5 e 18).
+
 ## 1.5.17 — Il rivale del Fiocco che non riusciva a virare (2 gennaio 2027)
 
 Voce 232, `docs/PROPOSTA-VOCE-232.md` §7, via di Ale. **Solo i rivali del Fiocco, solo dopo la partenza.** La tua barca e la Deriva non cambiano.

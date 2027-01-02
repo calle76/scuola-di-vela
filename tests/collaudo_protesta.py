@@ -23,7 +23,7 @@ def chk(ok, testo):
     global fatti; fatti += 1; print(("ok      " if ok else "FALLITO ") + testo, flush=True)
     if not ok: fail.append(testo)
 APRI = """([fio, n, giri, seme, prot, guida]) => { const sv = __sv; sv.fast(0); sv.misti = 'principianti'; __seed(seme + 77); rivaleTr(RIVALI_ZONALE[0][0]); rivaleTr(RIVALI_NAZIONALE[0][0]);
-  __seed(seme); allApri(fio); document.getElementById('torDlg').close(); allSel.tri = seme % 2 === 0; allSel.giri = giri; allSel.n = String(n); allSel.sei = n >= 6; allSel.guida = guida || 'oggi'; if (prot !== null) allSel.prot = prot ? 'si' : 'no';
+  __seed(seme); allApri(fio); document.getElementById('torDlg').close(); allSel.tri = seme % 2 === 0; allSel.giri = giri; allSel.n = String(n); allSel.sei = n >= 6; if ('guida' in allSel) allSel.guida = guida || 'tutte'; if (prot !== null) allSel.prot = prot ? 'si' : 'no';
   allen = allNuovo(); allMostra(); document.getElementById('torDlg').close(); __seed(seme * 7 + 1); openItem(['r', 'a']); if (briefing) hideBrief(); return R.boats.length; }"""
 CORRI = """(traccia) => { const sv = __sv, dt = 1 / 60, me = R.boats[0], righe = [], altri = []; let k = 0; const ct = {}; const nomi = b => b.me ? 'Tu' : COLORI_BARCA[R.boats.indexOf(b) - 1];
   while ((traccia ? me.fin === null && !me.dnf : R.boats.some(b => b.fin === null && !b.dnf)) && k++ < 60 * 1500){ if (me.fin === null) sv.pilota(dt); sv.run(dt, 1);
@@ -86,7 +86,7 @@ ARRIVO = """(tasto) => { const me = R.boats[0], D = R.boats[1]; let k = 0; while
   protFatto({ tipo: 'contatto', con: D, torto: true, gu: me, why: 'x', regola: 10 }); __sv.run(1 / 60, 60); me.leg = 9; me.fin = R.t; __sv.run(1 / 60, 60); const a = R.phase, d = !!me.dsq; if (tasto) dispatchEvent(new KeyboardEvent('keydown', { key: tasto })); __sv.run(1 / 60, 60); const b = R.phase; __sv.run(1 / 60, 60 * 9);
   return { dopo1s: a, dsq1s: d, dopo2s: b, fine: R.phase, dsq: !!me.dsq, pp: me.pp || 0, pen: R.penList.filter(x => /hai accettato la penalità|non hai fatto niente/.test(x)).length }; }"""
 async def scena(b, base, giri, sc, chiave=None, dopo=False):
-    ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 6, giri, 7001, True, "oggi"]); await pg.evaluate("() => { env.twd = 0; setGusts(0); shiftSt = null; shiftDeg = 0; }")
+    ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 6, giri, 7001, True, "tutte"]); await pg.evaluate("() => { env.twd = 0; setGusts(0); shiftSt = null; shiftDeg = 0; }")
     out = []
     for s in sc: await pg.evaluate("() => { R.prot = protNuovo(); R.boats.forEach(b => { b.pp = 0; b.gDebt = 0; b.fin = null; b.dnf = false; b.dsq = false; b.dsqProt = false; }); R.need = R.done = R.base = 0; R.penList = []; }"); out.append(await pg.evaluate(SCENA, [s[0], s[1], s[2], s[3], chiave, dopo]))
     await ctx.close(); return out, e
@@ -99,7 +99,7 @@ async def main():
             for i in range(20):
                 q = []
                 for u, pr in (((d / "index.html").as_uri(), None), (base, False)):
-                    ctx, pg, e = await pagina(b, u + "#collaudo"); q.append((await pg.evaluate(INSIEME, [[i % 2 == 1, 6, i % 4 > 1, 7100 + i, pr, "oggi"], False]))["firma"]); er += e; await ctx.close()
+                    ctx, pg, e = await pagina(b, u + "#collaudo"); q.append((await pg.evaluate(INSIEME, [[i % 2 == 1, 6, i % 4 > 1, 7100 + i, pr, "tutte"], False]))["firma"]); er += e; await ctx.close()
                 ug += q[0] == q[1]; div += f0 is not None and f0 != q[1]; f0 = q[1]
                 if q[0] != q[1]: print("   diversa", 7100 + i, flush=True)
             t = f"R1 protesta spenta, regate uguali alla {RIF}: {ug} su 20; metro: firme diverse da quella prima {div} su 19; errori {er[:1]}"
@@ -125,14 +125,14 @@ async def main():
                         chk(ok, f"R5 {'giri' if giri else 'punti'}, {nome}, tasto {tasto}: {x['fatti']} squalifica {x['dsq']}, penalita' mie {io:g} sue {lei:g} | {x['pen'][0] if x['pen'] else 'NESSUNA RIGA'} {e[:1] or ''}")
         if "R7" in SOLO:
             for giri in (False, True):
-                ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 6, giri, 7001, True, "oggi"]); r = await pg.evaluate(R7, giri); await ctx.close(); g = "giri" if giri else "punti"
+                ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 6, giri, 7001, True, "tutte"]); r = await pg.evaluate(R7, giri); await ctx.close(); g = "giri" if giri else "punti"
                 chk(r["torti_diversi"] == dict(n=2, scelte=["protesta", "accetta"], io=1, lei=1, dsq=False) and r["torti_diversi2"] == dict(n=2, scelte=["accetta", "protesta"], io=1, lei=1, dsq=False), f"R7 {g}, torti diversi entro 10 s, due fatti: {r['torti_diversi']} {r['torti_diversi2']}")
                 chk(r["coda_resta"] == 10 and r["strisciata"]["n"] == r["strisciata"]["io"] == 3, f"R7 {g}, chi e' in coda ha i suoi 10 s ({r['coda_resta']}); 5 tocchi in 36 s: {r['strisciata']['n']} fatti")
                 chk(r["prima"] == 1 and r["scaduta"] == [0, "niente", None], f"R7 {g}, la scelta scade a 10 s, prima dell'arrivo: {r['prima']} {r['scaduta']}")
                 chk(r["uguali"] and r["semVivo"] and r["semSpento"], f"R7 {g}, messaggio e riquadro uguali chiunque abbia torto, semaforo acceso prima ({r['semVivo']}) e spento durante ({r['semSpento']}): {r['testo']}")
                 chk(r["arrivata"] == ([0, 0, True] if giri else [1, 0, False]) and not e, f"R7 {g}, rivale gia' arrivata: {r['arrivata']} {e[:1] or ''}")
             for tasto in ("g", None):
-                ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 6, False, 7001, True, "oggi"]); r = await pg.evaluate(ARRIVO, tasto); await ctx.close()
+                ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 6, False, 7001, True, "tutte"]); r = await pg.evaluate(ARRIVO, tasto); await ctx.close()
                 chk(r["dopo1s"] == "race" and not r["dsq1s"] and r["dopo2s"] == ("done" if tasto else "race") and r["fine"] == "done" and r["dsq"] == (not tasto) and r["pp"] == (1 if tasto else 0) and r["pen"] == 1 and not e, f"R7 arrivo con la scelta aperta, tasto {tasto}: {r} {e[:1] or ''}")
             S = scene((0, 0), 0)["Caso 50, si sarebbero toccate e D poggia di 40 gradi"]
             for nome, js in MOTIVI.items():
@@ -142,7 +142,7 @@ async def main():
             veri = strum = comuni = nf = finiti = 0; diff = []; er = []; inv = []
             if parte == "R3a":
                 for i in (x - 7300 for x in SEMI):
-                    n = 24 if i % 2 else 12; ctx, pg, e = await pagina(b, base + "#collaudo"); r = await pg.evaluate(INSIEME, [[i % 4 > 1, n, i % 3 == 0, 7300 + i, True, "oggi"], True]); er += e; await ctx.close(); inv += r["inv"]
+                    n = 24 if i % 2 else 12; ctx, pg, e = await pagina(b, base + "#collaudo"); r = await pg.evaluate(INSIEME, [[i % 4 > 1, n, i % 3 == 0, 7300 + i, True, "tutte"], True]); er += e; await ctx.close(); inv += r["inv"]
                     g = [(round(x["t"], 1), x["con"]) for x in r["fatti"] if x["tipo"] == "incrocio"]; nf += len(r["fatti"]); finiti += sum(x["scelta"] in ("protesta", "accetta", "niente") for x in r["fatti"])
                     att_dsq = r["fin"] is not None and any(x["torto"] and x["scelta"] != "accetta" for x in r["fatti"])
                     if att_dsq != r["dsq"] and not r["need"]: diff.append((7300 + i, "squalifica", r["dsq"], att_dsq))
@@ -155,7 +155,7 @@ async def main():
                     for x in r["fatti"]: print(f"      fatto {x['t']:.1f} {x['tipo']} {x['con']} torto {'mio' if x['torto'] else 'suo'} regola {x['regola']} scelta {x['scelta']}", flush=True)
                 chk(nf > 0 and not diff and not er and not inv and nf == finiti, f"R5 nelle regate: fatti {nf}, finiti {finiti}, squalifiche sbagliate {diff[:3]}, invarianti rotte {inv[:2]}, errori {er[:1]}")
             else:
-                ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 24, False, 7001, True, "oggi"])
+                ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 24, False, 7001, True, "tutte"])
                 F = [str(f) for f in sorted((ROOT / "registrazioni").glob(os.environ.get("QUALI", "regata-*-intera.txt")))]; uso = 0
                 with Pool(3) as pool:   # la lettura dei file e' la parte lenta: tre alla volta
                     for f, dati in pool.imap(leggi_file, F):
@@ -172,7 +172,7 @@ async def main():
                     for pr in ("no", "si"):
                         r = await pg.evaluate("""([f, n, p]) => { allApri(f); allSel.n = n; allSel.sei = true; allSel.prot = p; allSel.giorn = 'terra'; allen = allNuovo(); allMostra(); const d = document.getElementById('torDlg'), r = [d.scrollHeight - d.clientHeight, d.scrollWidth - d.clientWidth, document.documentElement.scrollHeight - innerHeight, [...d.querySelectorAll('button')].filter(x => x.scrollWidth > x.clientWidth + 1).length, !!d.querySelector('[data-all2="prot"]')]; d.close(); return r; }""", [fio, n, pr]); peggio.append(r)
             chk(all(max(r[:4]) <= 0 and r[4] for r in peggio) and not e, f"R6 finestra dell'allenamento, 8 casi, eccessi {[r[:4] for r in peggio]} {e[:1] or ''}"); await ctx.close()
-            ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 24, True, 7001, True, "oggi"])
+            ctx, pg, e = await pagina(b, base + "#collaudo"); await pg.evaluate(APRI, [True, 24, True, 7001, True, "tutte"])
             r = await pg.evaluate("""() => { const D = R.boats[1]; D.name = 'Giorgio Pellegrini 2'; const out = []; R.need = 2; giroVia(R); R.boats[0].sconta = true; R.rqMotivo = 'contatto con Giorgio Pellegrini 2';
               for (const f of [{ tipo: 'contatto', con: D, altra: null }, { tipo: 'incrocio', con: D, altra: null }, { tipo: 'contatto', con: D, altra: Object.assign({}, D) }]){ R.prot = protNuovo(); protFatto(Object.assign({ torto: true, gu: R.boats[0], why: 'x', regola: 10 }, f)); protAperta().fino = R.t + 9; drawRiquadro(); out.push([...R.rqRect2, W, H, rqDati().righe.length]); }
               return { out, pan: [document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth] }; }""")
