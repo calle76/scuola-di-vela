@@ -1,5 +1,15 @@
 # Statistica delle regate registrate (giuria e rivali)
 
+## Contatti per versione nelle regate registrate (2 gennaio 2027, Ale)
+
+`python3 tests/conta_contatti_registrati.py` (solo lettura, si rilancia quando arrivano regate nuove). 191 registrazioni, 143 contate: tolte 4 forzate per provare la giuria (29 novembre; regola: almeno 3 contatti del giocatore prima del via) e 44 non finite.
+
+- **4-6 barche, Deriva e Scuola, contatti fra rivali a regata:** 0,39 (fino alla 1.2, 31 regate), 0,19 (1.3.0-1.3.45, 26), 1,05 (1.3.46-1.3.99, 21), 1,77 (1.4.0-1.4.41, 30), 0,71 (1.4.42-1.4.67, 14), 0 (1.5.x, 4). Le regate si sono allungate da 3 a 17 minuti e le barche in certe sono 6 invece di 4: le fasce non si confrontano alla pari.
+- **24 barche, Fiocco, conta la guida dei rivali scelta nell'allenamento:** «di oggi» 4, 19, 22 e 25 contatti fra rivali (4 regate finite, 3 di Lucio); «guardano tutte» dalla 1.4.68 in poi 14 in 6 regate (2,3 l'una).
+- Poche regate nelle fasce nuove: servono regate giocate per dire di più.
+
+## Regata per regata
+
 Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). **Giuria:** i contatti rigiudicati con la giuria di oggi e il vento vero del file (`rigiudica_registrazioni.py --vento-vero`; regola 18 e altre non rigiudicabili contate a parte). **Rivali:** episodi del lettore (`leggi_regate.py`): Z zig-zag, I barche incollate, S1 cede ma si avvicina, S2 curva grande per cedere, S3 contatto cedendo, S4 contatto senza che nessuno ceda, S8 coppia che si tiene, T tocco senza contatto. Un verdetto diverso non prova che sbagli il gioco: si guarda a mano.
 
 **Colonne della giuria:** Contatti = contatti con le traiettorie di tutte e due le barche; Con verdetto = rigiudicati e confrontabili col verdetto registrato; Uguali = stesso verdetto della giuria in regata; Colpevole diverso / Solo regola = verdetti diversi (stesso colpevole con un'altra regola, o colpevole cambiato); Senza verdetto = file prima della 1.3.46, rigiudicati ma senza niente da confrontare; Non rigiudicabili = regole che il rigiudicatore non rifà (18, 21, 14…). Contatti = Con verdetto + Senza verdetto + Non rigiudicabili, controllato a ogni riga. **Una differenza fra versioni diverse è attesa** (la giuria è cambiata, voci 138 e 140): da guardare sono i colpevoli diversi nelle regate della versione di oggi.
@@ -178,14 +188,6 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20270101-2038 | 1.5.14 | Massimo | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 3 | 0 | 4 | 2 | 1 | 0 | 1 | 0 |
 | 20270101-2053 | 1.5.14 | Massimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | 20270101-2137 | 1.5.14 | Massimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 0 | 0 |
-
-## Contatti per versione nelle regate registrate (2 gennaio 2027, Ale)
-
-`python3 tests/conta_contatti_registrati.py` (solo lettura, si rilancia quando arrivano regate nuove). 191 registrazioni, 143 contate: tolte 4 forzate per provare la giuria (29 novembre; regola: almeno 3 contatti del giocatore prima del via) e 44 non finite.
-
-- **4-6 barche, Deriva e Scuola, contatti fra rivali a regata:** 0,39 (fino alla 1.2, 31 regate), 0,19 (1.3.0-1.3.45, 26), 1,05 (1.3.46-1.3.99, 21), 1,77 (1.4.0-1.4.41, 30), 0,71 (1.4.42-1.4.67, 14), 0 (1.5.x, 4). Le regate si sono allungate da 3 a 17 minuti e le barche in certe sono 6 invece di 4: le fasce non si confrontano alla pari.
-- **24 barche, Fiocco, conta la guida dei rivali scelta nell'allenamento:** «di oggi» 4, 19, 22 e 25 contatti fra rivali (4 regate finite, 3 di Lucio); «guardano tutte» dalla 1.4.68 in poi 14 in 6 regate (2,3 l'una).
-- Poche regate nelle fasce nuove: servono regate giocate per dire di più.
 
 ## Verdetti diversi da guardare
 - **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
