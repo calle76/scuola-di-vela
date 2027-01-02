@@ -12,6 +12,17 @@ Voce 129, `sperimentale/voce-129/PRIMO-MODELLO.md`. Gioco non toccato. Regolato 
 
 Secondo modello (`SECONDO-MODELLO.md`), stesso giorno: **tre criteri su cinque non passano**. 29er misurata in acqua scarto medio 14,4% (soglia 12), 49erFX 10,4% e 8,6% (soglia 10, massimi 20,8 e 22,1 con soglia 20), moltiplicatore dello scafo 0,55 (fuori da 0,7-1,3). Passano i rapporti dei tempi 29er/49er (0%) e RS800/49er (+1,9%) e gli angoli in poppa.
 
+## 1.5.19 — Il prodiere che non hai avvisato resta fuori (2 gennaio 2027)
+
+Ale, da timoniere sul Fiocco: «si deve attendere troppo» la risposta, e «se io non annuncio e viro lui deve rimanere fuori al trapezio, poi fare la manovra in ritardo e non seguirmi subito». Solo `?prova`, navigazione libera, da timoniere (`docs/PROPOSTA-VOCE-233.md` §14).
+
+- **«Pronto!» entro un secondo:** 0,5 s il bravo, 0,75 il medio, 1 lo scarso (prima 0,5, 1,5 e 3). Con la farfalla restano 2 secondi in più, per togliere il tangone.
+- **Virata non annunciata:** il prodiere resta fuori finché il boma non è passato, aspetta il suo ritardo e solo allora passa. Causa di prima: quando la prua saliva al vento serviva meno peso, e lui rientrava come se fosse stato avvisato.
+- **Conseguenza misurata:** virando di colpo senza chiamare ci si rovescia molto più spesso, quasi sempre da 12 nodi in su; col prodiere bravo prima non succedeva mai. Chiamando, mai. Il menu lo dice.
+- **La chiamata non scade più a metà virata:** dopo 10 secondi scadeva anche mentre la prua saliva al vento, e il prodiere già pronto tornava «non avvisato».
+- **Errore mio, corretto prima di pubblicare:** nella prima stesura il prodiere restava fuori anche poggiando dalla bolina alla poppa, e a 14 nodi ci si rovesciava in 19-21 giri su 60 anche chiamando. L'ha trovato il collaudo.
+- Regate, rivali, Deriva e prodiere giocato: identici al bit alla 1.5.18 (11 confronti).
+
 ## 1.5.18 — I rivali guardano sempre tutte le barche (2 gennaio 2027)
 
 Ale: «La guida "di oggi" è obsoleta». Era nata con la 1.4.64 per distinguerla da quella in prova, e Lucio l'aveva scelta credendo che fosse quella giusta.

@@ -6,9 +6,10 @@
   // ======================================================================
   /* rea: secondi con cui segue quello che serve; passo: secondi dal centro a tutto fuori; mano: quanto e' svelto con la scotta (1 = PROD.scotta); epeso ed efio: errori lenti sul peso e sul fiocco; pronto: secondi al minimo fra chiamata e «Pronto!»; rit: secondi prima di muoversi se non e' stato avvisato.
      Tutti scelti da noi, senza fonte; provati in sperimentale/voce-233/compagno.js. rit del bravo: con 0,7 chi virava di colpo senza chiamare si rovesciava 21 volte su 144 fra 12 e 16 nodi, con 0,2 mai (virata_di_colpo.py) */
-  const COMP = { bravo: { rea: 0.4, passo: 0.8, mano: 1.5, epeso: 0, efio: 0, pronto: 0.5, rit: 0.2 }, medio: { rea: 0.9, passo: 1.2, mano: 1, epeso: 0.15, efio: 0.06, pronto: 1.5, rit: 1.5 }, scarso: { rea: 1.6, passo: 1.8, mano: 0.6, epeso: 0.3, efio: 0.14, pronto: 3, rit: 2.5 } };
+  const COMP = { bravo: { rea: 0.4, passo: 0.8, mano: 1.5, epeso: 0, efio: 0, pronto: 0.5, rit: 0.2 }, medio: { rea: 0.9, passo: 1.2, mano: 1, epeso: 0.15, efio: 0.06, pronto: 0.75, rit: 1.5 }, scarso: { rea: 1.6, passo: 1.8, mano: 0.6, epeso: 0.3, efio: 0.14, pronto: 1, rit: 2.5 } };
   /* resta: quota del peso che tiene fuori fra «Pronto!» e la virata; va al centro in tempo per il boma (come S.passaVia in js/motore.js). esce: secondi dopo il boma in cui va al suo posto senza il ritardo rea */
-  const COMPV = { resta: 1, esce: 5 };
+  /* max: «Pronto!» arriva al piu' dopo questi secondi, anche se sta ancora rientrando (Ale, 2 gen 2027). Non avvisato (§14): gira, gradi al secondo verso il vento; manca, secondi alla prua nel vento sotto i quali la barca sta virando; tiene, secondi al massimo in cui resta fuori se il boma non passa. Ipotesi nostre */
+  const COMPV = { resta: 1, esce: 5, max: 1, gira: 8, manca: 3, tiene: 4 };
   let compChi = "bravo"; /* si parte col bravo (§10, rischio) */
   function compParti(){ S.comp = mode === "free" && S.fiocco && !S.prod ? { p: -(S.boomSide || 1) * Math.max(0, S.hike || 0), mg: 0, mj: undefined, t: 0, call: null, tardi: 0, lato: S.boomSide, passT: -9, bene: false } : undefined; } /* il peso lo prende in mano al primo compPasso */
   const compPronto = () => !!(S.comp && S.comp.call && S.comp.call.detto);
@@ -23,8 +24,8 @@
     if (orza > 3 && A / orza <= Math.abs(C.p) * COMP[compChi].passo + 0.3 || A < 15) C.call.va = true; return C.call.va ? 0 : -S.boomSide * COMPV.resta * Math.max(0, S.hike || 0); }
   function compAspetta(dt){ const c = S.comp.call; if (!c) return; c.t += dt; const A = Math.abs(norm180(local.twd - S.h)), virata = c.tipo === "virata";
     if (virata ? A > CHIAMA.no : A < CHIAMA.no){ S.comp.call = null; toast(virata ? "Hai poggiato: virata annullata" : "Hai orzato: strambata annullata"); return; }
-    if (!c.detto && c.t >= c.min && Math.abs(S.comp.p - compPosto()) < 0.1){ c.detto = true; toast(virata ? "«Pronto!» Orza e vira" : "«Pronto!» Cazza la randa e poggia", 4); }
-    if (c.detto && !(virata && A < 35)) c.da += dt; /* mentre la prua passa il vento la chiamata non scade */
+    if (!c.detto && c.t >= c.min && (Math.abs(S.comp.p - compPosto()) < 0.1 || c.t >= COMPV.max + c.min - COMP[compChi].pronto)){ c.detto = true; toast(virata ? "«Pronto!» Orza e vira" : "«Pronto!» Cazza la randa e poggia", 4); }
+    if (c.detto && !(virata && (A < 35 || S.r * sgn(norm180(local.twd - S.h)) > COMPV.gira))) c.da += dt; /* mentre la prua sale al vento e lo passa la chiamata non scade (1.5.19: scadeva a meta' virata, e il prodiere restava fuori) */
     if (c.da > CHIAMA.vale){ S.comp.call = null; toast("La chiamata è scaduta: il prodiere torna al suo posto. Premi ancora E"); } }
 
   // ---- il boma e' passato: il fiocco passa da solo (Ale, 31 dic: «anche se non chiamo»), lascato ----
@@ -36,6 +37,13 @@
   function compTardi(virata){ const C = S.comp; if (compPronto() || C.bene && C.t - C.passT < 3) return "";
     return C.call ? "Il prodiere non era ancora pronto: passa in ritardo" : (virata ? "Virata" : "Strambata") + " senza chiamare: il prodiere passa in ritardo"; }
 
+  // ---- non avvisato di una virata: mentre la prua sale al vento non rientra (§14; Ale, 2 gen: «deve rimanere fuori al trapezio») ----
+  /* solo in virata: poggiando dalla bolina alla poppa deve rientrare, se no a 14 nodi la barca si rovescia sopravento (19 giri su 60) */
+  function compIgnaro(dt){ const C = S.comp, d = norm180(local.twd - S.h), A = Math.abs(d), v = S.r * sgn(d); /* v: gradi al secondo verso il vento */
+    if (compPronto() || C.tardi || A > 90 || C.t - C.passT < COMPV.esce || C.ign && v < 2 && A > 15){ C.ign = 0; return false; } /* v < 2: ha smesso di girare, non era una virata */
+    if (C.ign || v > COMPV.gira && A / v < COMPV.manca) C.ign = (C.ign || 0) + dt;
+    return C.ign > 0 && C.ign < COMPV.tiene; }
+
   // ---- un passo: chiamata da applyInput al posto del fiocco automatico ----
   function compPasso(dt){ const C = S.comp, q = COMP[compChi]; C.t += dt;
     if (S.capsized){ Object.assign(C, { p: 0, mg: 0, call: null, tardi: 0, lato: 0 }); S.pesoP = 0; S.pesoQ = PROD.quota; return; }
@@ -43,7 +51,8 @@
     /* quanto fuori servirebbe: come l'equipaggio automatico, visto con un po' di ritardo */
     const serve = Math.max(0, S.hike || 0); C.mg += (serve - C.mg) * (serve < C.mg || C.t - C.passT < COMPV.esce ? 1 : Math.min(1, dt / q.rea)); /* rientra senza ritardo, come nel banco della proposta: se no non avvisato a 14 nodi si rovesciava sempre */
     const vai = C.call ? compPosto() : -S.boomSide * clamp(C.mg + q.epeso * (0.7 * Math.sin(C.t / 7.3) + 0.3 * Math.sin(C.t / 3.1)), 0, 1);
-    if (!C.tardi) C.p += clamp(vai - C.p, -dt / q.passo, dt / q.passo); S.pesoP = C.p; S.pesoQ = PROD.quota;
+    const ign = compIgnaro(dt); let dp = clamp(vai - C.p, -dt / q.passo, dt / q.passo); if (ign && dp * C.p < 0) dp = 0; /* non avvisato non rientra, ma se serve piu' peso esce */
+    if (!C.tardi) C.p += dp; S.pesoP = C.p; S.pesoQ = PROD.quota;
     if (!S.fioccoAuto || !info) return; /* S.fioccoAuto falso solo nei collaudi */
     const giusto = fioccoAuto(Math.abs(info.awa), S); C.mj = C.mj === undefined ? giusto : C.mj + (giusto - C.mj) * Math.min(1, dt / q.rea);
     if (!C.tardi) ctl.jib += clamp(clamp(C.mj + q.efio * Math.sin(C.t / 8.1), 0, 1) - ctl.jib, -PROD.scotta * q.mano * dt, PROD.scotta * q.mano * dt); }

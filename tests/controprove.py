@@ -583,8 +583,12 @@ CONTROPROVE = [
      'chi non e\' stato avvisato non ritarda'),
     ('v233-compagno-b', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'C3', 'C8'], [('if (!S.farfallaOn) ctl.jib = Math.max(ctl.jib, PROD.arriva);\n    if (C.t', 'if (!C.call) S.fiLato = -S.boomSide;\n    if (C.t')], 'C8',
      'senza chiamare il fiocco resta dal lato vecchio, com\'era fino alla 1.5.13'),
-    ('v233-compagno-c', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'C3', 'C8'], [('serve < C.mg || C.t - C.passT < COMPV.esce ? 1 :', 'C.t - C.passT < COMPV.esce ? 1 :')], 'C3 14 nodi, scarso',
-     'rientra in ritardo: non avvisato a 14 nodi si rovescia'),
+    ('v233-compagno-c', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'D1'], [('if (ign && dp * C.p < 0) dp = 0;', '')], 'D1 14 nodi, bravo',
+     'non avvisato rientra con la barca, com\'era fino alla 1.5.18'),
+    ('v233-compagno-d', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'C8'], [('pronto: 1, rit', 'pronto: 3, rit')], 'C8 E vale per virata',
+     'lo scarso risponde dopo 3 secondi, com\'era fino alla 1.5.18'),
+    ('v233-compagno-e', 'mutante', ['collaudo_compagno.py', 'semi=1-4', 'C8'], [('(A < 35 || S.r * sgn(norm180(local.twd - S.h)) > COMPV.gira)', 'A < 35')], 'C8 la chiamata non scade',
+     'la chiamata scade a meta\' virata, com\'era fino alla 1.5.18'),
     ('v233-compagno-neu', 'neutra', ['collaudo_compagno.py', 'semi=1-4', 'C3', 'C8'], [NEUTRA_JS], None, 'commento in regate.js'),
 ]
 

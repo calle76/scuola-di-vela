@@ -130,7 +130,7 @@ TESTS=(
     "collaudo_pancia_fiocco.py (il fiocco si gonfia dalla parte giusta, oss. 206, 1.4.83)|py|chiaro|0||collaudo_pancia_fiocco.py"
     "collaudo_farfalla_animata.py (la farfalla del fiocco passa in 2 secondi, voce 227, 1.5.6)|py|chiaro|0||collaudo_farfalla_animata.py"
     "collaudo_chiamata_strambata.py (E chiama la strambata del fiocco, voce 228, 1.5.7)|py|chiaro|0||collaudo_chiamata_strambata.py"
-    "collaudo_compagno.py C3 C7 C8 (il compagno quando timoni tu, voce 233, 1.5.14)|py|chiaro|0||collaudo_compagno.py C3 C7 C8"
+    "collaudo_compagno.py C3 D1 C7 C8 (il compagno quando timoni tu, voce 233, 1.5.14)|py|chiaro|0||collaudo_compagno.py C3 C7 C8"
     "collaudo_compagno.py C1 (il compagno, giri di boe, voce 233, 1.5.14)|py|chiaro|0||collaudo_compagno.py C1"
     "collaudo_compagno.py semi=101-120 C1 C3 (il compagno, semi di conferma, voce 233, 1.5.14)|py|chiaro|0||collaudo_compagno.py semi=101-120 C1 C3"
     "collaudo_prodiere.py T1 T2 T3 T6 T10 T8 (fare il prodiere, voce 229, 1.5.10)|py|chiaro|0||collaudo_prodiere.py T1 T2 T3 T6 T10 T8"

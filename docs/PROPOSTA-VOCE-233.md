@@ -218,3 +218,38 @@ Semi 1-20; conferma coi semi 101-120. Collaudo `tests/collaudo_prodiere.py`.
 - **Trovato provando:** partendo di bolina «ABBATTO!» arrivava prima di aver poggiato (scuffia a 14 nodi); il consiglio di poppa faceva rovesciare 3 giri su 6 a 14 nodi; coi semi di conferma un'attesa di 10 secondi lontano dalla boa.
 - **Soglie del collaudo cambiate dopo aver visto i numeri:** attesa media dal «pronto» da 3 a 5 secondi (prima si aspettava al centro); S2 accetta fino al 2% di casi; S4 fino al 9%.
 - **Non fatto:** il prodiere che si abbassa non si vede nel disegno, è visto dall'alto. Non c'è stata una revisione indipendente.
+
+## 14. Da timoniere: «Pronto!» entro un secondo, e chi non è avvisato resta fuori (Ale, 2 gennaio 2027)
+
+**Ale, giocando:** fra chiamata e risposta si aspetta troppo, «1 secondo di lead time è più che sufficiente»; e se vira senza annunciare il prodiere «comunque mi segue, si porta al centro»: deve «rimanere fuori al trapezio, poi fare la manovra in ritardo e non seguirmi subito».
+
+**Causa della seconda (letta nel codice):** senza chiamata il prodiere va dove serve peso, e rientra senza ritardo; quando la prua sale al vento la randa si scarica, serve meno peso e lui torna al centro come se fosse avvisato. Il ritardo `rit` comincia solo dopo il boma.
+
+**Modello:** «Pronto!» dopo 0,5, 0,75 e 1 s (bravo, medio, scarso; prima 0,5, 1,5 e 3), al più 1 s anche se sta ancora rientrando; togliere la farfalla resta 2 s in più. Senza «Pronto!», da quando la prua sale decisa al vento il prodiere non rientra; passato il boma aspetta `rit` e poi passa. In strambata resta il solo ritardo dopo il boma (prima versione cambiata dopo le misure, vedi esito). Se la manovra non si compie torna a regolarsi da solo.
+
+**Criteri, scritti prima di misurare:**
+
+| # | Cosa | Soglia |
+| --- | --- | --- |
+| D1 | Virata non chiamata, tre prodieri, 6, 10 e 14 nodi: spostamento dall'inizio della virata fino a `rit` dopo il boma | al più 0,05 (1 = tutto fuori) |
+| D2 | «Pronto!» in virata e strambata senza farfalla | al più 1 s, il bravo prima del medio, il medio prima dello scarso |
+| D3 | Virate di colpo **chiamate**, 144 per prodiere, 10-16 nodi | 0 scuffie, come prima |
+| D4 | Giri di boe chiamando (C1, C2, C4, C5) | le soglie di prima |
+| D5 | Regate, rivali, Deriva, prodiere giocato | identici al bit alla 1.5.18 |
+| — | Scuffie virando di colpo **senza** chiamare | senza soglia, si riporta: aumenteranno |
+
+**Esito (1.5.19, 2 gennaio 2027):**
+
+| # | Risultato | Passa? |
+| --- | --- | --- |
+| D1 | al più 0,024 su 36 virate (4 semi, tre prodieri, tre venti) | sì |
+| D2 | 0,52, 0,75 e 1,0 s, virata e strambata; con la farfalla 2,52 s il bravo | sì |
+| D3 | 0 scuffie su 144 per ognuno dei tre prodieri | sì |
+| D4 | C1, C2, C4 e C5 verdi nei due browser, semi 1-60 e 101-160 (giro 53297744697). Prima della correzione della scadenza C1 a 14 nodi non passava: +1,02% | sì |
+| D5 | 6 regate, 3 corse di Deriva e 2 da prodiere: 11 su 11 identiche al bit | sì |
+| — | virando di colpo **senza** chiamare, su 144: bravo 0 → 72, medio 70 → 126, scarso 85 → 120, quasi sempre da 12 nodi in su | senza soglia |
+
+- **La prima versione era sbagliata (errore di Claude):** il blocco valeva anche per la strambata e teneva fuori il prodiere ogni volta che si poggiava dalla bolina alla poppa. A 14 nodi 19, 21 e 19 giri con scuffia su 60 (bravo, medio, scarso) pur chiamando. Trovata da C1 e C4; la causa si è vista solo con la traccia, la prima correzione tentata a intuito non era quella.
+- **Soglia cambiata nel collaudo, detta:** C3 non pretende più 0 scuffie nella virata **non** chiamata; adesso col medio e con lo scarso a 14 nodi ci si rovescia quasi sempre. Nella virata chiamata resta 0.
+- **Difetto trovato per strada:** la chiamata scadeva dopo 10 secondi anche a metà virata, e il prodiere già pronto tornava «non avvisato». Corretto: girando verso il vento non scade. Il timoniere di prova, poi, a volte virava con la chiamata della strambata: adesso richiama; soglie uguali.
+- **Da decidere con Ale giocando:** se la punizione è troppo dura, si abbassa il ritardo `rit` o si fa rientrare il prodiere più in fretta.

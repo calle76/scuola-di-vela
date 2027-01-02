@@ -307,3 +307,53 @@ Le soglie non si cambiano: due su quattro non passano. Causa dei ritardi alla pa
 A 4 e 6 barche passano tutte le soglie. I ritardi alla partenza crescono in tutti i casi, anche a 24: è il difetto da cercare per primo. Si aspetta la risposta di Ale sui due difetti a 24 prima di toccare il gioco.
 
 **Nel gioco dalla 1.5.18** (Ale, 2 gennaio: «la guida "di oggi" è obsoleta, non saprei perché dovrei sceglierla»), con le due soglie a 24 barche non passate e dette. Vale in allenamento, tornei e regate della carriera di prova; restano con la guida vecchia Scuola, esercizi e le due regate a due barche. Revisione indipendente: nessun difetto bloccante, un testo falso corretto. Giro completo 53275206845: tredici collaudi rossi, tutti per confronti o campioni tarati sulle regate di prima, nessuno per un difetto del gioco; corretti e ripassati (53276665160, 53282858247, 53283888539, 53286258153). Distacchi del triangolo su 160 regate: segno giusto 1302 su 1326 (giro 53285219079).
+
+## Chi parte tardi (2 gennaio 2027, con la 1.5.18)
+
+**Uno per uno** (`sperimentale/voce-214/partenze_tardi.py`, giro 53290802620, 240 regate a 6 barche, semi 212001-040, 0 errori di pagina): partiti oltre 60 s dal via 41 su 600 in Deriva e 47 su 600 nel Fiocco, gli stessi numeri di stamattina. Dal via al taglio queste barche passano **il 69% (Deriva) e il 63% (Fiocco) del tempo oltre la linea**: partite in anticipo o finite fuori dall'estremo, non riescono a tornare. Il resto è dietro la linea, metà cedendo e metà navigando; ferme 0-1%.
+
+**Meccanismo, visto nelle tracce:** chi è oltre la linea deve virare o strambare per tornare; se intanto deve cedere a una barca accanto, `cede214` misura gli scarti dalla bolina stretta sulle mure che ha, cioè **via dalla linea**. Esempio: Fiocco, seme 212036, 10 nodi, barca 3, dagli 8 agli 80 s se ne va di bolina fino a 230 m di lato e 87 m oltre la linea, poi torna e taglia a 160 s. È il sospetto del revisore. La correzione c'è dalla 1.4.73 (`OCS218`, §9.36 della 218) ma vale solo nel Fiocco a 24 barche.
+
+**Variante a** (`rientro-a.patch`): `OCS218` in tutte le regate con questa guida. Nessuna costante nuova. Il Fiocco a 24 non cambia: lì i ritardi hanno un'altra causa, da cercare.
+
+**Criteri, scritti prima dei risultati.** Scelta: semi 212001-040 a 6 barche (120 regate per barca) e 211601-610 a 24 in Deriva (30 regate). Conferma su semi mai guardati solo se passa.
+
+| Cosa | Soglia |
+| --- | --- |
+| contatti fra rivali | non in più in nessun caso (regola di Ale) |
+| partiti oltre 60 s dal via | almeno un terzo in meno a 6 barche |
+| boe sbagliate, non arrivati | nessun aumento dimostrato (fascia al 95%) |
+| tempo mediano | non più lento dello 0,5% |
+
+**Diagnosi a 24 barche** (giro 53290805138, 60 regate, semi 211601-610, 0 errori):
+
+- **Chi non arriva non è perso.** Tutti e 9 (2 in Deriva, 7 nel Fiocco) erano sull'ultimo lato e navigavano verso l'arrivo, a 30-240 m dalla linea, quando si è chiusa la finestra d'arrivo (1,5 volte il tempo del primo). È l'1% nel Fiocco; Ale l'11 novembre aveva lasciato la finestra com'è col 3% (`DECISIONI.md`). Non è un guasto della guida: sono barche lente, sette su nove a 6 nodi.
+- **Deriva, 22 in ritardo su 690:** 43% del tempo oltre la linea, il resto dietro, metà cedendo e metà navigando.
+- **Fiocco, 51 su 690:** solo il 13% oltre la linea (`OCS218` lì c'è già). Il 51% è dietro la linea a cedere e il 36% a navigare: è l'affollamento, cioè il limite già dichiarato nella 218 (§9.41).
+
+**Variante a, scelta** (giri 53291768119 e 53291771220, «gioco» → «variante», stessi semi, 0 errori):
+
+| | Deriva 6 (120 regate) | Fiocco 6 (120 regate) | Deriva 24 (30 regate) |
+| --- | --- | --- | --- |
+| contatti fra rivali | 65 → 58 [−15, +1] | **31 → 33 [−4, +8]** | 121 → 106 [−36, +5] |
+| contatti tutti, pilota compreso | 114 → 110 | **56 → 66 [−2, +24]** | 136 → 125 |
+| partiti oltre 60 s | 41 → 24 (−41%) | 47 → 29 (−38%) | 22 → 17 |
+| boe sbagliate | 3 → 1 | 3 → 4 [−2, +4] | 7 → 4 |
+| non arrivati | 0 → 0 | 0 → 0 | 2 → 2 |
+| tempo mediano | −0,28% | −0,07% | +0,08% |
+| tocchi di boe (senza soglia) | 163 → 201 [+14, +67] | 243 → 276 [+11, +55] | 200 → 207 |
+
+In Deriva passa tutte le soglie; **nel Fiocco no, 2 contatti in più.** La fascia dice che può essere il caso: si rimisura su 300 regate per barca mai guardate (semi 212101-200, giro 53293986209). I tocchi in più sono soprattutto lo spillo della linea (lato 0: 99 → 125 e 109 → 129): chi torna ci passa sopra; è la voce 211.
+
+**Conferma** (giro 53293986209, 300 regate per barca, semi mai guardati 212101-200, 0 errori):
+
+| | Deriva 6 | Fiocco 6 |
+| --- | --- | --- |
+| contatti fra rivali | 177 → 174 [−15, +9] | **109 → 113 [−8, +17]** |
+| partiti oltre 60 s (su 1500) | 76 → 48 (−37%) | **103 → 78 (−24%, soglia un terzo)** |
+| boe sbagliate | 7 → 4 | 11 → 5 |
+| non arrivati | 2 → 3 [0, +3] | 0 → 0 |
+| tempo mediano | −0,30% | −0,07% |
+| tocchi di boe (senza soglia) | **400 → 502 [+62, +140]** | 623 → 672 [+5, +92] |
+
+**Esito: nel Fiocco non entra** (contatti in più in tutte e due le prove, anche se ogni volta dentro il caso). **In Deriva passa tutte le soglie a 6 e a 24, ma tocca lo spillo un quarto di volte in più,** cosa che non avevo messo fra le soglie. Il gioco non è toccato: decide Ale se farla entrare subito in Deriva o insieme alla 211.
