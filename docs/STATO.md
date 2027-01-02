@@ -7,8 +7,9 @@
 ## Dove siamo
 
 - **Ultima versione, 1.5.19** (solo `?prova`, Fiocco, da timoniere): «Pronto!» entro 1 secondo; chi non è avvisato resta fuori e passa in ritardo, e da 12 nodi in su virando di colpo ci si rovescia spesso (`PROPOSTA-VOCE-233.md` §14). **1.5.18:** una guida sola per i rivali, «guardano tutte». **1.5.16:** base della randa a mano, **provata da Ale: ok**. **1.5.15:** da prodiere niente sosta al centro. In regata E è ancora quello vecchio.
-- **Rivali in ritardo alla partenza (214):** causa trovata, variante misurata, **gioco non toccato, aspetta Ale** (`PROPOSTA-VOCE-214.md`, in fondo).
-- **Prossimi, aspettano il via:** la 211, boe: si rifà a 24 barche con zero contatti in più (§7); il prototipo della terza barca (`PROPOSTA-TERZA-BARCA.md`).
+- **Rivali in ritardo alla partenza (214):** causa trovata, variante misurata, **entra in Deriva con la 211** (`PROPOSTA-VOCE-214.md`, in fondo).
+- **PRIMA COSA nella sessione nuova: la 211, via già dato.** Si parte da `PROPOSTA-VOCE-211.md` §8.
+- **Aspetta il via:** il prototipo della terza barca (`PROPOSTA-TERZA-BARCA.md`).
 - **Terza barca (129), ultimo lavoro:** fonti F277-F289 e due modelli delle velocità, nessuno passa tutto (`sperimentale/voce-129/SECONDO-MODELLO.md`).
 - **Il gioco:** Scuola chiusa; Deriva completa (`IL-GIOCO.md`); Fiocco solo nella prova, manca F3 (lezioni, carriera).
 - **Carriera** (`TRAMA.md`): nella prova fino alla 1.5.5. Per il Fiocco: il CV del compagno (deciso) e il compagno che cresce (idea, da decidere), `TRAMA.md` §6.

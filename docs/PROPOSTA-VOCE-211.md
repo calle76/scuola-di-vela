@@ -90,3 +90,13 @@ Conferma su semi mai guardati (6 barche 211701-211740, 240 regate; 24 barche 211
 **I contatti si sono sommati? (2 gennaio 2027, giro 53270802730.)** 1.4.84 contro 1.5.17, 6 barche, guida «di oggi», 120 regate per barca, stessi semi: contatti fra rivali Deriva 112 → 112 (regate uguali in tutti i conteggi), Fiocco 60 → 68 (fascia al 95% della differenza: da −12 a +28, non dimostrato). Prima della 1.4.84 non misurato qui.
 
 **Varianti q, r, s: fermate a metà** (guida «di oggi», che si toglie). Parziali, non valgono come scelta: `q` (spillo non solido) contatti fra rivali 105 → 95 in 114 regate di Deriva e 68 → 65 in 113 di Fiocco, fasce a cavallo dello zero; sopra la boa 92 → 28 e 137 → 45. Si rifanno a 24 barche con «guardano tutte».
+
+## 8. Si riparte da qui (via di Ale, 2 gennaio 2027, sera; gioco 1.5.19)
+
+Ale: la correzione dei ritardi in Deriva «aspetta la 211, vai avanti con quella».
+
+- **Cosa è cambiato dal §7:** la guida è una sola («guardano tutte»), quindi i parziali di q, r, s (guida «di oggi») non valgono più. Si giudica a 24 barche; a 6 si controlla che non peggiori.
+- **Dentro anche** `sperimentale/voce-214/rientro-a.patch` (chi è oltre la linea torna indietro anche cedendo), **solo in Deriva**: ritardi 76 → 48 su 1500 e contatti 177 → 174, ma tocchi di boe 400 → 502. Nel Fiocco resta fuori (contatti 109 → 113). La patch com'è vale per tutte e due le barche: va ristretta.
+- **Dove sono i tocchi oggi** (6 barche, semi 212001-040, 120 regate per barca): prima di tagliare la linea sono tutti allo spillo, 99 su 163 in Deriva e 109 su 243 nel Fiocco; poi la prima boa (34 e 64) e l'arrivo del bastone. Lo spillo è anche il punto dove `scelta-p` rendeva meno (−31% e −45%): conviene cominciare da lì.
+- **Primo passo:** rifare p, q, r, s sulla 1.5.19, tutte in un giro, 24 barche Deriva e Fiocco, con `conta_211.py --casi deriva:24:tutte,fiocco:24:tutte` e `-f patch=…`; si legge con `sperimentale/voce-214/due_versioni.py gioco.txt patch.txt`. Controllato il 2 gennaio: p, q, r, s e `rientro-a` si applicano tutte alla 1.5.19, una per volta; insieme non provate.
+- **Soglie:** E1-E8 del §4, con E4 del §7: nessun contatto fra rivali in più, su almeno 480 regate a 6 barche e 60 a 24. Semi già guardati: 211401-420, 211601-610, 211701-740, 212001-040, 212101-200; la conferma vuole semi nuovi.
