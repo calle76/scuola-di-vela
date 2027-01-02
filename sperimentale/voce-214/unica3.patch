@@ -290,10 +290,27 @@ index 88eff1e..708aa05 100644
      return pg, errs, [(k, s) for s in range(2601, 2601 + (n + nk - 1) // nk) for k in range(nk)][:n]
  
 diff --git a/tests/collaudo_colonna_stretta.py b/tests/collaudo_colonna_stretta.py
-index 0ce09e1..40a137e 100644
+index 0ce09e1..9716efd 100644
 --- a/tests/collaudo_colonna_stretta.py
 +++ b/tests/collaudo_colonna_stretta.py
-@@ -77,7 +77,7 @@ async def main():
+@@ -10,6 +10,7 @@ import asyncio, os, re, pathlib, subprocess, sys, tempfile
+ from playwright.async_api import async_playwright
+ ROOT = pathlib.Path(__file__).resolve().parents[1]; PARTI = ("P1", "P2", "P3", "P4", "P5", "P6"); SOLO = [a for a in sys.argv[1:] if a in PARTI] or list(PARTI)
+ import collaudo_protesta as C
++from guida_vecchia import GUIDA_VECCHIA   # 1.5.18: P3 e P5 corrono le regate di prima (P3: con la guida nuova il pilota arriva fuori tempo e la rotta non si apre; P5: 42 contatti da leggere invece di 4)
+ BR, RIF = os.environ.get("BROWSER", "chromium"), os.environ.get("RIF", "v1.5.17"); FOTO = os.environ.get("FOTO"); fail, fatti = [], 0
+ def chk(ok, t):
+     global fatti; fatti += 1; print(("ok      " if ok else "FALLITO ") + t, flush=True); ok or fail.append(t)
+@@ -55,7 +56,7 @@ async def main():
+             for v in ("free", "freeF"):
+                 await pg.evaluate("v => { openItem(v); opt.allInstr = true; setHud(3); }", v); await pg.wait_for_timeout(300); r = await pg.evaluate(MIS); chk(r["largo"] == 260 and r["mare"] == r["W"] == 1100 and r["ecc"] <= 0 and not r["fuori"] and not r["tagl"] and not r["cop"], f"P3 navigazione libera {v}: {r}")
+             await ctx.close()
+-            ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [True, 12, False, 7001, False, "oggi"])
++            ctx, pg, e = await C.pagina(b, base); await pg.evaluate(GUIDA_VECCHIA); await pg.evaluate(C.APRI, [True, 12, False, 7001, False, "oggi"])
+             r = await pg.evaluate("""async () => { const L = () => [Math.round(document.querySelector('.panel').getBoundingClientRect().width), Math.round(document.getElementById('c').getBoundingClientRect().width), Math.round(W)], o = []; o.push(L()); let k = 0; const me = R.boats[0]; while (me.fin === null && !me.dnf && k++ < 60 * 1500){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); }
+               opt.allInstr = true; setHud(3); const t = ms => new Promise(f => setTimeout(f, ms)); await t(300); document.getElementById('finRev').click(); await t(500); const p = document.querySelector('.panel'); o.push(L(), p.scrollHeight - p.clientHeight); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await t(300); if (!document.getElementById('finRot').hidden){ document.getElementById('finRot').click(); await t(1500); o.push(L()); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await t(400); o.push(L()); } return o; }"""); await ctx.close()
+             chk(len(r) == 5 and r[0] == r[1] == r[4] == [260, 1100, 1100] and r[2] <= 0 and r[3] == [390, 970, 970] and not e, f"P3 regata, moviola (eccesso), rotta ottimale, chiusa: {r} {e[:1]}")
+@@ -77,14 +78,14 @@ async def main():
              d = pathlib.Path(tempfile.mkdtemp(prefix="v198_")); subprocess.run(f"git -C {os.environ.get('GITRIF', ROOT)} archive {RIF} index.html js | tar -x -C {d}", shell=True, check=True); q = []
              # tutto in un evaluate: in Firefox un disegno in mezzo consuma numeri a caso, e il mare piu' largo ne consuma di piu'
              async def firma(u, i):
@@ -302,6 +319,14 @@ index 0ce09e1..40a137e 100644
              for i in range(0, 6): q.append(await asyncio.gather(firma((d / "index.html").as_uri() + "#collaudo", i), firma(base, i)))
              ug = sum(x[0][0] == x[1][0] for x in q); div = sum(q[i][1][0] != q[i - 1][1][0] for i in range(1, 6)); t = f"P4 regate uguali alla {RIF}: {ug} su 6; metro {div} su 5; errori {[x[1][1][:1] for x in q if x[1][1]]}"
              chk(ug == 6 and div == 5 and not any(x[1][1] for x in q), t)
+         if "P5" in SOLO:
+             tot = male = doppi = 0; fr = set(); er = []
+             for i in range(6):
+-                ctx, pg, e = await C.pagina(b, base); await pg.evaluate(C.APRI, [i % 2 == 1, 24, False, 7600 + i, False, "oggi"])
++                ctx, pg, e = await C.pagina(b, base); await pg.evaluate(GUIDA_VECCHIA); await pg.evaluate(C.APRI, [i % 2 == 1, 24, False, 7600 + i, False, "oggi"])
+                 r = await pg.evaluate("""() => { const me = R.boats[0], o = [], S = {}; let k = 0; while (me.fin === null && !me.dnf && k++ < 60 * 420){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); for (const q in R.contColpa) if (/^0-/.test(q) && S[q] !== R.contacts[q]){ S[q] = R.contacts[q]; const T0 = R.t; while (R.esameFino && R.t < T0 + 6 && R.lastRule.includes("la giuria rivede")){ __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } racePanel(); const g = R.contColpa[q].g || R.contColpa[q]; o.push([document.getElementById('rCorta').textContent, !!g.me, g.name, R.penList[R.penList.length - 1] || '', R.lastRule, Object.keys(R.contColpa).filter(z => z !== q && /^0-/.test(z) && R.contacts[z] !== undefined && Math.abs(R.contacts[z] - S[q]) < 7).map(z => { const y = R.contColpa[z].g || R.contColpa[z]; return [!!y.me, y.name]; })]); } } return o; }"""); er += e; await ctx.close()
+                 for corta, mio, nome, pen, intera, vicini in r:
+                     # con due contatti del giocatore entro 7 s il riquadro parla dell'altro: vale la sua colpa, e si conta quante volte
 diff --git a/tests/collaudo_conti.py b/tests/collaudo_conti.py
 index 4f58830..ef801cb 100644
 --- a/tests/collaudo_conti.py
@@ -345,7 +370,7 @@ index 64f4528..373d4e6 100644
              for x in salvi[:2]:
                  if x.get("torneo"): x["torneo"].pop("ver", None)
 diff --git a/tests/collaudo_inverno.py b/tests/collaudo_inverno.py
-index 9488f83..82ccbd8 100644
+index 9488f83..6189892 100644
 --- a/tests/collaudo_inverno.py
 +++ b/tests/collaudo_inverno.py
 @@ -8,6 +8,7 @@
@@ -365,6 +390,15 @@ index 9488f83..82ccbd8 100644
                  x = [pg.inner_text("#torBody"), pg.evaluate(CORRI, S0 + 500 + j)]
                  pg.evaluate("s => { __seed(s); const giu = { fin: 510, pp: 0 }; while (tor && !tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); while (stTappa(progress.stagione)){ tor = progress.torneo = torNuovo(progress.stagione); while (!tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); } tor = null; __sv.torApri(); }", S0 + 600)
                  x.append(pg.inner_text("#torBody")); pg.evaluate("s => { __seed(s); tor = progress.torneo = torBozza; while (!tor.fine) torRegistra([{ fin: 500, pp: 0 }, ...tor.av.map((a, i) => ({ fin: 510 + i, pp: 0 }))]); torMostra(''); }", S0 + 650); x.append(pg.inner_text("#torBody"))
+@@ -186,7 +187,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
+         RIF9 = "v1.4.94"; t9 = pathlib.Path(td) / "k9"; t9.mkdir(exist_ok=True); subprocess.run(f"git -C '{ROOT}' archive {RIF9} index.html js | tar -x -C '{t9}'", shell=True, check=True)
+         NOMI9 = re.compile(r"[^.\n:;]*(?:zonal|nazional)[^.\n;]*", re.I)
+         # cosa cambia dalla v1.4.94, e nient'altro
+-        CAMBI = [("in 12: gli iscritti del nazionale, niente sponsor", "in 12, niente sponsor"), ("I primi sei del nazionale", "I primi sei del circuito"), ("Coppa del circuito zonale", "Coppa del vecchio circuito"),
++        CAMBI = [("Guida dei rivali\ndi oggi\nguardano tutte (prova)\n", ""), ("Guida dei rivalidi oggiguardano tutte (prova)", ""), ("vento, giornata o guida dei rivali scelti", "vento o giornata scelti"), ("in 12: gli iscritti del nazionale, niente sponsor", "in 12, niente sponsor"), ("I primi sei del nazionale", "I primi sei del circuito"), ("Coppa del circuito zonale", "Coppa del vecchio circuito"),
+                  ("ha vinto il circuito zonale due anni fa", "ha vinto il circuito due anni fa"), ("salita dal circuito zonale l'anno scorso", "nel circuito dall'anno scorso"), ("ircuito nazionale", "ircuito"),
+                  ("I nazionali sono in media più forti", "I rivali del secondo gruppo sono in media più forti"), ("\nZonale\n", "\nPrimo gruppo\n"), ("\nNazionale\n", "\nSecondo gruppo\n"),
+                  (" Stagione finita fra i primi 3: diritto al nazionale.", ""), (" Fra i primi 3: diritto al nazionale.", ""), (" Per il diritto al nazionale bisogna finire fra i primi 3.", ""), ("ircuito zonale", "ircuito"),
 diff --git a/tests/collaudo_nuovo.py b/tests/collaudo_nuovo.py
 index f807edd..eeffd9f 100644
 --- a/tests/collaudo_nuovo.py
@@ -560,7 +594,7 @@ index 8027576..9862552 100644
                      pg.evaluate("""([j, m]) => { __seed(900 + j); if (j < 4){ Object.assign(allSel, { tri: j === 3, giri: j === 1, sei: true, n: '6', lungo: false }); allFio = false; allen = allNuovo(); if (j !== 2) allen.lungo = false; openItem(['r', 'a']); }
                        else { tor = progress.torneo = torNuovo(); openItem(['r', 't']); } }""", [j, 0])
 diff --git a/tests/collaudo_usura.py b/tests/collaudo_usura.py
-index d59d91b..eb4c905 100644
+index d59d91b..bb97865 100644
 --- a/tests/collaudo_usura.py
 +++ b/tests/collaudo_usura.py
 @@ -8,6 +8,7 @@
@@ -580,6 +614,16 @@ index d59d91b..eb4c905 100644
                  pg.evaluate(STAG, 300 + j)
                  for k in range(4): r.append(pg.evaluate(CORRI, [1000 * j + k, ["", "d", "s", "u"][k]])["firma"]); pg.evaluate(AVANTI.replace("s => {", "s => { __seed(s);", 1), 9 + 10 * j + k)   # il seme si rimette qui (31 dic 2026): la tappa dopo si sorteggiava coi numeri pescati dai fotogrammi, e due regate su 20 potevano cambiare
                  ctx.close()
+@@ -65,7 +66,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as td:
+         chk(ok == 20 and min(casi[k] for k in "usd") >= 5 and casi["senza"] > 0, f"U2 colpi contati giusti: {ok} su 20; regate con un caso {casi}")
+         chk(len(costo) >= 3 and max(costo) <= 12, f"U3 una regata pulita consuma al massimo {max(costo or [99])} punti a pezzo ({casi['pulite']} regate pulite)"); ctx.close()
+     if "U4" in QUALI:
+-        ctx, pg = pagina(); pg.evaluate(STAG, 5); r = pg.evaluate(CORRI, [61, "ds"]); a = pg.evaluate(USU_S); pg.reload(); pg.wait_for_timeout(200); b = pg.evaluate("() => usuDi()"); chk(a == b and a["n"] == 1 and a["d"] and a["s"], f"U4 pagina ricaricata: {b}")
++        # seme 63 dal 2 gen 2027 (1.5.18): con la guida nuova dei rivali il 61 in Firefox non ha piu' la strambata dura; provati 61-66, il 63 ha scuffia e strambata in tutti e due i browser
++        ctx, pg = pagina(); pg.evaluate(STAG, 5); r = pg.evaluate(CORRI, [63, "ds"]); a = pg.evaluate(USU_S); pg.reload(); pg.wait_for_timeout(200); b = pg.evaluate("() => usuDi()"); chk(a == b and a["n"] == 1 and a["d"] and a["s"], f"U4 pagina ricaricata: {b}")
+         VIA = "([s, p]) => { __sv.fast(0); __seed(s); tor = progress.torneo; openItem(['r', 't']); while (__sv.R.t < 5) { __sv.pilota(1 / 60); __sv.run(1 / 60, 1); } S.heel = 95; __sv.run(1 / 60, 2); return usuColpi(); }" # 30 dic 2026: anche gli urti di quei 5 secondi (in Firefox col seme 63 ce n'e' uno, vero e per colpa mia, e la prova lo dava per errore)
+         n = pg.evaluate(VIA, [62, 0]); pg.evaluate("() => showMenu()"); c = pg.evaluate(USU_S); chk(n["s"] >= 1 and c == {"n": 2, **{k: a[k] + n[k] for k in "usd"}}, f"U4 regata lasciata dal menu: contata una volta con la scuffia, {c}")
+         pg.evaluate("() => { torApri(); tor = null; torBozza = null; tor = progress.torneo = torNuovo(progress.stagione); saveProgress(); document.getElementById('torDlg').close(); }"); n = pg.evaluate(VIA, [63, 0]); pg.reload(); pg.wait_for_timeout(300); pg.evaluate("() => { __sv.fast(0); torApri(); }"); d = pg.evaluate(USU_S); pg.reload(); pg.wait_for_timeout(200); pg.evaluate("() => torApri()")
 diff --git a/tests/guida_vecchia.py b/tests/guida_vecchia.py
 new file mode 100644
 index 0000000..6367ce0
