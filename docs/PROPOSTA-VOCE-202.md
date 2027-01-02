@@ -246,3 +246,5 @@ Collaudo `tests/collaudo_base_randa.py`, semi 1-20 e 101-120; tabella intera in 
 - **Fuori dalla fascia misurata:** in poppa con 18-25 nodi la differenza arriva al 10%, con 4 nodi al 7%.
 - **I criteri B2 e B3 del collaudo sono stati riscritti** come detto nel §12: chiedevano il contrario. In B10 tre casi su 48 parlano ancora con la base migliore (soglia: al più 4).
 - **Resta com'era:** al traverso con 14 nodi la base tesa costa il 29%. È tanto, e non so se sia giusto.
+
+**Il 29% al traverso, guardato il 2 gennaio 2027** (stesso conto di `dopo.js`, venti da 11 a 18 nodi, 90-110°): a 11-12 nodi la base tesa costa il 10-12%; fra 14 e 17 nodi il 20-36%; a 18 nodi al traverso il 3%. Il picco sta dove la barca comincia a planare: con la randa piatta non ci arriva, e con più vento ci arriva lo stesso. È coerente con una barca che plana, ma **nessuna fonte dà il numero**. Non si tocca; domanda in più per Massimo: «al traverso, con 14-15 nodi, con la base tesa la barca smette di planare?»
