@@ -92,10 +92,10 @@ index 56e5e7c..9eac975 100644
        </div>` : LV === "deriva" ? `<div class="tiles">
          <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
 diff --git a/tests/collaudo_compagno.py b/tests/collaudo_compagno.py
-index 9f53a34..07c9cb2 100644
+index 9f53a34..0fa001c 100644
 --- a/tests/collaudo_compagno.py
 +++ b/tests/collaudo_compagno.py
-@@ -1,14 +1,15 @@
+@@ -1,35 +1,38 @@
  # Il compagno quando timoni tu (voce 233 pezzo 2, 1.5.14, docs/PROPOSTA-VOCE-233.md §10): js/compagno.js, navigazione libera col Fiocco, solo ?prova.
  #   C1 bravo e chiamato contro la barca di prima (peso e fiocco automatici), C2 bravo, medio, scarso, C3 virata non chiamata a 14 nodi (col bravo e' pari: la proposta la voleva peggio anche con lui, soglia allargata di 0,2 m dopo averlo visto), C4 scuffie chiamando sempre, C5 il fiocco mai dal lato vecchio, C7 pagina vera coi tasti veri, C8 messaggi e casi strani
 +#   D1 e D2 (1.5.19, §14): chi non e' avvisato resta fuori, e «Pronto!» entro un secondo (in C8). In C3 senza chiamare le scuffie si riportano e basta: le vuole il modello nuovo
@@ -113,15 +113,17 @@ index 9f53a34..07c9cb2 100644
  CASO = "const caso = seme => { let s = seme * 7919 + 13; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };"
  # chi: prima (la 1.5.13 che chiama sempre) | bravo | medio | scarso
  GIRO = "([seme, kn, chi, chiama]) => { " + CASO + r""" caso(seme); freeEnv.tws = kn; freeEnv.twd = 0; freeEnv.gusts = 1; prodAiuto = false; if (chi !== "prima") compChi = chi; startFree(true); opt.autoSheet = false; opt.center = opt.centerLez = false; allowTiller = allowSheet = false;
-@@ -18,18 +19,21 @@ GIRO = "([seme, kn, chi, chiama]) => { " + CASO + r""" caso(seme); freeEnv.tws =
+   if (chi === "prima"){ S.comp = undefined; S.pesoP = undefined; S.chiamaSempre = true; }
+-  const P = { boa: 0, fase: 0, dritta: false, bordoT: 0, man: null, lato: 1, gira: null, p: 0 }, DT = 1 / 30, T = { t: 0, cap: 0, vira: 0, stramba: 0, dila: 0, passi: 0, max: 0, attesa: 0, storti: 0 }; prodBoe(); S.h = norm360(env.twd - TIM.su); S.boomSide = -1; S.dispBoom = -S.boom; S.prevSide = 1; ctl.sheet = 0.1; if (S.comp) compParti();
++  const P = { boa: 0, fase: 0, dritta: false, bordoT: 0, man: null, lato: 1, gira: null, p: 0 }, DT = 1 / 30, T = { t: 0, cap: 0, vira: 0, stramba: 0, dila: 0, passi: 0, max: 0, attesa: 0, storti: 0, ripensa: 0 }; prodBoe(); S.h = norm360(env.twd - TIM.su); S.boomSide = -1; S.dispBoom = -S.boom; S.prevSide = 1; ctl.sheet = 0.1; if (S.comp) compParti();
+   let b0 = S.boomSide;
    while (T.t < 900 && !(P.giri >= 1)){ keys.clear(); T.passi++;
      if (S.capsized){ if (!S.righting){ T.cap++; rightBoat(); } P.man = null; P.lato = 0; }
      else { if (!P.lato){ P.lato = sgn(norm180(env.twd - S.h)); P.bordoT = 0; P.twd = undefined; P.gira = null; }
--      const m = P.man; if (m && !m.pronto && !m.via){ if (chi === "prima") m.pronto = m.t >= (m.tipo === "virata" ? 0 : CHIAMA.pronti); else if (!chiama) m.pronto = true; else { if (!S.comp.call) compChiama(); T.attesa += DT; if (compPronto()) m.pronto = true; } if (m.pronto) m.t = 0; }
-+      const m = P.man; if (m && m.pronto && !m.via && chiama && chi !== "prima" && m.tipo === "virata" && !(compPronto() && S.comp.call.tipo === "virata")) m.pronto = false; /* 2 gen 2027: aveva chiamato la strambata e poi cambiava in virata col «Pronto» vecchio, cioe' virava senza avvisare: a 14 nodi ora ci si rovescia */
-+      if (m && !m.pronto && !m.via && chiama && chi !== "prima" && m.tipo === "virata") m.t = Math.min(m.t, TIM.prima - 0.1); /* e non vira per attesa scaduta */
-+      if (m && !m.pronto && !m.via){ if (chi === "prima") m.pronto = m.t >= (m.tipo === "virata" ? 0 : CHIAMA.pronti); else if (!chiama) m.pronto = true; else { if (!S.comp.call) compChiama(); T.attesa += DT; if (compPronto()) m.pronto = true; } if (m.pronto) m.t = 0; }
-       S.prod = P; timoniere(DT); delete S.prod; }
+       const m = P.man; if (m && !m.pronto && !m.via){ if (chi === "prima") m.pronto = m.t >= (m.tipo === "virata" ? 0 : CHIAMA.pronti); else if (!chiama) m.pronto = true; else { if (!S.comp.call) compChiama(); T.attesa += DT; if (compPronto()) m.pronto = true; } if (m.pronto) m.t = 0; }
+-      S.prod = P; timoniere(DT); delete S.prod; }
++      const v0 = P.man && P.man.via; S.prod = P; timoniere(DT); delete S.prod; const M = P.man;
++      if (chiama && chi !== "prima" && M && M.via && !v0 && M.tipo === "virata" && !(compPronto() && S.comp.call.tipo === "virata")){ T.ripensa++; M.via = M.pronto = false; P.lato = M.da; M.t = Math.min(M.attesa, TIM.prima - 0.1); } } /* 2 gen 2027: il timoniere chiamava la strambata, cambiava idea e virava col «Pronto» vecchio, cioe' senza avvisare (a 14 nodi adesso ci si rovescia): prima richiama */
      simulate(DT, null); simTime += DT; T.t += DT; T.max = Math.max(T.max, Math.abs(S.heel) > 80 ? 0 : Math.abs(S.heel));
      if (!S.capsized){ if (S.fiLato) T.dila++; if (S.boomSide !== b0){ if (Math.abs(info.awa) < 90) T.vira++; else T.stramba++; } } b0 = S.boomSide; }
    T.fine = P.giri >= 1; return T; }"""
@@ -140,7 +142,7 @@ index 9f53a34..07c9cb2 100644
  ko = []
  def chk(ok, t): print(("OK   " if ok else "NO   ") + t, flush=True); ok or ko.append(t)
  async def main():
-@@ -55,7 +59,11 @@ async def main():
+@@ -55,7 +58,11 @@ async def main():
              print(f"     {VENTI[len(VENTI) // 2]} nodi, scarso, mai chiamato: giro {med(L):.1f} s, giri con scuffia {sum(x['cap'] > 0 for x in L)} su {n}")
          if "C3" in SOLO:
              for c in ("bravo", "medio", "scarso"):
@@ -153,7 +155,7 @@ index 9f53a34..07c9cb2 100644
          w = await BB.get()
          if "C8" in SOLO:
              pg = await w.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.goto(URL + "?prova#collaudo"); await pg.wait_for_function("typeof startFree === 'function' && window.__sv")
-@@ -83,7 +91,7 @@ async def main():
+@@ -83,7 +90,7 @@ async def main():
                /* in regata E resta quello di prima */ __sv.lungo = true; allSel.tri = false; allSel.giri = false; allSel.sei = false; allSel.chi = []; allFio = true; allen = allNuovo(); Object.assign(allen.regate[0], { tws: 10, wind: 0 }); openItem(["r", "a"]); hideBrief(); S.h = norm360(local.twd - 165); tasto("e"); o.regata = [S.fiocco === true, S.comp === undefined, S.pesoP === undefined, !!S.chiama, S.fioccoAuto];
                return o; }"""); await pg.close()
              for k, x in r["tempi"].items(): print("     «Pronto!»", k, x[0], "s")
