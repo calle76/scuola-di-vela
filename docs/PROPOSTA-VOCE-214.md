@@ -293,3 +293,15 @@ Semi mai guardati 214701-214900, venti 6, 10 e 14, 600 regate per caso e per bar
 | ms a passo | 1,38 → 1,27 | 1,69 → 1,79 | si riporta |
 
 Le soglie non si cambiano: due su quattro non passano. Causa dei ritardi alla partenza e dei non arrivati: non cercata. In corso 4 e 6 barche.
+
+**Risultato a 4 e 6 barche** (giro 53272229172, semi 212001-040, venti 6, 10 e 14, 120 regate a coppie per caso, 0 errori di pagina), «di oggi» → «guardano tutte»:
+
+| | Deriva 4 | Deriva 6 | Fiocco 6 | Soglia |
+| --- | --- | --- | --- | --- |
+| contatti fra rivali | 35 → 31 [−14, +6] | 113 → 65 [−67, −31] | 61 → 31 [−47, −14] | passa |
+| boe sbagliate | 0 → 1 [0, +3] | 3 → 3 | 2 → 3 [−4, +7] | passa |
+| rivali non arrivati | 0 → 1 [0, +3] | 0 → 0 | 0 → 0 | passa |
+| tempo mediano | +0,20% | +0,72% | +0,12% | passa |
+| partiti oltre 60 s dal via (senza soglia) | 2 → 11 (su 360) | 5 → 41 (su 600) | 18 → 47 (su 600) | — |
+
+A 4 e 6 barche passano tutte le soglie. I ritardi alla partenza crescono in tutti i casi, anche a 24: è il difetto da cercare per primo. Si aspetta la risposta di Ale sui due difetti a 24 prima di toccare il gioco.
