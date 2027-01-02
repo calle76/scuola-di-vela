@@ -1,0 +1,11 @@
+--- a/js/regate.js
++++ b/js/regate.js
+@@ -920,7 +920,7 @@
+     const rel = new Map(), Dp = D && D.o && vic.includes(D.o) && tackOf(D.o) === D.to && tackOf(b) === D.tb && b.leg === D.leg && !!debito18(b, D.o) === D.z18 ? D.o : null;
+     for (const o of vic) rel.set(o, { deve: o === Dp ? true : deve214(b, o), ha: o === Dp ? false : deve214(o, b) }); /* ha: o deve tenersi lontana da b (regole 15 e 16 per b) */
+     const devoA = vic.filter(o => rel.get(o).deve);
+-    const lato = side, dd218 = norm180(twd - desired), rotta = sgn(dd218) === side ? desired : (ROT218 && p218(b) && Math.abs(dd218) > POPPA218) || (OCS218 && p216() && b.ocs && Math.abs(dd218) > 90) ? twd - side * Math.min(172, Math.abs(dd218)) : twd - side * ai.up;
++    const lato = side, dd218 = norm180(twd - desired), rotta = sgn(dd218) === side ? desired : (ROT218 && p218(b) && Math.abs(dd218) > POPPA218) || (OCS218 && b.ocs && Math.abs(dd218) > 90) ? twd - side * Math.min(172, Math.abs(dd218)) : twd - side * ai.up;
+     const d0 = new Map(vic.map(o => [o, sim214(b, s.h, s.u, o, -1, 0).min])); /* distanza fra gli scafi adesso */
+     const uPol = h => Math.max(UMIN214, polU214(w.tws, norm180(twd - h)));
+     /* ostacolo: barca a cui b non deve cedere, con contatto entro ULT214 s o scafo gia' entro ULTIMO lunghezze */
