@@ -270,3 +270,12 @@ Semi mai guardati 214701-214900, venti 6, 10 e 14, 600 regate per caso e per bar
 | boe sbagliate in tutto, ogni 100 barche | 3,40 contro 0,57 (tre regate «a giri»: 10, 40, 43) | 0,83 contro 2,37 (due «a giri» in `6q`: 10, 40) |
 
 **Come lo leggo.** Su questi semi la differenza delle boe fra la guida di oggi e quella nuova è sparita (23 contro 22, 12 contro 16), mentre nella conferma di `vhs` (37 contro 16) e nella scelta (10 contro 8) c'era. Le regate «a giri» attorno a una boa ci sono con tutte e due le guide e pesano più di tutto il resto sul totale: sono la voce 211/210, non la 214. **Con le soglie scritte prima `vhsoy` non è dimostrata per il gioco** (G4 Fiocco: una regata in più; scelta del Fiocco non passata). G5 misurato solo per `v` (passo 2); G6 (collaudi della giuria e dei rivali) non lanciato. **Da decidere con Ale:** se basta questo per provarla nell'allenamento al posto della «guardano tutte» di oggi (che è `v`, senza isteresi), o se prima si guardano a mano le regate del Fiocco con `y` e una boa sbagliata.
+
+
+## Via la guida «di oggi» (2 gennaio 2027, Ale: «toglierei proprio la guida "di oggi" perché non ha più senso»)
+
+**Perché.** Nelle regate registrate a 24 barche col Fiocco: 4, 19, 22 e 25 contatti fra rivali con «di oggi», circa 2 a regata con «guardano tutte». Lucio aveva scelto «di oggi» credendo che fosse quella giusta: anche il nome inganna. A 6 barche, 600 regate per barca (sopra): contatti −19% e −20%, zig-zag −40% e −47%, arrivo +1,0% e +0,3%, regate con boa sbagliata pari.
+
+**Cosa cambia:** la riga «Guida dei rivali» sparisce dall'allenamento e i rivali «guardano tutte» sempre, anche nei tornei e nella carriera. Scuola e lezioni restano come sono.
+
+**Prima si misura sul gioco di oggi** (1.5.17), guida vecchia e nuova sugli stessi semi: 4, 6 e 12 barche (`conta_211.py`); a 24 è in corso. Mai misurate prima 4 e 12 con questo gioco. Soglie, scritte prima: contatti fra rivali **non in più** in nessun caso; regate non finite dai rivali e boe sbagliate non in aumento dimostrato (fascia al 95%); tempo mediano entro l'1,5%; millisecondi a passo riportati. Poi collaudi di giuria e rivali, e revisione indipendente.
