@@ -92,7 +92,7 @@ index 56e5e7c..9eac975 100644
        </div>` : LV === "deriva" ? `<div class="tiles">
          <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
 diff --git a/tests/collaudo_compagno.py b/tests/collaudo_compagno.py
-index 9f53a34..3aecc61 100644
+index 9f53a34..07c9cb2 100644
 --- a/tests/collaudo_compagno.py
 +++ b/tests/collaudo_compagno.py
 @@ -1,14 +1,15 @@
@@ -113,7 +113,17 @@ index 9f53a34..3aecc61 100644
  CASO = "const caso = seme => { let s = seme * 7919 + 13; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };"
  # chi: prima (la 1.5.13 che chiama sempre) | bravo | medio | scarso
  GIRO = "([seme, kn, chi, chiama]) => { " + CASO + r""" caso(seme); freeEnv.tws = kn; freeEnv.twd = 0; freeEnv.gusts = 1; prodAiuto = false; if (chi !== "prima") compChi = chi; startFree(true); opt.autoSheet = false; opt.center = opt.centerLez = false; allowTiller = allowSheet = false;
-@@ -25,11 +26,12 @@ GIRO = "([seme, kn, chi, chiama]) => { " + CASO + r""" caso(seme); freeEnv.tws =
+@@ -18,18 +19,21 @@ GIRO = "([seme, kn, chi, chiama]) => { " + CASO + r""" caso(seme); freeEnv.tws =
+   while (T.t < 900 && !(P.giri >= 1)){ keys.clear(); T.passi++;
+     if (S.capsized){ if (!S.righting){ T.cap++; rightBoat(); } P.man = null; P.lato = 0; }
+     else { if (!P.lato){ P.lato = sgn(norm180(env.twd - S.h)); P.bordoT = 0; P.twd = undefined; P.gira = null; }
+-      const m = P.man; if (m && !m.pronto && !m.via){ if (chi === "prima") m.pronto = m.t >= (m.tipo === "virata" ? 0 : CHIAMA.pronti); else if (!chiama) m.pronto = true; else { if (!S.comp.call) compChiama(); T.attesa += DT; if (compPronto()) m.pronto = true; } if (m.pronto) m.t = 0; }
++      const m = P.man; if (m && m.pronto && !m.via && chiama && chi !== "prima" && m.tipo === "virata" && !(compPronto() && S.comp.call.tipo === "virata")) m.pronto = false; /* 2 gen 2027: aveva chiamato la strambata e poi cambiava in virata col «Pronto» vecchio, cioe' virava senza avvisare: a 14 nodi ora ci si rovescia */
++      if (m && !m.pronto && !m.via && chiama && chi !== "prima" && m.tipo === "virata") m.t = Math.min(m.t, TIM.prima - 0.1); /* e non vira per attesa scaduta */
++      if (m && !m.pronto && !m.via){ if (chi === "prima") m.pronto = m.t >= (m.tipo === "virata" ? 0 : CHIAMA.pronti); else if (!chiama) m.pronto = true; else { if (!S.comp.call) compChiama(); T.attesa += DT; if (compPronto()) m.pronto = true; } if (m.pronto) m.t = 0; }
+       S.prod = P; timoniere(DT); delete S.prod; }
+     simulate(DT, null); simTime += DT; T.t += DT; T.max = Math.max(T.max, Math.abs(S.heel) > 80 ? 0 : Math.abs(S.heel));
+     if (!S.capsized){ if (S.fiLato) T.dila++; if (S.boomSide !== b0){ if (Math.abs(info.awa) < 90) T.vira++; else T.stramba++; } } b0 = S.boomSide; }
    T.fine = P.giri >= 1; return T; }"""
  # una virata a 14 nodi da 45 gradi: metri verso il vento in 25 s dal momento in cui la barra si muove, e sbandamento massimo
  VIRA = "([seme, kn, chi, chiama]) => { " + CASO + r""" caso(seme); freeEnv.tws = kn; freeEnv.twd = 0; freeEnv.gusts = 0; compChi = chi; startFree(true); opt.autoSheet = false; opt.center = opt.centerLez = false; allowTiller = allowSheet = false; S.h = 315; S.boomSide = -1; S.prevSide = 1; compParti(); S.comp.t = seme * 3.7;
@@ -130,7 +140,7 @@ index 9f53a34..3aecc61 100644
  ko = []
  def chk(ok, t): print(("OK   " if ok else "NO   ") + t, flush=True); ok or ko.append(t)
  async def main():
-@@ -55,7 +57,11 @@ async def main():
+@@ -55,7 +59,11 @@ async def main():
              print(f"     {VENTI[len(VENTI) // 2]} nodi, scarso, mai chiamato: giro {med(L):.1f} s, giri con scuffia {sum(x['cap'] > 0 for x in L)} su {n}")
          if "C3" in SOLO:
              for c in ("bravo", "medio", "scarso"):
@@ -143,7 +153,7 @@ index 9f53a34..3aecc61 100644
          w = await BB.get()
          if "C8" in SOLO:
              pg = await w.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.goto(URL + "?prova#collaudo"); await pg.wait_for_function("typeof startFree === 'function' && window.__sv")
-@@ -83,7 +89,7 @@ async def main():
+@@ -83,7 +91,7 @@ async def main():
                /* in regata E resta quello di prima */ __sv.lungo = true; allSel.tri = false; allSel.giri = false; allSel.sei = false; allSel.chi = []; allFio = true; allen = allNuovo(); Object.assign(allen.regate[0], { tws: 10, wind: 0 }); openItem(["r", "a"]); hideBrief(); S.h = norm360(local.twd - 165); tasto("e"); o.regata = [S.fiocco === true, S.comp === undefined, S.pesoP === undefined, !!S.chiama, S.fioccoAuto];
                return o; }"""); await pg.close()
              for k, x in r["tempi"].items(): print("     «Pronto!»", k, x[0], "s")
