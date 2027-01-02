@@ -179,6 +179,14 @@ Aggiornata da `tests/rivedi_regate.py` a ogni regata nuova (Ale, 14 dic 2026). *
 | 20270101-2053 | 1.5.14 | Massimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
 | 20270101-2137 | 1.5.14 | Massimo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 0 | 0 |
 
+## Contatti per versione nelle regate registrate (2 gennaio 2027, Ale)
+
+`python3 tests/conta_contatti_registrati.py` (solo lettura, si rilancia quando arrivano regate nuove). 191 registrazioni, 143 contate: tolte 4 forzate per provare la giuria (29 novembre; regola: almeno 3 contatti del giocatore prima del via) e 44 non finite.
+
+- **4-6 barche, Deriva e Scuola, contatti fra rivali a regata:** 0,39 (fino alla 1.2, 31 regate), 0,19 (1.3.0-1.3.45, 26), 1,05 (1.3.46-1.3.99, 21), 1,77 (1.4.0-1.4.41, 30), 0,71 (1.4.42-1.4.67, 14), 0 (1.5.x, 4). Le regate si sono allungate da 3 a 17 minuti e le barche in certe sono 6 invece di 4: le fasce non si confrontano alla pari.
+- **24 barche, Fiocco, conta la guida dei rivali scelta nell'allenamento:** «di oggi» 4, 19, 22 e 25 contatti fra rivali (4 regate finite, 3 di Lucio); «guardano tutte» dalla 1.4.68 in poi 14 in 6 regate (2,3 l'una).
+- Poche regate nelle fasce nuove: servono regate giocate per dire di più.
+
 ## Verdetti diversi da guardare
 - **Guardati a mano il 15 dic, i 5 colpevoli diversi dalla 1.4.0** (5/12 2,95 s; 7/12 −163,65 s; 8/12 −25,11 s; 9/12 456,59 e 492,35 s): tre sono limiti del rigiudicatore (terza barca due volte, strambate nello stesso istante), due aprono un dubbio sulla giuria (`PROPOSTA-VOCE-192.md`).
 - 20261126-2254: OGGI DIVERSO 20261126-2254 v1.3.61 t= -44.69 Verde-Blu: registrato Blu 16 | oggi Verde 11
