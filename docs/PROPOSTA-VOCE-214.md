@@ -279,3 +279,17 @@ Semi mai guardati 214701-214900, venti 6, 10 e 14, 600 regate per caso e per bar
 **Cosa cambia:** la riga «Guida dei rivali» sparisce dall'allenamento e i rivali «guardano tutte» sempre, anche nei tornei e nella carriera. Scuola e lezioni restano come sono.
 
 **Prima si misura sul gioco di oggi** (1.5.17), guida vecchia e nuova sugli stessi semi: 4, 6 e 12 barche (`conta_211.py`); a 24 è in corso. Mai misurate prima 4 e 12 con questo gioco. **Cambiato il 2 gennaio, prima di vedere i risultati (Ale: si corre a 24, le piccole solo per finali e sfide): i 12 non si misurano, decide il 24, 4 e 6 fanno da controllo.** Soglie, scritte prima: contatti fra rivali **non in più** in nessun caso; regate non finite dai rivali e boe sbagliate non in aumento dimostrato (fascia al 95%); tempo mediano entro l'1,5%; millisecondi a passo riportati. Poi collaudi di giuria e rivali, e revisione indipendente.
+
+**Risultato a 24 barche** (giri 53271570159 e 53264908121, semi 211601-610, venti 6, 10 e 14, 30 regate per barca a coppie, 0 errori di pagina; `sperimentale/voce-214/due_guide.py`), «di oggi» → «guardano tutte»:
+
+| | Deriva | Fiocco | Soglia |
+| --- | --- | --- | --- |
+| contatti fra rivali | 588 → 121 | 553 → 86 | passa |
+| boe sbagliate | 5 → 7 [−3, +6] | 9 → 10 [−6, +8] | passa |
+| rivali non arrivati (su 690) | 0 → 2 [0, +5] | 0 → 7 [+2, +12] | **Fiocco non passa** |
+| tempo mediano | +5,81% | +3,37% | **non passa** (1,5%) |
+| partiti oltre 60 s dal via (senza soglia) | 0 → 22 | 10 → 51 | — |
+| tocchi di boe (senza soglia) | 250 → 200 | 378 → 290 | — |
+| ms a passo | 1,38 → 1,27 | 1,69 → 1,79 | si riporta |
+
+Le soglie non si cambiano: due su quattro non passano. Causa dei ritardi alla partenza e dei non arrivati: non cercata. In corso 4 e 6 barche.
