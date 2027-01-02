@@ -1,0 +1,131 @@
+diff --git a/js/compagno.js b/js/compagno.js
+index 748160f..cdb9981 100644
+--- a/js/compagno.js
++++ b/js/compagno.js
+@@ -6,9 +6,10 @@
+   // ======================================================================
+   /* rea: secondi con cui segue quello che serve; passo: secondi dal centro a tutto fuori; mano: quanto e' svelto con la scotta (1 = PROD.scotta); epeso ed efio: errori lenti sul peso e sul fiocco; pronto: secondi al minimo fra chiamata e «Pronto!»; rit: secondi prima di muoversi se non e' stato avvisato.
+      Tutti scelti da noi, senza fonte; provati in sperimentale/voce-233/compagno.js. rit del bravo: con 0,7 chi virava di colpo senza chiamare si rovesciava 21 volte su 144 fra 12 e 16 nodi, con 0,2 mai (virata_di_colpo.py) */
+-  const COMP = { bravo: { rea: 0.4, passo: 0.8, mano: 1.5, epeso: 0, efio: 0, pronto: 0.5, rit: 0.2 }, medio: { rea: 0.9, passo: 1.2, mano: 1, epeso: 0.15, efio: 0.06, pronto: 1.5, rit: 1.5 }, scarso: { rea: 1.6, passo: 1.8, mano: 0.6, epeso: 0.3, efio: 0.14, pronto: 3, rit: 2.5 } };
++  const COMP = { bravo: { rea: 0.4, passo: 0.8, mano: 1.5, epeso: 0, efio: 0, pronto: 0.5, rit: 0.2 }, medio: { rea: 0.9, passo: 1.2, mano: 1, epeso: 0.15, efio: 0.06, pronto: 0.75, rit: 1.5 }, scarso: { rea: 1.6, passo: 1.8, mano: 0.6, epeso: 0.3, efio: 0.14, pronto: 1, rit: 2.5 } };
+   /* resta: quota del peso che tiene fuori fra «Pronto!» e la virata; va al centro in tempo per il boma (come S.passaVia in js/motore.js). esce: secondi dopo il boma in cui va al suo posto senza il ritardo rea */
+-  const COMPV = { resta: 1, esce: 5 };
++  /* max: «Pronto!» arriva al piu' dopo questi secondi, anche se sta ancora rientrando (Ale, 2 gen 2027). Non avvisato (§14): gira, gradi al secondo verso la manovra; manca, secondi alla prua nel vento (o in poppa) sotto i quali la barca sta virando; tiene, secondi al massimo in cui resta fuori se il boma non passa. Ipotesi nostre */
++  const COMPV = { resta: 1, esce: 5, max: 1, gira: 8, manca: 3, tiene: 4 };
+   let compChi = "bravo"; /* si parte col bravo (§10, rischio) */
+   function compParti(){ S.comp = mode === "free" && S.fiocco && !S.prod ? { p: -(S.boomSide || 1) * Math.max(0, S.hike || 0), mg: 0, mj: undefined, t: 0, call: null, tardi: 0, lato: S.boomSide, passT: -9, bene: false } : undefined; } /* il peso lo prende in mano al primo compPasso */
+   const compPronto = () => !!(S.comp && S.comp.call && S.comp.call.detto);
+@@ -23,7 +24,7 @@
+     if (orza > 3 && A / orza <= Math.abs(C.p) * COMP[compChi].passo + 0.3 || A < 15) C.call.va = true; return C.call.va ? 0 : -S.boomSide * COMPV.resta * Math.max(0, S.hike || 0); }
+   function compAspetta(dt){ const c = S.comp.call; if (!c) return; c.t += dt; const A = Math.abs(norm180(local.twd - S.h)), virata = c.tipo === "virata";
+     if (virata ? A > CHIAMA.no : A < CHIAMA.no){ S.comp.call = null; toast(virata ? "Hai poggiato: virata annullata" : "Hai orzato: strambata annullata"); return; }
+-    if (!c.detto && c.t >= c.min && Math.abs(S.comp.p - compPosto()) < 0.1){ c.detto = true; toast(virata ? "«Pronto!» Orza e vira" : "«Pronto!» Cazza la randa e poggia", 4); }
++    if (!c.detto && c.t >= c.min && (Math.abs(S.comp.p - compPosto()) < 0.1 || c.t >= COMPV.max + c.min - COMP[compChi].pronto)){ c.detto = true; toast(virata ? "«Pronto!» Orza e vira" : "«Pronto!» Cazza la randa e poggia", 4); }
+     if (c.detto && !(virata && A < 35)) c.da += dt; /* mentre la prua passa il vento la chiamata non scade */
+     if (c.da > CHIAMA.vale){ S.comp.call = null; toast("La chiamata è scaduta: il prodiere torna al suo posto. Premi ancora E"); } }
+ 
+@@ -36,6 +37,12 @@
+   function compTardi(virata){ const C = S.comp; if (compPronto() || C.bene && C.t - C.passT < 3) return "";
+     return C.call ? "Il prodiere non era ancora pronto: passa in ritardo" : (virata ? "Virata" : "Strambata") + " senza chiamare: il prodiere passa in ritardo"; }
+ 
++  // ---- non avvisato: mentre la barca gira resta dov'e' (§14; Ale, 2 gen: «deve rimanere fuori al trapezio») ----
++  function compIgnaro(dt){ const C = S.comp, d = norm180(local.twd - S.h), A = Math.abs(d), v = S.r * sgn(d), verso = A < 90 ? v : -v, resto = A < 90 ? A : 180 - A; /* v: gradi al secondo verso il vento */
++    if (compPronto() || C.tardi || C.t - C.passT < COMPV.esce){ C.ign = 0; return false; }
++    if (verso > COMPV.gira && resto / verso < COMPV.manca) C.ign = (C.ign || 0) + dt; else if (C.ign && (verso < 0 || resto > 60)) C.ign = 0; else if (C.ign) C.ign += dt;
++    return C.ign > 0 && C.ign < COMPV.tiene; }
++
+   // ---- un passo: chiamata da applyInput al posto del fiocco automatico ----
+   function compPasso(dt){ const C = S.comp, q = COMP[compChi]; C.t += dt;
+     if (S.capsized){ Object.assign(C, { p: 0, mg: 0, call: null, tardi: 0, lato: 0 }); S.pesoP = 0; S.pesoQ = PROD.quota; return; }
+@@ -43,7 +50,7 @@
+     /* quanto fuori servirebbe: come l'equipaggio automatico, visto con un po' di ritardo */
+     const serve = Math.max(0, S.hike || 0); C.mg += (serve - C.mg) * (serve < C.mg || C.t - C.passT < COMPV.esce ? 1 : Math.min(1, dt / q.rea)); /* rientra senza ritardo, come nel banco della proposta: se no non avvisato a 14 nodi si rovesciava sempre */
+     const vai = C.call ? compPosto() : -S.boomSide * clamp(C.mg + q.epeso * (0.7 * Math.sin(C.t / 7.3) + 0.3 * Math.sin(C.t / 3.1)), 0, 1);
+-    if (!C.tardi) C.p += clamp(vai - C.p, -dt / q.passo, dt / q.passo); S.pesoP = C.p; S.pesoQ = PROD.quota;
++    if (!C.tardi && !compIgnaro(dt)) C.p += clamp(vai - C.p, -dt / q.passo, dt / q.passo); S.pesoP = C.p; S.pesoQ = PROD.quota;
+     if (!S.fioccoAuto || !info) return; /* S.fioccoAuto falso solo nei collaudi */
+     const giusto = fioccoAuto(Math.abs(info.awa), S); C.mj = C.mj === undefined ? giusto : C.mj + (giusto - C.mj) * Math.min(1, dt / q.rea);
+     if (!C.tardi) ctl.jib += clamp(clamp(C.mj + q.efio * Math.sin(C.t / 8.1), 0, 1) - ctl.jib, -PROD.scotta * q.mano * dt, PROD.scotta * q.mano * dt); }
+diff --git a/js/gioco.js b/js/gioco.js
+index 56e5e7c..9eac975 100644
+--- a/js/gioco.js
++++ b/js/gioco.js
+@@ -14,7 +14,7 @@
+   let S, info, base = {}, userZoom = 1, camZoom = 1, simTime = 0, curMarks = [], geo = null;
+   let allowSem = [], allowTiller = false, allowSheet = false;
+   const freeEnv = { twd: 0, tws: 10, gusts: 1 }; // fino alla 1.0.78 anche lv, la scelta fra la barca dell'1a e quella dell'1b (docs/PROPOSTA-PULIZIA-CODICE.md)
+-  const VERSIONE = "1.5.18"; // sola fonte: menu, mare e registratore la leggono da qui
++  const VERSIONE = "1.5.19"; // sola fonte: menu, mare e registratore la leggono da qui
+ 
+   function freshState(x, y, h, sheet){
+     const twa = norm180(env.twd - h);
+@@ -418,7 +418,7 @@
+       : "Un simulatore per imparare a governare una deriva. Segui l'ordine numerato" + (LV === null ? " della Scuola" : "") + ", oppure apri qualsiasi voce.";
+     const tiles = LV === "fiocco" ? `<div class="tiles">
+         <section class="tile"><div><div class="part-head"><h2>Fiocco</h2><span>in prova</span></div><div class="items"><button class="item wide free" id="goFreeF"><span class="num">⛵</span><span class="title">Naviga da timoniere</span><span></span><span class="desc">Timone e randa sono tuoi, il fiocco lo regola il prodiere.</span></button><button class="item wide free" id="goFreeP"><span class="num">⛵</span><span class="title">Naviga da prodiere</span><span></span><span class="desc">Fiocco e peso sono tuoi, il computer timona e regola la randa.</span></button><button class="item wide" id="goAllF"><span class="num">⚑</span><span class="title">Regata contro i rivali</span><span></span><span class="desc">Da 6 a 24 barche a due: scegli quante, percorso, vento e rivali.</span></button></div>
+-          <p class="liv-nota"><b>Da timoniere</b> porti il timone e regoli la randa (<kbd>↑</kbd> <kbd>↓</kbd> o <kbd>W</kbd> <kbd>S</kbd>), il prodiere regola il fiocco. <kbd>E</kbd> avvisa il prodiere prima di virare o strambare: aspetta «Pronto!», poi gira. Se non chiami, passa in ritardo. In navigazione scegli se è bravo, medio o scarso. <b>In regata</b> <kbd>E</kbd> vale solo per la strambata: se non chiami, il fiocco resta di là finché non lo premi ancora. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi. <kbd>C</kbd> tenuto premuto mette il fiocco a collo: se resti fermo con la prua nel vento ti fa uscire. In virata aiuta appena. Lascialo quando la prua è fuori dal vento, se no ti frena. La base della randa si regola da sola: se in navigazione togli la spunta, <kbd>B</kbd> la tende e <kbd>N</kbd> la lasca.</p><p class="liv-nota"><b>Da prodiere</b> <kbd>W</kbd> <kbd>S</kbd> regolano il fiocco, <kbd>←</kbd> <kbd>→</kbd> spostano il tuo peso verso quel lato della barca. Il timoniere chiama la manovra 5 secondi prima: premi subito la freccia verso l'altro lato e tienila premuta, a «VIRO!» o «ABBATTO!» passi di là senza fermarti. Se non ti muovi gira lo stesso, e col tuo peso dal lato sbagliato la barca sbanda, rallenta o si rovescia. Il fiocco passa da solo ma arriva lascato: rimettilo a segno. In poppa <kbd>F</kbd> lo mette a farfalla.</p></div></section>
++          <p class="liv-nota"><b>Da timoniere</b> porti il timone e regoli la randa (<kbd>↑</kbd> <kbd>↓</kbd> o <kbd>W</kbd> <kbd>S</kbd>), il prodiere regola il fiocco. <kbd>E</kbd> avvisa il prodiere prima di virare o strambare: aspetta «Pronto!», poi gira. Se non chiami resta fuori e passa in ritardo: con vento forte ci si può rovesciare. In navigazione scegli se è bravo, medio o scarso. <b>In regata</b> <kbd>E</kbd> vale solo per la strambata: se non chiami, il fiocco resta di là finché non lo premi ancora. <kbd>F</kbd> mette il fiocco a farfalla, dall'altro lato della randa, quando il vento apparente arriva da oltre 150 gradi. <kbd>C</kbd> tenuto premuto mette il fiocco a collo: se resti fermo con la prua nel vento ti fa uscire. In virata aiuta appena. Lascialo quando la prua è fuori dal vento, se no ti frena. La base della randa si regola da sola: se in navigazione togli la spunta, <kbd>B</kbd> la tende e <kbd>N</kbd> la lasca.</p><p class="liv-nota"><b>Da prodiere</b> <kbd>W</kbd> <kbd>S</kbd> regolano il fiocco, <kbd>←</kbd> <kbd>→</kbd> spostano il tuo peso verso quel lato della barca. Il timoniere chiama la manovra 5 secondi prima: premi subito la freccia verso l'altro lato e tienila premuta, a «VIRO!» o «ABBATTO!» passi di là senza fermarti. Se non ti muovi gira lo stesso, e col tuo peso dal lato sbagliato la barca sbanda, rallenta o si rovescia. Il fiocco passa da solo ma arriva lascato: rimettilo a segno. In poppa <kbd>F</kbd> lo mette a farfalla.</p></div></section>
+         <section class="tile"><div><div class="part-head"><h2>Cosa c'è</h2></div><p class="liv-nota">Una barca di 4,7 m per due, randa di 9,1 m² e fiocco di 3,6 m², col prodiere al trapezio quando serve. I filetti stanno sul fiocco, vicino alla prua, e in fondo alla randa (quello viola): se sparisce, la randa è troppo cazzata. I numeri vengono dalle misure di un 470 (galleria del vento, vasca e virate in mare). Lezioni e carriera arriveranno dopo.</p></div></section>
+       </div>` : LV === "deriva" ? `<div class="tiles">
+         <section class="tile"><div><div class="part-head"><h2>Deriva</h2><span>${DSEQ.filter(([t, i]) => progress.done[t + i]).length} di ${DSEQ.length} completate</span></div><div class="items">${DSEQ.map((v, k) => rigaVoce(v, ORD_L.length + k + 1)).join("")}</div></div>
+diff --git a/tests/collaudo_compagno.py b/tests/collaudo_compagno.py
+index 9f53a34..3aecc61 100644
+--- a/tests/collaudo_compagno.py
++++ b/tests/collaudo_compagno.py
+@@ -1,14 +1,15 @@
+ # Il compagno quando timoni tu (voce 233 pezzo 2, 1.5.14, docs/PROPOSTA-VOCE-233.md §10): js/compagno.js, navigazione libera col Fiocco, solo ?prova.
+ #   C1 bravo e chiamato contro la barca di prima (peso e fiocco automatici), C2 bravo, medio, scarso, C3 virata non chiamata a 14 nodi (col bravo e' pari: la proposta la voleva peggio anche con lui, soglia allargata di 0,2 m dopo averlo visto), C4 scuffie chiamando sempre, C5 il fiocco mai dal lato vecchio, C7 pagina vera coi tasti veri, C8 messaggi e casi strani
++#   D1 e D2 (1.5.19, §14): chi non e' avvisato resta fuori, e «Pronto!» entro un secondo (in C8). In C3 senza chiamare le scuffie si riportano e basta: le vuole il modello nuovo
+ #   C6 (regate, rivali, Deriva e prodiere identici) e' sperimentale/voce-233/confronto14.py
+ # Il timone lo porta il timoniere del computer di js/prodiere.js, che qui chiama con E e aspetta «Pronto!»: giro di boe a sinistra, raffiche leggere.
+-# Uso: python tests/collaudo_compagno.py [semi=1-20] [venti=6,10,14] [C1 C3 C7 C8]   (BROWSER=firefox)
++# Uso: python tests/collaudo_compagno.py [semi=1-20] [venti=6,10,14] [C1 C3 D1 C7 C8]   (BROWSER=firefox)
+ import asyncio, os, pathlib, sys, statistics as st
+ from playwright.async_api import async_playwright
+ QUI = pathlib.Path(__file__).resolve().parent; URL = (pathlib.Path(os.environ.get("RADICE", QUI.parent)).resolve() / "index.html").as_uri(); BR = os.environ.get("BROWSER", "chromium")
+ a, b = next(([int(x) for x in v[5:].split("-")] for v in sys.argv[1:] if v.startswith("semi=")), (1, 20)); SEMI = range(a, b + 1)
+ VENTI = next(([int(x) for x in v[6:].split(",")] for v in sys.argv[1:] if v.startswith("venti=")), (6, 10, 14))
+-SOLO = [v for v in sys.argv[1:] if v[0] == "C"] or ["C1", "C3", "C7", "C8"]
++SOLO = [v for v in sys.argv[1:] if v[0] in "CD"] or ["C1", "C3", "D1", "C7", "C8"]
+ CASO = "const caso = seme => { let s = seme * 7919 + 13; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };"
+ # chi: prima (la 1.5.13 che chiama sempre) | bravo | medio | scarso
+ GIRO = "([seme, kn, chi, chiama]) => { " + CASO + r""" caso(seme); freeEnv.tws = kn; freeEnv.twd = 0; freeEnv.gusts = 1; prodAiuto = false; if (chi !== "prima") compChi = chi; startFree(true); opt.autoSheet = false; opt.center = opt.centerLez = false; allowTiller = allowSheet = false;
+@@ -25,11 +26,12 @@ GIRO = "([seme, kn, chi, chiama]) => { " + CASO + r""" caso(seme); freeEnv.tws =
+   T.fine = P.giri >= 1; return T; }"""
+ # una virata a 14 nodi da 45 gradi: metri verso il vento in 25 s dal momento in cui la barra si muove, e sbandamento massimo
+ VIRA = "([seme, kn, chi, chiama]) => { " + CASO + r""" caso(seme); freeEnv.tws = kn; freeEnv.twd = 0; freeEnv.gusts = 0; compChi = chi; startFree(true); opt.autoSheet = false; opt.center = opt.centerLez = false; allowTiller = allowSheet = false; S.h = 315; S.boomSide = -1; S.prevSide = 1; compParti(); S.comp.t = seme * 3.7;
+-  const DT = 1 / 60; let lato = 1, via = null, max = 0, y0 = 0, chiesto = false, cap = false; for (let t = 0; t < 120; t += DT){ keys.clear();
+-    if (t > 40 && chiama && !chiesto){ compChiama(); chiesto = true; } if (via === null && t > 40 && (!chiama || compPronto())){ via = t; lato = -1; y0 = S.y; }
++  const DT = 1 / 60; let lato = 1, via = null, max = 0, y0 = 0, chiesto = false, cap = false, p0 = null, mosso = 0, tb = null; for (let t = 0; t < 120; t += DT){ keys.clear();
++    if (t > 40 && chiama && !chiesto){ compChiama(); chiesto = true; } if (via === null && t > 40 && (!chiama || compPronto())){ via = t; lato = -1; y0 = S.y; p0 = S.comp.p; }
+     const twa = norm180(local.twd - S.h), d = twa - lato * 45, lim = via !== null && t - via < 6 ? 0.72 : 0.5, v = clamp(-d / 22 + S.r * 0.035, -lim, lim); ctl.tiller += clamp(v - ctl.tiller, -1.6 * DT, 1.6 * DT); ctl.sheet += clamp(autoSheet(true) - ctl.sheet, -0.5 * DT, 0.5 * DT);
+-    simulate(DT, null); simTime += DT; if (via !== null){ max = Math.max(max, Math.abs(S.heel)); if (S.capsized){ cap = true; break; } if (t > via + 25) break; } }
+-  return { m: y0 - S.y, max, cap, fatta: S.boomSide === 1 }; }"""
++    simulate(DT, null); simTime += DT; if (via !== null && !S.capsized){ if (tb === null && S.boomSide === 1) tb = t; if (tb === null || t - tb < COMP[chi].rit - 2 * DT) mosso = Math.max(mosso, Math.abs(S.comp.p - p0)); }
++    if (via !== null){ max = Math.max(max, Math.abs(S.heel)); if (S.capsized){ cap = true; break; } if (t > via + 25) break; } }
++  return { m: y0 - S.y, max, cap, fatta: S.boomSide === 1, mosso, p0: Math.abs(p0) }; }"""
+ ko = []
+ def chk(ok, t): print(("OK   " if ok else "NO   ") + t, flush=True); ok or ko.append(t)
+ async def main():
+@@ -55,7 +57,11 @@ async def main():
+             print(f"     {VENTI[len(VENTI) // 2]} nodi, scarso, mai chiamato: giro {med(L):.1f} s, giri con scuffia {sum(x['cap'] > 0 for x in L)} su {n}")
+         if "C3" in SOLO:
+             for c in ("bravo", "medio", "scarso"):
+-                si, no = await gruppo(VIRA, 14, c, True), await gruppo(VIRA, 14, c, False); ms, mn = st.mean(x["m"] for x in si), st.mean(x["m"] for x in no); chk(all(x["fatta"] or x["cap"] for x in si + no) and not any(x["cap"] for x in si + no) and mn < ms + (0.2 if c == "bravo" else 0), f"C3 14 nodi, {c}: chiamata {ms:.1f} m, non chiamata {mn:.1f} m ({mn - ms:+.1f}); sbandamento {max(x['max'] for x in si):.0f} e {max(x['max'] for x in no):.0f} gradi, scuffie {sum(x['cap'] for x in no)} su {n}")
++                si, no = await gruppo(VIRA, 14, c, True), await gruppo(VIRA, 14, c, False); ms, mn = st.mean(x["m"] for x in si), st.mean(x["m"] for x in no); chk(all(x["fatta"] or x["cap"] for x in si + no) and not any(x["cap"] for x in si) and mn < ms + (0.2 if c == "bravo" else 0), f"C3 14 nodi, {c}: chiamata {ms:.1f} m, non chiamata {mn:.1f} m ({mn - ms:+.1f}); sbandamento {max(x['max'] for x in si):.0f} e {max(x['max'] for x in no):.0f} gradi, scuffie {sum(x['cap'] for x in no)} su {n}")
++        if "D1" in SOLO: # §14: chi non e' avvisato resta fuori finche' il boma non e' passato, piu' il suo ritardo
++            for kn in (6, 10, 14):
++                for c in ("bravo", "medio", "scarso"):
++                    L = await gruppo(VIRA, kn, c, False, range(a, a + min(n, 6))); chk(max(x["mosso"] for x in L) <= 0.05 and all(x["fatta"] or x["cap"] for x in L), f"D1 {kn} nodi, {c}, non avvisato: era fuori {min(x['p0'] for x in L):.2f}-{max(x['p0'] for x in L):.2f}, si sposta al piu' di {max(x['mosso'] for x in L):.3f} (soglia 0,05), scuffie {sum(x['cap'] for x in L)} su {len(L)}")
+         w = await BB.get()
+         if "C8" in SOLO:
+             pg = await w.new_page(viewport={"width": 1360, "height": 650}); pg.on("pageerror", lambda e: errs.append(str(e))); await pg.goto(URL + "?prova#collaudo"); await pg.wait_for_function("typeof startFree === 'function' && window.__sv")
+@@ -83,7 +89,7 @@ async def main():
+               /* in regata E resta quello di prima */ __sv.lungo = true; allSel.tri = false; allSel.giri = false; allSel.sei = false; allSel.chi = []; allFio = true; allen = allNuovo(); Object.assign(allen.regate[0], { tws: 10, wind: 0 }); openItem(["r", "a"]); hideBrief(); S.h = norm360(local.twd - 165); tasto("e"); o.regata = [S.fiocco === true, S.comp === undefined, S.pesoP === undefined, !!S.chiama, S.fioccoAuto];
+               return o; }"""); await pg.close()
+             for k, x in r["tempi"].items(): print("     «Pronto!»", k, x[0], "s")
+-            t = {k: x[0] for k, x in r["tempi"].items()}; chk(len(t) == 6 and all(x[1] and x[2] and "Pronti" in x[3] and "«Pronto!»" in x[3] and (x[4] <= 0.1 if "strambata" in k else x[4] > 0.1) for k, x in r["tempi"].items()) and all(t["bravo " + z] < t["medio " + z] < t["scarso " + z] <= 5 for z in ("virata", "strambata")), f"C8 E vale per virata e strambata, e il bravo risponde prima; in poppa va al centro, di bolina aspetta fuori: {r['tempi']}")
++            t = {k: x[0] for k, x in r["tempi"].items()}; chk(len(t) == 6 and all(x[1] and x[2] and "Pronti" in x[3] and "«Pronto!»" in x[3] and (x[4] <= 0.1 if "strambata" in k else x[4] > 0.1) for k, x in r["tempi"].items()) and all(t["bravo " + z] < t["medio " + z] < t["scarso " + z] <= 1.02 for z in ("virata", "strambata")), f"C8 E vale per virata e strambata, e il bravo risponde prima; in poppa va al centro, di bolina aspetta fuori: {r['tempi']}")
+             chk(r["vc"][0]["boma"] and r["vc"][0]["jib"] >= 0.45 and not r["vc"][0]["fermo"] and "«Viro!»" in r["vc"][1], f"C8 virata chiamata: {r['vc']}"); q = r["vcDopo"]; chk(q[0] * 1 < 0 and abs(abs(q[0]) - q[3]) < 0.1 and abs(q[1] - q[2]) < 0.03, f"C8 5 s dopo e' fuori dall'altra parte e il fiocco e' a segno: {q}")
+             chk(r["vn"][0]["boma"] and r["vn"][0]["fermo"] and not r["vn"][0]["lato"] and r["vn"][0]["jib"] >= 0.45 and "Virata senza chiamare" in r["vn"][1] and r["vn"][2] and r["vnDopo"][0] < 0, f"C8 virata non chiamata: {r['vn']}, poi {r['vnDopo']}")
+             chk(r["visti"] > 400 and r["teste"] >= 0.4 and r["salto"] <= 0.15, f"C8 disegno su {r['visti']} fotogrammi: teste ad almeno {r['teste']:.2f} m, il prodiere si sposta al piu' di {r['salto']:.2f} m in uno")
